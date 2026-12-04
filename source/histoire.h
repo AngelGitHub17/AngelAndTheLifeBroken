@@ -5,6 +5,7 @@
 typedef struct {
     const char *nom;     // "" pour la narration
     const char *texte;   // réplique exacte, UTF-8
+    const char *expression; // facultatif : [Nom|sourire] -> "sourire" ; "" sinon
 } Replique;
 
 void histoire_charger(void);

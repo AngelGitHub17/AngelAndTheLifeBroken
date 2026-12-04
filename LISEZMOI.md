@@ -29,10 +29,15 @@ Format d'un fichier d'histoire :
 # commentaire (ignoré)
 == identifiant_de_scene
 [Nom du personnage] Réplique exacte.
+[Nom du personnage|surpris] Réplique exacte, avec l'expression du visage.
 [] Narration sans nom.
 ```
 
-## Contenu de la démo technique v0.7
+L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
+`colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
+Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
+
+## Contenu de la démo technique v0.8
 
 | Élément | État |
 |---|---|
@@ -56,6 +61,12 @@ Format d'un fichier d'histoire :
 | Points de sauvegarde (cristaux bleus), « Continuer » au menu | ✅ (testé avec une R4 émulée) |
 | Seth escorté par un gardien jusqu'à la salle des sceaux, puis il rejoint le groupe | ✅ |
 | **Éditeur graphique** (`editeur/editeur.html`) : cartes, objets, histoire, événements, vérification | ✅ |
+| **Portraits détaillés qui parlent** (14 personnages, 5 expressions) : la bouche bouge pendant que le texte s'écrit, les yeux clignent, la respiration soulève le buste | ✅ v0.8 |
+| **Cinématiques** : 6 grandes images animées (panoramique, lueurs qui pulsent, particules, secousses, fondus) pour l'arrivée à la prison, l'évasion de Nox, sa menace, Seth en cellule, le scellement et la Carte de Téléportation | ✅ v0.8 (dessins proposés, à valider) |
+| Bulles d'émotion (« ! », « ? », « … », note, colère, sueur) avec petit saut de surprise | ✅ v0.8 |
+| Règle des yeux : pendant un sort, les yeux prennent la couleur du sort ; ils brillent si c'est leur couleur naturelle (commande `sort`, attaque de Xavier en combat) | ✅ v0.8 |
+| Torches qui vacillent, barrières, runes et cristaux qui pulsent ; fondu au noir entre les lieux ; gardiens qui regardent autour d'eux | ✅ v0.8 |
+| Combat : étincelles à l'impact, dégâts qui s'affichent, ennemi qui flotte et clignote, Xavier qui recule quand il est touché | ✅ v0.8 |
 | Cartes en fichiers texte (`cartes/`), salles reliées, défilement, scènes scriptées (`cartes/evenements.txt`) | ✅ |
 | Menu principal : « Nouvelle partie » (chapitre 1) et « Zone de test » (énigme + combat) | ✅ |
 | Ennemi de la zone de test | ⚠️ provisoire (forme simple) |

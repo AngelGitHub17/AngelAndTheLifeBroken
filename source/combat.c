@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "combat.h"
+#include "magie.h"
+#include <stdio.h>
 #include "graphismes.h"
 #include "ecran.h"
 #include "entrees.h"
@@ -144,6 +146,48 @@ static void message_haut(const char *msg, u16 coul)
         texte_centre(&ecran_haut, 128, 24, msg, coul, TRANSPARENT, 2);
 }
 
+// Effets sur l'écran du haut : chiffre des dégâts qui monte, étincelles de l'impact
+static int effet_t = -1, effet_x, effet_y, effet_valeur;
+static u16 effet_coul;
+
+static void effet_lancer(int x, int y, int valeur, u16 coul)
+{
+    effet_t = 0;
+    effet_x = x;
+    effet_y = y;
+    effet_valeur = valeur;
+    effet_coul = coul;
+}
+
+static void dessiner_effets(void)
+{
+    if (effet_t < 0)
+        return;
+    // efface la zone de l'effet précédent (le haut de l'écran garde son message)
+    surf_rect(&ecran_haut, effet_x - 30, effet_y - 44, 76, 64, TRANSPARENT);
+    if (effet_t > 36) {
+        effet_t = -1;
+        return;
+    }
+    // étincelles qui s'écartent du point d'impact
+    if (effet_t < 12) {
+        static const s8 DIR[8][2] = { { 3, 0 }, { 2, 2 }, { 0, 3 }, { -2, 2 }, { -3, 0 },
+                                      { -2, -2 }, { 0, -3 }, { 2, -2 } };
+        for (int i = 0; i < 8; i++) {
+            int x = effet_x + 8 + DIR[i][0] * effet_t * 2 / 3;
+            int y = effet_y + DIR[i][1] * effet_t * 2 / 3;
+            surf_rect(&ecran_haut, x, y, 2, 2, effet_t < 6 ? COUL(255, 250, 200) : COUL(250, 200, 80));
+        }
+    }
+    // chiffre qui monte puis s'arrête
+    char txt[8];
+    snprintf(txt, sizeof(txt), "-%d", effet_valeur);
+    int monte = effet_t < 16 ? effet_t * 2 : 32;
+    ui_texte_contour(&ecran_haut, effet_x, effet_y - 10 - monte, txt, effet_coul,
+                     COUL(20, 10, 20), 1);
+    effet_t++;
+}
+
 static void dessiner_combattants(int secousse_ennemi, int saut_heros)
 {
     // Xavier de profil ; il « marche » quand il fonce vers l'ennemi et revient
@@ -151,10 +195,23 @@ static void dessiner_combattants(int secousse_ennemi, int saut_heros)
     horloge++;
     bool course = phase == P_ANIM_ATTAQUE && (t <= 15 || (t > 35 && t <= 51));
     int image = VUE_PROFIL + pose_animee(course, horloge, 0, VUE_PROFIL);
+    // touché : Xavier recule et clignote
+    bool touche = phase == P_ANIM_ENNEMI && !esquive && t >= 14 && t < 30;
+    int recul = touche ? (t < 20 ? (t - 14) : 30 - t) : 0;
     persos_debut();
-    perso_ajouter(0, P_XAVIER, image, hx + 16, hy + 31 - saut_heros, t > 35 && course);
+    if (!(touche && (t & 2)))
+        perso_ajouter(0, P_XAVIER, image, hx + 16 - recul, hy + 31 - saut_heros,
+                      t > 35 && course);
     persos_fin();
-    sprite32(1, ex + secousse_ennemi, ey, S32_ENNEMI, false);
+    // l'ennemi flotte doucement ; il clignote quand il est frappé
+    bool frappe = phase == P_ANIM_ATTAQUE && t > 15 && t <= 27;
+    int flotte = (phase == P_MENU || phase == P_JAUGE || phase == P_TOUR_ENNEMI)
+        ? ((horloge / 10) % 4 == 3 ? 1 : (horloge / 10) % 4 == 1 ? -1 : 0) : 0;
+    if (frappe && (t & 2))
+        sprite_cacher(1);
+    else
+        sprite32(1, ex + secousse_ennemi, ey + flotte, S32_ENNEMI, false);
+    dessiner_effets();
 }
 
 static void aller_menu(void)
@@ -243,6 +300,7 @@ ResultatCombat combat_maj(void)
             }
             phase = P_ANIM_ATTAQUE;
             t = 0;
+            magie_lancer(P_XAVIER, SORT_ANGELIQUE);
         }
         if (phase == P_JAUGE)
             dessiner_jauge();
@@ -257,7 +315,10 @@ ResultatCombat combat_maj(void)
         if (t == 16) {
             pv_ennemi -= degats;
             dessiner_bas(NULL);
+            effet_lancer(ex + 8, ey, degats, COUL(255, 230, 120));
         }
+        if (t == 36)
+            magie_finir(P_XAVIER);
         dessiner_combattants(t > 15 && t <= 35 ? sec : 0, 0);
         if (t > 52) {
             hx = 48;
@@ -303,6 +364,7 @@ ResultatCombat combat_maj(void)
             pv_heros -= d;
             dessiner_bas(NULL);
             message_haut(defense ? "Paré !" : "Aïe !", COUL(240, 240, 240));
+            effet_lancer(hx + 8, hy, d, COUL(255, 120, 110));
         }
         dessiner_combattants(0, saut);
         if (t > 34) {

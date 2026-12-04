@@ -1,0 +1,757 @@
+#!/usr/bin/env python3
+"""Cinématiques : images détaillées plein écran (écran du haut) des grands moments.
+
+Chaque image illustre un événement qui est DÉJÀ dans l'histoire (chapitre 1) ;
+rien n'est ajouté au scénario. Les éléments visuels non décrits dans les fiches
+(décor de la prison, aspect de la Carte de Téléportation...) sont des PROPOSITIONS.
+
+Dans le jeu, l'image est animée : panoramique, lueurs qui pulsent (couleurs 224 à
+255 de la palette), particules (âmes, ombres, étincelles), secousses et fondus.
+
+Produit :
+  source/gen/cinematiques.c / .h
+  conception/cinematiques_v0.8.png      planche de toutes les cinématiques
+"""
+import hashlib
+import math
+import os
+import random
+import sys
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ICI)
+from dessin import (Toile, melange, assombrir, eclaircir, teinter, chemin, lisse,
+                    lisse_ouvert, ellipse_pts, meche, CONTOUR)
+import personnages as PG
+import portraits as PO
+
+RACINE = PG.RACINE
+GEN = os.path.join(RACINE, "source", "gen")
+H = 192
+PERSO = {p["nom"]: p for p in PG.PERSOS}
+
+# Types d'animation reconnus par le jeu (source/cinematique.c)
+PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES = range(6)
+
+
+# --------------------------------------------------------------------------
+# Outils communs
+# --------------------------------------------------------------------------
+class Scene:
+    """Une toile + un masque de « lueur » : les pixels lumineux magiques qui
+    pulseront dans le jeu."""
+
+    def __init__(self, w, k=3):
+        self.t = Toile(w, H, k)
+        self.lueur = Image.new("L", self.t.img.size, 0)
+
+    def marquer_lueur(self, m, force=255):
+        if force < 255:
+            m = m.point(lambda v: v * force // 255)
+        self.lueur = ImageChops.lighter(self.lueur, m)
+
+
+def etoiles(t, n, y_max, graine=3, couleur=(255, 255, 255)):
+    rnd = random.Random(graine)
+    for _ in range(n):
+        x, y = rnd.uniform(0, t.w), rnd.uniform(0, y_max) ** 1.15 / y_max ** 0.15
+        r = rnd.choice((0.35, 0.45, 0.6, 0.9))
+        t.ellipse(x, y, r, r, couleur, contour=None, opacite=rnd.uniform(0.4, 1))
+
+
+def vignette(t, force=0.55):
+    W, Hh = t.img.size
+    m = Image.new("L", (W, Hh), 0)
+    ImageDraw.Draw(m).ellipse((-W * 0.15, -Hh * 0.2, W * 1.15, Hh * 1.2), fill=255)
+    m = ImageChops.invert(m.filter(ImageFilter.GaussianBlur(W * 0.08)))
+    t.poser(t.couche_unie((6, 4, 14)), m, force)
+
+
+def silhouette_dos(t, x, sol, haut, p, style, rim=(120, 220, 255), large=1.0):
+    """Personnage vu de dos, en contre-jour (lumière devant lui) : forme sombre teintée
+    de ses couleurs, liseré de lumière sur les bords."""
+    k = haut / 100.0            # 100 unités = hauteur totale
+    def P(px, py):
+        return (x + px * k * large, sol - (100 - py) * k)
+    sombre = (16, 18, 34)
+    ch = melange(assombrir(p["cheveux"], 0.45), sombre, 0.35)
+    vet = melange(p.get("manteau", p["haut"]), sombre, 0.72)
+    pan = melange(p["pantalon"], sombre, 0.6)
+    polys = []
+    # jambes
+    for s in (-1, 1):
+        polys.append((lisse_ouvert([P(s * 2.5, 58), P(s * 8, 58), P(s * 7.5, 80), P(s * 7, 99)], 6)
+                      + [P(s * 2.8, 99), P(s * 3, 80)], pan))
+    epaule = 12.5 if style != "fille" else 11
+    taille_ = 9.5 if style != "fille" else 8
+    if style == "manteau":
+        tronc = lisse_ouvert([P(-5, 17.5), P(-epaule, 21), P(-epaule - 1.5, 30), P(-14, 55), P(-18, 88)], 6) + \
+            [P(18, 88)] + lisse_ouvert([P(14, 55), P(epaule + 1.5, 30), P(epaule, 21), P(5, 17.5)], 6)
+    else:
+        tronc = lisse_ouvert([P(-5, 17.5), P(-epaule, 21.5), P(-epaule, 30), P(-taille_, 50), P(-12, 62)], 6) + \
+            [P(12, 62)] + lisse_ouvert([P(taille_, 50), P(epaule, 30), P(epaule, 21.5), P(5, 17.5)], 6)
+    polys.append((tronc, vet))
+    # bras le long du corps
+    for s in (-1, 1):
+        polys.append((lisse_ouvert([P(s * (epaule - 2), 22), P(s * (epaule + 2.5), 28),
+                                    P(s * (epaule + 2), 46), P(s * (epaule + 1), 58)], 6)
+                      + lisse_ouvert([P(s * (epaule - 2.5), 58), P(s * (epaule - 2), 44),
+                                      P(s * (epaule - 3), 30)], 6), vet))
+    # cou
+    polys.append(([P(-3.5, 14), P(3.5, 14), P(4, 19), P(-4, 19)], melange(p["peau"], sombre, 0.6)))
+    # tête et cheveux (vus de dos : la chevelure entière)
+    tete = ellipse_pts(*P(0, 11), 8 * k * large, 9 * k, 24)[:-1]
+    polys.append((tete, ch))
+    coif = p.get("_coiffure")
+    if coif == "pointes":
+        for a in range(-4, 5):
+            ang = math.radians(-90 + a * 22)
+            bx, by = P(7 * math.cos(ang), 11 + 7 * math.sin(ang))
+            tx, ty = P(14 * math.cos(ang), 11 + 13 * math.sin(ang))
+            polys.append((meche(bx, by, tx, ty, 5 * k), ch))
+    elif coif == "decoiffe":
+        for a in range(-4, 5):
+            ang = math.radians(-90 + a * 25)
+            bx, by = P(6 * math.cos(ang), 11 + 6 * math.sin(ang))
+            tx, ty = P(11 * math.cos(ang + 0.2), 11 + 11 * math.sin(ang + 0.2))
+            polys.append((meche(bx, by, tx, ty, 5 * k), ch))
+    elif coif == "long":
+        polys.append(([P(-9, 8), P(9, 8), P(10, 45), P(-10, 45)], ch))
+    elif coif == "attache":
+        polys.append((meche(*P(0, 16), *P(1, 48), 6 * k, 1), ch))
+        polys.append(([P(-2.5, 17), P(2.5, 17), P(2.5, 19.5), P(-2.5, 19.5)], PG.OR))
+    elif coif == "soigne":
+        polys.append(([P(-8.5, 9), P(8.5, 9), P(8, 19), P(-8, 19)], ch))
+    masques = []
+    for pts, c in polys:
+        masques.append(t.forme(pts, c, contour=None))
+    m = t.union(*masques)
+    # liseré de lumière (contre-jour) : bord du haut et des côtés
+    bord = ImageChops.subtract(m, m.transform(m.size, Image.AFFINE, (1, 0, 0, 0, 1, -3 * t.k)))
+    bord = bord.filter(ImageFilter.GaussianBlur(t.k * 0.6))
+    t.poser(t.couche_unie(rim), bord, 0.75)
+    return m
+
+
+# --------------------------------------------------------------------------
+# 1. Arrivée devant la prison des âmes
+# --------------------------------------------------------------------------
+def prison_arrivee():
+    W = 320
+    sc = Scene(W)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    # ciel du crépuscule
+    t.poser(t.couche_degrade((22, 18, 58), (238, 132, 108), 0, 120), plein)
+    t.poser(t.couche_degrade((22, 18, 58), (120, 70, 140), 0, 70), plein, 0.5)
+    etoiles(t, 90, 60)
+    t.ellipse(262, 26, 11, 11, (255, 244, 214), contour=None)
+    t.lueur(ellipse_pts(262, 26, 11, 11), (90, 70, 50), 8)
+    rnd = random.Random(7)
+    for i in range(7):   # nuages étirés
+        y = 40 + i * 9
+        x = rnd.uniform(-40, W)
+        t.flou_couche(ellipse_pts(x, y, rnd.uniform(40, 80), rnd.uniform(2.5, 5)),
+                      melange((250, 170, 150), (90, 60, 120), i / 7), 3, 0.45)
+    # montagnes lointaines
+    pts = [(0, 118)]
+    for x in range(0, W + 20, 20):
+        pts.append((x, 104 + 10 * math.sin(x * 0.04) + rnd.uniform(-4, 4)))
+    pts += [(W, 130), (0, 130)]
+    t.forme(pts, (70, 52, 96), contour=None)
+    t.poser(t.couche_degrade((96, 62, 110), (54, 40, 80), 100, 130), t.masque(pts), 0.7)
+
+    # forteresse (silhouette sombre, détails discrets)
+    mur = (34, 30, 56)
+    mur_clair = (58, 50, 86)
+    cx = 160
+    formes = []
+    formes.append([(cx - 112, 140), (cx - 112, 84), (cx + 112, 84), (cx + 112, 140)])       # rempart
+    for dx, w, h in ((-108, 22, 58), (108, 22, 58), (-62, 26, 80), (62, 26, 80), (0, 46, 102)):
+        x0, x1, y0 = cx + dx - w / 2, cx + dx + w / 2, 140 - h
+        formes.append([(x0, 140), (x0, y0), (x1, y0), (x1, 140)])
+        formes.append([(x0 - 3, y0), (cx + dx, y0 - w * 1.15), (x1 + 3, y0)])          # toit pointu
+    ms = [t.forme(f, mur, contour=None) for f in formes]
+    mf = t.union(*ms)
+    t.poser(t.couche_degrade(mur_clair, (20, 18, 36), 30, 140), mf, 0.6)
+    # créneaux du rempart
+    for x in range(cx - 112, cx + 112, 8):
+        t.forme([(x, 84), (x, 80), (x + 4.5, 80), (x + 4.5, 84)], mur, contour=None)
+    # pierres : lignes d'assise discrètes
+    for y in range(88, 140, 6):
+        t.trait([(cx - 112, y), (cx + 112, y)], (28, 24, 46), 0.4, clip=mf, opacite=0.6)
+    # fenêtres : lumière bleutée des âmes (lueur animée)
+    lum = (130, 220, 255)
+    for (x, y) in ((cx - 62, 78), (cx + 62, 78), (cx - 62, 98), (cx + 62, 98), (cx, 56),
+                   (cx - 10, 74), (cx + 10, 74), (cx - 108, 100), (cx + 108, 100), (cx - 85, 104),
+                   (cx + 85, 104), (cx - 35, 104), (cx + 35, 104)):
+        f = [(x - 2, y + 6), (x - 2, y), (x, y - 2.5), (x + 2, y), (x + 2, y + 6)]
+        m = t.forme(f, lum, contour=None)
+        sc.marquer_lueur(m)
+        t.lueur(f, (40, 90, 130), 3)
+    # grand portail scellé (validé : « parvis et grand portail scellé »)
+    port = chemin(((cx - 20, 140), (cx - 20, 112), (cx - 20, 98), (cx, 96)),
+                  ((cx, 96), (cx + 20, 98), (cx + 20, 112), (cx + 20, 140)), n=16)
+    mp = t.forme(port, (24, 20, 40), contour=(14, 12, 24), ep=1.2)
+    t.poser(t.couche_degrade((60, 70, 130), (24, 20, 40), 96, 140), mp, 0.6)
+    t.trait([(cx, 97), (cx, 140)], (14, 12, 24), 0.8)
+    # cercle de runes du sceau
+    cercle = Image.new("L", t.img.size, 0)
+    d = ImageDraw.Draw(cercle)
+    k = t.k
+    for r_, ep in ((15, 1.0), (11.5, 0.6)):
+        d.ellipse(((cx - r_) * k, (120 - r_) * k, (cx + r_) * k, (120 + r_) * k), outline=255,
+                  width=int(ep * k))
+    for i in range(12):
+        a = i * math.pi / 6
+        x0, y0 = cx + 12.2 * math.cos(a), 120 + 12.2 * math.sin(a)
+        d.line([(x0 * k, y0 * k), ((x0 + 2 * math.cos(a + 1.3)) * k, (y0 + 2 * math.sin(a + 1.3)) * k)],
+               fill=255, width=int(0.7 * k))
+    for a in range(5):    # étoile intérieure
+        a0, a1 = math.radians(-90 + a * 144), math.radians(-90 + (a + 1) * 144)
+        d.line([((cx + 10 * math.cos(a0)) * k, (120 + 10 * math.sin(a0)) * k),
+                ((cx + 10 * math.cos(a1)) * k, (120 + 10 * math.sin(a1)) * k)], fill=255,
+               width=int(0.6 * k))
+    t.poser(t.couche_unie((170, 240, 255)), cercle)
+    sc.marquer_lueur(cercle.filter(ImageFilter.MaxFilter(5)))
+    t.lueur(cercle, (60, 160, 220), 4, 1.4)
+
+    # parvis en perspective
+    sol = [(0, 140), (W, 140), (W, H), (0, H)]
+    ms = t.forme(sol, (64, 58, 84), contour=None)
+    t.poser(t.couche_degrade((92, 98, 140), (40, 34, 56), 140, H), ms)
+    for i in range(-14, 15):
+        x0 = cx + i * 8
+        t.trait([(x0, 140), (cx + i * 40, H)], (40, 36, 58), 0.6, opacite=0.8)
+    y = 142.0
+    e = 2.0
+    while y < H:
+        t.trait([(0, y), (W, y)], (40, 36, 58), 0.6, opacite=0.8)
+        y += e
+        e *= 1.35
+    # lumière du portail sur le parvis
+    t.flou_couche(ellipse_pts(cx, 150, 70, 14), (110, 180, 230), 10, 0.5, clip=ms)
+    # statues de chaque côté du chemin
+    for s in (-1, 1):
+        x = cx + s * 58
+        t.forme([(x - 6, 152), (x + 6, 152), (x + 5, 145), (x - 5, 145)], (44, 40, 62), contour=None)
+        t.forme(lisse([(x - 3, 145), (x - 4, 128), (x, 121), (x + 4, 128), (x + 3, 145)], 6),
+                (52, 48, 74), contour=None)
+        t.ellipse(x, 119, 2.6, 2.8, (52, 48, 74), contour=None)
+    # la classe, vue de dos, en contre-jour
+    rim = (150, 225, 255)
+    sol_y = 200
+    for nom, x, hh, style, coif in (("Léo", 104, 76, "eleve", "decoiffe"),
+                                     ("Kaël", 128, 78, "eleve", "soigne"),
+                                     ("Xavier", 160, 98, "manteau", "attache"),
+                                     ("Élina", 193, 75, "fille", "long"),
+                                     ("Noam", 218, 78, "eleve", "long"),
+                                     ("Soren", 242, 76, "eleve", "pointes")):
+        p = dict(PERSO[nom])
+        p["_coiffure"] = coif
+        silhouette_dos(t, x, sol_y + (6 if nom != "Xavier" else 2), hh, p, style, rim)
+    vignette(t, 0.45)
+    return sc, dict(pan=1, particules=PART_AMES, pulse=1)
+
+
+# --------------------------------------------------------------------------
+# 2. Évasion de Nox : la barrière de la cellule se brise
+# --------------------------------------------------------------------------
+def nox_evasion():
+    W = 256
+    sc = Scene(W)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_radiale((46, 38, 70), (8, 6, 16), 128, 90, 160), plein)
+    # murs de pierre de la cellule
+    rnd = random.Random(11)
+    for row in range(0, 150, 14):
+        off = (row // 14) % 2 * 18
+        for x in range(-36 + off, W, 36):
+            pierre = [(x + 1, row + 1), (x + 35, row + 1), (x + 35, row + 13), (x + 1, row + 13)]
+            c = melange((44, 38, 64), (26, 22, 40), rnd.random())
+            t.forme(pierre, c, contour=(16, 14, 26), ep=0.8)
+    t.grain(5, 2)
+    # sol
+    sol = [(0, 150), (W, 150), (W, H), (0, H)]
+    ms = t.forme(sol, (30, 26, 44), contour=None)
+    t.poser(t.couche_degrade((54, 46, 76), (14, 12, 22), 150, H), ms)
+    # Nox derrière la barrière : son portrait détaillé, éclairé en violet par en dessous
+    nox = PERSO["Nox"]
+    cx = 128
+    lueur_yeux = []
+
+    def sans_fond(tt):
+        pass
+
+    def yeux_luisants(tt):
+        tt.poser(tt.couche_degrade((20, 10, 40), (170, 110, 220), 30, 100),
+                 tt.img.getchannel("A"), 0.35)
+        for s_ in (-1, 1):
+            e = ellipse_pts(50 + s_ * 9.6, 51.5, 2.2, 2.6, 16)
+            tt.lueur(e, (110, 40, 150), 1.4, 1.3)
+            lueur_yeux.append(tt.masque(e))
+
+    # ombres qui s'échappent autour de lui (magie des ombres, reflets violet sombre)
+    for i in range(16):
+        a = rnd.uniform(0, 2 * math.pi)
+        r0, r1 = rnd.uniform(20, 30), rnd.uniform(50, 95)
+        r0 += 30
+        r1 += 30
+        bx, by = cx + r0 * math.cos(a), 110 + r0 * math.sin(a) * 0.9
+        tx, ty = cx + r1 * math.cos(a), 110 + r1 * math.sin(a) * 0.7
+        pts = meche(bx, by, tx, ty, rnd.uniform(5, 10), rnd.uniform(-6, 6))
+        t.forme(pts, (20, 8, 30), contour=None, opacite=0.85)
+        t.trait_effile(lisse_ouvert([(bx, by), ((bx + tx) / 2, (by + ty) / 2 + 2), (tx, ty)]),
+                       (120, 60, 170), 1.2, 0.1, opacite=0.6)
+    buste = PO.portrait(nox, "sourire", 0, 0, k=6, cadrage=(0, 0, 100, 100), taille="rgba",
+                        fond_fn=sans_fond, avant_fn=yeux_luisants)
+    taille_buste = 118
+    b2 = buste.resize((taille_buste * t.k, taille_buste * t.k), Image.LANCZOS)
+    ox, oy = cx - taille_buste / 2, 24
+    # long manteau noir sous le buste
+    corps = lisse_ouvert([(cx - 20, oy + 88), (cx - 44, oy + 98), (cx - 56, 150), (cx - 64, 175)], 6) + \
+        lisse_ouvert([(cx + 64, 175), (cx + 56, 150), (cx + 44, oy + 98), (cx + 20, oy + 88)], 6)
+    t.forme(corps, (14, 12, 20), contour=None)
+    # le bas du buste se fond dans l'ombre du manteau
+    a_ = b2.getchannel("A")
+    fondu = Image.new("L", b2.size, 0)
+    hb = b2.size[1]
+    fondu.putdata([255 if y < hb * 0.8 else int(255 * (1 - (y - hb * 0.8) / (hb * 0.2)))
+                   for y in range(hb) for _ in range(b2.size[0])]) if False else None
+    col = Image.new("L", (1, hb))
+    col.putdata([255 if y < hb * 0.78 else max(0, int(255 * (1 - (y - hb * 0.78) / (hb * 0.2))))
+                 for y in range(hb)])
+    b2.putalpha(ImageChops.multiply(a_, col.resize(b2.size)))
+    t.img.paste(b2, (int(ox * t.k), int(oy * t.k)), b2)
+    for m in lueur_yeux:
+        mm = Image.new("L", t.img.size, 0)
+        mm.paste(m.resize((taille_buste * t.k, taille_buste * t.k)), (int(ox * t.k), int(oy * t.k)))
+        sc.marquer_lueur(mm.point(lambda v: 255 if v > 120 else 0))
+    # la barrière magique : grille lumineuse fissurée
+    bar = Image.new("L", t.img.size, 0)
+    d = ImageDraw.Draw(bar)
+    k = t.k
+    for x in range(14, W, 22):
+        d.line([(x * k, 20 * k), (x * k, 160 * k)], fill=200, width=int(1.2 * k))
+    for y in range(26, 160, 26):
+        d.line([(10 * k, y * k), ((W - 10) * k, y * k)], fill=120, width=int(0.6 * k))
+    # trou au centre là où il traverse
+    trou = t.masque(lisse([(cx - 50, 40), (cx, 18), (cx + 52, 44), (cx + 58, 110), (cx + 40, 160),
+                           (cx - 40, 160), (cx - 58, 110)], 10))
+    bar = ImageChops.subtract(bar, trou)
+    t.poser(t.couche_unie((160, 230, 255)), bar)
+    sc.marquer_lueur(bar.filter(ImageFilter.MaxFilter(3)))
+    t.lueur(bar, (40, 110, 170), 3, 1.2)
+    # fissures et éclats sur le bord du trou
+    for i in range(22):
+        a = rnd.uniform(0, 2 * math.pi)
+        x0, y0 = cx + 55 * math.cos(a), 92 + 68 * math.sin(a)
+        pts = [(x0, y0)]
+        for _ in range(4):
+            x0 += 6 * math.cos(a) + rnd.uniform(-3, 3)
+            y0 += 6 * math.sin(a) + rnd.uniform(-3, 3)
+            pts.append((x0, y0))
+        m = Image.new("L", t.img.size, 0)
+        ImageDraw.Draw(m).line([(x * k, y * k) for x, y in pts], fill=255, width=int(0.8 * k))
+        t.poser(t.couche_unie((220, 250, 255)), m)
+        sc.marquer_lueur(m)
+    for i in range(18):   # éclats de barrière projetés
+        x, y = rnd.uniform(20, W - 20), rnd.uniform(20, 170)
+        if abs(x - cx) < 56 and 22 < y < 160:
+            continue
+        s = rnd.uniform(1.5, 3.5)
+        e = [(x, y - s), (x + s * 0.6, y), (x, y + s * 1.3), (x - s * 0.7, y + 0.2)]
+        m = t.forme(e, (190, 240, 255), contour=None)
+        sc.marquer_lueur(m)
+    vignette(t, 0.6)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=2)
+
+
+# --------------------------------------------------------------------------
+# 3 et 4. Gros plans réalisés avec le moteur des portraits
+# --------------------------------------------------------------------------
+CADRE_GROS_PLAN = (9, 21, 91, 82.5)     # 82 x 61.5 unités = 4/3
+
+
+def gros_plan(nom, expr, fond_fn, avant_fn, yeux=0):
+    img = PO.portrait(PERSO[nom], expr, yeux, 0, k=10, cadrage=CADRE_GROS_PLAN, taille=(256, H),
+                      fond_fn=fond_fn, avant_fn=avant_fn)
+    return img
+
+
+def nox_menace():
+    rnd = random.Random(5)
+    lueurs = []
+
+    def fond(t):
+        plein = Image.new("L", t.img.size, 255)
+        t.poser(t.couche_radiale((60, 30, 80), (4, 2, 10), 50, 50, 70), plein)
+        for i in range(26):    # volutes d'ombre derrière lui
+            a = rnd.uniform(0, 2 * math.pi)
+            bx, by = 50 + 20 * math.cos(a), 50 + 20 * math.sin(a)
+            tx, ty = 50 + 70 * math.cos(a), 50 + 60 * math.sin(a)
+            t.forme(meche(bx, by, tx, ty, rnd.uniform(6, 14), rnd.uniform(-10, 10)), (8, 2, 14),
+                    contour=None, opacite=0.8)
+            t.trait_effile(lisse_ouvert([(bx, by), ((bx + tx) / 2 + 3, (by + ty) / 2), (tx, ty)]),
+                           (110, 50, 150), 0.6, 0.05, opacite=0.6)
+
+    def avant(t):
+        # lumière violette par en dessous et regard qui luit (yeux violet très foncé)
+        t.flou_couche(ellipse_pts(50, 95, 50, 18), (120, 50, 160), 10, 0.35)
+        for s in (-1, 1):
+            m = t.masque(ellipse_pts(50 + s * 9.6, 51, 2.0, 2.4, 16))
+            t.lueur(m, (90, 30, 120), 1.6, 1.2)
+            lueurs.append(m)
+
+    img = gros_plan("Nox", "sourire", fond, avant)
+    sc = Scene(256, 1)
+    sc.t.img = img.convert("RGBA")
+    for m in lueurs:   # yeux qui luisent : passent dans la plage animée
+        r = m.crop((int(CADRE_GROS_PLAN[0] * 10), int(CADRE_GROS_PLAN[1] * 10),
+                    int(CADRE_GROS_PLAN[2] * 10), int(CADRE_GROS_PLAN[3] * 10))).resize((256, H))
+        sc.marquer_lueur(r.point(lambda v: 255 if v > 90 else 0))
+    vignette(sc.t, 0.5)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+def seth_cellule():
+    def fond(t):
+        plein = Image.new("L", t.img.size, 255)
+        t.poser(t.couche_radiale((96, 70, 60), (16, 12, 20), 30, 30, 90), plein)
+        rnd = random.Random(4)
+        for row in range(0, 100, 9):
+            off = (row // 9) % 2 * 10
+            for x in range(-20 + off, 100, 20):
+                c = melange((70, 56, 60), (36, 30, 40), rnd.random())
+                t.forme([(x + 0.5, row + 0.5), (x + 19.5, row + 0.5), (x + 19.5, row + 8.5),
+                         (x + 0.5, row + 8.5)], c, contour=(22, 18, 26), ep=0.4, opacite=0.7)
+        # fenêtre étroite : rai de lumière chaude
+        t.forme([(14, 0), (22, 0), (52, 100), (36, 100)], (255, 210, 150), contour=None, opacite=0.12)
+
+    barreaux = []
+
+    def avant(t):
+        # barrière magique de la cellule (barreaux de lumière) devant lui
+        for x in (14, 31, 69, 86):
+            m = t.masque([(x - 1.1, 0), (x + 1.1, 0), (x + 1.1, 100), (x - 1.1, 100)])
+            t.lueur(m, (60, 140, 200), 2.2, 1.0)
+            t.poser(t.couche_unie((190, 240, 255)), m)
+            barreaux.append(m)
+
+    img = gros_plan("Seth", "sourire", fond, avant)
+    sc = Scene(256, 1)
+    sc.t.img = img.convert("RGBA")
+    for m in barreaux:
+        r = m.crop((int(CADRE_GROS_PLAN[0] * 10), int(CADRE_GROS_PLAN[1] * 10),
+                    int(CADRE_GROS_PLAN[2] * 10), int(CADRE_GROS_PLAN[3] * 10))).resize((256, H))
+        sc.marquer_lueur(r.point(lambda v: 255 if v > 60 else 0))
+    vignette(sc.t, 0.45)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+# --------------------------------------------------------------------------
+# 5. Le scellement : Noam scelle les pouvoirs de Seth
+# --------------------------------------------------------------------------
+def figure_face(t, cx, sol, hauteur, p, lumiere=(255, 210, 120)):
+    """Personnage debout de face, éclairé par en dessous (cercle de runes).
+    La tête est son portrait détaillé (yeux fermés : il accepte le sceau)."""
+    k = hauteur / 100.0
+    def P(x, y):
+        return (cx + x * k, sol - (100 - y) * k)
+    peau = p["peau"]
+    haut = p["haut"]
+    pan = p["pantalon"]
+    ms = []
+    for s_ in (-1, 1):
+        jambe = lisse_ouvert([P(s_ * 1.5, 55), P(s_ * 8.5, 55), P(s_ * 8, 76), P(s_ * 7.5, 96)], 6) + \
+            lisse_ouvert([P(s_ * 3, 96), P(s_ * 3, 76), P(s_ * 1, 60)], 6)
+        ms.append(t.forme(jambe, pan, ep=0.6))
+        ms.append(t.forme(lisse([P(s_ * 2.5, 95), P(s_ * 8.5, 95), P(s_ * 10, 99.5), P(s_ * 2, 99.5)], 4),
+                          (34, 28, 36), ep=0.6))
+    tronc = lisse_ouvert([P(-4, 18), P(-12, 21), P(-13, 30), P(-10.5, 45), P(-11.5, 58)], 6) + \
+        [P(11.5, 58)] + lisse_ouvert([P(10.5, 45), P(13, 30), P(12, 21), P(4, 18)], 6)
+    mt = t.forme(tronc, haut, ep=0.7)
+    t.poser(t.couche_degrade(eclaircir(haut, 0.2), assombrir(haut, 0.6), cx - 12 * k, 0, cx + 12 * k, 0), mt, 0.7)
+    ms.append(mt)
+    t.forme([P(-4.5, 18.5), P(4.5, 18.5), P(0, 27)], p.get("chemise", (62, 62, 72)), ep=0.5)
+    t.forme([P(-3, 18.5), P(3, 18.5), P(0, 23.5)], peau, contour=None)
+    for s_ in (-1, 1):
+        bras = lisse_ouvert([P(s_ * 11, 21), P(s_ * 15.5, 27), P(s_ * 16, 42), P(s_ * 15.5, 53)], 6) + \
+            lisse_ouvert([P(s_ * 12, 53), P(s_ * 12.5, 42), P(s_ * 11, 30)], 6)
+        ms.append(t.forme(bras, haut, ep=0.6))
+        ms.append(t.forme(ellipse_pts(*P(s_ * 14, 56), 2.3 * k, 3 * k, 14)[:-1], peau, ep=0.5))
+    ms.append(t.forme([P(-2.8, 13), P(2.8, 13), P(3.2, 19), P(-3.2, 19)], peau, ep=0.5))
+    # tête : portrait détaillé réduit (cadrage sur la tête seule)
+    tete = PO.portrait(p, "sourire", 2, 0, k=6, cadrage=(20, 8, 80, 72), taille="rgba",
+                       fond_fn=lambda tt: None)
+    # on retire le buste du portrait (sous le menton) : la tête seule
+    hb = tete.size[1]
+    col = Image.new("L", (1, hb))
+    col.putdata([255 if y < hb * 0.86 else 0 for y in range(hb)])
+    tete.putalpha(ImageChops.multiply(tete.getchannel("A"), col.resize(tete.size)))
+    larg = 30 * k
+    th = larg * 64 / 60
+    tete = tete.resize((int(larg * t.k), int(th * t.k)), Image.LANCZOS)
+    hx, hy = P(0, 0)
+    corps = t.union(*ms)
+    # éclairage par en dessous : le bas du corps est doré, le haut plus sombre
+    t.poser(t.couche_degrade((40, 30, 50), lumiere, sol - 100 * k, sol), corps, 0.35)
+    pos = (int((hx - larg / 2) * t.k), int((hy - th * 0.30) * t.k))
+    t.img.paste(tete, pos, tete)
+    mh = Image.new("L", t.img.size, 0)
+    mh.paste(tete.getchannel("A"), pos)
+    t.poser(t.couche_degrade((255, 200, 120), (255, 200, 120), 0, 1), mh, 0.12)
+    return t.union(corps, mh)
+
+
+def scellement():
+    W = 256
+    sc = Scene(W)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((14, 12, 30), (40, 30, 54), 0, 120), plein)
+    # piliers de la salle des sceaux
+    for x in (24, 74, 182, 232):
+        w = 22 if x in (24, 232) else 14
+        m = t.forme([(x - w / 2, 0), (x + w / 2, 0), (x + w / 2, 132), (x - w / 2, 132)], (46, 40, 66),
+                    contour=(20, 18, 30), ep=0.8)
+        t.poser(t.couche_degrade((70, 62, 96), (22, 20, 34), x - w / 2, 0, x + w / 2, 0), m, 0.7)
+        t.forme([(x - w / 2 - 3, 0), (x + w / 2 + 3, 0), (x + w / 2 + 3, 8), (x - w / 2 - 3, 8)],
+                (60, 54, 84), contour=(20, 18, 30), ep=0.6)
+    # sol en perspective
+    sol = [(0, 128), (W, 128), (W, H), (0, H)]
+    msol = t.forme(sol, (40, 34, 56), contour=None)
+    t.poser(t.couche_degrade((58, 50, 80), (18, 14, 28), 128, H), msol)
+    cx, cy = 128, 160
+    # cercle de runes au sol (ellipse vue en perspective)
+    cercle = Image.new("L", t.img.size, 0)
+    d = ImageDraw.Draw(cercle)
+    k = t.k
+    for rx, ep in ((86, 1.4), (76, 0.8), (50, 1.0)):
+        ry = rx * 0.28
+        d.ellipse(((cx - rx) * k, (cy - ry) * k, (cx + rx) * k, (cy + ry) * k), outline=255,
+                  width=int(ep * k))
+    rnd = random.Random(9)
+    for i in range(28):            # petites runes entre les deux cercles extérieurs
+        a = i * 2 * math.pi / 28
+        x, y = cx + 81 * math.cos(a), cy + 81 * 0.28 * math.sin(a)
+        for _ in range(2):
+            dx, dy = rnd.uniform(-2.2, 2.2), rnd.uniform(-1, 1)
+            d.line([(x * k, y * k), ((x + dx) * k, (y + dy) * k)], fill=255, width=int(0.6 * k))
+    for a in range(6):             # hexagramme intérieur
+        a0, a1 = math.radians(a * 60), math.radians(a * 60 + 120)
+        d.line([((cx + 50 * math.cos(a0)) * k, (cy + 14 * math.sin(a0)) * k),
+                ((cx + 50 * math.cos(a1)) * k, (cy + 14 * math.sin(a1)) * k)], fill=255,
+               width=int(0.7 * k))
+    or_ = (255, 220, 130)
+    t.flou_couche(ellipse_pts(cx, cy, 90, 26), (200, 150, 60), 6, 0.5)
+    t.poser(t.couche_unie(or_), cercle)
+    sc.marquer_lueur(cercle.filter(ImageFilter.MaxFilter(5)))
+    t.lueur(cercle, (180, 120, 40), 3, 1.3)
+    # colonne de lumière qui monte du cercle
+    col = [(cx - 50, cy), (cx + 50, cy), (cx + 40, 0), (cx - 40, 0)]
+    mcol = t.masque(col).filter(ImageFilter.GaussianBlur(10 * k))
+    grad = t.couche_degrade((0, 0, 0), (255, 255, 255), 0, cy).convert("L")
+    t.poser(t.couche_unie((255, 220, 150)), ImageChops.multiply(mcol, grad), 0.5)
+    # Seth au centre du cercle, yeux fermés : il accepte le sceau
+    seth = PERSO["Seth"]
+    ms = figure_face(t, cx, cy + 2, 128, seth)
+    t.lueur(ms, (120, 80, 20), 2, 0.5)
+    # Noam au premier plan, de dos, la main tendue vers le cercle
+    noam = dict(PERSO["Noam"])
+    noam["_coiffure"] = "long"
+    mn = silhouette_dos(t, 210, 214, 120, noam, "eleve", rim=(255, 210, 140), large=1.05)
+    bras = [(196, 132), (204, 128), (176, 106), (168, 104), (164, 108), (172, 112)]
+    t.forme(bras, (24, 26, 50), contour=None)
+    t.ellipse(166, 106, 3.5, 3, (40, 30, 30), contour=None)
+    main = ellipse_pts(166, 106, 6, 6, 20)[:-1]
+    t.lueur(main, (200, 150, 60), 4, 1.2)
+    sc.marquer_lueur(t.masque(ellipse_pts(166, 106, 3, 3, 12)[:-1]))
+    vignette(t, 0.5)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=3)
+
+
+# --------------------------------------------------------------------------
+# 6. La Carte de Téléportation vers Angel (aspect : PROPOSITION)
+# --------------------------------------------------------------------------
+def carte_teleportation():
+    def fond(t):
+        plein = Image.new("L", t.img.size, 255)
+        t.poser(t.couche_radiale((90, 74, 110), (14, 10, 24), 60, 40, 90), plein)
+
+    carte_m = []
+
+    def avant(t):
+        # la main de Seth tient la carte en bas à droite, devant son visage
+        peau = PERSO["Seth"]["peau"]
+        cx, cy = 79, 66
+        carte = [(cx - 9, cy - 13), (cx + 9, cy - 15), (cx + 11, cy + 12), (cx - 7, cy + 14)]
+        t.lueur(carte, (120, 90, 170), 3, 1.0)
+        mc = t.forme(carte, (40, 30, 92), contour=(250, 210, 120), ep=0.9)
+        t.poser(t.couche_degrade((70, 56, 150), (24, 18, 60), cx - 9, cy - 15, cx + 11, cy + 14), mc)
+        # emblème : cercle et étoile (PROPOSITION)
+        em = t.masque_vide()
+        dd = ImageDraw.Draw(em)
+        k = t.k
+        ex, ey = cx + 1.5, cy - 0.5
+        dd.ellipse(((ex - 6) * k, (ey - 6) * k, (ex + 6) * k, (ey + 6) * k), outline=255,
+                   width=int(0.6 * k))
+        etoile = []
+        for a in range(16):    # étoile à huit branches
+            ang = math.radians(a * 22.5 - 90)
+            r_ = 5 if a % 2 == 0 else 2
+            etoile.append(((ex + r_ * math.cos(ang)) * k, (ey + r_ * math.sin(ang)) * k))
+        dd.polygon(etoile, fill=255)
+        for yy in (cy - 11, cy + 10):   # frises
+            dd.line([((cx - 5) * k, yy * k), ((cx + 7) * k, (yy - 0.6) * k)], fill=255, width=int(0.5 * k))
+        t.poser(t.couche_unie((255, 230, 150)), em)
+        carte_m.append(em.filter(ImageFilter.MaxFilter(5)))
+        # doigts (pouce devant, autres derrière)
+        t.forme(lisse([(cx - 13, cy + 18), (cx - 9, cy + 6), (cx - 4, cy + 4), (cx - 2, cy + 8),
+                       (cx - 6, cy + 14), (cx - 6, cy + 24), (cx - 15, cy + 26)], 6), peau, ep=0.8)
+        t.forme(lisse([(cx - 6.5, cy + 4.5), (cx - 2, cy + 1), (cx + 1, cy + 3), (cx - 3.5, cy + 8)], 6),
+                peau, ep=0.7)
+
+    img = gros_plan("Seth", "sourire", fond, avant)
+    sc = Scene(256, 1)
+    sc.t.img = img.convert("RGBA")
+    for m in carte_m:
+        r = m.crop((int(CADRE_GROS_PLAN[0] * 10), int(CADRE_GROS_PLAN[1] * 10),
+                    int(CADRE_GROS_PLAN[2] * 10), int(CADRE_GROS_PLAN[3] * 10))).resize((256, H))
+        sc.marquer_lueur(r.point(lambda v: 255 if v > 60 else 0))
+    vignette(sc.t, 0.4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
+
+
+CINEMATIQUES = [
+    ("prison_arrivee", prison_arrivee, "La classe arrive devant la prison des âmes"),
+    ("nox_evasion", nox_evasion, "Nox brise la barrière de sa cellule"),
+    ("nox_menace", nox_menace, "« Vous, professeur, vous êtes désormais dans ma ligne de mire. »"),
+    ("seth_cellule", seth_cellule, "Seth, dans le quartier d'isolement"),
+    ("scellement", scellement, "Noam scelle les pouvoirs de Seth"),
+    ("carte_teleportation", carte_teleportation, "La Carte de Téléportation vers Angel"),
+]
+
+
+# --------------------------------------------------------------------------
+# Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
+# les lueurs qui pulseront dans le jeu
+# --------------------------------------------------------------------------
+def convertir(sc):
+    img = sc.t.img.convert("RGB")
+    W = img.width // sc.t.k if sc.t.k > 1 else img.width
+    if sc.t.k > 1:
+        img = img.resize((W, H), Image.LANCZOS)
+        lueur = sc.lueur.resize((W, H), Image.BILINEAR)
+    else:
+        lueur = sc.lueur
+    lueur = lueur.point(lambda v: 255 if v > 100 else 0)
+    noir = Image.new("RGB", img.size, (0, 0, 0))
+    base = Image.composite(noir, img, lueur)
+    pal_base = base.quantize(colors=223, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q_base = img.quantize(palette=pal_base, dither=Image.Dither.FLOYDSTEINBERG)
+    lum = Image.composite(img, noir, lueur)
+    if lueur.getbbox():
+        pal_l = lum.quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        q_l = img.quantize(palette=pal_l, dither=Image.Dither.NONE)
+        pl = pal_l.getpalette()[:96]
+    else:
+        q_l, pl = None, [0] * 96
+    pb = pal_base.getpalette()[:223 * 3]
+    pb += [0] * (224 * 3 - len(pb))
+    pl += [0] * (96 - len(pl))
+    pal = [tuple(pb[i * 3:i * 3 + 3]) for i in range(224)] + [tuple(pl[i * 3:i * 3 + 3]) for i in range(32)]
+    d_base = list(q_base.getdata())
+    d_l = list(q_l.getdata()) if q_l else None
+    m = list(lueur.getdata())
+    data = bytes((224 + d_l[i]) if (m[i] and d_l) else min(d_base[i], 223) for i in range(len(m)))
+    apercu = Image.frombytes("P", (W, H), data)
+    flat = []
+    for c in pal:
+        flat += list(c)
+    apercu.putpalette(flat)
+    return W, data, pal, apercu.convert("RGB")
+
+
+def rgb15(c):
+    return (c[0] >> 3) | ((c[1] >> 3) << 5) | ((c[2] >> 3) << 10)
+
+
+def generer(seulement=None):
+    resultats = []
+    for nom, f, legende in CINEMATIQUES:
+        if seulement and nom not in seulement:
+            continue
+        sc, params = f()
+        W, data, pal, apercu = convertir(sc)
+        resultats.append((nom, legende, W, data, pal, apercu, params))
+        print("  cinématique :", nom, file=sys.stderr)
+    return resultats
+
+
+def ecrire(resultats):
+    c = ["// Généré automatiquement par outils/cinematiques.py — ne pas modifier",
+         '#include "cinematiques.h"', ""]
+    for i, (nom, leg, W, data, pal, ap, prm) in enumerate(resultats):
+        c.append("static const unsigned short cine_pal_%d[256] = { %s };" % (
+            i, ", ".join("0x%04X" % rgb15(x) for x in pal)))
+        c.append("static const unsigned char cine_img_%d[%d] = {" % (i, len(data)))
+        for k in range(0, len(data), 64):
+            c.append("    " + ",".join(str(v) for v in data[k:k + 64]) + ",")
+        c.append("};")
+    c.append("const CinematiqueDonnees cinematiques[%d] = {" % len(resultats))
+    for i, (nom, leg, W, data, pal, ap, prm) in enumerate(resultats):
+        c.append('    { "%s", %d, cine_img_%d, cine_pal_%d, %d, %d, %d },' % (
+            nom, W, i, i, prm["pan"], prm["particules"], prm["pulse"]))
+    c += ["};", "const int cinematiques_nb = %d;" % len(resultats)]
+    h = ["// Généré automatiquement par outils/cinematiques.py — ne pas modifier",
+         "#pragma once", "",
+         "enum { PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES };",
+         "typedef struct {",
+         "    const char *nom;",
+         "    int largeur;                 // 256, ou plus pour un panoramique",
+         "    const unsigned char *image;  // largeur x 192, 8 bits",
+         "    const unsigned short *palette; // 0-223 : image, 224-255 : lueurs animées",
+         "    int panoramique, particules, pulsation;",
+         "} CinematiqueDonnees;",
+         "extern const CinematiqueDonnees cinematiques[];",
+         "extern const int cinematiques_nb;"]
+    import assets
+    assets.ecrire_si_change(os.path.join(GEN, "cinematiques.c"), "\n".join(c) + "\n")
+    assets.ecrire_si_change(os.path.join(GEN, "cinematiques.h"), "\n".join(h) + "\n")
+    planche(resultats)
+
+
+def planche(resultats):
+    Z = 2
+    marge = 30
+    W = 2 * (320 * Z) + 3 * 16
+    lignes = (len(resultats) + 1) // 2
+    im = Image.new("RGB", (W, lignes * (H * Z + marge + 16) + 16), (24, 24, 34))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+    for i, (nom, leg, Wc, data, pal, ap, prm) in enumerate(resultats):
+        x = 16 + (i % 2) * (320 * Z + 16)
+        y = 16 + (i // 2) * (H * Z + marge + 16)
+        im.paste(ap.resize((Wc * Z, H * Z), Image.NEAREST), (x, y))
+        d.text((x, y + H * Z + 6), leg, font=f, fill=(250, 220, 90))
+    im.save(os.path.join(RACINE, "conception", "cinematiques_v0.8.png"))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "essai":
+        res = generer(sys.argv[2:] or None)
+        for (nom, leg, W, data, pal, ap, prm) in res:
+            ap.resize((W * 3, H * 3), Image.NEAREST).save("/tmp/cine_%s.png" % nom)
+    else:
+        h = hashlib.sha1()
+        for f in ("cinematiques.py", "dessin.py", "portraits.py", "personnages.py"):
+            h.update(open(os.path.join(ICI, f), "rb").read())
+        marque = os.path.join(GEN, "cinematiques.empreinte")
+        if (os.path.exists(marque) and open(marque).read() == h.hexdigest()
+                and os.path.exists(os.path.join(GEN, "cinematiques.c"))):
+            sys.exit(0)
+        ecrire(generer())
+        open(marque, "w").write(h.hexdigest())

@@ -28,6 +28,16 @@ void sprite_cacher(int id);
 void sprites_tout_cacher(void);
 void sprites_envoyer(void); // à appeler juste après swiWaitForVBlank()
 
+// Bulle d'émotion 16x16 (image : BULLE_x), au-dessus des personnages
+enum { BULLE_EXCLAMATION, BULLE_QUESTION, BULLE_POINTS, BULLE_NOTE, BULLE_COLERE,
+       BULLE_SUEUR, BULLE_EXCLAMATION_GRANDE, BULLE_QUESTION_GRANDE };
+void bulle(int id, int x, int y, int image);
+
+// Animation des couleurs des décors (torches, barrières, runes, cristaux)
+void decors_animer(int temps);
+
+
+
 // ---------------------------------------------------------------------------
 // Personnages 24x48 (dans des sprites 32x64). Chaque image est ajoutée à une
 // liste ; persos_fin() les trie (les plus bas à l'écran passent devant).
@@ -52,3 +62,6 @@ void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pi
 // Soulève le dernier personnage ajouté (saut) : son ombre reste au sol.
 void perso_saut(int hauteur);
 void persos_fin(void);
+
+// Couleur des yeux d'un personnage pendant un sort (0 = couleur naturelle)
+void perso_yeux(Personnage p, u16 couleur);

@@ -11,6 +11,8 @@
 #  détenus, objets, énigmes) : à garder seulement si DidiKaria le veut.
 #
 #  Format : == scene   puis   [Nom] réplique   ou   [] narration
+#  Visage (facultatif) : [Nom|sourire] — neutre, sourire, surpris, colere,
+#  inquiet. Ne change que l'expression du portrait, jamais le texte.
 #  Noms avec portrait : Xavier, Kaël, Léo, Noam, Élina, Soren, Angel,
 #  Elior, Nox, Seth, Gardien, Détenu.
 # =====================================================================
@@ -20,12 +22,12 @@
 [] La classe du professeur Xavier arrive devant la prison des âmes.
 [Xavier] Nous y sommes. La prison des âmes : de nombreux criminels y sont enfermés.
 [Xavier] Restez groupés et ne touchez à rien. Léo, ça vaut surtout pour toi.
-[Léo] Pourquoi c'est toujours moi qu'on regarde ?
-[Kaël] Parce que c'est toujours toi qui touches à tout.
+[Léo|surpris] Pourquoi c'est toujours moi qu'on regarde ?
+[Kaël|sourire] Parce que c'est toujours toi qui touches à tout.
 [Soren] Une sortie scolaire dans une prison… On aurait pu nous emmener dans un endroit plus intéressant.
-[Élina] Moi je trouve ça impressionnant. Regardez ces murs, on dirait qu'ils respirent.
+[Élina|sourire] Moi je trouve ça impressionnant. Regardez ces murs, on dirait qu'ils respirent.
 [Noam] …Ils ne sont pas les seuls.
-[Léo] Noam, tu pourrais éviter de dire des trucs comme ça ?
+[Léo|inquiet] Noam, tu pourrais éviter de dire des trucs comme ça ?
 
 == prison_garde_parvis
 # INVENTÉ (gardien sans nom)
@@ -94,11 +96,11 @@
 # --- 2. Hall des gardiens ----------------------------------------------
 == prison_hall_arrivee
 [Xavier] Voici le hall des gardiens. Toutes les ailes de la prison partent d'ici.
-[Élina] C'est immense…
-[Soren] Et il y a même un tapis rouge. Ils savaient que je venais.
-[Léo] Le tapis, c'est pour les détenus, Soren. Pour leur dernier défilé.
-[Xavier] Léo.
-[Léo] Pardon, professeur.
+[Élina|surpris] C'est immense…
+[Soren|sourire] Et il y a même un tapis rouge. Ils savaient que je venais.
+[Léo|sourire] Le tapis, c'est pour les détenus, Soren. Pour leur dernier défilé.
+[Xavier|colere] Léo.
+[Léo|inquiet] Pardon, professeur.
 
 == prison_hall_gardien
 [Gardien] La prison des âmes enferme de nombreux criminels. Chaque cellule est fermée par une barrière magique.
@@ -113,7 +115,7 @@
 == hall_plaque_reglement
 # INVENTÉ
 [] « RÈGLEMENT — 1. Ne jamais parler aux détenus. 2. Ne jamais toucher une barrière. 3. Ne jamais oublier les règles 1 et 2. »
-[Léo] Trop tard pour la règle numéro 1, si on compte la suite de la visite.
+[Léo|sourire] Trop tard pour la règle numéro 1, si on compte la suite de la visite.
 
 == hall_plaque_plan
 # INVENTÉ
@@ -293,34 +295,34 @@
 # --- 5. Cellule de haute sécurité : évasion de Nox ---------------------
 == prison_nox_avant
 [] La classe arrive devant la cellule de haute sécurité. Derrière la barrière, une silhouette immobile.
-[Xavier] Ne restez pas là. Cette cellule n'est pas faite pour être visitée.
+[Xavier|inquiet] Ne restez pas là. Cette cellule n'est pas faite pour être visitée.
 [] Soudain, le sol se met à trembler.
 
 == prison_nox_evasion
-[Nox] Professeur Xavier. Quelle charmante visite.
-[Nox] Vous avez amené vos élèves ? C'est touchant. Vous avez toujours aimé enseigner.
-[Xavier] Nox…
+[Nox|sourire] Professeur Xavier. Quelle charmante visite.
+[Nox|sourire] Vous avez amené vos élèves ? C'est touchant. Vous avez toujours aimé enseigner.
+[Xavier|surpris] Nox…
 [Nox] Je m'ennuyais, ici. Et vous savez que je déteste qu'on décide pour moi de l'endroit où je dois être.
-[Nox] Je vais partir, maintenant. Mais rassurez-vous : je ne vous oublierai pas.
-[Nox] Vous, professeur, vous êtes désormais dans ma ligne de mire.
+[Nox|sourire] Je vais partir, maintenant. Mais rassurez-vous : je ne vous oublierai pas.
+[Nox|sourire] Vous, professeur, vous êtes désormais dans ma ligne de mire.
 
 == prison_nox_apres
-[Léo] Il… il vient de traverser une barrière magique comme si de rien n'était ?!
-[Élina] Professeur, ça va ?
-[Xavier] Oui. Tout le monde va bien ? Bien.
+[Léo|surpris] Il… il vient de traverser une barrière magique comme si de rien n'était ?!
+[Élina|inquiet] Professeur, ça va ?
+[Xavier|inquiet] Oui. Tout le monde va bien ? Bien.
 [Kaël] Qui était-ce, professeur ? Vous le connaissez.
 [Xavier] Un ancien élève. Je vous expliquerai plus tard.
 [Xavier] Pour l'instant, il nous faut de l'aide. Et je sais qui peut nous en apporter : il est enfermé dans le quartier d'isolement.
 
 # --- 4. Quartier d'isolement : Seth --------------------------------------
 == prison_seth_rencontre
-[Seth] Tiens, tiens… Professeur Xavier ! Vous venez me rendre visite ? Je suis touché.
+[Seth|sourire] Tiens, tiens… Professeur Xavier ! Vous venez me rendre visite ? Je suis touché.
 [Xavier] Seth.
-[Seth] Et vous avez amené toute une classe. Bonjour les enfants ! Ne faites pas comme moi, d'accord ?
-[Soren] Encore quelqu'un qui nous appelle « les enfants »…
-[Xavier] Nox s'est évadé, Seth.
-[Seth] …Ah.
-[Seth] Bon. Là, je ne rigole plus.
+[Seth|sourire] Et vous avez amené toute une classe. Bonjour les enfants ! Ne faites pas comme moi, d'accord ?
+[Soren|colere] Encore quelqu'un qui nous appelle « les enfants »…
+[Xavier|inquiet] Nox s'est évadé, Seth.
+[Seth|surpris] …Ah.
+[Seth|colere] Bon. Là, je ne rigole plus.
 
 == prison_seth_escorte_gardien
 # INVENTÉ (gardien sans nom)
@@ -328,11 +330,11 @@
 [Gardien] Je vous escorte jusqu'à la salle des sceaux.
 
 == prison_seth_escorte
-[Seth] Libéré sous conditions… Ça sonne bien, dit comme ça.
-[Seth] On se retrouve là-bas, professeur. Ne vous perdez pas en route !
+[Seth|sourire] Libéré sous conditions… Ça sonne bien, dit comme ça.
+[Seth|sourire] On se retrouve là-bas, professeur. Ne vous perdez pas en route !
 
 == prison_seth_parti
-[Élina] Il a l'air… gentil, finalement.
+[Élina|sourire] Il a l'air… gentil, finalement.
 [Xavier] Il a changé. Allons à la salle des sceaux.
 
 # --- 6. Salle des sceaux --------------------------------------------------
@@ -349,14 +351,14 @@
 == prison_scellement
 [] Noam lance le rituel. Le cercle de runes s'illumine sous les pieds de Seth.
 [] Les pouvoirs de Seth sont scellés.
-[Seth] Ouh, ça chatouille. Bien joué, petit.
-[Noam] …Je ne suis pas petit.
+[Seth|sourire] Ouh, ça chatouille. Bien joué, petit.
+[Noam|colere] …Je ne suis pas petit.
 
 == prison_seth_carte
 [Seth] Bon. Vous voulez arrêter Nox ? Alors il vous faut Angel.
 [Seth] Et ça tombe bien : je suis le seul à avoir une Carte de Téléportation vers Angel.
-[Léo] Une carte de quoi ?
-[Seth] Une Carte de Téléportation. Vers Angel. Suis un peu, petit feu follet.
+[Léo|surpris] Une carte de quoi ?
+[Seth|sourire] Une Carte de Téléportation. Vers Angel. Suis un peu, petit feu follet.
 [Xavier] Alors allons-y.
 
 == prison_seth_rejoint

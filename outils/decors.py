@@ -107,6 +107,15 @@ def mur_dessus(img):
         img.putpixel((x + 1, y), clair)
 
 
+# Couleurs animées dans le jeu (palette qui varie) : groupe -> couleurs
+ANIM = {"flamme": set(), "barriere": set(), "rune": set(), "cristal": set()}
+
+
+def animer(groupe, c):
+    ANIM[groupe].add(tuple(c))
+    return c
+
+
 def mur_face(img, torche=False):
     pierre, clair, sombre, joint = (124, 112, 120), (150, 138, 146), (100, 90, 98), (60, 52, 62)
     for y in range(16):
@@ -144,7 +153,7 @@ def mur_face(img, torche=False):
                   ((8, 4), (250, 160, 40)), ((7, 4), (230, 90, 30)), ((8, 3), (240, 120, 40)),
                   ((6, 6), (230, 100, 30)), ((9, 6), (230, 100, 30))]
         for (p, c) in flamme:
-            img.putpixel(p, c)
+            img.putpixel(p, animer("flamme", c))
         # halo sur les pierres autour
         for y in range(0, 12):
             for x in range(2, 14):
@@ -261,20 +270,20 @@ def barriere(img, brisee=False):
     for x in range(1, 16, 3):
         for y in range(16):
             v = 0.55 + 0.45 * ((y + x) % 4) / 3
-            img.putpixel((x, y), (int(150 * v), int(100 * v), int(240 * v)))
+            img.putpixel((x, y), animer("barriere", (int(150 * v), int(100 * v), int(240 * v))))
         for y in range(0, 16, 2):
             img.putpixel((x - 1 if x > 0 else x, y), (90, 70, 170))
     for x in range(16):
-        img.putpixel((x, 0), (200, 170, 255))
-        img.putpixel((x, 7), (180, 140, 255))
-        img.putpixel((x, 15), (120, 90, 210))
+        img.putpixel((x, 0), animer("barriere", (200, 170, 255)))
+        img.putpixel((x, 7), animer("barriere", (180, 140, 255)))
+        img.putpixel((x, 15), animer("barriere", (120, 90, 210)))
     for (x, y) in ((5, 3), (11, 11), (8, 4)):
-        img.putpixel((x, y), (255, 240, 255))
+        img.putpixel((x, y), animer("barriere", (255, 240, 255)))
 
 
 def rune(img):
     sol(img, 31)
-    c1, c2 = (120, 220, 230), (60, 150, 180)
+    c1, c2 = animer("rune", (120, 220, 230)), animer("rune", (60, 150, 180))
     for y in range(16):
         for x in range(16):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
@@ -284,7 +293,7 @@ def rune(img):
                 img.putpixel((x, y), c2)
     for (x, y) in ((7, 1), (8, 1), (1, 7), (1, 8), (14, 7), (14, 8), (7, 14), (8, 14),
                    (7, 7), (8, 8), (7, 8), (8, 7)):
-        img.putpixel((x, y), (220, 255, 255))
+        img.putpixel((x, y), animer("rune", (220, 255, 255)))
 
 
 def pilier(img, sur_herbe):
@@ -366,11 +375,11 @@ def cristal(img):
     for y in range(1, 12):
         demi = [0, 1, 2, 2, 3, 3, 3, 3, 2, 2, 1, 1][y]
         for x in range(8 - demi - 1, 8 + demi + 1):
-            img.putpixel((x, y), melange((120, 220, 250), (40, 120, 220), y / 11))
+            img.putpixel((x, y), animer("cristal", melange((120, 220, 250), (40, 120, 220), y / 11)))
     for (x, y) in forme:
         img.putpixel((x, y), (20, 60, 120))
     for (x, y) in ((7, 3), (6, 5), (6, 6), (7, 4)):
-        img.putpixel((x, y), (240, 255, 255))
+        img.putpixel((x, y), animer("cristal", (240, 255, 255)))
 
 
 def plaque(img):
@@ -523,6 +532,10 @@ def main():
     bande.save(os.path.join(RACINE, "graphismes", "decors.png"))
     with open(os.path.join(RACINE, "graphismes", "decors.txt"), "w") as f:
         f.write("\n".join("T_" + n for n in NOMS) + "\n")
+    with open(os.path.join(RACINE, "graphismes", "decors_anim.txt"), "w") as f:
+        for g, cs in ANIM.items():
+            for c in sorted(cs):
+                f.write("%s %d,%d,%d\n" % (g, c[0], c[1], c[2]))
     print("décors générés :", len(tuiles), "tuiles")
 
 

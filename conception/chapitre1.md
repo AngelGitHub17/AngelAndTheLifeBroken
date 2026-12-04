@@ -70,3 +70,25 @@ libération, Carte de Téléportation) → téléportation vers Angel.
   causée par quelqu'un d'autre.
 - Dans « une Carte de Téléportation vers Angel », la majuscule à « Carte » laisse
   penser qu'il s'agit d'un objet important : il pourra apparaître dans l'inventaire.
+
+## Ajouts de la v0.8 (PROPOSITIONS de Claude, à valider)
+
+Rien n'est ajouté à l'histoire : les cinématiques illustrent des moments qui sont
+déjà dans le déroulé, et aucun mot des répliques n'a changé.
+
+- **Cinématiques** (`outils/cinematiques.py`) : arrivée de la classe devant la prison
+  (forteresse au crépuscule, grand portail scellé, la classe vue de dos) ; évasion de
+  Nox (barrière brisée, ombres aux reflets violet sombre) ; gros plan de Nox pendant
+  sa menace ; Seth dans sa cellule (barreaux de lumière) ; le scellement (cercle de
+  runes doré, Seth les yeux fermés, Noam de dos, la main tendue) ; la Carte de
+  Téléportation. **Le décor de la prison et l'aspect de la Carte (bleu nuit, bord
+  doré, étoile à huit branches) sont inventés.**
+- Pendant le scellement, Noam est montré **de dos** : la catégorie de ce sort n'est
+  pas donnée par les fiches, donc la couleur de ses yeux n'est pas montrée.
+- **Expressions des visages** sur les répliques proposées par Claude (`[Nom|sourire]`...).
+- **Bulles d'émotion** dans la mise en scène : « ! » quand le sol tremble ; « … »
+  pour Noam, qui reste étrangement calme face au danger (fiche) ; une note de musique
+  pour Seth quand on lui annonce sa libération.
+- **Combat de la zone de test** : l'attaque de Xavier est traitée comme de la lumière
+  angélique (fiche : « projectiles lumineux ») ; ses yeux orange brillent donc pendant
+  l'attaque (règle validée).

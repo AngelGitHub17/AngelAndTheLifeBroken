@@ -11,6 +11,9 @@
 #include "graphismes.h"
 #include "histoire.h"
 #include "dialogue.h"
+#include "cinematique.h"
+#include "magie.h"
+static int temps_global;
 #include "infos.h"
 #include "exploration.h"
 #include "combat.h"
@@ -143,6 +146,8 @@ int main(int argc, char **argv)
         sprites_envoyer();
         entrees_lire();
         cloches_maj();
+        cinematique_maj();
+        magie_maj(temps_global++);
 
         if (dialogue_actif()) {
             int etq = dialogue_maj();

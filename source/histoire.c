@@ -16,7 +16,7 @@ static int nb_scenes;
 static Replique repliques[MAX_REPLIQUES];
 static int nb_repliques;
 static const Replique replique_manquante = {
-    "ERREUR", "Scène introuvable dans le fichier d'histoire."
+    "ERREUR", "Scène introuvable dans le fichier d'histoire.", ""
 };
 
 static void analyser(char *p);
@@ -71,6 +71,13 @@ static void analyser(char *p)
             char *texte = ferme + 1;
             if (*texte == ' ') texte++; // l'espace séparateur après ]
             repliques[nb_repliques].nom = ligne + 1;
+            // [Nom|expression] : l'expression du visage est facultative
+            char *barre = strchr(ligne + 1, '|');
+            repliques[nb_repliques].expression = "";
+            if (barre) {
+                *barre = 0;
+                repliques[nb_repliques].expression = barre + 1;
+            }
             repliques[nb_repliques].texte = texte;
             nb_repliques++;
             courante->nb++;

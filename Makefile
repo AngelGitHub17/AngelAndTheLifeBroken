@@ -14,7 +14,7 @@ ARM_NONE_EABI_PATH	?= $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/
 NAME		:= angel_life_broken
 
 GAME_TITLE	:= Angel and The Life Broken
-GAME_SUBTITLE	:= Demo technique v0.7
+GAME_SUBTITLE	:= Demo technique v0.8
 GAME_AUTHOR	:= NounoursCorp - DidiKaria
 GAME_ICON	:= icon.gif
 
@@ -36,6 +36,9 @@ $(shell python3 outils/placeholders.py >&2)
 $(shell python3 outils/decors.py >&2)
 $(shell python3 outils/personnages.py >&2)
 $(shell python3 outils/sons.py >&2)
+$(shell python3 outils/bulles.py >&2)
+$(shell python3 outils/portraits.py >&2)
+$(shell python3 outils/cinematiques.py >&2)
 $(shell python3 outils/assets.py >&2)
 
 # Source code paths

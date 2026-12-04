@@ -22,6 +22,15 @@
 #    sauvegarder                    sauvegarde la partie
 #    aller CARTE ENTREE             change de carte
 #    retour_titre                   revient à l'écran titre
+#    cinematique NOM                affiche une image de cinématique (écran du haut)
+#                                   prison_arrivee, nox_evasion, nox_menace,
+#                                   seth_cellule, scellement, carte_teleportation
+#    fin_cinematique                revient au jeu (fondu)
+#    emotion ID TYPE                bulle au-dessus d'un personnage : ! ? ... note
+#                                   colere sueur (ID : joueur, pnj ou nom, ex. Léo)
+#    sort ID COULEUR                yeux de la couleur du sort (rouge, orange, vert,
+#                                   noir) ; ils brillent si c'est leur couleur naturelle
+#    fin_sort ID                    fin du sort, les yeux reprennent leur couleur
 # =====================================================================
 
 == intro_demo
@@ -32,7 +41,9 @@ drapeau demo_intro
 # --- Arrivées dans les lieux (une seule fois) -------------------------
 == prison_arrivee
 si_pas vu_parvis
+cinematique prison_arrivee
 dialogue prison_arrivee
+fin_cinematique
 drapeau vu_parvis
 
 == prison_hall_arrivee
@@ -86,22 +97,36 @@ si_pas nox_evade
 regarder joueur droite
 dialogue prison_nox_avant
 secousse 40
-attendre 40
+emotion joueur !
+emotion Kaël !
+emotion Léo !
+emotion Élina !
+emotion Soren !
+emotion Noam ...
+attendre 70
+cinematique nox_evasion
+secousse 60
+attendre 100
 tuile 9 4 x
 tuile 10 4 x
-attendre 20
 deplacer nox bas 3
 regarder nox gauche
+cinematique nox_menace
 dialogue prison_nox_evasion
+fin_cinematique
 deplacer nox droite 8
 cacher nox
 drapeau nox_evade
+emotion Léo !
+attendre 20
 dialogue prison_nox_apres
 
 # --- 4. Seth, escorté par un gardien -------------------------------------
 == seth_rencontre
 si_pas seth_vu
+cinematique seth_cellule
 dialogue prison_seth_rencontre
+fin_cinematique
 deplacer joueur bas 2
 regarder joueur haut
 positionner gardien_escorte 18 6
@@ -112,6 +137,8 @@ dialogue prison_seth_escorte_gardien
 tuile 2 5 x
 deplacer seth bas 2
 regarder seth droite
+emotion seth note
+attendre 30
 dialogue prison_seth_escorte
 deplacer gardien_escorte droite 8
 deplacer gardien_escorte haut 4
@@ -129,11 +156,15 @@ si seth_vu
 si_pas seth_libere
 regarder joueur haut
 dialogue prison_scellement_avant
+cinematique scellement
+attendre 60
 flash
 dialogue prison_scellement
 flash
 drapeau seth_libere
+cinematique carte_teleportation
 dialogue prison_seth_carte
+fin_cinematique
 deplacer gardien_sceaux droite 3
 cacher gardien_sceaux
 deplacer seth bas 4

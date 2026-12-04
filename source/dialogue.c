@@ -5,6 +5,7 @@
 #include "histoire.h"
 #include "entrees.h"
 #include "ui.h"
+#include "portrait.h"
 
 #define BOITE_X 4
 #define BOITE_Y 104
@@ -28,6 +29,12 @@ static int page;      // première ligne affichée
 static int reveles;   // nombre de caractères visibles sur la page
 static int total_page;
 static int minuterie;
+
+// Portrait de celui qui parle (au-dessus de la boîte, à gauche)
+#define PORTRAIT_X 12
+#define PORTRAIT_Y (BOITE_Y - PORTRAIT_T - 3)
+static int perso = -1, expr, yeux, bouche, souffle, prochain_clin, clin;
+static int voile_min = ECRAN_H;   // plus haute ligne couverte pendant la scène
 
 static const u16 C_BORD = COUL(96, 66, 44);
 static const u16 C_TEXTE = COUL(46, 32, 26);
@@ -146,18 +153,23 @@ static void dessiner(void)
     Surface *s = &ecran_bas;
     const Replique *r = &repliques[indice];
 
-    // voile sombre derrière la boîte, puis la boîte en parchemin
-    ui_degrade(s, 0, BOITE_Y - 30, ECRAN_L, ECRAN_H - (BOITE_Y - 30), COUL(14, 16, 32),
+    perso = r->nom[0] ? ui_perso_par_nom(r->nom) : -1;
+    expr = portrait_expression(r->expression);
+
+    // voile sombre derrière la boîte (plus haut quand un portrait est affiché)
+    int haut_voile = perso >= 0 ? 17 : BOITE_Y - 30;
+    if (voile_min < haut_voile)
+        haut_voile = voile_min;   // efface aussi le portrait de la réplique d'avant
+    voile_min = haut_voile;
+    ui_degrade(s, 0, haut_voile, ECRAN_L, ECRAN_H - haut_voile, COUL(14, 16, 32),
                COUL(6, 6, 14));
     ui_panneau(s, BOITE_X, BOITE_Y, BOITE_W, BOITE_H, PANNEAU_CLAIR);
 
+    if (perso >= 0)
+        portrait_dessiner(s, PORTRAIT_X, PORTRAIT_Y, (Personnage)perso, expr, yeux, bouche,
+                          souffle);
     if (r->nom[0]) {
-        int x = BOITE_X + 6;
-        int perso = ui_perso_par_nom(r->nom);
-        if (perso >= 0) {
-            ui_portrait(s, x + 3, BOITE_Y - 27, (Personnage)perso, true);
-            x += 32;
-        }
+        int x = perso >= 0 ? PORTRAIT_X + PORTRAIT_T + PORTRAIT_CADRE + 6 : BOITE_X + 6;
         int w = texte_largeur(r->nom, 1 << 30) + 18;
         ui_rect_arrondi(s, x, BOITE_Y - 19, w, 21, 4, COUL(10, 8, 18), COUL(10, 8, 18));
         ui_rect_arrondi(s, x + 1, BOITE_Y - 18, w - 2, 19, 3, COUL(110, 130, 220),
@@ -179,6 +191,48 @@ static void rafraichir(void)
     }
     if (reveles >= total_page)
         dessiner_fleche((minuterie / 16) % 2 == 0);
+}
+
+// Le visage s'anime : la bouche suit le texte qui s'écrit, les yeux clignent de
+// temps en temps, la poitrine se soulève doucement (respiration).
+static void animer_portrait(void)
+{
+    if (perso < 0)
+        return;
+    static const u8 PAROLE[4] = { 1, 2, 1, 0 };
+    Surface *s = &ecran_bas;
+    Personnage p = (Personnage)perso;
+
+    int b = reveles < total_page ? PAROLE[(minuterie / 4) % 4] : 0;
+
+    int y = 0;
+    if (prochain_clin <= 0) {
+        clin++;
+        static const u8 CLIN[7] = { 1, 2, 2, 2, 1, 0, 0 };
+        y = clin < 7 ? CLIN[clin] : 0;
+        if (clin >= 7) {
+            clin = 0;
+            prochain_clin = 110 + (minuterie * 37 + perso * 53) % 150;
+        }
+    } else
+        prochain_clin--;
+
+    int sf = (minuterie / 48) % 2;
+    if (sf != souffle) {
+        souffle = sf;
+        yeux = y;
+        bouche = b;
+        portrait_dessiner(s, PORTRAIT_X, PORTRAIT_Y, p, expr, yeux, bouche, souffle);
+        return;
+    }
+    if (y != yeux) {
+        yeux = y;
+        portrait_yeux(s, PORTRAIT_X, PORTRAIT_Y, p, expr, yeux, souffle);
+    }
+    if (b != bouche) {
+        bouche = b;
+        portrait_bouche(s, PORTRAIT_X, PORTRAIT_Y, p, expr, bouche, souffle);
+    }
 }
 
 static void commencer_replique(void)
@@ -211,6 +265,7 @@ int dialogue_maj(void)
         return -1;
 
     minuterie++;
+    animer_portrait();
     bool valider = entree_valider();
 
     if (reveles < total_page) {
@@ -239,8 +294,9 @@ int dialogue_maj(void)
         commencer_replique();
     } else {
         actif = false;
-        surf_rect(&ecran_bas, 0, BOITE_Y - 30, ECRAN_L, ECRAN_H - (BOITE_Y - 30),
-                  COUL(0, 0, 0));
+        surf_rect(&ecran_bas, 0, voile_min, ECRAN_L, ECRAN_H - voile_min, COUL(0, 0, 0));
+        voile_min = ECRAN_H;
+        perso = -1;
         return etiquette;
     }
     dessiner();

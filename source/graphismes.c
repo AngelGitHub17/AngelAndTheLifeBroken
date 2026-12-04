@@ -1,6 +1,7 @@
 #include "graphismes.h"
 #include "gen/gfx_sprites16.h"
 #include "gen/gfx_sprites32.h"
+#include "gen/gfx_bulles16.h"
 
 static int bg0;
 static u16 *carte;
@@ -10,6 +11,8 @@ static u16 *carte;
 #define OAM_PETITS 32                  // les petits sprites utilisent 32..95
 #define OAM_OMBRES 16                  // ombres des personnages : 16..31
 #define TUILE_OMBRE 60                 // ombre 16x8 (2 tuiles)
+// bulles d'émotion : après les 16 emplacements de personnages (2 Ko + 16 x 2 Ko)
+#define OCTET_BULLES (34 * 1024)
 
 typedef struct {
     int emplacement, perso, image, x, y, ombre_x, ombre_y;
@@ -37,7 +40,9 @@ void graphismes_init(void)
     REG_BLDALPHA = 7 | (9 << 8);
 
     // palettes étendues : chaque personnage a sa propre palette de 256 couleurs
-    oamInit(&oamMain, SpriteMapping_1D_32, true);
+    // adressage par blocs de 64 octets : 64 Ko de sprites adressables (les 16
+    // personnages en 256 couleurs occupent à eux seuls 32 Ko)
+    oamInit(&oamMain, SpriteMapping_1D_64, true);
     vramSetBankF(VRAM_F_LCD);
     for (int p = 0; p < PERSO_NB && p < 16; p++)
         dmaCopy(gfx_personnages_pal[p], VRAM_F_EXT_SPR_PALETTE[p], 512);
@@ -46,6 +51,8 @@ void graphismes_init(void)
     dmaCopy(gfx_sprites32_tiles, SPRITE_GFX + TUILE_S32_DEBUT * 16,
             sizeof(gfx_sprites32_tiles));
     dmaCopy(gfx_sprites16_pal, SPRITE_PALETTE, sizeof(gfx_sprites16_pal));
+    dmaCopy(gfx_bulles16_tiles, (u8 *)SPRITE_GFX + OCTET_BULLES, sizeof(gfx_bulles16_tiles));
+    dmaCopy(gfx_bulles16_pal, SPRITE_PALETTE + 16, sizeof(gfx_bulles16_pal));   // palette 1
     // ombre : ellipse 16x8 dessinée avec la couleur 1 (la plus sombre)
     u8 pix[8][16];
     for (int y = 0; y < 8; y++)
@@ -143,8 +150,86 @@ static u16 *vram_emplacement(int e)
     return SPRITE_GFX + (TUILE_PERSOS_DEBUT + e * TUILES_PAR_PERSO) * 16;
 }
 
+// Couleur des yeux pendant un sort (palettes étendues, modifiées pendant le
+// retour vertical pour ne rien voir clignoter)
+static u16 yeux_voulus[PERSO_NB], yeux_actuels[PERSO_NB];
+
+void perso_yeux(Personnage p, u16 couleur)
+{
+    if ((unsigned)p < PERSO_NB)
+        yeux_voulus[p] = couleur ? (couleur & 0x7FFF) : 0;
+}
+
+static void appliquer_yeux(void)
+{
+    bool change = false;
+    for (int p = 0; p < PERSO_NB && p < 16; p++)
+        if (yeux_voulus[p] != yeux_actuels[p])
+            change = true;
+    if (!change)
+        return;
+    vramSetBankF(VRAM_F_LCD);
+    for (int p = 0; p < PERSO_NB && p < 16; p++) {
+        if (yeux_voulus[p] == yeux_actuels[p])
+            continue;
+        int i = gfx_personnages_yeux[p];
+        if (i)
+            VRAM_F_EXT_SPR_PALETTE[p][i] = yeux_voulus[p] ? yeux_voulus[p]
+                                                          : gfx_personnages_pal[p][i];
+        yeux_actuels[p] = yeux_voulus[p];
+    }
+    vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
+}
+
+void bulle(int id, int x, int y, int image)
+{
+    oamSet(&oamMain, id + OAM_PETITS, x & 511, y & 255, 0, 1, SpriteSize_16x16,
+           SpriteColorFormat_16Color, (u8 *)SPRITE_GFX + OCTET_BULLES + image * 128, -1,
+           false, false, false, false, false);
+}
+
+// Torches qui vacillent, barrières qui ondulent, runes et cristaux qui pulsent
+void decors_animer(int temps)
+{
+    if (temps % 3)
+        return;
+    for (int k = 0; k < gfx_decors_anim_nb; k++) {
+        int i = gfx_decors_anim[k][0];
+        u16 c = gfx_decors_pal[i];
+        int f = 256;
+        switch (gfx_decors_anim[k][1]) {
+        case ANIM_FLAMME: {        // vacillement irrégulier, propre à chaque couleur
+            u32 h = (u32)(temps / 3 + k * 7) * 2654435761u;
+            f = 210 + ((h >> 24) % 70);
+            break;
+        }
+        case ANIM_BARRIERE: {      // vague lumineuse qui parcourt les barreaux
+            int t = (temps / 2 + k * 9) % 48;
+            f = 190 + (t < 24 ? t : 48 - t) * 4;
+            break;
+        }
+        case ANIM_RUNE: {
+            int t = temps % 120;
+            f = 200 + (t < 60 ? t : 120 - t);
+            break;
+        }
+        case ANIM_CRISTAL: {
+            int t = (temps + k * 11) % 90;
+            f = 210 + (t < 45 ? t : 90 - t);
+            break;
+        }
+        }
+        int r = (c & 31) * f >> 8, g = ((c >> 5) & 31) * f >> 8, b = ((c >> 10) & 31) * f >> 8;
+        if (r > 31) r = 31;
+        if (g > 31) g = 31;
+        if (b > 31) b = 31;
+        BG_PALETTE[i] = r | (g << 5) | (b << 10);
+    }
+}
+
 void sprites_envoyer(void)
 {
+    appliquer_yeux();
     // Copie des images de personnages qui ont changé (pendant le retour vertical)
     for (int e = 0; e < PERSO_EMPLACEMENTS; e++) {
         if (!vram_a_copier[e])

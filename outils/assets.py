@@ -158,13 +158,32 @@ def convertir_decors():
     for k in range(0, len(donnees), 16):
         c.append("    " + ", ".join("0x%02X" % v for v in donnees[k:k + 16]) + ",")
     c.append("};")
+    # couleurs animées (torches, barrières, runes, cristaux) : index dans la palette
+    anim = []
+    groupes = ["flamme", "barriere", "rune", "cristal"]
+    chemin_anim = os.path.join(RACINE, "graphismes", "decors_anim.txt")
+    if os.path.exists(chemin_anim):
+        for l in open(chemin_anim).read().split("\n"):
+            if not l.strip():
+                continue
+            g, rgb = l.split()
+            cc = tuple(int(v) for v in rgb.split(","))
+            if cc in index:
+                anim.append((index[cc], groupes.index(g)))
+    c += ["", "const unsigned char gfx_decors_anim[%d][2] = {" % max(1, len(anim))]
+    c += ["    { %d, %d }," % a for a in anim] or ["    { 0, 0 },"]
+    c += ["};", "const int gfx_decors_anim_nb = %d;" % len(anim)]
     h = ["// Généré automatiquement — ne pas modifier", "#pragma once", "",
          "// Tuiles 16x16 de graphismes/decors.png (même ordre)", "enum {"]
     h += ["    %s," % nm for nm in noms]
     h += ["    T_NB", "};", "",
           "#define GFX_DECORS_COULEURS %d" % len(pal),
           "extern const unsigned short gfx_decors_pal[%d];" % len(pal),
-          "extern const unsigned char gfx_decors_tiles[%d];" % len(donnees)]
+          "extern const unsigned char gfx_decors_tiles[%d];" % len(donnees),
+          "// couleurs animées : { index de palette, groupe }",
+          "enum { ANIM_FLAMME, ANIM_BARRIERE, ANIM_RUNE, ANIM_CRISTAL };",
+          "extern const unsigned char gfx_decors_anim[][2];",
+          "extern const int gfx_decors_anim_nb;"]
     ecrire_si_change(os.path.join(GEN, "gfx_decors.c"), "\n".join(c) + "\n")
     ecrire_si_change(os.path.join(GEN, "gfx_decors.h"), "\n".join(h) + "\n")
     print("  décors : %d tuiles, %d couleurs" % (n, len(couleurs)), file=sys.stderr)
@@ -181,6 +200,7 @@ def convertir_personnages():
     feuille = Image.open(chemin).convert("RGBA")
     nb_images = feuille.width // 24
     palettes, donnees = [], bytearray()
+    hauteurs, yeux = [], []
     for i, ident in enumerate(ids):
         ligne = feuille.crop((0, i * 48, 24 * nb_images, i * 48 + 48))
         couleurs, index = [], {}
@@ -193,6 +213,11 @@ def convertir_personnages():
         if len(couleurs) > 255:
             raise SystemExit("%s : %d couleurs (255 au maximum)" % (ident, len(couleurs)))
         palettes.append([0] + [rgb15(*c) for c in couleurs] + [0] * (255 - len(couleurs)))
+        # hauteur visible (image immobile de face) et couleur des yeux (règle des sorts)
+        haut = next(y for y in range(48) if any(ligne.getpixel((x, y))[3] >= 128 for x in range(24)))
+        hauteurs.append(48 - haut)
+        oeil = tuple(int(v) for v in lignes[i][1].split(","))
+        yeux.append(index.get(oeil, 0))
         for k in range(nb_images):
             grand = [[0] * 32 for _ in range(64)]
             for y in range(48):
@@ -214,6 +239,8 @@ def convertir_personnages():
             c.append("        " + ", ".join("0x%04X" % v for v in pal[k:k + 16]) + ",")
         c.append("    },")
     c += ["};", "",
+          "const unsigned char gfx_personnages_hauteur[PERSO_NB] = { %s };" % ", ".join(map(str, hauteurs)),
+          "const unsigned char gfx_personnages_yeux[PERSO_NB] = { %s };" % ", ".join(map(str, yeux)),
           "const unsigned char gfx_personnages_tiles[%d] __attribute__((aligned(4))) = {"
           % len(donnees)]
     for k in range(0, len(donnees), 32):
@@ -229,6 +256,8 @@ def convertir_personnages():
           "#define PERSO_IMAGES %d" % nb_images,
           "#define PERSO_OCTETS_IMAGE 2048 // sprite 32x64 en 256 couleurs",
           "extern const unsigned short gfx_personnages_pal[PERSO_NB][256];",
+          "extern const unsigned char gfx_personnages_hauteur[PERSO_NB]; // pixels visibles",
+          "extern const unsigned char gfx_personnages_yeux[PERSO_NB];    // index de la couleur des yeux",
           "extern const unsigned char gfx_personnages_tiles[%d];" % len(donnees)]
     ecrire_si_change(os.path.join(GEN, "gfx_personnages.c"), "\n".join(c) + "\n")
     ecrire_si_change(os.path.join(GEN, "gfx_personnages.h"), "\n".join(h) + "\n")
@@ -322,6 +351,7 @@ def main():
     convertir_decors()
     convertir_png("sprites16", 16)
     convertir_png("sprites32", 32)
+    convertir_png("bulles16", 16)
     convertir_personnages()
     police()
 

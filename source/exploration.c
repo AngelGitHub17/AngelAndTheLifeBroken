@@ -13,6 +13,8 @@
 #include "gen/textes.h"
 #include "cloches.h"
 #include "sauvegarde.h"
+#include "cinematique.h"
+#include "magie.h"
 #include <time.h>
 
 // ===========================================================================
@@ -472,6 +474,98 @@ static void mettre_a_jour_camera(void)
     camera(cam_x + sx, cam_y + sy);
 }
 
+// ---------------------------------------------------------------------------
+// Bulles d'émotion (« ! », « ? »...) avec un petit saut de surprise
+// ---------------------------------------------------------------------------
+typedef struct { int image, t; } Emotion;
+#define EMOTION_DUREE 80
+static Emotion emo_joueur, emo_groupe[MAX_GROUPE], emo_pnj[CARTE_MAX_PNJ];
+
+static void emotions_effacer(void)
+{
+    memset(&emo_joueur, 0, sizeof(emo_joueur));
+    memset(emo_groupe, 0, sizeof(emo_groupe));
+    memset(emo_pnj, 0, sizeof(emo_pnj));
+}
+
+static void emotion_avancer(Emotion *e)
+{
+    if (e->t > 0) e->t--;
+}
+
+// À appeler juste après perso_ajouter() du personnage concerné
+static void dessiner_emotion(Emotion *e, int emplacement, Personnage p, int pieds_x, int pieds_y)
+{
+    int id = 10 + emplacement;
+    if (e->t <= 0) {
+        sprite_cacher(id);
+        return;
+    }
+    int age = EMOTION_DUREE - e->t;
+    bool surprise = e->image == BULLE_EXCLAMATION || e->image == BULLE_QUESTION;
+    static const s8 SAUT[10] = { 2, 4, 5, 6, 6, 5, 4, 3, 1, 0 };
+    if (surprise && age < 10)
+        perso_saut(SAUT[age]);
+    // la bulle apparaît en rebondissant, puis reste immobile
+    static const s8 REBOND[8] = { -6, -3, -1, 1, 2, 1, 0, 0 };
+    int dy = age < 8 ? REBOND[age] : 0;
+    int img = e->image;
+    if (age < 4 && e->image == BULLE_EXCLAMATION) img = BULLE_EXCLAMATION_GRANDE;
+    if (age < 4 && e->image == BULLE_QUESTION) img = BULLE_QUESTION_GRANDE;
+    if (e->t < 6 && (e->t & 1)) {        // disparition en clignotant
+        sprite_cacher(id);
+        return;
+    }
+    int h = gfx_personnages_hauteur[p];
+    bulle(id, pieds_x + 2, pieds_y - h - 15 + dy, img);
+}
+
+static int emotion_image(const char *n)
+{
+    if (!strcmp(n, "!") || !strcmp(n, "exclamation")) return BULLE_EXCLAMATION;
+    if (!strcmp(n, "?") || !strcmp(n, "question")) return BULLE_QUESTION;
+    if (!strcmp(n, "...") || !strcmp(n, "\xE2\x80\xA6") || !strcmp(n, "points")) return BULLE_POINTS;
+    if (!strcmp(n, "\xE2\x99\xAA") || !strcmp(n, "note")) return BULLE_NOTE;
+    if (!strcmp(n, "colere") || !strcmp(n, "col\xC3\xA8re")) return BULLE_COLERE;
+    if (!strcmp(n, "sueur")) return BULLE_SUEUR;
+    return -1;
+}
+
+// Personnage désigné par un nom de script : joueur, identifiant de pnj, P_LEO ou « Léo »
+static Emotion *emotion_de(const char *id)
+{
+    if (!strcmp(id, "joueur")) return &emo_joueur;
+    for (int i = 0; i < carte.nb_pnj; i++)
+        if (!strcmp(carte.pnj[i].id, id)) return &emo_pnj[i];
+    int p = carte_perso_par_nom(id);
+    if (p < 0) p = ui_perso_par_nom(id);
+    if (p < 0) return NULL;
+    if ((Personnage)p == chef) return &emo_joueur;
+    for (int k = 0; k < nb_groupe; k++)
+        if (groupe[k] == (Personnage)p) return &emo_groupe[k];
+    return NULL;
+}
+
+static int perso_de(const char *id)
+{
+    if (!strcmp(id, "joueur")) return chef;
+    for (int i = 0; i < carte.nb_pnj; i++)
+        if (!strcmp(carte.pnj[i].id, id)) return carte.pnj[i].perso;
+    int p = carte_perso_par_nom(id);
+    return p >= 0 ? p : ui_perso_par_nom(id);
+}
+
+// Les personnages qui attendent jettent parfois un coup d'œil à gauche et à droite
+static Direction regard_oisif(int i, Direction d)
+{
+    if (script.actif || d != BAS || pnj[i].pas > 0)
+        return d;
+    int t = (anim + i * 97) % 420;
+    if (t >= 330 && t < 360) return GAUCHE;
+    if (t >= 375 && t < 400) return DROITE;
+    return d;
+}
+
 static void dessiner_sprites(void)
 {
     bool miroir;
@@ -479,20 +573,30 @@ static void dessiner_sprites(void)
     int emp = 0;
     bool bouge = joueur.pas > 0;
     int img = image_de(joueur.dir, bouge, 0, &miroir);
-    perso_ajouter(emp++, chef, img, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y, miroir);
+    perso_ajouter(emp, chef, img, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y, miroir);
+    dessiner_emotion(&emo_joueur, emp, chef, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y);
+    emp++;
 
     for (int k = 0; k < nb_groupe; k++) {
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
-        perso_ajouter(emp++, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
+        perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
                       miroir);
+        dessiner_emotion(&emo_groupe[k], emp, groupe[k], histo[i].x + 8 - cam_x,
+                         histo[i].y + 15 - cam_y);
+        emp++;
     }
     for (int i = 0; i < carte.nb_pnj && emp < PERSO_EMPLACEMENTS; i++) {
-        if (!pnj[i].visible) { emp++; continue; }
-        img = image_de(pnj[i].dir, pnj[i].pas > 0, i + 9, &miroir);
-        perso_ajouter(emp++, carte.pnj[i].perso, img, pnj[i].px + 8 - cam_x,
+        if (!pnj[i].visible) { sprite_cacher(10 + emp); emp++; continue; }
+        img = image_de(regard_oisif(i, pnj[i].dir), pnj[i].pas > 0, i + 9, &miroir);
+        perso_ajouter(emp, carte.pnj[i].perso, img, pnj[i].px + 8 - cam_x,
                       pnj[i].py + 15 - cam_y, miroir);
+        dessiner_emotion(&emo_pnj[i], emp, carte.pnj[i].perso, pnj[i].px + 8 - cam_x,
+                         pnj[i].py + 15 - cam_y);
+        emp++;
     }
+    for (; emp < PERSO_EMPLACEMENTS; emp++)
+        sprite_cacher(10 + emp);
     persos_fin();
 
     if (ennemi_vivant && carte.a_ennemi)
@@ -515,11 +619,31 @@ static void historique_remplir(void)
     histo_tete = 0;
 }
 
+// Fondu au noir entre deux lieux
+static int fondu_sortie, fondu_entree;
+#define FONDU_LIEU 10
+static char prochaine_carte[NOM_MAX], prochaine_entree[NOM_MAX];
+
+static void changer_carte(const char *nom, const char *entree)
+{
+    snprintf(prochaine_carte, sizeof(prochaine_carte), "%s", nom);
+    snprintf(prochaine_entree, sizeof(prochaine_entree), "%s", entree);
+    fondu_sortie = FONDU_LIEU;
+    chemin.actif = false;
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
     if (!carte_charger(&carte, nom)) {
         // carte introuvable : on reste sur place (erreur de fichier)
+        setBrightness(1, 0);
         return;
+    }
+    emotions_effacer();
+    magie_tout_finir();
+    if (!cinematique_active()) {
+        fondu_entree = FONDU_LIEU;
+        setBrightness(1, -16);
     }
     joueur.gx = 1; joueur.gy = 1; joueur.dir = BAS;
     for (int i = 0; i < carte.nb_entrees; i++)
@@ -568,6 +692,16 @@ void exploration_nouvelle_partie(const char *nom, const char *entree)
     script.actif = false;
     demande_titre = false;
     charger_carte(nom, entree);
+}
+
+// Après une cinématique : la carte et les personnages reviennent (sans bannière)
+static void redessiner_haut(void)
+{
+    surf_effacer(&ecran_haut, TRANSPARENT);
+    sprites_tout_cacher();
+    dessiner_carte();
+    mettre_a_jour_camera();
+    dessiner_sprites();
 }
 
 void exploration_reprendre(void)
@@ -727,7 +861,7 @@ static void arrivee_sur_case(void)
             snprintf(c, sizeof(c), "%s", carte.sorties[i].carte);
             snprintf(e, sizeof(e), "%s", carte.sorties[i].entree);
             chemin.actif = false;
-            charger_carte(c, e);
+            changer_carte(c, e);
             return;
         }
     if (!script.actif)
@@ -981,6 +1115,7 @@ static void script_maj(void)
         if (script.flash > 0) return;
     }
     while (script.actif) {
+        if (cinematique_en_transition()) return;   // fondu d'une cinématique
         if (script.attente > 0) { script.attente--; return; }
         if (script.attend_dialogue) {
             if (dialogue_actif()) return;
@@ -1028,6 +1163,25 @@ static void script_maj(void)
             drapeau_lever(m[1]);
         } else if (!strcmp(c, "secousse")) {
             secousse = atoi(m[1]);
+            if (cinematique_active())
+                cinematique_secousse(secousse);
+        } else if (!strcmp(c, "emotion")) {           // emotion ID ! | ? | ... | note | colere | sueur
+            Emotion *e = emotion_de(m[1]);
+            int img = emotion_image(m[2]);
+            if (e && img >= 0) { e->image = img; e->t = EMOTION_DUREE; }
+        } else if (!strcmp(c, "sort")) {              // sort ID rouge|orange|vert|noir
+            int p = perso_de(m[1]);
+            CategorieSort cat = magie_categorie(m[2]);
+            if (p >= 0 && cat != SORT_AUCUN) magie_lancer((Personnage)p, cat);
+        } else if (!strcmp(c, "fin_sort")) {          // fin_sort ID
+            int p = perso_de(m[1]);
+            if (p >= 0) magie_finir((Personnage)p);
+        } else if (!strcmp(c, "cinematique")) {
+            cinematique_lancer(m[1]);
+            return;
+        } else if (!strcmp(c, "fin_cinematique")) {
+            cinematique_finir(redessiner_haut);
+            return;
         } else if (!strcmp(c, "flash")) {
             script.flash = 30;
             return;
@@ -1037,7 +1191,7 @@ static void script_maj(void)
             dessiner_panneau();
         } else if (!strcmp(c, "aller")) {              // aller CARTE ENTREE
             script.actif = false;
-            charger_carte(m[1], m[2]);
+            changer_carte(m[1], m[2]);
             return;
         } else if (!strcmp(c, "positionner")) {       // positionner ID X Y
             Acteur *a = acteur(m[1]);
@@ -1108,10 +1262,28 @@ static bool avancer(Acteur *a, bool est_joueur)
 ResultatExplo exploration_maj(void)
 {
     anim++;
-    if (banniere > 0 && --banniere == 0)
+    decors_animer(anim);
+    emotion_avancer(&emo_joueur);
+    for (int k = 0; k < MAX_GROUPE; k++) emotion_avancer(&emo_groupe[k]);
+    for (int i = 0; i < CARTE_MAX_PNJ; i++) emotion_avancer(&emo_pnj[i]);
+    if (fondu_sortie > 0) {                 // on quitte le lieu : fondu au noir
+        fondu_sortie--;
+        setBrightness(1, -(16 - fondu_sortie * 16 / FONDU_LIEU));
+        if (fondu_sortie == 0)
+            charger_carte(prochaine_carte, prochaine_entree);
+        else
+            dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+    if (fondu_entree > 0 && !cinematique_active()) {   // on arrive : retour de la lumière
+        fondu_entree--;
+        setBrightness(1, -(fondu_entree * 16 / FONDU_LIEU));
+    }
+    bool cine = cinematique_active();
+    if (banniere > 0 && --banniere == 0 && !cine)
         surf_rect(&ecran_haut, 0, 150, ECRAN_L, 36, TRANSPARENT);
     if (secousse > 0) secousse--;
-    if (toast_duree > 0 && --toast_duree == 0)
+    if (toast_duree > 0 && --toast_duree == 0 && !cine)
         surf_rect(&ecran_haut, 0, 4, ECRAN_L, 24, TRANSPARENT);
 
     if (demande_titre) {
@@ -1211,8 +1383,10 @@ ResultatExplo exploration_maj(void)
     if (script.actif && (joueur.pas > 0 || joueur.a_parcourir > 0))
         script_maj();
 
-    mettre_a_jour_camera();
-    dessiner_sprites();
+    if (!cinematique_active()) {
+        mettre_a_jour_camera();
+        dessiner_sprites();
+    }
     if (combat) {
         chemin.actif = false;
         return EXPLO_COMBAT;

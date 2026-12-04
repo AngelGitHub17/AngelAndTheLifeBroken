@@ -429,6 +429,8 @@ function ecrireHistoire(h) {
 // ---------------------------------------------------------------------
 // Événements
 // ---------------------------------------------------------------------
+// Cinématiques présentes dans le jeu (outils/cinematiques.py)
+const CINEMATIQUES = ["prison_arrivee", "nox_evasion", "nox_menace", "seth_cellule", "scellement", "carte_teleportation"];
 const COMMANDES = {
   si: ["drapeau", "L'événement n'a lieu que si ce drapeau est levé (à mettre en tête)."],
   si_pas: ["drapeau", "L'événement n'a lieu que si ce drapeau n'est PAS levé (à mettre en tête)."],
@@ -449,6 +451,11 @@ const COMMANDES = {
   sauvegarder: ["", "Sauvegarde la partie."],
   aller: ["carte entrée", "Emmène le groupe sur une autre carte."],
   retour_titre: ["", "Revient à l'écran titre."],
+  cinematique: ["nom", "Affiche une cinématique (grande image animée) sur l'écran du haut : " + CINEMATIQUES.join(", ") + "."],
+  fin_cinematique: ["", "Termine la cinématique et revient au jeu (fondu)."],
+  emotion: ["id type", "Bulle au-dessus d'un personnage (joueur, identifiant de pnj ou nom comme Léo) : ! ? ... note colere sueur."],
+  sort: ["id couleur", "Les yeux prennent la couleur du sort (rouge, orange, vert, noir) ; ils brillent si c'est leur couleur naturelle."],
+  fin_sort: ["id", "Fin du sort : les yeux reprennent leur couleur naturelle."],
   fin: ["", "Termine l'événement."],
 };
 
@@ -543,6 +550,9 @@ function verifierProjet(projet) {
         if (r.texte !== undefined) {
           const inc = caracteresInconnus(r.nom + r.texte);
           if (inc.length) msgs.push(["alerte", `${f} / ${s.nom} : caractère(s) non affichable(s) par la police : ${inc.join(" ")}`]);
+          const ex = (r.nom || "").split("|")[1];
+          if (ex !== undefined && !["neutre", "sourire", "joie", "surpris", "surprise", "colere", "colère", "inquiet", "inquiète", "triste", "peur"].includes(ex))
+            msgs.push(["alerte", `${f} / ${s.nom} : expression « ${ex} » inconnue (neutre, sourire, surpris, colere, inquiet).`]);
         }
     }
   }
@@ -552,6 +562,8 @@ function verifierProjet(projet) {
   for (const ev of projet.evenements.liste)
     for (const l of ev.lignes) {
       if (l.cmd === "dialogue") exigeScene(l.args.trim(), `Événement ${ev.nom}`);
+      if (l.cmd === "cinematique" && !CINEMATIQUES.includes(l.args.trim()))
+        msgs.push(["alerte", `Événement ${ev.nom} : cinématique « ${l.args.trim()} » inconnue.`]);
       if (l.cmd === "aller") {
         const c = decouperMots(l.args)[0];
         if (c && !cartes.has(c)) msgs.push(["alerte", `Événement ${ev.nom} : carte « ${c} » introuvable.`]);
@@ -1043,6 +1055,8 @@ function usages(nom) {
   return [...new Set(u)];
 }
 
+const EXPRESSIONS = [["", "neutre"], ["sourire", "sourire"], ["surpris", "surpris"],
+                     ["colere", "en colère"], ["inquiet", "inquiet"]];
 function nomsConnus() {
   return ["", "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Elior", "Nox", "Seth", "Gardien", "Détenu"];
 }
@@ -1066,11 +1080,19 @@ function afficherScene() {
     } else {
       e.className = "rep";
       const haut = document.createElement("div"); haut.className = "haut";
-      const sel = document.createElement("input"); sel.setAttribute("list", "sug-noms"); sel.value = r.nom;
+      // [Nom|expression] : le nom et l'expression du visage (facultative)
+      const [nomSeul, exprSeule] = r.nom.split("|");
+      const sel = document.createElement("input"); sel.setAttribute("list", "sug-noms"); sel.value = nomSeul;
       sel.placeholder = "(narration)"; sel.style.width = "150px";
-      sel.oninput = () => { r.nom = sel.value; marquer(chemin); montrerApercu(r); };
+      const ex = document.createElement("select"); ex.title = "Expression du visage pendant la réplique";
+      for (const [v, lib] of EXPRESSIONS) { const o = document.createElement("option"); o.value = v; o.textContent = lib; ex.appendChild(o); }
+      ex.value = exprSeule || "";
+      const maj = () => { r.nom = sel.value + (ex.value && sel.value ? "|" + ex.value : ""); marquer(chemin); montrerApercu(r); };
+      sel.oninput = maj; ex.onchange = maj;
       haut.appendChild(document.createTextNode("Nom "));
       haut.appendChild(sel);
+      haut.appendChild(document.createTextNode(" Visage "));
+      haut.appendChild(ex);
       const esp = document.createElement("span"); esp.style.flex = "1"; haut.appendChild(esp);
       for (const [lib, f] of [["▲", -1], ["▼", 1]]) {
         const b = document.createElement("button"); b.className = "b petit"; b.textContent = lib;
@@ -1185,12 +1207,13 @@ function montrerApercu(r, page) {
   ctx.fillStyle = "#0a0812"; ctx.fillRect(4, by, 248, 84);
   ctx.fillStyle = "#60422c"; ctx.fillRect(5, by + 1, 246, 82);
   ctx.fillStyle = grad; ctx.fillRect(6, by + 2, 244, 80);
-  if (r.nom) {
-    const w = ctx.measureText(r.nom).width + 18;
+  const nomAffiche = (r.nom || "").split("|")[0];
+  if (nomAffiche) {
+    const w = ctx.measureText(nomAffiche).width + 18;
     ctx.fillStyle = "#0a0812"; ctx.fillRect(10, by - 19, w, 21);
     const g2 = ctx.createLinearGradient(0, by - 18, 0, by + 2); g2.addColorStop(0, "#6e82dc"); g2.addColorStop(1, "#323c8c");
     ctx.fillStyle = g2; ctx.fillRect(11, by - 18, w - 2, 19);
-    ctx.fillStyle = "#fff"; ctx.fillText(r.nom, 19, by - 4);
+    ctx.fillStyle = "#fff"; ctx.fillText(nomAffiche, 19, by - 4);
   }
   const lignes = decouperLignes(ctx, r.texte, 232);
   const pages = Math.max(1, Math.ceil(lignes.length / 4));
