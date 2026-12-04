@@ -1,0 +1,1279 @@
+#include <nds.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "exploration.h"
+#include "carte.h"
+#include "graphismes.h"
+#include "ecran.h"
+#include "entrees.h"
+#include "dialogue.h"
+#include "infos.h"
+#include "ui.h"
+#include "gen/textes.h"
+#include "cloches.h"
+#include "sauvegarde.h"
+#include <time.h>
+
+// ===========================================================================
+// État du monde
+// ===========================================================================
+static Carte carte;
+
+typedef struct {
+    int gx, gy;          // case
+    int px, py;          // position en pixels (coin haut-gauche de la case)
+    Direction dir;
+    int pas;             // pixels restants à parcourir (0 = immobile)
+    int a_parcourir;     // cases restantes (déplacement scripté)
+    bool visible;
+} Acteur;
+
+static Acteur joueur;
+static Acteur pnj[CARTE_MAX_PNJ];
+static int anim;
+
+// Groupe : le chef (dirigé par le joueur) et ceux qui le suivent
+#define MAX_GROUPE 8
+static Personnage chef = P_XAVIER;
+static Personnage groupe[MAX_GROUPE];
+static int nb_groupe;
+#define ECART_SUIVEURS 10   // images de marche entre deux personnages (20 px)
+#define HISTO (MAX_GROUPE * ECART_SUIVEURS + 1)
+static struct { s16 x, y; u8 dir; } histo[HISTO];
+static int histo_tete;
+
+// Énigme des interrupteurs (zone de test)
+static char sequence[8];
+static int nb_sequence;
+static bool porte_enigme_ouverte;
+static bool ennemi_vivant;
+
+enum { ETQ_PNJ = 100, ETQ_ERREUR, ETQ_REUSSITE, ETQ_SCRIPT };
+
+static int cam_x, cam_y;
+static int secousse;
+static int banniere;     // durée restante du nom de lieu affiché en haut
+static bool demande_titre;
+
+// ===========================================================================
+// Déplacement automatique au stylet
+// ===========================================================================
+typedef enum { BUT_ALLER, BUT_PARLER, BUT_COMBAT } TypeBut;
+
+static struct {
+    int x[CARTE_MAX * CARTE_MAX], y[CARTE_MAX * CARTE_MAX];
+    int nb, indice;
+    bool actif;
+    TypeBut but;
+    int cible_x, cible_y;
+} chemin;
+
+// ===========================================================================
+// Scènes scriptées
+// ===========================================================================
+#define SCRIPT_MAX_LIGNES 96
+static struct {
+    bool actif;
+    char lignes[SCRIPT_MAX_LIGNES][64];
+    int nb, pc;
+    int attente;
+    bool attend_dialogue;
+    Acteur *attend_acteur;
+    int flash;
+} script;
+
+static bool script_lancer(const char *nom);
+static void charger_carte(const char *nom, const char *entree);
+static ObjetCarte *objet_en(int x, int y);
+
+// ===========================================================================
+// Écran du bas
+// ===========================================================================
+#define MINI_ZONE_X 10
+#define MINI_ZONE_Y 33
+#define MINI_ZONE_W 128
+#define MINI_ZONE_H 96
+static int mini_case_px, mini_x, mini_y;   // taille d'une case et origine
+
+static const Bouton b_agir = { 150, 30, 100, 46, "Agir", ICONE_BULLE };
+static const Bouton b_infos = { 150, 84, 100, 46, "Menu", ICONE_INFO };
+static bool panneau_infos;       // le menu est ouvert
+static bool menu_console;        // le menu montre les infos console
+
+// Clavier à code (porte_code)
+static struct {
+    bool actif;
+    char saisie[8];
+    int n;
+    ObjetCarte *porte;
+} clavier;
+
+// Message bref en haut de l'écran
+static int toast_duree;
+
+// ---------------------------------------------------------------------------
+static char case_de(int x, int y)
+{
+    if (x < 0 || y < 0 || x >= carte.w || y >= carte.h) return '#';
+    return carte.grille[y][x];
+}
+
+static bool est_mur(char c)
+{
+    return c == '#' || c == 't' || c == 'q' || c == 'h' || c == 'w'; // w : faux mur
+}
+static bool est_sol(char c) { return c == ',' || c == 'E'; }
+static bool est_herbe(char c) { return c == '.' || c == 'f' || c == 'N' || c == 'P'; }
+
+static int variante(int x, int y, int n)
+{
+    return (int)((((unsigned)x * 73856093u) ^ ((unsigned)y * 19349663u)) % (unsigned)n);
+}
+
+static int interrupteur_indice(char c)
+{
+    return (c >= '1' && c <= '8') ? c - '1' : -1;
+}
+
+static bool interrupteur_allume(char c)
+{
+    int i = interrupteur_indice(c);
+    for (int k = 0; k < nb_sequence; k++)
+        if (sequence[k] == c)
+            return true;
+    (void)i;
+    return false;
+}
+
+// Choix de la tuile d'une case selon ses voisines (murs en relief, ombres)
+static int bloc_a(int x, int y)
+{
+    char c = case_de(x, y);
+    char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
+    switch (c) {
+    case 'D': return T_PORTE_FERMEE;
+    case 'O': return T_PORTE_OUVERTE;
+    case '~': return T_VIDE;
+    case 'B': return T_BARRIERE;
+    case 'x': return T_BARRIERE_BRISEE;
+    case 'C': return T_SOL_CELLULE;
+    case 'R': return T_RUNE;
+    case 'k': return T_TAPIS;
+    case 'b': return T_BUISSON;
+    case 'f': return T_HERBE_FLEURS;
+    case 'S': return T_CRISTAL;
+    case 'e': return T_ETAGERE;
+    case 'X': return T_CAISSE;
+    case 's': return T_STATUE;
+    case 'K': return T_PORTE_CODE;
+    case 'H': return T_PORTE_SCELLEE;
+    case 'c': {
+        for (int i = 0; i < carte.nb_objets; i++)
+            if (carte.objets[i].type == OBJ_COFFRE && carte.objets[i].x == x
+                && carte.objets[i].y == y) {
+                char f[NOM_MAX];
+                snprintf(f, sizeof(f), "coffre_%s", carte.objets[i].id);
+                return drapeau(f) ? T_COFFRE_OUVERT : T_COFFRE;
+            }
+        return T_COFFRE;
+    }
+    case 'p':
+        return (est_herbe(case_de(x - 1, y)) || est_herbe(case_de(x + 1, y)))
+                   ? T_PILIER_HERBE : T_PILIER_SOL;
+    }
+    if (est_mur(c)) {
+        bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
+                    && dessous != 'H';
+        if (!face) return T_MUR_DESSUS;
+        if (c == 't') return T_MUR_TORCHE;
+        if (c == 'q') return T_PLAQUE;
+        if (c == 'h') return T_HORLOGE;
+        return T_MUR_FACE;
+    }
+    if (interrupteur_indice(c) >= 0)
+        return interrupteur_allume(c) ? T_INTER_ON : T_INTER_OFF;
+    bool ombre = y > 0 && (est_mur(dessus) || dessus == 'D' || dessus == 'O' || dessus == 'K'
+                           || dessus == 'H');
+    if (est_sol(c)) {
+        if (ombre) return T_SOL_OMBRE;
+        static const int SOLS[5] = { T_SOL_1, T_SOL_1, T_SOL_2, T_SOL_2, T_SOL_FISSURE };
+        return SOLS[variante(x, y, 5)];
+    }
+    if (ombre) return T_HERBE_OMBRE;
+    static const int HERBES[3] = { T_HERBE_1, T_HERBE_2, T_HERBE_3 };
+    return HERBES[variante(x, y, 3)];
+}
+
+static void dessiner_carte(void)
+{
+    carte_tout_remplir(T_VIDE);
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            bloc_poser(x, y, bloc_a(x, y));
+}
+
+static void changer_case(int x, int y, char c)
+{
+    if (x < 0 || y < 0 || x >= carte.w || y >= carte.h) return;
+    carte.grille[y][x] = c;
+    for (int dy = -1; dy <= 1; dy++)   // les voisines peuvent changer (murs, ombres)
+        for (int dx = -1; dx <= 1; dx++)
+            if (x + dx >= 0 && y + dy >= 0 && x + dx < carte.w && y + dy < carte.h)
+                bloc_poser(x + dx, y + dy, bloc_a(x + dx, y + dy));
+}
+
+static PnjCarte *pnj_en(int x, int y, int *indice)
+{
+    for (int i = 0; i < carte.nb_pnj; i++)
+        if (pnj[i].visible && pnj[i].gx == x && pnj[i].gy == y) {
+            if (indice) *indice = i;
+            return &carte.pnj[i];
+        }
+    return NULL;
+}
+
+static bool bloquant(int x, int y)
+{
+    char c = case_de(x, y);
+    if (c == 'w') return false;   // faux mur : on passe à travers (secret)
+    if (est_mur(c) || c == 'b' || c == 'B' || c == 'p' || c == '~' || c == 'D')
+        return true;
+    if (c == 'c' || c == 'S' || c == 'e' || c == 'X' || c == 's' || c == 'K' || c == 'H')
+        return true;
+    if (pnj_en(x, y, NULL)) return true;
+    if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+        return true;
+    return false;
+}
+
+// ---------------------------------------------------------------------------
+// Mini-carte
+// ---------------------------------------------------------------------------
+static void mini_case(int x, int y)
+{
+    if (panneau_infos) return;
+    Surface *s = &ecran_bas;
+    int k = mini_case_px;
+    int sx = mini_x + x * k, sy = mini_y + y * k;
+    u16 c;
+    char ch = case_de(x, y);
+    if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
+    else if (est_sol(ch) || ch == 'O' || ch == 'R' || ch == 'x') c = COUL(170, 162, 150);
+    else if (ch == 'k') c = COUL(170, 50, 60);
+    else if (ch == 'C') c = COUL(96, 88, 112);
+    else if (ch == 'B') c = COUL(160, 110, 240);
+    else if (ch == 'D' || ch == 'K' || ch == 'H') c = COUL(140, 90, 50);
+    else if (ch == 'c') c = COUL(220, 160, 60);
+    else if (ch == 'S') c = COUL(90, 200, 250);
+    else if (ch == 'e' || ch == 'X' || ch == 's') c = COUL(120, 90, 70);
+    else if (ch == 'b' || ch == 'p') c = COUL(60, 70, 80);
+    else if (interrupteur_indice(ch) >= 0)
+        c = interrupteur_allume(ch) ? COUL(250, 210, 70) : COUL(130, 124, 136);
+    else c = COUL(84, 164, 70);
+    surf_rect(s, sx, sy, k, k, c);
+
+    u16 point = 0;
+    int i;
+    if (x == joueur.gx && y == joueur.gy) point = COUL(64, 120, 240);
+    else if (pnj_en(x, y, &i)) point = COUL(250, 220, 60);
+    else if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+        point = COUL(200, 80, 220);
+    if (point) {
+        if (k >= 5) {
+            surf_rect(s, sx, sy, k, k, COUL(255, 255, 255));
+            surf_rect(s, sx + 1, sy + 1, k - 2, k - 2, point);
+        } else {
+            surf_rect(s, sx, sy, k, k, point);
+        }
+    } else if (chemin.actif && chemin.nb > 0 && x == chemin.x[chemin.nb - 1]
+               && y == chemin.y[chemin.nb - 1]) {
+        surf_rect(s, sx + k / 2 - 1, sy + k / 2 - 1, 2, 2, COUL(255, 255, 255));
+    }
+}
+
+static void dessiner_mini_carte(void)
+{
+    Surface *s = &ecran_bas;
+    ui_panneau(s, MINI_ZONE_X - 6, MINI_ZONE_Y - 5, MINI_ZONE_W + 12, MINI_ZONE_H + 10,
+               PANNEAU_SOMBRE);
+    surf_rect(s, MINI_ZONE_X - 1, MINI_ZONE_Y - 1, MINI_ZONE_W + 2, MINI_ZONE_H + 2,
+              COUL(10, 8, 18));
+    int kx = MINI_ZONE_W / (carte.w ? carte.w : 1), ky = MINI_ZONE_H / (carte.h ? carte.h : 1);
+    mini_case_px = kx < ky ? kx : ky;
+    if (mini_case_px < 2) mini_case_px = 2;
+    mini_x = MINI_ZONE_X + (MINI_ZONE_W - carte.w * mini_case_px) / 2;
+    mini_y = MINI_ZONE_Y + (MINI_ZONE_H - carte.h * mini_case_px) / 2;
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            mini_case(x, y);
+}
+
+static void dessiner_groupe(void)
+{
+    Surface *s = &ecran_bas;
+    ui_panneau(s, 4, 140, 248, 50, PANNEAU_SOMBRE);
+    u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
+    int n = nb_groupe + 1;
+    int pas = 240 / n;
+    if (pas > 40) pas = 40;
+    int x0 = 4 + (248 - pas * n) / 2 + (pas - 24) / 2;
+    static const char *const NOMS[PERSO_NB] = {
+        "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior",
+        "Elior", "Nox", "Seth", "Gardien", "Détenu",
+    };
+    for (int k = 0; k < n; k++) {
+        Personnage p = k == 0 ? chef : groupe[k - 1];
+        int x = x0 + k * pas;
+        ui_portrait(s, x, 145, p, true);
+        if (pas >= 36)
+            texte_centre(s, x + 12, 171, NOMS[p], k == 0 ? UI_OR : UI_TEXTE, fond, 1);
+    }
+}
+
+static void toast(const char *msg)
+{
+    ui_degrade(&ecran_haut, 0, 4, ECRAN_L, 24, COUL(30, 24, 10), COUL(60, 44, 16));
+    surf_rect(&ecran_haut, 0, 4, ECRAN_L, 1, UI_OR);
+    surf_rect(&ecran_haut, 0, 27, ECRAN_L, 1, UI_OR);
+    ui_texte_contour_centre(&ecran_haut, 128, 9, msg, UI_OR, COUL(10, 8, 18), 1);
+    toast_duree = 150;
+}
+
+static const Bouton b_menu_console = { 8, 156, 78, 30, "Console", ICONE_AUCUNE };
+static const Bouton b_menu_titre = { 90, 156, 76, 30, "Titre", ICONE_AUCUNE };
+static const Bouton b_menu_retour = { 170, 156, 78, 30, "Retour", ICONE_AUCUNE };
+
+static void dessiner_menu(void)
+{
+    Surface *s = &ecran_bas;
+    if (menu_console) {
+        infos_dessiner(s, "Touche l'écran pour revenir");
+        return;
+    }
+    ui_fond(s);
+    ui_entete(s, "Menu", COUL(70, 88, 176), COUL(36, 44, 104), true);
+    ui_panneau(s, 6, 28, 244, 122, PANNEAU_SOMBRE);
+    u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
+    ui_texte_contour(s, 16, 34, "Sac", UI_OR, COUL(10, 8, 18), 1);
+    int n = sac_nb();
+    if (n == 0)
+        texte(s, 16, 52, "(vide)", -1, UI_TEXTE_DOUX, fond, 1);
+    for (int i = 0; i < n && i < 10; i++)
+        texte(s, 16 + (i / 5) * 118, 52 + (i % 5) * 15, sac_objet(i), -1, UI_TEXTE, fond, 1);
+    int passages, coffres;
+    carte_compter_secrets(&passages, &coffres);
+    int vus_p = 0, vus_c = 0;
+    for (int i = 0; i < drapeaux_nb(); i++) {
+        if (!strncmp(drapeau_n(i), "secret_", 7)) vus_p++;
+        if (!strncmp(drapeau_n(i), "coffre_", 7)) vus_c++;
+    }
+    char buf[64];
+    snprintf(buf, sizeof(buf), "Passages secrets : %d / %d", vus_p, passages);
+    texte(s, 16, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
+    snprintf(buf, sizeof(buf), "Coffres : %d / %d", vus_c, coffres);
+    texte(s, 168, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
+    bouton_dessiner(s, &b_menu_console, false);
+    bouton_dessiner(s, &b_menu_titre, false);
+    bouton_dessiner(s, &b_menu_retour, false);
+}
+
+// Clavier : 3 x 4 touches
+static Bouton touche_clavier(int i)
+{
+    static const char *const L[12] = { "1", "2", "3", "4", "5", "6", "7", "8", "9",
+                                       "Effacer", "0", "Valider" };
+    Bouton b = { 30 + (i % 3) * 66, 66 + (i / 3) * 31, 62, 28, L[i], ICONE_AUCUNE };
+    return b;
+}
+
+static void dessiner_clavier(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Serrure à code", COUL(40, 140, 100), COUL(20, 70, 50), true);
+    int lg = strlen(clavier.porte->code);
+    for (int i = 0; i < lg; i++) {
+        int x = 128 - lg * 14 + i * 28;
+        ui_panneau(s, x, 30, 24, 30, PANNEAU_CLAIR);
+        if (i < clavier.n) {
+            char c[2] = { clavier.saisie[i], 0 };
+            ui_texte_contour_centre(s, x + 12, 34, c, COUL(60, 40, 20), COUL(250, 240, 220), 1);
+        }
+    }
+    for (int i = 0; i < 12; i++) {
+        Bouton b = touche_clavier(i);
+        bouton_dessiner(s, &b, false);
+    }
+}
+
+static void dessiner_panneau(void)
+{
+    Surface *s = &ecran_bas;
+    if (clavier.actif) {
+        dessiner_clavier();
+        return;
+    }
+    if (panneau_infos) {
+        dessiner_menu();
+        return;
+    }
+    ui_fond(s);
+    ui_entete(s, "Exploration", COUL(70, 88, 176), COUL(36, 44, 104), true);
+    dessiner_mini_carte();
+    bouton_dessiner(s, &b_agir, false);
+    bouton_dessiner(s, &b_infos, false);
+    dessiner_groupe();
+}
+
+static void dessiner_banniere(void)
+{
+    if (banniere <= 0)
+        return;
+    ui_degrade(&ecran_haut, 0, 150, ECRAN_L, 36, COUL(10, 10, 24), COUL(30, 30, 60));
+    surf_rect(&ecran_haut, 0, 150, ECRAN_L, 1, UI_OR);
+    surf_rect(&ecran_haut, 0, 185, ECRAN_L, 1, UI_OR);
+    // nom trop long pour l'écran : on garde la partie après « — »
+    const char *lieu = carte.lieu;
+    if (texte_largeur(lieu, 1 << 30) > 244) {
+        const char *tiret = strstr(lieu, "\xE2\x80\x94");
+        if (tiret) { lieu = tiret + 3; while (*lieu == ' ') lieu++; }
+    }
+    ui_texte_contour_centre(&ecran_haut, 128, 154, lieu, UI_OR, COUL(10, 8, 18), 1);
+    ui_texte_contour_centre(&ecran_haut, 128, 169, "Touche la mini-carte pour te déplacer",
+                            UI_TEXTE, COUL(10, 8, 18), 1);
+}
+
+// ===========================================================================
+// Personnages à l'écran
+// ===========================================================================
+static int image_de(int dir, bool bouge, int phase, bool *miroir)
+{
+    *miroir = (dir == GAUCHE);
+    int vue = dir == HAUT ? VUE_DOS : dir == BAS ? VUE_FACE : VUE_PROFIL;
+    return vue + pose_animee(bouge, anim, phase, vue);
+}
+
+static void mettre_a_jour_camera(void)
+{
+    int w = carte.w * 16, h = carte.h * 16;
+    int cx = joueur.px + 8 - 128, cy = joueur.py - 96;
+    if (w <= 256) cx = (w - 256) / 2;
+    else { if (cx < 0) cx = 0; if (cx > w - 256) cx = w - 256; }
+    if (h <= 192) cy = (h - 192) / 2;
+    else { if (cy < 0) cy = 0; if (cy > h - 192) cy = h - 192; }
+    cam_x = cx;
+    cam_y = cy;
+    int sx = 0, sy = 0;
+    if (secousse > 0) {
+        sx = (secousse % 4 < 2) ? 2 : -2;
+        sy = (secousse % 6 < 3) ? 1 : -1;
+    }
+    camera(cam_x + sx, cam_y + sy);
+}
+
+static void dessiner_sprites(void)
+{
+    bool miroir;
+    persos_debut();
+    int emp = 0;
+    bool bouge = joueur.pas > 0;
+    int img = image_de(joueur.dir, bouge, 0, &miroir);
+    perso_ajouter(emp++, chef, img, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y, miroir);
+
+    for (int k = 0; k < nb_groupe; k++) {
+        int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
+        img = image_de(histo[i].dir, bouge, k + 1, &miroir);
+        perso_ajouter(emp++, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
+                      miroir);
+    }
+    for (int i = 0; i < carte.nb_pnj && emp < PERSO_EMPLACEMENTS; i++) {
+        if (!pnj[i].visible) { emp++; continue; }
+        img = image_de(pnj[i].dir, pnj[i].pas > 0, i + 9, &miroir);
+        perso_ajouter(emp++, carte.pnj[i].perso, img, pnj[i].px + 8 - cam_x,
+                      pnj[i].py + 15 - cam_y, miroir);
+    }
+    persos_fin();
+
+    if (ennemi_vivant && carte.a_ennemi)
+        sprite16(2, carte.ennemi_x * 16 - cam_x, carte.ennemi_y * 16 - cam_y, S16_ENNEMI,
+                 (anim / 30) % 2);
+    else
+        sprite_cacher(2);
+}
+
+// ===========================================================================
+// Chargement des cartes
+// ===========================================================================
+static void historique_remplir(void)
+{
+    for (int i = 0; i < HISTO; i++) {
+        histo[i].x = joueur.px;
+        histo[i].y = joueur.py;
+        histo[i].dir = joueur.dir;
+    }
+    histo_tete = 0;
+}
+
+static void charger_carte(const char *nom, const char *entree)
+{
+    if (!carte_charger(&carte, nom)) {
+        // carte introuvable : on reste sur place (erreur de fichier)
+        return;
+    }
+    joueur.gx = 1; joueur.gy = 1; joueur.dir = BAS;
+    for (int i = 0; i < carte.nb_entrees; i++)
+        if (!strcmp(carte.entrees[i].nom, entree)) {
+            joueur.gx = carte.entrees[i].x;
+            joueur.gy = carte.entrees[i].y;
+            joueur.dir = carte.entrees[i].dir;
+        }
+    joueur.px = joueur.gx * 16;
+    joueur.py = joueur.gy * 16;
+    joueur.pas = 0;
+    joueur.a_parcourir = 0;
+    historique_remplir();
+
+    for (int i = 0; i < carte.nb_pnj; i++) {
+        pnj[i].gx = carte.pnj[i].x;
+        pnj[i].gy = carte.pnj[i].y;
+        pnj[i].px = pnj[i].gx * 16;
+        pnj[i].py = pnj[i].gy * 16;
+        pnj[i].dir = carte.pnj[i].dir;
+        pnj[i].pas = 0;
+        pnj[i].a_parcourir = 0;
+        pnj[i].visible = carte.pnj[i].visible;
+    }
+    nb_sequence = 0;
+    porte_enigme_ouverte = false;
+    ennemi_vivant = carte.a_ennemi;
+    chemin.actif = false;
+    panneau_infos = false;
+    banniere = 200;
+
+    exploration_reprendre();
+    if (carte.au_chargement[0])
+        script_lancer(carte.au_chargement);
+}
+
+void exploration_nouvelle_partie(const char *nom, const char *entree)
+{
+    drapeaux_effacer();
+    sac_vider();
+    chef = P_XAVIER;
+    static const Personnage CLASSE[] = { P_KAEL, P_LEO, P_NOAM, P_ELINA, P_SOREN };
+    nb_groupe = 5;
+    for (int i = 0; i < nb_groupe; i++)
+        groupe[i] = CLASSE[i];
+    script.actif = false;
+    demande_titre = false;
+    charger_carte(nom, entree);
+}
+
+void exploration_reprendre(void)
+{
+    surf_effacer(&ecran_haut, TRANSPARENT);
+    dessiner_banniere();
+    sprites_tout_cacher();
+    dessiner_carte();
+    mettre_a_jour_camera();
+    dessiner_panneau();
+    dessiner_sprites();
+}
+
+// ===========================================================================
+// Interactions
+// ===========================================================================
+static void voisin(int x, int y, Direction d, int *nx, int *ny)
+{
+    *nx = x; *ny = y;
+    switch (d) {
+        case HAUT: (*ny)--; break;
+        case BAS: (*ny)++; break;
+        case GAUCHE: (*nx)--; break;
+        case DROITE: (*nx)++; break;
+    }
+}
+
+static Direction oppose(Direction d)
+{
+    switch (d) {
+        case HAUT: return BAS;
+        case BAS: return HAUT;
+        case GAUCHE: return DROITE;
+        default: return GAUCHE;
+    }
+}
+
+static void sauvegarder(void);
+
+static ObjetCarte *objet_en(int x, int y)
+{
+    for (int i = 0; i < carte.nb_objets; i++)
+        if (carte.objets[i].x == x && carte.objets[i].y == y) {
+            ObjetCarte *o = &carte.objets[i];
+            // une porte déjà ouverte n'est plus un objet : on passe simplement
+            if ((o->type == OBJ_PORTE_HEURE || o->type == OBJ_PORTE_CODE)
+                && case_de(x, y) == 'O')
+                return NULL;
+            return o;
+        }
+    return NULL;
+}
+
+static bool utiliser_objet(int x, int y)
+{
+    ObjetCarte *o = objet_en(x, y);
+    if (case_de(x, y) == 'S' && !o) {
+        sauvegarder();
+        return true;
+    }
+    if (!o) return false;
+    char f[NOM_MAX];
+    switch (o->type) {
+    case OBJ_PANNEAU:
+        dialogue_lancer(o->scene, ETQ_PNJ);
+        return true;
+    case OBJ_COFFRE:
+        snprintf(f, sizeof(f), "coffre_%s", o->id);
+        if (drapeau(f)) return true;           // déjà ouvert
+        drapeau_lever(f);
+        sac_ajouter(o->objet);
+        bloc_poser(x, y, T_COFFRE_OUVERT);
+        {
+            char msg[80];
+            snprintf(msg, sizeof(msg), "Objet obtenu : %s", o->objet);
+            toast(msg);
+        }
+        dialogue_lancer(o->scene, ETQ_PNJ);
+        return true;
+    case OBJ_PORTE_HEURE:
+        if (heure_est(o->heure, o->minute) && o->evenement[0])
+            script_lancer(o->evenement);
+        else
+            dialogue_lancer(o->scene, ETQ_PNJ);
+        return true;
+    case OBJ_PORTE_CODE:
+        clavier.actif = true;
+        clavier.n = 0;
+        clavier.porte = o;
+        dessiner_panneau();
+        return true;
+    }
+    return false;
+}
+
+static void agir(void)
+{
+    int x, y;
+    voisin(joueur.gx, joueur.gy, joueur.dir, &x, &y);
+    int ox = x, oy = y;
+    // on peut parler à quelqu'un à travers une barrière magique
+    if (case_de(x, y) == 'B')
+        voisin(x, y, joueur.dir, &x, &y);
+    int i;
+    PnjCarte *p = pnj_en(x, y, &i);
+    if (!p || p->action == PNJ_RIEN) {
+        utiliser_objet(ox, oy);
+        return;
+    }
+    pnj[i].dir = oppose(joueur.dir);
+    dessiner_sprites();
+    if (p->action == PNJ_PARLER)
+        dialogue_lancer(p->cible, ETQ_PNJ);
+    else
+        script_lancer(p->cible);
+}
+
+static void verifier_enigme(void)
+{
+    char c = case_de(joueur.gx, joueur.gy);
+    if (!carte.enigme_ordre[0] || interrupteur_indice(c) < 0 || porte_enigme_ouverte)
+        return;
+    if (interrupteur_allume(c))
+        return;
+    sequence[nb_sequence++] = c;
+    bloc_poser(joueur.gx, joueur.gy, T_INTER_ON);
+    mini_case(joueur.gx, joueur.gy);
+    int total = strlen(carte.enigme_ordre);
+    if (sequence[nb_sequence - 1] != carte.enigme_ordre[nb_sequence - 1]) {
+        chemin.actif = false;
+        dialogue_lancer(carte.scene_erreur, ETQ_ERREUR);
+    } else if (nb_sequence == total) {
+        chemin.actif = false;
+        porte_enigme_ouverte = true;
+        changer_case(carte.porte_x, carte.porte_y, 'O');
+        char f[NOM_MAX];
+        snprintf(f, sizeof(f), "enigme_%.24s", carte.nom);
+        drapeau_lever(f);
+        dialogue_lancer(carte.scene_ok, ETQ_REUSSITE);
+    }
+}
+
+// Arrivée sur une case : sorties, déclencheurs, interrupteurs
+static void arrivee_sur_case(void)
+{
+    if (case_de(joueur.gx, joueur.gy) == 'w') {
+        char f[48];   // au plus 7 + 12 + 6 = 25 caractères (< NOM_MAX)
+        snprintf(f, sizeof(f), "secret_%.12s_%d_%d", carte.nom, joueur.gx & 63, joueur.gy & 63);
+        if (!drapeau(f)) {
+            drapeau_lever(f);
+            toast("Passage secret découvert !");
+        }
+    }
+    for (int i = 0; i < carte.nb_sorties; i++)
+        if (carte.sorties[i].x == joueur.gx && carte.sorties[i].y == joueur.gy) {
+            char c[NOM_MAX], e[16];
+            snprintf(c, sizeof(c), "%s", carte.sorties[i].carte);
+            snprintf(e, sizeof(e), "%s", carte.sorties[i].entree);
+            chemin.actif = false;
+            charger_carte(c, e);
+            return;
+        }
+    if (!script.actif)
+        for (int i = 0; i < carte.nb_decl; i++)
+            if (carte.decl[i].x == joueur.gx && carte.decl[i].y == joueur.gy
+                && script_lancer(carte.decl[i].evenement))
+                return;   // (un événement déjà vu ne bloque pas le déplacement)
+    verifier_enigme();
+}
+
+void exploration_fin_dialogue(int etiquette)
+{
+    if (etiquette == ETQ_ERREUR) {
+        nb_sequence = 0;
+        for (int y = 0; y < carte.h; y++)
+            for (int x = 0; x < carte.w; x++)
+                if (interrupteur_indice(carte.grille[y][x]) >= 0)
+                    bloc_poser(x, y, T_INTER_OFF);
+    }
+    dessiner_panneau();
+}
+
+void exploration_ennemi_vaincu(void)
+{
+    ennemi_vivant = false;
+}
+
+// Essaie de faire un pas. Renvoie true si le joueur touche l'ennemi.
+static bool essayer_pas(Direction d)
+{
+    joueur.dir = d;
+    int x, y;
+    voisin(joueur.gx, joueur.gy, d, &x, &y);
+    if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+        return true;
+    if (!bloquant(x, y)) {
+        int ax = joueur.gx, ay = joueur.gy;
+        joueur.gx = x;
+        joueur.gy = y;
+        joueur.pas = 16;
+        mini_case(ax, ay);
+        mini_case(x, y);
+    }
+    return false;
+}
+
+static Direction direction_vers(int x, int y, int nx, int ny)
+{
+    if (ny < y) return HAUT;
+    if (ny > y) return BAS;
+    if (nx < x) return GAUCHE;
+    return DROITE;
+}
+
+// Plus court chemin sur la grille (parcours en largeur)
+static bool calculer_chemin(int cx, int cy, bool adjacent)
+{
+    static s16 precedent[CARTE_MAX * CARTE_MAX];
+    static s16 file[CARTE_MAX * CARTE_MAX];
+    int debut = 0, fin = 0, W = carte.w, N = carte.w * carte.h;
+    for (int i = 0; i < N; i++)
+        precedent[i] = -2;
+    int depart = joueur.gy * W + joueur.gx;
+    precedent[depart] = -1;
+    file[fin++] = depart;
+    int trouve = -1;
+    while (debut < fin) {
+        int c = file[debut++];
+        int x = c % W, y = c / W;
+        bool ok = adjacent ? (abs(x - cx) + abs(y - cy) == 1) : (x == cx && y == cy);
+        if (ok) { trouve = c; break; }
+        for (int d = 0; d < 4; d++) {
+            int nx, ny;
+            voisin(x, y, (Direction)d, &nx, &ny);
+            if (nx < 0 || ny < 0 || nx >= W || ny >= carte.h) continue;
+            int n = ny * W + nx;
+            if (precedent[n] != -2 || bloquant(nx, ny)) continue;
+            precedent[n] = c;
+            file[fin++] = n;
+        }
+    }
+    if (trouve < 0)
+        return false;
+    int nb = 0;
+    for (int c = trouve; c != depart; c = precedent[c])
+        nb++;
+    chemin.nb = nb;
+    for (int c = trouve, i = nb - 1; c != depart; c = precedent[c], i--) {
+        chemin.x[i] = c % W;
+        chemin.y[i] = c / W;
+    }
+    chemin.indice = 0;
+    chemin.actif = true;
+    return true;
+}
+
+static void toucher_mini_carte(int tx, int ty)
+{
+    if (tx < mini_x || ty < mini_y) return;
+    int cx = (tx - mini_x) / mini_case_px, cy = (ty - mini_y) / mini_case_px;
+    if (cx >= carte.w || cy >= carte.h) return;
+
+    bool avait = chemin.actif && chemin.nb > 0;
+    int ax = avait ? chemin.x[chemin.nb - 1] : 0, ay = avait ? chemin.y[chemin.nb - 1] : 0;
+    chemin.actif = false;
+    if (avait) mini_case(ax, ay);
+
+    // toucher derrière une barrière = viser la personne derrière
+    int i;
+    char cc = case_de(cx, cy);
+    bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c';
+    if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
+    else if (ennemi_vivant && carte.a_ennemi && cx == carte.ennemi_x && cy == carte.ennemi_y)
+        chemin.but = BUT_COMBAT;
+    else if (cx == joueur.gx && cy == joueur.gy) { agir(); return; }
+    else chemin.but = BUT_ALLER;
+    chemin.cible_x = cx;
+    chemin.cible_y = cy;
+
+    if (chemin.but == BUT_PARLER) {
+        // case libre la plus proche face au personnage (éventuellement derrière une barrière)
+        for (int d = 0; d < 4; d++) {
+            int bx, by;
+            voisin(cx, cy, (Direction)d, &bx, &by);
+            if (case_de(bx, by) == 'B') {
+                int fx, fy;
+                voisin(bx, by, (Direction)d, &fx, &fy);
+                if (!bloquant(fx, fy) || (fx == joueur.gx && fy == joueur.gy)) {
+                    chemin.cible_x = bx; // on vise la barrière
+                    chemin.cible_y = by;
+                    break;
+                }
+            }
+        }
+    }
+    bool adjacent = chemin.but != BUT_ALLER;
+    if (adjacent && abs(joueur.gx - chemin.cible_x) + abs(joueur.gy - chemin.cible_y) == 1) {
+        chemin.nb = 0;
+        chemin.indice = 0;
+        chemin.actif = true;
+    } else if (!calculer_chemin(chemin.cible_x, chemin.cible_y, adjacent)) {
+        return;
+    }
+    if (chemin.nb > 0)
+        mini_case(chemin.x[chemin.nb - 1], chemin.y[chemin.nb - 1]);
+}
+
+static bool suivre_chemin(void)
+{
+    if (chemin.indice < chemin.nb) {
+        int nx = chemin.x[chemin.indice], ny = chemin.y[chemin.indice];
+        if (bloquant(nx, ny)) { chemin.actif = false; return false; }
+        chemin.indice++;
+        return essayer_pas(direction_vers(joueur.gx, joueur.gy, nx, ny));
+    }
+    chemin.actif = false;
+    joueur.dir = direction_vers(joueur.gx, joueur.gy, chemin.cible_x, chemin.cible_y);
+    if (chemin.but == BUT_PARLER)
+        agir();
+    else if (chemin.but == BUT_COMBAT)
+        return essayer_pas(joueur.dir);
+    return false;
+}
+
+// ===========================================================================
+// Scènes scriptées : cartes/evenements.txt
+// ===========================================================================
+static const char *chercher_evenement(const char *nom, const char **fin)
+{
+    for (int f = 0; f < textes_cartes_nb; f++) {
+        if (strcmp(textes_cartes[f].nom, "evenements"))
+            continue;
+        const char *p = textes_cartes[f].contenu;
+        size_t l = strlen(nom);
+        while (*p) {
+            if (p[0] == '=' && p[1] == '=') {
+                const char *q = p + 2;
+                while (*q == ' ') q++;
+                if (!strncmp(q, nom, l) && (q[l] == '\n' || q[l] == '\r' || q[l] == ' '
+                                            || q[l] == 0)) {
+                    const char *debut = strchr(q, '\n');
+                    if (!debut) return NULL;
+                    debut++;
+                    const char *e = debut;
+                    while (*e && !(e[0] == '=' && e[1] == '=')) {
+                        const char *n = strchr(e, '\n');
+                        e = n ? n + 1 : e + strlen(e);
+                    }
+                    *fin = e;
+                    return debut;
+                }
+            }
+            const char *n = strchr(p, '\n');
+            p = n ? n + 1 : p + strlen(p);
+        }
+    }
+    return NULL;
+}
+
+static bool script_lancer(const char *nom)
+{
+    const char *fin;
+    const char *p = chercher_evenement(nom, &fin);
+    if (!p) return false;
+    script.nb = 0;
+    while (p < fin && script.nb < SCRIPT_MAX_LIGNES) {
+        const char *n = strchr(p, '\n');
+        int l = n ? (int)(n - p) : (int)strlen(p);
+        if (l > 63) l = 63;
+        char *d = script.lignes[script.nb];
+        memcpy(d, p, l);
+        d[l] = 0;
+        if (l && d[l - 1] == '\r') d[--l] = 0;
+        if (l && d[0] != '#')
+            script.nb++;
+        p = n ? n + 1 : fin;
+    }
+    // conditions en tête : « si DRAPEAU » / « si_pas DRAPEAU »
+    script.pc = 0;
+    while (script.pc < script.nb) {
+        char a[16], b[NOM_MAX];
+        if (sscanf(script.lignes[script.pc], "%15s %31s", a, b) != 2) break;
+        if (!strcmp(a, "si")) { if (!drapeau(b)) return false; }
+        else if (!strcmp(a, "si_pas")) { if (drapeau(b)) return false; }
+        else break;
+        script.pc++;
+    }
+    script.actif = true;
+    script.attente = 0;
+    script.attend_dialogue = false;
+    script.attend_acteur = NULL;
+    chemin.actif = false;
+    return true;
+}
+
+static Acteur *acteur(const char *id)
+{
+    if (!strcmp(id, "joueur")) return &joueur;
+    for (int i = 0; i < carte.nb_pnj; i++)
+        if (!strcmp(carte.pnj[i].id, id))
+            return &pnj[i];
+    return NULL;
+}
+
+static void script_maj(void)
+{
+    if (script.flash > 0) {
+        script.flash--;
+        int f = script.flash > 15 ? 30 - script.flash : script.flash;
+        setBrightness(3, f);   // vers le blanc puis retour
+        if (script.flash > 0) return;
+    }
+    while (script.actif) {
+        if (script.attente > 0) { script.attente--; return; }
+        if (script.attend_dialogue) {
+            if (dialogue_actif()) return;
+            script.attend_dialogue = false;
+        }
+        if (script.attend_acteur) {
+            if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
+                return;
+            script.attend_acteur = NULL;
+        }
+        if (script.pc >= script.nb) { script.actif = false; dessiner_panneau(); return; }
+
+        char m[5][NOM_MAX] = { { 0 } };
+        int n = sscanf(script.lignes[script.pc++], "%31s %31s %31s %31s %31s", m[0], m[1],
+                       m[2], m[3], m[4]);
+        if (n <= 0) continue;
+        const char *c = m[0];
+        if (!strcmp(c, "dialogue")) {
+            dialogue_lancer(m[1], ETQ_SCRIPT);
+            script.attend_dialogue = true;
+            return;
+        } else if (!strcmp(c, "attendre")) {
+            script.attente = atoi(m[1]);
+        } else if (!strcmp(c, "deplacer")) {          // deplacer ID DIRECTION CASES
+            Acteur *a = acteur(m[1]);
+            Direction d;
+            if (a && direction_lire(m[2], &d)) {
+                a->dir = d;
+                a->a_parcourir = atoi(m[3]);
+                script.attend_acteur = a;
+            }
+        } else if (!strcmp(c, "regarder")) {          // regarder ID DIRECTION
+            Acteur *a = acteur(m[1]);
+            Direction d;
+            if (a && direction_lire(m[2], &d)) a->dir = d;
+            dessiner_sprites();
+        } else if (!strcmp(c, "apparaitre") || !strcmp(c, "cacher")) {
+            Acteur *a = acteur(m[1]);
+            if (a && a != &joueur) a->visible = (c[0] == 'a');
+            dessiner_sprites();
+        } else if (!strcmp(c, "tuile")) {             // tuile X Y CARACTERE
+            changer_case(atoi(m[1]), atoi(m[2]), m[3][0]);
+            mini_case(atoi(m[1]), atoi(m[2]));
+        } else if (!strcmp(c, "drapeau")) {
+            drapeau_lever(m[1]);
+        } else if (!strcmp(c, "secousse")) {
+            secousse = atoi(m[1]);
+        } else if (!strcmp(c, "flash")) {
+            script.flash = 30;
+            return;
+        } else if (!strcmp(c, "groupe_ajouter")) {
+            int p = carte_perso_par_nom(m[1]);
+            if (p >= 0 && nb_groupe < MAX_GROUPE) groupe[nb_groupe++] = p;
+            dessiner_panneau();
+        } else if (!strcmp(c, "aller")) {              // aller CARTE ENTREE
+            script.actif = false;
+            charger_carte(m[1], m[2]);
+            return;
+        } else if (!strcmp(c, "positionner")) {       // positionner ID X Y
+            Acteur *a = acteur(m[1]);
+            if (a) {
+                a->gx = atoi(m[2]); a->gy = atoi(m[3]);
+                a->px = a->gx * 16; a->py = a->gy * 16;
+                a->pas = 0; a->a_parcourir = 0;
+                if (a == &joueur) historique_remplir();
+            }
+            dessiner_sprites();
+        } else if (!strcmp(c, "cloches")) {           // cloches COUPS
+            cloches_sonner(atoi(m[1]));
+        } else if (!strcmp(c, "objet")) {             // objet NOM (avec espaces)
+            const char *nom = script.lignes[script.pc - 1] + 5;
+            while (*nom == ' ') nom++;
+            sac_ajouter(nom);
+            char msg[80];
+            snprintf(msg, sizeof(msg), "Objet obtenu : %s", nom);
+            toast(msg);
+        } else if (!strcmp(c, "sauvegarder")) {
+            sauvegarder();
+        } else if (!strcmp(c, "retour_titre")) {
+            script.actif = false;
+            demande_titre = true;
+            return;
+        } else if (!strcmp(c, "fin")) {
+            script.actif = false;
+            dessiner_panneau();
+            return;
+        }
+    }
+}
+
+// Déplacement d'un personnage d'une case (2 px par image)
+static bool avancer(Acteur *a, bool est_joueur)
+{
+    if (a->pas == 0 && a->a_parcourir > 0) {
+        int x, y;
+        voisin(a->gx, a->gy, a->dir, &x, &y);
+        int ax = a->gx, ay = a->gy;
+        a->gx = x; a->gy = y;
+        a->pas = 16;
+        a->a_parcourir--;
+        mini_case(ax, ay);
+        mini_case(x, y);
+    }
+    if (a->pas == 0)
+        return false;
+    switch (a->dir) {
+        case HAUT: a->py -= 2; break;
+        case BAS: a->py += 2; break;
+        case GAUCHE: a->px -= 2; break;
+        case DROITE: a->px += 2; break;
+    }
+    a->pas -= 2;
+    if (est_joueur) {
+        histo_tete = (histo_tete + 1) % HISTO;
+        histo[histo_tete].x = a->px;
+        histo[histo_tete].y = a->py;
+        histo[histo_tete].dir = a->dir;
+    }
+    return a->pas == 0;
+}
+
+// ===========================================================================
+// Mise à jour (une fois par image)
+// ===========================================================================
+ResultatExplo exploration_maj(void)
+{
+    anim++;
+    if (banniere > 0 && --banniere == 0)
+        surf_rect(&ecran_haut, 0, 150, ECRAN_L, 36, TRANSPARENT);
+    if (secousse > 0) secousse--;
+    if (toast_duree > 0 && --toast_duree == 0)
+        surf_rect(&ecran_haut, 0, 4, ECRAN_L, 24, TRANSPARENT);
+
+    if (demande_titre) {
+        demande_titre = false;
+        return EXPLO_RETOUR_TITRE;
+    }
+
+    // --- clavier à code ---
+    if (clavier.actif) {
+        int lg = strlen(clavier.porte->code);
+        int touche = -1;
+        if (entrees.touche)
+            for (int i = 0; i < 12; i++) {
+                Bouton b = touche_clavier(i);
+                if (bouton_touche(&b, entrees.tx, entrees.ty)) touche = i;
+            }
+        if (entrees.appuis & KEY_B) touche = 9;
+        if (touche >= 0 && touche != 9 && touche != 11 && clavier.n < lg) {
+            clavier.saisie[clavier.n++] = (touche == 10) ? '0' : (char)('1' + touche);
+            dessiner_panneau();
+        } else if (touche == 9) {                     // effacer / quitter
+            if (clavier.n > 0) clavier.n--;
+            else clavier.actif = false;
+            dessiner_panneau();
+        } else if (touche == 11 || (clavier.n == lg && (entrees.appuis & KEY_A))) {
+            clavier.saisie[clavier.n] = 0;
+            bool bon = !strcmp(clavier.saisie, clavier.porte->code);
+            ObjetCarte *porte = clavier.porte;
+            clavier.actif = false;
+            dessiner_panneau();
+            if (bon) script_lancer(porte->evenement);
+            else dialogue_lancer(porte->scene, ETQ_PNJ);
+        }
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- écran tactile (pas pendant une scène) ---
+    if (entrees.touche && !script.actif) {
+        if (panneau_infos) {
+            if (menu_console) {
+                menu_console = false;
+            } else if (bouton_touche(&b_menu_console, entrees.tx, entrees.ty)) {
+                menu_console = true;
+            } else if (bouton_touche(&b_menu_retour, entrees.tx, entrees.ty)) {
+                panneau_infos = false;
+            } else if (bouton_touche(&b_menu_titre, entrees.tx, entrees.ty)) {
+                panneau_infos = false;
+                return EXPLO_RETOUR_TITRE;   // (la partie n'est pas sauvegardée)
+            }
+            dessiner_panneau();
+        } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {
+            panneau_infos = true;
+            menu_console = false;
+            chemin.actif = false;
+            dessiner_panneau();
+        } else if (bouton_touche(&b_agir, entrees.tx, entrees.ty)) {
+            chemin.actif = false;
+            if (joueur.pas == 0) agir();
+        } else {
+            toucher_mini_carte(entrees.tx, entrees.ty);
+        }
+    }
+    if (entrees.maintenues & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
+        chemin.actif = false;
+    if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
+        panneau_infos = !panneau_infos;
+        menu_console = false;
+        chemin.actif = false;
+        dessiner_panneau();
+    } else if (panneau_infos && (entrees.appuis & KEY_B)) {
+        panneau_infos = false;
+        dessiner_panneau();
+    }
+
+    // --- personnages non joueurs en mouvement (scènes) ---
+    for (int i = 0; i < carte.nb_pnj; i++)
+        avancer(&pnj[i], false);
+
+    bool combat = false;
+    if (joueur.pas > 0 || joueur.a_parcourir > 0) {
+        if (avancer(&joueur, true) && !script.actif)
+            arrivee_sur_case();
+    } else if (script.actif) {
+        script_maj();
+    } else if (!dialogue_actif() && !panneau_infos) {
+        u32 k = entrees.maintenues;
+        if (entrees.appuis & KEY_A) agir();
+        else if (k & KEY_UP) combat = essayer_pas(HAUT);
+        else if (k & KEY_DOWN) combat = essayer_pas(BAS);
+        else if (k & KEY_LEFT) combat = essayer_pas(GAUCHE);
+        else if (k & KEY_RIGHT) combat = essayer_pas(DROITE);
+        else if (chemin.actif) combat = suivre_chemin();
+    }
+    // le script avance aussi pendant que les autres personnages bougent
+    if (script.actif && (joueur.pas > 0 || joueur.a_parcourir > 0))
+        script_maj();
+
+    mettre_a_jour_camera();
+    dessiner_sprites();
+    if (combat) {
+        chemin.actif = false;
+        return EXPLO_COMBAT;
+    }
+    return EXPLO_RIEN;
+}
+
+// ===========================================================================
+// Sauvegarde
+// ===========================================================================
+static void sauvegarder(void)
+{
+    FILE *f = sauvegarde_ouvrir(true);
+    if (!f) {
+        toast("Sauvegarde impossible : carte SD introuvable");
+        return;
+    }
+    fprintf(f, "angel_life_broken 1\n");
+    fprintf(f, "carte %s\n", carte.nom);
+    fprintf(f, "position %d %d %d\n", joueur.gx, joueur.gy, (int)joueur.dir);
+    fprintf(f, "chef %d\n", (int)chef);
+    for (int i = 0; i < nb_groupe; i++)
+        fprintf(f, "groupe %d\n", (int)groupe[i]);
+    for (int i = 0; i < drapeaux_nb(); i++)
+        fprintf(f, "drapeau %s\n", drapeau_n(i));
+    for (int i = 0; i < sac_nb(); i++)
+        fprintf(f, "objet %s\n", sac_objet(i));
+    bool ok = fclose(f) == 0;
+    toast(ok ? "Partie sauvegardée" : "Erreur pendant la sauvegarde");
+}
+
+bool exploration_charger_sauvegarde(void)
+{
+    FILE *f = sauvegarde_ouvrir(false);
+    if (!f) return false;
+    char ligne[96], nom_carte[NOM_MAX] = "";
+    int x = -1, y = -1, d = BAS;
+    drapeaux_effacer();
+    sac_vider();
+    nb_groupe = 0;
+    chef = P_XAVIER;
+    while (fgets(ligne, sizeof(ligne), f)) {
+        ligne[strcspn(ligne, "\r\n")] = 0;
+        if (!strncmp(ligne, "carte ", 6)) snprintf(nom_carte, sizeof(nom_carte), "%.31s", ligne + 6);
+        else if (!strncmp(ligne, "position ", 9)) sscanf(ligne + 9, "%d %d %d", &x, &y, &d);
+        else if (!strncmp(ligne, "chef ", 5)) chef = atoi(ligne + 5);
+        else if (!strncmp(ligne, "groupe ", 7) && nb_groupe < MAX_GROUPE)
+            groupe[nb_groupe++] = atoi(ligne + 7);
+        else if (!strncmp(ligne, "drapeau ", 8)) drapeau_lever(ligne + 8);
+        else if (!strncmp(ligne, "objet ", 6)) sac_ajouter(ligne + 6);
+    }
+    fclose(f);
+    if (!nom_carte[0]) return false;
+    script.actif = false;
+    demande_titre = false;
+    charger_carte(nom_carte, "");
+    if (x >= 0) {
+        joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;
+        joueur.px = x * 16; joueur.py = y * 16;
+        historique_remplir();
+        exploration_reprendre();
+    }
+    return true;
+}

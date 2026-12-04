@@ -1,0 +1,21 @@
+# Prison des âmes — Sanctuaire des cloches (PROPOSITION, récompense de l'énigme de 18h00)
+lieu: Prison des âmes — Sanctuaire des cloches
+entree sud 8 10 haut
+sortie 8 11 prison_cour tour
+au_chargement sanctuaire_arrivee
+panneau 5 1 sanctuaire_plaque
+coffre sanctuaire 8 2 coffre_sanctuaire Cloche d'argent
+
+== grille
+################
+###t#q#t####t###
+#,,,,,,,c,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,s,,RRRR,,s,,#
+#,,,,,RRRR,,,,,#
+#,,,,,RRRR,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+########O#######

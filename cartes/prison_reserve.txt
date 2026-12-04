@@ -1,0 +1,20 @@
+# Prison des âmes — Réserve des archives (PROPOSITION)
+lieu: Prison des âmes — Réserve des archives
+entree sud 8 10 haut
+sortie 8 11 prison_archives reserve
+coffre reserve 8 4 coffre_reserve Éclat d'âme
+panneau 14 2 reserve_etagere
+
+== grille
+################
+###t########t###
+#XXX,,,,,,,,,,e#
+#,,,,,,,,,,,,,e#
+#,,,,,,,c,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,XX,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+########O#######

@@ -1,0 +1,35 @@
+# Prison des âmes — Archives (PROPOSITION)
+lieu: Prison des âmes — Archives
+entree ouest 1 9 droite
+entree reserve 12 2 bas
+sortie 0 9 prison_2_hall est
+si reserve_ouverte tuile 12 1 O
+sortie 12 1 prison_reserve sud
+au_chargement archives_arrivee
+pnj archiviste P_GARDIEN 18 9 gauche parler archives_archiviste
+panneau 10 1 archives_plaque
+panneau 5 4 livre_registre
+panneau 16 7 livre_ecole
+panneau 7 12 livre_ames
+panneau 18 15 livre_cloches
+porte_code 12 1 1800 archives_code_faux archives_code_ok
+
+== grille
+########################
+####t#####q#K######t####
+#,,,,,,,,,,,,,,,,,,,,,X#
+#,,,,,,,,,,,,,,,,,,,,,X#
+#,,eeeeeee,,,,eeeeeee,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,eeeeeee,,,,eeeeeee,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+O,,,,,,,,,kkkk,,,,,,,,,#
+#,,,,,,,,,kkkk,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,eeeeeee,,,,eeeeeee,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,eeeeeee,,,,eeeeeee,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

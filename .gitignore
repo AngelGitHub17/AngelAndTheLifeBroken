@@ -1,0 +1,14 @@
+# Fichiers produits par la compilation (régénérés par « make »)
+build/
+source/gen/
+*.nds
+*.elf
+*.sav
+
+# Python
+__pycache__/
+*.pyc
+
+# Système
+.DS_Store
+Thumbs.db

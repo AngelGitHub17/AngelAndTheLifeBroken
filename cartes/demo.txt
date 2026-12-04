@@ -1,0 +1,21 @@
+# Zone de test : énigme des interrupteurs et combat (démo technique)
+lieu: Zone de test
+entree depart 1 4 bas
+au_chargement intro_demo
+pnj angel P_ANGEL_ANGE 4 3 bas parler pnj_indice
+enigme 213 porte 7 7 ok enigme_reussie erreur enigme_erreur
+ennemi 7 9
+
+== grille
+####t######t####
+#.....b......fb#
+#.f............#
+#........1.....#
+#..............#
+#..2.......3...#
+#.....f......f.#
+###t###D####t###
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+################

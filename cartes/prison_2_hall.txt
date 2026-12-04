@@ -1,0 +1,38 @@
+# Prison des âmes — 2. Hall des gardiens
+lieu: Prison des âmes — Hall des gardiens
+entree sud 13 16 haut
+entree nord 13 2 bas
+entree ouest 1 9 droite
+entree est 26 9 gauche
+sortie 13 17 prison_1_parvis portail
+sortie 13 1 prison_3_couloir sud
+sortie 0 9 prison_quartiers est
+sortie 27 9 prison_archives ouest
+au_chargement prison_hall_arrivee
+pnj gardien_hall P_GARDIEN 16 6 gauche parler prison_hall_gardien
+pnj gardien_hall2 P_GARDIEN 8 12 droite parler prison_hall_gardien2
+panneau 11 1 hall_plaque_reglement
+panneau 15 1 hall_plaque_plan
+panneau 9 3 hall_statue
+panneau 18 3 hall_statue
+coffre reduit_hall 24 14 coffre_reduit_hall Éclat d'âme
+
+== grille
+############################
+####t####t#q#O#q##t####t####
+#,XX,,,,,,,,,kk,,,,,,,,,,ee#
+#,X,,,,,,s,,,kk,,,s,,,,,,,,#
+#,,,p,,,,,,,,kk,,,,,,,,p,,,#
+#,,,,,,,,,,,,kk,,,,,,,,,,,,#
+#,,,,,,,,,,,,kk,,,,,,,,,,,,#
+#,,,,,,,,,,,,kk,,,,,,,,,,,,#
+#,,,p,,,,,,,,kk,,,,,,,,p,,,#
+O,,,,,,,,,,,,kk,,,,,,,,,,,,O
+#,,,,,,,,,,,,kk,,,,,,,,,,,,#
+#,,,,,,,,,,,,kk,,,,,,,,,,,,#
+#,,,p,,,,,,,,kk,,,,,########
+#,,,,,,,,,,,,kk,,,,,#,,,,,##
+#,,,,,,,,,,,,kk,,,,,w,,,c,##
+#,S,,,,,,,,,,kk,,,,,#,,,,,##
+#,,,,,,,,,,,,kk,,,,,########
+#############O##############

@@ -1,0 +1,35 @@
+# Prison des âmes — 6. Salle des sceaux
+lieu: Prison des âmes — Salle des sceaux
+entree sud 8 12 haut
+sortie 8 13 prison_4_isolement nord
+panneau 4 1 sceaux_plaque
+pnj seth P_SETH 8 5 bas
+pnj gardien_sceaux P_GARDIEN 11 8 gauche
+si_pas seth_vu cacher seth
+si_pas seth_vu cacher gardien_sceaux
+si seth_libere cacher seth
+si seth_libere cacher gardien_sceaux
+si seth_vu si_pas seth_libere declencheur 5 10 scellement
+si seth_vu si_pas seth_libere declencheur 6 10 scellement
+si seth_vu si_pas seth_libere declencheur 7 10 scellement
+si seth_vu si_pas seth_libere declencheur 8 10 scellement
+si seth_vu si_pas seth_libere declencheur 9 10 scellement
+si seth_vu si_pas seth_libere declencheur 10 10 scellement
+si seth_vu si_pas seth_libere declencheur 11 10 scellement
+si seth_vu si_pas seth_libere declencheur 12 10 scellement
+
+== grille
+##################
+##t#q##t##t####t##
+#,,,,,,,,,,,,,,,,#
+#,p,,,,,,,,,,,,p,#
+#,,,,,,RRRR,,,,,,#
+#,,,,,,RRRR,,,,,,#
+#,,,,,,RRRR,,,,,,#
+#,,,,,,RRRR,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,p,,,,,,,,,,,,p,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+########O#########

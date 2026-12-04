@@ -1,0 +1,28 @@
+# Prison des âmes — 4. Quartier d'isolement (cellule de Seth)
+lieu: Prison des âmes — Quartier d'isolement
+entree est 18 6 gauche
+entree nord 11 2 bas
+sortie 19 6 prison_3_couloir ouest
+sortie 11 1 prison_6_salle_des_sceaux sud
+pnj seth P_SETH 2 4 bas evenement seth_rencontre
+pnj gardien_escorte P_GARDIEN 18 7 gauche
+cacher gardien_escorte
+si seth_vu cacher seth
+si seth_vu tuile 2 5 x
+si seth_vu tuile 11 1 O
+
+== grille
+####################
+####t######D####t###
+#CCC#CCC#,,,,,,,,,,#
+#CCC#CCC#,,,,,,,,,,#
+#CCC#CCC#,,,,,,,,,,#
+##B###B##,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,O
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,p,,,,,,,,,,,,p,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,S,#
+####################

@@ -1,0 +1,104 @@
+// Cartes du jeu, décrites dans cartes/*.txt (voir cartes/LISEZMOI.txt).
+#pragma once
+#include <stdbool.h>
+
+#define CARTE_MAX 32        // 32 x 32 cases de 16 px au maximum (512 x 512 px)
+#define NOM_MAX 32
+#define CARTE_MAX_PNJ 12
+#define CARTE_MAX_SORTIES 8
+#define CARTE_MAX_ENTREES 8
+#define CARTE_MAX_DECL 24
+#define CARTE_MAX_OBJETS 16
+
+typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
+
+typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
+
+typedef struct {
+    char id[16];
+    int perso;                // Personnage (gen/gfx_personnages.h)
+    int x, y;
+    Direction dir;
+    ActionPnj action;
+    char cible[NOM_MAX];      // scène (PARLER) ou événement (EVENEMENT)
+    bool visible;
+} PnjCarte;
+
+typedef struct {
+    int x, y;
+    char carte[NOM_MAX];
+    char entree[16];
+} Sortie;
+
+typedef struct {
+    char nom[16];
+    int x, y;
+    Direction dir;
+} Entree;
+
+typedef struct {
+    int x, y;
+    char evenement[NOM_MAX];
+} Declencheur;
+
+typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE } TypeObjet;
+
+typedef struct {
+    TypeObjet type;
+    char id[16];
+    int x, y;
+    char scene[NOM_MAX];      // texte affiché (coffre, panneau, porte fermée)
+    char evenement[NOM_MAX];  // événement lancé à l'ouverture (portes)
+    char objet[48];           // objet obtenu (coffre)
+    int heure, minute;        // porte à heure
+    char code[8];             // porte à code
+} ObjetCarte;
+
+typedef struct {
+    char nom[NOM_MAX];        // nom du fichier (sans .txt)
+    char lieu[64];            // nom affiché du lieu
+    int w, h;
+    char grille[CARTE_MAX][CARTE_MAX + 1];
+    PnjCarte pnj[CARTE_MAX_PNJ];
+    int nb_pnj;
+    Sortie sorties[CARTE_MAX_SORTIES];
+    int nb_sorties;
+    Entree entrees[CARTE_MAX_ENTREES];
+    int nb_entrees;
+    Declencheur decl[CARTE_MAX_DECL];
+    int nb_decl;
+    char au_chargement[NOM_MAX];   // événement lancé à l'arrivée sur la carte
+    ObjetCarte objets[CARTE_MAX_OBJETS];
+    int nb_objets;
+    // énigme des interrupteurs (zone de test)
+    char enigme_ordre[8];
+    int porte_x, porte_y;
+    char scene_ok[NOM_MAX], scene_erreur[NOM_MAX];
+    // ennemi (zone de test)
+    bool a_ennemi;
+    int ennemi_x, ennemi_y;
+} Carte;
+
+// Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont
+// appliquées que si le drapeau est levé (« si_pas » : s'il ne l'est pas).
+bool carte_charger(Carte *c, const char *nom);
+
+int carte_perso_par_nom(const char *nom); // "P_XAVIER" -> P_XAVIER, -1 sinon
+bool direction_lire(const char *mot, Direction *d);
+
+// Drapeaux de l'histoire (événements déjà vus...)
+bool drapeau(const char *nom);
+void drapeau_lever(const char *nom);
+void drapeaux_effacer(void);
+int drapeaux_nb(void);
+const char *drapeau_n(int i);
+
+// Objets du sac
+#define MAX_OBJETS_SAC 32
+void sac_ajouter(const char *nom);
+int sac_nb(void);
+const char *sac_objet(int i);
+void sac_vider(void);
+
+// Comptage des secrets et coffres sur toutes les cartes (pour le menu)
+void carte_compter_secrets(int *passages, int *coffres);

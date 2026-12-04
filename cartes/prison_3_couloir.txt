@@ -1,0 +1,34 @@
+# Prison des âmes — 3. Couloir des cellules
+lieu: Prison des âmes — Couloir des cellules
+entree sud 15 9 haut
+entree nord 15 1 bas
+entree ouest 1 5 droite
+entree est 30 5 gauche
+sortie 15 10 prison_2_hall nord
+sortie 15 0 prison_cour sud
+sortie 31 5 prison_5_haute_securite ouest
+sortie 0 5 prison_4_isolement est
+si nox_evade tuile 0 5 O
+au_chargement couloir_arrivee
+panneau 13 4 couloir_plaque
+pnj detenu1 P_DETENU 3 2 bas parler prison_couloir_detenu
+pnj detenu2 P_DETENU 9 2 bas parler couloir_detenu2
+pnj detenu3 P_DETENU 12 2 bas parler couloir_detenu3
+pnj detenu4 P_DETENU 6 8 haut parler couloir_detenu4
+pnj detenu5 P_DETENU 19 8 haut parler couloir_detenu5
+pnj detenu6 P_DETENU 25 2 bas parler couloir_detenu6
+pnj detenu7 P_DETENU 28 8 haut parler couloir_detenu7
+
+== grille
+###############O################
+##CC#CC#CC#CC##,##CC#CC#CC#CC###
+##CC#CC#CC#CC##,##CC#CC#CC#CC###
+##BB#BB#BB#BB##,##BB#BB#BB#BB###
+#,,,,,,,,,,,,q,,,,,,,,,,,,,,,,,#
+D,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##BB#BB#BB#BB##,##BB#BB#BB#BB###
+##CC#CC#CC#CC##,##CC#CC#CC#CC###
+##CC#CC#CC#CC##,##CC#CC#CC#CC###
+###############O################
+################################

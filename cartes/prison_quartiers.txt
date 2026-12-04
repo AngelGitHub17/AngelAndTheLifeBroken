@@ -1,0 +1,34 @@
+# Prison des âmes — Quartiers des gardiens (PROPOSITION)
+lieu: Prison des âmes — Quartiers des gardiens
+entree est 22 6 gauche
+sortie 23 6 prison_2_hall ouest
+au_chargement quartiers_arrivee
+pnj gardien_q1 P_GARDIEN 14 12 haut parler quartiers_gardien1
+pnj gardien_q2 P_GARDIEN 19 4 gauche parler quartiers_gardien2
+panneau 4 1 saison_automne
+panneau 8 1 saison_printemps
+panneau 12 1 saison_hiver
+panneau 16 1 saison_ete
+panneau 20 1 quartiers_enigme
+enigme 1234 porte 5 9 ok quartiers_enigme_ok erreur quartiers_enigme_erreur
+si enigme_prison_quartiers tuile 5 9 O
+coffre armurerie 3 12 coffre_armurerie Éclat d'âme
+coffre note_gardien 21 13 coffre_note_gardien Note d'un gardien
+
+== grille
+########################
+##t#q###q###q###q###q#t#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,3,,,1,,,4,,,2,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,O
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#####D#########,,#######
+#XX,,,,ee#,,,,,,,,,,,,e#
+#,,,,,,,,#,X,X,,,,X,X,e#
+#,,c,,,,,#,,,,,,,,,,,,,#
+#,,,,,,,,#,,,,,,,,,,,c,#
+#,,,,,,,,#,,,,,,,,,,,,,#
+########################

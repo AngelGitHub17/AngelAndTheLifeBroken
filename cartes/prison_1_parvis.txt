@@ -1,0 +1,38 @@
+# Prison des âmes — 1. Parvis et grand portail scellé
+lieu: Prison des âmes — Parvis
+entree depart 16 20 haut
+entree portail 16 2 bas
+sortie 16 1 prison_2_hall sud
+au_chargement prison_arrivee
+pnj gardien_portail P_GARDIEN 18 2 bas parler prison_garde_parvis
+pnj gardien_jardin P_GARDIEN 20 12 gauche parler prison_garde_jardin
+panneau 14 1 parvis_plaque_gauche
+panneau 18 1 parvis_plaque_droite
+panneau 8 3 parvis_statue
+panneau 24 3 parvis_statue
+coffre jardin 2 19 coffre_jardin Éclat d'âme
+coffre recoin_parvis 28 15 coffre_recoin_parvis Éclat d'âme
+
+== grille
+################################
+####t#####t###q#O#q###t####t####
+#..............,,,.............#
+#..f....s......,,,......s......#
+#..........f...,,,..........f..#
+#..............,,,..p......p...#
+#bbbbbbbbbb..b.,,,.............#
+#............b.,,,....f........#
+#.....f......b.,,,.............#
+#............b.,,,..p......p...#
+#...bbbbbbbbbb.,,,.............#
+#............b.,,,.......f.....#
+#........f...b.,,,.............#
+#............b.,,,...f..########
+#bbbbbbbbbb..b.,,,......#,,,,,##
+#............b.,,,......w,,,c,##
+#....f.......b.,,,.f....#,f,,,##
+#............b.,,,......#,,,,,##
+#..........f.b.,,,.....f########
+#.c..........b.,,,.S...........#
+#............b.,,,.............#
+################################

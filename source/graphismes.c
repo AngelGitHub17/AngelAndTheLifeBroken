@@ -1,0 +1,235 @@
+#include "graphismes.h"
+#include "gen/gfx_sprites16.h"
+#include "gen/gfx_sprites32.h"
+
+static int bg0;
+static u16 *carte;
+#define TUILE_S32_DEBUT (GFX_SPRITES16_COUNT * 4)
+#define TUILE_PERSOS_DEBUT 64          // 2 Ko : après les petits sprites
+#define TUILES_PAR_PERSO 64            // 32x64 en 256 couleurs = 2 Ko (unités de 32 octets)
+#define OAM_PETITS 32                  // les petits sprites utilisent 32..95
+#define OAM_OMBRES 16                  // ombres des personnages : 16..31
+#define TUILE_OMBRE 60                 // ombre 16x8 (2 tuiles)
+
+typedef struct {
+    int emplacement, perso, image, x, y, ombre_x, ombre_y;
+    bool miroir;
+} Dessin;
+
+static Dessin dessins[PERSO_EMPLACEMENTS];
+static int nb_dessins;
+static int vram_perso[PERSO_EMPLACEMENTS], vram_image[PERSO_EMPLACEMENTS];
+static bool vram_a_copier[PERSO_EMPLACEMENTS];
+
+void graphismes_init(void)
+{
+    // BG0 : tuiles 256 couleurs à 0 Ko, carte 32x32 à 24 Ko (avant le bitmap à 32 Ko)
+    // carte 512 x 512 (4 blocs de 2 Ko, de 24 à 32 Ko) pour les grandes salles
+    bg0 = bgInit(0, BgType_Text8bpp, BgSize_T_512x512, 12, 0);
+    bgSetPriority(bg0, 2);
+    dmaCopy(gfx_decors_tiles, bgGetGfxPtr(bg0), sizeof(gfx_decors_tiles));
+    dmaCopy(gfx_decors_pal, BG_PALETTE, sizeof(gfx_decors_pal));
+    carte = bgGetMapPtr(bg0);
+    carte_remplir(T_HERBE_1);
+
+    // Ombres semi-transparentes sous les personnages (mélange avec le décor)
+    REG_BLDCNT = BLEND_ALPHA | BLEND_DST_BG0;
+    REG_BLDALPHA = 7 | (9 << 8);
+
+    // palettes étendues : chaque personnage a sa propre palette de 256 couleurs
+    oamInit(&oamMain, SpriteMapping_1D_32, true);
+    vramSetBankF(VRAM_F_LCD);
+    for (int p = 0; p < PERSO_NB && p < 16; p++)
+        dmaCopy(gfx_personnages_pal[p], VRAM_F_EXT_SPR_PALETTE[p], 512);
+    vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
+    dmaCopy(gfx_sprites16_tiles, SPRITE_GFX, sizeof(gfx_sprites16_tiles));
+    dmaCopy(gfx_sprites32_tiles, SPRITE_GFX + TUILE_S32_DEBUT * 16,
+            sizeof(gfx_sprites32_tiles));
+    dmaCopy(gfx_sprites16_pal, SPRITE_PALETTE, sizeof(gfx_sprites16_pal));
+    // ombre : ellipse 16x8 dessinée avec la couleur 1 (la plus sombre)
+    u8 pix[8][16];
+    for (int y = 0; y < 8; y++)
+        for (int x = 0; x < 16; x++) {
+            int dx = 2 * x - 15, dy = 2 * y - 7;
+            pix[y][x] = (dx * dx * 64 + dy * dy * 256 <= 64 * 256) ? 1 : 0;
+        }
+    u8 *ombre = (u8 *)(SPRITE_GFX + TUILE_OMBRE * 16);
+    u8 tampon[64];
+    for (int t = 0; t < 2; t++)
+        for (int y = 0; y < 8; y++)
+            for (int x = 0; x < 8; x += 2)
+                tampon[t * 32 + y * 4 + x / 2] = pix[y][t * 8 + x] | (pix[y][t * 8 + x + 1] << 4);
+    for (int i = 0; i < 64; i += 2)
+        ((u16 *)ombre)[i / 2] = tampon[i] | (tampon[i + 1] << 8);
+    for (int i = 0; i < PERSO_EMPLACEMENTS; i++)
+        vram_perso[i] = -1;
+    sprites_tout_cacher();
+}
+
+static inline u16 *case_carte(int tx, int ty)
+{
+    // fond 64 x 64 tuiles rangé en 4 blocs de 32 x 32
+    int bloc = (tx >> 5) + ((ty >> 5) << 1);
+    return carte + bloc * 1024 + (ty & 31) * 32 + (tx & 31);
+}
+
+void bloc_poser(int bx, int by, int bloc)
+{
+    if (bx < 0 || by < 0 || bx >= 32 || by >= 32)
+        return;
+    int t = bloc * 4;
+    *case_carte(bx * 2, by * 2) = t;
+    *case_carte(bx * 2 + 1, by * 2) = t + 1;
+    *case_carte(bx * 2, by * 2 + 1) = t + 2;
+    *case_carte(bx * 2 + 1, by * 2 + 1) = t + 3;
+}
+
+void carte_tout_remplir(int bloc)
+{
+    for (int y = 0; y < 32; y++)
+        for (int x = 0; x < 32; x++)
+            bloc_poser(x, y, bloc);
+}
+
+void camera(int x, int y)
+{
+    bgSetScroll(bg0, x, y);
+    bgUpdate();
+}
+
+void carte_remplir(int bloc)
+{
+    camera(0, 0);
+    for (int y = 0; y < 12; y++)
+        for (int x = 0; x < 16; x++)
+            bloc_poser(x, y, bloc);
+}
+
+void carte_remplir_damier(int bloc_a, int bloc_b)
+{
+    camera(0, 0);
+    for (int y = 0; y < 12; y++)
+        for (int x = 0; x < 16; x++)
+            bloc_poser(x, y, ((x * 7 + y * 13) % 5 == 0) ? bloc_b : bloc_a);
+}
+
+void sprite16(int id, int x, int y, int image, bool miroir)
+{
+    oamSet(&oamMain, id + OAM_PETITS, x, y, 1, 0, SpriteSize_16x16, SpriteColorFormat_16Color,
+           SPRITE_GFX + image * 4 * 16, -1, false, false, miroir, false, false);
+}
+
+void sprite32(int id, int x, int y, int image, bool miroir)
+{
+    oamSet(&oamMain, id + OAM_PETITS, x, y, 1, 0, SpriteSize_32x32, SpriteColorFormat_16Color,
+           SPRITE_GFX + (TUILE_S32_DEBUT + image * 16) * 16, -1, false, false,
+           miroir, false, false);
+}
+
+void sprite_cacher(int id)
+{
+    oamSetHidden(&oamMain, id + OAM_PETITS, true);
+}
+
+void sprites_tout_cacher(void)
+{
+    for (int i = 0; i < 128; i++)
+        oamSetHidden(&oamMain, i, true);
+    nb_dessins = 0;
+}
+
+static u16 *vram_emplacement(int e)
+{
+    return SPRITE_GFX + (TUILE_PERSOS_DEBUT + e * TUILES_PAR_PERSO) * 16;
+}
+
+void sprites_envoyer(void)
+{
+    // Copie des images de personnages qui ont changé (pendant le retour vertical)
+    for (int e = 0; e < PERSO_EMPLACEMENTS; e++) {
+        if (!vram_a_copier[e])
+            continue;
+        const u8 *src = gfx_personnages_tiles
+            + (vram_perso[e] * PERSO_IMAGES + vram_image[e]) * PERSO_OCTETS_IMAGE;
+        dmaCopy(src, vram_emplacement(e), PERSO_OCTETS_IMAGE);
+        vram_a_copier[e] = false;
+    }
+    oamUpdate(&oamMain);
+}
+
+void persos_debut(void)
+{
+    nb_dessins = 0;
+}
+
+void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pieds_y,
+                   bool miroir)
+{
+    if (nb_dessins >= PERSO_EMPLACEMENTS || emplacement >= PERSO_EMPLACEMENTS)
+        return;
+    Dessin *d = &dessins[nb_dessins++];
+    d->emplacement = emplacement;
+    d->perso = p;
+    d->image = image;
+    d->x = pieds_x - 16; // le personnage est centré dans le sprite 32x64
+    d->y = pieds_y - 63; // ses pieds sont sur la dernière ligne
+    d->miroir = miroir;
+    d->ombre_x = pieds_x - 8;
+    d->ombre_y = pieds_y - 4;
+    if (vram_perso[emplacement] != (int)p || vram_image[emplacement] != image) {
+        vram_perso[emplacement] = p;
+        vram_image[emplacement] = image;
+        vram_a_copier[emplacement] = true;
+    }
+}
+
+void perso_saut(int hauteur)
+{
+    if (nb_dessins > 0)
+        dessins[nb_dessins - 1].y -= hauteur;
+}
+
+void persos_fin(void)
+{
+    // tri par position des pieds : le plus bas à l'écran est dessiné devant
+    for (int i = 1; i < nb_dessins; i++) {
+        Dessin d = dessins[i];
+        int j = i - 1;
+        while (j >= 0 && dessins[j].y < d.y) {
+            dessins[j + 1] = dessins[j];
+            j--;
+        }
+        dessins[j + 1] = d;
+    }
+    for (int i = 0; i < PERSO_EMPLACEMENTS; i++) {
+        if (i >= nb_dessins) {
+            oamSetHidden(&oamMain, i, true);
+            oamSetHidden(&oamMain, OAM_OMBRES + i, true);
+            continue;
+        }
+        Dessin *d = &dessins[i];
+        // hors de l'écran : on cache (sinon le sprite réapparaîtrait de l'autre côté)
+        if (d->x <= -32 || d->x >= 256 || d->y <= -64 || d->y >= 192) {
+            oamSetHidden(&oamMain, i, true);
+            oamSetHidden(&oamMain, OAM_OMBRES + i, true);
+            continue;
+        }
+        oamSet(&oamMain, i, d->x & 511, d->y & 255, 1, d->perso, SpriteSize_32x64,
+               SpriteColorFormat_256Color, vram_emplacement(d->emplacement), -1, false,
+               false, d->miroir, false, false);
+        oamSet(&oamMain, OAM_OMBRES + i, d->ombre_x & 511, d->ombre_y & 255, 1, 0,
+               SpriteSize_16x8, SpriteColorFormat_16Color,
+               SPRITE_GFX + TUILE_OMBRE * 16, -1, false, false, false, false, false);
+        oamSetBlendMode(&oamMain, OAM_OMBRES + i, SpriteMode_Blended);
+    }
+}
+
+int pose_animee(bool bouge, int temps, int phase, int vue)
+{
+    if (bouge)
+        return POSE_MARCHE + (temps / 5) % 4;
+    int t = temps + phase * 53;
+    if (vue != VUE_DOS && t % 230 < 7)
+        return POSE_CLIGNE;
+    return ((temps + phase * 17) / 40) % 2 ? POSE_RESPIRE : POSE_IMMOBILE;
+}

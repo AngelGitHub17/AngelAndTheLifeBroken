@@ -1,0 +1,308 @@
+#include <nds.h>
+#include <string.h>
+#include <stdio.h>
+#include <time.h>
+#include "ui.h"
+
+#define VUE_FACE_PORTRAIT 0  // image de face, immobile
+
+// ---------------------------------------------------------------------------
+// Couleurs
+// ---------------------------------------------------------------------------
+u16 ui_melange(u16 a, u16 b, int t, int max)
+{
+    if (max <= 0) return a;
+    int ra = a & 31, ga = (a >> 5) & 31, ba = (a >> 10) & 31;
+    int rb = b & 31, gb = (b >> 5) & 31, bb = (b >> 10) & 31;
+    int r = ra + (rb - ra) * t / max;
+    int g = ga + (gb - ga) * t / max;
+    int bl = ba + (bb - ba) * t / max;
+    return BIT(15) | r | (g << 5) | (bl << 10);
+}
+
+void ui_degrade(Surface *s, int x, int y, int w, int h, u16 haut, u16 bas)
+{
+    for (int j = 0; j < h; j++)
+        surf_rect(s, x, y + j, w, 1, ui_melange(haut, bas, j, h - 1));
+}
+
+// Retrait horizontal des coins arrondis (rayons 0 à 6)
+static int retrait(int rayon, int j, int h)
+{
+    static const u8 T[7][6] = {
+        { 0 }, { 1 }, { 1, 0 }, { 2, 1, 0 }, { 2, 1, 0, 0 }, { 3, 2, 1, 0, 0 },
+        { 4, 2, 1, 1, 0, 0 },
+    };
+    if (rayon > 6) rayon = 6;
+    if (j < rayon) return T[rayon][j];
+    if (j >= h - rayon) return T[rayon][h - 1 - j];
+    return 0;
+}
+
+void ui_rect_arrondi(Surface *s, int x, int y, int w, int h, int rayon, u16 haut, u16 bas)
+{
+    for (int j = 0; j < h; j++) {
+        int r = retrait(rayon, j, h);
+        surf_rect(s, x + r, y + j, w - 2 * r, 1, ui_melange(haut, bas, j, h - 1));
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Fond, en-tête, panneaux
+// ---------------------------------------------------------------------------
+void ui_fond(Surface *s)
+{
+    ui_degrade(s, 0, 0, ECRAN_L, ECRAN_H, UI_FOND_HAUT, UI_FOND_BAS);
+    // motif discret de petits losanges
+    u16 motif = COUL(40, 46, 86);
+    for (int y = 6; y < ECRAN_H; y += 12)
+        for (int x = (y / 12) % 2 ? 6 : 0; x < ECRAN_L; x += 12)
+            s->pixels[y * ECRAN_L + x] = ui_melange(motif, UI_FOND_BAS, y, ECRAN_H * 2);
+}
+
+void ui_entete(Surface *s, const char *titre, u16 c1, u16 c2, bool horloge)
+{
+    ui_degrade(s, 0, 0, ECRAN_L, 22, c1, c2);
+    surf_rect(s, 0, 0, ECRAN_L, 1, ui_melange(c1, COUL(255, 255, 255), 2, 5));
+    surf_rect(s, 0, 22, ECRAN_L, 1, UI_OR);
+    surf_rect(s, 0, 23, ECRAN_L, 1, COUL(8, 8, 16));
+    ui_icone(s, 6, 5, ICONE_ETOILE, UI_OR);
+    ui_texte_contour(s, 22, 4, titre, UI_TEXTE, COUL(10, 10, 20), 1);
+    if (horloge) {
+        time_t t = time(NULL);
+        struct tm *tm = localtime(&t);
+        if (tm) {
+            char buf[8];
+            snprintf(buf, sizeof(buf), "%02d:%02d", tm->tm_hour, tm->tm_min);
+            int w = texte_largeur(buf, 8);
+            ui_texte_contour(s, ECRAN_L - 8 - w, 4, buf, UI_OR, COUL(10, 10, 20), 1);
+        }
+    }
+}
+
+static void couleurs_panneau(StylePanneau st, u16 *haut, u16 *bas, u16 *bord, u16 *lum)
+{
+    switch (st) {
+    case PANNEAU_CLAIR:
+        *haut = COUL(252, 248, 236); *bas = COUL(236, 226, 200);
+        *bord = COUL(96, 66, 44); *lum = COUL(255, 255, 255);
+        break;
+    case PANNEAU_ROUGE:
+        *haut = COUL(84, 34, 52); *bas = COUL(44, 18, 32);
+        *bord = COUL(220, 120, 110); *lum = COUL(140, 70, 90);
+        break;
+    default:
+        *haut = COUL(52, 62, 116); *bas = COUL(26, 30, 62);
+        *bord = COUL(150, 164, 230); *lum = COUL(90, 104, 170);
+        break;
+    }
+}
+
+u16 ui_couleur_panneau(StylePanneau st)
+{
+    u16 h, b, bo, l;
+    couleurs_panneau(st, &h, &b, &bo, &l);
+    return ui_melange(h, b, 1, 2);
+}
+
+void ui_panneau(Surface *s, int x, int y, int w, int h, StylePanneau st)
+{
+    u16 haut, bas, bord, lum;
+    couleurs_panneau(st, &haut, &bas, &bord, &lum);
+    ui_rect_arrondi(s, x + 2, y + 2, w, h, 4, COUL(4, 4, 12), COUL(4, 4, 12)); // ombre
+    ui_rect_arrondi(s, x, y, w, h, 4, COUL(10, 8, 18), COUL(10, 8, 18));        // contour
+    ui_rect_arrondi(s, x + 1, y + 1, w - 2, h - 2, 3, bord, bord);
+    ui_rect_arrondi(s, x + 2, y + 2, w - 4, h - 4, 3, haut, bas);
+    surf_rect(s, x + 5, y + 2, w - 10, 1, lum);                                  // reflet
+}
+
+// ---------------------------------------------------------------------------
+// Icônes (12 x 12) : '#' = couleur, '+' = couleur éclaircie, 'o' = contour
+// ---------------------------------------------------------------------------
+static const char *const ICONES[] = {
+    [ICONE_BULLE] =
+        "............"
+        ".oooooooooo."
+        "o##########o"
+        "o#+########o"
+        "o##########o"
+        "o##########o"
+        "o##########o"
+        ".oo###ooooo."
+        "...o##o....."
+        "...o#o......"
+        "...oo......."
+        "............",
+    [ICONE_INFO] =
+        "....oooo...."
+        "..oo####oo.."
+        ".o###oo###o."
+        ".o###oo###o."
+        "o##########o"
+        "o####oo####o"
+        "o####oo####o"
+        "o####oo####o"
+        ".o###oo###o."
+        ".o########o."
+        "..oo####oo.."
+        "....oooo....",
+    [ICONE_EPEE] =
+        ".........ooo"
+        "........o++o"
+        ".......o++o."
+        "......o++o.."
+        ".....o++o..."
+        "..o.o++o...."
+        "..oo++o....."
+        "...o#o......"
+        "..o#oo......"
+        ".o#o.oo....."
+        "o#o........."
+        "oo..........",
+    [ICONE_BOUCLIER] =
+        ".oooooooooo."
+        "o####++####o"
+        "o####++####o"
+        "o####++####o"
+        "o++++++++++o"
+        "o####++####o"
+        ".o###++###o."
+        ".o###++###o."
+        "..o##++##o.."
+        "...o#++#o..."
+        "....o++o...."
+        ".....oo.....",
+    [ICONE_ESQUIVE] =
+        "......oo...."
+        ".....o##o..."
+        "....o####o.."
+        "...o##oo##o."
+        "..o##o..o##o"
+        "..o#o....o#o"
+        "..o#o......."
+        "..o##o......"
+        "...o##oooo.."
+        "....o#####o."
+        ".....ooooo.."
+        "............",
+    [ICONE_ETOILE] =
+        ".....oo....."
+        ".....o#o...."
+        "....o###o..."
+        "oooo#+++#ooo"
+        "o###++++###o"
+        ".o###++###o."
+        "..o#######o."
+        "..o##ooo##o."
+        ".o##o...o##o"
+        ".o#o.....o#o"
+        ".oo.......oo"
+        "............",
+};
+
+void ui_icone(Surface *s, int x, int y, Icone icone, u16 coul)
+{
+    if (icone == ICONE_AUCUNE || icone >= (int)(sizeof(ICONES) / sizeof(ICONES[0]))
+        || !ICONES[icone])
+        return;
+    const char *m = ICONES[icone];
+    u16 clair = ui_melange(coul, COUL(255, 255, 255), 1, 2);
+    for (int j = 0; j < 12; j++)
+        for (int i = 0; i < 12; i++) {
+            char c = m[j * 12 + i];
+            u16 v = c == '#' ? coul : c == '+' ? clair : c == 'o' ? COUL(10, 10, 20) : 0;
+            if (v && x + i >= 0 && x + i < ECRAN_L && y + j >= 0 && y + j < ECRAN_H)
+                s->pixels[(y + j) * ECRAN_L + x + i] = v;
+        }
+}
+
+// ---------------------------------------------------------------------------
+// Texte avec contour (lisible sur n'importe quel fond)
+// ---------------------------------------------------------------------------
+void ui_texte_contour(Surface *s, int x, int y, const char *t, u16 coul, u16 contour,
+                      int echelle)
+{
+    static const s8 D[8][2] = { {-1,-1},{0,-1},{1,-1},{-1,0},{1,0},{-1,1},{0,1},{1,1} };
+    for (int k = 0; k < 8; k++)
+        texte(s, x + D[k][0], y + D[k][1], t, -1, contour, TRANSPARENT, echelle);
+    texte(s, x, y, t, -1, coul, TRANSPARENT, echelle);
+}
+
+void ui_texte_contour_centre(Surface *s, int cx, int y, const char *t, u16 coul,
+                             u16 contour, int echelle)
+{
+    int w = texte_largeur(t, 1 << 30) * echelle;
+    ui_texte_contour(s, cx - w / 2, y, t, coul, contour, echelle);
+}
+
+// ---------------------------------------------------------------------------
+// Portraits : le haut de l'image de face du personnage (24 x 22)
+// ---------------------------------------------------------------------------
+static int pixel_perso(Personnage p, int image, int x, int y)
+{
+    // 256 couleurs : un octet par pixel, tuiles 8x8 rangées 4 par ligne
+    const u8 *d = gfx_personnages_tiles + (p * PERSO_IMAGES + image) * PERSO_OCTETS_IMAGE;
+    int tuile = (y / 8) * 4 + (x / 8);
+    return d[tuile * 64 + (y % 8) * 8 + (x % 8)];
+}
+
+void ui_portrait(Surface *s, int x, int y, Personnage p, bool cadre)
+{
+    // première ligne non vide = haut de la tête (cornes et mèches comprises)
+    int haut = 0;
+    for (int yy = 0; yy < 64 && !haut; yy++)
+        for (int xx = 0; xx < 32; xx++)
+            if (pixel_perso(p, VUE_FACE_PORTRAIT, xx, yy)) { haut = yy; break; }
+    if (cadre) {
+        ui_rect_arrondi(s, x - 3, y - 3, 30, 28, 3, COUL(10, 8, 18), COUL(10, 8, 18));
+        ui_rect_arrondi(s, x - 2, y - 2, 28, 26, 3, COUL(130, 146, 214), COUL(70, 80, 140));
+        ui_rect_arrondi(s, x - 1, y - 1, 26, 24, 2, COUL(64, 76, 140), COUL(30, 34, 70));
+    }
+    const u16 *pal = gfx_personnages_pal[p];
+    for (int j = 0; j < 22; j++)
+        for (int i = 0; i < 24; i++) {
+            int v = pixel_perso(p, VUE_FACE_PORTRAIT, 4 + i, haut + j);
+            if (v && y + j < ECRAN_H)
+                s->pixels[(y + j) * ECRAN_L + x + i] = pal[v] | BIT(15);
+        }
+}
+
+// ---------------------------------------------------------------------------
+// Jauge (points de vie...)
+// ---------------------------------------------------------------------------
+void ui_jauge(Surface *s, int x, int y, int w, int h, int val, int max)
+{
+    if (val < 0) val = 0;
+    ui_rect_arrondi(s, x - 1, y - 1, w + 2, h + 2, 2, COUL(10, 8, 18), COUL(10, 8, 18));
+    ui_rect_arrondi(s, x, y, w, h, 2, COUL(40, 40, 56), COUL(60, 60, 80));
+    int l = max ? val * w / max : 0;
+    u16 c1, c2;
+    if (val * 4 <= max) { c1 = COUL(250, 120, 100); c2 = COUL(190, 40, 40); }
+    else if (val * 2 <= max) { c1 = COUL(250, 220, 110); c2 = COUL(210, 150, 40); }
+    else { c1 = COUL(150, 240, 130); c2 = COUL(50, 160, 70); }
+    if (l > 0)
+        ui_rect_arrondi(s, x, y, l, h, l >= 4 ? 2 : 0, c1, c2);
+    if (l > 2)
+        surf_rect(s, x + 1, y + 1, l - 2, 1, ui_melange(c1, COUL(255, 255, 255), 1, 2));
+}
+
+// ---------------------------------------------------------------------------
+// Noms des personnages (pour afficher le bon portrait dans les dialogues)
+// ---------------------------------------------------------------------------
+int ui_perso_par_nom(const char *nom)
+{
+    static const struct { const char *nom; Personnage p; } T[] = {
+        { "Xavier", P_XAVIER }, { "Kaël", P_KAEL }, { "Léo", P_LEO },
+        { "Noam", P_NOAM }, { "Élina", P_ELINA }, { "Soren", P_SOREN },
+        { "Angel", P_ANGEL_ANGE }, { "Elior", P_ELIOR }, { "Nox", P_NOX },
+        { "Seth", P_SETH }, { "Gardien", P_GARDIEN }, { "Détenu", P_DETENU },
+    };
+    for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++)
+        if (strcmp(nom, T[i].nom) == 0)
+            return T[i].p;
+#ifdef TEST_PORTRAIT   // uniquement pour les versions de test
+    if (strcmp(nom, "Personnage 1") == 0)
+        return P_ANGEL_ANGE;
+#endif
+    return -1;
+}

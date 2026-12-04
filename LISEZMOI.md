@@ -1,0 +1,140 @@
+# Angel and The Life Broken
+
+RPG d'exploration et de combats au tour par tour, avec des énigmes simples
+(interrupteurs, boutons...), pour **toutes les Nintendo DS** : DS, DS Lite,
+DSi et 3DS. Le jeu se joue du début à la fin sur n'importe quel modèle.
+Les fonctions propres à la DSi seront des bonus.
+
+Une seule ROM, de type **hybride DS/DSi** (« unit code » 0x02), sert pour
+tous les modèles. Au démarrage, le jeu détecte la console sur laquelle il tourne.
+
+## Règle n°1 : l'histoire n'est jamais modifiée
+
+- Le texte de l'histoire se trouve uniquement dans `histoire/*.txt`
+  (`chapitre1.txt` pour le chapitre 1, `demo.txt` pour la zone de test).
+- Ces fichiers sont copiés **octet pour octet** dans la ROM par `outils/assets.py`.
+- Les cartes (`cartes/*.txt`) et les scènes (`cartes/evenements.txt`) ne
+  contiennent aucune réplique : elles disent seulement où sont les personnages
+  et ce qu'ils font. Le format est expliqué dans `cartes/LISEZMOI.md`.
+- Le jeu affiche chaque réplique exactement comme elle est écrite. La seule
+  chose qu'il fait est un retour à la ligne automatique à l'écran. Ce retour
+  respecte la typographie française : un « ! », un « ? », un « : » ou un « ; »
+  ne se retrouve jamais seul en début de ligne.
+- Tout le texte actuel est marqué **[TEXTE PROVISOIRE]**. Il sera remplacé
+  mot pour mot par l'histoire de DidiKaria.
+
+Format d'un fichier d'histoire :
+
+```
+# commentaire (ignoré)
+== identifiant_de_scene
+[Nom du personnage] Réplique exacte.
+[] Narration sans nom.
+```
+
+## Contenu de la démo technique v0.7
+
+| Élément | État |
+|---|---|
+| Écran titre et détection de la console (modèle, mode DS/DSi, port GBA, horloge) | ✅ |
+| Police avec tous les accents français (é è à ç œ « » …) | ✅ |
+| Dialogues : texte qui défile, pages, nom du personnage, A ou stylet pour avancer, B pour accélérer | ✅ |
+| Exploration sur l'écran du haut (déplacement case par case, personnage non joueur) | ✅ |
+| Jeu entièrement jouable au stylet : mini-carte tactile (le héros va où l'on touche, parle au personnage touché), boutons « Agir », « Attaquer », « Défendre », « Esquiver » | ✅ |
+| Énigme : 3 interrupteurs à activer dans le bon ordre pour ouvrir une porte | ✅ |
+| Combat au tour par tour : jauge d'attaque en rythme et esquive au signal « ! » | ✅ |
+| Personnages validés en 24 × 48, **en 256 couleurs** (une palette par personnage) : reflets dans les cheveux, ombrages des vêtements, boutons, doublures, cils, joues | ✅ v0.7 |
+| Animations : marche en 4 temps (bras et jambes), respiration au repos, clignement des yeux (chacun à son rythme), sur l'écran titre, en exploration et en combat | ✅ v0.7 |
+| Xavier dirigé par le joueur, suivi des cinq élèves ; Angel comme personnage non joueur de la démo | ✅ |
+| Décors détaillés en 256 couleurs : murs en relief, torches, fleurs, buissons, dalles, ombres portées ; ombres sous les personnages | ✅ |
+| Interface de l'écran tactile : panneaux arrondis, boutons avec icônes, portraits du groupe, horloge, boîte de dialogue avec portrait du personnage qui parle | ✅ |
+| Écran titre illustré (ciel étoilé, personnages) ; nom du lieu affiché en arrivant | ✅ |
+| **Chapitre 1, parties 1 à 3 : la prison des âmes**, agrandie à 11 lieux à explorer | ✅ jouable, textes proposés par Claude (à valider) |
+| Énigmes : saisons (quartiers), code à 4 chiffres au stylet (archives), **porte de 18h00** (cour de l'horloge) | ✅ |
+| Cloches d'église synthétisées : 6 coups à 18h00, partout dans le jeu (horloge de la console) | ✅ |
+| Secrets : 3 passages secrets (faux murs), 8 coffres, objets dans le sac | ✅ |
+| Points de sauvegarde (cristaux bleus), « Continuer » au menu | ✅ (testé avec une R4 émulée) |
+| Seth escorté par un gardien jusqu'à la salle des sceaux, puis il rejoint le groupe | ✅ |
+| **Éditeur graphique** (`editeur/editeur.html`) : cartes, objets, histoire, événements, vérification | ✅ |
+| Cartes en fichiers texte (`cartes/`), salles reliées, défilement, scènes scriptées (`cartes/evenements.txt`) | ✅ |
+| Menu principal : « Nouvelle partie » (chapitre 1) et « Zone de test » (énigme + combat) | ✅ |
+| Ennemi de la zone de test | ⚠️ provisoire (forme simple) |
+| Musique et sons | ❌ à faire |
+| Sauvegarde | ❌ à faire |
+| Micro, fermeture de la console, jeu à plusieurs, bonus DSi | ❌ à faire |
+
+## Commandes
+
+Tout le jeu se joue **au choix** avec les boutons ou au stylet.
+
+| Action | Boutons | Stylet |
+|---|---|---|
+| Se déplacer | Croix | Toucher une case de la mini-carte |
+| Parler, examiner | A | Toucher le personnage sur la mini-carte, ou le bouton « Agir » |
+| Faire avancer le texte | A | Toucher l'écran |
+| Texte plus rapide | B maintenu | — |
+| Attaquer (en combat) | A dans la zone verte | Toucher l'écran dans la zone verte |
+| Esquiver (en combat) | B au signal « ! » | Bouton « Esquiver » au signal « ! » |
+
+Si on appuie trop tôt pour esquiver, l'esquive est perdue pour ce tour :
+il faut attendre le signal.
+
+## Organisation des dossiers
+
+```
+histoire/     texte de l'histoire (UTF-8), jamais modifié par le jeu
+cartes/       cartes des lieux et scènes scriptées (fichiers texte)
+editeur/      éditeur graphique (page HTML autonome)
+sons/         sons synthétisés (cloche.wav pour écouter sur PC)
+personnages/  fiches des personnages, copies exactes de celles de DidiKaria (référence)
+graphismes/   images PNG (tuiles et petits sprites : palette 16 couleurs, couleur 0 = transparente ;
+              personnages : générés par outils/personnages.py)
+conception/   règles de conception validées, planches de personnages, déroulé du chapitre 1
+outils/       scripts de préparation (police, images, histoire)
+source/       code C du jeu
+source/gen/   fichiers générés automatiquement (ne pas modifier à la main)
+```
+
+## Éditeur graphique
+
+Ouvre `editeur/editeur.html` dans **Chrome** ou **Edge** (Windows ou Mac), puis choisis
+le dossier du projet. Tu peux :
+- peindre les cartes avec les vraies tuiles du jeu, placer les personnages, coffres,
+  panneaux, portes, sorties et déclencheurs ;
+- écrire et réorganiser les répliques, avec un aperçu de la boîte de dialogue de la DS ;
+- composer les scènes scriptées commande par commande ;
+- vérifier tout le projet (scènes ou cartes introuvables, caractères non affichables…).
+
+L'éditeur ne modifie que ce que tu changes : relu puis réenregistré sans modification,
+chaque fichier reste identique octet pour octet (vérifié par `node outils/tester_editeur.js`).
+Après tes modifications, lance `make` pour fabriquer la nouvelle ROM.
+
+## Sauvegardes
+
+La partie est enregistrée dans `angel_life_broken.sav` (fichier texte), sur la carte SD :
+à côté du jeu sur une R4 (si le lanceur l'indique, sinon à la racine), ou sur la carte SD
+de la DSi / 3DS en mode DSi. Si aucune carte SD n'est détectée, le menu l'indique.
+
+## Titre du jeu
+
+Le titre se règle à deux endroits : `source/jeu.h` pour l'écran titre, et
+`GAME_TITLE` dans le `Makefile` pour le nom affiché dans le menu de la console.
+
+## Compiler
+
+Le projet utilise **BlocksDS v1.25.0**, un kit de développement DS libre.
+
+1. Installer BlocksDS en suivant https://blocksds.skylyrac.net/docs/setup/
+   (sous Windows : MSYS2 ou Docker ; sous macOS et Linux : paquets Wonderful).
+2. Installer Python 3 et Pillow : `pip install pillow`.
+3. Dans ce dossier, lancer `make`. Le fichier `angel_life_broken.nds` est créé.
+
+## Tester
+
+- **Émulateur** : melonDS. Pour tester le mode DSi, il faut y ajouter les
+  fichiers système de la DSi.
+- **3DS avec R4** : la ROM tourne en mode DS. Les fonctions propres à la DSi
+  (caméras, SD interne) n'y sont **pas** disponibles. C'est normal : une R4
+  lance toujours les jeux en mode DS.
+- **Fonctions DSi** : il faut une DSi ou une 3DS avec TWiLight Menu++ lancé
+  depuis la carte SD de la console.

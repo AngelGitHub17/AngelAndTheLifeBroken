@@ -1,0 +1,366 @@
+# =====================================================================
+#  CHAPITRE 1 — La prison des âmes
+# =====================================================================
+#  Ce fichier est intégré TEL QUEL dans la ROM.
+#
+#  !!! TEXTE PROPOSÉ PAR CLAUDE — À VALIDER PAR DIDIKARIA !!!
+#  Il suit le déroulé et les fiches de DidiKaria, sans ajouter de secret
+#  ni d'événement d'histoire. Tout peut être modifié, réécrit ou supprimé
+#  (directement ici ou avec l'éditeur). Les lignes marquées « # INVENTÉ »
+#  concernent des éléments qui ne viennent pas des fiches (gardiens,
+#  détenus, objets, énigmes) : à garder seulement si DidiKaria le veut.
+#
+#  Format : == scene   puis   [Nom] réplique   ou   [] narration
+#  Noms avec portrait : Xavier, Kaël, Léo, Noam, Élina, Soren, Angel,
+#  Elior, Nox, Seth, Gardien, Détenu.
+# =====================================================================
+
+# --- 1. Parvis ---------------------------------------------------------
+== prison_arrivee
+[] La classe du professeur Xavier arrive devant la prison des âmes.
+[Xavier] Nous y sommes. La prison des âmes : de nombreux criminels y sont enfermés.
+[Xavier] Restez groupés et ne touchez à rien. Léo, ça vaut surtout pour toi.
+[Léo] Pourquoi c'est toujours moi qu'on regarde ?
+[Kaël] Parce que c'est toujours toi qui touches à tout.
+[Soren] Une sortie scolaire dans une prison… On aurait pu nous emmener dans un endroit plus intéressant.
+[Élina] Moi je trouve ça impressionnant. Regardez ces murs, on dirait qu'ils respirent.
+[Noam] …Ils ne sont pas les seuls.
+[Léo] Noam, tu pourrais éviter de dire des trucs comme ça ?
+
+== prison_garde_parvis
+# INVENTÉ (gardien sans nom)
+[Gardien] Bienvenue, professeur. On vous attendait.
+[Gardien] Le grand portail est ouvert pour votre visite. Le hall des gardiens est juste derrière.
+[Xavier] Merci. Les élèves, suivez-moi.
+
+== prison_garde_jardin
+# INVENTÉ
+[Gardien] Les jardins ? Ils sont là pour les visiteurs. Les détenus, eux, ne voient jamais le ciel.
+[Gardien] Faites attention dans les haies, on s'y perd plus vite qu'on ne croit.
+
+== parvis_plaque_gauche
+# INVENTÉ
+[] Une plaque gravée : « PRISON DES ÂMES — Ici sont gardés ceux que le monde ne peut plus retenir. »
+
+== parvis_plaque_droite
+# INVENTÉ
+[] Une plaque gravée : « Nul n'entre sans y être invité. Nul ne sort sans y être autorisé. »
+[Kaël] Une prison qui se vante de ses règles… Classique.
+
+== parvis_statue
+# INVENTÉ
+[] Une statue ailée, usée par le temps. Ses yeux de pierre semblent surveiller le portail.
+
+# --- Objets ---------------------------------------------------------------
+== coffre_jardin
+# INVENTÉ (objet : Éclat d'âme)
+[] Au fond du labyrinthe de haies, un petit coffre. À l'intérieur : un éclat lumineux, tiède au toucher.
+[Élina] C'est joli… On dirait qu'il bat, comme un cœur.
+
+== coffre_recoin_parvis
+# INVENTÉ
+[] Un recoin caché derrière le mur ! Le coffre contient un autre éclat lumineux.
+[Léo] Un passage secret ! Je savais que ce mur avait une tête bizarre.
+
+== coffre_reduit_hall
+# INVENTÉ
+[] Derrière le faux mur, un petit réduit poussiéreux. Un éclat brille au fond du coffre.
+
+== coffre_armurerie
+# INVENTÉ
+[] Le coffre de l'armurerie ne contient pas d'arme… seulement un éclat lumineux.
+[Soren] Même pas une épée. Quelle déception.
+
+== coffre_note_gardien
+# INVENTÉ (indice de l'énigme des archives)
+[] Une note froissée, oubliée par un gardien :
+[] « Le code de la réserve des archives ? Facile : c'est l'heure où les cloches sonnent six coups, le soir. Quatre chiffres, sans les deux points. »
+[Kaël] Six coups le soir… Ça ne laisse pas beaucoup de possibilités.
+
+== coffre_reserve
+# INVENTÉ
+[] Au milieu des caisses de la réserve, un coffre. Un éclat lumineux y repose.
+
+== coffre_recoin_cour
+# INVENTÉ
+[] Un passage dans la haie mène à un recoin oublié. Un éclat brille dans le coffre.
+
+== coffre_sanctuaire
+# INVENTÉ (récompense de l'énigme de 18h00)
+[] Au centre du sanctuaire, un coffre ancien. À l'intérieur : une petite cloche d'argent.
+[Noam] Elle sonne… sans qu'on la touche.
+[Xavier] Gardez-la précieusement. On ne trouve pas un objet pareil par hasard.
+
+# --- 2. Hall des gardiens ----------------------------------------------
+== prison_hall_arrivee
+[Xavier] Voici le hall des gardiens. Toutes les ailes de la prison partent d'ici.
+[Élina] C'est immense…
+[Soren] Et il y a même un tapis rouge. Ils savaient que je venais.
+[Léo] Le tapis, c'est pour les détenus, Soren. Pour leur dernier défilé.
+[Xavier] Léo.
+[Léo] Pardon, professeur.
+
+== prison_hall_gardien
+[Gardien] La prison des âmes enferme de nombreux criminels. Chaque cellule est fermée par une barrière magique.
+[Gardien] Au nord, le couloir des cellules. À l'ouest, nos quartiers. À l'est, les archives.
+[Gardien] Le quartier d'isolement et la haute sécurité sont interdits aux visiteurs.
+
+== prison_hall_gardien2
+# INVENTÉ
+[Gardien] Vous avez vu les cristaux bleus ? Touchez-en un si vous voulez garder une trace de votre passage.
+[Gardien] Enfin… c'est ce qu'on dit aux visiteurs.
+
+== hall_plaque_reglement
+# INVENTÉ
+[] « RÈGLEMENT — 1. Ne jamais parler aux détenus. 2. Ne jamais toucher une barrière. 3. Ne jamais oublier les règles 1 et 2. »
+[Léo] Trop tard pour la règle numéro 1, si on compte la suite de la visite.
+
+== hall_plaque_plan
+# INVENTÉ
+[] Un plan gravé de la prison. Une petite tour est dessinée au nord, au-dessus du couloir des cellules. On y lit : « Cour de l'horloge ».
+
+== hall_statue
+# INVENTÉ
+[] Une statue de gardien en armure. Quelqu'un a posé une fleur séchée à ses pieds.
+
+# --- Quartiers des gardiens (énigme des saisons) -----------------------
+== quartiers_arrivee
+# INVENTÉ
+[Kaël] Les quartiers des gardiens… Ces dalles au sol ne sont pas là par hasard.
+[Soren] Une salle d'entraînement. Enfin quelque chose d'utile.
+
+== quartiers_gardien1
+# INVENTÉ
+[Gardien] Vous cherchez l'armurerie ? Elle ne s'ouvre qu'à ceux qui connaissent l'ordre.
+[Gardien] Lisez la grande plaque, au fond de la salle. Et regardez au-dessus de chaque dalle.
+
+== quartiers_gardien2
+# INVENTÉ
+[Gardien] Moi, j'oublie toujours le code de la réserve des archives. Heureusement que je l'ai noté quelque part…
+[Gardien] Mais où ai-je mis cette note ?
+
+== quartiers_enigme
+# INVENTÉ
+[] Une grande plaque : « L'armurerie s'ouvre à qui suit le cours de l'année. Marche sur les saisons dans l'ordre où elles viennent. »
+
+== saison_automne
+[] Une plaque gravée d'une feuille qui tombe : « AUTOMNE ».
+
+== saison_printemps
+[] Une plaque gravée d'un bourgeon : « PRINTEMPS ».
+
+== saison_hiver
+[] Une plaque gravée d'un flocon : « HIVER ».
+
+== saison_ete
+[] Une plaque gravée d'un soleil : « ÉTÉ ».
+
+== quartiers_enigme_ok
+[] Un déclic résonne : la porte de l'armurerie s'ouvre !
+[Élina] Printemps, été, automne, hiver. Bien joué !
+
+== quartiers_enigme_erreur
+[] Les dalles s'éteignent d'un coup. Ce n'était pas le bon ordre.
+[Kaël] Relisons les plaques au-dessus de chaque dalle.
+
+# --- Archives (énigme du code) -----------------------------------------
+== archives_arrivee
+# INVENTÉ
+[Kaël] Les archives… Si on veut comprendre cet endroit, c'est ici qu'il faut chercher.
+[Léo] Des livres. Encore des livres. On est en sortie scolaire ou en cours ?
+[Xavier] Les deux, Léo.
+
+== archives_archiviste
+# INVENTÉ
+[Gardien] Chut. Ici, on respecte le silence des registres.
+[Gardien] La réserve, au fond ? Fermée par une serrure à code. Seuls les gardiens le connaissent… en théorie.
+
+== archives_plaque
+# INVENTÉ
+[] « RÉSERVE DES ARCHIVES — Accès réservé. Composez le code sur la serrure. »
+
+== livre_registre
+# INVENTÉ
+[] Un épais registre. Des centaines de noms, chacun suivi d'une date d'entrée. Aucune date de sortie.
+
+== livre_ecole
+# INVENTÉ
+[] Un livre sur l'École de Magie. Quelqu'un a souligné une phrase : « Le savoir protège mieux que les murs. »
+[Élina] C'est vrai, ça.
+
+== livre_ames
+# INVENTÉ
+[] « Traité des barrières magiques ». Les pages sur la cellule de haute sécurité ont été arrachées.
+[Noam] …Quelqu'un ne voulait pas qu'on les lise.
+
+== livre_cloches
+# INVENTÉ (indice de l'énigme de 18h00)
+[] Un vieux carnet : « La porte de la tour ne répond qu'à l'heure où les cloches appellent le soir. Six coups. Pas une minute de plus, pas une minute de moins. »
+
+== archives_code_faux
+[] La serrure reste fermée. Ce n'est pas le bon code.
+
+== archives_code_ok_texte
+[] Clic ! La porte de la réserve s'ouvre.
+[Léo] On vient de cambrioler une prison. Je veux que ce soit noté quelque part.
+
+== reserve_etagere
+# INVENTÉ
+[] Des boîtes étiquetées : « objets confisqués ». Elles sont toutes vides.
+
+# --- 3. Couloir des cellules -------------------------------------------
+== couloir_arrivee
+[] Le couloir des cellules s'étend à perte de vue. Derrière chaque barrière magique, une silhouette.
+[Élina] Ils nous regardent tous…
+[Xavier] Ne vous approchez pas trop des barrières.
+
+== couloir_plaque
+# INVENTÉ
+[] « Ouest : quartier d'isolement. Est : haute sécurité. Nord : cour de l'horloge. »
+
+== prison_couloir_detenu
+# INVENTÉ
+[Détenu] Des enfants ? Dans une prison ? On aura tout vu.
+[Soren] Je ne suis pas un enfant.
+[Détenu] C'est exactement ce que dirait un enfant.
+
+== couloir_detenu2
+# INVENTÉ
+[Détenu] Psst… Toi, là. Tu as entendu les cloches ? Moi, je les entends chaque soir.
+[Détenu] Six coups. Toujours six coups. Ça me rend fou.
+
+== couloir_detenu3
+# INVENTÉ
+[Détenu] Il paraît qu'il y a des murs qui ne sont pas vraiment des murs, ici.
+[Détenu] Si j'en trouvais un, je ne serais plus là pour te le dire.
+
+== couloir_detenu4
+# INVENTÉ
+[Détenu] Tu as l'air gentille, toi. Tu ne voudrais pas toucher la barrière, juste une seconde ?
+[Élina] Non merci.
+
+== couloir_detenu5
+# INVENTÉ
+[Détenu] Le prisonnier de la haute sécurité… même les gardiens baissent la voix quand ils en parlent.
+
+== couloir_detenu6
+# INVENTÉ
+[Détenu] Tu sais ce qu'il y a de pire, ici ? Ce n'est pas la cellule. C'est le silence.
+[Noam] …Je sais.
+[Léo] Comment ça, tu sais ?
+[Noam] Rien.
+
+== couloir_detenu7
+# INVENTÉ
+[Détenu] Va-t'en. Je n'ai rien à te dire.
+
+# --- Cour de l'horloge (énigme de 18h00) -------------------------------
+== cour_arrivee
+# INVENTÉ
+[Léo] De l'air ! Enfin !
+[Kaël] Une tour avec une horloge… et une porte sans serrure.
+
+== cour_enigme_heure
+# INVENTÉ
+[] Une plaque à moitié effacée : « Je ne m'ouvre qu'une minute par jour, quand le soir sonne six fois. »
+[Kaël] Une minute par jour ? Il faudrait être là exactement au bon moment…
+
+== cour_horloge
+# INVENTÉ
+[] La grande horloge de la tour. Ses aiguilles sont figées : la grande sur le 12, la petite sur le 6.
+
+== cour_statue
+# INVENTÉ
+[] Une statue tournée vers la tour, comme si elle attendait quelque chose.
+
+== cour_porte_scellee
+[] La porte est scellée par un symbole doré. Elle ne réagit pas.
+
+== cour_porte_ouverte
+[] Les cloches résonnent dans toute la prison. Six coups.
+[] Le symbole doré s'illumine et la porte de la tour s'ouvre lentement.
+[Élina] Il est dix-huit heures pile… C'était donc ça !
+
+# --- Sanctuaire des cloches ---------------------------------------------
+== sanctuaire_arrivee
+# INVENTÉ
+[Noam] …C'est calme, ici. Différent du reste de la prison.
+
+== sanctuaire_plaque
+# INVENTÉ
+[] « À qui a su attendre l'heure juste : que la cloche veille sur toi. »
+
+# --- 5. Cellule de haute sécurité : évasion de Nox ---------------------
+== prison_nox_avant
+[] La classe arrive devant la cellule de haute sécurité. Derrière la barrière, une silhouette immobile.
+[Xavier] Ne restez pas là. Cette cellule n'est pas faite pour être visitée.
+[] Soudain, le sol se met à trembler.
+
+== prison_nox_evasion
+[Nox] Professeur Xavier. Quelle charmante visite.
+[Nox] Vous avez amené vos élèves ? C'est touchant. Vous avez toujours aimé enseigner.
+[Xavier] Nox…
+[Nox] Je m'ennuyais, ici. Et vous savez que je déteste qu'on décide pour moi de l'endroit où je dois être.
+[Nox] Je vais partir, maintenant. Mais rassurez-vous : je ne vous oublierai pas.
+[Nox] Vous, professeur, vous êtes désormais dans ma ligne de mire.
+
+== prison_nox_apres
+[Léo] Il… il vient de traverser une barrière magique comme si de rien n'était ?!
+[Élina] Professeur, ça va ?
+[Xavier] Oui. Tout le monde va bien ? Bien.
+[Kaël] Qui était-ce, professeur ? Vous le connaissez.
+[Xavier] Un ancien élève. Je vous expliquerai plus tard.
+[Xavier] Pour l'instant, il nous faut de l'aide. Et je sais qui peut nous en apporter : il est enfermé dans le quartier d'isolement.
+
+# --- 4. Quartier d'isolement : Seth --------------------------------------
+== prison_seth_rencontre
+[Seth] Tiens, tiens… Professeur Xavier ! Vous venez me rendre visite ? Je suis touché.
+[Xavier] Seth.
+[Seth] Et vous avez amené toute une classe. Bonjour les enfants ! Ne faites pas comme moi, d'accord ?
+[Soren] Encore quelqu'un qui nous appelle « les enfants »…
+[Xavier] Nox s'est évadé, Seth.
+[Seth] …Ah.
+[Seth] Bon. Là, je ne rigole plus.
+
+== prison_seth_escorte_gardien
+# INVENTÉ (gardien sans nom)
+[Gardien] Détenu Seth. Votre libération sous conditions a été acceptée.
+[Gardien] Je vous escorte jusqu'à la salle des sceaux.
+
+== prison_seth_escorte
+[Seth] Libéré sous conditions… Ça sonne bien, dit comme ça.
+[Seth] On se retrouve là-bas, professeur. Ne vous perdez pas en route !
+
+== prison_seth_parti
+[Élina] Il a l'air… gentil, finalement.
+[Xavier] Il a changé. Allons à la salle des sceaux.
+
+# --- 6. Salle des sceaux --------------------------------------------------
+== sceaux_plaque
+# INVENTÉ
+[] « SALLE DES SCEAUX — Nul sceau ne peut être posé sans l'accord de celui qui le reçoit. »
+
+== prison_scellement_avant
+[Noam] Seth. Pour que tu sois libéré, tes pouvoirs doivent être scellés.
+[Noam] Je ne peux le faire que si tu l'acceptes.
+[Seth] J'accepte. Vas-y.
+[Noam] Le mot qui les libérera a été choisi. Il restera secret.
+
+== prison_scellement
+[] Noam lance le rituel. Le cercle de runes s'illumine sous les pieds de Seth.
+[] Les pouvoirs de Seth sont scellés.
+[Seth] Ouh, ça chatouille. Bien joué, petit.
+[Noam] …Je ne suis pas petit.
+
+== prison_seth_carte
+[Seth] Bon. Vous voulez arrêter Nox ? Alors il vous faut Angel.
+[Seth] Et ça tombe bien : je suis le seul à avoir une Carte de Téléportation vers Angel.
+[Léo] Une carte de quoi ?
+[Seth] Une Carte de Téléportation. Vers Angel. Suis un peu, petit feu follet.
+[Xavier] Alors allons-y.
+
+== prison_seth_rejoint
+[] Seth rejoint le groupe.
+
+== prison_fin_partie
+[] Fin de la partie jouable pour l'instant. La suite (chez Angel) arrivera dans une prochaine version.

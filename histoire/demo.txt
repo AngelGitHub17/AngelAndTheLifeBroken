@@ -1,0 +1,43 @@
+# =====================================================================
+#  FICHIER D'HISTOIRE — démo technique
+# =====================================================================
+#  Ce fichier est intégré TEL QUEL dans la ROM : le jeu affiche chaque
+#  réplique exactement comme elle est écrite ici (aucune correction,
+#  aucune reformulation). Seul le retour à la ligne à l'écran est
+#  automatique.
+#
+#  !!! TOUT LE TEXTE CI-DESSOUS EST PROVISOIRE !!!
+#  Ce ne sont que des repères techniques en attendant le vrai texte
+#  de DidiKaria. Ils seront remplacés mot pour mot par son histoire.
+#
+#  Format :
+#    # ...            -> commentaire, ignoré par le jeu
+#    == identifiant   -> début d'une scène (le jeu l'appelle par ce nom)
+#    [Nom] réplique   -> une bulle de dialogue avec le nom affiché
+#    [] réplique      -> narration (sans nom)
+# =====================================================================
+
+== intro
+[] [TEXTE PROVISOIRE] Ici commencera l'histoire de DidiKaria.
+[Personnage 1] [TEXTE PROVISOIRE] Ici, le premier personnage demandera de l'aide au second.
+
+== pnj_indice
+[Personnage 1] [TEXTE PROVISOIRE] Indice de l'énigme : appuie sur les interrupteurs dans l'ordre 2, 1, puis 3.
+
+== enigme_erreur
+[] [TEXTE PROVISOIRE] Mauvais ordre. Les interrupteurs se réinitialisent.
+
+== enigme_reussie
+[] [TEXTE PROVISOIRE] La porte s'ouvre !
+
+== combat_debut
+[] [TEXTE PROVISOIRE] Un adversaire approche !
+
+== combat_victoire
+[] [TEXTE PROVISOIRE] Victoire !
+
+== combat_defaite
+[] [TEXTE PROVISOIRE] Défaite… Le combat recommence.
+
+== fin_demo
+[] [TEXTE PROVISOIRE] Fin de la démo technique. Merci d'avoir testé !

@@ -1,0 +1,293 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "carte.h"
+#include "gen/textes.h"
+#include "gen/gfx_personnages.h"
+
+// ---------------------------------------------------------------------------
+// Drapeaux
+// ---------------------------------------------------------------------------
+#define MAX_DRAPEAUX 128
+static char drapeaux[MAX_DRAPEAUX][NOM_MAX];
+static int nb_drapeaux;
+
+bool drapeau(const char *nom)
+{
+    for (int i = 0; i < nb_drapeaux; i++)
+        if (strcmp(drapeaux[i], nom) == 0)
+            return true;
+    return false;
+}
+
+void drapeau_lever(const char *nom)
+{
+    if (drapeau(nom) || nb_drapeaux >= MAX_DRAPEAUX)
+        return;
+    snprintf(drapeaux[nb_drapeaux++], NOM_MAX, "%s", nom);
+}
+
+void drapeaux_effacer(void)
+{
+    nb_drapeaux = 0;
+}
+
+int drapeaux_nb(void) { return nb_drapeaux; }
+const char *drapeau_n(int i) { return drapeaux[i]; }
+
+// ---------------------------------------------------------------------------
+// Sac
+// ---------------------------------------------------------------------------
+static char sac[MAX_OBJETS_SAC][48];
+static int nb_sac;
+
+void sac_ajouter(const char *nom)
+{
+    if (nb_sac < MAX_OBJETS_SAC)
+        snprintf(sac[nb_sac++], 48, "%s", nom);
+}
+int sac_nb(void) { return nb_sac; }
+const char *sac_objet(int i) { return sac[i]; }
+void sac_vider(void) { nb_sac = 0; }
+
+// ---------------------------------------------------------------------------
+// Utilitaires
+// ---------------------------------------------------------------------------
+int carte_perso_par_nom(const char *nom)
+{
+    static const char *const NOMS[] = {
+        "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
+        "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
+        "P_DETENU",
+    };
+    _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
+                   "liste des noms de personnages à mettre à jour");
+    for (int i = 0; i < PERSO_NB; i++)
+        if (strcmp(nom, NOMS[i]) == 0)
+            return i;
+    return -1;
+}
+
+bool direction_lire(const char *m, Direction *d)
+{
+    if (!strcmp(m, "haut")) *d = HAUT;
+    else if (!strcmp(m, "bas")) *d = BAS;
+    else if (!strcmp(m, "gauche")) *d = GAUCHE;
+    else if (!strcmp(m, "droite")) *d = DROITE;
+    else return false;
+    return true;
+}
+
+// Découpe une ligne en mots (au plus n) ; renvoie le nombre de mots
+static int mots(char *ligne, char **m, int n)
+{
+    int k = 0;
+    char *p = ligne;
+    while (*p && k < n) {
+        while (*p == ' ' || *p == '\t') p++;
+        if (!*p) break;
+        m[k++] = p;
+        while (*p && *p != ' ' && *p != '\t') p++;
+        if (*p) *p++ = 0;
+    }
+    return k;
+}
+
+static void copier(char *dst, const char *src, int taille)
+{
+    snprintf(dst, taille, "%s", src);
+}
+
+// ---------------------------------------------------------------------------
+// Lecture d'une carte
+// ---------------------------------------------------------------------------
+static void ligne_objet(Carte *c, char *ligne)
+{
+    char *m[16];
+    int n = mots(ligne, m, 16);
+    if (n == 0) return;
+
+    // condition éventuelle en tête de ligne
+    while (n >= 2 && (!strcmp(m[0], "si") || !strcmp(m[0], "si_pas"))) {
+        bool leve = drapeau(m[1]);
+        if (!strcmp(m[0], "si") ? !leve : leve)
+            return;
+        for (int i = 2; i < n; i++) m[i - 2] = m[i];
+        n -= 2;
+    }
+    if (n == 0) return;
+
+    if (!strcmp(m[0], "entree") && n >= 5 && c->nb_entrees < CARTE_MAX_ENTREES) {
+        Entree *e = &c->entrees[c->nb_entrees++];
+        copier(e->nom, m[1], sizeof(e->nom));
+        e->x = atoi(m[2]);
+        e->y = atoi(m[3]);
+        e->dir = BAS;
+        direction_lire(m[4], &e->dir);
+    } else if (!strcmp(m[0], "sortie") && n >= 5 && c->nb_sorties < CARTE_MAX_SORTIES) {
+        Sortie *s = &c->sorties[c->nb_sorties++];
+        s->x = atoi(m[1]);
+        s->y = atoi(m[2]);
+        copier(s->carte, m[3], sizeof(s->carte));
+        copier(s->entree, m[4], sizeof(s->entree));
+    } else if (!strcmp(m[0], "pnj") && n >= 6 && c->nb_pnj < CARTE_MAX_PNJ) {
+        PnjCarte *p = &c->pnj[c->nb_pnj++];
+        copier(p->id, m[1], sizeof(p->id));
+        p->perso = carte_perso_par_nom(m[2]);
+        if (p->perso < 0) p->perso = 0;
+        p->x = atoi(m[3]);
+        p->y = atoi(m[4]);
+        p->dir = BAS;
+        direction_lire(m[5], &p->dir);
+        p->action = PNJ_RIEN;
+        p->visible = true;
+        if (n >= 8 && !strcmp(m[6], "parler")) {
+            p->action = PNJ_PARLER;
+            copier(p->cible, m[7], sizeof(p->cible));
+        } else if (n >= 8 && !strcmp(m[6], "evenement")) {
+            p->action = PNJ_EVENEMENT;
+            copier(p->cible, m[7], sizeof(p->cible));
+        }
+    } else if (!strcmp(m[0], "cacher") && n >= 2) {
+        for (int i = 0; i < c->nb_pnj; i++)
+            if (!strcmp(c->pnj[i].id, m[1]))
+                c->pnj[i].visible = false;
+    } else if (!strcmp(m[0], "tuile") && n >= 4) {
+        int x = atoi(m[1]), y = atoi(m[2]);
+        if (x >= 0 && y >= 0 && x < c->w && y < c->h)
+            c->grille[y][x] = m[3][0];
+    } else if (!strcmp(m[0], "declencheur") && n >= 4 && c->nb_decl < CARTE_MAX_DECL) {
+        Declencheur *d = &c->decl[c->nb_decl++];
+        d->x = atoi(m[1]);
+        d->y = atoi(m[2]);
+        copier(d->evenement, m[3], sizeof(d->evenement));
+    } else if (!strcmp(m[0], "au_chargement") && n >= 2) {
+        copier(c->au_chargement, m[1], sizeof(c->au_chargement));
+    } else if (!strcmp(m[0], "enigme") && n >= 9) {
+        // enigme ORDRE porte X Y ok SCENE erreur SCENE
+        copier(c->enigme_ordre, m[1], sizeof(c->enigme_ordre));
+        c->porte_x = atoi(m[3]);
+        c->porte_y = atoi(m[4]);
+        copier(c->scene_ok, m[6], sizeof(c->scene_ok));
+        copier(c->scene_erreur, m[8], sizeof(c->scene_erreur));
+    } else if ((!strcmp(m[0], "coffre") && n >= 6) || (!strcmp(m[0], "panneau") && n >= 4)
+               || (!strcmp(m[0], "porte_heure") && n >= 7)
+               || (!strcmp(m[0], "porte_code") && n >= 6)) {
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        if (m[0][0] == 'c') {
+            // coffre ID X Y SCENE NOM DE L'OBJET (le nom peut contenir des espaces)
+            o->type = OBJ_COFFRE;
+            copier(o->id, m[1], sizeof(o->id));
+            o->x = atoi(m[2]); o->y = atoi(m[3]);
+            copier(o->scene, m[4], sizeof(o->scene));
+            char nom[48] = "";
+            for (int i = 5; i < n; i++) {
+                if (i > 5) strncat(nom, " ", sizeof(nom) - strlen(nom) - 1);
+                strncat(nom, m[i], sizeof(nom) - strlen(nom) - 1);
+            }
+            copier(o->objet, nom, sizeof(o->objet));
+        } else if (m[0][0] == 'p' && m[0][1] == 'a') {
+            o->type = OBJ_PANNEAU;                    // panneau X Y SCENE
+            o->x = atoi(m[1]); o->y = atoi(m[2]);
+            copier(o->scene, m[3], sizeof(o->scene));
+        } else if (!strcmp(m[0], "porte_heure")) {
+            o->type = OBJ_PORTE_HEURE;                // porte_heure X Y HH MM SCENE EVENEMENT
+            o->x = atoi(m[1]); o->y = atoi(m[2]);
+            o->heure = atoi(m[3]); o->minute = atoi(m[4]);
+            copier(o->scene, m[5], sizeof(o->scene));
+            if (n >= 7) copier(o->evenement, m[6], sizeof(o->evenement));
+        } else {
+            o->type = OBJ_PORTE_CODE;                 // porte_code X Y CODE SCENE EVENEMENT
+            o->x = atoi(m[1]); o->y = atoi(m[2]);
+            copier(o->code, m[3], sizeof(o->code));
+            copier(o->scene, m[4], sizeof(o->scene));
+            copier(o->evenement, m[5], sizeof(o->evenement));
+        }
+    } else if (!strcmp(m[0], "ennemi") && n >= 3) {
+        c->a_ennemi = true;
+        c->ennemi_x = atoi(m[1]);
+        c->ennemi_y = atoi(m[2]);
+    }
+}
+
+bool carte_charger(Carte *c, const char *nom)
+{
+    const FichierTexte *f = NULL;
+    for (int i = 0; i < textes_cartes_nb; i++)
+        if (!strcmp(textes_cartes[i].nom, nom))
+            f = &textes_cartes[i];
+    if (!f)
+        return false;
+
+    memset(c, 0, sizeof(*c));
+    copier(c->nom, nom, sizeof(c->nom));
+    copier(c->lieu, nom, sizeof(c->lieu));
+
+    char *copie = malloc(f->taille + 1);
+    memcpy(copie, f->contenu, f->taille + 1);
+
+    // Deux passes : la grille d'abord (les lignes « tuile » la modifient ensuite)
+    char *objets[160];
+    int nb_objets = 0;
+    bool dans_grille = false;
+    char *p = copie;
+    while (*p) {
+        char *ligne = p;
+        char *fin = strchr(p, '\n');
+        if (fin) { *fin = 0; p = fin + 1; } else { p += strlen(p); }
+        size_t l = strlen(ligne);
+        if (l && ligne[l - 1] == '\r') ligne[--l] = 0;
+
+        if (!strncmp(ligne, "== grille", 9)) { dans_grille = true; continue; }
+        if (dans_grille) {
+            if (l == 0) { dans_grille = false; continue; }
+            if (c->h < CARTE_MAX) {
+                int w = l > CARTE_MAX ? CARTE_MAX : (int)l;
+                memcpy(c->grille[c->h], ligne, w);
+                c->grille[c->h][w] = 0;
+                if (w > c->w) c->w = w;
+                c->h++;
+            }
+            continue;
+        }
+        if (l == 0 || ligne[0] == '#')
+            continue;
+        if (!strncmp(ligne, "lieu:", 5)) {
+            char *v = ligne + 5;
+            while (*v == ' ') v++;
+            copier(c->lieu, v, sizeof(c->lieu));
+            continue;
+        }
+        if (nb_objets < 160)
+            objets[nb_objets++] = ligne;
+    }
+    // complète les lignes courtes avec des murs
+    for (int y = 0; y < c->h; y++)
+        for (int x = (int)strlen(c->grille[y]); x < c->w; x++)
+            c->grille[y][x] = '#', c->grille[y][x + 1] = 0;
+
+    for (int i = 0; i < nb_objets; i++)
+        ligne_objet(c, objets[i]);
+    free(copie);
+    return true;
+}
+
+void carte_compter_secrets(int *passages, int *coffres)
+{
+    static Carte tmp;
+    *passages = 0;
+    *coffres = 0;
+    for (int i = 0; i < textes_cartes_nb; i++) {
+        if (!carte_charger(&tmp, textes_cartes[i].nom) || tmp.h == 0)
+            continue;
+        if (!strncmp(tmp.nom, "demo", 4))
+            continue; // la zone de test ne compte pas
+        for (int y = 0; y < tmp.h; y++)
+            for (int x = 0; x < tmp.w; x++)
+                if (tmp.grille[y][x] == 'w') (*passages)++;
+        for (int k = 0; k < tmp.nb_objets; k++)
+            if (tmp.objets[k].type == OBJ_COFFRE) (*coffres)++;
+    }
+}

@@ -1,0 +1,32 @@
+# Prison des âmes — 5. Cellule de haute sécurité (cellule de Nox)
+lieu: Prison des âmes — Haute sécurité
+entree ouest 1 7 droite
+sortie 0 7 prison_3_couloir est
+pnj nox P_NOX 9 2 bas
+si nox_evade cacher nox
+si nox_evade tuile 9 4 x
+si nox_evade tuile 10 4 x
+si_pas nox_evade declencheur 6 5 nox_evasion
+si_pas nox_evade declencheur 6 6 nox_evasion
+si_pas nox_evade declencheur 6 7 nox_evasion
+si_pas nox_evade declencheur 6 8 nox_evasion
+si_pas nox_evade declencheur 6 9 nox_evasion
+si_pas nox_evade declencheur 6 10 nox_evasion
+si_pas nox_evade declencheur 6 11 nox_evasion
+si_pas nox_evade declencheur 6 12 nox_evasion
+
+== grille
+####################
+###t####CCCC####t###
+#,,,,,,#CCCC#,,,,,,#
+#,p,,,,#CCCC#,,,,p,#
+#,,,,,,##BB##,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+O,,,,,,,,RR,,,,,,,,#
+#,,,,,,,,RR,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,p,,,,,,,,,,,,,,p,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+####################

@@ -1,0 +1,144 @@
+# =====================================================================
+#  ÉVÉNEMENTS (scènes scriptées)
+# =====================================================================
+#  Les répliques ne sont PAS ici : elles sont dans histoire/*.txt.
+#  Ce fichier dit seulement QUI fait QUOI et dans quel ordre.
+#
+#  Commandes :
+#    si DRAPEAU / si_pas DRAPEAU   (en tête : l'événement n'a lieu que si...)
+#    dialogue SCENE                 affiche une scène de histoire/*.txt
+#    deplacer ID DIRECTION CASES    ID = joueur ou identifiant d'un pnj
+#    positionner ID X Y             place un personnage sans le faire marcher
+#    regarder ID DIRECTION
+#    apparaitre ID / cacher ID
+#    tuile X Y CARACTERE            change une case de la carte
+#    drapeau NOM                    retient qu'un événement a eu lieu
+#    attendre IMAGES                (60 images = 1 seconde)
+#    secousse IMAGES                fait trembler l'écran
+#    flash                          éclair blanc
+#    cloches COUPS                  fait sonner les cloches
+#    objet NOM DE L'OBJET           donne un objet
+#    groupe_ajouter PERSONNAGE      le personnage rejoint le groupe
+#    sauvegarder                    sauvegarde la partie
+#    aller CARTE ENTREE             change de carte
+#    retour_titre                   revient à l'écran titre
+# =====================================================================
+
+== intro_demo
+si_pas demo_intro
+dialogue intro
+drapeau demo_intro
+
+# --- Arrivées dans les lieux (une seule fois) -------------------------
+== prison_arrivee
+si_pas vu_parvis
+dialogue prison_arrivee
+drapeau vu_parvis
+
+== prison_hall_arrivee
+si_pas vu_hall
+dialogue prison_hall_arrivee
+drapeau vu_hall
+
+== quartiers_arrivee
+si_pas vu_quartiers
+dialogue quartiers_arrivee
+drapeau vu_quartiers
+
+== archives_arrivee
+si_pas vu_archives
+dialogue archives_arrivee
+drapeau vu_archives
+
+== couloir_arrivee
+si_pas vu_couloir
+dialogue couloir_arrivee
+drapeau vu_couloir
+
+== cour_arrivee
+si_pas vu_cour
+dialogue cour_arrivee
+drapeau vu_cour
+
+== sanctuaire_arrivee
+si_pas vu_sanctuaire
+dialogue sanctuaire_arrivee
+drapeau vu_sanctuaire
+
+# --- Énigmes -----------------------------------------------------------
+== archives_code_ok
+tuile 12 1 O
+drapeau reserve_ouverte
+dialogue archives_code_ok_texte
+
+== horloge_ouverture
+si_pas horloge_ouverte
+cloches 6
+secousse 30
+attendre 150
+tuile 12 6 O
+drapeau horloge_ouverte
+dialogue cour_porte_ouverte
+
+# --- 5. Évasion de Nox ---------------------------------------------------
+== nox_evasion
+si_pas nox_evade
+regarder joueur droite
+dialogue prison_nox_avant
+secousse 40
+attendre 40
+tuile 9 4 x
+tuile 10 4 x
+attendre 20
+deplacer nox bas 3
+regarder nox gauche
+dialogue prison_nox_evasion
+deplacer nox droite 8
+cacher nox
+drapeau nox_evade
+dialogue prison_nox_apres
+
+# --- 4. Seth, escorté par un gardien -------------------------------------
+== seth_rencontre
+si_pas seth_vu
+dialogue prison_seth_rencontre
+deplacer joueur bas 2
+regarder joueur haut
+positionner gardien_escorte 18 6
+apparaitre gardien_escorte
+deplacer gardien_escorte gauche 15
+regarder gardien_escorte gauche
+dialogue prison_seth_escorte_gardien
+tuile 2 5 x
+deplacer seth bas 2
+regarder seth droite
+dialogue prison_seth_escorte
+deplacer gardien_escorte droite 8
+deplacer gardien_escorte haut 4
+cacher gardien_escorte
+deplacer seth droite 9
+deplacer seth haut 4
+cacher seth
+tuile 11 1 O
+drapeau seth_vu
+dialogue prison_seth_parti
+
+# --- 6. Scellement, libération, Carte de Téléportation -------------------
+== scellement
+si seth_vu
+si_pas seth_libere
+regarder joueur haut
+dialogue prison_scellement_avant
+flash
+dialogue prison_scellement
+flash
+drapeau seth_libere
+dialogue prison_seth_carte
+deplacer gardien_sceaux droite 3
+cacher gardien_sceaux
+deplacer seth bas 4
+cacher seth
+groupe_ajouter P_SETH
+dialogue prison_seth_rejoint
+dialogue prison_fin_partie
+retour_titre
