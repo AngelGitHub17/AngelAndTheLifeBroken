@@ -1,0 +1,35 @@
+# École de Magie — 2. Grand couloir (PROLOGUE)
+# Plan : PROPOSITION de Claude.
+lieu: École de Magie — Grand couloir
+theme ecole
+ambiance poussiere
+entree classe 4 2 bas
+entree bibliotheque 14 2 bas
+entree cour 13 8 haut
+sortie 4 1 ecole_classe porte
+sortie 14 1 ecole_bibliotheque porte
+sortie 13 9 ecole_cour ecole
+au_chargement prologue_couloir
+pnj eleve_c P_ELEVE 7 6 droite parler ecole_couloir_eleve_c
+pnj eleve_d P_ELEVE 8 6 gauche parler ecole_couloir_eleve_d
+pnj eleve_e P_ELEVE 20 3 bas parler ecole_couloir_eleve_e
+panneau 8 1 ecole_plaque_promotions
+panneau 11 1 ecole_affiche_sortie
+panneau 17 1 ecole_reglement
+panneau 3 3 ecole_statue_fondateur
+panneau 22 3 ecole_statue_sage
+panneau 1 7 ecole_vitrine_trophees
+panneau 24 7 ecole_vitrine_objets
+panneau 2 1 ecole_fenetre_couloir
+
+== grille
+##########################
+##j#Otj#qt#qj#O#tq#jt##j##
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMsMMMMMMSMMMMMMMMMMMsMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#kkkkkkkkkkkkkkkkkkkkkkkk#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#eMMMMMMMMMMMMMMMMMMMMMMe#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#############O############

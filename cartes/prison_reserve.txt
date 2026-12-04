@@ -5,6 +5,13 @@ sortie 8 11 prison_archives reserve
 coffre reserve 8 4 coffre_reserve Éclat d'âme
 panneau 14 2 reserve_etagere
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 3 1 prison_torche_2
+panneau 1 2 reserve_caisses
+panneau 2 2 reserve_caisses
+panneau 14 3 reserve_fioles
+panneau 12 8 reserve_caisses
+
 == grille
 ################
 ###t########t###

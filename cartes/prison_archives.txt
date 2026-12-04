@@ -14,6 +14,16 @@ panneau 7 12 livre_ames
 panneau 18 15 livre_cloches
 porte_code 12 1 1800 archives_code_faux archives_code_ok
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 4 1 prison_torche
+panneau 22 2 archives_caisses
+panneau 3 4 archives_dossiers
+panneau 4 4 archives_dossiers
+panneau 8 4 archives_rapports
+panneau 9 4 archives_rapports
+panneau 14 4 archives_dossiers
+panneau 17 4 archives_rapports
+
 == grille
 ########################
 ####t#####q#K######t####

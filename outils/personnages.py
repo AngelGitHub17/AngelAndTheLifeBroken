@@ -769,6 +769,11 @@ PERSOS = [
          peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(90, 80, 74),
          style="decoiffe", yeux=(140, 140, 150), haut=(150, 146, 140),
          ceinture=(100, 96, 92), pantalon=(130, 126, 120), chaussures=(80, 76, 72)),
+    # Élève générique de l'École de Magie (PROPOSITION, pas dans les fiches)
+    dict(nom="Élève", info="1,72 m · générique*", taille_px=taille_px(TAILLE_ELEVES),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(118, 76, 44),
+         reflet=(176, 120, 72), style="soigne", yeux=(96, 132, 80), haut=U_VESTE, lisere=OR,
+         chemise=U_CHEMISE, cravate=(150, 112, 40), pantalon=U_PANTALON),
 ]
 
 

@@ -15,10 +15,20 @@
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
+#include "histoire.h"
 
 // Temps de jeu (en images de 1/60 s), enregistré dans la sauvegarde : sert à
 // mesurer la durée réelle du jeu au fil des chapitres (objectif : plus de 3 jours)
 static u32 temps_de_jeu;
+// Chapitre en cours : 0 = prologue, 1 à 6 = chapitres, 7 = épilogue (sauvegardé)
+static int chapitre_courant;
+
+const char *exploration_nom_chapitre(int n)
+{
+    static const char *const NOMS[8] = { "Prologue", "Chapitre 1", "Chapitre 2", "Chapitre 3",
+                                         "Chapitre 4", "Chapitre 5", "Chapitre 6", "\xC3\x89pilogue" };
+    return (n >= 0 && n < 8) ? NOMS[n] : "";
+}
 #include <time.h>
 
 // ===========================================================================
@@ -127,9 +137,15 @@ static char case_de(int x, int y)
 
 static bool est_mur(char c)
 {
-    return c == '#' || c == 't' || c == 'q' || c == 'h' || c == 'w'; // w : faux mur
+    // w : faux mur ; j : fenêtre ; J : tableau noir
+    return c == '#' || c == 't' || c == 'q' || c == 'h' || c == 'w' || c == 'j' || c == 'J';
 }
-static bool est_sol(char c) { return c == ',' || c == 'E'; }
+static bool est_sol(char c) { return c == ',' || c == 'E' || c == 'm' || c == 'M'; }
+// sol où pousse l'herbe (pour faire déborder l'herbe sur les chemins)
+static bool herbeux(char c)
+{
+    return c == '.' || c == 'f' || c == 'N' || c == 'P' || c == 'b' || c == 'A' || c == 'a';
+}
 static bool est_herbe(char c) { return c == '.' || c == 'f' || c == 'N' || c == 'P'; }
 
 static int variante(int x, int y, int n)
@@ -152,11 +168,13 @@ static bool interrupteur_allume(char c)
     return false;
 }
 
-// Choix de la tuile d'une case selon ses voisines (murs en relief, ombres)
+// Choix de la tuile d'une case selon ses voisines (murs en relief, ombres, bords
+// d'herbe, lumière des torches) et le thème du lieu (prison, école)
 static int bloc_a(int x, int y)
 {
     char c = case_de(x, y);
     char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
+    bool ecole = carte.theme == THEME_ECOLE;
     switch (c) {
     case 'D': return T_PORTE_FERMEE;
     case 'O': return T_PORTE_OUVERTE;
@@ -165,15 +183,24 @@ static int bloc_a(int x, int y)
     case 'x': return T_BARRIERE_BRISEE;
     case 'C': return T_SOL_CELLULE;
     case 'R': return T_RUNE;
-    case 'k': return T_TAPIS;
+    case 'k': return ecole ? T_E_TAPIS : T_TAPIS;
     case 'b': return T_BUISSON;
-    case 'f': return T_HERBE_FLEURS;
+    case 'f': return variante(x, y, 2) ? T_HERBE_FLEURS_2 : T_HERBE_FLEURS;
     case 'S': return T_CRISTAL;
-    case 'e': return T_ETAGERE;
+    case 'e': return ecole ? T_E_ETAGERE : T_ETAGERE;
     case 'X': return T_CAISSE;
     case 's': return T_STATUE;
     case 'K': return T_PORTE_CODE;
     case 'H': return T_PORTE_SCELLEE;
+    case 'd': return T_BUREAU;
+    case 'g': return T_BANC;
+    case 'G': return T_GRILLE;
+    case 'A': return T_ARBRE_BAS;
+    case 'a': return T_ARBRE_HAUT;
+    case 'F': {   // fontaine 2 x 2 : le quart dépend des cases voisines
+        bool g = case_de(x - 1, y) == 'F', h = case_de(x, y - 1) == 'F';
+        return h ? (g ? T_FONTAINE_BD : T_FONTAINE_BG) : (g ? T_FONTAINE_HD : T_FONTAINE_HG);
+    }
     case 'c': {
         for (int i = 0; i < carte.nb_objets; i++)
             if (carte.objets[i].type == OBJ_COFFRE && carte.objets[i].x == x
@@ -191,24 +218,46 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return T_MUR_DESSUS;
-        if (c == 't') return T_MUR_TORCHE;
+        if (!face) return ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (c == 't') return ecole ? T_E_MUR_APPLIQUE : T_MUR_TORCHE;
         if (c == 'q') return T_PLAQUE;
         if (c == 'h') return T_HORLOGE;
-        return T_MUR_FACE;
+        if (c == 'j') return ecole ? T_E_MUR_FENETRE : T_MUR_FENETRE;
+        if (c == 'J') return T_E_MUR_TABLEAU;
+        if (ecole) return T_E_MUR_FACE;
+        return variante(x, y, 4) == 0 ? T_MUR_FACE_2 : T_MUR_FACE;
     }
     if (interrupteur_indice(c) >= 0)
         return interrupteur_allume(c) ? T_INTER_ON : T_INTER_OFF;
     bool ombre = y > 0 && (est_mur(dessus) || dessus == 'D' || dessus == 'O' || dessus == 'K'
                            || dessus == 'H');
+    if (c == 'm')
+        return ombre ? T_PARQUET_OMBRE : variante(x, y, 2) ? T_PARQUET_2 : T_PARQUET_1;
+    if (c == 'M')
+        return ombre ? T_MARBRE_OMBRE : ((x + y) & 1) ? T_MARBRE_2 : T_MARBRE_1;
     if (est_sol(c)) {
+        if (ecole)
+            return ombre ? T_E_DALLE_OMBRE : variante(x, y, 2) ? T_E_DALLE_2 : T_E_DALLE_1;
+        if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
         if (ombre) return T_SOL_OMBRE;
-        static const int SOLS[5] = { T_SOL_1, T_SOL_1, T_SOL_2, T_SOL_2, T_SOL_FISSURE };
-        return SOLS[variante(x, y, 5)];
+        // l'herbe déborde sur les bords du chemin
+        bool h = herbeux(dessus), b = herbeux(dessous);
+        bool g = herbeux(case_de(x - 1, y)), d = herbeux(case_de(x + 1, y));
+        int n = h + b + g + d;
+        if (n == 1)
+            return h ? T_SOL_BORD_H : b ? T_SOL_BORD_B : g ? T_SOL_BORD_G : T_SOL_BORD_D;
+        if (n == 2) {
+            if (h && g) return T_SOL_COIN_HG;
+            if (h && d) return T_SOL_COIN_HD;
+            if (b && g) return T_SOL_COIN_BG;
+            if (b && d) return T_SOL_COIN_BD;
+        }
+        static const int SOLS[6] = { T_SOL_1, T_SOL_1, T_SOL_2, T_SOL_3, T_SOL_2, T_SOL_FISSURE };
+        return SOLS[variante(x, y, 6)];
     }
     if (ombre) return T_HERBE_OMBRE;
-    static const int HERBES[3] = { T_HERBE_1, T_HERBE_2, T_HERBE_3 };
-    return HERBES[variante(x, y, 3)];
+    static const int HERBES[4] = { T_HERBE_1, T_HERBE_2, T_HERBE_3, T_HERBE_4 };
+    return HERBES[variante(x, y, 4)];
 }
 
 static void dessiner_carte(void)
@@ -247,6 +296,8 @@ static bool bloquant(int x, int y)
         return true;
     if (c == 'c' || c == 'S' || c == 'e' || c == 'X' || c == 's' || c == 'K' || c == 'H')
         return true;
+    if (c == 'd' || c == 'g' || c == 'G' || c == 'A' || c == 'a' || c == 'F')
+        return true;   // bureau, banc, grille, arbre, fontaine
     if (pnj_en(x, y, NULL)) return true;
     if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
         return true;
@@ -267,6 +318,10 @@ static void mini_case(int x, int y)
     if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
     else if (est_sol(ch) || ch == 'O' || ch == 'R' || ch == 'x') c = COUL(170, 162, 150);
     else if (ch == 'k') c = COUL(170, 50, 60);
+    else if (ch == 'A' || ch == 'a') c = COUL(40, 100, 56);
+    else if (ch == 'F') c = COUL(80, 150, 220);
+    else if (ch == 'd' || ch == 'g') c = COUL(150, 100, 60);
+    else if (ch == 'G') c = COUL(70, 72, 86);
     else if (ch == 'C') c = COUL(96, 88, 112);
     else if (ch == 'B') c = COUL(160, 110, 240);
     else if (ch == 'D' || ch == 'K' || ch == 'H') c = COUL(140, 90, 50);
@@ -326,7 +381,7 @@ static void dessiner_groupe(void)
     int x0 = 4 + (248 - pas * n) / 2 + (pas - 24) / 2;
     static const char *const NOMS[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior",
-        "Elior", "Nox", "Seth", "Gardien", "Détenu",
+        "Elior", "Nox", "Seth", "Gardien", "Détenu", "Élève",
     };
     for (int k = 0; k < n; k++) {
         Personnage p = k == 0 ? chef : groupe[k - 1];
@@ -559,6 +614,109 @@ static int perso_de(const char *id)
     return p >= 0 ? p : ui_perso_par_nom(id);
 }
 
+// ---------------------------------------------------------------------------
+// Ambiance : particules (poussière dans la lumière, lucioles, pétales, âmes) et
+// lumière du lieu selon l'heure réelle (extérieurs)
+// ---------------------------------------------------------------------------
+#define NB_PART 10
+#define PART_ID 26                    // sprites 26 à 35
+typedef struct { int x, y, vx, vy, vie, age; } PartAmb;
+static PartAmb parts[NB_PART];
+static int amb_type, amb_heure = -1;
+static u32 amb_graine = 777;
+
+static int amb_hasard(int n)
+{
+    amb_graine = amb_graine * 1103515245 + 12345;
+    return (int)((amb_graine >> 16) % (u32)n);
+}
+
+static int heure_reelle(void)
+{
+    time_t t = time(NULL);
+    struct tm *tm = localtime(&t);
+    return tm ? tm->tm_hour : 12;
+}
+
+// Choix de l'ambiance et de la lumière du lieu (à l'arrivée, puis chaque minute)
+static void ambiance_choisir(void)
+{
+    int h = heure_reelle();
+    amb_heure = h;
+    if (carte.exterieur) {
+        if (h >= 21 || h < 5)       lumiere_lieu(120, 136, 200);   // nuit
+        else if (h < 7)             lumiere_lieu(220, 196, 214);   // aube
+        else if (h < 17)            lumiere_lieu(256, 256, 256);   // jour
+        else if (h < 19)            lumiere_lieu(256, 214, 176);   // fin d'après-midi
+        else                        lumiere_lieu(186, 156, 206);   // crépuscule
+    } else {
+        lumiere_lieu(256, 256, 256);
+    }
+    amb_type = carte.ambiance;
+    if (amb_type == AMB_AUTO) {
+        if (carte.exterieur)
+            amb_type = (h >= 19 || h < 6) ? AMB_LUCIOLES : AMB_PETALES;
+        else
+            amb_type = carte.theme == THEME_ECOLE ? AMB_POUSSIERE : AMB_AMES;
+    }
+    memset(parts, 0, sizeof(parts));
+}
+
+static void ambiance_maj(void)
+{
+    if (anim % 1800 == 0 && heure_reelle() != amb_heure)
+        ambiance_choisir();
+    for (int i = 0; i < NB_PART; i++) {
+        PartAmb *p = &parts[i];
+        if (p->age >= p->vie) {
+            sprite_cacher(PART_ID + i);
+            if (amb_type == AMB_AUCUNE || amb_hasard(30))
+                continue;
+            // naissance dans le champ de la caméra
+            p->x = (cam_x + amb_hasard(256)) << 8;
+            p->y = (cam_y + amb_hasard(192)) << 8;
+            p->age = 0;
+            p->vie = 160 + amb_hasard(200);
+            switch (amb_type) {
+            case AMB_POUSSIERE: p->vx = 20 + amb_hasard(30); p->vy = amb_hasard(20) - 10; break;
+            case AMB_LUCIOLES: p->vx = amb_hasard(80) - 40; p->vy = amb_hasard(60) - 30; break;
+            case AMB_PETALES:
+                p->x = (cam_x + amb_hasard(256) - 40) << 8;
+                p->y = (cam_y - 8) << 8;
+                p->vx = 60 + amb_hasard(60); p->vy = 70 + amb_hasard(50); p->vie = 400;
+                break;
+            case AMB_AMES: p->vx = amb_hasard(30) - 15; p->vy = -(30 + amb_hasard(30)); break;
+            }
+            continue;
+        }
+        p->age++;
+        p->x += p->vx;
+        p->y += p->vy;
+        if (amb_type == AMB_LUCIOLES && p->age % 40 == 0) {   // vol hésitant
+            p->vx = amb_hasard(80) - 40;
+            p->vy = amb_hasard(60) - 30;
+        }
+        if (amb_type == AMB_PETALES)                           // balancement
+            p->x += ((p->age / 20) % 2) ? 40 : -40;
+        int sx = (p->x >> 8) - cam_x - 8, sy = (p->y >> 8) - cam_y - 8;
+        if (sx < -16 || sx > 256 || sy < -16 || sy > 192) {
+            p->age = p->vie;
+            continue;
+        }
+        // apparition / disparition en clignotant ; les lucioles s'allument et s'éteignent
+        bool visible = true;
+        if (p->age < 10 || p->vie - p->age < 10) visible = p->age & 1;
+        if (amb_type == AMB_LUCIOLES && (p->age / 25) % 3 == 2) visible = false;
+        if (!visible) {
+            sprite_cacher(PART_ID + i);
+            continue;
+        }
+        static const int IMG[] = { 0, 0, PART_IMG_POUSSIERE, PART_IMG_LUCIOLE, PART_IMG_PETALE,
+                                   PART_IMG_AME };
+        bulle(PART_ID + i, sx, sy, IMG[amb_type]);
+    }
+}
+
 // Les personnages qui attendent jettent parfois un coup d'œil à gauche et à droite
 static Direction regard_oisif(int i, Direction d)
 {
@@ -645,6 +803,7 @@ static void charger_carte(const char *nom, const char *entree)
     }
     emotions_effacer();
     magie_tout_finir();
+    ambiance_choisir();
     if (!cinematique_active()) {
         fondu_entree = FONDU_LIEU;
         setBrightness(1, -16);
@@ -687,6 +846,7 @@ static void charger_carte(const char *nom, const char *entree)
 void exploration_nouvelle_partie(const char *nom, const char *entree)
 {
     temps_de_jeu = 0;
+    chapitre_courant = 0;
     drapeaux_effacer();
     sac_vider();
     chef = P_XAVIER;
@@ -1181,6 +1341,13 @@ static void script_maj(void)
         } else if (!strcmp(c, "fin_sort")) {          // fin_sort ID
             int p = perso_de(m[1]);
             if (p >= 0) magie_finir((Personnage)p);
+        } else if (!strcmp(c, "chapitre")) {          // chapitre N : carte de titre
+            chapitre_courant = atoi(m[1]);
+            char id[24];
+            snprintf(id, sizeof(id), "titre_chapitre_%d", chapitre_courant);
+            cinematique_titre(exploration_nom_chapitre(chapitre_courant),
+                              histoire_premiere_ligne(id));
+            return;
         } else if (!strcmp(c, "cinematique")) {
             cinematique_lancer(m[1]);
             return;
@@ -1190,6 +1357,13 @@ static void script_maj(void)
         } else if (!strcmp(c, "flash")) {
             script.flash = 30;
             return;
+        } else if (!strcmp(c, "dialogue_selon")) {    // dialogue_selon DRAPEAU SI_LEVE SINON
+            dialogue_lancer(drapeau(m[1]) ? m[2] : m[3], ETQ_SCRIPT);
+            script.attend_dialogue = true;
+            return;
+        } else if (!strcmp(c, "groupe_vider")) {      // Xavier seul (début du prologue)
+            nb_groupe = 0;
+            dessiner_panneau();
         } else if (!strcmp(c, "groupe_ajouter")) {
             int p = carte_perso_par_nom(m[1]);
             if (p >= 0 && nb_groupe < MAX_GROUPE) groupe[nb_groupe++] = p;
@@ -1266,17 +1440,21 @@ static bool avancer(Acteur *a, bool est_joueur)
 // ===========================================================================
 unsigned long exploration_temps_de_jeu(void) { return temps_de_jeu / 60; }
 
-// Temps de jeu inscrit dans la sauvegarde (pour l'écran titre) ; -1 si inconnu
-long exploration_temps_sauvegarde(void)
+// Temps de jeu et chapitre inscrits dans la sauvegarde (écran titre) ; -1 si inconnu
+long exploration_temps_sauvegarde(int *chapitre)
 {
     FILE *f = sauvegarde_ouvrir(false);
+    if (chapitre) *chapitre = -1;
     if (!f)
         return -1;
     char ligne[96];
     long t = -1;
-    while (fgets(ligne, sizeof(ligne), f))
+    while (fgets(ligne, sizeof(ligne), f)) {
         if (!strncmp(ligne, "temps ", 6))
             t = strtol(ligne + 6, NULL, 10);
+        if (chapitre && !strncmp(ligne, "chapitre ", 9))
+            *chapitre = atoi(ligne + 9);
+    }
     fclose(f);
     return t;
 }
@@ -1409,6 +1587,9 @@ ResultatExplo exploration_maj(void)
     if (!cinematique_active()) {
         mettre_a_jour_camera();
         dessiner_sprites();
+        ambiance_maj();
+    } else {
+        for (int i = 0; i < NB_PART; i++) sprite_cacher(PART_ID + i);
     }
     if (combat) {
         chemin.actif = false;
@@ -1432,6 +1613,7 @@ static void sauvegarder(void)
     fprintf(f, "position %d %d %d\n", joueur.gx, joueur.gy, (int)joueur.dir);
     fprintf(f, "chef %d\n", (int)chef);
     fprintf(f, "temps %lu\n", (unsigned long)(temps_de_jeu / 60));   // secondes
+    fprintf(f, "chapitre %d\n", chapitre_courant);
     for (int i = 0; i < nb_groupe; i++)
         fprintf(f, "groupe %d\n", (int)groupe[i]);
     for (int i = 0; i < drapeaux_nb(); i++)
@@ -1458,6 +1640,7 @@ bool exploration_charger_sauvegarde(void)
         else if (!strncmp(ligne, "position ", 9)) sscanf(ligne + 9, "%d %d %d", &x, &y, &d);
         else if (!strncmp(ligne, "chef ", 5)) chef = atoi(ligne + 5);
         else if (!strncmp(ligne, "temps ", 6)) temps_de_jeu = strtoul(ligne + 6, NULL, 10) * 60;
+        else if (!strncmp(ligne, "chapitre ", 9)) chapitre_courant = atoi(ligne + 9);
         else if (!strncmp(ligne, "groupe ", 7) && nb_groupe < MAX_GROUPE)
             groupe[nb_groupe++] = atoi(ligne + 7);
         else if (!strncmp(ligne, "drapeau ", 8)) drapeau_lever(ligne + 8);

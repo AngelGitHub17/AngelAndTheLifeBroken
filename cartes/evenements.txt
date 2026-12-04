@@ -31,6 +31,10 @@
 #    sort ID COULEUR                yeux de la couleur du sort (rouge, orange, vert,
 #                                   noir) ; ils brillent si c'est leur couleur naturelle
 #    fin_sort ID                    fin du sort, les yeux reprennent leur couleur
+#    chapitre N                     carte de titre : 0 = Prologue, 1 à 6, 7 = Épilogue
+#                                   (puis « attendre » et « fin_cinematique »)
+#    dialogue_selon DRAPEAU A B     joue la scène A si le drapeau est levé, sinon B
+#    groupe_vider                   Xavier reste seul (début du prologue)
 # =====================================================================
 
 == intro_demo
@@ -41,6 +45,8 @@ drapeau demo_intro
 # --- Arrivées dans les lieux (une seule fois) -------------------------
 == prison_arrivee
 si_pas vu_parvis
+chapitre 1
+attendre 160
 cinematique prison_arrivee
 dialogue prison_arrivee
 fin_cinematique
@@ -173,3 +179,78 @@ groupe_ajouter P_SETH
 dialogue prison_seth_rejoint
 dialogue prison_fin_partie
 retour_titre
+
+
+# =============================================================================
+#  PROLOGUE — l'École de Magie (mise en scène : PROPOSITION de Claude)
+# =============================================================================
+
+== prologue_debut
+si_pas prologue_commence
+groupe_vider
+chapitre 0
+attendre 160
+fin_cinematique
+dialogue prologue_cours_1
+emotion noam ...
+attendre 30
+dialogue prologue_cours_2
+emotion leo sueur
+emotion elina ?
+emotion soren colere
+drapeau prologue_commence
+
+== parler_kael
+dialogue_selon parle_kael prologue_kael_encore prologue_kael
+drapeau parle_kael
+
+== parler_leo
+dialogue_selon parle_leo prologue_leo_encore prologue_leo
+emotion leo note
+drapeau parle_leo
+
+== parler_elina
+dialogue_selon parle_elina prologue_elina_encore prologue_elina
+drapeau parle_elina
+
+== parler_noam
+dialogue_selon parle_noam prologue_noam_encore prologue_noam
+emotion noam ...
+drapeau parle_noam
+
+== parler_soren
+dialogue_selon parle_soren prologue_soren_encore prologue_soren
+drapeau parle_soren
+
+== prologue_sortie_classe
+si prologue_commence
+si_pas eleves_partis
+dialogue prologue_en_rang
+cacher kael
+cacher leo
+cacher noam
+cacher elina
+cacher soren
+groupe_ajouter P_KAEL
+groupe_ajouter P_LEO
+groupe_ajouter P_NOAM
+groupe_ajouter P_ELINA
+groupe_ajouter P_SOREN
+drapeau eleves_partis
+
+== prologue_couloir
+si_pas vu_couloir_ecole
+dialogue prologue_couloir_arrivee
+drapeau vu_couloir_ecole
+
+== prologue_cour
+si_pas vu_cour_ecole
+dialogue prologue_cour_arrivee
+drapeau vu_cour_ecole
+
+== prologue_portail
+si eleves_partis
+si_pas prologue_fini
+dialogue prologue_depart
+drapeau prologue_fini
+aller prison_1_parvis depart

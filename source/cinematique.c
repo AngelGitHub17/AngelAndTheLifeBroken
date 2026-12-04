@@ -4,6 +4,8 @@
 #include "ecran.h"
 #include "graphismes.h"
 #include "gen/cinematiques.h"
+#include "ui.h"
+#include <stdio.h>
 
 #define FONDU 16             // images d'un fondu (16 niveaux de luminosité)
 #define MAX_PARTICULES 48
@@ -19,6 +21,7 @@ typedef struct {
 
 static Phase phase;
 static const CinematiqueDonnees *cine;
+static char titre1[48], titre2[96];   // carte de chapitre (cine == NULL)
 static int temps, compteur, secousse;
 static void (*a_restaurer)(void);
 static Particule parts[MAX_PARTICULES];
@@ -54,6 +57,44 @@ bool cinematique_lancer(const char *nom)
         return true;
     }
     return false;
+}
+
+void cinematique_titre(const char *l1, const char *l2)
+{
+    cine = NULL;
+    snprintf(titre1, sizeof(titre1), "%s", l1 ? l1 : "");
+    snprintf(titre2, sizeof(titre2), "%s", l2 ? l2 : "");
+    phase = C_ENTREE_NOIR;
+    compteur = 0;
+    temps = 0;
+    memset(parts, 0, sizeof(parts));
+}
+
+// Carte de chapitre : fond sombre dégradé, ornements dorés, titre au centre
+static void dessiner_titre(void)
+{
+    Surface *s = &ecran_haut;
+    ui_degrade(s, 0, 0, 256, 192, COUL(14, 10, 30), COUL(2, 2, 8));
+    for (int i = 0; i < 40; i++) {           // étoiles fixes
+        u32 h = (u32)i * 2654435761u;
+        surf_rect(s, h % 256, (h >> 8) % 192, 1, 1, (i % 3) ? COUL(120, 120, 160)
+                                                              : COUL(220, 220, 255));
+    }
+    u16 or_ = COUL(236, 196, 84), or_s = COUL(146, 104, 30);
+    surf_rect(s, 40, 70, 176, 1, or_);
+    surf_rect(s, 40, 71, 176, 1, or_s);
+    surf_rect(s, 40, 124, 176, 1, or_s);
+    surf_rect(s, 40, 125, 176, 1, or_);
+    for (int k = 0; k < 4; k++) {            // losanges aux extrémités
+        surf_rect(s, 34 - k, 70 - 3 + k, 1 + 2 * k, 1, or_);
+        surf_rect(s, 34 - k, 70 + 3 - k, 1 + 2 * k, 1, or_);
+        surf_rect(s, 222 - k, 125 - 3 + k, 1 + 2 * k, 1, or_);
+        surf_rect(s, 222 - k, 125 + 3 - k, 1 + 2 * k, 1, or_);
+    }
+    ui_texte_contour_centre(s, 128, titre2[0] ? 76 : 86, titre1, COUL(255, 236, 170),
+                            COUL(40, 20, 10), 2);
+    if (titre2[0])
+        ui_texte_contour_centre(s, 128, 104, titre2, COUL(230, 226, 245), COUL(10, 8, 20), 1);
 }
 
 void cinematique_finir(void (*restaurer)(void))
@@ -107,7 +148,7 @@ static void naitre(Particule *p)
 
 static void maj_particules(void)
 {
-    if (cine->particules == PART_AUCUNE)
+    if (!cine || cine->particules == PART_AUCUNE)
         return;
     for (int i = 0; i < MAX_PARTICULES; i++) {
         Particule *p = &parts[i];
@@ -163,6 +204,11 @@ static int choc_x, choc_y;   // décalage de la secousse (en pixels)
 
 static void dessiner_image(void)
 {
+    if (!cine) {             // carte de chapitre : dessinée une seule fois
+        if (temps <= 1)
+            dessiner_titre();
+        return;
+    }
     // lueurs magiques (couleurs 224 à 255) : elles pulsent doucement
     u16 pal[256];
     memcpy(pal, cine->palette, 224 * 2);

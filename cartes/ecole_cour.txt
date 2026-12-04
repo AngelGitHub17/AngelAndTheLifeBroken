@@ -1,0 +1,39 @@
+# École de Magie — 4. Cour de l'école (PROLOGUE)
+# Plan : PROPOSITION de Claude.
+lieu: École de Magie — Cour
+theme ecole
+exterieur
+entree ecole 13 2 bas
+sortie 13 1 ecole_couloir cour
+au_chargement prologue_cour
+declencheur 12 17 prologue_portail
+declencheur 13 17 prologue_portail
+declencheur 14 17 prologue_portail
+pnj eleve_g P_ELEVE 5 7 droite parler ecole_cour_eleve_g
+pnj eleve_h P_ELEVE 20 13 gauche parler ecole_cour_eleve_h
+panneau 12 9 ecole_fontaine
+panneau 13 10 ecole_fontaine
+panneau 10 4 ecole_banc
+panneau 13 18 ecole_portail
+
+== grille
+##########################
+###j##j##j#t#O#tj##j##j###
+#b.......f..,,,..f......b#
+#...........,,,..........#
+#..a...a..g.,,,.g..a...a.#
+#..A...A....,,,....A...A.#
+#...........,,,..........#
+#........,,,,,,,,,.......#
+#.ff.....,,,,,,,,,...f.f.#
+#...f....,,,FF,,,,....f..#
+#........,,,FF,,,,.......#
+#....f...,,,,,,,,,..f....#
+#........,,,,,,,,,.......#
+#..a........,,,.......a..#
+#..A....f...,,,..f....A..#
+#.........g.,,,.g........#
+#.....a.....,,,....a.....#
+#b....A.....,,,....A....b#
+#GGGGGGGGGGG,,,GGGGGGGGGG#
+##########################

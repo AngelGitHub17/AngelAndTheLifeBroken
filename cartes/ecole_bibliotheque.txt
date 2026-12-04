@@ -1,0 +1,36 @@
+# École de Magie — 3. Bibliothèque (PROLOGUE)
+# Plan et livres : PROPOSITION de Claude. Le contenu des livres ne reprend que ce
+# qui est établi dans les fiches et les règles validées.
+lieu: École de Magie — Bibliothèque
+theme ecole
+ambiance poussiere
+entree porte 10 12 haut
+sortie 10 13 ecole_couloir bibliotheque
+coffre bibliotheque 2 11 coffre_bibliotheque Marque-page doré
+pnj eleve_f P_ELEVE 9 6 haut parler ecole_biblio_eleve_f
+panneau 3 4 livre_couleurs_magie
+panneau 5 4 livre_histoire_ecole
+panneau 14 4 livre_prison_ames
+panneau 16 4 livre_anges_demons
+panneau 3 8 livre_disciplines
+panneau 5 8 livre_sceaux
+panneau 14 8 livre_teleportation
+panneau 16 8 livre_ombres
+panneau 10 1 ecole_plaque_bibliotheque
+panneau 17 11 livre_recettes
+
+== grille
+####################
+###j#t#j##q#j#t#j###
+#mmmmmmmmmmmmmmmmmm#
+#meeeeemkkkkmeeeeem#
+#meeeeemkkkkmeeeeem#
+#mmmmmmmkddkmmmmmmm#
+#mmmmmmmkkkkmmmmmmm#
+#meeeeemkkkkmeeeeem#
+#meeeeemkddkmeeeeem#
+#mmmmmmmkkkkmmmmmmm#
+#mmmmmmmkkkkmmmmmme#
+#mcmmmmmmmmmmmmmmem#
+#mmmmmmmmmmmmmmmmmm#
+##########m#########

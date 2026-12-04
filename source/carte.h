@@ -8,9 +8,12 @@
 #define CARTE_MAX_SORTIES 8
 #define CARTE_MAX_ENTREES 8
 #define CARTE_MAX_DECL 24
-#define CARTE_MAX_OBJETS 16
+#define CARTE_MAX_OBJETS 32
 
 typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
+
+enum { THEME_PRISON, THEME_ECOLE };
+enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
 
@@ -74,6 +77,10 @@ typedef struct {
     char enigme_ordre[8];
     int porte_x, porte_y;
     char scene_ok[NOM_MAX], scene_erreur[NOM_MAX];
+    // apparence (v0.10)
+    int theme;                // THEME_PRISON, THEME_ECOLE
+    bool exterieur;           // lumière qui suit l'heure réelle
+    int ambiance;             // AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, ...
     // ennemi (zone de test)
     bool a_ennemi;
     int ennemi_x, ennemi_y;

@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.9
+## Contenu de la démo technique v0.10
 
 | Élément | État |
 |---|---|
@@ -61,6 +61,11 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | Points de sauvegarde (cristaux bleus), « Continuer » au menu | ✅ (testé avec une R4 émulée) |
 | Seth escorté par un gardien jusqu'à la salle des sceaux, puis il rejoint le groupe | ✅ |
 | **Éditeur graphique** (`editeur/editeur.html`) : cartes, objets, histoire, événements, vérification | ✅ |
+| **Décors redessinés** en vrai pixel art (palette de rampes de couleurs) : herbe en touffes, pavés irréguliers, herbe qui déborde sur les chemins, briques, bois, marbre, eau, arbres, fontaine ; thème « École de Magie » | ✅ v0.10 |
+| **Lumière selon l'heure réelle** en extérieur (aube, jour, fin d'après-midi, crépuscule, nuit) ; lumière des torches au sol ; particules d'ambiance (poussière, pétales, lucioles, petites lumières d'âmes) | ✅ v0.10 |
+| **Prologue jouable à l'École de Magie** (4 lieux, leçon, 5 élèves à qui parler, bibliothèque à lire) ; introduction recentrée sur l'essentiel | ✅ v0.10 |
+| Structure **Prologue + 6 chapitres + Épilogue** : cartes de titre, chapitre sauvegardé et affiché sur « Continuer » | ✅ v0.10 |
+| Beaucoup plus de texte : ~150 nouvelles répliques et descriptions (prologue + 44 objets à examiner dans la prison) | ✅ v0.10 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

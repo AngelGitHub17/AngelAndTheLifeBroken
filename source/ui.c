@@ -296,6 +296,7 @@ int ui_perso_par_nom(const char *nom)
         { "Noam", P_NOAM }, { "Élina", P_ELINA }, { "Soren", P_SOREN },
         { "Angel", P_ANGEL_ANGE }, { "Elior", P_ELIOR }, { "Nox", P_NOX },
         { "Seth", P_SETH }, { "Gardien", P_GARDIEN }, { "Détenu", P_DETENU },
+        { "Élève", P_ELEVE },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++)
         if (strcmp(nom, T[i].nom) == 0)

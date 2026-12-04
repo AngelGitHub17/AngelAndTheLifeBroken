@@ -153,6 +153,7 @@ static u16 *vram_emplacement(int e)
 // Couleur des yeux pendant un sort (palettes étendues, modifiées pendant le
 // retour vertical pour ne rien voir clignoter)
 static u16 yeux_voulus[PERSO_NB], yeux_actuels[PERSO_NB];
+static u16 teinter(u16 c);
 
 void perso_yeux(Personnage p, u16 couleur)
 {
@@ -175,7 +176,7 @@ static void appliquer_yeux(void)
         int i = gfx_personnages_yeux[p];
         if (i)
             VRAM_F_EXT_SPR_PALETTE[p][i] = yeux_voulus[p] ? yeux_voulus[p]
-                                                          : gfx_personnages_pal[p][i];
+                                                          : teinter(gfx_personnages_pal[p][i]);
         yeux_actuels[p] = yeux_voulus[p];
     }
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
@@ -186,6 +187,60 @@ void bulle(int id, int x, int y, int image)
     oamSet(&oamMain, id + OAM_PETITS, x & 511, y & 255, 0, 1, SpriteSize_16x16,
            SpriteColorFormat_16Color, (u8 *)SPRITE_GFX + OCTET_BULLES + image * 128, -1,
            false, false, false, false, false);
+}
+
+// ---------------------------------------------------------------------------
+// Lumière du lieu (jour, soir, nuit...) : les couleurs du décor et des personnages
+// sont teintées ; les flammes, cristaux, runes et l'eau gardent leur éclat.
+// ---------------------------------------------------------------------------
+static int teinte[3] = { 256, 256, 256 };
+static bool teinte_persos_a_faire;
+
+static u16 teinter(u16 c)
+{
+    int r = (c & 31) * teinte[0] >> 8, g = ((c >> 5) & 31) * teinte[1] >> 8,
+        b = ((c >> 10) & 31) * teinte[2] >> 8;
+    if (r > 31) r = 31;
+    if (g > 31) g = 31;
+    if (b > 31) b = 31;
+    return r | (g << 5) | (b << 10) | (c & 0x8000);
+}
+
+static bool couleur_animee(int i)
+{
+    for (int k = 0; k < gfx_decors_anim_nb; k++)
+        if (gfx_decors_anim[k][0] == i)
+            return true;
+    return false;
+}
+
+void lumiere_lieu(int r, int g, int b)
+{
+    if (teinte[0] == r && teinte[1] == g && teinte[2] == b)
+        return;
+    teinte[0] = r;
+    teinte[1] = g;
+    teinte[2] = b;
+    for (int i = 0; i < 256; i++)
+        if (!couleur_animee(i))
+            BG_PALETTE[i] = teinter(gfx_decors_pal[i]);
+    for (int i = 0; i < 16; i++)
+        SPRITE_PALETTE[i] = teinter(gfx_sprites16_pal[i]);
+    teinte_persos_a_faire = true;     // appliqué au prochain retour vertical
+}
+
+static void teinter_persos(void)
+{
+    if (!teinte_persos_a_faire)
+        return;
+    teinte_persos_a_faire = false;
+    vramSetBankF(VRAM_F_LCD);
+    for (int p = 0; p < PERSO_NB && p < 16; p++)
+        for (int i = 1; i < 256; i++)
+            VRAM_F_EXT_SPR_PALETTE[p][i] = teinter(gfx_personnages_pal[p][i]);
+    vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
+    for (int p = 0; p < PERSO_NB; p++)       // les yeux « de sort » seront réappliqués
+        yeux_actuels[p] = 0xFFFF;
 }
 
 // Torches qui vacillent, barrières qui ondulent, runes et cristaux qui pulsent
@@ -218,6 +273,11 @@ void decors_animer(int temps)
             f = 210 + (t < 45 ? t : 90 - t);
             break;
         }
+        case ANIM_EAU: {           // reflets qui ondulent à la surface de l'eau
+            int t = (temps / 3 + k * 13) % 40;
+            f = 200 + (t < 20 ? t : 40 - t) * 3;
+            break;
+        }
         }
         int r = (c & 31) * f >> 8, g = ((c >> 5) & 31) * f >> 8, b = ((c >> 10) & 31) * f >> 8;
         if (r > 31) r = 31;
@@ -229,6 +289,7 @@ void decors_animer(int temps)
 
 void sprites_envoyer(void)
 {
+    teinter_persos();
     appliquer_yeux();
     // Copie des images de personnages qui ont changé (pendant le retour vertical)
     for (int e = 0; e < PERSO_EMPLACEMENTS; e++) {

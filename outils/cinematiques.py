@@ -10,7 +10,7 @@ Dans le jeu, l'image est animée : panoramique, lueurs qui pulsent (couleurs 224
 
 Produit :
   source/gen/cinematiques.c / .h
-  conception/cinematiques_v0.9.png      planche de toutes les cinématiques
+  conception/cinematiques_v0.10.png      planche de toutes les cinématiques
 """
 import hashlib
 import math
@@ -932,14 +932,20 @@ def intro_aujourdhui():
         t.forme([(32, 14), (66, 14), (66, 40), (32, 40)], (50, 70, 60), contour=(90, 60, 40), ep=1.2)
 
     def avant(t):
-        # le grand livre ancien, tenu devant lui
+        # son grimoire (fiche §7) : grand livre ancien, couverture blanche et dorée,
+        # symboles angéliques gravés
         cx, cy = 74, 74
         livre = [(cx - 12, cy - 7), (cx + 10, cy - 10), (cx + 14, cy + 12), (cx - 9, cy + 15)]
-        ml = t.forme(livre, (110, 50, 40), contour=(40, 20, 20), ep=0.8)
-        t.poser(t.couche_degrade((150, 70, 50), (70, 30, 24), cx - 12, cy - 10, cx + 14, cy + 15), ml, 0.8)
+        ml = t.forme(livre, (236, 232, 224), contour=(90, 70, 30), ep=0.8)
+        t.poser(t.couche_degrade((255, 252, 244), (190, 182, 168), cx - 12, cy - 10, cx + 14, cy + 15), ml, 0.8)
         t.forme([(cx - 10, cy - 5), (cx + 8, cy - 8), (cx + 9, cy - 6), (cx - 9, cy - 3)], PG.OR, contour=None)
         t.forme([(cx - 7, cy + 10), (cx + 11, cy + 7), (cx + 12, cy + 9), (cx - 6, cy + 12)], PG.OR, contour=None)
-        t.ellipse(cx + 1.5, cy + 2, 3, 3, PG.OR, contour=(120, 80, 20), ep=0.4)
+        t.ellipse(cx + 1.5, cy + 2, 3.4, 3.4, None, contour=PG.OR, ep=0.6)
+        for a in range(8):            # symbole angélique : soleil à huit rayons
+            ang = math.radians(a * 45)
+            t.trait([(cx + 1.5 + 1.2 * math.cos(ang), cy + 2 + 1.2 * math.sin(ang)),
+                     (cx + 1.5 + 4.6 * math.cos(ang), cy + 2 + 4.6 * math.sin(ang))], PG.OR, 0.45)
+        t.lueur(livre, (90, 80, 40), 2, 0.5)
 
     img = PO.portrait(PERSO["Xavier"], "sourire", 0, 0, k=10, cadrage=CADRE_GROS_PLAN, taille=(256, H),
                       fond_fn=fond, avant_fn=avant)
@@ -949,14 +955,47 @@ def intro_aujourdhui():
     return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
 
 
+def intro_classe():
+    """Aujourd'hui : le professeur Xavier et sa nouvelle classe de cinq élèves
+    (devant l'École de Magie, aspect : PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((110, 160, 226), (250, 228, 196), 0, 120), plein)
+    rnd = random.Random(21)
+    for i in range(6):
+        x, y = rnd.uniform(0, W), rnd.uniform(10, 50)
+        for j in range(3):
+            t.flou_couche(ellipse_pts(x + j * 9, y, 13, 5), (255, 255, 255), 2.5, 0.5)
+    ecole(t, 128, 118, 1.0)
+    pts = [(0, 118)] + [(x, 116 + 3 * math.sin(x * 0.04)) for x in range(0, W + 8, 8)] + [(W, H), (0, H)]
+    t.forme(pts, (96, 150, 90), contour=None)
+    t.flou_couche([(0, 0), (W, 0), (W, H), (0, H)], (255, 236, 200), 1, 0.12)
+    # Xavier au centre, plus grand, derrière ses élèves
+    def buste(nom, expr, cx, larg, bas):
+        b = PO.portrait(PERSO[nom], expr, 0, 0, k=6, cadrage=(6, 6, 94, 100), taille="rgba",
+                        fond_fn=lambda tt: None)
+        haut = larg * 94 / 88
+        b = b.resize((int(larg * t.k), int(haut * t.k)), Image.LANCZOS)
+        t.img.paste(b, (int((cx - larg / 2) * t.k), int((bas - haut) * t.k)), b)
+    buste("Xavier", "sourire", 128, 104, H - 40)
+    eleves = (("Soren", "neutre", 26), ("Noam", "neutre", 77), ("Élina", "sourire", 179),
+              ("Kaël", "neutre", 230))
+    for nom, expr, cx in eleves:
+        buste(nom, expr, cx, 74, H + 2)
+    buste("Léo", "sourire", 128, 78, H + 2)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
 CINEMATIQUES = [
-    ("intro_ecole", intro_ecole, "Prologue — L'École de Magie"),
-    ("intro_trois", intro_trois, "Prologue — Seth, Angel et Nox, élèves de Xavier"),
-    ("intro_depart", intro_depart, "Prologue — Angel quitte l'école"),
-    ("intro_exclusion", intro_exclusion, "Prologue — Nox et Seth sont renvoyés"),
-    ("intro_nox_enferme", intro_nox_enferme, "Prologue — Angel enferme Nox"),
-    ("intro_seth_enferme", intro_seth_enferme, "Prologue — Seth en prison"),
-    ("intro_aujourdhui", intro_aujourdhui, "Prologue — Aujourd'hui"),
+    ("intro_ecole", intro_ecole, "Introduction — L'École de Magie"),
+    ("intro_trois", intro_trois, "Introduction — Seth, Angel et Nox, élèves de Xavier"),
+    # intro_depart et intro_exclusion : dessins gardés pour un chapitre ultérieur
+    ("intro_nox_enferme", intro_nox_enferme, "Introduction — Angel enferme Nox"),
+    ("intro_seth_enferme", intro_seth_enferme, "Introduction — Seth en prison"),
+    ("intro_classe", intro_classe, "Introduction — Xavier et sa nouvelle classe"),
     ("prison_arrivee", prison_arrivee, "La classe arrive devant la prison des âmes"),
     ("nox_evasion", nox_evasion, "Nox brise la barrière de sa cellule"),
     ("nox_menace", nox_menace, "« Vous, professeur, vous êtes désormais dans ma ligne de mire. »"),
@@ -1068,7 +1107,7 @@ def planche(resultats):
         y = 16 + (i // 2) * (H * Z + marge + 16)
         im.paste(ap.resize((Wc * Z, H * Z), Image.NEAREST), (x, y))
         d.text((x, y + H * Z + 6), leg, font=f, fill=(250, 220, 90))
-    im.save(os.path.join(RACINE, "conception", "cinematiques_v0.9.png"))
+    im.save(os.path.join(RACINE, "conception", "cinematiques_v0.10.png"))
 
 
 if __name__ == "__main__":

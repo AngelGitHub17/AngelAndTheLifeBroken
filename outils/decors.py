@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Décors (tuiles 16x16) de la zone de démonstration — version détaillée.
+"""Décors (tuiles 16x16) — version « pixel art » détaillée (v0.10).
 
-Produit graphismes/decors.png : une bande de tuiles 16x16 en couleurs réelles.
-La conversion pour la DS (256 couleurs) est faite par outils/assets.py.
-L'ordre des tuiles doit rester identique à l'énumération T_... de source/graphismes.h.
+Chaque tuile est peinte uniquement avec des RAMPES de couleurs choisies à l'avance
+(herbe, pavés, briques, bois, marbre, eau...). La palette totale reste donc sous les
+256 couleurs que la DS permet pour ce calque, et chaque tuile peut être très détaillée.
+
+Les rampes « animées » (flamme, barrière, rune, cristal, eau) ne servent qu'aux éléments
+qui scintillent dans le jeu : leurs couleurs sont modifiées en direct par le jeu.
+
+Produit graphismes/decors.png (bande de tuiles), decors.txt (noms T_...) et
+decors_anim.txt (couleurs animées). La conversion 256 couleurs : outils/assets.py.
 """
 import os
 import random
@@ -11,6 +17,50 @@ from PIL import Image
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, ".."))
+
+# --------------------------------------------------------------------------
+# Rampes de couleurs (du plus sombre au plus clair)
+# --------------------------------------------------------------------------
+R = {
+    "herbe": [(24, 56, 36), (34, 78, 42), (46, 100, 48), (62, 124, 54), (80, 146, 60),
+              (104, 168, 70), (136, 190, 90), (172, 212, 120)],
+    "feuille": [(16, 40, 34), (22, 58, 42), (32, 80, 50), (46, 104, 56), (66, 130, 64),
+                (96, 156, 78), (132, 184, 100)],
+    "pave": [(52, 46, 54), (78, 72, 78), (104, 98, 100), (130, 124, 122), (154, 148, 142),
+             (180, 174, 164), (206, 200, 186)],
+    "mortier": [(22, 18, 28), (36, 32, 42), (58, 52, 62)],
+    "brique": [(30, 26, 44), (44, 40, 62), (60, 54, 82), (78, 70, 102), (98, 90, 124),
+               (122, 112, 148), (148, 138, 170)],
+    "cellule": [(20, 18, 28), (30, 28, 40), (42, 40, 54), (56, 54, 70)],
+    "bois": [(42, 24, 20), (64, 38, 28), (90, 56, 36), (118, 76, 46), (146, 98, 58),
+             (176, 124, 76), (206, 156, 100)],
+    "or": [(96, 64, 20), (146, 104, 30), (200, 152, 46), (236, 196, 84), (255, 236, 156)],
+    "rouge": [(60, 14, 26), (96, 22, 38), (136, 32, 50), (172, 48, 62), (206, 76, 82),
+              (234, 120, 116)],
+    "bleu": [(24, 30, 66), (38, 52, 106), (58, 80, 150), (88, 116, 190), (130, 160, 220)],
+    "creme": [(120, 100, 82), (156, 136, 110), (190, 172, 140), (216, 200, 168),
+              (236, 224, 196), (250, 244, 224)],
+    "marbre": [(126, 128, 146), (164, 166, 182), (198, 200, 212), (224, 226, 234),
+               (244, 246, 250)],
+    "ardoise": [(16, 34, 30), (26, 52, 44), (36, 70, 58), (50, 88, 72)],
+    "fer": [(26, 26, 34), (48, 48, 60), (78, 80, 94), (116, 120, 134), (166, 170, 184)],
+    "fleur_rose": [(176, 58, 108), (228, 106, 156), (255, 170, 204)],
+    "fleur_jaune": [(196, 138, 24), (244, 200, 52), (255, 240, 140)],
+    "fleur_bleue": [(56, 72, 176), (98, 128, 230), (170, 196, 255)],
+    "fleur_blanche": [(196, 196, 214), (255, 255, 255)],
+    "livre": [(92, 30, 40), (44, 66, 120), (40, 96, 60), (150, 110, 40), (110, 50, 120)],
+    "noir": [(8, 6, 12), (14, 12, 20)],
+    # rampes animées (le jeu fait varier ces couleurs)
+    "flamme": [(160, 50, 20), (226, 104, 30), (252, 168, 52), (255, 222, 120), (255, 250, 214)],
+    "barriere": [(70, 40, 140), (104, 70, 196), (140, 100, 236), (180, 146, 255),
+                 (214, 196, 255), (250, 240, 255)],
+    "rune": [(40, 110, 140), (70, 160, 186), (120, 220, 232), (210, 252, 255)],
+    "cristal": [(30, 80, 170), (50, 130, 220), (110, 190, 245), (180, 230, 255),
+                (245, 255, 255)],
+    "eau": [(30, 66, 130), (46, 100, 170), (72, 140, 206), (120, 186, 236), (200, 236, 255)],
+}
+ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
+           "eau": "eau"}
 
 NOMS = [
     "HERBE_1", "HERBE_2", "HERBE_3", "HERBE_FLEURS", "HERBE_OMBRE",
@@ -24,519 +74,932 @@ NOMS = [
     # objets et secrets
     "COFFRE", "COFFRE_OUVERT", "CRISTAL", "PLAQUE", "ETAGERE", "CAISSE", "STATUE",
     "HORLOGE", "PORTE_CODE", "PORTE_SCELLEE",
+    # v0.10 : variantes et détails
+    "HERBE_4", "HERBE_FLEURS_2", "SOL_3", "MUR_FACE_2",
+    "SOL_BORD_H", "SOL_BORD_B", "SOL_BORD_G", "SOL_BORD_D",
+    "SOL_COIN_HG", "SOL_COIN_HD", "SOL_COIN_BG", "SOL_COIN_BD",
+    "SOL_LUMIERE", "ARBRE_HAUT", "ARBRE_BAS", "BANC", "GRILLE",
+    "FONTAINE_HG", "FONTAINE_HD", "FONTAINE_BG", "FONTAINE_BD",
+    # École de Magie (thème « ecole »)
+    "E_MUR_DESSUS", "E_MUR_FACE", "E_MUR_FENETRE", "E_MUR_TABLEAU", "E_MUR_APPLIQUE",
+    "E_DALLE_1", "E_DALLE_2", "E_DALLE_OMBRE", "PARQUET_1", "PARQUET_2", "PARQUET_OMBRE",
+    "MARBRE_1", "MARBRE_2", "MARBRE_OMBRE", "BUREAU", "E_ETAGERE", "E_TAPIS",
+    "MUR_FENETRE",
 ]
 
-CONTOUR = (28, 22, 32)
 
+# --------------------------------------------------------------------------
+# Tuile : grille 16x16 de (rampe, niveau) — None = rien
+# --------------------------------------------------------------------------
+class Tuile:
+    def __init__(self):
+        self.p = [[None] * 16 for _ in range(16)]
 
-def nouvelle():
-    return Image.new("RGB", (16, 16))
+    def met(self, x, y, rampe, niveau):
+        if 0 <= x < 16 and 0 <= y < 16:
+            n = max(0, min(len(R[rampe]) - 1, niveau))
+            self.p[y][x] = (rampe, n)
 
+    def get(self, x, y):
+        return self.p[y % 16][x % 16]
 
-def melange(a, b, t):
-    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+    def decaler(self, x, y, d):
+        """Assombrit (d < 0) ou éclaircit (d > 0) le pixel en restant dans sa rampe."""
+        v = self.p[y][x]
+        if v:
+            self.met(x, y, v[0], v[1] + d)
 
+    def rect(self, x0, y0, x1, y1, rampe, niveau):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.met(x, y, rampe, niveau)
 
-def herbe(img, graine, base=(76, 156, 64), fleurs=False):
-    r = random.Random(graine)
-    clair, sombre, tres_sombre = (104, 184, 80), (60, 128, 52), (46, 104, 44)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), base)
-    for _ in range(26):
-        x, y = r.randrange(16), r.randrange(1, 16)
-        img.putpixel((x, y), sombre)
-        if y > 0:
-            img.putpixel((x, y - 1), clair if r.random() < 0.6 else base)
-    for _ in range(6):
-        x, y = r.randrange(16), r.randrange(16)
-        img.putpixel((x, y), tres_sombre)
-    if fleurs:
-        for (fx, fy, c) in ((3, 4, (244, 236, 120)), (11, 3, (236, 120, 160)),
-                            (7, 10, (250, 250, 250)), (13, 12, (244, 236, 120)),
-                            (2, 13, (160, 150, 240))):
-            for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
-                img.putpixel(((fx + dx) % 16, (fy + dy) % 16), c)
-            img.putpixel((fx, fy), (250, 200, 60))
+    def copie(self):
+        t = Tuile()
+        t.p = [l[:] for l in self.p]
+        return t
 
-
-def ombre_haut(img, hauteur=5, force=0.45):
-    for y in range(hauteur):
-        k = force * (1 - y / hauteur)
-        for x in range(16):
-            img.putpixel((x, y), melange(img.getpixel((x, y)), (10, 10, 30), k))
-
-
-def sol(img, graine, fissure=False):
-    r = random.Random(graine)
-    base, clair, sombre, joint = (150, 142, 132), (172, 164, 152), (128, 120, 112), (96, 88, 84)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), base)
-    # dalles 8x8 décalées
-    for (x0, y0) in ((0, 0), (8, 0), (4, 8), (12, 8), (-4, 8)):
-        for x in range(x0, x0 + 8):
-            if 0 <= x < 16:
-                img.putpixel((x, y0), clair)
-                img.putpixel((x, y0 + 7), joint)
-        for y in range(y0, y0 + 8):
-            if 0 <= x0 + 7 < 16:
-                img.putpixel((x0 + 7, y), joint)
-            if 0 <= x0 < 16:
-                img.putpixel((x0, y), clair)
-    for _ in range(10):
-        x, y = r.randrange(16), r.randrange(16)
-        if img.getpixel((x, y)) == base:
-            img.putpixel((x, y), sombre if r.random() < 0.6 else clair)
-    if fissure:
-        for (x, y) in ((3, 2), (4, 3), (4, 4), (5, 5), (6, 5), (6, 6), (7, 7), (10, 10),
-                       (11, 11), (11, 12)):
-            img.putpixel((x, y), (70, 64, 62))
-
-
-def mur_dessus(img):
-    base, clair, sombre = (112, 104, 116), (140, 132, 144), (84, 78, 90)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), base)
-    for x in range(16):
-        img.putpixel((x, 0), clair)
-        img.putpixel((x, 15), sombre)
-    for (x, y) in ((3, 4), (10, 3), (6, 9), (13, 11), (2, 12)):
-        img.putpixel((x, y), sombre)
-        img.putpixel((x + 1, y), clair)
-
-
-# Couleurs animées dans le jeu (palette qui varie) : groupe -> couleurs
-ANIM = {"flamme": set(), "barriere": set(), "rune": set(), "cristal": set()}
-
-
-def animer(groupe, c):
-    ANIM[groupe].add(tuple(c))
-    return c
-
-
-def mur_face(img, torche=False):
-    pierre, clair, sombre, joint = (124, 112, 120), (150, 138, 146), (100, 90, 98), (60, 52, 62)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), pierre)
-    # rangées de briques
-    for rang, y0 in enumerate((0, 5, 10)):
-        h = 5 if y0 < 10 else 6
-        decal = 0 if rang % 2 == 0 else 4
-        for x in range(16):
-            img.putpixel((x, y0), clair)
-            if y0 + h - 1 < 16:
-                img.putpixel((x, y0 + h - 1), joint)
-        for xb in range(decal, 16 + 8, 8):
-            for y in range(y0, min(16, y0 + h)):
-                if 0 <= xb < 16:
-                    img.putpixel((xb, y), joint)
-                if 0 <= xb + 1 < 16 and y > y0:
-                    img.putpixel((xb + 1, y), clair)
-        for xb in range(decal + 2, 16, 8):
-            for y in range(y0 + 2, min(16, y0 + h - 1)):
-                if xb + 4 < 16:
-                    img.putpixel((xb + 4, y), sombre)
-    # pied du mur plus sombre
-    for x in range(16):
-        img.putpixel((x, 15), (48, 42, 52))
-    if torche:
-        for y in range(8, 14):
-            img.putpixel((7, y), (90, 60, 36))
-            img.putpixel((8, y), (120, 80, 44))
-        for (x, y) in ((6, 7), (7, 7), (8, 7), (9, 7)):
-            img.putpixel((x, y), (60, 56, 64))
-        flamme = [((7, 6), (250, 200, 60)), ((8, 6), (250, 220, 90)),
-                  ((7, 5), (250, 150, 40)), ((8, 5), (250, 240, 160)),
-                  ((8, 4), (250, 160, 40)), ((7, 4), (230, 90, 30)), ((8, 3), (240, 120, 40)),
-                  ((6, 6), (230, 100, 30)), ((9, 6), (230, 100, 30))]
-        for (p, c) in flamme:
-            img.putpixel(p, animer("flamme", c))
-        # halo sur les pierres autour
-        for y in range(0, 12):
-            for x in range(2, 14):
-                d = ((x - 7.5) ** 2 + (y - 5) ** 2) ** 0.5
-                if 3 < d < 7 and img.getpixel((x, y)) not in [c for _, c in flamme]:
-                    img.putpixel((x, y), melange(img.getpixel((x, y)), (255, 190, 90),
-                                                 0.25 * (1 - (d - 3) / 4)))
-
-
-def interrupteur(img, allume):
-    herbe(img, 77)
-    for y in range(2, 14):
-        for x in range(2, 14):
-            img.putpixel((x, y), CONTOUR)
-    for y in range(3, 13):
-        for x in range(3, 13):
-            img.putpixel((x, y), (150, 142, 150))
-    for x in range(3, 13):
-        img.putpixel((x, 3), (190, 184, 192))
-        img.putpixel((x, 12), (100, 94, 104))
-    c, c2 = ((250, 210, 70), (255, 245, 180)) if allume else ((90, 84, 96), (120, 112, 124))
-    for y in range(5, 11):
-        for x in range(5, 11):
-            if (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 9:
-                img.putpixel((x, y), c)
-    img.putpixel((6, 6), c2)
-    img.putpixel((7, 6), c2)
-    if allume:
-        for (x, y) in ((1, 7), (14, 7), (7, 1), (8, 14)):
-            img.putpixel((x, y), (255, 240, 150))
-
-
-def porte(img, ouverte):
-    mur_face(img)
-    for y in range(1, 16):
-        for x in range(2, 14):
-            img.putpixel((x, y), CONTOUR)
-    if ouverte:
-        for y in range(2, 16):
-            for x in range(3, 13):
-                img.putpixel((x, y), melange((20, 16, 28), (60, 54, 70), y / 16))
-    else:
-        for y in range(2, 16):
-            for x in range(3, 13):
-                img.putpixel((x, y), (128, 82, 46) if x % 3 else (100, 62, 34))
-        for x in range(3, 13):
-            img.putpixel((x, 5), (70, 66, 72))
-            img.putpixel((x, 12), (70, 66, 72))
-        img.putpixel((10, 9), (240, 200, 80))
-        img.putpixel((10, 8), (200, 160, 60))
-
-
-def buisson(img):
-    herbe(img, 91)
-    vert, clair, sombre = (44, 120, 56), (80, 170, 80), (30, 84, 40)
-    for y in range(1, 15):
-        for x in range(1, 15):
-            d = ((x - 7.5) ** 2 / 49 + (y - 8) ** 2 / 42)
-            if d <= 1:
-                img.putpixel((x, y), sombre if d > 0.75 else vert)
-    for (x, y) in ((5, 4), (6, 4), (9, 5), (4, 7), (10, 8), (7, 7), (6, 10)):
-        img.putpixel((x, y), clair)
-    for (x, y) in ((5, 6), (10, 6), (8, 9)):
-        img.putpixel((x, y), (220, 60, 60))   # baies
-    for x in range(3, 13):
-        img.putpixel((x, 15), (40, 96, 40))
-
-
-def arene(img, variante):
-    base, ligne = (46, 34, 66), (72, 52, 100)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), base)
-    for x in range(16):
-        img.putpixel((x, 15), ligne)
-    for y in range(16):
-        img.putpixel((15, y), ligne)
-    if variante:
-        for (x, y) in ((5, 5), (6, 4), (7, 4), (8, 5), (8, 6), (7, 7), (6, 7), (5, 6)):
-            img.putpixel((x, y), (110, 80, 150))
-        img.putpixel((6, 5), (150, 120, 200))
-
-
-def vide(img):
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), (8, 6, 14))
-
-
-def sol_cellule(img, graine=21):
-    r = random.Random(graine)
-    base, sombre, clair = (70, 62, 84), (54, 48, 66), (86, 78, 100)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), base)
-    for _ in range(18):
-        x, y = r.randrange(16), r.randrange(16)
-        img.putpixel((x, y), sombre if r.random() < 0.6 else clair)
-    for x in range(16):
-        img.putpixel((x, 15), sombre)
-
-
-def barriere(img, brisee=False):
-    sol_cellule(img, 22)
-    if brisee:
-        # éclats d'énergie au sol
-        for (x, y) in ((2, 12), (3, 13), (6, 11), (9, 13), (12, 12), (13, 10), (7, 14)):
-            img.putpixel((x, y), (150, 110, 230))
-            img.putpixel((x + 1, y), (90, 60, 160))
-        for x in range(16):
-            img.putpixel((x, 15), (60, 40, 90))
-        return
-    # barrière magique : barreaux lumineux violets + runes
-    for x in range(1, 16, 3):
+    def image(self):
+        img = Image.new("RGB", (16, 16), (0, 0, 0))
         for y in range(16):
-            v = 0.55 + 0.45 * ((y + x) % 4) / 3
-            img.putpixel((x, y), animer("barriere", (int(150 * v), int(100 * v), int(240 * v))))
-        for y in range(0, 16, 2):
-            img.putpixel((x - 1 if x > 0 else x, y), (90, 70, 170))
+            for x in range(16):
+                v = self.p[y][x]
+                if v:
+                    img.putpixel((x, y), R[v[0]][v[1]])
+        return img
+
+
+def rnd(graine):
+    return random.Random(graine * 7919 + 13)
+
+
+# --------------------------------------------------------------------------
+# Sols extérieurs
+# --------------------------------------------------------------------------
+def herbe(graine, fleurs=0, couleurs=("fleur_rose", "fleur_jaune", "fleur_blanche")):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "herbe", 3 + (1 if g.random() < 0.35 else 0))
+    # touffes : brins sombres en « v » et pointes claires
+    for _ in range(9):
+        x, y = g.randrange(16), g.randrange(2, 16)
+        t.met(x, y, "herbe", 2)
+        t.met(x - 1, y - 1, "herbe", 2)
+        t.met(x + 1, y - 1, "herbe", 2)
+        t.met(x, y - 1, "herbe", 5)
+        t.met(x, y - 2, "herbe", 6 if g.random() < 0.5 else 5)
+    for _ in range(6):
+        t.met(g.randrange(16), g.randrange(16), "herbe", 6)
+    for _ in range(fleurs):
+        x, y = g.randrange(2, 14), g.randrange(3, 14)
+        c = couleurs[g.randrange(len(couleurs))]
+        t.met(x, y + 1, "herbe", 1)
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+            t.met(x + dx, y + dy, c, len(R[c]) - 2 if dy < 1 else 0)
+        t.met(x, y, "fleur_jaune", 2 if c != "fleur_jaune" else 0)
+        t.met(x + 1, y + 2, "herbe", 5)
+    return t
+
+
+def ombre_haut(t, hauteur=6):
+    """Ombre portée d'un mur sur la case du dessous (bord tramé)."""
+    for y in range(hauteur):
+        for x in range(16):
+            if y < hauteur - 2 or (x + y) % 2 == 0:
+                t.decaler(x, y, -2 if y < hauteur - 3 else -1)
+    return t
+
+
+def paves(graine, fissure=False):
+    """Pavés irréguliers : chaque pierre a son ton, un reflet en haut à gauche et
+    une ombre en bas à droite ; joints de mortier sombres."""
+    t = Tuile()
+    g = rnd(graine)
+    t.rect(0, 0, 15, 15, "mortier", 1)
+    rangs = [(0, 5), (6, 10), (11, 15)]
+    for i, (y0, y1) in enumerate(rangs):
+        x = -g.randrange(0, 4) if i % 2 else 0
+        while x < 16:
+            w = g.randrange(4, 8)
+            x0, x1 = x, min(x + w - 1, 15)
+            base = g.choice((2, 3, 3, 4))
+            for yy in range(y0, y1):
+                for xx in range(max(0, x0), x1):
+                    n = base
+                    if yy == y0 or xx == max(0, x0):
+                        n = base + 1
+                    if yy == y1 - 1 or xx == x1 - 1:
+                        n = base - 1
+                    t.met(xx, yy, "pave", n)
+            # grain de la pierre
+            for _ in range(2):
+                gx, gy = g.randrange(max(0, x0), max(max(0, x0) + 1, x1)), g.randrange(y0, y1)
+                t.met(gx, gy, "pave", base - 1)
+            x += w
+    if fissure:
+        x, y = 3, 2
+        for _ in range(10):
+            t.met(x, y, "mortier", 0)
+            x += g.choice((0, 1, 1))
+            y += 1
+    return t
+
+
+def bord_herbe(base, cotes, graine):
+    """Pavés avec l'herbe qui déborde sur les côtés indiqués (h, b, g, d) :
+    transition naturelle entre le chemin et la pelouse."""
+    t = base.copie()
+    g = rnd(graine)
+    for cote in cotes:
+        for i in range(16):
+            prof = 3 + g.randrange(0, 3)
+            for k in range(prof):
+                x, y = {"h": (i, k), "b": (i, 15 - k), "g": (k, i), "d": (15 - k, i)}[cote]
+                t.met(x, y, "herbe", 3 + (1 if (i + k) % 3 == 0 else 0) - (1 if k == prof - 1 else 0))
+            # ombre de l'herbe sur la pierre
+            x, y = {"h": (i, prof), "b": (i, 15 - prof), "g": (prof, i), "d": (15 - prof, i)}[cote]
+            t.decaler(x, y, -1)
+            # brins plus longs
+            if g.random() < 0.3:
+                x, y = {"h": (i, prof), "b": (i, 15 - prof), "g": (prof, i), "d": (15 - prof, i)}[cote]
+                t.met(x, y, "herbe", 5)
+    return t
+
+
+def lumiere_sol(base):
+    """Halo chaud d'une torche sur le sol (couleurs de flamme qui vacillent)."""
+    t = base.copie()
+    for y in range(0, 7):
+        for x in range(16):
+            d = abs(x - 7.5) * 0.9 + y * 1.5
+            if d < 3.5 and (x + y) % 2 == 0:
+                t.met(x, y, "flamme", 1)
+            elif d < 6.5 and (x * 3 + y * 5) % 7 == 0:
+                t.met(x, y, "flamme", 0)
+    return t
+
+
+# --------------------------------------------------------------------------
+# Murs de la prison
+# --------------------------------------------------------------------------
+def mur_dessus(theme="prison"):
+    t = Tuile()
+    rampe = "brique" if theme == "prison" else "creme"
+    base = 2 if theme == "prison" else 2
+    t.rect(0, 0, 15, 15, rampe, base)
     for x in range(16):
-        img.putpixel((x, 0), animer("barriere", (200, 170, 255)))
-        img.putpixel((x, 7), animer("barriere", (180, 140, 255)))
-        img.putpixel((x, 15), animer("barriere", (120, 90, 210)))
-    for (x, y) in ((5, 3), (11, 11), (8, 4)):
-        img.putpixel((x, y), animer("barriere", (255, 240, 255)))
-
-
-def rune(img):
-    sol(img, 31)
-    c1, c2 = animer("rune", (120, 220, 230)), animer("rune", (60, 150, 180))
-    for y in range(16):
+        t.met(x, 0, rampe, base + 2)
+        t.met(x, 1, rampe, base + 1)
+        t.met(x, 14, rampe, base - 1)
+        t.met(x, 15, "mortier", 0)
+    g = rnd(3 if theme == "prison" else 4)
+    for _ in range(10):
+        t.met(g.randrange(16), g.randrange(2, 13), rampe, base + g.choice((-1, 1)))
+    if theme == "ecole":   # moulure en bois sur le dessus des murs de l'école
         for x in range(16):
-            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            if 6.0 <= d <= 7.2:
-                img.putpixel((x, y), c1)
-            elif 3.2 <= d <= 3.9:
-                img.putpixel((x, y), c2)
-    for (x, y) in ((7, 1), (8, 1), (1, 7), (1, 8), (14, 7), (14, 8), (7, 14), (8, 14),
-                   (7, 7), (8, 8), (7, 8), (8, 7)):
-        img.putpixel((x, y), animer("rune", (220, 255, 255)))
+            t.met(x, 6, "bois", 4)
+            t.met(x, 7, "bois", 3)
+            t.met(x, 8, "bois", 2)
+    return t
 
 
-def pilier(img, sur_herbe):
-    if sur_herbe:
-        herbe(img, 41)
-    else:
-        sol(img, 42)
-    pierre, clair, sombre = (150, 144, 160), (190, 186, 200), (100, 94, 112)
-    for y in range(1, 16):
-        for x in range(4, 12):
-            img.putpixel((x, y), pierre)
-        img.putpixel((4, y), clair)
-        img.putpixel((5, y), clair)
-        img.putpixel((11, y), sombre)
-        img.putpixel((3, y), CONTOUR)
-        img.putpixel((12, y), CONTOUR)
-    for x in range(2, 14):
-        img.putpixel((x, 0), CONTOUR)
-        img.putpixel((x, 1), clair)
-        img.putpixel((x, 2), sombre)
-        img.putpixel((x, 14), sombre)
-        img.putpixel((x, 15), CONTOUR)
-    for y in (6, 10):
-        for x in range(5, 11):
-            img.putpixel((x, y), sombre)
-
-
-def tapis(img):
-    rouge, fonce, or_ = (150, 34, 48), (110, 20, 34), (220, 180, 80)
-    for y in range(16):
+def mur_face(graine=1, theme="prison"):
+    t = Tuile()
+    g = rnd(graine)
+    if theme == "ecole":
+        # boiserie en bas, papier peint crème à motifs en haut, moulure
+        t.rect(0, 0, 15, 15, "creme", 4)
+        for y in range(0, 8):
+            for x in range(16):
+                if (x + y * 3) % 8 == 0 or (x - y * 3) % 8 == 0:
+                    t.met(x, y, "creme", 3)
         for x in range(16):
-            img.putpixel((x, y), rouge)
-    for y in range(16):
-        img.putpixel((0, y), (60, 56, 64))
-        img.putpixel((1, y), or_)
-        img.putpixel((14, y), or_)
-        img.putpixel((15, y), (60, 56, 64))
-        img.putpixel((2, y), fonce)
-        img.putpixel((13, y), fonce)
-    for (x, y) in ((7, 3), (8, 3), (6, 4), (9, 4), (7, 5), (8, 5), (7, 11), (8, 11),
-                   (6, 12), (9, 12), (7, 13), (8, 13)):
-        img.putpixel((x, y), or_)
+            t.met(x, 8, "bois", 5)
+            t.met(x, 9, "bois", 3)
+        t.rect(0, 10, 15, 15, "bois", 3)
+        for x in (1, 9):
+            t.rect(x, 11, x + 5, 14, "bois", 2)
+            for y in range(11, 15):
+                t.met(x, y, "bois", 4)
+            for xx in range(x, x + 6):
+                t.met(xx, 11, "bois", 4)
+        for x in range(16):
+            t.met(x, 15, "bois", 1)
+        return t
+    t.rect(0, 0, 15, 15, "mortier", 1)
+    for r, y0 in enumerate((0, 4, 8, 12)):
+        dec = 0 if r % 2 == 0 else 4
+        for b in range(-1, 3):
+            x0 = b * 8 + dec
+            base = g.choice((2, 3, 3, 4))
+            for yy in range(y0, y0 + 3):
+                for xx in range(max(0, x0), min(15, x0 + 6) + 1):
+                    n = base
+                    if yy == y0:
+                        n = base + 1
+                    if yy == y0 + 2:
+                        n = base - 1
+                    t.met(xx, yy, "brique", n)
+            if g.random() < 0.4:
+                t.met(max(0, x0) + g.randrange(0, 5), y0 + 1, "brique", base - 1)
+    # pied du mur plus sombre, un peu de mousse
+    for x in range(16):
+        t.decaler(x, 14, -1)
+        t.decaler(x, 15, -1)
+        if g.random() < 0.25:
+            t.met(x, 15, "feuille", 1)
+    return t
 
 
-def coffre(img, ouvert):
-    sol(img, 51)
-    bois, fonce, metal, or_ = (150, 92, 44), (100, 58, 28), (110, 110, 124), (236, 196, 80)
-    for y in range(5, 15):
-        for x in range(2, 14):
-            img.putpixel((x, y), CONTOUR)
-    for y in range(6, 14):
-        for x in range(3, 13):
-            img.putpixel((x, y), bois if y > 8 else fonce)
-    for y in range(6, 14):
-        img.putpixel((7, y), metal)
-        img.putpixel((8, y), metal)
-    if ouvert:
-        for y in range(2, 6):
-            for x in range(2, 14):
-                img.putpixel((x, y), CONTOUR if y == 2 or x in (2, 13) else fonce)
-        for x in range(3, 13):
-            img.putpixel((x, 7), (30, 20, 16))
-            img.putpixel((x, 8), (30, 20, 16))
-    else:
-        for x in range(3, 13):
-            img.putpixel((x, 8), metal)
-        img.putpixel((7, 9), or_)
-        img.putpixel((8, 9), or_)
-        img.putpixel((7, 10), (180, 140, 40))
-
-
-def cristal(img):
-    sol(img, 52)
-    for y in range(12, 16):
-        for x in range(3, 13):
-            img.putpixel((x, y), (90, 84, 100) if y > 12 else CONTOUR)
-    forme = [(7, 1), (8, 1), (6, 2), (9, 2), (5, 4), (10, 4), (5, 7), (10, 7), (6, 10),
-             (9, 10), (7, 11), (8, 11)]
+def torche(fond):
+    t = fond.copie()
+    # éclat de lumière sur les briques autour
     for y in range(1, 12):
-        demi = [0, 1, 2, 2, 3, 3, 3, 3, 2, 2, 1, 1][y]
-        for x in range(8 - demi - 1, 8 + demi + 1):
-            img.putpixel((x, y), animer("cristal", melange((120, 220, 250), (40, 120, 220), y / 11)))
-    for (x, y) in forme:
-        img.putpixel((x, y), (20, 60, 120))
-    for (x, y) in ((7, 3), (6, 5), (6, 6), (7, 4)):
-        img.putpixel((x, y), animer("cristal", (240, 255, 255)))
-
-
-def plaque(img):
-    mur_face(img)
-    for y in range(3, 12):
         for x in range(3, 13):
-            img.putpixel((x, y), CONTOUR if y in (3, 11) or x in (3, 12) else (186, 150, 80))
-    for y in (5, 7, 9):
-        for x in range(5, 11):
-            if (x + y) % 3:
-                img.putpixel((x, y), (110, 80, 40))
+            if abs(x - 7.5) + abs(y - 5) < 5:
+                t.decaler(x, y, 1)
+    # support en fer
+    t.rect(6, 9, 9, 10, "fer", 2)
+    t.rect(7, 11, 8, 13, "fer", 1)
+    t.met(6, 9, "fer", 3)
+    t.rect(6, 7, 9, 8, "fer", 1)
+    # flamme
+    flamme = [(7, 2, 4), (8, 2, 3), (7, 3, 4), (8, 3, 4), (6, 4, 2), (7, 4, 3), (8, 4, 4),
+              (9, 4, 2), (6, 5, 1), (7, 5, 2), (8, 5, 3), (9, 5, 1), (7, 6, 1), (8, 6, 2),
+              (8, 1, 2), (6, 3, 1), (9, 3, 1)]
+    for (x, y, n) in flamme:
+        t.met(x, y, "flamme", n)
+    return t
 
 
-def etagere(img):
-    sol(img, 53)
+def fenetre(fond, theme="prison"):
+    """Fenêtre : encadrement de bois, vitre bleutée avec croisillon et reflet."""
+    t = fond.copie()
+    x0, x1, y0, y1 = 3, 12, 1, 11
+    t.rect(x0, y0, x1, y1, "bois", 2)
+    t.rect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, "bleu", 3)
+    for y in range(y0 + 1, y1):
+        for x in range(x0 + 1, x1):
+            if y < y0 + 4:
+                t.met(x, y, "bleu", 4)
+    for x in range(x0 + 1, x1):
+        t.met(x, 6, "bois", 3)
+    for y in range(y0 + 1, y1):
+        t.met(7, y, "bois", 3)
+        t.met(8, y, "bois", 3)
+    for k in range(3):    # reflet en diagonale
+        t.met(x0 + 2 + k, y0 + 4 - k, "marbre", 4)
+    t.rect(x0 - 1, y1 + 1, x1 + 1, y1 + 2, "creme" if theme == "ecole" else "pave", 4)
+    return t
+
+
+# --------------------------------------------------------------------------
+# Objets
+# --------------------------------------------------------------------------
+def interrupteur(fond, allume):
+    t = fond.copie()
+    t.rect(3, 3, 12, 12, "pave", 1)
+    t.rect(4, 4, 11, 11, "pave", 4 if not allume else 5)
+    for x in range(4, 12):
+        t.met(x, 4, "pave", 6)
+        t.met(x, 11, "pave", 2)
+    rampe, n = ("rune", 3) if allume else ("pave", 2)
+    for (x, y) in ((7, 5), (8, 5), (6, 6), (9, 6), (6, 7), (9, 7), (6, 8), (9, 8), (7, 9), (8, 9),
+                   (7, 7), (8, 8)):
+        t.met(x, y, rampe, n)
+    return t
+
+
+def porte(ouverte, fond):
+    t = fond.copie()
+    # encadrement de pierre en arc
     for y in range(0, 16):
         for x in range(1, 15):
-            img.putpixel((x, y), CONTOUR if x in (1, 14) or y in (0, 15) else (110, 70, 36))
-    couleurs = [(170, 50, 50), (60, 90, 170), (60, 140, 80), (200, 170, 70), (120, 60, 140)]
-    for rang, y0 in enumerate((2, 7, 12)):
+            if y >= 2 or 4 <= x <= 11:
+                t.met(x, y, "pave", 2)
+    if ouverte:
+        t.rect(3, 2, 12, 15, "noir", 0)
+        for y in range(10, 16):
+            for x in range(4, 12):
+                if (x + y) % 2:
+                    t.met(x, y, "pave", 1)
+        return t
+    t.rect(3, 2, 12, 15, "bois", 3)
+    for x in (5, 8, 11):
+        for y in range(2, 16):
+            t.met(x, y, "bois", 2)
+    for x in range(3, 13):
+        t.met(x, 2, "bois", 5)
+        t.met(x, 5, "fer", 2)
+        t.met(x, 12, "fer", 2)
+    t.met(10, 9, "or", 3)
+    t.met(10, 8, "or", 4)
+    return t
+
+
+def buisson(fond):
+    t = fond.copie()
+    for y in range(13, 16):
         for x in range(2, 14):
-            img.putpixel((x, y0 + 3 if y0 < 12 else 14), (80, 48, 24))
-        for i, x in enumerate(range(2, 14)):
-            c = couleurs[(i + rang * 2) % 5]
-            for y in range(y0, min(y0 + 3, 14)):
-                if (x + rang) % 4 != 3:
-                    img.putpixel((x, y), c)
+            t.decaler(x, y, -2)
+    for y in range(1, 15):
+        for x in range(1, 15):
+            d = ((x - 7.5) / 7) ** 2 + ((y - 7.5) / 6.5) ** 2
+            if d < 1:
+                n = 3
+                if y < 6:
+                    n = 4
+                if d > 0.7:
+                    n = 2
+                if y > 11:
+                    n = 1
+                t.met(x, y, "feuille", n)
+    g = rnd(5)
+    for _ in range(16):
+        x, y = g.randrange(3, 13), g.randrange(3, 11)
+        t.met(x, y, "feuille", 5 if y < 7 else 4)
+        t.met(x + 1, y + 1, "feuille", 2)
+    for (x, y) in ((5, 4), (6, 3), (10, 5)):
+        t.met(x, y, "feuille", 6)
+    return t
 
 
-def caisse(img):
-    sol(img, 54)
-    for y in range(2, 15):
-        for x in range(2, 14):
-            img.putpixel((x, y), CONTOUR if x in (2, 13) or y in (2, 14) else (170, 120, 60))
-    for i in range(3, 13):
-        img.putpixel((i, i + 1 if i + 1 < 14 else 13), (120, 80, 40))
-        img.putpixel((i, 3), (200, 150, 90))
-        img.putpixel((i, 13), (120, 80, 40))
+def arene(v):
+    t = paves(40 + v)
+    for y in range(16):
+        for x in range(16):
+            if (x // 8 + y // 8 + v) % 2:
+                t.decaler(x, y, -1)
+    return t
 
 
-def statue(img):
-    sol(img, 55)
-    pierre, clair, sombre = (160, 156, 170), (200, 198, 210), (110, 106, 122)
-    for y in range(11, 16):
-        for x in range(3, 13):
-            img.putpixel((x, y), CONTOUR if y in (11, 15) or x in (3, 12) else sombre)
-    for y in range(1, 11):
+def vide():
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "noir", 0)
+    return t
+
+
+def sol_cellule(graine=21):
+    t = Tuile()
+    g = rnd(graine)
+    t.rect(0, 0, 15, 15, "cellule", 1)
+    for y in range(0, 16, 8):
+        for x in range(16):
+            t.met(x, y, "cellule", 0)
+    for x in (0, 8):
+        for y in range(16):
+            t.met(x, y, "cellule", 0)
+    for _ in range(14):
+        t.met(g.randrange(16), g.randrange(16), "cellule", g.choice((2, 2, 3)))
+    return t
+
+
+def barriere(brisee=False):
+    t = sol_cellule(22)
+    if brisee:
+        g = rnd(9)
+        for _ in range(10):
+            t.met(g.randrange(16), g.randrange(16), "barriere", g.randrange(0, 3))
+        return t
+    for y in range(16):
+        for x in range(16):
+            if x % 4 == 1:
+                t.met(x, y, "barriere", 3 + (1 if y % 6 < 2 else 0))
+            elif x % 4 in (0, 2) and (y + x) % 3:
+                t.met(x, y, "barriere", 1)
+    for x in range(16):
+        t.met(x, 0, "barriere", 4)
+        t.met(x, 15, "barriere", 2)
+    for (x, y) in ((5, 3), (13, 11), (9, 7)):
+        t.met(x, y, "barriere", 5)
+    return t
+
+
+def rune():
+    t = paves(31)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "rune", 1)
+            elif 3 < d < 3.8:
+                t.met(x, y, "rune", 0)
+    for (x, y) in ((7, 2), (8, 2), (2, 7), (2, 8), (13, 7), (13, 8), (7, 13), (8, 13),
+                   (7, 7), (8, 8), (7, 8), (8, 7)):
+        t.met(x, y, "rune", 3 if (x, y) in ((7, 7), (8, 8), (7, 8), (8, 7)) else 2)
+    return t
+
+
+def pilier(fond):
+    t = fond.copie()
+    for y in range(12, 16):
+        for x in range(2, 15):
+            t.decaler(x, y, -2)
+    t.rect(3, 12, 12, 15, "pave", 2)
+    t.rect(3, 12, 12, 12, "pave", 4)
+    t.rect(4, 0, 11, 11, "pave", 4)
+    for y in range(0, 12):
+        t.met(4, y, "pave", 5)
+        t.met(5, y, "pave", 6)
+        t.met(7, y, "pave", 3)
+        t.met(9, y, "pave", 3)
+        t.met(10, y, "pave", 2)
+        t.met(11, y, "pave", 1)
+    t.rect(3, 0, 12, 1, "pave", 5)
+    return t
+
+
+def tapis(theme="prison"):
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "rouge", 2)
+    g = rnd(7)
+    for _ in range(14):
+        t.met(g.randrange(16), g.randrange(16), "rouge", 3)
+    for y in range(16):
+        t.met(0, y, "or", 2)
+        t.met(1, y, "rouge", 1)
+        t.met(14, y, "rouge", 1)
+        t.met(15, y, "or", 2)
+    for y in range(2, 16, 4):     # motif en losanges dorés
+        for d in range(-1, 2):
+            t.met(7 + d, y + abs(d) - 1, "or", 3 if d == 0 else 1)
+            t.met(8 + d, y + abs(d) - 1, "or", 1)
+    if theme == "ecole":
+        for y in range(16):
+            for x in range(2, 14):
+                v = t.get(x, y)
+                if v and v[0] == "rouge":
+                    t.met(x, y, "bleu", v[1] + 1)
+    return t
+
+
+def coffre(ouvert, fond):
+    t = fond.copie()
+    for x in range(2, 15):
+        t.decaler(x, 14, -2)
+        t.decaler(x, 15, -1)
+    t.rect(2, 6, 13, 13, "bois", 3)
+    t.rect(2, 2 if not ouvert else 0, 13, 6 if not ouvert else 3, "bois", 4)
+    for x in range(2, 14):
+        t.met(x, 6 if not ouvert else 4, "or", 2)
+        t.met(x, 13, "bois", 1)
+        t.met(x, 2 if not ouvert else 0, "bois", 5)
+    for y in range(2, 14):
+        t.met(2, y, "or", 2)
+        t.met(13, y, "or", 1)
+    if ouvert:
+        t.rect(4, 5, 11, 7, "noir", 1)
+        t.met(7, 6, "or", 4)
+        t.met(8, 5, "or", 3)
+    else:
+        t.rect(7, 6, 8, 8, "or", 3)
+        t.met(7, 7, "noir", 0)
+    return t
+
+
+def cristal(fond):
+    t = fond.copie()
+    for x in range(4, 12):
+        t.decaler(x, 14, -2)
+    pts = []
+    for y in range(1, 13):
+        larg = min(y, 12 - y) * 0.7
+        for x in range(16):
+            if abs(x - 7.5) <= larg:
+                n = 2
+                if x < 7.5:
+                    n = 3
+                if abs(x - 7.5) > larg - 1:
+                    n = 1
+                if y < 4 and x < 8:
+                    n = 4
+                t.met(x, y, "cristal", n)
+    t.met(6, 3, "cristal", 4)
+    t.met(6, 4, "cristal", 4)
+    return t
+
+
+def plaque(fond):
+    t = fond.copie()
+    t.rect(3, 4, 12, 10, "or", 1)
+    t.rect(4, 5, 11, 9, "or", 2)
+    for x in range(5, 11):
+        t.met(x, 6, "or", 0 if x % 2 else 3)
+        t.met(x, 8, "or", 0 if x % 3 else 3)
+    t.met(4, 5, "or", 4)
+    return t
+
+
+def etagere(theme="prison"):
+    t = Tuile()
+    bois = "bois"
+    t.rect(0, 0, 15, 15, bois, 1)
+    t.rect(1, 1, 14, 14, bois, 0)
+    g = rnd(11 if theme == "prison" else 12)
+    for y0 in (1, 8):
+        x = 1
+        while x < 14:
+            w = g.choice((1, 1, 2))
+            h = g.choice((5, 6, 6))
+            c = g.randrange(5)
+            for xx in range(x, min(14, x + w)):
+                for yy in range(y0 + 6 - h, y0 + 6):
+                    t.met(xx, yy, "livre", c)
+                t.met(xx, y0 + 7 - h, "or", 2 if g.random() < 0.4 else 1)
+            x += w
+        for xx in range(0, 16):
+            t.met(xx, y0 + 6, bois, 4)
+    return t
+
+
+def caisse(fond):
+    t = fond.copie()
+    for x in range(1, 15):
+        t.decaler(x, 15, -2)
+    t.rect(1, 1, 14, 14, "bois", 3)
+    for y in (1, 5, 10, 14):
+        for x in range(1, 15):
+            t.met(x, y, "bois", 2)
+    for i in range(1, 15):
+        t.met(i, i, "bois", 4)
+        t.met(i, 15 - i, "bois", 2)
+    for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        t.met(x, y, "fer", 3)
+    return t
+
+
+def statue(fond):
+    t = fond.copie()
+    for x in range(2, 14):
+        t.decaler(x, 15, -2)
+    t.rect(3, 11, 12, 15, "pave", 2)
+    t.rect(3, 11, 12, 11, "pave", 4)
+    t.rect(5, 5, 10, 10, "marbre", 2)
+    for y in range(1, 6):
         for x in range(5, 11):
-            img.putpixel((x, y), pierre)
-    for y in range(1, 4):
-        for x in range(6, 10):
-            img.putpixel((x, y), clair)
-    for (x, y) in ((4, 4), (11, 4), (3, 3), (12, 3), (2, 2), (13, 2)):   # ailes
-        img.putpixel((x, y), clair)
-    for y in range(4, 11):
-        img.putpixel((5, y), clair)
-        img.putpixel((10, y), sombre)
+            if (x - 7.5) ** 2 + (y - 3) ** 2 < 7:
+                t.met(x, y, "marbre", 3 if x < 8 else 1)
+    for y in range(5, 11):
+        t.met(5, y, "marbre", 3)
+        t.met(10, y, "marbre", 0)
+    return t
 
 
-def horloge(img):
-    mur_face(img)
+def horloge(fond):
+    t = fond.copie()
     for y in range(1, 15):
         for x in range(1, 15):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            if d <= 6.6:
-                img.putpixel((x, y), CONTOUR if d > 5.8 else (240, 232, 200))
-    for y in range(4, 8):
-        img.putpixel((8, y), CONTOUR)       # aiguille des minutes (vers 12)
-    for x in range(5, 8):
-        img.putpixel((x, 8), (160, 30, 30))  # aiguille des heures (vers 6... en dessous)
-    for (x, y) in ((8, 8), (7, 9), (7, 10), (7, 11)):
-        img.putpixel((x, y), (160, 30, 30))
-    for (x, y) in ((8, 2), (13, 8), (8, 13), (2, 8)):
-        img.putpixel((x, y), (60, 50, 40))
+            if d < 6.6:
+                t.met(x, y, "or", 1 if d > 5.6 else 0)
+            if d < 5.6:
+                t.met(x, y, "creme", 5 if d < 4.6 else 4)
+    for k in range(12):
+        import math
+        a = k * math.pi / 6
+        t.met(int(round(7.5 + 4.4 * math.cos(a))), int(round(7.5 + 4.4 * math.sin(a))), "noir", 1)
+    t.met(7, 5, "noir", 0); t.met(7, 6, "noir", 0); t.met(7, 7, "noir", 0)
+    t.met(8, 7, "noir", 0); t.met(9, 7, "noir", 0)
+    t.met(8, 8, "rouge", 3)
+    return t
 
 
-def porte_code(img):
-    porte(img, False)
-    for y in range(6, 11):
-        for x in range(4, 8):
-            img.putpixel((x, y), CONTOUR if x in (4, 7) or y in (6, 10) else (60, 200, 120))
-    img.putpixel((5, 8), (200, 255, 220))
+def porte_code(fond):
+    t = porte(False, fond)
+    t.rect(10, 6, 13, 11, "fer", 1)
+    for (x, y) in ((11, 7), (12, 7), (11, 9), (12, 9)):
+        t.met(x, y, "fer", 3)
+    t.met(11, 10, "rune", 2)
+    return t
 
 
-def porte_scellee(img):
-    mur_face(img)
-    for y in range(1, 16):
-        for x in range(2, 14):
-            img.putpixel((x, y), CONTOUR)
-    for y in range(2, 16):
-        for x in range(3, 13):
-            img.putpixel((x, y), (70, 56, 96))
-    for y in range(3, 14):
-        for x in range(3, 13):
-            d = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5
-            if 2.5 <= d <= 3.6:
-                img.putpixel((x, y), (240, 200, 90))
-    for (x, y) in ((7, 5), (8, 5), (7, 11), (8, 11), (4, 8), (11, 8)):
-        img.putpixel((x, y), (250, 230, 150))
-    img.putpixel((8, 7), (250, 230, 150))
-    img.putpixel((8, 8), (250, 230, 150))
-    img.putpixel((7, 8), (250, 230, 150))
+def porte_scellee(fond):
+    t = porte(False, fond)
+    for y in range(3, 15):
+        for x in range(4, 12):
+            d = ((x - 7.5) ** 2 + (y - 8.5) ** 2) ** 0.5
+            if 3.2 < d < 4.2:
+                t.met(x, y, "rune", 2)
+    t.met(7, 8, "rune", 3)
+    t.met(8, 9, "rune", 3)
+    return t
 
 
+def arbre_haut(fond):
+    """Haut d'un arbre (feuillage). Infranchissable."""
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 7.6) ** 2 + ((y - 10) / 9.5) ** 2
+            if d < 1:
+                n = 3
+                if d > 0.75:
+                    n = 2
+                if y < 7 and x < 9:
+                    n = 4
+                t.met(x, y, "feuille", n)
+    g = rnd(17)
+    for _ in range(22):
+        x, y = g.randrange(2, 14), g.randrange(3, 16)
+        t.met(x, y, "feuille", 5 if y < 9 else 3)
+        t.met(x + 1, y + 1, "feuille", 1)
+    for (x, y) in ((5, 4), (6, 3), (4, 6), (8, 5)):
+        t.met(x, y, "feuille", 6)
+    return t
+
+
+def arbre_bas(fond):
+    """Bas d'un arbre : fin du feuillage, tronc et ombre au sol."""
+    t = fond.copie()
+    for y in range(11, 16):
+        for x in range(1, 15):
+            if ((x - 7.5) / 7) ** 2 + ((y - 13) / 2.6) ** 2 < 1:
+                t.decaler(x, y, -2)
+    t.rect(6, 6, 9, 13, "bois", 2)
+    for y in range(6, 14):
+        t.met(6, y, "bois", 3)
+        t.met(9, y, "bois", 1)
+    t.met(5, 13, "bois", 1); t.met(10, 13, "bois", 1)
+    for y in range(0, 8):
+        for x in range(16):
+            d = ((x - 7.5) / 7.6) ** 2 + ((y + 6) / 9.5) ** 2
+            if d < 1:
+                n = 2 if d < 0.8 else 1
+                t.met(x, y, "feuille", n)
+    g = rnd(18)
+    for _ in range(8):
+        x, y = g.randrange(2, 14), g.randrange(0, 5)
+        t.met(x, y, "feuille", 3)
+    return t
+
+
+def banc(fond):
+    t = fond.copie()
+    for x in range(1, 15):
+        t.decaler(x, 13, -2)
+        t.decaler(x, 14, -1)
+    for y in (5, 8, 11):
+        for x in range(1, 15):
+            t.met(x, y, "bois", 4)
+            t.met(x, y + 1, "bois", 2)
+    for x in (2, 13):
+        for y in range(4, 14):
+            t.met(x, y, "fer", 1)
+    return t
+
+
+def grille(fond):
+    t = fond.copie()
+    for x in range(1, 16, 3):
+        for y in range(1, 16):
+            t.met(x, y, "fer", 1)
+            t.met(x + 1, y, "fer", 3 if y % 5 else 2)
+        t.met(x, 0, "fer", 3)
+        t.met(x + 1, 0, "fer", 4)
+    for x in range(16):
+        t.met(x, 4, "fer", 2)
+        t.met(x, 12, "fer", 2)
+    return t
+
+
+def fontaine(quart, fond):
+    """Fontaine 2x2 : vasque de pierre, eau qui scintille, jet au centre."""
+    t = fond.copie()
+    ox = 0 if quart in ("HG", "BG") else 16
+    oy = 0 if quart in ("HG", "HD") else 16
+    for y in range(16):
+        for x in range(16):
+            gx, gy = x + ox, y + oy
+            d = ((gx - 15.5) ** 2 + (gy - 15.5) ** 2) ** 0.5
+            if d < 15:
+                if d > 12.5:
+                    t.met(x, y, "pave", 5 if gy < 16 else 3)
+                elif d > 11.5:
+                    t.met(x, y, "pave", 2)
+                else:
+                    n = 2
+                    if (gx + gy * 2) % 7 == 0:
+                        n = 3
+                    if (gx * 3 + gy) % 11 == 0:
+                        n = 4
+                    t.met(x, y, "eau", n if gy > 8 else n - 1)
+            if d < 4:
+                t.met(x, y, "pave", 4 if d > 2.5 else 5)
+            if d < 1.6:
+                t.met(x, y, "eau", 4)
+    return t
+
+
+def bureau(fond):
+    """Bureau d'élève vu de dessus, avec un livre ouvert et un encrier."""
+    t = fond.copie()
+    for x in range(1, 15):
+        t.decaler(x, 14, -2)
+        t.decaler(x, 15, -1)
+    t.rect(1, 2, 14, 12, "bois", 4)
+    for x in range(1, 15):
+        t.met(x, 2, "bois", 5)
+        t.met(x, 12, "bois", 2)
+        t.met(x, 13, "bois", 1)
+    for y in range(3, 12):
+        t.met(1, y, "bois", 3)
+        t.met(14, y, "bois", 2)
+    t.rect(3, 4, 9, 9, "creme", 5)
+    t.rect(6, 4, 6, 9, "creme", 3)
+    for y in (5, 7):
+        for x in (4, 5, 7, 8):
+            t.met(x, y, "creme", 2)
+    t.rect(11, 5, 12, 6, "noir", 1)
+    t.met(12, 4, "creme", 5)
+    t.met(12, 3, "creme", 5)
+    return t
+
+
+def tableau(fond):
+    t = fond.copie()
+    t.rect(1, 1, 14, 11, "bois", 3)
+    t.rect(2, 2, 13, 10, "ardoise", 1)
+    g = rnd(23)
+    for _ in range(10):         # écritures à la craie
+        x, y = g.randrange(3, 11), g.randrange(3, 9)
+        for k in range(g.randrange(2, 4)):
+            t.met(x + k, y, "marbre", 3)
+    for y in range(2, 11):
+        t.met(2, y, "ardoise", 2)
+    t.rect(1, 12, 14, 12, "bois", 4)
+    t.met(4, 12, "marbre", 4)
+    t.met(9, 12, "marbre", 4)
+    return t
+
+
+def applique(fond):
+    t = fond.copie()
+    for y in range(1, 10):
+        for x in range(4, 12):
+            if abs(x - 7.5) + abs(y - 4) < 5:
+                t.decaler(x, y, 1)
+    t.rect(6, 7, 9, 8, "or", 2)
+    t.met(7, 9, "or", 1); t.met(8, 9, "or", 1)
+    for (x, y, n) in ((7, 3, 4), (8, 3, 3), (7, 4, 3), (8, 4, 4), (7, 5, 2), (8, 5, 2),
+                      (7, 2, 2), (8, 6, 1), (7, 6, 1)):
+        t.met(x, y, "flamme", n)
+    return t
+
+
+def dalle_ecole(graine):
+    t = Tuile()
+    g = rnd(graine)
+    t.rect(0, 0, 15, 15, "creme", 3)
+    for k in range(2):
+        for x in range(16):
+            t.met(x, k * 8, "creme", 1)
+        for y in range(16):
+            t.met(k * 8, y, "creme", 1)
+    for qx in (0, 8):
+        for qy in (0, 8):
+            for x in range(qx + 1, qx + 8):
+                t.met(x, qy + 1, "creme", 4)
+            n = g.choice((3, 3, 4))
+            for y in range(qy + 2, qy + 8):
+                for x in range(qx + 1, qx + 8):
+                    if (x + y) % 5 == 0:
+                        t.met(x, y, "creme", n - 1)
+    return t
+
+
+def parquet(graine):
+    """Parquet à lames longues : tons proches, joints discrets, veines du bois."""
+    t = Tuile()
+    g = rnd(graine)
+    for r in range(4):
+        y0 = r * 4
+        coupe = (r * 7 + graine * 3) % 16
+        bases = [g.choice((4, 4, 5)), g.choice((4, 5, 5))]
+        for y in range(y0, y0 + 4):
+            for x in range(16):
+                n = bases[0 if x < coupe else 1]
+                if y == y0 + 3:
+                    n -= 1                     # léger joint entre deux rangées
+                t.met(x, y, "bois", n)
+        for y in range(y0, y0 + 3):
+            t.met(coupe, y, "bois", 3)         # bout de lame
+        for _ in range(2):                     # veines
+            x, y = g.randrange(16), y0 + 1 + g.randrange(2)
+            for k in range(4):
+                t.met(x + k, y, "bois", bases[0] - 1 if (x + k) < coupe else bases[1] - 1)
+        t.met(g.randrange(16), y0, "bois", 6)  # reflet du vernis
+    return t
+
+
+def marbre(graine):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 3 if (x // 8 + y // 8 + graine) % 2 else 2)
+    for x in range(16):
+        t.met(x, 0, "marbre", 0)
+        t.met(x, 8, "marbre", 0)
+    for y in range(16):
+        t.met(0, y, "marbre", 1)
+        t.met(8, y, "marbre", 1)
+    x, y = g.randrange(2, 6), 1
+    for _ in range(12):         # veine
+        t.met(x, y, "marbre", 1)
+        x += g.choice((0, 1, 1))
+        y += 1
+        if x > 15 or y > 15:
+            break
+    t.met(3, 2, "marbre", 4); t.met(11, 10, "marbre", 4)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
-    tuiles = []
-    for nom in NOMS:
-        img = nouvelle()
-        if nom == "HERBE_1": herbe(img, 1)
-        elif nom == "HERBE_2": herbe(img, 2)
-        elif nom == "HERBE_3": herbe(img, 3)
-        elif nom == "HERBE_FLEURS": herbe(img, 4, fleurs=True)
-        elif nom == "HERBE_OMBRE": herbe(img, 5); ombre_haut(img)
-        elif nom == "MUR_DESSUS": mur_dessus(img)
-        elif nom == "MUR_FACE": mur_face(img)
-        elif nom == "MUR_TORCHE": mur_face(img, torche=True)
-        elif nom == "SOL_1": sol(img, 11)
-        elif nom == "SOL_2": sol(img, 12)
-        elif nom == "SOL_FISSURE": sol(img, 13, fissure=True)
-        elif nom == "SOL_OMBRE": sol(img, 14); ombre_haut(img)
-        elif nom == "INTER_OFF": interrupteur(img, False)
-        elif nom == "INTER_ON": interrupteur(img, True)
-        elif nom == "PORTE_FERMEE": porte(img, False)
-        elif nom == "PORTE_OUVERTE": porte(img, True)
-        elif nom == "BUISSON": buisson(img)
-        elif nom == "ARENE_1": arene(img, 0)
-        elif nom == "ARENE_2": arene(img, 1)
-        elif nom == "VIDE": vide(img)
-        elif nom == "BARRIERE": barriere(img)
-        elif nom == "BARRIERE_BRISEE": barriere(img, brisee=True)
-        elif nom == "SOL_CELLULE": sol_cellule(img)
-        elif nom == "RUNE": rune(img)
-        elif nom == "PILIER_HERBE": pilier(img, True)
-        elif nom == "PILIER_SOL": pilier(img, False)
-        elif nom == "TAPIS": tapis(img)
-        elif nom == "COFFRE": coffre(img, False)
-        elif nom == "COFFRE_OUVERT": coffre(img, True)
-        elif nom == "CRISTAL": cristal(img)
-        elif nom == "PLAQUE": plaque(img)
-        elif nom == "ETAGERE": etagere(img)
-        elif nom == "CAISSE": caisse(img)
-        elif nom == "STATUE": statue(img)
-        elif nom == "HORLOGE": horloge(img)
-        elif nom == "PORTE_CODE": porte_code(img)
-        elif nom == "PORTE_SCELLEE": porte_scellee(img)
-        tuiles.append(img)
-    bande = Image.new("RGB", (16 * len(tuiles), 16))
-    for i, t in enumerate(tuiles):
-        bande.paste(t, (i * 16, 0))
+    H = [herbe(1), herbe(2), herbe(3), herbe(4)]
+    S = [paves(11), paves(12), paves(13)]
+    tuiles = {}
+    tuiles["HERBE_1"], tuiles["HERBE_2"], tuiles["HERBE_3"], tuiles["HERBE_4"] = H
+    tuiles["HERBE_FLEURS"] = herbe(5, fleurs=4)
+    tuiles["HERBE_FLEURS_2"] = herbe(6, fleurs=4, couleurs=("fleur_bleue", "fleur_blanche", "fleur_rose"))
+    tuiles["HERBE_OMBRE"] = ombre_haut(herbe(7))
+    tuiles["MUR_DESSUS"] = mur_dessus()
+    tuiles["MUR_FACE"] = mur_face(1)
+    tuiles["MUR_FACE_2"] = mur_face(2)
+    tuiles["MUR_TORCHE"] = torche(mur_face(3))
+    tuiles["MUR_FENETRE"] = fenetre(mur_face(4))
+    tuiles["SOL_1"], tuiles["SOL_2"], tuiles["SOL_3"] = S
+    tuiles["SOL_FISSURE"] = paves(14, fissure=True)
+    tuiles["SOL_OMBRE"] = ombre_haut(paves(15))
+    tuiles["SOL_LUMIERE"] = lumiere_sol(ombre_haut(paves(16)))
+    for nom, cotes in (("H", "h"), ("B", "b"), ("G", "g"), ("D", "d"), ("COIN_HG", "hg"),
+                       ("COIN_HD", "hd"), ("COIN_BG", "bg"), ("COIN_BD", "bd")):
+        tuiles["SOL_BORD_" + nom if len(nom) == 1 else "SOL_" + nom] = bord_herbe(paves(50 + len(tuiles)), cotes, len(tuiles))
+    tuiles["INTER_OFF"] = interrupteur(S[0], False)
+    tuiles["INTER_ON"] = interrupteur(S[0], True)
+    tuiles["PORTE_FERMEE"] = porte(False, mur_face(5))
+    tuiles["PORTE_OUVERTE"] = porte(True, mur_face(5))
+    tuiles["BUISSON"] = buisson(H[1])
+    tuiles["ARENE_1"], tuiles["ARENE_2"] = arene(0), arene(1)
+    tuiles["VIDE"] = vide()
+    tuiles["BARRIERE"] = barriere()
+    tuiles["BARRIERE_BRISEE"] = barriere(True)
+    tuiles["SOL_CELLULE"] = sol_cellule()
+    tuiles["RUNE"] = rune()
+    tuiles["PILIER_HERBE"] = pilier(H[2])
+    tuiles["PILIER_SOL"] = pilier(S[1])
+    tuiles["TAPIS"] = tapis()
+    tuiles["COFFRE"] = coffre(False, S[0])
+    tuiles["COFFRE_OUVERT"] = coffre(True, S[0])
+    tuiles["CRISTAL"] = cristal(S[2])
+    tuiles["PLAQUE"] = plaque(mur_face(6))
+    tuiles["ETAGERE"] = etagere()
+    tuiles["CAISSE"] = caisse(S[1])
+    tuiles["STATUE"] = statue(S[0])
+    tuiles["HORLOGE"] = horloge(mur_face(7))
+    tuiles["PORTE_CODE"] = porte_code(mur_face(8))
+    tuiles["PORTE_SCELLEE"] = porte_scellee(mur_face(9))
+    tuiles["ARBRE_HAUT"] = arbre_haut(H[0])
+    tuiles["ARBRE_BAS"] = arbre_bas(H[3])
+    tuiles["BANC"] = banc(H[2])
+    tuiles["GRILLE"] = grille(H[0])
+    for q in ("HG", "HD", "BG", "BD"):
+        tuiles["FONTAINE_" + q] = fontaine(q, S[(len(q) + ord(q[0])) % 3])
+    # École de Magie
+    tuiles["E_MUR_DESSUS"] = mur_dessus("ecole")
+    tuiles["E_MUR_FACE"] = mur_face(1, "ecole")
+    tuiles["E_MUR_FENETRE"] = fenetre(mur_face(1, "ecole"), "ecole")
+    tuiles["E_MUR_TABLEAU"] = tableau(mur_face(1, "ecole"))
+    tuiles["E_MUR_APPLIQUE"] = applique(mur_face(1, "ecole"))
+    tuiles["E_DALLE_1"], tuiles["E_DALLE_2"] = dalle_ecole(1), dalle_ecole(2)
+    tuiles["E_DALLE_OMBRE"] = ombre_haut(dalle_ecole(3))
+    tuiles["PARQUET_1"], tuiles["PARQUET_2"] = parquet(1), parquet(2)
+    tuiles["PARQUET_OMBRE"] = ombre_haut(parquet(3))
+    tuiles["MARBRE_1"], tuiles["MARBRE_2"] = marbre(0), marbre(1)
+    tuiles["MARBRE_OMBRE"] = ombre_haut(marbre(0))
+    tuiles["BUREAU"] = bureau(parquet(4))
+    tuiles["E_ETAGERE"] = etagere("ecole")
+    tuiles["E_TAPIS"] = tapis("ecole")
+
+    manquantes = [n for n in NOMS if n not in tuiles]
+    if manquantes:
+        raise SystemExit("tuiles manquantes : %s" % manquantes)
+    bande = Image.new("RGB", (16 * len(NOMS), 16))
+    for i, n in enumerate(NOMS):
+        bande.paste(tuiles[n].image(), (i * 16, 0))
     bande.save(os.path.join(RACINE, "graphismes", "decors.png"))
     with open(os.path.join(RACINE, "graphismes", "decors.txt"), "w") as f:
         f.write("\n".join("T_" + n for n in NOMS) + "\n")
     with open(os.path.join(RACINE, "graphismes", "decors_anim.txt"), "w") as f:
-        for g, cs in ANIM.items():
-            for c in sorted(cs):
-                f.write("%s %d,%d,%d\n" % (g, c[0], c[1], c[2]))
-    print("décors générés :", len(tuiles), "tuiles")
+        for rampe, groupe in ANIMEES.items():
+            for c in R[rampe]:
+                f.write("%s %d,%d,%d\n" % (groupe, c[0], c[1], c[2]))
+    nb = len(set(bande.getdata()))
+    if nb > 255:
+        raise SystemExit("trop de couleurs dans les décors : %d" % nb)
+    print("décors générés :", len(NOMS), "tuiles,", nb, "couleurs")
 
 
 if __name__ == "__main__":

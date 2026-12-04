@@ -1,41 +1,36 @@
 # =============================================================================
-#  Angel and The Life Broken — PROLOGUE (avant l'écran titre)
+#  Angel and The Life Broken — INTRODUCTION (avant l'écran titre)
 #
-#  [TEXTE PROVISOIRE] proposé par Claude, uniquement d'après les fiches :
-#    fiche Seth §4 (École de Magie, les 400 coups, départ d'Angel, meurtre commis
-#    par Nox, exclusion, incarcération), fiche Xavier §8, fiche Nox §5.
-#  À valider, ou à remplacer mot pour mot par ton texte.
+#  [TEXTE PROVISOIRE] proposé par Claude. Comme demandé (4 décembre 2026), elle
+#  ne présente que les quelques éléments utiles pour comprendre le chapitre 1 :
+#    - l'École de Magie, que l'on verra (prologue jouable) ;
+#    - le professeur Xavier et ses anciens élèves Seth, Angel et Nox ;
+#    - la prison des âmes, où Angel a enfermé Nox, et où Seth est aussi enfermé ;
+#    - la nouvelle classe de Xavier (les cinq élèves).
+#  Sources : fiche Xavier §5 et §8, fiche Nox §5, fiche Seth §4, déroulé du ch. 1.
 #
-#  Volontairement ABSENT (les fiches disent de le révéler plus tard) : la
+#  Retirés depuis la v0.9 (gardés pour plus tard) : le départ d'Angel, le meurtre
+#  commis par Nox et le renvoi de Nox et Seth.
+#  Toujours absents (les fiches demandent de les révéler plus tard) : la
 #  malédiction d'Amanda et la forme féminine d'Angel, le démon supérieur, Marie,
-#  l'œil d'Angel, les raisons du départ d'Angel, la nature du lien Angel / Nox.
-#  L'ordre des deux emprisonnements n'est pas donné par les fiches : le texte
-#  ne dit pas lequel a eu lieu en premier.
+#  l'œil d'Angel, la nature du lien Angel / Nox.
 #
 #  Format : == scene   puis   [] narration   (chaque scène = une image)
 # =============================================================================
 
 == intro_1
-[] Autrefois, à l'École de Magie, le professeur Xavier enseignait déjà.
+[] Il existe un lieu où l'on apprend à maîtriser la magie : l'École de Magie.
+[] Le professeur Xavier y enseigne depuis très longtemps.
 
 == intro_2
-[] Parmi ses élèves, trois d'entre eux faisaient régulièrement les quatre cents coups ensemble : Seth, Angel et Nox.
-[] Xavier avait vite remarqué les capacités magiques exceptionnelles d'Angel.
+[] Parmi ses anciens élèves, il y avait Seth, Angel et Nox.
 
 == intro_3
-[] Puis, un jour, Angel quitta l'École de Magie. Il n'y revint jamais.
+[] Nox était dangereux. Angel l'a enfermé dans la prison des âmes, une prison magique construite pour retenir les êtres surnaturels les plus puissants.
 
 == intro_4
-[] Plus tard, Nox tua de sang-froid un élève qui l'avait énervé.
-[] Seth prit sa défense. L'école les renvoya tous les deux.
+[] Seth, lui aussi, y a été enfermé par Angel, à cause de ses anciennes actions.
 
 == intro_5
-[] Nox était déjà considéré comme dangereux. Angel l'enferma dans une prison magique, construite pour retenir les êtres surnaturels les plus puissants : la prison des âmes.
-
-== intro_6
-[] Seth, lui aussi, fut enfermé dans cette prison par Angel, à cause de ses anciennes actions.
-[] Seul dans sa cellule, il commença à remettre en question ses choix.
-
-== intro_7
-[] Aujourd'hui, le professeur Xavier enseigne toujours.
-[] Avec sa classe, il part visiter la prison des âmes…
+[] Aujourd'hui, le professeur Xavier enseigne à une nouvelle classe de cinq élèves.
+[] Et pour eux, tout commence à l'École de Magie…

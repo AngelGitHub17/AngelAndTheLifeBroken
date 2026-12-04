@@ -15,6 +15,13 @@ si enigme_prison_quartiers tuile 5 9 O
 coffre armurerie 3 12 coffre_armurerie Éclat d'âme
 coffre note_gardien 21 13 coffre_note_gardien Note d'un gardien
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 2 1 prison_torche
+panneau 1 10 quartiers_caisses
+panneau 7 10 quartiers_uniformes
+panneau 11 11 quartiers_caisses
+panneau 22 10 quartiers_uniformes
+
 == grille
 ########################
 ##t#q###q###q###q###q#t#

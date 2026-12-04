@@ -1,5 +1,6 @@
 # Prison des âmes — Cour intérieure et tour de l'horloge (PROPOSITION)
 lieu: Prison des âmes — Cour de l'horloge
+exterieur
 entree sud 12 18 haut
 entree tour 12 7 bas
 sortie 12 19 prison_3_couloir nord
@@ -14,6 +15,10 @@ panneau 4 15 cour_statue
 panneau 19 15 cour_statue
 porte_heure 12 6 18 00 cour_porte_scellee horloge_ouverture
 coffre recoin_cour 2 3 coffre_recoin_cour Éclat d'âme
+
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 8 6 cour_torche
+panneau 16 6 cour_torche
 
 == grille
 ########################

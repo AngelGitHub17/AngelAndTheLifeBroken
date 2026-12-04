@@ -58,7 +58,7 @@ int carte_perso_par_nom(const char *nom)
     static const char *const NOMS[] = {
         "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
-        "P_DETENU",
+        "P_DETENU", "P_ELEVE",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -161,6 +161,14 @@ static void ligne_objet(Carte *c, char *ligne)
         d->x = atoi(m[1]);
         d->y = atoi(m[2]);
         copier(d->evenement, m[3], sizeof(d->evenement));
+    } else if (!strcmp(m[0], "theme") && n >= 2) {
+        c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE : THEME_PRISON;
+    } else if (!strcmp(m[0], "exterieur")) {
+        c->exterieur = true;
+    } else if (!strcmp(m[0], "ambiance") && n >= 2) {
+        static const char *A[] = { "auto", "aucune", "poussiere", "lucioles", "petales", "ames" };
+        for (int i = 0; i < 6; i++)
+            if (!strcmp(m[1], A[i])) c->ambiance = i;
     } else if (!strcmp(m[0], "au_chargement") && n >= 2) {
         copier(c->au_chargement, m[1], sizeof(c->au_chargement));
     } else if (!strcmp(m[0], "enigme") && n >= 9) {

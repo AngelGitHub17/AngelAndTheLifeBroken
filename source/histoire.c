@@ -85,6 +85,15 @@ static void analyser(char *p)
     }
 }
 
+// Texte de la première réplique d'une scène, ou NULL si la scène n'existe pas
+const char *histoire_premiere_ligne(const char *id)
+{
+    for (int i = 0; i < nb_scenes; i++)
+        if (strcmp(scenes[i].id, id) == 0 && scenes[i].nb > 0)
+            return repliques[scenes[i].debut].texte;
+    return NULL;
+}
+
 int histoire_scene(const char *id, const Replique **out)
 {
     for (int i = 0; i < nb_scenes; i++) {

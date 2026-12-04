@@ -1,0 +1,74 @@
+# =============================================================================
+#  Chapitre 1 — Prison des âmes : descriptions des lieux à examiner (v0.10)
+#
+#  [TEXTE PROVISOIRE] proposé par Claude : ambiance et décor uniquement, sans
+#  rien ajouter à l'histoire. À valider, modifier ou remplacer.
+# =============================================================================
+
+== prison_torche
+[] Une torche fixée au mur. Sa flamme ne vacille presque pas, comme si l'air lui-même retenait son souffle.
+
+== prison_torche_2
+[] Une torche, dans son support de fer noirci.
+[Léo] Même les torches ont l'air de s'ennuyer, ici.
+
+== parvis_pilier
+[] Une colonne de pierre sombre. Des runes y sont gravées du sol jusqu'au sommet.
+[Kaël] Des runes de protection. Elles renforcent l'enceinte de la prison.
+
+== hall_caisses
+[] Des caisses de bois, frappées du sceau de la prison.
+[] « Matériel des gardiens. Ne pas ouvrir. »
+[Léo] Personne n'ouvre jamais les caisses « Ne pas ouvrir »… C'est un peu triste.
+
+== hall_registres
+[] Des registres épais : les arrivées à la prison, année après année.
+[] L'écriture change souvent. Les gardiens, eux aussi, se succèdent.
+
+== hall_pilier
+[] Une colonne massive. La pierre est froide comme de la glace.
+
+== isolement_pilier
+[] Une colonne lisse, sans aucune décoration. Ici, même la pierre semble tenue à l'écart.
+
+== haute_securite_pilier
+[] Les colonnes de cette salle sont couvertes de sceaux. Certains semblent plus récents que d'autres.
+[Noam] …Ils ont été renforcés. Plusieurs fois.
+
+== sceaux_pilier
+[] Sur chaque colonne, un cercle de runes différent.
+[] Ensemble, ils semblent former un seul et immense sceau.
+
+== archives_dossiers
+[] Des dossiers de détenus, classés par numéro.
+[Élina|inquiet] Il n'y a que des numéros… Où sont leurs noms ?
+[Xavier] Dans ces murs, chacun n'est plus qu'un numéro. C'est aussi une façon de les tenir.
+
+== archives_rapports
+[] Des rapports d'incident. Presque tous parlent de barrières à renforcer.
+
+== archives_caisses
+[] Des archives encore plus anciennes, rangées dans des caisses. La poussière y a fait son nid.
+
+== quartiers_caisses
+[] Les affaires des gardiens : une couverture, une gourde, un jeu de cartes usé.
+[Léo|sourire] Un jeu de cartes ! Les gardiens jouent aussi, alors.
+
+== quartiers_uniformes
+[] Des uniformes de rechange, pliés au carré.
+
+== reserve_caisses
+[] Des provisions : du pain sec, des bougies, de l'huile pour les torches.
+
+== reserve_fioles
+[] Des fioles vides, bien alignées. Une étiquette : « Soins ».
+[Élina] Il faudrait les remplir…
+
+== sanctuaire_statue
+[] Une statue aux ailes repliées, les yeux fermés. On dirait qu'elle veille sur la prison.
+
+== sanctuaire_statue_cloche
+[] Une statue de pierre qui serre une cloche contre son cœur.
+
+== cour_torche
+[] Une torche plantée dans un support de fer. Elle éclaire le pied de la tour de l'horloge.

@@ -13,3 +13,4 @@ void histoire_charger(void);
 // Renvoie le nombre de répliques de la scène et remplit *out (pointeur interne).
 // Renvoie 0 si la scène n'existe pas.
 int histoire_scene(const char *identifiant, const Replique **out);
+const char *histoire_premiere_ligne(const char *identifiant);

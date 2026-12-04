@@ -3,6 +3,7 @@
 
 0 « ! »  1 « ? »  2 « … »  3 « ♪ »  4 colère (veine)  5 goutte de sueur
 6 et 7 : « ! » et « ? » légèrement plus grands (image d'apparition, effet de rebond)
+8 poussière  9 luciole  10 pétale  11 petite lumière d'âme  (particules d'ambiance)
 Produit graphismes/bulles16.png (mode palette).
 """
 import os
@@ -11,8 +12,9 @@ from PIL import Image, ImageDraw
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PAL = [(0, 0, 0), (30, 24, 40), (255, 255, 255), (206, 210, 226), (226, 40, 52),
        (52, 110, 230), (90, 90, 104), (250, 196, 60), (140, 200, 255), (255, 150, 170),
-       (60, 60, 70)] + [(0, 0, 0)] * 5
-N = 8
+       (60, 60, 70), (230, 255, 150), (150, 210, 90), (255, 190, 214), (200, 236, 255),
+       (120, 170, 236)]
+N = 12
 
 
 def bulle(d, x, grand=False):
@@ -63,6 +65,19 @@ def main():
     d.polygon([(x + 8, 2), (x + 12, 9), (x + 11, 12), (x + 8, 13), (x + 5, 12), (x + 4, 9)], fill=1)
     d.polygon([(x + 8, 4), (x + 11, 9), (x + 10, 11), (x + 8, 12), (x + 6, 11), (x + 5, 9)], fill=8)
     d.point([(x + 7, 9), (x + 7, 10)], fill=2)
+    # particules d'ambiance (dessinées au centre de la case 16x16)
+    x = 8 * 16                                       # poussière
+    d.point([(x + 7, 7), (x + 8, 7), (x + 7, 8)], fill=3)
+    d.point([(x + 8, 8)], fill=2)
+    x = 9 * 16                                       # luciole
+    d.point([(x + 7, 6), (x + 6, 7), (x + 8, 7), (x + 7, 8)], fill=12)
+    d.point([(x + 7, 7)], fill=11)
+    x = 10 * 16                                      # pétale
+    d.point([(x + 6, 7), (x + 7, 7), (x + 7, 8), (x + 8, 8)], fill=13)
+    d.point([(x + 6, 8)], fill=9)
+    x = 11 * 16                                      # lumière d'âme
+    d.point([(x + 7, 6), (x + 6, 7), (x + 8, 7), (x + 7, 8)], fill=15)
+    d.point([(x + 7, 7)], fill=14)
     img.save(os.path.join(RACINE, "graphismes", "bulles16.png"))
 
 

@@ -1,5 +1,6 @@
 # Prison des âmes — 1. Parvis et grand portail scellé
 lieu: Prison des âmes — Parvis
+exterieur
 entree depart 16 20 haut
 entree portail 16 2 bas
 sortie 16 1 prison_2_hall sud
@@ -12,6 +13,12 @@ panneau 8 3 parvis_statue
 panneau 24 3 parvis_statue
 coffre jardin 2 19 coffre_jardin Éclat d'âme
 coffre recoin_parvis 28 15 coffre_recoin_parvis Éclat d'âme
+
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 4 1 prison_torche
+panneau 22 1 prison_torche_2
+panneau 20 5 parvis_pilier
+panneau 27 9 parvis_pilier
 
 == grille
 ################################

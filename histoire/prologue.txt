@@ -1,0 +1,315 @@
+# =============================================================================
+#  Angel and The Life Broken — PROLOGUE JOUABLE : l'École de Magie
+#
+#  [TEXTE PROVISOIRE] proposé par Claude. À valider, modifier ou remplacer mot
+#  pour mot par ton texte.
+#
+#  S'appuie uniquement sur les fiches : caractère et pouvoirs des cinq élèves
+#  (fiche 06-10), Xavier (strict, exigeant, protecteur, avec de l'humour ;
+#  ses matières ; son grimoire blanc et doré), la règle validée des couleurs de
+#  sorts, la prison des âmes (prison magique pour les êtres surnaturels les plus
+#  puissants, où sont enfermés Nox et Seth).
+#  Les lignes marquées « # INVENTÉ » sont de simples détails d'ambiance.
+#
+#  Format : == scene   puis   [Nom] réplique   [Nom|expression]   [] narration
+# =============================================================================
+
+# --- La leçon (au début du prologue) ----------------------------------------
+
+== prologue_cours_1
+[] Un matin, à l'École de Magie.
+[] Dans sa salle de classe, le professeur Xavier attend que le silence se fasse.
+[Xavier] Bien. Tout le monde est là ?
+[Léo|sourire] Présent ! Enfin… presque réveillé.
+[Kaël] Tu as bâillé pendant tout le trajet jusqu'ici, Léo.
+[Xavier] Asseyez-vous. Nous reprenons notre cours d'histoire de la magie.
+[Xavier] Qui peut me rappeler les quatre grandes catégories de sorts, et leurs couleurs ?
+[Kaël] Le rouge pour la magie démoniaque, l'orange pour la magie angélique, le vert pour la magie de soin…
+[Élina] …et le noir pour la magie interdite.
+[Xavier|sourire] Exact. Et que se passe-t-il quand on lance un sort ?
+[Soren] Les yeux de celui qui le lance prennent la couleur de sa catégorie. Tout le monde sait ça.
+[Xavier] Tout le monde le sait, Soren. Mais tout le monde ne s'en souvient pas le jour de l'examen.
+[Léo|inquiet] J'ai l'impression que c'est pour moi, ça…
+[Xavier] Dernière question. Et si la couleur du sort est déjà celle des yeux du lanceur ?
+[Noam] Ils brillent.
+[Xavier] Très bien, Noam.
+
+== prologue_cours_2
+[Xavier] Maintenant, écoutez-moi attentivement. Aujourd'hui, la théorie ne suffira pas.
+[Xavier] Nous allons visiter un lieu dont vous avez tous entendu parler : la prison des âmes.
+[Léo|surpris] La prison des âmes ?! Celle où on enferme les pires criminels ?
+[Xavier] Une prison magique, construite pour retenir les êtres surnaturels les plus puissants. Ce n'est pas un lieu de promenade.
+[Élina|inquiet] Est-ce que c'est dangereux, professeur ?
+[Xavier] Tant que vous restez près de moi et que vous respectez le règlement : non.
+[Soren|sourire] De toute façon, moi, je n'ai pas peur.
+[Kaël] Personne ne te l'a demandé, Soren.
+[Soren|colere] Répète un peu ?
+[Xavier|colere] Ça suffit, tous les deux.
+[Noam] …Qui est enfermé, là-bas ?
+[Xavier] Beaucoup de détenus. Certains…
+[Xavier] Certains ont été mes élèves, il y a longtemps.
+[] Un silence tombe sur la classe.
+[Léo|surpris] Vos élèves ? Vous voulez dire… des gens qui étaient assis exactement à nos places ?
+[Xavier|sourire] Raison de plus pour bien travailler, Léo.
+[Xavier] Préparez-vous. Je vous attends à la porte de la classe. Ensuite, nous traverserons l'école jusqu'au portail.
+[] Conseil : touche la mini-carte pour te déplacer, et utilise le bouton « Agir » (ou A) pour parler et examiner.
+[] Avant de partir, tu peux parler à chacun des élèves.
+
+# --- Les élèves, à leur bureau ------------------------------------------------
+
+== prologue_kael
+[Kaël] Professeur. J'ai relu le chapitre sur les prisons magiques hier soir.
+[Kaël] D'après le livre, la prison des âmes retient des êtres que des murs ordinaires ne pourraient jamais arrêter.
+[Xavier] C'est exact. Et qu'en conclus-tu ?
+[Kaël] Qu'il vaut mieux ne rien toucher, là-bas. Surtout…
+[Kaël] …surtout quand on a quelqu'un dans le groupe dont les mains prennent feu dès qu'il est nerveux.
+[Léo|colere] Je t'entends, tu sais !
+[Kaël|sourire] C'était fait exprès.
+[Kaël] Si quelque chose tournait mal, je pourrais ouvrir un portail pour nous mettre à l'abri.
+[Xavier] Tu n'ouvriras aucun portail sans mon autorisation, Kaël.
+[Kaël] …Bien, professeur. Je voulais seulement qu'on ait un plan.
+
+== prologue_kael_encore
+[Kaël] Je garde un œil sur Léo. Comme d'habitude.
+
+== prologue_leo
+[Léo|sourire] Professeur ! Vous croyez qu'on verra un vrai monstre ?
+[Xavier] Nous verrons des détenus, Léo. Pas des monstres de foire.
+[Léo] D'accord, d'accord… Mais s'il y en a un qui fait peur, je pourrai le regarder de loin ?
+[Xavier] Tu pourras surtout garder tes flammes pour toi.
+# INVENTÉ (anecdote) : la fumée dans le couloir
+[Léo|inquiet] C'était une seule fois, la fumée dans le couloir…
+[Xavier] Deux fois.
+[Léo] …Deux fois. Mais la deuxième, c'était presque contrôlé !
+[Xavier|sourire] Presque. Nous en reparlerons à l'examen.
+[Léo] Et Noam, il ne dit rien, comme d'habitude. Hé, Noam ! Tu as peur, toi ?
+[Noam] Non.
+[Léo] …Tu vois ? Impossible de lui faire dire plus de trois mots.
+
+== prologue_leo_encore
+[Léo|sourire] Je suis prêt ! Enfin, mes flammes aussi, mais elles vont rester sages. Promis.
+
+== prologue_elina
+[Élina|sourire] Professeur, j'ai préparé une petite trousse de soins pour la visite. On ne sait jamais.
+[Xavier] Prévoyante, comme toujours.
+[Élina|inquiet] Les détenus… est-ce qu'ils sont bien traités, là-bas ?
+[Xavier] Ils sont surveillés. Ils sont enfermés pour ce qu'ils ont fait… et pour ce qu'ils pourraient encore faire.
+[Élina] Je sais. Mais même enfermé, personne ne mérite qu'on l'oublie.
+[Xavier] C'est une belle pensée, Élina. Garde-la. Et reste prudente quand même.
+[Élina] Je vais aussi surveiller Soren. S'il se met à provoquer quelqu'un, je le calmerai.
+[Soren|colere] Je t'ai entendue !
+[Élina|sourire] Tant mieux.
+
+== prologue_elina_encore
+[Élina|sourire] On reste tous ensemble, d'accord ? C'est le plus important.
+
+== prologue_noam
+[Noam] …
+[Xavier] Noam ? Tu es bien silencieux. Même pour toi.
+[Noam] Je pensais à la prison.
+[Noam] On dit que ses murs ont été faits pour que rien ne puisse en sortir.
+[Xavier] C'est le principe d'une prison.
+[Noam] Oui. Mais « rien » est un mot très fort.
+[Xavier] …
+[Noam] Ce n'est qu'une impression, professeur.
+
+== prologue_noam_encore
+[Noam] …Je suis prêt.
+
+== prologue_soren
+[Soren|sourire] Professeur, s'il y a un problème là-bas, laissez-moi m'en occuper.
+[Xavier] S'il y a un problème là-bas, c'est moi qui m'en occuperai. Toi, tu observeras.
+[Soren|colere] Je suis le meilleur de la classe en magie de destruction.
+[Xavier] Justement. Une prison n'est pas un terrain d'entraînement.
+[Soren] …Très bien. Mais si Kaël a le droit de poser des questions aux gardiens, moi aussi.
+[Xavier] Tout le monde aura le droit de poser des questions. Poliment.
+[Soren] Hmph.
+[Soren] …Je ne ferai aucune erreur. Je n'en ai pas le droit.
+
+== prologue_soren_encore
+[Soren] Quoi ? Je suis prêt depuis longtemps.
+
+# --- En sortant de la classe --------------------------------------------------
+
+== prologue_en_rang
+[Xavier] Tout le monde est prêt ? Alors en rang, et on ne traîne pas.
+[Léo|sourire] On peut passer par la bibliothèque ? J'ai… euh… un livre à rendre.
+[Kaël] Tu n'as jamais emprunté un seul livre de ta vie.
+[Xavier|sourire] Nous passerons par la cour. Mais si vous voulez jeter un œil au couloir ou à la bibliothèque avant de partir, faites vite.
+[] Les cinq élèves rejoignent le professeur Xavier.
+
+# --- Dans la salle de classe (à examiner) ------------------------------------
+
+== ecole_tableau_noir
+[] Au tableau, d'une écriture soignée : « Histoire de la magie — Les prisons magiques ».
+[] Juste en dessous, quatre mots sont entourés à la craie : rouge, orange, vert, noir.
+
+== ecole_bureau_xavier
+[] Le bureau du professeur Xavier est parfaitement rangé.
+[] Son grimoire est posé au centre : un grand livre ancien, à la couverture blanche et dorée, gravée de symboles angéliques.
+[Xavier] Je le garde toujours avec moi. Personne d'autre ne pourrait vraiment s'en servir.
+
+== ecole_classe_etagere
+[] Des manuels bien alignés : « Magie générale et fondamentaux », « Maîtrise des pouvoirs et contrôle magique », « Histoire de la magie ».
+# INVENTÉ (détail d\'ambiance)
+[] Sur la tranche du dernier, quelqu'un a collé une petite flamme en papier.
+== ecole_classe_etagere_2
+[] « Défense et combat magique », en trois tomes, très usés.
+# INVENTÉ : le livre enchaîné
+[] Un dernier livre est attaché par une chaîne : « Magie avancée et sorts interdits ».
+[] Une étiquette précise : « Sur autorisation du professeur Xavier uniquement. »
+
+== ecole_fenetre_classe
+[] Par la fenêtre, on aperçoit la cour de l'école, sa fontaine et la grande grille.
+
+# --- Le grand couloir ---------------------------------------------------------
+
+== prologue_couloir_arrivee
+[] Le grand couloir de l'École de Magie.
+[Élina|sourire] Il y a toujours autant de monde, le matin.
+[Xavier] La cour est tout droit, au bout du tapis.
+[] Conseil : touche un cristal bleu pour sauvegarder ta partie.
+
+== ecole_couloir_eleve_c
+[Élève|surpris] Vous êtes la classe du professeur Xavier ? Il paraît que vous allez visiter la prison des âmes !
+[Élève] Moi, je n'irais pas. Même pour une bonne note.
+
+== ecole_couloir_eleve_d
+[Élève] La prison des âmes… On raconte que même la lumière a du mal à y entrer.
+[Élève|sourire] Bon, c'est sûrement exagéré. Sûrement.
+
+== ecole_couloir_eleve_e
+[Élève] Le professeur Xavier est sévère, mais c'est le meilleur pour apprendre à contrôler ses pouvoirs.
+[Élève] Et quand il dit « non », ce n'est pas la peine d'insister.
+
+== ecole_plaque_promotions
+[] Une grande plaque dorée porte les noms des promotions de l'École de Magie.
+[] Certains noms sont très anciens. Les lettres se sont presque effacées.
+
+== ecole_affiche_sortie
+[] Une affiche est épinglée au mur :
+[] « Sortie pédagogique — classe du professeur Xavier — visite de la prison des âmes. »
+[] « Rester groupés. Ne rien toucher. Obéir aux gardiens. »
+
+== ecole_reglement
+[] Règlement de l'École de Magie.
+[] Article 1 : la magie se pratique dans les salles prévues à cet effet.
+[] Article 2 : les sorts interdits sont… interdits.
+# INVENTÉ (humour)
+[] Quelqu'un a ajouté au crayon : « Même pour allumer la cheminée. Signé : tout le monde. »
+[Léo|inquiet] …Je ne vois pas du tout de quoi ils parlent.
+
+== ecole_statue_fondateur
+[] La statue d'un mage en longue robe, un livre ouvert à la main.
+[] Le nom gravé sur le socle a été effacé par le temps.
+
+== ecole_statue_sage
+[] Une statue de pierre aux mains jointes.
+# INVENTÉ (détail d\'ambiance)
+[] Son pied est tout lisse : les élèves le frottent pour avoir de la chance aux examens.
+== ecole_vitrine_trophees
+[] Une vitrine remplie de coupes et de médailles de tournois de magie.
+[Soren] Un jour, mon nom sera là-dedans.
+[Kaël] Le mien d'abord.
+
+== ecole_vitrine_objets
+[] Des objets magiques anciens : une baguette fendue, un cristal éteint, une clé couverte de runes.
+[] Une étiquette : « Ne pas ouvrir. Vraiment. »
+
+== ecole_fenetre_couloir
+[] Au-dehors, la cour de l'école et sa fontaine.
+
+# --- La bibliothèque ----------------------------------------------------------
+
+== ecole_biblio_eleve_f
+[Élève|surpris] Chut ! … Oh, pardon, professeur.
+[Élève] J'étudie les barrières magiques. Il paraît que celles de la prison des âmes sont parmi les plus solides qui existent.
+
+== livre_couleurs_magie
+[] « Les couleurs de la magie »
+[] Chaque catégorie de sort a sa couleur : le rouge pour la magie démoniaque, l'orange pour la magie angélique, le vert pour la magie de soin et le noir pour la magie interdite.
+[] Pendant un sort, les yeux de celui qui le lance prennent la couleur de sa catégorie.
+[] Quand cette couleur est déjà celle de ses yeux, ils se mettent à briller.
+
+== livre_histoire_ecole
+[] « Histoire de l'École de Magie »
+[] Depuis des générations, des élèves viennent y apprendre à maîtriser leurs pouvoirs.
+[] Le livre est si épais qu'il faudrait des années pour le lire en entier.
+
+== livre_prison_ames
+[] « Les prisons magiques »
+[] La prison des âmes a été construite pour retenir les êtres surnaturels les plus puissants.
+[] Un chapitre entier est consacré à ses cellules de haute sécurité, réservées aux détenus les plus dangereux.
+
+== livre_anges_demons
+[] « Anges et démons »
+[] Certains naissent anges, d'autres démons.
+[] Beaucoup de démons peuvent révéler une forme démoniaque : des cornes, des ailes, une queue… chacun la sienne.
+[Léo|sourire] Hé, il y a un dessin qui me ressemble ! Petites cornes, longue queue. La classe.
+
+== livre_disciplines
+[] « Programme du professeur Xavier »
+[] Magie générale et fondamentaux. Maîtrise des pouvoirs et contrôle magique. Histoire de la magie.
+[] Magie avancée et sorts interdits. Défense et combat magique.
+[Élina] C'est un programme chargé…
+[Xavier] Et nous n'en sommes qu'au début.
+
+== livre_sceaux
+[] « Les sceaux »
+[] Un sceau magique peut verrouiller des pouvoirs.
+[] Certains ne peuvent être levés qu'avec un mot de déverrouillage.
+
+== livre_teleportation
+[] « Magie spatiale : portails et téléportation »
+[] Ouvrir un portail demande une concentration absolue et une parfaite connaissance des distances.
+[Kaël] J'ai déjà lu ce livre trois fois.
+
+== livre_ombres
+[] « Les ombres »
+[] La magie des ombres permet de se dissimuler, de créer des illusions et des silhouettes obscures.
+[] Les marges sont couvertes d'annotations, d'une petite écriture serrée. Aucune signature.
+[Noam] …
+
+== ecole_plaque_bibliotheque
+# INVENTÉ (détail d\'ambiance)
+[] Une plaque au-dessus de la porte : « Silence. Les livres écoutent. »
+== livre_recettes
+[] « Cent recettes pour élèves affamés »
+[] Ce livre n'a visiblement rien à faire ici.
+
+== coffre_bibliotheque
+[] Au fond du vieux coffre, un marque-page doré, gravé d'un petit soleil.
+
+# --- La cour ------------------------------------------------------------------
+
+== prologue_cour_arrivee
+[] La cour de l'École de Magie s'étend jusqu'à la grande grille.
+[Xavier] Le portail est tout droit. Restez groupés.
+
+== ecole_cour_eleve_g
+[Élève|sourire] Bonne visite ! Et revenez entiers, hein !
+
+== ecole_cour_eleve_h
+[Élève] C'est la sortie dont tout le monde parle ! Vous nous raconterez ?
+
+== ecole_fontaine
+[] L'eau de la fontaine scintille. Des pièces brillent au fond : les vœux des élèves avant les examens.
+[Léo|sourire] J'y ai déjà jeté trois pièces. Ça n'a pas marché.
+[Kaël] Il fallait réviser.
+
+== ecole_banc
+[] Un banc de bois, poli par des générations d'élèves.
+
+== ecole_portail
+[] La grande grille de l'École de Magie.
+
+== prologue_depart
+[Xavier] Tout le monde est là ? Kaël, Léo, Noam, Élina, Soren.
+[Léo|sourire] Présent ! Cette fois, je suis bien réveillé.
+[Xavier] Je rappelle le règlement : vous restez près de moi, vous ne touchez à rien et vous obéissez aux gardiens.
+[Soren] Et si un détenu nous provoque ?
+[Xavier] Tu ne réponds pas.
+[Élina|sourire] On fera attention, professeur. Promis.
+[Noam] …
+[Xavier] Alors, en route pour la prison des âmes.
+[] Le professeur Xavier et ses cinq élèves quittent l'École de Magie.

@@ -22,4 +22,9 @@ elle n'est appliquée que si le drapeau est levé (ou ne l'est pas).
   ,  sol de pierre  k  tapis               C  sol de cellule  R  cercle de runes
   B  barrière magique (infranchissable)    x  barrière brisée
   D  porte fermée   O  porte ouverte       1..8  interrupteurs
-Le dessin des murs (dessus / face) et des ombres est automatique.
+  j  fenêtre (mur)  J  tableau noir (mur)  m  parquet  M  marbre
+  d  bureau         g  banc                G  grille    a / A  arbre (haut / bas)
+  F  fontaine (2 x 2)
+En-tête facultatif : « theme ecole », « exterieur » (lumière selon l'heure réelle),
+« ambiance poussiere | lucioles | petales | ames | aucune ».
+Le dessin des murs (dessus / face), des ombres et des bords d'herbe est automatique.

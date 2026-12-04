@@ -11,7 +11,7 @@ et les petits morceaux qui changent (yeux, bouche).
 
 Produit :
   source/gen/portraits.c / .h            données pour le jeu
-  conception/portraits_v0.9.png          planche de toutes les expressions
+  conception/portraits_v0.10.png          planche de toutes les expressions
 """
 import math
 import os
@@ -51,11 +51,12 @@ RETOUCHES = {
     "Seth": dict(tenue="seth", visage="jeune", coiffure="decoiffe_court", sourire_neutre=True),
     "Gardien": dict(tenue="gardien", visage="mature", coiffure="soigne_court"),
     "Detenu": dict(tenue="detenu", visage="mature", coiffure="decoiffe_court"),
+    "Eleve": dict(tenue="uniforme", visage="jeune", coiffure="soigne"),
 }
 
 
 def retouches(p):
-    nom = p["nom"].replace("é", "e") if p["nom"] == "Détenu" else p["nom"]
+    nom = {"Détenu": "Detenu", "Élève": "Eleve"}.get(p["nom"], p["nom"])
     return RETOUCHES[nom]
 
 
@@ -1010,7 +1011,7 @@ def planche(tout):
         imgs = [b for (b, _, _) in par_expr] + [par_expr[0][1][2], par_expr[0][2][2]]
         for j, x in enumerate(imgs):
             im.paste(x.resize((T * Z, T * Z), Image.NEAREST), (marge + j * (T * Z + 8), y))
-    im.save(os.path.join(RACINE, "conception", "portraits_v0.9.png"))
+    im.save(os.path.join(RACINE, "conception", "portraits_v0.10.png"))
 
 
 if __name__ == "__main__":

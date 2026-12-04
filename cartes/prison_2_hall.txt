@@ -17,6 +17,16 @@ panneau 9 3 hall_statue
 panneau 18 3 hall_statue
 coffre reduit_hall 24 14 coffre_reduit_hall Éclat d'âme
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 4 1 prison_torche
+panneau 23 1 prison_torche_2
+panneau 2 2 hall_caisses
+panneau 3 2 hall_caisses
+panneau 25 2 hall_registres
+panneau 26 2 hall_registres
+panneau 4 4 hall_pilier
+panneau 23 8 hall_pilier
+
 == grille
 ############################
 ####t####t#q#O#q##t####t####

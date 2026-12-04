@@ -11,6 +11,11 @@ si seth_vu cacher seth
 si seth_vu tuile 2 5 x
 si seth_vu tuile 11 1 O
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 4 1 prison_torche
+panneau 3 9 isolement_pilier
+panneau 16 9 isolement_pilier
+
 == grille
 ####################
 ####t######D####t###

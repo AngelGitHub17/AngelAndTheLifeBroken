@@ -43,9 +43,15 @@ static void dessiner_menu_titre(void)
         // le bouton indique le temps de jeu déjà passé dans la partie
         static char libelle[48];
         Bouton b = b_continuer;
-        long t = exploration_temps_sauvegarde();
+        int chap;
+        long t = exploration_temps_sauvegarde(&chap);
         if (t >= 0) {
-            snprintf(libelle, sizeof(libelle), "Continuer (%ld h %02ld)", t / 3600, (t / 60) % 60);
+            if (chap >= 0)
+                snprintf(libelle, sizeof(libelle), "%s · %ld h %02ld",
+                         exploration_nom_chapitre(chap), t / 3600, (t / 60) % 60);
+            else
+                snprintf(libelle, sizeof(libelle), "Continuer (%ld h %02ld)", t / 3600,
+                         (t / 60) % 60);
             b.libelle = libelle;
         }
         bouton_dessiner(s, &b, true);
@@ -79,6 +85,7 @@ static void ecran_titre(void)
 {
     etat = E_TITRE;
     sprites_tout_cacher();
+    lumiere_lieu(256, 256, 256);
     carte_remplir_damier(T_HERBE_1, T_HERBE_FLEURS);
 
     // Ciel nocturne en dégradé avec étoiles (calque bitmap, opaque jusqu'à y = 140)
@@ -119,9 +126,8 @@ static void ecran_titre(void)
 // ---------------------------------------------------------------------------
 static const struct { const char *image, *scene; } PROLOGUE[] = {
     { "intro_ecole", "intro_1" }, { "intro_trois", "intro_2" },
-    { "intro_depart", "intro_3" }, { "intro_exclusion", "intro_4" },
-    { "intro_nox_enferme", "intro_5" }, { "intro_seth_enferme", "intro_6" },
-    { "intro_aujourdhui", "intro_7" },
+    { "intro_nox_enferme", "intro_3" }, { "intro_seth_enferme", "intro_4" },
+    { "intro_classe", "intro_5" },
 };
 #define PROLOGUE_NB (int)(sizeof(PROLOGUE) / sizeof(PROLOGUE[0]))
 static int prologue_etape;
@@ -265,7 +271,7 @@ int main(int argc, char **argv)
             if (nouvelle || test) {
                 etat = E_EXPLORATION;
                 if (nouvelle)
-                    exploration_nouvelle_partie("prison_1_parvis", "depart");
+                    exploration_nouvelle_partie("ecole_classe", "depart");
                 else
                     exploration_nouvelle_partie("demo", "depart");
             }

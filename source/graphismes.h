@@ -30,8 +30,12 @@ void sprites_envoyer(void); // à appeler juste après swiWaitForVBlank()
 
 // Bulle d'émotion 16x16 (image : BULLE_x), au-dessus des personnages
 enum { BULLE_EXCLAMATION, BULLE_QUESTION, BULLE_POINTS, BULLE_NOTE, BULLE_COLERE,
-       BULLE_SUEUR, BULLE_EXCLAMATION_GRANDE, BULLE_QUESTION_GRANDE };
+       BULLE_SUEUR, BULLE_EXCLAMATION_GRANDE, BULLE_QUESTION_GRANDE,
+       PART_IMG_POUSSIERE, PART_IMG_LUCIOLE, PART_IMG_PETALE, PART_IMG_AME };
 void bulle(int id, int x, int y, int image);
+
+// Lumière du lieu : facteurs rouge, vert, bleu sur 256 (256 = couleurs normales)
+void lumiere_lieu(int r, int g, int b);
 
 // Animation des couleurs des décors (torches, barrières, runes, cristaux)
 void decors_animer(int temps);

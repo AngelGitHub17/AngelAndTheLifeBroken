@@ -20,4 +20,5 @@ bool exploration_charger_sauvegarde(void);   // « Continuer » au menu principa
 // Temps de jeu de la partie en cours, en secondes (sauvegardé)
 unsigned long exploration_temps_de_jeu(void);
 void exploration_compter_temps(void);
-long exploration_temps_sauvegarde(void);   // secondes, -1 si inconnu
+long exploration_temps_sauvegarde(int *chapitre);   // secondes, -1 si inconnu
+const char *exploration_nom_chapitre(int n);        // « Prologue », « Chapitre 1 »...

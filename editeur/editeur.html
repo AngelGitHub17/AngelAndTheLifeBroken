@@ -276,6 +276,10 @@ const LEGENDE = [
   ["B", "Barrière magique"], ["x", "Barrière brisée"], ["D", "Porte fermée"], ["O", "Porte ouverte"],
   ["K", "Porte à code"], ["H", "Porte scellée"], ["1", "Interrupteur 1"], ["2", "Interrupteur 2"],
   ["3", "Interrupteur 3"], ["4", "Interrupteur 4"],
+  // v0.10 : École de Magie et extérieurs
+  ["j", "Fenêtre (mur)"], ["J", "Tableau noir (mur)"], ["m", "Parquet"], ["M", "Marbre"],
+  ["d", "Bureau"], ["g", "Banc"], ["G", "Grille"], ["a", "Arbre (haut)"], ["A", "Arbre (bas)"],
+  ["F", "Fontaine (2 x 2)"],
 ];
 
 // Champs de chaque type d'objet de carte (dans l'ordre du fichier)
@@ -430,8 +434,8 @@ function ecrireHistoire(h) {
 // Événements
 // ---------------------------------------------------------------------
 // Cinématiques présentes dans le jeu (outils/cinematiques.py)
-const CINEMATIQUES = ["intro_ecole", "intro_trois", "intro_depart", "intro_exclusion", "intro_nox_enferme",
-  "intro_seth_enferme", "intro_aujourdhui", "prison_arrivee", "nox_evasion", "nox_menace", "seth_cellule", "scellement", "carte_teleportation"];
+const CINEMATIQUES = ["intro_ecole", "intro_trois", "intro_nox_enferme",
+  "intro_seth_enferme", "intro_classe", "prison_arrivee", "nox_evasion", "nox_menace", "seth_cellule", "scellement", "carte_teleportation"];
 const COMMANDES = {
   si: ["drapeau", "L'événement n'a lieu que si ce drapeau est levé (à mettre en tête)."],
   si_pas: ["drapeau", "L'événement n'a lieu que si ce drapeau n'est PAS levé (à mettre en tête)."],
@@ -457,6 +461,9 @@ const COMMANDES = {
   emotion: ["id type", "Bulle au-dessus d'un personnage (joueur, identifiant de pnj ou nom comme Léo) : ! ? ... note colere sueur."],
   sort: ["id couleur", "Les yeux prennent la couleur du sort (rouge, orange, vert, noir) ; ils brillent si c'est leur couleur naturelle."],
   fin_sort: ["id", "Fin du sort : les yeux reprennent leur couleur naturelle."],
+  chapitre: ["numéro", "Carte de titre du chapitre (0 = Prologue, 1 à 6, 7 = Épilogue). Ensuite : attendre, puis fin_cinematique."],
+  dialogue_selon: ["drapeau scene_si scene_sinon", "Joue la première scène si le drapeau est levé, sinon la seconde."],
+  groupe_vider: ["", "Xavier reste seul dans le groupe."],
   fin: ["", "Termine l'événement."],
 };
 
@@ -563,6 +570,11 @@ function verifierProjet(projet) {
   for (const ev of projet.evenements.liste)
     for (const l of ev.lignes) {
       if (l.cmd === "dialogue") exigeScene(l.args.trim(), `Événement ${ev.nom}`);
+      if (l.cmd === "dialogue_selon") {
+        const a = decouperMots(l.args);
+        exigeScene(a[1] || "", `Événement ${ev.nom}`);
+        exigeScene(a[2] || "", `Événement ${ev.nom}`);
+      }
       if (l.cmd === "cinematique" && !CINEMATIQUES.includes(l.args.trim()))
         msgs.push(["alerte", `Événement ${ev.nom} : cinématique « ${l.args.trim()} » inconnue.`]);
       if (l.cmd === "aller") {
@@ -1059,7 +1071,7 @@ function usages(nom) {
 const EXPRESSIONS = [["", "neutre"], ["sourire", "sourire"], ["surpris", "surpris"],
                      ["colere", "en colère"], ["inquiet", "inquiet"]];
 function nomsConnus() {
-  return ["", "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Elior", "Nox", "Seth", "Gardien", "Détenu"];
+  return ["", "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Elior", "Nox", "Seth", "Gardien", "Détenu", "Élève"];
 }
 
 function afficherScene() {

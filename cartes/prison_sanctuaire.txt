@@ -6,6 +6,11 @@ au_chargement sanctuaire_arrivee
 panneau 5 1 sanctuaire_plaque
 coffre sanctuaire 8 2 coffre_sanctuaire Cloche d'argent
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 3 1 prison_torche
+panneau 3 4 sanctuaire_statue
+panneau 12 4 sanctuaire_statue_cloche
+
 == grille
 ################
 ###t#q#t####t###

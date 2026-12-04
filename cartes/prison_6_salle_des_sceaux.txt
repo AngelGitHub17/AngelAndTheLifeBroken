@@ -18,6 +18,11 @@ si seth_vu si_pas seth_libere declencheur 10 10 scellement
 si seth_vu si_pas seth_libere declencheur 11 10 scellement
 si seth_vu si_pas seth_libere declencheur 12 10 scellement
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 2 1 prison_torche
+panneau 2 3 sceaux_pilier
+panneau 15 9 sceaux_pilier
+
 == grille
 ##################
 ##t#q##t##t####t##

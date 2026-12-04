@@ -15,6 +15,11 @@ si_pas nox_evade declencheur 6 10 nox_evasion
 si_pas nox_evade declencheur 6 11 nox_evasion
 si_pas nox_evade declencheur 6 12 nox_evasion
 
+# descriptions à examiner (v0.10, PROPOSITION)
+panneau 3 1 prison_torche_2
+panneau 2 3 haute_securite_pilier
+panneau 17 10 haute_securite_pilier
+
 == grille
 ####################
 ###t####CCCC####t###

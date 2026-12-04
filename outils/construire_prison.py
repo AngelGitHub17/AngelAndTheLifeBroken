@@ -110,6 +110,7 @@ def parvis():
     entete = """
 # Prison des âmes — 1. Parvis et grand portail scellé
 lieu: Prison des âmes — Parvis
+exterieur
 entree depart 16 20 haut
 entree portail 16 2 bas
 sortie 16 1 prison_2_hall sud
@@ -350,6 +351,7 @@ def cour():
     entete = """
 # Prison des âmes — Cour intérieure et tour de l'horloge (PROPOSITION)
 lieu: Prison des âmes — Cour de l'horloge
+exterieur
 entree sud 12 18 haut
 entree tour 12 7 bas
 sortie 12 19 prison_3_couloir nord
