@@ -1,5 +1,8 @@
 #include <nds.h>
 #include "console.h"
+#include <filesystem.h>
+#include <stdio.h>
+#include <string.h>
 
 InfosConsole console_infos;
 
@@ -48,4 +51,22 @@ const char *console_nom(void)
             return console_infos.mode_dsi ? "Nintendo DSi ou 3DS"
                                           : "DS ou DS Lite (non identifiée)";
     }
+}
+
+bool console_fichiers_ok;
+
+void console_tester_fichiers(void)
+{
+    // Sur R4, le lanceur doit indiquer le chemin du jeu (argv) ; sur émulateur ou
+    // vraie cartouche, la ROM est lue directement.
+    console_fichiers_ok = false;
+    if (!nitroFSInit(NULL))
+        return;
+    FILE *f = fopen("nitro:/verification.bin", "rb");
+    if (!f)
+        return;
+    char buf[16] = { 0 };
+    size_t n = fread(buf, 1, 14, f);
+    fclose(f);
+    console_fichiers_ok = n == 14 && !memcmp(buf, "NITROFS-OK-ALB", 14);
 }

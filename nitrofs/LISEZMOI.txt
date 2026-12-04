@@ -1,0 +1,3 @@
+Angel and The Life Broken - fichiers du jeu (NitroFS)
+Ce dossier est copié dans la ROM. Les gros contenus des prochains chapitres
+(cinématiques, portraits, cartes) y seront rangés et lus à la demande.

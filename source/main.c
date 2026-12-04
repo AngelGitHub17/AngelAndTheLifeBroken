@@ -22,9 +22,9 @@ static int temps_global;
 #include "cloches.h"
 #include "sauvegarde.h"
 
-typedef enum { E_TITRE, E_EXPLORATION, E_COMBAT, E_FIN } Etat;
+typedef enum { E_INTRO, E_INTRO_FIN, E_TITRE, E_EXPLORATION, E_COMBAT, E_FIN } Etat;
 
-enum { ETQ_COMBAT_DEBUT = 1, ETQ_VICTOIRE, ETQ_DEFAITE, ETQ_FIN };
+enum { ETQ_COMBAT_DEBUT = 1, ETQ_VICTOIRE, ETQ_DEFAITE, ETQ_FIN, ETQ_INTRO };
 
 static Etat etat;
 
@@ -39,14 +39,24 @@ static void dessiner_menu_titre(void)
     ui_fond(s);
     ui_entete(s, "Menu principal", COUL(70, 88, 176), COUL(36, 44, 104), true);
     sauvegarde_presente = sauvegarde_existe();
-    if (sauvegarde_presente)
-        bouton_dessiner(s, &b_continuer, true);
+    if (sauvegarde_presente) {
+        // le bouton indique le temps de jeu déjà passé dans la partie
+        static char libelle[48];
+        Bouton b = b_continuer;
+        long t = exploration_temps_sauvegarde();
+        if (t >= 0) {
+            snprintf(libelle, sizeof(libelle), "Continuer (%ld h %02ld)", t / 3600, (t / 60) % 60);
+            b.libelle = libelle;
+        }
+        bouton_dessiner(s, &b, true);
+    }
     bouton_dessiner(s, &b_nouvelle, !sauvegarde_presente);
     bouton_dessiner(s, &b_test, false);
     ui_panneau(s, 8, 154, 240, 32, PANNEAU_SOMBRE);
     char buf[64];
-    snprintf(buf, sizeof(buf), "Mode %s · %s", console_infos.mode_dsi ? "DSi" : "DS",
-             sauvegarde_disponible() ? "carte SD prête" : "pas de carte SD");
+    snprintf(buf, sizeof(buf), "Mode %s · %s · fichiers %s", console_infos.mode_dsi ? "DSi" : "DS",
+             sauvegarde_disponible() ? "SD prête" : "pas de SD",
+             console_fichiers_ok ? "OK" : "illisibles");
     texte_centre(s, 128, 162, buf, UI_TEXTE_DOUX, ui_couleur_panneau(PANNEAU_SOMBRE), 1);
 }
 
@@ -104,6 +114,68 @@ static void ecran_titre(void)
     dessiner_menu_titre();
 }
 
+// ---------------------------------------------------------------------------
+// Prologue : cinématique d'avant l'écran titre (START ou bouton pour passer)
+// ---------------------------------------------------------------------------
+static const struct { const char *image, *scene; } PROLOGUE[] = {
+    { "intro_ecole", "intro_1" }, { "intro_trois", "intro_2" },
+    { "intro_depart", "intro_3" }, { "intro_exclusion", "intro_4" },
+    { "intro_nox_enferme", "intro_5" }, { "intro_seth_enferme", "intro_6" },
+    { "intro_aujourdhui", "intro_7" },
+};
+#define PROLOGUE_NB (int)(sizeof(PROLOGUE) / sizeof(PROLOGUE[0]))
+static int prologue_etape;
+static bool prologue_texte;
+static const Bouton BOUTON_PASSER = { 150, 8, 98, 24, "Passer \xC2\xBB", 0 };
+
+static void prologue_bas(void)
+{
+    Surface *b = &ecran_bas;
+    surf_effacer(b, COUL(0, 0, 0));
+    ui_degrade(b, 0, 0, ECRAN_L, 74, COUL(10, 8, 22), COUL(0, 0, 0));
+    bouton_dessiner(b, &BOUTON_PASSER, false);
+    ui_texte_contour(b, 10, 14, "START : passer", COUL(150, 150, 180), COUL(0, 0, 0), 1);
+}
+
+static void prologue_demarrer(void)
+{
+    etat = E_INTRO;
+    prologue_etape = 0;
+    prologue_texte = false;
+    sprites_tout_cacher();
+    surf_effacer(&ecran_haut, COUL(0, 0, 0));
+    prologue_bas();
+    cinematique_lancer(PROLOGUE[0].image);
+}
+
+static void prologue_finir(void)
+{
+    dialogue_annuler();
+    etat = E_INTRO_FIN;
+    cinematique_finir(ecran_titre);
+}
+
+static void prologue_suivant(void)
+{
+    prologue_etape++;
+    if (prologue_etape >= PROLOGUE_NB) {
+        prologue_finir();
+        return;
+    }
+    prologue_bas();
+    prologue_texte = false;
+    cinematique_lancer(PROLOGUE[prologue_etape].image);
+}
+
+static bool prologue_passer_demande(void)
+{
+    if (entrees.appuis & KEY_START)
+        return true;
+    const Bouton *b = &BOUTON_PASSER;
+    return entrees.touche && entrees.tx >= b->x && entrees.tx < b->x + b->w
+        && entrees.ty >= b->y && entrees.ty < b->y + b->h;
+}
+
 static void fin_dialogue(int etq)
 {
     switch (etq) {
@@ -119,6 +191,9 @@ static void fin_dialogue(int etq)
         break;
     case ETQ_FIN:
         ecran_titre();
+        break;
+    case ETQ_INTRO:
+        prologue_suivant();
         break;
     default:
         if (etat == E_EXPLORATION)
@@ -137,9 +212,10 @@ int main(int argc, char **argv)
     histoire_charger();
     cloches_init();
     sauvegarde_init();
+    console_tester_fichiers();
     srand(time(NULL));
 
-    ecran_titre();
+    prologue_demarrer();
 
     while (1) {
         swiWaitForVBlank();
@@ -148,6 +224,13 @@ int main(int argc, char **argv)
         cloches_maj();
         cinematique_maj();
         magie_maj(temps_global++);
+        if (etat == E_EXPLORATION || etat == E_COMBAT)
+            exploration_compter_temps();   // dialogues et cinématiques compris
+
+        if (etat == E_INTRO && prologue_passer_demande()) {
+            prologue_finir();
+            continue;
+        }
 
         if (dialogue_actif()) {
             int etq = dialogue_maj();
@@ -157,6 +240,15 @@ int main(int argc, char **argv)
         }
 
         switch (etat) {
+        case E_INTRO:
+            // l'image est affichée : le texte de la scène commence
+            if (!prologue_texte && !cinematique_en_transition()) {
+                dialogue_lancer(PROLOGUE[prologue_etape].scene, ETQ_INTRO);
+                prologue_texte = true;
+            }
+            break;
+        case E_INTRO_FIN:
+            break;   // ecran_titre() est appelé pendant le fondu au noir
         case E_TITRE: {
             titre_animer();
             bool continuer = sauvegarde_presente

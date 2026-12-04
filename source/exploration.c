@@ -15,6 +15,10 @@
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
+
+// Temps de jeu (en images de 1/60 s), enregistré dans la sauvegarde : sert à
+// mesurer la durée réelle du jeu au fil des chapitres (objectif : plus de 3 jours)
+static u32 temps_de_jeu;
 #include <time.h>
 
 // ===========================================================================
@@ -682,6 +686,7 @@ static void charger_carte(const char *nom, const char *entree)
 
 void exploration_nouvelle_partie(const char *nom, const char *entree)
 {
+    temps_de_jeu = 0;
     drapeaux_effacer();
     sac_vider();
     chef = P_XAVIER;
@@ -1259,6 +1264,24 @@ static bool avancer(Acteur *a, bool est_joueur)
 // ===========================================================================
 // Mise à jour (une fois par image)
 // ===========================================================================
+unsigned long exploration_temps_de_jeu(void) { return temps_de_jeu / 60; }
+
+// Temps de jeu inscrit dans la sauvegarde (pour l'écran titre) ; -1 si inconnu
+long exploration_temps_sauvegarde(void)
+{
+    FILE *f = sauvegarde_ouvrir(false);
+    if (!f)
+        return -1;
+    char ligne[96];
+    long t = -1;
+    while (fgets(ligne, sizeof(ligne), f))
+        if (!strncmp(ligne, "temps ", 6))
+            t = strtol(ligne + 6, NULL, 10);
+    fclose(f);
+    return t;
+}
+void exploration_compter_temps(void) { temps_de_jeu++; }
+
 ResultatExplo exploration_maj(void)
 {
     anim++;
@@ -1408,6 +1431,7 @@ static void sauvegarder(void)
     fprintf(f, "carte %s\n", carte.nom);
     fprintf(f, "position %d %d %d\n", joueur.gx, joueur.gy, (int)joueur.dir);
     fprintf(f, "chef %d\n", (int)chef);
+    fprintf(f, "temps %lu\n", (unsigned long)(temps_de_jeu / 60));   // secondes
     for (int i = 0; i < nb_groupe; i++)
         fprintf(f, "groupe %d\n", (int)groupe[i]);
     for (int i = 0; i < drapeaux_nb(); i++)
@@ -1433,6 +1457,7 @@ bool exploration_charger_sauvegarde(void)
         if (!strncmp(ligne, "carte ", 6)) snprintf(nom_carte, sizeof(nom_carte), "%.31s", ligne + 6);
         else if (!strncmp(ligne, "position ", 9)) sscanf(ligne + 9, "%d %d %d", &x, &y, &d);
         else if (!strncmp(ligne, "chef ", 5)) chef = atoi(ligne + 5);
+        else if (!strncmp(ligne, "temps ", 6)) temps_de_jeu = strtoul(ligne + 6, NULL, 10) * 60;
         else if (!strncmp(ligne, "groupe ", 7) && nb_groupe < MAX_GROUPE)
             groupe[nb_groupe++] = atoi(ligne + 7);
         else if (!strncmp(ligne, "drapeau ", 8)) drapeau_lever(ligne + 8);

@@ -10,7 +10,7 @@ Dans le jeu, l'image est animée : panoramique, lueurs qui pulsent (couleurs 224
 
 Produit :
   source/gen/cinematiques.c / .h
-  conception/cinematiques_v0.8.png      planche de toutes les cinématiques
+  conception/cinematiques_v0.9.png      planche de toutes les cinématiques
 """
 import hashlib
 import math
@@ -123,6 +123,13 @@ def silhouette_dos(t, x, sol, haut, p, style, rim=(120, 220, 255), large=1.0):
         polys.append(([P(-2.5, 17), P(2.5, 17), P(2.5, 19.5), P(-2.5, 19.5)], PG.OR))
     elif coif == "soigne":
         polys.append(([P(-8.5, 9), P(8.5, 9), P(8, 19), P(-8, 19)], ch))
+    elif coif == "court":
+        for a in range(-5, 6):
+            ang = math.radians(-90 + a * 20)
+            bx, by = P(6.5 * math.cos(ang), 11 + 7 * math.sin(ang))
+            tx, ty = P(10 * math.cos(ang + 0.25), 12 + 9.5 * math.sin(ang + 0.25))
+            polys.append((meche(bx, by, tx, ty, 4.5 * k), ch))
+        polys.append(([P(-8, 10), P(8, 10), P(7.5, 18), P(-7.5, 18)], ch))
     masques = []
     for pts, c in polys:
         masques.append(t.forme(pts, c, contour=None))
@@ -139,7 +146,7 @@ def silhouette_dos(t, x, sol, haut, p, style, rim=(120, 220, 255), large=1.0):
 # --------------------------------------------------------------------------
 def prison_arrivee():
     W = 320
-    sc = Scene(W)
+    sc = Scene(W, 4)
     t = sc.t
     plein = Image.new("L", t.img.size, 255)
     # ciel du crépuscule
@@ -178,9 +185,23 @@ def prison_arrivee():
     # créneaux du rempart
     for x in range(cx - 112, cx + 112, 8):
         t.forme([(x, 84), (x, 80), (x + 4.5, 80), (x + 4.5, 84)], mur, contour=None)
-    # pierres : lignes d'assise discrètes
+    # pierres : assises et joints décalés, texture
     for y in range(88, 140, 6):
         t.trait([(cx - 112, y), (cx + 112, y)], (28, 24, 46), 0.4, clip=mf, opacite=0.6)
+        dec = 0 if (y // 6) % 2 else 5
+        for x in range(cx - 112 + dec, cx + 112, 10):
+            t.trait([(x, y), (x, y + 6)], (28, 24, 46), 0.3, clip=mf, opacite=0.45)
+    t.grain(7, 21, masque=mf)
+    # lierre sombre qui grimpe sur le rempart
+    rnd2 = random.Random(3)
+    for x0 in (cx - 100, cx - 40, cx + 30, cx + 92):
+        y = 140
+        x = x0
+        for _ in range(9):
+            nx, ny = x + rnd2.uniform(-3, 3), y - rnd2.uniform(3, 6)
+            t.trait([(x, y), (nx, ny)], (30, 52, 40), 0.6, clip=mf)
+            t.ellipse(nx, ny, 1.3, 0.9, (40, 70, 52), contour=None, clip=mf, opacite=0.9)
+            x, y = nx, ny
     # fenêtres : lumière bleutée des âmes (lueur animée)
     lum = (130, 220, 255)
     for (x, y) in ((cx - 62, 78), (cx + 62, 78), (cx - 62, 98), (cx + 62, 98), (cx, 56),
@@ -232,6 +253,10 @@ def prison_arrivee():
         e *= 1.35
     # lumière du portail sur le parvis
     t.flou_couche(ellipse_pts(cx, 150, 70, 14), (110, 180, 230), 10, 0.5, clip=ms)
+    # brume basse qui s'étire devant la forteresse
+    for i in range(5):
+        t.flou_couche(ellipse_pts(40 + i * 60, 141 + (i % 2) * 3, 50, 4), (150, 150, 190), 3, 0.25)
+    t.grain(5, 22, masque=ms)
     # statues de chaque côté du chemin
     for s in (-1, 1):
         x = cx + s * 58
@@ -625,7 +650,313 @@ def carte_teleportation():
     return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
 
 
+# ==========================================================================
+# PROLOGUE (avant l'écran titre) — d'après les fiches de DidiKaria.
+# Décors et mise en images : PROPOSITIONS.
+# ==========================================================================
+def ecole(t, cx, base, e=1.0, nuit=False):
+    """L'École de Magie (aspect inventé) : grand bâtiment clair, tours aux toits
+    bleus, fenêtres en arc, bannières."""
+    mur = (70, 72, 104) if nuit else (226, 214, 190)
+    mur_o = (40, 40, 64) if nuit else (170, 156, 140)
+    toit = (40, 46, 90) if nuit else (70, 100, 170)
+    fen = (255, 210, 120)
+    def R(x0, y0, x1, y1):
+        return [(cx + x0 * e, base - y0 * e), (cx + x1 * e, base - y0 * e),
+                (cx + x1 * e, base - y1 * e), (cx + x0 * e, base - y1 * e)]
+    corps = []
+    corps.append(R(-70, 0, 70, 44))
+    for dx, w, h in ((-62, 18, 70), (62, 18, 70), (-30, 16, 58), (30, 16, 58), (0, 34, 84)):
+        corps.append(R(dx - w / 2, 0, dx + w / 2, h))
+    ms = [t.forme(f, mur, contour=(40, 34, 50), ep=0.7) for f in corps]
+    mm = t.union(*ms)
+    t.poser(t.couche_degrade(eclaircir(mur, 0.15), mur_o, cx - 70 * e, 0, cx + 70 * e, 0), mm, 0.5)
+    t.grain(6, 31, masque=mm)
+    for dx, w, h in ((-62, 18, 70), (62, 18, 70), (-30, 16, 58), (30, 16, 58), (0, 34, 84)):
+        x0, x1, y = cx + (dx - w / 2 - 3) * e, cx + (dx + w / 2 + 3) * e, base - h * e
+        mt = t.forme([(x0, y), (cx + dx * e, y - w * 1.25 * e), (x1, y)], toit, contour=(30, 30, 50), ep=0.7)
+        t.poser(t.couche_degrade(eclaircir(toit, 0.35), assombrir(toit, 0.6), x0, 0, x1, 0), mt, 0.7)
+        t.trait([(cx + dx * e, y - w * 1.25 * e), (cx + dx * e, y - w * 1.25 * e - 5 * e)], PG.OR, 0.6)
+    # fenêtres en arc, éclairées
+    for dx in range(-64, 66, 12):
+        for hy in (14, 30):
+            x, y = cx + dx * e, base - hy * e
+            f = [(x - 2.2 * e, y + 5 * e), (x - 2.2 * e, y), (x, y - 2.6 * e), (x + 2.2 * e, y),
+                 (x + 2.2 * e, y + 5 * e)]
+            t.forme(f, fen if nuit or (dx // 12) % 3 else (120, 150, 200), contour=(40, 34, 50), ep=0.4)
+    # grande porte et bannières
+    porte = chemin(((cx - 9 * e, base), (cx - 9 * e, base - 16 * e), (cx - 4 * e, base - 22 * e),
+                    (cx, base - 22 * e)), ((cx, base - 22 * e), (cx + 4 * e, base - 22 * e),
+                    (cx + 9 * e, base - 16 * e), (cx + 9 * e, base)), n=10)
+    t.forme(porte, (90, 60, 50), contour=(40, 30, 30), ep=0.6)
+    for dx in (-22, 22):
+        x = cx + dx * e
+        b = [(x - 4 * e, base - 40 * e), (x + 4 * e, base - 40 * e), (x + 4 * e, base - 22 * e),
+             (x, base - 25 * e), (x - 4 * e, base - 22 * e)]
+        t.forme(b, (120, 40, 60), contour=(40, 20, 30), ep=0.5)
+        t.ellipse(x, base - 34 * e, 2 * e, 2 * e, PG.OR, contour=None)
+    return mm
+
+
+def arbre(t, x, base, h, c=(60, 120, 70)):
+    t.forme([(x - 1.2, base), (x + 1.2, base), (x + 0.8, base - h * 0.4), (x - 0.8, base - h * 0.4)],
+            (80, 56, 40), contour=None)
+    for k, (dx, dy, r) in enumerate(((0, 0.62, 0.32), (-0.18, 0.5, 0.24), (0.18, 0.5, 0.24), (0, 0.8, 0.22))):
+        t.ellipse(x + dx * h, base - dy * h, r * h, r * h * 0.85, melange(c, (255, 255, 200), 0.08 * k),
+                  contour=None)
+
+
+def intro_ecole():
+    W = 320
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((96, 150, 220), (250, 224, 190), 0, 130), plein)
+    rnd = random.Random(12)
+    for i in range(9):
+        x, y = rnd.uniform(0, W), rnd.uniform(15, 70)
+        for j in range(4):
+            t.flou_couche(ellipse_pts(x + j * 9, y - (j % 2) * 3, 14, 6), (255, 255, 255), 2.5, 0.55)
+    # collines
+    for (y0, c, gr) in ((112, (130, 170, 150), 4), (128, (96, 150, 96), 6), (146, (76, 130, 72), 8)):
+        pts = [(0, H)] + [(x, y0 + gr * math.sin(x * 0.03 + y0)) for x in range(0, W + 10, 10)] + [(W, H)]
+        mh = t.forme(pts, c, contour=None)
+        t.grain(4, y0, masque=mh)
+    ecole(t, 170, 132, 1.15)
+    for x in (24, 46, 70, 262, 290, 308):
+        arbre(t, x, 150 + (x % 3) * 4, 34 + (x % 5) * 3)
+    # chemin vers l'école
+    t.forme([(150, 132), (190, 132), (230, H), (110, H)], (200, 180, 140), contour=None)
+    t.grain(6, 9, masque=t.masque([(150, 132), (190, 132), (230, H), (110, H)]))
+    for i in range(20):    # petites lumières magiques autour de l'école
+        x, y = rnd.uniform(90, 250), rnd.uniform(30, 130)
+        m = t.masque(ellipse_pts(x, y, 0.9, 0.9, 10))
+        t.lueur(m, (255, 230, 140), 1.6, 1.2)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(9)))
+    vignette(t, 0.3)
+    return sc, dict(pan=1, particules=PART_POUSSIERE, pulse=1)
+
+
+def intro_trois():
+    """Angel, Seth et Nox, élèves de Xavier (uniforme de l'école : PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((250, 226, 180), (200, 150, 140), 0, H), plein)
+    # couloir de l'école : fenêtres hautes en arc
+    for x in range(-10, W, 52):
+        f = chemin(((x, 150), (x, 40), (x + 10, 20), (x + 20, 20)), ((x + 20, 20), (x + 30, 20),
+                   (x + 40, 40), (x + 40, 150)), n=12)
+        t.forme(f, (255, 246, 220), contour=(150, 110, 100), ep=0.8, opacite=0.9)
+        t.trait([(x + 20, 22), (x + 20, 150)], (150, 110, 100), 0.6)
+        t.trait([(x, 85), (x + 40, 85)], (150, 110, 100), 0.6)
+    t.flou_couche([(0, 0), (W, 0), (W, H), (0, H)], (255, 220, 170), 1, 0.18)
+    eleves = (("Seth", "sourire", 46, 0), ("Nox", "neutre", 210, 0), ("Angel (démon)", "sourire", 128, 0))
+    for nom, expr, cx, y0 in eleves:
+        b = PO.portrait(PERSO[nom], expr, 0, 0, k=8, cadrage=(6, 6, 94, 100), taille="rgba",
+                        fond_fn=lambda tt: None, tenue_force="uniforme")
+        larg = 112 if nom.startswith("Angel") else 104
+        haut_b = larg * 94 / 88
+        y0 = H - haut_b + 2           # le buste touche le bas de l'image
+        b = b.resize((int(larg * t.k), int(haut_b * t.k)), Image.LANCZOS)
+        t.img.paste(b, (int((cx - larg / 2) * t.k), int(y0 * t.k)), b)
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def intro_depart():
+    """Un jour, Angel quitta l'école sans jamais y revenir."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 60, 120), (250, 150, 90), 0, 118), plein)
+    t.ellipse(200, 108, 16, 16, (255, 220, 150), contour=None)
+    t.lueur(ellipse_pts(200, 108, 16, 16), (120, 70, 30), 14, 1.2)
+    pts = [(0, 118)] + [(x, 114 + 4 * math.sin(x * 0.05)) for x in range(0, W + 8, 8)] + [(W, H), (0, H)]
+    mh = t.forme(pts, (80, 60, 70), contour=None)
+    t.poser(t.couche_degrade((150, 100, 90), (40, 30, 44), 110, H), mh)
+    t.grain(5, 4, masque=mh)
+    # l'école au loin, à gauche, dans l'ombre du soir
+    ecole(t, 52, 118, 0.62, nuit=True)
+    # le chemin qui s'éloigne vers le soleil couchant
+    ch = [(120, H), (190, H), (204, 118), (198, 118)]
+    mc = t.forme(ch, (190, 140, 110), contour=None)
+    t.poser(t.couche_degrade((120, 90, 90), (250, 190, 140), 0, H, 0, 118), mc, 0.8)
+    # Angel, de dos, qui s'en va (silhouette)
+    angel = dict(PERSO["Angel (démon)"])
+    angel["_coiffure"] = "court"
+    silhouette_dos(t, 168, 168, 74, angel, "manteau", rim=(255, 190, 120))
+    t.flou_couche(ellipse_pts(168, 168, 14, 2.5, 16), (20, 10, 20), 1.2, 0.5)
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def intro_exclusion():
+    """Seth prit la défense de Nox ; l'école les renvoya tous les deux."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((14, 12, 30), (60, 50, 90), 0, 130), plein)
+    rnd = random.Random(8)
+    for i in range(8):    # nuages d'orage
+        t.flou_couche(ellipse_pts(rnd.uniform(0, W), rnd.uniform(5, 60), rnd.uniform(40, 70), rnd.uniform(8, 14)),
+                      (36, 30, 56), 4, 0.8)
+    ecole(t, 128, 126, 0.9, nuit=True)
+    # grille de l'école, refermée
+    for x in range(40, 218, 7):
+        t.trait([(x, 70), (x, 150)], (26, 24, 34), 1.0)
+        t.forme([(x - 1.6, 70), (x, 65), (x + 1.6, 70)], (26, 24, 34), contour=None)
+    t.trait([(38, 80), (220, 80)], (26, 24, 34), 1.2)
+    t.trait([(38, 140), (220, 140)], (26, 24, 34), 1.2)
+    sol = [(0, 150), (W, 150), (W, H), (0, H)]
+    ms = t.forme(sol, (30, 26, 40), contour=None)
+    t.poser(t.couche_degrade((50, 44, 66), (10, 8, 16), 150, H), ms)
+    t.grain(5, 3, masque=ms)
+    # Seth et Nox s'éloignent, de dos
+    nox = dict(PERSO["Nox"]); nox["_coiffure"] = "long"
+    seth = dict(PERSO["Seth"]); seth["_coiffure"] = "decoiffe"
+    silhouette_dos(t, 104, 205, 100, seth, "eleve", rim=(150, 130, 200))
+    silhouette_dos(t, 156, 205, 112, nox, "manteau", rim=(190, 160, 230))
+    # ombres qui traînent derrière Nox
+    for i in range(10):
+        a = rnd.uniform(-0.5, 0.5)
+        t.forme(meche(156, 190, 156 + 60 * math.sin(a), 190 + 18, rnd.uniform(4, 8), rnd.uniform(-4, 4)),
+                (8, 4, 14), contour=None, opacite=0.7)
+    vignette(t, 0.55)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=0)
+
+
+def intro_nox_enferme():
+    """Angel enferma Nox dans la prison des âmes (construite pour les êtres surnaturels
+    les plus puissants). Angel est vu de dos : aucune couleur de sort n'est inventée."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_radiale((46, 40, 74), (8, 6, 16), 128, 80, 160), plein)
+    rnd = random.Random(11)
+    for row in range(0, 150, 14):
+        off = (row // 14) % 2 * 18
+        for x in range(-36 + off, W, 36):
+            c = melange((44, 38, 64), (26, 22, 40), rnd.random())
+            t.forme([(x + 1, row + 1), (x + 35, row + 1), (x + 35, row + 13), (x + 1, row + 13)], c,
+                    contour=(16, 14, 26), ep=0.8)
+    t.grain(5, 2)
+    sol = [(0, 150), (W, 150), (W, H), (0, H)]
+    ms = t.forme(sol, (30, 26, 44), contour=None)
+    t.poser(t.couche_degrade((54, 46, 76), (14, 12, 22), 150, H), ms)
+    # Nox, déjà derrière la barrière
+    b = PO.portrait(PERSO["Nox"], "neutre", 0, 0, k=6, cadrage=(0, 0, 100, 100), taille="rgba",
+                    fond_fn=lambda tt: None)
+    tb = 104
+    b = b.resize((tb * t.k, tb * t.k), Image.LANCZOS)
+    a_ = b.getchannel("A")
+    col = Image.new("L", (1, b.size[1]))
+    col.putdata([255 if y < b.size[1] * 0.78 else max(0, int(255 * (1 - (y - b.size[1] * 0.78) / (b.size[1] * 0.2))))
+                 for y in range(b.size[1])])
+    b.putalpha(ImageChops.multiply(a_, col.resize(b.size)))
+    t.forme(lisse_ouvert([(150, 110), (128, 118), (118, 150), (114, 175)], 6) +
+            lisse_ouvert([(206, 175), (202, 150), (192, 118), (170, 110)], 6), (14, 12, 20), contour=None)
+    t.img.paste(b, (int((160 - tb / 2) * t.k), int(30 * t.k)), b)
+    # barrière intacte
+    bar = Image.new("L", t.img.size, 0)
+    d = ImageDraw.Draw(bar)
+    k = t.k
+    for x in range(100, 226, 14):
+        d.line([(x * k, 22 * k), (x * k, 160 * k)], fill=220, width=int(1.1 * k))
+    for y in range(30, 160, 22):
+        d.line([(96 * k, y * k), (230 * k, y * k)], fill=140, width=int(0.6 * k))
+    t.poser(t.couche_unie((160, 230, 255)), bar)
+    sc.marquer_lueur(bar.filter(ImageFilter.MaxFilter(3)))
+    t.lueur(bar, (40, 110, 170), 3, 1.1)
+    # Angel au premier plan, de dos, la main levée vers la barrière
+    angel = dict(PERSO["Angel (démon)"]); angel["_coiffure"] = "court"
+    silhouette_dos(t, 58, 214, 150, angel, "manteau", rim=(150, 220, 255))
+    t.forme([(70, 110), (78, 104), (100, 84), (104, 88), (82, 110), (74, 116)], (20, 16, 30), contour=None)
+    main = ellipse_pts(102, 85, 4, 4, 16)[:-1]
+    t.lueur(main, (90, 170, 220), 5, 1.3)
+    sc.marquer_lueur(t.masque(ellipse_pts(102, 85, 2.2, 2.2, 12)[:-1]))
+    vignette(t, 0.55)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+def intro_seth_enferme():
+    """Seth, envoyé en prison par Angel, commence à regretter ses choix."""
+    def fond(t):
+        plein = Image.new("L", t.img.size, 255)
+        t.poser(t.couche_radiale((60, 70, 110), (8, 8, 18), 70, 20, 90), plein)
+        rnd = random.Random(14)
+        for row in range(0, 100, 9):
+            off = (row // 9) % 2 * 10
+            for x in range(-20 + off, 100, 20):
+                c = melange((50, 52, 76), (24, 24, 40), rnd.random())
+                t.forme([(x + 0.5, row + 0.5), (x + 19.5, row + 0.5), (x + 19.5, row + 8.5),
+                         (x + 0.5, row + 8.5)], c, contour=(14, 14, 24), ep=0.4, opacite=0.8)
+        t.forme([(78, 0), (90, 0), (60, 100), (40, 100)], (190, 210, 255), contour=None, opacite=0.12)
+
+    bar = []
+
+    def avant(t):
+        t.flou_couche(ellipse_pts(70, 40, 40, 50), (140, 160, 230), 12, 0.18)
+        for x in (12, 30, 70, 88):
+            m = t.masque([(x - 1.0, 0), (x + 1.0, 0), (x + 1.0, 100), (x - 1.0, 100)])
+            t.lueur(m, (50, 110, 180), 2.0, 0.9)
+            t.poser(t.couche_unie((180, 230, 255)), m)
+            bar.append(m)
+
+    img = PO.portrait(PERSO["Seth"], "triste", 0, 0, k=10, cadrage=CADRE_GROS_PLAN, taille=(256, H),
+                      fond_fn=fond, avant_fn=avant)
+    sc = Scene(256, 1)
+    sc.t.img = img.convert("RGBA")
+    for m in bar:
+        r = m.crop((int(CADRE_GROS_PLAN[0] * 10), int(CADRE_GROS_PLAN[1] * 10),
+                    int(CADRE_GROS_PLAN[2] * 10), int(CADRE_GROS_PLAN[3] * 10))).resize((256, H))
+        sc.marquer_lueur(r.point(lambda v: 255 if v > 60 else 0))
+    vignette(sc.t, 0.5)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def intro_aujourdhui():
+    """Aujourd'hui : le professeur Xavier enseigne toujours (grand livre ancien : fiche)."""
+    def fond(t):
+        plein = Image.new("L", t.img.size, 255)
+        t.poser(t.couche_degrade((250, 230, 190), (150, 110, 90), 0, 100), plein)
+        for x in (4, 70):   # hautes fenêtres de la salle de classe
+            f = chemin(((x, 100), (x, 20), (x + 6, 8), (x + 13, 8)), ((x + 13, 8), (x + 20, 8),
+                       (x + 26, 20), (x + 26, 100)), n=10)
+            t.forme(f, (255, 250, 230), contour=(140, 100, 80), ep=0.5)
+            t.trait([(x + 13, 9), (x + 13, 100)], (140, 100, 80), 0.5)
+        t.forme([(32, 14), (66, 14), (66, 40), (32, 40)], (50, 70, 60), contour=(90, 60, 40), ep=1.2)
+
+    def avant(t):
+        # le grand livre ancien, tenu devant lui
+        cx, cy = 74, 74
+        livre = [(cx - 12, cy - 7), (cx + 10, cy - 10), (cx + 14, cy + 12), (cx - 9, cy + 15)]
+        ml = t.forme(livre, (110, 50, 40), contour=(40, 20, 20), ep=0.8)
+        t.poser(t.couche_degrade((150, 70, 50), (70, 30, 24), cx - 12, cy - 10, cx + 14, cy + 15), ml, 0.8)
+        t.forme([(cx - 10, cy - 5), (cx + 8, cy - 8), (cx + 9, cy - 6), (cx - 9, cy - 3)], PG.OR, contour=None)
+        t.forme([(cx - 7, cy + 10), (cx + 11, cy + 7), (cx + 12, cy + 9), (cx - 6, cy + 12)], PG.OR, contour=None)
+        t.ellipse(cx + 1.5, cy + 2, 3, 3, PG.OR, contour=(120, 80, 20), ep=0.4)
+
+    img = PO.portrait(PERSO["Xavier"], "sourire", 0, 0, k=10, cadrage=CADRE_GROS_PLAN, taille=(256, H),
+                      fond_fn=fond, avant_fn=avant)
+    sc = Scene(256, 1)
+    sc.t.img = img.convert("RGBA")
+    vignette(sc.t, 0.3)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
 CINEMATIQUES = [
+    ("intro_ecole", intro_ecole, "Prologue — L'École de Magie"),
+    ("intro_trois", intro_trois, "Prologue — Seth, Angel et Nox, élèves de Xavier"),
+    ("intro_depart", intro_depart, "Prologue — Angel quitte l'école"),
+    ("intro_exclusion", intro_exclusion, "Prologue — Nox et Seth sont renvoyés"),
+    ("intro_nox_enferme", intro_nox_enferme, "Prologue — Angel enferme Nox"),
+    ("intro_seth_enferme", intro_seth_enferme, "Prologue — Seth en prison"),
+    ("intro_aujourdhui", intro_aujourdhui, "Prologue — Aujourd'hui"),
     ("prison_arrivee", prison_arrivee, "La classe arrive devant la prison des âmes"),
     ("nox_evasion", nox_evasion, "Nox brise la barrière de sa cellule"),
     ("nox_menace", nox_menace, "« Vous, professeur, vous êtes désormais dans ma ligne de mire. »"),
@@ -737,7 +1068,7 @@ def planche(resultats):
         y = 16 + (i // 2) * (H * Z + marge + 16)
         im.paste(ap.resize((Wc * Z, H * Z), Image.NEAREST), (x, y))
         d.text((x, y + H * Z + 6), leg, font=f, fill=(250, 220, 90))
-    im.save(os.path.join(RACINE, "conception", "cinematiques_v0.8.png"))
+    im.save(os.path.join(RACINE, "conception", "cinematiques_v0.9.png"))
 
 
 if __name__ == "__main__":

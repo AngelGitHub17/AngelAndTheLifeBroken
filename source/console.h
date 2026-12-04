@@ -24,3 +24,7 @@ extern InfosConsole console_infos;
 
 void console_detecter(void);
 const char *console_nom(void);
+
+// Les fichiers rangés dans la ROM (NitroFS) sont-ils lisibles ? (test au démarrage)
+extern bool console_fichiers_ok;
+void console_tester_fichiers(void);

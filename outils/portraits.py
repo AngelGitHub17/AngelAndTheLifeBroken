@@ -11,12 +11,12 @@ et les petits morceaux qui changent (yeux, bouche).
 
 Produit :
   source/gen/portraits.c / .h            données pour le jeu
-  conception/portraits_v0.8.png          planche de toutes les expressions
+  conception/portraits_v0.9.png          planche de toutes les expressions
 """
 import math
 import os
 import sys
-from PIL import Image, ImageDraw, ImageFont, ImageChops
+from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dessin import (Toile, melange, assombrir, eclaircir, teinter, chemin, lisse,
@@ -25,8 +25,8 @@ import personnages as PG
 
 RACINE = PG.RACINE
 GEN = os.path.join(RACINE, "source", "gen")
-T = 80                # taille du portrait sur la DS (pixels)
-K = 5                 # sur-échantillonnage : 100 unités = 500 px, réduit à 80
+T = 96                # taille du portrait sur la DS (pixels)
+K = 6                 # sur-échantillonnage : 100 unités = 600 px
 CADRAGE = (13, 9, 87, 83)   # zone du dessin gardée pour le portrait (unités)
 EXPRESSIONS = ["neutre", "sourire", "surpris", "colere", "inquiet"]
 OMBRE_FROIDE = (70, 60, 120)
@@ -67,6 +67,12 @@ def fond(t, p):
     c0 = melange(eclaircir(y, 0.25), (255, 250, 240), 0.35)
     c1 = melange(assombrir(y, 0.45), (20, 18, 40), 0.55)
     t.poser(t.couche_radiale(c0, c1, 38, 30, 88), Image.new("L", t.img.size, 255))
+    # petites lumières floues (bokeh)
+    import random as _r
+    g = _r.Random(len(p["nom"]) * 7)
+    for _ in range(9):
+        x, y, rr = g.uniform(0, 100), g.uniform(0, 100), g.uniform(2.5, 6)
+        t.flou_couche(ellipse_pts(x, y, rr, rr, 16), eclaircir(y_ := p["yeux"], 0.6), 1.2, 0.18)
     # rayons de lumière discrets
     for a in range(-3, 4):
         x = 30 + a * 14
@@ -375,6 +381,17 @@ def oeil(t, p, r, q, cx, s, etat, couleur_sort=None):
     t.ellipse(icx, icy + 0.3, rx * 0.46, ry * 0.52, assombrir(yeux, 0.18), contour=None, clip=mb)
     t.ellipse(icx, icy + ry * 0.45, rx * 0.7, ry * 0.32, eclaircir(yeux, 0.6), contour=None,
               clip=mb, opacite=0.5)
+    # iris strié : fins rayons clairs et sombres autour de la pupille
+    mi = t.inter(t.masque(ellipse_pts(icx, icy, rx * 0.95, ry * 0.95, 32)[:-1]), mb)
+    for a in range(14):
+        ang = a * math.pi / 7 + 0.2
+        x0, y0 = icx + math.cos(ang) * rx * 0.42, icy + math.sin(ang) * ry * 0.45
+        x1, y1 = icx + math.cos(ang) * rx * 0.92, icy + math.sin(ang) * ry * 0.92
+        c = eclaircir(yeux, 0.55) if a % 2 else assombrir(yeux, 0.45)
+        t.trait([(x0, y0), (x1, y1)], c, 0.28, clip=mi, opacite=0.45)
+    # ombre de la paupière supérieure sur l'iris
+    t.forme([(x, y + 2.2) for (x, y) in up] + [(xe, ye - 4), (xi, yi - 4)],
+            assombrir(yeux, 0.25), contour=None, clip=mi, opacite=0.45)
     # reflets de lumière
     t.ellipse(icx - 1.3, icy - 1.6, 1.15, 1.25, (255, 255, 255), contour=None, clip=mb)
     t.ellipse(icx + 1.4, icy + 1.7, 0.55, 0.55, (255, 255, 255), contour=None, clip=mb)
@@ -389,6 +406,12 @@ def oeil(t, p, r, q, cx, s, etat, couleur_sort=None):
                        cil, 1.0, 0.3)
         t.trait_effile([(xe - s * 1.6, ye - 1.3), (xe - s * 0.6, ye - 2.8)], cil, 0.6, 0.2)
     t.trait_effile(lo[:9], assombrir(p.get("peau_ombre", p["peau"]), 0.7), 0.6, 0.2, opacite=0.8)
+    # cils séparés au coin extérieur
+    n_cils = 3 if p.get("cils") else 2
+    for j in range(n_cils):
+        f = 0.62 + j * 0.13
+        bx, by = up[int(len(up) * f)]
+        t.trait_effile([(bx, by), (bx + s * (0.7 + j * 0.3), by - 1.3 - j * 0.2)], cil, 0.55, 0.1)
     # pli de la paupière
     t.trait(chemin(((xi + s * 1, yi - 3.2), (cx - s * 1, haut - 2.4), (cx + s * 2, haut - 2.6),
                     (xe - s * 0.4, ye - 2.6)), n=10),
@@ -525,6 +548,11 @@ def reflet_anneau(t, m, p, cy=30, rx=16, ry=7):
             clip=m, opacite=0.25)
 
 
+def volume_dessus():
+    """Contour doucement ondulé pour les cheveux longs et lisses (peu de lobes, larges)."""
+    return touffes(long=1.4, angles=range(-158, -20, 27), largeur=15)
+
+
 def touffes(t_y=37, r=23.5, angles=range(-168, -10, 14), long=4.5, largeur=9, graine=0):
     """Mèches couchées tout autour du haut du crâne : silhouette naturelle, sans casque."""
     polys = []
@@ -591,9 +619,9 @@ def calotte():
         [(73, 44), (27, 44)]
 
 
-def cheveux_avant(t, p, r):
+def polys_avant(p, r):
+    """Formes des cheveux de devant : (mèches, lignes de détail, mèches colorées)."""
     st = r["coiffure"]
-    cc = couleurs_cheveux(p)
     polys = [calotte()]
     lignes = []
     meches_coul = []
@@ -631,7 +659,7 @@ def cheveux_avant(t, p, r):
         lignes = [[(44, 22), (45, 32)], [(56, 22), (56, 32)]]
     elif st == "attache":
         # raie au milieu, mèches qui encadrent le visage, queue sur l'épaule
-        polys += touffes(long=1.2, angles=range(-160, -18, 18), largeur=10)
+        polys += volume_dessus()
         polys += [meche(49, 21, 34, 45, 11, -3), meche(51, 21, 66, 45, 11, 3),
                   meche(44, 24, 30, 50, 8, -2), meche(56, 24, 70, 50, 8, 2),
                   meche(32, 34, 28, 68, 6.5, -1.5), meche(68, 34, 72, 68, 6.5, 1.5)]
@@ -645,7 +673,7 @@ def cheveux_avant(t, p, r):
                   meche(29, 32, 26, 55, 7, -1), meche(71, 32, 74, 55, 7, 1)]
         meches_coul = [len(polys) - 7, len(polys) - 4, len(polys) - 1]
     elif st in ("long", "tres_long"):
-        polys += touffes(long=1.5, angles=range(-162, -16, 16), largeur=10)
+        polys += volume_dessus()
         polys += [meche(35, 20, 31, 48, 10, -1), meche(40, 19, 37, 50, 10, 1),
                   meche(45, 19, 43, 47, 10, -1), meche(50, 19, 50, 51, 10, 1),
                   meche(55, 19, 57, 47, 10, -1), meche(60, 19, 63, 50, 10, 1),
@@ -659,7 +687,7 @@ def cheveux_avant(t, p, r):
             meches_coul = [len(polys) - 9, len(polys) - 6, len(polys) - 3]
     elif st == "long_ondule":
         # raie sur le côté, longues mèches ondulées argentées
-        polys += touffes(long=1.2, angles=range(-160, -18, 18), largeur=10)
+        polys += volume_dessus()
         polys += [meche(44, 19, 30, 47, 12, -3), meche(47, 20, 40, 50, 9, -2),
                   meche(52, 19, 62, 47, 11, 3), meche(58, 21, 70, 51, 8, 2)]
         for s in (-1, 1):
@@ -671,12 +699,19 @@ def cheveux_avant(t, p, r):
         lignes = [[(46, 24), (38, 34), (33, 44)], [(54, 24), (60, 34), (66, 46)],
                   [(30, 40), (28, 56), (31, 70), (28, 86)], [(70, 40), (72, 56), (69, 70), (72, 86)]]
     elif st == "epaules":
-        polys += touffes(long=3.5, angles=range(-168, -12, 14))
+        polys += volume_dessus()
         polys += [meche(44, 19, 32, 47, 11, -3), meche(50, 19, 46, 50, 9, -1),
                   meche(55, 20, 64, 47, 10, 3), meche(61, 22, 71, 51, 8, 2),
                   meche(31, 33, 27, 74, 7.5, -2), meche(69, 33, 73, 74, 7.5, 2)]
         lignes = [[(46, 24), (40, 34), (35, 44)], [(56, 25), (62, 35), (66, 44)],
                   [(29, 46), (28, 60), (28, 72)], [(71, 46), (72, 60), (72, 72)]]
+    return polys, lignes, meches_coul
+
+
+def cheveux_avant(t, p, r):
+    st = r["coiffure"]
+    cc = couleurs_cheveux(p)
+    polys, lignes, meches_coul = polys_avant(p, r)
     m = remplir_cheveux(t, polys, p, 15, 60)
     # ombre sous la frange et vers le bas (volume)
     t.poser(t.couche_degrade(cc["base"], cc["ombre"], 36, 50), m, 0.55)
@@ -697,6 +732,19 @@ def cheveux_avant(t, p, r):
         g = pl[n // 4: n // 2]          # bord gauche, de la moitié jusqu'à la pointe
         if len(g) > 2:
             t.trait_effile(g, cc2["trait"], 0.15, 0.7, clip=m, opacite=0.85)
+    # reflets : un fin trait clair le long de chaque mèche, dans sa partie haute
+    clair = eclaircir(cc["clair"], 0.5)
+    for pl in polys[1:]:
+        n = len(pl)
+        racine = ((pl[0][0] + pl[-1][0]) / 2, (pl[0][1] + pl[-1][1]) / 2)
+        pointe = pl[n // 2]
+        a = [(racine[0] + (pointe[0] - racine[0]) * f - 0.6, racine[1] + (pointe[1] - racine[1]) * f)
+             for f in (0.22, 0.36, 0.5)]
+        t.trait_effile(a, clair, 0.25, 0.7, clip=m, opacite=0.45)
+    # lumière de contour (haut à gauche) : la lumière du fond accroche le bord
+    rim = t.moins(m, m.transform(m.size, Image.AFFINE, (1, 0, -0.9 * t.k, 0, 1, -0.9 * t.k)))
+    t.poser(t.couche_unie(eclaircir(cc["clair"], 0.7)), rim.filter(ImageFilter.GaussianBlur(t.k * 0.3)), 0.55)
+    # ombre portée de la frange sur les cheveux du dessous (profondeur)
     t.contour_masque(m, CONTOUR, 1.15)
     if st == "attache":
         # queue de cheval sur l'épaule gauche, attachée par un anneau doré
@@ -706,6 +754,57 @@ def cheveux_avant(t, p, r):
         t.contour_masque(mq, CONTOUR, 1.1)
         t.forme([(63, 68), (71, 68), (72, 72), (64, 72)], PG.OR, ep=0.6)
     return m
+
+
+def ombre_frange(t, p, r, m_visage):
+    """La frange projette une ombre douce sur le front (lumière venant d'en haut)."""
+    polys, _, _ = polys_avant(p, r)
+    m = t.union(*[t.masque([(x + 0.6, y + 1.5) for (x, y) in pl]) for pl in polys])
+    m = t.inter(m.filter(ImageFilter.GaussianBlur(t.k * 0.7)), m_visage)
+    # l'ombre reste sur le front : elle s'efface avant les yeux
+    m = t.inter(m, t.couche_degrade((255, 255, 255), (0, 0, 0), 42, 47).convert("L"))
+    po = p.get("peau_ombre", assombrir(p["peau"], 0.86))
+    t.poser(t.couche_unie(teinter(assombrir(po, 0.92), OMBRE_FROIDE, 0.25)), m, 0.5)
+
+
+def finitions_peau(t, p, m_visage, expr):
+    """Modelé du visage : reflet sur la joue, arête du nez, ombre sous la mâchoire."""
+    peau = p["peau"]
+    po = p.get("peau_ombre", assombrir(peau, 0.86))
+    t.flou_couche(ellipse_pts(38.5, 54.5, 2.2, 1.2, 12), (255, 255, 255), 0.8, 0.28, clip=m_visage)
+    t.flou_couche(ellipse_pts(61.5, 54.5, 1.6, 0.9, 12), (255, 255, 255), 0.7, 0.14, clip=m_visage)
+    t.flou_couche([(49, 50), (50.5, 50), (50.6, 56), (49.3, 56)], eclaircir(peau, 0.6), 0.5, 0.35,
+                  clip=m_visage)
+    t.flou_couche(ellipse_pts(50, 66.5, 6, 1.6, 16), eclaircir(peau, 0.3), 0.8, 0.3, clip=m_visage)
+    # lèvre inférieure légèrement rosée
+    levre = melange(peau, (230, 120, 130), 0.45 if p.get("cils") else 0.25)
+    t.flou_couche(ellipse_pts(50, 64.2, 2.2, 0.7, 12), levre, 0.4, 0.55, clip=m_visage)
+
+
+def finitions_tenue(t, p, r):
+    """Texture du tissu, plis et lumière de contour sur les épaules."""
+    e = r.get("epaules", 15)
+    sil = t.masque(epaules_pts(e))
+    t.grain(5, graine=len(p["nom"]), masque=sil)
+    for s in (-1, 1):
+        t.trait_effile(lisse_ouvert([(50 + s * 26, 84), (50 + s * 22, 90), (50 + s * 21, 97)], 6),
+                       (0, 0, 0), 0.9, 0.1, clip=sil, opacite=0.18)
+    bord = t.moins(sil, sil.transform(sil.size, Image.AFFINE, (1, 0, -1.0 * t.k, 0, 1, -1.0 * t.k)))
+    t.poser(t.couche_unie(eclaircir(p["yeux"], 0.75)), bord.filter(ImageFilter.GaussianBlur(t.k * 0.4)),
+            0.45)
+
+
+def lumiere_generale(t):
+    """Lumière chaude en haut à gauche, ombre froide en bas à droite (unité de l'image)."""
+    W, H = t.img.size
+    chaud = t.couche_degrade((255, 236, 200), (0, 0, 0), 0, 0, 70, 70).convert("RGB")
+    froid = t.couche_degrade((255, 255, 255), (150, 150, 200), 40, 40, 100, 100).convert("RGB")
+    a = t.img.getchannel("A")
+    rgb = t.img.convert("RGB")
+    rgb = Image.blend(rgb, ImageChops.screen(rgb, chaud), 0.08)
+    rgb = Image.blend(rgb, ImageChops.multiply(rgb, froid), 0.35)
+    t.img = rgb.convert("RGBA")
+    t.img.putalpha(a)
 
 
 def accessoires(t, p, r):
@@ -731,20 +830,28 @@ def accessoires(t, p, r):
 # Assemblage
 # --------------------------------------------------------------------------
 def portrait(p, expr="neutre", oeil_etat=0, bouche_etat=0, k=K, couleur_sort=None,
-             cadrage=None, taille=None, fond_fn=None, avant_fn=None):
+             cadrage=None, taille=None, fond_fn=None, avant_fn=None, tenue_force=None):
     """Portrait d'un personnage. Pour les cinématiques : cadrage (unités), taille finale,
     fond_fn(toile) remplace le fond, avant_fn(toile) dessine par-dessus (effets)."""
-    r = retouches(p)
+    goutte = expr == "inquiet"
+    if expr == "triste":       # cinématiques : regard inquiet, sans goutte de sueur
+        expr = "inquiet"
+    r = dict(retouches(p))
+    if tenue_force:            # ex. l'uniforme de l'école pour un souvenir d'enfance
+        r["tenue"] = tenue_force
     t = Toile(100, 100, k)
     (fond_fn or (lambda tt: fond(tt, p)))(t)
     cheveux_arriere(t, p, r)
     tenue(t, p, r)
+    finitions_tenue(t, p, r)
     oreilles(t, p)
     m = visage(t, p, r)
     joues(t, p, m, (0.45 if p.get("joues") else 0.22) + (0.15 if expr == "sourire" else 0))
+    finitions_peau(t, p, m, expr)
     nez(t, p, r)
     bouche(t, p, r, expr, bouche_etat)
     q = yeux(t, p, r, expr, oeil_etat, couleur_sort)
+    ombre_frange(t, p, r, m)
     accessoires(t, p, r) if not r.get("cornes") else None
     cheveux_avant(t, p, r)
     if r.get("cornes"):
@@ -752,7 +859,7 @@ def portrait(p, expr="neutre", oeil_etat=0, bouche_etat=0, k=K, couleur_sort=Non
     sourcils(t, p, r, q)
     if p.get("lunettes"):
         lunettes(t, p)
-    if expr == "inquiet":
+    if goutte:
         goutte = lisse([(73, 34), (75.2, 39.5), (73, 41.5), (70.8, 39.5)], 6)
         t.forme(goutte, (190, 225, 255), contour=(70, 110, 170), ep=0.6)
         t.ellipse(72.4, 39, 0.6, 0.9, (255, 255, 255), contour=None)
@@ -760,13 +867,17 @@ def portrait(p, expr="neutre", oeil_etat=0, bouche_etat=0, k=K, couleur_sort=Non
         # règle validée : yeux de la couleur du sort ; ils brillent si c'est leur couleur
         for s in (-1, 1):
             t.lueur(ellipse_pts(50 + s * 9, 51, 3, 3, 20), couleur_sort, 2.2, 1.3)
+    if fond_fn is None:
+        lumiere_generale(t)
     if avant_fn:
         avant_fn(t)
     c = cadrage or CADRAGE
     if taille == "rgba":       # pour incruster le personnage dans un décor
         return t.img.crop((int(c[0] * k), int(c[1] * k), int(c[2] * k), int(c[3] * k)))
-    return t.img.convert("RGB").crop((int(c[0] * k), int(c[1] * k), int(c[2] * k),
-                                      int(c[3] * k))).resize(taille or (T, T), Image.LANCZOS)
+    img = t.img.convert("RGB").crop((int(c[0] * k), int(c[1] * k), int(c[2] * k),
+                                     int(c[3] * k))).resize(taille or (T, T), Image.LANCZOS)
+    # netteté après réduction : les petits détails restent lisibles sur la DS
+    return img.filter(ImageFilter.UnsharpMask(radius=1.0, percent=45, threshold=2))
 
 
 def boite_diff(a, b):
@@ -899,7 +1010,7 @@ def planche(tout):
         imgs = [b for (b, _, _) in par_expr] + [par_expr[0][1][2], par_expr[0][2][2]]
         for j, x in enumerate(imgs):
             im.paste(x.resize((T * Z, T * Z), Image.NEAREST), (marge + j * (T * Z + 8), y))
-    im.save(os.path.join(RACINE, "conception", "portraits_v0.8.png"))
+    im.save(os.path.join(RACINE, "conception", "portraits_v0.9.png"))
 
 
 if __name__ == "__main__":

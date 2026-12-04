@@ -16,3 +16,8 @@ ResultatExplo exploration_maj(void);
 void exploration_fin_dialogue(int etiquette);
 void exploration_ennemi_vaincu(void);
 bool exploration_charger_sauvegarde(void);   // « Continuer » au menu principal
+
+// Temps de jeu de la partie en cours, en secondes (sauvegardé)
+unsigned long exploration_temps_de_jeu(void);
+void exploration_compter_temps(void);
+long exploration_temps_sauvegarde(void);   // secondes, -1 si inconnu

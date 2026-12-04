@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.8
+## Contenu de la démo technique v0.9
 
 | Élément | État |
 |---|---|
@@ -61,6 +61,9 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | Points de sauvegarde (cristaux bleus), « Continuer » au menu | ✅ (testé avec une R4 émulée) |
 | Seth escorté par un gardien jusqu'à la salle des sceaux, puis il rejoint le groupe | ✅ |
 | **Éditeur graphique** (`editeur/editeur.html`) : cartes, objets, histoire, événements, vérification | ✅ |
+| **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
+| Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
+| Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |
 | **Portraits détaillés qui parlent** (14 personnages, 5 expressions) : la bouche bouge pendant que le texte s'écrit, les yeux clignent, la respiration soulève le buste | ✅ v0.8 |
 | **Cinématiques** : 6 grandes images animées (panoramique, lueurs qui pulsent, particules, secousses, fondus) pour l'arrivée à la prison, l'évasion de Nox, sa menace, Seth en cellule, le scellement et la Carte de Téléportation | ✅ v0.8 (dessins proposés, à valider) |
 | Bulles d'émotion (« ! », « ? », « … », note, colère, sueur) avec petit saut de surprise | ✅ v0.8 |

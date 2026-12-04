@@ -14,7 +14,7 @@ ARM_NONE_EABI_PATH	?= $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/
 NAME		:= angel_life_broken
 
 GAME_TITLE	:= Angel and The Life Broken
-GAME_SUBTITLE	:= Demo technique v0.8
+GAME_SUBTITLE	:= Demo technique v0.9
 GAME_AUTHOR	:= NounoursCorp - DidiKaria
 GAME_ICON	:= icon.gif
 
@@ -50,7 +50,7 @@ GFXDIRS		:=
 BINDIRS		:=
 AUDIODIRS	:=
 # List of folders to combine into the root of NitroFS:
-NITROFSDIR	:=
+NITROFSDIR	:= nitrofs
 
 # Defines passed to all files
 # ---------------------------

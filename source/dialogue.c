@@ -32,7 +32,7 @@ static int minuterie;
 
 // Portrait de celui qui parle (au-dessus de la boîte, à gauche)
 #define PORTRAIT_X 12
-#define PORTRAIT_Y (BOITE_Y - PORTRAIT_T - 3)
+#define PORTRAIT_Y (BOITE_Y - PORTRAIT_T - 4)
 static int perso = -1, expr, yeux, bouche, souffle, prochain_clin, clin;
 static int voile_min = ECRAN_H;   // plus haute ligne couverte pendant la scène
 
@@ -157,7 +157,7 @@ static void dessiner(void)
     expr = portrait_expression(r->expression);
 
     // voile sombre derrière la boîte (plus haut quand un portrait est affiché)
-    int haut_voile = perso >= 0 ? 17 : BOITE_Y - 30;
+    int haut_voile = perso >= 0 ? 0 : BOITE_Y - 30;
     if (voile_min < haut_voile)
         haut_voile = voile_min;   // efface aussi le portrait de la réplique d'avant
     voile_min = haut_voile;
@@ -257,6 +257,17 @@ void dialogue_lancer(const char *scene, int etq)
 bool dialogue_actif(void)
 {
     return actif;
+}
+
+// Interrompt le dialogue (ex. : START pendant le prologue)
+void dialogue_annuler(void)
+{
+    if (!actif)
+        return;
+    actif = false;
+    surf_rect(&ecran_bas, 0, voile_min, ECRAN_L, ECRAN_H - voile_min, COUL(0, 0, 0));
+    voile_min = ECRAN_H;
+    perso = -1;
 }
 
 int dialogue_maj(void)
