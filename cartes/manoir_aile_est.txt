@@ -1,0 +1,52 @@
+# Maison d'Angel — 5. Aile est : salle à manger, cuisine, galerie
+# PROPOSITION de Claude, à valider.
+# piece: Galerie ; 4 ; 12
+# piece: Salle à manger ; 20 ; 4
+# piece: Cuisine ; 20 ; 20
+# piece: Vers la serre ; 30 ; 18
+# cachette: 8 ; 28 ; 15 ; derrière les tonneaux de la cuisine
+lieu: Maison d'Angel — Aile est
+theme manoir
+entree hall 1 11 droite
+entree serre 30 17 gauche
+sortie 0 11 manoir_hall est
+sortie 0 12 manoir_hall est
+sortie 31 17 manoir_serre maison
+sortie 31 18 manoir_serre maison
+panneau 20 1 maison_cheminee_salle
+panneau 14 6 maison_table_longue
+panneau 26 7 maison_table_longue
+panneau 30 5 maison_buffet
+panneau 22 12 maison_four
+panneau 12 14 maison_plan_travail
+panneau 28 14 maison_tonneaux_cuisine
+panneau 30 20 maison_epices
+panneau 16 18 maison_table_cuisine
+panneau 2 1 maison_galerie_est_tableau
+panneau 7 16 maison_galerie_est_statue
+
+== grille
+################################
+##Q###Q#####j#Q#j###i###j#Q#j###
+#mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
+#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmr#
+#mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
+#mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
+#smkkmmsm#mmmmmmmmmmmmmmmmmmmmr#
+#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+#mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
+kmmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+kmmkkmmmm#############i#########
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+#mmkkmmmm#,XXXXXXXXX,,,,,,,ooo,#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+#smkkmmsm#,,,,,,,,,,,,,,,,,,,,e#
+#mmkkmmmmm,,,,,,,,,,,,,,,,,,,,,,
+#mmkkmmmmm,,,,,TTTT,,,,,,,,,,,,,
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,e#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,e#
+#vmkkmmvm#,,,,,,,,,,,,,,,,,,,,e#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+################################

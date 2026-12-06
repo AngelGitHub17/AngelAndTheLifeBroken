@@ -1,0 +1,37 @@
+# Maison d'Angel — 9. La cave
+# PROPOSITION de Claude, à valider.
+# piece: Cave ; 13 ; 12
+# piece: Escalier vers le hall ; 26 ; 4
+# cachette: 9 ; 20 ; 11 ; entre les rangées de tonneaux de la cave
+lieu: Maison d'Angel — Cave
+ambiance poussiere
+entree hall 25 3 gauche
+sortie 26 2 manoir_hall cave
+sortie 27 2 manoir_hall cave
+panneau 3 5 maison_tonneaux_cave
+panneau 18 10 maison_tonneaux_cave_2
+panneau 1 9 maison_bouteilles
+panneau 28 9 maison_caisses_cave
+panneau 13 2 maison_statue_cave
+
+== grille
+##############################
+####t#######t#####t######t####
+#,,,,,,,,,,,,s,,,,,,,,,,,,YY,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,YY,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,oooooooo,,,,oooooooo,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
+#e,oooooooo,,,,oooooooo,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,oooooooo,,,,oooooooo,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,X,#
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############################

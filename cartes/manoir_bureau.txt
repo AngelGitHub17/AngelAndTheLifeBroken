@@ -1,0 +1,52 @@
+# Maison d'Angel — 4. Le bureau d'Angel
+# Demandé par DidiKaria : les livres liés aux pouvoirs d'Angel et l'accès au
+# laboratoire (on y aura accès plus tard : porte scellée). Plan : PROPOSITION.
+# piece: Bureau d'Angel (livres sur ses pouvoirs) ; 13 ; 14
+# piece: Accès au laboratoire (scellé) ; 25 ; 2
+# cachette: 5 ; 21 ; 13 ; entre les rayonnages, au fond du bureau
+lieu: Maison d'Angel — Bureau
+theme manoir
+ambiance poussiere
+entree galerie 13 18 haut
+sortie 13 19 manoir_aile_ouest bureau
+sortie 14 19 manoir_aile_ouest bureau
+panneau 25 1 maison_porte_laboratoire
+panneau 13 1 maison_cheminee_bureau
+panneau 9 1 maison_tableau_bureau
+panneau 12 9 maison_bureau_papiers
+panneau 14 9 maison_bureau_plume
+panneau 16 9 maison_instrument
+panneau 4 6 livre_angel_temps
+panneau 7 6 livre_angel_paradoxes
+panneau 20 6 livre_angel_quatre_magies
+panneau 23 6 livre_angel_angelique
+panneau 4 12 livre_angel_demoniaque
+panneau 7 12 livre_angel_soin
+panneau 20 12 livre_angel_doser
+panneau 23 12 livre_angel_interdits
+panneau 1 9 livre_angel_lignes
+panneau 26 9 livre_angel_voyageurs
+panneau 1 15 livre_angel_carnets
+panneau 26 15 livre_angel_ouvrages
+
+== grille
+############################
+#####j###Q###i####t###j##H##
+#mvmmmmmmmmmmmmmmmmmmmmmvmm#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmeeeeeemmmmmmmmeeeeeemme#
+#emmmmmmmmkkkkkkkkmmmmmmmme#
+#emmmmmmmmkkknkkkkmmmmmmmme#
+#emmmmmmmmkkdddkskmmmmmmmme#
+#emmmmmmmmkkkkkkkkmmmmmmmme#
+#emmmmmmmmkkkkkkkkmmmmmmmme#
+#emmeeeeeekkkkkkkkeeeeeemme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emvmmmmmmmmmmmmmmmmmmmmvme#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#############OO#############

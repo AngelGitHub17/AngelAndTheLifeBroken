@@ -1,0 +1,38 @@
+# Maison d'Angel — 6. La serre (jardin d'hiver)
+# PROPOSITION de Claude, à valider.
+# piece: Serre (jardin d'hiver) ; 12 ; 13
+# cachette: 4 ; 20 ; 6 ; au milieu des grandes plantes de la serre
+lieu: Maison d'Angel — Serre
+theme ecole
+exterieur
+entree maison 1 9 droite
+sortie 0 9 manoir_aile_est serre
+sortie 0 10 manoir_aile_est serre
+panneau 12 4 maison_fontaine_serre
+panneau 13 5 maison_fontaine_serre
+panneau 5 6 maison_plantes_rares
+panneau 19 17 maison_plantes_rares_2
+panneau 10 9 maison_banc_serre
+panneau 8 1 maison_verriere
+
+== grille
+##########################
+##j##j##j##j##j##j##j##j##
+#..........,,,,..........#
+#..a...a...,,,,...a...a..#
+#..A...A...,FF,...A...A..#
+#..........,FF,..........#
+#.ff.vv....,,,,....vv....#
+#.ff.....v.,,,,.v........#
+#..........,,,,..........#
+,,,,,,,,,,g,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,g,,,,,,,,,#
+#..........,,,,..........#
+#....ff..v.,,,,.v....ff..#
+#..a.ff....,,,,...a..ff..#
+#..A.......,,,,...A......#
+#.......a..,,,,.ff....a..#
+#....v..A..,,,,.ff....A..#
+#.v........,,,,....v...v.#
+#..........,,,,..........#
+##########################

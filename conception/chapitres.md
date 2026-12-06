@@ -1,9 +1,13 @@
-# Structure du jeu : Prologue, 6 chapitres et Épilogue (plus de 72 heures)
+# Structure du jeu : Prologue, 6 chapitres et Épilogue (72 heures PAR chapitre)
 
 Demande de DidiKaria (4 décembre 2026) : « je veux + de 72h de gameplay total (et je
 veux 6 chapitres plus l'épilogue) ».
 
-## Ce qui est en place dans le jeu (v0.10)
+**Correction de DidiKaria (6 décembre 2026)** : « je veux du 72h de gameplay par
+chapitre (il y a toujours 6 chapitres) ». La cible devient donc **72 h pour chacun
+des 6 chapitres, soit au moins 432 h**, plus le prologue et l'épilogue.
+
+## Ce qui est en place dans le jeu (v0.11)
 
 - Commande de script `chapitre N` : carte de titre animée (0 = Prologue, 1 à 6 =
   Chapitre N, 7 = Épilogue). Le sous-titre vient de la scène `titre_chapitre_N`
@@ -18,17 +22,19 @@ veux 6 chapitres plus l'épilogue) ».
 | Partie | Contenu connu | Source | Durée visée |
 |---|---|---|---|
 | Prologue | École de Magie : la leçon, la classe, le couloir, la bibliothèque, la cour | ta demande du 4/12 ; textes proposés | 1 h |
-| Chapitre 1 | Prison des âmes, évasion de Nox, Seth, chez Angel, **8 mondes**, château de Nox, combat de fin (Angel meurt en sauvant Elior) | **ton déroulé** (conception/chapitre1.md) | 24 h |
-| Chapitre 2 | **à me donner** | — | 8 h |
-| Chapitre 3 | **à me donner** | — | 8 h |
-| Chapitre 4 | **à me donner** | — | 9 h |
-| Chapitre 5 | **à me donner** | — | 9 h |
-| Chapitre 6 | **à me donner** | — | 10 h |
-| Épilogue | **à me donner** | — | 4 h |
-| **Total** | | | **73 h** |
+| Chapitre 1 | Prison des âmes, évasion de Nox, Seth, **maison d'Angel** (très grande, plan proposé le 6/12), **8 mondes**, château de Nox, combat de fin (Angel meurt en sauvant Elior) | **ton déroulé** (conception/chapitre1.md) | 72 h |
+| Chapitre 2 | **à me donner** | — | 72 h |
+| Chapitre 3 | **à me donner** | — | 72 h |
+| Chapitre 4 | **à me donner** | — | 72 h |
+| Chapitre 5 | **à me donner** | — | 72 h |
+| Chapitre 6 | **à me donner** | — | 72 h |
+| Épilogue | **à me donner** | — | à définir |
+| **Total** | | | **≥ 433 h** |
 
-Le chapitre 1 est le plus long, parce que ton déroulé contient déjà 8 mondes et un
-château (environ 2 h 30 par monde, plus la prison, chez Angel et le château).
+Répartition indicative du chapitre 1 (72 h) : prison des âmes ~4 h, maison d'Angel
+~3 h, **8 mondes à ~7 h chacun** (~56 h), château de Nox et combat de fin ~9 h.
+Chaque monde devra donc être une vraie région (plusieurs cartes, donjon, villages,
+quêtes annexes), pas une seule carte.
 
 ## Ce que je ne fais PAS sans toi
 

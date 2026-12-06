@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.10
+## Contenu de la démo technique v0.11
 
 | Élément | État |
 |---|---|
@@ -66,6 +66,8 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **Prologue jouable à l'École de Magie** (4 lieux, leçon, 5 élèves à qui parler, bibliothèque à lire) ; introduction recentrée sur l'essentiel | ✅ v0.10 |
 | Structure **Prologue + 6 chapitres + Épilogue** : cartes de titre, chapitre sauvegardé et affiché sur « Continuer » | ✅ v0.10 |
 | Beaucoup plus de texte : ~150 nouvelles répliques et descriptions (prologue + 44 objets à examiner dans la prison) | ✅ v0.10 |
+| **Maison d'Angel** (PROPOSITION à valider) : 9 grands lieux (domaine, hall, ailes ouest et est, bureau avec les livres sur ses pouvoirs et porte scellée du laboratoire, serre, étage, grenier, cave), 9 cachettes possibles, 86 objets à examiner ; plan dans `conception/maison_angel_plan.png` ; accès depuis la Zone de test | ✅ v0.11 |
+| Thème « manoir » et 18 nouvelles tuiles de mobilier (lit, table, canapé, armoire, piano, cheminée, escalier, baignoire…) ; outil `outils/cartographie.py` (plan illustré des cartes) | ✅ v0.11 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

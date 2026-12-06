@@ -48,6 +48,9 @@ R = {
     "fleur_jaune": [(196, 138, 24), (244, 200, 52), (255, 240, 140)],
     "fleur_bleue": [(56, 72, 176), (98, 128, 230), (170, 196, 255)],
     "fleur_blanche": [(196, 196, 214), (255, 255, 255)],
+    "violet": [(36, 18, 52), (58, 30, 82), (86, 48, 118), (120, 72, 156), (160, 112, 196),
+               (204, 168, 232)],
+    "draps": [(150, 150, 176), (196, 196, 214), (232, 232, 242), (252, 252, 255)],
     "livre": [(92, 30, 40), (44, 66, 120), (40, 96, 60), (150, 110, 40), (110, 50, 120)],
     "noir": [(8, 6, 12), (14, 12, 20)],
     # rampes animées (le jeu fait varier ces couleurs)
@@ -85,6 +88,10 @@ NOMS = [
     "E_DALLE_1", "E_DALLE_2", "E_DALLE_OMBRE", "PARQUET_1", "PARQUET_2", "PARQUET_OMBRE",
     "MARBRE_1", "MARBRE_2", "MARBRE_OMBRE", "BUREAU", "E_ETAGERE", "E_TAPIS",
     "MUR_FENETRE",
+    # v0.11 : maison d'Angel (thème « manoir ») et mobilier
+    "ESCALIER", "LIT_HAUT", "LIT_BAS", "TABLE", "CANAPE", "ARMOIRE", "PIANO", "PLANTE",
+    "BAIGNOIRE", "TONNEAU", "CHEMINEE", "MIROIR", "TABLEAU_PEINT",
+    "M_MUR_DESSUS", "M_MUR_FACE", "M_MUR_FENETRE", "M_MUR_APPLIQUE", "M_TAPIS",
 ]
 
 
@@ -917,6 +924,263 @@ def marbre(graine):
 
 
 # --------------------------------------------------------------------------
+# Maison d'Angel : style royal (lie-de-vin, or, violet, boiseries sombres)
+# --------------------------------------------------------------------------
+def m_mur_face():
+    """Papier peint lie-de-vin à motifs dorés, boiserie sombre en bas."""
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "rouge", 1)
+    for y in range(0, 9):
+        for x in range(16):
+            if ((x + 2) % 8 in (0,) and y % 8 in (2, 3, 4)) or ((x + 2) % 8 in (7, 1) and y % 8 == 3):
+                t.met(x, y, "or", 1)
+            elif (x + y) % 2 == 0 and y % 8 in (0, 6):
+                t.met(x, y, "rouge", 2)
+    for x in range(16):
+        t.met(x, 9, "or", 2)
+        t.met(x, 10, "bois", 1)
+    t.rect(0, 11, 15, 15, "bois", 1)
+    for x in (1, 9):
+        for y in range(12, 15):
+            t.met(x, y, "bois", 2)
+            t.met(x + 5, y, "bois", 0)
+        for xx in range(x, x + 6):
+            t.met(xx, 12, "bois", 2)
+    for x in range(16):
+        t.met(x, 15, "bois", 0)
+    return t
+
+
+def m_mur_dessus():
+    t = mur_dessus("ecole")
+    for y in range(16):
+        for x in range(16):
+            v = t.get(x, y)
+            if v and v[0] == "creme":
+                t.met(x, y, "violet", 1 + (v[1] > 2))
+    for x in range(16):
+        t.met(x, 7, "or", 2)
+    return t
+
+
+def m_fenetre():
+    """Fenêtre à hauts rideaux violets retenus par des embrasses dorées."""
+    t = fenetre(m_mur_face(), "manoir")
+    for y in range(0, 12):
+        for x in (1, 2, 3, 12, 13, 14):
+            t.met(x, y, "violet", 3 if x in (2, 13) else 2)
+    for x in (1, 2, 3, 12, 13, 14):
+        t.met(x, 0, "or", 2)
+    t.met(3, 7, "or", 3)
+    t.met(12, 7, "or", 3)
+    return t
+
+
+def m_tapis():
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "violet", 2)
+    for y in range(16):
+        t.met(0, y, "or", 2); t.met(15, y, "or", 2)
+        t.met(1, y, "violet", 1); t.met(14, y, "violet", 1)
+    for y in (3, 11):
+        for d in range(-2, 3):
+            t.met(7 + d, y + abs(d) - 2, "or", 3 if d == 0 else 1)
+            t.met(8 - d, y - abs(d) + 2, "or", 1)
+    t.met(7, 7, "rouge", 4); t.met(8, 8, "rouge", 4)
+    return t
+
+
+def escalier(fond_rampe="bois"):
+    t = Tuile()
+    for k in range(4):
+        y0 = k * 4
+        for y in range(y0, y0 + 4):
+            for x in range(16):
+                n = 5 - k if y == y0 else (4 - k if y < y0 + 3 else 1)
+                t.met(x, y, fond_rampe, max(1, n))
+    for y in range(16):        # rampes dorées sur les côtés
+        t.met(0, y, "or", 1); t.met(15, y, "or", 1)
+    for y in range(16):
+        t.met(4, y, "violet", 2); t.met(11, y, "violet", 2)
+        for x in range(5, 11):
+            v = t.get(x, y)
+            t.met(x, y, "violet", 3 if v[1] >= 4 else 2)
+    return t
+
+
+def lit(partie, fond):
+    t = fond.copie()
+    if partie == "haut":
+        t.rect(1, 1, 14, 15, "bois", 2)
+        t.rect(1, 1, 14, 3, "bois", 4)
+        t.rect(2, 4, 13, 15, "draps", 2)
+        t.rect(3, 5, 7, 9, "draps", 3)
+        t.rect(8, 5, 12, 9, "draps", 3)
+        for x in range(3, 13):
+            t.met(x, 9, "draps", 1)
+        t.rect(2, 12, 13, 15, "violet", 3)
+        for x in range(2, 14):
+            t.met(x, 12, "or", 2)
+    else:
+        t.rect(1, 0, 14, 13, "bois", 2)
+        t.rect(2, 0, 13, 11, "violet", 3)
+        for y in range(0, 12):
+            t.met(2, y, "violet", 2); t.met(13, y, "violet", 2)
+        for x in range(2, 14):
+            t.met(x, 11, "or", 2)
+            t.decaler(x, 14, -2)
+        t.rect(1, 12, 14, 13, "bois", 3)
+    return t
+
+
+def table(fond):
+    t = fond.copie()
+    for x in range(0, 16):
+        t.decaler(x, 14, -2)
+    t.rect(0, 2, 15, 12, "bois", 3)
+    for x in range(16):
+        t.met(x, 2, "bois", 5); t.met(x, 12, "bois", 1)
+    t.rect(0, 5, 15, 9, "draps", 3)          # chemin de table
+    for x in range(16):
+        t.met(x, 5, "or", 2); t.met(x, 9, "or", 2)
+    t.met(6, 7, "or", 3); t.met(7, 6, "flamme", 3); t.met(7, 7, "or", 2)   # chandelier
+    return t
+
+
+def canape(fond):
+    t = fond.copie()
+    for x in range(1, 15):
+        t.decaler(x, 14, -2)
+    t.rect(1, 3, 14, 13, "violet", 2)
+    t.rect(1, 3, 14, 6, "violet", 3)
+    t.rect(1, 3, 2, 13, "violet", 1); t.rect(13, 3, 14, 13, "violet", 1)
+    for x in (5, 9):
+        for y in range(7, 13):
+            t.met(x, y, "violet", 1)
+    for x in range(1, 15):
+        t.met(x, 3, "or", 2)
+    return t
+
+
+def armoire():
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "bois", 2)
+    t.rect(1, 1, 7, 14, "bois", 3); t.rect(8, 1, 14, 14, "bois", 3)
+    for y in range(1, 15):
+        t.met(1, y, "bois", 4); t.met(8, y, "bois", 4)
+    for x in range(0, 16):
+        t.met(x, 0, "bois", 5); t.met(x, 15, "bois", 0)
+    t.met(6, 8, "or", 3); t.met(9, 8, "or", 3)
+    t.rect(3, 3, 5, 6, "bois", 2); t.rect(10, 3, 12, 6, "bois", 2)
+    return t
+
+
+def piano(fond):
+    t = fond.copie()
+    for x in range(0, 16):
+        t.decaler(x, 15, -2)
+    t.rect(0, 1, 15, 14, "noir", 1)
+    for x in range(0, 16):
+        t.met(x, 1, "fer", 2)
+    t.rect(1, 9, 14, 12, "draps", 3)
+    for x in range(2, 14, 2):
+        t.met(x, 9, "noir", 0); t.met(x, 10, "noir", 0)
+    t.met(4, 4, "or", 3); t.met(11, 4, "or", 3)
+    return t
+
+
+def plante(fond):
+    t = fond.copie()
+    for x in range(4, 12):
+        t.decaler(x, 15, -2)
+    t.rect(5, 10, 10, 15, "rouge", 2)
+    for y in range(10, 16):
+        t.met(5, y, "rouge", 3)
+    for (x, y, n) in ((7, 2, 4), (8, 1, 5), (5, 4, 3), (10, 4, 3), (4, 6, 2), (11, 6, 2), (6, 5, 4),
+                      (9, 5, 4), (7, 6, 3), (8, 7, 3), (6, 8, 2), (9, 8, 2), (7, 4, 5), (8, 3, 4),
+                      (5, 7, 3), (10, 7, 3), (7, 9, 2), (8, 9, 2)):
+        t.met(x, y, "feuille", n)
+    return t
+
+
+def baignoire(fond):
+    t = fond.copie()
+    t.rect(1, 2, 14, 14, "marbre", 3)
+    t.rect(3, 4, 12, 12, "eau", 2)
+    for x in range(3, 13):
+        t.met(x, 4, "eau", 3)
+    t.met(12, 3, "or", 3); t.met(13, 3, "or", 2)
+    return t
+
+
+def tonneau(fond):
+    t = fond.copie()
+    for x in range(2, 14):
+        t.decaler(x, 15, -2)
+    for y in range(1, 15):
+        for x in range(2, 14):
+            d = abs(x - 7.5)
+            t.met(x, y, "bois", 3 if d < 3 else 2)
+    for y in (3, 11):
+        for x in range(2, 14):
+            t.met(x, y, "fer", 2)
+    for x in (5, 10):
+        for y in range(1, 15):
+            t.met(x, y, "bois", 1)
+    return t
+
+
+def cheminee():
+    t = m_mur_face()
+    t.rect(2, 2, 13, 15, "pave", 4)
+    t.rect(4, 6, 11, 15, "noir", 0)
+    for x in range(2, 14):
+        t.met(x, 2, "pave", 6); t.met(x, 5, "pave", 3)
+    for (x, y, n) in ((6, 12, 2), (7, 11, 3), (8, 11, 4), (9, 12, 2), (7, 12, 4), (8, 13, 3),
+                      (6, 13, 1), (9, 13, 1), (7, 10, 2), (8, 9, 1), (5, 14, 0), (10, 14, 0)):
+        t.met(x, y, "flamme", n)
+    t.rect(5, 14, 10, 15, "bois", 1)
+    return t
+
+
+def miroir():
+    t = m_mur_face()
+    for y in range(1, 13):
+        for x in range(3, 13):
+            if ((x - 7.5) / 5) ** 2 + ((y - 6.5) / 6) ** 2 < 1:
+                t.met(x, y, "or", 2)
+            if ((x - 7.5) / 4) ** 2 + ((y - 6.5) / 5) ** 2 < 1:
+                t.met(x, y, "marbre", 3 if x < 7 else 2)
+    t.met(5, 4, "marbre", 4); t.met(6, 3, "marbre", 4)
+    return t
+
+
+def tableau_peint():
+    t = m_mur_face()
+    t.rect(2, 1, 13, 9, "or", 2)
+    t.rect(3, 2, 12, 8, "bleu", 3)
+    for y in range(6, 9):
+        for x in range(3, 13):
+            t.met(x, y, "feuille", 3 if (x + y) % 3 else 2)
+    t.met(9, 3, "fleur_jaune", 2)
+    for x in range(2, 14):
+        t.met(x, 9, "or", 1)
+    return t
+
+
+def m_applique():
+    t = m_mur_face()
+    for y in range(1, 9):
+        for x in range(4, 12):
+            if abs(x - 7.5) + abs(y - 4) < 5:
+                t.decaler(x, y, 1)
+    t.rect(6, 7, 9, 8, "or", 2)
+    for (x, y, n) in ((7, 3, 4), (8, 3, 3), (7, 4, 3), (8, 4, 4), (7, 5, 2), (8, 5, 2), (7, 2, 2)):
+        t.met(x, y, "flamme", n)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -983,6 +1247,29 @@ def main():
     tuiles["E_ETAGERE"] = etagere("ecole")
     tuiles["E_TAPIS"] = tapis("ecole")
 
+    # Maison d'Angel
+    P = parquet(5)
+    tuiles["ESCALIER"] = escalier()
+    tuiles["LIT_HAUT"] = lit("haut", P)
+    tuiles["LIT_BAS"] = lit("bas", P)
+    tuiles["TABLE"] = table(P)
+    tuiles["CANAPE"] = canape(P)
+    tuiles["ARMOIRE"] = armoire()
+    tuiles["PIANO"] = piano(P)
+    tuiles["PLANTE"] = plante(marbre(0))
+    tuiles["BAIGNOIRE"] = baignoire(marbre(1))
+    tuiles["TONNEAU"] = tonneau(paves(60))
+    tuiles["CHEMINEE"] = cheminee()
+    tuiles["MIROIR"] = miroir()
+    tuiles["TABLEAU_PEINT"] = tableau_peint()
+    tuiles["M_MUR_DESSUS"] = m_mur_dessus()
+    tuiles["M_MUR_FACE"] = m_mur_face()
+    tuiles["M_MUR_FENETRE"] = m_fenetre()
+    tuiles["M_MUR_APPLIQUE"] = m_applique()
+    tuiles["M_TAPIS"] = m_tapis()
+
+    if len(NOMS) > 96:
+        raise SystemExit("trop de tuiles : %d (96 au maximum en mémoire vidéo)" % len(NOMS))
     manquantes = [n for n in NOMS if n not in tuiles]
     if manquantes:
         raise SystemExit("tuiles manquantes : %s" % manquantes)

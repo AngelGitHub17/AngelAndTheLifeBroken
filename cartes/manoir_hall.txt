@@ -1,0 +1,56 @@
+# Maison d'Angel — 2. Le grand hall (rez-de-chaussée)
+# PROPOSITION de Claude, à valider.
+# piece: Grand hall ; 15 ; 14
+# piece: Grand escalier (vers l'étage) ; 15 ; 3
+# piece: Vers l'aile ouest ; 2 ; 12
+# piece: Vers l'aile est ; 29 ; 12
+# piece: Escalier de la cave ; 29 ; 21
+lieu: Maison d'Angel — Grand hall
+theme manoir
+entree domaine 15 22 haut
+entree escalier 15 5 bas
+entree ouest 1 11 droite
+entree est 30 11 gauche
+entree cave 27 20 gauche
+sortie 15 23 manoir_domaine maison
+sortie 16 23 manoir_domaine maison
+sortie 15 2 manoir_etage hall
+sortie 16 2 manoir_etage hall
+sortie 0 11 manoir_aile_ouest hall
+sortie 31 11 manoir_aile_est hall
+sortie 30 21 manoir_cave hall
+panneau 9 1 maison_tableau_hall
+panneau 22 1 maison_tableau_hall_2
+panneau 11 1 maison_horloge
+panneau 20 1 maison_miroir_hall
+panneau 6 7 maison_statue_hall
+panneau 25 17 maison_statue_hall_2
+panneau 2 3 maison_plante
+panneau 12 4 maison_rampe
+panneau 28 19 maison_armoire_hall
+
+== grille
+################################
+##j##j#t#Q#h########y#Q#t#j##j##
+#MMMMMMMMMMMMYYYYYYMMMMMMMMMMMM#
+#MvMMMMMMMMMMYYYYYYMMMMMMMMMMvM#
+#MMMMMMMMMMMsYYYYYYsMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMsMMMMMMMMkkMMMMMMMMsMMMMM#
+#MMMMMMMMMpMMMMkkMMMMpMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MvMMMMMMMMMMMMkkMMMMMMMMMMMMvM#
+#MMMMMMMMMpMMMMkkMMMMpMMMMMMMMM#
+#MMMMMsMMMMMMMMkkMMMMMMMMsMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMrMM#
+#MMMMMMMMSMMMMMkkMMMMMMMMMMMMYY#
+#MvMMMMMMMMMMMMkkMMMMMMMMMMMrYY#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+###############OO###############

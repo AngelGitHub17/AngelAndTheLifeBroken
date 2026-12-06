@@ -1,0 +1,286 @@
+# =============================================================================
+#  Maison d'Angel — descriptions des lieux à examiner (v0.11)
+#
+#  [TEXTE PROVISOIRE] proposé par Claude : décor et ambiance uniquement, sans
+#  rien ajouter à l'histoire ni révéler de secret. À valider ou remplacer.
+# =============================================================================
+
+== livre_angel_temps
+[] Sur le dos, en lettres d'or : « Le Temps n'est pas une ligne ».
+[] Les marges sont couvertes de notes à la main, serrées, parfois raturées.
+
+== livre_angel_paradoxes
+[] « Petit traité des paradoxes, et comment ne pas en provoquer ».
+[] Un ruban marque une page. Un passage y est souligné trois fois.
+
+== livre_angel_quatre_magies
+[] « Des quatre couleurs de la magie ».
+[] Une planche montre quatre paires d'yeux : rouges, orangés, verts... et noirs.
+
+== livre_angel_angelique
+[] « La magie angélique ». La couverture est blanche, rehaussée d'or.
+[] Les pages sentent l'encens et le vieux papier.
+
+== livre_angel_demoniaque
+[] « La magie démoniaque ». Une reliure sombre, aux coins de métal rouge.
+[] Juste à côté, le livre de magie angélique. Ils semblent avoir été rangés ensemble exprès.
+
+== livre_angel_soin
+[] « Soigner sans s'épuiser ». Un manuel de magie de soin, très usé.
+[] On l'a visiblement ouvert bien souvent.
+
+== livre_angel_doser
+[] « De la juste mesure : user de peu pour garder beaucoup ».
+[] Un ouvrage sur l'art d'employer des sorts modestes plutôt que de grands pouvoirs.
+
+== livre_angel_interdits
+[] Une rangée de livres tenus fermés par des chaînes fines.
+[] Sur la tranche, aucun titre. Seulement un sceau noir.
+
+== livre_angel_lignes
+[] « Des lignes de l'Histoire et de leurs embranchements ».
+[] Un schéma déplié montre un arbre dont les branches se séparent... et parfois se rejoignent.
+
+== livre_angel_voyageurs
+[] « Registre des voyageurs ». Une liste de noms, de dates et de lieux.
+[] Beaucoup de lignes sont simplement barrées.
+
+== livre_angel_carnets
+[] Des carnets reliés de cuir, tous de la même écriture.
+[] Ils sont classés par... siècle ?
+
+== livre_angel_ouvrages
+[] Des ouvrages dans des langues que personne ici ne sait lire.
+[] Certains semblent n'avoir jamais été écrits dans ce monde.
+
+== maison_porte_laboratoire
+[] Une lourde porte de métal, scellée par un sceau lumineux.
+[] Une plaque indique : « Laboratoire ».
+[] Impossible de l'ouvrir pour l'instant.
+
+== maison_cheminee_bureau
+[] Une cheminée de pierre. Quelques braises rougeoient encore.
+
+== maison_tableau_bureau
+[] Le tableau d'une ville inconnue, sous un ciel à deux soleils.
+
+== maison_bureau_papiers
+[] Des papiers rangés en piles parfaitement droites.
+[] Ce sont surtout des calculs. Beaucoup de calculs.
+
+== maison_bureau_plume
+[] Une plume et un encrier. L'encre est encore fraîche.
+
+== maison_instrument
+[] Un étrange instrument de cuivre, fait d'anneaux qui tournent lentement sur eux-mêmes.
+[] Il fait un léger tic-tac, mais n'a pas d'aiguilles.
+
+== maison_fontaine
+[] Une grande fontaine de marbre blanc. L'eau y est d'une clarté parfaite.
+
+== maison_statue_jardin
+[] Une statue d'ange, les ailes repliées.
+
+== maison_statue_jardin_2
+[] Une statue aux ailes de chauve-souris, tournée vers l'ange d'en face.
+
+== maison_cercle_arrivee
+[] Un cercle de runes gravé dans les pavés. Il luit encore faiblement.
+
+== maison_grille
+[] Une haute grille de fer forgé. Au-delà, le brouillard cache tout le paysage.
+
+== maison_facade
+[] La façade est immense. On compte des dizaines de fenêtres...
+[] Combien de pièces peut-il bien y avoir là-dedans ?
+
+== maison_banc
+[] Un banc de pierre, à l'ombre.
+
+== maison_tableau_hall
+[] Un grand tableau représentant le domaine, vu du ciel.
+
+== maison_tableau_hall_2
+[] Un tableau de ciel étoilé. Les étoiles semblent bouger quand on ne les regarde pas.
+
+== maison_horloge
+[] Une horloge de grand-père. Son balancier est parfaitement immobile...
+[] ... et pourtant, elle donne l'heure exacte.
+
+== maison_miroir_hall
+[] Un grand miroir au cadre doré.
+
+== maison_statue_hall
+[] Une statue de chevalier en armure, l'épée plantée devant lui.
+
+== maison_statue_hall_2
+[] Une statue de chevalier. Elle a été polie récemment.
+
+== maison_plante
+[] Une plante en pot, bien entretenue.
+
+== maison_rampe
+[] La rampe du grand escalier, en bois sombre et en or.
+
+== maison_armoire_hall
+[] Une armoire fermée à clé, près de l'escalier de la cave.
+
+== maison_cheminee_salon
+[] Une cheminée monumentale. Un feu y brûle doucement.
+
+== maison_tableau_salon
+[] Un paysage de montagnes enneigées.
+
+== maison_rideaux
+[] De lourds rideaux violets, qui tombent jusqu'au sol.
+[] On pourrait facilement se tenir derrière sans être vu.
+
+== maison_table_basse
+[] Une table basse. Un service à thé y est posé, pour deux personnes.
+
+== maison_canape
+[] Un grand canapé de velours, très confortable.
+
+== maison_piano
+[] Un piano à queue noir. Une partition est ouverte sur le pupitre.
+
+== maison_partitions
+[] Des étagères remplies de partitions, classées avec soin.
+
+== maison_galerie_tableau_1
+[] Un portrait. Le visage a été recouvert d'un voile.
+
+== maison_galerie_tableau_2
+[] Un tableau représentant une bataille dans les nuages.
+
+== maison_galerie_statue
+[] Une statue sur un socle. La plaque est effacée.
+
+== maison_galerie_statue_2
+[] Une statue de femme tenant un sablier.
+
+== maison_armoire_salon
+[] Une armoire remplie de jeux de société et de vieux jouets.
+
+== maison_cheminee_salle
+[] La cheminée de la salle à manger.
+
+== maison_table_longue
+[] Une table si longue qu'on pourrait y asseoir trente personnes.
+[] Un seul couvert est mis.
+
+== maison_buffet
+[] Un buffet rempli de vaisselle fine.
+
+== maison_four
+[] Un grand four de pierre. Il en sort une odeur de pain chaud.
+
+== maison_plan_travail
+[] Des plans de travail impeccables.
+
+== maison_tonneaux_cuisine
+[] Des tonneaux de farine, de sucre et de sel.
+[] Il y a un petit espace derrière eux.
+
+== maison_epices
+[] Des centaines de bocaux d'épices. Certaines étiquettes sont illisibles.
+
+== maison_table_cuisine
+[] La table de la cuisine. Quelques miettes : quelqu'un a mangé ici récemment.
+
+== maison_galerie_est_tableau
+[] Un tableau représentant la maison... mais avec beaucoup moins de pièces.
+
+== maison_galerie_est_statue
+[] Une statue de lion couché.
+
+== maison_fontaine_serre
+[] Une petite fontaine entourée de nénuphars.
+
+== maison_plantes_rares
+[] Des plantes que personne ne reconnaît. Certaines se tournent vers vous.
+
+== maison_plantes_rares_2
+[] Une fleur dont les pétales changent lentement de couleur.
+
+== maison_banc_serre
+[] Un banc, au milieu des plantes. L'endroit est très calme.
+
+== maison_verriere
+[] La verrière laisse entrer une lumière douce.
+
+== maison_baignoire
+[] Une baignoire de marbre, aux robinets dorés.
+
+== maison_miroir_sdb
+[] Un miroir ovale. Il est légèrement embué.
+
+== maison_grand_lit
+[] Un grand lit, parfaitement fait.
+
+== maison_cheminee_chambre
+[] Une petite cheminée. Le feu est éteint.
+
+== maison_tableau_chambre
+[] Un tableau représentant un lac, au coucher du soleil.
+
+== maison_armoire_chambre
+[] Une armoire en bois sombre. Elle est fermée.
+
+== maison_dressing
+[] Des rangées et des rangées d'armoires.
+[] On pourrait se perdre ici.
+
+== maison_dressing_2
+[] Encore des armoires. Il y en a vraiment beaucoup.
+
+== maison_lit_amis
+[] Une chambre d'amis. Le lit n'a pas servi depuis longtemps.
+
+== maison_lit_amis_2
+[] Une autre chambre d'amis, tout aussi soignée.
+
+== maison_petit_salon_livres
+[] Des romans, des recueils de contes, des livres d'images.
+
+== maison_piano_etage
+[] Un second piano, plus petit.
+
+== maison_petit_salon_canape
+[] Un canapé, couvert d'un plaid épais.
+
+== maison_caisses_grenier
+[] De vieilles caisses poussiéreuses.
+
+== maison_armoire_grenier
+[] Une vieille armoire. Sa porte grince.
+
+== maison_statue_grenier
+[] Une statue recouverte d'un drap blanc.
+
+== maison_tonneau_grenier
+[] Un tonneau vide.
+
+== maison_livres_grenier
+[] Des livres abîmés, entassés en désordre.
+
+== maison_cadres_grenier
+[] Des cadres vides, empilés contre le mur.
+
+== maison_lucarne
+[] Une lucarne. Dehors, le brouillard.
+
+== maison_tonneaux_cave
+[] Des rangées de tonneaux de chêne.
+
+== maison_tonneaux_cave_2
+[] Encore des tonneaux. Il y a juste assez de place pour se glisser entre eux.
+
+== maison_bouteilles
+[] Des bouteilles couchées, couvertes de poussière.
+
+== maison_caisses_cave
+[] Des caisses de bois, bien rangées.
+
+== maison_statue_cave
+[] Une petite statue de gargouille. Elle a l'air de monter la garde.

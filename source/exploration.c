@@ -138,7 +138,8 @@ static char case_de(int x, int y)
 static bool est_mur(char c)
 {
     // w : faux mur ; j : fenêtre ; J : tableau noir
-    return c == '#' || c == 't' || c == 'q' || c == 'h' || c == 'w' || c == 'j' || c == 'J';
+    return c == '#' || c == 't' || c == 'q' || c == 'h' || c == 'w' || c == 'j' || c == 'J'
+        || c == 'i' || c == 'y' || c == 'Q';   // cheminée, miroir, tableau
 }
 static bool est_sol(char c) { return c == ',' || c == 'E' || c == 'm' || c == 'M'; }
 // sol où pousse l'herbe (pour faire déborder l'herbe sur les chemins)
@@ -174,8 +175,18 @@ static int bloc_a(int x, int y)
 {
     char c = case_de(x, y);
     char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
-    bool ecole = carte.theme == THEME_ECOLE;
+    bool ecole = carte.theme == THEME_ECOLE, manoir = carte.theme == THEME_MANOIR;
     switch (c) {
+    case 'Y': return T_ESCALIER;
+    case 'L': return T_LIT_HAUT;
+    case 'l': return T_LIT_BAS;
+    case 'T': return T_TABLE;
+    case 'n': return T_CANAPE;
+    case 'r': return T_ARMOIRE;
+    case 'z': return T_PIANO;
+    case 'v': return T_PLANTE;
+    case 'u': return T_BAIGNOIRE;
+    case 'o': return T_TONNEAU;
     case 'D': return T_PORTE_FERMEE;
     case 'O': return T_PORTE_OUVERTE;
     case '~': return T_VIDE;
@@ -183,7 +194,7 @@ static int bloc_a(int x, int y)
     case 'x': return T_BARRIERE_BRISEE;
     case 'C': return T_SOL_CELLULE;
     case 'R': return T_RUNE;
-    case 'k': return ecole ? T_E_TAPIS : T_TAPIS;
+    case 'k': return manoir ? T_M_TAPIS : ecole ? T_E_TAPIS : T_TAPIS;
     case 'b': return T_BUISSON;
     case 'f': return variante(x, y, 2) ? T_HERBE_FLEURS_2 : T_HERBE_FLEURS;
     case 'S': return T_CRISTAL;
@@ -218,7 +229,17 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (!face) return manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (c == 'i') return T_CHEMINEE;
+        if (c == 'y') return T_MIROIR;
+        if (c == 'Q') return T_TABLEAU_PEINT;
+        if (manoir) {
+            if (c == 't') return T_M_MUR_APPLIQUE;
+            if (c == 'j') return T_M_MUR_FENETRE;
+            if (c == 'q') return T_PLAQUE;
+            if (c == 'h') return T_HORLOGE;
+            return T_M_MUR_FACE;
+        }
         if (c == 't') return ecole ? T_E_MUR_APPLIQUE : T_MUR_TORCHE;
         if (c == 'q') return T_PLAQUE;
         if (c == 'h') return T_HORLOGE;
@@ -236,7 +257,7 @@ static int bloc_a(int x, int y)
     if (c == 'M')
         return ombre ? T_MARBRE_OMBRE : ((x + y) & 1) ? T_MARBRE_2 : T_MARBRE_1;
     if (est_sol(c)) {
-        if (ecole)
+        if (ecole || manoir)
             return ombre ? T_E_DALLE_OMBRE : variante(x, y, 2) ? T_E_DALLE_2 : T_E_DALLE_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
         if (ombre) return T_SOL_OMBRE;
@@ -298,6 +319,9 @@ static bool bloquant(int x, int y)
         return true;
     if (c == 'd' || c == 'g' || c == 'G' || c == 'A' || c == 'a' || c == 'F')
         return true;   // bureau, banc, grille, arbre, fontaine
+    if (c == 'L' || c == 'l' || c == 'T' || c == 'n' || c == 'r' || c == 'z' || c == 'v'
+        || c == 'u' || c == 'o')
+        return true;   // mobilier de la maison d'Angel
     if (pnj_en(x, y, NULL)) return true;
     if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
         return true;
@@ -322,6 +346,8 @@ static void mini_case(int x, int y)
     else if (ch == 'F') c = COUL(80, 150, 220);
     else if (ch == 'd' || ch == 'g') c = COUL(150, 100, 60);
     else if (ch == 'G') c = COUL(70, 72, 86);
+    else if (ch == 'Y') c = COUL(150, 110, 190);
+    else if (strchr("LlTnrzvuo", ch)) c = COUL(120, 80, 110);
     else if (ch == 'C') c = COUL(96, 88, 112);
     else if (ch == 'B') c = COUL(160, 110, 240);
     else if (ch == 'D' || ch == 'K' || ch == 'H') c = COUL(140, 90, 50);

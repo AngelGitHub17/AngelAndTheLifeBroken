@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Cartographie d'un ensemble de cartes, rendue avec les vraies tuiles du jeu.
+
+Usage : python3 outils/cartographie.py manoir conception/maison_angel_plan.png
+
+Reprend la logique de bloc_a() (source/exploration.c) pour choisir les tuiles,
+puis ajoute : nom des pièces, cachettes possibles (numérotées), sorties vers les
+autres cartes, et la porte scellée du laboratoire.
+"""
+import glob
+import os
+import re
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = 16
+POLICE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+POLICE_G = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+planche = Image.open(os.path.join(RACINE, "graphismes/decors.png")).convert("RGB")
+NOMS = open(os.path.join(RACINE, "graphismes/decors.txt")).read().split()
+IDX = {n[2:]: i for i, n in enumerate(NOMS)}
+
+
+def tuile(nom):
+    i = IDX[nom]
+    return planche.crop((i * T, 0, i * T + T, T))
+
+
+def variante(x, y, n):
+    return ((x * 73856093) ^ (y * 19349663)) % (1 << 32) % n
+
+
+MUR = set("#tqhwjJiyQ")
+SOL = set(",EmM")
+HERBEUX = set(".fNPbAa")
+HERBE = set(".fNP")
+PORTES = set("DOKH")
+FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "CANAPE",
+         "r": "ARMOIRE", "z": "PIANO", "v": "PLANTE", "u": "BAIGNOIRE", "o": "TONNEAU",
+         "D": "PORTE_FERMEE", "O": "PORTE_OUVERTE", "~": "VIDE", "B": "BARRIERE",
+         "x": "BARRIERE_BRISEE", "C": "SOL_CELLULE", "R": "RUNE", "b": "BUISSON",
+         "S": "CRISTAL", "X": "CAISSE", "s": "STATUE", "K": "PORTE_CODE", "H": "PORTE_SCELLEE",
+         "d": "BUREAU", "g": "BANC", "G": "GRILLE", "A": "ARBRE_BAS", "a": "ARBRE_HAUT",
+         "c": "COFFRE"}
+
+
+def bloc_a(g, theme, x, y):
+    def case(xx, yy):
+        if 0 <= yy < len(g) and 0 <= xx < len(g[0]):
+            return g[yy][xx]
+        return "~"
+    c = case(x, y)
+    dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
+    ecole, manoir = theme == "ecole", theme == "manoir"
+    if c in FIXES:
+        return FIXES[c]
+    if c == "k":
+        return "M_TAPIS" if manoir else "E_TAPIS" if ecole else "TAPIS"
+    if c == "f":
+        return "HERBE_FLEURS_2" if variante(x, y, 2) else "HERBE_FLEURS"
+    if c == "e":
+        return "E_ETAGERE" if ecole else "ETAGERE"
+    if c == "F":
+        gg, hh = case(x - 1, y) == "F", case(x, y - 1) == "F"
+        return ("FONTAINE_BD" if gg else "FONTAINE_BG") if hh else ("FONTAINE_HD" if gg else "FONTAINE_HG")
+    if c == "p":
+        return "PILIER_HERBE" if case(x - 1, y) in HERBE or case(x + 1, y) in HERBE else "PILIER_SOL"
+    if c in MUR:
+        face = dessous not in MUR and dessous not in PORTES
+        if not face:
+            return "M_MUR_DESSUS" if manoir else "E_MUR_DESSUS" if ecole else "MUR_DESSUS"
+        if c == "i": return "CHEMINEE"
+        if c == "y": return "MIROIR"
+        if c == "Q": return "TABLEAU_PEINT"
+        if manoir:
+            return {"t": "M_MUR_APPLIQUE", "j": "M_MUR_FENETRE", "q": "PLAQUE",
+                    "h": "HORLOGE"}.get(c, "M_MUR_FACE")
+        if c == "t": return "E_MUR_APPLIQUE" if ecole else "MUR_TORCHE"
+        if c == "q": return "PLAQUE"
+        if c == "h": return "HORLOGE"
+        if c == "j": return "E_MUR_FENETRE" if ecole else "MUR_FENETRE"
+        if c == "J": return "E_MUR_TABLEAU"
+        if ecole: return "E_MUR_FACE"
+        return "MUR_FACE_2" if variante(x, y, 4) == 0 else "MUR_FACE"
+    ombre = y > 0 and (dessus in MUR or dessus in PORTES)
+    if c == "m":
+        return "PARQUET_OMBRE" if ombre else "PARQUET_2" if variante(x, y, 2) else "PARQUET_1"
+    if c == "M":
+        return "MARBRE_OMBRE" if ombre else "MARBRE_2" if (x + y) & 1 else "MARBRE_1"
+    if c in SOL:
+        if ecole or manoir:
+            return "E_DALLE_OMBRE" if ombre else "E_DALLE_2" if variante(x, y, 2) else "E_DALLE_1"
+        if dessus == "t": return "SOL_LUMIERE"
+        if ombre: return "SOL_OMBRE"
+        h, b = dessus in HERBEUX, dessous in HERBEUX
+        gg, d = case(x - 1, y) in HERBEUX, case(x + 1, y) in HERBEUX
+        n = h + b + gg + d
+        if n == 1:
+            return "SOL_BORD_H" if h else "SOL_BORD_B" if b else "SOL_BORD_G" if gg else "SOL_BORD_D"
+        if n == 2:
+            if h and gg: return "SOL_COIN_HG"
+            if h and d: return "SOL_COIN_HD"
+            if b and gg: return "SOL_COIN_BG"
+            if b and d: return "SOL_COIN_BD"
+        return ["SOL_1", "SOL_1", "SOL_2", "SOL_3", "SOL_2", "SOL_FISSURE"][variante(x, y, 6)]
+    if ombre:
+        return "HERBE_OMBRE"
+    return ["HERBE_1", "HERBE_2", "HERBE_3", "HERBE_4"][variante(x, y, 4)]
+
+
+def lire(chemin):
+    txt = open(chemin, encoding="utf-8").read()
+    tete, grille = txt.split("== grille\n")
+    g = [l for l in grille.split("\n") if l]
+    info = {"nom": os.path.basename(chemin)[:-4], "grille": g, "theme": None, "pieces": [],
+            "cachettes": [], "sorties": [], "lieu": "", "titre": ""}
+    for l in tete.split("\n"):
+        if l.startswith("# Maison d'Angel —") and not info["titre"]:
+            info["titre"] = re.sub(r"^\d+\. ", "", l[2:].split(":")[0].replace("Maison d'Angel — ", ""))
+        if m := re.match(r"# piece: (.+?) ; (\d+) ; (\d+)", l):
+            info["pieces"].append((m[1], int(m[2]), int(m[3])))
+        if m := re.match(r"# cachette: (\d+) ; (\d+) ; (\d+) ; (.+)", l):
+            info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
+        if m := re.match(r"theme (\w+)", l):
+            info["theme"] = m[1]
+        if m := re.match(r"sortie (\d+) (\d+) (\w+)", l):
+            info["sorties"].append((int(m[1]), int(m[2]), m[3]))
+        if l.startswith("lieu: "):
+            info["lieu"] = l[6:]
+    return info
+
+
+def rendre(info):
+    g = info["grille"]
+    w, h = len(g[0]), len(g)
+    im = Image.new("RGB", (w * T, h * T))
+    for y in range(h):
+        for x in range(w):
+            im.paste(tuile(bloc_a(g, info["theme"], x, y)), (x * T, y * T))
+    return im
+
+
+def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), centre=True):
+    if centre:
+        bb = d.textbbox((0, 0), s, font=police)
+        tw = bb[2] - bb[0]
+        x = min(max(xy[0] - tw // 2, 4), d.im.size[0] - tw - 4)
+        xy = (x, xy[1] - (bb[3] - bb[1]) // 2)
+    for dx in (-2, -1, 0, 1, 2):
+        for dy in (-2, -1, 0, 1, 2):
+            if dx or dy:
+                d.text((xy[0] + dx, xy[1] + dy), s, font=police, fill=contour)
+    d.text(xy, s, font=police, fill=coul)
+
+
+def main():
+    prefixe, sortie = sys.argv[1], sys.argv[2]
+    ordre = ["domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave"]
+    cartes = {}
+    for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
+        i = lire(f)
+        cartes[i["nom"][len(prefixe) + 1:]] = i
+    ordre = [o for o in ordre if o in cartes] + [k for k in cartes if k not in ordre]
+    titres = {k: "%d. %s" % (n + 1, cartes[k]["titre"]) for n, k in enumerate(ordre)}
+    numero = {prefixe + "_" + k: n + 1 for n, k in enumerate(ordre)}
+
+    p_piece = ImageFont.truetype(POLICE_G, 15)
+    p_titre = ImageFont.truetype(POLICE_G, 22)
+    p_petit = ImageFont.truetype(POLICE, 13)
+    p_grand = ImageFont.truetype(POLICE_G, 34)
+
+    vignettes = []
+    toutes_cachettes = []
+    for k in ordre:
+        info = cartes[k]
+        im = rendre(info)
+        d = ImageDraw.Draw(im)
+        # sorties : flèche + numéro de la carte d'arrivée
+        vues = set()
+        for (x, y, dest) in info["sorties"]:
+            if dest in vues:
+                continue
+            vues.add(dest)
+            d.rectangle((x * T, y * T, x * T + T - 1, y * T + T - 1), outline=(80, 255, 120), width=2)
+            texte_contour(d, (x * T + 8, y * T + 8), "→%d" % numero.get(dest, 0), p_petit,
+                          coul=(140, 255, 160))
+        # laboratoire
+        for y, l in enumerate(info["grille"]):
+            for x, c in enumerate(l):
+                if c == "H":
+                    d.rectangle((x * T - 2, y * T - 2, x * T + T + 1, y * T + T + 1),
+                                outline=(255, 60, 60), width=3)
+                    texte_contour(d, (x * T + 8 - 40, y * T + 28), "LABORATOIRE", p_piece,
+                                  coul=(255, 120, 120))
+                    texte_contour(d, (x * T + 8 - 40, y * T + 44), "(scellé, plus tard)", p_petit,
+                                  coul=(255, 170, 170))
+        for (nom, x, y) in info["pieces"]:
+            if "laboratoire" in nom.lower():
+                continue
+            texte_contour(d, (x * T + 8, y * T + 8), nom, p_piece, coul=(255, 236, 160))
+        for (n, x, y, desc) in info["cachettes"]:
+            cx, cy = x * T + 8, y * T + 8
+            d.ellipse((cx - 11, cy - 11, cx + 11, cy + 11), fill=(240, 70, 170), outline=(255, 255, 255), width=2)
+            texte_contour(d, (cx, cy - 1), str(n), p_piece, contour=(120, 0, 70))
+            toutes_cachettes.append((n, cartes[k]["titre"], desc))
+        vignettes.append((titres[k], im))
+
+    marge, entre, bandeau = 30, 26, 34
+    col_w = [max(vignettes[i][1].width for i in range(c, len(vignettes), 3)) for c in range(3)]
+    lignes = [vignettes[i:i + 3] for i in range(0, len(vignettes), 3)]
+    lig_h = [max(v[1].height for v in l) for l in lignes]
+    legende_h = 70 + 22 * (len(toutes_cachettes) + 6)
+    W = marge * 2 + sum(col_w) + entre * 2
+    H = 90 + sum(lig_h) + len(lignes) * (bandeau + entre) + legende_h
+    plan = Image.new("RGB", (W, H), (26, 20, 36))
+    d = ImageDraw.Draw(plan)
+    texte_contour(d, (W // 2, 40), "Maison d'Angel — cartographie (PROPOSITION à valider)", p_grand,
+                  coul=(255, 220, 140))
+    y = 90
+    for li, l in enumerate(lignes):
+        x = marge
+        for ci, (titre, im) in enumerate(l):
+            d.text((x, y), titre, font=p_titre, fill=(230, 210, 255))
+            plan.paste(im, (x, y + bandeau))
+            d.rectangle((x - 2, y + bandeau - 2, x + im.width + 1, y + bandeau + im.height + 1),
+                        outline=(120, 90, 160), width=2)
+            x += col_w[ci] + entre
+        y += bandeau + lig_h[li] + entre
+    # légende
+    d.text((marge, y), "Légende", font=p_titre, fill=(230, 210, 255))
+    y += 34
+    d.rectangle((marge, y + 2, marge + 14, y + 16), outline=(80, 255, 120), width=2)
+    d.text((marge + 24, y), "→N : sortie vers la carte numéro N", font=p_petit, fill=(220, 220, 230))
+    y += 22
+    d.rectangle((marge, y + 2, marge + 14, y + 16), outline=(255, 60, 60), width=3)
+    d.text((marge + 24, y), "Porte scellée du laboratoire (accessible plus tard dans l'histoire)",
+           font=p_petit, fill=(220, 220, 230))
+    y += 22
+    d.ellipse((marge, y + 1, marge + 16, y + 17), fill=(240, 70, 170))
+    d.text((marge + 24, y), "Cachettes possibles pour Angel (à toi de choisir laquelle) :", font=p_petit,
+           fill=(220, 220, 230))
+    y += 24
+    for (n, lieu, desc) in sorted(toutes_cachettes):
+        d.text((marge + 24, y), "%d — %s : %s" % (n, lieu, desc), font=p_petit, fill=(255, 200, 230))
+        y += 22
+    plan.save(os.path.join(RACINE, sortie))
+    print("cartographie : %s (%d x %d)" % (sortie, W, H))
+
+
+if __name__ == "__main__":
+    main()

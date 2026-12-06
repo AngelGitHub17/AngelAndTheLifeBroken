@@ -1,0 +1,52 @@
+# Maison d'Angel — 1. Le domaine (extérieur)
+# PROPOSITION de Claude, à valider. Arrivée par la Carte de Téléportation.
+# piece: Domaine — allée et jardins ; 15 ; 18
+# piece: Fontaine ; 15 ; 6
+# piece: Arrivée (téléportation) ; 15 ; 25
+lieu: Maison d'Angel — Le domaine
+exterieur
+entree arrivee 15 22 haut
+entree maison 15 2 bas
+sortie 15 1 manoir_hall domaine
+sortie 16 1 manoir_hall domaine
+# APERÇU (à retirer quand l'histoire y mènera) : le cercle ramène à la Zone de test
+sortie 15 24 demo manoir
+sortie 16 24 demo manoir
+panneau 15 7 maison_fontaine
+panneau 16 8 maison_fontaine
+panneau 12 6 maison_statue_jardin
+panneau 19 9 maison_statue_jardin_2
+panneau 15 23 maison_cercle_arrivee
+panneau 10 26 maison_grille
+panneau 3 1 maison_facade
+panneau 12 12 maison_banc
+
+== grille
+################################
+###j##j##j##j##OO##j##j##j##j###
+#.............,,,,.............#
+#.bbbbbbbbbb..,,,,..bbbbbbbbbb.#
+#.............,,,,.............#
+#..........,,,,,,,,,,..........#
+#..a...a...,s,,,,,,s,...a...a..#
+#..A...A...,,,,FF,,,,...A...A..#
+#..........,,,,FF,,,,..........#
+#...ffffff.,s,,,,,,s,.ffffff...#
+#...ffffff.,,,,,,,,,,.ffffff...#
+#.............,,,,.............#
+#...........g.,,,,.g...........#
+#..,,,,,,,,,,,,,,,,,,,,,,,,,,..#
+#..,,,,,,,,,,,,,,,,,,,,,,,,,,..#
+#...........g.,,,,.g...........#
+#...ffffff....,,,,....ffffff...#
+#...ffffff....,,,,....ffffff...#
+#..a..........,,,,..........a..#
+#..A..........,,,,..........A..#
+#.......a.....,,,,.....a.......#
+#.......A.....,,,,.....A.......#
+#.............,,,,.............#
+#....a........,RR,........a....#
+#....A........,RR,........A....#
+#.............,,,,.............#
+#GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG#
+################################

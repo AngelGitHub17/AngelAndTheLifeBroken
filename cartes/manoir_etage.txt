@@ -1,0 +1,64 @@
+# Maison d'Angel — 7. L'étage : chambres, dressing, salle de bain, petit salon
+# PROPOSITION de Claude, à valider.
+# piece: Salle de bain ; 5 ; 7
+# piece: Chambre principale ; 16 ; 8
+# piece: Dressing ; 26 ; 7
+# piece: Couloir de l'étage ; 9 ; 14
+# piece: Chambre d'amis ; 7 ; 17
+# piece: Chambre d'amis ; 24 ; 17
+# piece: Petit salon ; 7 ; 23
+# piece: Escalier du grenier ; 28 ; 23
+# piece: Vers le hall ; 15 ; 24
+# cachette: 1 ; 27 ; 7 ; dans le dressing, derrière les rangées d'armoires
+# cachette: 3 ; 17 ; 6 ; derrière le grand lit de la chambre
+lieu: Maison d'Angel — Étage
+theme manoir
+entree hall 15 24 haut
+entree grenier 27 24 gauche
+sortie 15 26 manoir_hall escalier
+sortie 16 26 manoir_hall escalier
+sortie 29 25 manoir_grenier etage
+panneau 3 4 maison_baignoire
+panneau 5 1 maison_miroir_sdb
+panneau 15 4 maison_grand_lit
+panneau 16 5 maison_grand_lit
+panneau 16 1 maison_cheminee_chambre
+panneau 14 1 maison_tableau_chambre
+panneau 11 2 maison_armoire_chambre
+panneau 25 3 maison_dressing
+panneau 28 6 maison_dressing_2
+panneau 3 16 maison_lit_amis
+panneau 28 17 maison_lit_amis_2
+panneau 1 23 maison_petit_salon_livres
+panneau 11 22 maison_piano_etage
+panneau 6 24 maison_petit_salon_canape
+
+== grille
+################################
+##j##y##t###j#Q#i#t#j#####j#####
+#mmmmmmmmm#rmmmmmmmmmr#mmmmmmmm#
+#mmmmmmmvm#mmmmmmmmmmm#mrrrrrrm#
+#mmuummmmm#mmXmLLmXmmm#mmmmmmmm#
+#mmmmmmmmm#mmmmllmmmmm#mmmmmmmm#
+#mmmmmmmmm#mmmmmmmmmmm#mrrrrrrm#
+#mmmmmmmmm#mmkkkkkkmmm#mmmmmmmm#
+#mmmmmmmmm#mmkkkkkkmmm#mmmmmmmm#
+#mrmmmmmmm#mmkkkkkkmmm#mrrrrrrm#
+#mmmmmmmmm#vmmmmmmmmmv#mmmmmmmm#
+#mmmmmmmmm#mmmmmmmmmmm#mmmmmmmm#
+#####m#########mm#########m#####
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+######m########kk#######m#######
+#mmLmmmmmmmmrm#kk#mrmmmmmmmmLmm#
+#mmlmmmmmmmmmm#kk#mmmmmmmmmmlmm#
+#mmmmmmmmvmmmm#kk#mmmmvmmmmmmmm#
+#mmmmmmmmmmmmm#kk#mmmmmmmmmmmmm#
+###############kk###############
+#emmmmmmmmmmmm#kk#mXXmmmmmmmmmm#
+#emmmmmmmmmzzm#kk#mmmmmmmmmmmmm#
+#emmmmmmmmmmmmmkkmmmmmmmmmmmmmm#
+#emmmnnnnmmmmm#kk#mmmmmmmmmmYYm#
+#emmmmmmmmmmmm#YY#mmmmmvmmmmYYm#
+#emmmmmmmmmmmm#YY#mmmmmmmmmmmmm#
+################################

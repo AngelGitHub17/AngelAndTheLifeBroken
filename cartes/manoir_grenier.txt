@@ -1,0 +1,37 @@
+# Maison d'Angel — 8. Le grenier
+# PROPOSITION de Claude, à valider.
+# piece: Grenier ; 15 ; 9
+# cachette: 2 ; 18 ; 6 ; au fond du grenier, derrière les vieilles armoires
+lieu: Maison d'Angel — Grenier
+theme manoir
+ambiance poussiere
+entree etage 3 15 droite
+sortie 1 16 manoir_etage grenier
+sortie 2 16 manoir_etage grenier
+panneau 4 3 maison_caisses_grenier
+panneau 8 6 maison_armoire_grenier
+panneau 18 7 maison_statue_grenier
+panneau 26 4 maison_tonneau_grenier
+panneau 1 4 maison_livres_grenier
+panneau 30 9 maison_cadres_grenier
+panneau 16 1 maison_lucarne
+
+== grille
+################################
+######j#########j#########j#####
+#mmmmmmmmXXmmmmmrrmmmmmmrmmmmmm#
+#emmXXmmmmmmommmmmmmXXmmmmmmmrm#
+#emmXmmmmmmmmmmmmmmmmXmmmmommmm#
+#emmmmmmmmmmmXXmmmmmmmmmmmmmmmm#
+#mmmmmmmrrmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmsmmmmmmmmXXmm#
+#mmrmmmmmmmmmmmmmmmmmmmmmmmmmme#
+#mmmmmmmmmmmrmmmmmmmmmrmmmmmmme#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmmme#
+#mmmmmXXmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmommmmmmmmXXmmmrm#
+#mmmommmmmmmmmmmmmXXmmmmmmmmmmm#
+#mmmmmmmsmmmmmmmmmmmmmmmmmmmmmm#
+#YYmmmmmmmmXmmmmmmmmmmmvmmmommm#
+#YYmmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+################################

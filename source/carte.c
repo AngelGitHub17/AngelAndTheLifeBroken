@@ -162,7 +162,8 @@ static void ligne_objet(Carte *c, char *ligne)
         d->y = atoi(m[2]);
         copier(d->evenement, m[3], sizeof(d->evenement));
     } else if (!strcmp(m[0], "theme") && n >= 2) {
-        c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE : THEME_PRISON;
+        c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE
+                 : !strcmp(m[1], "manoir") ? THEME_MANOIR : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {

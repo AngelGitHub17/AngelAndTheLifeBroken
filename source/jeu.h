@@ -6,4 +6,4 @@
 #define TITRE_LIGNE_1 "Angel and"
 #define TITRE_LIGNE_2 "The Life Broken"
 
-#define VERSION_JEU "Démo technique v0.10"
+#define VERSION_JEU "Démo technique v0.11"
