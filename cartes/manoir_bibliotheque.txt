@@ -1,0 +1,50 @@
+# Maison d'Angel — 10. La grande bibliothèque
+# PROPOSITION de Claude, à valider.
+# piece: Grande bibliothèque ; 14 ; 11
+# piece: Tables de lecture ; 6 ; 22
+# cachette: 16 ; 10 ; 13 ; derrière le dernier rayonnage de la bibliothèque
+cachette 16 10 13 maison_cachette_biblio
+# cachette: 17 ; 22 ; 20 ; sous la grande table de lecture
+cachette 17 22 20 maison_cachette_table_lecture
+cachettes_total 28
+lieu: Maison d'Angel — Bibliothèque
+theme manoir
+ambiance poussiere
+entree galerie 14 2 bas
+sortie 14 1 manoir_aile_ouest bibliotheque
+sortie 15 1 manoir_aile_ouest bibliotheque
+panneau 4 5 maison_biblio_histoire
+panneau 20 9 maison_biblio_contes
+panneau 25 17 maison_biblio_atlas
+panneau 4 17 maison_biblio_langues
+panneau 1 10 maison_biblio_registres
+panneau 3 21 maison_biblio_globe
+panneau 6 20 maison_biblio_table
+panneau 28 1 maison_biblio_cheminee
+panneau 10 1 maison_biblio_tableau
+
+== grille
+##############################
+###j###j##Q#t#OO#t#Q##j###j#i#
+#mmmmmmmmmmmmkkkkmmmmmmmmmmmm#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#mmmmTTTTmmmmkkkkmmmmTTTTmmmm#
+#mmsmmmmmmmvmkkkkmvmmmmmmmvmm#
+#mmmmmmmmmmmmkkkkmmmmmmmmmmmm#
+##############################

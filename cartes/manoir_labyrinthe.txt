@@ -1,0 +1,49 @@
+# Maison d'Angel — 14. Le labyrinthe de haies
+# PROPOSITION de Claude, à valider. Généré par outils/construire_manoir.py (graine fixe).
+# piece: Labyrinthe de haies ; 15 ; 12
+# piece: Clairière ; 15 ; 20
+# cachette: 23 ; 15 ; 16 ; derrière la statue, au centre du labyrinthe
+cachette 23 15 16 maison_cachette_labyrinthe
+# cachette: 24 ; 29 ; 16 ; au fond de l'impasse la plus lointaine du labyrinthe
+cachette 24 29 16 maison_cachette_impasse
+cachettes_total 28
+lieu: Maison d'Angel — Labyrinthe
+exterieur
+ambiance petales
+entree domaine 1 16 droite
+sortie 0 16 manoir_domaine labyrinthe
+panneau 13 14 maison_laby_banc
+panneau 17 18 maison_laby_banc
+
+== grille
+###############################
+###############################
+#.............................#
+#.bbb.bbbbbbbbbbbbbbbbbbbbbbb.#
+#.b...b.....b.b...b.....b.....#
+#bb.bbb.bbb.b.b.b.b.bbb.b.bbbb#
+#...b...b.b.b...b...b.b...b...#
+#.b.b.bbb.b.bbb.bbbbb.bbbbb.b.#
+#.b.b...b.b...b...b.........b.#
+#.bbbbb.b.bbb.bbb.b.bbbbb.bbb.#
+#.......b...b...b.b.b.....b...#
+#.bbbbbbbbb.bbb.b.bbb.bbbbb.bb#
+#.......b...b...b...b...b...b.#
+#bbbbbb.b.bb........bbb.b.bbb.#
+#.........b..g......b...b.b...#
+#bbbbbbbbbb...fff..bb.bbb.b.b.#
+..............fsf...b.b.....bv#
+#bbbbbbbbbbb..fff...b.bbbbbbbb#
+#.....b...b......g..b.........#
+#.bbbbb.b.b.........b.bbbbbbb.#
+#.......b...b.......b.b.......#
+#.bbbbbbbbbbbbbbbbbbb.b.bbbbb.#
+#.....b...........b...b...b...#
+#bbbb.b.bbbbbbb.bbb.bbbbb.b.bb#
+#...b.b.b.....b.........b.b...#
+#.b.b.bbb.bbb.bbbbbbbbbbb.bbb.#
+#.b.b...b.b.b.b.........b...b.#
+#.bbbbb.b.b.b.b.bbbbbbb.bbb.b.#
+#.........b.....b...........b.#
+#bbbbbbbbbbbbbbbbbbbbbbbbbbbbb#
+###############################

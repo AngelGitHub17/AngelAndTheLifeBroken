@@ -3,12 +3,24 @@
 # piece: Galerie ; 4 ; 12
 # piece: Salle à manger ; 20 ; 4
 # piece: Cuisine ; 20 ; 20
+# piece: Vers la salle de bal ; 4 ; 3
+# piece: Vers l'aile de service ; 21 ; 21
 # piece: Vers la serre ; 30 ; 18
-# cachette: 8 ; 28 ; 15 ; derrière les tonneaux de la cuisine
+# cachette: 6 ; 29 ; 14 ; derrière les tonneaux de la cuisine
+cachette 6 29 14 maison_cachette_cuisine
+# cachette: 7 ; 30 ; 8 ; dans le buffet de la salle à manger
+cachette 7 30 8 maison_cachette_buffet
+cachettes_total 28
 lieu: Maison d'Angel — Aile est
 theme manoir
 entree hall 1 11 droite
 entree serre 30 17 gauche
+entree bal 3 2 bas
+entree service 20 22 haut
+sortie 3 1 manoir_salle_bal galerie
+sortie 4 1 manoir_salle_bal galerie
+sortie 20 23 manoir_service cuisine
+sortie 21 23 manoir_service cuisine
 sortie 0 11 manoir_hall est
 sortie 0 12 manoir_hall est
 sortie 31 17 manoir_serre maison
@@ -27,7 +39,7 @@ panneau 7 16 maison_galerie_est_statue
 
 == grille
 ################################
-##Q###Q#####j#Q#j###i###j#Q#j###
+##QOO#Q#####j#Q#j###i###j#Q#j###
 #mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
 #mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
 #mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
@@ -49,4 +61,4 @@ kmmkkmmmm#############i#########
 #mmkkmmmm#,,,,,,,,,,,,,,,,,,,,e#
 #vmkkmmvm#,,,,,,,,,,,,,,,,,,,,e#
 #mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
-################################
+####################OO##########

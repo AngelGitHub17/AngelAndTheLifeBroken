@@ -1,7 +1,9 @@
 # Maison d'Angel — 6. La serre (jardin d'hiver)
 # PROPOSITION de Claude, à valider.
 # piece: Serre (jardin d'hiver) ; 12 ; 13
-# cachette: 4 ; 20 ; 6 ; au milieu des grandes plantes de la serre
+# cachette: 8 ; 20 ; 6 ; au milieu des grandes plantes de la serre
+cachette 8 20 6 maison_cachette_serre
+cachettes_total 28
 lieu: Maison d'Angel — Serre
 theme ecole
 exterieur

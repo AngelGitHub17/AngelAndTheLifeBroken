@@ -2,10 +2,16 @@
 # PROPOSITION de Claude, à valider.
 # piece: Cave ; 13 ; 12
 # piece: Escalier vers le hall ; 26 ; 4
-# cachette: 9 ; 20 ; 11 ; entre les rangées de tonneaux de la cave
+# piece: Vers l'entraînement ; 26 ; 12
+# cachette: 15 ; 21 ; 10 ; entre les rangées de tonneaux de la cave
+cachette 15 21 10 maison_cachette_cave
+cachettes_total 28
 lieu: Maison d'Angel — Cave
 ambiance poussiere
 entree hall 25 3 gauche
+entree entrainement 28 10 gauche
+sortie 29 10 manoir_entrainement cave
+sortie 29 11 manoir_entrainement cave
 sortie 26 2 manoir_hall cave
 sortie 27 2 manoir_hall cave
 panneau 3 5 maison_tonneaux_cave
@@ -25,8 +31,8 @@ panneau 13 2 maison_statue_cave
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
-#e,oooooooo,,,,oooooooo,,,,,,#
-#e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#e,oooooooo,,,,oooooooo,,,,,,,
+#e,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,,#
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,X#
 #e,,,,,,,,,,,,,,,,,,,,,,,,,,,#

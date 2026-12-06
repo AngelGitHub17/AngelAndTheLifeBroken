@@ -8,7 +8,7 @@
 #define CARTE_MAX_SORTIES 8
 #define CARTE_MAX_ENTREES 8
 #define CARTE_MAX_DECL 24
-#define CARTE_MAX_OBJETS 32
+#define CARTE_MAX_OBJETS 40
 
 typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
 
@@ -44,7 +44,7 @@ typedef struct {
     char evenement[NOM_MAX];
 } Declencheur;
 
-typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE } TypeObjet;
+typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE, OBJ_CACHETTE } TypeObjet;
 
 typedef struct {
     TypeObjet type;
@@ -55,6 +55,7 @@ typedef struct {
     char objet[48];           // objet obtenu (coffre)
     int heure, minute;        // porte à heure
     char code[8];             // porte à code
+    int num;                  // cachette : numéro (1 à cachettes_total)
 } ObjetCarte;
 
 typedef struct {
@@ -73,6 +74,7 @@ typedef struct {
     char au_chargement[NOM_MAX];   // événement lancé à l'arrivée sur la carte
     ObjetCarte objets[CARTE_MAX_OBJETS];
     int nb_objets;
+    int cachettes_total;      // maison d'Angel : nombre total de cachettes (v0.12)
     // énigme des interrupteurs (zone de test)
     char enigme_ordre[8];
     int porte_x, porte_y;

@@ -1,0 +1,46 @@
+# Maison d'Angel — 12. L'aile de service : buanderie, réserve, lingerie, chambre de service
+# PROPOSITION de Claude, à valider.
+# piece: Buanderie ; 5 ; 6
+# piece: Réserve ; 5 ; 15
+# piece: Couloir de service ; 13 ; 13
+# piece: Lingerie ; 22 ; 6
+# piece: Chambre de service ; 22 ; 16
+# cachette: 20 ; 22 ; 8 ; dans la lingerie, entre les armoires à linge
+cachette 20 22 8 maison_cachette_lingerie
+# cachette: 21 ; 3 ; 8 ; derrière les paniers de la buanderie
+cachette 21 3 8 maison_cachette_buanderie
+cachettes_total 28
+lieu: Maison d'Angel — Aile de service
+theme manoir
+entree cuisine 13 2 bas
+sortie 13 1 manoir_aile_est service
+sortie 14 1 manoir_aile_est service
+panneau 2 4 maison_service_bacs
+panneau 2 8 maison_service_paniers
+panneau 4 13 maison_service_reserve
+panneau 12 7 maison_service_table
+panneau 21 4 maison_service_linge
+panneau 24 13 maison_service_lit
+panneau 7 4 maison_service_caisses
+
+== grille
+############################
+####j######t#OO#t######j####
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,uu,,,X,#,,,,,,,,#,,rrrrr,#
+#,,,,,,X,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,#,,TTTT,,#,,,,,,,,#
+#,oo,,,,,#,,,,,,,,#,rrrrr,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+##########,,,,,,,,##########
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,eeeeee,#,,,,,,,,#,r,,,L,,#
+#,,,,,,,,#,,,,,,,,#,,,,,l,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,XX,,,o,#,,,,,,,,#,X,,,,,v#
+#,,,,,,,,#,,,v,,,,#,,,,,,,,#
+############################

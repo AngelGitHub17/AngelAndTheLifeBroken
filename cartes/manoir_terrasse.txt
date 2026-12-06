@@ -1,0 +1,38 @@
+# Maison d'Angel — 17. La terrasse, sur le toit de l'aile est
+# PROPOSITION de Claude, à valider.
+# piece: Terrasse (toit de l'aile est) ; 14 ; 12
+# cachette: 27 ; 18 ; 3 ; derrière les grands pots de la terrasse
+cachette 27 18 3 maison_cachette_terrasse
+cachettes_total 28
+lieu: Maison d'Angel — Terrasse
+theme ecole
+exterieur
+entree etage 1 8 droite
+sortie 0 8 manoir_etage terrasse
+sortie 0 9 manoir_etage terrasse
+panneau 13 8 maison_terrasse_fontaine
+panneau 14 9 maison_terrasse_fontaine
+panneau 8 16 maison_terrasse_vue
+panneau 20 16 maison_terrasse_vue
+panneau 11 12 maison_terrasse_banc
+panneau 11 5 maison_terrasse_statue
+
+== grille
+############################
+##j###j###j###j###j###j###j#
+#,,,,,,,,,,,,,,,,,,,,,,,,,v#
+#,,,,,,,,v,,,,,,,,v,,,,,,,,#
+#,,.a..,,,,,,,,,,,,,,.a..,,#
+#,,.A..,,,,s,,,,s,,,,.A..,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,FF,,,,,,,,,,,,#
+,,,,,,,,,,,,,FF,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,.a..,,,,g,,,,g,,,,.a..,,#
+#,,.A..,,,,,,,,,,,,,,.A..,,#
+#,,,,,,,,v,,,,,,,,v,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#GGGGGGGGGGGGGGGGGGGGGGGGGG#
+############################

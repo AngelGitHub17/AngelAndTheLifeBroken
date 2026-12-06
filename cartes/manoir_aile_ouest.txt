@@ -3,13 +3,22 @@
 # piece: Grand salon ; 10 ; 6
 # piece: Salle de musique ; 10 ; 16
 # piece: Galerie ; 27 ; 12
+# piece: Vers la bibliothèque ; 27 ; 21
 # piece: Vers le bureau d'Angel ; 27 ; 2
-# cachette: 6 ; 2 ; 2 ; derrière les grands rideaux du salon
-# cachette: 7 ; 4 ; 15 ; derrière le piano
+# cachette: 2 ; 6 ; 1 ; derrière les grands rideaux du salon
+cachette 2 6 1 maison_cachette_rideaux
+# cachette: 3 ; 6 ; 15 ; derrière le piano
+cachette 3 6 15 maison_cachette_piano
+# cachette: 4 ; 19 ; 6 ; dans l'armoire du salon
+cachette 4 19 6 maison_cachette_armoire_salon
+cachettes_total 28
 lieu: Maison d'Angel — Aile ouest
 theme manoir
 entree hall 30 11 gauche
 entree bureau 26 2 bas
+entree bibliotheque 26 22 haut
+sortie 26 23 manoir_bibliotheque galerie
+sortie 27 23 manoir_bibliotheque galerie
 sortie 31 11 manoir_hall ouest
 sortie 31 12 manoir_hall ouest
 sortie 26 1 manoir_bureau galerie
@@ -20,13 +29,11 @@ panneau 3 1 maison_rideaux
 panneau 10 5 maison_table_basse
 panneau 10 8 maison_canape
 panneau 5 15 maison_piano
-panneau 6 15 maison_piano
 panneau 1 16 maison_partitions
 panneau 24 1 maison_galerie_tableau_1
 panneau 29 1 maison_galerie_tableau_2
 panneau 24 7 maison_galerie_statue
 panneau 29 15 maison_galerie_statue_2
-panneau 19 6 maison_armoire_salon
 
 == grille
 ################################
@@ -52,4 +59,4 @@ panneau 19 6 maison_armoire_salon
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
 #mmmmmmmmmmmmmmmmsmmvm#vmmkkmmv#
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
-################################
+##########################OO####

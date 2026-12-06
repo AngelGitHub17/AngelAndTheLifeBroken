@@ -1,0 +1,39 @@
+# Maison d'Angel — 18. La salle d'entraînement (sous-sol)
+# PROPOSITION de Claude, à valider.
+# piece: Salle d'entraînement (sous-sol) ; 13 ; 15
+# cachette: 28 ; 25 ; 15 ; derrière les caisses de la salle d'entraînement
+cachette 28 25 15 maison_cachette_entrainement
+cachettes_total 28
+lieu: Maison d'Angel — Salle d'entraînement
+ambiance ames
+entree cave 1 9 droite
+sortie 0 9 manoir_cave entrainement
+sortie 0 10 manoir_cave entrainement
+panneau 11 7 maison_entr_cercle
+panneau 16 12 maison_entr_cercle
+panneau 22 8 maison_entr_mannequin
+panneau 22 11 maison_entr_mannequin_2
+panneau 26 5 maison_entr_armes
+panneau 8 5 maison_entr_pilier
+
+== grille
+############################
+####t#####t######t#####t####
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,oo,,,,,,,,,,,,,,,,,,,s,e#
+#,,,,,,,,,,,,,,,,,,,,,,,,,e#
+#,,,,,,,p,,,,,,,,,,p,,,,,,e#
+#,,,,,,,,,,,,,,,,,,,,,,,,,e#
+#,,,,,,,,,,RRRRRR,,,,,,,,,e#
+#,,,,,,,,,,R,,,,R,,,,,s,,,,#
+,,,,,,,,,,,R,,,,R,,,,,,,,,,#
+,,,,,,,,,,,R,,,,R,,,,,,,,,,#
+#,,,,,,,,,,R,,,,R,,,,,s,,,,#
+#,,,,,,,,,,RRRRRR,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,p,,,,,,,,,,p,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,X,#
+#,,,,s,,,,,,,,,,,,,,,,,,XX,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

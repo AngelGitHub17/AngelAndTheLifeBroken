@@ -820,6 +820,35 @@ static void changer_carte(const char *nom, const char *entree)
     chemin.actif = false;
 }
 
+// Maison d'Angel : Angel se cache dans une cachette tirée au hasard au début de
+// chaque session (0 = pas encore tirée, -1 = trouvé pendant cette session).
+static int cachette_session;
+static char indices_vus[24][NOM_MAX];   // lieux où l'indice a déjà été donné
+static int nb_indices_vus;
+
+static bool cachette_indice(void)
+{
+    if (carte.cachettes_total <= 0) return false;
+    if (cachette_session == 0) cachette_session = 1 + rand() % carte.cachettes_total;
+    if (cachette_session < 0) return false;
+    bool ici = false;
+    for (int i = 0; i < carte.nb_objets; i++)
+        if (carte.objets[i].type == OBJ_CACHETTE && carte.objets[i].num == cachette_session)
+            ici = true;
+    if (!ici) return false;
+    for (int i = 0; i < nb_indices_vus; i++)
+        if (!strcmp(indices_vus[i], carte.nom)) return false;
+    if (nb_indices_vus < 24)
+        snprintf(indices_vus[nb_indices_vus++], NOM_MAX, "%s", carte.nom);
+    return true;
+}
+
+static void cachette_nouvelle_session(void)
+{
+    cachette_session = 0;
+    nb_indices_vus = 0;
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
     if (!carte_charger(&carte, nom)) {
@@ -867,10 +896,13 @@ static void charger_carte(const char *nom, const char *entree)
     exploration_reprendre();
     if (carte.au_chargement[0])
         script_lancer(carte.au_chargement);
+    else if (cachette_indice())
+        dialogue_lancer("maison_indice", ETQ_PNJ);
 }
 
 void exploration_nouvelle_partie(const char *nom, const char *entree)
 {
+    cachette_nouvelle_session();
     temps_de_jeu = 0;
     chapitre_courant = 0;
     drapeaux_effacer();
@@ -977,6 +1009,14 @@ static bool utiliser_objet(int x, int y)
             script_lancer(o->evenement);
         else
             dialogue_lancer(o->scene, ETQ_PNJ);
+        return true;
+    case OBJ_CACHETTE:
+        if (o->num == cachette_session) {
+            cachette_session = -1;                // trouvé pour cette session
+            script_lancer("maison_angel_trouve");
+        } else {
+            dialogue_lancer(o->scene, ETQ_PNJ);
+        }
         return true;
     case OBJ_PORTE_CODE:
         clavier.actif = true;
@@ -1652,6 +1692,7 @@ static void sauvegarder(void)
 
 bool exploration_charger_sauvegarde(void)
 {
+    cachette_nouvelle_session();
     FILE *f = sauvegarde_ouvrir(false);
     if (!f) return false;
     char ligne[96], nom_carte[NOM_MAX] = "";

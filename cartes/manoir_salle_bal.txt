@@ -1,0 +1,45 @@
+# Maison d'Angel — 11. La salle de bal
+# PROPOSITION de Claude, à valider.
+# piece: Salle de bal ; 15 ; 11
+# piece: Estrade ; 16 ; 2
+# cachette: 18 ; 12 ; 3 ; derrière le piano de la scène
+cachette 18 12 3 maison_cachette_scene
+# cachette: 19 ; 29 ; 13 ; derrière une statue d'alcôve
+cachette 19 29 13 maison_cachette_alcove
+cachettes_total 28
+lieu: Maison d'Angel — Salle de bal
+theme manoir
+entree galerie 15 20 haut
+sortie 15 21 manoir_aile_est bal
+sortie 16 21 manoir_aile_est bal
+panneau 11 3 maison_bal_piano
+panneau 20 3 maison_bal_statue_scene
+panneau 2 9 maison_bal_alcove
+panneau 4 7 maison_bal_colonne
+panneau 15 1 maison_bal_tableaux
+panneau 16 1 maison_bal_tableaux
+panneau 2 1 maison_bal_fenetre
+
+== grille
+################################
+##j###j##t#####QQ#####t##j###j##
+#vMMMMMMMmmmmmmmmmmmmmmMMMMMMMv#
+#MMMMMMMMmmzzmmmmmmmsmmMMMMMMMM#
+#MMMMMMMMmmmmmmmmmmmmmmMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMpMMMpMMMpMMMpMMMpMMMpMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MsMMMMMMMMMMkkkkkkMMMMMMMMMMsM#
+#MMMMMMMMMMMMkkkkkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkkkkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkkkkkMMMMMMMMMMMM#
+#MsMMMMMMMMMMkkkkkkMMMMMMMMMMsM#
+#MMMMMMMMMMMMkkkkkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMpMMMpMMMpMMMpMMMpMMMpMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+#vMMMMMMMMMMMMMMMMMMMMMMMMMMMMv#
+#MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#
+###############OO###############

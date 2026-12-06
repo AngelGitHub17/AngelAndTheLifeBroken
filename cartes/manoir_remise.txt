@@ -1,0 +1,36 @@
+# Maison d'Angel — 13. La remise (dans le jardin)
+# PROPOSITION de Claude, à valider.
+# piece: Remise ; 12 ; 12
+# cachette: 22 ; 6 ; 12 ; derrière les caisses empilées de la remise
+cachette 22 6 12 maison_cachette_remise
+cachettes_total 28
+lieu: Maison d'Angel — Remise
+ambiance poussiere
+entree domaine 22 8 gauche
+sortie 23 8 manoir_domaine remise
+sortie 23 9 manoir_domaine remise
+panneau 1 8 maison_remise_outils
+panneau 4 4 maison_remise_caisses
+panneau 8 8 maison_remise_tonneaux
+panneau 16 7 maison_remise_statue
+panneau 12 9 maison_remise_etabli
+
+== grille
+########################
+####j#######t######j####
+#,,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,XX,,,,,,,,,,,,#
+#e,,XX,,,,,,,,,,,,,XX,,#
+#e,,X,,,,,,,,,o,,,,,,,,#
+#e,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,s,,,,,,#
+#e,,,,,,oo,,,,,,,,,,,,,,
+#e,,,,,,,,,,g,,,,,,,,,,,
+#e,,,,,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,,,,oo,,,,#
+#e,,,XX,,,,,,,,,,,,,,,,#
+#e,,,X,,,,,,,,,,,,,,,,,#
+#e,,,,,,,,,,,,XX,,,,,o,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

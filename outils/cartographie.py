@@ -158,7 +158,9 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave"]
+    ordre = ["domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
+             "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
+             "salle_armes", "terrasse", "entrainement"]
     cartes = {}
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
@@ -212,7 +214,7 @@ def main():
     col_w = [max(vignettes[i][1].width for i in range(c, len(vignettes), 3)) for c in range(3)]
     lignes = [vignettes[i:i + 3] for i in range(0, len(vignettes), 3)]
     lig_h = [max(v[1].height for v in l) for l in lignes]
-    legende_h = 70 + 22 * (len(toutes_cachettes) + 6)
+    legende_h = 70 + 22 * ((len(toutes_cachettes) + 1) // 2 + 6)
     W = marge * 2 + sum(col_w) + entre * 2
     H = 90 + sum(lig_h) + len(lignes) * (bandeau + entre) + legende_h
     plan = Image.new("RGB", (W, H), (26, 20, 36))
@@ -240,12 +242,16 @@ def main():
            font=p_petit, fill=(220, 220, 230))
     y += 22
     d.ellipse((marge, y + 1, marge + 16, y + 17), fill=(240, 70, 170))
-    d.text((marge + 24, y), "Cachettes possibles pour Angel (à toi de choisir laquelle) :", font=p_petit,
+    d.text((marge + 24, y), "Cachettes : au début de chaque session, Angel se cache dans l'une d'elles, "
+           "tirée au hasard. Une phrase d'indice s'affiche dans le lieu où il se trouve.", font=p_petit,
            fill=(220, 220, 230))
     y += 24
-    for (n, lieu, desc) in sorted(toutes_cachettes):
-        d.text((marge + 24, y), "%d — %s : %s" % (n, lieu, desc), font=p_petit, fill=(255, 200, 230))
-        y += 22
+    moitie = (len(toutes_cachettes) + 1) // 2
+    for i, (n, lieu, desc) in enumerate(sorted(toutes_cachettes)):
+        cx = marge + 24 + (W // 2 - marge) * (i >= moitie)
+        d.text((cx, y + 22 * (i % moitie)), "%d — %s : %s" % (n, lieu, desc), font=p_petit,
+               fill=(255, 200, 230))
+    y += 22 * moitie
     plan.save(os.path.join(RACINE, sortie))
     print("cartographie : %s (%d x %d)" % (sortie, W, H))
 

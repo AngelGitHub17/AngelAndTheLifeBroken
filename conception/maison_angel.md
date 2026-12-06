@@ -1,4 +1,4 @@
-# Maison d'Angel (chapitre 1) — PROPOSITION à valider
+# Maison d'Angel (chapitre 1) — PROPOSITION à valider (v0.12)
 
 Demande de DidiKaria (6 décembre 2026) : une maison **très, très grande**, pour
 qu'Angel puisse s'y cacher.
@@ -19,48 +19,51 @@ Plan : `conception/maison_angel_plan.png`. Cartes : `cartes/manoir_*.txt`, gén�
 - Seth et Angel discutent seul à seul.
 - Elior arrive quand le groupe repart.
 
-## Le plan proposé : 9 lieux
+## Demandes du 6 décembre 2026 (2e message)
 
-| N° | Lieu | Taille | Contenu |
-|---|---|---|---|
-| 1 | Le domaine | 32 × 28 | allée, fontaine, statues, jardins, cercle d'arrivée (téléportation) |
-| 2 | Grand hall | 32 × 24 | grand escalier, tapis royal, chevaliers, cristal de sauvegarde, escalier de la cave |
-| 3 | Aile ouest | 32 × 24 | grand salon (cheminée), salle de musique (piano), galerie de tableaux |
-| 4 | Bureau d'Angel | 28 × 20 | 12 rayonnages de livres sur ses pouvoirs, grand bureau, **porte du laboratoire** |
-| 5 | Aile est | 32 × 24 | salle à manger (table de 30 places), cuisine, galerie |
-| 6 | Serre | 26 × 20 | jardin d'hiver, plantes rares, fontaine |
-| 7 | Étage | 32 × 28 | chambre principale, dressing, salle de bain, 2 chambres d'amis, petit salon |
-| 8 | Grenier | 32 × 18 | bric-à-brac où l'on se faufile |
-| 9 | Cave | 30 × 20 | rangées de tonneaux |
+- « fait encore plus de pièces » : la maison passe de 9 à **18 lieux**.
+- « Angel peut et se cache aléatoirement au début de la session » : au début de chaque
+  session (nouvelle partie ou partie chargée), le jeu tire une des **28 cachettes**.
+  - Dans le lieu où il se cache, une phrase d'indice s'affiche à l'arrivée, une seule fois
+    par lieu et par session.
+  - Fouiller une cachette vide affiche une petite phrase.
+  - Fouiller la bonne lance l'événement `maison_angel_trouve`. Pour l'instant, c'est une
+    phrase provisoire : la scène (Seth fait sortir Angel, puis la discussion seul à seul)
+    attend ton texte.
+- « oui il peut dévoiler certains éléments » : les livres du bureau révèlent maintenant :
+  - le voyage dans le temps, sans qu'Angel soit le seul à en être capable ;
+  - les capacités acquises dans une branche précédente de l'Histoire ;
+  - « presque tous » les pouvoirs ;
+  - sa préférence pour les petits sorts, afin de se préserver ;
+  - sa nature d'ange et de démon ;
+  - les quatre couleurs de la magie.
 
-Au total, environ 7 300 cases. La prison entière en compte beaucoup moins.
+  Les livres ne disent rien sur la malédiction, la forme féminine, l'œil, Marie ou Elior.
 
-## Cachettes possibles (c'est toi qui choisis)
+## Les 18 lieux
 
-1. Le dressing, derrière les rangées d'armoires (étage).
-2. Le fond du grenier, derrière les vieilles armoires.
-3. Derrière le grand lit de la chambre principale.
-4. Au milieu des grandes plantes de la serre.
-5. Entre les rayonnages, au fond du bureau.
-6. Derrière les grands rideaux du salon.
-7. Derrière le piano.
-8. Derrière les tonneaux de la cuisine.
-9. Entre les tonneaux de la cave.
+| N° | Lieu | Accès |
+|---|---|---|
+| 1 | Domaine (extérieur) | arrivée |
+| 2 | Grand hall | domaine |
+| 3 | Aile ouest : grand salon, salle de musique, galerie | hall |
+| 4 | Bureau d'Angel (livres sur ses pouvoirs, **laboratoire scellé**) | aile ouest |
+| 5 | Aile est : salle à manger, cuisine, galerie | hall |
+| 6 | Serre | aile est |
+| 7 | Étage : chambre principale, dressing, salle de bain, 2 chambres d'amis, petit salon | hall |
+| 8 | Grenier | étage |
+| 9 | Cave | hall |
+| 10 | Grande bibliothèque | aile ouest |
+| 11 | Salle de bal | aile est |
+| 12 | Aile de service : buanderie, réserve, lingerie, chambre de service | cuisine |
+| 13 | Remise | domaine (ouest) |
+| 14 | Labyrinthe de haies | domaine (est) |
+| 15 | Observatoire (tour) | grenier |
+| 16 | Salle d'armes | étage (ouest) |
+| 17 | Terrasse (toit) | étage (est) |
+| 18 | Salle d'entraînement (sous-sol) | cave |
 
-## Livres du bureau
-
-Il y a 12 emplacements de livres. Les textes sont [TEXTE PROVISOIRE] et ne révèlent
-aucun secret. Ils parlent :
-- du temps et de ses paradoxes ;
-- des lignes de l'Histoire ;
-- d'un registre des voyageurs ;
-- des quatre couleurs de magie ;
-- de la magie angélique, démoniaque et de soin ;
-- de l'art d'utiliser des pouvoirs modestes ;
-- de livres interdits enchaînés ;
-- de carnets personnels.
-
-À corriger ou remplacer selon ce que tu veux dévoiler.
+La liste des 28 cachettes est sur le plan (`conception/maison_angel_plan.png`).
 
 ## Aperçu dans le jeu
 

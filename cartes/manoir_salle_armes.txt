@@ -1,0 +1,40 @@
+# Maison d'Angel — 16. La salle d'armes (étage, aile ouest)
+# PROPOSITION de Claude, à valider.
+# piece: Salle d'armes ; 13 ; 6
+# piece: Table de stratégie ; 13 ; 15
+# cachette: 26 ; 12 ; 16 ; derrière une armure de la salle d'armes
+cachette 26 12 16 maison_cachette_armure
+cachettes_total 28
+lieu: Maison d'Angel — Salle d'armes
+theme manoir
+entree etage 26 9 gauche
+sortie 27 9 manoir_etage armes
+sortie 27 10 manoir_etage armes
+panneau 3 3 maison_armes_armure
+panneau 21 16 maison_armes_armure_2
+panneau 1 8 maison_armes_epees
+panneau 1 14 maison_armes_boucliers
+panneau 13 12 maison_armes_table
+panneau 5 1 maison_armes_trophee
+
+== grille
+############################
+##j##Q###Q###tt###Q###Q##j##
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#emsmmsmmsmmsmmsmmsmmsmmsmv#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emkkkkkkkkkkkkkkkkkkkkkkkkk
+#emkkkkkkkkkkkkkkkkkkkkkkkkk
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmTTTTTTmmmmmmmmmm#
+#emmmmmmmmmTTTTTTmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emsmmsmmsmmsmmsmmsmmsmmsmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmv#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+############################

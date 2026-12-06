@@ -5,6 +5,9 @@
 # piece: Vers l'aile ouest ; 2 ; 12
 # piece: Vers l'aile est ; 29 ; 12
 # piece: Escalier de la cave ; 29 ; 21
+# cachette: 1 ; 28 ; 21 ; dans l'armoire près de l'escalier de la cave
+cachette 1 28 21 maison_cachette_hall
+cachettes_total 28
 lieu: Maison d'Angel — Grand hall
 theme manoir
 entree domaine 15 22 haut

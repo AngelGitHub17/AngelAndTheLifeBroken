@@ -4,17 +4,32 @@
 # piece: Chambre principale ; 16 ; 8
 # piece: Dressing ; 26 ; 7
 # piece: Couloir de l'étage ; 9 ; 14
+# piece: ← Salle d'armes ; 4 ; 13
+# piece: Terrasse → ; 27 ; 13
 # piece: Chambre d'amis ; 7 ; 17
 # piece: Chambre d'amis ; 24 ; 17
 # piece: Petit salon ; 7 ; 23
 # piece: Escalier du grenier ; 28 ; 23
 # piece: Vers le hall ; 15 ; 24
-# cachette: 1 ; 27 ; 7 ; dans le dressing, derrière les rangées d'armoires
-# cachette: 3 ; 17 ; 6 ; derrière le grand lit de la chambre
+# cachette: 9 ; 27 ; 6 ; dans le dressing, derrière les rangées d'armoires
+cachette 9 27 6 maison_cachette_dressing
+# cachette: 10 ; 16 ; 4 ; derrière le grand lit de la chambre
+cachette 10 16 4 maison_cachette_lit
+# cachette: 11 ; 12 ; 16 ; dans l'armoire d'une chambre d'amis
+cachette 11 12 16 maison_cachette_chambre_amis
+# cachette: 12 ; 4 ; 4 ; derrière la baignoire
+cachette 12 4 4 maison_cachette_baignoire
+cachettes_total 28
 lieu: Maison d'Angel — Étage
 theme manoir
 entree hall 15 24 haut
 entree grenier 27 24 gauche
+entree armes 1 13 droite
+entree terrasse 30 13 gauche
+sortie 0 13 manoir_salle_armes etage
+sortie 0 14 manoir_salle_armes etage
+sortie 31 13 manoir_terrasse etage
+sortie 31 14 manoir_terrasse etage
 sortie 15 26 manoir_hall escalier
 sortie 16 26 manoir_hall escalier
 sortie 29 25 manoir_grenier etage
@@ -47,8 +62,8 @@ panneau 6 24 maison_petit_salon_canape
 #mmmmmmmmm#vmmmmmmmmmv#mmmmmmmm#
 #mmmmmmmmm#mmmmmmmmmmm#mmmmmmmm#
 #####m#########mm#########m#####
-#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
-#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 ######m########kk#######m#######
 #mmLmmmmmmmmrm#kk#mrmmmmmmmmLmm#
 #mmlmmmmmmmmmm#kk#mmmmmmmmmmlmm#

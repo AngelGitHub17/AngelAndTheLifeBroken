@@ -179,6 +179,17 @@ static void ligne_objet(Carte *c, char *ligne)
         c->porte_y = atoi(m[4]);
         copier(c->scene_ok, m[6], sizeof(c->scene_ok));
         copier(c->scene_erreur, m[8], sizeof(c->scene_erreur));
+    } else if (!strcmp(m[0], "cachettes_total") && n >= 2) {
+        c->cachettes_total = atoi(m[1]);
+    } else if (!strcmp(m[0], "cachette") && n >= 5) {
+        // cachette N X Y SCENE : Angel peut s'y cacher (tirée au hasard à chaque session)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_CACHETTE;
+        o->num = atoi(m[1]);
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->scene, m[4], sizeof(o->scene));
     } else if ((!strcmp(m[0], "coffre") && n >= 6) || (!strcmp(m[0], "panneau") && n >= 4)
                || (!strcmp(m[0], "porte_heure") && n >= 7)
                || (!strcmp(m[0], "porte_code") && n >= 6)) {

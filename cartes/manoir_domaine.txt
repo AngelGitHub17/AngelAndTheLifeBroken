@@ -2,11 +2,20 @@
 # PROPOSITION de Claude, à valider. Arrivée par la Carte de Téléportation.
 # piece: Domaine — allée et jardins ; 15 ; 18
 # piece: Fontaine ; 15 ; 6
+# piece: Vers la remise ; 3 ; 15
+# piece: Vers le labyrinthe ; 28 ; 15
 # piece: Arrivée (téléportation) ; 15 ; 25
+cachettes_total 28
 lieu: Maison d'Angel — Le domaine
 exterieur
 entree arrivee 15 22 haut
 entree maison 15 2 bas
+entree remise 1 13 droite
+entree labyrinthe 30 13 gauche
+sortie 0 13 manoir_remise domaine
+sortie 0 14 manoir_remise domaine
+sortie 31 13 manoir_labyrinthe domaine
+sortie 31 14 manoir_labyrinthe domaine
 sortie 15 1 manoir_hall domaine
 sortie 16 1 manoir_hall domaine
 # APERÇU (à retirer quand l'histoire y mènera) : le cercle ramène à la Zone de test
@@ -35,8 +44,8 @@ panneau 12 12 maison_banc
 #...ffffff.,,,,,,,,,,.ffffff...#
 #.............,,,,.............#
 #...........g.,,,,.g...........#
-#..,,,,,,,,,,,,,,,,,,,,,,,,,,..#
-#..,,,,,,,,,,,,,,,,,,,,,,,,,,..#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #...........g.,,,,.g...........#
 #...ffffff....,,,,....ffffff...#
 #...ffffff....,,,,....ffffff...#

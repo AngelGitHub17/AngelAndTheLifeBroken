@@ -254,3 +254,12 @@ si_pas prologue_fini
 dialogue prologue_depart
 drapeau prologue_fini
 aller prison_1_parvis depart
+
+# --- Maison d'Angel (v0.12) -------------------------------------------
+# Angel se cache dans une cachette tirée au hasard au début de chaque session
+# (commande « cachette » des cartes manoir_*). Quand on la trouve :
+# [TEXTE PROVISOIRE] : la vraie scène (Seth fait sortir Angel de sa cachette, puis
+# Seth et Angel parlent seul à seul) attend le texte de DidiKaria.
+== maison_angel_trouve
+secousse 12
+dialogue maison_angel_trouve

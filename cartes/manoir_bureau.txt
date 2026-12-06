@@ -3,7 +3,9 @@
 # laboratoire (on y aura accès plus tard : porte scellée). Plan : PROPOSITION.
 # piece: Bureau d'Angel (livres sur ses pouvoirs) ; 13 ; 14
 # piece: Accès au laboratoire (scellé) ; 25 ; 2
-# cachette: 5 ; 21 ; 13 ; entre les rayonnages, au fond du bureau
+# cachette: 5 ; 21 ; 12 ; entre les rayonnages, au fond du bureau
+cachette 5 21 12 maison_cachette_bureau
+cachettes_total 28
 lieu: Maison d'Angel — Bureau
 theme manoir
 ambiance poussiere
