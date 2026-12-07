@@ -11,10 +11,13 @@ sortie 14 4 manoir_domaine arrivee
 # APERÇU v0.14 : cercle de runes vers le monde 1 (Archipel de Brumevent)
 entree brumevent 13 2 gauche
 sortie 14 2 brumevent_quai arrivee
+# APERÇU v0.17 : cercle de runes vers le monde 2 (Forêt de Cendrelune)
+entree cendrelune 12 2 bas
+sortie 12 1 cendrelune_lisiere arrivee
 
 == grille
 ####t######t####
-#.....b......fb#
+#.....b.....Rfb#
 #.f...........R#
 #........1.....#
 #.............R#

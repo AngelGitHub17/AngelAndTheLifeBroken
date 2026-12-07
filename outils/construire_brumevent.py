@@ -92,6 +92,9 @@ entree arrivee 10 11 bas
 entree village 21 9 gauche
 sortie 25 9 brumevent_village quai
 sortie 25 10 brumevent_village quai
+# v0.17 : après l'ancre, le cercle mène au monde 2 (Forêt de Cendrelune)
+si ancre_1 sortie 10 9 cendrelune_lisiere arrivee
+si ancre_1 sortie 11 9 cendrelune_lisiere arrivee
 # APERÇU depuis la Zone de test uniquement : la petite rune de l'ouest y ramène
 si demo_intro tuile 3 8 R
 si demo_intro sortie 3 8 demo brumevent

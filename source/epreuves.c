@@ -20,6 +20,9 @@ static struct {
     int angle;                // 0..359
     int sx, sy;               // dernière position du stylet
     bool micro;
+    // flamme
+    int chaleur;              // 0..1000
+    bool tenu;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -150,6 +153,37 @@ static void dessiner_souffle_cadre(void)
     dessiner_moulin();
 }
 
+static void dessiner_flamme(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(16, 18, 30));
+    int c = E.chaleur;
+    // la braise grossit et rougit avec la chaleur
+    int r = 10 + c / 60;
+    u16 coul = c < 400 ? COUL(120, 40, 20) : c < 700 ? COUL(220, 90, 30) : c <= 880 ? COUL(255, 180, 60)
+             : COUL(255, 250, 200);
+    disque(s, 128, 112, r + 4, COUL(40, 20, 16));
+    disque(s, 128, 112, r, coul);
+    if (c >= 700 && c <= 880)
+        for (int k = 0; k < 6; k++)
+            disque(s, 128 + (k - 3) * 6, 112 - r - 4 - ((E.t / 3 + k * 5) % 10), 2, COUL(255, 220, 100));
+    // jauge de chaleur avec la zone verte
+    surf_rect(s, 56, 160, 144, 10, COUL(40, 40, 60));
+    surf_rect(s, 56 + 144 * 700 / 1000, 160, 144 * 180 / 1000, 10, COUL(90, 200, 90));
+    surf_rect(s, 56, 162, 144 * c / 1000, 6, coul);
+}
+
+static void dessiner_flamme_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Léo attise la flamme", COUL(190, 90, 30), COUL(100, 40, 16), false);
+    texte_centre(s, 128, 28, "Maintiens le stylet sur la braise (ou A)...", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "... et lâche quand la chaleur est dans le vert !", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_flamme();
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -162,6 +196,8 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_FLAMME) {
+        dessiner_flamme_cadre();
     } else {
         E.micro = soundMicRecord(tampon_micro, sizeof(tampon_micro), MicFormat_8Bit, 8000,
                                  micro_rappel) != 0;
@@ -217,6 +253,30 @@ int epreuve_maj(void)
                          COUL(255, 200, 160), UI_FOND_BAS, 1);
             E.message = 90;
         }
+        return 0;
+    }
+
+    if (E.type == EPREUVE_FLAMME) {
+        bool tient = (entrees.maintenues & KEY_A)
+                     || (entrees.stylet && entrees.ty > 56 && entrees.ty < 156);
+        if (tient) {
+            E.tenu = true;
+            E.chaleur += 9;
+            if (E.chaleur > 1000) {          // trop fort : la braise s'étouffe
+                E.chaleur = 0;
+                E.tenu = false;
+                dessiner_flamme_cadre();
+                texte_centre(&ecran_bas, 128, 140, "Trop fort ! La braise s'étouffe...",
+                             COUL(255, 200, 160), UI_FOND_BAS, 1);
+            }
+        } else if (E.tenu) {
+            E.tenu = false;
+            if (E.chaleur >= 700 && E.chaleur <= 880) return fin(1);
+            E.chaleur = E.chaleur / 2;
+        } else if (E.chaleur > 0) {
+            E.chaleur -= 3;
+        }
+        if (E.t % 2 == 0) dessiner_flamme();
         return 0;
     }
 

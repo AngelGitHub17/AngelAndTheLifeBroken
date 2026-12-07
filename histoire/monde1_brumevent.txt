@@ -293,8 +293,11 @@
 [Élina|sourire] On reviendra. Promis.
 
 == bv_fin_partie
-[] Le monde 1 est terminé pour l'instant. La suite (le monde 2, la Forêt de Cendrelune) arrivera dans une prochaine version.
-[] Vous pouvez continuer à vous promener dans l'archipel.
+[Angel] La deuxième ancre… Je la sens. Une forêt, très loin d'ici. Il y fait nuit, et il n'y fait que nuit.
+[Léo|sourire] Une forêt plongée dans le noir ? Alors c'est mon tour de briller !
+[Seth|sourire] Tu entends ça, petit feu follet ? On compte sur toi.
+[Xavier] Le cercle de l'île du phare nous y mènera. Préparez-vous bien avant de partir.
+[] (Le cercle de pierres de l'île du Cercle mène maintenant à la Forêt de Cendrelune.)
 
 # =============================================================================
 #  v0.15 — Quêtes, énigmes des Ventois et nouveaux lieux (PROPOSITIONS)

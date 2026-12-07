@@ -216,6 +216,7 @@ static int bloc_a(int x, int y)
     char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
     bool ecole = carte.theme == THEME_ECOLE, manoir = carte.theme == THEME_MANOIR;
     bool brume = carte.theme == THEME_BRUMEVENT;
+    bool nuit = carte.theme == THEME_CENDRELUNE;
     switch (c) {
     case 'Y': return T_ESCALIER;
     case 'L': return T_LIT_HAUT;
@@ -230,6 +231,7 @@ static int bloc_a(int x, int y)
     case 'D': return T_PORTE_FERMEE;
     case 'O': return T_PORTE_OUVERTE;
     case '~':
+        if (nuit) return T_C_MARAIS;
         if (brume) {      // mer de nuages ; dessous rocheux des îles
             char h = case_de(x, y - 1);
             if (y > 0 && h != '~' && h != '%' && h != '_' && h != '=' && h != ':')
@@ -267,8 +269,16 @@ static int bloc_a(int x, int y)
     case '}': return T_B_CERF_VOLANT;
     case '(': return T_B_FLOCON;
     case ')': return T_B_CHAPEAU;
-    case 'b': return T_BUISSON;
-    case 'f': return variante(x, y, 2) ? T_HERBE_FLEURS_2 : T_HERBE_FLEURS;
+    case 'b': return nuit ? T_C_BUISSON : T_BUISSON;
+    case 'f': return nuit ? T_C_HERBE_FLEURS : variante(x, y, 2) ? T_HERBE_FLEURS_2 : T_HERBE_FLEURS;
+    case ';': return T_C_CHAMPI;
+    case '<': return T_C_BRASERO;
+    case '>': return T_C_BRASERO_ALLUME;
+    case '?': return T_C_BRUME;
+    case '|': return T_C_LANTERNE;
+    case ']': return T_C_RONCES;
+    case '[': return T_C_SOUCHE;
+    case '+': return T_C_NENUPHAR;
     case 'S': return T_CRISTAL;
     case 'e': return ecole ? T_E_ETAGERE : T_ETAGERE;
     case 'X': return T_CAISSE;
@@ -278,8 +288,8 @@ static int bloc_a(int x, int y)
     case 'd': return T_BUREAU;
     case 'g': return T_BANC;
     case 'G': return T_GRILLE;
-    case 'A': return T_ARBRE_BAS;
-    case 'a': return T_ARBRE_HAUT;
+    case 'A': return nuit ? T_C_ARBRE_BAS : T_ARBRE_BAS;
+    case 'a': return nuit ? T_C_ARBRE_HAUT : T_ARBRE_HAUT;
     case 'F': {   // fontaine 2 x 2 : le quart dépend des cases voisines
         bool g = case_de(x - 1, y) == 'F', h = case_de(x, y - 1) == 'F';
         return h ? (g ? T_FONTAINE_BD : T_FONTAINE_BG) : (g ? T_FONTAINE_HD : T_FONTAINE_HG);
@@ -301,9 +311,9 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return brume ? T_B_MUR_DESSUS : manoir ? T_M_MUR_DESSUS
+        if (!face) return (brume || nuit) ? T_B_MUR_DESSUS : manoir ? T_M_MUR_DESSUS
                                  : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
-        if (brume) {      // intérieurs de Brumevent : murs de planches
+        if (brume || nuit) {   // intérieurs de Brumevent et de l'Arbre-Cendre : bois
             if (c == 'j') return T_MUR_BOIS_FENETRE;
             if (c == 't') return T_B_MUR_LANTERNE;
             if (c == 'q') return T_PLAQUE;
@@ -341,6 +351,8 @@ static int bloc_a(int x, int y)
             return ombre ? T_E_DALLE_OMBRE : variante(x, y, 2) ? T_E_DALLE_2 : T_E_DALLE_1;
         if (brume)
             return variante(x, y, 2) ? T_B_SOL_2 : T_B_SOL_1;
+        if (nuit)
+            return variante(x, y, 2) ? T_C_SOL_2 : T_C_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
         if (ombre) return T_SOL_OMBRE;
         // l'herbe déborde sur les bords du chemin
@@ -357,6 +369,10 @@ static int bloc_a(int x, int y)
         }
         static const int SOLS[6] = { T_SOL_1, T_SOL_1, T_SOL_2, T_SOL_3, T_SOL_2, T_SOL_FISSURE };
         return SOLS[variante(x, y, 6)];
+    }
+    if (nuit) {
+        static const int CH[3] = { T_C_HERBE_1, T_C_HERBE_2, T_C_HERBE_3 };
+        return CH[variante(x, y, 3)];
     }
     if (ombre) return T_HERBE_OMBRE;
     static const int HERBES[4] = { T_HERBE_1, T_HERBE_2, T_HERBE_3, T_HERBE_4 };
@@ -404,7 +420,7 @@ static bool bloquant(int x, int y)
     if (c == 'L' || c == 'l' || c == 'T' || c == 'n' || c == 'r' || c == 'z' || c == 'v'
         || c == 'u' || c == 'o')
         return true;   // mobilier de la maison d'Angel
-    if (strchr("_%@&$*^-ZIUWV{}()", c))
+    if (strchr("_%@&$*^-ZIUWV{}();<>?|][", c))
         return true;   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
     if (rencontre_en(x, y) >= 0)
@@ -517,15 +533,91 @@ static void toast(const char *msg)
     toast_duree = 150;
 }
 
-static const Bouton b_menu_console = { 8, 156, 78, 30, "Console", ICONE_AUCUNE };
-static const Bouton b_menu_titre = { 90, 156, 76, 30, "Titre", ICONE_AUCUNE };
-static const Bouton b_menu_retour = { 170, 156, 78, 30, "Retour", ICONE_AUCUNE };
+static const Bouton b_menu_console = { 6, 156, 58, 30, "Console", ICONE_AUCUNE };
+static const Bouton b_menu_equipe = { 68, 156, 66, 30, "Équipe", ICONE_ETOILE };
+static const Bouton b_menu_titre = { 138, 156, 54, 30, "Titre", ICONE_AUCUNE };
+static const Bouton b_menu_retour = { 196, 156, 54, 30, "Retour", ICONE_AUCUNE };
+
+// --- v0.17 : choix des 3 héros qui combattent ---------------------------------
+static Personnage equipe_combat[3];
+static int nb_equipe_combat;          // 0 : automatique (le chef + les 2 premiers)
+static bool menu_equipe;
+static const Bouton b_eq_valider = { 176, 162, 74, 26, "Valider", ICONE_AUCUNE };
+static const Bouton b_eq_effacer = { 6, 162, 74, 26, "Effacer", ICONE_AUCUNE };
+
+static Bouton tuile_membre(int i)
+{
+    Bouton b = { 6 + (i % 3) * 82, 44 + (i / 3) * 38, 80, 36, "", 0 };
+    return b;
+}
+
+int exploration_groupe_complet(Personnage *out, int max);
+
+static int rang_equipe(Personnage p)
+{
+    for (int i = 0; i < nb_equipe_combat; i++) if (equipe_combat[i] == p) return i;
+    return -1;
+}
+
+static void dessiner_menu_equipe(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Équipe de combat", COUL(170, 60, 80), COUL(90, 24, 44), true);
+    texte_centre(s, 128, 28, "Choisis 3 héros : touche A, B puis X", UI_TEXTE, UI_FOND_HAUT, 1);
+    Personnage tous[9];
+    int n = exploration_groupe_complet(tous, 9);
+    static const char *const L[3] = { "A", "B", "X" };
+    for (int i = 0; i < n; i++) {
+        Bouton b = tuile_membre(i);
+        int r = rang_equipe(tous[i]);
+        StylePanneau st = r >= 0 ? PANNEAU_ROUGE : PANNEAU_SOMBRE;
+        ui_panneau(s, b.x, b.y, b.w, b.h, st);
+        u16 fond = ui_couleur_panneau(st);
+        ui_portrait(s, b.x + 5, b.y + 6, tous[i], false);
+        ui_texte_contour(s, b.x + 32, b.y + 4, perso_nom(tous[i]), UI_OR, COUL(10, 8, 18), 1);
+        char buf[16];
+        snprintf(buf, sizeof(buf), "Nv %d", equipe_niveau(tous[i]));
+        texte(s, b.x + 32, b.y + 20, buf, -1, UI_TEXTE_DOUX, fond, 1);
+        if (r >= 0) {
+            surf_rect(s, b.x + 60, b.y + 18, 16, 14, COUL(250, 220, 90));
+            texte_centre(s, b.x + 68, b.y + 19, L[r], COUL(30, 20, 10), COUL(250, 220, 90), 1);
+        }
+    }
+    bouton_dessiner(s, &b_eq_effacer, false);
+    bouton_dessiner(s, &b_eq_valider, false);
+}
+
+static void toucher_menu_equipe(int x, int y)
+{
+    Personnage tous[9];
+    int n = exploration_groupe_complet(tous, 9);
+    if (bouton_touche(&b_eq_effacer, x, y)) { nb_equipe_combat = 0; dessiner_menu_equipe(); return; }
+    if (bouton_touche(&b_eq_valider, x, y)) { menu_equipe = false; return; }
+    for (int i = 0; i < n; i++) {
+        Bouton b = tuile_membre(i);
+        if (!bouton_touche(&b, x, y)) continue;
+        int r = rang_equipe(tous[i]);
+        if (r >= 0) {
+            for (int k = r; k < nb_equipe_combat - 1; k++) equipe_combat[k] = equipe_combat[k + 1];
+            nb_equipe_combat--;
+        } else if (nb_equipe_combat < 3) {
+            equipe_combat[nb_equipe_combat++] = tous[i];
+        }
+        dessiner_menu_equipe();
+        return;
+    }
+}
 
 static void dessiner_menu(void)
 {
     Surface *s = &ecran_bas;
     if (menu_console) {
         infos_dessiner(s, "Touche l'écran pour revenir");
+        return;
+    }
+    if (menu_equipe) {
+        dessiner_menu_equipe();
         return;
     }
     ui_fond(s);
@@ -551,6 +643,7 @@ static void dessiner_menu(void)
     snprintf(buf, sizeof(buf), "Coffres : %d / %d", vus_c, coffres);
     texte(s, 168, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
     bouton_dessiner(s, &b_menu_console, false);
+    bouton_dessiner(s, &b_menu_equipe, false);
     bouton_dessiner(s, &b_menu_titre, false);
     bouton_dessiner(s, &b_menu_retour, false);
 }
@@ -763,7 +856,9 @@ static void ambiance_choisir(void)
 {
     int h = heure_reelle();
     amb_heure = h;
-    if (carte.exterieur) {
+    if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
+        lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.exterieur) {
         if (h >= 21 || h < 5)       lumiere_lieu(120, 136, 200);   // nuit
         else if (h < 7)             lumiere_lieu(220, 196, 214);   // aube
         else if (h < 17)            lumiere_lieu(256, 256, 256);   // jour
@@ -1020,6 +1115,7 @@ void exploration_nouvelle_partie(const char *nom, const char *entree)
 {
     cachette_nouvelle_session();
     equipe_nouvelle_partie();
+    nb_equipe_combat = 0;
     temps_de_jeu = 0;
     chapitre_courant = 0;
     drapeaux_effacer();
@@ -1098,12 +1194,15 @@ static ObjetCarte *objet_en(int x, int y)
 // v0.14 : mini-jeu en cours (portail de Kaël, moulin)
 static ObjetCarte *objet_epreuve;
 
-static bool kael_present(void)
+static bool membre_present(Personnage p)
 {
+    if (chef == p) return true;
     for (int k = 0; k < nb_groupe; k++)
-        if (groupe[k] == P_KAEL) return true;
+        if (groupe[k] == p) return true;
     return false;
 }
+
+static bool kael_present(void) { return membre_present(P_KAEL); }
 
 static ObjetCarte *portail_jumeau(ObjetCarte *o)
 {
@@ -1184,12 +1283,14 @@ static bool utiliser_objet(int x, int y)
         }
         return true;
     case OBJ_MOULIN:
-        snprintf(f, sizeof(f), "moulin_%s", o->id);
+        snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : "moulin_%s", o->id);
         if (drapeau(f)) {
             dialogue_lancer(o->scene, ETQ_PNJ);
+        } else if (o->code[0] == 'F' && !membre_present(P_LEO)) {
+            dialogue_lancer("brasero_sans_leo", ETQ_PNJ);
         } else {
             objet_epreuve = o;
-            epreuve_lancer(EPREUVE_SOUFFLE, 0);
+            epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : EPREUVE_SOUFFLE, 0);
         }
         return true;
     case OBJ_CACHETTE:
@@ -1323,9 +1424,15 @@ void exploration_regler_combat(void)
 {
     combat_regler(carte.ennemi_nom, carte.ennemi_pv);
     if (rencontre_active >= 0) combat_regler_groupe(carte.rencontres[rencontre_active].groupe);
-    Personnage eq[3];
-    int n = exploration_groupe_complet(eq, 3);
-    combat_regler_equipe(eq, n);
+    // équipe choisie dans le menu (si ses membres sont toujours là), sinon automatique
+    Personnage tous[12], eq[3];
+    int n = exploration_groupe_complet(tous, 12), k = 0;
+    for (int i = 0; i < nb_equipe_combat; i++)
+        for (int j = 0; j < n; j++)
+            if (tous[j] == equipe_combat[i] && k < 3) eq[k++] = tous[j];
+    for (int j = 0; j < n && k < 3 && nb_equipe_combat == 0; j++) eq[k++] = tous[j];
+    if (k == 0) { eq[0] = tous[0]; k = 1; }
+    combat_regler_equipe(eq, k);
 }
 
 void exploration_apres_victoire(void)
@@ -1882,7 +1989,7 @@ ResultatExplo exploration_maj(void)
                 traverser_portail(o);
                 dialogue_lancer("portail_relie", ETQ_PNJ);
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
-                snprintf(f, sizeof(f), "moulin_%s", o->id);
+                snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : "moulin_%s", o->id);
                 drapeau_lever(f);
                 exploration_reprendre();
                 script_lancer(o->evenement);
@@ -1931,6 +2038,10 @@ ResultatExplo exploration_maj(void)
         if (panneau_infos) {
             if (menu_console) {
                 menu_console = false;
+            } else if (menu_equipe) {
+                toucher_menu_equipe(entrees.tx, entrees.ty);
+            } else if (bouton_touche(&b_menu_equipe, entrees.tx, entrees.ty)) {
+                menu_equipe = true;
             } else if (bouton_touche(&b_menu_console, entrees.tx, entrees.ty)) {
                 menu_console = true;
             } else if (bouton_touche(&b_menu_retour, entrees.tx, entrees.ty)) {
@@ -1942,7 +2053,7 @@ ResultatExplo exploration_maj(void)
             dessiner_panneau();
         } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {
             panneau_infos = true;
-            menu_console = false;
+            menu_console = false; menu_equipe = false;
             chemin.actif = false;
             dessiner_panneau();
         } else if (bouton_touche(&b_agir, entrees.tx, entrees.ty)) {
@@ -1956,7 +2067,7 @@ ResultatExplo exploration_maj(void)
         chemin.actif = false;
     if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
         panneau_infos = !panneau_infos;
-        menu_console = false;
+        menu_console = false; menu_equipe = false;
         chemin.actif = false;
         dessiner_panneau();
     } else if (panneau_infos && (entrees.appuis & KEY_B)) {
@@ -2024,6 +2135,8 @@ static void sauvegarder(void)
     for (int i = 0; i < sac_nb(); i++)
         fprintf(f, "objet %s\n", sac_objet(i));
     equipe_ecrire(f);
+    for (int i = 0; i < nb_equipe_combat; i++)
+        fprintf(f, "combat_equipe %d\n", (int)equipe_combat[i]);
     bool ok = fclose(f) == 0;
     toast(ok ? "Partie sauvegardée" : "Erreur pendant la sauvegarde");
 }
@@ -2038,6 +2151,7 @@ bool exploration_charger_sauvegarde(void)
     drapeaux_effacer();
     sac_vider();
     equipe_nouvelle_partie();          // anciennes sauvegardes : niveau 1, soignés
+    nb_equipe_combat = 0;
     nb_groupe = 0;
     chef = P_XAVIER;
     while (fgets(ligne, sizeof(ligne), f)) {
@@ -2051,6 +2165,8 @@ bool exploration_charger_sauvegarde(void)
             groupe[nb_groupe++] = atoi(ligne + 7);
         else if (!strncmp(ligne, "drapeau ", 8)) drapeau_lever(ligne + 8);
         else if (!strncmp(ligne, "objet ", 6)) sac_ajouter(ligne + 6);
+        else if (!strncmp(ligne, "combat_equipe ", 14) && nb_equipe_combat < 3)
+            equipe_combat[nb_equipe_combat++] = atoi(ligne + 14);
         else equipe_lire_ligne(ligne);
     }
     fclose(f);

@@ -198,7 +198,8 @@ static void ligne_objet(Carte *c, char *ligne)
     } else if (!strcmp(m[0], "theme") && n >= 2) {
         c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE
                  : !strcmp(m[1], "manoir") ? THEME_MANOIR
-                 : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT : THEME_PRISON;
+                 : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT
+                 : !strcmp(m[1], "cendrelune") ? THEME_CENDRELUNE : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -231,6 +232,17 @@ static void ligne_objet(Carte *c, char *ligne)
         o->type = OBJ_EXAMINER;
         o->x = atoi(m[1]); o->y = atoi(m[2]);
         copier(o->evenement, m[3], sizeof(o->evenement));
+    } else if (!strcmp(m[0], "brasero") && n >= 5) {
+        // brasero ID X Y EVENEMENT [SCENE] : Léo l'allume (v0.17)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_MOULIN;
+        o->code[0] = 'F';
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->evenement, m[4], sizeof(o->evenement));
+        copier(o->scene, n >= 6 ? m[5] : "brasero_allume", sizeof(o->scene));
     } else if ((!strcmp(m[0], "portail") && n >= 4) || (!strcmp(m[0], "moulin") && n >= 5)) {
         // portail ID X Y : deux pierres de même ID se relient (Kaël trace le portail)
         // moulin ID X Y EVENEMENT [SCENE] : souffler pour le faire tourner

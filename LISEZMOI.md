@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.16
+## Contenu de la démo technique v0.17
 
 | Élément | État |
 |---|---|
@@ -79,6 +79,9 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | Moteur : questions à choix multiples (`choix`), objets à examiner qui lancent un événement (`examiner`), conditions sur le sac (`arreter_si_pas_objet`, `retirer_objet`) et sur un nombre de drapeaux (`arreter_si_moins`), intérieurs en bois | ✅ v0.15 |
 | **Combat d'équipe** (PROPOSITION) : 3 héros (le chef + les 2 premiers du groupe) contre 1 à 3 ennemis, ordre selon la vitesse ; Attaque / Sort / Objet / Fuir ; **attaque en rythme** (toucher quand le cercle passe sur la cible, « Excellent » = enchaînement) ; **parade** au bon moment ; un sort par personnage (Lumière, Distorsion, Flammèche, Voile d'ombre, Soin, Éclat, Petit sort, Bouclier, Provocation pour Seth dont les pouvoirs sont scellés) ; niveaux et expérience pour tout le groupe ; objets de soin ; le cristal soigne | ✅ v0.16 |
 | **Donjon de fin de zone** : le Temple des Quatre Vents devient un donjon de 4 salles (grand hall et porte à code ; Galerie des Courants et ses murs de vent ; Salle des Passerelles avec portail de Kaël, énigme des dalles et **Sentinelle de brume** ; Sommet des Vents avec porte scellée, **Gardien d'ombre** et l'ancre) ; petite clé et Clé des vents ; jusqu'à 6 rencontres par carte | ✅ v0.16 |
+| **Combats façon RPG d'action** (PROPOSITION) : chaque héros a son bouton (A, B, X, ou toucher sa carte) ; **Bond** (rebondir en appuyant au contact, jusqu'à 3 fois), **Frappe** (maintenir puis lâcher quand l'aura brille), **attaques d'équipe** (une boule d'énergie passe d'un héros à l'autre : appuyer sur le bouton de celui qui la reçoit) ; en défense, on **lit l'ennemi** : sauter par-dessus une ruée (et le contrer en retombant), riposter au contact d'un piqué, sauter l'onde au passage, renvoyer un projectile ; feintes | ✅ v0.17 |
+| **Choix des 3 héros** qui combattent : Menu → Équipe | ✅ v0.17 |
+| **Monde 2 : la Forêt de Cendrelune** (Léo) : nuit sans fin, 7 lieux dont le donjon de l'**Arbre-Cendre** (Racines, Cœur, Cime) ; Léo allume les braseros et brûle les ronces (mini-jeu de la flamme) ; énigme des lucioles ; 3 quêtes, 4 devinettes ; nouveaux ennemis (feux follets, loups de cendre, bêtes d'écorce), mini-boss Gardien d'écorce, boss Dévoreuse de lumière ; accès par le cercle de l'île du Cercle après la 1re ancre | ✅ v0.17 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

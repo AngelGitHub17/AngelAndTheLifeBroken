@@ -40,3 +40,12 @@ ombre 36,12,56
 ombre 64,24,98
 ombre 104,48,146
 ombre 156,94,200
+eau 10,24,30
+eau 16,38,44
+eau 26,56,60
+eau 44,84,80
+eau 90,140,120
+cristal 120,160,60
+cristal 180,220,90
+cristal 230,255,150
+cristal 255,255,220

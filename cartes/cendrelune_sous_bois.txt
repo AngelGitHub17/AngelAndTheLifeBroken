@@ -1,0 +1,71 @@
+# Monde 2 — Forêt de Cendrelune : 3. Le Sous-bois
+# PROPOSITION de Claude. Ronces (Léo), braseros, brume noire, coffres.
+# piece: Sous-bois ; 15 ; 27
+# piece: Clairière des coffres ; 26 ; 27
+# piece: Vieille clairière ; 6 ; 10
+lieu: Cendrelune — Le Sous-bois
+theme cendrelune
+exterieur
+ambiance lucioles
+entree village 15 30 haut
+sortie 15 31 cendrelune_lueurval sous_bois
+sortie 16 31 cendrelune_lueurval sous_bois
+brasero ronces_sb1 5 12 cl_ronces_sb1 cl_ronces_deja
+si brasero_ronces_sb1 tuile 5 12 .
+si brasero_ronces_sb1 tuile 6 12 .
+brasero ronces_sb2 24 20 cl_ronces_sb2 cl_ronces_deja
+si brasero_ronces_sb2 tuile 24 20 .
+si brasero_ronces_sb2 tuile 25 20 .
+brasero sb_a 7 24 cl_brasero_sb_a
+si brasero_sb_a tuile 7 24 >
+si brasero_sb_a tuile 12 17 .
+si brasero_sb_a tuile 13 17 .
+brasero sb_b 14 8 cl_brasero_sb_b
+si brasero_sb_b tuile 14 8 >
+si brasero_sb_b tuile 19 5 .
+si brasero_sb_b tuile 19 6 .
+si brasero_sb_b tuile 20 5 .
+si brasero_sb_b tuile 20 6 .
+coffre sb_clairiere 27 23 cl_coffre_sb Plume de vent
+coffre sb_vieille 6 5 cl_coffre_vieille Graine de nuage
+examiner 19 2 cl_lanterne_tim_ev
+examiner 20 3 cl_stele_sb_ev
+examiner 9 25 cl_champi_4
+si champi_4 tuile 9 25 .
+rencontre 10 24 loups
+rencontre 22 8 foret
+rencontre 6 18 sous_bois
+
+== grille
+aaaaaaa.aa.a.aaaa.aaaaaaaa.aa.a.
+AAAAAAA.AA.A.AAAA.AAAAAAAA.AA.A.
+a.a..aba.aaaaaaaa.,...aa...aaa.a
+A.A..A.A.AAAAAAAA.b,s.AA...AAA.A
+aa.......b.aaaaa..a,,aaaaaaaa.a.
+AA....c....AAAAA..A??AAAAAAAA.A.
+.aa.......aaaa.aaaa??aaaaaaaaaaa
+.AA.......AAAA.AAAA,,AAAAAAAAAAA
+a.aa.....aaa,,<,,,,,,,,,,,.a.aaa
+A.AAb,,bbAAA,,,,,,,,,,;,,,.A.AAA
+.aaaa,,.aa.a,,aaaaa,,a.a,,..a..a
+.AAAA,,.AA.A,,AAAAA,,A.A,,..A..A
+a.aaa]]aaa.a,,,,,,,,,aaa,,aaa.aa
+A.AAA,,AAA.A,,,,,,,,bAAA,,AAA.AA
+aaa.a,,..aa.,,aaaaaaaaaa,,aaaaaa
+AAA.A,,..AA.,,AAAAAAAAAA,,AAAAAA
+aaaaa,,,,,,,,,.aaaaaaaaa,,aaa..a
+AAAAA,,,,,,,??.AAAAAAAAA,,AAA..A
+.aaaa,,.aaaaaaaaaaaa.aa.,,,,,aaa
+.AAAA,,.AAAAAAAAAAAA.AA.,,,,.AAA
+aaaaa,,aa.aaaaaaaaaaaa.a]].bbaaa
+AAAAA,,AA.AAAAAAAAAAAA.A,,;..AAA
+.aaa.,,aaaaaaaa.aaa.aab.,,....b.
+.AAA.,,AAAAAAAA.AAA.AA.....c....
+aaa..,,<,,,,,,,,,..aaaa.......aa
+AAA..,,,,;,,,,,,,..AAAAb.....bAA
+a.aaaaaaaaaa.aa,,aa..a.aaa.aa.aa
+A.AAAAAAAAAA.AA,,AA..A.AAAbAA.AA
+.aaaaaaaaaaaa.a,,aaaaaaaaaaaaaaa
+.AAAAAAAAAAAA.A,,AAAAAAAAAAAAAAA
+aa.aaaaaaaaaa.a,,aaaaaaa.aaaaaaa
+AA.AAAAAAAAAA.A,,AAAAAAA.AAAAAAA

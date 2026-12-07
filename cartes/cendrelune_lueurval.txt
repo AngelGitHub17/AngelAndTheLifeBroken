@@ -1,0 +1,70 @@
+# Monde 2 — Forêt de Cendrelune : 2. Lueurval (village)
+# PROPOSITION de Claude.
+# piece: Lueurval ; 16 ; 22
+# piece: Grand Feu ; 17 ; 11
+# piece: Forge ; 24 ; 5
+# piece: Herboristerie ; 6 ; 18
+lieu: Cendrelune — Lueurval
+theme cendrelune
+exterieur
+ambiance lucioles
+entree lisiere 1 14 droite
+entree sous_bois 15 1 bas
+entree marais 30 14 gauche
+entree fete 15 15 bas
+sortie 0 14 cendrelune_lisiere village
+sortie 0 15 cendrelune_lisiere village
+sortie 15 0 cendrelune_sous_bois village
+sortie 16 0 cendrelune_sous_bois village
+sortie 31 14 cendrelune_marais village
+sortie 31 15 cendrelune_marais village
+si ancre_2 si_pas cendrelune_fete_vue au_chargement cl_fete
+brasero grand_feu 17 12 cl_grand_feu
+si brasero_grand_feu tuile 17 12 >
+pnj ambroise P_HABITANT 9 10 bas evenement cl_ambroise_ev
+pnj brune P_HABITANT 25 10 gauche evenement cl_brune_ev
+pnj iris P_HABITANT 8 17 droite evenement cl_iris_ev
+pnj tim P_HABITANT 24 17 gauche evenement cl_tim_ev
+pnj gaspard P_HABITANT 13 16 droite evenement cl_gaspard_ev
+pnj veilleur_a P_HABITANT 19 20 haut evenement cl_veilleur_a_ev
+pnj veilleur_b P_HABITANT 3 14 droite parler cl_veilleur_b
+examiner 3 16 cl_champi_2
+si champi_2 tuile 3 16 .
+examiner 28 9 cl_champi_3
+si champi_3 tuile 28 9 .
+panneau 7 8 cl_porte_doyen
+panneau 23 8 cl_porte_forge
+panneau 6 21 cl_porte_herbes
+panneau 24 21 cl_porte_tim
+panneau 12 12 cl_statue_veilleur
+panneau 11 10 cl_lanterne_village
+
+== grille
+..aa.aaaaaaaaaa,,aaaaaaaa.aaaaaa
+..AA.AAAAAAAAAA,,AAAAAAAA.AAAAAA
+a.aa.aa.aaa..aa,,aa.a.a..aa.aaaa
+A.AA.AA.AAA..AA,,AA.A.A..AA.AAAA
+aa.a.a.aabb....,,.....bbaaa.aa.a
+AA.A.A.AA......,,.......AAA.AA.A
+a.aaUUUUUU.....,,....UUUUUUaaaaa
+A.AAUUUUUU.....,,....UUUUUUAAAAA
+.a.aZIZDIZ.....,,....ZIDZIZ.b...
+.A.A...........,,...........;...
+aaaa.......|...,,...|........aaa
+AAAA...........,,............AAA
+aaa...|.....s..,,<........|...aa
+AAA............,,.............AA
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+.a.;...........,,.S...........aa
+.A.b...........,,............bAA
+.aaa.......|...,,...|........aa.
+.AAAUUUUU......,,.....UUUUU..AA.
+a.a.UUUUU......,,.....UUUUU.aaaa
+A.A.ZIDIZ......,,.....ZIDIZ.AAAA
+aaaaaa.........,,.........a;aa.a
+AAAAAAbbb......,,.......b.AbAA.A
+.aaaaa.aa|a....,,.....a|aaaaaa..
+.AAAAA.AAbA.bbb,,bb.b.AbAAAAAA..
+aa.aaaaaaaaa.aa,,..aa.aa..a.aaaa
+AA.AAAAAAAAA.AA,,..AA.AA..A.AAAA

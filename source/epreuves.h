@@ -7,7 +7,9 @@
 #pragma once
 #include <nds.h>
 
-typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE } TypeEpreuve;
+// FLAMME (v0.17) : Léo attise une braise : maintenir le stylet (ou A) pour chauffer,
+//                  lâcher quand la chaleur est dans la zone verte.
+typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME } TypeEpreuve;
 
 void epreuve_lancer(TypeEpreuve type, int graine);
 bool epreuve_active(void);

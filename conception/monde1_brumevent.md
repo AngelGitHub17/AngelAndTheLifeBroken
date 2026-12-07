@@ -108,3 +108,18 @@ Demande de DidiKaria : « oui vas-y, oublies pas aussi de mettre des donjons qui
 
 **Pour les 7 autres mondes** : chacun finira par un donjon construit de la même façon : plusieurs salles, une mécanique propre au monde, un mini-boss qui donne la clé du boss, puis le boss qui garde l'ancre.
 
+## v0.17 : combats « comme un RPG d'action » (7/12)
+
+DidiKaria a demandé des combats « plus jouables comme un Mario & Luigi ». Le système a été refait, sans copier les règles de ces jeux. Le détail est en tête de `source/combat.c`.
+
+- **Chaque héros a son bouton** : A, B, X, ou toucher sa carte sur l'écran du bas. On choisit les 3 héros dans Menu → Équipe.
+- **Bond** : appuyer au moment où le héros touche l'ennemi le fait rebondir, jusqu'à 3 fois.
+- **Frappe** : maintenir le bouton, puis lâcher quand l'aura brille.
+- **Attaque d'équipe** (coûte des PE) : une boule d'énergie passe 5 fois d'un héros à l'autre. Il faut appuyer sur le bouton de celui qui la reçoit, au bon moment. La puissance va de 50 % à 175 %.
+- **Défense : on lit l'ennemi.**
+  - **Ruée** : sauter au bon moment. Si on retombe dessus, c'est un contre.
+  - **Piqué** : riposter au contact.
+  - **Onde** : chaque héros saute quand elle passe sous lui.
+  - **Projectile** : le renvoyer à l'arrivée.
+  - Certains ennemis **feintent** un faux départ.
+

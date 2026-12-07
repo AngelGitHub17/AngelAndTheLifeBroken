@@ -1,15 +1,26 @@
-// Combat d'équipe au tour par tour, avec des actions en rythme (v0.16)
+// Combat d'équipe en action (v0.17) — PROPOSITION de Claude
 //
-// PROPOSITION de Claude, inspirée des RPG d'action au tour par tour sans en copier
-// les règles :
-//  - jusqu'à 3 héros (le chef + les deux premiers du groupe) contre 1 à 3 ennemis ;
-//  - ordre des tours selon la vitesse ;
-//  - Attaque / Sort / Objet / Fuir ;
-//  - attaque et sort en rythme : un cercle se resserre, on touche l'écran (ou A)
-//    quand il passe sur la cible. « Excellent » = gros dégâts, et une seconde
-//    frappe en enchaînement ;
-//  - parade : quand un ennemi attaque, on touche « Parer » (ou B) au bon moment ;
-//  - expérience, niveaux, objets trouvés sur les ennemis.
+// Demande de DidiKaria (7/12) : des combats « plus jouables, comme un Mario & Luigi ».
+// Esprit : chaque héros a SON bouton (A, B, X — ou on touche sa carte sur l'écran
+// du bas), et tout se joue au bon moment, en lisant les animations :
+//
+//  Au tour d'un héros :
+//   - Bond   : il saute sur l'ennemi ; appuyer à l'instant où il le touche le fait
+//              rebondir (jusqu'à 3 fois).
+//   - Frappe : il s'élance ; maintenir son bouton pour charger, lâcher quand l'aura
+//              s'illumine.
+//   - Équipe : attaque d'équipe (coûte des PE) : une boule d'énergie passe d'un héros
+//              à l'autre ; appuyer sur le bouton de celui qui la reçoit, au bon
+//              moment. Plus il y a de passes réussies, plus l'effet est fort.
+//   - Objet, Fuir.
+//
+//  Au tour d'un ennemi (il faut lire son mouvement) :
+//   - Ruée (au sol)  : le héros visé SAUTE au bon moment ; en retombant sur
+//                      l'ennemi, il le contre.
+//   - Piqué (en vol) : appuyer AU CONTACT pour une riposte.
+//   - Onde (boss)    : une onde traverse le sol : chaque héros saute quand elle
+//                      passe sous lui.
+//   - Projectile     : appuyer à l'arrivée pour le renvoyer.
 #include <nds.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,27 +36,36 @@
 #include "exploration.h"
 
 // --- Ennemis (PROPOSITION) -------------------------------------------------
+enum { M_RUEE = 1, M_PIQUE = 2, M_ONDE = 4, M_ORBE = 8 };
+
 typedef struct {
     const char *id, *nom;
     int pv, att, def, vit, xp;
-    int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien
-    u16 c1, c2;           // couleurs (corps, reflets)
-    bool zone;            // attaque parfois toute l'équipe
+    int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce
+    u16 c1, c2;
+    int attaques;         // M_*
+    bool feinte;          // peut faire semblant de foncer
 } TypeEnnemi;
 
 static const TypeEnnemi ENNEMIS[] = {
-    { "brume", "Brume d'ombre", 14, 4, 1, 4, 5, 0, COUL(70, 40, 110), COUL(160, 110, 220), false },
-    { "corbeau", "Corbeau d'ombre", 12, 5, 1, 8, 6, 1, COUL(40, 30, 60), COUL(120, 90, 180), false },
-    { "chauve", "Chauve-souris d'ombre", 10, 4, 1, 9, 5, 1, COUL(60, 30, 70), COUL(200, 90, 160), false },
-    { "sentinelle", "Sentinelle de brume", 45, 7, 3, 5, 25, 2, COUL(60, 70, 120), COUL(150, 190, 240), true },
-    { "gardien", "Gardien d'ombre", 90, 8, 4, 6, 60, 3, COUL(30, 12, 50), COUL(170, 90, 230), true },
+    { "brume", "Brume d'ombre", 14, 4, 1, 4, 5, 0, COUL(70, 40, 110), COUL(160, 110, 220), M_RUEE, false },
+    { "corbeau", "Corbeau d'ombre", 12, 5, 1, 8, 6, 1, COUL(40, 30, 60), COUL(120, 90, 180), M_PIQUE, false },
+    { "chauve", "Chauve-souris d'ombre", 10, 4, 1, 9, 5, 1, COUL(60, 30, 70), COUL(200, 90, 160), M_PIQUE, false },
+    { "sentinelle", "Sentinelle de brume", 50, 7, 3, 5, 25, 2, COUL(60, 70, 120), COUL(150, 190, 240), M_RUEE | M_ONDE, true },
+    { "gardien", "Gardien d'ombre", 95, 8, 4, 6, 60, 3, COUL(30, 12, 50), COUL(170, 90, 230), M_RUEE | M_ONDE | M_ORBE, true },
+    // Monde 2 : Forêt de Cendrelune
+    { "follet", "Feu follet d'ombre", 14, 6, 1, 7, 8, 4, COUL(60, 20, 80), COUL(255, 150, 60), M_ORBE | M_PIQUE, false },
+    { "loup", "Loup de cendre", 22, 7, 2, 7, 10, 5, COUL(70, 64, 70), COUL(200, 120, 80), M_RUEE, true },
+    { "ecorce", "Bête d'écorce", 30, 7, 4, 3, 12, 6, COUL(70, 50, 36), COUL(150, 110, 60), M_RUEE | M_ONDE, false },
+    { "gardien_ecorce", "Gardien d'écorce", 80, 9, 4, 4, 45, 6, COUL(56, 40, 30), COUL(230, 120, 60), M_RUEE | M_ONDE, true },
+    { "devoreuse", "Dévoreuse de lumière", 150, 11, 5, 7, 110, 3, COUL(20, 10, 16), COUL(255, 120, 40), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
 typedef struct {
     const char *id;
     const char *membres[3];
-    bool boss;            // on ne peut pas fuir
+    bool boss;
 } Groupe;
 
 static const Groupe GROUPES[] = {
@@ -56,18 +76,26 @@ static const Groupe GROUPES[] = {
     { "temple", { "corbeau", "brume", "brume" }, false },
     { "sentinelle", { "sentinelle", "brume", NULL }, true },
     { "gardien", { "brume", "gardien", "brume" }, true },
+    { "follets", { "follet", "follet", NULL }, false },
+    { "loups", { "loup", "loup", NULL }, false },
+    { "foret", { "loup", "follet", NULL }, false },
+    { "sous_bois", { "ecorce", "follet", "follet" }, false },
+    { "meute", { "loup", "loup", "loup" }, false },
+    { "gardien_ecorce", { "follet", "gardien_ecorce", "follet" }, true },
+    { "devoreuse", { "devoreuse", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
-// --- Objets utilisables en combat (PROPOSITION) -----------------------------
+// --- Objets ------------------------------------------------------------------
 typedef struct {
     const char *nom;
-    int pv, pm;           // soin (PV, PM)
+    int pv, pm;
     bool tous, ranime;
 } ObjetCombat;
 
 static const ObjetCombat OBJETS[] = {
     { "Baie de brume", 12, 0, false, false },
+    { "Champignon doré", 20, 0, false, false },
     { "Soupe du Vent-Doux", 20, 0, true, false },
     { "Graine de nuage", 0, 8, false, false },
     { "Plume de vent", 0, 0, false, true },
@@ -77,60 +105,68 @@ static const ObjetCombat OBJETS[] = {
 // --- État -------------------------------------------------------------------
 #define MAX_HEROS 3
 #define MAX_ENN 3
+static const u32 BOUTON_HEROS[MAX_HEROS] = { KEY_A, KEY_B, KEY_X };
+static const char *const LETTRE_HEROS[MAX_HEROS] = { "A", "B", "X" };
 
 typedef struct {
     Personnage p;
     int pv, pm;
     Stats s;
-    int x, y;             // position (pieds) sur l'écran du haut
-    int provoque;         // tours de provocation restants
+    int x0, y0, x, y;
+    int saut_t, saut_h;
+    int riposte_t, touche_t;
+    int provoque;
 } Heros;
 
 typedef struct {
     const TypeEnnemi *t;
     char nom[24];
     int pv, pv_max, att;
-    int x, y;
-    int affaibli;         // tours restants
-    int dessine_x;        // dernière position dessinée (pour l'effacer)
+    int x0, y0, x, y;
+    int touche_t, affaibli;
 } Ennemi;
 
 typedef enum {
-    P_MENU, P_CIBLE, P_SORT_CIBLE_ALLIE, P_OBJET, P_OBJET_CIBLE, P_RYTHME, P_ANIM_HEROS,
-    P_ENNEMI_PREPARE, P_ENNEMI_ANIM, P_MESSAGE, P_FIN_VICTOIRE, P_FIN
+    P_MENU, P_CIBLE, P_ALLIE, P_OBJET, P_OBJET_CIBLE,
+    P_BOND, P_FRAPPE, P_EQUIPE, P_OBJET_ANIM,
+    P_ENN_PREPARE, P_ENN_RUEE, P_ENN_PIQUE, P_ENN_ONDE, P_ENN_ORBE, P_ENN_RETOUR,
+    P_FIN_VICTOIRE, P_FIN
 } Phase;
 
-typedef enum { ACT_ATTAQUE, ACT_SORT, ACT_OBJET } Action;
+typedef enum { ACT_BOND, ACT_FRAPPE, ACT_EQUIPE, ACT_OBJET } Action;
 
 static Heros H[MAX_HEROS];
 static int nb_heros;
 static Ennemi E[MAX_ENN];
 static int nb_enn;
 static bool fuite_possible;
-static int bouclier;      // tours restants (dégâts / 2)
+static int bouclier;
 
 static Phase phase;
-static int t;
-static int ordre[MAX_HEROS + MAX_ENN];   // >=0 héros, <0 : -(ennemi+1)
-static int nb_ordre, tour;               // tour = position dans ordre
-static int actif;                        // héros ou ennemi qui agit
+static int t, sous_t;
+static int ordre[MAX_HEROS + MAX_ENN];
+static int nb_ordre, tour;
+static int actif;
 static Action action;
 static int cible;
 static int objet_choisi;
-static int rayon;                        // cercle de rythme
-static int note;                         // 0 raté, 1 bien, 2 excellent
-static bool enchainement;
-static int parade;                       // -1 pas tenté, 0 raté, 1 réussi
-static bool parade_tentee;
-static int cible_enn_tous;               // l'ennemi attaque toute l'équipe
+static int rebonds, charge;
+static bool tient;
+static int attaque_enn, cible_h;
+static bool touche_deja[MAX_HEROS];
+static int vitesse;
+static int onde_x;
+static int orbe_x = -40, orbe_y, orbe_x0, orbe_y0, orbe_x1, orbe_y1, orbe_duree;
+static bool orbe_renvoye;
+static int passes, passes_ok, porteur, receveur;
 static ResultatCombat resultat;
 static char message[64];
+static u16 message_coul;
 static int msg_t;
 static int xp_gagne;
 static char butin[32];
 static int horloge;
 
-// Réglages par la carte (anciens combats : nom + PV d'un seul adversaire)
 static char groupe_demande[24];
 static char nom_perso[24] = "Adversaire";
 static int pv_perso = 30;
@@ -155,16 +191,47 @@ void combat_regler_equipe(const Personnage *equipe, int nb)
     for (int i = 0; i < nb_equipe_demandee; i++) equipe_demandee[i] = equipe[i];
 }
 
+static int alea(int n) { return n > 0 ? rand() % n : 0; }
+
+// --- Entrées : le bouton de chaque héros ------------------------------------
+static Bouton tuile_heros(int i)
+{
+    Bouton b = { 4 + i * 84, 100, 80, 88, "", 0 };
+    return b;
+}
+
+static bool appui_heros(int i)
+{
+    if (entrees.appuis & BOUTON_HEROS[i]) return true;
+    if (entrees.touche) {
+        Bouton b = tuile_heros(i);
+        if (bouton_touche(&b, entrees.tx, entrees.ty)) return true;
+    }
+    return false;
+}
+
+static bool maintenu_heros(int i)
+{
+    if (entrees.maintenues & BOUTON_HEROS[i]) return true;
+    return entrees.stylet && entrees.ty > 96;   // n'importe où en bas
+}
+
+// Pendant l'action d'un héros, toucher n'importe où en bas compte aussi
+static bool appui_actif(void)
+{
+    return appui_heros(actif) || (entrees.touche && entrees.ty > 96);
+}
+
 // --- Dessin : écran du bas ---------------------------------------------------
 static const u16 C_FOND = COUL(20, 24, 40);
-static const Bouton B_ACT[4] = {
-    { 8, 112, 116, 34, "Attaque", ICONE_EPEE },
-    { 132, 112, 116, 34, "Sort", ICONE_ETOILE },
-    { 8, 152, 116, 34, "Objet", ICONE_BULLE },
-    { 132, 152, 116, 34, "Fuir", ICONE_ESQUIVE },
+static const Bouton B_ACT[5] = {
+    { 6, 102, 120, 26, "Bond", ICONE_EPEE },
+    { 130, 102, 120, 26, "Frappe", ICONE_EPEE },
+    { 6, 132, 244, 26, "Équipe", ICONE_ETOILE },
+    { 6, 162, 120, 26, "Objet", ICONE_BULLE },
+    { 130, 162, 120, 26, "Fuir", ICONE_ESQUIVE },
 };
 static const Bouton B_RETOUR = { 176, 166, 72, 22, "Retour", 0 };
-static const Bouton B_PARER = { 64, 136, 128, 44, "Parer !", ICONE_BOUCLIER };
 
 static Bouton bouton_liste(int i, const char *txt)
 {
@@ -172,19 +239,16 @@ static Bouton bouton_liste(int i, const char *txt)
     return b;
 }
 
-static void carte_heros(Surface *s, int i)
+static void carte_heros(Surface *s, int i, bool grande)
 {
     Heros *h = &H[i];
-    int x = 4 + i * 84, y = 24;
-    bool joue = (phase == P_MENU || phase == P_CIBLE || phase == P_OBJET || phase == P_RYTHME
-                 || phase == P_SORT_CIBLE_ALLIE || phase == P_OBJET_CIBLE)
-                && actif == i;
-    ui_panneau(s, x, y, 80, 46, joue ? PANNEAU_ROUGE : PANNEAU_SOMBRE);
-    u16 fond = ui_couleur_panneau(joue ? PANNEAU_ROUGE : PANNEAU_SOMBRE);
+    bool joue = actif == i && phase <= P_OBJET_ANIM;
+    StylePanneau st = joue ? PANNEAU_ROUGE : PANNEAU_SOMBRE;
+    int x = 4 + i * 84, y = grande ? 100 : 24, hh = grande ? 88 : 46;
+    ui_panneau(s, x, y, 80, hh, st);
+    u16 fond = ui_couleur_panneau(st);
     ui_portrait(s, x + 5, y + 6, h->p, false);
-    char nom[16];
-    snprintf(nom, sizeof(nom), "%s", perso_nom(h->p));
-    ui_texte_contour(s, x + 32, y + 4, nom, h->pv > 0 ? UI_OR : COUL(150, 150, 150),
+    ui_texte_contour(s, x + 32, y + 4, perso_nom(h->p), h->pv > 0 ? UI_OR : COUL(150, 150, 150),
                      COUL(10, 8, 18), 1);
     ui_jauge(s, x + 32, y + 18, 44, 5, h->pv, h->s.pv_max);
     char buf[24];
@@ -192,11 +256,17 @@ static void carte_heros(Surface *s, int i)
     texte(s, x + 32, y + 25, buf, -1, UI_TEXTE_DOUX, fond, 1);
     if (h->s.pm_max > 0) {
         surf_rect(s, x + 32, y + 37, 44, 4, COUL(30, 30, 60));
-        surf_rect(s, x + 32, y + 37, 44 * h->pm / (h->s.pm_max ? h->s.pm_max : 1), 4,
-                  COUL(90, 150, 255));
+        surf_rect(s, x + 32, y + 37, 44 * h->pm / h->s.pm_max, 4, COUL(90, 150, 255));
     }
-    snprintf(buf, sizeof(buf), "Nv %d", equipe_niveau(h->p));
-    texte(s, x + 6, y + 34, buf, -1, UI_TEXTE_DOUX, fond, 1);
+    // la touche du héros
+    surf_rect(s, x + 6, y + 31, 18, 12, COUL(120, 90, 20));
+    surf_rect(s, x + 7, y + 32, 16, 10, COUL(250, 220, 90));
+    texte_centre(s, x + 15, y + 33, LETTRE_HEROS[i], COUL(30, 20, 10), COUL(250, 220, 90), 1);
+    if (grande) {
+        snprintf(buf, sizeof(buf), "Niveau %d", equipe_niveau(h->p));
+        texte(s, x + 8, y + 50, buf, -1, UI_TEXTE_DOUX, fond, 1);
+        texte_centre(s, x + 40, y + 68, h->pv > 0 ? "(touche-moi)" : "K.O.", UI_TEXTE_DOUX, fond, 1);
+    }
 }
 
 static void dessiner_bas(const char *consigne)
@@ -204,20 +274,20 @@ static void dessiner_bas(const char *consigne)
     Surface *s = &ecran_bas;
     ui_fond(s);
     ui_entete(s, "Combat", COUL(170, 60, 80), COUL(90, 24, 44), true);
-    for (int i = 0; i < nb_heros; i++) carte_heros(s, i);
+    bool grandes = phase >= P_BOND && phase <= P_ENN_RETOUR;
+    for (int i = 0; i < nb_heros; i++) carte_heros(s, i, false);
     if (consigne)
-        ui_texte_contour_centre(s, 128, 76, consigne, UI_OR, COUL(10, 8, 18), 1);
+        ui_texte_contour_centre(s, 128, 80, consigne, UI_OR, COUL(10, 8, 18), 1);
     char buf[48];
     switch (phase) {
     case P_MENU:
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             Bouton b = B_ACT[i];
-            if (i == 1) {
+            if (i == 2) {
                 const Sort *so = equipe_sort(H[actif].p);
-                if (so) {
-                    snprintf(buf, sizeof(buf), "%.14s (%d)", so->nom, so->cout);
-                    b.libelle = buf;
-                }
+                if (so) snprintf(buf, sizeof(buf), "Équipe : %s (%d PE)", so->nom, so->cout);
+                else snprintf(buf, sizeof(buf), "Équipe (aucune)");
+                b.libelle = buf;
             }
             bouton_dessiner(s, &b, false);
         }
@@ -231,10 +301,10 @@ static void dessiner_bas(const char *consigne)
             Bouton b = bouton_liste(k++, l);
             bouton_dessiner(s, &b, false);
         }
-        }
         bouton_dessiner(s, &B_RETOUR, false);
         break;
-    case P_SORT_CIBLE_ALLIE:
+    }
+    case P_ALLIE:
     case P_OBJET_CIBLE:
         for (int i = 0; i < nb_heros; i++) {
             char l[40];
@@ -256,19 +326,17 @@ static void dessiner_bas(const char *consigne)
             Bouton b = bouton_liste(k++, l);
             bouton_dessiner(s, &b, false);
         }
-        if (!k) texte_centre(s, 100, 120, "Aucun objet utilisable.", UI_TEXTE, ui_couleur_panneau(PANNEAU_SOMBRE), 1);
+        if (!k) texte_centre(s, 92, 116, "Aucun objet utilisable.", UI_TEXTE, C_FOND, 1);
         bouton_dessiner(s, &B_RETOUR, false);
         break;
     }
-    case P_ENNEMI_PREPARE:
-        bouton_dessiner(s, &B_PARER, false);
-        break;
     default:
+        if (grandes)
+            for (int i = 0; i < nb_heros; i++) carte_heros(s, i, true);
         break;
     }
 }
 
-// Liste des objets présents (dans l'ordre affiché)
 static int objet_a_la_ligne(int ligne)
 {
     int k = 0;
@@ -283,127 +351,72 @@ static int objet_a_la_ligne(int ligne)
     return -1;
 }
 
-// --- Cercle de rythme (écran du bas) ----------------------------------------
-#define RC_X 128
-#define RC_Y 140
+// --- Dessin : écran du haut (le calque est refait à chaque image) -------------
 static void point(Surface *s, int x, int y, u16 c)
 {
     if (x >= 0 && x < ECRAN_L && y >= 0 && y < ECRAN_H) s->pixels[y * ECRAN_L + x] = c;
 }
 
-static void cercle(Surface *s, int cx, int cy, int r, u16 c)
+static void disque(Surface *s, int cx, int cy, int rx, int ry, u16 c)
 {
-    // tracé par octants (Bresenham)
-    int x = r, y = 0, err = 1 - r;
-    while (x >= y) {
-        point(s, cx + x, cy + y, c); point(s, cx + y, cy + x, c);
-        point(s, cx - y, cy + x, c); point(s, cx - x, cy + y, c);
-        point(s, cx - x, cy - y, c); point(s, cx - y, cy - x, c);
-        point(s, cx + y, cy - x, c); point(s, cx + x, cy - y, c);
-        y++;
-        if (err < 0) err += 2 * y + 1;
-        else { x--; err += 2 * (y - x) + 1; }
+    if (rx <= 0 || ry <= 0) return;
+    for (int y = -ry; y <= ry; y++) {
+        int yy = cy + y;
+        if (yy < 0 || yy >= ECRAN_H) continue;
+        for (int x = -rx; x <= rx; x++)
+            if (x * x * ry * ry + y * y * rx * rx <= rx * rx * ry * ry) point(s, cx + x, yy, c);
     }
 }
 
-static void rythme_fond(const char *titre)
+static void annoncer(const char *m, u16 c, int duree)
 {
-    Surface *s = &ecran_bas;
-    surf_rect(s, 0, 86, ECRAN_L, 106, C_FOND);
-    ui_texte_contour_centre(s, 128, 90, titre, UI_OR, COUL(10, 8, 18), 1);
+    snprintf(message, sizeof(message), "%s", m ? m : "");
+    message_coul = c;
+    msg_t = duree;
 }
 
-static void rythme_dessiner(int r_avant, int r)
-{
-    Surface *s = &ecran_bas;
-    if (r_avant >= 0) {
-        cercle(s, RC_X, RC_Y, r_avant, C_FOND);
-        cercle(s, RC_X, RC_Y, r_avant + 1, C_FOND);
-    }
-    for (int k = 0; k < 4; k++) cercle(s, RC_X, RC_Y, 17 + k * 2, COUL(90, 200, 90));
-    cercle(s, RC_X, RC_Y, 12, COUL(250, 220, 90));
-    if (r > 0) {
-        cercle(s, RC_X, RC_Y, r, COUL(255, 255, 255));
-        cercle(s, RC_X, RC_Y, r + 1, COUL(200, 200, 230));
-    }
-}
-
-// --- Dessin : écran du haut --------------------------------------------------
-static void message_haut(const char *msg, u16 coul)
-{
-    surf_rect(&ecran_haut, 0, 0, ECRAN_L, 40, TRANSPARENT);
-    if (msg) {
-        snprintf(message, sizeof(message), "%s", msg);
-        bool long_ = texte_largeur(msg, 64) * 2 > 240;
-        texte_centre(&ecran_haut, 128, long_ ? 16 : 12, msg, coul, TRANSPARENT, long_ ? 1 : 2);
-    }
-}
-
-// Effets : chiffres qui montent (dégâts en rouge/jaune, soins en vert)
-#define NB_EFFETS 4
+#define NB_EFFETS 6
 static struct { int t, x, y, v; u16 c; } effets[NB_EFFETS];
 
 static void effet_lancer(int x, int y, int v, u16 c)
 {
     for (int i = 0; i < NB_EFFETS; i++)
-        if (effets[i].t < 0 || effets[i].t > 40) {
+        if (effets[i].t < 0) {
             effets[i].t = 0; effets[i].x = x; effets[i].y = y; effets[i].v = v; effets[i].c = c;
             return;
         }
 }
 
-static void dessiner_effets(void)
+static struct { int t, x, y; } etoiles[4];
+
+static void etoile(int x, int y)
 {
-    for (int i = 0; i < NB_EFFETS; i++) {
-        if (effets[i].t < 0) continue;
-        surf_rect(&ecran_haut, effets[i].x - 24, effets[i].y - 46, 64, 52, TRANSPARENT);
-        if (effets[i].t > 40) { effets[i].t = -1; continue; }
-        if (effets[i].t < 12 && effets[i].v < 0) {
-            static const s8 D[8][2] = { { 3, 0 }, { 2, 2 }, { 0, 3 }, { -2, 2 }, { -3, 0 },
-                                        { -2, -2 }, { 0, -3 }, { 2, -2 } };
-            for (int k = 0; k < 8; k++)
-                surf_rect(&ecran_haut, effets[i].x + 6 + D[k][0] * effets[i].t * 2 / 3,
-                          effets[i].y - 8 + D[k][1] * effets[i].t * 2 / 3, 2, 2,
-                          COUL(255, 240, 190));
-        }
-        char txt[8];
-        snprintf(txt, sizeof(txt), effets[i].v < 0 ? "%d" : "+%d", effets[i].v);
-        int monte = effets[i].t < 16 ? effets[i].t * 2 : 32;
-        ui_texte_contour(&ecran_haut, effets[i].x, effets[i].y - 12 - monte, txt, effets[i].c,
-                         COUL(20, 10, 20), 1);
-        effets[i].t++;
-    }
+    for (int i = 0; i < 4; i++)
+        if (etoiles[i].t <= 0) { etoiles[i].t = 14; etoiles[i].x = x; etoiles[i].y = y; return; }
 }
 
-// Ennemis dessinés à la main dans le calque bitmap (formes d'ombre)
-static void disque(Surface *s, int cx, int cy, int rx, int ry, u16 c)
-{
-    for (int y = -ry; y <= ry; y++)
-        for (int x = -rx; x <= rx; x++)
-            if (x * x * ry * ry + y * y * rx * rx <= rx * rx * ry * ry) point(s, cx + x, cy + y, c);
-}
+static int hauteur_vol(const Ennemi *e) { return e->t->forme == 1 || e->t->forme == 4 ? 18 : 0; }
 
-static void dessiner_un_ennemi(int i, int dx, bool cache)
+static void dessiner_un_ennemi(Surface *s, int i)
 {
-    Surface *s = &ecran_haut;
     Ennemi *e = &E[i];
-    int w = e->t->forme >= 2 ? 34 : 22;
-    surf_rect(s, e->dessine_x - w - 14, e->y - 2 * w - 8, 2 * w + 28, 2 * w + 16, TRANSPARENT);
-    e->dessine_x = e->x + dx;
-    if (e->pv <= 0 || cache) return;
-    int x = e->x + dx;
-    int flotte = (horloge / 8 + i * 3) % 4 == 1 ? -1 : (horloge / 8 + i * 3) % 4 == 3 ? 1 : 0;
-    int y = e->y - w + flotte;
+    if (e->pv <= 0 && e->touche_t <= 0) return;
+    if (e->touche_t > 0 && (e->touche_t & 2)) return;
+    int f = e->t->forme;
+    int x = e->x, w = (f == 2 || f == 3 || f == 6) ? 30 : 18;
+    int fl = (horloge / 8 + i * 3) % 4 == 1 ? -1 : (horloge / 8 + i * 3) % 4 == 3 ? 1 : 0;
+    int y = e->y - w + fl - hauteur_vol(e);
     u16 c1 = e->t->c1, c2 = e->t->c2;
-    switch (e->t->forme) {
-    case 0:   // brume : nuage sombre
+    disque(s, e->x, e->y + 2, w * 2 / 3, 3, COUL(20, 16, 28));     // ombre au sol
+    switch (f) {
+    case 0:
         disque(s, x, y, 16, 12, c1);
         disque(s, x - 9, y + 6, 9, 7, c1);
         disque(s, x + 9, y + 6, 9, 7, c1);
         disque(s, x - 4, y - 5, 7, 5, c2);
         break;
-    case 1: { // ailé : corps + ailes qui battent
-        int b = (horloge / 6) % 2 ? 6 : -2;
+    case 1: {
+        int b = (horloge / 5) % 2 ? 6 : -3;
         for (int k = 0; k < 16; k++) {
             surf_rect(s, x - 8 - k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
             surf_rect(s, x + 7 + k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
@@ -412,58 +425,150 @@ static void dessiner_un_ennemi(int i, int dx, bool cache)
         disque(s, x - 3, y - 4, 3, 2, c2);
         break;
     }
-    case 2:   // sentinelle : grand bloc de brume armé
-        disque(s, x, y, 26, 30, c1);
-        disque(s, x, y - 10, 18, 14, c2);
-        disque(s, x, y - 10, 14, 10, c1);
-        surf_rect(s, x + 22, y - 30, 4, 50, COUL(200, 210, 230));
+    case 2:
+        disque(s, x, y, 24, 28, c1);
+        disque(s, x, y - 10, 16, 12, c2);
+        disque(s, x, y - 10, 12, 8, c1);
+        surf_rect(s, x - 26, y - 30, 4, 50, COUL(200, 210, 230));
         break;
-    default:  // gardien : silhouette cornue
-        disque(s, x, y + 6, 30, 30, c1);
-        disque(s, x, y - 18, 16, 14, c1);
+    case 4:   // feu follet : flamme sombre au cœur orange
+        disque(s, x, y, 11, 13, c1);
+        disque(s, x + ((horloge / 6) % 2 ? 1 : -1), y - 12, 6, 8, c1);
+        disque(s, x, y + 2, 6, 7, c2);
+        disque(s, x, y + 4, 3, 3, COUL(255, 240, 180));
+        break;
+    case 5:   // loup de cendre
+        disque(s, x + 2, y + 8, 20, 11, c1);
+        disque(s, x - 16, y, 10, 9, c1);
+        surf_rect(s, x - 24, y - 12, 4, 8, c1); surf_rect(s, x - 16, y - 13, 4, 8, c1);
+        for (int k = 0; k < 4; k++) surf_rect(s, x - 12 + k * 8, y + 16, 4, 10, c1);
+        disque(s, x + 20, y + 2, 8, 3, c2);
+        break;
+    case 6:   // écorce : souche vivante
+        disque(s, x, y + 4, 22, 26, c1);
+        for (int k = -2; k <= 2; k++) surf_rect(s, x + k * 8, y - 20, 4, 44, c2);
+        disque(s, x, y + 4, 16, 20, c1);
+        surf_rect(s, x - 28, y - 4, 8, 4, c1); surf_rect(s, x + 20, y - 8, 8, 4, c1);
+        break;
+    default:
+        disque(s, x, y + 6, 28, 28, c1);
+        disque(s, x, y - 16, 15, 13, c1);
         for (int k = 0; k < 12; k++) {
-            surf_rect(s, x - 12 - k / 2, y - 30 - k, 3, 3, c1);
-            surf_rect(s, x + 10 + k / 2, y - 30 - k, 3, 3, c1);
+            surf_rect(s, x - 12 - k / 2, y - 28 - k, 3, 3, c1);
+            surf_rect(s, x + 10 + k / 2, y - 28 - k, 3, 3, c1);
         }
-        disque(s, x, y + 6, 20, 18, c2);
-        disque(s, x, y + 6, 16, 14, c1);
+        disque(s, x, y + 6, 18, 16, c2);
+        disque(s, x, y + 6, 14, 12, c1);
         break;
     }
-    // yeux qui brillent
-    int ey = y - (e->t->forme >= 2 ? 14 : 2);
-    surf_rect(s, x - 6, ey, 3, 3, COUL(255, 230, 120));
-    surf_rect(s, x + 3, ey, 3, 3, COUL(255, 230, 120));
-    if (e->affaibli > 0) surf_rect(s, x - 10, y + w - 4, 20, 2, COUL(120, 120, 255));
+    int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : 2);
+    int ex = f == 5 ? x - 18 : x;
+    surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
+    surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
+    if (e->affaibli > 0) surf_rect(s, x - 10, e->y + 6, 20, 2, COUL(120, 120, 255));
 }
 
-static int decalage_ennemi[MAX_ENN];
-static bool ennemi_cache[MAX_ENN];
-static int avance_heros[MAX_HEROS], saut_heros[MAX_HEROS];
-static bool heros_touche[MAX_HEROS];
+static u16 couleur_orbe(Personnage p)
+{
+    switch (p) {
+    case P_LEO: return COUL(255, 140, 40);
+    case P_ELINA: return COUL(120, 255, 140);
+    case P_NOAM: return COUL(150, 90, 220);
+    case P_KAEL: return COUL(120, 200, 255);
+    case P_SOREN: case P_ANGEL_DEMON: return COUL(255, 80, 70);
+    case P_ELIOR: return COUL(160, 255, 240);
+    case P_ANGEL_ANGE: return COUL(255, 200, 80);
+    case P_SETH: return COUL(200, 200, 200);
+    default: return COUL(255, 250, 220);
+    }
+}
+
+// Le calque du haut est dessiné hors écran puis recopié d'un bloc (pas de scintillement)
+static u16 tampon_haut[ECRAN_L * ECRAN_H] __attribute__((aligned(32)));
+
+static void dessiner_scene_tampon(Surface *s);
 
 static void dessiner_scene(void)
 {
+    Surface tmp = ecran_haut;
+    tmp.pixels = tampon_haut;
+    dessiner_scene_tampon(&tmp);
+    DC_FlushRange(tampon_haut, sizeof(tampon_haut));
+    dmaCopyWords(3, tampon_haut, ecran_haut.pixels, sizeof(tampon_haut));
+}
+
+static void dessiner_scene_tampon(Surface *s)
+{
     horloge++;
+    memset(s->pixels, 0, ECRAN_L * ECRAN_H * 2);   // (pas de DMA : le tampon est en cache)
     persos_debut();
     for (int i = 0; i < nb_heros; i++) {
         Heros *h = &H[i];
-        bool court = avance_heros[i] != 0 && phase == P_ANIM_HEROS && actif == i;
+        bool court = (phase == P_BOND || phase == P_FRAPPE) && actif == i && h->saut_h == 0
+                     && (h->x != h->x0);
         int img = VUE_PROFIL + pose_animee(court, horloge, i, VUE_PROFIL);
-        if (h->pv <= 0) img = VUE_DOS;   // K.O. : il se détourne
-        if (heros_touche[i] && (horloge & 2)) {
-            sprite_cacher(10 + i);
-            continue;
-        }
-        perso_ajouter(i, h->p, img, h->x + avance_heros[i], h->y - saut_heros[i], false);
+        if (h->pv <= 0) img = VUE_DOS;
+        if (h->touche_t > 0 && (h->touche_t & 2)) { sprite_cacher(10 + i); continue; }
+        disque(s, h->x + 2, h->y + 1, 9, 3, COUL(20, 16, 28));
+        perso_ajouter(i, h->p, img, h->x, h->y - h->saut_h, false);
+        if (h->riposte_t > 0)
+            surf_rect(s, h->x + 10, h->y - h->saut_h - 32 + (12 - h->riposte_t) * 2, 16, 3,
+                      COUL(255, 255, 255));
     }
     persos_fin();
-    for (int i = 0; i < nb_enn; i++) dessiner_un_ennemi(i, decalage_ennemi[i], ennemi_cache[i]);
-    dessiner_effets();
+    for (int i = 0; i < nb_enn; i++) dessiner_un_ennemi(s, i);
+    if (phase == P_ENN_PREPARE && cible_h >= 0 && (horloge & 8))
+        ui_texte_contour(s, H[cible_h].x - 2, H[cible_h].y - 64, "!", COUL(255, 90, 70),
+                         COUL(20, 10, 20), 2);
+    if (phase == P_ENN_ONDE)
+        for (int k = 0; k < 4; k++)
+            surf_rect(s, onde_x - k * 3, 108 + k * 2, 3, 72 - k * 4,
+                      k ? COUL(150, 90, 220) : COUL(250, 220, 255));
+    if ((phase == P_ENN_ORBE || phase == P_EQUIPE) && orbe_x > -20) {
+        u16 c = phase == P_EQUIPE ? couleur_orbe(H[actif].p) : COUL(200, 80, 255);
+        disque(s, orbe_x, orbe_y, 7, 7, c);
+        disque(s, orbe_x - 2, orbe_y - 2, 3, 3, COUL(255, 255, 255));
+    }
+    // aura de charge (Frappe)
+    if (phase == P_FRAPPE && sous_t == 1) {
+        Heros *h = &H[actif];
+        bool ideal = charge >= 44 && charge <= 56;
+        int r = 6 + charge / 3;
+        u16 c = ideal ? ((horloge & 4) ? COUL(255, 255, 160) : COUL(255, 220, 60)) : COUL(255, 140, 90);
+        static const s8 C[16][2] = { { 10, 0 }, { 9, 4 }, { 7, 7 }, { 4, 9 }, { 0, 10 }, { -4, 9 },
+            { -7, 7 }, { -9, 4 }, { -10, 0 }, { -9, -4 }, { -7, -7 }, { -4, -9 }, { 0, -10 },
+            { 4, -9 }, { 7, -7 }, { 9, -4 } };
+        for (int k = 0; k < 16; k++)
+            surf_rect(s, h->x + 2 + C[k][0] * r / 10, h->y - 22 + C[k][1] * r / 10, 3, 3, c);
+        if (ideal) ui_texte_contour(s, h->x - 18, h->y - 72, "Maintenant !", COUL(255, 255, 160), 0, 1);
+    }
+    for (int i = 0; i < 4; i++)
+        if (etoiles[i].t > 0) {
+            int r = 16 - etoiles[i].t;
+            static const s8 D[8][2] = { { 2, 0 }, { 1, 1 }, { 0, 2 }, { -1, 1 }, { -2, 0 },
+                                        { -1, -1 }, { 0, -2 }, { 1, -1 } };
+            for (int k = 0; k < 8; k++)
+                surf_rect(s, etoiles[i].x + D[k][0] * r, etoiles[i].y + D[k][1] * r, 3, 3,
+                          COUL(255, 240, 140));
+            etoiles[i].t--;
+        }
+    for (int i = 0; i < NB_EFFETS; i++) {
+        if (effets[i].t < 0) continue;
+        if (effets[i].t > 44) { effets[i].t = -1; continue; }
+        char txt[8];
+        snprintf(txt, sizeof(txt), effets[i].v < 0 ? "%d" : "+%d", effets[i].v);
+        int monte = effets[i].t < 14 ? effets[i].t * 2 : 28;
+        ui_texte_contour(s, effets[i].x, effets[i].y - monte, txt, effets[i].c, COUL(20, 10, 20), 1);
+        effets[i].t++;
+    }
+    if (msg_t > 0) {
+        msg_t--;
+        bool long_ = texte_largeur(message, 64) * 2 > 240;
+        texte_centre(s, 128, long_ ? 14 : 8, message, message_coul, TRANSPARENT, long_ ? 1 : 2);
+    }
 }
 
-// --- Logique -----------------------------------------------------------------
-static int alea(int n) { return n > 0 ? rand() % n : 0; }
-
+// --- Logique commune ---------------------------------------------------------
 static const TypeEnnemi *type_ennemi(const char *id)
 {
     for (int i = 0; i < NB_TYPES; i++)
@@ -488,7 +593,6 @@ static void calculer_ordre(void)
     nb_ordre = 0;
     for (int i = 0; i < nb_heros; i++) ordre[nb_ordre++] = i;
     for (int i = 0; i < nb_enn; i++) ordre[nb_ordre++] = -(i + 1);
-    // tri par vitesse (insertion), un peu de hasard pour départager
     for (int a = 1; a < nb_ordre; a++)
         for (int b = a; b > 0; b--) {
             int x = ordre[b - 1], y = ordre[b];
@@ -499,6 +603,33 @@ static void calculer_ordre(void)
     tour = -1;
 }
 
+static void blesser_ennemi(int i, int base, bool excellent)
+{
+    Ennemi *e = &E[i];
+    if (e->pv <= 0) return;
+    int d = base - e->t->def + (excellent ? 2 : 0);
+    if (d < 1) d = 1;
+    e->pv -= d;
+    if (e->pv < 0) e->pv = 0;
+    e->touche_t = e->pv <= 0 ? 24 : 12;
+    effet_lancer(e->x - 6, e->y - 54 - hauteur_vol(e), -d,
+                 excellent ? COUL(255, 230, 90) : COUL(255, 255, 255));
+}
+
+static void blesser_heros(int i, int base)
+{
+    Heros *h = &H[i];
+    if (h->pv <= 0 || touche_deja[i]) return;
+    touche_deja[i] = true;
+    int d = base - h->s.def / 2 - (h->provoque > 0 ? 2 : 0);
+    if (d < 1) d = 1;
+    if (bouclier > 0) d = (d + 1) / 2;
+    h->pv -= d;
+    if (h->pv < 0) h->pv = 0;
+    h->touche_t = 20;
+    effet_lancer(h->x - 4, h->y - 60, -d, COUL(255, 110, 100));
+}
+
 static void tour_suivant(void);
 
 static void aller_menu_heros(int i)
@@ -506,82 +637,393 @@ static void aller_menu_heros(int i)
     actif = i;
     phase = P_MENU;
     char c[48];
-    snprintf(c, sizeof(c), "Au tour de %s", perso_nom(H[i].p));
+    snprintf(c, sizeof(c), "Au tour de %s (%s)", perso_nom(H[i].p), LETTRE_HEROS[i]);
     dessiner_bas(c);
 }
 
-static void lancer_rythme(const char *titre)
+#define DUREE_SAUT 30
+static const u8 HAUT_SAUT[DUREE_SAUT + 1] = { 0, 5, 10, 14, 18, 22, 25, 28, 30, 32, 34, 35, 36, 37,
+    37, 37, 37, 36, 35, 34, 32, 30, 28, 25, 22, 18, 14, 10, 5, 2, 0 };
+
+static void sauter(int i)
 {
-    phase = P_RYTHME;
-    rayon = 70;
-    t = 0;
-    rythme_fond(titre);
-    rythme_dessiner(-1, rayon);
+    Heros *h = &H[i];
+    if (h->pv <= 0 || h->saut_t > 0) return;
+    h->saut_t = DUREE_SAUT;
 }
 
-static void ecrire_message(const char *m, u16 c, int duree)
+static void mettre_a_jour_sauts(void)
 {
-    message_haut(m, c);
-    msg_t = duree;
+    bool action_heros = phase == P_BOND || phase == P_FRAPPE || phase == P_OBJET_ANIM;
+    for (int i = 0; i < nb_heros; i++) {
+        Heros *h = &H[i];
+        if (h->saut_t > 0) {
+            h->saut_t--;
+            h->saut_h = HAUT_SAUT[DUREE_SAUT - h->saut_t];
+        } else if (!(action_heros && i == actif)) {
+            h->saut_h = 0;
+        }
+        if (h->riposte_t > 0) h->riposte_t--;
+        if (h->touche_t > 0) h->touche_t--;
+    }
+    for (int i = 0; i < nb_enn; i++) if (E[i].touche_t > 0) E[i].touche_t--;
 }
 
-static int degats_sur_ennemi(int i, int base)
+// --- Tour d'un ennemi ------------------------------------------------------------
+static int cible_ennemie(void)
 {
+    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0 && H[i].provoque > 0) return i;
+    int v[MAX_HEROS], n = 0;
+    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0) v[n++] = i;
+    return n ? v[alea(n)] : 0;
+}
+
+static void lancer_tour_ennemi(int i)
+{
+    actif = i;
     Ennemi *e = &E[i];
-    int d = base - e->t->def;
-    if (d < 1) d = 1;
-    e->pv -= d;
-    effet_lancer(e->x - 6, e->y - 20, -d, COUL(255, 230, 120));
-    return d;
+    int choix[4], n = 0;
+    for (int k = 0; k < 4; k++) if (e->t->attaques & (1 << k)) choix[n++] = 1 << k;
+    attaque_enn = n ? choix[alea(n)] : M_RUEE;
+    cible_h = attaque_enn == M_ONDE ? -1 : cible_ennemie();
+    for (int k = 0; k < MAX_HEROS; k++) touche_deja[k] = false;
+    phase = P_ENN_PREPARE;
+    t = 0;
+    sous_t = 30 + alea(30) + (e->t->feinte && alea(3) == 0 ? 40 : 0);   // durée de l'élan
+    vitesse = 3 + alea(3) + (e->t->vit > 7 ? 1 : 0);
+    orbe_x = -40;
+    const char *conseil = attaque_enn == M_RUEE ? "Il fonce : saute au bon moment !"
+        : attaque_enn == M_PIQUE ? "Il pique : riposte au contact !"
+        : attaque_enn == M_ONDE ? "Une onde : chacun saute quand elle passe !"
+        : "Un projectile : renvoie-le à l'arrivée !";
+    dessiner_bas(conseil);
 }
 
-static void appliquer_action_heros(void)
+static void fin_tour_ennemi(void)
+{
+    phase = P_ENN_RETOUR;
+    t = 0;
+}
+
+static void maj_ennemi(void)
+{
+    Ennemi *e = &E[actif];
+    // chaque héros réagit avec SON bouton : saut (ruée, onde) ou riposte (piqué, projectile)
+    for (int i = 0; i < nb_heros; i++)
+        if (appui_heros(i) && phase != P_ENN_RETOUR) {
+            if (attaque_enn == M_PIQUE || attaque_enn == M_ORBE) {
+                if (H[i].riposte_t == 0 && H[i].pv > 0) H[i].riposte_t = 12;
+            } else {
+                sauter(i);
+            }
+        }
+    switch (phase) {
+    case P_ENN_PREPARE: {
+        int recul = t < 12 ? t : 12;
+        e->x = e->x0 + recul;
+        if (sous_t > 60 && t > 20 && t < 34) e->x = e->x0 - (t - 20) * 3;      // faux départ !
+        if (cible_h >= 0 && attaque_enn == M_RUEE)
+            e->y = e->y0 + (H[cible_h].y - e->y0) * (t < 20 ? t : 20) / 20;
+        if (t >= sous_t) {
+            t = 0;
+            if (attaque_enn == M_RUEE) phase = P_ENN_RUEE;
+            else if (attaque_enn == M_PIQUE) phase = P_ENN_PIQUE;
+            else if (attaque_enn == M_ONDE) { phase = P_ENN_ONDE; onde_x = e->x - 24; }
+            else {
+                phase = P_ENN_ORBE;
+                orbe_x0 = e->x - 16; orbe_y0 = e->y - 30 - hauteur_vol(e);
+                orbe_x1 = H[cible_h].x + 4; orbe_y1 = H[cible_h].y - 28;
+                orbe_duree = 42 - vitesse * 3;
+                orbe_renvoye = false;
+            }
+        }
+        break;
+    }
+    case P_ENN_RUEE: {
+        Heros *h = &H[cible_h];
+        e->x -= vitesse + 1;
+        if (abs(e->x - h->x) < 12 && h->pv > 0 && !touche_deja[cible_h]) {
+            if (h->saut_h >= 14) {
+                if (h->saut_t > 0 && h->saut_t < DUREE_SAUT / 2) {     // il retombe dessus
+                    touche_deja[cible_h] = true;
+                    blesser_ennemi(actif, 2 + h->s.att / 2, false);
+                    etoile(h->x, h->y - 6);
+                    annoncer("Contre !", COUL(140, 230, 255), 40);
+                }
+            } else {
+                blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100);
+            }
+        }
+        if (e->x < -30 || e->pv <= 0) { fin_tour_ennemi(); e->x = 290; }
+        break;
+    }
+    case P_ENN_PIQUE: {
+        Heros *h = &H[cible_h];
+        int duree = 34 - vitesse * 2;
+        int tx = h->x + 8;
+        e->x = e->x0 + (tx - e->x0) * (t < duree ? t : duree) / duree;
+        e->y = e->y0 + (h->y - e->y0) * (t < duree ? t : duree) / duree;
+        if (t >= duree - 4 && t <= duree + 4 && !touche_deja[cible_h] && h->pv > 0) {
+            if (h->riposte_t >= 3) {
+                touche_deja[cible_h] = true;
+                blesser_ennemi(actif, 2 + h->s.att / 2, true);
+                etoile(e->x, e->y - 40);
+                annoncer("Riposte !", COUL(140, 230, 255), 40);
+            } else if (t == duree + 4) {
+                blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100);
+            }
+        }
+        if (t > duree + 8) fin_tour_ennemi();
+        break;
+    }
+    case P_ENN_ONDE:
+        onde_x -= vitesse;
+        for (int i = 0; i < nb_heros; i++) {
+            Heros *h = &H[i];
+            if (h->pv > 0 && abs(onde_x - h->x) < 6 && h->saut_h < 10)
+                blesser_heros(i, e->att * (e->affaibli ? 60 : 85) / 100);
+        }
+        if (onde_x < -10) fin_tour_ennemi();
+        break;
+    case P_ENN_ORBE: {
+        int k = orbe_renvoye ? orbe_duree - t : t;
+        if (k < 0) k = 0;
+        if (k > orbe_duree) k = orbe_duree;
+        orbe_x = orbe_x0 + (orbe_x1 - orbe_x0) * k / orbe_duree;
+        orbe_y = orbe_y0 + (orbe_y1 - orbe_y0) * k / orbe_duree - (k * (orbe_duree - k)) / 12;
+        Heros *h = &H[cible_h];
+        if (!orbe_renvoye && t >= orbe_duree - 5 && t <= orbe_duree + 2 && h->riposte_t >= 3
+            && h->pv > 0) {
+            orbe_renvoye = true;
+            t = 0;
+            annoncer("Renvoyé !", COUL(140, 230, 255), 40);
+            break;
+        }
+        if (!orbe_renvoye && t == orbe_duree + 3) {
+            blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100 + 1);
+            orbe_x = -40;
+            fin_tour_ennemi();
+        }
+        if (orbe_renvoye && t >= orbe_duree) {
+            blesser_ennemi(actif, 3 + h->s.att, true);
+            etoile(e->x, e->y - 30);
+            orbe_x = -40;
+            fin_tour_ennemi();
+        }
+        break;
+    }
+    case P_ENN_RETOUR:
+        e->x += (e->x0 - e->x) / 4 + (e->x0 > e->x ? 1 : e->x0 < e->x ? -1 : 0);
+        e->y += (e->y0 - e->y) / 4 + (e->y0 > e->y ? 1 : e->y0 < e->y ? -1 : 0);
+        if ((abs(e->x - e->x0) < 2 && abs(e->y - e->y0) < 2) || t > 50) {
+            e->x = e->x0; e->y = e->y0;
+            bool sauts = false;
+            for (int i = 0; i < nb_heros; i++) if (H[i].saut_t > 0) sauts = true;
+            if (!sauts) { dessiner_bas(NULL); tour_suivant(); }
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+// --- Tour d'un héros ------------------------------------------------------------
+static int degats_base(Heros *h, int pourcent) { return h->s.att * pourcent / 100 + alea(2); }
+
+static void revenir(Heros *h)
+{
+    h->x += (h->x0 - h->x) / 4 + (h->x0 > h->x ? 1 : h->x0 < h->x ? -1 : 0);
+    h->y += (h->y0 - h->y) / 4 + (h->y0 > h->y ? 1 : h->y0 < h->y ? -1 : 0);
+}
+
+static void maj_bond(void)
+{
+    Heros *h = &H[actif];
+    Ennemi *e = &E[cible];
+    int devant = e->x - 30;
+    switch (sous_t) {
+    case 0:   // course
+        h->x += (devant - h->x) / 4 + (devant > h->x ? 2 : -2);
+        h->y += (e->y0 - h->y) / 4;
+        if (abs(h->x - devant) < 4 || t > 30) { h->x = devant; h->y = e->y0; sous_t = 1; t = 0; }
+        break;
+    case 1: { // saut vers l'ennemi ; le contact a lieu à t == duree
+        int duree = rebonds ? 16 : 22;
+        int haut = rebonds ? 30 : 46;
+        int k = t < duree ? t : duree;
+        int dessus = 26 + hauteur_vol(e) + (e->t->forme == 2 || e->t->forme == 3 || e->t->forme == 6 ? 20 : 0);
+        h->x = devant + (rebonds ? 30 : 30 * k / duree);
+        h->saut_h = haut * 4 * k * (duree - k) / (duree * duree) + dessus * k / duree
+                    + (rebonds ? dessus * (duree - k) / duree : 0);
+        bool contact = t >= duree - 4 && t <= duree + 2;
+        if (contact && appui_actif()) {
+            bool parfait = t >= duree - 2 && t <= duree;
+            rebonds++;
+            blesser_ennemi(cible, degats_base(h, 70), parfait);
+            etoile(h->x, e->y - 30 - hauteur_vol(e));
+            annoncer(parfait ? "Excellent !" : "Bien !", parfait ? COUL(255, 230, 90) : COUL(255, 255, 255), 30);
+            if (rebonds >= 3 || e->pv <= 0) { sous_t = 2; t = 0; }
+            else t = 0;
+            break;
+        }
+        if (t > duree + 2) {
+            if (!rebonds) {
+                blesser_ennemi(cible, degats_base(h, 55), false);
+                annoncer("Raté…", COUL(220, 220, 220), 30);
+            }
+            sous_t = 2; t = 0;
+        }
+        break;
+    }
+    default:  // retombe et revient
+        h->saut_h = h->saut_h > 5 ? h->saut_h - 5 : 0;
+        revenir(h);
+        if (abs(h->x - h->x0) < 3 && h->saut_h == 0 && t > 8) {
+            h->x = h->x0; h->y = h->y0;
+            dessiner_bas(NULL);
+            tour_suivant();
+        }
+        break;
+    }
+}
+
+static void maj_frappe(void)
+{
+    Heros *h = &H[actif];
+    Ennemi *e = &E[cible];
+    int devant = e->x - 32;
+    switch (sous_t) {
+    case 0:
+        h->x += (devant - h->x) / 4 + (devant > h->x ? 2 : -2);
+        h->y += (e->y0 - h->y) / 4;
+        if (abs(h->x - devant) < 4 || t > 30) {
+            h->x = devant; h->y = e->y0; sous_t = 1; t = 0; charge = 0; tient = false;
+            annoncer("Maintiens, puis lâche quand l'aura brille !", COUL(255, 230, 160), 60);
+        }
+        break;
+    case 1: {
+        bool m = maintenu_heros(actif);
+        if (m) { tient = true; charge++; }
+        if ((tient && !m) || charge >= 72 || (!tient && t > 120)) {
+            int pct;
+            const char *msg;
+            u16 c = COUL(255, 255, 255);
+            if (charge >= 44 && charge <= 56) { pct = 230; msg = "Excellent !"; c = COUL(255, 230, 90); }
+            else if (charge > 56) { pct = 60; msg = "Trop chargé…"; c = COUL(255, 140, 120); }
+            else if (charge >= 28) { pct = 130; msg = "Bien !"; }
+            else { pct = 70; msg = "Trop tôt…"; c = COUL(220, 220, 220); }
+            blesser_ennemi(cible, degats_base(h, pct), pct > 200);
+            etoile(e->x - 10, e->y - 30);
+            annoncer(msg, c, 30);
+            sous_t = 2; t = 0;
+        }
+        break;
+    }
+    default:
+        revenir(h);
+        if (abs(h->x - h->x0) < 3 && t > 10) {
+            h->x = h->x0; h->y = h->y0;
+            dessiner_bas(NULL);
+            tour_suivant();
+        }
+        break;
+    }
+}
+
+// Attaque d'équipe : la boule d'énergie passe d'un héros à l'autre
+static void lancer_passe(void)
+{
+    int l[MAX_HEROS], n = 0;
+    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0 && i != porteur) l[n++] = i;
+    receveur = n ? l[alea(n)] : porteur;
+    orbe_x0 = H[porteur].x + 4; orbe_y0 = H[porteur].y - 32;
+    orbe_x1 = H[receveur].x + 4; orbe_y1 = H[receveur].y - 32;
+    orbe_duree = 28 - passes * 3;
+    if (orbe_duree < 13) orbe_duree = 13;
+    t = 0;
+    char c[48];
+    snprintf(c, sizeof(c), "%s (%s) !", perso_nom(H[receveur].p), LETTRE_HEROS[receveur]);
+    annoncer(c, COUL(255, 240, 200), orbe_duree + 4);
+}
+
+static void finir_equipe(void)
 {
     Heros *h = &H[actif];
     const Sort *so = equipe_sort(h->p);
-    int mult = note == 2 ? 160 : note == 1 ? 100 : 50;
-    if (action == ACT_ATTAQUE) {
-        int base = h->s.att * mult / 100 + alea(2);
-        if (E[cible].pv > 0) degats_sur_ennemi(cible, base);
-        ecrire_message(note == 2 ? "Excellent !" : note == 1 ? "Bien" : "Raté…",
-                       note == 2 ? COUL(250, 220, 90) : COUL(240, 240, 240), 40);
-        return;
-    }
-    // sort
+    int pct = 50 + passes_ok * 25;      // de 50 % (aucune passe) à 175 % (5 passes)
     if (so->categorie >= 0) magie_lancer(h->p, (CategorieSort)so->categorie);
-    int force = h->s.att * so->puissance / 100 * mult / 100;
+    int force = h->s.att * so->puissance / 100 * pct / 100 + 1;
     switch (so->effet) {
     case SORT_DEGATS:
-        if (E[cible].pv > 0) degats_sur_ennemi(cible, force + 1);
+        blesser_ennemi(cible, force, passes_ok >= 4);
+        etoile(E[cible].x, E[cible].y - 30);
         break;
     case SORT_DEGATS_TOUS:
-        for (int i = 0; i < nb_enn; i++)
-            if (E[i].pv > 0) degats_sur_ennemi(i, force + 1);
+        for (int i = 0; i < nb_enn; i++) blesser_ennemi(i, force * 3 / 4, passes_ok >= 4);
         break;
     case SORT_SOIN_ALLIE: {
-        Heros *a = &H[cible];
-        if (a->pv <= 0) break;
-        int soin = (so->puissance + equipe_niveau(h->p) * 2) * mult / 100;
-        a->pv += soin;
-        if (a->pv > a->s.pv_max) a->pv = a->s.pv_max;
-        effet_lancer(a->x - 4, a->y - 40, soin, COUL(120, 255, 140));
+        int soin = (so->puissance + equipe_niveau(h->p) * 2) * pct / 100;
+        for (int i = 0; i < nb_heros; i++) {
+            if (H[i].pv <= 0) continue;
+            int v = i == cible ? soin : soin / 2;
+            H[i].pv += v;
+            if (H[i].pv > H[i].s.pv_max) H[i].pv = H[i].s.pv_max;
+            effet_lancer(H[i].x - 4, H[i].y - 60, v, COUL(120, 255, 140));
+        }
         break;
     }
     case SORT_AFFAIBLIR:
-        for (int i = 0; i < nb_enn; i++) if (E[i].pv > 0) E[i].affaibli = note ? 3 : 2;
+        for (int i = 0; i < nb_enn; i++) if (E[i].pv > 0) E[i].affaibli = 1 + passes_ok / 2;
         break;
     case SORT_BOUCLIER:
-        bouclier = note ? 2 : 1;
+        bouclier = 1 + passes_ok / 2;
         break;
     case SORT_PROVOCATION:
-        h->provoque = 2;
+        h->provoque = 1 + passes_ok / 2;
         break;
     default:
         break;
     }
     char m[48];
-    snprintf(m, sizeof(m), "%s%s", so->nom, note == 2 ? " : excellent !" : note == 0 ? " : raté…" : " !");
-    ecrire_message(m, COUL(200, 230, 255), 40);
+    snprintf(m, sizeof(m), "%s : %d/5 passes !", so->nom, passes_ok);
+    annoncer(m, COUL(200, 230, 255), 50);
+}
+
+static void maj_equipe(void)
+{
+    if (sous_t == 0) {
+        int k = t < orbe_duree ? t : orbe_duree;
+        orbe_x = orbe_x0 + (orbe_x1 - orbe_x0) * k / orbe_duree;
+        orbe_y = orbe_y0 + (orbe_y1 - orbe_y0) * k / orbe_duree - (k * (orbe_duree - k)) / 8;
+        bool fenetre = t >= orbe_duree - 5 && t <= orbe_duree + 3;
+        bool reussi = fenetre && appui_heros(receveur);
+        if (reussi) {
+            passes_ok++;
+            passes++;
+            sauter(receveur);
+            etoile(H[receveur].x, H[receveur].y - 44);
+            porteur = receveur;
+            if (passes >= 5) { sous_t = 1; t = 0; }
+            else lancer_passe();
+        } else if (t > orbe_duree + 3) {
+            passes++;
+            annoncer("Raté ! La boule part quand même…", COUL(220, 220, 220), 30);
+            porteur = receveur;
+            sous_t = 1; t = 0;
+        }
+    } else if (sous_t == 1) {
+        const Sort *so = equipe_sort(H[actif].p);
+        bool offensif = so->effet == SORT_DEGATS || so->effet == SORT_DEGATS_TOUS;
+        int x1 = offensif ? E[cible].x : H[cible].x;
+        int y1 = offensif ? E[cible].y - 30 : H[cible].y - 30;
+        orbe_x = H[porteur].x + (x1 - H[porteur].x) * t / 16;
+        orbe_y = H[porteur].y - 32 + (y1 - (H[porteur].y - 32)) * t / 16;
+        if (t >= 16) { finir_equipe(); sous_t = 2; t = 0; orbe_x = -40; }
+    } else if (t > 40) {
+        magie_finir(H[actif].p);
+        dessiner_bas(NULL);
+        tour_suivant();
+    }
 }
 
 static void utiliser_objet_combat(void)
@@ -596,40 +1038,14 @@ static void utiliser_objet_combat(void)
         if (o->pv) {
             a->pv += o->pv;
             if (a->pv > a->s.pv_max) a->pv = a->s.pv_max;
-            effet_lancer(a->x - 4, a->y - 40, o->pv, COUL(120, 255, 140));
+            effet_lancer(a->x - 4, a->y - 60, o->pv, COUL(120, 255, 140));
         }
         if (o->pm) {
             a->pm += o->pm;
             if (a->pm > a->s.pm_max) a->pm = a->s.pm_max;
         }
     }
-    ecrire_message(o->nom, COUL(200, 255, 200), 40);
-}
-
-static int cible_ennemie(void)
-{
-    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0 && H[i].provoque > 0) return i;
-    int vivants[MAX_HEROS], n = 0;
-    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0) vivants[n++] = i;
-    return n ? vivants[alea(n)] : 0;
-}
-
-static void lancer_tour_ennemi(int i)
-{
-    actif = i;
-    Ennemi *e = &E[i];
-    cible = cible_ennemie();
-    cible_enn_tous = e->t->zone && alea(3) == 0;
-    phase = P_ENNEMI_PREPARE;
-    t = 0;
-    rayon = 70;
-    parade = -1;
-    parade_tentee = false;
-    char m[48];
-    snprintf(m, sizeof(m), cible_enn_tous ? "%s attaque toute l'équipe !" : "%s attaque !", e->nom);
-    dessiner_bas(cible_enn_tous ? "Parez quand le cercle touche le vert !"
-                                : "Pare quand le cercle touche le vert !");
-    ecrire_message(m, COUL(255, 170, 150), 1000);
+    annoncer(o->nom, COUL(200, 255, 200), 40);
 }
 
 static void distribuer_recompenses(void)
@@ -637,11 +1053,12 @@ static void distribuer_recompenses(void)
     xp_gagne = 0;
     for (int i = 0; i < nb_enn; i++) xp_gagne += E[i].t->xp;
     butin[0] = 0;
-    if (alea(100) < 40) {
-        snprintf(butin, sizeof(butin), "%s", alea(4) == 0 ? "Graine de nuage" : "Baie de brume");
+    if (alea(100) < 45) {
+        int r = alea(6);
+        snprintf(butin, sizeof(butin), "%s",
+                 r == 0 ? "Graine de nuage" : r == 1 ? "Champignon doré" : "Baie de brume");
         sac_ajouter(butin);
     }
-    // les PV et PM restent ; les K.O. se relèvent avec 1 PV
     for (int i = 0; i < nb_heros; i++) {
         if (H[i].pv <= 0) H[i].pv = 1;
         equipe_regler(H[i].p, H[i].pv, H[i].pm);
@@ -650,11 +1067,13 @@ static void distribuer_recompenses(void)
 
 static void tour_suivant(void)
 {
+    for (int i = 0; i < nb_heros; i++) { H[i].x = H[i].x0; H[i].y = H[i].y0; }
+    orbe_x = -40;
     if (tous_ennemis_ko()) {
         distribuer_recompenses();
         phase = P_FIN_VICTOIRE;
         t = 0;
-        message_haut("Victoire !", COUL(250, 220, 90));
+        annoncer("Victoire !", COUL(250, 220, 90), 30000);
         Surface *s = &ecran_bas;
         dessiner_bas(NULL);
         surf_rect(s, 0, 86, ECRAN_L, 106, C_FOND);
@@ -662,31 +1081,24 @@ static void tour_suivant(void)
         snprintf(l, sizeof(l), "+%d points d'expérience pour l'équipe", xp_gagne);
         ui_texte_contour_centre(s, 128, 92, l, UI_OR, COUL(10, 8, 18), 1);
         int y = 108;
-        // tout le groupe progresse (même ceux qui ne se battaient pas)
         Personnage tous[12];
         int n = exploration_groupe_complet(tous, 12);
         for (int k = 0; k < n; k++) {
             int g = equipe_gagner_xp(tous[k], xp_gagne);
-            if (g && y < 176) {
-                snprintf(l, sizeof(l), "%s passe au niveau %d !", perso_nom(tous[k]),
-                         equipe_niveau(tous[k]));
+            if (g && y < 164) {
+                snprintf(l, sizeof(l), "%s passe au niveau %d !", perso_nom(tous[k]), equipe_niveau(tous[k]));
                 ui_texte_contour_centre(s, 128, y, l, COUL(140, 255, 160), COUL(10, 8, 18), 1);
                 y += 14;
             }
         }
-        // les héros du combat gardent leurs PV (sauf montée de niveau : soignés)
-        if (butin[0] && y < 186) {
+        if (butin[0]) {
             snprintf(l, sizeof(l), "Trouvé : %s", butin);
-            ui_texte_contour_centre(s, 128, y, l, COUL(200, 220, 255), COUL(10, 8, 18), 1);
+            ui_texte_contour_centre(s, 128, y < 166 ? y : 166, l, COUL(200, 220, 255), COUL(10, 8, 18), 1);
         }
         ui_texte_contour_centre(s, 128, 180, "(touche l'écran)", UI_TEXTE_DOUX, COUL(10, 8, 18), 1);
         return;
     }
-    if (tous_heros_ko()) {
-        phase = P_FIN;
-        resultat = COMBAT_DEFAITE;
-        return;
-    }
+    if (tous_heros_ko()) { phase = P_FIN; resultat = COMBAT_DEFAITE; return; }
     for (int essai = 0; essai < nb_ordre * 2; essai++) {
         tour++;
         if (tour >= nb_ordre) {
@@ -704,21 +1116,23 @@ static void tour_suivant(void)
 void combat_demarrer(void)
 {
     nb_heros = 0;
+    static const int PX[3] = { 84, 60, 36 }, PY[3] = { 124, 148, 172 };
     for (int i = 0; i < nb_equipe_demandee && nb_heros < MAX_HEROS; i++) {
         Heros *h = &H[nb_heros];
+        memset(h, 0, sizeof(*h));
         h->p = equipe_demandee[i];
         h->s = equipe_stats(h->p);
-        h->pv = equipe_pv(h->p);
+        h->pv = equipe_pv(h->p) > 0 ? equipe_pv(h->p) : 1;
         h->pm = equipe_pm(h->p);
-        if (h->pv <= 0) h->pv = 1;
-        h->provoque = 0;
-        h->x = 70 - nb_heros * 22;
-        h->y = 118 + nb_heros * 24;
+        h->x = h->x0 = PX[nb_heros];
+        h->y = h->y0 = PY[nb_heros];
         nb_heros++;
     }
-    if (!nb_heros) {   // sécurité
+    if (!nb_heros) {
+        memset(&H[0], 0, sizeof(H[0]));
         H[0].p = P_XAVIER; H[0].s = equipe_stats(P_XAVIER);
-        H[0].pv = H[0].s.pv_max; H[0].pm = H[0].s.pm_max; H[0].x = 70; H[0].y = 118;
+        H[0].pv = H[0].s.pv_max; H[0].pm = H[0].s.pm_max;
+        H[0].x = H[0].x0 = PX[0]; H[0].y = H[0].y0 = PY[0];
         nb_heros = 1;
     }
     nb_enn = 0;
@@ -733,125 +1147,34 @@ void combat_demarrer(void)
             e->t = type_ennemi(g->membres[k]);
             snprintf(e->nom, sizeof(e->nom), "%s", e->t->nom);
             e->pv = e->pv_max = e->t->pv;
+            e->att = e->t->att;
         }
         fuite_possible = !g->boss;
-    } else {           // ancien format : un seul adversaire (nom et PV)
+    } else {
         Ennemi *e = &E[nb_enn++];
         memset(e, 0, sizeof(*e));
         e->t = &ENNEMIS[0];
         snprintf(e->nom, sizeof(e->nom), "%s", nom_perso);
         e->pv = e->pv_max = pv_perso;
+        e->att = e->t->att;
     }
+    static const int EX[3][3] = { { 196, 0, 0 }, { 186, 220, 0 }, { 182, 220, 200 } };
+    static const int EY[3][3] = { { 150, 0, 0 }, { 130, 164, 0 }, { 124, 148, 176 } };
     for (int i = 0; i < nb_enn; i++) {
-        bool gros = E[i].t->forme >= 2;
-        E[i].x = 196 - (i % 2) * 22 + (gros ? -8 : 0);
-        E[i].y = 102 + i * 34 + (gros ? 18 : 0);
-        if (nb_enn == 3 && i == 1) { E[i].x = 210; E[i].y = 128 + (gros ? 22 : 0); }
-        if (nb_enn == 3 && i == 2) { E[i].y = 166; }
-        decalage_ennemi[i] = 0;
-        ennemi_cache[i] = false;
-        E[i].dessine_x = E[i].x;
+        E[i].x = E[i].x0 = EX[nb_enn - 1][i];
+        E[i].y = E[i].y0 = EY[nb_enn - 1][i];
     }
     for (int i = 0; i < NB_EFFETS; i++) effets[i].t = -1;
-    for (int i = 0; i < MAX_HEROS; i++) { avance_heros[i] = saut_heros[i] = 0; heros_touche[i] = false; }
+    for (int i = 0; i < 4; i++) etoiles[i].t = 0;
     bouclier = 0;
+    msg_t = 0;
+    orbe_x = -40;
     resultat = COMBAT_EN_COURS;
     sprites_tout_cacher();
     carte_remplir_damier(T_ARENE_1, T_ARENE_2);
-    surf_effacer(&ecran_haut, TRANSPARENT);
     calculer_ordre();
     tour_suivant();
     dessiner_scene();
-}
-
-// Héros qui agit : il s'élance vers sa cible puis revient
-static void animer_heros(void)
-{
-    int i = actif;
-    bool vers_ennemi = action == ACT_ATTAQUE
-        || (action == ACT_SORT && equipe_sort(H[i].p)->effet <= SORT_DEGATS_TOUS);
-    if (action == ACT_ATTAQUE) {
-        int dist = E[cible].x - H[i].x - 34;
-        if (t <= 14) avance_heros[i] = dist * t / 14;
-        else if (t <= 30) {
-            avance_heros[i] = dist;
-            decalage_ennemi[cible] = (t % 4 < 2) ? 3 : -3;
-        } else if (t <= 44) avance_heros[i] = dist * (44 - t) / 14;
-        if (t == 16) appliquer_action_heros();
-        if (t == 31) {
-            decalage_ennemi[cible] = 0;
-            if (note == 2 && !enchainement && E[cible].pv > 0) {   // enchaînement !
-                enchainement = true;
-                avance_heros[i] = dist;
-                lancer_rythme("Enchaînement ! Encore une fois !");
-                return;
-            }
-        }
-    } else {
-        // sort ou objet : petit saut sur place
-        saut_heros[i] = t < 10 ? t * 2 : t < 20 ? (20 - t) * 2 : 0;
-        if (t == 12) {
-            if (action == ACT_OBJET) utiliser_objet_combat();
-            else appliquer_action_heros();
-        }
-        (void)vers_ennemi;
-    }
-    if (t > 46) {
-        avance_heros[i] = saut_heros[i] = 0;
-        magie_finir(H[i].p);
-        for (int k = 0; k < nb_enn; k++) decalage_ennemi[k] = 0;
-        dessiner_bas(NULL);
-        tour_suivant();
-    }
-}
-
-static void degats_sur_heros(int i, int base)
-{
-    Heros *h = &H[i];
-    if (h->pv <= 0) return;
-    int d = base - h->s.def / 2 - (h->provoque > 0 ? 2 : 0);
-    if (d < 1) d = 1;
-    if (bouclier > 0) d = (d + 1) / 2;
-    if (parade == 1) d = 0;
-    h->pv -= d;
-    if (h->pv < 0) h->pv = 0;
-    if (d > 0) {
-        effet_lancer(h->x - 4, h->y - 44, -d, COUL(255, 120, 110));
-        heros_touche[i] = true;
-    }
-}
-
-static void animer_ennemi(void)
-{
-    Ennemi *e = &E[actif];
-    int cible_x = cible_enn_tous ? 90 : H[cible].x + 30;
-    int dist = e->x - cible_x;
-    if (t <= 12) decalage_ennemi[actif] = -dist * t / 12;
-    else if (t <= 26) decalage_ennemi[actif] = -dist;
-    else if (t <= 38) decalage_ennemi[actif] = -dist * (38 - t) / 12;
-    // la parade fait sauter le héros
-    for (int i = 0; i < nb_heros; i++) {
-        bool vise = cible_enn_tous || i == cible;
-        saut_heros[i] = (vise && parade == 1 && t >= 8 && t <= 22) ? (t < 15 ? (t - 8) * 3 : (22 - t) * 3) : 0;
-    }
-    if (t == 13) {
-        int att = e->att * (e->affaibli > 0 ? 70 : 100) / 100 + alea(2);
-        if (cible_enn_tous) {
-            for (int i = 0; i < nb_heros; i++) degats_sur_heros(i, att - 1);
-        } else {
-            degats_sur_heros(cible, att);
-        }
-        message_haut(parade == 1 ? "Paré !" : bouclier > 0 ? "Le bouclier amortit le coup" : NULL,
-                     COUL(140, 220, 255));
-        dessiner_bas(NULL);
-    }
-    if (t == 30) for (int i = 0; i < nb_heros; i++) heros_touche[i] = false;
-    if (t > 40) {
-        decalage_ennemi[actif] = 0;
-        for (int i = 0; i < nb_heros; i++) saut_heros[i] = 0;
-        message_haut(NULL, 0);
-        tour_suivant();
-    }
 }
 
 static int toucher_liste(int nb)
@@ -864,51 +1187,73 @@ static int toucher_liste(int nb)
     return -1;
 }
 
+static bool retour_demande(void)
+{
+    return (entrees.touche && bouton_touche(&B_RETOUR, entrees.tx, entrees.ty))
+           || (entrees.appuis & KEY_B);
+}
+
+static void commencer_action(void)
+{
+    sous_t = 0;
+    t = 0;
+    rebonds = 0;
+    if (action == ACT_BOND) {
+        phase = P_BOND;
+        annoncer("Appuie quand il retombe sur l'ennemi !", COUL(255, 240, 200), 50);
+    } else if (action == ACT_FRAPPE) {
+        phase = P_FRAPPE;
+    } else if (action == ACT_EQUIPE) {
+        phase = P_EQUIPE;
+        passes = passes_ok = 0;
+        porteur = actif;
+        lancer_passe();
+    } else {
+        phase = P_OBJET_ANIM;
+    }
+    dessiner_bas(NULL);
+}
+
 ResultatCombat combat_maj(void)
 {
     t++;
-    if (msg_t > 0 && --msg_t == 0) message_haut(NULL, 0);
+    mettre_a_jour_sauts();
     switch (phase) {
     case P_MENU: {
-        int choisi = -1;
+        int c = -1;
         if (entrees.touche)
-            for (int i = 0; i < 4; i++)
-                if (bouton_touche(&B_ACT[i], entrees.tx, entrees.ty)) choisi = i;
-        if (entrees.appuis & KEY_A) choisi = 0;
-        if (choisi == 0) {
-            action = ACT_ATTAQUE;
+            for (int i = 0; i < 5; i++) if (bouton_touche(&B_ACT[i], entrees.tx, entrees.ty)) c = i;
+        if (entrees.appuis & KEY_A) c = 0;
+        if (entrees.appuis & KEY_Y) c = 1;
+        if (c == 0 || c == 1) {
+            action = c == 0 ? ACT_BOND : ACT_FRAPPE;
             phase = P_CIBLE;
             dessiner_bas("Quel ennemi ?");
-        } else if (choisi == 1) {
+        } else if (c == 2) {
             const Sort *so = equipe_sort(H[actif].p);
-            if (!so) {
-                ecrire_message("Pas de sort pour l'instant", COUL(220, 220, 220), 60);
-            } else if (H[actif].pm < so->cout) {
-                ecrire_message("Pas assez de PM", COUL(220, 220, 220), 60);
-            } else {
-                action = ACT_SORT;
+            if (!so) annoncer("Pas d'attaque d'équipe", COUL(220, 220, 220), 60);
+            else if (H[actif].pm < so->cout) annoncer("Pas assez de PE", COUL(220, 220, 220), 60);
+            else {
+                action = ACT_EQUIPE;
                 if (so->effet == SORT_DEGATS) { phase = P_CIBLE; dessiner_bas("Quel ennemi ?"); }
-                else if (so->effet == SORT_SOIN_ALLIE) { phase = P_SORT_CIBLE_ALLIE; dessiner_bas("Quel allié ?"); }
-                else {
-                    H[actif].pm -= so->cout;
-                    cible = 0;
-                    enchainement = false;
-                    lancer_rythme(so->nom);
-                }
+                else if (so->effet == SORT_SOIN_ALLIE) { phase = P_ALLIE; dessiner_bas("Qui soigner en priorité ?"); }
+                else { H[actif].pm -= so->cout; cible = 0; commencer_action(); }
             }
-        } else if (choisi == 2) {
+        } else if (c == 3) {
             action = ACT_OBJET;
             phase = P_OBJET;
             dessiner_bas("Quel objet ?");
-        } else if (choisi == 3) {
-            if (!fuite_possible) {
-                ecrire_message("Impossible de fuir !", COUL(255, 160, 140), 60);
-            } else if (alea(100) < 60) {
+        } else if (c == 4) {
+            if (!fuite_possible) annoncer("Impossible de fuir !", COUL(255, 160, 140), 60);
+            else if (alea(100) < 60) {
                 for (int i = 0; i < nb_heros; i++) equipe_regler(H[i].p, H[i].pv ? H[i].pv : 1, H[i].pm);
                 phase = P_FIN;
                 resultat = COMBAT_FUITE;
+                sprites_tout_cacher();
+                surf_effacer(&ecran_haut, TRANSPARENT);
+                return resultat;
             } else {
-                ecrire_message("La fuite a échoué !", COUL(255, 160, 140), 50);
+                annoncer("La fuite a échoué !", COUL(255, 160, 140), 50);
                 tour_suivant();
             }
         }
@@ -920,38 +1265,21 @@ ResultatCombat combat_maj(void)
             if (E[k].pv > 0 && n++ == ligne) i = k;
         if (entrees.appuis & KEY_A)
             for (int k = 0; k < nb_enn; k++) if (E[k].pv > 0) { i = k; break; }
-        if (i >= 0 && E[i].pv > 0) {
+        if (i >= 0) {
             cible = i;
-            enchainement = false;
-            if (action == ACT_SORT) {
-                H[actif].pm -= equipe_sort(H[actif].p)->cout;
-                lancer_rythme(equipe_sort(H[actif].p)->nom);
-            } else {
-                lancer_rythme("Touche l'écran quand le cercle passe sur la cible !");
-            }
-        } else if ((entrees.touche && bouton_touche(&B_RETOUR, entrees.tx, entrees.ty))
-                   || (entrees.appuis & KEY_B)) {
-            aller_menu_heros(actif);
-        }
+            if (action == ACT_EQUIPE) H[actif].pm -= equipe_sort(H[actif].p)->cout;
+            commencer_action();
+        } else if (retour_demande()) aller_menu_heros(actif);
         break;
     }
-    case P_SORT_CIBLE_ALLIE:
+    case P_ALLIE:
     case P_OBJET_CIBLE: {
         int i = toucher_liste(nb_heros);
         if (i >= 0) {
             cible = i;
-            if (phase == P_OBJET_CIBLE) {
-                phase = P_ANIM_HEROS;
-                t = 0;
-            } else {
-                H[actif].pm -= equipe_sort(H[actif].p)->cout;
-                enchainement = true;   // pas d'enchaînement pour un soin
-                lancer_rythme(equipe_sort(H[actif].p)->nom);
-            }
-        } else if ((entrees.touche && bouton_touche(&B_RETOUR, entrees.tx, entrees.ty))
-                   || (entrees.appuis & KEY_B)) {
-            aller_menu_heros(actif);
-        }
+            if (phase == P_ALLIE) H[actif].pm -= equipe_sort(H[actif].p)->cout;
+            commencer_action();
+        } else if (retour_demande()) aller_menu_heros(actif);
         break;
     }
     case P_OBJET: {
@@ -960,65 +1288,23 @@ ResultatCombat combat_maj(void)
             int o = objet_a_la_ligne(i);
             if (o >= 0) {
                 objet_choisi = o;
-                if (OBJETS[o].tous) { phase = P_ANIM_HEROS; t = 0; cible = 0; }
+                if (OBJETS[o].tous) { cible = 0; commencer_action(); }
                 else { phase = P_OBJET_CIBLE; dessiner_bas("Pour qui ?"); }
             }
-        } else if ((entrees.touche && bouton_touche(&B_RETOUR, entrees.tx, entrees.ty))
-                   || (entrees.appuis & KEY_B)) {
-            aller_menu_heros(actif);
-        }
+        } else if (retour_demande()) aller_menu_heros(actif);
         break;
     }
-    case P_RYTHME: {
-        int avant = rayon;
-        rayon -= 2;
-        bool appui = entrees.touche || (entrees.appuis & KEY_A);
-        if (appui || rayon <= 4) {
-            int r = rayon;
-            note = (r >= 15 && r <= 25) ? 2 : (r >= 9 && r <= 32) ? 1 : 0;
-            if (rayon <= 4) note = 0;
-            rythme_dessiner(avant, -1);
-            phase = P_ANIM_HEROS;
-            t = enchainement && action == ACT_ATTAQUE ? 15 : 0;
-            break;
-        }
-        rythme_dessiner(avant, rayon);
+    case P_BOND: maj_bond(); break;
+    case P_FRAPPE: maj_frappe(); break;
+    case P_EQUIPE: maj_equipe(); break;
+    case P_OBJET_ANIM:
+        H[actif].saut_h = t < 10 ? t * 2 : t < 20 ? (20 - t) * 2 : 0;
+        if (t == 12) utiliser_objet_combat();
+        if (t > 40) { H[actif].saut_h = 0; dessiner_bas(NULL); tour_suivant(); }
         break;
-    }
-    case P_ANIM_HEROS:
-        animer_heros();
-        break;
-    case P_ENNEMI_PREPARE: {
-        // le cercle se resserre ; « Parer » (ou B) au bon moment
-        int avant = rayon;
-        rayon -= 2;
-        bool appui = (entrees.touche && bouton_touche(&B_PARER, entrees.tx, entrees.ty))
-                     || (entrees.appuis & KEY_B);
-        if (appui && !parade_tentee) {
-            parade_tentee = true;
-            parade = (rayon >= 13 && rayon <= 27) ? 1 : 0;
-            message_haut(parade ? "Parade parfaite !" : "Trop tôt… ou trop tard !",
-                         parade ? COUL(140, 220, 255) : COUL(240, 200, 200));
-        }
-        surf_rect(&ecran_bas, 0, 100, ECRAN_L, 34, C_FOND);
-        if (rayon > 4) {
-            // petit cercle au-dessus du bouton
-            Surface *s = &ecran_bas;
-            int r = rayon / 4, ra = avant / 4;
-            cercle(s, 128, 116, ra, C_FOND);
-            cercle(s, 128, 116, 5, COUL(90, 200, 90));
-            cercle(s, 128, 116, r, COUL(255, 255, 255));
-        }
-        if (rayon <= 0) {
-            if (parade < 0) parade = 0;
-            phase = P_ENNEMI_ANIM;
-            t = 0;
-            dessiner_bas(NULL);
-        }
-        break;
-    }
-    case P_ENNEMI_ANIM:
-        animer_ennemi();
+    case P_ENN_PREPARE: case P_ENN_RUEE: case P_ENN_PIQUE: case P_ENN_ONDE: case P_ENN_ORBE:
+    case P_ENN_RETOUR:
+        maj_ennemi();
         break;
     case P_FIN_VICTOIRE:
         if (t > 20 && (entrees.touche || (entrees.appuis & (KEY_A | KEY_B)))) {
@@ -1026,14 +1312,25 @@ ResultatCombat combat_maj(void)
             resultat = COMBAT_VICTOIRE;
             sprites_tout_cacher();
             surf_effacer(&ecran_haut, TRANSPARENT);
+            return resultat;
         }
         break;
-    case P_MESSAGE:
     case P_FIN:
         return resultat;
     }
+    if (phase == P_FIN) return resultat;
+    // les cartes des héros suivent les PV
+    static int signature = -1;
+    int sig = phase;
+    for (int i = 0; i < nb_heros; i++) sig = sig * 31 + H[i].pv * 7 + H[i].pm;
+    if (sig != signature && phase != P_FIN_VICTOIRE && phase > P_OBJET_CIBLE) {
+        signature = sig;
+        for (int i = 0; i < nb_heros; i++) carte_heros(&ecran_bas, i, false);
+        if (phase >= P_BOND && phase <= P_ENN_RETOUR)
+            for (int i = 0; i < nb_heros; i++) carte_heros(&ecran_bas, i, true);
+    }
     dessiner_scene();
-    return phase == P_FIN ? resultat : COMBAT_EN_COURS;
+    return COMBAT_EN_COURS;
 }
 
 void combat_redessiner(void)

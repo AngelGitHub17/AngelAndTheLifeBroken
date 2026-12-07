@@ -58,6 +58,13 @@ R = {
               (184, 168, 146)],
     "toit": [(26, 52, 74), (36, 74, 100), (50, 100, 130), (72, 132, 160), (110, 172, 194)],
     "toile": [(150, 132, 108), (190, 172, 142), (222, 208, 180), (244, 236, 214)],
+    # v0.17 : Forêt de Cendrelune (nuit sans fin)
+    "herbe_nuit": [(10, 20, 26), (14, 30, 34), (20, 42, 42), (28, 54, 50), (38, 68, 58),
+                   (50, 82, 70), (66, 100, 86), (88, 120, 104)],
+    "feuille_nuit": [(8, 14, 22), (12, 22, 30), (18, 32, 40), (26, 44, 50), (36, 58, 62),
+                     (52, 76, 78), (70, 96, 96)],
+    "cendre": [(40, 38, 44), (58, 54, 60), (78, 72, 78), (100, 92, 96), (124, 116, 116),
+               (150, 140, 136)],
     # rampes animées (le jeu fait varier ces couleurs)
     "flamme": [(160, 50, 20), (226, 104, 30), (252, 168, 52), (255, 222, 120), (255, 250, 214)],
     "barriere": [(70, 40, 140), (104, 70, 196), (140, 100, 236), (180, 146, 255),
@@ -71,9 +78,12 @@ R = {
     "pales": [(176, 156, 126), (206, 190, 160), (234, 222, 196), (252, 246, 230)],
     "vent": [(168, 208, 240), (208, 234, 252), (248, 254, 255)],
     "ombre": [(14, 6, 24), (36, 12, 56), (64, 24, 98), (104, 48, 146), (156, 94, 200)],
+    "marais": [(10, 24, 30), (16, 38, 44), (26, 56, 60), (44, 84, 80), (90, 140, 120)],
+    "luciole": [(120, 160, 60), (180, 220, 90), (230, 255, 150), (255, 255, 220)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
-           "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre"}
+           "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
+           "marais": "eau", "luciole": "cristal"}
 
 NOMS = [
     "HERBE_1", "HERBE_2", "HERBE_3", "HERBE_FLEURS", "HERBE_OMBRE",
@@ -111,6 +121,10 @@ NOMS = [
     # v0.15 : intérieurs de Brumevent
     "B_MUR_DESSUS", "B_MUR_LANTERNE", "B_TAPIS", "B_FILET", "B_CERF_VOLANT", "B_FLOCON",
     "B_CHAPEAU",
+    # v0.17 : monde 2, la Forêt de Cendrelune (thème « cendrelune »)
+    "C_HERBE_1", "C_HERBE_2", "C_HERBE_3", "C_HERBE_FLEURS", "C_SOL_1", "C_SOL_2",
+    "C_ARBRE_HAUT", "C_ARBRE_BAS", "C_BUISSON", "C_CHAMPI", "C_BRASERO", "C_BRASERO_ALLUME",
+    "C_BRUME", "C_LANTERNE", "C_RONCES", "C_SOUCHE", "C_MARAIS", "C_NENUPHAR",
 ]
 
 
@@ -1561,6 +1575,139 @@ def b_chapeau(fond):
 
 
 # --------------------------------------------------------------------------
+# v0.17 : la Forêt de Cendrelune — une nuit qui ne finit pas
+# --------------------------------------------------------------------------
+NUIT = {"herbe": "herbe_nuit", "feuille": "feuille_nuit"}
+
+
+def teinter(t, table=NUIT):
+    """Repeint une tuile en remplaçant des rampes (même niveau, relatif)."""
+    u = t.copie()
+    for y in range(16):
+        for x in range(16):
+            v = u.p[y][x]
+            if v and v[0] in table:
+                src, dst = R[v[0]], R[table[v[0]]]
+                u.met(x, y, table[v[0]], v[1] * (len(dst) - 1) // max(1, len(src) - 1))
+    return u
+
+
+def c_sol(graine):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "cendre", 2 if (x * 5 + y * 3 + graine) % 9 else 1)
+    for _ in range(12):
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "cendre", 3)
+    for _ in range(5):                         # feuilles mortes
+        x, y = g.randrange(1, 15), g.randrange(1, 15)
+        t.met(x, y, "bois", 2); t.met(x + 1, y, "bois", 3)
+    return t
+
+
+def c_champi(fond):
+    t = fond.copie()
+    for (cx, cy, r) in ((5, 9, 3), (10, 7, 4), (8, 12, 2)):
+        for y in range(cy, cy + 5):
+            t.met(cx, y, "creme", 3)
+        for y in range(-r, 1):
+            for x in range(-r, r + 1):
+                if x * x + y * y * 2 <= r * r + 1:
+                    t.met(cx + x, cy + y, "luciole", 1 if y < -1 else 0)
+        t.met(cx - 1, cy - r + 1, "luciole", 3)
+    return t
+
+
+def c_brasero(allume, fond):
+    t = fond.copie()
+    for x in range(3, 13):
+        t.decaler(x, 15, -2)
+    t.rect(4, 9, 11, 14, "fer", 1)
+    t.rect(3, 8, 12, 9, "fer", 3)
+    t.rect(5, 14, 6, 15, "fer", 0); t.rect(9, 14, 10, 15, "fer", 0)
+    if allume:
+        for (x, y, n) in ((7, 2, 3), (8, 1, 4), (6, 4, 2), (9, 3, 3), (7, 5, 4), (8, 4, 4),
+                          (5, 6, 1), (10, 6, 2), (6, 7, 3), (7, 7, 4), (8, 6, 3), (9, 7, 2),
+                          (8, 3, 4), (7, 3, 3)):
+            t.met(x, y, "flamme", n)
+        for y in range(0, 8):
+            for x in range(1, 15):
+                if t.get(x, y)[0] not in ("flamme", "fer"):
+                    t.decaler(x, y, 1)
+    else:
+        for (x, y) in ((6, 7), (8, 7), (9, 6)):
+            t.met(x, y, "cendre", 1)
+    return t
+
+
+def c_brume():
+    t = Tuile()
+    g = rnd(31)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ombre", 1 if (x + y) % 3 else 0)
+    for _ in range(10):
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "ombre", 3); t.met(x + 1, y, "ombre", 2)
+    return t
+
+
+def c_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 15, "bois", 1)
+    t.rect(5, 1, 10, 6, "fer", 2)
+    t.rect(6, 2, 9, 5, "flamme", 3)
+    t.met(7, 3, "flamme", 4)
+    return t
+
+
+def c_ronces(fond):
+    t = fond.copie()
+    g = rnd(41)
+    for _ in range(60):
+        x, y = g.randrange(16), g.randrange(2, 16)
+        t.met(x, y, "feuille_nuit", g.randrange(0, 3))
+    for _ in range(14):
+        x, y = g.randrange(1, 15), g.randrange(3, 15)
+        t.met(x, y, "bois", 4)                # épines
+    return t
+
+
+def c_souche(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        for x in range(3, 13):
+            if abs(x - 7.5) < 5 - (y < 7) * (7 - y):
+                t.met(x, y, "bois", 2 if x < 8 else 1)
+    for x in range(4, 12):
+        t.met(x, 5, "bois", 4)
+    t.met(7, 6, "bois", 3); t.met(8, 7, "bois", 3)
+    return t
+
+
+def c_marais(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marais", 1 if (x + y * 2 + graine) % 7 else 2)
+    for (x, y) in ((3, 4), (10, 11), (12, 3)):
+        t.met(x, y, "marais", 4); t.met(x + 1, y, "marais", 3)
+    return t
+
+
+def c_nenuphar():
+    t = c_marais(5)
+    for y in range(16):
+        for x in range(16):
+            if ((x - 7.5) / 7) ** 2 + ((y - 8) / 6) ** 2 < 1 and not (x > 7 and abs(y - 8) < 1):
+                t.met(x, y, "feuille_nuit", 4 if y < 8 else 3)
+    t.met(5, 6, "luciole", 2)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -1680,6 +1827,25 @@ def main():
     tuiles["B_CERF_VOLANT"] = b_cerf_volant(herbe(3))
     tuiles["B_FLOCON"] = b_flocon(herbe(3))
     tuiles["B_CHAPEAU"] = b_chapeau(herbe(3))
+    # Monde 2 : Forêt de Cendrelune
+    for i, g in enumerate((3, 11, 17)):
+        tuiles["C_HERBE_%d" % (i + 1)] = teinter(herbe(g))
+    tuiles["C_HERBE_FLEURS"] = teinter(herbe(23, fleurs=3, couleurs=("fleur_blanche",)))
+    tuiles["C_SOL_1"] = c_sol(51)
+    tuiles["C_SOL_2"] = c_sol(52)
+    CH = tuiles["C_HERBE_1"]
+    tuiles["C_ARBRE_HAUT"] = teinter(arbre_haut(herbe(3)))
+    tuiles["C_ARBRE_BAS"] = teinter(arbre_bas(herbe(3)))
+    tuiles["C_BUISSON"] = teinter(buisson(herbe(3)))
+    tuiles["C_CHAMPI"] = c_champi(CH)
+    tuiles["C_BRASERO"] = c_brasero(False, CH)
+    tuiles["C_BRASERO_ALLUME"] = c_brasero(True, CH)
+    tuiles["C_BRUME"] = c_brume()
+    tuiles["C_LANTERNE"] = c_lanterne(CH)
+    tuiles["C_RONCES"] = c_ronces(CH)
+    tuiles["C_SOUCHE"] = c_souche(CH)
+    tuiles["C_MARAIS"] = c_marais(1)
+    tuiles["C_NENUPHAR"] = c_nenuphar()
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

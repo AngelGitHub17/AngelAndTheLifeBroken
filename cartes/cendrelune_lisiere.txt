@@ -1,0 +1,57 @@
+# Monde 2 — Forêt de Cendrelune : 1. La Lisière (arrivée)
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Cercle d'arrivée ; 7 ; 18
+# piece: Premier brasero ; 13 ; 16
+lieu: Cendrelune — La Lisière
+theme cendrelune
+exterieur
+ambiance lucioles
+au_chargement cl_arrivee
+entree arrivee 7 17 haut
+entree village 28 11 gauche
+sortie 29 11 cendrelune_lueurval lisiere
+sortie 29 12 cendrelune_lueurval lisiere
+# APERÇU depuis la Zone de test uniquement
+si demo_intro tuile 3 15 R
+si demo_intro sortie 3 15 demo cendrelune
+brasero lisiere 13 13 cl_brasero_lisiere
+si brasero_lisiere tuile 13 13 >
+si brasero_lisiere tuile 24 10 .
+si brasero_lisiere tuile 24 11 .
+si brasero_lisiere tuile 24 12 .
+si brasero_lisiere tuile 24 13 .
+si brasero_lisiere tuile 25 10 .
+si brasero_lisiere tuile 25 11 .
+si brasero_lisiere tuile 25 12 .
+si brasero_lisiere tuile 25 13 .
+examiner 4 12 cl_champi_1
+si champi_1 tuile 4 12 .
+panneau 3 17 cl_souche
+panneau 22 8 cl_lanterne_lisiere
+rencontre 19 13 follets
+
+== grille
+a.aaaaaaaa.aaaaaa..aaa.aaaaaaa
+A.AAAAAAAA.AAAAAA..AAA.AAAAAAA
+aaaaaa.aaa..aaaa.a.aaa..aaaaaa
+AAAAAA.AAA..AAAA.A.AAA..AAAAAA
+aaaaaaaaaaaaaa.aaaa.aa.aa.aaaa
+AAAAAAAAAAAAAA.AAAA.AA.AA.AAAA
+.aa..a.aaaa.aaaaaaaabaaaaa.aa.
+.AA..A.AAAA.AAAAAAAA.AAAAA.AA.
+a.aaaaaaaaaaaaabb..;..|.b.aaa.
+A.AAAAAAAAAAAAA...........AAA.
+aaaaabbbb.aaaab.........??bbbb
+AAAAA.....AAAA..,,,,,,,,??,,,,
+.a..;.......aba.,,,,,,,,??,,,,
+.A..........A<A.,,.....;??.bbb
+a.....RR......bb,,......aaaaa.
+A.....RR..,,,,,,,,bb.b..AAAAA.
+a.........,,,,,,,aaaa.aa.aaaaa
+A.b[.........bbb.AAAA.AA.AAAAA
+a.a.......;..aaaaa...aaa.aaaaa
+A.A.......bb.AAAAA...AAA.AAAAA
+aaaa.aaa.aaaa..aaaaaaaaaaaaaaa
+AAAA.AAA.AAAA..AAAAAAAAAAAAAAA
+a.aaaa.aa..aaa.a.a.aa....aaaaa
+A.AAAA.AA..AAA.A.A.AA....AAAAA

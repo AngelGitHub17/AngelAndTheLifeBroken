@@ -1,0 +1,254 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 2 : la Forêt de Cendrelune (Léo)
+#
+#  Idée validée par DidiKaria le 7 décembre 2026 (« tu gardes ce que tu as
+#  imaginé »), avec un donjon qui termine la zone. Tous les dialogues, noms et
+#  quêtes ci-dessous sont des PROPOSITIONS de Claude, à valider.
+#  Veilleurs = habitants de Cendrelune (gardiens des lanternes, nom inventé).
+# =============================================================================
+
+# --- Arrivée --------------------------------------------------------------------
+== cl_arrivee
+[] Le cercle s'éteint. Autour du groupe, une forêt immense… et une nuit d'encre.
+[Élina|inquiet] On n'y voit presque rien.
+[Noam] …J'aime bien.
+[Léo|sourire] Pas moi. Laissez faire le spécialiste.
+[Kaël] Il y a un brasero, là. Éteint.
+[Angel] L'ancre étouffe la lumière ici, comme elle étouffait le vent là-bas. Chaque flamme qu'on rallume, c'est un peu de nuit en moins.
+[Xavier] Léo. À toi.
+
+== brasero_sans_leo
+[] Un brasero éteint. Il faudrait quelqu'un qui maîtrise le feu pour le rallumer.
+
+== brasero_allume
+[] Le brasero brûle d'une belle flamme orange.
+
+== cl_brume_dissipee
+[] La flamme jaillit… et la brume noire recule, comme brûlée par la lumière.
+[Léo|sourire] Et voilà le travail !
+
+== cl_ronces_deja
+[] Il ne reste que de la cendre.
+
+== cl_ronces_brulees
+[] Les ronces s'embrasent d'un coup et retombent en cendres.
+[Soren] Pratique, ton feu. Pour une fois.
+
+== cl_champi_pris
+[] Un champignon doré, qui luit doucement dans le noir. Il paraît que ça redonne des forces.
+
+== cl_souche
+[] Une vieille souche, creusée en forme de siège. Quelqu'un s'y asseyait pour veiller.
+
+== cl_lanterne_lisiere
+[] Une lanterne éteinte, au bout d'un poteau. Sa mèche est encore neuve.
+
+# --- Lueurval ----------------------------------------------------------------------
+== cl_ambroise
+[Veilleur Ambroise] Des voyageurs ? Dans la nuit noire ? Vous êtes soit très courageux, soit très perdus.
+[Xavier] Un peu des deux.
+[Veilleur Ambroise] Je suis Ambroise, le doyen des Veilleurs. Depuis la nuit dernière, le jour ne s'est pas levé.
+[Veilleur Ambroise] Une chose s'est installée dans l'Arbre-Cendre, de l'autre côté du marais. Elle mange la lumière. Nos lanternes s'éteignent une à une.
+[Angel] C'est là qu'est l'ancre.
+[Veilleur Ambroise] Alors il vous faudra traverser le marais aux lucioles. Et pour ça… il faut de la lumière. Beaucoup de lumière.
+
+== cl_ambroise_apres
+[Veilleur Ambroise|sourire] Le soleil s'est levé sur Cendrelune. Je n'y croyais plus.
+
+== cl_ambroise_enigmes
+[Veilleur Ambroise] Les Veilleurs passent leurs nuits à se poser des devinettes. Si vous résolvez les nôtres, revenez me voir.
+
+== cl_ambroise_insigne
+[Veilleur Ambroise|sourire] Toutes nos devinettes ! Vous feriez de bons Veilleurs.
+[Veilleur Ambroise] Prenez cet insigne. Où que vous alliez, il vous rappellera qu'une petite flamme suffit à repousser la nuit.
+
+== cl_brune
+[Forgeronne Brune] Ma forge est froide. Sans le Grand Feu de la place, impossible de travailler.
+[Forgeronne Brune] Si quelqu'un savait rallumer le Grand Feu… je saurais le remercier.
+
+== cl_brune_feu
+[Forgeronne Brune|sourire] Le Grand Feu brûle ! Ma forge ronronne comme un chat.
+
+== cl_brune_cadeau
+[Forgeronne Brune] Tenez. Des champignons dorés de ma réserve. Rien de tel pour se remettre d'un mauvais coup.
+
+== cl_grand_feu_allume
+[] Le Grand Feu de Lueurval s'embrase dans un rugissement. Toute la place s'illumine.
+[Veilleur Ambroise] (de loin) Le Grand Feu ! Ça faisait si longtemps…
+[Léo|sourire] Il faudra me laisser l'allumer tous les soirs, maintenant.
+
+== cl_iris
+[Herboriste Iris] Les champignons dorés poussent quand la lune est pleine… et elle n'a jamais été aussi présente.
+[Herboriste Iris] J'en aurais besoin de cinq pour mes remèdes. Il y en a à la lisière, ici au village, dans le sous-bois et au marais.
+
+== cl_iris_rendu
+[Herboriste Iris|sourire] Cinq champignons dorés ! Parfait. Laissez-moi vous préparer quelque chose…
+[Herboriste Iris] Voilà : des graines de nuage pour la magie, et une plume de vent, au cas où l'un de vous tomberait.
+
+== cl_iris_merci
+[Herboriste Iris|sourire] Mes remèdes sont prêts. Grâce à vous, personne ne restera malade bien longtemps.
+
+== cl_tim
+[Petit Tim|inquiet] J'ai perdu ma lanterne dans le sous-bois. Je me suis sauvé quand les loups ont hurlé…
+[Petit Tim] Elle est tout en haut, près de la vieille stèle. Vous pourriez me la rapporter ?
+
+== cl_lanterne_tim_trouvee
+[] Une petite lanterne cabossée, tombée dans les feuilles. Sur le côté, gravé maladroitement : « TIM ».
+
+== cl_tim_rendu
+[Petit Tim|surpris] Ma lanterne ! Vous l'avez retrouvée !
+[Petit Tim|sourire] Tenez, c'est une plume de vent. Un voyageur me l'a donnée. Elle vous servira plus qu'à moi.
+
+== cl_tim_merci
+[Petit Tim|sourire] Ma lanterne brille comme jamais. Je n'ai plus peur des loups.
+
+== cl_gaspard
+[Conteur Gaspard] Approchez, approchez. Je raconte des histoires… et des devinettes.
+[Conteur Gaspard] On dit que la flamme du Grand Feu naît en bas, grandit à droite, monte vers le ciel, puis s'endort à gauche. Retenez-le : ça pourrait servir.
+
+== cl_f1_question
+[Conteur Gaspard] Plus elle vieillit, plus elle rapetisse. Plus elle brûle, plus elle éclaire. Qui est-elle ?
+
+== cl_f1_bravo
+[Conteur Gaspard|sourire] Une bougie ! Bien vu.
+
+== cl_veilleur_a
+[Veilleur] Je compte les lanternes du village pour ne pas m'endormir. Tenez, une devinette.
+
+== cl_f2_question
+[Veilleur] Huit lanternes autour de la place. Les vents en éteignent la moitié, puis j'en rallume deux.
+[Veilleur] Combien en reste-t-il d'allumées ?
+
+== cl_f2_bravo
+[Veilleur] Six ! La moitié de huit, c'est quatre, plus deux. Bravo.
+
+== cl_veilleur_b
+[Veilleur] Ne vous éloignez pas des lanternes. Dans le noir, les loups de cendre rôdent.
+
+== cl_porte_doyen
+[] La maison d'Ambroise. Une lanterne à huile pend au-dessus de la porte.
+
+== cl_porte_forge
+[] La forge de Brune. Un enclume trône devant la porte… et un chat dort dessus.
+
+== cl_porte_herbes
+[] L'herboristerie d'Iris. Des bouquets d'herbes sèchent sous l'avant-toit.
+
+== cl_porte_tim
+[] La maison de Tim. Des dessins de lanternes sont accrochés à la fenêtre.
+
+== cl_statue_veilleur
+[] La statue du premier Veilleur, une lanterne levée vers le ciel. « Tant qu'une flamme brille, la nuit n'a pas gagné. »
+
+== cl_lanterne_village
+[] Une lanterne. Sa flamme tremble, comme si elle avait peur.
+
+# --- Sous-bois ---------------------------------------------------------------------
+== cl_coffre_sb
+[] Dans le coffre, une plume de vent, toute douce.
+
+== cl_coffre_vieille
+[] Dans le coffre, une graine de nuage. Elle a dû voyager loin pour arriver ici.
+
+== cl_stele_sb
+[] Une vieille stèle, couverte de mousse lumineuse.
+
+== cl_f5_question
+[] « Je te suis partout, je ne fais aucun bruit, et je disparais dans le noir complet. Qui suis-je ? »
+
+== cl_f5_bravo
+[] Ton ombre ! La mousse de la stèle brille un instant plus fort.
+
+# --- Marais aux lucioles ---------------------------------------------------------------
+== cl_stele_marais
+[] Une stèle au bord de l'eau : « Les lucioles s'allument d'abord en vert, puis en or, et enfin en bleu. »
+[Kaël] Les trois braseros du marais… Ils ont chacun une couleur.
+
+== cl_marais_un
+[] Le brasero vert s'allume. Des lucioles vertes dansent au-dessus du marais.
+
+== cl_marais_deux
+[] Le brasero d'or s'allume à son tour. Des lucioles dorées rejoignent les vertes.
+
+== cl_marais_trois
+[] Le brasero bleu s'embrase. Les lucioles bleues tourbillonnent… et des nénuphars géants remontent à la surface, jusqu'à l'autre rive !
+[Élina|sourire] Un chemin vers l'Arbre-Cendre !
+
+== cl_marais_faux
+[] La flamme vacille et s'éteint. Les lucioles s'envolent.
+[Kaël] Pas dans cet ordre-là. Relisons la stèle.
+
+# --- L'Arbre-Cendre (donjon) ---------------------------------------------------------
+== cl_racines_arrivee
+[] L'intérieur de l'arbre est immense. Des racines grosses comme des troncs serpentent partout.
+[Léo|inquiet] C'est… creux, un arbre, normalement ?
+[Angel] Pas celui-là. L'ancre l'a changé. Restons groupés.
+
+== cl_coffre_cle
+[] Dans le coffre, une petite clé de bois noirci.
+
+== cl_coffre_baie_r
+[] Dans le coffre, un champignon doré, bien dodu.
+
+== cl_plaque_racines
+[] Une plaque de bois, gravée au couteau.
+
+== cl_f4_question
+[] « Une bougie brûle un centimètre toutes les cinq minutes. Elle mesure quatre centimètres. »
+[] « Combien de temps brûlera-t-elle encore ? »
+
+== cl_f4_bravo
+[] Vingt minutes. Quatre fois cinq. Une lueur court le long des racines.
+
+== cl_coeur_arrivee
+[] Le cœur de l'arbre. Quatre braseros entourent quatre dalles.
+[Noam] …Une histoire de flammes. Comme celle du conteur.
+
+== cl_plaque_coeur_texte
+[] « Rappelle-toi la flamme : elle naît en bas, grandit à droite, monte, puis s'endort à gauche. »
+[Kaël] En bas à gauche, c'est la 3. En bas à droite, la 4. En haut à droite, la 2. En haut à gauche, la 1.
+
+== cl_dalles_erreur
+[] Les dalles s'éteignent. Les braseros crachent une fumée noire.
+
+== cl_dalles_ok
+[] Trois, quatre, deux, un : la flamme fait le tour du cœur. La porte du haut s'ouvre.
+
+== cl_gardien_ecorce_vaincu
+[] Le Gardien d'écorce s'effondre en un tas de branches mortes. Une clé rougeoyante roule à tes pieds.
+[] Tu obtiens la Clé de braise.
+
+== cl_cime_arrivee
+[] La cime de l'Arbre-Cendre. Là-haut, quelque chose avale la lumière des braseros.
+[Angel|inquiet] La deuxième ancre. Et sa gardienne.
+[Xavier] Soignez-vous au cristal. Elle ne nous laissera pas de répit.
+
+== cl_porte_braise
+[] Une porte scellée par des racines incandescentes. Une serrure en forme de flamme.
+
+== cl_porte_braise_ouverte
+[] La Clé de braise s'enfonce dans la serrure. Les racines se retirent en sifflant.
+
+== cl_ancre
+[] Une ancre d'ombre, plantée au sommet de l'arbre.
+
+== cl_devoreuse_battue
+[] La Dévoreuse de lumière pousse un cri strident… et toute la lumière qu'elle avait avalée jaillit d'un coup.
+[Angel] Maintenant, l'ancre !
+
+== cl_ancre_detruite
+[] Le cristal noir éclate. Par le trou de la cime, un rayon de soleil entre dans l'arbre.
+[Léo|sourire] Le jour ! Le vrai jour !
+[Seth|sourire] Pas mal, petit feu follet. Pas mal du tout.
+[Angel] Deux ancres. Il en reste six. La barrière de Nox commence à se fissurer.
+[Elior] Et lui commence sûrement à s'inquiéter.
+
+# --- Fête à Lueurval -------------------------------------------------------------
+== cl_fete
+[] À Lueurval, le soleil se lève pour la première fois depuis des jours. Toutes les lanternes brûlent quand même, pour la fête.
+[Veilleur Ambroise] La nuit est finie ! Voyageurs, Cendrelune ne vous oubliera jamais.
+[Léo|sourire] Si vous avez encore besoin de quelqu'un pour allumer vos feux… vous savez où me trouver.
+
+== cl_fin_partie
+[] Le monde 2 est terminé pour l'instant. La suite (le monde 3, la Cité des Reflets) arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer la forêt.

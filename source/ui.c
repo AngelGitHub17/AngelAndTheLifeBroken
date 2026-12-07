@@ -304,6 +304,10 @@ int ui_perso_par_nom(const char *nom)
         { "Doyenne Maëlle", P_HABITANT }, { "Ventois", P_HABITANT },
         { "Aubergiste Basile", P_HABITANT }, { "Client de l'auberge", P_HABITANT },
         { "Petit Nino", P_HABITANT }, { "Ventoise", P_HABITANT },
+        // Forêt de Cendrelune (monde 2)
+        { "Veilleur Ambroise", P_HABITANT }, { "Forgeronne Brune", P_HABITANT },
+        { "Herboriste Iris", P_HABITANT }, { "Petit Tim", P_HABITANT },
+        { "Conteur Gaspard", P_HABITANT }, { "Veilleur", P_HABITANT },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++)
         if (strcmp(nom, T[i].nom) == 0)

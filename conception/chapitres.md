@@ -59,8 +59,8 @@ marquant clairement ce que je propose.
 
 ## Les 8 mondes du chapitre 1 (validés le 7/12, détail : conception/monde1_brumevent.md)
 
-1. Archipel de Brumevent (Kaël) — **en jeu depuis la v0.14**
-2. Forêt de Cendrelune (Léo)
+1. Archipel de Brumevent (Kaël) — **en jeu depuis la v0.14** (donjon : le Temple des Quatre Vents, v0.16)
+2. Forêt de Cendrelune (Léo) — **en jeu depuis la v0.17** (avec son donjon, l'Arbre-Cendre)
 3. Cité des Reflets (Noam)
 4. Vallée des Sources (Élina)
 5. Forges de Basalte (Soren)

@@ -34,6 +34,9 @@ def variante(x, y, n):
 
 
 MUR = set("#tqhwjJiyQ")
+NUIT_C = {";": "C_CHAMPI", "<": "C_BRASERO", ">": "C_BRASERO_ALLUME", "?": "C_BRUME", "|": "C_LANTERNE",
+          "]": "C_RONCES", "[": "C_SOUCHE", "+": "C_NENUPHAR", "A": "C_ARBRE_BAS", "a": "C_ARBRE_HAUT",
+          "b": "C_BUISSON", "f": "C_HERBE_FLEURS"}
 BRUME = {"=": "PONT_H", ":": "PONT_V", "_": "PONT_LEVE", "%": "COURANT", "@": "PORTAIL_PIERRE",
          "&": "PORTAIL_ACTIF", "$": "ETAL", "*": "PUITS", "^": "ANCRE", "-": "ANCRE_BRISEE",
          "Z": "MUR_BOIS", "I": "MUR_BOIS_FENETRE", "{": "B_FILET", "}": "B_CERF_VOLANT", "(": "B_FLOCON", ")": "B_CHAPEAU"}
@@ -58,6 +61,13 @@ def bloc_a(g, theme, x, y):
     c = case(x, y)
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
+    nuit = theme == "cendrelune"
+    if nuit:
+        if c == "~": return "C_MARAIS"
+        if c in NUIT_C: return NUIT_C[c]
+        if c == ",": return "C_SOL_2" if variante(x, y, 2) else "C_SOL_1"
+        if c in ".NP": return ["C_HERBE_1", "C_HERBE_2", "C_HERBE_3"][variante(x, y, 3)]
+        brume = brume or c in MUR
     if c == "~" and brume:
         if y > 0 and dessus not in "~%_=:":
             return "FALAISE_2" if variante(x, y, 2) else "FALAISE"
@@ -151,7 +161,7 @@ def lire(chemin):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"(?:si_pas \w+ )?(portail|moulin) (\w+) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si_pas \w+ )?(portail|moulin|brasero) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
         if m := re.match(r"(?:si_pas \w+ )?(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
@@ -187,7 +197,8 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["quai", "village", "ilots", "falaises", "temple", "temple_courants", "temple_passerelles",
+    ordre = ["lisiere", "lueurval", "sous_bois", "marais", "arbre_racines", "arbre_coeur", "arbre_cime",
+             "quai", "village", "ilots", "falaises", "temple", "temple_courants", "temple_passerelles",
              "temple_sommet", "auberge", "maison_pecheur", "phare", "jardins", "grotte", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
              "salle_armes", "terrasse", "entrainement"]
@@ -234,6 +245,9 @@ def main():
             if genre == "portail":
                 d.rectangle((x * T, y * T, x * T + T - 1, y * T + T - 1), outline=(120, 230, 255), width=2)
                 texte_contour(d, (cx, cy - 16), ident.upper(), p_petit, coul=(160, 240, 255))
+            elif genre == "brasero":
+                texte_contour(d, (cx, cy - 18), "ronces" if ident.startswith("ronces") else "brasero",
+                              p_petit, coul=(255, 200, 120))
             elif genre == "moulin":
                 texte_contour(d, (cx + 8, cy - 26), "moulin", p_petit, coul=(255, 240, 200))
             else:
@@ -259,7 +273,8 @@ def main():
     H = 90 + sum(lig_h) + len(lignes) * (bandeau + entre) + legende_h
     plan = Image.new("RGB", (W, H), (26, 20, 36))
     d = ImageDraw.Draw(plan)
-    titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent"}.get(prefixe, prefixe)
+    titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent",
+                  "cendrelune": "Monde 2 — Forêt de Cendrelune"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
@@ -282,6 +297,12 @@ def main():
         for (coul, txt) in (((120, 230, 255), "P1, P2, P3 : pierres de passage — Kaël relie les deux pierres de même nom (tracé au stylet)"),
                             ((255, 240, 200), "Moulins : souffler dans le micro ou frotter avec le stylet ; chaque moulin abaisse un pont"),
                             ((255, 80, 80), "Combat : groupes d'ennemis ; donjon du temple (cartes 5 à 8) : Sentinelle de brume puis Gardien d'ombre")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe == "cendrelune":
+        for (coul, txt) in (((255, 240, 200), "Braseros et ronces : Léo les allume (maintenir le stylet, lâcher dans le vert) ; un brasero dissipe la brume noire"),
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; donjon de l'Arbre-Cendre (Racines, Cœur, Cime) : Gardien d'écorce puis Dévoreuse de lumière")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

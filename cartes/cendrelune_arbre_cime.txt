@@ -1,0 +1,35 @@
+# Monde 2 — Forêt de Cendrelune : Donjon 3 — La Cime (fin)
+# PROPOSITION de Claude. Porte : Clé de braise. Boss : la Dévoreuse de lumière.
+# piece: Antichambre ; 11 ; 13
+# piece: Cime (ancre d'ombre) ; 11 ; 6
+lieu: Cendrelune — Arbre-Cendre : la Cime
+theme cendrelune
+ambiance ames
+au_chargement cl_cime_arrivee
+entree coeur 3 16 droite
+sortie 2 16 cendrelune_arbre_coeur cime
+examiner 11 8 cl_porte_cime
+si cl_porte_cime tuile 11 8 O
+si_pas ancre_2 rencontre 11 5 devoreuse cl_devoreuse_vaincue
+si ancre_2 tuile 11 3 -
+panneau 11 3 cl_ancre
+
+== grille
+########################
+########################
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm^mmmmmmmmmmm#
+#mmmm>mmmmmmmmmmm>mmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+###########D############
+#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmm>mmmmkkkmmmm>mmmmm#
+#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmmmmmmmkkkmmmmmmSmmm#
+#mmmmmmmmmkkkmmmmmmmmmm#
+#mYmmmmmmmkkkmmmmmmmmmm#
+########################

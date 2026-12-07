@@ -14,7 +14,7 @@ ARM_NONE_EABI_PATH	?= $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/
 NAME		:= angel_life_broken
 
 GAME_TITLE	:= Angel and The Life Broken
-GAME_SUBTITLE	:= Demo technique v0.16
+GAME_SUBTITLE	:= Demo technique v0.17
 GAME_AUTHOR	:= NounoursCorp - DidiKaria
 GAME_ICON	:= icon.gif
 

@@ -1,0 +1,58 @@
+# Monde 2 — Forêt de Cendrelune : 4. Le Marais aux lucioles
+# PROPOSITION de Claude. Énigme : allumer les trois braseros dans l'ordre des
+# lucioles (vert, or, bleu, d'après la stèle). Le dernier fait remonter des
+# nénuphars qui mènent à l'Arbre-Cendre.
+# piece: Rive ouest ; 3 ; 17
+# piece: Brasero bleu ; 12 ; 3
+# piece: Brasero vert ; 15 ; 21
+# piece: Brasero d'or ; 26 ; 5
+# piece: Vers l'Arbre-Cendre ; 28 ; 23
+lieu: Cendrelune — Marais aux lucioles
+theme cendrelune
+exterieur
+ambiance lucioles
+entree village 1 12 droite
+entree arbre 30 20 gauche
+sortie 0 12 cendrelune_lueurval marais
+sortie 0 13 cendrelune_lueurval marais
+sortie 31 20 cendrelune_arbre_racines marais
+sortie 31 21 cendrelune_arbre_racines marais
+brasero m_bleu 12 5 cl_marais_1
+si brasero_m_bleu tuile 12 5 >
+brasero m_vert 15 18 cl_marais_2
+si brasero_m_vert tuile 15 18 >
+brasero m_or 25 8 cl_marais_3
+si brasero_m_or tuile 25 8 >
+si brasero_m_bleu tuile 24 18 +
+si brasero_m_bleu tuile 25 18 +
+examiner 2 9 cl_stele_marais_ev
+examiner 13 7 cl_champi_5
+si champi_5 tuile 13 7 .
+rencontre 14 16 follets
+rencontre 23 10 foret
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~.~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~.....~~~~~~~~~~~~~~~~~
+~~~~~~~~~...<...~~~~~~~~~~~~~~~~
+~~~~~~~~.........~~~~~~~.~~~~~~~
+~~~~~~~~~....;..++++++.....~~~~~
+~~~.~~~+++.....~~~~~~....<..~~~~
+~.s...++~~~~.~~~~~~~.........~~~
+.......~~~~~~~~~~~~~.........~~~
+.......~~~~~~~~~~~~~.........~~~
+.......~~~~~~~~~~~~~~....;..~~~~
+.......~~~~~~~~~~~~~~~.....~~~~~
+.......+++++~~.~~~~~~~~~.~~~~~~~
+~.....~~~~~.......~~~~~~~~~~~~~~
+~~~.~~~~~~.........~~~~~~~~~~~~~
+~~~~~~~~~~.........~~~~~~~~~.~~~
+~~~~~~~~~~.....<...+++++~~.....~
+~~~~~~~~~~~.......~~~~~~~.......
+~~~~~~~~~~~~~~.~~~~~~~~~~.......
+~~~~~~~~~~~~~~~~~~~~~~~~~.......
+~~~~~~~~~~~~~~~~~~~~~~~~~~.....~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~

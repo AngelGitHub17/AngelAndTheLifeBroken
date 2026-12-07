@@ -1,0 +1,52 @@
+# Monde 2 — Forêt de Cendrelune : Donjon 1 — Les Racines
+# DONJON (fin de zone). PROPOSITION de Claude.
+# piece: Racines ouest ; 4 ; 14
+# piece: Salle des ronces ; 13 ; 9
+# piece: Racines est ; 22 ; 10
+lieu: Cendrelune — Arbre-Cendre : les Racines
+theme cendrelune
+ambiance ames
+au_chargement cl_racines_arrivee
+entree marais 1 18 droite
+entree coeur 24 3 gauche
+sortie 0 18 cendrelune_marais arbre
+sortie 0 19 cendrelune_marais arbre
+sortie 25 3 cendrelune_arbre_coeur racines
+brasero racines 4 10 cl_brasero_racines
+si brasero_racines tuile 4 10 >
+si brasero_racines tuile 9 16 .
+si brasero_racines tuile 9 17 .
+brasero ronces_racines 12 4 cl_ronces_racines cl_ronces_deja
+si brasero_ronces_racines tuile 12 4 .
+si brasero_ronces_racines tuile 13 4 .
+coffre racines_cle 13 3 cl_coffre_cle Petite clé
+coffre racines_baie 2 3 cl_coffre_baie_r Champignon doré
+examiner 14 1 cl_plaque_racines_ev
+examiner 18 6 cl_porte_racines
+si cl_porte_racines tuile 18 6 O
+rencontre 13 14 sous_bois
+rencontre 22 11 meute
+
+== grille
+############################
+####t########tq#######t#####
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mcmmmmmm#mmmcmmmm#mmmmmmYm#
+#mmmmmmmm#mm]]mmmm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmm[mm#mmmmmmmmDmmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmm<mmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mmmmm[mm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmSmmmmm#mmmmmmmm#mmm[mmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm?mmmmmmmm#mmmmmmmm#
+#mmmmmmmm?mmmmmmmm#mmmmmmmm#
+mmmmmmmmm#mmmmmmmm#mmmmmmmm#
+mmmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+############################

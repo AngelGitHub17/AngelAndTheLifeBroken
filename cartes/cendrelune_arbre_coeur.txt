@@ -1,0 +1,42 @@
+# Monde 2 — Forêt de Cendrelune : Donjon 2 — Le Cœur
+# PROPOSITION de Claude. Mini-boss : le Gardien d'écorce (il garde la Clé de braise).
+# Dalles : l'ordre du conte de Gaspard (« la flamme naît en bas, grandit à droite,
+# monte, puis s'endort à gauche ») -> 3, 4, 2, 1.
+# piece: Cœur de l'arbre ; 13 ; 18
+# piece: Passage du haut ; 20 ; 1
+lieu: Cendrelune — Arbre-Cendre : le Cœur
+theme cendrelune
+ambiance ames
+au_chargement cl_coeur_arrivee
+entree racines 3 18 droite
+entree cime 24 2 gauche
+sortie 2 18 cendrelune_arbre_racines coeur
+enigme 3421 porte 13 3 ok cl_dalles_ok erreur cl_dalles_erreur
+si enigme_cendrelune_arbre_coeur tuile 13 3 O
+sortie 25 2 cendrelune_arbre_cime coeur
+examiner 13 1 cl_plaque_coeur
+si_pas gardien_ecorce_vaincu rencontre 13 11 gardien_ecorce cl_gardien_ecorce_ev
+
+== grille
+############################
+#####t#######q########t#####
+#mmmmmmmmmmmmmmmmmmmmmmmmYm#
+#############D##############
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmm>1mmmmmmmmmmmmmmmm2>mmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmm>3mmmmmmmmmmmmmmmm4>mmm#
+#mYmmmmmmmmmmmmmmmmmmmmmmSm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+############################
