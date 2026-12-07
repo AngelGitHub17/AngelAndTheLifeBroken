@@ -177,8 +177,9 @@ deplacer seth bas 4
 cacher seth
 groupe_ajouter P_SETH
 dialogue prison_seth_rejoint
-dialogue prison_fin_partie
-retour_titre
+# v0.13 : la Carte de Téléportation emmène le groupe chez Angel
+flash
+aller manoir_domaine arrivee
 
 
 # =============================================================================
@@ -255,11 +256,71 @@ dialogue prologue_depart
 drapeau prologue_fini
 aller prison_1_parvis depart
 
-# --- Maison d'Angel (v0.12) -------------------------------------------
+# --- Maison d'Angel (v0.12–v0.13) -------------------------------------
 # Angel se cache dans une cachette tirée au hasard au début de chaque session
-# (commande « cachette » des cartes manoir_*). Quand on la trouve :
-# [TEXTE PROVISOIRE] : la vraie scène (Seth fait sortir Angel de sa cachette, puis
-# Seth et Angel parlent seul à seul) attend le texte de DidiKaria.
+# (commande « cachette » des cartes manoir_*). Texte : histoire/chapitre1_maison.txt
+# (validé par DidiKaria le 7/12). Mise en scène : PROPOSITION de Claude.
+== maison_arrivee
+si_pas vu_maison
+dialogue maison_arrivee
+drapeau vu_maison
+
 == maison_angel_trouve
 secousse 12
+emotion joueur !
 dialogue maison_angel_trouve
+drapeau maison_angel_trouve
+aller manoir_bureau teteatete
+
+== maison_teteatete
+groupe_cacher tout
+regarder seth droite
+regarder angel gauche
+attendre 30
+dialogue maison_tete_a_tete
+drapeau maison_teteatete_fini
+aller manoir_aile_ouest salon
+
+== maison_salon
+cacher seth
+cacher angel
+groupe_retirer P_SETH
+groupe_cacher
+regarder joueur bas
+attendre 30
+dialogue maison_salon_attente
+apparaitre seth
+apparaitre angel
+deplacer seth gauche 5
+deplacer angel gauche 5
+regarder joueur droite
+dialogue maison_retour_salon
+cacher kael
+cacher soren
+cacher elina
+cacher leo
+cacher noam
+cacher seth
+cacher angel
+groupe_ajouter P_SETH
+groupe_ajouter P_ANGEL_ANGE
+groupe_montrer
+dialogue maison_angel_rejoint
+drapeau maison_salon_fini
+
+== maison_hall_elior
+cacher elior
+
+== maison_depart
+si maison_salon_fini
+si_pas maison_depart_fini
+regarder joueur bas
+apparaitre elior
+emotion elior ?
+dialogue maison_depart_elior
+cacher elior
+groupe_ajouter P_ELIOR
+dialogue maison_elior_rejoint
+drapeau maison_depart_fini
+dialogue maison_fin_partie
+retour_titre

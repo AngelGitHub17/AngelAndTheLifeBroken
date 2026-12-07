@@ -8,6 +8,11 @@ cachette 5 21 12 maison_cachette_bureau
 cachettes_total 28
 lieu: Maison d'Angel — Bureau
 theme manoir
+# Tête-à-tête Seth / Angel (scène validée par DidiKaria le 7/12)
+si maison_angel_trouve si_pas maison_teteatete_fini au_chargement maison_teteatete
+si maison_angel_trouve si_pas maison_teteatete_fini pnj seth P_SETH 12 11 droite
+si maison_angel_trouve si_pas maison_teteatete_fini pnj angel P_ANGEL_ANGE 14 11 gauche
+entree teteatete 13 11 haut
 ambiance poussiere
 entree galerie 13 18 haut
 sortie 13 19 manoir_aile_ouest bureau

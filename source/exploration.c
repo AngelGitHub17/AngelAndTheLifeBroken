@@ -754,6 +754,10 @@ static Direction regard_oisif(int i, Direction d)
     return d;
 }
 
+// Mise en scène (v0.13) : cacher les suiveurs, ou aussi le chef (la caméra le suit
+// toujours : on le place au centre de la scène).
+static bool suiveurs_caches, chef_cache;
+
 static void dessiner_sprites(void)
 {
     bool miroir;
@@ -761,11 +765,16 @@ static void dessiner_sprites(void)
     int emp = 0;
     bool bouge = joueur.pas > 0;
     int img = image_de(joueur.dir, bouge, 0, &miroir);
-    perso_ajouter(emp, chef, img, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y, miroir);
-    dessiner_emotion(&emo_joueur, emp, chef, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y);
+    if (chef_cache) {
+        sprite_cacher(10 + emp);
+    } else {
+        perso_ajouter(emp, chef, img, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y, miroir);
+        dessiner_emotion(&emo_joueur, emp, chef, joueur.px + 8 - cam_x, joueur.py + 15 - cam_y);
+    }
     emp++;
 
     for (int k = 0; k < nb_groupe; k++) {
+        if (suiveurs_caches) { sprite_cacher(10 + emp); emp++; continue; }
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
         perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
@@ -828,7 +837,7 @@ static int nb_indices_vus;
 
 static bool cachette_indice(void)
 {
-    if (carte.cachettes_total <= 0) return false;
+    if (carte.cachettes_total <= 0 || drapeau("maison_angel_trouve")) return false;
     if (cachette_session == 0) cachette_session = 1 + rand() % carte.cachettes_total;
     if (cachette_session < 0) return false;
     bool ici = false;
@@ -845,6 +854,7 @@ static bool cachette_indice(void)
 
 static void cachette_nouvelle_session(void)
 {
+    suiveurs_caches = chef_cache = false;
     cachette_session = 0;
     nb_indices_vus = 0;
 }
@@ -1011,7 +1021,7 @@ static bool utiliser_objet(int x, int y)
             dialogue_lancer(o->scene, ETQ_PNJ);
         return true;
     case OBJ_CACHETTE:
-        if (o->num == cachette_session) {
+        if (o->num == cachette_session && !drapeau("maison_angel_trouve")) {
             cachette_session = -1;                // trouvé pour cette session
             script_lancer("maison_angel_trouve");
         } else {
@@ -1427,6 +1437,23 @@ static void script_maj(void)
             dialogue_lancer(drapeau(m[1]) ? m[2] : m[3], ETQ_SCRIPT);
             script.attend_dialogue = true;
             return;
+        } else if (!strcmp(c, "groupe_cacher")) {     // groupe_cacher [tout] : mise en scène
+            suiveurs_caches = true;
+            chef_cache = n >= 2 && !strcmp(m[1], "tout");
+            dessiner_sprites();
+        } else if (!strcmp(c, "groupe_montrer")) {
+            suiveurs_caches = chef_cache = false;
+            historique_remplir();
+            dessiner_sprites();
+        } else if (!strcmp(c, "groupe_retirer")) {    // groupe_retirer PERSONNAGE
+            int p = carte_perso_par_nom(m[1]);
+            for (int k = 0; k < nb_groupe; k++)
+                if (groupe[k] == (Personnage)p) {
+                    for (int j = k; j < nb_groupe - 1; j++) groupe[j] = groupe[j + 1];
+                    nb_groupe--;
+                    break;
+                }
+            dessiner_panneau();
         } else if (!strcmp(c, "groupe_vider")) {      // Xavier seul (début du prologue)
             nb_groupe = 0;
             dessiner_panneau();

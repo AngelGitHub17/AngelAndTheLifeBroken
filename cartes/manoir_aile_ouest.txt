@@ -14,6 +14,16 @@ cachette 4 19 6 maison_cachette_armoire_salon
 cachettes_total 28
 lieu: Maison d'Angel — Aile ouest
 theme manoir
+# Pendant le tête-à-tête : Xavier et les élèves attendent au salon (PROPOSITION)
+si maison_teteatete_fini si_pas maison_salon_fini au_chargement maison_salon
+si maison_teteatete_fini si_pas maison_salon_fini pnj kael P_KAEL 7 4 droite
+si maison_teteatete_fini si_pas maison_salon_fini pnj soren P_SOREN 13 4 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj elina P_ELINA 8 7 haut
+si maison_teteatete_fini si_pas maison_salon_fini pnj leo P_LEO 12 7 haut
+si maison_teteatete_fini si_pas maison_salon_fini pnj noam P_NOAM 15 6 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj seth P_SETH 21 7 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj angel P_ANGEL_ANGE 22 7 gauche
+entree salon 10 3 bas
 entree hall 30 11 gauche
 entree bureau 26 2 bas
 entree bibliotheque 26 22 haut

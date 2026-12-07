@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.12
+## Contenu de la démo technique v0.13
 
 | Élément | État |
 |---|---|
@@ -70,6 +70,8 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | Thème « manoir » et 18 nouvelles tuiles de mobilier (lit, table, canapé, armoire, piano, cheminée, escalier, baignoire…) ; outil `outils/cartographie.py` (plan illustré des cartes) | ✅ v0.11 |
 | Maison d'Angel agrandie : **18 lieux** (+ bibliothèque, salle de bal, aile de service, remise, labyrinthe de haies, observatoire, salle d'armes, terrasse, salle d'entraînement) | ✅ v0.12 |
 | **Angel se cache au hasard** dans l'une des 28 cachettes au début de chaque session ; phrase d'indice dans le bon lieu ; les livres du bureau révèlent certains éléments sur ses pouvoirs | ✅ v0.12 |
+| **Scène chez Angel jouable** (validée le 7/12) : la fin de la prison téléporte le groupe chez Angel. Ensuite : recherche d'Angel, tête-à-tête Seth / Angel dans le bureau, discussion de Xavier et des élèves au salon (PROPOSITION), retour d'Angel et de Seth, puis Elior arrive au départ et rejoint le groupe | ✅ v0.13 |
+| Mise en scène : commandes `groupe_cacher [tout]`, `groupe_montrer`, `groupe_retirer` | ✅ v0.13 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

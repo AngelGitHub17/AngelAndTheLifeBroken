@@ -61,10 +61,6 @@
 [] « Registre des voyageurs ». Des noms, des époques, des lieux.
 [] Ce sont des êtres qui, eux aussi, savent voyager dans le temps. Beaucoup de lignes sont barrées.
 
-== maison_angel_trouve
-[] Quelqu'un est caché ici !
-[] (Scène à écrire par DidiKaria : Seth fait sortir Angel de sa cachette, puis ils parlent seul à seul.)
-
 == maison_armes_armure
 [] Une armure complète. Elle a l'air d'avoir servi.
 

@@ -18,9 +18,11 @@ sortie 31 13 manoir_labyrinthe domaine
 sortie 31 14 manoir_labyrinthe domaine
 sortie 15 1 manoir_hall domaine
 sortie 16 1 manoir_hall domaine
-# APERÇU (à retirer quand l'histoire y mènera) : le cercle ramène à la Zone de test
-sortie 15 24 demo manoir
-sortie 16 24 demo manoir
+# Arrivée du groupe (chapitre 1, scène validée par DidiKaria le 7/12)
+au_chargement maison_arrivee
+# APERÇU depuis la Zone de test uniquement : le cercle y ramène
+si demo_intro sortie 15 24 demo manoir
+si demo_intro sortie 16 24 demo manoir
 panneau 15 7 maison_fontaine
 panneau 16 8 maison_fontaine
 panneau 12 6 maison_statue_jardin

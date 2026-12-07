@@ -99,9 +99,11 @@ sortie 31 13 manoir_labyrinthe domaine
 sortie 31 14 manoir_labyrinthe domaine
 sortie 15 1 manoir_hall domaine
 sortie 16 1 manoir_hall domaine
-# APERÇU (à retirer quand l'histoire y mènera) : le cercle ramène à la Zone de test
-sortie 15 24 demo manoir
-sortie 16 24 demo manoir
+# Arrivée du groupe (chapitre 1, scène validée par DidiKaria le 7/12)
+au_chargement maison_arrivee
+# APERÇU depuis la Zone de test uniquement : le cercle y ramène
+si demo_intro sortie 15 24 demo manoir
+si demo_intro sortie 16 24 demo manoir
 panneau 15 7 maison_fontaine
 panneau 16 8 maison_fontaine
 panneau 12 6 maison_statue_jardin
@@ -148,6 +150,17 @@ def hall():
 %s
 lieu: Maison d'Angel — Grand hall
 theme manoir
+# Départ : Elior pousse la porte d'entrée et rejoint le groupe (validé le 7/12)
+si maison_salon_fini si_pas maison_depart_fini au_chargement maison_hall_elior
+si maison_salon_fini si_pas maison_depart_fini pnj elior P_ELIOR 15 22 haut
+si maison_salon_fini si_pas maison_depart_fini declencheur 12 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 13 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 14 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 15 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 16 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 17 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 18 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 19 21 maison_depart
 entree domaine 15 22 haut
 entree escalier 15 5 bas
 entree ouest 1 11 droite
@@ -223,6 +236,16 @@ def aile_ouest():
 %s
 lieu: Maison d'Angel — Aile ouest
 theme manoir
+# Pendant le tête-à-tête : Xavier et les élèves attendent au salon (PROPOSITION)
+si maison_teteatete_fini si_pas maison_salon_fini au_chargement maison_salon
+si maison_teteatete_fini si_pas maison_salon_fini pnj kael P_KAEL 7 4 droite
+si maison_teteatete_fini si_pas maison_salon_fini pnj soren P_SOREN 13 4 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj elina P_ELINA 8 7 haut
+si maison_teteatete_fini si_pas maison_salon_fini pnj leo P_LEO 12 7 haut
+si maison_teteatete_fini si_pas maison_salon_fini pnj noam P_NOAM 15 6 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj seth P_SETH 21 7 gauche
+si maison_teteatete_fini si_pas maison_salon_fini pnj angel P_ANGEL_ANGE 22 7 gauche
+entree salon 10 3 bas
 entree hall 30 11 gauche
 entree bureau 26 2 bas
 entree bibliotheque 26 22 haut
@@ -277,6 +300,11 @@ def bureau():
 %s
 lieu: Maison d'Angel — Bureau
 theme manoir
+# Tête-à-tête Seth / Angel (scène validée par DidiKaria le 7/12)
+si maison_angel_trouve si_pas maison_teteatete_fini au_chargement maison_teteatete
+si maison_angel_trouve si_pas maison_teteatete_fini pnj seth P_SETH 12 11 droite
+si maison_angel_trouve si_pas maison_teteatete_fini pnj angel P_ANGEL_ANGE 14 11 gauche
+entree teteatete 13 11 haut
 ambiance poussiere
 entree galerie 13 18 haut
 sortie 13 19 manoir_aile_ouest bureau

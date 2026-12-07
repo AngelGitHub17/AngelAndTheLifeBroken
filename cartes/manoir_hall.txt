@@ -10,6 +10,17 @@ cachette 1 28 21 maison_cachette_hall
 cachettes_total 28
 lieu: Maison d'Angel — Grand hall
 theme manoir
+# Départ : Elior pousse la porte d'entrée et rejoint le groupe (validé le 7/12)
+si maison_salon_fini si_pas maison_depart_fini au_chargement maison_hall_elior
+si maison_salon_fini si_pas maison_depart_fini pnj elior P_ELIOR 15 22 haut
+si maison_salon_fini si_pas maison_depart_fini declencheur 12 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 13 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 14 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 15 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 16 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 17 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 18 21 maison_depart
+si maison_salon_fini si_pas maison_depart_fini declencheur 19 21 maison_depart
 entree domaine 15 22 haut
 entree escalier 15 5 bas
 entree ouest 1 11 droite

@@ -65,6 +65,18 @@ Plan : `conception/maison_angel_plan.png`. Cartes : `cartes/manoir_*.txt`, gén�
 
 La liste des 28 cachettes est sur le plan (`conception/maison_angel_plan.png`).
 
+## La scène (v0.13)
+
+Le texte est dans `histoire/chapitre1_maison.txt`. Il a été validé le 7 décembre 2026 (« Parfait »), avec cette précision : Elior rejoint le groupe.
+
+1. La fin de la prison déclenche la Carte de Téléportation, qui emmène le groupe au domaine (`maison_arrivee`).
+2. Le joueur fouille la maison. La bonne cachette lance `maison_angel_trouve`.
+3. Tête-à-tête Seth / Angel dans le bureau. Le groupe est caché pendant la scène.
+4. Au salon, Xavier et les élèves discutent en attendant (`maison_salon_attente`). Ce texte est une **PROPOSITION** à valider. Seth et Angel les rejoignent ensuite, et Angel rejoint le groupe.
+5. Quand le groupe repart par le grand hall, Elior pousse la porte d'entrée et rejoint le groupe. C'est la fin de la partie jouable pour l'instant.
+
+La mise en scène (lieux, déplacements) est une PROPOSITION.
+
 ## Aperçu dans le jeu
 
 Écran titre → **Zone de test** → cercle de runes en haut à droite → maison d'Angel.

@@ -1,0 +1,103 @@
+# =============================================================================
+#  CHAPITRE 1 — Chez Angel
+#
+#  Scène proposée par Claude et VALIDÉE par DidiKaria le 7 décembre 2026
+#  (« Parfait », avec : Elior rejoint le groupe).
+#  La discussion de Xavier et des élèves au salon (maison_salon_attente) a été
+#  demandée le 7/12 : son texte est une PROPOSITION, à valider.
+# =============================================================================
+
+# --- 1. Arrivée par la Carte de Téléportation --------------------------
+== maison_arrivee
+[] La Carte de Téléportation s'illumine. Le groupe apparaît devant une immense demeure.
+[Léo|surpris] C'est… une maison, ça ? On dirait un château !
+[Élina|inquiet] Il n'y a personne ?
+[Seth|sourire] Oh si. Il est là.
+[Seth|sourire] Et connaissant le phénomène, il a dû se cacher dès qu'il a vu arriver autant de monde.
+[Xavier] Alors cherchons-le. Restez ensemble.
+
+# --- 2. Quand on trouve la cachette (tirée au hasard) ------------------
+== maison_angel_trouve
+[] Quelqu'un est caché ici !
+[Kaël|surpris] Une jeune femme ?
+[Soren] On s'est trompés de maison ?
+[Seth|surpris] …
+[Seth|sourire] Ah. Ces lunettes-là, je les reconnaîtrais n'importe où.
+[Seth|sourire] Allez, sors de là. Je sais que c'est toi, Angel.
+[Angel|inquiet] …Seth ?
+[Angel|surpris] Qu'est-ce que tu fais dehors, toi ? Tu devrais être en prison !
+[Seth|sourire] Moi aussi, je suis content de te revoir.
+[Léo|surpris] Attends… c'est ÇA, Angel ?!
+[Xavier] Seth, je crois que vous avez des choses à vous dire.
+[Xavier] Nous vous attendons au salon.
+
+# --- 3. Tête-à-tête Seth / Angel ---------------------------------------
+== maison_tete_a_tete
+[Angel|colere] Bon. Explique-moi. C'est moi qui t'ai envoyé là-bas.
+[Seth] Je sais. Et tu avais raison de le faire.
+[Angel|surpris] …Pardon ?
+[Seth] J'ai eu le temps de réfléchir, enfermé tout seul. Beaucoup de temps.
+[Seth] Ce que j'ai fait, je ne vais pas le nier. Mais je ne veux plus être ce type-là.
+[Seth|sourire] Ils m'ont libéré sous conditions. Mes pouvoirs sont scellés. Plus une seule étincelle.
+[Angel] Tu as accepté qu'on scelle tes pouvoirs ? Toi ?
+[Seth|sourire] Il faut croire que je change. Toi aussi, d'ailleurs.
+[Seth|sourire] Je te laisse deux minutes et tu reviens avec les cheveux longs.
+[Angel|inquiet] C'est… une longue histoire.
+[Angel] Au début, je l'ai vécu comme une malédiction. Aujourd'hui, je le vois comme une chance.
+[Seth] Ça te va bien. Je ne parle pas que des cheveux.
+[Seth|sourire] Tu te souviens de l'école ? Nous trois, toujours à faire les quatre cents coups ?
+[Angel|sourire] Comment oublier.
+[Seth] On a tous pris des chemins différents.
+[Seth|inquiet] Et en parlant de chemins… Nox s'est évadé.
+[Angel|surpris] Quoi ?!
+[Seth] Il a traversé la barrière comme si elle n'existait pas. Et il a menacé le professeur Xavier.
+[Angel|colere] Je l'avais enfermé moi-même.
+[Seth] C'est pour ça qu'on est là. Sans toi, on n'a aucune chance.
+[Angel] …D'accord. Allons rejoindre les autres.
+
+# --- 3 bis. Pendant ce temps, au salon (PROPOSITION, demandée le 7/12) --
+# Appuyé sur les fiches de Xavier et des élèves. À valider.
+== maison_salon_attente
+[Léo|surpris] Bon. Quelqu'un peut m'expliquer ? On cherchait un grand sorcier, et on trouve quelqu'un caché derrière un meuble !
+[Soren] Le plus puissant de tous, paraît-il… et il se cache. Impressionnant.
+[Élina|colere] Soren ! On a débarqué chez lui à sept, sans prévenir. Moi aussi, je me serais cachée.
+[Kaël] Professeur, vous connaissiez cette forme ?
+[Xavier] Non. C'est la première fois que je la vois.
+[Xavier] Angel a été l'un de mes élèves. L'un des plus doués que j'aie jamais eus.
+[Xavier|sourire] Et l'un de ceux qui respectaient le moins le règlement. Toujours curieux, toujours en train d'expérimenter quelque chose.
+[Léo|sourire] Un élève qui fait des bêtises et qui devient un grand sorcier ? J'ai encore de l'espoir, alors.
+[Kaël] Ne rêve pas trop.
+[Xavier] Aujourd'hui, Angel est un ami. Presque un égal.
+[Xavier] Mais je ne connais pas tout de son passé. Il y a des choses qu'il ne raconte à personne.
+[Noam] …Cette maison est bien trop grande pour une seule personne.
+[Xavier] Peut-être.
+[Élina|inquiet] Et Seth ? Vous lui faites confiance ? C'est Angel qui l'avait envoyé en prison…
+[Xavier] Seth était un élève turbulent. Plaisantin, provocateur… Je passais mon temps à le rappeler à l'ordre.
+[Xavier] Mais j'ai toujours pensé qu'il pouvait devenir quelqu'un de bien. Même quand il fréquentait Nox.
+[Xavier] Il a accepté qu'on scelle ses pouvoirs. Ce n'est pas rien.
+[Soren] Et s'ils se disputent, là-bas ?
+[Léo|sourire] Alors on entendra le tonnerre ! …Ah non. Ses pouvoirs sont scellés.
+[Xavier] Patience. Ils ont beaucoup de choses à se dire.
+[Kaël] Les voilà.
+
+# --- 4. Retour au salon -------------------------------------------------
+== maison_retour_salon
+[Angel] Professeur. Je vais vous aider à arrêter Nox.
+[Xavier|sourire] Merci, Angel.
+[Élina|sourire] Enchantée ! Et… désolée de vous avoir prise pour quelqu'un d'autre.
+[Angel|sourire] Personne ne connaissait cette forme-là. C'est normal.
+
+== maison_angel_rejoint
+[] Angel rejoint le groupe.
+
+# --- 5. Départ : Elior arrive et rejoint le groupe ----------------------
+== maison_depart_elior
+[] Au moment où le groupe s'apprête à partir, quelqu'un pousse la porte d'entrée.
+[Elior|surpris] Angie ? Qu'est-ce qui se passe, ici ? C'est qui, tous ces gens ?
+[Angel|sourire] Je t'expliquerai en route.
+
+== maison_elior_rejoint
+[] Elior rejoint le groupe.
+
+== maison_fin_partie
+[] Fin de la partie jouable pour l'instant. La suite (les 8 mondes) arrivera dans une prochaine version.
