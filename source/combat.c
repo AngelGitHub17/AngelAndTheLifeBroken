@@ -45,6 +45,14 @@ static int attente;     // délai avant l'attaque ennemie
 static bool esquive, appui_trop_tot;
 static int hx, hy, ex, ey; // positions des combattants
 static ResultatCombat resultat;
+static char nom_ennemi[24] = "Adversaire";
+static int pv_max_ennemi = PV_ENNEMI;
+
+void combat_regler(const char *nom, int pv)
+{
+    snprintf(nom_ennemi, sizeof(nom_ennemi), "%s", (nom && nom[0]) ? nom : "Adversaire");
+    pv_max_ennemi = pv > 0 ? pv : PV_ENNEMI;
+}
 
 static const Bouton b_attaque = { 12, 136, 112, 44, "Attaquer", ICONE_EPEE };
 static const Bouton b_defense = { 132, 136, 112, 44, "Défendre", ICONE_BOUCLIER };
@@ -80,7 +88,7 @@ static void dessiner_bas(const char *consigne)
     ui_fond(s);
     ui_entete(s, "Combat", COUL(170, 60, 80), COUL(90, 24, 44), true);
     carte_combattant(s, 4, "Xavier", pv_heros, PV_HEROS, true);
-    carte_combattant(s, 130, "Adversaire", pv_ennemi, PV_ENNEMI, false);
+    carte_combattant(s, 130, nom_ennemi, pv_ennemi, pv_max_ennemi, false);
     if (consigne)
         ui_texte_contour_centre(s, 128, 92, consigne, UI_OR, COUL(10, 8, 18), 1);
     if (phase == P_MENU) {
@@ -225,7 +233,7 @@ static void aller_menu(void)
 void combat_demarrer(void)
 {
     pv_heros = PV_HEROS;
-    pv_ennemi = PV_ENNEMI;
+    pv_ennemi = pv_max_ennemi;
     choix = 0;
     resultat = COMBAT_EN_COURS;
     sprites_tout_cacher();

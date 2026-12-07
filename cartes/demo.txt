@@ -8,11 +8,14 @@ ennemi 7 9
 # APERÇU v0.11 : cercle de runes vers la maison d'Angel (PROPOSITION à valider)
 entree manoir 13 4 gauche
 sortie 14 4 manoir_domaine arrivee
+# APERÇU v0.14 : cercle de runes vers le monde 1 (Archipel de Brumevent)
+entree brumevent 13 2 gauche
+sortie 14 2 brumevent_quai arrivee
 
 == grille
 ####t######t####
 #.....b......fb#
-#.f............#
+#.f...........R#
 #........1.....#
 #.............R#
 #..2.......3...#

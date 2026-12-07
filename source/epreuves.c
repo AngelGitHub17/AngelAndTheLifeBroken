@@ -1,0 +1,240 @@
+// Mini-jeux tactiles (v0.14) : voir epreuves.h
+#include "epreuves.h"
+#include "ecran.h"
+#include "entrees.h"
+#include "ui.h"
+#include <stdlib.h>
+#include <string.h>
+
+static struct {
+    bool actif;
+    TypeEpreuve type;
+    int t;                    // temps (images)
+    // trace
+    int px[3], py[3];         // départ, milieu, arrivée
+    bool trace_en_cours, milieu_ok;
+    int dx, dy;               // dernier point du tracé
+    int message;              // >0 : « Recommence » affiché
+    // souffle
+    int energie;              // 0..1000
+    int angle;                // 0..359
+    int sx, sy;               // dernière position du stylet
+    bool micro;
+} E;
+
+static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
+
+// --- micro ----------------------------------------------------------------
+static u8 tampon_micro[1024] __attribute__((aligned(32)));
+static volatile int volume_micro;   // 0..128
+
+static void micro_rappel(void *donnees, int lg)
+{
+    const s8 *p = (const s8 *)donnees;
+    int mini = 127, maxi = -128;
+    for (int i = 0; i < lg; i += 2) {
+        if (p[i] < mini) mini = p[i];
+        if (p[i] > maxi) maxi = p[i];
+    }
+    volume_micro = (maxi - mini) / 2;
+}
+
+// --- dessin ---------------------------------------------------------------
+static void point(Surface *s, int x, int y, u16 c)
+{
+    if (x >= 0 && x < ECRAN_L && y >= 0 && y < ECRAN_H)
+        s->pixels[y * 256 + x] = c;
+}
+
+static void disque(Surface *s, int cx, int cy, int r, u16 c)
+{
+    for (int y = -r; y <= r; y++)
+        for (int x = -r; x <= r; x++)
+            if (x * x + y * y <= r * r) point(s, cx + x, cy + y, c);
+}
+
+static void anneau(Surface *s, int cx, int cy, int r, int ep, u16 c)
+{
+    for (int y = -r; y <= r; y++)
+        for (int x = -r; x <= r; x++) {
+            int d = x * x + y * y;
+            if (d <= r * r && d >= (r - ep) * (r - ep)) point(s, cx + x, cy + y, c);
+        }
+}
+
+static void ligne(Surface *s, int x0, int y0, int x1, int y1, int ep, u16 c)
+{
+    int n = abs(x1 - x0) > abs(y1 - y0) ? abs(x1 - x0) : abs(y1 - y0);
+    if (n == 0) n = 1;
+    for (int i = 0; i <= n; i++) {
+        int x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n;
+        disque(s, x, y, ep, c);
+    }
+}
+
+// sinus en 1/256, angle en degrés
+static int sinus(int a)
+{
+    static const short T[91] = {
+        0, 4, 9, 13, 18, 22, 27, 31, 36, 40, 44, 49, 53, 58, 62, 66, 71, 75, 79, 83, 88, 92,
+        96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 139, 143, 147, 150, 154, 158,
+        161, 165, 168, 171, 175, 178, 181, 184, 187, 190, 193, 196, 199, 202, 204, 207, 210,
+        212, 215, 217, 219, 222, 224, 226, 228, 230, 232, 234, 236, 237, 239, 241, 242, 243,
+        245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 254, 255, 255, 255, 256, 256, 256,
+        256 };
+    a %= 360;
+    if (a < 0) a += 360;
+    if (a <= 90) return T[a];
+    if (a <= 180) return T[180 - a];
+    if (a <= 270) return -T[a - 180];
+    return -T[360 - a];
+}
+
+static void dessiner_rune(Surface *s, int x, int y, bool allumee, bool cible)
+{
+    u16 c = allumee ? COUL(160, 240, 255) : COUL(90, 130, 170);
+    disque(s, x, y, 15, COUL(30, 40, 70));
+    anneau(s, x, y, 15, 3, c);
+    anneau(s, x, y, 8, 2, c);
+    disque(s, x, y, 3, c);
+    if (cible) anneau(s, x, y, 19, 1, COUL(246, 206, 96));
+}
+
+static void dessiner_trace(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Kaël trace un portail", COUL(40, 110, 170), COUL(20, 50, 90), false);
+    texte_centre(s, 128, 28, "Pose le stylet sur la rune de gauche,", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "passe par celle du milieu, lâche à droite.", UI_TEXTE,
+                 UI_FOND_HAUT, 1);
+    for (int i = 0; i < 3; i++)
+        dessiner_rune(s, E.px[i], E.py[i], i == 0 || (i == 1 && E.milieu_ok), i == 0);
+    bouton_dessiner(s, &b_annuler, false);
+}
+
+static void dessiner_moulin(void)
+{
+    Surface *s = &ecran_bas;
+    int cx = 128, cy = 102;
+    surf_rect(s, 40, 58, 176, 96, COUL(130, 180, 230));
+    // tour
+    for (int y = cy; y < 154; y++) {
+        int w = 10 + (y - cy) / 4;
+        surf_rect(s, cx - w, y, 2 * w, 1, COUL(226, 214, 188));
+    }
+    surf_rect(s, cx - 6, 138, 12, 16, COUL(118, 76, 46));
+    // ailes
+    for (int k = 0; k < 4; k++) {
+        int a = E.angle + k * 90;
+        int x1 = cx + sinus(a + 90) * 44 / 256, y1 = cy - sinus(a) * 44 / 256;
+        ligne(s, cx, cy, x1, y1, 1, COUL(90, 56, 36));
+        int xm = cx + sinus(a + 90) * 26 / 256, ym = cy - sinus(a) * 26 / 256;
+        int px = sinus(a) * 6 / 256, py = sinus(a + 90) * 6 / 256;
+        ligne(s, xm + px, ym + py, x1 + px, y1 + py, 3, COUL(244, 236, 214));
+    }
+    disque(s, cx, cy, 4, COUL(70, 42, 28));
+    // jauge
+    ui_jauge(s, 100, 168, 146, 10, E.energie, 1000);
+}
+
+static void dessiner_souffle_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Faire tourner le moulin", COUL(60, 140, 120), COUL(30, 70, 60), false);
+    texte_centre(s, 128, 28, "Souffle dans le micro...", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "... ou frotte les ailes avec le stylet !", UI_TEXTE,
+                 UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_moulin();
+}
+
+// --- logique --------------------------------------------------------------
+void epreuve_lancer(TypeEpreuve type, int graine)
+{
+    memset(&E, 0, sizeof(E));
+    E.actif = true;
+    E.type = type;
+    if (type == EPREUVE_TRACE) {
+        srand(graine * 31 + 7);
+        E.px[0] = 40;  E.py[0] = 80 + rand() % 60;
+        E.px[1] = 128; E.py[1] = 70 + rand() % 70;
+        E.px[2] = 216; E.py[2] = 80 + rand() % 60;
+        dessiner_trace();
+    } else {
+        E.micro = soundMicRecord(tampon_micro, sizeof(tampon_micro), MicFormat_8Bit, 8000,
+                                 micro_rappel) != 0;
+        volume_micro = 0;
+        dessiner_souffle_cadre();
+    }
+}
+
+bool epreuve_active(void) { return E.actif; }
+
+static int distance2(int x0, int y0, int x1, int y1)
+{
+    return (x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0);
+}
+
+static int fin(int r)
+{
+    if (E.type == EPREUVE_SOUFFLE && E.micro) soundMicOff();
+    E.actif = false;
+    return r;
+}
+
+int epreuve_maj(void)
+{
+    if (!E.actif) return 0;
+    E.t++;
+    if ((entrees.touche && bouton_touche(&b_annuler, entrees.tx, entrees.ty))
+        || (entrees.appuis & KEY_B))
+        return fin(-1);
+
+    if (E.type == EPREUVE_TRACE) {
+        Surface *s = &ecran_bas;
+        if (E.message > 0 && --E.message == 0) dessiner_trace();
+        if (entrees.touche && distance2(entrees.tx, entrees.ty, E.px[0], E.py[0]) < 22 * 22) {
+            E.trace_en_cours = true;
+            E.milieu_ok = false;
+            E.dx = entrees.tx; E.dy = entrees.ty;
+        } else if (E.trace_en_cours && entrees.stylet) {
+            ligne(s, E.dx, E.dy, entrees.tx, entrees.ty, 1, COUL(150, 236, 255));
+            E.dx = entrees.tx; E.dy = entrees.ty;
+            if (!E.milieu_ok && distance2(E.dx, E.dy, E.px[1], E.py[1]) < 18 * 18) {
+                E.milieu_ok = true;
+                dessiner_rune(s, E.px[1], E.py[1], true, false);
+            }
+        } else if (E.trace_en_cours && !entrees.stylet) {
+            E.trace_en_cours = false;
+            if (E.milieu_ok && distance2(E.dx, E.dy, E.px[2], E.py[2]) < 22 * 22) {
+                dessiner_rune(s, E.px[2], E.py[2], true, false);
+                return fin(1);
+            }
+            dessiner_trace();
+            texte_centre(s, 128, 150, "Le tracé s'est rompu... Recommence !",
+                         COUL(255, 200, 160), UI_FOND_BAS, 1);
+            E.message = 90;
+        }
+        return 0;
+    }
+
+    // souffle
+    int gain = 0;
+    if (E.micro && volume_micro > 18) gain += (volume_micro - 14) / 2;
+    if (entrees.stylet && entrees.ty > 56 && entrees.ty < 156) {
+        if (!entrees.touche) {
+            int d = abs(entrees.tx - E.sx) + abs(entrees.ty - E.sy);
+            if (d > 90) d = 90;                // un grand saut compte comme un frottement rapide
+            gain += d / 3;
+        }
+        E.sx = entrees.tx; E.sy = entrees.ty;
+    }
+    E.energie += gain;
+    if (E.energie > 4) E.energie -= 4;        // le vent retombe si on s'arrête
+    E.angle = (E.angle + E.energie / 40) % 360;
+    if (E.t % 2 == 0) dessiner_moulin();
+    if (E.energie >= 1000) return fin(1);
+    return 0;
+}

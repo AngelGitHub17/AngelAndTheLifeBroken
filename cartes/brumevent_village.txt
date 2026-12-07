@@ -1,0 +1,87 @@
+# Monde 1 — Archipel de Brumevent : 2. Venteclair, le village des moulins
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Venteclair ; 16 ; 17
+# piece: Moulin d'Aude ; 24 ; 7
+# piece: Place du marché ; 12 ; 9
+# piece: Auberge du Vent-Doux ; 7 ; 22
+lieu: Brumevent — Venteclair
+theme brumevent
+exterieur
+entree quai 3 14 droite
+entree ilots 15 4 bas
+entree fete 16 13 bas
+sortie 0 14 brumevent_quai village
+sortie 0 15 brumevent_quai village
+sortie 15 0 brumevent_ilots village
+sortie 16 0 brumevent_ilots village
+moulin venteclair 23 5 brumevent_moulin_village
+si moulin_venteclair tuile 23 4 V
+si moulin_venteclair tuile 24 4 V
+si moulin_venteclair tuile 23 5 V
+si moulin_venteclair tuile 24 5 V
+si moulin_venteclair tuile 15 0 :
+si moulin_venteclair tuile 16 0 :
+si moulin_venteclair tuile 15 1 :
+si moulin_venteclair tuile 16 1 :
+si moulin_venteclair tuile 15 2 :
+si moulin_venteclair tuile 16 2 :
+si moulin_venteclair tuile 15 3 :
+si moulin_venteclair tuile 16 3 :
+si ancre_1 si_pas brumevent_fete_vue au_chargement brumevent_fete
+si_pas ancre_1 pnj doyenne P_HABITANT 9 10 bas parler bv_doyenne
+si ancre_1 pnj doyenne P_HABITANT 9 10 bas parler bv_doyenne_apres
+si_pas ancre_1 pnj tobias P_HABITANT 12 10 bas parler bv_tobias
+si ancre_1 pnj tobias P_HABITANT 12 10 bas parler bv_tobias_apres
+si_pas ancre_1 pnj aude P_HABITANT 22 7 droite parler bv_aude
+si ancre_1 pnj aude P_HABITANT 22 7 droite parler bv_aude_apres
+si_pas ancre_1 pnj lili P_HABITANT 19 9 gauche parler bv_lili
+si ancre_1 pnj lili P_HABITANT 19 9 gauche parler bv_lili_apres
+si_pas ancre_1 pnj firmin P_HABITANT 11 19 gauche parler bv_firmin
+si ancre_1 pnj firmin P_HABITANT 11 19 gauche parler bv_firmin_apres
+si_pas ancre_1 pnj pecheur P_HABITANT 28 14 droite parler bv_pecheur
+si ancre_1 pnj pecheur P_HABITANT 28 14 droite parler bv_pecheur_apres
+si_pas ancre_1 pnj habitant_a P_HABITANT 20 12 bas parler bv_habitant_a
+si ancre_1 pnj habitant_a P_HABITANT 20 12 bas parler bv_habitant_a_apres
+si_pas ancre_1 pnj habitant_b P_HABITANT 6 15 haut parler bv_habitant_b
+si ancre_1 pnj habitant_b P_HABITANT 6 15 haut parler bv_habitant_b_apres
+panneau 7 8 bv_porte_doyenne
+panneau 6 20 bv_porte_auberge
+panneau 23 20 bv_porte_pecheur
+panneau 10 24 bv_porte_petite
+panneau 11 11 bv_etal_fruits
+panneau 12 11 bv_etal_fruits
+panneau 19 11 bv_etal_cerfs_volants
+panneau 12 17 bv_puits
+panneau 13 13 bv_girouette
+panneau 24 4 bv_moulin_haut
+panneau 10 19 bv_banc_village
+
+== grille
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~..__...~~~~~~~~~~~~
+~~~~~~~~~~.....,,......WW~~~~~~~
+~~~~~~~~.......,,......WW~~~~~~~
+~~~~UUUUUU.....,,..........~~~~~
+~~~~UUUUUU.....,,..ff.......~~~~
+~~~~ZIZDIZ.....,,............~~~
+~~~~...........,,............~~~
+~~~............,,...........a.~~
+~~~a.......$$..,,..$........A.~~
+~~.A..ff.......,,..............~
+~~...........s.,,...g...ff.....~
+===,,,,,,,,,,,,,,,,,,,,,,,,,,..~
+===,,,,,,,,,,,,,,,,,,,,,,,,,,..~
+~~.............,,..S...........~
+~~..........*..,,..............~
+~~~.UUUUUU.....,,....UUUUUU...~~
+~~~.UUUUUUg....,,....UUUUUU...~~
+~~~~ZIDZIZ..ff.,,....ZIDZIZa.~~~
+~~~~...........,,..........A.~~~
+~~~~~....UUUU..,,...........~~~~
+~~~~~~...UUUU..,,..........~~~~~
+~~~~~~~~.ZDIZ..,,.......a~~~~~~~
+~~~~~~a~~~.....,,......~A~~~~~~~
+~~~~~~A~~~~~~.......~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

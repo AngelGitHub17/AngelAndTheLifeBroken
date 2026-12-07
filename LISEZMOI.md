@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.13
+## Contenu de la démo technique v0.14
 
 | Élément | État |
 |---|---|
@@ -72,6 +72,9 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **Angel se cache au hasard** dans l'une des 28 cachettes au début de chaque session ; phrase d'indice dans le bon lieu ; les livres du bureau révèlent certains éléments sur ses pouvoirs | ✅ v0.12 |
 | **Scène chez Angel jouable** (validée le 7/12) : la fin de la prison téléporte le groupe chez Angel. Ensuite : recherche d'Angel, tête-à-tête Seth / Angel dans le bureau, discussion de Xavier et des élèves au salon (PROPOSITION), retour d'Angel et de Seth, puis Elior arrive au départ et rejoint le groupe | ✅ v0.13 |
 | Mise en scène : commandes `groupe_cacher [tout]`, `groupe_montrer`, `groupe_retirer` | ✅ v0.13 |
+| **Monde 1 : l'Archipel de Brumevent** (idée validée le 7/12, détails en PROPOSITION) : 5 lieux (île du Cercle, village de Venteclair, Îlots épars, Falaises du Vent, Temple des Quatre Vents) ; départ depuis la maison d'Angel ; ~70 nouvelles répliques et descriptions | ✅ v0.14 |
+| Mini-jeux tactiles : **Kaël trace les portails** au stylet (relier trois runes) et **on souffle** pour relancer les moulins (micro de la DS, ou frotter l'écran avec le stylet) ; énigme des trois moulins dans l'ordre ; porte à code de l'âge des vents ; gardien d'ombre et **première ancre d'ombre détruite** | ✅ v0.14 |
+| Moteur : 224 tuiles de décor au lieu de 96 (banque VRAM D), thème « brumevent » (mer de nuages animée, falaises, ponts, moulins qui tournent, portails, maisons, ancre qui palpite), habitant générique, adversaire nommé avec ses PV, événement après la victoire, `drapeau_baisser`, `arreter_si`, 512 drapeaux | ✅ v0.14 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

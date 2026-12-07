@@ -53,6 +53,11 @@ R = {
     "draps": [(150, 150, 176), (196, 196, 214), (232, 232, 242), (252, 252, 255)],
     "livre": [(92, 30, 40), (44, 66, 120), (40, 96, 60), (150, 110, 40), (110, 50, 120)],
     "noir": [(8, 6, 12), (14, 12, 20)],
+    # v0.14 : Archipel de Brumevent
+    "roche": [(48, 40, 50), (70, 58, 64), (96, 80, 82), (124, 106, 100), (154, 136, 120),
+              (184, 168, 146)],
+    "toit": [(26, 52, 74), (36, 74, 100), (50, 100, 130), (72, 132, 160), (110, 172, 194)],
+    "toile": [(150, 132, 108), (190, 172, 142), (222, 208, 180), (244, 236, 214)],
     # rampes animées (le jeu fait varier ces couleurs)
     "flamme": [(160, 50, 20), (226, 104, 30), (252, 168, 52), (255, 222, 120), (255, 250, 214)],
     "barriere": [(70, 40, 140), (104, 70, 196), (140, 100, 236), (180, 146, 255),
@@ -61,9 +66,14 @@ R = {
     "cristal": [(30, 80, 170), (50, 130, 220), (110, 190, 245), (180, 230, 255),
                 (245, 255, 255)],
     "eau": [(30, 66, 130), (46, 100, 170), (72, 140, 206), (120, 186, 236), (200, 236, 255)],
+    # v0.14 (animées) : ciel et nuages, pales de moulin, courants d'air, ombre de Nox
+    "ciel": [(92, 148, 212), (120, 174, 230), (156, 202, 242), (198, 226, 250), (236, 246, 255)],
+    "pales": [(176, 156, 126), (206, 190, 160), (234, 222, 196), (252, 246, 230)],
+    "vent": [(168, 208, 240), (208, 234, 252), (248, 254, 255)],
+    "ombre": [(14, 6, 24), (36, 12, 56), (64, 24, 98), (104, 48, 146), (156, 94, 200)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
-           "eau": "eau"}
+           "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre"}
 
 NOMS = [
     "HERBE_1", "HERBE_2", "HERBE_3", "HERBE_FLEURS", "HERBE_OMBRE",
@@ -92,6 +102,12 @@ NOMS = [
     "ESCALIER", "LIT_HAUT", "LIT_BAS", "TABLE", "CANAPE", "ARMOIRE", "PIANO", "PLANTE",
     "BAIGNOIRE", "TONNEAU", "CHEMINEE", "MIROIR", "TABLEAU_PEINT",
     "M_MUR_DESSUS", "M_MUR_FACE", "M_MUR_FENETRE", "M_MUR_APPLIQUE", "M_TAPIS",
+    # v0.14 : monde 1, l'Archipel de Brumevent (thème « brumevent »)
+    "NUAGE_1", "NUAGE_2", "NUAGE_3", "FALAISE", "FALAISE_2", "PONT_H", "PONT_V", "PONT_LEVE",
+    "MOULIN_HG", "MOULIN_HD", "MOULIN_BG", "MOULIN_BD",
+    "MOULIN_T_HG", "MOULIN_T_HD", "MOULIN_T_BG", "MOULIN_T_BD",
+    "PORTAIL_PIERRE", "PORTAIL_ACTIF", "COURANT", "TOIT", "TOIT_BAS", "MUR_BOIS",
+    "MUR_BOIS_FENETRE", "ETAL", "PUITS", "ANCRE", "ANCRE_BRISEE", "B_SOL_1", "B_SOL_2",
 ]
 
 
@@ -1181,6 +1197,276 @@ def m_applique():
 
 
 # --------------------------------------------------------------------------
+# v0.14 : l'Archipel de Brumevent — îles flottantes dans une mer de nuages
+# --------------------------------------------------------------------------
+def nuage(graine):
+    """Mer de nuages : ciel bleu, gros nuages moutonneux (couleurs animées)."""
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ciel", 1 if (x + y * 3 + graine) % 9 else 0)
+    for _ in range(3):
+        cx, cy, r = g.uniform(0, 16), g.uniform(2, 14), g.uniform(3, 5.5)
+        for y in range(16):
+            for x in range(16):
+                for ox in (-16, 0, 16):          # nuages qui se raccordent d'une case à l'autre
+                    d = ((x - cx - ox) / r) ** 2 + ((y - cy) / (r * 0.6)) ** 2
+                    if d < 1:
+                        n = 4 if (y < cy - r * 0.2) else 3
+                        if d > 0.75:
+                            n = 2
+                        t.met(x, y, "ciel", n)
+    return t
+
+
+def falaise(graine):
+    """Dessous d'une île flottante : roche qui pend au-dessus du vide."""
+    t = nuage(graine + 40)
+    g = rnd(graine)
+    bas = [int(10 + 4 * abs(((x - 7.5) / 8.0)) * -1 + g.uniform(-1.5, 1.5) + 4) for x in range(16)]
+    for x in range(16):
+        h = max(5, min(15, bas[x]))
+        for y in range(0, h):
+            n = 3 if y < 3 else 2 if y < h - 3 else 1
+            if (x * 5 + y * 3 + graine) % 7 == 0:
+                n -= 1
+            t.met(x, y, "roche", n)
+        t.met(x, h - 1, "roche", 0)
+        t.met(x, 0, "herbe", 2)
+        if x % 3 == graine % 3:
+            t.met(x, 1, "herbe", 1)                # racines et herbes qui dépassent
+            t.met(x, 2, "feuille", 1)
+    return t
+
+
+def pont(horizontal, fond=None):
+    t = fond.copie() if fond else nuage(77)
+    if horizontal:
+        t.rect(0, 3, 15, 12, "bois", 3)
+        for x in range(0, 16, 4):
+            for y in range(3, 13):
+                t.met(x, y, "bois", 1)
+                t.met(x + 1, y, "bois", 4)
+        for x in range(16):
+            t.met(x, 2, "toile", 1); t.met(x, 13, "toile", 0); t.met(x, 12, "bois", 1)
+        for x in (1, 9):
+            t.met(x, 1, "bois", 2); t.met(x, 14, "bois", 1)
+    else:
+        t.rect(3, 0, 12, 15, "bois", 3)
+        for y in range(0, 16, 4):
+            for x in range(3, 13):
+                t.met(x, y, "bois", 1)
+                t.met(x, y + 1, "bois", 4)
+        for y in range(16):
+            t.met(2, y, "toile", 1); t.met(13, y, "toile", 0)
+    return t
+
+
+def pont_leve():
+    t = nuage(78)
+    for x in (1, 13):
+        t.rect(x, 0, x + 2, 6, "bois", 2)
+        t.rect(x, 0, x + 2, 0, "bois", 4)
+    for y in range(1, 7):
+        t.met(4 + y, y, "toile", 1); t.met(11 - y, y, "toile", 1)
+    return t
+
+
+def moulin(quart, tourne, fond):
+    """Moulin 2x2 : tour de pierre claire, toit bleu, quatre grandes ailes en croix."""
+    t = fond.copie()
+    ox = 0 if quart in ("HG", "BG") else 16
+    oy = 0 if quart in ("HG", "HD") else 16
+    pales = "pales" if tourne else "toile"
+    for y in range(16):
+        for x in range(16):
+            gx, gy = x + ox, y + oy
+            # tour (trapèze)
+            if gy >= 10 and abs(gx - 15.5) < 6 + (gy - 10) * 0.25:
+                n = 4 if gx < 14 else 3 if gx < 18 else 2
+                t.met(x, y, "creme", n)
+                if gy % 5 == 0:
+                    t.met(x, y, "creme", 1)
+            if 7 <= gy < 11 and abs(gx - 15.5) < 7 - (10 - gy):
+                t.met(x, y, "toit", 3 if gx < 15 else 2)
+            # porte et fenêtre
+            if 25 <= gy <= 31 and 13 <= gx <= 18:
+                t.met(x, y, "bois", 1 if gy == 25 else 2)
+            if 15 <= gy <= 17 and 14 <= gx <= 17:
+                t.met(x, y, "bleu", 1)
+    # ailes : croix (+ et x selon le quart, pour l'effet de rotation)
+    cx, cy = 15.5, 9.5
+    for y in range(16):
+        for x in range(16):
+            gx, gy = x + ox - cx, y + oy - cy
+            for (ax, ay, niveau) in ((1, 0, 0), (0, 1, 1), (0.707, 0.707, 2), (0.707, -0.707, 3)):
+                if not tourne and niveau >= 2:
+                    continue
+                proj = gx * ax + gy * ay
+                perp = abs(-gx * ay + gy * ax)
+                if 2 < abs(proj) < 15 and perp < (2.2 if abs(proj) > 5 else 0.8):
+                    t.met(x, y, pales, niveau if tourne else (2 if perp > 1 else 1))
+                    if perp > 1.6 and abs(proj) > 5:
+                        t.met(x, y, "bois", 1)
+    if quart in ("HG",):
+        pass
+    for y in range(16):
+        for x in range(16):
+            if ((x + ox - cx) ** 2 + (y + oy - cy) ** 2) < 3:
+                t.met(x, y, "bois", 1)
+    return t
+
+
+def portail_pierre(actif, fond):
+    t = fond.copie()
+    for x in range(3, 13):
+        t.decaler(x, 15, -2); t.decaler(x, 14, -1)
+    for y in range(1, 15):
+        for x in range(4, 12):
+            if not (y < 3 and x in (4, 11)):
+                t.met(x, y, "roche", 4 if x < 7 else 3 if x < 10 else 2)
+    for x in range(4, 12):
+        t.met(x, 14, "roche", 1)
+    sym = ((7, 4), (8, 4), (6, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 7), (6, 9), (9, 9), (7, 10),
+           (8, 10), (7, 11), (8, 11), (5, 8), (10, 8))
+    for (x, y) in sym:
+        t.met(x, y, "cristal" if actif else "roche", 3 if actif else 0)
+    if actif:
+        for (x, y) in ((3, 3), (12, 5), (2, 9), (13, 11), (6, 0), (10, 1)):
+            t.met(x, y, "cristal", 4)
+    return t
+
+
+def courant():
+    t = nuage(91)
+    for y in (2, 6, 10, 13):
+        dx = (y * 5) % 7
+        for x in range(16):
+            if (x + dx) % 16 < 10:
+                t.met(x, y, "vent", (x + y) % 3)
+    return t
+
+
+def toit(bas):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            n = 2 if (y % 4) else 1
+            if (x + (y // 4) * 4) % 8 == 0:
+                n = 1
+            t.met(x, y, "toit", n + (1 if y % 4 == 1 else 0))
+    if bas:
+        for y in range(11, 16):
+            for x in range(16):
+                t.met(x, y, "toit", 0 if y > 12 else 3)
+        for x in range(0, 16, 4):
+            t.met(x, 15, "bois", 1)
+    return t
+
+
+def mur_bois(fenetre_):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "bois", 4 if y % 4 else 2)
+            if y % 4 == 3:
+                t.met(x, y, "bois", 1)
+    for y in range(16):
+        t.met(0, y, "bois", 1); t.met(15, y, "bois", 5)
+    if fenetre_:
+        t.rect(4, 3, 11, 10, "bois", 1)
+        t.rect(5, 4, 10, 9, "ciel", 2)
+        t.rect(5, 4, 7, 6, "ciel", 4)
+        t.met(7, 4, "bois", 1); t.met(8, 4, "bois", 1)
+        for x in range(5, 11):
+            t.met(x, 7, "bois", 1)
+        t.rect(3, 11, 12, 12, "bois", 2)       # jardinière
+        for x in range(4, 12):
+            t.met(x, 10, "fleur_rose" if x % 2 else "fleur_jaune", 1)
+    return t
+
+
+def etal(fond):
+    t = fond.copie()
+    for x in range(1, 15):
+        t.decaler(x, 15, -2)
+    t.rect(1, 7, 14, 14, "bois", 3)
+    t.rect(1, 7, 14, 7, "bois", 5)
+    for x in range(1, 15):
+        for y in range(0, 5):
+            t.met(x, y, "rouge" if (x // 3) % 2 else "creme", 3 if y < 4 else 1)
+    for x in (1, 14):
+        for y in range(4, 15):
+            t.met(x, y, "bois", 1)
+    for (x, y, r) in ((4, 8, "fleur_jaune"), (5, 8, "fleur_jaune"), (8, 8, "rouge"), (9, 8, "rouge"),
+                      (11, 9, "feuille"), (12, 8, "feuille"), (6, 9, "fleur_jaune")):
+        t.met(x, y, r, 2)
+    return t
+
+
+def puits(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 6.5) ** 2 + ((y - 11) / 4.5) ** 2
+            if d < 1:
+                t.met(x, y, "pave", 4 if y < 10 else 3)
+            if ((x - 7.5) / 4.5) ** 2 + ((y - 10.5) / 2.5) ** 2 < 1:
+                t.met(x, y, "eau", 1)
+    for x in (2, 13):
+        for y in range(1, 11):
+            t.met(x, y, "bois", 2)
+    for x in range(1, 15):
+        t.met(x, 1, "toit", 2); t.met(x, 2, "toit", 3); t.met(x, 0, "toit", 1)
+    t.rect(7, 3, 8, 7, "toile", 1)
+    return t
+
+
+def ancre(brisee, fond):
+    """Ancre d'ombre plantée par Nox : un pic de cristal noir qui palpite."""
+    t = fond.copie()
+    for x in range(2, 14):
+        t.decaler(x, 15, -3); t.decaler(x, 14, -2)
+    if brisee:
+        for (x0, y0, w, h) in ((3, 10, 3, 4), (7, 11, 2, 3), (10, 9, 3, 5), (6, 7, 2, 2)):
+            for y in range(y0, y0 + h):
+                for x in range(x0, x0 + w):
+                    t.met(x, y, "roche", 1 if (x + y) % 2 else 2)
+        return t
+    for y in range(0, 16):
+        w = 1 + y * 5 // 16
+        for x in range(8 - w, 8 + w):
+            n = 2 if x < 8 else 1
+            if x == 8 - w or x == 7 + w:
+                n = 0
+            t.met(x, y, "ombre", n)
+        if y % 4 == 2:
+            t.met(7, y, "ombre", 4)
+            t.met(8, y + 1, "ombre", 3)
+    for (x, y) in ((2, 4), (13, 6), (3, 12), (12, 2), (1, 8), (14, 11)):
+        t.met(x, y, "ombre", 3)
+    return t
+
+
+def chemin_terre(graine):
+    """Chemin de terre claire, tassé, avec quelques cailloux (Brumevent)."""
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 2 if (x * 7 + y * 3 + graine) % 11 else 1)
+    for _ in range(10):
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "creme", 3)
+        t.met(x + 1, y + 1, "creme", 0)
+    for _ in range(4):
+        x, y = g.randrange(1, 15), g.randrange(1, 15)
+        t.met(x, y, "pave", 4); t.met(x + 1, y, "pave", 3); t.met(x, y + 1, "pave", 1)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -1268,8 +1554,36 @@ def main():
     tuiles["M_MUR_APPLIQUE"] = m_applique()
     tuiles["M_TAPIS"] = m_tapis()
 
-    if len(NOMS) > 96:
-        raise SystemExit("trop de tuiles : %d (96 au maximum en mémoire vidéo)" % len(NOMS))
+    # Monde 1 : Archipel de Brumevent
+    H = herbe(3)
+    S = paves(81)
+    tuiles["NUAGE_1"] = nuage(1)
+    tuiles["NUAGE_2"] = nuage(2)
+    tuiles["NUAGE_3"] = nuage(3)
+    tuiles["FALAISE"] = falaise(4)
+    tuiles["FALAISE_2"] = falaise(5)
+    tuiles["PONT_H"] = pont(True)
+    tuiles["PONT_V"] = pont(False)
+    tuiles["PONT_LEVE"] = pont_leve()
+    for q in ("HG", "HD", "BG", "BD"):
+        tuiles["MOULIN_" + q] = moulin(q, False, H)
+        tuiles["MOULIN_T_" + q] = moulin(q, True, H)
+    tuiles["PORTAIL_PIERRE"] = portail_pierre(False, H)
+    tuiles["PORTAIL_ACTIF"] = portail_pierre(True, H)
+    tuiles["COURANT"] = courant()
+    tuiles["TOIT"] = toit(False)
+    tuiles["TOIT_BAS"] = toit(True)
+    tuiles["MUR_BOIS"] = mur_bois(False)
+    tuiles["MUR_BOIS_FENETRE"] = mur_bois(True)
+    tuiles["ETAL"] = etal(S)
+    tuiles["PUITS"] = puits(H)
+    tuiles["ANCRE"] = ancre(False, paves(82))
+    tuiles["ANCRE_BRISEE"] = ancre(True, paves(82))
+    tuiles["B_SOL_1"] = chemin_terre(83)
+    tuiles["B_SOL_2"] = chemin_terre(84)
+
+    if len(NOMS) > 224:
+        raise SystemExit("trop de tuiles : %d (224 au maximum en mémoire vidéo)" % len(NOMS))
     manquantes = [n for n in NOMS if n not in tuiles]
     if manquantes:
         raise SystemExit("tuiles manquantes : %s" % manquantes)

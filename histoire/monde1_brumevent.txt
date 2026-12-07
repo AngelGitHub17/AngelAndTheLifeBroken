@@ -1,0 +1,295 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 1 : l'Archipel de Brumevent
+#
+#  Idée validée par DidiKaria le 7 décembre 2026 : « Absolute Cinema, tu gardes ce
+#  que tu as imaginé ». Ce qui est validé :
+#  - la barrière d'ombre de Nox, ancrée dans 8 mondes ;
+#  - le monde 1, avec Kaël, ses portails, les moulins et le souffle.
+#  Tous les dialogues ci-dessous sont des PROPOSITIONS de Claude, à valider.
+#  Ventois = habitants de Brumevent (nom inventé).
+# =============================================================================
+
+# --- Départ de la maison d'Angel (après l'arrivée d'Elior) ------------------
+== maison_vers_mondes
+[Xavier] Angel. Par où commencer ? Nox peut être n'importe où.
+[Angel] Nox ne va pas se montrer. Il va se terrer dans son château, derrière une barrière d'ombre.
+[Kaël] Une barrière… Il faut bien qu'elle tienne quelque part.
+[Angel|sourire] Exactement. Une barrière comme celle-là, on l'ancre. Il a planté des ancres d'ombre, ailleurs. Dans d'autres mondes.
+[Seth] Combien ?
+[Angel] Huit. Je les sens d'ici, comme des épines.
+[Léo|surpris] HUIT mondes ?! On n'avait pas parlé de devoirs à la maison…
+[Soren] Huit ancres, huit occasions de montrer qui est le meilleur.
+[Élina|sourire] Ou huit occasions de s'entraider, Soren.
+[Elior] La première est loin ?
+[Angel] Un archipel, dans le ciel. Le cercle du jardin peut nous y emmener.
+[Noam] …Il fait déjà froid, là-bas.
+[Xavier] Alors en route. Restez groupés.
+
+# --- 1. L'île du Cercle --------------------------------------------------------
+== bv_arrivee
+[] Le cercle de runes s'éteint. Tout autour, il n'y a que du ciel… et une mer de nuages.
+[Léo|surpris] On… on est SUR un nuage ?!
+[Kaël] Non. Sur une île. Une île qui flotte.
+[Élina|inquiet] Ne t'approche pas du bord, Léo !
+[Seth|sourire] Trop tard, il a déjà regardé en bas.
+[Léo|inquiet] J'aurais pas dû regarder en bas.
+[Noam] Il n'y a pas de vent.
+[Angel] C'est ça qui m'inquiète. Un endroit pareil devrait être balayé par les rafales.
+[Xavier] Quelqu'un vit ici. Il y a un phare. Allons voir.
+
+== bv_phare
+[Gardien du phare] Des voyageurs ? Par le vieux cercle ? Ça faisait des années qu'il ne s'était pas allumé !
+[Gardien du phare] Bienvenue à Brumevent. Enfin… bienvenue dans ce qu'il en reste.
+[Xavier] Que s'est-il passé ?
+[Gardien du phare] Hier soir, une grande ombre est passée au-dessus des îles. Depuis ce matin, plus un souffle de vent.
+[Gardien du phare] Sans vent, les moulins s'arrêtent. Sans les moulins, les ponts restent levés. Et les îles… dérivent.
+[Angel|inquiet] C'est l'ancre. Elle étouffe le vent.
+[Gardien du phare] Une ancre ? Je ne sais pas. Mais la doyenne saura vous aider. Le village est juste après le pont, à l'est.
+
+== bv_phare_apres
+[Gardien du phare] Le vent est revenu ! Écoutez-le siffler dans la lanterne !
+
+== bv_longue_vue
+[] Une longue-vue de cuivre, tournée vers les nuages.
+[] Au loin, on aperçoit un temple perché sur la plus haute des îles. Une tache noire palpite à son sommet.
+
+== bv_borne
+[] Une borne de pierre : « Île du Cercle. Venteclair : à l'est. Gare au vide. »
+[] Quelqu'un a ajouté au couteau : « Sérieusement. Gare au vide. »
+
+== bv_phare_lanterne
+[] Le pied du phare. Sa lanterne tourne encore, mais lentement, comme si elle s'ennuyait.
+
+== bv_banc_quai
+[] Un banc, face au vide. Il faut avoir le cœur bien accroché pour s'asseoir ici.
+
+# --- 2. Venteclair -------------------------------------------------------------
+== bv_doyenne
+[Doyenne Maëlle] Des étrangers, et pas des moindres, à ce que je vois. Je suis Maëlle, la doyenne de Venteclair.
+[Doyenne Maëlle] Depuis ce matin, le vent s'est tu. Personne ici ne se souvient d'une chose pareille.
+[Xavier] Nous pensons que c'est l'œuvre d'un homme que nous poursuivons.
+[Doyenne Maëlle] Alors vous devrez monter au Temple des Quatre Vents. C'est là-haut que tout a commencé.
+[Doyenne Maëlle] Mais les ponts sont levés. Il faudrait que les moulins tournent à nouveau… et pour ça, il faut du souffle.
+[Léo|sourire] Du souffle ? J'en ai à revendre !
+[Doyenne Maëlle] Allez voir Aude, la meunière. Son moulin commande le pont du nord.
+
+== bv_doyenne_apres
+[Doyenne Maëlle] Le vent est revenu, et c'est grâce à vous. Venteclair ne l'oubliera pas.
+[Doyenne Maëlle] Que les quatre vents vous portent, voyageurs.
+
+== bv_tobias
+[Marchand Tobias] Fruits des nuages ! Pommes d'altitude ! … Personne n'achète, aujourd'hui. Tout le monde a le moral à plat.
+[Marchand Tobias] Sans vent, même mes cerfs-volants restent au sol. C'est un comble, pour un marchand de cerfs-volants.
+
+== bv_tobias_apres
+[Marchand Tobias] Cerfs-volants ! Cerfs-volants ! Ils s'envolent tout seuls, aujourd'hui !
+[Marchand Tobias] Pour vous, ce sera gratuit. Enfin… ce serait gratuit si j'avais de quoi vous les donner. Revenez plus tard !
+
+== bv_aude
+[Meunière Aude] Mon moulin ne bouge plus d'un pouce. Et sans lui, le pont du nord reste levé.
+[Meunière Aude] Il faudrait un sacré coup de vent pour relancer les ailes.
+[Kaël] On pourrait souffler dessus.
+[Meunière Aude] Souffler ? Sur un moulin ? … Essayez toujours, petit. Ici, on ne refuse jamais un coup de main.
+[] (Approche-toi du moulin et touche « Agir ».)
+
+== bv_aude_apres
+[Meunière Aude] Écoutez-le tourner ! Ce grincement, c'est la plus belle musique du monde.
+
+== bv_lili
+[Petite Lili] Vous venez d'où ? Vous avez des ailes ? Non ? Alors comment vous êtes arrivés ?
+[Elior] Par un cercle de pierres.
+[Petite Lili] Wouah… Moi, je veux un cercle de pierres plus tard !
+[Petite Lili] Dites, vous pouvez ramener le vent ? Mon cerf-volant ne veut plus voler.
+
+== bv_lili_apres
+[Petite Lili] Regardez ! Mon cerf-volant vole jusqu'aux nuages ! Merci, merci, merci !
+
+== bv_firmin
+[Vieux Firmin] De mon temps, le vent ne s'arrêtait jamais. Jamais ! Il soufflait si fort qu'il emportait les chapeaux jusqu'aux îles voisines.
+[Vieux Firmin] On disait que quatre vents gardaient l'archipel. Le Nord, l'Est, l'Ouest et le Sud. Chacun plus vieux que l'autre.
+[Seth|sourire] Et le plus vieux, c'est lequel ?
+[Vieux Firmin] Ça, mon garçon, il faut le demander aux statues du temple.
+
+== bv_firmin_apres
+[Vieux Firmin] Ah ! Le vent ! Mon chapeau vient de partir chez les voisins. Comme au bon vieux temps.
+
+== bv_pecheur
+[Pêcheur de nuages] Je pêche les nuages. Oui, ça existe. On en tire de la laine de brume, très douce.
+[Pêcheur de nuages] Mais sans vent, les nuages ne bougent plus. Ils ne viennent plus jusqu'à mon filet.
+[Noam] …Ils ont peur.
+[Pêcheur de nuages] Les nuages ? Peur ? … Peut-être bien, oui.
+
+== bv_pecheur_apres
+[Pêcheur de nuages] Les nuages reviennent ! J'ai déjà rempli trois filets. Il fera bon, cet hiver, à Venteclair.
+
+== bv_habitant_a
+[Ventois] Les îles s'éloignent les unes des autres. Si ça continue, on ne pourra plus rendre visite à personne.
+
+== bv_habitant_a_apres
+[Ventois] Les îles se rapprochent à nouveau. Je vais enfin pouvoir aller voir ma sœur !
+
+== bv_habitant_b
+[Ventois] L'auberge du Vent-Doux est fermée. Le patron dit qu'il ne sert pas de soupe sans un bon courant d'air pour la refroidir.
+
+== bv_habitant_b_apres
+[Ventois] L'auberge rouvre ce soir ! Soupe gratuite pour tout le monde, il paraît.
+
+== bv_porte_doyenne
+[] La porte de la maison de la doyenne. Un carillon pend au-dessus, immobile.
+
+== bv_porte_auberge
+[] « Auberge du Vent-Doux ». Un écriteau : « Fermé jusqu'au retour du vent. »
+
+== bv_porte_pecheur
+[] La porte du pêcheur de nuages. Des filets sèchent sur le mur.
+
+== bv_porte_petite
+[] Une petite maison. Des dessins de cerfs-volants sont accrochés à la fenêtre.
+
+== bv_etal_fruits
+[] Un étal de fruits ronds et bleutés, couverts d'une fine buée. Des « pommes d'altitude ».
+
+== bv_etal_cerfs_volants
+[] Des cerfs-volants de toutes les couleurs, posés à plat, tristement.
+
+== bv_puits
+[] Un puits. On n'en voit pas le fond… ni l'eau. Juste des nuages, tout en bas.
+[Léo|surpris] Un puits qui donne sur le ciel ?! Qui a eu cette idée ?
+
+== bv_girouette
+[] La girouette de la place. Elle pointe vers le haut, comme si elle ne savait plus où aller.
+
+== bv_moulin_haut
+[] Les grandes ailes de toile du moulin de Venteclair.
+
+== bv_banc_village
+[] Un banc de bois, poli par des années de bavardages.
+
+== bv_moulin_village_tourne
+[] Les ailes du moulin se mettent à tourner. Un long grincement, puis un claquement : au nord, le pont s'abaisse.
+[Meunière Aude] Il tourne ! Il TOURNE ! Vous avez de sacrés poumons, vous !
+[Léo|sourire] Je vous avais dit que j'avais du souffle.
+[Kaël] Le pont du nord est ouvert. Il mène aux îlots.
+
+== moulin_tourne
+[] Les ailes du moulin tournent joyeusement.
+
+# --- 3. Les Îlots épars ----------------------------------------------------------
+== bv_ilots_arrivee
+[] Devant le groupe, une poignée de petites îles flottent, séparées par le vide.
+[Soren] Il n'y a pas de pont. Brillant.
+[Kaël] Regardez ces pierres gravées. Ce sont des pierres de passage. Elles se répondent deux par deux.
+[Kaël] Avec la magie spatiale, je peux tracer le chemin entre elles. Un portail.
+[Xavier] Montre-nous, Kaël.
+[Kaël] Il faudra me guider. Touchez une pierre, puis tracez le chemin d'une rune à l'autre, sans lever le stylet.
+
+== portail_sans_kael
+[] Une pierre de passage. Il faudrait quelqu'un qui maîtrise la magie spatiale pour la relier à sa jumelle.
+
+== portail_relie
+[Kaël] Le portail tient. On peut passer d'une pierre à l'autre, maintenant.
+
+== bv_coffre_ilots_ouest
+[] Dans le coffre, une plume légère qui ne retombe jamais tout à fait.
+
+== bv_coffre_ilots_secret
+[] Dans le coffre, une petite boussole. Son aiguille ne montre pas le nord : elle suit les nuages.
+[Kaël] Un îlot caché derrière un portail… Quelqu'un tenait à ce qu'on ne la trouve pas.
+
+== bv_stele_ilots
+[] Une stèle à demi effacée : « Les pierres parlent par paires. Qui sait tracer le chemin n'a pas besoin de pont. »
+
+== bv_ventois_perdu
+[Ventois] Vous êtes arrivés jusqu'ici ? Sans pont ? Je suis coincé sur cet îlot depuis ce matin !
+[Ventois] Le moulin de l'îlot commande le pont de l'est. Mais il est bien trop lourd pour moi tout seul.
+[Élina|sourire] Ne vous inquiétez pas. On va le faire tourner.
+
+== bv_moulin_ilots_tourne
+[] Le petit moulin repart dans un tourbillon de poussière. À l'est, un pont de planches se déroule au-dessus du vide.
+[Ventois] Le pont ! Merci ! Je vais enfin pouvoir rentrer chez moi.
+[Seth|sourire] Ou nous suivre. Il paraît qu'on fait des choses passionnantes.
+
+# --- 4. Les Falaises du Vent ---------------------------------------------------------
+== bv_stele_falaises
+[] Une grande stèle, couverte d'inscriptions :
+[] « Trois moulins gardent le pont des vents. »
+[] « À l'est naît le vent. Au nord, il grandit. À l'ouest, il s'endort. »
+[Kaël] C'est un ordre. Est, puis nord, puis ouest.
+
+== bv_mf_un
+[] Le moulin de l'est s'ébroue. Un mince filet de vent se lève.
+[Angel|sourire] À l'est naît le vent. Bien joué.
+
+== bv_mf_deux
+[] Le moulin du nord tourne à son tour. Le vent grandit, il siffle entre les rochers.
+[Élina|sourire] On y est presque !
+
+== bv_mf_trois
+[] Le moulin de l'ouest se met à tourner. Le vent fait le tour des falaises… puis se calme doucement.
+
+== bv_mf_faux
+[] Les ailes tournent un instant… puis s'arrêtent. Le vent s'essouffle.
+[Kaël] Ce n'est pas le bon ordre. Relisons la stèle.
+
+== bv_pont_des_vents
+[] Un grondement. Au nord, un long pont de planches descend du ciel jusqu'aux falaises.
+[Xavier] Le pont des vents. Le temple est au bout.
+[Noam] …L'ombre est là-haut. Je la sens d'ici.
+
+# --- 5. Le Temple des Quatre Vents -----------------------------------------------------
+== bv_temple_arrivee
+[] Un temple de marbre blanc. Quatre statues montent la garde dans la grande salle.
+[Angel] L'ancre est derrière cette porte. Je l'entends battre.
+[Seth] Moi, j'entends surtout une serrure. Avec des chiffres.
+
+== bv_inscription_temple
+[] Gravé au-dessus des torches : « Pour passer, dis l'âge des vents, du plus jeune au plus vieux. »
+
+== bv_vent_nord
+[] La statue du Vent du Nord, la barbe pleine de givre. Sur le socle : « Né il y a sept siècles. »
+
+== bv_vent_est
+[] La statue du Vent d'Est, les cheveux pleins de soleil levant. Sur le socle : « Né il y a deux siècles. »
+
+== bv_vent_ouest
+[] La statue du Vent d'Ouest, les yeux mi-clos. Sur le socle : « Né il y a quatre siècles. »
+
+== bv_vent_sud
+[] La statue du Vent du Sud, presque une enfant. Sur le socle : « Né il y a un siècle. »
+
+== bv_porte_temple
+[] La serrure refuse ce code.
+[Kaël] Du plus jeune au plus vieux… Relisons les socles des quatre statues.
+
+== bv_porte_temple_ouverte
+[] La porte du sanctuaire s'ouvre dans un souffle glacé.
+[Xavier] Restez derrière moi.
+
+== bv_ancre
+[] Un pic de cristal noir, planté dans le marbre. Il palpite, comme un cœur.
+
+== bv_gardien_vaincu
+[] L'ombre gardienne se disperse en fumée noire.
+[Angel] Maintenant, l'ancre !
+
+== bv_ancre_detruite
+[] Le cristal noir se fend… puis éclate en mille morceaux.
+[] Une bourrasque traverse le temple. Le vent est revenu.
+[Léo|sourire] Une de moins !
+[Angel] Et sept encore. La barrière de Nox vient de trembler. Il l'a senti, c'est sûr.
+[Soren] Tant mieux. Qu'il sache qu'on arrive.
+[Elior] Doucement, Angie. Ne te précipite pas.
+[Angel|sourire] Moi ? Me précipiter ? Jamais.
+[Seth|sourire] Il y a des choses qui ne changent pas.
+
+# --- Retour au village -------------------------------------------------------------------
+== bv_fete
+[] À Venteclair, les moulins tournent tous ensemble. Les cerfs-volants remplissent le ciel.
+[Doyenne Maëlle] Le vent est revenu ! Voyageurs, Venteclair vous doit tout.
+[Doyenne Maëlle] Si un jour vous repassez par ici, il y aura toujours une soupe chaude et un courant d'air frais pour vous.
+[Xavier] Merci. Mais notre route ne fait que commencer.
+[Élina|sourire] On reviendra. Promis.
+
+== bv_fin_partie
+[] Le monde 1 est terminé pour l'instant. La suite (le monde 2, la Forêt de Cendrelune) arrivera dans une prochaine version.
+[] Vous pouvez continuer à vous promener dans l'archipel.

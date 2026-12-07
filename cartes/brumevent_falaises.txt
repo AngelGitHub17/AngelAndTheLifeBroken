@@ -1,0 +1,64 @@
+# Monde 1 — Archipel de Brumevent : 4. Les Falaises du Vent
+# PROPOSITION de Claude. Énigme : relancer les trois moulins dans le bon ordre
+# (est, nord, ouest), indiqué par la stèle.
+# piece: Stèle de l'énigme ; 12 ; 10
+# piece: Moulin de l'est ; 26 ; 16
+# piece: Moulin du nord ; 20 ; 7
+# piece: Moulin de l'ouest ; 7 ; 19
+lieu: Brumevent — Falaises du Vent
+theme brumevent
+exterieur
+entree ilots 2 12 droite
+entree temple 15 3 bas
+sortie 0 12 brumevent_ilots falaises
+sortie 0 13 brumevent_ilots falaises
+sortie 15 0 brumevent_temple falaises
+sortie 16 0 brumevent_temple falaises
+moulin fe 25 14 brumevent_mf_est
+moulin fn 19 5 brumevent_mf_nord
+moulin fo 6 17 brumevent_mf_ouest
+si moulin_fe tuile 25 13 V
+si moulin_fe tuile 26 13 V
+si moulin_fe tuile 25 14 V
+si moulin_fe tuile 26 14 V
+si moulin_fn tuile 19 4 V
+si moulin_fn tuile 20 4 V
+si moulin_fn tuile 19 5 V
+si moulin_fn tuile 20 5 V
+si moulin_fo tuile 6 16 V
+si moulin_fo tuile 7 16 V
+si moulin_fo tuile 6 17 V
+si moulin_fo tuile 7 17 V
+si moulin_fo tuile 15 0 :
+si moulin_fo tuile 16 0 :
+si moulin_fo tuile 15 1 :
+si moulin_fo tuile 16 1 :
+si moulin_fo tuile 15 2 :
+si moulin_fo tuile 16 2 :
+panneau 12 11 bv_stele_falaises
+
+== grille
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~.....,,..WW..~~~~~~~~~
+~~~~%%~~.......,,..WW....~~%%~~~
+~~~~~~.........,,..........~~~~~
+~~~~~..........,,...........~~~~
+~~~~.....a.....,,...ff.......~~~
+~~~..ff..A.....,,.............~~
+~~~............,,.............~~
+~~..........s..,,..............~
+==,,,,,,,,,,,,,,,,,,,,,,,......~
+==,,,,,,,,,,,,,,,,,,,,,,,WW....~
+~~.......................WW....~
+~~~.......ff..................~~
+~~~...WW......................~~
+~~~~..WW..............a......~~~
+~~~~~.................A.....~~~~
+~~~~~~.....................~%%~~
+~~~%~~~~.................~~~~~~~
+~~~~~~~~~~.............~~~~~~~~~
+~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

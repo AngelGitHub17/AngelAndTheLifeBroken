@@ -322,5 +322,117 @@ cacher elior
 groupe_ajouter P_ELIOR
 dialogue maison_elior_rejoint
 drapeau maison_depart_fini
-dialogue maison_fin_partie
-retour_titre
+# v0.14 : direction le monde 1 (PROPOSITION)
+dialogue maison_vers_mondes
+flash
+aller brumevent_quai arrivee
+
+# --- Monde 1 : Archipel de Brumevent (v0.14, PROPOSITION) -------------
+# Les événements des moulins, des portes et de l'ancre sont générés plus bas par
+# outils/construire_brumevent.py. Textes : histoire/monde1_brumevent.txt
+== brumevent_arrivee
+si_pas vu_brumevent
+attendre 20
+dialogue bv_arrivee
+drapeau vu_brumevent
+
+== brumevent_ilots_arrivee
+si_pas vu_ilots
+dialogue bv_ilots_arrivee
+drapeau vu_ilots
+
+== brumevent_temple_arrivee
+si_pas vu_temple
+dialogue bv_temple_arrivee
+drapeau vu_temple
+
+== brumevent_fete
+si ancre_1
+si_pas brumevent_fete_vue
+dialogue bv_fete
+drapeau brumevent_fete_vue
+dialogue bv_fin_partie
+
+# === Monde 1 : Archipel de Brumevent (généré par outils/construire_brumevent.py) ===
+== brumevent_moulin_village
+tuile 23 4 V
+tuile 24 4 V
+tuile 23 5 V
+tuile 24 5 V
+secousse 6
+tuile 15 0 :
+tuile 16 0 :
+tuile 15 1 :
+tuile 16 1 :
+tuile 15 2 :
+tuile 16 2 :
+tuile 15 3 :
+tuile 16 3 :
+dialogue bv_moulin_village_tourne
+
+== brumevent_moulin_ilots
+tuile 18 7 V
+tuile 19 7 V
+tuile 18 8 V
+tuile 19 8 V
+secousse 6
+tuile 22 9 =
+tuile 23 9 =
+tuile 24 9 =
+tuile 25 9 =
+tuile 22 10 =
+tuile 23 10 =
+tuile 24 10 =
+tuile 25 10 =
+dialogue bv_moulin_ilots_tourne
+
+== brumevent_mf_est
+tuile 25 13 V
+tuile 26 13 V
+tuile 25 14 V
+tuile 26 14 V
+dialogue bv_mf_un
+
+== brumevent_mf_nord
+drapeau_baisser moulin_fn
+dialogue_selon moulin_fe bv_mf_deux bv_mf_faux
+arreter_si_pas moulin_fe
+drapeau moulin_fn
+tuile 19 4 V
+tuile 20 4 V
+tuile 19 5 V
+tuile 20 5 V
+
+== brumevent_mf_ouest
+drapeau_baisser moulin_fo
+dialogue_selon moulin_fn bv_mf_trois bv_mf_faux
+arreter_si_pas moulin_fn
+drapeau moulin_fo
+tuile 6 16 V
+tuile 7 16 V
+tuile 6 17 V
+tuile 7 17 V
+secousse 10
+tuile 15 0 :
+tuile 16 0 :
+tuile 15 1 :
+tuile 16 1 :
+tuile 15 2 :
+tuile 16 2 :
+dialogue bv_pont_des_vents
+
+== brumevent_porte_temple
+tuile 12 9 O
+drapeau temple_ouvert
+dialogue bv_porte_temple_ouverte
+
+== brumevent_gardien_vaincu
+dialogue bv_gardien_vaincu
+secousse 20
+flash
+tuile 12 4 -
+drapeau ancre_1
+dialogue bv_ancre_detruite
+flash
+aller brumevent_village fete
+# === fin du monde 1 (généré) ===

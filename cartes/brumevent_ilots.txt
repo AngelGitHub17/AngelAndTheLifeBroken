@@ -1,0 +1,79 @@
+# Monde 1 — Archipel de Brumevent : 3. Les Îlots épars
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Îlot d'arrivée ; 16 ; 29
+# piece: Îlot de l'ouest ; 6 ; 21
+# piece: Îlot du moulin ; 16 ; 12
+# piece: Îlot secret ; 26 ; 24
+lieu: Brumevent — Îlots épars
+theme brumevent
+exterieur
+au_chargement brumevent_ilots_arrivee
+entree village 16 29 haut
+entree falaises 29 9 gauche
+sortie 15 31 brumevent_village ilots
+sortie 16 31 brumevent_village ilots
+sortie 31 9 brumevent_falaises ilots
+sortie 31 10 brumevent_falaises ilots
+portail p1 13 26
+portail p1 7 15
+portail p2 4 19
+portail p2 12 8
+portail p3 19 27
+portail p3 25 20
+si portail_p1 tuile 13 26 &
+si portail_p1 tuile 7 15 &
+si portail_p2 tuile 4 19 &
+si portail_p2 tuile 12 8 &
+si portail_p3 tuile 19 27 &
+si portail_p3 tuile 25 20 &
+moulin ilots 18 8 brumevent_moulin_ilots
+si moulin_ilots tuile 18 7 V
+si moulin_ilots tuile 19 7 V
+si moulin_ilots tuile 18 8 V
+si moulin_ilots tuile 19 8 V
+si moulin_ilots tuile 22 9 =
+si moulin_ilots tuile 23 9 =
+si moulin_ilots tuile 24 9 =
+si moulin_ilots tuile 25 9 =
+si moulin_ilots tuile 22 10 =
+si moulin_ilots tuile 23 10 =
+si moulin_ilots tuile 24 10 =
+si moulin_ilots tuile 25 10 =
+coffre ilots_ouest 3 16 bv_coffre_ilots_ouest Plume de vent
+coffre ilots_secret 28 21 bv_coffre_ilots_secret Boussole des nuages
+panneau 9 18 bv_stele_ilots
+pnj perdu P_HABITANT 17 10 bas parler bv_ventois_perdu
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~.......~~~~~~~~~~~~
+~~~~~~~~~~~~......WW.~~~~~~...~~
+~~~~~~~~~~~.@.....WW..~~~~.f...~
+~~~~~~~~~~~...........____....==
+~~~~~~~~~~~...f.......____....==
+~~~~~~~~~~~~.........~~~~~.....~
+~~~~~~~~~~~~~.......~~~~~~~...~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~...~~~~~~~~~~~~~~~~~~~~~~~~
+~~~....@..~~~~~~~~~~~~~~~~~~~~~~
+~~.c.......~~~~~~~~~~~~~~~~~~~~~
+~~.........~~~~~~~~~~~~~~~~~~~~~
+~~.......s.~~~~~~~~~~~~~~~~~~~~~
+~~~.@.....~~~~~~~~~~~~~~~...~~~~
+~~~~~...~~~~~~~~~~~~~~~..@....~~
+~~~~~~~~~~~~~~~~~~~~~~~.....c.~~
+~~~~~~~~~~~~~~~~~~~~~~~.......~~
+~~~~~~~~~~~~~~~~~~~~~~~~~...~~~~
+~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~
+~~~~~~~~~~~~....ff...~~~~~~~~~~~
+~~~~~~~~~~~..@........~~~~~~~~~~
+~~~~~~~~~~~........@..~~~~~~~~~~
+~~~~~~~~~~~...........~~~~~~~~~~
+~~~~~~~~~~~~.........~~~~~~~~~~~
+~~~~~~~~~~~~~~~::.~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~::~~~~~~~~~~~~~~~

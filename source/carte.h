@@ -12,7 +12,7 @@
 
 typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
 
-enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR };
+enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT };
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -44,7 +44,8 @@ typedef struct {
     char evenement[NOM_MAX];
 } Declencheur;
 
-typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE, OBJ_CACHETTE } TypeObjet;
+typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE, OBJ_CACHETTE,
+               OBJ_PORTAIL, OBJ_MOULIN } TypeObjet;
 
 typedef struct {
     TypeObjet type;
@@ -75,6 +76,9 @@ typedef struct {
     ObjetCarte objets[CARTE_MAX_OBJETS];
     int nb_objets;
     int cachettes_total;      // maison d'Angel : nombre total de cachettes (v0.12)
+    char ennemi_nom[24];      // v0.14 : nom et points de vie de l'adversaire
+    int ennemi_pv;
+    char ennemi_vaincu[NOM_MAX];   // événement lancé après la victoire
     // énigme des interrupteurs (zone de test)
     char enigme_ordre[8];
     int porte_x, porte_y;
@@ -98,6 +102,7 @@ bool direction_lire(const char *mot, Direction *d);
 // Drapeaux de l'histoire (événements déjà vus...)
 bool drapeau(const char *nom);
 void drapeau_lever(const char *nom);
+void drapeau_baisser(const char *nom);
 void drapeaux_effacer(void);
 int drapeaux_nb(void);
 const char *drapeau_n(int i);

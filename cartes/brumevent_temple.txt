@@ -1,0 +1,47 @@
+# Monde 1 — Archipel de Brumevent : 5. Le Temple des Quatre Vents
+# PROPOSITION de Claude. Énigme : la porte à code (l'âge des vents, du plus jeune
+# au plus vieux : Sud 1, Est 2, Ouest 4, Nord 7 -> 1247). Puis l'ancre d'ombre.
+# piece: Sanctuaire (ancre d'ombre) ; 12 ; 3
+# piece: Salle des Quatre Vents ; 12 ; 15
+lieu: Brumevent — Temple des Quatre Vents
+theme ecole
+ambiance ames
+au_chargement brumevent_temple_arrivee
+entree falaises 12 20 haut
+sortie 12 21 brumevent_falaises temple
+sortie 13 21 brumevent_falaises temple
+porte_code 12 9 1247 bv_porte_temple brumevent_porte_temple
+si temple_ouvert tuile 12 9 O
+panneau 4 12 bv_vent_nord
+panneau 21 12 bv_vent_est
+panneau 4 18 bv_vent_ouest
+panneau 21 18 bv_vent_sud
+panneau 12 1 bv_inscription_temple
+si_pas ancre_1 ennemi 12 6 40 Gardien d'ombre
+ennemi_vaincu brumevent_gardien_vaincu
+si ancre_1 tuile 12 4 -
+panneau 12 4 bv_ancre
+
+== grille
+##########################
+####j###j###tt###j###j####
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMpMMMM^MMMMMpMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMM#
+############K#############
+#MvMMMMMMMMkkkkMMMMMMMMvM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMsMMMMMMkkkkMMMMMMsMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMMMMpMMMkkkkMMMpMMMMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMsMMMMMMkkkkMMMMMMsMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+#MMMMMMMMMMkkkkMMMMMMMMMM#
+############OO############

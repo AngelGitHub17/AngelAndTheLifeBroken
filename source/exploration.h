@@ -14,7 +14,9 @@ void exploration_nouvelle_partie(const char *carte, const char *entree);
 void exploration_reprendre(void);  // redessine après un dialogue ou un combat
 ResultatExplo exploration_maj(void);
 void exploration_fin_dialogue(int etiquette);
-void exploration_ennemi_vaincu(void);
+bool exploration_ennemi_vaincu(void);   // true : un événement de la carte prend la suite
+void exploration_apres_victoire(void);
+void exploration_regler_combat(void);   // nom et points de vie de l'adversaire de la carte
 bool exploration_charger_sauvegarde(void);   // « Continuer » au menu principal
 
 // Temps de jeu de la partie en cours, en secondes (sauvegardé)

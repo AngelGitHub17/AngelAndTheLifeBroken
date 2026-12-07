@@ -34,6 +34,9 @@ def variante(x, y, n):
 
 
 MUR = set("#tqhwjJiyQ")
+BRUME = {"=": "PONT_H", ":": "PONT_V", "_": "PONT_LEVE", "%": "COURANT", "@": "PORTAIL_PIERRE",
+         "&": "PORTAIL_ACTIF", "$": "ETAL", "*": "PUITS", "^": "ANCRE", "-": "ANCRE_BRISEE",
+         "Z": "MUR_BOIS", "I": "MUR_BOIS_FENETRE"}
 SOL = set(",EmM")
 HERBEUX = set(".fNPbAa")
 HERBE = set(".fNP")
@@ -54,7 +57,19 @@ def bloc_a(g, theme, x, y):
         return "~"
     c = case(x, y)
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
-    ecole, manoir = theme == "ecole", theme == "manoir"
+    ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
+    if c == "~" and brume:
+        if y > 0 and dessus not in "~%_=:":
+            return "FALAISE_2" if variante(x, y, 2) else "FALAISE"
+        return "NUAGE_2" if variante(x, y, 3) == 0 else "NUAGE_3" if variante(x, y, 5) == 0 else "NUAGE_1"
+    if c in BRUME:
+        return BRUME[c]
+    if c == "U":
+        return "TOIT_BAS" if dessous in "ZIDO" else "TOIT"
+    if c in "WV":
+        gg, hh = case(x - 1, y) == c, case(x, y - 1) == c
+        q = ("BD" if gg else "BG") if hh else ("HD" if gg else "HG")
+        return ("MOULIN_T_" if c == "V" else "MOULIN_") + q
     if c in FIXES:
         return FIXES[c]
     if c == "k":
@@ -91,6 +106,8 @@ def bloc_a(g, theme, x, y):
     if c == "M":
         return "MARBRE_OMBRE" if ombre else "MARBRE_2" if (x + y) & 1 else "MARBRE_1"
     if c in SOL:
+        if brume and c == ",":
+            return "B_SOL_2" if variante(x, y, 2) else "B_SOL_1"
         if ecole or manoir:
             return "E_DALLE_OMBRE" if ombre else "E_DALLE_2" if variante(x, y, 2) else "E_DALLE_1"
         if dessus == "t": return "SOL_LUMIERE"
@@ -118,15 +135,21 @@ def lire(chemin):
     info = {"nom": os.path.basename(chemin)[:-4], "grille": g, "theme": None, "pieces": [],
             "cachettes": [], "sorties": [], "lieu": "", "titre": ""}
     for l in tete.split("\n"):
-        if l.startswith("# Maison d'Angel —") and not info["titre"]:
-            info["titre"] = re.sub(r"^\d+\. ", "", l[2:].split(":")[0].replace("Maison d'Angel — ", ""))
+        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ")) and not info["titre"]:
+            t = l[2:].replace("Maison d'Angel — ", "")
+            t = re.sub(r"^Monde \d+ — [^:]+: ", "", t)
+            info["titre"] = re.sub(r"^\d+\. ", "", t.split(" : ")[0] if "Maison" in l else t)
         if m := re.match(r"# piece: (.+?) ; (\d+) ; (\d+)", l):
             info["pieces"].append((m[1], int(m[2]), int(m[3])))
         if m := re.match(r"# cachette: (\d+) ; (\d+) ; (\d+) ; (.+)", l):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"sortie (\d+) (\d+) (\w+)", l):
+        if m := re.match(r"(?:si_pas \w+ )?(portail|moulin) (\w+) (\d+) (\d+)", l):
+            info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
+        if m := re.match(r"(?:si_pas \w+ )?ennemi (\d+) (\d+)", l):
+            info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
+        if (m := re.match(r"(?:si \w+ )?sortie (\d+) (\d+) (\w+)", l)) and m[3] != "demo":
             info["sorties"].append((int(m[1]), int(m[2]), m[3]))
         if l.startswith("lieu: "):
             info["lieu"] = l[6:]
@@ -158,7 +181,7 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
+    ordre = ["quai", "village", "ilots", "falaises", "temple", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
              "salle_armes", "terrasse", "entrainement"]
     cartes = {}
@@ -199,6 +222,16 @@ def main():
                                   coul=(255, 120, 120))
                     texte_contour(d, (x * T + 8 - 40, y * T + 44), "(scellé, plus tard)", p_petit,
                                   coul=(255, 170, 170))
+        for (genre, ident, x, y) in info.get("objets", []):
+            cx, cy = x * T + 8, y * T + 8
+            if genre == "portail":
+                d.rectangle((x * T, y * T, x * T + T - 1, y * T + T - 1), outline=(120, 230, 255), width=2)
+                texte_contour(d, (cx, cy - 16), ident.upper(), p_petit, coul=(160, 240, 255))
+            elif genre == "moulin":
+                texte_contour(d, (cx + 8, cy - 26), "moulin", p_petit, coul=(255, 240, 200))
+            else:
+                d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), outline=(255, 80, 80), width=3)
+                texte_contour(d, (cx, cy + 16), "combat", p_petit, coul=(255, 150, 150))
         for (nom, x, y) in info["pieces"]:
             if "laboratoire" in nom.lower():
                 continue
@@ -219,7 +252,8 @@ def main():
     H = 90 + sum(lig_h) + len(lignes) * (bandeau + entre) + legende_h
     plan = Image.new("RGB", (W, H), (26, 20, 36))
     d = ImageDraw.Draw(plan)
-    texte_contour(d, (W // 2, 40), "Maison d'Angel — cartographie (PROPOSITION à valider)", p_grand,
+    titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent"}.get(prefixe, prefixe)
+    texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
     for li, l in enumerate(lignes):
@@ -237,6 +271,17 @@ def main():
     d.rectangle((marge, y + 2, marge + 14, y + 16), outline=(80, 255, 120), width=2)
     d.text((marge + 24, y), "→N : sortie vers la carte numéro N", font=p_petit, fill=(220, 220, 230))
     y += 22
+    if prefixe == "brumevent":
+        for (coul, txt) in (((120, 230, 255), "P1, P2, P3 : pierres de passage — Kaël relie les deux pierres de même nom (tracé au stylet)"),
+                            ((255, 240, 200), "Moulins : souffler dans le micro ou frotter avec le stylet ; chaque moulin abaisse un pont"),
+                            ((255, 80, 80), "Combat : gardien d'ombre devant l'ancre (porte à code 1247 : l'âge des vents)")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe != "manoir":
+        plan.save(os.path.join(RACINE, sortie))
+        print("cartographie : %s (%d x %d)" % (sortie, W, H))
+        return
     d.rectangle((marge, y + 2, marge + 14, y + 16), outline=(255, 60, 60), width=3)
     d.text((marge + 24, y), "Porte scellée du laboratoire (accessible plus tard dans l'histoire)",
            font=p_petit, fill=(220, 220, 230))

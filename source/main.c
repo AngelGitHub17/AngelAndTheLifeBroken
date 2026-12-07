@@ -189,8 +189,12 @@ static void fin_dialogue(int etq)
         combat_redessiner();
         break;
     case ETQ_VICTOIRE:
-        exploration_ennemi_vaincu();
-        dialogue_lancer("fin_demo", ETQ_FIN);
+        if (exploration_ennemi_vaincu()) {     // v0.14 : l'histoire continue
+            etat = E_EXPLORATION;
+            exploration_apres_victoire();
+        } else {
+            dialogue_lancer("fin_demo", ETQ_FIN);
+        }
         break;
     case ETQ_DEFAITE:
         combat_demarrer();
@@ -282,6 +286,7 @@ int main(int argc, char **argv)
             switch (exploration_maj()) {
             case EXPLO_COMBAT:
                 etat = E_COMBAT;
+                exploration_regler_combat();
                 combat_demarrer();
                 dialogue_lancer("combat_debut", ETQ_COMBAT_DEBUT);
                 break;

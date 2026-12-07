@@ -11,13 +11,15 @@ void ecran_init(void)
     // Mode 5 : BG0 = carte en tuiles, BG2 = calque bitmap 16 bits (texte/HUD).
     videoSetMode(MODE_5_2D);
     vramSetBankA(VRAM_A_MAIN_BG);
+    // v0.14 : banque D en plus (256 Ko de fond) -> 224 tuiles de décor possibles
+    vramSetBankD(VRAM_D_MAIN_BG_0x06020000);
     vramSetBankB(VRAM_B_MAIN_SPRITE);
 
     // ---- Écran du bas (moteur secondaire) ----
     videoSetModeSub(MODE_5_2D);
     vramSetBankC(VRAM_C_SUB_BG);
 
-    int bg2 = bgInit(2, BgType_Bmp16, BgSize_B16_256x256, 2, 0); // à 32 Ko
+    int bg2 = bgInit(2, BgType_Bmp16, BgSize_B16_256x256, 4, 0); // à 64 Ko
     bgSetPriority(bg2, 0);
     ecran_haut.pixels = bgGetGfxPtr(bg2);
 

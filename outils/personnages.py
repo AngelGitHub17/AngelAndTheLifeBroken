@@ -774,6 +774,11 @@ PERSOS = [
          peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(118, 76, 44),
          reflet=(176, 120, 72), style="soigne", yeux=(96, 132, 80), haut=U_VESTE, lisere=OR,
          chemise=U_CHEMISE, cravate=(150, 112, 40), pantalon=U_PANTALON),
+    # Habitant générique de l'Archipel de Brumevent (monde 1, PROPOSITION)
+    dict(nom="Habitant", info="1,74 m · générique*", taille_px=taille_px(1.74), boucle=(230, 220, 190),
+         peau=PEAU_HALEE, peau_ombre=PEAU_HALEE_OMBRE, cheveux=(196, 170, 110),
+         reflet=(236, 214, 160), style="decoiffe", yeux=(70, 130, 170), haut=(56, 120, 140),
+         ceinture=(118, 76, 46), pantalon=(120, 100, 80), chaussures=(80, 56, 40)),
 ]
 
 

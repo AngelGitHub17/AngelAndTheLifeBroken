@@ -7,7 +7,7 @@ veux 6 chapitres plus l'épilogue) ».
 chapitre (il y a toujours 6 chapitres) ». La cible devient donc **72 h pour chacun
 des 6 chapitres, soit au moins 432 h**, plus le prologue et l'épilogue.
 
-## Ce qui est en place dans le jeu (v0.11)
+## Ce qui est en place dans le jeu (v0.14)
 
 - Commande de script `chapitre N` : carte de titre animée (0 = Prologue, 1 à 6 =
   Chapitre N, 7 = Épilogue). Le sous-titre vient de la scène `titre_chapitre_N`
@@ -56,3 +56,15 @@ marquant clairement ce que je propose.
 - **Quêtes annexes** et dialogues optionnels avec les élèves et les habitants.
 - **Mini-jeux** liés aux pouvoirs (portails de Kaël, flammes de Léo, ombres de Noam,
   soins d'Élina, énergie de Soren, lumière de Xavier).
+
+## Les 8 mondes du chapitre 1 (validés le 7/12, détail : conception/monde1_brumevent.md)
+
+1. Archipel de Brumevent (Kaël) — **en jeu depuis la v0.14**
+2. Forêt de Cendrelune (Léo)
+3. Cité des Reflets (Noam)
+4. Vallée des Sources (Élina)
+5. Forges de Basalte (Soren)
+6. Plateau des Orages (Seth)
+7. Bastion des Remparts (Elior)
+8. Ruines du Sablier (Angel), puis le château de Nox
+

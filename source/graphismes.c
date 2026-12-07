@@ -26,9 +26,9 @@ static bool vram_a_copier[PERSO_EMPLACEMENTS];
 
 void graphismes_init(void)
 {
-    // BG0 : tuiles 256 couleurs à 0 Ko, carte 32x32 à 24 Ko (avant le bitmap à 32 Ko)
-    // carte 512 x 512 (4 blocs de 2 Ko, de 24 à 32 Ko) pour les grandes salles
-    bg0 = bgInit(0, BgType_Text8bpp, BgSize_T_512x512, 12, 0);
+    // BG0 : tuiles 256 couleurs de 0 à 56 Ko (224 tuiles de 16 x 16 au maximum),
+    // carte 512 x 512 de 56 à 64 Ko, puis le calque bitmap (BG2) à 64 Ko
+    bg0 = bgInit(0, BgType_Text8bpp, BgSize_T_512x512, 28, 0);
     bgSetPriority(bg0, 2);
     dmaCopy(gfx_decors_tiles, bgGetGfxPtr(bg0), sizeof(gfx_decors_tiles));
     dmaCopy(gfx_decors_pal, BG_PALETTE, sizeof(gfx_decors_pal));
@@ -276,6 +276,26 @@ void decors_animer(int temps)
         case ANIM_EAU: {           // reflets qui ondulent à la surface de l'eau
             int t = (temps / 3 + k * 13) % 40;
             f = 200 + (t < 20 ? t : 40 - t) * 3;
+            break;
+        }
+        case ANIM_NUAGE: {         // la mer de nuages respire lentement
+            int t = (temps / 4 + k * 17) % 120;
+            f = 236 + (t < 60 ? t : 120 - t) / 3;
+            break;
+        }
+        case ANIM_PALES: {         // ailes du moulin : la lumière tourne d'une aile à l'autre
+            int phase = (temps / 6 + k) % 4;
+            f = phase == 0 ? 272 : phase == 1 ? 236 : 196;
+            break;
+        }
+        case ANIM_VENT: {          // traînées de vent qui filent
+            int phase = (temps / 4 + k * 2) % 6;
+            f = phase < 2 ? 280 : 180;
+            break;
+        }
+        case ANIM_OMBRE: {         // l'ancre d'ombre palpite comme un cœur
+            int t = temps % 70;
+            f = t < 8 ? 300 - t * 6 : t < 16 ? 252 + (t - 8) * 4 : 210 + (t % 20);
             break;
         }
         }

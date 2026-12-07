@@ -160,7 +160,7 @@ def convertir_decors():
     c.append("};")
     # couleurs animées (torches, barrières, runes, cristaux) : index dans la palette
     anim = []
-    groupes = ["flamme", "barriere", "rune", "cristal", "eau"]
+    groupes = ["flamme", "barriere", "rune", "cristal", "eau", "nuage", "pales", "vent", "ombre"]
     chemin_anim = os.path.join(RACINE, "graphismes", "decors_anim.txt")
     if os.path.exists(chemin_anim):
         for l in open(chemin_anim).read().split("\n"):
@@ -181,7 +181,8 @@ def convertir_decors():
           "extern const unsigned short gfx_decors_pal[%d];" % len(pal),
           "extern const unsigned char gfx_decors_tiles[%d];" % len(donnees),
           "// couleurs animées : { index de palette, groupe }",
-          "enum { ANIM_FLAMME, ANIM_BARRIERE, ANIM_RUNE, ANIM_CRISTAL, ANIM_EAU };",
+          "enum { ANIM_FLAMME, ANIM_BARRIERE, ANIM_RUNE, ANIM_CRISTAL, ANIM_EAU, ANIM_NUAGE, ANIM_PALES,"
+          " ANIM_VENT, ANIM_OMBRE };",
           "extern const unsigned char gfx_decors_anim[][2];",
           "extern const int gfx_decors_anim_nb;"]
     ecrire_si_change(os.path.join(GEN, "gfx_decors.c"), "\n".join(c) + "\n")

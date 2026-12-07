@@ -4,6 +4,8 @@
 #include <string.h>
 #include "exploration.h"
 #include "carte.h"
+#include "epreuves.h"
+#include "combat.h"
 #include "graphismes.h"
 #include "ecran.h"
 #include "entrees.h"
@@ -176,6 +178,7 @@ static int bloc_a(int x, int y)
     char c = case_de(x, y);
     char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
     bool ecole = carte.theme == THEME_ECOLE, manoir = carte.theme == THEME_MANOIR;
+    bool brume = carte.theme == THEME_BRUMEVENT;
     switch (c) {
     case 'Y': return T_ESCALIER;
     case 'L': return T_LIT_HAUT;
@@ -189,7 +192,35 @@ static int bloc_a(int x, int y)
     case 'o': return T_TONNEAU;
     case 'D': return T_PORTE_FERMEE;
     case 'O': return T_PORTE_OUVERTE;
-    case '~': return T_VIDE;
+    case '~':
+        if (brume) {      // mer de nuages ; dessous rocheux des îles
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '%' && h != '_' && h != '=' && h != ':')
+                return variante(x, y, 2) ? T_FALAISE_2 : T_FALAISE;
+            return variante(x, y, 3) == 0 ? T_NUAGE_2 : variante(x, y, 5) == 0 ? T_NUAGE_3 : T_NUAGE_1;
+        }
+        return T_VIDE;
+    case '=': return T_PONT_H;
+    case ':': return T_PONT_V;
+    case '_': return T_PONT_LEVE;
+    case '%': return T_COURANT;
+    case '@': return T_PORTAIL_PIERRE;
+    case '&': return T_PORTAIL_ACTIF;
+    case '$': return T_ETAL;
+    case '*': return T_PUITS;
+    case '^': return T_ANCRE;
+    case '-': return T_ANCRE_BRISEE;
+    case 'Z': return T_MUR_BOIS;
+    case 'I': return T_MUR_BOIS_FENETRE;
+    case 'U': {
+        char b = case_de(x, y + 1);
+        return (b == 'Z' || b == 'I' || b == 'D' || b == 'O') ? T_TOIT_BAS : T_TOIT;
+    }
+    case 'W': case 'V': {   // moulin 2 x 2 (W : arrêté, V : ses ailes tournent)
+        bool g = case_de(x - 1, y) == c, h = case_de(x, y - 1) == c;
+        int q = h ? (g ? 3 : 2) : (g ? 1 : 0);
+        return (c == 'V' ? T_MOULIN_T_HG : T_MOULIN_HG) + q;
+    }
     case 'B': return T_BARRIERE;
     case 'x': return T_BARRIERE_BRISEE;
     case 'C': return T_SOL_CELLULE;
@@ -259,6 +290,8 @@ static int bloc_a(int x, int y)
     if (est_sol(c)) {
         if (ecole || manoir)
             return ombre ? T_E_DALLE_OMBRE : variante(x, y, 2) ? T_E_DALLE_2 : T_E_DALLE_1;
+        if (brume)
+            return variante(x, y, 2) ? T_B_SOL_2 : T_B_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
         if (ombre) return T_SOL_OMBRE;
         // l'herbe déborde sur les bords du chemin
@@ -322,6 +355,8 @@ static bool bloquant(int x, int y)
     if (c == 'L' || c == 'l' || c == 'T' || c == 'n' || c == 'r' || c == 'z' || c == 'v'
         || c == 'u' || c == 'o')
         return true;   // mobilier de la maison d'Angel
+    if (strchr("_%@&$*^-ZIUWV", c))
+        return true;   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
     if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
         return true;
@@ -339,7 +374,8 @@ static void mini_case(int x, int y)
     int sx = mini_x + x * k, sy = mini_y + y * k;
     u16 c;
     char ch = case_de(x, y);
-    if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
+    if (ch == '~' && carte.theme == THEME_BRUMEVENT) c = COUL(150, 196, 240);
+    else if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
     else if (est_sol(ch) || ch == 'O' || ch == 'R' || ch == 'x') c = COUL(170, 162, 150);
     else if (ch == 'k') c = COUL(170, 50, 60);
     else if (ch == 'A' || ch == 'a') c = COUL(40, 100, 56);
@@ -347,6 +383,11 @@ static void mini_case(int x, int y)
     else if (ch == 'd' || ch == 'g') c = COUL(150, 100, 60);
     else if (ch == 'G') c = COUL(70, 72, 86);
     else if (ch == 'Y') c = COUL(150, 110, 190);
+    else if (ch == '=' || ch == ':') c = COUL(176, 124, 76);
+    else if (ch == '@' || ch == '&') c = COUL(110, 200, 240);
+    else if (ch == 'W' || ch == 'V') c = COUL(230, 220, 190);
+    else if (ch == 'U' || ch == 'Z' || ch == 'I') c = COUL(60, 110, 140);
+    else if (ch == '^') c = COUL(120, 50, 170);
     else if (strchr("LlTnrzvuo", ch)) c = COUL(120, 80, 110);
     else if (ch == 'C') c = COUL(96, 88, 112);
     else if (ch == 'B') c = COUL(160, 110, 240);
@@ -407,7 +448,7 @@ static void dessiner_groupe(void)
     int x0 = 4 + (248 - pas * n) / 2 + (pas - 24) / 2;
     static const char *const NOMS[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior",
-        "Elior", "Nox", "Seth", "Gardien", "Détenu", "Élève",
+        "Elior", "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant",
     };
     for (int k = 0; k < n; k++) {
         Personnage p = k == 0 ? chef : groupe[k - 1];
@@ -988,6 +1029,46 @@ static ObjetCarte *objet_en(int x, int y)
     return NULL;
 }
 
+// v0.14 : mini-jeu en cours (portail de Kaël, moulin)
+static ObjetCarte *objet_epreuve;
+
+static bool kael_present(void)
+{
+    for (int k = 0; k < nb_groupe; k++)
+        if (groupe[k] == P_KAEL) return true;
+    return false;
+}
+
+static ObjetCarte *portail_jumeau(ObjetCarte *o)
+{
+    for (int i = 0; i < carte.nb_objets; i++) {
+        ObjetCarte *p = &carte.objets[i];
+        if (p != o && p->type == OBJ_PORTAIL && !strcmp(p->id, o->id)) return p;
+    }
+    return NULL;
+}
+
+// On arrive à côté de la pierre jumelle (en dessous si possible)
+static void traverser_portail(ObjetCarte *o)
+{
+    ObjetCarte *j = portail_jumeau(o);
+    if (!j) return;
+    static const int D[4][2] = { { 0, 1 }, { 0, -1 }, { -1, 0 }, { 1, 0 } };
+    for (int k = 0; k < 4; k++) {
+        int x = j->x + D[k][0], y = j->y + D[k][1];
+        if (!bloquant(x, y)) {
+            joueur.gx = x; joueur.gy = y;
+            joueur.px = x * 16; joueur.py = y * 16;
+            joueur.dir = k == 0 ? BAS : k == 1 ? HAUT : k == 2 ? GAUCHE : DROITE;
+            joueur.pas = 0; joueur.a_parcourir = 0;
+            chemin.actif = false;
+            historique_remplir();
+            break;
+        }
+    }
+    exploration_reprendre();
+}
+
 static bool utiliser_objet(int x, int y)
 {
     ObjetCarte *o = objet_en(x, y);
@@ -1019,6 +1100,26 @@ static bool utiliser_objet(int x, int y)
             script_lancer(o->evenement);
         else
             dialogue_lancer(o->scene, ETQ_PNJ);
+        return true;
+    case OBJ_PORTAIL:
+        snprintf(f, sizeof(f), "portail_%s", o->id);
+        if (drapeau(f)) {
+            traverser_portail(o);
+        } else if (!kael_present()) {
+            dialogue_lancer("portail_sans_kael", ETQ_PNJ);
+        } else {
+            objet_epreuve = o;
+            epreuve_lancer(EPREUVE_TRACE, o->x * 7 + o->y);
+        }
+        return true;
+    case OBJ_MOULIN:
+        snprintf(f, sizeof(f), "moulin_%s", o->id);
+        if (drapeau(f)) {
+            dialogue_lancer(o->scene, ETQ_PNJ);
+        } else {
+            objet_epreuve = o;
+            epreuve_lancer(EPREUVE_SOUFFLE, 0);
+        }
         return true;
     case OBJ_CACHETTE:
         if (o->num == cachette_session && !drapeau("maison_angel_trouve")) {
@@ -1125,9 +1226,21 @@ void exploration_fin_dialogue(int etiquette)
     dessiner_panneau();
 }
 
-void exploration_ennemi_vaincu(void)
+bool exploration_ennemi_vaincu(void)
 {
     ennemi_vivant = false;
+    return carte.ennemi_vaincu[0] != 0;
+}
+
+void exploration_regler_combat(void)
+{
+    combat_regler(carte.ennemi_nom, carte.ennemi_pv);
+}
+
+void exploration_apres_victoire(void)
+{
+    exploration_reprendre();
+    script_lancer(carte.ennemi_vaincu);
 }
 
 // Essaie de faire un pas. Renvoie true si le joueur touche l'ennemi.
@@ -1402,6 +1515,8 @@ static void script_maj(void)
             mini_case(atoi(m[1]), atoi(m[2]));
         } else if (!strcmp(c, "drapeau")) {
             drapeau_lever(m[1]);
+        } else if (!strcmp(c, "drapeau_baisser")) {   // v0.14
+            drapeau_baisser(m[1]);
         } else if (!strcmp(c, "secousse")) {
             secousse = atoi(m[1]);
             if (cinematique_active())
@@ -1493,6 +1608,14 @@ static void script_maj(void)
             script.actif = false;
             dessiner_panneau();
             return;
+        } else if (!strcmp(c, "arreter_si") || !strcmp(c, "arreter_si_pas")) {
+            // v0.14 : arreter_si DRAPEAU / arreter_si_pas DRAPEAU (au milieu d'un script)
+            bool leve = drapeau(m[1]);
+            if (c[10] == 0 ? leve : !leve) {
+                script.actif = false;
+                dessiner_panneau();
+                return;
+            }
         }
     }
 }
@@ -1583,6 +1706,36 @@ ResultatExplo exploration_maj(void)
     if (demande_titre) {
         demande_titre = false;
         return EXPLO_RETOUR_TITRE;
+    }
+
+    // --- mini-jeu tactile (v0.14) ---
+    if (epreuve_active()) {
+        int r = epreuve_maj();
+        if (r != 0) {
+            ObjetCarte *o = objet_epreuve;
+            objet_epreuve = NULL;
+            dessiner_panneau();
+            char f[NOM_MAX];
+            if (r > 0 && o && o->type == OBJ_PORTAIL) {
+                snprintf(f, sizeof(f), "portail_%s", o->id);
+                drapeau_lever(f);
+                ObjetCarte *j = portail_jumeau(o);
+                changer_case(o->x, o->y, '&');
+                if (j) changer_case(j->x, j->y, '&');
+                traverser_portail(o);
+                dialogue_lancer("portail_relie", ETQ_PNJ);
+            } else if (r > 0 && o && o->type == OBJ_MOULIN) {
+                snprintf(f, sizeof(f), "moulin_%s", o->id);
+                drapeau_lever(f);
+                exploration_reprendre();
+                script_lancer(o->evenement);
+            } else {
+                exploration_reprendre();
+            }
+        }
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
     }
 
     // --- clavier à code ---

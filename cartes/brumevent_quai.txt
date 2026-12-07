@@ -1,0 +1,44 @@
+# Monde 1 — Archipel de Brumevent : 1. L'île du Cercle (arrivée)
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Cercle d'arrivée ; 10 ; 12
+# piece: Phare ; 6 ; 3
+lieu: Brumevent — Île du Cercle
+theme brumevent
+exterieur
+ambiance petales
+au_chargement brumevent_arrivee
+entree arrivee 10 11 bas
+entree village 21 9 gauche
+sortie 25 9 brumevent_village quai
+sortie 25 10 brumevent_village quai
+# APERÇU depuis la Zone de test uniquement : la petite rune de l'ouest y ramène
+si demo_intro tuile 3 8 R
+si demo_intro sortie 3 8 demo brumevent
+si_pas ancre_1 pnj phare P_HABITANT 15 8 gauche parler bv_phare
+si ancre_1 pnj phare P_HABITANT 15 8 gauche parler bv_phare_apres
+panneau 5 6 bv_longue_vue
+panneau 17 5 bv_borne
+panneau 6 4 bv_phare_lanterne
+panneau 8 13 bv_banc_quai
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~.~~~~~~~~~~~~~
+~~~~~~p...........~~~~~~~~
+~~~~~~.ff........s.~~~~~~~
+~~~~.s...............~~~~~
+~~~~................f~~~~~
+~~~f..................~~~~
+~~~.......RR.,,,,,,,,,====
+~~~.......RR.,,,,,,,,,====
+~~~.a.................~~~~
+~~~~A.............a..~~~~~
+~~~~....g.....ff..A..~~~~~
+~~~~~~.............~~~~~~~
+~~~~~~~...........~~~~~~~~
+~~~~~~~~~~~~.~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

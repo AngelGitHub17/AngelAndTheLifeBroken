@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 // Drapeaux
 // ---------------------------------------------------------------------------
-#define MAX_DRAPEAUX 128
+#define MAX_DRAPEAUX 512
 static char drapeaux[MAX_DRAPEAUX][NOM_MAX];
 static int nb_drapeaux;
 
@@ -25,6 +25,15 @@ void drapeau_lever(const char *nom)
     if (drapeau(nom) || nb_drapeaux >= MAX_DRAPEAUX)
         return;
     snprintf(drapeaux[nb_drapeaux++], NOM_MAX, "%s", nom);
+}
+
+void drapeau_baisser(const char *nom)
+{
+    for (int i = 0; i < nb_drapeaux; i++)
+        if (strcmp(drapeaux[i], nom) == 0) {
+            snprintf(drapeaux[i], NOM_MAX, "%s", drapeaux[--nb_drapeaux]);
+            return;
+        }
 }
 
 void drapeaux_effacer(void)
@@ -58,7 +67,7 @@ int carte_perso_par_nom(const char *nom)
     static const char *const NOMS[] = {
         "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
-        "P_DETENU", "P_ELEVE",
+        "P_DETENU", "P_ELEVE", "P_HABITANT",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -163,7 +172,8 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(d->evenement, m[3], sizeof(d->evenement));
     } else if (!strcmp(m[0], "theme") && n >= 2) {
         c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE
-                 : !strcmp(m[1], "manoir") ? THEME_MANOIR : THEME_PRISON;
+                 : !strcmp(m[1], "manoir") ? THEME_MANOIR
+                 : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -179,6 +189,21 @@ static void ligne_objet(Carte *c, char *ligne)
         c->porte_y = atoi(m[4]);
         copier(c->scene_ok, m[6], sizeof(c->scene_ok));
         copier(c->scene_erreur, m[8], sizeof(c->scene_erreur));
+    } else if (!strcmp(m[0], "ennemi_vaincu") && n >= 2) {
+        copier(c->ennemi_vaincu, m[1], sizeof(c->ennemi_vaincu));
+    } else if ((!strcmp(m[0], "portail") && n >= 4) || (!strcmp(m[0], "moulin") && n >= 5)) {
+        // portail ID X Y : deux pierres de même ID se relient (Kaël trace le portail)
+        // moulin ID X Y EVENEMENT [SCENE] : souffler pour le faire tourner
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = m[0][0] == 'p' ? OBJ_PORTAIL : OBJ_MOULIN;
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        if (o->type == OBJ_MOULIN) {
+            copier(o->evenement, m[4], sizeof(o->evenement));
+            copier(o->scene, n >= 6 ? m[5] : "moulin_tourne", sizeof(o->scene));
+        }
     } else if (!strcmp(m[0], "cachettes_total") && n >= 2) {
         c->cachettes_total = atoi(m[1]);
     } else if (!strcmp(m[0], "cachette") && n >= 5) {
@@ -229,6 +254,13 @@ static void ligne_objet(Carte *c, char *ligne)
         c->a_ennemi = true;
         c->ennemi_x = atoi(m[1]);
         c->ennemi_y = atoi(m[2]);
+        // ennemi X Y [PV NOM...] (v0.14)
+        if (n >= 4) c->ennemi_pv = atoi(m[3]);
+        c->ennemi_nom[0] = 0;
+        for (int i = 4; i < n; i++) {
+            if (i > 4) strncat(c->ennemi_nom, " ", sizeof(c->ennemi_nom) - strlen(c->ennemi_nom) - 1);
+            strncat(c->ennemi_nom, m[i], sizeof(c->ennemi_nom) - strlen(c->ennemi_nom) - 1);
+        }
     }
 }
 
