@@ -1,0 +1,96 @@
+# Monde 1 — Archipel de Brumevent : Donjon 2 — Galerie des Courants
+# PROPOSITION de Claude. Deux murs de vent : le moulin de la zone ouest fait tomber
+# le premier, celui de la zone du milieu le second. Petite clé -> porte du haut.
+# piece: Zone ouest ; 5 ; 14
+# piece: Zone du milieu ; 13 ; 9
+# piece: Zone est ; 22 ; 7
+lieu: Brumevent — Galerie des Courants
+theme ecole
+ambiance ames
+au_chargement brumevent_courants_arrivee
+entree hall 5 19 haut
+entree passerelles 22 2 bas
+sortie 3 20 brumevent_temple courants
+sortie 4 20 brumevent_temple courants
+sortie 22 1 brumevent_temple_passerelles courants
+moulin tc1 2 5 brumevent_moulin_tc1
+moulin tc2 11 5 brumevent_moulin_tc2
+si moulin_tc1 tuile 2 4 V
+si moulin_tc1 tuile 3 4 V
+si moulin_tc1 tuile 2 5 V
+si moulin_tc1 tuile 3 5 V
+si moulin_tc2 tuile 11 4 V
+si moulin_tc2 tuile 12 4 V
+si moulin_tc2 tuile 11 5 V
+si moulin_tc2 tuile 12 5 V
+si moulin_tc1 tuile 9 2 M
+si moulin_tc1 tuile 9 3 M
+si moulin_tc1 tuile 9 4 M
+si moulin_tc1 tuile 9 5 M
+si moulin_tc1 tuile 9 6 M
+si moulin_tc1 tuile 9 7 M
+si moulin_tc1 tuile 9 8 M
+si moulin_tc1 tuile 9 9 M
+si moulin_tc1 tuile 9 10 M
+si moulin_tc1 tuile 9 11 M
+si moulin_tc1 tuile 9 12 M
+si moulin_tc1 tuile 9 13 M
+si moulin_tc1 tuile 9 14 M
+si moulin_tc1 tuile 9 15 M
+si moulin_tc1 tuile 9 16 M
+si moulin_tc1 tuile 9 17 M
+si moulin_tc1 tuile 9 18 M
+si moulin_tc1 tuile 9 19 M
+si moulin_tc1 tuile 9 20 M
+si moulin_tc2 tuile 18 2 M
+si moulin_tc2 tuile 18 3 M
+si moulin_tc2 tuile 18 4 M
+si moulin_tc2 tuile 18 5 M
+si moulin_tc2 tuile 18 6 M
+si moulin_tc2 tuile 18 7 M
+si moulin_tc2 tuile 18 8 M
+si moulin_tc2 tuile 18 9 M
+si moulin_tc2 tuile 18 10 M
+si moulin_tc2 tuile 18 11 M
+si moulin_tc2 tuile 18 12 M
+si moulin_tc2 tuile 18 13 M
+si moulin_tc2 tuile 18 14 M
+si moulin_tc2 tuile 18 15 M
+si moulin_tc2 tuile 18 16 M
+si moulin_tc2 tuile 18 17 M
+si moulin_tc2 tuile 18 18 M
+si moulin_tc2 tuile 18 19 M
+si moulin_tc2 tuile 18 20 M
+examiner 22 1 porte_tc
+si porte_tc tuile 22 1 O
+coffre tc_cle 25 3 bv_coffre_cle Petite clé
+coffre tc_baie 16 19 bv_coffre_baie Baie de brume
+rencontre 14 12 brume
+rencontre 22 14 vent
+panneau 1 12 bv_statue_courants
+panneau 26 16 bv_statue_courants_2
+panneau 9 12 bv_mur_de_vent
+
+== grille
+############################
+###j###j#####j#j####j#D#j###
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMcM#
+#MWWMMMMM%MWWMMMMM%MMMMMMMM#
+#MWWMMMMM%MWWMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMpMM%MMMMMMMM%MMMMMpMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#sMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMpMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMs#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMMMMMMM%MMMMMMMM%MMMMMMMM#
+#MMYYMMMM%MMMMMMcM%MMMMMMMM#
+#MMYYMMMM%MMMMMMMM%MMMMMMMM#
+############################

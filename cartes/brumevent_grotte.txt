@@ -1,4 +1,4 @@
-# Monde 1 — Archipel de Brumevent : 10. La Grotte des Échos (sous les falaises)
+# Monde 1 — Archipel de Brumevent : 10. Grotte des Échos
 # PROPOSITION de Claude. Énigme des échos : les plaques disent « deux, un, trois »,
 # mais l'écho répète à l'envers -> l'ordre est 3, 1, 2. Sel de nuage (quête de la soupe).
 # piece: Grotte des Échos ; 14 ; 17
@@ -16,8 +16,8 @@ panneau 20 7 bv_echo_3
 coffre grotte_sel 7 3 bv_coffre_sel Sel de nuage
 coffre grotte_plume 20 3 bv_coffre_grotte Plume de vent
 examiner 14 3 bv_plaque_grotte_ev
-ennemi 14 10 20 Chauve-souris d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 14 10 chauve
+rencontre 21 12 chauve
 
 == grille
 ############################

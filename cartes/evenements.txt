@@ -346,6 +346,21 @@ si_pas vu_temple
 dialogue bv_temple_arrivee
 drapeau vu_temple
 
+== brumevent_courants_arrivee
+si_pas vu_courants
+dialogue bv_courants_arrivee
+drapeau vu_courants
+
+== brumevent_passerelles_arrivee
+si_pas vu_passerelles
+dialogue bv_passerelles_arrivee
+drapeau vu_passerelles
+
+== brumevent_sommet_arrivee
+si_pas vu_sommet
+dialogue bv_sommet_arrivee
+drapeau vu_sommet
+
 == brumevent_fete
 si ancre_1
 si_pas brumevent_fete_vue
@@ -426,11 +441,88 @@ tuile 12 9 O
 drapeau temple_ouvert
 dialogue bv_porte_temple_ouverte
 
+== porte_tc
+arreter_si porte_tc
+dialogue bv_porte_verrouillee
+arreter_si_pas_objet Petite clé
+retirer_objet Petite clé
+tuile 22 1 O
+drapeau porte_tc
+dialogue bv_porte_deverrouillee
+
+== brumevent_moulin_tc1
+tuile 2 4 V
+tuile 3 4 V
+tuile 2 5 V
+tuile 3 5 V
+secousse 8
+tuile 9 2 M
+tuile 9 3 M
+tuile 9 4 M
+tuile 9 5 M
+tuile 9 6 M
+tuile 9 7 M
+tuile 9 8 M
+tuile 9 9 M
+tuile 9 10 M
+tuile 9 11 M
+tuile 9 12 M
+tuile 9 13 M
+tuile 9 14 M
+tuile 9 15 M
+tuile 9 16 M
+tuile 9 17 M
+tuile 9 18 M
+tuile 9 19 M
+tuile 9 20 M
+dialogue bv_mur_tombe
+
+== brumevent_moulin_tc2
+tuile 11 4 V
+tuile 12 4 V
+tuile 11 5 V
+tuile 12 5 V
+secousse 8
+tuile 18 2 M
+tuile 18 3 M
+tuile 18 4 M
+tuile 18 5 M
+tuile 18 6 M
+tuile 18 7 M
+tuile 18 8 M
+tuile 18 9 M
+tuile 18 10 M
+tuile 18 11 M
+tuile 18 12 M
+tuile 18 13 M
+tuile 18 14 M
+tuile 18 15 M
+tuile 18 16 M
+tuile 18 17 M
+tuile 18 18 M
+tuile 18 19 M
+tuile 18 20 M
+dialogue bv_mur_tombe
+
+== bv_sentinelle_ev
+dialogue bv_sentinelle_vaincue
+objet Clé des vents
+drapeau sentinelle_vaincue
+
+== porte_sommet
+arreter_si porte_sommet
+dialogue bv_porte_scellee
+arreter_si_pas_objet Clé des vents
+retirer_objet Clé des vents
+tuile 11 8 O
+drapeau porte_sommet
+dialogue bv_porte_scellee_ouverte
+
 == brumevent_gardien_vaincu
 dialogue bv_gardien_vaincu
 secousse 20
 flash
-tuile 12 4 -
+tuile 11 3 -
 drapeau ancre_1
 dialogue bv_ancre_detruite
 flash

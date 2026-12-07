@@ -90,6 +90,13 @@ typedef struct {
     // ennemi (zone de test)
     bool a_ennemi;
     int ennemi_x, ennemi_y;
+    // v0.16 : jusqu'à 6 rencontres par carte (« rencontre X Y GROUPE [EVENEMENT] »)
+    int nb_rencontres;
+    struct {
+        int x, y;
+        char groupe[16];
+        char evenement[NOM_MAX];
+    } rencontres[6];
 } Carte;
 
 // Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont

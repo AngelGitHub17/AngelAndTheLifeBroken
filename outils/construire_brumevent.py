@@ -289,6 +289,7 @@ coffre ilots_ouest 3 16 bv_coffre_ilots_ouest Plume de vent
 coffre ilots_secret 28 21 bv_coffre_ilots_secret Boussole des nuages
 panneau 9 18 bv_stele_ilots
 pnj perdu P_HABITANT 17 10 bas evenement bv_ventois_perdu_ev
+rencontre 27 11 brume
 """ % lignes_moulin("moulin_ilots", 18, 7)
     EVENEMENTS.append("""== brumevent_moulin_ilots
 %s
@@ -359,8 +360,8 @@ sortie 24 20 brumevent_grotte falaises
 examiner 20 8 bv_herbe_falaises
 si ancre_1 si_pas chapeau_2 tuile 10 16 )
 examiner 10 16 bv_chapeau_2
-ennemi 21 16 15 Brume d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 21 16 brume
+rencontre 8 8 vent
 sortie 0 12 brumevent_ilots falaises
 sortie 0 13 brumevent_ilots falaises
 sortie 15 0 brumevent_temple falaises
@@ -413,13 +414,14 @@ dialogue bv_pont_des_vents
 
 
 def temple():
+    """Donjon, salle 1 : le grand hall et la porte à code (fin du monde 1)."""
     gr = Grille(26, 22, "M")
     gr.mur(1, 9, 24, 9)
     gr[12, 9] = "K"; gr[13, 9] = "#"
     for x in (4, 8, 17, 21):
         gr[x, 1] = "j"
     gr[12, 1] = "t"; gr[13, 1] = "t"
-    gr[12, 4] = "^"                                 # l'ancre d'ombre
+    gr.rect(11, 3, 12, 4, "Y")                      # grand escalier vers les étages
     gr.rect(11, 10, 14, 20, "k")
     for (x, y) in ((4, 12), (21, 12), (4, 18), (21, 18)):
         gr[x, y] = "s"                              # les quatre vents
@@ -427,19 +429,24 @@ def temple():
         gr[x, y] = "p"
     gr[12, 21] = "O"; gr[13, 21] = "O"
     gr[2, 10] = "v"; gr[23, 10] = "v"
+    gr[17, 19] = "S"                                # cristal : soigne et sauvegarde
     entete = """
-# Monde 1 — Archipel de Brumevent : 5. Le Temple des Quatre Vents
-# PROPOSITION de Claude. Énigme : la porte à code (l'âge des vents, du plus jeune
-# au plus vieux : Sud 1, Est 2, Ouest 4, Nord 7 -> 1247). Puis l'ancre d'ombre.
-# piece: Sanctuaire (ancre d'ombre) ; 12 ; 3
+# Monde 1 — Archipel de Brumevent : Donjon 1 — Grand hall du temple
+# DONJON (demandé par DidiKaria le 7/12 : « des donjons qui finiraient la zone »).
+# PROPOSITION de Claude. Porte à code : l'âge des vents, du plus jeune au plus
+# vieux (Sud 1, Est 2, Ouest 4, Nord 7 -> 1247). L'escalier mène aux étages.
+# piece: Grand escalier ; 12 ; 6
 # piece: Salle des Quatre Vents ; 12 ; 15
 lieu: Brumevent — Temple des Quatre Vents
 theme ecole
 ambiance ames
 au_chargement brumevent_temple_arrivee
 entree falaises 12 20 haut
+entree courants 12 5 bas
 sortie 12 21 brumevent_falaises temple
 sortie 13 21 brumevent_falaises temple
+sortie 11 3 brumevent_temple_courants hall
+sortie 12 3 brumevent_temple_courants hall
 porte_code 12 9 1247 bv_porte_temple brumevent_porte_temple
 si temple_ouvert tuile 12 9 O
 panneau 4 12 bv_vent_nord
@@ -447,34 +454,217 @@ panneau 21 12 bv_vent_est
 panneau 4 18 bv_vent_ouest
 panneau 21 18 bv_vent_sud
 panneau 12 1 bv_inscription_temple
-si_pas ancre_1 ennemi 12 6 40 Gardien d'ombre
-ennemi_vaincu brumevent_gardien_vaincu
-si ancre_1 tuile 12 4 -
-panneau 12 4 bv_ancre
+panneau 7 4 bv_pilier_temple
 """
     EVENEMENTS.append("""== brumevent_porte_temple
 tuile 12 9 O
 drapeau temple_ouvert
 dialogue bv_porte_temple_ouverte
-
-== brumevent_gardien_vaincu
-dialogue bv_gardien_vaincu
-secousse 20
-flash
-tuile 12 4 -
-drapeau ancre_1
-dialogue bv_ancre_detruite
-flash
-aller brumevent_village fete
 """)
     ecrire("brumevent_temple", entete, gr, (12, 20),
-           [(12, 21, "sortie"), (12, 9, "porte"), (4, 12, "statue"), (21, 18, "statue")])
+           [(12, 21, "sortie"), (12, 9, "porte"), (4, 12, "statue"), (21, 18, "statue"), (17, 19, "cristal")])
     v = Grille(26, 22)
     v.g = [l[:] for l in gr.g]
     v[12, 9] = "O"
     from construire_prison import atteignables
     acc = atteignables(v, (12, 20))
-    assert (12, 5) in acc and (12, 6) in acc, "temple : l'ancre doit être atteignable"
+    assert (12, 5) in acc, "temple : l'escalier doit être atteignable"
+
+
+def porte_a_cle(nom, x, y, objet, scene_ferme, scene_ouvre):
+    """Porte (D) qui s'ouvre avec un objet du sac (l'objet est utilisé)."""
+    EVENEMENTS.append("""== %s
+arreter_si %s
+dialogue %s
+arreter_si_pas_objet %s
+retirer_objet %s
+tuile %d %d O
+drapeau %s
+dialogue %s
+""" % (nom, nom, scene_ferme, objet, objet, x, y, nom, scene_ouvre))
+    return "examiner %d %d %s\nsi %s tuile %d %d O" % (x, y, nom, nom, x, y)
+
+
+def temple_courants():
+    """Donjon, salle 2 : trois zones séparées par des murs de vent. Les moulins
+    intérieurs les font tomber ; la petite clé ouvre la porte du haut."""
+    gr = Grille(28, 22, "M")
+    for x in (3, 7, 13, 15, 20, 24):
+        gr[x, 1] = "j"
+    for y in range(2, 21):
+        gr[9, y] = "%"
+        gr[18, y] = "%"
+    gr.rect(3, 19, 4, 20, "Y")                      # escalier : retour au hall
+    moulin(gr, 2, 4)
+    moulin(gr, 11, 4)
+    gr[22, 1] = "D"                                 # porte verrouillée vers les passerelles
+    gr[25, 3] = "c"; gr[16, 19] = "c"
+    for (x, y) in ((6, 10), (13, 14), (24, 10)):
+        gr[x, y] = "p"
+    gr[1, 12] = "s"; gr[26, 16] = "s"
+    entete = """
+# Monde 1 — Archipel de Brumevent : Donjon 2 — Galerie des Courants
+# PROPOSITION de Claude. Deux murs de vent : le moulin de la zone ouest fait tomber
+# le premier, celui de la zone du milieu le second. Petite clé -> porte du haut.
+# piece: Zone ouest ; 5 ; 14
+# piece: Zone du milieu ; 13 ; 9
+# piece: Zone est ; 22 ; 7
+lieu: Brumevent — Galerie des Courants
+theme ecole
+ambiance ames
+au_chargement brumevent_courants_arrivee
+entree hall 5 19 haut
+entree passerelles 22 2 bas
+sortie 3 20 brumevent_temple courants
+sortie 4 20 brumevent_temple courants
+sortie 22 1 brumevent_temple_passerelles courants
+moulin tc1 2 5 brumevent_moulin_tc1
+moulin tc2 11 5 brumevent_moulin_tc2
+%s
+%s
+%s
+%s
+coffre tc_cle 25 3 bv_coffre_cle Petite clé
+coffre tc_baie 16 19 bv_coffre_baie Baie de brume
+rencontre 14 12 brume
+rencontre 22 14 vent
+panneau 1 12 bv_statue_courants
+panneau 26 16 bv_statue_courants_2
+panneau 9 12 bv_mur_de_vent
+""" % (lignes_moulin("moulin_tc1", 2, 4), lignes_moulin("moulin_tc2", 11, 4),
+       "\n".join("si moulin_tc1 tuile 9 %d M" % y for y in range(2, 21)) + "\n"
+       + "\n".join("si moulin_tc2 tuile 18 %d M" % y for y in range(2, 21)),
+       porte_a_cle("porte_tc", 22, 1, "Petite clé", "bv_porte_verrouillee", "bv_porte_deverrouillee"))
+    EVENEMENTS.append("== brumevent_moulin_tc1\n%s\nsecousse 8\n%s\ndialogue bv_mur_tombe\n" % (
+        tuiles_moulin(2, 4), "\n".join("tuile 9 %d M" % y for y in range(2, 21))))
+    EVENEMENTS.append("== brumevent_moulin_tc2\n%s\nsecousse 8\n%s\ndialogue bv_mur_tombe\n" % (
+        tuiles_moulin(11, 4), "\n".join("tuile 18 %d M" % y for y in range(2, 21))))
+    ecrire("brumevent_temple_courants", entete, gr, (5, 19), [(3, 20, "escalier"), (2, 5, "moulin 1")])
+    from construire_prison import atteignables
+    v = Grille(28, 22)
+    v.g = [l[:] for l in gr.g]
+    for y in range(2, 21):
+        v[9, y] = "M"
+    assert any(c in atteignables(v, (5, 19)) for c in ((11, 6), (10, 5), (12, 6))), "courants : moulin 2"
+    for y in range(2, 21):
+        v[18, y] = "M"
+    acc = atteignables(v, (5, 19))
+    assert (25, 4) in acc and (22, 2) in acc, "courants : zone est"
+
+
+def temple_passerelles():
+    """Donjon, salle 3 : plateformes dans le ciel, portail de Kaël, énigme des
+    quatre dalles (l'âge des vents), puis la Sentinelle de brume (mini-boss)."""
+    gr = ciel(32, 24)
+    ile(gr, 6, 19.5, 4.5, 3.2, ",")                 # plateforme de départ
+    ile(gr, 7, 8.5, 5.5, 3.6, ",")                  # plateforme des dalles
+    ile(gr, 24, 13, 5.5, 3.6, ",")                  # plateforme de l'est
+    ile(gr, 24, 3.5, 6, 2.6, ",")                   # plateforme du sommet
+    gr.rect(6, 12, 6, 16, ":")
+    gr.rect(5, 22, 6, 23, "Y")
+    gr[4, 7] = "1"; gr[6, 7] = "2"; gr[8, 7] = "3"; gr[10, 7] = "4"
+    gr[4, 10] = "s"; gr[6, 10] = "s"; gr[8, 10] = "s"; gr[10, 10] = "s"
+    gr[11, 9] = "@"; gr[20, 13] = "@"               # portail de Kaël
+    gr.rect(24, 6, 24, 9, ":")
+    gr[24, 9] = "D"                                 # grille ouverte par l'énigme
+    gr[3, 19] = "c"
+    gr[29, 3] = "Y"                                 # escalier vers le sommet
+    entete = """
+# Monde 1 — Archipel de Brumevent : Donjon 3 — Salle des Passerelles
+# PROPOSITION de Claude. Dalles : 1 Nord, 2 Est, 3 Ouest, 4 Sud. Du plus jeune au
+# plus vieux : Sud, Est, Ouest, Nord -> 4, 2, 3, 1. Puis la Sentinelle de brume.
+# piece: Départ ; 6 ; 23
+# piece: Dalles des vents ; 7 ; 5
+# piece: Plateforme de l'est ; 25 ; 17
+# piece: Sommet (Sentinelle) ; 20 ; 1
+lieu: Brumevent — Salle des Passerelles
+theme brumevent
+exterieur
+ambiance ames
+au_chargement brumevent_passerelles_arrivee
+entree courants 6 20 haut
+entree sommet 28 3 gauche
+sortie 5 23 brumevent_temple_courants passerelles
+sortie 6 23 brumevent_temple_courants passerelles
+sortie 29 3 brumevent_temple_sommet passerelles
+enigme 4231 porte 24 9 ok bv_dalles_ok erreur bv_dalles_erreur
+si enigme_brumevent_temple_passere tuile 24 9 O
+portail tp1 11 9
+portail tp1 20 13
+si portail_tp1 tuile 11 9 &
+si portail_tp1 tuile 20 13 &
+coffre tp_plume 3 19 bv_coffre_plume_temple Plume de vent
+panneau 4 10 bv_dalle_nord
+panneau 6 10 bv_dalle_est
+panneau 8 10 bv_dalle_ouest
+panneau 10 10 bv_dalle_sud
+rencontre 26 13 corbeau
+si_pas sentinelle_vaincue rencontre 22 3 sentinelle bv_sentinelle_ev
+"""
+    EVENEMENTS.append("""== bv_sentinelle_ev
+dialogue bv_sentinelle_vaincue
+objet Clé des vents
+drapeau sentinelle_vaincue
+""")
+    ecrire("brumevent_temple_passerelles", entete, gr, (6, 20),
+           [(5, 23, "escalier"), (4, 7, "dalle 1"), (10, 7, "dalle 4"), (11, 9, "portail")])
+    from construire_prison import atteignables
+    v = Grille(32, 24)
+    v.g = [l[:] for l in gr.g]
+    v[24, 9] = "O"
+    acc = atteignables(v, (21, 13))
+    assert (28, 3) in acc, "passerelles : le sommet doit être atteignable"
+
+
+def temple_sommet():
+    """Donjon, salle 4 : la porte scellée (Clé des vents), le Gardien d'ombre et
+    l'ancre d'ombre. Fin de la zone."""
+    gr = Grille(24, 18, "M")
+    gr.mur(1, 8, 22, 8)
+    gr[11, 8] = "D"
+    for x in (4, 8, 15, 19):
+        gr[x, 1] = "j"
+    gr[11, 1] = "t"
+    gr[11, 3] = "^"
+    for (x, y) in ((6, 4), (16, 4), (6, 12), (16, 12)):
+        gr[x, y] = "p"
+    gr.rect(10, 9, 12, 16, "k")
+    gr[2, 16] = "Y"
+    gr[19, 14] = "S"
+    entete = """
+# Monde 1 — Archipel de Brumevent : Donjon 4 — Sommet des Vents (fin)
+# PROPOSITION de Claude. La porte scellée s'ouvre avec la Clé des vents.
+# Boss : le Gardien d'ombre (et deux brumes). Puis l'ancre d'ombre est détruite.
+# piece: Antichambre ; 11 ; 13
+# piece: Sanctuaire de l'ancre ; 11 ; 6
+lieu: Brumevent — Sommet des Vents
+theme ecole
+ambiance ames
+au_chargement brumevent_sommet_arrivee
+entree passerelles 3 16 droite
+sortie 2 16 brumevent_temple_passerelles sommet
+%s
+si_pas ancre_1 rencontre 11 5 gardien brumevent_gardien_vaincu
+si ancre_1 tuile 11 3 -
+panneau 11 3 bv_ancre
+panneau 11 1 bv_inscription_sommet
+""" % porte_a_cle("porte_sommet", 11, 8, "Clé des vents", "bv_porte_scellee", "bv_porte_scellee_ouverte")
+    EVENEMENTS.append("""== brumevent_gardien_vaincu
+dialogue bv_gardien_vaincu
+secousse 20
+flash
+tuile 11 3 -
+drapeau ancre_1
+dialogue bv_ancre_detruite
+flash
+aller brumevent_village fete
+""")
+    ecrire("brumevent_temple_sommet", entete, gr, (3, 16), [(2, 16, "escalier"), (19, 14, "cristal")])
+    from construire_prison import atteignables
+    v = Grille(24, 18)
+    v.g = [l[:] for l in gr.g]
+    v[11, 8] = "O"
+    assert (11, 4) in atteignables(v, (3, 16)), "sommet : l'ancre doit être atteignable"
 
 
 # ---------------------------------------------------------------------------
@@ -492,7 +682,7 @@ def auberge():
         gr[x, 2] = "e"
     gr[1, 9] = "v"; gr[16, 9] = "v"
     entete = """
-# Monde 1 — Archipel de Brumevent : 6. L'auberge du Vent-Doux (Venteclair)
+# Monde 1 — Archipel de Brumevent : 6. Auberge du Vent-Doux
 # PROPOSITION de Claude. Quête « La soupe du Vent-Doux » ; énigme e3.
 # piece: Auberge du Vent-Doux ; 9 ; 9
 lieu: Brumevent — Auberge du Vent-Doux
@@ -615,8 +805,8 @@ panneau 8 9 bv_fontaine_jardins
 panneau 13 9 bv_banc_jardins
 si ancre_1 si_pas chapeau_3 tuile 23 18 )
 examiner 23 18 bv_chapeau_3
-ennemi 6 13 18 Corbeau d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 6 13 corbeau
+rencontre 25 8 brume
 """
     ecrire("brumevent_jardins", entete, gr, (29, 11),
            [(31, 11, "pont"), (22, 5, "cerf-volant"), (6, 15, "flocon 4"), (24, 20, "flocon 5"),
@@ -642,7 +832,7 @@ def grotte():
     for (x, y) in ((6, 18), (19, 19), (11, 9)):
         g[x, y] = "p"
     entete = """
-# Monde 1 — Archipel de Brumevent : 10. La Grotte des Échos (sous les falaises)
+# Monde 1 — Archipel de Brumevent : 10. Grotte des Échos
 # PROPOSITION de Claude. Énigme des échos : les plaques disent « deux, un, trois »,
 # mais l'écho répète à l'envers -> l'ordre est 3, 1, 2. Sel de nuage (quête de la soupe).
 # piece: Grotte des Échos ; 14 ; 17
@@ -660,8 +850,8 @@ panneau 20 7 bv_echo_3
 coffre grotte_sel 7 3 bv_coffre_sel Sel de nuage
 coffre grotte_plume 20 3 bv_coffre_grotte Plume de vent
 examiner 14 3 bv_plaque_grotte_ev
-ennemi 14 10 20 Chauve-souris d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 14 10 chauve
+rencontre 21 12 chauve
 """
     ecrire("brumevent_grotte", entete, gr, (14, 19),
            [(14, 20, "sortie"), (8, 16, "interrupteur 1"), (14, 13, "interrupteur 2"),
@@ -834,6 +1024,7 @@ dialogue bv_combat_gagne
 if __name__ == "__main__":
     quai(); village(); ilots(); falaises(); temple()
     auberge(); maison_pecheur(); phare(); jardins(); grotte()
+    temple_courants(); temple_passerelles(); temple_sommet()
     evenements_quetes()
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cartes",
                      "evenements.txt")

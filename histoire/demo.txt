@@ -31,13 +31,13 @@
 [] [TEXTE PROVISOIRE] La porte s'ouvre !
 
 == combat_debut
-[] [TEXTE PROVISOIRE] Un adversaire approche !
+[] Des ombres barrent la route ! En garde !
 
 == combat_victoire
 [] [TEXTE PROVISOIRE] Victoire !
 
 == combat_defaite
-[] [TEXTE PROVISOIRE] Défaite… Le combat recommence.
+[] L'équipe est à terre… Mais elle se relève : le combat recommence !
 
 == fin_demo
 [] [TEXTE PROVISOIRE] Fin de la démo technique. Merci d'avoir testé !

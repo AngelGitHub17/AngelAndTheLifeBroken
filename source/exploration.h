@@ -2,6 +2,7 @@
 // avec les scènes scriptées (cartes/evenements.txt).
 #pragma once
 #include <stdbool.h>
+#include "graphismes.h"
 
 typedef enum {
     EXPLO_RIEN,
@@ -16,7 +17,9 @@ ResultatExplo exploration_maj(void);
 void exploration_fin_dialogue(int etiquette);
 bool exploration_ennemi_vaincu(void);   // true : un événement de la carte prend la suite
 void exploration_apres_victoire(void);
-void exploration_regler_combat(void);   // nom et points de vie de l'adversaire de la carte
+void exploration_regler_combat(void);
+void exploration_apres_fuite(void);
+int exploration_groupe_complet(Personnage *out, int max);   // chef + groupe   // nom et points de vie de l'adversaire de la carte
 bool exploration_charger_sauvegarde(void);   // « Continuer » au menu principal
 
 // Temps de jeu de la partie en cours, en secondes (sauvegardé)

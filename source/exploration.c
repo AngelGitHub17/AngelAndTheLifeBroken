@@ -6,6 +6,7 @@
 #include "carte.h"
 #include "epreuves.h"
 #include "combat.h"
+#include "equipe.h"
 #include "graphismes.h"
 #include "ecran.h"
 #include "entrees.h"
@@ -65,7 +66,17 @@ static int histo_tete;
 static char sequence[8];
 static int nb_sequence;
 static bool porte_enigme_ouverte;
-static bool ennemi_vivant;
+// v0.16 : rencontres (ennemis visibles sur la carte, jusqu'à 6)
+static bool rencontre_vivante[6];
+static int rencontre_active = -1;
+
+static int rencontre_en(int x, int y)
+{
+    for (int k = 0; k < carte.nb_rencontres; k++)
+        if (rencontre_vivante[k] && carte.rencontres[k].x == x && carte.rencontres[k].y == y)
+            return k;
+    return -1;
+}
 
 enum { ETQ_PNJ = 100, ETQ_ERREUR, ETQ_REUSSITE, ETQ_SCRIPT };
 
@@ -396,7 +407,7 @@ static bool bloquant(int x, int y)
     if (strchr("_%@&$*^-ZIUWV{}()", c))
         return true;   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
-    if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+    if (rencontre_en(x, y) >= 0)
         return true;
     return false;
 }
@@ -443,7 +454,7 @@ static void mini_case(int x, int y)
     int i;
     if (x == joueur.gx && y == joueur.gy) point = COUL(64, 120, 240);
     else if (pnj_en(x, y, &i)) point = COUL(250, 220, 60);
-    else if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+    else if (rencontre_en(x, y) >= 0)
         point = COUL(200, 80, 220);
     if (point) {
         if (k >= 5) {
@@ -879,11 +890,13 @@ static void dessiner_sprites(void)
         sprite_cacher(10 + emp);
     persos_fin();
 
-    if (ennemi_vivant && carte.a_ennemi)
-        sprite16(2, carte.ennemi_x * 16 - cam_x, carte.ennemi_y * 16 - cam_y, S16_ENNEMI,
-                 (anim / 30) % 2);
-    else
-        sprite_cacher(2);
+    for (int k = 0; k < 6; k++) {
+        if (k < carte.nb_rencontres && rencontre_vivante[k])
+            sprite16(2 + k, carte.rencontres[k].x * 16 - cam_x, carte.rencontres[k].y * 16 - cam_y,
+                     S16_ENNEMI, ((anim + k * 13) / 30) % 2);
+        else
+            sprite_cacher(2 + k);
+    }
 }
 
 // ===========================================================================
@@ -981,7 +994,17 @@ static void charger_carte(const char *nom, const char *entree)
     }
     nb_sequence = 0;
     porte_enigme_ouverte = false;
-    ennemi_vivant = carte.a_ennemi;
+    // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
+    if (carte.a_ennemi && carte.nb_rencontres < 6) {
+        int k = carte.nb_rencontres++;
+        carte.rencontres[k].x = carte.ennemi_x;
+        carte.rencontres[k].y = carte.ennemi_y;
+        carte.rencontres[k].groupe[0] = 0;
+        carte.rencontres[k].evenement[0] = 0;
+        carte.a_ennemi = false;
+    }
+    for (int k = 0; k < 6; k++) rencontre_vivante[k] = k < carte.nb_rencontres;
+    rencontre_active = -1;
     chemin.actif = false;
     panneau_infos = false;
     banniere = 200;
@@ -996,6 +1019,7 @@ static void charger_carte(const char *nom, const char *entree)
 void exploration_nouvelle_partie(const char *nom, const char *entree)
 {
     cachette_nouvelle_session();
+    equipe_nouvelle_partie();
     temps_de_jeu = 0;
     chapitre_courant = 0;
     drapeaux_effacer();
@@ -1115,7 +1139,9 @@ static bool utiliser_objet(int x, int y)
 {
     ObjetCarte *o = objet_en(x, y);
     if (case_de(x, y) == 'S' && !o) {
+        equipe_soigner_tout();             // v0.16 : le cristal soigne toute l'équipe
         sauvegarder();
+        toast("Équipe soignée et partie sauvegardée");
         return true;
     }
     if (!o) return false;
@@ -1271,21 +1297,47 @@ void exploration_fin_dialogue(int etiquette)
     dessiner_panneau();
 }
 
+static const char *evenement_victoire(void)
+{
+    if (rencontre_active >= 0 && carte.rencontres[rencontre_active].evenement[0])
+        return carte.rencontres[rencontre_active].evenement;
+    return carte.ennemi_vaincu;
+}
+
 bool exploration_ennemi_vaincu(void)
 {
-    ennemi_vivant = false;
-    return carte.ennemi_vaincu[0] != 0;
+    if (rencontre_active >= 0) rencontre_vivante[rencontre_active] = false;
+    // la Zone de test garde sa fin de démo ; ailleurs, on reprend l'exploration
+    return strcmp(carte.nom, "demo") != 0;
+}
+
+int exploration_groupe_complet(Personnage *out, int max)
+{
+    int n = 0;
+    if (n < max) out[n++] = chef;
+    for (int k = 0; k < nb_groupe && n < max; k++) out[n++] = groupe[k];
+    return n;
 }
 
 void exploration_regler_combat(void)
 {
     combat_regler(carte.ennemi_nom, carte.ennemi_pv);
+    if (rencontre_active >= 0) combat_regler_groupe(carte.rencontres[rencontre_active].groupe);
+    Personnage eq[3];
+    int n = exploration_groupe_complet(eq, 3);
+    combat_regler_equipe(eq, n);
 }
 
 void exploration_apres_victoire(void)
 {
     exploration_reprendre();
-    script_lancer(carte.ennemi_vaincu);
+    const char *ev = evenement_victoire();
+    if (ev[0]) script_lancer(ev);
+}
+
+void exploration_apres_fuite(void)
+{
+    exploration_reprendre();
 }
 
 // Essaie de faire un pas. Renvoie true si le joueur touche l'ennemi.
@@ -1294,7 +1346,7 @@ static bool essayer_pas(Direction d)
     joueur.dir = d;
     int x, y;
     voisin(joueur.gx, joueur.gy, d, &x, &y);
-    if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
+    if ((rencontre_active = rencontre_en(x, y)) >= 0)
         return true;
     if (!bloquant(x, y)) {
         int ax = joueur.gx, ay = joueur.gy;
@@ -1373,7 +1425,7 @@ static void toucher_mini_carte(int tx, int ty)
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c';
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
-    else if (ennemi_vivant && carte.a_ennemi && cx == carte.ennemi_x && cy == carte.ennemi_y)
+    else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;
     else if (cx == joueur.gx && cy == joueur.gy) { agir(); return; }
     else chemin.but = BUT_ALLER;
@@ -1971,6 +2023,7 @@ static void sauvegarder(void)
         fprintf(f, "drapeau %s\n", drapeau_n(i));
     for (int i = 0; i < sac_nb(); i++)
         fprintf(f, "objet %s\n", sac_objet(i));
+    equipe_ecrire(f);
     bool ok = fclose(f) == 0;
     toast(ok ? "Partie sauvegardée" : "Erreur pendant la sauvegarde");
 }
@@ -1984,6 +2037,7 @@ bool exploration_charger_sauvegarde(void)
     int x = -1, y = -1, d = BAS;
     drapeaux_effacer();
     sac_vider();
+    equipe_nouvelle_partie();          // anciennes sauvegardes : niveau 1, soignés
     nb_groupe = 0;
     chef = P_XAVIER;
     while (fgets(ligne, sizeof(ligne), f)) {
@@ -1997,6 +2051,7 @@ bool exploration_charger_sauvegarde(void)
             groupe[nb_groupe++] = atoi(ligne + 7);
         else if (!strncmp(ligne, "drapeau ", 8)) drapeau_lever(ligne + 8);
         else if (!strncmp(ligne, "objet ", 6)) sac_ajouter(ligne + 6);
+        else equipe_lire_ligne(ligne);
     }
     fclose(f);
     if (!nom_carte[0]) return false;

@@ -240,8 +240,9 @@
 # --- 5. Le Temple des Quatre Vents -----------------------------------------------------
 == bv_temple_arrivee
 [] Un temple de marbre blanc. Quatre statues montent la garde dans la grande salle.
-[Angel] L'ancre est derrière cette porte. Je l'entends battre.
+[Angel] L'ancre est tout en haut. Je l'entends battre d'ici.
 [Seth] Moi, j'entends surtout une serrure. Avec des chiffres.
+[Xavier] Ce temple est un vrai labyrinthe. Prenez le temps de vous soigner au cristal avant de monter.
 
 == bv_inscription_temple
 [] Gravé au-dessus des torches : « Pour passer, dis l'âge des vents, du plus jeune au plus vieux. »
@@ -564,3 +565,86 @@
 
 == bv_ventois_libre
 [Ventois|sourire] Grâce à vous, j'ai pu rentrer chez moi… puis revenir ici, pour la vue. Je ne m'en lasse pas.
+
+# =============================================================================
+#  v0.16 — Le donjon du Temple des Quatre Vents (PROPOSITION)
+#  Demande de DidiKaria (7/12) : « des donjons qui finiraient la zone »
+# =============================================================================
+== bv_pilier_temple
+[] Un pilier gravé de spirales. Elles montent, montent… jusqu'au plafond.
+
+== bv_courants_arrivee
+[] Une longue galerie. Deux murs de vent la coupent en trois, hurlants et glacés.
+[Léo|surpris] On ne passera jamais là-dedans !
+[Kaël] Des moulins… même ici. Ce sont eux qui dirigent le vent du temple.
+[Élina] Alors faisons-les tourner. Comme dehors.
+
+== bv_mur_de_vent
+[] Un mur de vent, plus dur que la pierre. Impossible de le traverser.
+
+== bv_mur_tombe
+[] Le moulin s'emballe… et le mur de vent retombe d'un coup, en une bourrasque tiède.
+
+== bv_statue_courants
+[] Une statue du Vent d'Ouest, les yeux mi-clos. On dirait qu'elle dort debout.
+
+== bv_statue_courants_2
+[] Une statue du Vent du Nord. Son souffle a givré le marbre à ses pieds.
+
+== bv_coffre_cle
+[] Dans le coffre, une petite clé de bronze.
+
+== bv_coffre_baie
+[] Dans le coffre, une baie bleutée, gonflée de brume. Elle redonne des forces.
+
+== bv_porte_verrouillee
+[] Une porte verrouillée. Il faudrait une clé.
+
+== bv_porte_deverrouillee
+[] La petite clé tourne dans la serrure. La porte s'ouvre.
+
+== bv_passerelles_arrivee
+[] Le temple s'ouvre sur le ciel. Des plateformes flottent dans le vide, comme des feuilles mortes.
+[Kaël] Il y a une pierre de passage, là. Je peux nous faire traverser.
+[Noam] …Et quatre dalles, là-bas. Comme les quatre vents.
+
+== bv_dalle_nord
+[] Une petite stèle derrière la dalle n°1 : « Le Vent du Nord ».
+
+== bv_dalle_est
+[] Une petite stèle derrière la dalle n°2 : « Le Vent d'Est ».
+
+== bv_dalle_ouest
+[] Une petite stèle derrière la dalle n°3 : « Le Vent d'Ouest ».
+
+== bv_dalle_sud
+[] Une petite stèle derrière la dalle n°4 : « Le Vent du Sud ».
+
+== bv_dalles_erreur
+[] Les dalles s'éteignent. Le vent se moque de toi en sifflant.
+[Kaël] Du plus jeune au plus vieux… comme pour la porte du hall.
+
+== bv_dalles_ok
+[] Sud, Est, Ouest, Nord : du plus jeune au plus vieux. Au loin, la grille de la passerelle se lève.
+
+== bv_coffre_plume_temple
+[] Dans le coffre, une plume de vent. Elle peut relever un compagnon tombé au combat.
+
+== bv_sentinelle_vaincue
+[] La Sentinelle de brume se disloque. Une clé tinte sur la pierre, là où elle se tenait.
+[Soren] Une clé ? Ils ne pouvaient pas laisser la porte ouverte, comme tout le monde ?
+[] Tu obtiens la Clé des vents.
+
+== bv_sommet_arrivee
+[] Le sommet du temple. Derrière une porte scellée, quelque chose palpite.
+[Angel|inquiet] L'ancre est là. Et elle n'est pas seule.
+[Xavier] Soignez-vous au cristal. Ce qui nous attend derrière n'aura aucune pitié.
+
+== bv_porte_scellee
+[] Une porte scellée par un sceau de vent. Une serrure en forme de plume.
+
+== bv_porte_scellee_ouverte
+[] La Clé des vents s'enfonce dans la serrure. Le sceau se dissipe dans un souffle.
+
+== bv_inscription_sommet
+[] « Ici dormait le cœur des quatre vents. » Quelqu'un a gratté le mot « dormait ».

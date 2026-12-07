@@ -23,8 +23,8 @@ panneau 8 9 bv_fontaine_jardins
 panneau 13 9 bv_banc_jardins
 si ancre_1 si_pas chapeau_3 tuile 23 18 )
 examiner 23 18 bv_chapeau_3
-ennemi 6 13 18 Corbeau d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 6 13 corbeau
+rencontre 25 8 brume
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -153,7 +153,7 @@ def lire(chemin):
             info["theme"] = m[1]
         if m := re.match(r"(?:si_pas \w+ )?(portail|moulin) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
-        if m := re.match(r"(?:si_pas \w+ )?ennemi (\d+) (\d+)", l):
+        if m := re.match(r"(?:si_pas \w+ )?(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
         if (m := re.match(r"(?:si \w+ )?sortie (\d+) (\d+) (\w+)", l)) and m[3] != "demo":
             info["sorties"].append((int(m[1]), int(m[2]), m[3]))
@@ -187,8 +187,8 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["quai", "village", "ilots", "falaises", "temple", "auberge", "maison_pecheur", "phare",
-             "jardins", "grotte", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
+    ordre = ["quai", "village", "ilots", "falaises", "temple", "temple_courants", "temple_passerelles",
+             "temple_sommet", "auberge", "maison_pecheur", "phare", "jardins", "grotte", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
              "salle_armes", "terrasse", "entrainement"]
     cartes = {}
@@ -281,7 +281,7 @@ def main():
     if prefixe == "brumevent":
         for (coul, txt) in (((120, 230, 255), "P1, P2, P3 : pierres de passage — Kaël relie les deux pierres de même nom (tracé au stylet)"),
                             ((255, 240, 200), "Moulins : souffler dans le micro ou frotter avec le stylet ; chaque moulin abaisse un pont"),
-                            ((255, 80, 80), "Combat : créatures d'ombre ; le gardien du temple protège l'ancre (porte à code 1247)")):
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; donjon du temple (cartes 5 à 8) : Sentinelle de brume puis Gardien d'ombre")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

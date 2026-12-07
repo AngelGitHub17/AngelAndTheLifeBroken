@@ -17,6 +17,7 @@ static int temps_global;
 #include "infos.h"
 #include "exploration.h"
 #include "combat.h"
+#include "equipe.h"
 #include "jeu.h"
 #include "ui.h"
 #include "cloches.h"
@@ -197,6 +198,7 @@ static void fin_dialogue(int etq)
         }
         break;
     case ETQ_DEFAITE:
+        equipe_soigner_tout();                 // v0.16 : on recommence, soignés
         combat_demarrer();
         break;
     case ETQ_FIN:
@@ -301,8 +303,13 @@ int main(int argc, char **argv)
         case E_COMBAT:
             switch (combat_maj()) {
             case COMBAT_VICTOIRE:
+                // v0.16 : l'écran de victoire est dans le combat ; on enchaîne
                 etat = E_FIN;
-                dialogue_lancer("combat_victoire", ETQ_VICTOIRE);
+                fin_dialogue(ETQ_VICTOIRE);
+                break;
+            case COMBAT_FUITE:
+                etat = E_EXPLORATION;
+                exploration_apres_fuite();
                 break;
             case COMBAT_DEFAITE:
                 dialogue_lancer("combat_defaite", ETQ_DEFAITE);

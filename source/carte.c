@@ -214,6 +214,13 @@ static void ligne_objet(Carte *c, char *ligne)
         c->porte_y = atoi(m[4]);
         copier(c->scene_ok, m[6], sizeof(c->scene_ok));
         copier(c->scene_erreur, m[8], sizeof(c->scene_erreur));
+    } else if (!strcmp(m[0], "rencontre") && n >= 4) {
+        if (c->nb_rencontres >= 6) return;
+        int k = c->nb_rencontres++;
+        c->rencontres[k].x = atoi(m[1]);
+        c->rencontres[k].y = atoi(m[2]);
+        copier(c->rencontres[k].groupe, m[3], sizeof(c->rencontres[k].groupe));
+        copier(c->rencontres[k].evenement, n >= 5 ? m[4] : "", sizeof(c->rencontres[k].evenement));
     } else if (!strcmp(m[0], "ennemi_vaincu") && n >= 2) {
         copier(c->ennemi_vaincu, m[1], sizeof(c->ennemi_vaincu));
     } else if (!strcmp(m[0], "examiner") && n >= 4) {

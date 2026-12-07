@@ -1,0 +1,37 @@
+# Monde 1 — Archipel de Brumevent : Donjon 4 — Sommet des Vents (fin)
+# PROPOSITION de Claude. La porte scellée s'ouvre avec la Clé des vents.
+# Boss : le Gardien d'ombre (et deux brumes). Puis l'ancre d'ombre est détruite.
+# piece: Antichambre ; 11 ; 13
+# piece: Sanctuaire de l'ancre ; 11 ; 6
+lieu: Brumevent — Sommet des Vents
+theme ecole
+ambiance ames
+au_chargement brumevent_sommet_arrivee
+entree passerelles 3 16 droite
+sortie 2 16 brumevent_temple_passerelles sommet
+examiner 11 8 porte_sommet
+si porte_sommet tuile 11 8 O
+si_pas ancre_1 rencontre 11 5 gardien brumevent_gardien_vaincu
+si ancre_1 tuile 11 3 -
+panneau 11 3 bv_ancre
+panneau 11 1 bv_inscription_sommet
+
+== grille
+########################
+####j###j##t###j###j####
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMM^MMMMMMMMMMM#
+#MMMMMpMMMMMMMMMpMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+###########D############
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMpMMMkkkMMMpMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMSMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MYMMMMMMMkkkMMMMMMMMMM#
+########################

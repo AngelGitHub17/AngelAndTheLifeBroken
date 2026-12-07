@@ -65,3 +65,46 @@ Il reste encore beaucoup pour atteindre ~7 h, la cible d'un monde sur 72 h de ch
 ## Mémoire
 
 La ROM fait 2,7 Mo sur les 4 Mo de la DS. Il faudra bientôt lire les cartes et les textes depuis les fichiers de la ROM (NitroFS), monde par monde.
+
+## v0.16 : combat d'équipe et donjon de fin de zone (7/12)
+
+Demande de DidiKaria : « oui vas-y, oublies pas aussi de mettre des donjons qui finiraient la zone ». Tout ce qui suit est une PROPOSITION.
+
+**Le combat (source/combat.c, source/equipe.c)**
+- **Équipe** : 3 héros (le chef et les 2 premiers du groupe) contre 1 à 3 ennemis. L'ordre des tours dépend de la vitesse.
+- **Actions** : Attaque, Sort (coûte des PM), Objet, Fuir. On ne peut pas fuir un boss.
+- **Attaque en rythme** : un cercle se resserre ; il faut toucher l'écran quand il passe sur la cible.
+  - « Excellent » donne 160 % des dégâts et une seconde frappe (enchaînement).
+  - « Bien » donne 100 %, « Raté » 50 %.
+- **Parade** : quand un ennemi attaque, on touche « Parer » quand le cercle passe sur le vert. Une parade réussie annule les dégâts.
+- **Sorts** (un par personnage) :
+
+| Personnage | Sort | Effet |
+|---|---|---|
+| Xavier | Lumière | Dégâts sur un ennemi (angélique) |
+| Kaël | Distorsion | Dégâts sur tous les ennemis |
+| Léo | Flammèche | Gros dégâts sur un ennemi |
+| Noam | Voile d'ombre | L'attaque ennemie baisse |
+| Élina | Soin | Soigne un allié (magie de soin) |
+| Soren | Éclat | Très gros dégâts (démoniaque) |
+| Angel | Petit sort | Peu coûteux, car il préfère les petits pouvoirs |
+| Elior | Bouclier | L'équipe prend moitié moins de dégâts |
+| Seth | Provocation | Ses pouvoirs sont scellés : il attire les coups et encaisse |
+
+- **Progression** : niveaux et expérience. Tout le groupe progresse, même ceux qui ne combattent pas. Monter de niveau soigne.
+- **Après le combat** : les PV restent, et le cristal soigne. Les héros K.O. se relèvent avec 1 PV.
+- **Défaite** : on recommence le combat, soigné.
+- **Objets** : Baie de brume (+12 PV), Graine de nuage (+8 PM), Soupe du Vent-Doux (+20 PV à toute l'équipe), Plume de vent (relève un allié). Les ennemis laissent parfois des baies et des graines.
+- **Ennemis** : Brume, Corbeau, Chauve-souris, Sentinelle de brume (mini-boss), Gardien d'ombre (boss, attaque de zone).
+
+**Le donjon du Temple des Quatre Vents (fin de la zone)**
+
+| Salle | Ce qu'on y fait |
+|---|---|
+| 1. Grand hall | Porte à code (âge des vents), cristal, grand escalier |
+| 2. Galerie des Courants | Deux murs de vent. Le moulin de chaque zone fait tomber le mur suivant. Petite clé pour la porte du haut. 2 combats |
+| 3. Salle des Passerelles | Plateformes dans le ciel, portail de Kaël, énigme des 4 dalles (Sud, Est, Ouest, Nord). Mini-boss : la **Sentinelle de brume**, qui donne la Clé des vents |
+| 4. Sommet des Vents | Cristal, porte scellée (Clé des vents), boss : le **Gardien d'ombre** et deux brumes. L'ancre est détruite, puis fête au village |
+
+**Pour les 7 autres mondes** : chacun finira par un donjon construit de la même façon : plusieurs salles, une mécanique propre au monde, un mini-boss qui donne la clé du boss, puis le boss qui garde l'ancre.
+

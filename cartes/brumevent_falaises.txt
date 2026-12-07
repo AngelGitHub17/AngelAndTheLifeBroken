@@ -15,8 +15,8 @@ sortie 24 20 brumevent_grotte falaises
 examiner 20 8 bv_herbe_falaises
 si ancre_1 si_pas chapeau_2 tuile 10 16 )
 examiner 10 16 bv_chapeau_2
-ennemi 21 16 15 Brume d'ombre
-ennemi_vaincu combat_brumevent
+rencontre 21 16 brume
+rencontre 8 8 vent
 sortie 0 12 brumevent_ilots falaises
 sortie 0 13 brumevent_ilots falaises
 sortie 15 0 brumevent_temple falaises

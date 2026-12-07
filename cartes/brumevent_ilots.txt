@@ -47,6 +47,7 @@ coffre ilots_ouest 3 16 bv_coffre_ilots_ouest Plume de vent
 coffre ilots_secret 28 21 bv_coffre_ilots_secret Boussole des nuages
 panneau 9 18 bv_stele_ilots
 pnj perdu P_HABITANT 17 10 bas evenement bv_ventois_perdu_ev
+rencontre 27 11 brume
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

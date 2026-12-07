@@ -1,0 +1,56 @@
+# Monde 1 — Archipel de Brumevent : Donjon 3 — Salle des Passerelles
+# PROPOSITION de Claude. Dalles : 1 Nord, 2 Est, 3 Ouest, 4 Sud. Du plus jeune au
+# plus vieux : Sud, Est, Ouest, Nord -> 4, 2, 3, 1. Puis la Sentinelle de brume.
+# piece: Départ ; 6 ; 23
+# piece: Dalles des vents ; 7 ; 5
+# piece: Plateforme de l'est ; 25 ; 17
+# piece: Sommet (Sentinelle) ; 20 ; 1
+lieu: Brumevent — Salle des Passerelles
+theme brumevent
+exterieur
+ambiance ames
+au_chargement brumevent_passerelles_arrivee
+entree courants 6 20 haut
+entree sommet 28 3 gauche
+sortie 5 23 brumevent_temple_courants passerelles
+sortie 6 23 brumevent_temple_courants passerelles
+sortie 29 3 brumevent_temple_sommet passerelles
+enigme 4231 porte 24 9 ok bv_dalles_ok erreur bv_dalles_erreur
+si enigme_brumevent_temple_passere tuile 24 9 O
+portail tp1 11 9
+portail tp1 20 13
+si portail_tp1 tuile 11 9 &
+si portail_tp1 tuile 20 13 &
+coffre tp_plume 3 19 bv_coffre_plume_temple Plume de vent
+panneau 4 10 bv_dalle_nord
+panneau 6 10 bv_dalle_est
+panneau 8 10 bv_dalle_ouest
+panneau 10 10 bv_dalle_sud
+rencontre 26 13 corbeau
+si_pas sentinelle_vaincue rencontre 22 3 sentinelle bv_sentinelle_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~,,,,,,,,,~~~
+~~~~~~~~~~~~~~~~~~~,,,,,,,,,,Y~~
+~~~~~~~~~~~~~~~~~~~,,,,,,,,,,,~~
+~~~~~~,,,~~~~~~~~~~~,,,,,,,,,~~~
+~~~~,,,,,,,~~~~~~~~~~~~,:,~~~~~~
+~~~,1,2,3,4,~~~~~~~~~~~~:~~~~~~~
+~~,,,,,,,,,,,~~~~~~~~~~~:~~~~~~~
+~~,,,,,,,,,@,~~~~~~~~~~~D~~~~~~~
+~~~,s,s,s,s,~~~~~~~~~,,,,,,,~~~~
+~~~~,,,,,,,~~~~~~~~~,,,,,,,,,~~~
+~~~~~~:,,~~~~~~~~~~,,,,,,,,,,,~~
+~~~~~~:~~~~~~~~~~~~,@,,,,,,,,,~~
+~~~~~~:~~~~~~~~~~~~,,,,,,,,,,,~~
+~~~~~~:~~~~~~~~~~~~~,,,,,,,,,~~~
+~~~~~~:~~~~~~~~~~~~~~,,,,,,,~~~~
+~~~~,,,,,~~~~~~~~~~~~~~~~~~~~~~~
+~~~,,,,,,,~~~~~~~~~~~~~~~~~~~~~~
+~~,c,,,,,,,~~~~~~~~~~~~~~~~~~~~~
+~~,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~
+~~~,,,,,,,~~~~~~~~~~~~~~~~~~~~~~
+~~~~,YY,,~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~YY~~~~~~~~~~~~~~~~~~~~~~~~~
