@@ -1,0 +1,53 @@
+# Monde 1 — Archipel de Brumevent : 9. Les Jardins suspendus
+# PROPOSITION de Claude. Cerf-volant de Lili, flocons, énigmes e2 et e9, combat.
+# piece: Jardin bas ; 9 ; 17
+# piece: Terrasse haute ; 24 ; 4
+# piece: Verger ; 22 ; 22
+lieu: Brumevent — Jardins suspendus
+theme brumevent
+exterieur
+ambiance petales
+entree ilots 29 11 gauche
+sortie 31 11 brumevent_ilots jardins
+sortie 31 12 brumevent_ilots jardins
+pnj nino P_HABITANT 12 10 bas evenement bv_nino_ev
+examiner 22 5 bv_cerf_volant_ev
+si cerf_volant_pris tuile 22 5 .
+examiner 6 15 bv_flocon_4
+si flocon_4 tuile 6 15 .
+examiner 24 20 bv_flocon_5
+si flocon_5 tuile 24 20 .
+examiner 11 12 bv_stele_jardins_ev
+coffre jardins 4 11 bv_coffre_jardins Graine de nuage
+panneau 8 9 bv_fontaine_jardins
+panneau 13 9 bv_banc_jardins
+si ancre_1 si_pas chapeau_3 tuile 23 18 )
+examiner 23 18 bv_chapeau_3
+ennemi 6 13 18 Corbeau d'ombre
+ennemi_vaincu combat_brumevent
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~.....~~~~~~
+~~~~~~~~~~~~~~~~~~~.........~~~~
+~~~~~~.......~~~~~..a.}......~~~
+~~~~........a..~~...A......a..~~
+~~~..a......A..............A...~
+~~...A...............fff.......~
+~~......FF...g.................~
+~.....ffFF..............fff....~
+~...c..........==...g.........==
+~.fff......s...==........a....==
+~.........fff............A...~~~
+~.................~.........~~~~
+~~..a.(..........~~~~::...~~~~~~
+~~..A........a...~~~~::~~~~~~~~~
+~~~..........A..~~~.......~~~~~~
+~~~~...........~~~.........~~~~~
+~~~~~~.......~~~~..a.....a..~~~~
+~~~~~~~~~~~~~~~~~~.A....(A.~~~~~
+~~~~~~~~~~~~~~~~~~~.......~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~.~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

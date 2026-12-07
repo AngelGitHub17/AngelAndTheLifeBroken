@@ -59,6 +59,31 @@ int sac_nb(void) { return nb_sac; }
 const char *sac_objet(int i) { return sac[i]; }
 void sac_vider(void) { nb_sac = 0; }
 
+bool sac_contient(const char *nom)
+{
+    for (int i = 0; i < nb_sac; i++)
+        if (!strcmp(sac[i], nom)) return true;
+    return false;
+}
+
+void sac_retirer(const char *nom)
+{
+    for (int i = 0; i < nb_sac; i++)
+        if (!strcmp(sac[i], nom)) {
+            for (int j = i; j < nb_sac - 1; j++) memcpy(sac[j], sac[j + 1], 48);
+            nb_sac--;
+            return;
+        }
+}
+
+int drapeaux_compter(const char *prefixe)
+{
+    int n = 0, l = strlen(prefixe);
+    for (int i = 0; i < nb_drapeaux; i++)
+        if (!strncmp(drapeaux[i], prefixe, l)) n++;
+    return n;
+}
+
 // ---------------------------------------------------------------------------
 // Utilitaires
 // ---------------------------------------------------------------------------
@@ -191,6 +216,14 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->scene_erreur, m[8], sizeof(c->scene_erreur));
     } else if (!strcmp(m[0], "ennemi_vaincu") && n >= 2) {
         copier(c->ennemi_vaincu, m[1], sizeof(c->ennemi_vaincu));
+    } else if (!strcmp(m[0], "examiner") && n >= 4) {
+        // examiner X Y EVENEMENT : regarder cette case lance un événement (v0.15)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_EXAMINER;
+        o->x = atoi(m[1]); o->y = atoi(m[2]);
+        copier(o->evenement, m[3], sizeof(o->evenement));
     } else if ((!strcmp(m[0], "portail") && n >= 4) || (!strcmp(m[0], "moulin") && n >= 5)) {
         // portail ID X Y : deux pierres de même ID se relient (Kaël trace le portail)
         // moulin ID X Y EVENEMENT [SCENE] : souffler pour le faire tourner

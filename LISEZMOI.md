@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.14
+## Contenu de la démo technique v0.15
 
 | Élément | État |
 |---|---|
@@ -75,6 +75,8 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **Monde 1 : l'Archipel de Brumevent** (idée validée le 7/12, détails en PROPOSITION) : 5 lieux (île du Cercle, village de Venteclair, Îlots épars, Falaises du Vent, Temple des Quatre Vents) ; départ depuis la maison d'Angel ; ~70 nouvelles répliques et descriptions | ✅ v0.14 |
 | Mini-jeux tactiles : **Kaël trace les portails** au stylet (relier trois runes) et **on souffle** pour relancer les moulins (micro de la DS, ou frotter l'écran avec le stylet) ; énigme des trois moulins dans l'ordre ; porte à code de l'âge des vents ; gardien d'ombre et **première ancre d'ombre détruite** | ✅ v0.14 |
 | Moteur : 224 tuiles de décor au lieu de 96 (banque VRAM D), thème « brumevent » (mer de nuages animée, falaises, ponts, moulins qui tournent, portails, maisons, ancre qui palpite), habitant générique, adversaire nommé avec ses PV, événement après la victoire, `drapeau_baisser`, `arreter_si`, 512 drapeaux | ✅ v0.14 |
+| Brumevent agrandi : **10 lieux** (+ auberge du Vent-Doux, maison du pêcheur, phare, Jardins suspendus, Grotte des Échos) ; **5 quêtes** (cerf-volant de Lili, laine de brume, lanterne du phare, soupe du Vent-Doux, chapeaux de Firmin) ; **10 énigmes des Ventois** à choix multiples et médaille de la doyenne ; énigme des échos ; 3 nouveaux combats ; ~270 répliques au total | ✅ v0.15 |
+| Moteur : questions à choix multiples (`choix`), objets à examiner qui lancent un événement (`examiner`), conditions sur le sac (`arreter_si_pas_objet`, `retirer_objet`) et sur un nombre de drapeaux (`arreter_si_moins`), intérieurs en bois | ✅ v0.15 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

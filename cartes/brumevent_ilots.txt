@@ -10,6 +10,10 @@ exterieur
 au_chargement brumevent_ilots_arrivee
 entree village 16 29 haut
 entree falaises 29 9 gauche
+entree jardins 2 17 droite
+sortie 0 17 brumevent_jardins ilots
+examiner 7 19 bv_flocon_3
+si flocon_3 tuile 7 19 .
 sortie 15 31 brumevent_village ilots
 sortie 16 31 brumevent_village ilots
 sortie 31 9 brumevent_falaises ilots
@@ -42,7 +46,7 @@ si moulin_ilots tuile 25 10 =
 coffre ilots_ouest 3 16 bv_coffre_ilots_ouest Plume de vent
 coffre ilots_secret 28 21 bv_coffre_ilots_secret Boussole des nuages
 panneau 9 18 bv_stele_ilots
-pnj perdu P_HABITANT 17 10 bas parler bv_ventois_perdu
+pnj perdu P_HABITANT 17 10 bas evenement bv_ventois_perdu_ev
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -62,9 +66,9 @@ pnj perdu P_HABITANT 17 10 bas parler bv_ventois_perdu
 ~~~~~...~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~....@..~~~~~~~~~~~~~~~~~~~~~~
 ~~.c.......~~~~~~~~~~~~~~~~~~~~~
-~~.........~~~~~~~~~~~~~~~~~~~~~
+==.........~~~~~~~~~~~~~~~~~~~~~
 ~~.......s.~~~~~~~~~~~~~~~~~~~~~
-~~~.@.....~~~~~~~~~~~~~~~...~~~~
+~~~.@..(..~~~~~~~~~~~~~~~...~~~~
 ~~~~~...~~~~~~~~~~~~~~~..@....~~
 ~~~~~~~~~~~~~~~~~~~~~~~.....c.~~
 ~~~~~~~~~~~~~~~~~~~~~~~.......~~

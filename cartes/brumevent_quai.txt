@@ -14,8 +14,13 @@ sortie 25 10 brumevent_village quai
 # APERÇU depuis la Zone de test uniquement : la petite rune de l'ouest y ramène
 si demo_intro tuile 3 8 R
 si demo_intro sortie 3 8 demo brumevent
-si_pas ancre_1 pnj phare P_HABITANT 15 8 gauche parler bv_phare
-si ancre_1 pnj phare P_HABITANT 15 8 gauche parler bv_phare_apres
+pnj phare P_HABITANT 15 8 gauche evenement bv_phare_ev
+entree phare 6 6 bas
+sortie 6 5 brumevent_phare quai
+examiner 3 10 bv_flocon_1
+si flocon_1 tuile 3 10 .
+si ancre_1 si_pas chapeau_1 tuile 14 12 )
+examiner 14 12 bv_chapeau_1
 panneau 5 6 bv_longue_vue
 panneau 17 5 bv_borne
 panneau 6 4 bv_phare_lanterne
@@ -27,12 +32,12 @@ panneau 8 13 bv_banc_quai
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~.~~~~~~~~~~~~~
 ~~~~~~p...........~~~~~~~~
-~~~~~~.ff........s.~~~~~~~
+~~~~~~Off........s.~~~~~~~
 ~~~~.s...............~~~~~
 ~~~~................f~~~~~
 ~~~f..................~~~~
 ~~~.......RR.,,,,,,,,,====
-~~~.......RR.,,,,,,,,,====
+~~~(......RR.,,,,,,,,,====
 ~~~.a.................~~~~
 ~~~~A.............a..~~~~~
 ~~~~....g.....ff..A..~~~~~

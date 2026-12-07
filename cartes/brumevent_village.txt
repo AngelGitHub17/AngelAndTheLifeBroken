@@ -10,6 +10,13 @@ exterieur
 entree quai 3 14 droite
 entree ilots 15 4 bas
 entree fete 16 13 bas
+entree auberge 6 21 bas
+entree pecheur 23 21 bas
+sortie 6 20 brumevent_auberge village
+sortie 23 20 brumevent_maison_pecheur village
+examiner 26 22 bv_flocon_2
+si flocon_2 tuile 26 22 .
+examiner 13 13 bv_girouette_ev
 sortie 0 14 brumevent_quai village
 sortie 0 15 brumevent_quai village
 sortie 15 0 brumevent_ilots village
@@ -28,31 +35,21 @@ si moulin_venteclair tuile 16 2 :
 si moulin_venteclair tuile 15 3 :
 si moulin_venteclair tuile 16 3 :
 si ancre_1 si_pas brumevent_fete_vue au_chargement brumevent_fete
-si_pas ancre_1 pnj doyenne P_HABITANT 9 10 bas parler bv_doyenne
-si ancre_1 pnj doyenne P_HABITANT 9 10 bas parler bv_doyenne_apres
-si_pas ancre_1 pnj tobias P_HABITANT 12 10 bas parler bv_tobias
-si ancre_1 pnj tobias P_HABITANT 12 10 bas parler bv_tobias_apres
+pnj doyenne P_HABITANT 9 10 bas evenement bv_doyenne_ev
+pnj tobias P_HABITANT 12 10 bas evenement bv_tobias_ev
 si_pas ancre_1 pnj aude P_HABITANT 22 7 droite parler bv_aude
 si ancre_1 pnj aude P_HABITANT 22 7 droite parler bv_aude_apres
-si_pas ancre_1 pnj lili P_HABITANT 19 9 gauche parler bv_lili
-si ancre_1 pnj lili P_HABITANT 19 9 gauche parler bv_lili_apres
-si_pas ancre_1 pnj firmin P_HABITANT 11 19 gauche parler bv_firmin
-si ancre_1 pnj firmin P_HABITANT 11 19 gauche parler bv_firmin_apres
-si_pas ancre_1 pnj pecheur P_HABITANT 28 14 droite parler bv_pecheur
-si ancre_1 pnj pecheur P_HABITANT 28 14 droite parler bv_pecheur_apres
-si_pas ancre_1 pnj habitant_a P_HABITANT 20 12 bas parler bv_habitant_a
-si ancre_1 pnj habitant_a P_HABITANT 20 12 bas parler bv_habitant_a_apres
-si_pas ancre_1 pnj habitant_b P_HABITANT 6 15 haut parler bv_habitant_b
-si ancre_1 pnj habitant_b P_HABITANT 6 15 haut parler bv_habitant_b_apres
+pnj lili P_HABITANT 19 9 gauche evenement bv_lili_ev
+pnj firmin P_HABITANT 11 19 gauche evenement bv_firmin_ev
+pnj pecheur P_HABITANT 28 14 droite evenement bv_pecheur_ev
+pnj habitant_a P_HABITANT 20 12 bas evenement bv_habitant_a_ev
+pnj habitant_b P_HABITANT 6 15 haut evenement bv_habitant_b_ev
 panneau 7 8 bv_porte_doyenne
-panneau 6 20 bv_porte_auberge
-panneau 23 20 bv_porte_pecheur
 panneau 10 24 bv_porte_petite
 panneau 11 11 bv_etal_fruits
 panneau 12 11 bv_etal_fruits
 panneau 19 11 bv_etal_cerfs_volants
 panneau 12 17 bv_puits
-panneau 13 13 bv_girouette
 panneau 24 4 bv_moulin_haut
 panneau 10 19 bv_banc_village
 
@@ -77,9 +74,9 @@ panneau 10 19 bv_banc_village
 ~~..........*..,,..............~
 ~~~.UUUUUU.....,,....UUUUUU...~~
 ~~~.UUUUUUg....,,....UUUUUU...~~
-~~~~ZIDZIZ..ff.,,....ZIDZIZa.~~~
+~~~~ZIOZIZ..ff.,,....ZIOZIZa.~~~
 ~~~~...........,,..........A.~~~
-~~~~~....UUUU..,,...........~~~~
+~~~~~....UUUU..,,.........(.~~~~
 ~~~~~~...UUUU..,,..........~~~~~
 ~~~~~~~~.ZDIZ..,,.......a~~~~~~~
 ~~~~~~a~~~.....,,......~A~~~~~~~

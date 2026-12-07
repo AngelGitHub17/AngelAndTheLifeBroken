@@ -1,0 +1,44 @@
+# Monde 1 — Archipel de Brumevent : 10. La Grotte des Échos (sous les falaises)
+# PROPOSITION de Claude. Énigme des échos : les plaques disent « deux, un, trois »,
+# mais l'écho répète à l'envers -> l'ordre est 3, 1, 2. Sel de nuage (quête de la soupe).
+# piece: Grotte des Échos ; 14 ; 17
+# piece: Salle du fond ; 14 ; 5
+lieu: Brumevent — Grotte des Échos
+ambiance poussiere
+entree falaises 14 19 haut
+sortie 14 20 brumevent_falaises grotte
+sortie 13 20 brumevent_falaises grotte
+enigme 312 porte 14 7 ok bv_grotte_ok erreur bv_grotte_erreur
+si enigme_brumevent_grotte tuile 14 7 O
+panneau 6 7 bv_echo_1
+panneau 13 7 bv_echo_2
+panneau 20 7 bv_echo_3
+coffre grotte_sel 7 3 bv_coffre_sel Sel de nuage
+coffre grotte_plume 20 3 bv_coffre_grotte Plume de vent
+examiner 14 3 bv_plaque_grotte_ev
+ennemi 14 10 20 Chauve-souris d'ombre
+ennemi_vaincu combat_brumevent
+
+== grille
+############################
+############################
+#####,,,,,,,,,,,,,,,,,######
+#####,,c,,,,,,s,,,,,c,######
+#####,,,,,,,,,,,,,,,,,######
+#####,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+######q######qD#####q#######
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,p,,,,,,,,,,oX,,,#
+#,,X,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,###,,,,,##,,,,,,,,#
+#,,,,,,,,###,,,,,##,,,,,,,,#
+#,,,,,,,,###,,2,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,####
+####,,,,,,,,,,,,,,,,,,,,####
+####,,,,1,,,,,,,,,,,3,,,####
+####,,,,,,,,,,,,,,,,,,,,####
+####,,p,,,,,,,,,,,,,,,,,####
+####,,,,,,,,,,,,,,,p,,,,####
+####,,,,,,,,,YY,,,,,,,,,####
+############################

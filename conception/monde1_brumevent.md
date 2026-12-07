@@ -36,13 +36,31 @@ Quand Elior a rejoint le groupe, Angel explique la barrière et les ancres. Le c
 - **Portail de Kaël** : toucher une pierre de passage, puis tracer au stylet un chemin de la rune de gauche à celle de droite, en passant par celle du milieu, sans lever le stylet. Une fois relié, le portail reste ouvert.
 - **Souffle** : pour relancer un moulin, on souffle dans le micro de la DS. On peut aussi **frotter l'écran avec le stylet**, pour que ce soit jouable partout, même sans micro.
 
-## Durée
+## v0.15 : « fait plus pour avoir le temps nécessaire » (7/12)
 
-Pour l'instant, le monde 1 se joue en un peu moins d'une heure : 5 lieux, 3 énigmes, 1 combat. L'objectif est d'environ 7 h par monde. Il manque donc encore :
-- des quêtes annexes (par exemple les cerfs-volants de Lili, la laine de brume du pêcheur, l'auberge) ;
-- d'autres îles ;
-- un vrai donjon ;
-- le système de combat complet. Celui d'aujourd'hui est encore celui de la démo technique.
+**5 nouveaux lieux** : auberge du Vent-Doux, maison du pêcheur, phare, Jardins suspendus (par un pont depuis l'îlot de l'ouest) et Grotte des Échos (sous les falaises).
+
+**5 quêtes :**
+
+| Quête | Ce qu'il faut faire | Récompense |
+|---|---|---|
+| Le cerf-volant de Lili | Le retrouver dans les Jardins suspendus | Ruban porte-bonheur |
+| La laine de brume | Ramasser 5 flocons de brume pour le pêcheur (sa femme dit où chercher) | Mèche de laine de brume |
+| La lanterne du phare | Utiliser la mèche pour rallumer la lanterne | Longue-vue du phare |
+| La soupe du Vent-Doux | Trouver la pomme d'altitude (énigme de Tobias), le sel de nuage (grotte) et l'herbe des falaises | Soupe du Vent-Doux |
+| Les chapeaux de Firmin | Après l'ancre : retrouver 3 chapeaux emportés par le vent | Carte des vents |
+
+**10 énigmes des Ventois**, à choix multiples, façon devinettes. Les résoudre toutes rapporte la Médaille des Quatre Vents (doyenne). Les questions, les réponses et les récompenses sont des PROPOSITIONS.
+
+**Grotte des Échos** : interrupteurs dans l'ordre 3, 1, 2. L'écho répète à l'envers.
+
+**Combats** : brume d'ombre (falaises), corbeau d'ombre (jardins), chauve-souris d'ombre (grotte), gardien d'ombre (temple).
+
+## Durée (estimation honnête)
+
+Pour un premier passage, en lisant tout, en cherchant les énigmes et en finissant les quêtes, on est **autour de 2 h** (environ 270 répliques, 10 lieux, 15 énigmes et mini-jeux, 4 combats).
+
+Il reste encore beaucoup pour atteindre ~7 h, la cible d'un monde sur 72 h de chapitre. Le plus gros gain viendra du **vrai système de combat** (tour par tour à plusieurs, façon RPG d'action) : chaque combat sera plus long et il y en aura plus. Viendront ensuite de nouvelles quêtes, un donjon plus profond et des objets utiles en combat.
 
 ## Mémoire
 

@@ -93,13 +93,39 @@ static struct {
 #define SCRIPT_MAX_LIGNES 96
 static struct {
     bool actif;
-    char lignes[SCRIPT_MAX_LIGNES][64];
+    char lignes[SCRIPT_MAX_LIGNES][128];
     int nb, pc;
     int attente;
     bool attend_dialogue;
     Acteur *attend_acteur;
     int flash;
 } script;
+
+// v0.15 : question à choix multiples (énigmes des Ventois)
+static struct {
+    bool actif;
+    char id[NOM_MAX];
+    int bonne, nb;
+    char rep[4][40];
+} choix;
+
+static Bouton bouton_choix(int i)
+{
+    Bouton b = { 16, 56 + i * 32, 224, 28, choix.rep[i], 0 };
+    return b;
+}
+
+static void dessiner_choix(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Ta réponse ?", COUL(150, 110, 40), COUL(80, 56, 20), false);
+    texte_centre(s, 128, 32, "Touche la bonne réponse.", UI_TEXTE, UI_FOND_HAUT, 1);
+    for (int i = 0; i < choix.nb; i++) {
+        Bouton b = bouton_choix(i);
+        bouton_dessiner(s, &b, false);
+    }
+}
 
 static bool script_lancer(const char *nom);
 static void charger_carte(const char *nom, const char *entree);
@@ -225,7 +251,11 @@ static int bloc_a(int x, int y)
     case 'x': return T_BARRIERE_BRISEE;
     case 'C': return T_SOL_CELLULE;
     case 'R': return T_RUNE;
-    case 'k': return manoir ? T_M_TAPIS : ecole ? T_E_TAPIS : T_TAPIS;
+    case 'k': return brume ? T_B_TAPIS : manoir ? T_M_TAPIS : ecole ? T_E_TAPIS : T_TAPIS;
+    case '{': return T_B_FILET;
+    case '}': return T_B_CERF_VOLANT;
+    case '(': return T_B_FLOCON;
+    case ')': return T_B_CHAPEAU;
     case 'b': return T_BUISSON;
     case 'f': return variante(x, y, 2) ? T_HERBE_FLEURS_2 : T_HERBE_FLEURS;
     case 'S': return T_CRISTAL;
@@ -260,7 +290,15 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (!face) return brume ? T_B_MUR_DESSUS : manoir ? T_M_MUR_DESSUS
+                                 : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (brume) {      // intérieurs de Brumevent : murs de planches
+            if (c == 'j') return T_MUR_BOIS_FENETRE;
+            if (c == 't') return T_B_MUR_LANTERNE;
+            if (c == 'q') return T_PLAQUE;
+            if (c == 'h') return T_HORLOGE;
+            return T_MUR_BOIS;
+        }
         if (c == 'i') return T_CHEMINEE;
         if (c == 'y') return T_MIROIR;
         if (c == 'Q') return T_TABLEAU_PEINT;
@@ -355,7 +393,7 @@ static bool bloquant(int x, int y)
     if (c == 'L' || c == 'l' || c == 'T' || c == 'n' || c == 'r' || c == 'z' || c == 'v'
         || c == 'u' || c == 'o')
         return true;   // mobilier de la maison d'Angel
-    if (strchr("_%@&$*^-ZIUWV", c))
+    if (strchr("_%@&$*^-ZIUWV{}()", c))
         return true;   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
     if (ennemi_vivant && carte.a_ennemi && x == carte.ennemi_x && y == carte.ennemi_y)
@@ -538,6 +576,10 @@ static void dessiner_clavier(void)
 static void dessiner_panneau(void)
 {
     Surface *s = &ecran_bas;
+    if (choix.actif) {
+        dessiner_choix();
+        return;
+    }
     if (clavier.actif) {
         dessiner_clavier();
         return;
@@ -1101,6 +1143,9 @@ static bool utiliser_objet(int x, int y)
         else
             dialogue_lancer(o->scene, ETQ_PNJ);
         return true;
+    case OBJ_EXAMINER:
+        script_lancer(o->evenement);
+        return true;
     case OBJ_PORTAIL:
         snprintf(f, sizeof(f), "portail_%s", o->id);
         if (drapeau(f)) {
@@ -1424,7 +1469,7 @@ static bool script_lancer(const char *nom)
     while (p < fin && script.nb < SCRIPT_MAX_LIGNES) {
         const char *n = strchr(p, '\n');
         int l = n ? (int)(n - p) : (int)strlen(p);
-        if (l > 63) l = 63;
+        if (l > 127) l = 127;
         char *d = script.lignes[script.nb];
         memcpy(d, p, l);
         d[l] = 0;
@@ -1475,6 +1520,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
+        if (choix.actif) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -1608,6 +1654,47 @@ static void script_maj(void)
             script.actif = false;
             dessiner_panneau();
             return;
+        } else if (!strcmp(c, "choix")) {
+            // choix ID BONNE Réponse 1|Réponse 2|Réponse 3 : lève choix_ID si c'est juste
+            const char *r = script.lignes[script.pc - 1];
+            for (int k = 0; k < 3 && *r; k++) {        // saute « choix ID BONNE »
+                while (*r && *r != ' ') r++;
+                while (*r == ' ') r++;
+            }
+            memset(&choix, 0, sizeof(choix));
+            snprintf(choix.id, sizeof(choix.id), "choix_%s", m[1]);
+            choix.bonne = atoi(m[2]) - 1;
+            while (*r && choix.nb < 4) {
+                const char *f = strchr(r, '|');
+                int l = f ? (int)(f - r) : (int)strlen(r);
+                if (l > 39) l = 39;
+                memcpy(choix.rep[choix.nb], r, l);
+                choix.rep[choix.nb++][l] = 0;
+                r = f ? f + 1 : r + l;
+            }
+            drapeau_baisser(choix.id);
+            choix.actif = true;
+            dessiner_choix();
+            return;
+        } else if (!strcmp(c, "retirer_objet")) {      // retirer_objet NOM (avec espaces)
+            const char *nom = script.lignes[script.pc - 1] + 13;
+            while (*nom == ' ') nom++;
+            sac_retirer(nom);
+        } else if (!strcmp(c, "arreter_si_pas_objet") || !strcmp(c, "arreter_si_objet")) {
+            const char *nom = script.lignes[script.pc - 1] + strlen(c);
+            while (*nom == ' ') nom++;
+            bool a = sac_contient(nom);
+            if (c[10] == '_' && c[11] == 'p' ? !a : a) {
+                script.actif = false;
+                dessiner_panneau();
+                return;
+            }
+        } else if (!strcmp(c, "arreter_si_moins")) {   // arreter_si_moins PREFIXE N
+            if (drapeaux_compter(m[1]) < atoi(m[2])) {
+                script.actif = false;
+                dessiner_panneau();
+                return;
+            }
         } else if (!strcmp(c, "arreter_si") || !strcmp(c, "arreter_si_pas")) {
             // v0.14 : arreter_si DRAPEAU / arreter_si_pas DRAPEAU (au milieu d'un script)
             bool leve = drapeau(m[1]);
@@ -1706,6 +1793,24 @@ ResultatExplo exploration_maj(void)
     if (demande_titre) {
         demande_titre = false;
         return EXPLO_RETOUR_TITRE;
+    }
+
+    // --- question à choix multiples (v0.15) ---
+    if (choix.actif) {
+        if (entrees.touche && !dialogue_actif())
+            for (int i = 0; i < choix.nb; i++) {
+                Bouton b = bouton_choix(i);
+                if (bouton_touche(&b, entrees.tx, entrees.ty)) {
+                    if (i == choix.bonne) drapeau_lever(choix.id);
+                    choix.actif = false;
+                    dessiner_panneau();
+                    break;
+                }
+            }
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
     }
 
     // --- mini-jeu tactile (v0.14) ---

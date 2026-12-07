@@ -1,0 +1,28 @@
+# Monde 1 — Archipel de Brumevent : 6. L'auberge du Vent-Doux (Venteclair)
+# PROPOSITION de Claude. Quête « La soupe du Vent-Doux » ; énigme e3.
+# piece: Auberge du Vent-Doux ; 9 ; 9
+lieu: Brumevent — Auberge du Vent-Doux
+theme brumevent
+entree village 8 10 haut
+sortie 8 11 brumevent_village auberge
+sortie 9 11 brumevent_village auberge
+pnj basile P_HABITANT 14 4 bas evenement bv_aubergiste_ev
+pnj client P_HABITANT 5 8 gauche evenement bv_client_ev
+panneau 3 4 bv_auberge_table
+panneau 2 2 bv_auberge_etagere
+panneau 16 5 bv_auberge_tonneaux
+panneau 13 8 bv_auberge_table_2
+
+== grille
+##################
+####t##j##j##t####
+#eeemmmmmmmmmmmmm#
+#mmmmmmmmmmmXXXXX#
+#mmTTmmmmmmmmmmmm#
+#mmmmmkkkkkkmmmmo#
+#mmmmmkkkkkkmmmmo#
+#mmmmmkkkkkkmmmmm#
+#mmTTmkkkkkkmTTmm#
+#vmmmmmmmmmmmmmmv#
+#mmmmmmmmmmmmmmmm#
+########OO########

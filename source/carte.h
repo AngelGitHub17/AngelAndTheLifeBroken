@@ -45,7 +45,7 @@ typedef struct {
 } Declencheur;
 
 typedef enum { OBJ_COFFRE, OBJ_PANNEAU, OBJ_PORTE_HEURE, OBJ_PORTE_CODE, OBJ_CACHETTE,
-               OBJ_PORTAIL, OBJ_MOULIN } TypeObjet;
+               OBJ_PORTAIL, OBJ_MOULIN, OBJ_EXAMINER } TypeObjet;
 
 typedef struct {
     TypeObjet type;
@@ -113,6 +113,9 @@ void sac_ajouter(const char *nom);
 int sac_nb(void);
 const char *sac_objet(int i);
 void sac_vider(void);
+bool sac_contient(const char *nom);
+void sac_retirer(const char *nom);
+int drapeaux_compter(const char *prefixe);   // drapeaux qui commencent par ce préfixe
 
 // Comptage des secrets et coffres sur toutes les cartes (pour le menu)
 void carte_compter_secrets(int *passages, int *coffres);

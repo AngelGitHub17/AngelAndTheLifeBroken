@@ -1,0 +1,26 @@
+# Monde 1 — Archipel de Brumevent : 7. La maison du pêcheur de nuages
+# PROPOSITION de Claude.
+# piece: Maison du pêcheur ; 7 ; 7
+lieu: Brumevent — Maison du pêcheur
+theme brumevent
+entree village 6 8 haut
+sortie 6 9 brumevent_village pecheur
+sortie 7 9 brumevent_village pecheur
+pnj ventoise P_HABITANT 9 5 gauche evenement bv_ventoise_ev
+coffre pecheur 11 6 bv_coffre_pecheur Hameçon des nuages
+panneau 1 2 bv_filets
+panneau 12 2 bv_filets
+panneau 6 4 bv_table_pecheur
+panneau 2 6 bv_lit_pecheur
+
+== grille
+##############
+###j###t##j###
+#{{mmmmmmmm{{#
+#mmmmmmmmmmmm#
+#mmmmmTTmmmmm#
+#mmmmmmmmmmmm#
+#mLmmmmmmmmcm#
+#mlmmmmmmmmmm#
+#mmmmmmmmmmmo#
+######OO######

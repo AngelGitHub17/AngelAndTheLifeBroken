@@ -435,4 +435,225 @@ drapeau ancre_1
 dialogue bv_ancre_detruite
 flash
 aller brumevent_village fete
+
+== bv_habitant_a_ev
+dialogue_selon ancre_1 bv_habitant_a_apres bv_habitant_a
+arreter_si choix_e5
+dialogue bv_e5_question
+choix e5 2 4 ponts|6 ponts|8 ponts|12 ponts
+dialogue_selon choix_e5 bv_e5_bravo bv_enigme_rate
+arreter_si_pas choix_e5
+
+== bv_habitant_b_ev
+dialogue_selon ancre_1 bv_habitant_b_apres bv_habitant_b
+arreter_si choix_e4
+dialogue bv_e4_question
+choix e4 3 5 heures|8 heures|9 heures|10 heures
+dialogue_selon choix_e4 bv_e4_bravo bv_enigme_rate
+arreter_si_pas choix_e4
+
+== bv_nino_ev
+dialogue bv_nino
+arreter_si choix_e2
+dialogue bv_e2_question
+choix e2 3 8 bouts|10 bouts|12 bouts|6 bouts
+dialogue_selon choix_e2 bv_e2_bravo bv_enigme_rate
+arreter_si_pas choix_e2
+
+== bv_client_ev
+dialogue bv_client
+arreter_si choix_e3
+dialogue bv_e3_question
+choix e3 4 À l'ouest|À l'est|Sur le toit|Nulle part : un coq ne pond pas
+dialogue_selon choix_e3 bv_e3_bravo bv_enigme_rate
+arreter_si_pas choix_e3
+
+== bv_tobias_ev
+dialogue_selon ancre_1 bv_tobias_apres bv_tobias
+arreter_si choix_e1
+dialogue bv_e1_question
+choix e1 3 5 pommes|6 pommes|7 pommes|9 pommes
+dialogue_selon choix_e1 bv_e1_bravo bv_enigme_rate
+arreter_si_pas choix_e1
+objet Pomme d'altitude
+
+== bv_plaque_phare_ev
+dialogue bv_plaque_phare
+arreter_si choix_e6
+dialogue bv_e6_question
+choix e6 2 12 tours|15 tours|20 tours|60 tours
+dialogue_selon choix_e6 bv_e6_bravo bv_enigme_rate
+arreter_si_pas choix_e6
+
+== bv_girouette_ev
+dialogue bv_girouette
+arreter_si choix_e8
+dialogue bv_e8_question
+choix e8 1 Le vent|Un oiseau|Un nuage|La pluie
+dialogue_selon choix_e8 bv_e8_bravo bv_enigme_rate
+arreter_si_pas choix_e8
+
+== bv_stele_jardins_ev
+dialogue bv_stele_jardins
+arreter_si choix_e9
+dialogue bv_e9_question
+choix e9 2 1 heure|3 heures|9 heures|Un tiers d'heure
+dialogue_selon choix_e9 bv_e9_bravo bv_enigme_rate
+arreter_si_pas choix_e9
+
+== bv_plaque_grotte_ev
+dialogue bv_plaque_grotte
+arreter_si choix_e10
+dialogue bv_e10_question
+choix e10 1 Des pas|Des pierres|Du temps|Des plumes
+dialogue_selon choix_e10 bv_e10_bravo bv_enigme_rate
+arreter_si_pas choix_e10
+
+== bv_ventois_perdu_ev
+dialogue_selon moulin_ilots bv_ventois_libre bv_ventois_perdu
+arreter_si choix_e7
+dialogue bv_e7_question
+choix e7 2 6 bols|4 bols|10 bols|Aucun
+dialogue_selon choix_e7 bv_e7_bravo bv_enigme_rate
+arreter_si_pas choix_e7
+
+== bv_flocon_1
+arreter_si flocon_1
+tuile 3 10 .
+drapeau flocon_1
+dialogue bv_flocon_pris
+
+== bv_flocon_2
+arreter_si flocon_2
+tuile 26 22 .
+drapeau flocon_2
+dialogue bv_flocon_pris
+
+== bv_flocon_3
+arreter_si flocon_3
+tuile 7 19 .
+drapeau flocon_3
+dialogue bv_flocon_pris
+
+== bv_flocon_4
+arreter_si flocon_4
+tuile 6 15 .
+drapeau flocon_4
+dialogue bv_flocon_pris
+
+== bv_flocon_5
+arreter_si flocon_5
+tuile 24 20 .
+drapeau flocon_5
+dialogue bv_flocon_pris
+
+== bv_chapeau_1
+si ancre_1
+si_pas chapeau_1
+tuile 14 12 .
+drapeau chapeau_1
+objet Chapeau de Firmin
+dialogue bv_chapeau_pris
+
+== bv_chapeau_2
+si ancre_1
+si_pas chapeau_2
+tuile 10 16 .
+drapeau chapeau_2
+objet Chapeau de Firmin
+dialogue bv_chapeau_pris
+
+== bv_chapeau_3
+si ancre_1
+si_pas chapeau_3
+tuile 23 18 .
+drapeau chapeau_3
+objet Chapeau de Firmin
+dialogue bv_chapeau_pris
+
+== bv_doyenne_ev
+dialogue_selon ancre_1 bv_doyenne_apres bv_doyenne
+arreter_si medaille_vents
+dialogue bv_doyenne_enigmes
+arreter_si_moins choix_e 10
+dialogue bv_doyenne_medaille
+objet Médaille des Quatre Vents
+drapeau medaille_vents
+
+== bv_lili_ev
+dialogue_selon quete_lili bv_lili_merci bv_lili
+arreter_si quete_lili
+arreter_si_pas_objet Cerf-volant de Lili
+retirer_objet Cerf-volant de Lili
+dialogue bv_lili_rendu
+objet Ruban porte-bonheur
+drapeau quete_lili
+
+== bv_cerf_volant_ev
+arreter_si cerf_volant_pris
+dialogue bv_cerf_volant_trouve
+tuile 22 5 .
+objet Cerf-volant de Lili
+drapeau cerf_volant_pris
+
+== bv_pecheur_ev
+dialogue_selon ancre_1 bv_pecheur_apres bv_pecheur
+arreter_si quete_flocons
+dialogue bv_pecheur_quete
+arreter_si_moins flocon_ 5
+dialogue bv_pecheur_rendu
+objet Mèche de laine de brume
+drapeau quete_flocons
+
+== bv_ventoise_ev
+dialogue_selon quete_flocons bv_ventoise_apres bv_ventoise
+
+== bv_phare_ev
+dialogue_selon vu_phare bv_phare_salut bv_phare
+drapeau vu_phare
+dialogue_selon quete_lanterne bv_phare_merci bv_phare_quete
+
+== bv_lanterne_ev
+dialogue_selon quete_lanterne bv_lanterne_allumee bv_lanterne_eteinte
+arreter_si quete_lanterne
+arreter_si_pas_objet Mèche de laine de brume
+retirer_objet Mèche de laine de brume
+dialogue bv_lanterne_rallumee
+flash
+objet Longue-vue du phare
+drapeau quete_lanterne
+
+== bv_aubergiste_ev
+dialogue_selon quete_soupe bv_basile_merci bv_basile
+arreter_si quete_soupe
+arreter_si_pas_objet Pomme d'altitude
+arreter_si_pas_objet Sel de nuage
+arreter_si_pas_objet Herbe des falaises
+retirer_objet Pomme d'altitude
+retirer_objet Sel de nuage
+retirer_objet Herbe des falaises
+dialogue bv_basile_soupe
+objet Soupe du Vent-Doux
+drapeau quete_soupe
+
+== bv_herbe_falaises
+arreter_si herbe_prise
+dialogue bv_herbe_trouvee
+objet Herbe des falaises
+drapeau herbe_prise
+
+== bv_firmin_ev
+dialogue_selon ancre_1 bv_firmin_apres bv_firmin
+arreter_si_pas ancre_1
+arreter_si quete_chapeaux
+arreter_si_moins chapeau_ 3
+retirer_objet Chapeau de Firmin
+retirer_objet Chapeau de Firmin
+retirer_objet Chapeau de Firmin
+dialogue bv_firmin_chapeaux
+objet Carte des vents
+drapeau quete_chapeaux
+
+== combat_brumevent
+dialogue bv_combat_gagne
 # === fin du monde 1 (généré) ===

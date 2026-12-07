@@ -1,0 +1,29 @@
+# Monde 1 — Archipel de Brumevent : 8. Le phare (île du Cercle)
+# PROPOSITION de Claude. Quête « La lanterne du phare » ; énigme e6 (plaque).
+# piece: Phare ; 6 ; 10
+lieu: Brumevent — Phare
+theme brumevent
+entree quai 5 12 haut
+sortie 5 13 brumevent_quai phare
+sortie 6 13 brumevent_quai phare
+examiner 5 3 bv_lanterne_ev
+examiner 5 1 bv_plaque_phare_ev
+panneau 9 9 bv_escalier_phare
+panneau 10 4 bv_livres_phare
+panneau 1 9 bv_huile_phare
+
+== grille
+############
+##j##q###j##
+#mmmmmmmmmm#
+#mmmmsmmmme#
+#mmmkkkkmme#
+#mmmkkkkmme#
+#mmmkkkkmme#
+#mmmkkkkmmm#
+#mmmmmmmmmm#
+#ommmmmmmYY#
+#ommmmmmmYY#
+#mXmmmmmmmm#
+#mmmmmmmmmm#
+#####OO#####

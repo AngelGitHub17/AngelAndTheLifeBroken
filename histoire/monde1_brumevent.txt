@@ -99,7 +99,8 @@
 [Petite Lili] Vous venez d'où ? Vous avez des ailes ? Non ? Alors comment vous êtes arrivés ?
 [Elior] Par un cercle de pierres.
 [Petite Lili] Wouah… Moi, je veux un cercle de pierres plus tard !
-[Petite Lili] Dites, vous pouvez ramener le vent ? Mon cerf-volant ne veut plus voler.
+[Petite Lili|inquiet] Dites… hier soir, juste avant que le vent s'arrête, une grosse rafale m'a arraché mon cerf-volant.
+[Petite Lili|inquiet] Il est parti vers les Jardins suspendus, à l'ouest des îlots. Vous pourriez me le rapporter ?
 
 == bv_lili_apres
 [Petite Lili] Regardez ! Mon cerf-volant vole jusqu'aux nuages ! Merci, merci, merci !
@@ -293,3 +294,273 @@
 == bv_fin_partie
 [] Le monde 1 est terminé pour l'instant. La suite (le monde 2, la Forêt de Cendrelune) arrivera dans une prochaine version.
 [] Vous pouvez continuer à vous promener dans l'archipel.
+
+# =============================================================================
+#  v0.15 — Quêtes, énigmes des Ventois et nouveaux lieux (PROPOSITIONS)
+#  Demande de DidiKaria (7/12) : « fait plus pour avoir le temps nécessaire »
+# =============================================================================
+
+# --- Énigmes des Ventois (10) --------------------------------------------------
+== bv_enigme_rate
+[] Ce n'est pas la bonne réponse… Tu peux réessayer quand tu veux.
+
+== bv_e1_question
+[Marchand Tobias] Tiens, une petite devinette de marchand ! Si tu trouves, je t'offre une pomme d'altitude.
+[Marchand Tobias] J'ai trois paniers. Chaque panier contient deux pommes de plus que le précédent.
+[Marchand Tobias] En tout, j'ai quinze pommes. Combien y en a-t-il dans le plus gros panier ?
+
+== bv_e1_bravo
+[Marchand Tobias|sourire] Trois, cinq et sept : quinze ! Bravo. Tiens, ta pomme d'altitude, bien méritée.
+
+== bv_nino
+[Petit Nino] Chut ! Je me cache des corbeaux d'ombre. Ils font peur, mais ils sont bêtes comme leurs plumes.
+[Petit Nino|sourire] Toi, tu as l'air malin. Tu veux une énigme ?
+
+== bv_e2_question
+[Petit Nino] Mon cerf-volant a une queue de six rubans. Je coupe chaque ruban en deux.
+[Petit Nino] Combien de bouts de ruban j'ai, maintenant ?
+
+== bv_e2_bravo
+[Petit Nino|sourire] Douze ! Six fois deux. T'es fort, toi.
+
+== bv_client
+[Client de l'auberge] Pas de soupe, pas de vent… Il ne me reste que les devinettes pour passer le temps.
+
+== bv_e3_question
+[Client de l'auberge] Écoute bien. Le vent d'est souffle fort. Un coq pond un œuf tout en haut du toit du moulin.
+[Client de l'auberge] De quel côté l'œuf va-t-il tomber ?
+
+== bv_e3_bravo
+[Client de l'auberge|sourire] Ha ! Un coq ne pond pas d'œufs. Tu ne t'es pas fait avoir.
+
+== bv_e4_question
+[Ventois] Tiens, toi qui as l'air réfléchi. Au-dessus de l'archipel, un nuage double de taille toutes les heures.
+[Ventois] Il met dix heures à couvrir tout le ciel. En combien d'heures couvrait-il la moitié du ciel ?
+
+== bv_e4_bravo
+[Ventois] Neuf heures ! Il lui suffit de doubler une dernière fois. Bien vu.
+
+== bv_e5_question
+[Ventois] Une question qui me trotte dans la tête. Imagine quatre îles.
+[Ventois] Chaque île est reliée à chacune des trois autres par un pont. Combien de ponts en tout ?
+
+== bv_e5_bravo
+[Ventois] Six ponts ! Chaque pont relie deux îles, il ne faut pas les compter deux fois. Bravo.
+
+== bv_plaque_phare
+[] Une plaque de cuivre, au-dessus du mécanisme : « Une devinette pour les gardiens qui s'ennuient la nuit. »
+
+== bv_e6_question
+[] « Ma lanterne fait un tour complet toutes les quatre secondes. »
+[] « Combien de tours fait-elle en une minute ? »
+
+== bv_e6_bravo
+[] Soixante secondes divisées par quatre : quinze tours. Le gardien serait fier de toi.
+
+== bv_e7_question
+[Ventois] Pour passer le temps, je me suis récité des devinettes. Tiens, écoute celle-là.
+[Ventois] Un aubergiste a dix bols. Il les casse tous… sauf quatre. Combien lui en reste-t-il ?
+
+== bv_e7_bravo
+[Ventois|sourire] Quatre ! « Tous sauf quatre », ça laisse quatre bols. Malin.
+
+== bv_e8_question
+[] Sous la girouette, une inscription : « Je cours sans jambes, je siffle sans bouche, je soulève les cerfs-volants. Qui suis-je ? »
+
+== bv_e8_bravo
+[] La girouette grince et tourne doucement, comme pour approuver.
+
+== bv_stele_jardins
+[] Une stèle couverte de mousse, au milieu des jardins.
+
+== bv_e9_question
+[] « Trois moulins font trois sacs de farine en trois heures. »
+[] « Combien de temps faut-il à un seul moulin pour faire un sac ? »
+
+== bv_e9_bravo
+[] Trois heures : chaque moulin fait son sac pendant que les autres font le leur. Les pétales tourbillonnent autour de la stèle.
+
+== bv_plaque_grotte
+[] Une plaque usée, tout au fond de la grotte.
+
+== bv_e10_question
+[] « Plus j'en prends, plus j'en laisse derrière moi. Que suis-je ? »
+
+== bv_e10_bravo
+[] Des pas ! L'écho de la grotte répète la réponse… à l'envers, bien sûr.
+
+# --- La doyenne et la médaille -------------------------------------------------
+== bv_doyenne_enigmes
+[Doyenne Maëlle] Les Ventois adorent les devinettes. Il y en a dix, cachées dans tout l'archipel : chez les habitants, sur les plaques, les stèles…
+[Doyenne Maëlle] Résolvez-les toutes et revenez me voir. J'aurai quelque chose pour vous.
+
+== bv_doyenne_medaille
+[Doyenne Maëlle|sourire] Les dix devinettes de Brumevent ! Même moi, je n'en connaissais pas la moitié.
+[Doyenne Maëlle] Prenez ceci. La médaille des Quatre Vents. On ne la donne qu'aux esprits les plus vifs.
+[Kaël|sourire] …Merci.
+
+# --- Quête : le cerf-volant de Lili ---------------------------------------------
+== bv_cerf_volant_trouve
+[] Un cerf-volant rouge et jaune, coincé dans les branches. C'est sûrement celui de Lili.
+[Léo|sourire] Je le décroche ! … Voilà. Il est un peu froissé, mais entier.
+
+== bv_lili_rendu
+[Petite Lili|surpris] Mon cerf-volant ! Vous l'avez retrouvé !
+[Petite Lili|sourire] Tenez, c'est mon ruban porte-bonheur. Il a toujours marché pour moi… enfin, presque toujours.
+[Élina|sourire] On en prendra soin, promis.
+
+== bv_lili_merci
+[Petite Lili|sourire] Mon cerf-volant n'a jamais aussi bien volé ! Merci encore !
+
+# --- Quête : la laine de brume (le pêcheur) ---------------------------------------
+== bv_flocon_pris
+[] Un flocon de brume ! Il est doux comme de la laine et ne pèse presque rien.
+
+== bv_pecheur_quete
+[Pêcheur de nuages] Dites… pendant que vous courez l'archipel, vous pourriez ramasser des flocons de brume ?
+[Pêcheur de nuages] Ce sont des petites touffes de nuage tombées dans l'herbe. Il m'en faudrait cinq.
+[Pêcheur de nuages] Ma femme vous dira où elle en a vu. Elle est à la maison.
+
+== bv_pecheur_rendu
+[Pêcheur de nuages|sourire] Cinq flocons ! Parfaits. Laissez-moi faire…
+[] Le pêcheur file les flocons entre ses doigts, très vite.
+[Pêcheur de nuages] Voilà : une mèche de laine de brume. Elle brûle sans jamais s'éteindre.
+[Pêcheur de nuages] Le gardien du phare cherche justement une mèche neuve pour sa lanterne.
+
+== bv_ventoise
+[Ventoise] Vous cherchez des flocons de brume ? J'en ai vu un près du cercle de pierres, sur l'île du phare.
+[Ventoise] Un autre derrière la maison, au bord du village. Et on dit que les Jardins suspendus en sont pleins.
+[Ventoise] Et sur l'îlot de l'ouest, près de la vieille stèle.
+
+== bv_ventoise_apres
+[Ventoise|sourire] Mon mari n'arrête pas de parler de vous. « Les voyageurs aux flocons », il vous appelle.
+
+== bv_coffre_pecheur
+[] Dans le coffre, un hameçon de verre. Il est fait pour accrocher les nuages.
+
+== bv_filets
+[] Des filets à nuages, fins comme des toiles d'araignée.
+
+== bv_table_pecheur
+[] Une table, deux bols, une théière qui sent la menthe.
+
+== bv_lit_pecheur
+[] Un lit couvert d'une couverture en laine de brume. On dirait qu'il flotte.
+
+# --- Quête : la lanterne du phare -------------------------------------------------
+== bv_phare_salut
+[Gardien du phare] Ah, les voyageurs du cercle ! Toujours en route ?
+
+== bv_phare_quete
+[Gardien du phare|inquiet] Ma lanterne s'est éteinte, cette nuit. La mèche est usée jusqu'au bout.
+[Gardien du phare] Sans lumière, les pêcheurs de nuages risquent de se perdre dans la brume.
+[Gardien du phare] Il me faudrait une mèche neuve. Les meilleures sont en laine de brume… mais qui saurait en filer une ?
+
+== bv_phare_merci
+[Gardien du phare|sourire] Regardez ma lanterne ! Plus brillante que jamais. Les pêcheurs rentreront sains et saufs.
+
+== bv_lanterne_eteinte
+[] Le mécanisme de la lanterne. La mèche est noire, complètement usée.
+
+== bv_lanterne_allumee
+[] La lanterne brille d'une lumière douce et bleutée.
+
+== bv_lanterne_rallumee
+[] Tu poses la mèche de laine de brume dans le mécanisme.
+[] Une lumière bleue jaillit et balaie la mer de nuages, très loin.
+[Gardien du phare] (d'en bas) Elle brille ! ELLE BRILLE !
+[] En remerciement, le gardien te confie sa vieille longue-vue.
+
+== bv_escalier_phare
+[] L'escalier en colimaçon qui monte jusqu'à la lanterne.
+
+== bv_livres_phare
+[] Des carnets de bord. « Nuit calme. Nuit calme. Nuit TRÈS calme. Une mouette. »
+
+== bv_huile_phare
+[] Des tonneaux d'huile… vides depuis longtemps. Le gardien préfère les mèches de brume.
+
+# --- Quête : la soupe du Vent-Doux (l'auberge) ---------------------------------------
+== bv_basile
+[Aubergiste Basile] Bienvenue au Vent-Doux ! Enfin… bienvenue, mais pas de soupe aujourd'hui.
+[Aubergiste Basile] Ma soupe des quatre vents, il me faut trois ingrédients : une pomme d'altitude, du sel de nuage et de l'herbe des falaises.
+[Aubergiste Basile] Tobias vend des pommes, mais il les garde pour ceux qui savent répondre à ses devinettes. Le sel de nuage, il paraît qu'il y en a au fond de la Grotte des Échos. Et l'herbe pousse sur les Falaises du Vent.
+[Seth|sourire] Une quête pour une soupe. On aura tout vu.
+[Léo|sourire] Moi, je suis motivé. J'ai faim.
+
+== bv_basile_soupe
+[Aubergiste Basile|sourire] Tout y est ! Pomme, sel, herbe… Asseyez-vous, ce ne sera pas long.
+[] Une odeur de pomme chaude et d'herbes fraîches envahit l'auberge.
+[Aubergiste Basile] La soupe du Vent-Doux ! Je vous en mets une portion pour la route.
+[Noam] …C'est bon.
+[Soren] C'est mangeable.
+[Élina|sourire] Il veut dire que c'est délicieux.
+
+== bv_basile_merci
+[Aubergiste Basile|sourire] Revenez quand vous voulez ! Il y aura toujours une louche pour vous.
+
+== bv_auberge_table
+[] Une table de bois ciré. Quelqu'un y a gravé un petit moulin.
+
+== bv_auberge_table_2
+[] Une table près de la fenêtre. Idéale pour regarder passer les nuages.
+
+== bv_auberge_etagere
+[] Des bocaux d'épices : poivre de brume, cannelle d'altitude, sel… « vide ».
+
+== bv_auberge_tonneaux
+[] Des tonneaux de jus de pomme d'altitude.
+
+== bv_herbe_trouvee
+[] Une touffe d'herbe argentée, qui frémit même sans vent. C'est l'herbe des falaises.
+[Élina] Je la cueille délicatement… voilà.
+
+# --- Quête : les chapeaux de Firmin (après l'ancre) ----------------------------------
+== bv_chapeau_pris
+[] Un vieux chapeau de feutre, emporté par le vent. C'est sûrement un chapeau de Firmin.
+
+== bv_firmin_chapeaux
+[Vieux Firmin|surpris] Mes trois chapeaux ! Mon chapeau du dimanche, mon chapeau de pluie, et mon chapeau de… euh… de chapeau !
+[Vieux Firmin|sourire] Tenez, voici une vieille carte des vents. Mon père me l'a donnée, et son père avant lui.
+[Vieux Firmin] Elle montre d'où soufflent les vents dans l'archipel. Ça pourra peut-être vous servir.
+
+# --- Jardins suspendus ---------------------------------------------------------------
+== bv_fontaine_jardins
+[] Une fontaine dont l'eau monte au lieu de descendre, puis retombe en pluie fine sur les fleurs.
+
+== bv_banc_jardins
+[] Un banc à l'ombre des arbres suspendus. Le calme parfait.
+
+== bv_coffre_jardins
+[] Dans le coffre, une graine grise et duveteuse. Une graine de nuage.
+
+# --- Grotte des Échos ------------------------------------------------------------------
+== bv_echo_1
+[] Une plaque gravée : « Écoute la grotte. Elle t'a déjà donné la réponse. »
+
+== bv_echo_2
+[] Une plaque gravée : « L'écho dit : deux… un… trois… »
+
+== bv_echo_3
+[] Une plaque gravée : « Mais n'oublie pas : l'écho répète toujours à l'envers. »
+
+== bv_grotte_erreur
+[] Les dalles s'éteignent dans un grondement sourd. Ce n'était pas le bon ordre.
+[Kaël] L'écho répète à l'envers… Il faut retourner ce qu'il dit.
+
+== bv_grotte_ok
+[] Trois… un… deux… La porte de pierre s'ouvre en grinçant.
+[Noam] …L'écho avait raison.
+
+== bv_coffre_sel
+[] Dans le coffre, des cristaux blancs et légers comme de la neige : du sel de nuage.
+
+== bv_coffre_grotte
+[] Dans le coffre, une plume de vent, encore tiède.
+
+# --- Combats ----------------------------------------------------------------------------
+== bv_combat_gagne
+[] L'ombre se dissipe dans un souffle froid.
+
+== bv_ventois_libre
+[Ventois|sourire] Grâce à vous, j'ai pu rentrer chez moi… puis revenir ici, pour la vue. Je ne m'en lasse pas.

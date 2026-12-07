@@ -10,6 +10,13 @@ theme brumevent
 exterieur
 entree ilots 2 12 droite
 entree temple 15 3 bas
+entree grotte 24 19 haut
+sortie 24 20 brumevent_grotte falaises
+examiner 20 8 bv_herbe_falaises
+si ancre_1 si_pas chapeau_2 tuile 10 16 )
+examiner 10 16 bv_chapeau_2
+ennemi 21 16 15 Brume d'ombre
+ennemi_vaincu combat_brumevent
 sortie 0 12 brumevent_ilots falaises
 sortie 0 13 brumevent_ilots falaises
 sortie 15 0 brumevent_temple falaises
@@ -36,6 +43,7 @@ si moulin_fo tuile 16 1 :
 si moulin_fo tuile 15 2 :
 si moulin_fo tuile 16 2 :
 panneau 12 11 bv_stele_falaises
+# piece: Grotte des Échos ; 24 ; 22
 
 == grille
 ~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~
@@ -58,7 +66,7 @@ panneau 12 11 bv_stele_falaises
 ~~~~..WW..............a......~~~
 ~~~~~.................A.....~~~~
 ~~~~~~.....................~%%~~
-~~~%~~~~.................~~~~~~~
+~~~%~~~~................Y~~~~~~~
 ~~~~~~~~~~.............~~~~~~~~~
 ~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

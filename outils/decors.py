@@ -108,6 +108,9 @@ NOMS = [
     "MOULIN_T_HG", "MOULIN_T_HD", "MOULIN_T_BG", "MOULIN_T_BD",
     "PORTAIL_PIERRE", "PORTAIL_ACTIF", "COURANT", "TOIT", "TOIT_BAS", "MUR_BOIS",
     "MUR_BOIS_FENETRE", "ETAL", "PUITS", "ANCRE", "ANCRE_BRISEE", "B_SOL_1", "B_SOL_2",
+    # v0.15 : intérieurs de Brumevent
+    "B_MUR_DESSUS", "B_MUR_LANTERNE", "B_TAPIS", "B_FILET", "B_CERF_VOLANT", "B_FLOCON",
+    "B_CHAPEAU",
 ]
 
 
@@ -1466,6 +1469,97 @@ def chemin_terre(graine):
     return t
 
 
+def b_mur_dessus():
+    """Dessus d'un mur intérieur : grosse poutre de bois sombre."""
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "bois", 1)
+    for y in range(16):
+        for x in range(16):
+            if (x * 3 + y) % 13 == 0:
+                t.met(x, y, "bois", 2)
+    for x in range(16):
+        t.met(x, 0, "bois", 0); t.met(x, 15, "bois", 3)
+    for y in range(0, 16, 8):
+        t.met(4, y + 3, "fer", 2); t.met(11, y + 5, "fer", 2)
+    return t
+
+
+def b_lanterne():
+    t = mur_bois(False)
+    for y in range(2, 12):
+        for x in range(4, 12):
+            if abs(x - 7.5) + abs(y - 7) < 6:
+                t.decaler(x, y, 1)
+    t.rect(6, 4, 9, 10, "fer", 1)
+    t.rect(7, 5, 8, 9, "flamme", 3)
+    t.met(7, 6, "flamme", 4)
+    t.rect(6, 3, 9, 3, "fer", 3); t.rect(7, 2, 8, 2, "fer", 2)
+    return t
+
+
+def b_tapis():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            c = "toit" if (y // 4) % 2 else "creme"
+            t.met(x, y, c, 2 if c == "toit" else 3)
+    for x in range(16):
+        t.met(x, 0, "bois", 2); t.met(x, 15, "bois", 2)
+    for y in range(16):
+        t.met(0, y, "rouge", 2); t.met(15, y, "rouge", 2)
+    return t
+
+
+def b_filet(fond):
+    t = fond.copie()
+    for y in range(1, 15):
+        for x in range(1, 15):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                t.met(x, y, "toile", 2)
+    for x in range(1, 15):
+        t.met(x, 1, "bois", 2)
+    t.rect(5, 6, 9, 9, "ciel", 3)
+    return t
+
+
+def b_cerf_volant(fond):
+    t = fond.copie()
+    for y in range(1, 13):
+        w = 6 - abs(y - 5)
+        for x in range(8 - w, 8 + w):
+            t.met(x, y, "rouge" if x < 8 else "fleur_jaune", 2 if y < 5 else 1)
+    for y in range(12, 16):
+        t.met(8 + (y % 2), y, "toile", 1)
+    return t
+
+
+def b_flocon(fond):
+    """Flocon de brume : une petite touffe de nuage posée dans l'herbe."""
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 5.5) ** 2 + ((y - 9) / 4) ** 2
+            if d < 1:
+                t.met(x, y, "ciel", 4 if y < 8 else 3)
+            elif d < 1.3 and y > 9:
+                t.decaler(x, y, -1)
+    for (x, y) in ((5, 6), (9, 5), (11, 8)):
+        t.met(x, y, "ciel", 4)
+    return t
+
+
+def b_chapeau(fond):
+    t = fond.copie()
+    for x in range(2, 14):
+        t.decaler(x, 13, -2)
+    t.rect(2, 10, 13, 11, "bois", 2)
+    t.rect(4, 4, 11, 10, "bois", 3)
+    t.rect(4, 8, 11, 9, "rouge", 2)
+    for y in range(4, 10):
+        t.met(4, y, "bois", 4)
+    return t
+
+
 # --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
@@ -1579,6 +1673,13 @@ def main():
     tuiles["PUITS"] = puits(H)
     tuiles["ANCRE"] = ancre(False, paves(82))
     tuiles["ANCRE_BRISEE"] = ancre(True, paves(82))
+    tuiles["B_MUR_DESSUS"] = b_mur_dessus()
+    tuiles["B_MUR_LANTERNE"] = b_lanterne()
+    tuiles["B_TAPIS"] = b_tapis()
+    tuiles["B_FILET"] = b_filet(parquet(5))
+    tuiles["B_CERF_VOLANT"] = b_cerf_volant(herbe(3))
+    tuiles["B_FLOCON"] = b_flocon(herbe(3))
+    tuiles["B_CHAPEAU"] = b_chapeau(herbe(3))
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

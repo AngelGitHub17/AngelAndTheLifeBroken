@@ -36,7 +36,7 @@ def variante(x, y, n):
 MUR = set("#tqhwjJiyQ")
 BRUME = {"=": "PONT_H", ":": "PONT_V", "_": "PONT_LEVE", "%": "COURANT", "@": "PORTAIL_PIERRE",
          "&": "PORTAIL_ACTIF", "$": "ETAL", "*": "PUITS", "^": "ANCRE", "-": "ANCRE_BRISEE",
-         "Z": "MUR_BOIS", "I": "MUR_BOIS_FENETRE"}
+         "Z": "MUR_BOIS", "I": "MUR_BOIS_FENETRE", "{": "B_FILET", "}": "B_CERF_VOLANT", "(": "B_FLOCON", ")": "B_CHAPEAU"}
 SOL = set(",EmM")
 HERBEUX = set(".fNPbAa")
 HERBE = set(".fNP")
@@ -72,6 +72,8 @@ def bloc_a(g, theme, x, y):
         return ("MOULIN_T_" if c == "V" else "MOULIN_") + q
     if c in FIXES:
         return FIXES[c]
+    if c == "k" and brume:
+        return "B_TAPIS"
     if c == "k":
         return "M_TAPIS" if manoir else "E_TAPIS" if ecole else "TAPIS"
     if c == "f":
@@ -85,6 +87,10 @@ def bloc_a(g, theme, x, y):
         return "PILIER_HERBE" if case(x - 1, y) in HERBE or case(x + 1, y) in HERBE else "PILIER_SOL"
     if c in MUR:
         face = dessous not in MUR and dessous not in PORTES
+        if not face and brume:
+            return "B_MUR_DESSUS"
+        if face and brume:
+            return {"j": "MUR_BOIS_FENETRE", "t": "B_MUR_LANTERNE", "q": "PLAQUE", "h": "HORLOGE"}.get(c, "MUR_BOIS")
         if not face:
             return "M_MUR_DESSUS" if manoir else "E_MUR_DESSUS" if ecole else "MUR_DESSUS"
         if c == "i": return "CHEMINEE"
@@ -181,7 +187,8 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["quai", "village", "ilots", "falaises", "temple", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
+    ordre = ["quai", "village", "ilots", "falaises", "temple", "auberge", "maison_pecheur", "phare",
+             "jardins", "grotte", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
              "salle_armes", "terrasse", "entrainement"]
     cartes = {}
@@ -274,7 +281,7 @@ def main():
     if prefixe == "brumevent":
         for (coul, txt) in (((120, 230, 255), "P1, P2, P3 : pierres de passage — Kaël relie les deux pierres de même nom (tracé au stylet)"),
                             ((255, 240, 200), "Moulins : souffler dans le micro ou frotter avec le stylet ; chaque moulin abaisse un pont"),
-                            ((255, 80, 80), "Combat : gardien d'ombre devant l'ancre (porte à code 1247 : l'âge des vents)")):
+                            ((255, 80, 80), "Combat : créatures d'ombre ; le gardien du temple protège l'ancre (porte à code 1247)")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22
