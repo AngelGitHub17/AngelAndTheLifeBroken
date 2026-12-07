@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from construire_prison import Grille, ecrire, BLOQUANT  # noqa: E402
+from construire_prison import Grille, ecrire, BLOQUANT, atteignables  # noqa: E402
 
 BLOQUANT.update(set("dgGAaFjJLlTnrzvuoiyQ_%@&$*^-ZIUWV{}()"))
 
@@ -69,6 +69,7 @@ def quai():
     for (x, y) in ((10, 9), (11, 9), (10, 10), (11, 10)):
         gr[x, y] = "R"                              # cercle d'arrivée
     gr.rect(22, 9, 25, 10, "=")
+    gr.rect(0, 12, 3, 13, "=")                       # pont vers le Récif des nuages (v0.18)
     for (x, y) in ((5, 6), (17, 5)):
         gr[x, y] = "s"
     gr[6, 4] = "p"
@@ -90,6 +91,9 @@ ambiance petales
 au_chargement brumevent_arrivee
 entree arrivee 10 11 bas
 entree village 21 9 gauche
+entree recif 4 12 droite
+sortie 0 12 brumevent_recif quai
+sortie 0 13 brumevent_recif quai
 sortie 25 9 brumevent_village quai
 sortie 25 10 brumevent_village quai
 # v0.17 : après l'ancre, le cercle mène au monde 2 (Forêt de Cendrelune)
@@ -200,7 +204,6 @@ panneau 11 11 bv_etal_fruits
 panneau 12 11 bv_etal_fruits
 panneau 19 11 bv_etal_cerfs_volants
 panneau 12 17 bv_puits
-panneau 24 4 bv_moulin_haut
 panneau 10 19 bv_banc_village
 """ % (lignes_moulin("moulin_venteclair", 23, 4), "\n".join(lignes))
     EVENEMENTS.append("""== brumevent_moulin_village
@@ -345,6 +348,7 @@ def falaises():
     for (x0, y0) in ((10, 15), (20, 8), (5, 9)):
         gr.rect(x0, y0, x0 + 1, y0, "f")
     gr[24, 20] = "Y"                                # descente vers la Grotte des Échos
+    gr.rect(25, 12, 31, 13, ",")                    # vers le Nid des grands oiseaux (v0.18)
     entete = """
 # Monde 1 — Archipel de Brumevent : 4. Les Falaises du Vent
 # PROPOSITION de Claude. Énigme : relancer les trois moulins dans le bon ordre
@@ -359,6 +363,9 @@ exterieur
 entree ilots 2 12 droite
 entree temple 15 3 bas
 entree grotte 24 19 haut
+entree nid 30 12 gauche
+sortie 31 12 brumevent_nid falaises
+sortie 31 13 brumevent_nid falaises
 sortie 24 20 brumevent_grotte falaises
 examiner 20 8 bv_herbe_falaises
 si ancre_1 si_pas chapeau_2 tuile 10 16 )
@@ -1024,10 +1031,110 @@ dialogue bv_combat_gagne
 """)
 
 
+# ---------------------------------------------------------------------------
+# v0.18 : 15 zones par monde (DidiKaria, 7/12)
+# ---------------------------------------------------------------------------
+def recif():
+    gr = ciel(30, 22)
+    ile(gr, 26, 11, 3.5, 3)                         # îlot d'arrivée (est)
+    ile(gr, 16, 6, 4, 3)
+    ile(gr, 15, 16, 4.5, 3)
+    ile(gr, 4, 10, 3.5, 3.5)                        # îlot de l'œuf
+    gr.rect(28, 11, 29, 12, "=")
+    gr.rect(20, 7, 22, 7, "="); gr.rect(22, 7, 22, 9, ":"); gr[23, 9] = "="
+    gr.rect(20, 15, 22, 15, "="); gr.rect(22, 13, 22, 15, ":"); gr[23, 13] = "="
+    gr[13, 16] = "@"; gr[6, 11] = "@"               # portail de Kaël vers l'îlot de l'œuf
+    gr[17, 5] = "c"; gr[3, 9] = "c"
+    gr[5, 8] = "("                                  # (décor) touffe de brume
+    gr[5, 8] = "."
+    gr[16, 17] = "s"
+    entete = """
+# Monde 1 — Archipel de Brumevent : 14. Le Récif des nuages
+# PROPOSITION de Claude. Îlots, portail de Kaël, l'Œuf de nuage (quête du Nid).
+# piece: Récif des nuages ; 22 ; 20
+# piece: Îlot de l'œuf ; 4 ; 15
+lieu: Brumevent — Récif des nuages
+theme brumevent
+exterieur
+ambiance petales
+entree quai 27 11 gauche
+sortie 29 11 brumevent_quai recif
+sortie 29 12 brumevent_quai recif
+portail p4 13 16
+portail p4 6 11
+si portail_p4 tuile 13 16 &
+si portail_p4 tuile 6 11 &
+coffre recif_1 17 5 bv_coffre_recif Baie de brume
+examiner 3 9 bv_oeuf_ev
+si oeuf_pris tuile 3 9 .
+panneau 16 17 bv_stele_recif
+rencontre 15 6 corbeau
+rencontre 16 15 brume
+"""
+    ecrire("brumevent_recif", entete, gr, (27, 11), [(17, 5, "coffre"), (13, 16, "portail")])
+    acc = atteignables(gr, (6, 12))
+    assert any(c in acc for c in ((3, 10), (2, 9), (4, 9), (3, 8))), "récif : l'œuf"
+
+
+def nid():
+    gr = ciel(28, 22)
+    ile(gr, 12, 12, 11, 8)
+    gr.rect(23, 12, 27, 13, ",")
+    gr.rect(5, 5, 9, 8, "b")                        # le grand nid (branchages)
+    gr.rect(6, 6, 8, 7, ",")
+    gr[7, 6] = "s"                                  # l'oiseau de pierre ? non : statue du nid
+    for (x, y) in ((15, 6), (18, 16), (6, 16), (20, 9)):
+        gr[x, y] = "a"; gr[x, y + 1] = "A"
+    gr[4, 13] = "c"; gr[16, 18] = "c"
+    gr[13, 8] = "%"; gr[14, 8] = "%"
+    entete = """
+# Monde 1 — Archipel de Brumevent : 15. Le Nid des grands oiseaux
+# PROPOSITION de Claude. Rapporter l'Œuf de nuage au nid ; combat difficile.
+# piece: Grand nid ; 7 ; 3
+# piece: Sommet des falaises ; 13 ; 17
+lieu: Brumevent — Nid des grands oiseaux
+theme brumevent
+exterieur
+ambiance petales
+entree falaises 26 12 gauche
+sortie 27 12 brumevent_falaises nid
+sortie 27 13 brumevent_falaises nid
+examiner 7 6 bv_nid_ev
+coffre nid_1 4 13 bv_coffre_nid Plume de vent
+coffre nid_2 16 18 bv_coffre_nid_2 Graine de nuage
+panneau 13 8 bv_courant_nid
+rencontre 12 12 temple
+rencontre 18 6 corbeau
+"""
+    ecrire("brumevent_nid", entete, gr, (26, 12), [(4, 13, "coffre"), (6, 8, "nid")])
+
+
+def evenements_v018():
+    EVENEMENTS.append("""== bv_oeuf_ev
+arreter_si oeuf_pris
+dialogue bv_oeuf_trouve
+tuile 3 9 .
+objet Œuf de nuage
+drapeau oeuf_pris
+
+== bv_nid_ev
+dialogue_selon quete_nid bv_nid_merci bv_nid
+arreter_si quete_nid
+arreter_si_pas_objet Œuf de nuage
+retirer_objet Œuf de nuage
+dialogue bv_nid_rendu
+objet Plume de vent
+objet Plume de vent
+objet Graine de nuage
+drapeau quete_nid
+""")
+
+
 if __name__ == "__main__":
     quai(); village(); ilots(); falaises(); temple()
     auberge(); maison_pecheur(); phare(); jardins(); grotte()
     temple_courants(); temple_passerelles(); temple_sommet()
+    recif(); nid(); evenements_v018()
     evenements_quetes()
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cartes",
                      "evenements.txt")

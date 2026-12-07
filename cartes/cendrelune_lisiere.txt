@@ -9,6 +9,9 @@ ambiance lucioles
 au_chargement cl_arrivee
 entree arrivee 7 17 haut
 entree village 28 11 gauche
+entree clairiere 8 21 haut
+sortie 8 23 cendrelune_clairiere_lune lisiere
+sortie 9 23 cendrelune_clairiere_lune lisiere
 sortie 29 11 cendrelune_lueurval lisiere
 sortie 29 12 cendrelune_lueurval lisiere
 # APERÇU depuis la Zone de test uniquement
@@ -49,9 +52,9 @@ a.....RR......bb,,......aaaaa.
 A.....RR..,,,,,,,,bb.b..AAAAA.
 a.........,,,,,,,aaaa.aa.aaaaa
 A.b[.........bbb.AAAA.AA.AAAAA
-a.a.......;..aaaaa...aaa.aaaaa
-A.A.......bb.AAAAA...AAA.AAAAA
-aaaa.aaa.aaaa..aaaaaaaaaaaaaaa
-AAAA.AAA.AAAA..AAAAAAAAAAAAAAA
-a.aaaa.aa..aaa.a.a.aa....aaaaa
-A.AAAA.AA..AAA.A.A.AA....AAAAA
+a.a.....,,;..aaaaa...aaa.aaaaa
+A.A.....,,bb.AAAAA...AAA.AAAAA
+aaaa.aaa,,aaa..aaaaaaaaaaaaaaa
+AAAA.AAA,,AAA..AAAAAAAAAAAAAAA
+a.aaaa.a,,.aaa.a.a.aa....aaaaa
+A.AAAA.A,,.AAA.A.A.AA....AAAAA

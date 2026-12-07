@@ -1,0 +1,45 @@
+# Monde 2 — Forêt de Cendrelune : 10. La Grotte aux lucioles
+# PROPOSITION de Claude. Dalles : l'ordre des couleurs des champignons (vert,
+# bleu, or) indiqué par la plaque -> 2, 3, 1. Devinette f7 (statue).
+# piece: Grotte aux lucioles ; 14 ; 15
+# piece: Salle haute ; 8 ; 4
+lieu: Cendrelune — Grotte aux lucioles
+ambiance lucioles
+entree sous_bois 13 20 haut
+sortie 13 21 cendrelune_sous_bois grotte
+sortie 14 21 cendrelune_sous_bois grotte
+enigme 231 porte 6 7 ok cl_grotte_ok erreur cl_grotte_erreur
+si enigme_cendrelune_grotte_luciol tuile 6 7 O
+panneau 3 9 cl_plaque_grotte_l
+panneau 5 16 cl_dalle_or
+panneau 13 17 cl_dalle_vert
+panneau 21 16 cl_dalle_bleu
+coffre grotte_l1 8 3 cl_coffre_grotte_l Champignon doré
+coffre grotte_l2 22 9 cl_coffre_grotte_l2 Plume de vent
+examiner 24 10 cl_statue_grotte_ev
+rencontre 14 14 follets
+rencontre 20 11 foret
+
+== grille
+############################
+############################
+######,,,,,,,,,,,,,,########
+###.##,,c,,,,,,,;,,,########
+######,,,,,,;,,,,,,,########
+######,,,,,,,,,,,,,,########
+######,,,,,,,,,,,,,,,,,,,,,#
+######D####,,,,,,###########
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,q,,,,,,,,,,,,,,,,,,c,,,,#
+#,,,,,,,,,,######,,,,,,,s,,#
+#,,,,,,,,,,######,,,,,,,,,,#
+#,,,,,,,,,,######,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#####,,,,,,,,,,,,,,,,,,#####
+#####,,,;,,,,,,,,,,,,,,#####
+#####1,,,,,,,,,,,,,,,3,#####
+#####,,,,,,,,2,,,,,,,,,#####
+#####,,,,;,,,,,,,,;,,,,#####
+#####,,,,,,,,,,,,,,,,,,#####
+#####,,,,,,,,,,,,,,,,,,#####
+#############YY#############

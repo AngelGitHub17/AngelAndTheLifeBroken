@@ -1,0 +1,23 @@
+# Monde 2 — Forêt de Cendrelune : Intérieur — la maison d'Ambroise
+# PROPOSITION de Claude.
+# piece: Maison d'Ambroise ; 7 ; 8
+lieu: Cendrelune — Maison d'Ambroise
+theme cendrelune
+entree village 7 8 haut
+sortie 7 9 cendrelune_lueurval doyen
+panneau 2 2 cl_livres_doyen
+panneau 10 4 cl_bureau_doyen
+panneau 6 4 cl_table_doyen
+coffre doyen 11 7 cl_coffre_doyen Graine de nuage
+
+== grille
+##############
+##j####t###j##
+#eeemmmmmmmmv#
+#mmmmmmmmmmmm#
+#mmmmmTmmmddm#
+#mmmmmmmmmmmm#
+#mLmmmmmmmmmm#
+#mlmmmmmmmmcm#
+#mmmmmmmmmmmm#
+#######O######

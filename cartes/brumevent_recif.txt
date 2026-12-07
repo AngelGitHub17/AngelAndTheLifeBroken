@@ -1,0 +1,45 @@
+# Monde 1 — Archipel de Brumevent : 14. Le Récif des nuages
+# PROPOSITION de Claude. Îlots, portail de Kaël, l'Œuf de nuage (quête du Nid).
+# piece: Récif des nuages ; 22 ; 20
+# piece: Îlot de l'œuf ; 4 ; 15
+lieu: Brumevent — Récif des nuages
+theme brumevent
+exterieur
+ambiance petales
+entree quai 27 11 gauche
+sortie 29 11 brumevent_quai recif
+sortie 29 12 brumevent_quai recif
+portail p4 13 16
+portail p4 6 11
+si portail_p4 tuile 13 16 &
+si portail_p4 tuile 6 11 &
+coffre recif_1 17 5 bv_coffre_recif Baie de brume
+examiner 3 9 bv_oeuf_ev
+si oeuf_pris tuile 3 9 .
+panneau 16 17 bv_stele_recif
+rencontre 15 6 corbeau
+rencontre 16 15 brume
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~
+~~~~~~~~~~~~~~.....~~~~~~~~~~~
+~~~~~~~~~~~~~....c..~~~~~~~~~~
+~~~~~~~~~~~~.........~~~~~~~~~
+~~~...~~~~~~~.......==:~~~~~~~
+~~.....~~~~~~~.....~~~:~~~.~~~
+~..c....~~~~~~~~.~~~~~:=.....~
+~.......~~~~~~~~~~~~~~~.......
+~.....@.~~~~~~~~~~~~~~~.....==
+~~.....~~~~~~~~~~~~~~~~.....==
+~~~...~~~~~~~~~.~~~~~~:=.....~
+~~~~~~~~~~~~.......~~~:~~~.~~~
+~~~~~~~~~~~.........==:~~~~~~~
+~~~~~~~~~~~..@......~~~~~~~~~~
+~~~~~~~~~~~.....s...~~~~~~~~~~
+~~~~~~~~~~~~.......~~~~~~~~~~~
+~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

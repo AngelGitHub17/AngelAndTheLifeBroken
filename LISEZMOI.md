@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.17
+## Contenu de la démo technique v0.18
 
 | Élément | État |
 |---|---|
@@ -82,6 +82,7 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **Combats façon RPG d'action** (PROPOSITION) : chaque héros a son bouton (A, B, X, ou toucher sa carte) ; **Bond** (rebondir en appuyant au contact, jusqu'à 3 fois), **Frappe** (maintenir puis lâcher quand l'aura brille), **attaques d'équipe** (une boule d'énergie passe d'un héros à l'autre : appuyer sur le bouton de celui qui la reçoit) ; en défense, on **lit l'ennemi** : sauter par-dessus une ruée (et le contrer en retombant), riposter au contact d'un piqué, sauter l'onde au passage, renvoyer un projectile ; feintes | ✅ v0.17 |
 | **Choix des 3 héros** qui combattent : Menu → Équipe | ✅ v0.17 |
 | **Monde 2 : la Forêt de Cendrelune** (Léo) : nuit sans fin, 7 lieux dont le donjon de l'**Arbre-Cendre** (Racines, Cœur, Cime) ; Léo allume les braseros et brûle les ronces (mini-jeu de la flamme) ; énigme des lucioles ; 3 quêtes, 4 devinettes ; nouveaux ennemis (feux follets, loups de cendre, bêtes d'écorce), mini-boss Gardien d'écorce, boss Dévoreuse de lumière ; accès par le cercle de l'île du Cercle après la 1re ancre | ✅ v0.17 |
+| **15 zones par monde** (PROPOSITION) : la Forêt de Cendrelune passe de 7 à 15 cartes (maisons d'Ambroise, de la forge et de l'herboristerie, Clairière de la lune, Ruines des Veilleurs, Grotte aux lucioles, Lac d'argent, 4e salle du donjon : les Branches) ; Brumevent passe à 15 cartes (Récif des nuages, Nid des grands oiseaux) ; 3 nouvelles quêtes (Lanterne ancestrale, Écaille d'Odon, Œuf de nuage), 3 nouvelles devinettes (f6 à f8) | ✅ v0.18 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

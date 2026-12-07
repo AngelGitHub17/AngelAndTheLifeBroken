@@ -13,6 +13,8 @@ exterieur
 ambiance lucioles
 entree village 1 12 droite
 entree arbre 30 20 gauche
+entree lac 14 21 haut
+sortie 14 23 cendrelune_lac marais
 sortie 0 12 cendrelune_lueurval marais
 sortie 0 13 cendrelune_lueurval marais
 sortie 31 20 cendrelune_arbre_racines marais
@@ -52,7 +54,7 @@ rencontre 23 10 foret
 ~~~~~~~~~~.........~~~~~~~~~.~~~
 ~~~~~~~~~~.....<...+++++~~.....~
 ~~~~~~~~~~~.......~~~~~~~.......
-~~~~~~~~~~~~~~.~~~~~~~~~~.......
-~~~~~~~~~~~~~~~~~~~~~~~~~.......
-~~~~~~~~~~~~~~~~~~~~~~~~~~.....~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~
+~~~~~~~~~~~~~~+~~~~~~~~~~.......
+~~~~~~~~~~~~~~+~~~~~~~~~~.......
+~~~~~~~~~~~~~~+~~~~~~~~~~~.....~
+~~~~~~~~~~~~~~+~~~~~~~~~~~~~.~~~

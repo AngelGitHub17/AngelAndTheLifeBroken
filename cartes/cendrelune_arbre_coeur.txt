@@ -9,11 +9,11 @@ theme cendrelune
 ambiance ames
 au_chargement cl_coeur_arrivee
 entree racines 3 18 droite
-entree cime 24 2 gauche
+entree branches 24 2 gauche
 sortie 2 18 cendrelune_arbre_racines coeur
 enigme 3421 porte 13 3 ok cl_dalles_ok erreur cl_dalles_erreur
 si enigme_cendrelune_arbre_coeur tuile 13 3 O
-sortie 25 2 cendrelune_arbre_cime coeur
+sortie 25 2 cendrelune_arbre_branches coeur
 examiner 13 1 cl_plaque_coeur
 si_pas gardien_ecorce_vaincu rencontre 13 11 gardien_ecorce cl_gardien_ecorce_ev
 

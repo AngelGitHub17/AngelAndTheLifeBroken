@@ -36,3 +36,25 @@ Il faut maintenir le stylet sur la braise (ou A) : elle chauffe. On lâche quand
 ## Ennemis
 
 Feu follet d'ombre (projectiles, piqués), Loup de cendre (ruées avec feintes), Bête d'écorce (ruées, ondes), Gardien d'écorce (mini-boss), Dévoreuse de lumière (boss : les 4 types d'attaques).
+
+## v0.18 : 15 zones (demande du 7/12 : « chaque monde doit faire au moins 12 à 15 zones/maps »)
+
+Toutes les nouveautés sont des **PROPOSITIONS** à valider. Plan : `conception/cendrelune_plan.png`.
+
+| # | Zone | Accès | Contenu |
+|---|------|-------|---------|
+| 5 | Maison d'Ambroise | porte nord-ouest de Lueurval | registres des Veilleurs, carte de la forêt (indice : la tour des ruines), coffre |
+| 6 | Forge de Brune | porte nord-est de Lueurval | foyer, enclume, coffre |
+| 7 | Herboristerie d'Iris | porte sud-ouest de Lueurval | bocaux, plantes, champignon (le cueillir), coffre |
+| 8 | Clairière de la lune | sortie sud de la Lisière | ermite **Sélène** (devinette f6), autel, 4 pierres levées, 2 combats |
+| 9 | Ruines des Veilleurs | sortie ouest du Sous-bois | **2 braseros** ouvrent la vieille tour → **Lanterne ancestrale** ; ronces ; 2 combats |
+| 10 | Grotte aux lucioles | sortie nord du Sous-bois | énigme des dalles (code 231), statue (devinette f7), 2 coffres |
+| 11 | Lac d'argent | nénuphars au sud du Marais | pêcheur **Odon**, l'**Écaille d'argent** sur l'îlot, stèle (devinette f8) |
+| 14 | Donjon 3 — les Branches | entre le Cœur et la Cime | planchers au-dessus du vide, ronces, 2 combats, 2 coffres |
+
+Nouvelles quêtes :
+- **La lanterne du premier Veilleur** : la statue de Lueurval a perdu sa lanterne → elle est dans la vieille tour des Ruines.
+- **Le porte-bonheur d'Odon** : rapporter l'Écaille d'argent trouvée sur l'îlot de l'est du lac.
+
+Le donjon de l'Arbre-Cendre compte maintenant **4 salles** (Racines → Cœur → Branches → Cime).
+Durée estimée du monde 2 : environ 6 h 30 à 7 h, si l'on fait tout.

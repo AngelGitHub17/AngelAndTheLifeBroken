@@ -1,0 +1,51 @@
+# Monde 2 — Forêt de Cendrelune : 9. Les Ruines des Veilleurs
+# PROPOSITION de Claude. Deux braseros ouvrent la vieille tour ; la Lanterne
+# ancestrale (quête d'Ambroise) y attend.
+# piece: Ruines des Veilleurs ; 14 ; 20
+# piece: Vieille tour ; 13 ; 10
+lieu: Cendrelune — Ruines des Veilleurs
+theme cendrelune
+exterieur
+ambiance lucioles
+entree sous_bois 28 6 gauche
+sortie 29 6 cendrelune_sous_bois ruines
+sortie 29 7 cendrelune_sous_bois ruines
+brasero ruines_g 6 17 cl_ruines_g
+si brasero_ruines_g tuile 6 17 >
+brasero ruines_d 21 17 cl_ruines_d
+si brasero_ruines_d tuile 21 17 >
+brasero ronces_ruines 4 12 cl_ronces_ruines cl_ronces_deja
+si brasero_ronces_ruines tuile 4 12 .
+si brasero_ruines_g si brasero_ruines_d tuile 13 15 O
+coffre ruines_lanterne 13 8 cl_coffre_lanterne_ancestrale Lanterne ancestrale
+coffre ruines_ronces 3 13 cl_coffre_ruines Graine de nuage
+panneau 16 7 cl_statue_ruines
+panneau 10 12 cl_souche_ruines
+rencontre 14 19 meute
+rencontre 22 10 sous_bois
+
+== grille
+aaaaaaa.aaaaaaa.a.aaaa.aa.aa..
+AAAAAAA.AAAAAAA.A.AAAA.AA.AA..
+aaaaaaaaa.aaaaaaa..aaaaaaaaa.a
+AAAAAAAAA.AAAAAAA..AAAAAAAAA.A
+a.aaaaaabbbbbb.bbbbba.a.a.aaa.
+A.AAAAAA###########.A.A.A.AAA.
+aaaaaab.#.........#.,,,,,,,,,,
+AAAAAA..#.......s.#.,,,,,,,,,,
+aaaab...#....c....#.,,..baaa.a
+AAAA....#.........#.,,...AAA.A
+..aa....#.........#.,,...a.aaa
+..AA....#.........#.,,...A.AAA
+aaa.]...#.[.......#.,,....aaaa
+AAAc....#.........#.....]bAAAA
+.aaa....#.........#......aaaaa
+.AAA....#####D#####......AAAAA
+aaaa....................aaaaaa
+AAAA.b<..............<.bAAAAAA
+aa.aaaa................a.aaaaa
+AA.AAAAbb............b.A.AAAAA
+.aaaaaaaaaa..a.aa.aaaaaaaaa..a
+.AAAAAAAAAA..A.AA.AAAAAAAAA..A
+.aa.aaaaaa.aaa..aaaaaaaaaa.aaa
+.AA.AAAAAA.AAA..AAAAAAAAAA.AAA

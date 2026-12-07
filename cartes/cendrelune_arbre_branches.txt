@@ -1,0 +1,42 @@
+# Monde 2 — Forêt de Cendrelune : Donjon 3 — Les Branches
+# PROPOSITION de Claude. Planchers de branches au-dessus du vide, ronces, combats.
+# piece: Branches basses ; 5 ; 19
+# piece: Branches hautes ; 17 ; 0
+lieu: Cendrelune — Arbre-Cendre : les Branches
+theme cendrelune
+ambiance ames
+entree coeur 2 16 droite
+entree cime 27 15 gauche
+sortie 1 16 cendrelune_arbre_coeur branches
+sortie 28 15 cendrelune_arbre_cime branches
+brasero ronces_branches 15 11 cl_ronces_branches cl_ronces_deja
+si brasero_ronces_branches tuile 15 11 .
+si brasero_ronces_branches tuile 15 12 .
+si brasero_ronces_branches tuile 16 11 .
+si brasero_ronces_branches tuile 16 12 .
+coffre branches_1 13 8 cl_coffre_branches Champignon doré
+coffre branches_2 22 2 cl_coffre_branches_2 Plume de vent
+rencontre 9 13 meute
+rencontre 25 9 sous_bois
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmmmmmmc~~~~~~~
+~~~~~~~~~~~~mmmmmmmmmmm~~~~~~~
+~~~~~~~~~~~~mm~~~~mm~~~~~~~~~~
+~~~~~~~~~~~~mm~~~~mmmmmmmmmm~~
+~~~~~~~~~~~~mm~~~~mmmmmmmmmm~~
+~~~~~~~~~~~~mm~~~~mmm~~~mmm~~~
+~~~~~~~~~~~~mc~~~~mmm~~~mmm~~~
+~~~~~~~~~~~~~~~~~~mmm~~~mmm~~~
+~~~~~~~~~~~~~~~~~~mmm~~~mmm~~~
+~~~~~~~~mmmmmmm]]mmmm~~~mmm~~~
+~~~~~~~~mmmmmmm]]mmmm~~~mmm~~~
+~~~~~~~~mmm~~~~~~~~~~~~~mmm~~~
+~~~~~~~~mmm~~~~~~~~~~~~~mmmmm~
+~mmmmSmmmmm~~~~~~~~~~~~~mmmmY~
+~Ymmmmmmmmm~~~~~~~~~~~~~mmmmm~
+~mmmmmmmmmm~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -12,6 +12,12 @@ entree lisiere 1 14 droite
 entree sous_bois 15 1 bas
 entree marais 30 14 gauche
 entree fete 15 15 bas
+entree doyen 7 9 bas
+entree forge 23 9 bas
+entree herbes 6 22 bas
+sortie 7 8 cendrelune_maison_doyen village
+sortie 23 8 cendrelune_forge village
+sortie 6 21 cendrelune_herboristerie village
 sortie 0 14 cendrelune_lisiere village
 sortie 0 15 cendrelune_lisiere village
 sortie 15 0 cendrelune_sous_bois village
@@ -32,11 +38,8 @@ examiner 3 16 cl_champi_2
 si champi_2 tuile 3 16 .
 examiner 28 9 cl_champi_3
 si champi_3 tuile 28 9 .
-panneau 7 8 cl_porte_doyen
-panneau 23 8 cl_porte_forge
-panneau 6 21 cl_porte_herbes
 panneau 24 21 cl_porte_tim
-panneau 12 12 cl_statue_veilleur
+examiner 12 12 cl_statue_village_ev
 panneau 11 10 cl_lanterne_village
 
 == grille
@@ -48,7 +51,7 @@ aa.a.a.aabb....,,.....bbaaa.aa.a
 AA.A.A.AA......,,.......AAA.AA.A
 a.aaUUUUUU.....,,....UUUUUUaaaaa
 A.AAUUUUUU.....,,....UUUUUUAAAAA
-.a.aZIZDIZ.....,,....ZIDZIZ.b...
+.a.aZIZOIZ.....,,....ZIOZIZ.b...
 .A.A...........,,...........;...
 aaaa.......|...,,...|........aaa
 AAAA...........,,............AAA
@@ -61,7 +64,7 @@ AAA............,,.............AA
 .aaa.......|...,,...|........aa.
 .AAAUUUUU......,,.....UUUUU..AA.
 a.a.UUUUU......,,.....UUUUU.aaaa
-A.A.ZIDIZ......,,.....ZIDIZ.AAAA
+A.A.ZIOIZ......,,.....ZIDIZ.AAAA
 aaaaaa.........,,.........a;aa.a
 AAAAAAbbb......,,.......b.AbAA.A
 .aaaaa.aa|a....,,.....a|aaaaaa..

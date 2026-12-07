@@ -308,6 +308,7 @@ int ui_perso_par_nom(const char *nom)
         { "Veilleur Ambroise", P_HABITANT }, { "Forgeronne Brune", P_HABITANT },
         { "Herboriste Iris", P_HABITANT }, { "Petit Tim", P_HABITANT },
         { "Conteur Gaspard", P_HABITANT }, { "Veilleur", P_HABITANT },
+        { "Ermite Sélène", P_HABITANT }, { "Pêcheur Odon", P_HABITANT },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++)
         if (strcmp(nom, T[i].nom) == 0)

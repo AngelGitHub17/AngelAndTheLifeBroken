@@ -1,0 +1,41 @@
+# Monde 1 — Archipel de Brumevent : 15. Le Nid des grands oiseaux
+# PROPOSITION de Claude. Rapporter l'Œuf de nuage au nid ; combat difficile.
+# piece: Grand nid ; 7 ; 3
+# piece: Sommet des falaises ; 13 ; 17
+lieu: Brumevent — Nid des grands oiseaux
+theme brumevent
+exterieur
+ambiance petales
+entree falaises 26 12 gauche
+sortie 27 12 brumevent_falaises nid
+sortie 27 13 brumevent_falaises nid
+examiner 7 6 bv_nid_ev
+coffre nid_1 4 13 bv_coffre_nid Plume de vent
+coffre nid_2 16 18 bv_coffre_nid_2 Graine de nuage
+panneau 13 8 bv_courant_nid
+rencontre 12 12 temple
+rencontre 18 6 corbeau
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~.~~~~~~~~~~~~~~~
+~~~~~bbbbb........~~~~~~~~~~
+~~~~~b,s,b.....a....~~~~~~~~
+~~~~.b,,,b.....A.....~~~~~~~
+~~~..bbbbb...%%.......~~~~~~
+~~..................a..~~~~~
+~~..................A..~~~~~
+~~.....................~~~~~
+~......................,,,,,
+~~..c..................,,,,,
+~~.....................~~~~~
+~~.....................~~~~~
+~~~...a...........a...~~~~~~
+~~~~..A...........A..~~~~~~~
+~~~~~...........c...~~~~~~~~
+~~~~~~~...........~~~~~~~~~~
+~~~~~~~~~~~~.~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

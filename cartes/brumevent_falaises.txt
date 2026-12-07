@@ -11,6 +11,9 @@ exterieur
 entree ilots 2 12 droite
 entree temple 15 3 bas
 entree grotte 24 19 haut
+entree nid 30 12 gauche
+sortie 31 12 brumevent_nid falaises
+sortie 31 13 brumevent_nid falaises
 sortie 24 20 brumevent_grotte falaises
 examiner 20 8 bv_herbe_falaises
 si ancre_1 si_pas chapeau_2 tuile 10 16 )
@@ -58,8 +61,8 @@ panneau 12 11 bv_stele_falaises
 ~~~..ff..A.....,,.............~~
 ~~~............,,.............~~
 ~~..........s..,,..............~
-==,,,,,,,,,,,,,,,,,,,,,,,......~
-==,,,,,,,,,,,,,,,,,,,,,,,WW....~
+==,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+==,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ~~.......................WW....~
 ~~~.......ff..................~~
 ~~~...WW......................~~

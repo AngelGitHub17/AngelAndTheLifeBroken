@@ -140,6 +140,7 @@ def lisiere():
     clairiere(gr, 7, 15, 5.5, 4.5)                  # clairière d'arrivée
     clairiere(gr, 20, 11, 6, 4)
     chemin(gr, [(10, 15), (16, 15), (16, 11), (29, 11)], large=2)
+    chemin(gr, [(8, 18), (8, 23)], large=2)          # vers la Clairière de la lune
     for (x, y) in ((6, 14), (7, 14), (6, 15), (7, 15)):
         gr[x, y] = "R"
     for (x, y) in ((4, 12), (10, 18), (19, 8), (23, 13)):
@@ -158,6 +159,9 @@ ambiance lucioles
 au_chargement cl_arrivee
 entree arrivee 7 17 haut
 entree village 28 11 gauche
+entree clairiere 8 21 haut
+sortie 8 23 cendrelune_clairiere_lune lisiere
+sortie 9 23 cendrelune_clairiere_lune lisiere
 sortie 29 11 cendrelune_lueurval lisiere
 sortie 29 12 cendrelune_lueurval lisiere
 # APERÇU depuis la Zone de test uniquement
@@ -184,6 +188,7 @@ def lueurval():
     maison(gr, 22, 19, 5, porte=24)                 # maison de Tim
     for (x, y) in ((7, 9), (23, 9), (6, 22), (24, 22)):
         gr[x, y] = "."                              # devant les portes
+    gr[7, 8] = "O"; gr[23, 8] = "O"; gr[6, 21] = "O"
     for (x, y) in ((11, 10), (20, 10), (11, 18), (20, 18), (6, 12), (26, 12), (9, 24), (23, 24)):
         gr[x, y] = "|"
     gr[18, 16] = "S"
@@ -213,6 +218,12 @@ entree lisiere 1 14 droite
 entree sous_bois 15 1 bas
 entree marais 30 14 gauche
 entree fete 15 15 bas
+entree doyen 7 9 bas
+entree forge 23 9 bas
+entree herbes 6 22 bas
+sortie 7 8 cendrelune_maison_doyen village
+sortie 23 8 cendrelune_forge village
+sortie 6 21 cendrelune_herboristerie village
 sortie 0 14 cendrelune_lisiere village
 sortie 0 15 cendrelune_lisiere village
 sortie 15 0 cendrelune_sous_bois village
@@ -223,11 +234,8 @@ si ancre_2 si_pas cendrelune_fete_vue au_chargement cl_fete
 %s
 %s
 %s
-panneau 7 8 cl_porte_doyen
-panneau 23 8 cl_porte_forge
-panneau 6 21 cl_porte_herbes
 panneau 24 21 cl_porte_tim
-panneau 12 12 cl_statue_veilleur
+examiner 12 12 cl_statue_village_ev
 panneau 11 10 cl_lanterne_village
 """ % (b, "\n".join(lignes), "\n".join(champignon(n, x, y, gr) for (n, x, y) in ((2, 3, 16), (3, 28, 9))))
     ecrire("cendrelune_lueurval", entete, gr, (1, 14), [(15, 0, "nord"), (31, 14, "est"), (17, 12, "grand feu"), (18, 16, "cristal")])
@@ -241,6 +249,8 @@ def sous_bois():
     clairiere(gr, 6, 6, 3.5, 3)
     chemin(gr, [(5, 16), (5, 9)], large=2)
     chemin(gr, [(24, 18), (24, 22)], large=2)
+    chemin(gr, [(4, 6), (0, 6)], large=2)            # vers les Ruines des Veilleurs
+    chemin(gr, [(20, 4), (23, 4), (23, 0)], large=2)  # vers la Grotte aux lucioles
     gr[27, 23] = "c"                                # coffre de la clairière
     gr[6, 5] = "c"
     r1 = ronces("sb1", [(5, 12), (6, 12)])
@@ -269,8 +279,14 @@ theme cendrelune
 exterieur
 ambiance lucioles
 entree village 15 30 haut
+entree ruines 1 6 droite
+entree grotte 23 1 bas
 sortie 15 31 cendrelune_lueurval sous_bois
 sortie 16 31 cendrelune_lueurval sous_bois
+sortie 0 6 cendrelune_ruines sous_bois
+sortie 0 7 cendrelune_ruines sous_bois
+sortie 23 0 cendrelune_grotte_lucioles sous_bois
+sortie 24 0 cendrelune_grotte_lucioles sous_bois
 %s
 %s
 %s
@@ -321,6 +337,8 @@ def marais():
     EVENEMENTS[-3] = EVENEMENTS[-3].replace("== cl_marais_1\ntuile 12 5 >\n", "== cl_marais_1\n") + "tuile 12 5 >\n"
     EVENEMENTS[-1] = EVENEMENTS[-1].replace("== cl_marais_3\ntuile 25 8 >\n", "== cl_marais_3\n") + "tuile 25 8 >\n"
     gr[31, 20] = "."; gr[31, 21] = "."
+    for y in range(20, 24):
+        gr[14, y] = "+"                             # nénuphars vers le Lac d'argent
     gr[2, 9] = "s"                                  # stèle des lucioles
     for (x, y) in ((13, 7), (25, 12)):
         gr[x, y] = ";"
@@ -340,6 +358,8 @@ exterieur
 ambiance lucioles
 entree village 1 12 droite
 entree arbre 30 20 gauche
+entree lac 14 21 haut
+sortie 14 23 cendrelune_lac marais
 sortie 0 12 cendrelune_lueurval marais
 sortie 0 13 cendrelune_lueurval marais
 sortie 31 20 cendrelune_arbre_racines marais
@@ -438,11 +458,11 @@ theme cendrelune
 ambiance ames
 au_chargement cl_coeur_arrivee
 entree racines 3 18 droite
-entree cime 24 2 gauche
+entree branches 24 2 gauche
 sortie 2 18 cendrelune_arbre_racines coeur
 enigme 3421 porte 13 3 ok cl_dalles_ok erreur cl_dalles_erreur
 si enigme_cendrelune_arbre_coeur tuile 13 3 O
-sortie 25 2 cendrelune_arbre_cime coeur
+sortie 25 2 cendrelune_arbre_branches coeur
 examiner 13 1 cl_plaque_coeur
 si_pas gardien_ecorce_vaincu rencontre 13 11 gardien_ecorce cl_gardien_ecorce_ev
 """
@@ -463,7 +483,7 @@ def arbre_cime():
     gr[19, 14] = "S"
     gr.rect(10, 9, 12, 16, "k")
     entete = """
-# Monde 2 — Forêt de Cendrelune : Donjon 3 — La Cime (fin)
+# Monde 2 — Forêt de Cendrelune : Donjon 4 — La Cime (fin)
 # PROPOSITION de Claude. Porte : Clé de braise. Boss : la Dévoreuse de lumière.
 # piece: Antichambre ; 11 ; 13
 # piece: Cime (ancre d'ombre) ; 11 ; 6
@@ -471,8 +491,8 @@ lieu: Cendrelune — Arbre-Cendre : la Cime
 theme cendrelune
 ambiance ames
 au_chargement cl_cime_arrivee
-entree coeur 3 16 droite
-sortie 2 16 cendrelune_arbre_coeur cime
+entree branches 3 16 droite
+sortie 2 16 cendrelune_arbre_branches cime
 %s
 si_pas ancre_2 rencontre 11 5 devoreuse cl_devoreuse_vaincue
 si ancre_2 tuile 11 3 -
@@ -583,9 +603,307 @@ drapeau lanterne_tim_prise
 """)
 
 
+# ---------------------------------------------------------------------------
+# v0.18 : « chaque monde doit faire au moins 12 à 15 zones/maps » (DidiKaria, 7/12)
+# ---------------------------------------------------------------------------
+def interieur(nom, titre, lieu, w, h, entree_village, retour, objets, contenu, pieces):
+    gr = Grille(w, h, "m")
+    gr[w // 2, h - 1] = "O"
+    for x in (2, w - 3):
+        gr[x, 1] = "j"
+    gr[w // 2, 1] = "t"
+    for (x, y, c) in objets:
+        gr[x, y] = c
+    entete = """
+# Monde 2 — Forêt de Cendrelune : %s
+# PROPOSITION de Claude.
+%s
+lieu: %s
+theme cendrelune
+entree village %d %d haut
+sortie %d %d cendrelune_lueurval %s
+%s
+""" % (titre, "\n".join("# piece: %s ; %d ; %d" % p for p in pieces), lieu, w // 2, h - 2, w // 2, h - 1,
+       retour, contenu)
+    ecrire(nom, entete, gr, (w // 2, h - 2), [(w // 2, h - 1, "porte")])
+
+
+def maisons_village():
+    interieur("cendrelune_maison_doyen", "Intérieur — la maison d'Ambroise", "Cendrelune — Maison d'Ambroise",
+              14, 10, None, "doyen",
+              [(1, 2, "e"), (2, 2, "e"), (3, 2, "e"), (10, 4, "d"), (11, 4, "d"), (2, 6, "L"), (2, 7, "l"),
+               (11, 7, "c"), (6, 4, "T"), (12, 2, "v")],
+              "panneau 2 2 cl_livres_doyen\npanneau 10 4 cl_bureau_doyen\npanneau 6 4 cl_table_doyen\n"
+              "coffre doyen 11 7 cl_coffre_doyen Graine de nuage",
+              [("Maison d'Ambroise", 7, 8)])
+    interieur("cendrelune_forge", "Intérieur — la forge de Brune", "Cendrelune — Forge",
+              14, 10, None, "forge",
+              [(2, 3, ">"), (3, 3, "X"), (6, 4, "X"), (7, 4, "X"), (11, 3, "o"), (12, 3, "o"), (11, 7, "c"),
+               (1, 6, "e"), (1, 7, "e")],
+              "panneau 2 3 cl_foyer_forge\npanneau 6 4 cl_enclume\npanneau 1 6 cl_outils_forge\n"
+              "coffre forge 11 7 cl_coffre_forge Champignon doré",
+              [("Forge", 7, 8)])
+    interieur("cendrelune_herboristerie", "Intérieur — l'herboristerie d'Iris", "Cendrelune — Herboristerie",
+              14, 10, None, "herbes",
+              [(1, 2, "e"), (2, 2, "e"), (11, 2, "e"), (12, 2, "e"), (2, 5, "v"), (3, 5, "v"), (11, 6, "v"),
+               (6, 4, "T"), (7, 4, "T"), (12, 7, "c"), (1, 7, ";")],
+              "panneau 1 2 cl_bocaux\npanneau 6 4 cl_table_iris\npanneau 2 5 cl_plantes_iris\n"
+              "coffre herbes 12 7 cl_coffre_herbes Baie de brume\n" + champignon(6, 1, 7),
+              [("Herboristerie", 7, 8)])
+
+
+def clairiere_lune():
+    gr, rnd = foret(30, 22, 11)
+    clairiere(gr, 15, 11, 10, 7)
+    chemin(gr, [(8, 0), (8, 5), (15, 5)], large=2)
+    for (x, y) in ((14, 10), (15, 10), (14, 11), (15, 11)):
+        gr[x, y] = "R"                              # l'autel de la lune
+    for (x, y) in ((10, 8), (20, 8), (10, 14), (20, 14)):
+        gr[x, y] = "s"                              # quatre pierres levées
+    gr[24, 11] = "c"
+    for (x, y) in ((7, 11), (22, 15), (18, 6)):
+        gr[x, y] = ";"
+    gr[11, 16] = "|"
+    entete = """
+# Monde 2 — Forêt de Cendrelune : 8. La Clairière de la lune
+# PROPOSITION de Claude. L'ermite Sélène, l'autel de la lune (devinette f6).
+# piece: Clairière de la lune ; 15 ; 16
+# piece: Autel ; 15 ; 9
+lieu: Cendrelune — Clairière de la lune
+theme cendrelune
+exterieur
+ambiance lucioles
+entree lisiere 8 1 bas
+sortie 8 0 cendrelune_lisiere clairiere
+sortie 9 0 cendrelune_lisiere clairiere
+pnj selene P_HABITANT 17 12 gauche evenement cl_selene_ev
+examiner 10 8 cl_pierre_levee
+examiner 20 8 cl_pierre_levee
+examiner 10 14 cl_pierre_levee
+examiner 20 14 cl_pierre_levee
+coffre lune 24 11 cl_coffre_lune Plume de vent
+panneau 11 16 cl_lanterne_lune
+rencontre 13 15 loups
+rencontre 22 9 follets
+"""
+    ecrire("cendrelune_clairiere_lune", entete, gr, (8, 1), [(24, 11, "coffre"), (17, 12, "ermite")])
+
+
+def ruines():
+    gr, rnd = foret(30, 24, 12)
+    clairiere(gr, 14, 12, 11, 8)
+    chemin(gr, [(29, 6), (20, 6), (20, 12)], large=2)
+    # la vieille tour de guet : murs de pierre en ruine
+    gr.mur(8, 5, 18, 5); gr.mur(8, 5, 8, 15); gr.mur(18, 5, 18, 15); gr.mur(8, 15, 18, 15)
+    gr[13, 15] = "D"                                # grille scellée (deux braseros)
+    for (x, y) in ((8, 9), (18, 11), (11, 5)):
+        gr[x, y] = "."                              # brèches dans les murs ? non : décor
+        gr[x, y] = "#"
+    gr[13, 8] = "c"                                 # la lanterne ancestrale
+    gr[10, 12] = "["; gr[16, 7] = "s"
+    b1 = brasero(gr, "ruines_g", 6, 17, "cl_ruines_g", (), "dialogue_selon brasero_ruines_d cl_ruines_deux cl_ruines_un\narreter_si_pas brasero_ruines_d\ntuile 13 15 O\n")
+    b2 = brasero(gr, "ruines_d", 21, 17, "cl_ruines_d", (), "dialogue_selon brasero_ruines_g cl_ruines_deux cl_ruines_un\narreter_si_pas brasero_ruines_g\ntuile 13 15 O\n")
+    for (x, y) in ((4, 12), (24, 13)):
+        gr[x, y] = "]"
+    r = ronces("ruines", [(4, 12)])
+    gr[3, 13] = "c"
+    entete = """
+# Monde 2 — Forêt de Cendrelune : 9. Les Ruines des Veilleurs
+# PROPOSITION de Claude. Deux braseros ouvrent la vieille tour ; la Lanterne
+# ancestrale (quête d'Ambroise) y attend.
+# piece: Ruines des Veilleurs ; 14 ; 20
+# piece: Vieille tour ; 13 ; 10
+lieu: Cendrelune — Ruines des Veilleurs
+theme cendrelune
+exterieur
+ambiance lucioles
+entree sous_bois 28 6 gauche
+sortie 29 6 cendrelune_sous_bois ruines
+sortie 29 7 cendrelune_sous_bois ruines
+%s
+%s
+%s
+si brasero_ruines_g si brasero_ruines_d tuile 13 15 O
+coffre ruines_lanterne 13 8 cl_coffre_lanterne_ancestrale Lanterne ancestrale
+coffre ruines_ronces 3 13 cl_coffre_ruines Graine de nuage
+panneau 16 7 cl_statue_ruines
+panneau 10 12 cl_souche_ruines
+rencontre 14 19 meute
+rencontre 22 10 sous_bois
+""" % (b1, b2, r)
+    ecrire("cendrelune_ruines", entete, gr, (28, 6), [(6, 17, "brasero g"), (21, 17, "brasero d")])
+    verif(gr, (28, 6), [(13, 8), (3, 13)], "ruines", [(13, 15, "O"), (4, 12, ".")])
+
+
+def grotte_lucioles():
+    gr = Grille(28, 22, ",")
+    for (x0, y0, x1, y1) in ((1, 2, 5, 6), (20, 2, 26, 5), (1, 14, 4, 20), (23, 14, 26, 20), (11, 10, 16, 12)):
+        gr.rect(x0, y0, x1, y1, "#")
+    gr[13, 21] = "Y"; gr[14, 21] = "Y"
+    gr.mur(1, 7, 10, 7); gr.mur(17, 7, 26, 7)
+    gr[6, 7] = "D"
+    gr[5, 16] = "1"; gr[13, 17] = "2"; gr[21, 16] = "3"
+    gr[3, 9] = "q"
+    for (x, y) in ((8, 15), (18, 18), (12, 4), (16, 3), (9, 18)):
+        gr[x, y] = ";"
+    gr[3, 3] = "."
+    gr[8, 3] = "c"; gr[22, 9] = "c"
+    gr[24, 10] = "s"
+    entete = """
+# Monde 2 — Forêt de Cendrelune : 10. La Grotte aux lucioles
+# PROPOSITION de Claude. Dalles : l'ordre des couleurs des champignons (vert,
+# bleu, or) indiqué par la plaque -> 2, 3, 1. Devinette f7 (statue).
+# piece: Grotte aux lucioles ; 14 ; 15
+# piece: Salle haute ; 8 ; 4
+lieu: Cendrelune — Grotte aux lucioles
+ambiance lucioles
+entree sous_bois 13 20 haut
+sortie 13 21 cendrelune_sous_bois grotte
+sortie 14 21 cendrelune_sous_bois grotte
+enigme 231 porte 6 7 ok cl_grotte_ok erreur cl_grotte_erreur
+si enigme_cendrelune_grotte_luciol tuile 6 7 O
+panneau 3 9 cl_plaque_grotte_l
+panneau 5 16 cl_dalle_or
+panneau 13 17 cl_dalle_vert
+panneau 21 16 cl_dalle_bleu
+coffre grotte_l1 8 3 cl_coffre_grotte_l Champignon doré
+coffre grotte_l2 22 9 cl_coffre_grotte_l2 Plume de vent
+examiner 24 10 cl_statue_grotte_ev
+rencontre 14 14 follets
+rencontre 20 11 foret
+"""
+    ecrire("cendrelune_grotte_lucioles", entete, gr, (13, 20), [(5, 16, "dalle 1"), (21, 16, "dalle 3"), (22, 9, "coffre")])
+    verif(gr, (13, 20), [(8, 3)], "grotte aux lucioles", [(6, 7, "O")])
+
+
+def lac():
+    gr = Grille(30, 24, "~")
+    gr.rect(0, 0, 29, 23, "~")
+    for y in range(24):
+        for x in range(30):
+            if ((x - 15) / 13) ** 2 + ((y - 4) / 5) ** 2 <= 1:
+                gr[x, y] = "."                      # rive nord (arrivée)
+            if ((x - 6) / 5) ** 2 + ((y - 18) / 4) ** 2 <= 1:
+                gr[x, y] = "."                      # rive ouest
+            if ((x - 23) / 5.5) ** 2 + ((y - 17) / 4.5) ** 2 <= 1:
+                gr[x, y] = "."                      # îlot de l'est
+    gr.rect(14, 0, 15, 1, "+")
+    for (x, y) in ((8, 9), (8, 10), (8, 11), (8, 12), (8, 13), (8, 14), (17, 9), (18, 10), (18, 11), (18, 12),
+                   (19, 12), (19, 13)):
+        gr[x, y] = "+"
+    gr[17, 10] = "+"
+    for (x, y) in ((4, 4), (26, 4), (3, 18), (25, 20)):
+        gr[x, y] = "a"; gr[x, y + 1] = "A"
+    gr[8, 18] = "|"; gr[24, 15] = "c"; gr[3, 21] = "c"
+    gr[12, 3] = "s"
+    entete = """
+# Monde 2 — Forêt de Cendrelune : 11. Le Lac d'argent
+# PROPOSITION de Claude. Le pêcheur Odon (quête de l'écaille d'argent), devinette f8.
+# piece: Rive nord ; 15 ; 7
+# piece: Rive ouest ; 6 ; 22
+# piece: Îlot de l'est ; 23 ; 21
+lieu: Cendrelune — Lac d'argent
+theme cendrelune
+exterieur
+ambiance lucioles
+entree marais 14 1 bas
+sortie 14 0 cendrelune_marais lac
+sortie 15 0 cendrelune_marais lac
+pnj odon P_HABITANT 9 5 bas evenement cl_odon_ev
+coffre lac_ilot 24 15 cl_coffre_lac Champignon doré
+coffre lac_ouest 3 21 cl_coffre_lac_ouest Graine de nuage
+panneau 8 18 cl_lanterne_lac
+examiner 12 3 cl_stele_lac_ev
+examiner 22 19 cl_ecaille_ev
+rencontre 20 4 foret
+rencontre 6 18 loups
+"""
+    ecrire("cendrelune_lac", entete, gr, (14, 1), [(24, 15, "coffre île"), (3, 21, "coffre ouest"), (22, 19, "écaille")])
+
+
+def arbre_branches():
+    gr = Grille(30, 20, "~")
+    gr.rect(0, 0, 29, 19, "~")
+    # de grosses branches (planchers) au-dessus du vide, à l'intérieur de l'arbre
+    for (x0, y0, x1, y1) in ((1, 15, 8, 17), (8, 11, 10, 17), (10, 11, 20, 12), (18, 5, 20, 12),
+                             (20, 5, 27, 6), (12, 2, 22, 3), (12, 3, 13, 8), (18, 3, 19, 5), (24, 6, 26, 14), (24, 14, 28, 16)):
+        gr.rect(x0, y0, x1, y1, "m")
+    gr[1, 16] = "Y"; gr[28, 15] = "Y"
+    gr.rect(15, 11, 16, 12, "]")
+    r = ronces("branches", [(15, 11), (15, 12), (16, 11), (16, 12)])
+    gr[13, 8] = "c"
+    gr[22, 2] = "c"
+    gr[5, 15] = "S"
+    entete = """
+# Monde 2 — Forêt de Cendrelune : Donjon 3 — Les Branches
+# PROPOSITION de Claude. Planchers de branches au-dessus du vide, ronces, combats.
+# piece: Branches basses ; 5 ; 19
+# piece: Branches hautes ; 17 ; 0
+lieu: Cendrelune — Arbre-Cendre : les Branches
+theme cendrelune
+ambiance ames
+entree coeur 2 16 droite
+entree cime 27 15 gauche
+sortie 1 16 cendrelune_arbre_coeur branches
+sortie 28 15 cendrelune_arbre_cime branches
+%s
+coffre branches_1 13 8 cl_coffre_branches Champignon doré
+coffre branches_2 22 2 cl_coffre_branches_2 Plume de vent
+rencontre 9 13 meute
+rencontre 25 9 sous_bois
+""" % r
+    ecrire("cendrelune_arbre_branches", entete, gr, (2, 16), [(5, 15, "cristal")])
+    verif(gr, (2, 16), [(28, 15), (13, 8), (22, 2)], "branches", [(15, 11, "m"), (15, 12, "m"), (16, 11, "m"), (16, 12, "m")])
+
+
+def evenements_v018():
+    E = EVENEMENTS
+    for (ev, salut, e, bonne, reps) in (
+            ("cl_selene_ev", "cl_selene", "f6", 3, "La nuit|Le soleil|Le silence|Le vent"),
+            ("cl_statue_grotte_ev", "cl_statue_grotte", "f7", 2, "2|3|4|5"),
+            ("cl_stele_lac_ev", "cl_stele_lac", "f8", 1, "Un trou|Un poisson|La lune|Rien")):
+        E.append("""== %s
+dialogue %s
+arreter_si choix_%s
+dialogue cl_%s_question
+choix %s %d %s
+dialogue_selon choix_%s cl_%s_bravo bv_enigme_rate
+""" % (ev, salut, e, e, e, bonne, reps, e, e))
+    E.append("""== cl_pierre_levee
+dialogue cl_pierre_levee_texte
+
+== cl_odon_ev
+dialogue_selon quete_odon cl_odon_merci cl_odon
+arreter_si quete_odon
+arreter_si_pas_objet Écaille d'argent
+retirer_objet Écaille d'argent
+dialogue cl_odon_rendu
+objet Champignon doré
+objet Graine de nuage
+drapeau quete_odon
+
+== cl_ecaille_ev
+arreter_si ecaille_prise
+dialogue cl_ecaille_trouvee
+objet Écaille d'argent
+drapeau ecaille_prise
+
+== cl_statue_village_ev
+dialogue_selon quete_lanterne_ancestrale cl_statue_allumee cl_statue_veilleur
+arreter_si quete_lanterne_ancestrale
+arreter_si_pas_objet Lanterne ancestrale
+retirer_objet Lanterne ancestrale
+dialogue cl_statue_lanterne
+objet Plume de vent
+objet Champignon doré
+drapeau quete_lanterne_ancestrale
+""")
+
+
 if __name__ == "__main__":
     lisiere(); lueurval(); sous_bois(); marais(); arbre_racines(); arbre_coeur(); arbre_cime()
-    evenements_histoire()
+    maisons_village(); clairiere_lune(); ruines(); grotte_lucioles(); lac(); arbre_branches()
+    evenements_histoire(); evenements_v018()
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cartes", "evenements.txt")
     s = open(p, encoding="utf-8").read()
     debut = "# === Monde 2 : Forêt de Cendrelune (généré par outils/construire_cendrelune.py) ==="

@@ -1,0 +1,46 @@
+# Monde 2 — Forêt de Cendrelune : 11. Le Lac d'argent
+# PROPOSITION de Claude. Le pêcheur Odon (quête de l'écaille d'argent), devinette f8.
+# piece: Rive nord ; 15 ; 7
+# piece: Rive ouest ; 6 ; 22
+# piece: Îlot de l'est ; 23 ; 21
+lieu: Cendrelune — Lac d'argent
+theme cendrelune
+exterieur
+ambiance lucioles
+entree marais 14 1 bas
+sortie 14 0 cendrelune_marais lac
+sortie 15 0 cendrelune_marais lac
+pnj odon P_HABITANT 9 5 bas evenement cl_odon_ev
+coffre lac_ilot 24 15 cl_coffre_lac Champignon doré
+coffre lac_ouest 3 21 cl_coffre_lac_ouest Graine de nuage
+panneau 8 18 cl_lanterne_lac
+examiner 12 3 cl_stele_lac_ev
+examiner 22 19 cl_ecaille_ev
+rencontre 20 4 foret
+rencontre 6 18 loups
+
+== grille
+~~~~~~~~......++.......~~~~~~~
+~~~~~.........++..........~~~~
+~~~~.......................~~~
+~~~.........s...............~~
+~~..a.....................a..~
+~~~.A.....................A.~~
+~~~~.......................~~~
+~~~~~.....................~~~~
+~~~~~~~~...............~~~~~~~
+~~~~~~~~+~~~~~~.~+~~~~~~~~~~~~
+~~~~~~~~+~~~~~~~~++~~~~~~~~~~~
+~~~~~~~~+~~~~~~~~~+~~~~~~~~~~~
+~~~~~~~~+~~~~~~~~~++~~~~~~~~~~
+~~~~~~~~+~~~~~~~~~~+~.....~~~~
+~~~~~~.~+~~~~~~~~~~.........~~
+~~~.......~~~~~~~~~.....c...~~
+~~.........~~~~~~~...........~
+~~.........~~~~~~~...........~
+~..a....|...~~~~~~...........~
+~~.A.......~~~~~~~~.........~~
+~~.........~~~~~~~~......a..~~
+~~~c......~~~~~~~~~~~....A~~~~
+~~~~~~.~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

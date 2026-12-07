@@ -651,3 +651,40 @@
 
 == bv_inscription_sommet
 [] « Ici dormait le cœur des quatre vents. » Quelqu'un a gratté le mot « dormait ».
+
+# =============================================================================
+#  v0.18 — Deux nouvelles zones : le Récif des nuages et le Nid (PROPOSITION)
+#  Demande de DidiKaria (7/12) : « chaque monde doit faire au moins 12 à 15 zones »
+# =============================================================================
+== bv_coffre_recif
+[] Dans le coffre, une baie de brume, bien ronde.
+
+== bv_stele_recif
+[] Une stèle penchée : « Les grands oiseaux pondent sur les îles les plus calmes. Rendez-leur ce que le vent emporte. »
+
+== bv_oeuf_trouve
+[] Un gros œuf, blanc et léger comme un nuage, coincé entre deux rochers.
+[Élina|inquiet] Il a dû tomber d'un nid. Il faut le rapporter !
+[Seth|sourire] Une quête pour une omelette. Non, je plaisante. Rapportons-le.
+
+== bv_nid
+[] Un nid gigantesque, fait de branches et de plumes. Il est vide.
+[Noam] …Quelqu'un attend son œuf.
+
+== bv_nid_rendu
+[] Tu déposes délicatement l'Œuf de nuage dans le nid.
+[] Un immense oiseau blanc descend du ciel, se pose… et regarde le groupe longuement.
+[] Avant de s'envoler, il laisse tomber quelques plumes et une graine brillante.
+[Léo|sourire] Je crois qu'il a dit merci.
+
+== bv_nid_merci
+[] Le grand oiseau couve son œuf. Il ne vous quitte pas des yeux, mais il n'a pas l'air méfiant.
+
+== bv_coffre_nid
+[] Dans le coffre, une plume de vent, immense.
+
+== bv_coffre_nid_2
+[] Dans le coffre, une graine de nuage.
+
+== bv_courant_nid
+[] Un courant d'air qui monte tout droit. Les oiseaux s'en servent pour décoller.

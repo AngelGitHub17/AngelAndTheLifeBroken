@@ -123,3 +123,9 @@ DidiKaria a demandé des combats « plus jouables comme un Mario & Luigi ». Le 
   - **Projectile** : le renvoyer à l'arrivée.
   - Certains ennemis **feintent** un faux départ.
 
+
+## v0.18 : 15 zones (7/12)
+
+Deux nouvelles zones extérieures (**PROPOSITIONS**), pour 15 cartes en tout :
+- **14. Le Récif des nuages** (pont à l'ouest du Quai) : îlots, portail de Kaël, l'**Œuf de nuage**.
+- **15. Le Nid des grands oiseaux** (chemin à l'est des Falaises) : rapporter l'œuf au nid → plumes de vent et graine de nuage (quête « l'Œuf de nuage »), combats plus durs.

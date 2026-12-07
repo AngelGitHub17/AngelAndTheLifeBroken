@@ -1,0 +1,23 @@
+# Monde 2 — Forêt de Cendrelune : Intérieur — la forge de Brune
+# PROPOSITION de Claude.
+# piece: Forge ; 7 ; 8
+lieu: Cendrelune — Forge
+theme cendrelune
+entree village 7 8 haut
+sortie 7 9 cendrelune_lueurval forge
+panneau 2 3 cl_foyer_forge
+panneau 6 4 cl_enclume
+panneau 1 6 cl_outils_forge
+coffre forge 11 7 cl_coffre_forge Champignon doré
+
+== grille
+##############
+##j####t###j##
+#mmmmmmmmmmmm#
+#m>Xmmmmmmmoo#
+#mmmmmXXmmmmm#
+#mmmmmmmmmmmm#
+#emmmmmmmmmmm#
+#emmmmmmmmmcm#
+#mmmmmmmmmmmm#
+#######O######

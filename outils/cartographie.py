@@ -197,9 +197,9 @@ def texte_contour(d, xy, s, police, coul=(255, 255, 255), contour=(20, 10, 30), 
 
 def main():
     prefixe, sortie = sys.argv[1], sys.argv[2]
-    ordre = ["lisiere", "lueurval", "sous_bois", "marais", "arbre_racines", "arbre_coeur", "arbre_cime",
+    ordre = ["lisiere", "lueurval", "sous_bois", "marais", "maison_doyen", "forge", "herboristerie", "clairiere_lune", "ruines", "grotte_lucioles", "lac", "arbre_racines", "arbre_coeur", "arbre_branches", "arbre_cime",
              "quai", "village", "ilots", "falaises", "temple", "temple_courants", "temple_passerelles",
-             "temple_sommet", "auberge", "maison_pecheur", "phare", "jardins", "grotte", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
+             "temple_sommet", "auberge", "maison_pecheur", "phare", "jardins", "grotte", "recif", "nid", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
              "salle_armes", "terrasse", "entrainement"]
     cartes = {}

@@ -50,7 +50,6 @@ panneau 11 11 bv_etal_fruits
 panneau 12 11 bv_etal_fruits
 panneau 19 11 bv_etal_cerfs_volants
 panneau 12 17 bv_puits
-panneau 24 4 bv_moulin_haut
 panneau 10 19 bv_banc_village
 
 == grille

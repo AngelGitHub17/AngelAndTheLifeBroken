@@ -1,0 +1,25 @@
+# Monde 2 — Forêt de Cendrelune : Intérieur — l'herboristerie d'Iris
+# PROPOSITION de Claude.
+# piece: Herboristerie ; 7 ; 8
+lieu: Cendrelune — Herboristerie
+theme cendrelune
+entree village 7 8 haut
+sortie 7 9 cendrelune_lueurval herbes
+panneau 1 2 cl_bocaux
+panneau 6 4 cl_table_iris
+panneau 2 5 cl_plantes_iris
+coffre herbes 12 7 cl_coffre_herbes Baie de brume
+examiner 1 7 cl_champi_6
+si champi_6 tuile 1 7 .
+
+== grille
+##############
+##j####t###j##
+#eemmmmmmmmee#
+#mmmmmmmmmmmm#
+#mmmmmTTmmmmm#
+#mvvmmmmmmmmm#
+#mmmmmmmmmmvm#
+#;mmmmmmmmmmc#
+#mmmmmmmmmmmm#
+#######O######

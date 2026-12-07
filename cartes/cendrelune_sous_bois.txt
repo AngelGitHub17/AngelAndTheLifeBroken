@@ -8,8 +8,14 @@ theme cendrelune
 exterieur
 ambiance lucioles
 entree village 15 30 haut
+entree ruines 1 6 droite
+entree grotte 23 1 bas
 sortie 15 31 cendrelune_lueurval sous_bois
 sortie 16 31 cendrelune_lueurval sous_bois
+sortie 0 6 cendrelune_ruines sous_bois
+sortie 0 7 cendrelune_ruines sous_bois
+sortie 23 0 cendrelune_grotte_lucioles sous_bois
+sortie 24 0 cendrelune_grotte_lucioles sous_bois
 brasero ronces_sb1 5 12 cl_ronces_sb1 cl_ronces_deja
 si brasero_ronces_sb1 tuile 5 12 .
 si brasero_ronces_sb1 tuile 6 12 .
@@ -37,14 +43,14 @@ rencontre 22 8 foret
 rencontre 6 18 sous_bois
 
 == grille
-aaaaaaa.aa.a.aaaa.aaaaaaaa.aa.a.
-AAAAAAA.AA.A.AAAA.AAAAAAAA.AA.A.
-a.a..aba.aaaaaaaa.,...aa...aaa.a
-A.A..A.A.AAAAAAAA.b,s.AA...AAA.A
-aa.......b.aaaaa..a,,aaaaaaaa.a.
-AA....c....AAAAA..A??AAAAAAAA.A.
-.aa.......aaaa.aaaa??aaaaaaaaaaa
-.AA.......AAAA.AAAA,,AAAAAAAAAAA
+aaaaaaa.aa.a.aaaa.aaaaa,,a.aa.a.
+AAAAAAA.AA.A.AAAA.AAAAA,,A.AA.A.
+a.a..aba.aaaaaaaa.,...a,,..aaa.a
+A.A..A.A.AAAAAAAA.b,s.A,,..AAA.A
+aa.......b.aaaaa..a,,,,,,aaaa.a.
+AA....c....AAAAA..A??,,,bAAAA.A.
+,,,,,.....aaaa.aaaa??aaaaaaaaaaa
+,,,,,.....AAAA.AAAA,,AAAAAAAAAAA
 a.aa.....aaa,,<,,,,,,,,,,,.a.aaa
 A.AAb,,bbAAA,,,,,,,,,,;,,,.A.AAA
 .aaaa,,.aa.a,,aaaaa,,a.a,,..a..a

@@ -137,9 +137,6 @@
 == cl_porte_tim
 [] La maison de Tim. Des dessins de lanternes sont accrochés à la fenêtre.
 
-== cl_statue_veilleur
-[] La statue du premier Veilleur, une lanterne levée vers le ciel. « Tant qu'une flamme brille, la nuit n'a pas gagné. »
-
 == cl_lanterne_village
 [] Une lanterne. Sa flamme tremble, comme si elle avait peur.
 
@@ -252,3 +249,173 @@
 == cl_fin_partie
 [] Le monde 2 est terminé pour l'instant. La suite (le monde 3, la Cité des Reflets) arrivera dans une prochaine version.
 [] Vous pouvez continuer à explorer la forêt.
+
+# =============================================================================
+#  v0.18 — Huit nouvelles zones (PROPOSITION)
+#  Demande de DidiKaria (7/12) : « chaque monde doit faire au moins 12 à 15 zones »
+# =============================================================================
+# --- Les maisons de Lueurval ---------------------------------------------------
+== cl_livres_doyen
+[] Des registres de Veilleurs, très anciens. « Nuit n°10 412 : rien à signaler. Une chouette. »
+
+== cl_bureau_doyen
+[] Le bureau d'Ambroise. Une carte de la forêt y est dépliée. La tour des ruines est entourée trois fois.
+
+== cl_table_doyen
+[] Une table, une théière froide et deux tasses.
+
+== cl_coffre_doyen
+[] Dans le coffre, une graine de nuage. Ambroise ne sait plus d'où elle vient.
+
+== cl_foyer_forge
+[] Le foyer de la forge. Il rougeoie doucement.
+
+== cl_enclume
+[] Une enclume massive, marquée de mille coups de marteau.
+
+== cl_outils_forge
+[] Des pinces, des marteaux, des tenailles, rangés du plus petit au plus grand.
+
+== cl_coffre_forge
+[] Dans le coffre, un champignon doré. Brune en garde toujours un pour les coups durs.
+
+== cl_bocaux
+[] Des bocaux d'herbes séchées : « Mousse de lune », « Racine de braise », « Ne pas toucher ».
+
+== cl_table_iris
+[] La table de travail d'Iris, couverte de pétales et de mortiers.
+
+== cl_plantes_iris
+[] Des plantes en pot qui se tournent vers toi quand tu approches.
+
+== cl_coffre_herbes
+[] Dans le coffre, une baie de brume, rapportée d'un lointain voyage.
+
+# --- La statue du premier Veilleur (quête de la lanterne ancestrale) --------------------
+== cl_statue_veilleur
+[] La statue du premier Veilleur. Sa main levée est vide : la lanterne qu'elle tenait a disparu.
+[Veilleur Ambroise] (de loin) On dit que sa lanterne est restée dans la vieille tour, aux Ruines des Veilleurs, à l'ouest du sous-bois.
+
+== cl_statue_lanterne
+[] Tu poses la Lanterne ancestrale dans la main de la statue.
+[] La lanterne s'allume toute seule. Une lumière chaude se répand sur toute la place.
+[Veilleur Ambroise|sourire] La lanterne du premier Veilleur ! Elle est revenue…
+[Veilleur Ambroise] Prenez ceci, avec la reconnaissance de tous les Veilleurs.
+
+== cl_statue_allumee
+[] La statue du premier Veilleur tient sa lanterne bien haut. Sa lumière ne vacille jamais.
+
+# --- Clairière de la lune ----------------------------------------------------------
+== cl_selene
+[Ermite Sélène] Vous marchez sous la lune comme si elle vous appartenait. Asseyez-vous, voyageurs.
+[Ermite Sélène] Avant l'ancre, la lune venait seulement la nuit. Maintenant, elle ne s'en va plus.
+
+== cl_f6_question
+[Ermite Sélène] Dis-moi : plus on en fait, moins on l'entend. Qu'est-ce que c'est ?
+
+== cl_f6_bravo
+[Ermite Sélène|sourire] Le silence. Tu écoutes bien.
+
+== cl_pierre_levee_texte
+[] Une pierre levée, couverte de cercles gravés : une lune pleine, une demi-lune, un croissant… et une lune toute noire.
+
+== cl_coffre_lune
+[] Dans le coffre, une plume de vent, argentée par la lune.
+
+== cl_lanterne_lune
+[] Une lanterne posée au sol. Quelqu'un l'a oubliée… ou laissée pour les voyageurs.
+
+# --- Ruines des Veilleurs ----------------------------------------------------------
+== cl_ruines_un
+[] Un brasero s'allume. La grille de la vieille tour tremble… mais reste fermée.
+[Kaël] Il en faut sûrement deux.
+
+== cl_ruines_deux
+[] Le second brasero s'embrase. La grille de la tour se lève dans un grincement.
+
+== cl_coffre_lanterne_ancestrale
+[] Dans le coffre, une lanterne de bronze, très ancienne. Une flamme minuscule y brûle encore.
+[Léo|surpris] Elle brûle… depuis combien de temps ?
+[] Tu obtiens la Lanterne ancestrale. La statue de Lueurval l'attend sûrement.
+
+== cl_coffre_ruines
+[] Dans le coffre, une graine de nuage, à l'abri des ronces.
+
+== cl_statue_ruines
+[] Une statue brisée de Veilleur. Il ne reste que les jambes… et une inscription : « Nous veillons pour que d'autres dorment. »
+
+== cl_souche_ruines
+[] Une souche, au milieu de la tour. L'arbre a poussé là après le départ des Veilleurs.
+
+# --- Grotte aux lucioles -----------------------------------------------------------
+== cl_plaque_grotte_l
+[] Une plaque : « Les champignons de la grotte s'éveillent d'abord en vert, puis en bleu, et enfin en or. »
+
+== cl_dalle_or
+[] Une dalle n°1, entourée de champignons dorés.
+
+== cl_dalle_vert
+[] Une dalle n°2, entourée de champignons verts.
+
+== cl_dalle_bleu
+[] Une dalle n°3, entourée de champignons bleus.
+
+== cl_grotte_erreur
+[] Les champignons s'éteignent d'un coup. Ce n'était pas le bon ordre.
+
+== cl_grotte_ok
+[] Vert, bleu, or… Toute la grotte s'illumine, et le passage du haut s'ouvre.
+
+== cl_coffre_grotte_l
+[] Dans le coffre, un champignon doré, encore tiède.
+
+== cl_coffre_grotte_l2
+[] Dans le coffre, une plume de vent. Comment est-elle arrivée jusqu'ici ?
+
+== cl_statue_grotte
+[] Une statue de pierre, couverte de lucioles.
+
+== cl_f7_question
+[] « J'ai trois champignons. J'en mange un, j'en trouve deux de plus. Combien en ai-je ? »
+
+== cl_f7_bravo
+[] Quatre : trois, moins un, plus deux. Les lucioles tourbillonnent autour de la statue.
+
+# --- Lac d'argent ------------------------------------------------------------------
+== cl_odon
+[Pêcheur Odon] Chut… Vous allez faire fuir les poissons. Enfin, s'il en reste.
+[Pêcheur Odon] J'ai perdu mon écaille d'argent, mon porte-bonheur. Elle a glissé de ma poche quand j'ai traversé jusqu'à l'îlot de l'est.
+
+== cl_ecaille_trouvee
+[] Une grande écaille d'argent, qui brille même dans le noir. Sûrement celle d'Odon.
+
+== cl_odon_rendu
+[Pêcheur Odon|sourire] Mon écaille ! Merci ! Tenez, pour la route.
+
+== cl_odon_merci
+[Pêcheur Odon|sourire] Depuis que j'ai retrouvé mon écaille, ça mord comme jamais.
+
+== cl_coffre_lac
+[] Dans le coffre, un champignon doré, bien sec malgré l'eau.
+
+== cl_coffre_lac_ouest
+[] Dans le coffre, une graine de nuage, enveloppée dans une feuille de nénuphar.
+
+== cl_lanterne_lac
+[] Une lanterne au bord de l'eau. Son reflet dans le lac est plus brillant qu'elle.
+
+== cl_stele_lac
+[] Une stèle à demi immergée.
+
+== cl_f8_question
+[] « Plus on m'enlève de terre, plus je deviens grand. Que suis-je ? »
+
+== cl_f8_bravo
+[] Un trou ! L'eau du lac clapote, comme si elle riait.
+
+# --- Les Branches (donjon) -----------------------------------------------------------
+== cl_coffre_branches
+[] Dans le coffre, un champignon doré, poussé dans l'écorce.
+
+== cl_coffre_branches_2
+[] Dans le coffre, une plume de vent, accrochée aux branches.

@@ -9,6 +9,9 @@ ambiance petales
 au_chargement brumevent_arrivee
 entree arrivee 10 11 bas
 entree village 21 9 gauche
+entree recif 4 12 droite
+sortie 0 12 brumevent_recif quai
+sortie 0 13 brumevent_recif quai
 sortie 25 9 brumevent_village quai
 sortie 25 10 brumevent_village quai
 # v0.17 : après l'ancre, le cercle mène au monde 2 (Forêt de Cendrelune)
@@ -42,8 +45,8 @@ panneau 8 13 bv_banc_quai
 ~~~.......RR.,,,,,,,,,====
 ~~~(......RR.,,,,,,,,,====
 ~~~.a.................~~~~
-~~~~A.............a..~~~~~
-~~~~....g.....ff..A..~~~~~
+====A.............a..~~~~~
+====....g.....ff..A..~~~~~
 ~~~~~~.............~~~~~~~
 ~~~~~~~...........~~~~~~~~
 ~~~~~~~~~~~~.~~~~~~~~~~~~~
