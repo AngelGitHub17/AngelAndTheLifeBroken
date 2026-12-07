@@ -368,339 +368,6 @@ dialogue bv_fete
 drapeau brumevent_fete_vue
 dialogue bv_fin_partie
 
-# === Monde 2 : Forêt de Cendrelune (généré par outils/construire_cendrelune.py) ===
-== cl_brasero_lisiere
-tuile 13 13 >
-tuile 24 10 .
-tuile 24 11 .
-tuile 24 12 .
-tuile 24 13 .
-tuile 25 10 .
-tuile 25 11 .
-tuile 25 12 .
-tuile 25 13 .
-
-dialogue cl_brume_dissipee
-
-== cl_champi_1
-arreter_si champi_1
-tuile 4 12 .
-drapeau champi_1
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_grand_feu
-tuile 17 12 >
-
-dialogue cl_grand_feu_allume
-
-== cl_champi_2
-arreter_si champi_2
-tuile 3 16 .
-drapeau champi_2
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_champi_3
-arreter_si champi_3
-tuile 28 9 .
-drapeau champi_3
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_ronces_sb1
-tuile 5 12 .
-tuile 6 12 .
-dialogue cl_ronces_brulees
-
-== cl_ronces_sb2
-tuile 24 20 .
-tuile 25 20 .
-dialogue cl_ronces_brulees
-
-== cl_brasero_sb_a
-tuile 7 24 >
-tuile 12 17 .
-tuile 13 17 .
-
-dialogue cl_brume_dissipee
-
-== cl_brasero_sb_b
-tuile 14 8 >
-tuile 19 5 .
-tuile 19 6 .
-tuile 20 5 .
-tuile 20 6 .
-
-dialogue cl_brume_dissipee
-
-== cl_champi_4
-arreter_si champi_4
-tuile 9 25 .
-drapeau champi_4
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_marais_1
-drapeau_baisser brasero_m_bleu
-dialogue_selon brasero_m_or cl_marais_trois cl_marais_faux
-arreter_si_pas brasero_m_or
-drapeau brasero_m_bleu
-tuile 24 18 +
-tuile 25 18 +
-tuile 12 5 >
-
-== cl_marais_2
-tuile 15 18 >
-dialogue cl_marais_un
-
-== cl_marais_3
-drapeau_baisser brasero_m_or
-dialogue_selon brasero_m_vert cl_marais_deux cl_marais_faux
-arreter_si_pas brasero_m_vert
-drapeau brasero_m_or
-tuile 25 8 >
-
-== cl_champi_5
-arreter_si champi_5
-tuile 13 7 .
-drapeau champi_5
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_brasero_racines
-tuile 4 10 >
-tuile 9 16 .
-tuile 9 17 .
-
-dialogue cl_brume_dissipee
-
-== cl_ronces_racines
-tuile 12 4 .
-tuile 13 4 .
-dialogue cl_ronces_brulees
-
-== cl_porte_racines
-arreter_si cl_porte_racines
-dialogue bv_porte_verrouillee
-arreter_si_pas_objet Petite clé
-retirer_objet Petite clé
-tuile 18 6 O
-drapeau cl_porte_racines
-dialogue bv_porte_deverrouillee
-
-== cl_gardien_ecorce_ev
-dialogue cl_gardien_ecorce_vaincu
-objet Clé de braise
-drapeau gardien_ecorce_vaincu
-
-== cl_plaque_coeur
-dialogue cl_plaque_coeur_texte
-
-== cl_porte_cime
-arreter_si cl_porte_cime
-dialogue cl_porte_braise
-arreter_si_pas_objet Clé de braise
-retirer_objet Clé de braise
-tuile 11 8 O
-drapeau cl_porte_cime
-dialogue cl_porte_braise_ouverte
-
-== cl_devoreuse_vaincue
-dialogue cl_devoreuse_battue
-secousse 20
-flash
-tuile 11 3 -
-drapeau ancre_2
-dialogue cl_ancre_detruite
-flash
-aller cendrelune_lueurval fete
-
-== cl_champi_6
-arreter_si champi_6
-tuile 1 7 .
-drapeau champi_6
-objet Champignon doré
-dialogue cl_champi_pris
-
-== cl_ruines_g
-tuile 6 17 >
-
-dialogue_selon brasero_ruines_d cl_ruines_deux cl_ruines_un
-arreter_si_pas brasero_ruines_d
-tuile 13 15 O
-
-== cl_ruines_d
-tuile 21 17 >
-
-dialogue_selon brasero_ruines_g cl_ruines_deux cl_ruines_un
-arreter_si_pas brasero_ruines_g
-tuile 13 15 O
-
-== cl_ronces_ruines
-tuile 4 12 .
-dialogue cl_ronces_brulees
-
-== cl_ronces_branches
-tuile 15 11 .
-tuile 15 12 .
-tuile 16 11 .
-tuile 16 12 .
-dialogue cl_ronces_brulees
-
-== cl_gaspard_ev
-dialogue cl_gaspard
-arreter_si choix_f1
-dialogue cl_f1_question
-choix f1 2 Un trou|Une bougie|Un secret|Une ombre
-dialogue_selon choix_f1 cl_f1_bravo bv_enigme_rate
-
-== cl_veilleur_a_ev
-dialogue cl_veilleur_a
-arreter_si choix_f2
-dialogue cl_f2_question
-choix f2 3 4|6|8|12
-dialogue_selon choix_f2 cl_f2_bravo bv_enigme_rate
-
-== cl_stele_marais_ev
-dialogue cl_stele_marais
-
-== cl_plaque_racines_ev
-dialogue cl_plaque_racines
-arreter_si choix_f4
-dialogue cl_f4_question
-choix f4 2 10 minutes|15 minutes|20 minutes|30 minutes
-dialogue_selon choix_f4 cl_f4_bravo bv_enigme_rate
-
-== cl_stele_sb_ev
-dialogue cl_stele_sb
-arreter_si choix_f5
-dialogue cl_f5_question
-choix f5 1 Ton ombre|Un loup|La lune|Une luciole
-dialogue_selon choix_f5 cl_f5_bravo bv_enigme_rate
-
-== cl_arrivee
-si_pas vu_cendrelune
-attendre 20
-dialogue cl_arrivee
-drapeau vu_cendrelune
-
-== cl_racines_arrivee
-si_pas vu_racines
-dialogue cl_racines_arrivee
-drapeau vu_racines
-
-== cl_coeur_arrivee
-si_pas vu_coeur
-dialogue cl_coeur_arrivee
-drapeau vu_coeur
-
-== cl_cime_arrivee
-si_pas vu_cime
-dialogue cl_cime_arrivee
-drapeau vu_cime
-
-== cl_fete
-si ancre_2
-si_pas cendrelune_fete_vue
-dialogue cl_fete
-drapeau cendrelune_fete_vue
-dialogue cl_fin_partie
-
-== cl_ambroise_ev
-dialogue_selon ancre_2 cl_ambroise_apres cl_ambroise
-arreter_si insigne_veilleurs
-dialogue cl_ambroise_enigmes
-arreter_si_moins choix_f 4
-dialogue cl_ambroise_insigne
-objet Insigne des Veilleurs
-drapeau insigne_veilleurs
-
-== cl_brune_ev
-dialogue_selon brasero_grand_feu cl_brune_feu cl_brune
-arreter_si_pas brasero_grand_feu
-arreter_si cadeau_brune
-dialogue cl_brune_cadeau
-objet Champignon doré
-objet Champignon doré
-drapeau cadeau_brune
-
-== cl_iris_ev
-dialogue_selon quete_iris cl_iris_merci cl_iris
-arreter_si quete_iris
-arreter_si_moins champi_ 5
-dialogue cl_iris_rendu
-objet Graine de nuage
-objet Graine de nuage
-objet Plume de vent
-drapeau quete_iris
-
-== cl_tim_ev
-dialogue_selon quete_tim cl_tim_merci cl_tim
-arreter_si quete_tim
-arreter_si_pas_objet Lanterne de Tim
-retirer_objet Lanterne de Tim
-dialogue cl_tim_rendu
-objet Plume de vent
-drapeau quete_tim
-
-== cl_lanterne_tim_ev
-arreter_si lanterne_tim_prise
-dialogue cl_lanterne_tim_trouvee
-objet Lanterne de Tim
-drapeau lanterne_tim_prise
-
-== cl_selene_ev
-dialogue cl_selene
-arreter_si choix_f6
-dialogue cl_f6_question
-choix f6 3 La nuit|Le soleil|Le silence|Le vent
-dialogue_selon choix_f6 cl_f6_bravo bv_enigme_rate
-
-== cl_statue_grotte_ev
-dialogue cl_statue_grotte
-arreter_si choix_f7
-dialogue cl_f7_question
-choix f7 2 2|3|4|5
-dialogue_selon choix_f7 cl_f7_bravo bv_enigme_rate
-
-== cl_stele_lac_ev
-dialogue cl_stele_lac
-arreter_si choix_f8
-dialogue cl_f8_question
-choix f8 1 Un trou|Un poisson|La lune|Rien
-dialogue_selon choix_f8 cl_f8_bravo bv_enigme_rate
-
-== cl_pierre_levee
-dialogue cl_pierre_levee_texte
-
-== cl_odon_ev
-dialogue_selon quete_odon cl_odon_merci cl_odon
-arreter_si quete_odon
-arreter_si_pas_objet Écaille d'argent
-retirer_objet Écaille d'argent
-dialogue cl_odon_rendu
-objet Champignon doré
-objet Graine de nuage
-drapeau quete_odon
-
-== cl_ecaille_ev
-arreter_si ecaille_prise
-dialogue cl_ecaille_trouvee
-objet Écaille d'argent
-drapeau ecaille_prise
-
-== cl_statue_village_ev
-dialogue_selon quete_lanterne_ancestrale cl_statue_allumee cl_statue_veilleur
-arreter_si quete_lanterne_ancestrale
-arreter_si_pas_objet Lanterne ancestrale
-retirer_objet Lanterne ancestrale
-dialogue cl_statue_lanterne
-objet Plume de vent
-objet Champignon doré
-drapeau quete_lanterne_ancestrale
-# === fin du monde 2 (généré) ===
-
 # === Monde 1 : Archipel de Brumevent (généré par outils/construire_brumevent.py) ===
 == brumevent_moulin_village
 tuile 23 4 V
@@ -1100,3 +767,659 @@ drapeau quete_chapeaux
 == combat_brumevent
 dialogue bv_combat_gagne
 # === fin du monde 1 (généré) ===
+
+# === Monde 2 : Forêt de Cendrelune (généré par outils/construire_cendrelune.py) ===
+== cl_brasero_lisiere
+tuile 13 13 >
+tuile 24 10 .
+tuile 24 11 .
+tuile 24 12 .
+tuile 24 13 .
+tuile 25 10 .
+tuile 25 11 .
+tuile 25 12 .
+tuile 25 13 .
+
+dialogue cl_brume_dissipee
+
+== cl_champi_1
+arreter_si champi_1
+tuile 4 12 .
+drapeau champi_1
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_grand_feu
+tuile 17 12 >
+
+dialogue cl_grand_feu_allume
+
+== cl_champi_2
+arreter_si champi_2
+tuile 3 16 .
+drapeau champi_2
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_champi_3
+arreter_si champi_3
+tuile 28 9 .
+drapeau champi_3
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_ronces_sb1
+tuile 5 12 .
+tuile 6 12 .
+dialogue cl_ronces_brulees
+
+== cl_ronces_sb2
+tuile 24 20 .
+tuile 25 20 .
+dialogue cl_ronces_brulees
+
+== cl_brasero_sb_a
+tuile 7 24 >
+tuile 12 17 .
+tuile 13 17 .
+
+dialogue cl_brume_dissipee
+
+== cl_brasero_sb_b
+tuile 14 8 >
+tuile 19 5 .
+tuile 19 6 .
+tuile 20 5 .
+tuile 20 6 .
+
+dialogue cl_brume_dissipee
+
+== cl_champi_4
+arreter_si champi_4
+tuile 9 25 .
+drapeau champi_4
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_marais_1
+drapeau_baisser brasero_m_bleu
+dialogue_selon brasero_m_or cl_marais_trois cl_marais_faux
+arreter_si_pas brasero_m_or
+drapeau brasero_m_bleu
+tuile 24 18 +
+tuile 25 18 +
+tuile 12 5 >
+
+== cl_marais_2
+tuile 15 18 >
+dialogue cl_marais_un
+
+== cl_marais_3
+drapeau_baisser brasero_m_or
+dialogue_selon brasero_m_vert cl_marais_deux cl_marais_faux
+arreter_si_pas brasero_m_vert
+drapeau brasero_m_or
+tuile 25 8 >
+
+== cl_champi_5
+arreter_si champi_5
+tuile 13 7 .
+drapeau champi_5
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_brasero_racines
+tuile 4 10 >
+tuile 9 16 .
+tuile 9 17 .
+
+dialogue cl_brume_dissipee
+
+== cl_ronces_racines
+tuile 12 4 .
+tuile 13 4 .
+dialogue cl_ronces_brulees
+
+== cl_porte_racines
+arreter_si cl_porte_racines
+dialogue bv_porte_verrouillee
+arreter_si_pas_objet Petite clé
+retirer_objet Petite clé
+tuile 18 6 O
+drapeau cl_porte_racines
+dialogue bv_porte_deverrouillee
+
+== cl_gardien_ecorce_ev
+dialogue cl_gardien_ecorce_vaincu
+objet Clé de braise
+drapeau gardien_ecorce_vaincu
+
+== cl_plaque_coeur
+dialogue cl_plaque_coeur_texte
+
+== cl_porte_cime
+arreter_si cl_porte_cime
+dialogue cl_porte_braise
+arreter_si_pas_objet Clé de braise
+retirer_objet Clé de braise
+tuile 11 8 O
+drapeau cl_porte_cime
+dialogue cl_porte_braise_ouverte
+
+== cl_devoreuse_vaincue
+dialogue cl_devoreuse_battue
+secousse 20
+flash
+tuile 11 3 -
+drapeau ancre_2
+dialogue cl_ancre_detruite
+flash
+aller cendrelune_lueurval fete
+
+== cl_champi_6
+arreter_si champi_6
+tuile 1 7 .
+drapeau champi_6
+objet Champignon doré
+dialogue cl_champi_pris
+
+== cl_ruines_g
+tuile 6 17 >
+
+dialogue_selon brasero_ruines_d cl_ruines_deux cl_ruines_un
+arreter_si_pas brasero_ruines_d
+tuile 13 15 O
+
+== cl_ruines_d
+tuile 21 17 >
+
+dialogue_selon brasero_ruines_g cl_ruines_deux cl_ruines_un
+arreter_si_pas brasero_ruines_g
+tuile 13 15 O
+
+== cl_ronces_ruines
+tuile 4 12 .
+dialogue cl_ronces_brulees
+
+== cl_ronces_branches
+tuile 15 11 .
+tuile 15 12 .
+tuile 16 11 .
+tuile 16 12 .
+dialogue cl_ronces_brulees
+
+== cl_gaspard_ev
+dialogue cl_gaspard
+arreter_si choix_f1
+dialogue cl_f1_question
+choix f1 2 Un trou|Une bougie|Un secret|Une ombre
+dialogue_selon choix_f1 cl_f1_bravo bv_enigme_rate
+
+== cl_veilleur_a_ev
+dialogue cl_veilleur_a
+arreter_si choix_f2
+dialogue cl_f2_question
+choix f2 3 4|6|8|12
+dialogue_selon choix_f2 cl_f2_bravo bv_enigme_rate
+
+== cl_stele_marais_ev
+dialogue cl_stele_marais
+
+== cl_plaque_racines_ev
+dialogue cl_plaque_racines
+arreter_si choix_f4
+dialogue cl_f4_question
+choix f4 2 10 minutes|15 minutes|20 minutes|30 minutes
+dialogue_selon choix_f4 cl_f4_bravo bv_enigme_rate
+
+== cl_stele_sb_ev
+dialogue cl_stele_sb
+arreter_si choix_f5
+dialogue cl_f5_question
+choix f5 1 Ton ombre|Un loup|La lune|Une luciole
+dialogue_selon choix_f5 cl_f5_bravo bv_enigme_rate
+
+== cl_arrivee
+si_pas vu_cendrelune
+attendre 20
+dialogue cl_arrivee
+drapeau vu_cendrelune
+
+== cl_racines_arrivee
+si_pas vu_racines
+dialogue cl_racines_arrivee
+drapeau vu_racines
+
+== cl_coeur_arrivee
+si_pas vu_coeur
+dialogue cl_coeur_arrivee
+drapeau vu_coeur
+
+== cl_cime_arrivee
+si_pas vu_cime
+dialogue cl_cime_arrivee
+drapeau vu_cime
+
+== cl_fete
+si ancre_2
+si_pas cendrelune_fete_vue
+dialogue cl_fete
+drapeau cendrelune_fete_vue
+dialogue cl_fin_partie
+
+== cl_ambroise_ev
+dialogue_selon ancre_2 cl_ambroise_apres cl_ambroise
+arreter_si insigne_veilleurs
+dialogue cl_ambroise_enigmes
+arreter_si_moins choix_f 4
+dialogue cl_ambroise_insigne
+objet Insigne des Veilleurs
+drapeau insigne_veilleurs
+
+== cl_brune_ev
+dialogue_selon brasero_grand_feu cl_brune_feu cl_brune
+arreter_si_pas brasero_grand_feu
+arreter_si cadeau_brune
+dialogue cl_brune_cadeau
+objet Champignon doré
+objet Champignon doré
+drapeau cadeau_brune
+
+== cl_iris_ev
+dialogue_selon quete_iris cl_iris_merci cl_iris
+arreter_si quete_iris
+arreter_si_moins champi_ 5
+dialogue cl_iris_rendu
+objet Graine de nuage
+objet Graine de nuage
+objet Plume de vent
+drapeau quete_iris
+
+== cl_tim_ev
+dialogue_selon quete_tim cl_tim_merci cl_tim
+arreter_si quete_tim
+arreter_si_pas_objet Lanterne de Tim
+retirer_objet Lanterne de Tim
+dialogue cl_tim_rendu
+objet Plume de vent
+drapeau quete_tim
+
+== cl_lanterne_tim_ev
+arreter_si lanterne_tim_prise
+dialogue cl_lanterne_tim_trouvee
+objet Lanterne de Tim
+drapeau lanterne_tim_prise
+
+== cl_selene_ev
+dialogue cl_selene
+arreter_si choix_f6
+dialogue cl_f6_question
+choix f6 3 La nuit|Le soleil|Le silence|Le vent
+dialogue_selon choix_f6 cl_f6_bravo bv_enigme_rate
+
+== cl_statue_grotte_ev
+dialogue cl_statue_grotte
+arreter_si choix_f7
+dialogue cl_f7_question
+choix f7 3 2|3|4|5
+dialogue_selon choix_f7 cl_f7_bravo bv_enigme_rate
+
+== cl_stele_lac_ev
+dialogue cl_stele_lac
+arreter_si choix_f8
+dialogue cl_f8_question
+choix f8 1 Un trou|Un poisson|La lune|Rien
+dialogue_selon choix_f8 cl_f8_bravo bv_enigme_rate
+
+== cl_pierre_levee
+dialogue cl_pierre_levee_texte
+
+== cl_odon_ev
+dialogue_selon quete_odon cl_odon_merci cl_odon
+arreter_si quete_odon
+arreter_si_pas_objet Écaille d'argent
+retirer_objet Écaille d'argent
+dialogue cl_odon_rendu
+objet Champignon doré
+objet Graine de nuage
+drapeau quete_odon
+
+== cl_ecaille_ev
+arreter_si ecaille_prise
+dialogue cl_ecaille_trouvee
+objet Écaille d'argent
+drapeau ecaille_prise
+
+== cl_statue_village_ev
+dialogue_selon quete_lanterne_ancestrale cl_statue_allumee cl_statue_veilleur
+arreter_si quete_lanterne_ancestrale
+arreter_si_pas_objet Lanterne ancestrale
+retirer_objet Lanterne ancestrale
+dialogue cl_statue_lanterne
+objet Plume de vent
+objet Champignon doré
+drapeau quete_lanterne_ancestrale
+# === fin du monde 2 (généré) ===
+
+# === Monde 3 : Cité des Reflets (généré par outils/construire_reflets.py) ===
+== rf_eclat_4
+arreter_si eclat_4
+drapeau eclat_4
+objet Éclat du Grand Miroir
+dialogue rf_eclat_trouve
+
+== rf_pont_galerie
+attendre 10
+flash
+tuile 20 17 =
+tuile 21 17 =
+tuile 22 17 =
+tuile 20 18 =
+tuile 21 18 =
+tuile 22 18 =
+dialogue rf_pont_galerie
+
+== rf_eclat_1
+arreter_si eclat_1
+drapeau eclat_1
+objet Éclat du Grand Miroir
+dialogue rf_eclat_trouve
+
+== rf_voile_avenue
+tuile 15 3 ,
+tuile 16 3 ,
+dialogue rf_voile_dissipe
+
+== rf_eclat_2
+arreter_si eclat_2
+drapeau eclat_2
+objet Éclat du Grand Miroir
+dialogue rf_eclat_trouve
+
+== rf_ombre_lison
+tuile 26 9 ,
+objet Ombre de Lison
+dialogue rf_ombre_lison_trouvee
+
+== rf_eclat_3
+arreter_si eclat_3
+drapeau eclat_3
+objet Éclat du Grand Miroir
+dialogue rf_eclat_trouve
+
+== rf_voile_jardin_bas
+tuile 14 16 ,
+tuile 15 16 ,
+tuile 14 17 ,
+tuile 15 17 ,
+dialogue rf_voile_dissipe
+
+== rf_voile_jardin_haut
+tuile 14 8 ,
+tuile 15 8 ,
+tuile 14 9 ,
+tuile 15 9 ,
+dialogue rf_voile_dissipe
+
+== rf_ombre_coralie
+tuile 23 16 .
+objet Ombre de Coralie
+dialogue rf_ombre_coralie_trouvee
+
+== rf_ombre_corentin
+tuile 24 4 M
+objet Ombre de Corentin
+dialogue rf_ombre_corentin_trouvee
+
+== rf_reflet_noam
+si_pas reflet_noam_vu
+drapeau reflet_noam_vu
+emotion Noam exclamation
+dialogue rf_reflet_noam
+
+== rf_reflet_noam_vaincu
+drapeau reflet_noam_vaincu
+dialogue rf_reflet_noam_apres
+
+== rf_hall_porte
+attendre 10
+flash
+tuile 14 5 O
+dialogue rf_hall_porte
+
+== rf_voile_doubles
+tuile 20 14 M
+tuile 21 14 M
+tuile 22 14 M
+dialogue rf_voile_dissipe
+
+== rf_double_vaincu
+dialogue rf_double_battu
+objet Clé de tain
+drapeau double_vaincu
+
+== rf_voile_ombres_g
+tuile 9 12 M
+tuile 9 13 M
+dialogue rf_voile_dissipe
+
+== rf_voile_ombres_d
+tuile 18 15 M
+tuile 18 16 M
+dialogue rf_voile_dissipe
+
+== rf_porte_tain
+arreter_si rf_porte_tain
+dialogue rf_porte_tain
+arreter_si_pas_objet Clé de tain
+retirer_objet Clé de tain
+tuile 14 6 O
+drapeau rf_porte_tain
+dialogue rf_porte_tain_ouverte
+
+== rf_psyche_vaincue
+dialogue rf_psyche_battue
+secousse 20
+flash
+cinematique reflets_retour
+dialogue rf_ombres_rentrent
+fin_cinematique
+tuile 11 3 -
+drapeau ancre_3
+dialogue rf_ancre_detruite
+flash
+aller reflets_grand_place fete
+
+== rf_bastien_ev
+dialogue rf_bastien
+arreter_si choix_g1
+dialogue rf_g1_question
+choix g1 2 Un miroir|Une ombre|Un écho|Une fenêtre
+dialogue_selon choix_g1 rf_g1_bravo bv_enigme_rate
+
+== rf_statue_place_ev
+dialogue rf_statue_place
+arreter_si choix_g2
+dialogue rf_g2_question
+choix g2 3 Le lac|La lune|Ton reflet|Le soleil
+dialogue_selon choix_g2 rf_g2_bravo bv_enigme_rate
+
+== rf_livre_devinette_ev
+dialogue rf_livre_devinette
+arreter_si choix_g3
+dialogue rf_g3_question
+choix g3 4 8|12|14|16
+dialogue_selon choix_g3 rf_g3_bravo bv_enigme_rate
+
+== rf_stele_jardins_ev
+dialogue rf_stele_jardins
+arreter_si choix_g4
+dialogue rf_g4_question
+choix g4 1 Ton ombre|Le vent|La pluie|Un oiseau
+dialogue_selon choix_g4 rf_g4_bravo bv_enigme_rate
+
+== rf_stele_lac_ev
+dialogue rf_stele_lac
+arreter_si choix_g5
+dialogue rf_g5_question
+choix g5 2 9 h|3 h|6 h|12 h
+dialogue_selon choix_g5 rf_g5_bravo bv_enigme_rate
+
+== rf_plaque_ombres_ev
+dialogue rf_plaque_ombres
+arreter_si choix_g6
+dialogue rf_g6_question
+choix g6 3 Le jour|La lumière|La nuit|Le feu
+dialogue_selon choix_g6 rf_g6_bravo bv_enigme_rate
+
+== rf_arrivee
+si_pas vu_reflets
+attendre 20
+cinematique reflets_cite
+dialogue rf_arrivee_cine
+fin_cinematique
+dialogue rf_arrivee
+drapeau vu_reflets
+
+== rf_place_ev
+si_pas vu_place_reflets
+attendre 10
+emotion Noam points
+dialogue rf_place_arrivee
+deplacer opaline bas 2
+dialogue rf_opaline_rencontre
+emotion Noam points
+dialogue rf_opaline_voile
+drapeau vu_place_reflets
+
+== rf_voile_avenue_ferme
+dialogue rf_voile_avenue_ferme
+
+== rf_voile_deja
+dialogue rf_voile_deja
+
+== rf_opaline_ev
+dialogue_selon ancre_3 rf_opaline_apres rf_opaline
+arreter_si ancre_3
+arreter_si ombres_rendues
+arreter_si_moins rendue_ 3
+dialogue rf_opaline_trois
+drapeau ombres_rendues
+aller reflets_grand_place voile
+
+== rf_lanternes_ev
+si_pas vu_lanternes
+dialogue rf_lanternes_arrivee
+drapeau vu_lanternes
+
+== rf_clemence_ev
+dialogue_selon rendue_lison rf_clemence_merci rf_clemence
+
+== rf_lison_ev
+dialogue_selon rendue_lison rf_lison_merci rf_lison
+arreter_si rendue_lison
+arreter_si_pas_objet Ombre de Lison
+retirer_objet Ombre de Lison
+dialogue rf_lison_rendu
+objet Thé d'argent
+drapeau rendue_lison
+
+== rf_coralie_ev
+dialogue_selon rendue_coralie rf_coralie_merci rf_coralie
+arreter_si rendue_coralie
+arreter_si_pas_objet Ombre de Coralie
+retirer_objet Ombre de Coralie
+dialogue rf_coralie_rendu
+objet Champignon doré
+objet Plume de vent
+drapeau rendue_coralie
+
+== rf_corentin_ombre_ev
+dialogue rf_corentin_pale
+arreter_si_pas_objet Ombre de Corentin
+retirer_objet Ombre de Corentin
+dialogue rf_corentin_rendu
+drapeau rendue_corentin
+
+== rf_corentin_ev
+dialogue_selon loupe_argent rf_corentin_merci rf_corentin
+arreter_si loupe_argent
+dialogue rf_corentin_enigmes
+arreter_si_moins choix_g 5
+dialogue rf_corentin_loupe
+objet Loupe d'argent
+drapeau loupe_argent
+
+== rf_jules_ev
+dialogue_selon quete_eclats rf_jules_merci rf_jules
+arreter_si quete_eclats
+arreter_si_moins eclat_ 4
+dialogue rf_jules_rendu
+objet Thé d'argent
+objet Thé d'argent
+objet Miroir de poche
+drapeau quete_eclats
+
+== rf_rosalie_ev
+dialogue_selon cadeau_rosalie rf_rosalie_merci rf_rosalie
+arreter_si cadeau_rosalie
+objet Thé d'argent
+drapeau cadeau_rosalie
+
+== rf_canaux_ev
+si_pas vu_canaux
+dialogue rf_canaux_arrivee
+drapeau vu_canaux
+
+== rf_lac_ev
+si_pas vu_lac_miroir
+dialogue rf_lac_arrivee
+drapeau vu_lac_miroir
+
+== rf_reflet_lac
+dialogue rf_reflet_lac_texte
+
+== rf_galerie_ev
+si_pas vu_galerie
+dialogue rf_galerie_arrivee
+drapeau vu_galerie
+
+== rf_jardins_ev
+si_pas vu_jardins
+dialogue rf_jardins_arrivee
+drapeau vu_jardins
+
+== rf_hall_ev
+si_pas vu_hall_glaces
+dialogue rf_hall_arrivee
+drapeau vu_hall_glaces
+
+== rf_plaque_hall
+dialogue rf_plaque_hall_texte
+
+== rf_plaque_canaux
+dialogue rf_plaque_canaux_texte
+
+== rf_doubles_ev
+si_pas vu_doubles
+dialogue rf_doubles_arrivee
+drapeau vu_doubles
+
+== rf_ombres_ev
+si_pas vu_salle_ombres
+dialogue rf_ombres_arrivee
+drapeau vu_salle_ombres
+
+== rf_coupole_ev
+si_pas vu_coupole
+dialogue rf_coupole_arrivee
+drapeau vu_coupole
+
+== rf_fete
+si ancre_3
+si_pas reflets_fete_vue
+dialogue rf_fete
+drapeau reflets_fete_vue
+objet Dessin de Lison
+dialogue rf_fin_partie
+# === fin du monde 3 (généré) ===

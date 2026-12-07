@@ -1,0 +1,56 @@
+# Monde 3 — Cité des Reflets : 4. Les Canaux
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Quai nord ; 8 ; 1
+# piece: Quai sud ; 8 ; 20
+# piece: Île de la Galerie ; 26 ; 20
+lieu: Reflets — Les Canaux
+theme reflets
+exterieur
+ambiance petales
+au_chargement rf_canaux_ev
+entree place 1 4 droite
+entree galerie 28 17 gauche
+sortie 0 4 reflets_grand_place canaux
+sortie 0 5 reflets_grand_place canaux
+sortie 29 17 reflets_galerie canaux
+sortie 29 18 reflets_galerie canaux
+prisme 2 16 droite
+cible canaux 24 3 rf_pont_galerie
+si cible_canaux tuile 20 17 =
+si cible_canaux tuile 21 17 =
+si cible_canaux tuile 22 17 =
+si cible_canaux tuile 20 18 =
+si cible_canaux tuile 21 18 =
+si cible_canaux tuile 22 18 =
+pnj ilian P_HABITANT 12 15 haut parler rf_passeur
+examiner 1 15 rf_plaque_canaux
+panneau 2 16 rf_prisme
+coffre canaux_ile 28 2 rf_coffre_canaux Plume de vent
+coffre canaux_sud 3 19 rf_coffre_canaux_2 Thé d'argent
+examiner 27 15 rf_eclat_4
+rencontre 8 17 eclats
+rencontre 16 4 ville
+
+== grille
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,c,
+,,,,,,,,,,,,,,,,,,/,~~~,0,,,,,
+,,,,,,,/,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,\,,,/,~~~,,,,,,,
+,,,,,|,,,,,,,,,,,,,,~~~,,|,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+~~~~~~~~~~::~~~~~~~~~~~,......
+~~~~~~~~~~::~~~~~~~~~~~,..a...
+~~~~~~~~~~::~~~~~~~~~~~,..A...
+~~~~~~~~~~::~~~~~~~~~~~,......
+~~~~~~~~~~::~~~~~~~~~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,s,,,,,,,,,,,,,,,,,,~~~,,,,|,,
+,,!,,,,,,,,,,,\,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,|,,,,,,,,,,,,,~~~,,,,,,,
+,,,c,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,
+,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,

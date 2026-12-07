@@ -1,0 +1,48 @@
+# Monde 3 — Cité des Reflets : 11. La Galerie des Miroirs
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Galerie des Miroirs ; 10 ; 19
+# piece: Salle du fond ; 24 ; 11
+lieu: Reflets — Galerie des Miroirs
+theme reflets
+ambiance ames
+au_chargement rf_galerie_ev
+entree canaux 1 9 droite
+sortie 0 9 reflets_canaux galerie
+ombre ombre_corentin 24 4 rf_ombre_corentin rf_ombre_deja
+si ombre_ombre_corentin tuile 24 4 M
+si_pas reflet_noam_vaincu rencontre 23 6 reflets rf_reflet_noam_vaincu
+si_pas reflet_noam_vu declencheur 21 11 rf_reflet_noam
+si_pas reflet_noam_vu declencheur 22 11 rf_reflet_noam
+si_pas reflet_noam_vu declencheur 23 11 rf_reflet_noam
+si_pas reflet_noam_vu declencheur 24 11 rf_reflet_noam
+si_pas reflet_noam_vu declencheur 25 11 rf_reflet_noam
+si_pas reflet_noam_vu declencheur 26 11 rf_reflet_noam
+panneau 6 3 rf_miroir_galerie
+panneau 13 7 rf_miroir_galerie_2
+panneau 20 3 rf_miroir_galerie_3
+coffre galerie_1 3 16 rf_coffre_galerie Thé d'argent
+coffre galerie_2 17 3 rf_coffre_galerie_2 Champignon doré
+rencontre 9 10 eclats
+rencontre 16 12 reflets
+
+== grille
+############################
+############################
+#MMMMM#MMMMMMMMMMMMM#MMMMMM#
+#MMMMMyMMMMMMMMMMcMMyMMMMMM#
+#MMMMM#MMMMMMMMMMMMM#MMM"MM#
+#MMMMM#MMMMMMMMMMMMM#MMMMMM#
+#MMMMMyMMMMMM#MMMMMMy##M####
+#MMMMM#MMMMMMyMMMMMM#kkkkkk#
+#MMMMM#MMMMMM#MMMMMM#kkkkkk#
+OMMMMMyMMMMMM#MMMMMMykkkkkk#
+#MMMMM#MMMMMMyMMMMMM#MMMMMM#
+#MMMMM#MMMMMM#MMMMMM#MMMMMM#
+#MMMMMyMMMMMM#MMMMMMyMMMMMM#
+#MMMMM#MMMMMMyMMMMMM#MMMMMM#
+#MMMMM#MMMMMM#MMMMMM#MMMMMM#
+#MMMMMMkkkkkk#MMMMMMMMMMMMM#
+#MMcMMMkkkkkkyMMMMMMMMMMMMM#
+#MMMMMMkkkkkk#MMMMMMMMMMMMS#
+#MMMMMMkkkkkk#MMMMMMMMMMMMM#
+############################

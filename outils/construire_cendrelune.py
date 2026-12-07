@@ -164,6 +164,9 @@ sortie 8 23 cendrelune_clairiere_lune lisiere
 sortie 9 23 cendrelune_clairiere_lune lisiere
 sortie 29 11 cendrelune_lueurval lisiere
 sortie 29 12 cendrelune_lueurval lisiere
+# v0.19 : après la 2e ancre, le cercle mène à la Cité des Reflets
+si ancre_2 sortie 6 14 reflets_esplanade arrivee
+si ancre_2 sortie 7 14 reflets_esplanade arrivee
 # APERÇU depuis la Zone de test uniquement
 si demo_intro tuile 3 15 R
 si demo_intro sortie 3 15 demo cendrelune
@@ -860,7 +863,7 @@ def evenements_v018():
     E = EVENEMENTS
     for (ev, salut, e, bonne, reps) in (
             ("cl_selene_ev", "cl_selene", "f6", 3, "La nuit|Le soleil|Le silence|Le vent"),
-            ("cl_statue_grotte_ev", "cl_statue_grotte", "f7", 2, "2|3|4|5"),
+            ("cl_statue_grotte_ev", "cl_statue_grotte", "f7", 3, "2|3|4|5"),
             ("cl_stele_lac_ev", "cl_stele_lac", "f8", 1, "Un trou|Un poisson|La lune|Rien")):
         E.append("""== %s
 dialogue %s

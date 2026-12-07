@@ -125,6 +125,11 @@ NOMS = [
     "C_HERBE_1", "C_HERBE_2", "C_HERBE_3", "C_HERBE_FLEURS", "C_SOL_1", "C_SOL_2",
     "C_ARBRE_HAUT", "C_ARBRE_BAS", "C_BUISSON", "C_CHAMPI", "C_BRASERO", "C_BRASERO_ALLUME",
     "C_BRUME", "C_LANTERNE", "C_RONCES", "C_SOUCHE", "C_MARAIS", "C_NENUPHAR",
+    # v0.19 : monde 3, la Cité des Reflets (thème « reflets »)
+    "R_PAVE_1", "R_PAVE_2", "R_PAVE_OMBRE", "R_EAU_1", "R_EAU_2", "R_MUR_DESSUS", "R_MUR_FACE",
+    "R_MUR_MIROIR", "R_MUR_FENETRE", "R_MAISON", "R_MAISON_FEN", "R_TOIT", "R_TOIT_BAS",
+    "R_REVERBERE", "R_MIROIR_SL", "R_MIROIR_BS", "R_PRISME", "R_CIBLE", "R_CIBLE_ON",
+    "R_RAYON_H", "R_RAYON_V", "R_RAYON_EAU_H", "R_RAYON_EAU_V", "R_VOILE", "R_OMBRE_PERDUE",
 ]
 
 
@@ -1708,6 +1713,181 @@ def c_nenuphar():
 
 
 # --------------------------------------------------------------------------
+# v0.19 : la Cité des Reflets — marbre blanc, miroirs, rayons de lumière
+# (aucune nouvelle rampe : marbre, fer, or, violet, eau, cristal, flamme, ombre)
+# --------------------------------------------------------------------------
+def r_pave(graine, ombre=False):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 3 if (x * 3 + y * 7 + graine) % 11 else 2)
+    for x in range(16):                       # joints : grandes dalles décalées
+        t.met(x, 0, "marbre", 1); t.met(x, 8, "marbre", 1)
+    for y in range(1, 8):
+        t.met(0, y, "marbre", 1)
+    for y in range(9, 16):
+        t.met(8, y, "marbre", 1)
+    for _ in range(6):                        # veines du marbre
+        x, y = g.randrange(1, 15), g.randrange(1, 15)
+        t.met(x, y, "marbre", 4); t.met(x + 1, y + 1, "marbre", 2)
+    t.met(1, 1, "marbre", 4); t.met(9, 9, "marbre", 4)
+    return ombre_haut(t) if ombre else t
+
+
+def r_eau(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "eau", 1 if (x + y * 3 + graine) % 9 else 0)
+    for (x, y) in ((2, 3), (9, 6), (4, 11), (12, 13)):
+        for k in range(4):
+            t.met(x + k, y, "eau", 3 if k in (1, 2) else 2)
+    t.met(10 + graine % 3, 2, "eau", 4)
+    return t
+
+
+def r_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            rang = y // 4
+            joint = y % 4 == 0 or (x + rang * 5) % 8 == 0
+            t.met(x, y, "marbre", 1 if joint else (3 if y % 4 != 1 else 4))
+    for x in range(16):
+        t.met(x, 15, "fer", 1); t.met(x, 14, "fer", 2)
+    return t
+
+
+def r_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 2 if (x + y) % 5 else 1)
+    for x in range(16):
+        t.met(x, 15, "marbre", 4); t.met(x, 14, "marbre", 3)
+    return t
+
+
+def r_miroir_mur():
+    t = r_mur_face()
+    t.rect(3, 1, 12, 12, "or", 2)
+    for y in range(2, 12):
+        for x in range(4, 12):
+            t.met(x, y, "cristal", min(4, 1 + (x + 12 - y) // 5))
+    for k in range(4):
+        t.met(5 + k, 9 - k, "cristal", 4)
+    t.rect(3, 13, 12, 13, "or", 1)
+    return t
+
+
+def r_maison(fen):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 4 if (x * 7 + y * 3) % 13 else 3)
+    t.rect(0, 13, 15, 15, "marbre", 2)
+    for x in range(0, 16, 4):
+        t.met(x, 14, "marbre", 1)
+    if fen:
+        t.rect(4, 2, 11, 10, "fer", 2)
+        t.rect(5, 3, 10, 9, "bleu", 3)
+        t.rect(5, 3, 10, 4, "bleu", 4)
+        t.met(7, 6, "fer", 2); t.met(8, 6, "fer", 2)
+        t.rect(3, 11, 12, 12, "fer", 1)
+        for x in (4, 6, 9, 11):
+            t.met(x, 10, "fleur_rose", 1)
+    return t
+
+
+def r_reverbere(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "fer", 1)
+    t.rect(5, 14, 10, 15, "fer", 2)
+    t.rect(5, 1, 10, 6, "fer", 3)
+    t.rect(6, 2, 9, 5, "flamme", 3)
+    t.met(7, 3, "flamme", 4)
+    t.rect(6, 0, 9, 0, "fer", 2)
+    return t
+
+
+def r_miroir(slash, fond):
+    t = fond.copie()
+    for x in range(4, 12):
+        t.decaler(x, 15, -2)
+    t.rect(7, 12, 8, 15, "fer", 1)
+    for k in range(13):
+        x = 1 + k
+        y = (13 - k) if slash else (1 + k)
+        for e in range(-1, 2):
+            t.met(x + e, y, "cristal", 3 if e == 0 else 2)
+        t.met(x - 2, y, "or", 2); t.met(x + 2, y, "or", 1)
+    return t
+
+
+def r_prisme(fond):
+    t = fond.copie()
+    t.rect(4, 11, 11, 15, "marbre", 1)
+    t.rect(3, 11, 12, 11, "marbre", 4)
+    for y in range(1, 11):
+        l = 5 - abs(y - 5)
+        for x in range(8 - l, 8 + l):
+            t.met(x, y, "cristal", 4 if x < 8 else 2)
+    return t
+
+
+def r_cible(allumee, fond):
+    t = fond.copie()
+    t.rect(5, 12, 10, 15, "marbre", 1)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 5.5) ** 2 + ((y - 6.5) / 4.5) ** 2
+            if d < 1:
+                t.met(x, y, "or", 2 if d > 0.6 else 3)
+            if d < 0.45:
+                t.met(x, y, ("flamme" if allumee else "fer"), 4 if (allumee and d < 0.2) else (3 if allumee else 1))
+    return t
+
+
+def r_rayon(vertical, fond):
+    t = fond.copie()
+    for i in range(16):
+        for e in range(-2, 2):
+            x, y = (7 + e, i) if vertical else (i, 7 + e)
+            t.met(x, y, "flamme", 4 if e in (-1, 0) else 3)
+    return t
+
+
+def r_voile():
+    t = Tuile()
+    g = rnd(77)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ombre", 1 if (x * 2 + y) % 5 else 0)
+    for _ in range(5):                        # filets d'ombre qui montent
+        x = g.randrange(16)
+        for y in range(g.randrange(4, 12)):
+            t.met(x, 15 - y, "ombre", 2 if y % 3 else 3)
+    return t
+
+
+def r_ombre_perdue(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 5.5) ** 2 + ((y - 9) / 5.5) ** 2
+            if d < 1:
+                t.met(x, y, "noir", 0)
+            elif d < 1.35 and y > 9:
+                t.met(x, y, "bleu", 0)
+    for x in (4, 7, 10):
+        t.met(x, 3, "noir", 0); t.met(x, 4, "noir", 0)
+    t.met(5, 8, "fleur_blanche", 1); t.met(9, 8, "fleur_blanche", 1)
+    t.met(3, 10, "bleu", 2)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -1846,6 +2026,31 @@ def main():
     tuiles["C_SOUCHE"] = c_souche(CH)
     tuiles["C_MARAIS"] = c_marais(1)
     tuiles["C_NENUPHAR"] = c_nenuphar()
+    # Monde 3 : Cité des Reflets
+    RP = r_pave(91)
+    tuiles["R_PAVE_1"], tuiles["R_PAVE_2"] = RP, r_pave(92)
+    tuiles["R_PAVE_OMBRE"] = r_pave(93, ombre=True)
+    tuiles["R_EAU_1"], tuiles["R_EAU_2"] = r_eau(1), r_eau(2)
+    tuiles["R_MUR_DESSUS"] = r_mur_dessus()
+    tuiles["R_MUR_FACE"] = r_mur_face()
+    tuiles["R_MUR_MIROIR"] = r_miroir_mur()
+    tuiles["R_MUR_FENETRE"] = fenetre(r_mur_face())
+    tuiles["R_MAISON"] = r_maison(False)
+    tuiles["R_MAISON_FEN"] = r_maison(True)
+    tuiles["R_TOIT"] = teinter(toit(False), {"toit": "violet"})
+    tuiles["R_TOIT_BAS"] = teinter(toit(True), {"toit": "violet"})
+    tuiles["R_REVERBERE"] = r_reverbere(RP)
+    tuiles["R_MIROIR_SL"] = r_miroir(True, RP)
+    tuiles["R_MIROIR_BS"] = r_miroir(False, RP)
+    tuiles["R_PRISME"] = r_prisme(RP)
+    tuiles["R_CIBLE"] = r_cible(False, RP)
+    tuiles["R_CIBLE_ON"] = r_cible(True, RP)
+    tuiles["R_RAYON_H"] = r_rayon(False, RP)
+    tuiles["R_RAYON_V"] = r_rayon(True, RP)
+    tuiles["R_RAYON_EAU_H"] = r_rayon(False, r_eau(1))
+    tuiles["R_RAYON_EAU_V"] = r_rayon(True, r_eau(1))
+    tuiles["R_VOILE"] = r_voile()
+    tuiles["R_OMBRE_PERDUE"] = r_ombre_perdue(RP)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

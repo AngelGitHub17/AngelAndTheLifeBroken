@@ -12,7 +12,7 @@
 
 typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
 
-enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUNE };
+enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUNE, THEME_REFLETS };
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -97,6 +97,12 @@ typedef struct {
         char groupe[16];
         char evenement[NOM_MAX];
     } rencontres[6];
+    // v0.19 : Cité des Reflets — rayons de lumière et miroirs (« / » et « \ »)
+    //   prisme X Y DIRECTION   : source d'un rayon
+    //   cible ID X Y EVENEMENT : quand le rayon l'atteint, drapeau cible_ID + événement
+    int nb_prismes, nb_cibles;
+    struct { int x, y, dir; } prismes[4];
+    struct { int x, y; char id[16]; char evenement[NOM_MAX]; } cibles[4];
 } Carte;
 
 // Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont
@@ -115,7 +121,7 @@ int drapeaux_nb(void);
 const char *drapeau_n(int i);
 
 // Objets du sac
-#define MAX_OBJETS_SAC 32
+#define MAX_OBJETS_SAC 128   // v0.19 : 32 ne suffisait plus (objets perdus)
 void sac_ajouter(const char *nom);
 int sac_nb(void);
 const char *sac_objet(int i);

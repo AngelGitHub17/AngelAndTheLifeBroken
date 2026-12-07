@@ -1006,6 +1006,154 @@ CINEMATIQUES = [
 
 
 # --------------------------------------------------------------------------
+# v0.19 : monde 3, la Cité des Reflets (aspect : PROPOSITION)
+# --------------------------------------------------------------------------
+def miroval(t, sc, W, horizon, rnd, nuit=0.0):
+    """La ville blanche aux toits violets, au pied de la colline du palais."""
+    mur, mur_o, toit = (236, 232, 240), (176, 168, 196), (110, 70, 150)
+    if nuit:
+        mur, mur_o = melange(mur, (120, 110, 160), nuit), melange(mur_o, (70, 60, 110), nuit)
+    # colline et palais
+    colline = lisse_ouvert([(W * 0.22, horizon), (W * 0.34, horizon - 30), (W * 0.40, horizon - 46),
+                            (W * 0.60, horizon - 46), (W * 0.66, horizon - 30), (W * 0.78, horizon)], 8)
+    mh = t.forme(colline, melange((150, 150, 190), mur_o, 0.3), contour=None)
+    t.poser(t.couche_degrade((180, 176, 210), (120, 116, 160), horizon - 46, horizon), mh, 0.7)
+    for i in range(14):                         # jardins suspendus : touffes de verdure
+        x = rnd.uniform(W * 0.32, W * 0.68)
+        y = rnd.uniform(horizon - 40, horizon - 8)
+        t.ellipse(x, y, 3.2, 2.2, (90, 140, 110), contour=None, opacite=0.8)
+    cx, base = W * 0.5, horizon - 46
+    for dx, w, h in ((-26, 14, 30), (26, 14, 30), (-12, 12, 40), (12, 12, 40), (0, 30, 34)):
+        m = t.forme([(cx + dx - w / 2, base), (cx + dx + w / 2, base), (cx + dx + w / 2, base - h),
+                     (cx + dx - w / 2, base - h)], mur, contour=(60, 50, 90), ep=0.5)
+        t.poser(t.couche_degrade(eclaircir(mur, 0.1), mur_o, 0, 0, cx + dx - w / 2, cx + dx + w / 2), m, 0.5)
+        for k in range(int(h // 9)):
+            t.forme([(cx + dx - 1.5, base - 6 - k * 9), (cx + dx + 1.5, base - 6 - k * 9),
+                     (cx + dx + 1.5, base - 10 - k * 9), (cx + dx - 1.5, base - 10 - k * 9)], (150, 200, 240), contour=None)
+    # la coupole de verre
+    dome = ellipse_pts(cx, base - 34, 17, 16, 32)
+    dome = [p for p in dome if p[1] <= base - 33] + [(cx - 17, base - 34)]
+    md = t.forme(dome, (170, 210, 240), contour=(60, 50, 90), ep=0.6)
+    t.poser(t.couche_degrade((236, 250, 255), (120, 160, 210), base - 50, base - 34), md, 0.8)
+    sc.marquer_lueur(md.filter(ImageFilter.MaxFilter(3)), 120)
+    # les maisons de la ville, en rangs
+    for rang, (y0, e) in enumerate(((horizon - 4, 0.8), (horizon + 2, 1.0))):
+        x = -6
+        while x < W + 6:
+            w, h = rnd.uniform(10, 18) * e, rnd.uniform(10, 18) * e
+            if not (W * 0.36 < x < W * 0.62 and rang == 0):
+                m = t.forme([(x, y0), (x + w, y0), (x + w, y0 - h), (x, y0 - h)], mur, contour=(80, 70, 110), ep=0.4)
+                t.forme([(x - 1, y0 - h), (x + w + 1, y0 - h), (x + w / 2, y0 - h - w * 0.55)], toit,
+                        contour=(50, 30, 70), ep=0.4)
+                # un miroir sur chaque toit : il scintille
+                mx, my = x + w / 2, y0 - h - w * 0.3
+                mm = t.masque(ellipse_pts(mx, my, 1.1, 1.1, 8))
+                t.poser(t.couche_unie((255, 250, 220)), mm)
+                sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(5)))
+                for k in range(int(w // 6)):
+                    t.forme([(x + 2 + k * 6, y0 - h * 0.6), (x + 4 + k * 6, y0 - h * 0.6),
+                             (x + 4 + k * 6, y0 - h * 0.35), (x + 2 + k * 6, y0 - h * 0.35)],
+                            (255, 214, 140) if nuit else (130, 170, 220), contour=None)
+            x += w + rnd.uniform(1, 4)
+    return cx, base
+
+
+def reflet_lac(t, horizon, teinte=(60, 90, 150), force=0.55):
+    """Le lac reflète tout ce qui est déjà dessiné au-dessus de l'horizon."""
+    k = t.k
+    hz = int(horizon * k)
+    haut = t.img.crop((0, max(0, 2 * hz - t.img.height), t.img.width, hz)).transpose(Image.FLIP_TOP_BOTTOM)
+    eau = Image.new("RGBA", haut.size, teinte + (255,))
+    haut = Image.blend(haut.convert("RGBA"), eau, force)
+    # rides horizontales
+    d = ImageDraw.Draw(haut)
+    for y in range(0, haut.height, int(3 * k)):
+        d.line((0, y, haut.width, y), fill=teinte + (255,), width=max(1, int(0.4 * k)))
+    t.img.paste(haut, (0, hz))
+
+
+def reflets_cite():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(31)
+    horizon = 118
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 60, 130), (250, 190, 170), 0, horizon), plein)
+    etoiles(t, 40, 50, graine=9)
+    cx, base = miroval(t, sc, W, horizon, rnd)
+    # le lac montre la ville… avant que l'ancre ne soit là
+    reflet_lac(t, horizon)
+    # le cristal noir sur la coupole (absent du reflet)
+    tc = base - 50
+    cristal = [(cx, tc - 18), (cx + 6, tc - 6), (cx + 3, tc + 2), (cx - 3, tc + 2), (cx - 6, tc - 6)]
+    mc = t.forme(cristal, (24, 14, 40), contour=(120, 70, 180), ep=0.5)
+    t.lueur(cristal, (110, 50, 170), 4, 0.9)
+    sc.marquer_lueur(mc.filter(ImageFilter.MaxFilter(7)))
+    # des rubans d'ombre montent de la ville vers le palais
+    for i in range(9):
+        x0 = rnd.uniform(10, W - 10)
+        y0 = horizon + rnd.uniform(-6, 4)
+        pts = []
+        for j in range(12):
+            u = j / 11
+            x = x0 + (cx - x0) * u ** 1.4 + 6 * math.sin(u * 7 + i)
+            y = y0 + (tc - y0) * u
+            pts.append((x, y))
+        t.trait_effile(pts, (18, 16, 40), 2.4, 0.3, opacite=0.55)
+        t.trait_effile(pts[:6], (40, 36, 90), 3.4, 1.6, opacite=0.35)
+    vignette(t, 0.35)
+    return sc, dict(pan=1, particules=PART_OMBRES, pulse=1)
+
+
+def reflets_retour():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(44)
+    horizon = 132
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((150, 190, 240), (255, 226, 170), 0, horizon), plein)
+    # le soleil se lève derrière le palais
+    soleil = ellipse_pts(W * 0.5, 72, 20, 20, 32)
+    ms = t.forme(soleil, (255, 240, 190), contour=None)
+    t.lueur(soleil, (255, 200, 120), 10, 0.8)
+    cx, base = miroval(t, sc, W, horizon, rnd)
+    reflet_lac(t, horizon, teinte=(110, 150, 200), force=0.45)
+    # le cristal brisé : des éclats noirs qui s'envolent
+    tc = base - 50
+    for k in range(10):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(6, 22)
+        x, y = cx + r * math.cos(a), tc - 8 + r * math.sin(a) * 0.7
+        t.forme([(x, y - 2), (x + 1.5, y), (x, y + 2), (x - 1.5, y)], (30, 20, 50), contour=None)
+    # les ombres redescendent sur la ville comme une nuée d'oiseaux
+    for i in range(46):
+        u = rnd.uniform(0, 1)
+        x = cx + (rnd.uniform(-W * 0.5, W * 0.5)) * u
+        y = tc + (horizon - 6 - tc) * u + rnd.uniform(-6, 6)
+        s = 2.2 - u
+        t.forme([(x - 3 * s, y - 1.2 * s), (x, y + 0.6 * s), (x + 3 * s, y - 1.2 * s), (x, y - 0.2 * s)],
+                (22, 24, 56), contour=None, opacite=0.85)
+    # rayons de soleil sur les miroirs
+    for k in range(6):
+        a = -0.9 + k * 0.36
+        ray = [(W * 0.5, 72), (W * 0.5 + 200 * math.sin(a) - 6, 72 + 200 * math.cos(a)),
+               (W * 0.5 + 200 * math.sin(a) + 6, 72 + 200 * math.cos(a))]
+        mr = t.masque(ray)
+        t.poser(t.couche_unie((255, 236, 180)), mr, 0.12)
+    sc.marquer_lueur(ms.filter(ImageFilter.MaxFilter(5)))
+    vignette(t, 0.25)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("reflets_cite", reflets_cite, "Monde 3 : Miroval, la Cité des Reflets (PROPOSITION)"),
+    ("reflets_retour", reflets_retour, "Monde 3 : les ombres rentrent chez elles (PROPOSITION)"),
+]
+
+
+# --------------------------------------------------------------------------
 # Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
 # les lueurs qui pulseront dans le jeu
 # --------------------------------------------------------------------------

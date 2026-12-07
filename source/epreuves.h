@@ -9,7 +9,9 @@
 
 // FLAMME (v0.17) : Léo attise une braise : maintenir le stylet (ou A) pour chauffer,
 //                  lâcher quand la chaleur est dans la zone verte.
-typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME } TypeEpreuve;
+// OMBRE (v0.19)  : Noam apaise une ombre effrayée : garder le stylet sur elle (ou la
+//                  rejoindre avec la croix) jusqu'à ce qu'elle se calme.
+typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME, EPREUVE_OMBRE } TypeEpreuve;
 
 void epreuve_lancer(TypeEpreuve type, int graine);
 bool epreuve_active(void);

@@ -1,0 +1,26 @@
+# Monde 3 — Cité des Reflets : 5. Intérieur — l'atelier d'Opaline
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Atelier d'Opaline ; 8 ; 9
+lieu: Reflets — Atelier d'Opaline
+theme reflets
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 reflets_grand_place atelier
+pnj jules P_HABITANT 8 4 bas evenement rf_jules_ev
+panneau 5 5 rf_etabli
+panneau 10 5 rf_cadres
+panneau 1 5 rf_outils_miroitier
+coffre atelier 13 8 rf_coffre_atelier Thé d'argent
+
+== grille
+################
+##j#y###y##y#j##
+#yMMMMMMMMMMMMy#
+#MMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMM#
+#eMMMTTMMMTMMMM#
+#eMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMM#
+#MXMMMMMMMMMMcM#
+#MMMMMMMMMMMMMM#
+########O#######

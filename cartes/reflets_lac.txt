@@ -1,0 +1,46 @@
+# Monde 3 — Cité des Reflets : 10. Le Lac-Miroir
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Rive ; 6 ; 8
+# piece: Îlot ; 23 ; 20
+lieu: Reflets — Lac-Miroir
+theme reflets
+exterieur
+ambiance lucioles
+au_chargement rf_lac_ev
+entree lanternes 3 1 bas
+sortie 2 0 reflets_lanternes lac
+sortie 3 0 reflets_lanternes lac
+sortie 4 0 reflets_lanternes lac
+pnj coralie P_HABITANT 7 4 bas evenement rf_coralie_ev
+ombre ombre_coralie 23 16 rf_ombre_coralie rf_ombre_deja
+si ombre_ombre_coralie tuile 23 16 .
+examiner 11 4 rf_stele_lac_ev
+examiner 14 10 rf_reflet_lac
+coffre lac_ile 25 13 rf_coffre_lac Champignon doré
+coffre lac_rive 1 4 rf_coffre_lac_2 Thé d'argent
+rencontre 21 14 reflets
+rencontre 12 10 eclats
+
+== grille
+~~,,,......~~~~~~~~~~~~~~~~~~~
+~.,,,.......~~~~~~~~~~~~~~~~~~
+..,,,.....a..~~~~~~~~~~~~~~~~~
+...a......A..~~~~~~~~~~~~~~~~~
+.c.A.......s..~~~~~~~~~~~~~~~~
+.........|...~~~~~~~~~~~~~~~~~
+......:......~~~~~~~~~~~~~~~~~
+~.....:.....~~~~~~~~~~~~~~~~~~
+~~....:....~~~~~~~~~~~~~~~~~~~
+~~~~~~:~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~============:~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~:~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~:~~.....~~~~
+~~~~~~~~~~~~~~~~~~:~.....c.~~~
+~~~~~~~~~~~~~~~~~~==.......~~~
+~~~~~~~~~~~~~~~~~~~.........~~
+~~~~~~~~~~~~~~~~~~~~..."...~~~
+~~~~~~~~~~~~~~~~~~~~.......~~~
+~~~~~~~~~~~~~~~~~~~~~.....~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

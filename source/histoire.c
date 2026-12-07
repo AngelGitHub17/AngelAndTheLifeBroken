@@ -3,7 +3,7 @@
 #include "histoire.h"
 #include "gen/textes.h"
 
-#define MAX_SCENES 512
+#define MAX_SCENES 2048   // v0.19 : 512 ne suffisait plus (des scènes étaient perdues)
 #define MAX_REPLIQUES 4096
 
 typedef struct {

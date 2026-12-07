@@ -1,0 +1,44 @@
+# Monde 3 — Cité des Reflets : 13. Donjon 2 — La Galerie des Doubles
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Salle basse ; 8 ; 19
+# piece: Salle haute ; 8 ; 8
+lieu: Reflets — Palais : Galerie des Doubles
+theme reflets
+ambiance ames
+au_chargement rf_doubles_ev
+entree hall 3 17 droite
+entree ombres 14 3 bas
+sortie 2 17 reflets_palais_hall galerie
+sortie 14 2 reflets_palais_ombres doubles
+ombre voile_doubles 20 14 rf_voile_doubles rf_voile_deja
+si ombre_voile_doubles tuile 20 14 M
+si ombre_voile_doubles tuile 21 14 M
+si ombre_voile_doubles tuile 22 14 M
+si_pas double_vaincu rencontre 14 10 double rf_double_vaincu
+coffre doubles_1 21 17 rf_coffre_doubles Thé d'argent
+coffre doubles_2 4 4 rf_coffre_doubles_2 Plume de vent
+panneau 2 1 rf_miroir_doubles
+rencontre 8 15 palais
+rencontre 18 5 reflets
+
+== grille
+############################
+##y##y##y##y##y##y##y##y####
+#MMMMMMMMMMMMMYMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMcMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+##############M#############
+##############k#############
+##############M#############
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMM#MMM#MMM#
+#MMMMMMMMMMMMMMMMMM#'''#MMM#
+#MMMMMMMMMMMMMMMMMM#MMM#MMM#
+#MMMMMMMMMMMMMMMMMM#MMM#MMM#
+#MYMMMMMMMMMMMMMMMM#McM#MSM#
+#MMMMMMMMMMMMMMMMMM#MMM#MMM#
+############################

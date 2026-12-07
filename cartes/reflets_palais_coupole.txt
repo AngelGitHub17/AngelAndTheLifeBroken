@@ -1,0 +1,32 @@
+# Monde 3 — Cité des Reflets : 15. Donjon 4 — La Coupole (fin)
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Coupole (ancre d'ombre) ; 11 ; 0
+lieu: Reflets — Palais : la Coupole
+theme reflets
+ambiance ames
+au_chargement rf_coupole_ev
+entree ombres 11 16 haut
+sortie 11 17 reflets_palais_ombres coupole
+si_pas ancre_3 rencontre 11 5 psyche rf_psyche_vaincue
+si ancre_3 tuile 11 3 -
+panneau 11 3 rf_ancre
+
+== grille
+########################
+########################
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMM^MMMMMMMMMMM#
+#MMMMyMMMMMMMMMMMyMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMyMMMMkkkMMMMyMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+#MMMMMMMMMkkkMMMMMMMSMM#
+#MMMMMMMMMkkkMMMMMMMMMM#
+###########O############

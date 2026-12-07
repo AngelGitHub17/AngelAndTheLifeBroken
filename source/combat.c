@@ -41,7 +41,8 @@ enum { M_RUEE = 1, M_PIQUE = 2, M_ONDE = 4, M_ORBE = 8 };
 typedef struct {
     const char *id, *nom;
     int pv, att, def, vit, xp;
-    int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce
+    int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce,
+                          // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -59,6 +60,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "ecorce", "Bête d'écorce", 30, 7, 4, 3, 12, 6, COUL(70, 50, 36), COUL(150, 110, 60), M_RUEE | M_ONDE, false },
     { "gardien_ecorce", "Gardien d'écorce", 80, 9, 4, 4, 45, 6, COUL(56, 40, 30), COUL(230, 120, 60), M_RUEE | M_ONDE, true },
     { "devoreuse", "Dévoreuse de lumière", 150, 11, 5, 7, 110, 3, COUL(20, 10, 16), COUL(255, 120, 40), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 3 : Cité des Reflets (v0.19)
+    { "reflet", "Reflet errant", 26, 8, 3, 8, 12, 7, COUL(150, 170, 210), COUL(230, 240, 255), M_RUEE | M_PIQUE, true },
+    { "eclat", "Éclat de miroir", 16, 7, 2, 10, 9, 8, COUL(170, 190, 220), COUL(250, 250, 255), M_PIQUE | M_ORBE, false },
+    { "ombre_errante", "Ombre volée", 30, 8, 3, 5, 13, 0, COUL(16, 20, 48), COUL(70, 96, 180), M_ONDE | M_RUEE, false },
+    { "double", "Le Double", 110, 10, 5, 7, 60, 9, COUL(120, 140, 190), COUL(235, 245, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "psyche", "Psyché noire", 190, 12, 6, 7, 140, 10, COUL(18, 14, 30), COUL(190, 200, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -83,6 +90,14 @@ static const Groupe GROUPES[] = {
     { "meute", { "loup", "loup", "loup" }, false },
     { "gardien_ecorce", { "follet", "gardien_ecorce", "follet" }, true },
     { "devoreuse", { "devoreuse", NULL, NULL }, true },
+    { "reflets", { "reflet", "reflet", NULL }, false },
+    { "eclats", { "eclat", "eclat", "eclat" }, false },
+    { "ville", { "reflet", "eclat", NULL }, false },
+    { "jardin", { "ombre_errante", "eclat", NULL }, false },
+    { "palais", { "reflet", "ombre_errante", "eclat" }, false },
+    { "ombres", { "ombre_errante", "ombre_errante", NULL }, false },
+    { "double", { "eclat", "double", "eclat" }, true },
+    { "psyche", { "psyche", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -99,6 +114,7 @@ static const ObjetCombat OBJETS[] = {
     { "Soupe du Vent-Doux", 20, 0, true, false },
     { "Graine de nuage", 0, 8, false, false },
     { "Plume de vent", 0, 0, false, true },
+    { "Thé d'argent", 15, 6, false, false },   // v0.19 : Cité des Reflets
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -232,6 +248,9 @@ static const Bouton B_ACT[5] = {
     { 130, 162, 120, 26, "Fuir", ICONE_ESQUIVE },
 };
 static const Bouton B_RETOUR = { 176, 166, 72, 22, "Retour", 0 };
+static const Bouton B_SUITE = { 176, 138, 72, 22, "Suite", 0 };   // v0.19 : objets, page suivante
+static int page_objets;
+static int objets_dispo(void);
 
 static Bouton bouton_liste(int i, const char *txt)
 {
@@ -315,18 +334,20 @@ static void dessiner_bas(const char *consigne)
         bouton_dessiner(s, &B_RETOUR, false);
         break;
     case P_OBJET: {
-        int k = 0;
+        int k = 0, vus = 0;
         for (int i = 0; i < NB_OBJETS && k < 3; i++) {
             int n = 0;
             for (int j = 0; j < sac_nb(); j++)
                 if (!strcmp(sac_objet(j), OBJETS[i].nom)) n++;
             if (!n) continue;
+            if (vus++ < page_objets * 3) continue;
             char l[40];
             snprintf(l, sizeof(l), "%s x%d", OBJETS[i].nom, n);
             Bouton b = bouton_liste(k++, l);
             bouton_dessiner(s, &b, false);
         }
         if (!k) texte_centre(s, 92, 116, "Aucun objet utilisable.", UI_TEXTE, C_FOND, 1);
+        if (objets_dispo() > 3) bouton_dessiner(s, &B_SUITE, false);
         bouton_dessiner(s, &B_RETOUR, false);
         break;
     }
@@ -337,8 +358,18 @@ static void dessiner_bas(const char *consigne)
     }
 }
 
+static int objets_dispo(void)
+{
+    int k = 0;
+    for (int i = 0; i < NB_OBJETS; i++)
+        for (int j = 0; j < sac_nb(); j++)
+            if (!strcmp(sac_objet(j), OBJETS[i].nom)) { k++; break; }
+    return k;
+}
+
 static int objet_a_la_ligne(int ligne)
 {
+    ligne += page_objets * 3;
     int k = 0;
     for (int i = 0; i < NB_OBJETS; i++) {
         bool a = false;
@@ -395,7 +426,11 @@ static void etoile(int x, int y)
         if (etoiles[i].t <= 0) { etoiles[i].t = 14; etoiles[i].x = x; etoiles[i].y = y; return; }
 }
 
-static int hauteur_vol(const Ennemi *e) { return e->t->forme == 1 || e->t->forme == 4 ? 18 : 0; }
+static int hauteur_vol(const Ennemi *e)
+{
+    return e->t->forme == 1 || e->t->forme == 4 || e->t->forme == 8 ? 18 : 0;
+}
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -403,7 +438,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
     if (e->pv <= 0 && e->touche_t <= 0) return;
     if (e->touche_t > 0 && (e->touche_t & 2)) return;
     int f = e->t->forme;
-    int x = e->x, w = (f == 2 || f == 3 || f == 6) ? 30 : 18;
+    int x = e->x, w = grand(f) ? 30 : 18;
     int fl = (horloge / 8 + i * 3) % 4 == 1 ? -1 : (horloge / 8 + i * 3) % 4 == 3 ? 1 : 0;
     int y = e->y - w + fl - hauteur_vol(e);
     u16 c1 = e->t->c1, c2 = e->t->c2;
@@ -450,6 +485,40 @@ static void dessiner_un_ennemi(Surface *s, int i)
         disque(s, x, y + 4, 16, 20, c1);
         surf_rect(s, x - 28, y - 4, 8, 4, c1); surf_rect(s, x + 20, y - 8, 8, 4, c1);
         break;
+    case 7:   // reflet errant : silhouette de verre qui ondule
+        for (int k = 0; k < 6; k++) {
+            int o = ((horloge / 4 + k) % 4) - 2;
+            surf_rect(s, x - 7 + o, y - 16 + k * 6, 14, 6, k & 1 ? c1 : c2);
+        }
+        disque(s, x, y - 20, 7, 7, c2);
+        surf_rect(s, x - 12, y - 8, 4, 14, c1); surf_rect(s, x + 8, y - 8, 4, 14, c1);
+        surf_rect(s, x - 5, y + 20, 3, 8, c1); surf_rect(s, x + 2, y + 20, 3, 8, c1);
+        break;
+    case 8: { // éclat de miroir : losange qui tournoie
+        int lg = (horloge / 5) % 4 == 0 ? 3 : (horloge / 5) % 2 ? 7 : 11;
+        for (int k = -12; k <= 12; k++) {
+            int l = (12 - (k < 0 ? -k : k)) * lg / 12;
+            surf_rect(s, x - l, y + k, 2 * l + 1, 1, k < -4 ? c2 : c1);
+        }
+        surf_rect(s, x - 1, y - 10, 2, 8, COUL(255, 255, 255));
+        break;
+    }
+    case 9:   // le Double : grande silhouette au visage de miroir
+        disque(s, x, y + 6, 20, 30, c1);
+        disque(s, x, y - 26, 13, 14, c1);
+        disque(s, x, y - 26, 10, 11, c2);
+        surf_rect(s, x - 6, y - 32, 3, 12, COUL(255, 255, 255));
+        surf_rect(s, x - 30, y - 6, 10, 5, c1); surf_rect(s, x + 20, y - 6, 10, 5, c1);
+        break;
+    case 10:  // psyché noire : immense miroir ovale cerclé d'ombre
+        disque(s, x, y - 6, 30, 38, c1);
+        disque(s, x, y - 6, 22, 30, COUL(40, 44, 70));
+        disque(s, x - 4, y - 12, 15, 22, c2);
+        disque(s, x, y - 6, 9, 12, COUL(40, 44, 70));
+        for (int k = 0; k < 6; k++)
+            disque(s, x - 26 + ((horloge / 6 + k * 9) % 52), y + 30 - (k * 7) % 14, 5, 4, c1);
+        surf_rect(s, x - 14, y + 32, 28, 6, c1);
+        break;
     default:
         disque(s, x, y + 6, 28, 28, c1);
         disque(s, x, y - 16, 15, 13, c1);
@@ -461,7 +530,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
         disque(s, x, y + 6, 14, 12, c1);
         break;
     }
-    int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : 2);
+    int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8 : 2);
     int ex = f == 5 ? x - 18 : x;
     surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
     surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
@@ -851,7 +920,7 @@ static void maj_bond(void)
         int duree = rebonds ? 16 : 22;
         int haut = rebonds ? 30 : 46;
         int k = t < duree ? t : duree;
-        int dessus = 26 + hauteur_vol(e) + (e->t->forme == 2 || e->t->forme == 3 || e->t->forme == 6 ? 20 : 0);
+        int dessus = 26 + hauteur_vol(e) + (grand(e->t->forme) ? 20 : 0);
         h->x = devant + (rebonds ? 30 : 30 * k / duree);
         h->saut_h = haut * 4 * k * (duree - k) / (duree * duree) + dessus * k / duree
                     + (rebonds ? dessus * (duree - k) / duree : 0);
@@ -1242,6 +1311,7 @@ ResultatCombat combat_maj(void)
         } else if (c == 3) {
             action = ACT_OBJET;
             phase = P_OBJET;
+            page_objets = 0;
             dessiner_bas("Quel objet ?");
         } else if (c == 4) {
             if (!fuite_possible) annoncer("Impossible de fuir !", COUL(255, 160, 140), 60);
@@ -1284,7 +1354,11 @@ ResultatCombat combat_maj(void)
     }
     case P_OBJET: {
         int i = toucher_liste(3);
-        if (i >= 0) {
+        if ((entrees.touche && objets_dispo() > 3 && bouton_touche(&B_SUITE, entrees.tx, entrees.ty))
+            || ((entrees.appuis & (KEY_R | KEY_RIGHT)) && objets_dispo() > 3)) {
+            page_objets = (page_objets + 1) * 3 < objets_dispo() ? page_objets + 1 : 0;
+            dessiner_bas("Quel objet ?");
+        } else if (i >= 0) {
             int o = objet_a_la_ligne(i);
             if (o >= 0) {
                 objet_choisi = o;

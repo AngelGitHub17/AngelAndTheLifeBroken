@@ -1,0 +1,26 @@
+# Monde 3 — Cité des Reflets : 8. Intérieur — l'auberge du Tain
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Auberge du Tain ; 8 ; 9
+lieu: Reflets — Auberge du Tain
+theme reflets
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 reflets_grand_place auberge
+pnj bastien P_HABITANT 8 3 bas evenement rf_bastien_ev
+pnj cliente P_HABITANT 5 7 gauche parler rf_cliente
+pnj musicien P_HABITANT 10 7 droite parler rf_musicien
+panneau 3 4 rf_table_auberge
+coffre auberge 14 8 rf_coffre_auberge Thé d'argent
+
+== grille
+################
+##j#####y####j##
+#oMMMMMMMMMMMMo#
+#MMMMMMMMMMMMMM#
+#MMTTMMMMMMTTMM#
+#MMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMM#
+#MMTMMMMMMMMTMM#
+#MMMMMMMMMMMMMc#
+#MMMMMMMMMMMMMM#
+########O#######

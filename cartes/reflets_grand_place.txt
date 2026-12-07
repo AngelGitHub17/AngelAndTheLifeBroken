@@ -1,0 +1,79 @@
+# Monde 3 — Cité des Reflets : 2. La Grand-Place
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Grand-Place ; 15 ; 21
+# piece: Fontaine-miroir ; 15 ; 12
+# piece: Avenue du Palais ; 15 ; 0
+# piece: Atelier d'Opaline ; 4 ; 0
+# piece: Auberge du Tain ; 27 ; 0
+# piece: Marché ; 28 ; 18
+lieu: Reflets — Grand-Place
+theme reflets
+exterieur
+ambiance petales
+au_chargement rf_place_ev
+si ancre_3 si_pas reflets_fete_vue au_chargement rf_fete
+entree esplanade 15 26 haut
+entree lanternes 1 13 droite
+entree canaux 30 13 gauche
+entree jardins 15 4 bas
+entree atelier 4 4 bas
+entree auberge 27 4 bas
+entree fete 15 17 bas
+entree voile 15 4 haut
+sortie 14 27 reflets_esplanade place
+sortie 15 27 reflets_esplanade place
+sortie 16 27 reflets_esplanade place
+sortie 17 27 reflets_esplanade place
+sortie 0 13 reflets_lanternes place
+sortie 0 14 reflets_lanternes place
+sortie 31 13 reflets_canaux place
+sortie 31 14 reflets_canaux place
+sortie 15 0 reflets_jardins place
+sortie 16 0 reflets_jardins place
+sortie 4 3 reflets_atelier place
+sortie 27 3 reflets_auberge place
+si_pas ombres_rendues examiner 15 3 rf_voile_avenue_ferme
+si ombres_rendues ombre voile_avenue 15 3 rf_voile_avenue rf_voile_deja
+si ombre_voile_avenue tuile 15 3 ,
+si ombre_voile_avenue tuile 16 3 ,
+pnj opaline P_HABITANT 17 21 bas evenement rf_opaline_ev
+pnj hector P_HABITANT 9 14 droite parler rf_hector
+pnj rosalie P_HABITANT 28 13 gauche evenement rf_rosalie_ev
+pnj passant P_HABITANT 22 20 haut parler rf_passant
+pnj enfant P_HABITANT 6 18 droite parler rf_enfant_place
+examiner 20 5 rf_statue_place_ev
+panneau 11 9 rf_reverbere
+panneau 4 2 rf_porte_atelier_panneau
+coffre place 2 24 rf_coffre_place Champignon doré
+examiner 29 22 rf_eclat_2
+rencontre 24 23 ville
+
+== grille
+f..f..f..f..f.,,,,f..f..f..f..f.
+.UUUUUUUUUUUUU,,,,UUUUUUUUUUUUU.
+.UUUUUUUUUUUUU,,,,UUUUUUUUUUUUU.
+.ZIZOZIZZIDZIZb''bZIZDIZZIZOZIZ.
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,s,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,|,,,,,,,,,,,,,,,,,,,,|,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,|,,,,,,,,|,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,$,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,g,,,,,FF,,,,,g,,,,,,,,,
+,,,,,,,,,,,,,,,FF,,,,,,,,,,,,,,,
+,,,,,,,,,g,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,$,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,|,,,,,,,,|,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,|,,,,,,,,,,,,,,,,,,,,|,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,s,,
+,,,,,,,,,,,,,,,,,,S,,,,,,,,,,,,,
+,,c,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~

@@ -35,3 +35,17 @@ sonnent 6 coups (une fois par jour), comme un clocher d'église en France.
 Parvis ×2 (labyrinthe de haies, recoin secret), Hall (réduit secret),
 Quartiers ×2 (armurerie, note du gardien), Réserve des archives,
 Cour (recoin secret), Sanctuaire (Cloche d'argent).
+
+# Monde 3 — Cité des Reflets (v0.19, PROPOSITION)
+
+## Rayons de lumière
+- **Canaux** : tourner le miroir du quai sud (14,16) et le miroir du quai nord (14,6). Le rayon monte, passe par (18,6) et (18,3), traverse l'eau et touche l'œil de l'île. Un pont sort de l'eau. Le miroir (7,4) est une fausse piste.
+- **Hall des Glaces** : la solution est (9,19) `/`, (9,12) `/`, (21,12) `/`, (21,8) `\`, (16,8) `\`. Il faut donc tourner (9,19), (21,12), (21,8) et (16,8). L'œil s'allume et la porte s'ouvre. Les miroirs (5,12) et (24,16) sont des fausses pistes.
+
+## Devinettes (g1 à g6 ; 5 bonnes réponses donnent la Loupe d'argent)
+- g1 (Bastien, auberge) : Une ombre.
+- g2 (statue de la Grand-Place) : Ton reflet.
+- g3 (livre de la bibliothèque) : 16.
+- g4 (stèle des Jardins) : Ton ombre.
+- g5 (stèle du Lac-Miroir) : 3 h.
+- g6 (plaque de la Salle des Ombres) : La nuit.

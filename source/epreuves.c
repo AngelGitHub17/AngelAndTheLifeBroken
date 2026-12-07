@@ -23,6 +23,8 @@ static struct {
     // flamme
     int chaleur;              // 0..1000
     bool tenu;
+    // ombre (v0.19) : position et vitesse en 1/16 de pixel, main (croix)
+    int ox, oy, vx, vy, mx, my, calme;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -184,6 +186,74 @@ static void dessiner_flamme_cadre(void)
     dessiner_flamme();
 }
 
+static int distance2(int x0, int y0, int x1, int y1);
+static int fin(int r);
+
+// --- ombre (v0.19) ----------------------------------------------------------
+static void dessiner_ombre(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(28, 30, 58));
+    int x = E.ox / 16, y = E.oy / 16;
+    int r = 13 + ((E.t / 6) % 2);
+    // une ombre noire aux reflets bleu nuit ; plus elle est calme, plus le bleu ressort
+    disque(s, x, y + 3, r + 3, COUL(16, 18, 40));
+    disque(s, x, y, r, COUL(10, 8, 18));
+    for (int k = 0; k < 4; k++)       // petites flammèches d'ombre
+        disque(s, x - 9 + k * 6, y - r + 1 - ((E.t / 4 + k * 3) % 4), 3, COUL(10, 8, 18));
+    if (E.calme > 300) disque(s, x - 4, y - 5, 3, COUL(40, 60, 140));
+    u16 oeil = E.calme > 700 ? COUL(170, 200, 255) : COUL(230, 230, 255);
+    int fermes = E.calme > 700;
+    surf_rect(s, x - 6, y - 2, 3, fermes ? 1 : 3, oeil);
+    surf_rect(s, x + 3, y - 2, 3, fermes ? 1 : 3, oeil);
+    // la main de Noam (croix)
+    anneau(s, E.mx, E.my, 7, 1, COUL(120, 150, 230));
+    ui_jauge(s, 100, 168, 146, 10, E.calme, 1000);
+}
+
+static void dessiner_ombre_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Noam apaise une ombre", COUL(40, 50, 110), COUL(16, 20, 50), false);
+    texte_centre(s, 128, 28, "Garde le stylet sur l'ombre (ou rejoins-la", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "avec la croix) : elle se calme peu à peu.", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_ombre();
+}
+
+static int maj_ombre(void)
+{
+    // l'ombre fuit au hasard ; plus elle se calme, plus elle ralentit
+    if (E.t % 36 == 1) {
+        int v = 26 - E.calme / 50;
+        E.vx = (rand() % (2 * v + 1)) - v;
+        E.vy = (rand() % (2 * v + 1)) - v;
+    }
+    E.ox += E.vx; E.oy += E.vy;
+    if (E.ox < 56 * 16) { E.ox = 56 * 16; E.vx = -E.vx; }
+    if (E.ox > 200 * 16) { E.ox = 200 * 16; E.vx = -E.vx; }
+    if (E.oy < 72 * 16) { E.oy = 72 * 16; E.vy = -E.vy; }
+    if (E.oy > 140 * 16) { E.oy = 140 * 16; E.vy = -E.vy; }
+    if (entrees.maintenues & KEY_LEFT) E.mx -= 2;
+    if (entrees.maintenues & KEY_RIGHT) E.mx += 2;
+    if (entrees.maintenues & KEY_UP) E.my -= 2;
+    if (entrees.maintenues & KEY_DOWN) E.my += 2;
+    if (E.mx < 48) E.mx = 48;
+    if (E.mx > 208) E.mx = 208;
+    if (E.my < 64) E.my = 64;
+    if (E.my > 148) E.my = 148;
+    int x = E.ox / 16, y = E.oy / 16;
+    bool pres = (entrees.stylet && distance2(entrees.tx, entrees.ty, x, y) < 22 * 22)
+                || distance2(E.mx, E.my, x, y) < 16 * 16;
+    if (entrees.stylet && entrees.ty > 56 && entrees.ty < 156) { E.mx = entrees.tx; E.my = entrees.ty; }
+    if (pres) E.calme += 7;
+    else if (E.calme > 0) E.calme -= 3;
+    if (E.calme < 0) E.calme = 0;
+    if (E.t % 2 == 0) dessiner_ombre();
+    return E.calme >= 1000 ? fin(1) : 0;
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -196,6 +266,10 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_OMBRE) {
+        srand(graine * 17 + 3);
+        E.ox = 128 * 16; E.oy = 104 * 16; E.mx = 128; E.my = 148;
+        dessiner_ombre_cadre();
     } else if (type == EPREUVE_FLAMME) {
         dessiner_flamme_cadre();
     } else {
@@ -255,6 +329,8 @@ int epreuve_maj(void)
         }
         return 0;
     }
+
+    if (E.type == EPREUVE_OMBRE) return maj_ombre();
 
     if (E.type == EPREUVE_FLAMME) {
         bool tient = (entrees.maintenues & KEY_A)

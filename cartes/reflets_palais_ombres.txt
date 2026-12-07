@@ -1,0 +1,51 @@
+# Monde 3 — Cité des Reflets : 14. Donjon 3 — La Salle des Ombres
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Salle des Ombres ; 13 ; 21
+# piece: Aile ouest ; 4 ; 13
+# piece: Aile est ; 23 ; 13
+lieu: Reflets — Palais : Salle des Ombres
+theme reflets
+ambiance ames
+au_chargement rf_ombres_ev
+entree doubles 13 20 haut
+entree coupole 14 4 bas
+sortie 13 21 reflets_palais_doubles ombres
+sortie 14 3 reflets_palais_coupole ombres
+ombre voile_ombres_g 9 12 rf_voile_ombres_g rf_voile_deja
+si ombre_voile_ombres_g tuile 9 12 M
+si ombre_voile_ombres_g tuile 9 13 M
+ombre voile_ombres_d 18 15 rf_voile_ombres_d rf_voile_deja
+si ombre_voile_ombres_d tuile 18 15 M
+si ombre_voile_ombres_d tuile 18 16 M
+examiner 14 6 rf_porte_tain
+si rf_porte_tain tuile 14 6 O
+examiner 13 9 rf_plaque_ombres_ev
+coffre ombres_1 4 9 rf_coffre_ombres Champignon doré
+coffre ombres_2 23 9 rf_coffre_ombres_2 Thé d'argent
+rencontre 5 16 ombres
+rencontre 13 14 palais
+rencontre 22 12 ombres
+
+== grille
+############################
+############################
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMYMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+##############D#############
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMcMMMM#MMMsMMMM#MMMMcMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM'MMMMMMMM#MMMMMMMM#
+#MMMMMMMM'MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM'MMMMMMMM#
+#MMMMMMMM#MMMMMMMM'MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#MMMMMMMM#MMMMMMMM#MMMMMSMM#
+#MMMMMMMM#MMMMMMMM#MMMMMMMM#
+#############O##############

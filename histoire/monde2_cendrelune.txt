@@ -247,8 +247,9 @@
 [Léo|sourire] Si vous avez encore besoin de quelqu'un pour allumer vos feux… vous savez où me trouver.
 
 == cl_fin_partie
-[] Le monde 2 est terminé pour l'instant. La suite (le monde 3, la Cité des Reflets) arrivera dans une prochaine version.
-[] Vous pouvez continuer à explorer la forêt.
+[Angel] Le cercle de la Lisière s'est rallumé. Il nous attend : la troisième ancre est dans la Cité des Reflets.
+[Kaël] La Cité des Reflets ? Ça a l'air plus joli qu'une forêt sans soleil.
+[Seth|sourire] Tout a l'air plus joli qu'une forêt sans soleil.
 
 # =============================================================================
 #  v0.18 — Huit nouvelles zones (PROPOSITION)

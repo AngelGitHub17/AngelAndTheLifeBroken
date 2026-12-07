@@ -167,6 +167,11 @@ static struct {
 // Message bref en haut de l'écran
 static int toast_duree;
 
+// v0.19 : rayons de lumière de la Cité des Reflets (1 : horizontal, 2 : vertical)
+static unsigned char faisceau[CARTE_MAX][CARTE_MAX];
+static bool rayons_en_calcul;
+static void rayons_calculer(bool declencher);
+
 // ---------------------------------------------------------------------------
 static char case_de(int x, int y)
 {
@@ -217,6 +222,31 @@ static int bloc_a(int x, int y)
     bool ecole = carte.theme == THEME_ECOLE, manoir = carte.theme == THEME_MANOIR;
     bool brume = carte.theme == THEME_BRUMEVENT;
     bool nuit = carte.theme == THEME_CENDRELUNE;
+    bool refl = carte.theme == THEME_REFLETS;
+    if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
+        bool v = faisceau[y][x] == 2;
+        if (c == '~') return v ? T_R_RAYON_EAU_V : T_R_RAYON_EAU_H;
+        return v ? T_R_RAYON_V : T_R_RAYON_H;
+    }
+    if (refl) {
+        switch (c) {
+        case '~': return variante(x, y, 3) ? T_R_EAU_1 : T_R_EAU_2;
+        case '/': return T_R_MIROIR_SL;
+        case '\\': return T_R_MIROIR_BS;
+        case '!': return T_R_PRISME;
+        case '0': return T_R_CIBLE;
+        case '9': return T_R_CIBLE_ON;
+        case '\'': return T_R_VOILE;
+        case '"': return T_R_OMBRE_PERDUE;
+        case '|': return T_R_REVERBERE;
+        case 'Z': return T_R_MAISON;
+        case 'I': return T_R_MAISON_FEN;
+        case 'U': {
+            char b = case_de(x, y + 1);
+            return (b == 'Z' || b == 'I' || b == 'D' || b == 'O') ? T_R_TOIT_BAS : T_R_TOIT;
+        }
+        }
+    }
     switch (c) {
     case 'Y': return T_ESCALIER;
     case 'L': return T_LIT_HAUT;
@@ -311,8 +341,15 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return (brume || nuit) ? T_B_MUR_DESSUS : manoir ? T_M_MUR_DESSUS
-                                 : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (!face) return refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
+                                 : manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (refl) {            // Cité des Reflets : pierre blanche et miroirs
+            if (c == 't' || c == 'y') return T_R_MUR_MIROIR;
+            if (c == 'j') return T_R_MUR_FENETRE;
+            if (c == 'q') return T_PLAQUE;
+            if (c == 'h') return T_HORLOGE;
+            return T_R_MUR_FACE;
+        }
         if (brume || nuit) {   // intérieurs de Brumevent et de l'Arbre-Cendre : bois
             if (c == 'j') return T_MUR_BOIS_FENETRE;
             if (c == 't') return T_B_MUR_LANTERNE;
@@ -351,6 +388,8 @@ static int bloc_a(int x, int y)
             return ombre ? T_E_DALLE_OMBRE : variante(x, y, 2) ? T_E_DALLE_2 : T_E_DALLE_1;
         if (brume)
             return variante(x, y, 2) ? T_B_SOL_2 : T_B_SOL_1;
+        if (refl)
+            return ombre ? T_R_PAVE_OMBRE : ((x + y) & 1) ? T_R_PAVE_2 : T_R_PAVE_1;
         if (nuit)
             return variante(x, y, 2) ? T_C_SOL_2 : T_C_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
@@ -395,6 +434,81 @@ static void changer_case(int x, int y, char c)
         for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < carte.w && y + dy < carte.h)
                 bloc_poser(x + dx, y + dy, bloc_a(x + dx, y + dy));
+    if (carte.nb_prismes && !rayons_en_calcul) rayons_calculer(true);
+}
+
+// ---------------------------------------------------------------------------
+// v0.19 : rayons de lumière (Cité des Reflets)
+// Un prisme envoie un rayon tout droit ; « / » et « \ » le dévient ; une cible
+// atteinte lève le drapeau cible_ID et lance son événement (une seule fois).
+// ---------------------------------------------------------------------------
+static bool rayon_traverse(char c)
+{
+    return est_sol(c) || est_herbe(c) || c == '~' || c == '=' || c == ':' || c == 'O'
+        || c == 'R' || c == 'k' || c == '+' || c == 'x' || c == ',' || c == '.';
+}
+
+static void rayons_calculer(bool declencher)
+{
+    static unsigned char avant[CARTE_MAX][CARTE_MAX];
+    memcpy(avant, faisceau, sizeof(avant));
+    memset(faisceau, 0, sizeof(faisceau));
+    static const int DX[4] = { 0, 0, -1, 1 }, DY[4] = { -1, 1, 0, 0 };   // HAUT BAS GAUCHE DROITE
+    int touchee[4] = { 0, 0, 0, 0 };
+    for (int p = 0; p < carte.nb_prismes; p++) {
+        int x = carte.prismes[p].x, y = carte.prismes[p].y, d = carte.prismes[p].dir;
+        for (int pas = 0; pas < 256; pas++) {
+            x += DX[d]; y += DY[d];
+            if (x < 0 || y < 0 || x >= carte.w || y >= carte.h) break;
+            char c = carte.grille[y][x];
+            if (c == '/') {          // droite -> haut, haut -> droite, gauche -> bas, bas -> gauche
+                static const int T[4] = { DROITE, GAUCHE, BAS, HAUT };
+                d = T[d];
+                continue;
+            }
+            if (c == '\\') {         // droite -> bas, bas -> droite, gauche -> haut, haut -> gauche
+                static const int T[4] = { GAUCHE, DROITE, HAUT, BAS };
+                d = T[d];
+                continue;
+            }
+            if (c == '0' || c == '9') {
+                for (int k = 0; k < carte.nb_cibles; k++)
+                    if (carte.cibles[k].x == x && carte.cibles[k].y == y) touchee[k] = 1;
+                break;
+            }
+            if (!rayon_traverse(c)) break;
+            faisceau[y][x] = (d == HAUT || d == BAS) ? 2 : 1;
+        }
+    }
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            if (avant[y][x] != faisceau[y][x]) bloc_poser(x, y, bloc_a(x, y));
+    if (!declencher) return;
+    rayons_en_calcul = true;
+    for (int k = 0; k < carte.nb_cibles; k++) {
+        if (!touchee[k]) continue;
+        char f[NOM_MAX];
+        snprintf(f, sizeof(f), "cible_%s", carte.cibles[k].id);
+        if (drapeau(f)) continue;
+        drapeau_lever(f);
+        changer_case(carte.cibles[k].x, carte.cibles[k].y, '9');
+        script_lancer(carte.cibles[k].evenement);
+        break;                     // un événement à la fois
+    }
+    rayons_en_calcul = false;
+}
+
+static void rayons_charger(void)
+{
+    memset(faisceau, 0, sizeof(faisceau));
+    for (int k = 0; k < carte.nb_cibles; k++) {
+        char f[NOM_MAX];
+        snprintf(f, sizeof(f), "cible_%s", carte.cibles[k].id);
+        if (drapeau(f)) carte.grille[carte.cibles[k].y][carte.cibles[k].x] = '9';
+    }
+    rayons_en_calcul = true;
+    rayons_calculer(false);
+    rayons_en_calcul = false;
 }
 
 static PnjCarte *pnj_en(int x, int y, int *indice)
@@ -421,7 +535,9 @@ static bool bloquant(int x, int y)
         || c == 'u' || c == 'o')
         return true;   // mobilier de la maison d'Angel
     if (strchr("_%@&$*^-ZIUWV{}();<>?|][", c))
-        return true;   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
+        return true;
+    if (strchr("/\\!09'\"", c))
+        return true;   // Cité des Reflets : miroirs, prisme, cibles, voile et ombres perdues   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
     if (rencontre_en(x, y) >= 0)
         return true;
@@ -440,6 +556,11 @@ static void mini_case(int x, int y)
     u16 c;
     char ch = case_de(x, y);
     if (ch == '~' && carte.theme == THEME_BRUMEVENT) c = COUL(150, 196, 240);
+    else if (ch == '~' && carte.theme == THEME_REFLETS) c = COUL(90, 150, 210);
+    else if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) c = COUL(255, 240, 150);
+    else if (ch == '/' || ch == '\\') c = COUL(200, 230, 255);
+    else if (ch == '!' || ch == '0' || ch == '9') c = COUL(250, 220, 90);
+    else if (ch == '\'' || ch == '"') c = COUL(40, 30, 70);
     else if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
     else if (est_sol(ch) || ch == 'O' || ch == 'R' || ch == 'x') c = COUL(170, 162, 150);
     else if (ch == 'k') c = COUL(170, 50, 60);
@@ -537,6 +658,7 @@ static const Bouton b_menu_console = { 6, 156, 58, 30, "Console", ICONE_AUCUNE }
 static const Bouton b_menu_equipe = { 68, 156, 66, 30, "Équipe", ICONE_ETOILE };
 static const Bouton b_menu_titre = { 138, 156, 54, 30, "Titre", ICONE_AUCUNE };
 static const Bouton b_menu_retour = { 196, 156, 54, 30, "Retour", ICONE_AUCUNE };
+static int page_sac, sac_pages;   // v0.19 : le sac a plusieurs pages
 
 // --- v0.17 : choix des 3 héros qui combattent ---------------------------------
 static Personnage equipe_combat[3];
@@ -625,11 +747,30 @@ static void dessiner_menu(void)
     ui_panneau(s, 6, 28, 244, 122, PANNEAU_SOMBRE);
     u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
     ui_texte_contour(s, 16, 34, "Sac", UI_OR, COUL(10, 8, 18), 1);
-    int n = sac_nb();
+    // v0.19 : les objets identiques sont regroupés (« Thé d'argent x3 »), 10 par page ;
+    // toucher la liste montre la page suivante
+    int n = sac_nb(), nb_types = 0;
     if (n == 0)
         texte(s, 16, 52, "(vide)", -1, UI_TEXTE_DOUX, fond, 1);
-    for (int i = 0; i < n && i < 10; i++)
-        texte(s, 16 + (i / 5) * 118, 52 + (i % 5) * 15, sac_objet(i), -1, UI_TEXTE, fond, 1);
+    for (int i = 0; i < n; i++) {
+        bool deja = false;
+        for (int j = 0; j < i && !deja; j++) deja = !strcmp(sac_objet(j), sac_objet(i));
+        if (deja) continue;
+        int k = nb_types++ - page_sac * 10;
+        if (k < 0 || k >= 10) continue;
+        int nb = 0;
+        for (int j = 0; j < n; j++) nb += !strcmp(sac_objet(j), sac_objet(i));
+        char l[56];
+        if (nb > 1) snprintf(l, sizeof(l), "%s x%d", sac_objet(i), nb);
+        else snprintf(l, sizeof(l), "%s", sac_objet(i));
+        texte(s, 16 + (k / 5) * 118, 52 + (k % 5) * 15, l, -1, UI_TEXTE, fond, 1);
+    }
+    sac_pages = (nb_types + 9) / 10;
+    if (sac_pages > 1) {
+        char p[32];
+        snprintf(p, sizeof(p), "page %d/%d", page_sac + 1, sac_pages);
+        texte(s, 196, 34, p, -1, UI_TEXTE_DOUX, fond, 1);
+    }
     int passages, coffres;
     carte_compter_secrets(&passages, &coffres);
     int vus_p = 0, vus_c = 0;
@@ -858,6 +999,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_REFLETS && carte.exterieur && !drapeau("ancre_3")) {
+        lumiere_lieu(214, 218, 246);                                // une ville pâle, sans ombres
     } else if (carte.exterieur) {
         if (h >= 21 || h < 5)       lumiere_lieu(120, 136, 200);   // nuit
         else if (h < 7)             lumiere_lieu(220, 196, 214);   // aube
@@ -1103,6 +1246,7 @@ static void charger_carte(const char *nom, const char *entree)
     chemin.actif = false;
     panneau_infos = false;
     banniere = 200;
+    rayons_charger();
 
     exploration_reprendre();
     if (carte.au_chargement[0])
@@ -1237,6 +1381,11 @@ static void traverser_portail(ObjetCarte *o)
 static bool utiliser_objet(int x, int y)
 {
     ObjetCarte *o = objet_en(x, y);
+    if ((case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
+        changer_case(x, y, case_de(x, y) == '/' ? '\\' : '/');   // le miroir pivote
+        if (!script.actif) toast("Le miroir pivote");
+        return true;
+    }
     if (case_de(x, y) == 'S' && !o) {
         equipe_soigner_tout();             // v0.16 : le cristal soigne toute l'équipe
         sauvegarder();
@@ -1283,14 +1432,18 @@ static bool utiliser_objet(int x, int y)
         }
         return true;
     case OBJ_MOULIN:
-        snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : "moulin_%s", o->id);
+        snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N' ? "ombre_%s"
+                 : "moulin_%s", o->id);
         if (drapeau(f)) {
             dialogue_lancer(o->scene, ETQ_PNJ);
         } else if (o->code[0] == 'F' && !membre_present(P_LEO)) {
             dialogue_lancer("brasero_sans_leo", ETQ_PNJ);
+        } else if (o->code[0] == 'N' && !membre_present(P_NOAM)) {
+            dialogue_lancer("ombre_sans_noam", ETQ_PNJ);
         } else {
             objet_epreuve = o;
-            epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : EPREUVE_SOUFFLE, 0);
+            epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : o->code[0] == 'N' ? EPREUVE_OMBRE
+                           : EPREUVE_SOUFFLE, o->x * 5 + o->y);
         }
         return true;
     case OBJ_CACHETTE:
@@ -1530,7 +1683,7 @@ static void toucher_mini_carte(int tx, int ty)
     // toucher derrière une barrière = viser la personne derrière
     int i;
     char cc = case_de(cx, cy);
-    bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c';
+    bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c' || cc == '/' || cc == '\\';
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;
@@ -1989,7 +2142,8 @@ ResultatExplo exploration_maj(void)
                 traverser_portail(o);
                 dialogue_lancer("portail_relie", ETQ_PNJ);
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
-                snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : "moulin_%s", o->id);
+                snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N'
+                         ? "ombre_%s" : "moulin_%s", o->id);
                 drapeau_lever(f);
                 exploration_reprendre();
                 script_lancer(o->evenement);
@@ -2049,6 +2203,8 @@ ResultatExplo exploration_maj(void)
             } else if (bouton_touche(&b_menu_titre, entrees.tx, entrees.ty)) {
                 panneau_infos = false;
                 return EXPLO_RETOUR_TITRE;   // (la partie n'est pas sauvegardée)
+            } else if (entrees.ty > 30 && entrees.ty < 124 && sac_pages > 1) {
+                page_sac = (page_sac + 1) % sac_pages;
             }
             dessiner_panneau();
         } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {

@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 // Drapeaux
 // ---------------------------------------------------------------------------
-#define MAX_DRAPEAUX 512
+#define MAX_DRAPEAUX 1024   // v0.19 : de la place pour les 8 mondes
 static char drapeaux[MAX_DRAPEAUX][NOM_MAX];
 static int nb_drapeaux;
 
@@ -199,7 +199,8 @@ static void ligne_objet(Carte *c, char *ligne)
         c->theme = !strcmp(m[1], "ecole") ? THEME_ECOLE
                  : !strcmp(m[1], "manoir") ? THEME_MANOIR
                  : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT
-                 : !strcmp(m[1], "cendrelune") ? THEME_CENDRELUNE : THEME_PRISON;
+                 : !strcmp(m[1], "cendrelune") ? THEME_CENDRELUNE
+                 : !strcmp(m[1], "reflets") ? THEME_REFLETS : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -232,6 +233,34 @@ static void ligne_objet(Carte *c, char *ligne)
         o->type = OBJ_EXAMINER;
         o->x = atoi(m[1]); o->y = atoi(m[2]);
         copier(o->evenement, m[3], sizeof(o->evenement));
+    } else if (!strcmp(m[0], "prisme") && n >= 4) {
+        // prisme X Y DIRECTION : source d'un rayon de lumière (v0.19)
+        if (c->nb_prismes >= 4) return;
+        Direction d = DROITE;
+        direction_lire(m[3], &d);
+        c->prismes[c->nb_prismes].x = atoi(m[1]);
+        c->prismes[c->nb_prismes].y = atoi(m[2]);
+        c->prismes[c->nb_prismes].dir = d;
+        c->nb_prismes++;
+    } else if (!strcmp(m[0], "cible") && n >= 5) {
+        // cible ID X Y EVENEMENT : œil de cristal que le rayon doit atteindre (v0.19)
+        if (c->nb_cibles >= 4) return;
+        copier(c->cibles[c->nb_cibles].id, m[1], sizeof(c->cibles[0].id));
+        c->cibles[c->nb_cibles].x = atoi(m[2]);
+        c->cibles[c->nb_cibles].y = atoi(m[3]);
+        copier(c->cibles[c->nb_cibles].evenement, m[4], sizeof(c->cibles[0].evenement));
+        c->nb_cibles++;
+    } else if (!strcmp(m[0], "ombre") && n >= 5) {
+        // ombre ID X Y EVENEMENT [SCENE] : Noam apaise une ombre (v0.19)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_MOULIN;
+        o->code[0] = 'N';
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->evenement, m[4], sizeof(o->evenement));
+        copier(o->scene, n >= 6 ? m[5] : "ombre_apaisee", sizeof(o->scene));
     } else if (!strcmp(m[0], "brasero") && n >= 5) {
         // brasero ID X Y EVENEMENT [SCENE] : Léo l'allume (v0.17)
         if (c->nb_objets >= CARTE_MAX_OBJETS) return;

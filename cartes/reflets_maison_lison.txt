@@ -1,0 +1,24 @@
+# Monde 3 — Cité des Reflets : 6. Intérieur — la maison de Lison
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Maison de Lison ; 7 ; 8
+lieu: Reflets — Maison de Lison
+theme reflets
+ambiance poussiere
+entree dehors 7 8 haut
+sortie 7 9 reflets_lanternes lison
+pnj lison P_HABITANT 9 6 gauche evenement rf_lison_ev
+panneau 6 4 rf_table_lison
+panneau 2 6 rf_lit_lison
+coffre lison 11 7 rf_coffre_lison Baie de brume
+
+== grille
+##############
+##j####y###j##
+#rMMMMMMMMMMv#
+#MMMMMMMMMMMM#
+#MMMMMTTMMMMM#
+#MMMMMMMMMMMM#
+#MLMMMMMMMMMM#
+#MlMMMMMMMMcM#
+#MMMMMMMMMMMM#
+#######O######

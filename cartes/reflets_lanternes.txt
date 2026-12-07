@@ -1,0 +1,60 @@
+# Monde 3 — Cité des Reflets : 3. Le Quartier des Lanternes
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Quartier des Lanternes ; 15 ; 11
+# piece: Maison de Lison ; 5 ; 1
+# piece: Bibliothèque ; 15 ; 1
+# piece: Petit jardin ; 13 ; 17
+lieu: Reflets — Quartier des Lanternes
+theme reflets
+exterieur
+ambiance petales
+au_chargement rf_lanternes_ev
+entree place 28 12 gauche
+entree lison 5 5 bas
+entree bibliotheque 15 5 bas
+entree lac 3 21 haut
+sortie 29 12 reflets_grand_place lanternes
+sortie 29 13 reflets_grand_place lanternes
+sortie 5 4 reflets_maison_lison lanternes
+sortie 15 4 reflets_bibliotheque lanternes
+sortie 2 23 reflets_lac lanternes
+sortie 3 23 reflets_lac lanternes
+sortie 4 23 reflets_lac lanternes
+ombre ombre_lison 26 9 rf_ombre_lison rf_ombre_deja
+si ombre_ombre_lison tuile 26 9 ,
+pnj clemence P_HABITANT 7 7 bas evenement rf_clemence_ev
+pnj anselme P_HABITANT 17 18 gauche parler rf_anselme
+pnj veilleur P_HABITANT 22 8 bas parler rf_allumeur
+panneau 15 3 rf_porte_biblio_panneau
+panneau 9 7 rf_lanterne_rue
+coffre lanternes_1 27 20 rf_coffre_lanternes Thé d'argent
+coffre lanternes_2 1 8 rf_coffre_lanternes_2 Graine de nuage
+examiner 13 16 rf_eclat_3
+rencontre 12 10 ville
+rencontre 24 18 reflets
+
+== grille
+..............................
+..............................
+,,UUUUUUU,,UUUUUUUU,,UUUUUUU,,
+,,UUUUUUU,,UUUUUUUU,,UUUUUUU,,
+,,ZIZOZIZ,,ZIZZOZIZ,,ZIZDZIZ,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,|,,,,,,,,,|,,,,,,,,,,
+,c,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,",,,
+,,,|,,,,,,,,,,,,,,,,,,,,,,|,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,UUUUUU,f.f.f.f.f.,,UUUUUUU,,
+,,UUUUUU,....a.....,,UUUUUUU,,
+,,ZIDZIZ,....A.....,,ZIZDZIZ,,
+,,,,,,,,,..........,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,|,,,,,,,,,|,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,c,,
+,,,,,,,,,,,,,,|,,,,,,,,,,,,,,,
+~~,,,~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,,~~~~~~~~~~~~~~~~~~~~~~~~~

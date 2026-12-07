@@ -1,0 +1,563 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 3 : la Cité des Reflets (Noam)
+#
+#  Idée validée par DidiKaria le 7 décembre 2026 (« tu gardes ce que tu as
+#  imaginé »). Demande du 7/12 : « raconte un peu d'histoire dans ce monde ».
+#  Tous les dialogues, noms, lieux et quêtes ci-dessous sont des PROPOSITIONS de
+#  Claude, à valider. Aucun secret de l'histoire n'y est dévoilé.
+#
+#  Miroval (nom inventé) : la ville aux mille miroirs, bâtie au bord d'un lac.
+#  Depuis que l'ancre d'ombre est plantée sur la coupole du Palais des Glaces,
+#  les ombres des habitants se détachent et montent au palais. Sans ombre, on
+#  pâlit, puis on s'endort. Noam est le seul à pouvoir parler aux ombres.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== ombre_sans_noam
+[] Une ombre tremblante, qui fuit dès qu'on approche. Il faudrait quelqu'un qui connaisse les ombres pour l'apaiser.
+
+== ombre_apaisee
+[] L'ombre ne tremble plus.
+
+== rf_voile_deja
+[] Il ne reste du voile qu'un peu de fraîcheur dans l'air.
+
+== rf_voile_dissipe
+[] Noam tend la main. Le voile d'ombre hésite… puis se dissout entre ses doigts, comme une fumée qui rentre chez elle.
+[Noam] …Elle avait peur. Plus maintenant.
+
+== rf_ombre_deja
+[] Il n'y a plus rien ici.
+
+== rf_eclat_trouve
+[] Un éclat de miroir, très fin, qui brille comme de l'argent. Il vient sûrement du Grand Miroir du palais.
+
+== rf_reverbere
+[] Un réverbère de fer forgé. Sa flamme se reflète dans des dizaines de petits miroirs.
+
+== rf_prisme
+[] Un prisme de cristal sur un socle. Il capte la lumière du jour et la renvoie en un rayon bien droit.
+[Kaël] Si on fait pivoter les miroirs sur son chemin, on peut l'envoyer où on veut.
+
+# --- Arrivée (cinématique) ----------------------------------------------------------
+== rf_arrivee_cine
+[] Le cercle dépose le groupe au bord d'un grand lac. Sur l'autre rive, une ville toute blanche scintille de mille miroirs.
+[] Tout en haut, le Palais des Glaces. Sur sa coupole, un cristal noir. Et vers lui, comme des rubans de fumée, montent des ombres.
+
+== rf_arrivee
+[Kaël|surpris] Toute la ville brille…
+[Soren] Trop. On se croirait à l'intérieur d'un miroir.
+[Élina] C'est si calme. On n'entend personne.
+[Noam] …Regardez par terre.
+[] Sous les pieds du groupe, les ombres s'étirent toutes dans la même direction. Vers le nord. Vers le palais.
+[Léo|inquiet] Elles… tirent ? Nos ombres tirent ?
+[Angel] L'ancre les attire. Ici, ce n'est pas la lumière ni le vent qu'elle dévore : ce sont les ombres.
+[Seth] Charmant. Et qu'est-ce qui arrive à quelqu'un qui perd la sienne ?
+[Angel|inquiet] Je préfère ne pas le découvrir sur l'un de vous.
+[Xavier] Restez groupés. Allons voir les habitants.
+
+== rf_statue_fondateurs
+[] « Aux fondateurs de Miroval, qui ont posé un miroir sur chaque toit pour que le soleil entre dans chaque rue. »
+
+== rf_miroir_lac
+[] La statue d'une femme qui tient un miroir rond, tourné vers le lac. Le reflet de la ville y paraît plus vif que la ville elle-même.
+
+== rf_coffre_esplanade
+[] Dans le coffre, une petite boîte de thé aux feuilles argentées.
+
+# --- La Grand-Place : Opaline --------------------------------------------------------
+== rf_place_arrivee
+[] La Grand-Place. Une fontaine en forme de miroir, des étals, des bancs… et des habitants immobiles, le teint pâle.
+[Élina|inquiet] Ils sont tout blancs. Comme s'ils allaient s'effacer.
+[Noam] Ils n'ont plus d'ombre.
+[Miroitière Opaline] Vous l'avez remarqué, vous aussi.
+
+== rf_opaline_rencontre
+[Miroitière Opaline] Je m'appelle Opaline. Je suis la miroitière de Miroval. Et vous, vous avez encore vos ombres… vous venez donc de loin.
+[Xavier] De très loin. Que se passe-t-il ici ?
+[Miroitière Opaline] Il y a trois jours, un cristal noir est apparu sur la coupole du palais. Dès la première nuit, les ombres ont commencé à partir.
+[Miroitière Opaline] Elles se détachent de nous pendant notre sommeil, et elles montent là-haut. Sans ombre, on pâlit. Puis on s'endort… et on ne se réveille plus.
+[Miroitière Opaline] Et nos reflets, dans les miroirs, se sont mis à bouger tout seuls. Certains sortent même la nuit. Ils ne sont pas gentils.
+[Angel] C'est l'ancre. La troisième.
+[Miroitière Opaline] Une ancre ? Peu importe le nom. On disait chez nous qu'une ombre, ça ne sert à rien. On sait maintenant que c'est faux.
+[Noam] …Ça sert à tout.
+[Miroitière Opaline] Ce garçon a raison. Une ombre, c'est la preuve qu'on est là.
+
+== rf_opaline_voile
+[Miroitière Opaline] Pour monter au palais, il faut prendre l'avenue, au nord. Mais un voile d'ombre la ferme depuis le premier jour.
+[] Noam s'approche du voile, de loin, et le regarde longtemps.
+[Noam] Ce sont des ombres volées. Beaucoup. Elles sont… perdues. Elles ont peur.
+[Kaël] Tu peux leur parler ?
+[Noam] Pas à toutes à la fois. Elles ne me connaissent pas.
+[Angel] Et si on rendait d'abord quelques ombres à leurs propriétaires ? Les autres verraient que tu ne leur veux pas de mal.
+[Miroitière Opaline] Des ombres se cachent en ville, celles qui n'ont pas réussi à monter. Celle de la petite Lison, dans le quartier des Lanternes. Celle de Coralie, la pêcheuse, au bord du lac.
+[Miroitière Opaline] Et celle de maître Corentin, le bibliothécaire. Il est parti la chercher dans la Galerie des Miroirs, de l'autre côté des canaux. Il en est revenu tout pâle.
+[Xavier] Trois ombres. Noam, tu t'en sens capable ?
+[Noam] …Oui.
+[Seth|sourire] Notre petite ombre a du travail. Enfin un domaine où il sera le plus bavard.
+
+== rf_opaline
+[Miroitière Opaline] Lison dans le quartier des Lanternes, à l'ouest. Coralie au bord du lac, plus au sud-ouest. Maître Corentin à la bibliothèque : son ombre est dans la Galerie des Miroirs, après les canaux, à l'est.
+[Miroitière Opaline] Revenez me voir quand les trois auront retrouvé la leur.
+
+== rf_opaline_trois
+[Miroitière Opaline|surpris] Lison court dans les rues. Coralie chante sur le quai. Maître Corentin m'a fait un sermon de dix minutes. Ils ont retrouvé leurs couleurs !
+[Noam] Les ombres en ont parlé aux autres. Je les entends, sur l'avenue.
+[Miroitière Opaline] Alors venez. Je vous accompagne jusqu'au voile.
+[] Tout le monde suit Opaline jusqu'à l'avenue du Palais.
+[Élina|sourire] Tu vois, Noam ? Elles t'attendent.
+
+== rf_voile_avenue_ferme
+[] Un voile d'ombre ferme l'avenue du Palais. Il frémit, comme quelque chose qui retient son souffle.
+[Noam] Pas encore. Elles ne me font pas confiance.
+
+== rf_opaline_apres
+[Miroitière Opaline|sourire] Regardez ces ombres sur les pavés ! Je n'avais jamais trouvé ça aussi beau.
+[Miroitière Opaline] Je vais polir un nouveau Grand Miroir. Le plus beau que Miroval ait jamais eu.
+
+== rf_porte_atelier_panneau
+[] Une enseigne : « Opaline, miroitière. Miroirs, cadres, reflets fidèles garantis. »
+
+== rf_hector
+[Garde Hector] … Hmm ? Je ne dors pas. Je monte la garde… les yeux fermés.
+[Garde Hector] Mon ombre est partie avant-hier. Depuis, j'ai tellement sommeil…
+[Élina|inquiet] Tenez bon. On va arranger ça.
+
+== rf_rosalie
+[Marchande Rosalie] Des clients ! Des vrais, avec des ombres ! Tenez, une boîte de thé d'argent. C'est cadeau.
+[Marchande Rosalie] Une tasse et on se sent moins pâle. Pas guéri, mais moins pâle.
+
+== rf_rosalie_merci
+[Marchande Rosalie] Revenez quand vous voulez. Mes étals ne bougent pas… contrairement aux reflets.
+
+== rf_passant
+[Passant] Hier soir, mon reflet m'a fait un clin d'œil dans la vitrine. Moi, je n'avais pas cligné.
+
+== rf_enfant_place
+[Enfant] Maman dit de ne plus regarder dans les flaques. Les reflets pourraient nous attraper.
+[Léo] Ta maman a l'air de quelqu'un de très raisonnable.
+
+== rf_statue_place
+[] Une statue de miroitier, un miroir à la main. Sur le socle, une question est gravée.
+
+== rf_g2_question
+[] « Je fais tout ce que tu fais, en même temps que toi, mais à l'envers. Qui suis-je ? »
+
+== rf_g2_bravo
+[] Ton reflet. Le miroir de la statue s'illumine un instant.
+
+== rf_coffre_place
+[] Dans le coffre, un champignon doré. Une étiquette dit : « Venu de Cendrelune ».
+
+# --- Le Quartier des Lanternes et Lison ---------------------------------------------
+== rf_lanternes_arrivee
+[] Le quartier des Lanternes. Des ruelles étroites, des réverbères partout, et pas un bruit.
+[Noam] …Il y a une ombre ici. Petite. Elle se cache.
+
+== rf_lanterne_rue
+[] Une lanterne accrochée au mur. Dessous, sur les pavés, il n'y a pas d'ombre de lanterne.
+
+== rf_allumeur
+[Allumeur de réverbères] J'allume les réverbères tous les soirs depuis trente ans. Avant, ils dessinaient des ombres sur les murs. Maintenant… rien.
+[Allumeur de réverbères] Il y en a une, pourtant. Une toute petite, qui se cache derrière le réverbère près des grandes maisons, à l'est.
+
+== rf_anselme
+[Vieil Anselme] Hmm ? Mon ombre ? Elle est partie, oui. Elle ne m'a jamais beaucoup aimé, de toute façon. Elle marchait toujours derrière moi.
+[Seth|sourire] Je l'aime bien, celui-là.
+
+== rf_clemence
+[Clémence] Vous cherchez Lison ? Ma fille… Elle est à la maison. Elle ne joue plus. Elle reste assise à regarder le sol, là où était son ombre.
+[Clémence] Si vous pouvez faire quelque chose… n'importe quoi…
+
+== rf_clemence_merci
+[Clémence|sourire] Lison a rejoué à la marelle ce matin. Avec son ombre. Merci, merci mille fois.
+
+== rf_ombre_lison_trouvee
+[] La petite ombre s'arrête de trembler. Elle grimpe le long du bras de Noam et se blottit dans sa main, comme un chaton.
+[Noam] …Je te ramène chez toi.
+[Léo|surpris] Elle est… mignonne ?
+[] Tu obtiens l'Ombre de Lison.
+
+== rf_lison
+[Petite Lison] Tu es le garçon tout en noir… Maman dit que les ombres sont méchantes maintenant. Que c'est elles qui nous volent.
+[Noam] Les ombres ne sont pas méchantes. Elles ont peur. Comme toi.
+[Petite Lison] Mon ombre, elle avait peur, elle aussi ?
+[Noam] Oui. Je vais la retrouver.
+
+== rf_lison_rendu
+[] Noam s'agenouille devant Lison et ouvre la main. La petite ombre glisse sur le plancher et se colle aux pieds de la fillette.
+[] Les joues de Lison reprennent des couleurs.
+[Petite Lison|sourire] Elle est revenue ! Elle bouge comme moi !
+[Petite Lison] Merci, le garçon tout en noir. Tiens, c'est du thé de maman. Elle dit que c'est le meilleur.
+[Léo|sourire] Noam qui parle à une enfant. Je note la date.
+[Noam] …Tu notes trop de choses.
+
+== rf_lison_merci
+[Petite Lison|sourire] Regarde, je fais un lapin avec mes mains ! Enfin, avec mon ombre. C'est pareil !
+
+== rf_table_lison
+[] Une table couverte de dessins. Sur le dernier, une petite fille… sans ombre.
+
+== rf_lit_lison
+[] Un petit lit. Sous l'oreiller dépasse une lampe de chevet. Lison avait peur du noir… avant.
+
+== rf_coffre_lison
+[] Dans le coffre, une baie de brume. Comment est-elle arrivée jusqu'ici ?
+
+== rf_coffre_lanternes
+[] Dans le coffre, une boîte de thé d'argent.
+
+== rf_coffre_lanternes_2
+[] Dans le coffre, une graine de nuage, oubliée par un voyageur.
+
+== rf_porte_biblio_panneau
+[] « Bibliothèque de Miroval. Silence, s'il vous plaît. Même les reflets. »
+
+# --- La bibliothèque et maître Corentin ---------------------------------------------
+== rf_corentin_pale
+[Maître Corentin] Chut… Bibliothèque… Je ne dors pas, je lis. Avec les yeux fermés.
+[Maître Corentin] Mon ombre… je l'ai suivie jusqu'à la Galerie des Miroirs. Mais mon propre reflet m'a barré le passage. Il m'a dit des choses… désagréables.
+[Maître Corentin] Pour entrer dans la Galerie, il faut traverser les canaux. Le pont s'ouvre avec la lumière… les miroirs… je suis si fatigué…
+
+== rf_corentin_rendu
+[] Noam ouvre la main. Une ombre longue et maigre, les épaules voûtées, se glisse sous les pieds du bibliothécaire.
+[Maître Corentin|surpris] Ah ! Ah ! Je me sens… parfaitement réveillé ! Merci, jeune homme.
+[Maître Corentin] Pour vous remercier, je vais vous faire un exposé complet sur l'histoire des ombres de Miroval. Il dure quatre heures.
+[Xavier] Une autre fois, peut-être.
+
+== rf_corentin
+[Maître Corentin] Ah, mes sauveurs ! Savez-vous que Miroval aime les devinettes ? Il y en a partout en ville, gravées dans la pierre.
+
+== rf_corentin_enigmes
+[Maître Corentin] Résolvez-en cinq, et je vous offrirai ma loupe d'argent. Un objet très ancien. Et très inutile, mais très beau.
+
+== rf_corentin_loupe
+[Maître Corentin|sourire] Cinq devinettes ! Vous avez l'esprit vif. Voici ma loupe d'argent.
+[] Tu obtiens la Loupe d'argent.
+
+== rf_corentin_merci
+[Maître Corentin] Mon ombre et moi, nous lisons ensemble maintenant. Elle tourne les pages… à sa manière.
+
+== rf_livre_fondation
+[] « Histoire de Miroval. Les fondateurs arrivèrent au bord d'un lac si calme qu'il reflétait le ciel comme un miroir. »
+[] « Les rues étaient étroites et sombres. Alors ils posèrent un miroir sur chaque toit, pour faire entrer le soleil partout. »
+
+== rf_livre_grand_miroir
+[] « Le Grand Miroir. Au sommet du Palais des Glaces, il reçoit le soleil et le renvoie vers les mille miroirs de la ville. »
+[] « Tant qu'il brille, aucune rue de Miroval n'est jamais tout à fait dans le noir. »
+
+== rf_livre_ombres
+[] « Petit traité des ombres. Une ombre n'est pas un trou dans la lumière. C'est la forme que prend la lumière quand elle rencontre quelqu'un. »
+[Noam] …C'est bien dit.
+
+== rf_livre_tain
+[] « Le tain est la fine couche d'argent posée derrière le verre. Sans tain, un miroir n'est qu'une vitre. »
+
+== rf_livre_reflets
+[] « Légende : la nuit, les reflets s'ennuient. Ils voudraient bien, une fois, passer de l'autre côté. » Quelqu'un a souligné cette phrase trois fois.
+
+== rf_livre_devinette
+[] Un grand livre de devinettes, ouvert à une page cornée.
+
+== rf_g3_question
+[] « Le Grand Miroir a quatre côtés. Sur chaque côté, on a serti quatre éclats. Combien d'éclats en tout ? »
+
+== rf_g3_bravo
+[] Seize ! Quatre fois quatre. Quelqu'un a écrit « bravo » dans la marge, il y a très longtemps.
+
+== rf_coffre_biblio
+[] Dans le coffre, une graine de nuage, glissée entre deux livres.
+
+# --- L'atelier d'Opaline et Jules -------------------------------------------------------
+== rf_jules
+[Apprenti Jules] Bonjour ! Je suis Jules, l'apprenti d'Opaline. Elle est sur la place, comme toujours.
+[Apprenti Jules] Quand le cristal noir est apparu, le Grand Miroir du palais s'est fendu. Quatre éclats sont tombés sur la ville.
+[Apprenti Jules] Si vous les trouvez, rapportez-les-moi ! Un sur l'esplanade, un sur la place, un dans le quartier des Lanternes, et un près des canaux.
+
+== rf_jules_rendu
+[Apprenti Jules|surpris] Les quatre éclats ! Avec ça, Opaline pourra réparer le Grand Miroir.
+[Apprenti Jules] Tenez, prenez ce que j'ai de mieux. Et ce petit miroir de poche : c'est le premier que j'ai poli tout seul.
+
+== rf_jules_merci
+[Apprenti Jules|sourire] Je m'entraîne à polir. Opaline dit que dans dix ans, je serai presque bon.
+
+== rf_etabli
+[] Un établi couvert de poudre d'argent, de chiffons et de petits pots de tain.
+
+== rf_cadres
+[] Des cadres vides, alignés au mur. Ils attendent leurs miroirs.
+
+== rf_outils_miroitier
+[] Des outils de miroitier : diamants à couper le verre, pinceaux, polissoirs.
+
+== rf_coffre_atelier
+[] Dans le coffre, une boîte de thé d'argent. Jules en boit pour rester éveillé.
+
+# --- L'auberge du Tain ------------------------------------------------------------------
+== rf_bastien
+[Aubergiste Bastien] Bienvenue au Tain ! Asseyez-vous. Vous avez des ombres ? Alors vous êtes mes premiers clients en pleine forme depuis trois jours.
+[Aubergiste Bastien] Chez moi, on paie en devinettes. Enfin, pas vraiment. Mais j'aime bien en poser.
+
+== rf_g1_question
+[Aubergiste Bastien] « Je te suis partout quand il fait beau, je disparais dans la nuit noire, et je n'ai jamais de couleur. Qui suis-je ? »
+
+== rf_g1_bravo
+[Aubergiste Bastien|sourire] Une ombre ! Facile pour vous, j'imagine. Surtout pour le jeune homme en noir.
+
+== rf_cliente
+[Cliente] Je viens ici tous les jours. Au moins, à l'auberge, il n'y a pas de miroir. Bastien les a tous retournés.
+
+== rf_musicien
+[Musicien] J'ai composé une chanson sur les ombres perdues. Elle est très triste. Je ne la chanterai qu'une fois qu'elles seront revenues.
+[Seth|sourire] Logique imparable.
+
+== rf_table_auberge
+[] Une table en bois clair. Quelqu'un y a gravé : « Ici, Bastien a perdu une partie de cartes contre son reflet. »
+
+== rf_coffre_auberge
+[] Dans le coffre, une boîte de thé d'argent. Bastien en sert à tous ses clients.
+
+# --- Les Canaux ------------------------------------------------------------------------
+== rf_canaux_arrivee
+[] Les canaux de Miroval. De l'autre côté de l'eau, sur une île, une longue galerie aux fenêtres brillantes.
+[Kaël] La Galerie des Miroirs. Mais il n'y a pas de pont.
+[Soren] Il n'y a jamais de pont. C'est une habitude, dans ces mondes ?
+[Kaël] Regardez : un prisme sur le quai, et des miroirs. Et là-bas, sur l'île, un œil de cristal.
+
+== rf_passeur
+[Passeur Ilian] Avant, je passais les gens en barque. Mais mon reflet dans l'eau m'a fait chavirer trois fois. J'ai rangé la barque.
+[Passeur Ilian] Le pont de la Galerie se lève quand la lumière atteint l'œil de cristal. C'est un vieux mécanisme des fondateurs.
+
+== rf_plaque_canaux_texte
+[] « Pour ouvrir le pont : que la lumière du prisme touche l'œil de l'île. Les miroirs pivotent d'un simple geste. »
+
+== rf_pont_galerie
+[] Le rayon frappe l'œil de cristal, qui s'allume. Avec un grondement, un pont de pierre sort de l'eau.
+[Kaël|sourire] Et voilà. La lumière, c'est presque aussi pratique que les portails.
+
+== rf_coffre_canaux
+[] Dans le coffre, une plume de vent. Le vent de Brumevent souffle jusqu'ici ?
+
+== rf_coffre_canaux_2
+[] Dans le coffre, une boîte de thé d'argent.
+
+# --- La Galerie des Miroirs : le reflet de Noam ----------------------------------------
+== rf_galerie_arrivee
+[] Une galerie immense. Des miroirs sur tous les murs. Dans chacun, le groupe se voit… avec un instant de retard.
+[Élina|inquiet] Nos reflets ne bougent pas en même temps que nous.
+[Xavier] Ne vous séparez pas.
+
+== rf_miroir_galerie
+[] Dans le miroir, ton reflet te regarde. Il sourit. Pas toi.
+
+== rf_miroir_galerie_2
+[] Le miroir est fêlé. Le reflet, derrière, essaie de passer la tête par la fente.
+
+== rf_miroir_galerie_3
+[] Ce miroir ne reflète rien du tout. Juste une pièce vide… et une ombre qui file.
+
+== rf_reflet_noam
+[] Au fond de la galerie, devant une petite ombre recroquevillée, un garçon tout en noir barre le passage.
+[] C'est Noam. Ou plutôt son reflet.
+[Reflet de Noam] Tu ne dis jamais rien. Alors, eux, ils croient que tu ne ressens rien.
+[Noam] Je ressens. Je ne le crie pas.
+[Reflet de Noam] Tu joues avec les ombres. Comme celui que vous poursuivez. Qui te dit que tu ne finiras pas comme lui ?
+[] Un silence. Personne n'ose parler.
+[Noam] Ses ombres volent. Les miennes protègent. C'est toute la différence.
+[Reflet de Noam] Alors prouve-le.
+
+== rf_reflet_noam_apres
+[] Le reflet se brise en mille éclats de lumière. La petite ombre, derrière, ne tremble presque plus.
+[Elior] Bien répondu, tout à l'heure.
+[Seth|sourire] Moi, mon reflet m'aurait fait des compliments. Il a bon goût.
+[Élina|sourire] Noam… ça va ?
+[Noam] …Oui. Merci.
+
+== rf_ombre_corentin_trouvee
+[] Une ombre longue et maigre, voûtée comme un vieux lecteur, se laisse prendre dans la main de Noam.
+[Noam] Ton propriétaire t'attend. Il a sommeil sans toi.
+[] Tu obtiens l'Ombre de Corentin.
+
+== rf_coffre_galerie
+[] Dans le coffre, une boîte de thé d'argent.
+
+== rf_coffre_galerie_2
+[] Dans le coffre, un champignon doré. Un reflet l'avait peut-être caché là.
+
+# --- Le Lac-Miroir et Coralie --------------------------------------------------------------
+== rf_lac_arrivee
+[] Le Lac-Miroir. L'eau est si calme qu'on y voit toute la ville, la tête en bas.
+[Kaël] Attendez… Dans le reflet, il n'y a pas de cristal noir sur le palais.
+[Angel] Le lac se souvient de la ville d'avant. Ou alors il montre celle d'après.
+[Xavier] Faisons en sorte que ce soit celle d'après.
+
+== rf_reflet_lac_texte
+[] Tu te penches au-dessus de l'eau. Dans le reflet, des gens marchent dans les rues de Miroval… et chacun a son ombre.
+
+== rf_coralie
+[Pêcheuse Coralie] Mon ombre a sauté dans l'eau hier soir, et elle a nagé jusqu'à l'îlot. Je ne sais même pas nager, moi.
+[Pêcheuse Coralie] Je suis si fatiguée… Si vous passez par les pontons, dites-lui de revenir. Elle m'écoutera peut-être, vous.
+
+== rf_ombre_coralie_trouvee
+[] Une ombre toute mouillée, roulée en boule au milieu de l'îlot. Elle se laisse apaiser, puis s'agrippe à la manche de Noam.
+[Léo|sourire] Une ombre qui a peur de l'eau. Il fallait le voir pour le croire.
+[] Tu obtiens l'Ombre de Coralie.
+
+== rf_coralie_rendu
+[] L'ombre saute aux pieds de Coralie et s'y colle, toute contente.
+[Pêcheuse Coralie|sourire] Te voilà, toi ! On ne nage plus jamais sans moi, c'est compris ?
+[Pêcheuse Coralie] Merci, merci ! Prenez ça. C'est tout ce que j'ai pêché de bon cette semaine.
+
+== rf_coralie_merci
+[Pêcheuse Coralie|sourire] Ça mord bien, aujourd'hui. Mon ombre fait peur aux reflets. Les poissons reviennent.
+
+== rf_stele_lac
+[] Une stèle au bord de l'eau, couverte de mousse argentée.
+
+== rf_g5_question
+[] « Une horloge se voit dans un miroir. Le reflet montre neuf heures pile. Quelle heure est-il vraiment ? »
+
+== rf_g5_bravo
+[] Trois heures ! Dans un miroir, la gauche devient la droite. La stèle brille un instant.
+
+== rf_coffre_lac
+[] Dans le coffre, un champignon doré, à l'abri des vagues.
+
+== rf_coffre_lac_2
+[] Dans le coffre, une boîte de thé d'argent.
+
+# --- Les Jardins suspendus ---------------------------------------------------------------
+== rf_jardins_arrivee
+[] Des jardins en terrasses, accrochés à la colline. Tout en haut, le Palais des Glaces. Le cristal noir semble les regarder.
+[Noam] D'autres voiles. Mais ils me laisseront passer, maintenant.
+[Angel] Le palais est juste au-dessus. Reposez-vous au cristal avant d'y entrer.
+
+== rf_jardinier
+[Jardinier] Mes plantes poussent mal. Ici, chaque fleur a toujours eu son miroir pour lui donner du soleil… et son ombre pour la reposer.
+[Jardinier] Il faut les deux, vous savez. La lumière toute seule, ça brûle.
+
+== rf_stele_jardins
+[] Une stèle au milieu des fleurs. Une devinette y est gravée.
+
+== rf_g4_question
+[] « Plus le soleil est bas, plus je suis grande. À midi, je me cache sous tes pieds. Qui suis-je ? »
+
+== rf_g4_bravo
+[] Ton ombre ! Sur la stèle, l'ombre d'un cadran solaire se met à tourner doucement.
+
+== rf_coffre_jardins
+[] Dans le coffre, un champignon doré, entre deux pots de fleurs.
+
+== rf_coffre_jardins_2
+[] Dans le coffre, une boîte de thé d'argent.
+
+# --- Le Palais des Glaces (donjon) --------------------------------------------------------
+== rf_hall_arrivee
+[] Le Hall des Glaces. Des miroirs du sol au plafond. Au fond, une porte… et un œil de cristal éteint, à côté.
+[Kaël] Encore un prisme. Encore des miroirs. Celui-là, il est pour moi.
+[Soren] On dirait que ce palais a été construit par quelqu'un qui détestait les portes normales.
+
+== rf_plaque_hall_texte
+[] « Seule la lumière ouvre le palais. Qui veut entrer doit savoir la guider. »
+
+== rf_hall_porte
+[] L'œil de cristal s'allume. La porte du hall glisse sur le côté, sans un bruit.
+[Xavier] Bien joué. Restons prudents : la suite sera moins accueillante.
+
+== rf_coffre_hall
+[] Dans le coffre, une plume de vent.
+
+== rf_coffre_hall_2
+[] Dans le coffre, une boîte de thé d'argent.
+
+== rf_doubles_arrivee
+[] Une salle aux murs couverts de grands miroirs. Au milieu, un passage étroit. Quelque chose y attend.
+[] Dans les miroirs, les reflets du groupe se retournent… et quittent le cadre, un par un.
+[Élina|inquiet] Les reflets… ils sont partis où ?
+[Elior] Devant nous.
+
+== rf_miroir_doubles
+[] Un miroir vide. Son reflet est sorti se promener.
+
+== rf_double_battu
+[] Le Double vacille. Pendant un instant, il prend les traits de chacun… puis vole en éclats.
+[] Au milieu des morceaux de verre, une clé d'argent brille.
+[] Tu obtiens la Clé de tain.
+[Seth] J'ai cru me voir, à un moment. J'étais très beau.
+
+== rf_coffre_doubles
+[] Dans le coffre, une boîte de thé d'argent.
+
+== rf_coffre_doubles_2
+[] Dans le coffre, une plume de vent.
+
+== rf_ombres_arrivee
+[] La Salle des Ombres. Des centaines d'ombres tourbillonnent sous le plafond, comme une nuée d'oiseaux en cage.
+[Noam] Elles sont toutes là. Celles de toute la ville. Elles veulent rentrer.
+[Angel] Alors on va leur ouvrir la porte. Celle de la coupole.
+[Élina] Il y en a tellement…
+[Noam] Je sais. Je les entends toutes.
+
+== rf_plaque_ombres
+[] Une plaque d'argent, au milieu de la salle.
+
+== rf_g6_question
+[] « Je suis l'ombre de tout le monde à la fois. Qui suis-je ? »
+
+== rf_g6_bravo
+[] La nuit ! L'ombre de la Terre entière. Les ombres sous le plafond se calment un instant.
+
+== rf_porte_tain
+[] Une porte d'argent, sans poignée. Au centre, une serrure en forme de miroir.
+
+== rf_porte_tain_ouverte
+[] La Clé de tain tourne dans la serrure. La porte d'argent s'ouvre, comme un miroir qui se retourne.
+
+== rf_coffre_ombres
+[] Dans le coffre, un champignon doré.
+
+== rf_coffre_ombres_2
+[] Dans le coffre, une boîte de thé d'argent.
+
+== rf_coupole_arrivee
+[] La coupole du palais. Au centre, l'ancre d'ombre. Et devant elle, un immense miroir ovale, encadré de ténèbres.
+[] Dans sa surface, on voit toute la ville de Miroval… sans une seule ombre.
+[Angel|inquiet] La Psyché noire. C'est elle qui avale les ombres pour nourrir l'ancre.
+[Noam] Elle ne les garde pas. Elle les mange.
+[Xavier] Alors c'est fini pour elle. Soignez-vous au cristal. On y va ensemble.
+
+== rf_ancre
+[] Une ancre d'ombre, plantée au sommet de la coupole.
+
+== rf_psyche_battue
+[] La Psyché noire se fissure de haut en bas. Un craquement immense résonne dans la coupole.
+
+== rf_ombres_rentrent
+[] Toutes les ombres de Miroval s'échappent de la coupole d'un seul coup, comme une nuée d'oiseaux.
+[] Elles redescendent sur la ville, glissent le long des toits et retrouvent, une à une, leurs propriétaires.
+[] Sur toute la ville, le soleil se reflète à nouveau dans les mille miroirs.
+
+== rf_ancre_detruite
+[] Le cristal noir éclate. Il ne reste de l'ancre qu'une tige brisée.
+[Seth] Trois.
+[Angel] Trois ancres. La barrière de Nox faiblit encore.
+[Elior] Il doit le sentir, maintenant.
+[Noam] …Elles sont rentrées chez elles.
+[Kaël|sourire] Noam. Tu souris ?
+[Noam] Non.
+[Léo|sourire] Si. Un tout petit peu. Je note la date.
+
+# --- La fête sur la Grand-Place ------------------------------------------------------------
+== rf_fete
+[] Sur la Grand-Place, toute la ville est sortie. Les ombres dansent sur les pavés, et les habitants ont retrouvé leurs couleurs.
+[Miroitière Opaline|sourire] Voyageurs ! Miroval vous doit tout. Ce soir, aucun miroir ne sera retourné.
+[Petite Lison|sourire] Le garçon tout en noir ! J'ai fait un dessin pour toi !
+[] Sur le dessin : un garçon en noir, avec une grande ombre bleue, qui tient la main d'une petite fille. Elle aussi a son ombre.
+[Noam] …Merci.
+[] Tu obtiens le Dessin de Lison.
+[Élina|sourire] Tu vois ? Une ombre, ça peut aussi rendre les gens heureux.
+[Xavier] Trois mondes. Cinq encore. Reposez-vous ce soir : la route continue demain.
+
+== rf_fin_partie
+[] Le monde 3 est terminé pour l'instant. La suite (le monde 4, la Vallée des Sources) arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer Miroval.

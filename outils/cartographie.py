@@ -62,6 +62,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "reflets":
+        R = {"/": "R_MIROIR_SL", "\\": "R_MIROIR_BS", "!": "R_PRISME", "0": "R_CIBLE", "9": "R_CIBLE_ON",
+             "'": "R_VOILE", '"': "R_OMBRE_PERDUE", "|": "R_REVERBERE", "Z": "R_MAISON", "I": "R_MAISON_FEN"}
+        if c == "~": return "R_EAU_1" if variante(x, y, 3) else "R_EAU_2"
+        if c in R: return R[c]
+        if c == "U": return "R_TOIT_BAS" if dessous in "ZIDO" else "R_TOIT"
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "R_MUR_DESSUS"
+            return {"t": "R_MUR_MIROIR", "y": "R_MUR_MIROIR", "j": "R_MUR_FENETRE", "q": "PLAQUE", "h": "HORLOGE"}.get(c, "R_MUR_FACE")
+        if c == ",":
+            if y > 0 and (dessus in MUR or dessus in PORTES): return "R_PAVE_OMBRE"
+            return "R_PAVE_2" if (x + y) & 1 else "R_PAVE_1"
     if nuit:
         if c == "~": return "C_MARAIS"
         if c in NUIT_C: return NUIT_C[c]
@@ -161,9 +173,9 @@ def lire(chemin):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"(?:si_pas \w+ )?(portail|moulin|brasero) (\w+) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
-        if m := re.match(r"(?:si_pas \w+ )?(?:ennemi|rencontre) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si(?:_pas)? \w+ )*(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
         if (m := re.match(r"(?:si \w+ )?sortie (\d+) (\d+) (\w+)", l)) and m[3] != "demo":
             info["sorties"].append((int(m[1]), int(m[2]), m[3]))
@@ -201,11 +213,19 @@ def main():
              "quai", "village", "ilots", "falaises", "temple", "temple_courants", "temple_passerelles",
              "temple_sommet", "auberge", "maison_pecheur", "phare", "jardins", "grotte", "recif", "nid", "domaine", "hall", "aile_ouest", "aile_est", "bureau", "serre", "etage", "grenier", "cave",
              "bibliotheque", "salle_bal", "service", "remise", "labyrinthe", "observatoire",
-             "salle_armes", "terrasse", "entrainement"]
+             "salle_armes", "terrasse", "entrainement",
+             "esplanade", "grand_place", "lanternes", "canaux", "atelier", "maison_lison", "bibliotheque",
+             "auberge", "jardins", "galerie", "palais_hall", "palais_doubles",
+             "palais_ombres", "palais_coupole"]
     cartes = {}
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
+    if prefixe == "reflets":
+        ordre = ["esplanade", "grand_place", "lanternes", "canaux", "atelier", "maison_lison", "bibliotheque",
+                 "auberge", "jardins", "lac", "galerie", "palais_hall", "palais_doubles", "palais_ombres",
+                 "palais_coupole"]
+    ordre = list(dict.fromkeys(ordre))
     ordre = [o for o in ordre if o in cartes] + [k for k in cartes if k not in ordre]
     titres = {k: "%d. %s" % (n + 1, cartes[k]["titre"]) for n, k in enumerate(ordre)}
     numero = {prefixe + "_" + k: n + 1 for n, k in enumerate(ordre)}
@@ -248,6 +268,11 @@ def main():
             elif genre == "brasero":
                 texte_contour(d, (cx, cy - 18), "ronces" if ident.startswith("ronces") else "brasero",
                               p_petit, coul=(255, 200, 120))
+            elif genre == "ombre":
+                texte_contour(d, (cx, cy - 18), "Noam" if ident.startswith("voile") else "ombre perdue",
+                              p_petit, coul=(170, 190, 255))
+            elif genre in ("prisme", "cible"):
+                d.rectangle((x * T, y * T, x * T + T - 1, y * T + T - 1), outline=(255, 230, 120), width=2)
             elif genre == "moulin":
                 texte_contour(d, (cx + 8, cy - 26), "moulin", p_petit, coul=(255, 240, 200))
             else:
@@ -274,7 +299,8 @@ def main():
     plan = Image.new("RGB", (W, H), (26, 20, 36))
     d = ImageDraw.Draw(plan)
     titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent",
-                  "cendrelune": "Monde 2 — Forêt de Cendrelune"}.get(prefixe, prefixe)
+                  "cendrelune": "Monde 2 — Forêt de Cendrelune",
+                  "reflets": "Monde 3 — Cité des Reflets"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
@@ -303,6 +329,13 @@ def main():
     if prefixe == "cendrelune":
         for (coul, txt) in (((255, 240, 200), "Braseros et ronces : Léo les allume (maintenir le stylet, lâcher dans le vert) ; un brasero dissipe la brume noire"),
                             ((255, 80, 80), "Combat : groupes d'ennemis ; donjon de l'Arbre-Cendre (Racines, Cœur, Cime) : Gardien d'écorce puis Dévoreuse de lumière")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe == "reflets":
+        for (coul, txt) in (((170, 190, 255), "Voiles d'ombre et ombres perdues : Noam les apaise (garder le stylet sur l'ombre, ou la rejoindre avec la croix)"),
+                            ((255, 230, 120), "Prisme et œil de cristal : faire pivoter les miroirs ( / et \\ ) pour guider le rayon jusqu'à l'œil"),
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; Palais des Glaces (cartes 12 à 15) : le Double puis la Psyché noire")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

@@ -1,0 +1,45 @@
+# Monde 3 — Cité des Reflets : 12. Donjon 1 — Le Hall des Glaces
+# PROPOSITION de Claude (idée validée le 7/12, détails à valider).
+# piece: Hall des Glaces ; 14 ; 13
+# piece: Escalier ; 14 ; 0
+lieu: Reflets — Palais : Hall des Glaces
+theme reflets
+ambiance ames
+au_chargement rf_hall_ev
+entree jardins 14 20 haut
+entree galerie 14 3 bas
+sortie 14 21 reflets_jardins palais
+sortie 14 2 reflets_palais_doubles hall
+prisme 3 19 droite
+cible hall 16 5 rf_hall_porte
+si cible_hall tuile 14 5 O
+panneau 3 19 rf_prisme
+examiner 2 3 rf_plaque_hall
+coffre hall_1 25 3 rf_coffre_hall Plume de vent
+coffre hall_2 26 19 rf_coffre_hall_2 Thé d'argent
+rencontre 5 15 palais
+rencontre 24 10 reflets
+
+== grille
+############################
+############################
+#MMMMMMMMMMMMMYMMMMMMMMMMMM#
+#MqMMMMMMMMMMMMMMMMMMMMMMcM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+##############D#0###########
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MSMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMM/MMMM/MMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMM/MMM/MMMMMMMMMMM\MMMMM#
+#MMMMMMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkMMMMMMMMM\MM#
+#MMMMMMMMMMMMkkMMMMMMMMMMMM#
+#MMMMMMMMMMMMkkMMMMMMMMMMMM#
+#MM!MMMMM\MMMkkMMMMMMMMMMMc#
+#MMMMMMMMMMMMkkMMMMMMMMMMMM#
+##############O#############

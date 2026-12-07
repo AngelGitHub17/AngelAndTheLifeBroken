@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.18
+## Contenu de la démo technique v0.19
 
 | Élément | État |
 |---|---|
@@ -83,6 +83,8 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **Choix des 3 héros** qui combattent : Menu → Équipe | ✅ v0.17 |
 | **Monde 2 : la Forêt de Cendrelune** (Léo) : nuit sans fin, 7 lieux dont le donjon de l'**Arbre-Cendre** (Racines, Cœur, Cime) ; Léo allume les braseros et brûle les ronces (mini-jeu de la flamme) ; énigme des lucioles ; 3 quêtes, 4 devinettes ; nouveaux ennemis (feux follets, loups de cendre, bêtes d'écorce), mini-boss Gardien d'écorce, boss Dévoreuse de lumière ; accès par le cercle de l'île du Cercle après la 1re ancre | ✅ v0.17 |
 | **15 zones par monde** (PROPOSITION) : la Forêt de Cendrelune passe de 7 à 15 cartes (maisons d'Ambroise, de la forge et de l'herboristerie, Clairière de la lune, Ruines des Veilleurs, Grotte aux lucioles, Lac d'argent, 4e salle du donjon : les Branches) ; Brumevent passe à 15 cartes (Récif des nuages, Nid des grands oiseaux) ; 3 nouvelles quêtes (Lanterne ancestrale, Écaille d'Odon, Œuf de nuage), 3 nouvelles devinettes (f6 à f8) | ✅ v0.18 |
+| **Monde 3 : la Cité des Reflets** (Noam, PROPOSITION) : Miroval, la ville aux mille miroirs, dont les ombres sont volées ; **15 cartes** (esplanade, Grand-Place, quartier des Lanternes, canaux, Lac-Miroir, Galerie des Miroirs, jardins suspendus, 4 intérieurs) et le donjon du **Palais des Glaces** (Hall, Galerie des Doubles, Salle des Ombres, Coupole) ; une vraie histoire avec scènes et 2 cinématiques (le reflet de Noam, Lison, Opaline…) ; **Noam apaise les ombres** (nouveau mini-jeu tactile) ; **rayons de lumière et miroirs à faire pivoter** ; 4 quêtes, 6 devinettes, nouveaux ennemis (reflets, éclats, ombres volées), mini-boss le Double, boss la Psyché noire ; accès par le cercle de la Lisière après la 2e ancre | ✅ v0.19 |
+| Corrections v0.19 : le jeu perdait des scènes au-delà de 512 (le prologue n'avait plus ses textes), le sac était limité à 32 objets (des clés pouvaient disparaître), la réponse de la devinette f7 était fausse ; le sac regroupe les objets identiques (pages) ; le menu Objet du combat a une page « Suite » | ✅ v0.19 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |
