@@ -29,6 +29,8 @@ static struct {
     int anneau, reussites, eclat, rate;
     // frappe (v0.21) : position du marteau (1/16 px), sens, fissure, coups justes
     int mx16, sens, fissure, coups, secousse;
+    // esquive (v0.22) : couloir de Seth, minuterie, couloirs visés, éclairs tenus
+    int couloir, minuterie, vises, tenus, touche;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -378,6 +380,75 @@ static int maj_frappe(void)
     return E.coups >= 3 ? fin(1) : 0;
 }
 
+// --- esquive (v0.22) --------------------------------------------------------
+#define ES_ECLAIR 10                     // durée de l'éclair (images)
+#define ES_BUT 8
+
+static int es_alerte(void) { return 46 - E.tenus * 2; }   // de moins en moins de temps
+
+static void es_viser(void)
+{
+    int a = rand() % 3;
+    E.vises = 1 << a;
+    if (E.tenus >= 4) E.vises |= 1 << ((a + 1 + rand() % 2) % 3);   // deux couloirs à la fois
+    E.minuterie = es_alerte() + ES_ECLAIR;
+}
+
+static void dessiner_esquive(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(40, 40, 64));
+    bool eclair = E.minuterie <= ES_ECLAIR;
+    for (int k = 0; k < 3; k++) {
+        int x = 62 + k * 48;
+        u16 fond = COUL(54, 54, 84);
+        if (E.vises & (1 << k)) fond = eclair ? COUL(255, 250, 200) : ((E.t / 4) % 2 ? COUL(120, 90, 60) : COUL(80, 66, 70));
+        surf_rect(s, x, 60, 36, 92, fond);
+        if (eclair && (E.vises & (1 << k)))
+            for (int y = 60; y < 150; y += 10)
+                surf_rect(s, x + 14 + ((y / 10) % 2 ? 4 : -4), y, 6, 10, COUL(255, 230, 90));
+    }
+    // Seth (silhouette simple) dans son couloir
+    int sx = 80 + E.couloir * 48;
+    u16 c = E.touche ? COUL(255, 120, 120) : COUL(220, 220, 230);
+    disque(s, sx, 124, 6, c);
+    surf_rect(s, sx - 5, 130, 10, 16, COUL(60, 60, 70));
+    for (int k = 0; k < ES_BUT; k++)
+        disque(s, 72 + k * 16, 160 - 4, 3, k < E.tenus ? COUL(255, 230, 90) : COUL(70, 70, 90));
+    ui_jauge(s, 100, 168, 146, 10, E.tenus, ES_BUT);
+}
+
+static void dessiner_esquive_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Seth provoque la sentinelle", COUL(70, 70, 120), COUL(24, 24, 50), false);
+    texte_centre(s, 128, 28, "Change de couloir avant que l'éclair", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "tombe (toucher, ou gauche/droite).", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_esquive();
+}
+
+static int maj_esquive(void)
+{
+    if ((entrees.appuis & KEY_LEFT) && E.couloir > 0) E.couloir--;
+    if ((entrees.appuis & KEY_RIGHT) && E.couloir < 2) E.couloir++;
+    if (entrees.stylet && entrees.ty > 56 && entrees.ty < 156 && entrees.tx >= 62 && entrees.tx < 206)
+        E.couloir = (entrees.tx - 62) / 48;
+    if (E.touche) E.touche--;
+    E.minuterie--;
+    if (E.minuterie == ES_ECLAIR / 2 && (E.vises & (1 << E.couloir))) {
+        E.tenus = E.tenus >= 2 ? E.tenus - 2 : 0;          // touché : on recule
+        E.touche = 20;
+    }
+    if (E.minuterie <= 0) {
+        if (!E.touche) E.tenus++;
+        if (E.tenus < ES_BUT) es_viser();
+    }
+    if (E.t % 2 == 0) dessiner_esquive();
+    return E.tenus >= ES_BUT ? fin(1) : 0;
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -390,6 +461,12 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_ESQUIVE) {
+        srand(graine * 13 + 5);
+        E.couloir = 1;
+        es_viser();
+        E.minuterie += 30;                                 // un peu de temps pour lire
+        dessiner_esquive_cadre();
     } else if (type == EPREUVE_FRAPPE) {
         srand(graine * 31 + 7);
         E.mx16 = FR_X0 * 16; E.sens = 1;
@@ -465,6 +542,7 @@ int epreuve_maj(void)
     if (E.type == EPREUVE_OMBRE) return maj_ombre();
     if (E.type == EPREUVE_SOIN) return maj_soin();
     if (E.type == EPREUVE_FRAPPE) return maj_frappe();
+    if (E.type == EPREUVE_ESQUIVE) return maj_esquive();
 
     if (E.type == EPREUVE_FLAMME) {
         bool tient = (entrees.maintenues & KEY_A)

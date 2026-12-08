@@ -1,0 +1,27 @@
+# Monde 6 — Plateau des Orages : 3. Intérieur — la Maison des Guetteurs
+# PROPOSITION de Claude (détails à valider).
+# piece: Maison des Guetteurs ; 9 ; 10
+lieu: Orages — Maison des Guetteurs
+theme orages
+ambiance poussiere
+entree dehors 9 10 haut
+sortie 9 11 orages_haut_tonnerre guetteurs
+pnj ombeline P_HABITANT 9 4 bas evenement or_ombeline_ev
+panneau 9 2 or_carte_tours
+panneau 1 2 or_registres
+panneau 6 6 or_table_guetteurs
+coffre guetteurs 16 9 or_coffre_guetteurs Bouillon de pluie
+
+== grille
+##################
+##j############j##
+#eemmmmmmqmmmmmee#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmTTmmTTmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmc#
+#mmmmmmmmmmmmmmmm#
+#########O########

@@ -1,0 +1,52 @@
+# Monde 6 — Plateau des Orages : 7. Le Canyon des Échos
+# PROPOSITION de Claude (détails à valider).
+# piece: Canyon des Échos ; 14 ; 23
+lieu: Orages — Canyon des Échos
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_canyon_ev
+entree village 1 13 droite
+entree mesa 13 1 bas
+sortie 0 12 orages_haut_tonnerre canyon
+sortie 0 13 orages_haut_tonnerre canyon
+sortie 0 14 orages_haut_tonnerre canyon
+sortie 12 0 orages_mesa canyon
+sortie 13 0 orages_mesa canyon
+sortie 14 0 orages_mesa canyon
+sortie 15 0 orages_mesa canyon
+prisme 2 3 bas
+cible canyon 27 21 or_tour_canyon
+si cible_canyon tuile 27 21 9
+examiner 11 12 or_echo_canyon
+coffre canyon_1 27 2 or_coffre_canyon Champignon doré
+coffre canyon_2 13 18 or_coffre_canyon_2 Bouillon de pluie
+rencontre 8 12 etincelles
+rencontre 22 12 vautours
+rencontre 13 5 plateau
+
+== grille
+############,,,,##############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,######,,,,,,,,,,,,,,,,,c,#
+#,!,######,,,,,,,,,########,,#
+#,,,######,,,,,,,,,########,,#
+#,,,######,,,,,,,,,########,,#
+#,,,######,,,,,,,,,########,,#
+#,,,######,,,,,,,,,########,,#
+#,,,######,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,/,,,,,,,,,,,,,,/,,,,,,,,,/,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,s,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,\S,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,#######,,,,,,,#######,,,#
+#,,,,#######,,,,,,,#######,,,#
+#,,,,#######,c,,,,,#######,,,#
+#,,,,#######,,,,,,,#######,,,#
+#,,,,#######,,,,,,,#######,,,#
+#,,,,#######,,,,,\,,,,,,,,,0,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############################

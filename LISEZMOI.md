@@ -37,7 +37,7 @@ L'expression est facultative : `neutre` (par défaut), `sourire`, `surpris`,
 `colere` ou `inquiet`. Elle ne change que le visage du portrait, jamais le texte.
 Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 
-## Contenu de la démo technique v0.21
+## Contenu de la démo technique v0.22
 
 | Élément | État |
 |---|---|
@@ -90,6 +90,7 @@ Dans l'éditeur, elle se choisit dans la liste « Visage » à côté du nom.
 | **NitroFS** : l'histoire, les cartes, les cinématiques et les portraits sont lus dans le fichier .nds au lieu d'être chargés en mémoire : le programme passe de 3,2 Mo à 1,5 Mo de RAM (sur 4 Mo). Si le lanceur R4 ne donne pas le chemin du jeu, le jeu le cherche lui-même sur la carte SD | ✅ v0.20 |
 | Corrections v0.20 : le déplacement au stylet ne passe plus par les sorties (on ne repart plus par erreur dans un cercle) ; la mini-carte n'affiche plus de couleurs fausses ; la sauvegarde est initialisée avant NitroFS | ✅ v0.20 |
 | **Monde 5 : les Forges de Basalte** (Soren, PROPOSITION) : Hautefonte, la ville des fondeurs, sur un volcan gelé par l'ancre ; **15 cartes** dont la **Grande Forge** (4 salles) ; une histoire complète (la leçon de Tobias « le bon forgeron ne frappe pas fort, il frappe juste », Pia sauvée dans les mines, la veillée où Élina rend la pareille à Soren, Soren qui brise lui-même l'ancre) et **3 cinématiques** ; **Soren brise les rocs** (nouveau mini-jeu « Frappe ») ; Léo rallume les foyers, Kaël active des portails au-dessus de la lave, rochers et plaques (3 énigmes) ; mini-boss le Golem fêlé, boss le Givrenoir ; accès par le cercle du Bassin après la 4e ancre | ✅ v0.21 |
+| **Monde 6 : le Plateau des Orages** (Seth, PROPOSITION) : Haut-Tonnerre, le village des guetteurs de foudre, sous un orage sans pluie ; **15 cartes** dont la **Tour des Pluies** (4 salles) ; une histoire complète (le petit Tomas qui admire Seth, Tomas sauvé d'une sentinelle, la veillée où l'on remarque que Seth « était devant », la pluie qui revient, la pièce porte-bonheur) et **2 cinématiques** (avec de la pluie animée) ; **Seth provoque les sentinelles d'orage** (nouveau mini-jeu « Esquive ») ; **circuits de foudre** (pylônes, déflecteurs de cuivre, 5 énigmes vérifiées) ; 3 devinettes, quête du seau ; mini-boss le Colosse de cuivre, boss l'Œil de l'Orage ; accès par le cercle du Col de Basalte après la 5e ancre | ✅ v0.22 |
 | **Prologue** avant l'écran titre : 7 images animées qui racontent le passé (École de Magie, Angel, Seth et Nox élèves de Xavier, départ d'Angel, renvoi de Nox et Seth, emprisonnements). Texte dans `histoire/intro.txt` (proposé, à valider). START ou « Passer » pour l'éviter | ✅ v0.9 |
 | Portraits plus grands (96 × 96) et plus détaillés : iris striés, cils, ombre de la frange, reflets des cheveux, plis des vêtements | ✅ v0.9 |
 | Temps de jeu compté et sauvegardé (affiché sur « Continuer ») ; test des fichiers rangés dans la ROM (NitroFS), affiché sur l'écran titre | ✅ v0.9 |

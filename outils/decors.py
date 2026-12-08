@@ -85,6 +85,9 @@ R = {
     "vase": [(56, 62, 58), (80, 88, 82), (104, 112, 104), (132, 140, 130), (170, 176, 166)],
     # v0.21 : Forges de Basalte
     "basalte": [(26, 26, 34), (44, 44, 56), (64, 64, 80), (90, 90, 108), (124, 124, 144)],
+    # v0.22 : Plateau des Orages
+    "gres": [(96, 50, 40), (136, 74, 54), (172, 104, 72), (204, 140, 98), (230, 180, 136)],
+    "cuivre": [(70, 40, 24), (130, 74, 40), (186, 112, 60), (222, 156, 96), (120, 190, 160)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -142,6 +145,9 @@ NOMS = [
     # v0.21 : monde 5, les Forges de Basalte (thème « basalte »)
     "F_SOL_1", "F_SOL_2", "F_MUR_FACE", "F_MUR_DESSUS", "F_LAVE_1", "F_LAVE_2", "F_LAVE_FIGEE",
     "F_COULEE_1", "F_COULEE_2", "F_ROC_FELE", "F_MINERAI", "F_TOIT", "F_TOIT_BAS",
+    # v0.22 : monde 6, le Plateau des Orages (thème « orages »)
+    "O_SOL_1", "O_SOL_2", "O_MUR_FACE", "O_MUR_DESSUS", "O_NUAGES", "O_NUAGES_2", "O_DEFLECT_SL",
+    "O_DEFLECT_BS", "O_PYLONE", "O_TOUR", "O_TOUR_ON", "O_ARC_H", "O_ARC_V", "O_SENTINELLE", "O_BLE",
 ]
 
 
@@ -2113,6 +2119,125 @@ def f_minerai(fond):
     return t
 
 
+def o_sol(graine):
+    """Terre sèche et craquelée du plateau."""
+    t = Tuile()
+    g = rnd(graine + 70)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "gres", 3 if (x * 5 + y * 3 + graine) % 9 else 4)
+    for _ in range(3):                                  # craquelures
+        x, y = g.randrange(16), g.randrange(16)
+        for k in range(6):
+            t.met(x, y, "gres", 1)
+            x = (x + g.choice((-1, 0, 1))) % 16
+            y = (y + g.choice((0, 1))) % 16
+    return t
+
+
+def o_ble():
+    """Blé desséché, grillé par la foudre : tiges fines et sombres sur la terre sèche."""
+    t = o_sol(5)
+    for x in range(1, 16, 3):
+        for y in range(4 + (x % 2) * 2, 15):
+            t.met(x, y, "gres", 1 if y > 8 else 2)
+        t.met(x, 3 + (x % 2) * 2, "gres", 4)
+        t.met(x + 1 if x < 15 else x, 4 + (x % 2) * 2, "gres", 4)
+    return t
+
+
+def o_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            strate = (y + (x // 6)) // 3
+            t.met(x, y, "gres", (1, 2, 3, 2, 1)[strate % 5] if (x * 7 + y) % 11 else 0)
+    return t
+
+
+def o_mur_dessus():
+    """Le dessus d'un muret de grès : plus sombre que le sol, avec des joints."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = (y % 8 == 7) or ((x + (8 if (y // 8) % 2 else 0)) % 16 == 15)
+            t.met(x, y, "gres", 0 if joint else (2 if (x * 3 + y) % 7 else 1))
+    return t
+
+
+def o_nuages(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = ((x - 8 + graine * 3) ** 2 + (y - 8) ** 2 * 2) % 37
+            t.met(x, y, "violet", 0 if v < 12 else 1)
+    if graine:
+        for (x, y) in ((4, 6), (5, 7), (4, 8), (5, 9)):
+            t.met(x, y, "flamme", 4)
+    return t
+
+
+def o_deflecteur(slash, fond):
+    t = fond.copie()
+    t.rect(6, 11, 9, 15, "cuivre", 1)
+    for k in range(13):
+        x = 1 + k
+        y = (13 - k) if slash else (1 + k)
+        for e in range(-1, 2):
+            t.met(x + e, y, "cuivre", 3 if e == 0 else 2)
+        t.met(x, y - 1 if slash else y + 1, "cuivre", 4)
+    return t
+
+
+def o_pylone(fond):
+    t = fond.copie()
+    t.rect(7, 3, 8, 15, "cuivre", 2)
+    t.rect(4, 13, 11, 15, "cuivre", 1)
+    for (x, y) in ((5, 6), (10, 6), (5, 9), (10, 9)):
+        t.met(x, y, "cuivre", 3)
+    for (x, y) in ((7, 1), (8, 0), (6, 2), (9, 2)):
+        t.met(x, y, "flamme", 4)
+    return t
+
+
+def o_tour(allumee, fond):
+    t = fond.copie()
+    t.rect(4, 4, 11, 15, "gres", 1)
+    t.rect(5, 5, 10, 14, "gres", 2)
+    t.rect(3, 2, 12, 4, "cuivre", 2)
+    t.rect(7, 0, 8, 2, "cuivre", 3)
+    for y in range(6, 14, 3):
+        t.met(7, y, "flamme" if allumee else "cuivre", 4 if allumee else 4)
+        t.met(8, y, "flamme" if allumee else "gres", 3)
+    if allumee:
+        for (x, y) in ((6, 0), (9, 0), (5, 1), (10, 1)):
+            t.met(x, y, "flamme", 4)
+    return t
+
+
+def o_arc(vertical, fond):
+    t = fond.copie()
+    for i in range(16):
+        o = (0, 1, 0, -1)[(i // 2) % 4]
+        x, y = (7 + o, i) if vertical else (i, 7 + o)
+        t.met(x, y, "flamme", 4)
+        x2, y2 = (8 + o, i) if vertical else (i, 8 + o)
+        t.met(x2, y2, "flamme", 3)
+    return t
+
+
+def o_sentinelle(fond):
+    t = fond.copie()
+    t.rect(5, 5, 10, 14, "cuivre", 1)
+    t.rect(6, 6, 9, 13, "cuivre", 2)
+    t.rect(4, 1, 11, 5, "cuivre", 2)
+    t.met(6, 3, "flamme", 4); t.met(9, 3, "flamme", 4)
+    t.rect(3, 7, 4, 12, "cuivre", 1); t.rect(11, 7, 12, 12, "cuivre", 1)
+    t.rect(5, 14, 6, 15, "cuivre", 1); t.rect(9, 14, 10, 15, "cuivre", 1)
+    t.met(7, 0, "flamme", 4); t.met(8, 0, "flamme", 3)
+    return t
+
+
 def s_cerf():
     """Le Cerf des sources, couché dans l'herbe, fatigué (blanc, bois dorés)."""
     t = herbe(143)
@@ -2321,6 +2446,18 @@ def main():
     tuiles["F_MINERAI"] = f_minerai(FS)
     tuiles["F_TOIT"] = teinter(toit(False), {"toit": "basalte"})
     tuiles["F_TOIT_BAS"] = teinter(toit(True), {"toit": "basalte"})
+    # Monde 6 : Plateau des Orages
+    OS = o_sol(1)
+    tuiles["O_SOL_1"], tuiles["O_SOL_2"] = OS, o_sol(2)
+    tuiles["O_MUR_FACE"] = o_mur_face()
+    tuiles["O_MUR_DESSUS"] = o_mur_dessus()
+    tuiles["O_NUAGES"], tuiles["O_NUAGES_2"] = o_nuages(0), o_nuages(1)
+    tuiles["O_DEFLECT_SL"], tuiles["O_DEFLECT_BS"] = o_deflecteur(True, OS), o_deflecteur(False, OS)
+    tuiles["O_PYLONE"] = o_pylone(OS)
+    tuiles["O_TOUR"], tuiles["O_TOUR_ON"] = o_tour(False, OS), o_tour(True, OS)
+    tuiles["O_ARC_H"], tuiles["O_ARC_V"] = o_arc(False, OS), o_arc(True, OS)
+    tuiles["O_SENTINELLE"] = o_sentinelle(OS)
+    tuiles["O_BLE"] = o_ble()
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

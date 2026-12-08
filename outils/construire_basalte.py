@@ -125,10 +125,14 @@ sortie 13 0 basalte_hautefonte col
 sortie 14 0 basalte_hautefonte col
 sortie 0 10 basalte_lac_lave col
 sortie 0 11 basalte_lac_lave col
-sortie 17 13 sources_cercle arrivee
-sortie 18 13 sources_cercle arrivee
-sortie 17 14 sources_cercle arrivee
-sortie 18 14 sources_cercle arrivee
+si_pas ancre_5 sortie 17 13 sources_cercle arrivee
+si_pas ancre_5 sortie 18 13 sources_cercle arrivee
+si_pas ancre_5 sortie 17 14 sources_cercle arrivee
+si_pas ancre_5 sortie 18 14 sources_cercle arrivee
+si ancre_5 sortie 17 13 orages_cercle arrivee
+si ancre_5 sortie 18 13 orages_cercle arrivee
+si ancre_5 sortie 17 14 orages_cercle arrivee
+si ancre_5 sortie 18 14 orages_cercle arrivee
 %s
 panneau 6 10 fb_borne_col
 coffre col 21 17 fb_coffre_col Pain de forgeron

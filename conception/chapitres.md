@@ -64,7 +64,7 @@ marquant clairement ce que je propose.
 3. Cité des Reflets (Noam) — **en jeu depuis la v0.19** (15 cartes, donjon : le Palais des Glaces ; détail : conception/monde3_reflets.md)
 4. Vallée des Sources (Élina) — **en jeu depuis la v0.20** (15 cartes, donjon : le Temple de la Cascade ; détail : conception/monde4_sources.md)
 5. Forges de Basalte (Soren) — **en jeu depuis la v0.21** (15 cartes, donjon : la Grande Forge ; détail : conception/monde5_basalte.md)
-6. Plateau des Orages (Seth)
+6. Plateau des Orages (Seth) — **en jeu depuis la v0.22** (15 cartes, donjon : la Tour des Pluies ; détail : conception/monde6_orages.md)
 7. Bastion des Remparts (Elior)
 8. Ruines du Sablier (Angel), puis le château de Nox
 

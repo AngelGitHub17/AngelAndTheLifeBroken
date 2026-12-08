@@ -1,0 +1,41 @@
+# Monde 6 — Plateau des Orages : 13. Donjon 2 — La Salle des Sentinelles
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle basse ; 14 ; 19
+# piece: Salle haute ; 14 ; 8
+lieu: Orages — Tour : Salle des Sentinelles
+theme orages
+ambiance poussiere
+au_chargement or_sentinelles_ev
+entree bobines 3 17 droite
+entree engrenages 14 3 bas
+sortie 2 17 orages_tour_bobines sentinelles
+sortie 14 2 orages_tour_engrenages sentinelles
+provoc reduit 21 13 or_provoc_reduit
+si provoc_reduit tuile 21 13 ,
+si_pas colosse_vaincu rencontre 14 10 colosse or_colosse_vaincu
+coffre sent_1 21 17 or_coffre_sentinelles Plume de vent
+coffre sent_2 4 4 or_coffre_sentinelles_2 Bouillon de pluie
+rencontre 8 15 tour
+rencontre 18 5 sentinelles
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,c,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############,#############
+##############,#############
+##############,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,##"##,,,#
+#,,,,,,,,,,,,,,,,,,#,,,#,,,#
+#,,,,,,,,,,,,,,,,,,#,,,#,,,#
+#,,,,,,,,,,,,,,,,,,#,,,#,,,#
+#,Y,,,,,,,,,,,,,,,,#,c,#,S,#
+#,,,,,,,,,,,,,,,,,,#,,,#,,,#
+############################

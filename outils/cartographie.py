@@ -62,6 +62,16 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "orages":
+        O = {"/": "O_DEFLECT_SL", "\\": "O_DEFLECT_BS", "!": "O_PYLONE", "0": "O_TOUR", "9": "O_TOUR_ON",
+             '"': "O_SENTINELLE", ".": "O_BLE"}
+        if c == "~": return "O_NUAGES" if variante(x, y, 2) else "O_NUAGES_2"
+        if c in O: return O[c]
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "O_MUR_DESSUS"
+            return "PLAQUE" if c == "q" else "O_MUR_FACE"
+        if c == ",":
+            return "O_SOL_2" if variante(x, y, 2) else "O_SOL_1"
     if theme == "basalte":
         F = {";": "F_LAVE_FIGEE", '"': "F_ROC_FELE", "[": "F_MINERAI", "0": "S_ROCHER", "9": "S_PLAQUE",
              "!": "S_PLAQUE_ROCHER"}
@@ -197,7 +207,7 @@ def lire(chemin):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible|source|roc) (\w+) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible|source|roc|provoc) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
         if m := re.match(r"(?:si(?:_pas)? \w+ )*(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
@@ -245,6 +255,10 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
+    if prefixe == "orages":
+        ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
+                 "puits", "paratonnerres", "route", "tour_bobines", "tour_sentinelles", "tour_engrenages",
+                 "tour_sommet"]
     if prefixe == "basalte":
         ordre = ["col", "hautefonte", "halle", "forge_tobias", "auberge", "mines", "ponts", "fumerolles",
                  "lac_lave", "belvedere", "bouche", "forge_soufflets", "forge_moules", "forge_enclumes", "forge_coeur"]
@@ -302,6 +316,8 @@ def main():
             elif genre == "ombre":
                 texte_contour(d, (cx, cy - 18), "Noam" if ident.startswith("voile") else "ombre perdue",
                               p_petit, coul=(170, 190, 255))
+            elif genre == "provoc":
+                texte_contour(d, (cx, cy - 18), "Seth", p_petit, coul=(170, 200, 255))
             elif genre == "roc":
                 texte_contour(d, (cx, cy - 18), "Soren", p_petit, coul=(255, 170, 90))
             elif genre == "source":
@@ -337,7 +353,8 @@ def main():
                   "cendrelune": "Monde 2 — Forêt de Cendrelune",
                   "reflets": "Monde 3 — Cité des Reflets",
                   "sources": "Monde 4 — Vallée des Sources",
-                  "basalte": "Monde 5 — Forges de Basalte"}.get(prefixe, prefixe)
+                  "basalte": "Monde 5 — Forges de Basalte",
+                  "orages": "Monde 6 — Plateau des Orages"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
@@ -366,6 +383,13 @@ def main():
     if prefixe == "cendrelune":
         for (coul, txt) in (((255, 240, 200), "Braseros et ronces : Léo les allume (maintenir le stylet, lâcher dans le vert) ; un brasero dissipe la brume noire"),
                             ((255, 80, 80), "Combat : groupes d'ennemis ; donjon de l'Arbre-Cendre (Racines, Cœur, Cime) : Gardien d'écorce puis Dévoreuse de lumière")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe == "orages":
+        for (coul, txt) in (((170, 200, 255), "Sentinelles d'orage : Seth les provoque (esquiver les éclairs en changeant de couloir)"),
+                            ((255, 230, 120), "Pylônes et tours : faire pivoter les déflecteurs de cuivre ( / et \\ ) pour guider l'arc jusqu'à la tour"),
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; la Tour des Pluies (cartes 12 à 15) : le Colosse de cuivre puis l'Œil de l'Orage")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

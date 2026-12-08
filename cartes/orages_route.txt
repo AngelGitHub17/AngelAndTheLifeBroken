@@ -1,0 +1,49 @@
+# Monde 6 — Plateau des Orages : 11. Le Chemin de la Tour
+# PROPOSITION de Claude (détails à valider).
+# piece: Chemin de la Tour ; 12 ; 25
+# piece: Porte de la Tour ; 12 ; 0
+lieu: Orages — Chemin de la Tour
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_route_ev
+entree village 12 24 haut
+entree tour 12 3 bas
+sortie 12 25 orages_haut_tonnerre route
+sortie 13 25 orages_haut_tonnerre route
+sortie 12 2 orages_tour_bobines route
+sortie 13 2 orages_tour_bobines route
+provoc route 12 13 or_provoc_route
+si provoc_route tuile 12 13 ,
+coffre route_1 15 20 or_coffre_route Bouillon de pluie
+coffre route_2 10 6 or_coffre_route_2 Champignon doré
+rencontre 12 18 sentinelles
+rencontre 13 7 vautours
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~######~~~~~~~~~~
+~~~~~~~~~~##DD##~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~c,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,S~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~##"###~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,c~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

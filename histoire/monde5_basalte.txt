@@ -462,5 +462,4 @@
 == fb_fin_partie
 [Angel] La sixième ancre… Je la sens. Un plateau, très haut, où l'orage gronde sans jamais pleuvoir.
 [Seth] Un orage sans pluie, hein ? …Ce sera bientôt mon tour, on dirait.
-[] Le monde 5 est terminé pour l'instant. La suite (le monde 6, le Plateau des Orages) arrivera dans une prochaine version.
-[] Vous pouvez continuer à explorer la montagne.
+[] Le cercle du Col de Basalte mène désormais au Plateau des Orages.

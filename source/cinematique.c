@@ -151,6 +151,11 @@ static void naitre(Particule *p)
         p->vx = hasard(160) - 80; p->vy = -(30 + hasard(90));
         p->r = 31; p->g = 27; p->b = 12; p->vie = 40 + hasard(50);
         break;
+    case PART_PLUIE:     // v0.22 : la pluie qui tombe en biais (Plateau des Orages)
+        p->x = hasard(300) << 8; p->y = hasard(40) << 8;
+        p->vx = -(90 + hasard(40)); p->vy = 700 + hasard(200);
+        p->r = 14; p->g = 18; p->b = 26; p->vie = 30 + hasard(20);
+        break;
     default:
         p->vie = 0;
     }
@@ -204,6 +209,10 @@ static void dessiner_particules(u16 *ecr)
         c[1] = ajouter(c[1], r / 3, g / 3, b / 3);
         c[-256] = ajouter(c[-256], r / 3, g / 3, b / 3);
         c[256] = ajouter(c[256], r / 3, g / 3, b / 3);
+        if (cine->particules == PART_PLUIE && y < 186) {   // une goutte = un petit trait
+            c[512] = ajouter(c[512], r / 2, g / 2, b / 2);
+            c[768] = ajouter(c[768], r / 3, g / 3, b / 3);
+        }
     }
 }
 

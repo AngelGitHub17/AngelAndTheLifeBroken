@@ -1,0 +1,462 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 6 : le Plateau des Orages (Seth)
+#
+#  Demande de DidiKaria (8 décembre 2026) : « On continue » (un monde de plus,
+#  avec une histoire). Tous les dialogues, noms, lieux et quêtes ci-dessous sont
+#  des PROPOSITIONS de Claude, à valider. Aucun secret de l'histoire n'y est
+#  dévoilé, et rien n'est inventé sur le passé de Seth. Ses pouvoirs restent
+#  scellés : il n'utilise que son talent naturel… pour agacer.
+#
+#  Haut-Tonnerre (nom inventé) : le village des guetteurs de foudre, sur un haut
+#  plateau de grès rouge. Depuis que l'ancre d'ombre est plantée au sommet de la
+#  Tour des Pluies, un orage sans pluie gronde jour et nuit. La foudre tombe
+#  partout, et il ne pleut plus.
+#  Fil rouge : le petit Tomas admire Seth. Seth fait semblant de ne pas le voir.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== provoc_sans_seth
+[] Une sentinelle d'orage, faite de cuivre et d'éclairs. Elle ne bouge pas d'un pouce.
+[] Il faudrait quelqu'un capable de l'agacer assez pour qu'elle quitte son poste…
+
+== provoc_finie
+[] La sentinelle est partie bouder ailleurs. Il ne reste qu'une trace de brûlé sur le sol.
+
+== or_sentinelle_partie
+[] La sentinelle crépite de rage… puis s'envole en grondant, loin du chemin.
+[Seth|sourire] Déjà ? On commençait à peine à s'amuser.
+
+== or_sentinelle_champs_partie
+[] La sentinelle lance un dernier éclair, à côté. Puis elle s'enfuit vers les nuages.
+[Seth|sourire] Tu vises mal quand tu es vexée, hein ? C'est humain. Enfin… presque.
+[Kaël|surpris] Tu l'as fait exprès ? Tu l'as énervée pour qu'elle rate ?
+[Seth] Quand on est en colère, on ne réfléchit plus. Ça marche sur tout le monde. Même sur le cuivre.
+
+== or_pylone
+[] Un pylône de cuivre, chargé de foudre. Un arc électrique en jaillit sans arrêt.
+[] Les déflecteurs de cuivre peuvent le guider : il suffit de les faire tourner (bouton Agir, ou en les touchant sur la carte de l'écran du haut).
+
+# --- Arrivée (cinématique) -----------------------------------------------------
+== or_arrivee_cine
+[] Le cercle dépose le groupe au bord d'un plateau immense, de grès rouge, posé au-dessus des nuages.
+[] Au-dessus, un orage. Noir, épais, qui gronde sans fin. Les éclairs tombent partout… mais pas une goutte.
+[] Au loin, une tour, plus haute que toutes les autres. À son sommet, un cristal noir.
+
+== or_arrivee
+[Léo|surpris] Wouah ! Ça tombe de partout ! On va griller sur place !
+[Angel] L'ancre retient la pluie. Toute la foudre de l'orage… et pas une seule goutte.
+[Élina|inquiet] La terre est fendue de partout. Ici, plus rien ne pousse depuis longtemps.
+[Seth] Un orage sans pluie. C'est comme une blague sans chute. Ça m'agace.
+[Xavier|sourire] Toi, agacé ? Voilà qui change.
+[Seth|sourire] Je sais. Je suis le premier surpris, professeur.
+[Kaël] Il y a un village, là-haut. Allons voir.
+
+== or_borne_cercle
+[] « Plateau des Orages. Haut-Tonnerre, au nord. Le champ des paratonnerres, à l'ouest. »
+[] Dessous, gravé plus petit : « Ne levez jamais un bâton de métal au-dessus de votre tête. »
+
+== or_coffre_cercle
+[] Dans le coffre, un bouillon de pluie.
+
+# --- Haut-Tonnerre ---------------------------------------------------------------
+== or_village_arrivee
+[] Haut-Tonnerre. Des maisons basses en grès, toutes coiffées d'une longue pointe de cuivre.
+[] Les habitants marchent vite, tête baissée. À chaque coup de tonnerre, plus personne ne sursaute : ils ont l'habitude.
+[Soren] Toutes les maisons ont un paratonnerre.
+[Léo] C'est malin. Moi aussi, j'en voudrais un. Sur la tête.
+
+== or_statue_village_texte
+[] La statue d'une femme qui tend un seau vers le ciel. Sur le socle : « Aux anciens guetteurs, qui changèrent la foudre en pluie. »
+
+== or_paratonnerre_village
+[] Un grand paratonnerre de cuivre. Il grésille doucement.
+
+== or_porte_route_fermee
+[] Le chemin de la Tour des Pluies. La porte est fermée par une grosse barre de cuivre.
+[] Une pancarte : « Fermé par ordre des guetteurs. La tour est éteinte : on n'y passe plus. »
+
+== or_anouk
+[Fermière Anouk] Mes champs sont secs comme de la pierre. Je plante, je plante… et la foudre brûle tout ce qui sort de terre.
+[Fermière Anouk] Avant, l'orage, c'était une fête. On sortait les seaux et on dansait sous la pluie.
+
+== or_guetteur
+[Guetteur] Je compte les éclairs. C'est mon métier. Aujourd'hui, j'en suis à trois mille quatre cent… J'ai perdu le fil.
+[Guetteur] Ombeline, la cheffe des guetteurs, vous expliquera. Sa maison est au nord-ouest.
+
+== or_tomas
+[Petit Tomas|surpris] Vous êtes des voyageurs ? Des vrais ? Avec des épées et tout ?
+[Petit Tomas] Toi, là ! Le grand avec le sourire bizarre !
+[Seth|sourire] Moi ? Je n'ai pas un sourire bizarre. J'ai un sourire charmant.
+[Petit Tomas] Tu as l'air de quelqu'un qui n'a peur de rien !
+[Petit Tomas] Moi non plus, j'ai peur de rien. Je vais aller attraper un éclair au champ des paratonnerres, et je le mettrai dans un bocal.
+[Seth] …Ne fais pas ça.
+[Petit Tomas|sourire] Trop tard, j'ai déjà décidé !
+[] Tomas part en courant vers le sud.
+[Élina|inquiet] Seth… il va vraiment y aller.
+[Seth] Ce n'est pas mon problème.
+[Seth] …
+[Seth] Le champ des paratonnerres, c'est à l'ouest du cercle, c'est ça ?
+
+== or_zelie
+[Zélie] Bonjour ! Moi, c'est Zélie. Je collectionne les devinettes. Sur le plateau, il y en a trois, les plus anciennes.
+[Zélie] Une à l'auberge, une au fond du puits sec, et une dans la Tour des Pluies.
+
+== or_zelie_enigmes
+[Zélie] Si tu trouves les trois réponses, je te donnerai mon trésor !
+
+== or_zelie_cadeau
+[Zélie|surpris] Tu les as toutes trouvées ? Toutes les trois ?
+[Zélie|sourire] Alors tiens. C'est mon parapluie. Il n'a jamais servi.
+[] Tu obtiens le Parapluie de Zélie.
+[Zélie] Le jour où il pleuvra, rends-le-moi, d'accord ? Je voudrais l'ouvrir au moins une fois.
+
+== or_zelie_merci
+[Zélie|sourire] Tu as toujours mon parapluie ? Garde-le bien au sec ! Enfin… ce n'est pas difficile, ici.
+
+== or_coffre_village
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_village_2
+[] Dans le coffre, un pain de forgeron.
+
+# --- La Maison des Guetteurs -------------------------------------------------------
+== or_ombeline
+[Ombeline la guetteuse] Des voyageurs, par un temps pareil ? Asseyez-vous. Loin de la fenêtre.
+[Ombeline la guetteuse] Il y a longtemps, nos ancêtres ont bâti la Tour des Pluies. Elle attirait la foudre de l'orage… et la changeait en pluie.
+[Ombeline la guetteuse] Trois petites tours lui envoyaient les éclairs : celle des Champs secs, celle du Canyon des Échos, et celle de la Mesa aux Vautours.
+[Ombeline la guetteuse] Puis un cristal noir est apparu au sommet. Depuis, les trois tours sont éteintes, la grande tour s'est tue… et la pluie ne tombe plus.
+[Angel] Ce cristal, c'est une ancre d'ombre. Nous sommes venus la détruire.
+[Ombeline la guetteuse|surpris] …Alors rallumez les trois tours. Les vieux pylônes de cuivre sont encore chargés. Guidez leurs éclairs jusqu'aux tours, avec les déflecteurs.
+[Ombeline la guetteuse] Quand les trois brûleront, revenez me voir. J'ouvrirai le chemin de la Tour des Pluies.
+
+== or_ombeline_trois
+[Ombeline la guetteuse|surpris] Les trois tours sont allumées ! Je les vois briller d'ici, dans l'orage !
+[Ombeline la guetteuse] La grande tour se réveille. Je fais ouvrir la porte du chemin. Mais faites attention…
+[Ombeline la guetteuse] Là-haut, il y a les sentinelles d'orage. Et pire encore.
+
+== or_ombeline_fin
+[Ombeline la guetteuse|sourire] Il pleut. Je regarde par la fenêtre depuis ce matin, et je n'arrive pas à m'arrêter.
+
+== or_carte_tours
+[] Une carte du plateau. Trois petites tours y sont dessinées, reliées par des traits rouges à une grande tour au centre.
+
+== or_registres
+[] Des registres pleins de chiffres : le nombre d'éclairs, jour après jour. Les derniers sont énormes.
+
+== or_table_guetteurs
+[] Une table couverte de longues-vues et de petits seaux vides.
+
+== or_coffre_guetteurs
+[] Dans le coffre, un bouillon de pluie.
+
+# --- L'atelier de Gédéon ---------------------------------------------------------------
+== or_gedeon
+[Gédéon le chaudronnier] Je fabrique des seaux, des casseroles, des paratonnerres… Surtout des paratonnerres, ces temps-ci.
+[Gédéon le chaudronnier|inquiet] Vous n'auriez pas vu mon petit-fils, Tomas ? Il ne tient pas en place.
+[Gédéon le chaudronnier] Et si vous trouvez mon vieux seau de cuivre… Je l'ai laissé tomber dans le puits sec, à côté des champs.
+
+== or_gedeon_merci
+[Gédéon le chaudronnier|sourire] Vous avez ramené mon Tomas. Je vous dois tout.
+[Gédéon le chaudronnier] Et toi, le grand… Il ne parle plus que de toi, tu sais.
+[Seth] Ça lui passera.
+[Gédéon le chaudronnier] Ça m'étonnerait.
+
+== or_gedeon_seau
+[Gédéon le chaudronnier|surpris] Mon seau ! Celui de mon père !
+[Gédéon le chaudronnier|sourire] Tenez, prenez ça. Et quand la pluie reviendra, je le remplirai le premier.
+
+== or_tomas_atelier
+[Petit Tomas|sourire] Seth ! Tu as vu comment tu as énervé la sentinelle ? Elle est devenue toute rouge !
+[Petit Tomas] Moi aussi, je vais apprendre à énerver les gens !
+[Seth|sourire] Commence par ton grand-père. C'est un bon entraînement.
+[Gédéon le chaudronnier|colere] Seth !
+
+== or_enclume_gedeon
+[] Une petite enclume, couverte de copeaux de cuivre.
+
+== or_plans_gedeon
+[] Des plans de paratonnerres. Dans un coin, un dessin d'enfant : un grand bonhomme qui sourit, entouré d'éclairs.
+
+== or_coffre_atelier
+[] Dans le coffre, un bouillon de pluie.
+
+# --- L'auberge du Paratonnerre ------------------------------------------------------
+== or_hortense
+[Aubergiste Hortense] Bienvenue au Paratonnerre ! La seule auberge au monde où l'on n'a jamais froid aux oreilles : il y a de l'électricité dans l'air.
+[Aubergiste Hortense] Une devinette, pour passer le temps ?
+
+== or_j1_question
+[Aubergiste Hortense] « On m'entend toujours, on ne me voit jamais. Et j'arrive toujours après mon frère, celui qui brille. Qui suis-je ? »
+
+== or_j1_bravo
+[Aubergiste Hortense|sourire] Le tonnerre ! D'abord l'éclair, puis le bruit. Ici, même les bébés le savent.
+
+== or_voyageuse
+[Voyageuse] Je suis venue vendre des parapluies. Mauvaise idée. Je n'en ai pas vendu un seul.
+
+== or_table_auberge
+[] Une table où sont gravées des centaines de petites croix. Une par jour sans pluie.
+
+== or_coffre_auberge
+[] Dans le coffre, un bouillon de pluie.
+
+# --- Les Champs secs ------------------------------------------------------------------
+== or_champs_arrivee
+[] Les Champs secs. Des rangées de blé grillé, noires et fines comme des allumettes.
+[] Au bout du champ, une petite tour éteinte. Plus loin, un vieux pylône de cuivre crépite.
+[Élina|inquiet] Pauvres plantes… Même mon eau ne suffirait pas, ici.
+[Angel] Il faut leur rendre la pluie. Et pour ça, rallumer cette tour.
+
+== or_fermiere_champs
+[Fermière Anouk] C'est mon champ. Enfin… c'était.
+[Fermière Anouk] Si vous rallumez la tour, j'aurai peut-être une récolte l'an prochain.
+
+== or_tour_champs
+[] L'éclair frappe la tour. Elle s'illumine de haut en bas, et un rayon de lumière part vers la Tour des Pluies.
+[] La première tour est allumée !
+[Léo|sourire] Un éclair qui obéit ! Je veux le même pour allumer mes feux.
+
+== or_coffre_champs
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_champs_2
+[] Dans le coffre, une plume de vent.
+
+# --- La veillée ------------------------------------------------------------------------
+== or_veillee
+[] Ce soir-là, le groupe dort à l'auberge du Paratonnerre. Dehors, l'orage gronde. Personne n'arrive à dormir.
+[Léo] Seth, tu dors ?
+[Seth] Oui.
+[Léo] Menteur.
+[Kaël] Tout à l'heure, avec la sentinelle… Tu étais devant nous. Exprès.
+[Seth] J'étais devant parce que je marche plus vite que vous. C'est tout.
+[Élina|sourire] Tomas dit que tu es le plus courageux de nous tous.
+[Seth] Tomas a huit ans. À huit ans, on trouve courageux n'importe qui avec une cape.
+[Xavier] Tu n'as pas de cape, Seth.
+[Seth|sourire] …Justement. Imaginez si j'en avais une.
+[Soren] Il ne répond jamais sérieusement.
+[Angel] Non. Mais il était devant nous.
+[Seth] Dormez, maintenant. Il y a encore deux tours à rallumer.
+
+# --- Le Puits sec ------------------------------------------------------------------------
+== or_puits_arrivee
+[] Le Puits sec. Un grand trou noir, entouré de rochers. Au fond, il n'y a plus d'eau depuis des années.
+[Soren] Ça descend loin.
+[Léo] Il y a de l'écho ? HOOOO !
+[] …Rien. Même l'écho a soif.
+
+== or_stele_puits
+[] Une stèle, au bord du puits. Une devinette y est gravée.
+
+== or_j2_question
+[] « Plus on m'enlève, plus je deviens grand. Qui suis-je ? »
+
+== or_j2_bravo
+[] Un trou ! Comme ce puits, qui n'a fait que grandir à force qu'on y puise.
+
+== or_coffre_seau
+[] Coincé entre deux pierres, un vieux seau de cuivre, un peu cabossé.
+[] Tu obtiens le Seau de cuivre.
+
+== or_coffre_puits
+[] Dans le coffre, un champignon doré.
+
+# --- Le Canyon des Échos -------------------------------------------------------------------
+== or_canyon_arrivee
+[] Le Canyon des Échos. Des piliers de grès, hauts comme des maisons. Chaque coup de tonnerre rebondit dix fois sur les parois.
+[Noam] Ici, les ombres bougent à chaque éclair. Je n'aime pas ça.
+
+== or_echo_canyon_texte
+[] Une pierre gravée : « Crie ton nom, et le canyon s'en souviendra. »
+[Seth|sourire] SETH ! LE PLUS CHARMANT !
+[] …le plus charmant… charmant… mant…
+[Kaël] Même le canyon n'y croit pas.
+
+== or_tour_canyon
+[] L'éclair file d'un déflecteur à l'autre et frappe la tour du canyon. Elle s'allume, et tout le canyon résonne.
+[] La deuxième tour est allumée !
+
+== or_coffre_canyon
+[] Dans le coffre, un champignon doré.
+
+== or_coffre_canyon_2
+[] Dans le coffre, un bouillon de pluie.
+
+# --- La Mesa aux Vautours ---------------------------------------------------------------------
+== or_mesa_arrivee
+[] La Mesa aux Vautours. Un plateau sur le plateau. Des vautours de cuivre tournent dans le ciel.
+[] Une sentinelle d'orage garde le seul passage vers le haut de la mesa.
+
+== or_tour_mesa
+[] La foudre remonte le long des déflecteurs et frappe la dernière tour. Elle s'allume dans un grand éclat.
+[] La troisième tour est allumée ! Ombeline doit l'avoir vu depuis le village.
+
+== or_coffre_mesa
+[] Dans le coffre, une plume de vent.
+
+== or_coffre_mesa_2
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_mesa_3
+[] Dans le coffre, un champignon doré.
+
+# --- Le Champ des Paratonnerres ------------------------------------------------------------------
+== or_paratonnerres_arrivee
+[] Le Champ des Paratonnerres. Une forêt de vieilles tiges de cuivre, plantées par les anciens. La foudre tombe dessus sans arrêt.
+[Petit Tomas|inquiet] À l'aide ! Quelqu'un !
+[Élina|inquiet] C'est Tomas ! Là-bas, dans l'enclos !
+[] Une sentinelle d'orage bloque la seule entrée de l'enclos. Tomas est coincé à l'intérieur.
+
+== or_tomas_coince
+[Petit Tomas|inquiet] Je voulais juste attraper un éclair… Et cette chose est arrivée. Elle ne me laisse pas sortir !
+
+== or_tomas_sauve
+[] La sentinelle s'élance vers Seth, rate, rate encore… puis s'enfuit en hurlant vers les nuages.
+[Petit Tomas|surpris] Tu l'as battue ! Sans même la toucher !
+[Seth] Je ne l'ai pas battue. Je l'ai vexée. C'est très différent.
+[Seth] Et toi. Les éclairs, ça ne se met pas dans un bocal. Rentre chez ton grand-père.
+[Petit Tomas|sourire] D'accord ! Mais quand je serai grand, je serai exactement comme toi !
+[Seth|surpris] …
+[Seth] Ne fais pas ça non plus.
+[] Tomas repart en courant vers le village.
+[Élina|sourire] Seth…
+[Seth] Rien. Il n'y a rien à dire.
+
+== or_vieux_paratonnerre
+[] Un très vieux paratonnerre. Un nom est gravé à sa base, presque effacé.
+
+== or_coffre_paratonnerres
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_paratonnerres_2
+[] Dans le coffre, une plume de vent.
+
+# --- Le Chemin de la Tour -------------------------------------------------------------------------
+== or_route_arrivee
+[] Le Chemin de la Tour. Une langue de grès étroite, au-dessus du vide. De chaque côté, les nuages d'orage.
+[Léo|inquiet] Ne regardez pas en bas. Ne regardez pas en bas. Ne regardez pas…
+[Seth|sourire] Il n'y a rien en bas. Juste des nuages. Et encore des nuages. Et…
+[Léo|colere] SETH !
+
+== or_coffre_route
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_route_2
+[] Dans le coffre, un champignon doré.
+
+# --- La Tour des Pluies : le Hall des Bobines ---------------------------------------------------------
+== or_tour_arrivee
+[] La Tour des Pluies. À l'intérieur, d'immenses bobines de cuivre, des tuyaux, des cuves vides.
+[Xavier] Une machine à faire la pluie… Les anciens de ce plateau étaient de sacrés ingénieurs.
+[Kaël] La porte de l'escalier est fermée. Et il y a encore un pylône, là-bas.
+
+== or_bobines_porte
+[] L'éclair frappe la bobine au-dessus de la porte. Les engrenages tournent, et la porte de l'escalier s'ouvre.
+
+== or_coffre_bobines
+[] Dans le coffre, une plume de vent.
+
+== or_coffre_bobines_2
+[] Dans le coffre, un champignon doré.
+
+== or_coffre_bobines_3
+[] Dans le coffre, un bouillon de pluie.
+
+# --- La Salle des Sentinelles -----------------------------------------------------------------------------
+== or_sentinelles_arrivee
+[] La Salle des Sentinelles. Au milieu, dans le seul passage vers le haut, un colosse de cuivre immobile.
+[] Sur sa poitrine, accrochée à une chaîne, une grosse clé.
+[Soren] Celui-là, on ne va pas l'agacer. On va le combattre.
+[Seth|sourire] Dommage. J'avais deux ou trois choses à lui dire.
+
+== or_colosse_battu
+[] Le Colosse de cuivre tombe à genoux dans un grand bruit de casseroles. La clé se détache de sa chaîne.
+[] Tu obtiens la Clé de cuivre.
+
+== or_coffre_sentinelles
+[] Dans le coffre, une plume de vent.
+
+== or_coffre_sentinelles_2
+[] Dans le coffre, un bouillon de pluie.
+
+# --- La Salle des Engrenages -----------------------------------------------------------------------------
+== or_engrenages_arrivee
+[] La Salle des Engrenages. Des roues dentées partout, immobiles. Au nord, une porte de cuivre ; à l'est, un passage fermé.
+
+== or_engrenages_ouvert
+[] La foudre fait tourner les engrenages. Dans un grincement, le passage de l'aile est s'ouvre.
+
+== or_plaque_engrenages
+[] Une plaque de cuivre, entre deux roues dentées. Une question y est gravée.
+
+== or_j3_question
+[] « La grande roue a 36 dents. La petite en a 3. Quand la grande fait un tour, combien de tours fait la petite ? »
+
+== or_j3_bravo
+[] Douze ! Toutes les roues de la salle font un petit tour, puis s'arrêtent.
+
+== or_porte_cuivre
+[] Une porte de cuivre, avec une serrure en forme d'éclair.
+
+== or_porte_cuivre_ouverte
+[] La Clé de cuivre tourne dans la serrure. Derrière la porte, l'escalier du sommet. On entend l'orage hurler.
+
+== or_coffre_engrenages
+[] Dans le coffre, un bouillon de pluie.
+
+== or_coffre_engrenages_2
+[] Dans le coffre, un champignon doré.
+
+# --- Le Sommet de la Tour ------------------------------------------------------------------------------------
+== or_sommet_arrivee
+[] Le sommet de la Tour des Pluies. Le vent hurle. Les nuages tournent tout autour, comme un tourbillon.
+[] Au centre, l'ancre d'ombre. Et au-dessus d'elle, un œil immense, fait de nuages et d'éclairs, qui s'ouvre lentement.
+[Angel|inquiet] L'Œil de l'Orage. C'est lui qui retient la pluie.
+[Seth] Il nous regarde. De haut. Je déteste qu'on me regarde de haut.
+[Xavier] Alors montrons-lui. Ensemble. Soignez-vous au cristal.
+
+== or_ancre
+[] L'ancre d'ombre, plantée au sommet de la tour.
+
+== or_oeil_battu
+[] L'Œil de l'Orage se ferme… puis éclate en mille éclairs, qui retombent tous sur l'ancre.
+[] Le cristal noir se fend de haut en bas, et se brise.
+
+== or_pluie
+[] Pendant un long moment, plus rien. Pas un bruit. Même le tonnerre s'est tu.
+[] Puis une goutte tombe. Une seule. Sur le nez de Seth.
+[] Puis une autre. Puis mille. La pluie tombe sur tout le plateau, douce et tiède.
+[] En bas, à Haut-Tonnerre, tout le village est sorti dans les rues.
+
+== or_ancre_detruite
+[Seth] Six.
+[Angel] Six ancres. Il n'en reste plus que deux.
+[Léo|sourire] Il pleut ! Pour une fois, je ne me plains pas d'être mouillé !
+[Élina|sourire] Les champs vont revivre. Je le sens déjà.
+[Kaël] Seth… tu as la tête en l'air.
+[Seth] Je regarde la pluie. C'est interdit ?
+[Kaël|sourire] Non. C'est juste la première fois que je te vois regarder quelque chose sans rien dire.
+
+# --- La fête à Haut-Tonnerre ----------------------------------------------------------------------------------
+== or_fete
+[] À Haut-Tonnerre, tout le monde danse sous la pluie. Les seaux débordent. Zélie a enfin ouvert un parapluie.
+[Ombeline la guetteuse|sourire] La tour chante de nouveau. Les trois tours brillent. Et il pleut.
+[Ombeline la guetteuse] Haut-Tonnerre ne vous oubliera jamais.
+[Gédéon le chaudronnier|sourire] Mon seau est plein ! Le premier, comme promis !
+[Petit Tomas] Seth ! Seth ! Attends !
+[] Tomas tend à Seth une petite pièce de cuivre, polie à force d'avoir été frottée.
+[Petit Tomas] C'est ma pièce porte-bonheur. Elle a été frappée par la foudre, et elle n'a même pas fondu.
+[Petit Tomas|sourire] Comme toi !
+[Seth|surpris] …
+[Seth] Je n'ai pas été frappé par la foudre.
+[Petit Tomas] Pas encore !
+[] Tu obtiens la Pièce de cuivre de Tomas.
+[Seth|sourire] …Merci, petit. Je la garde.
+[Léo|sourire] Il a dit merci ! Je note la date !
+[Seth] Note ce que tu veux. Personne ne te croira.
+
+== or_fin_partie
+[Angel] La septième ancre… Je la sens. Derrière de hauts remparts, quelque part où l'on se bat depuis très longtemps.
+[Elior] Des remparts…
+[] Le monde 6 est terminé pour l'instant. La suite (le monde 7) arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer le plateau.

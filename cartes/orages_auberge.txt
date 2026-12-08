@@ -1,0 +1,25 @@
+# Monde 6 — Plateau des Orages : 5. Intérieur — l'auberge du Paratonnerre
+# PROPOSITION de Claude (détails à valider).
+# piece: Auberge du Paratonnerre ; 8 ; 9
+lieu: Orages — Auberge du Paratonnerre
+theme orages
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 orages_haut_tonnerre auberge
+pnj hortense P_HABITANT 8 3 bas evenement or_hortense_ev
+pnj voyageuse P_HABITANT 5 7 gauche parler or_voyageuse
+panneau 3 4 or_table_auberge
+coffre auberge_o 14 8 or_coffre_auberge Bouillon de pluie
+
+== grille
+################
+##j##########j##
+#ommmmmmmmmmmmo#
+#mmmmmmmmmmmmmm#
+#mmTTmmmmmmTTmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#mmTmmmmmmmmTmm#
+#mmmmmmmmmmmmmc#
+#mmmmmmmmmmmmmm#
+########O#######

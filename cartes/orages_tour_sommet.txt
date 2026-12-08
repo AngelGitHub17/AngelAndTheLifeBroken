@@ -1,0 +1,32 @@
+# Monde 6 — Plateau des Orages : 15. Donjon 4 — Le Sommet de la Tour (fin)
+# PROPOSITION de Claude (détails à valider).
+# piece: Sommet de la Tour (ancre d'ombre) ; 11 ; 0
+lieu: Orages — Tour : le Sommet
+theme orages
+ambiance poussiere
+au_chargement or_sommet_ev
+entree engrenages 11 16 haut
+sortie 11 17 orages_tour_engrenages sommet
+si_pas ancre_6 rencontre 11 6 oeil_orage or_oeil_vaincu
+si ancre_6 tuile 11 3 -
+panneau 11 3 or_ancre
+
+== grille
+########################
+########################
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,^,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,S,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+###########O############

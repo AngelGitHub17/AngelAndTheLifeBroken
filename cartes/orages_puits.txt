@@ -1,0 +1,35 @@
+# Monde 6 — Plateau des Orages : 9. Le Puits sec
+# PROPOSITION de Claude (détails à valider).
+# piece: Puits sec ; 11 ; 17
+# piece: Fond du puits ; 11 ; 0
+lieu: Orages — Puits sec
+theme orages
+ambiance poussiere
+au_chargement or_puits_ev
+entree champs 11 16 haut
+sortie 11 17 orages_champs puits
+examiner 5 3 or_stele_puits_ev
+coffre puits_seau 3 3 or_coffre_seau Seau de cuivre
+coffre puits_2 20 3 or_coffre_puits Champignon doré
+rencontre 6 12 etincelles
+rencontre 16 4 sentinelles
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,c,s,,,~~~~~,,,,,,c,,#
+#,,,,,,,,~~~~~,,,,,,,,,#
+#,,,,,,,,~~~~~,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,############
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,S,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########O############

@@ -1,0 +1,44 @@
+# Monde 6 — Plateau des Orages : 10. Le Champ des Paratonnerres
+# PROPOSITION de Claude (détails à valider).
+# piece: Champ des Paratonnerres ; 14 ; 21
+# piece: L'enclos ; 14 ; 19
+lieu: Orages — Champ des Paratonnerres
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_paratonnerres_ev
+entree cercle 26 9 gauche
+sortie 27 9 orages_cercle paratonnerres
+sortie 27 10 orages_cercle paratonnerres
+provoc tomas 14 12 or_provoc_tomas
+si provoc_tomas tuile 14 12 ,
+si_pas tomas_sauve pnj tomas_p P_HABITANT 14 15 haut parler or_tomas_coince
+panneau 3 3 or_vieux_paratonnerre
+coffre para_1 2 20 or_coffre_paratonnerres Bouillon de pluie
+coffre para_2 25 2 or_coffre_paratonnerres_2 Plume de vent
+rencontre 6 8 etincelles
+rencontre 21 15 vautours
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,c,~
+~,,!,,,,!,,,,!,,,,!,,,,!,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,!,,,,!,,,,!,,,,!,,,,!,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~,,!,,,,!,,,,!,,,,!,,,,!,,,~
+~,,,,,,,,,####"####,,,,,,,,~
+~,,,,,,,,,#,,,,,,,#,,,,,,,,~
+~,,,,,,,,,#,,,,,,,#,,,,,,,,~
+~,,!,,,,!,#,,!,,,,#,,,,!,,,~
+~,,,,,,,,,#,,,,,,,#,,,,,,,,~
+~,,,,,,,,,#,,,,,,,#,,,,,,,,~
+~,,,,,,,,,#########,,,,,,,,~
+~,,!,,,,!,,,,!,,,,!,,,,!,,,~
+~,c,,,,,,,,,,,,,,,,,,,S,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,51 @@
+# Monde 6 — Plateau des Orages : 8. La Mesa aux Vautours
+# PROPOSITION de Claude (détails à valider).
+# piece: Bas de la mesa ; 14 ; 23
+# piece: Haut de la mesa ; 14 ; 0
+lieu: Orages — Mesa aux Vautours
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_mesa_ev
+entree canyon 13 22 haut
+sortie 12 23 orages_canyon mesa
+sortie 13 23 orages_canyon mesa
+sortie 14 23 orages_canyon mesa
+sortie 15 23 orages_canyon mesa
+provoc mesa 14 12 or_provoc_mesa
+si provoc_mesa tuile 14 12 ,
+prisme 3 20 haut
+cible mesa 24 13 or_tour_mesa
+si cible_mesa tuile 24 13 9
+coffre mesa_1 5 4 or_coffre_mesa Plume de vent
+coffre mesa_2 25 4 or_coffre_mesa_2 Bouillon de pluie
+coffre mesa_3 27 21 or_coffre_mesa_3 Champignon doré
+rencontre 8 6 vautours
+rencontre 20 8 sentinelles
+rencontre 9 19 etincelles
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,c,,,,,,,,,,,,,,,,,,,c,,,~
+~,,,,,,,,,,,,,S,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~#############"##############~
+~,,,,,,,,,,,,,,,,,,,,,,,0,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,\,,,,,,,,,,,,,,,,,,,,/,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,\,,,,,,,,,,,,,,,,,,~
+~,,!,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,c,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~

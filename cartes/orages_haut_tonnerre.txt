@@ -1,0 +1,79 @@
+# Monde 6 — Plateau des Orages : 2. Haut-Tonnerre
+# PROPOSITION de Claude (détails à valider).
+# piece: Haut-Tonnerre ; 15 ; 27
+# piece: Maison des Guetteurs ; 6 ; 2
+# piece: Atelier de Gédéon ; 25 ; 2
+# piece: Auberge du Paratonnerre ; 5 ; 18
+# piece: Chemin de la Tour ; 15 ; 0
+lieu: Orages — Haut-Tonnerre
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_village_ev
+si tour_champs_allumee si_pas veillee_orages si_pas ancre_6 au_chargement or_veillee_ev
+si ancre_6 si_pas orages_fete_vue au_chargement or_fete
+entree cercle 14 26 haut
+entree champs 1 13 droite
+entree canyon 30 13 gauche
+entree route 15 3 bas
+entree guetteurs 6 6 bas
+entree atelier 25 6 bas
+entree auberge 5 22 bas
+entree fete 15 16 haut
+sortie 13 27 orages_cercle village
+sortie 14 27 orages_cercle village
+sortie 15 27 orages_cercle village
+sortie 16 27 orages_cercle village
+sortie 0 12 orages_champs village
+sortie 0 13 orages_champs village
+sortie 0 14 orages_champs village
+sortie 31 12 orages_canyon village
+sortie 31 13 orages_canyon village
+sortie 31 14 orages_canyon village
+sortie 15 2 orages_route village
+sortie 16 2 orages_route village
+sortie 6 5 orages_guetteurs village
+sortie 25 5 orages_atelier village
+sortie 5 21 orages_auberge village
+si_pas tours_allumees examiner 15 2 or_porte_route_fermee
+si tours_allumees tuile 15 2 O
+si tours_allumees tuile 16 2 O
+panneau 9 10 or_paratonnerre_village
+examiner 15 14 or_statue_village
+coffre village_1 29 25 or_coffre_village Bouillon de pluie
+coffre village_2 1 9 or_coffre_village_2 Pain de forgeron
+pnj zelie P_HABITANT 18 24 haut evenement or_zelie_ev
+pnj anouk P_HABITANT 11 13 droite parler or_anouk
+pnj guetteur P_HABITANT 20 13 gauche parler or_guetteur
+si_pas tomas_sauve pnj tomas P_HABITANT 13 17 droite parler or_tomas
+rencontre 27 15 plateau
+
+== grille
+~~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,##DD##,,,,,,,,,,,,~
+~,UUUUUUUU,,,,,,,,,,,,UUUUUUU,,~
+~,UUUUUUUU,,,,,,,,,,,,UUUUUUU,,~
+~,ZIZZOZIZ,UUUU,,,,,,,ZIZOZIZ,,~
+~,,,,,,,,,,UUUU,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,ZDIZ,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~c,,,,,,,,,,,,,,,,,,,,,,,,,,S,,~
+~,,,,,,,,!,,,,,,,,,,,,!,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,s,,,,,,,,,,,,,,,,
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,!,,,,,,,,,,,,!,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,UUUUUUU,,,,,,,,,,,,,UUUUUUU,,~
+~,UUUUUUU,,,,,,,,,,,,,UUUUUUU,,~
+~,ZIZOZIZ,,,,,,,,,,,,,ZIZDZIZ,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,$,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,c,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~~~

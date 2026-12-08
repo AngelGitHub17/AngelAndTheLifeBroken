@@ -32,7 +32,7 @@ H = 192
 PERSO = {p["nom"]: p for p in PG.PERSOS}
 
 # Types d'animation reconnus par le jeu (source/cinematique.c)
-PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES = range(6)
+PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES, PART_PLUIE = range(7)
 
 
 # --------------------------------------------------------------------------
@@ -1620,6 +1620,101 @@ CINEMATIQUES += [
 
 
 # --------------------------------------------------------------------------
+# v0.22 : Monde 6, le Plateau des Orages (PROPOSITION)
+# --------------------------------------------------------------------------
+def plateau_gres(t, sc, W, rnd, pluie):
+    """Mesas de grès rouge, le village de Haut-Tonnerre et la Tour des Pluies."""
+    # mesas au loin
+    for (x0, x1, h, c) in ((-10, 70, 70, (150, 84, 64)), (90, 150, 54, (160, 92, 70)),
+                           (210, 300, 80, (140, 78, 60)), (W - 60, W + 10, 60, (150, 86, 66))):
+        m = t.forme([(x0, 150), (x0 + 8, 150 - h), (x1 - 8, 150 - h), (x1, 150)], c, contour=None)
+        t.poser(t.couche_degrade(melange(c, (230, 170, 120), 0.3), melange(c, (60, 30, 30), 0.4), 150 - h, 150), m, 0.7)
+    # le plateau
+    sol = (186, 112, 76) if not pluie else (120, 110, 80)
+    m = t.forme([(-4, 150), (W + 4, 150), (W + 4, 192), (-4, 192)], sol, contour=None)
+    t.poser(t.couche_degrade(sol, melange(sol, (40, 20, 20), 0.5), 150, 192), m, 0.8)
+    for k in range(18):                                   # craquelures (ou flaques)
+        x, y = rnd.uniform(0, W), rnd.uniform(156, 190)
+        if pluie:
+            t.ellipse(x, y, rnd.uniform(5, 12), 1.4, (150, 170, 200), contour=None, opacite=0.7)
+        else:
+            t.trait([(x, y), (x + rnd.uniform(-8, 8), y + 3), (x + rnd.uniform(-8, 8), y + 5)], (110, 56, 40), 0.8)
+    # la Tour des Pluies, à droite
+    tx = W * 0.74
+    t.forme([(tx - 12, 152), (tx + 12, 152), (tx + 8, 56), (tx - 8, 56)], (150, 96, 70), contour=(50, 26, 20), ep=0.6)
+    t.forme([(tx - 14, 58), (tx + 14, 58), (tx + 10, 48), (tx - 10, 48)], (190, 120, 70), contour=(50, 26, 20), ep=0.6)
+    t.forme([(tx - 1.5, 48), (tx + 1.5, 48), (tx + 1, 30), (tx - 1, 30)], (200, 130, 70), contour=None)
+    if not pluie:
+        cristal = [(tx, 18), (tx + 5, 26), (tx + 2, 32), (tx - 2, 32), (tx - 5, 26)]
+        mc = t.forme(cristal, (24, 14, 36), contour=(170, 120, 255), ep=0.5)
+        t.lueur(cristal, (110, 50, 170), 4, 0.9)
+        sc.marquer_lueur(mc.filter(ImageFilter.MaxFilter(7)))
+    # trois petites tours, une par côté du plateau
+    for (x, h) in ((W * 0.12, 30), (W * 0.36, 24), (W * 0.55, 28)):
+        t.forme([(x - 4, 150), (x + 4, 150), (x + 3, 150 - h), (x - 3, 150 - h)], (140, 90, 66), contour=(50, 26, 20), ep=0.4)
+        lum = ellipse_pts(x, 148 - h, 2.4, 2.4, 10)
+        ml = t.forme(lum, (255, 230, 140) if pluie else (90, 70, 60), contour=None)
+        if pluie:
+            sc.marquer_lueur(ml.filter(ImageFilter.MaxFilter(5)))
+    # Haut-Tonnerre, au pied de la tour
+    for k in range(9):
+        hx = W * 0.40 + k * 12 + rnd.uniform(-2, 2)
+        hy = 160 + (k % 2) * 3
+        t.forme([(hx - 5, hy), (hx + 5, hy), (hx + 5, hy - 8), (hx - 5, hy - 8)], (170, 120, 90), contour=(50, 30, 26), ep=0.4)
+        t.forme([(hx - 6, hy - 8), (hx + 6, hy - 8), (hx, hy - 13)], (120, 70, 44), contour=(50, 30, 26), ep=0.4)
+        t.forme([(hx - 0.6, hy - 13), (hx + 0.6, hy - 13), (hx + 0.6, hy - 19), (hx - 0.6, hy - 19)], (200, 140, 80), contour=None)
+
+
+def eclair(t, sc, x, y0, y1, rnd, epais=1.6):
+    pts, y = [(x, y0)], y0
+    while y < y1:
+        y += rnd.uniform(6, 12)
+        x += rnd.uniform(-8, 8)
+        pts.append((x, min(y, y1)))
+    t.trait(pts, (255, 250, 210), epais)
+    t.lueur(pts, (200, 190, 255), 6, 0.9)
+    sc.marquer_lueur(t.masque(lisse_ouvert(pts, 3) + [(pts[-1][0] + 2, y1), (pts[0][0] + 2, y0)]))
+
+
+def orages_plateau():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(71)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((40, 30, 60), (130, 90, 110), 0, 150), plein)
+    for k in range(14):                                   # nuages d'orage, lourds et secs
+        t.ellipse(rnd.uniform(-20, W + 20), rnd.uniform(4, 46), rnd.uniform(30, 60), rnd.uniform(10, 18),
+                  melange((50, 40, 70), (90, 76, 110), rnd.random()), contour=None, opacite=0.9)
+    plateau_gres(t, sc, W, rnd, pluie=False)
+    for x in (W * 0.2, W * 0.48, W * 0.9):
+        eclair(t, sc, x, 30, 150, rnd)
+    vignette(t, 0.35)
+    return sc, dict(pan=1, particules=PART_POUSSIERE, pulse=2)
+
+
+def orages_pluie():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(72)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((90, 100, 130), (170, 180, 200), 0, 150), plein)
+    for k in range(12):                                   # nuages gris, chargés de pluie
+        t.ellipse(rnd.uniform(-20, W + 20), rnd.uniform(4, 50), rnd.uniform(30, 60), rnd.uniform(10, 18),
+                  melange((110, 116, 140), (150, 156, 176), rnd.random()), contour=None, opacite=0.9)
+    plateau_gres(t, sc, W, rnd, pluie=True)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_PLUIE, pulse=1)
+
+
+CINEMATIQUES += [
+    ("orages_plateau", orages_plateau, "Monde 6 : l'orage sans pluie (PROPOSITION)"),
+    ("orages_pluie", orages_pluie, "Monde 6 : la pluie revient (PROPOSITION)"),
+]
+
+
+# --------------------------------------------------------------------------
 # Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
 # les lueurs qui pulseront dans le jeu
 # --------------------------------------------------------------------------
@@ -1692,7 +1787,7 @@ def ecrire(resultats):
     c += ["};", "const int cinematiques_nb = %d;" % len(resultats)]
     h = ["// Généré automatiquement par outils/cinematiques.py — ne pas modifier",
          "#pragma once", "",
-         "enum { PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES };",
+         "enum { PART_AUCUNE, PART_AMES, PART_OMBRES, PART_RUNES, PART_POUSSIERE, PART_ETINCELLES, PART_PLUIE };",
          "typedef struct {",
          "    const char *nom;",
          "    int largeur;                 // 256, ou plus pour un panoramique",

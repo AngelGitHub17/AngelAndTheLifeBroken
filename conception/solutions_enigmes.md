@@ -77,3 +77,25 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 - i1 (Marcel, auberge) : Un clou.
 - i2 (stèle du Lac de lave figé) : Une ombre.
 - i3 (plaque de la Salle des Enclumes) : Le silence.
+
+# Monde 6 — Plateau des Orages (v0.22, PROPOSITION)
+
+## Circuits de foudre (déflecteurs à faire pivoter ; vérifiés par force brute dans outils/construire_orages.py)
+- **Champs secs** (tour des Champs) : tourner les déflecteurs (10,12) et (10,5).
+- **Canyon des Échos** (tour du Canyon) : tourner (2,10) et (17,10). Les déflecteurs (14,14) et (27,10) sont des leurres.
+- **Mesa aux Vautours** (tour de la Mesa) : tourner (3,16). Le déflecteur (10,19) est un leurre.
+- **Hall des Bobines** (porte de l'escalier) : tourner (9,19), (9,11), (21,11) et (21,8).
+- **Salle des Engrenages** (aile est) : tourner (6,18) et (6,15).
+- Quand les trois tours (Champs, Canyon, Mesa) sont allumées, retourner voir Ombeline : la porte du Chemin de la Tour s'ouvre.
+
+## Sentinelles d'orage (Seth, mini-jeu « Esquive »)
+- Changer de couloir avant que l'éclair tombe (le couloir visé s'éclaire en orange). Tenir 8 éclairs. À partir de 4, deux couloirs sont visés à la fois.
+- Sentinelles : Champs secs (vers le Puits), Mesa (vers le haut), Champ des Paratonnerres (Tomas), Chemin de la Tour, Salle des Sentinelles (réduit).
+
+## Devinettes (j1 à j3 ; les 3 donnent le Parapluie de Zélie)
+- j1 (Hortense, auberge) : Le tonnerre.
+- j2 (stèle du Puits sec) : Un trou.
+- j3 (plaque de la Salle des Engrenages) : 12.
+
+## Quête du seau
+- Le Seau de cuivre est dans un coffre au fond du Puits sec (derrière la sentinelle des Champs secs). Le rapporter à Gédéon : Bouillon de pluie + Plume de vent.

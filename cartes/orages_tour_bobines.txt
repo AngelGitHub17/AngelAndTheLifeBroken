@@ -1,0 +1,45 @@
+# Monde 6 — Plateau des Orages : 12. Donjon 1 — Le Hall des Bobines
+# PROPOSITION de Claude (détails à valider).
+# piece: Hall des Bobines ; 14 ; 22
+# piece: Escalier ; 14 ; 0
+lieu: Orages — Tour : Hall des Bobines
+theme orages
+ambiance poussiere
+au_chargement or_tour_ev
+entree route 14 20 haut
+entree sentinelles 14 4 bas
+sortie 14 21 orages_route tour
+sortie 14 3 orages_tour_sentinelles bobines
+prisme 3 19 droite
+cible bobines 17 6 or_tour_bobines
+si cible_bobines tuile 17 6 9
+si cible_bobines tuile 14 6 O
+coffre bob_1 3 3 or_coffre_bobines Plume de vent
+coffre bob_2 24 3 or_coffre_bobines_2 Champignon doré
+coffre bob_3 25 19 or_coffre_bobines_3 Bouillon de pluie
+rencontre 5 15 tour
+rencontre 24 9 etincelles
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,c,,,,,,,,,,Y,,,,,,,,,c,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D##0##########
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,S,,,,,,,,,,,,,,\,,,/,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,/,,,\,,,,,,,,,,,\,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,\,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,!,,,,,\,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############O#############

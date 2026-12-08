@@ -327,6 +327,11 @@ int ui_perso_par_nom(const char *nom)
         { "Petite Nina", P_HABITANT }, { "Marchand Ferdinand", P_HABITANT },
         { "Meunier", P_HABITANT }, { "Bergère Capucine", P_HABITANT },
         { "Pêcheur Ernest", P_HABITANT },
+        // Plateau des Orages (monde 6)
+        { "Ombeline la guetteuse", P_HABITANT }, { "Gédéon le chaudronnier", P_HABITANT },
+        { "Petit Tomas", P_HABITANT }, { "Aubergiste Hortense", P_HABITANT },
+        { "Fermière Anouk", P_HABITANT }, { "Guetteur", P_HABITANT },
+        { "Zélie", P_HABITANT }, { "Voyageuse", P_HABITANT },
         // Forges de Basalte (monde 5)
         { "Maîtresse Garance", P_HABITANT }, { "Maître Tobias", P_HABITANT },
         { "Petite Pia", P_HABITANT }, { "Aubergiste Marcel", P_HABITANT },

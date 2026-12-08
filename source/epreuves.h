@@ -17,8 +17,11 @@
 // FRAPPE (v0.21) : Soren brise un roc fêlé : un marteau va et vient sur la roche ;
 //                  frapper (écran ou A) quand il passe sur la fissure. 3 coups justes.
 //                  « Le bon forgeron ne frappe pas fort. Il frappe juste. »
+// ESQUIVE (v0.22): Seth provoque une sentinelle d'orage, qui lance des éclairs :
+//                  changer de couloir (toucher le couloir, ou gauche/droite) avant
+//                  que l'éclair tombe. Tenir 8 éclairs.
 typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME, EPREUVE_OMBRE, EPREUVE_SOIN,
-               EPREUVE_FRAPPE } TypeEpreuve;
+               EPREUVE_FRAPPE, EPREUVE_ESQUIVE } TypeEpreuve;
 
 void epreuve_lancer(TypeEpreuve type, int graine);
 bool epreuve_active(void);

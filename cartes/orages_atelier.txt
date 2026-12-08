@@ -1,0 +1,26 @@
+# Monde 6 — Plateau des Orages : 4. Intérieur — l'atelier de Gédéon
+# PROPOSITION de Claude (détails à valider).
+# piece: Atelier de Gédéon ; 8 ; 9
+lieu: Orages — Atelier de Gédéon
+theme orages
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 orages_haut_tonnerre atelier
+pnj gedeon P_HABITANT 10 5 gauche evenement or_gedeon_ev
+si tomas_sauve pnj tomas P_HABITANT 5 7 droite parler or_tomas_atelier
+panneau 2 3 or_enclume_gedeon
+panneau 7 4 or_plans_gedeon
+coffre atelier_o 13 8 or_coffre_atelier Bouillon de pluie
+
+== grille
+################
+##j##########j##
+#mmmmmmmmmmmmmm#
+#mXXmmmmmmmmomm#
+#mmmmmmTTmmmmmm#
+#mmmmmmmmmmmmmm#
+#emmmmmmmmmmmmm#
+#emmmmmmmmmmmmm#
+#mmmmmmmmmmmmcm#
+#mmmmmmmmmmmmmm#
+########O#######

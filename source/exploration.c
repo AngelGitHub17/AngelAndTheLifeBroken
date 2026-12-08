@@ -227,10 +227,24 @@ static int bloc_a(int x, int y)
     bool refl = carte.theme == THEME_REFLETS;
     bool src = carte.theme == THEME_SOURCES;
     bool bas = carte.theme == THEME_BASALTE;
+    bool ora = carte.theme == THEME_ORAGES;
     if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
         bool v = faisceau[y][x] == 2;
+        if (ora) return v ? T_O_ARC_V : T_O_ARC_H;      // v0.22 : arc électrique
         if (c == '~') return v ? T_R_RAYON_EAU_V : T_R_RAYON_EAU_H;
         return v ? T_R_RAYON_V : T_R_RAYON_H;
+    }
+    if (ora) {                 // Plateau des Orages (v0.22)
+        switch (c) {
+        case '~': return variante(x, y, 2) ? T_O_NUAGES : T_O_NUAGES_2;
+        case '/': return T_O_DEFLECT_SL;
+        case '\\': return T_O_DEFLECT_BS;
+        case '!': return T_O_PYLONE;
+        case '0': return T_O_TOUR;
+        case '9': return T_O_TOUR_ON;
+        case '"': return T_O_SENTINELLE;
+        case '.': return T_O_BLE;              // blé desséché
+        }
     }
     if (bas) {                 // Forges de Basalte (v0.21)
         switch (c) {
@@ -379,8 +393,12 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return bas ? T_F_MUR_DESSUS : src ? T_S_MUR_DESSUS : refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
+        if (!face) return ora ? T_O_MUR_DESSUS : bas ? T_F_MUR_DESSUS : src ? T_S_MUR_DESSUS : refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
                                  : manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (ora) {             // Plateau des Orages : grès rouge
+            if (c == 'q') return T_PLAQUE;
+            return T_O_MUR_FACE;
+        }
         if (bas) {             // Forges de Basalte : orgues de basalte
             if (c == 'q') return T_PLAQUE;
             return T_F_MUR_FACE;
@@ -440,6 +458,8 @@ static int bloc_a(int x, int y)
             return variante(x, y, 2) ? T_S_SOL_2 : T_S_SOL_1;
         if (bas)
             return variante(x, y, 2) ? T_F_SOL_2 : T_F_SOL_1;
+        if (ora)
+            return variante(x, y, 2) ? T_O_SOL_2 : T_O_SOL_1;
         if (nuit)
             return variante(x, y, 2) ? T_C_SOL_2 : T_C_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
@@ -609,7 +629,14 @@ static void mini_case(int x, int y)
     char ch = case_de(x, y);
     bool src = carte.theme == THEME_SOURCES;
     bool bas = carte.theme == THEME_BASALTE;
-    if (bas && (ch == '~' || ch == '\'')) c = COUL(240, 110, 40);         // v0.21 : lave
+    bool ora = carte.theme == THEME_ORAGES;
+    if (ora && ch == '~') c = COUL(60, 56, 80);                        // v0.22 : nuages d'orage
+    else if (ora && x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) c = COUL(255, 240, 120);
+    else if (ora && (ch == '/' || ch == '\\')) c = COUL(220, 140, 80);
+    else if (ora && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 90);
+    else if (ora && ch == '"') c = COUL(120, 170, 230);
+    else if (ora && ch == '.') c = COUL(150, 112, 74);                  // blé desséché
+    else if (bas && (ch == '~' || ch == '\'')) c = COUL(240, 110, 40);    // v0.21 : lave
     else if (bas && ch == ';') c = COUL(70, 60, 64);
     else if (bas && ch == '"') c = COUL(170, 150, 130);                // rocs fêlés
     else if (bas && (ch == '0' || ch == '!')) c = COUL(150, 140, 120);
@@ -1065,6 +1092,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_ORAGES && carte.exterieur && !drapeau("ancre_6")) {
+        lumiere_lieu(176, 172, 206);                                // l'orage sans pluie
     } else if (carte.theme == THEME_BASALTE && carte.exterieur && !drapeau("ancre_5")) {
         lumiere_lieu(190, 198, 222);                                // une montagne qui a froid
     } else if (carte.theme == THEME_SOURCES && carte.exterieur && !drapeau("ancre_4")) {
@@ -1455,7 +1484,7 @@ static bool utiliser_objet(int x, int y)
         pousser_rocher(x, y, joueur.dir);
         return true;
     }
-    if (carte.theme == THEME_REFLETS && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
+    if ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES) && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
         changer_case(x, y, case_de(x, y) == '/' ? '\\' : '/');   // le miroir pivote
         if (!script.actif) toast("Le miroir pivote");
         return true;
@@ -1507,7 +1536,8 @@ static bool utiliser_objet(int x, int y)
         return true;
     case OBJ_MOULIN:
         snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N' ? "ombre_%s"
-                 : o->code[0] == 'L' ? "source_%s" : o->code[0] == 'B' ? "roc_%s" : "moulin_%s", o->id);
+                 : o->code[0] == 'L' ? "source_%s" : o->code[0] == 'B' ? "roc_%s"
+                 : o->code[0] == 'P' ? "provoc_%s" : "moulin_%s", o->id);
         if (drapeau(f)) {
             dialogue_lancer(o->scene, ETQ_PNJ);
         } else if (o->code[0] == 'F' && !membre_present(P_LEO)) {
@@ -1518,11 +1548,13 @@ static bool utiliser_objet(int x, int y)
             dialogue_lancer("source_sans_elina", ETQ_PNJ);
         } else if (o->code[0] == 'B' && !membre_present(P_SOREN)) {
             dialogue_lancer("roc_sans_soren", ETQ_PNJ);
+        } else if (o->code[0] == 'P' && !membre_present(P_SETH)) {
+            dialogue_lancer("provoc_sans_seth", ETQ_PNJ);
         } else {
             objet_epreuve = o;
             epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : o->code[0] == 'N' ? EPREUVE_OMBRE
                            : o->code[0] == 'L' ? EPREUVE_SOIN : o->code[0] == 'B' ? EPREUVE_FRAPPE
-                           : EPREUVE_SOUFFLE, o->x * 5 + o->y);
+                           : o->code[0] == 'P' ? EPREUVE_ESQUIVE : EPREUVE_SOUFFLE, o->x * 5 + o->y);
         }
         return true;
     case OBJ_CACHETTE:
@@ -1805,7 +1837,7 @@ static void toucher_mini_carte(int tx, int ty)
     int i;
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
-                      || (carte.theme == THEME_REFLETS && (cc == '/' || cc == '\\'))
+                      || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES) && (cc == '/' || cc == '\\'))
                       || ((carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE) && cc == '0');
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
@@ -2275,7 +2307,7 @@ ResultatExplo exploration_maj(void)
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
                 snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N'
                          ? "ombre_%s" : o->code[0] == 'L' ? "source_%s" : o->code[0] == 'B' ? "roc_%s"
-                         : "moulin_%s", o->id);
+                         : o->code[0] == 'P' ? "provoc_%s" : "moulin_%s", o->id);
                 drapeau_lever(f);
                 exploration_reprendre();
                 script_lancer(o->evenement);

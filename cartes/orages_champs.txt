@@ -1,0 +1,54 @@
+# Monde 6 — Plateau des Orages : 6. Les Champs secs
+# PROPOSITION de Claude (détails à valider).
+# piece: Champs secs ; 14 ; 23
+# piece: Tour des Champs ; 20 ; 0
+lieu: Orages — Champs secs
+theme orages
+exterieur
+ambiance poussiere
+au_chargement or_champs_ev
+entree village 28 13 gauche
+entree puits 14 22 haut
+sortie 29 12 orages_haut_tonnerre champs
+sortie 29 13 orages_haut_tonnerre champs
+sortie 29 14 orages_haut_tonnerre champs
+sortie 13 23 orages_puits champs
+sortie 14 23 orages_puits champs
+sortie 15 23 orages_puits champs
+prisme 3 12 droite
+cible champs 20 11 or_tour_champs
+si cible_champs tuile 20 11 9
+provoc champs 14 21 or_provoc_champs
+si provoc_champs tuile 14 21 ,
+pnj anouk_c P_HABITANT 18 16 bas parler or_fermiere_champs
+panneau 3 12 or_pylone
+coffre champs_1 25 18 or_coffre_champs Bouillon de pluie
+coffre champs_2 4 2 or_coffre_champs_2 Plume de vent
+rencontre 7 8 vautours
+rencontre 23 13 plateau
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,c,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,.........,,,,........S...,~
+~,,,,,,,,,,,,,,,............,~
+~,,,,,,,,,\,,,,,....\.......,~
+~,,.........,,,,............,~
+~,,,,,,,,,,,,,,,............,~
+~,,,,,,,,,,,,,,,............,~
+~,,.........,,,,............,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,0,,,,,,,,~
+~,,!......\.,,,,,,,,,,,,,,,,,,
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+~,,.........,,,,............,~
+~,,,,,,,,,,,,,,,............,~
+~,,,,,/,,,,,,,,,............,~
+~,,.........,,,,.........c..,~
+~,,,,,,,,,,,,,,,............,~
+~,,,,,,,,,,,,,,,............,~
+~#############"##############~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~,,,~~~~~~~~~~~~~~

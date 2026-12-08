@@ -1,0 +1,48 @@
+# Monde 6 — Plateau des Orages : 14. Donjon 3 — La Salle des Engrenages
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle des Engrenages ; 13 ; 22
+# piece: Aile ouest ; 4 ; 9
+# piece: Aile est ; 23 ; 9
+lieu: Orages — Tour : Salle des Engrenages
+theme orages
+ambiance poussiere
+au_chargement or_engrenages_ev
+entree sentinelles 14 20 haut
+entree sommet 14 4 bas
+sortie 14 21 orages_tour_sentinelles engrenages
+sortie 14 3 orages_tour_sommet engrenages
+prisme 2 18 droite
+cible engrenages 22 8 or_tour_engrenages
+si cible_engrenages tuile 22 8 9
+si cible_engrenages tuile 18 10 O
+examiner 14 6 or_porte_cuivre
+si or_porte_cuivre tuile 14 6 O
+examiner 13 9 or_plaque_engrenages_ev
+coffre eng_1 4 9 or_coffre_engrenages Bouillon de pluie
+coffre eng_2 24 18 or_coffre_engrenages_2 Champignon doré
+rencontre 5 17 tour
+rencontre 13 13 sentinelles
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D#############
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,0,,,,#
+#,,,c,,,,#,,,s,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,D,,,,,,S,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,\,,,,,,,,,,,,,,,/,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,!,,,\,,,,,/,,,,,,,,,,,c,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############O#############

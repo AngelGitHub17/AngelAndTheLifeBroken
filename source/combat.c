@@ -44,7 +44,7 @@ typedef struct {
     int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce,
                           // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché,
                           // 11 crapaud, 12 vasière, 13 buveur de sources,
-                          // 14 golem de basalte, 15 givrenoir
+                          // 14 golem de basalte, 15 givrenoir, 16 œil de l'orage
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -80,6 +80,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "chauve_cendre", "Chauve-souris de cendre", 24, 10, 2, 12, 13, 1, COUL(70, 66, 70), COUL(255, 150, 80), M_PIQUE | M_RUEE, false },
     { "golem", "Golem fêlé", 150, 12, 7, 5, 85, 14, COUL(56, 56, 66), COUL(255, 160, 60), M_RUEE | M_ONDE | M_PIQUE, true },
     { "givrenoir", "Le Givrenoir", 250, 14, 7, 7, 200, 15, COUL(30, 34, 48), COUL(170, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 6 : Plateau des Orages (v0.22)
+    { "etincelle", "Étincelle folle", 30, 11, 3, 13, 16, 4, COUL(240, 230, 120), COUL(255, 255, 255), M_PIQUE | M_ORBE, false },
+    { "vautour", "Vautour d'orage", 38, 12, 3, 11, 18, 1, COUL(70, 64, 90), COUL(255, 230, 90), M_PIQUE | M_RUEE, true },
+    { "sentinelle_orage", "Sentinelle d'orage", 50, 12, 6, 6, 21, 2, COUL(90, 110, 150), COUL(255, 240, 140), M_ONDE | M_RUEE, true },
+    { "colosse", "Colosse de cuivre", 170, 13, 7, 6, 95, 14, COUL(170, 100, 60), COUL(140, 230, 200), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "oeil_orage", "L'Œil de l'Orage", 270, 15, 7, 8, 230, 16, COUL(50, 50, 80), COUL(255, 240, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -127,6 +133,13 @@ static const Groupe GROUPES[] = {
     { "cratere", { "salamandre", "braise_morte", "chauve_cendre" }, false },
     { "golem", { "braise_morte", "golem", "braise_morte" }, true },
     { "givrenoir", { "givrenoir", NULL, NULL }, true },
+    { "etincelles", { "etincelle", "etincelle", "etincelle" }, false },
+    { "vautours", { "vautour", "vautour", NULL }, false },
+    { "plateau", { "vautour", "etincelle", NULL }, false },
+    { "sentinelles", { "sentinelle_orage", "etincelle", NULL }, false },
+    { "tour", { "sentinelle_orage", "vautour", "etincelle" }, false },
+    { "colosse", { "etincelle", "colosse", "etincelle" }, true },
+    { "oeil_orage", { "oeil_orage", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -146,6 +159,7 @@ static const ObjetCombat OBJETS[] = {
     { "Thé d'argent", 15, 6, false, false },   // v0.19 : Cité des Reflets
     { "Eau de source", 25, 0, false, false },   // v0.20 : Vallée des Sources
     { "Pain de forgeron", 20, 4, false, false }, // v0.21 : Forges de Basalte
+    { "Bouillon de pluie", 30, 0, false, false }, // v0.22 : Plateau des Orages
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -467,7 +481,7 @@ static int hauteur_vol(const Ennemi *e)
 {
     return e->t->forme == 1 || e->t->forme == 4 || e->t->forme == 8 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -564,6 +578,16 @@ static void dessiner_un_ennemi(Surface *s, int i)
         surf_rect(s, x - 16, y + 22, 6, 4, c1); surf_rect(s, x + 10, y + 22, 6, 4, c1);
         break;
     }
+    case 16: { // l'Œil de l'Orage : un nuage noir, un œil immense, des éclairs
+        for (int k = 0; k < 7; k++)
+            disque(s, x - 30 + k * 10, y - 4 + (k % 2) * 6, 14, 11, c1);
+        disque(s, x, y - 2, 16, 11, COUL(230, 230, 240));
+        disque(s, x + ((horloge / 20) % 3 - 1) * 4, y - 2, 7, 7, c2);
+        if ((horloge / 6) % 4 == 0)
+            for (int k = 0; k < 5; k++)
+                surf_rect(s, x - 20 + k * 3 + (k % 2) * 4, y + 14 + k * 4, 4, 5, c2);
+        break;
+    }
     case 14:  // golem de basalte : blocs empilés, fissures rougeoyantes
         surf_rect(s, x - 16, y - 14, 32, 30, c1);
         surf_rect(s, x - 11, y - 32, 22, 18, c1);
@@ -611,10 +635,13 @@ static void dessiner_un_ennemi(Surface *s, int i)
         break;
     }
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
-                  : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32 : 2);
+                  : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
+                  : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : x;
-    surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
-    surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
+    if (f != 16) {                          // (l'Œil de l'Orage a déjà son œil)
+        surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
+        surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
+    }
     if (e->affaibli > 0) surf_rect(s, x - 10, e->y + 6, 20, 2, COUL(120, 120, 255));
 }
 
