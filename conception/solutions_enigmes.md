@@ -49,3 +49,19 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 - g4 (stèle des Jardins) : Ton ombre.
 - g5 (stèle du Lac-Miroir) : 3 h.
 - g6 (plaque de la Salle des Ombres) : La nuit.
+
+# Monde 4 — Vallée des Sources (v0.20, PROPOSITION)
+
+## Rochers et plaques (toutes vérifiées par le solveur de outils/construire_sources.py)
+- **Grotte aux Fontaines** :
+  - Rocher de gauche (8,12) : le pousser 2 fois vers le haut, puis 2 fois vers la gauche, jusqu'à la plaque (6,10).
+  - Rocher de droite (16,12) : le pousser 2 fois vers le haut, puis 2 fois vers la droite, jusqu'à (18,10).
+  - La porte s'ouvre.
+- **Les Gorges** : un rocher sur chaque plaque, (9,12) et (20,14). Récompense : une Eau de source.
+- **Salle des Bassins** : trois rochers sur les trois plaques du haut, (5,9), (14,9) et (23,9). Attention aux bassins gris qui gênent.
+- **Salle des Écluses** : dans l'aile ouest, pousser le rocher (5,14) 4 fois vers le haut jusqu'à la plaque (5,10). L'écluse de l'aile est s'ouvre.
+
+## Devinettes (h1 à h3 ; les 3 donnent le Coquillage chantant)
+- h1 (Rosine, auberge) : L'eau.
+- h2 (stèle du Lac des Saules) : Une rivière.
+- h3 (plaque de la Salle des Écluses) : 9.

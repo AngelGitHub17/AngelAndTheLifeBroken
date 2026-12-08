@@ -1,0 +1,59 @@
+# Monde 4 — Vallée des Sources : 10. Le Bois des Murmures
+# PROPOSITION de Claude (détails à valider).
+# piece: Bois des Murmures ; 15 ; 25
+# piece: Clairière de la source ; 6 ; 0
+# piece: Cascade ; 15 ; 0
+lieu: Sources — Bois des Murmures
+theme sources
+exterieur
+ambiance lucioles
+au_chargement sr_bois_ev
+entree village 15 24 haut
+entree gorges 15 3 bas
+sortie 15 25 sources_clairefont bois
+sortie 16 25 sources_clairefont bois
+sortie 15 0 sources_gorges bois
+sortie 16 0 sources_gorges bois
+source bois 6 5 sr_source_bois sr_source_vive
+si source_bois tuile 6 5 ?
+source cerf 17 14 sr_source_cerf sr_cerf_deja
+si source_cerf tuile 17 14 .
+si source_cerf tuile 15 0 ,
+si source_cerf tuile 16 0 ,
+si source_cerf tuile 15 1 ,
+si source_cerf tuile 16 1 ,
+si source_cerf tuile 15 2 ,
+si source_cerf tuile 16 2 ,
+examiner 15 2 sr_cascade_bois
+coffre bois_1 24 21 sr_coffre_bois Eau de source
+coffre bois_2 3 7 sr_coffre_bois_2 Champignon doré
+rencontre 10 14 bois_gris
+rencontre 22 12 libellules
+
+== grille
+aaa.aaaaaaaa.''''''aaaa..aaaaa
+AAA.AAAAAAAA.''''''AAAA..AAAAA
+a.a.aabaa..aa''''''aaaaaa.aaaa
+A.A.AA.AA..AAbb,,bbAAAAAA.AAAA
+a..b.....baa..a,,aaa.aaaa.a.a.
+A....."...AA..A,,AAA.AAAA.A.A.
+aa.........aaaa,,aaa...aa.aaaa
+AAbc......bAAAA,,AAA...AA.AAAA
+aaa...,..aa.b..,,bbbaaaaaaaa..
+AAAbbb,..AA....,,...AAAAAAAA..
+a.aaaa,.b......,......baaaaaaa
+A.AAAA,................AAAAAAA
+aaaaaa,,,,,,,,,.........aa.a.a
+AAAAAA..................AA.A.A
+.a...a...........<.......a.aaa
+.A...A...................A.AAA
+aaa.aa.....S......,,,,,,,aaa..
+AAA.AA.................b,AAA..
+a.aaaa..................,..baa
+A.AAAA...b.....,,...b.......AA
+a...aaaaa.aaaaa,,a.a.........a
+A...AAAAA.AAAAA,,A.Ab...c...bA
+a.aaa.a.aa.aaaa,,aaaaa.....aaa
+A.AAA.A.AA.AAAA,,AAAAAbb.bbAAA
+....aaaaaaa.a.a,,a.aaaaaaa.aaa
+....AAAAAAA.A.A,,A.AAAAAAA.AAA

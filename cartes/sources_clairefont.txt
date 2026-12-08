@@ -1,0 +1,77 @@
+# Monde 4 — Vallée des Sources : 2. Clairefont
+# PROPOSITION de Claude (détails à valider).
+# piece: Clairefont ; 15 ; 27
+# piece: Grand Bassin ; 15 ; 7
+# piece: Maison de Mère Ondine ; 5 ; 2
+# piece: Infirmerie ; 25 ; 2
+# piece: Auberge de la Goutte d'Or ; 5 ; 17
+lieu: Sources — Clairefont
+theme sources
+exterieur
+ambiance petales
+au_chargement sr_clairefont_ev
+si source_nino si_pas sources_fatigue_vue si_pas ancre_4 au_chargement sr_fatigue_ev
+si ancre_4 si_pas sources_fete_vue au_chargement sr_fete
+entree cercle 15 26 haut
+entree riviere 1 13 droite
+entree pres 30 13 gauche
+entree bois 15 3 bas
+entree ondine 5 6 bas
+entree infirmerie 25 6 bas
+entree auberge 5 21 bas
+entree fete 15 12 bas
+sortie 15 27 sources_cercle village
+sortie 16 27 sources_cercle village
+sortie 0 13 sources_riviere village
+sortie 0 14 sources_riviere village
+sortie 31 13 sources_pres village
+sortie 31 14 sources_pres village
+sortie 15 0 sources_bois village
+sortie 16 0 sources_bois village
+sortie 5 5 sources_maison_ondine village
+sortie 25 5 sources_infirmerie village
+sortie 5 20 sources_auberge village
+brasero ronces_nord 15 2 sr_ronces_nord cl_ronces_deja
+si brasero_ronces_nord tuile 15 2 ,
+si brasero_ronces_nord tuile 16 2 ,
+si sources_rendues remplacer ; ~
+si sources_rendues tuile 9 13 ?
+examiner 9 13 sr_fontaine_place
+coffre clairefont_1 29 22 sr_coffre_clairefont Eau de source
+coffre clairefont_2 1 10 sr_coffre_clairefont_2 Champignon doré
+pnj maud P_HABITANT 12 13 droite parler sr_maud
+pnj anatole P_HABITANT 19 22 gauche evenement sr_anatole_ev
+pnj nina P_HABITANT 8 22 droite evenement sr_nina_ev
+pnj ferdinand P_HABITANT 20 23 haut evenement sr_ferdinand_ev
+pnj sourcier P_HABITANT 26 13 gauche parler sr_sourcier
+rencontre 27 24 vallee
+
+== grille
+aaaaaaaaaaaaaa,,,,aaaaaaaaaaaaaa
+AAAAAAAAAAAAAA,,,,AAAAAAAAAAAAAA
+.............b.]].b.............
+..UUUUUUU......,,.....UUUUUUU...
+..UUUUUUUUUUU..,,.....UUUUUUU...
+..ZIZOZIZUUUU..,,.....ZIZOZIZ...
+.....,...ZDIZ..,,........,......
+...............,,...............
+........f......,,......f........
+..........;;;;.,,.;;;;..........
+.c........;;;;.,,.;;;;......S...
+..........;;;;.,,.;;;;..........
+...............,,...............
+,,,,,,,,,",,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+..........;;;;.,,.;;;;..........
+..........;;;;.,,.;;;;.......f..
+........f.;;;;.,,.;;;;..........
+..UUUUUUU......,,.....UUUUUU....
+..UUUUUUU......,,.....UUUUUU....
+..ZIZOZIZ......,,.....ZIDZIZ....
+.....,.........,,...............
+...............,,............c..
+...............,,...............
+.f.............,,...$..f........
+...............,,...............
+...............,,...............
+................................

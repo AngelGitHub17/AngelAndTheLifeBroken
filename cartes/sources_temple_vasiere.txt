@@ -1,0 +1,42 @@
+# Monde 4 — Vallée des Sources : 13. Donjon 2 — La Galerie de la Vasière
+# PROPOSITION de Claude (détails à valider).
+# piece: Galerie basse ; 14 ; 19
+# piece: Galerie haute ; 14 ; 8
+lieu: Sources — Temple : Galerie de la Vasière
+theme sources
+ambiance lucioles
+au_chargement sr_vasiere_ev
+entree bassins 3 17 droite
+entree ecluses 14 3 bas
+sortie 2 17 sources_temple_bassins vasiere
+sortie 14 2 sources_temple_ecluses vasiere
+source vasiere_bassin 5 12 sr_source_vasiere_bassin sr_source_vive
+si source_vasiere_bassin remplacer ; ~
+si source_vasiere_bassin tuile 5 12 ?
+si_pas vasiere_vaincue rencontre 14 10 vasiere sr_vasiere_vaincue
+coffre vasiere_1 2 12 sr_coffre_vasiere Plume de vent
+coffre vasiere_2 22 4 sr_coffre_vasiere_2 Eau de source
+rencontre 20 15 temple_eaux
+rencontre 8 5 libellules
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,c,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############,#############
+##############,#############
+##############,#############
+#,c,,",,,,,,,,,,,,,,,,,,,,,#
+#,,,;;;;;;;,,,,,,,,,,,,,,,,#
+#,,,;;;;;;;,,,,,,,,,,,,,,,,#
+#,,,;;;;;;;,,,,,,,,,,,,,,,,#
+#,,,;;;;;;;,,,,,,,,,,,,,,,,#
+#,Y,,,,,,,,,,,,,,,,,,,,,,S,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

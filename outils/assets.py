@@ -33,26 +33,27 @@ def ecrire_si_change(chemin, contenu):
 # 1. Histoire
 # --------------------------------------------------------------------------
 def histoire():
-    """Intègre tels quels tous les fichiers texte du jeu dans la ROM :
-    histoire/*.txt (répliques) et cartes/*.txt (cartes et événements).
-    Les octets sont copiés à l'identique (seul un zéro final est ajouté)."""
-    lignes_c = ["// Généré automatiquement — copie EXACTE des fichiers texte. Ne pas modifier.",
+    """v0.20 : histoire/*.txt et cartes/*.txt sont copiés TELS QUELS (octet pour
+    octet) dans nitrofs/histoire/ et nitrofs/cartes/ : le jeu les lit dans NitroFS.
+    Le programme ne garde que la liste des noms (source/gen/textes.c)."""
+    lignes_c = ["// Généré automatiquement — liste des fichiers texte (lus dans NitroFS). Ne pas modifier.",
                 '#include "textes.h"', ""]
     for dossier, tableau in (("histoire", "textes_histoire"), ("cartes", "textes_cartes")):
         chemin = os.path.join(RACINE, dossier)
+        dest = os.path.join(RACINE, "nitrofs", dossier)
+        os.makedirs(dest, exist_ok=True)
         noms = sorted(n for n in os.listdir(chemin) if n.endswith(".txt")) \
             if os.path.isdir(chemin) else []
+        for vieux in os.listdir(dest):          # fichiers supprimés de la source
+            if vieux.endswith(".txt") and vieux not in noms:
+                os.remove(os.path.join(dest, vieux))
         entrees = []
-        for k, nom in enumerate(noms):
+        for nom in noms:
             with open(os.path.join(chemin, nom), "rb") as f:
                 octets = f.read()
             octets.decode("utf-8")  # erreur claire si le fichier n'est pas en UTF-8
-            sym = "%s_%d" % (tableau, k)
-            lignes_c.append("static const char %s[%d] = {" % (sym, len(octets) + 1))
-            for i in range(0, len(octets), 20):
-                lignes_c.append("    " + ", ".join(str(b) for b in octets[i:i + 20]) + ",")
-            lignes_c.append("    0 };")
-            entrees.append('    { "%s", %s, %d },' % (nom[:-4], sym, len(octets)))
+            ecrire_si_change(os.path.join(dest, nom), octets)
+            entrees.append('    { "%s", 0, %d },' % (nom[:-4], len(octets)))
         lignes_c.append("const FichierTexte %s[] = {" % tableau)
         lignes_c += entrees or ["    { 0, 0, 0 },"]
         lignes_c.append("};")
@@ -60,7 +61,7 @@ def histoire():
         lignes_c.append("")
     h = ["// Généré automatiquement — ne pas modifier", "#pragma once", "",
          "typedef struct {", "    const char *nom;      // nom du fichier sans .txt",
-         "    const char *contenu;  // octets exacts du fichier, suivis d'un zéro",
+         "    const char *contenu;  // v0.20 : toujours NULL (le texte est dans NitroFS)",
          "    unsigned taille;", "} FichierTexte;", "",
          "extern const FichierTexte textes_histoire[];", "extern const int textes_histoire_nb;",
          "extern const FichierTexte textes_cartes[];", "extern const int textes_cartes_nb;"]

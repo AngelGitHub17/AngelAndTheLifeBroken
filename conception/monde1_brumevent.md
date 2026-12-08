@@ -129,3 +129,14 @@ DidiKaria a demandé des combats « plus jouables comme un Mario & Luigi ». Le 
 Deux nouvelles zones extérieures (**PROPOSITIONS**), pour 15 cartes en tout :
 - **14. Le Récif des nuages** (pont à l'ouest du Quai) : îlots, portail de Kaël, l'**Œuf de nuage**.
 - **15. Le Nid des grands oiseaux** (chemin à l'est des Falaises) : rapporter l'œuf au nid → plumes de vent et graine de nuage (quête « l'Œuf de nuage »), combats plus durs.
+
+## v0.20 : l'histoire de Brumevent (8/12 : « que les 2 autres mondes puissent avoir aussi une histoire »)
+
+Tout ce qui suit est une **PROPOSITION**. Le fil rouge, c'est **Kaël** : il relie les endroits, dans un archipel dont les îles s'éloignent et dont les habitants ne peuvent plus se voir.
+
+- **Cinématique d'arrivée** (`brumevent_archipel`) : l'archipel immobile, sans vent, et la tache noire sur le temple.
+- **Le doute de Kaël** (sur les Îlots) : il n'a jamais tracé de portail au-dessus du vide. Xavier l'encourage : « Une rune après l'autre. »
+- **La veillée de Venteclair** : elle a lieu après le moulin des îlots, en revenant au village. Kaël avoue qu'il a eu peur à chaque pierre. Angel : « C'est ça, le courage. Pas l'absence de peur. » Kaël comprend à quoi servent ses portails ici : à ce que les gens puissent se revoir.
+- **La fresque du temple** raconte la légende des Quatre Vents. Brumevent était une seule île, brisée par une tempête ; trois vents ont rapproché les morceaux. Le plus jeune, le Vent du Sud, fait tourner les moulins pour que les enfants n'aient plus peur du vide.
+- **Après l'ancre** : la cinématique `brumevent_vent` montre le vent qui revient. Puis le Vent du Sud apparaît, comme une enfant de brise : l'ombre l'avait enfermée, et les grands vents s'étaient tus pour ne pas souffler sans elle. Elle remercie « le garçon qui relie ».
+- **La fête** : un Ventois retrouve sa sœur, et Kaël conclut : « Relier les gens, c'est à ça que servent les portails. »

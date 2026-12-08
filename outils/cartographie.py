@@ -62,6 +62,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "sources":
+        S = {";": "S_EAU_GRISE", '"': "S_SOURCE_TARIE", "?": "S_SOURCE_VIVE", "0": "S_ROCHER",
+             "9": "S_PLAQUE", "!": "S_PLAQUE_ROCHER", "[": "S_ROSEAUX", "<": "S_CERF"}
+        if c == "~": return "R_EAU_1" if variante(x, y, 3) else "R_EAU_2"
+        if c == "'": return "S_CASCADE_1" if y & 1 else "S_CASCADE_2"
+        if c in S: return S[c]
+        if c == "U": return "S_TOIT_BAS" if dessous in "ZIDO" else "S_TOIT"
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "S_MUR_DESSUS"
+            return "PLAQUE" if c == "q" else "S_MUR_FACE"
+        if c == ",":
+            return "S_SOL_2" if variante(x, y, 2) else "S_SOL_1"
     if theme == "reflets":
         R = {"/": "R_MIROIR_SL", "\\": "R_MIROIR_BS", "!": "R_PRISME", "0": "R_CIBLE", "9": "R_CIBLE_ON",
              "'": "R_VOILE", '"': "R_OMBRE_PERDUE", "|": "R_REVERBERE", "Z": "R_MAISON", "I": "R_MAISON_FEN"}
@@ -173,7 +185,7 @@ def lire(chemin):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible) (\w+) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible|source) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
         if m := re.match(r"(?:si(?:_pas)? \w+ )*(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
@@ -221,6 +233,10 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
+    if prefixe == "sources":
+        ordre = ["cercle", "clairefont", "infirmerie", "maison_ondine", "auberge", "riviere", "pres", "lac",
+                 "grotte", "bois", "gorges", "temple_bassins", "temple_vasiere", "temple_ecluses",
+                 "temple_source_mere"]
     if prefixe == "reflets":
         ordre = ["esplanade", "grand_place", "lanternes", "canaux", "atelier", "maison_lison", "bibliotheque",
                  "auberge", "jardins", "lac", "galerie", "palais_hall", "palais_doubles", "palais_ombres",
@@ -271,6 +287,8 @@ def main():
             elif genre == "ombre":
                 texte_contour(d, (cx, cy - 18), "Noam" if ident.startswith("voile") else "ombre perdue",
                               p_petit, coul=(170, 190, 255))
+            elif genre == "source":
+                texte_contour(d, (cx, cy - 18), "Élina", p_petit, coul=(140, 255, 170))
             elif genre in ("prisme", "cible"):
                 d.rectangle((x * T, y * T, x * T + T - 1, y * T + T - 1), outline=(255, 230, 120), width=2)
             elif genre == "moulin":
@@ -300,7 +318,8 @@ def main():
     d = ImageDraw.Draw(plan)
     titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent",
                   "cendrelune": "Monde 2 — Forêt de Cendrelune",
-                  "reflets": "Monde 3 — Cité des Reflets"}.get(prefixe, prefixe)
+                  "reflets": "Monde 3 — Cité des Reflets",
+                  "sources": "Monde 4 — Vallée des Sources"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
@@ -329,6 +348,13 @@ def main():
     if prefixe == "cendrelune":
         for (coul, txt) in (((255, 240, 200), "Braseros et ronces : Léo les allume (maintenir le stylet, lâcher dans le vert) ; un brasero dissipe la brume noire"),
                             ((255, 80, 80), "Combat : groupes d'ennemis ; donjon de l'Arbre-Cendre (Racines, Cœur, Cime) : Gardien d'écorce puis Dévoreuse de lumière")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe == "sources":
+        for (coul, txt) in (((140, 255, 170), "Sources taries : Élina les soigne (toucher l'écran, ou A, quand l'anneau passe sur le cercle vert)"),
+                            ((230, 200, 90), "Rochers et plaques dorées : pousser les rochers (en marchant, ou avec « Agir ») sur toutes les plaques"),
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; Temple de la Cascade (cartes 12 à 15) : la Vasière puis le Buveur de sources")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

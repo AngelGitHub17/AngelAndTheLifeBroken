@@ -1,0 +1,521 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 4 : la Vallée des Sources (Élina)
+#
+#  Demande de DidiKaria (8 décembre 2026) : « on peut faire le prochain monde
+#  (avec une histoire aussi) ». Tous les dialogues, noms, lieux et quêtes
+#  ci-dessous sont des PROPOSITIONS de Claude, à valider. Aucun secret de
+#  l'histoire n'y est dévoilé.
+#
+#  Clairefont (nom inventé) : le village de la vallée aux cent sources. Depuis
+#  que l'ancre est plantée dans le Temple de la Cascade, l'eau est devenue grise.
+#  Qui en boit tombe dans « la langueur » : une fièvre qui endort et rend triste.
+#  Fil rouge : Élina, qui voudrait soigner tout le monde, toute seule.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== source_sans_elina
+[] Une source tarie, pleine d'eau grise. Il faudrait quelqu'un qui sache soigner pour la ranimer.
+
+== source_soignee
+[] L'eau de la source est claire et vive.
+
+== sr_source_vive
+[] La source chante doucement. Son eau est fraîche et limpide.
+
+== sr_ronces_brulees
+[] Les ronces grises s'embrasent et retombent en cendres.
+[Léo|sourire] Les ronces, c'est mon rayon. Les sources, c'est celui d'Élina.
+
+# --- Arrivée (cinématique) -----------------------------------------------------
+== sr_arrivee_cine
+[] Une vallée verte, creusée entre deux montagnes. Des dizaines de cascades tombent des falaises.
+[] Mais l'eau qui coule est grise, épaisse, presque immobile. Les fleurs penchent la tête. Les arbres ont perdu leurs couleurs.
+[] Tout au fond de la vallée, derrière la plus haute cascade, un temple. Un cristal noir palpite au cœur de l'eau.
+
+== sr_arrivee
+[Élina|inquiet] Cette vallée est malade. Je le sens… comme quand quelqu'un a de la fièvre.
+[Kaël] L'eau est grise. On dirait de la cendre mouillée.
+[Léo] Personne ne boit ça, hein ? Promis ?
+[Angel] L'ancre est dans l'eau, cette fois. Elle empoisonne tout ce qui coule.
+[Soren] Alors on la casse, et vite.
+[Élina] Attendez. Ce petit bassin, là… sa source est encore vivante. Juste très faible.
+[Xavier] Tu peux faire quelque chose ?
+[Élina] Je crois. Laissez-moi essayer.
+
+== sr_borne_cercle
+[] Une borne moussue : « Bassin du Cercle. Clairefont : au nord. Ne buvez que l'eau qui chante. »
+
+== sr_source_cercle_soignee
+[] Les yeux verts d'Élina se mettent à briller doucement. Sous ses mains, la source frémit… puis l'eau grise s'éclaircit d'un coup.
+[] Un filet d'eau claire se met à couler, et le bassin redevient bleu.
+[Élina|sourire] Elle chante ! Vous l'entendez ?
+[Noam] …Oui. C'est joli.
+[Seth|sourire] Bien joué, petite infirmière. Plus que quatre-vingt-dix-neuf.
+
+== sr_coffre_cercle
+[] Dans le coffre, une fiole d'eau de source, fraîche et pure.
+
+# --- Clairefont ------------------------------------------------------------------
+== sr_clairefont_arrivee
+[] Clairefont. Un village de maisons aux toits de mousse, autour d'un grand bassin… vide et gris.
+[] Des habitants sont assis sur les bancs, les yeux mi-clos. Personne ne parle.
+[Élina|inquiet] Ils sont tous malades…
+[Sourcière Maud] Des voyageurs ? Ne buvez surtout pas l'eau d'ici. C'est elle qui donne la langueur.
+[Sourcière Maud] Le guérisseur Basile est à l'infirmerie, à l'est. Et Mère Ondine, la gardienne des sources, habite à l'ouest. Elle saura vous expliquer.
+
+== sr_maud
+[Sourcière Maud] La langueur ? D'abord, on a sommeil. Puis on est triste sans savoir pourquoi. Puis on ne se lève plus.
+[Sourcière Maud] Moi, je ne bois plus que l'eau de pluie. Et il ne pleut plus beaucoup.
+
+== sr_sourcier
+[Sourcier] Je suis sourcier. Avec ma baguette, je trouve l'eau sous la terre. En ce moment, elle tremble toute seule… comme si elle avait peur.
+
+== sr_fontaine_place_tarie
+[] La fontaine du Grand Bassin. Son bec ne laisse plus couler qu'une eau grise, goutte après goutte.
+
+== sr_fontaine_place_vive
+[] La fontaine chante. L'eau claire retombe dans le Grand Bassin en éclaboussant les enfants.
+
+== sr_coffre_clairefont
+[] Dans le coffre, une fiole d'eau de source, mise de côté avant que tout devienne gris.
+
+== sr_coffre_clairefont_2
+[] Dans le coffre, un champignon doré. Une étiquette : « Pour Basile, s'il tombe malade. »
+
+# --- L'infirmerie : Basile et Nino ------------------------------------------------
+== sr_basile
+[Guérisseur Basile] Entrez… doucement. Je suis Basile, le guérisseur. Enfin… je l'étais.
+[Guérisseur Basile] J'ai attrapé la langueur en soignant les autres. Mes remèdes ne marchent plus : ils sont faits avec l'eau de la vallée.
+[Guérisseur Basile] Le petit Nino, mon apprenti, est tombé malade hier. Il ne se réveille plus.
+[Élina] Laissez-moi le voir. S'il vous plaît.
+
+== sr_nino_malade
+[] Un garçon d'une dizaine d'années, pâle, endormi. Il respire à peine.
+[Élina|inquiet] Nino… Je suis là. Je vais t'aider.
+
+== sr_nino_soigne
+[] Élina pose les mains sur le front de Nino. Ses yeux verts se mettent à briller.
+[] Une lumière douce, comme de l'eau claire, passe de ses mains au garçon. Ses joues reprennent des couleurs.
+[Petit Nino] …Maître Basile ? J'ai dormi longtemps ?
+[Guérisseur Basile|surpris] Nino ! Oh, Nino…
+[Guérisseur Basile] Jeune fille… tu as un don. Un vrai.
+[Élina|sourire] Il va s'en remettre. Il lui faut juste du repos.
+[] Mais en se relevant, Élina vacille.
+
+== sr_nino_deja
+[] Nino dort paisiblement, d'un vrai sommeil cette fois.
+
+== sr_basile_apres
+[Guérisseur Basile] Nino va bien, grâce à toi. Mais ne t'épuise pas, jeune fille. Une guérisseuse fatiguée, c'est une guérisseuse qui se trompe.
+
+== sr_lit_malade
+[] Une vieille dame dort, la main posée sur un verre d'eau grise. Elle murmure : « J'avais soif… »
+
+== sr_lit_malade_2
+[] Un jeune sourcier, endormi. Sa baguette de coudrier est tombée par terre.
+
+== sr_lit_malade_3
+[] Un lit vide. Sur l'oreiller, un mot : « Je reviens dès que je me sens mieux. — Paulin »
+
+== sr_remedes
+[] Des fioles de remèdes. Le liquide, à l'intérieur, est devenu gris.
+
+== sr_table_basile
+[] La table de Basile : des herbes, un mortier, et un carnet. La dernière page dit : « La langueur ne vient pas des gens. Elle vient de l'eau. Soigner l'eau ? »
+
+== sr_coffre_infirmerie
+[] Dans le coffre, une fiole d'eau de source. Basile la gardait pour les urgences.
+
+# --- La fatigue d'Élina (scène) ----------------------------------------------------
+== sr_fatigue
+[] En sortant de l'infirmerie, Élina s'arrête au milieu de la place. Elle regarde les habitants endormis sur les bancs.
+[Élina] Il y en a tellement… Je dois les soigner. Tous. Maintenant.
+[] Elle fait un pas vers le banc le plus proche… et ses jambes se dérobent. Soren la rattrape de justesse.
+[Soren] Hé ! Doucement !
+[Élina] Ça va… ça va. Je suis juste un peu fatiguée.
+[Xavier] Élina. Regarde-toi. Tu tiens à peine debout.
+[Élina] Mais ils souffrent maintenant, professeur ! Je ne peux pas attendre !
+[Angel] Si tu soignes chaque malade un par un, l'eau grise en rendra dix autres malades pendant ce temps.
+[Angel] Il faut soigner ce qui les rend malades. Les sources. La vallée elle-même.
+[Élina] …Alors je soignerai les sources. Toutes les sources.
+[Noam] Pas toute seule.
+[Elior] Personne ne te demande de tout porter, Élina.
+[Soren] Tu t'occupes toujours de nous. Pour une fois, laisse-nous nous occuper de toi.
+[Soren] …Appuie-toi sur moi. Juste jusqu'à la maison de la gardienne. Et ne le répète à personne.
+[Élina|sourire] …D'accord. Merci, Soren.
+[Seth|sourire] Trop tard. Tout le monde l'a entendu.
+
+# --- Mère Ondine ---------------------------------------------------------------
+== sr_ondine
+[Mère Ondine] Entrez, enfants. Je suis Ondine, la gardienne des sources de la vallée.
+[Mère Ondine] Toutes nos sources naissent d'une seule : la Source-Mère, au fond du Temple de la Cascade.
+[Mère Ondine] Quelque chose s'y est installé. Une ombre qui boit la source et la rend grise. Depuis, l'eau de toute la vallée est malade.
+[Angel] C'est là qu'est l'ancre.
+[Mère Ondine] La porte du temple ne s'ouvre que lorsque les trois grandes sources chantent ensemble. Celle de la Rivière, à l'ouest. Celle des Prés, à l'est. Celle du Bois des Murmures, au nord.
+[Mère Ondine] Et le chemin du temple passe derrière la cascade du Bois. Seul le Cerf des sources sait l'ouvrir… mais personne ne l'a vu depuis que l'eau est grise.
+[Élina] Trois sources. Je peux le faire.
+[Mère Ondine] Avec l'aide de tes amis, oui. L'eau aussi a besoin de toutes ses gouttes pour faire une rivière.
+
+== sr_ondine_trois
+[Mère Ondine|surpris] Écoutez ! La Rivière, les Prés, le Bois… les trois grandes sources chantent !
+[] Partout dans Clairefont, l'eau grise s'éclaircit. Le Grand Bassin se remplit d'une eau bleue et pétillante.
+[Mère Ondine|sourire] La porte du Temple de la Cascade doit être ouverte, maintenant. Allez-y, enfants. Et revenez-nous.
+
+== sr_ondine_fin
+[Mère Ondine|sourire] La Source-Mère chante à nouveau. Je l'entends d'ici, comme une berceuse.
+[Mère Ondine] Élina… la vallée se souviendra de toi.
+
+== sr_livres_ondine
+[] « Les cent sources de la vallée sont les filles de la Source-Mère. Quand l'une est malade, les autres le sentent. »
+
+== sr_carte_vallee
+[] Une carte de la vallée. Trois sources sont entourées : la Rivière, les Prés et le Bois des Murmures. Tout au nord, derrière une cascade : le temple.
+
+== sr_coffre_ondine
+[] Dans le coffre, une fiole d'eau de source. Ondine en garde toujours une.
+
+# --- L'auberge de la Goutte d'Or ----------------------------------------------------
+== sr_rosine
+[Aubergiste Rosine] Bienvenue à la Goutte d'Or ! Je ne sers plus que du lait et du jus de pomme. L'eau, c'est fini, jusqu'à nouvel ordre.
+[Aubergiste Rosine] Pour passer le temps, je pose des devinettes. Vous en voulez une ?
+
+== sr_h1_question
+[Aubergiste Rosine] « Tu peux me prendre dans tes mains, mais jamais longtemps : je file entre tes doigts. Les fleurs ont soif de moi. Qui suis-je ? »
+
+== sr_h1_bravo
+[Aubergiste Rosine|sourire] L'eau ! La vraie, la claire. On a hâte de la revoir.
+
+== sr_voyageur
+[Voyageur] Je devais traverser la vallée en deux jours. Ça fait une semaine que je suis ici, trop fatigué pour repartir.
+
+== sr_table_auberge
+[] Une table en bois. Une carafe vide y attend des jours meilleurs.
+
+== sr_coffre_auberge
+[] Dans le coffre, une fiole d'eau de source.
+
+# --- Anatole, Nina et Ferdinand -------------------------------------------------------
+== sr_anatole
+[Vieil Anatole] Hé, hé. Vous aimez les énigmes ? La vallée en est pleine. Une à l'auberge, une au Lac des Saules, une dans le temple.
+
+== sr_anatole_enigmes
+[Vieil Anatole] Résolvez les trois, et je vous donnerai mon coquillage chantant. Il vient de la mer. Je ne l'ai jamais vue, mais lui, oui.
+
+== sr_anatole_cadeau
+[Vieil Anatole|sourire] Les trois énigmes ! Tenez, mon coquillage. Collez-le à votre oreille : vous entendrez la mer.
+[] Tu obtiens le Coquillage chantant.
+
+== sr_anatole_merci
+[Vieil Anatole] Vous l'entendez, la mer ? Moi, maintenant, j'entends la rivière. C'est presque aussi beau.
+
+== sr_nina
+[Petite Nina|inquiet] Ma grenouille Pistache s'est sauvée quand l'étang est devenu gris. Elle est partie vers les Prés, à l'est.
+[Petite Nina] Elle aime se cacher dans les roseaux. Vous pourriez la retrouver ?
+
+== sr_grenouille_trouvee
+[] Dans les roseaux, une petite grenouille verte te regarde. Sur son dos, une tache en forme de cœur. C'est sûrement Pistache.
+[Léo|sourire] Viens là, toi. Quelqu'un t'attend.
+[] Tu obtiens la Grenouille Pistache.
+
+== sr_nina_rendu
+[Petite Nina|sourire] Pistache ! Tu es revenue ! Merci, merci !
+[Petite Nina] Tenez, c'est mon trésor. Enfin, une partie de mon trésor.
+
+== sr_nina_merci
+[Petite Nina|sourire] Pistache saute partout depuis que l'eau est claire. Moi aussi !
+
+== sr_ferdinand
+[Marchand Ferdinand] Plus personne n'achète rien. Tout le monde dort. Tenez, prenez une fiole d'eau de source : c'est la dernière que j'avais en réserve.
+
+== sr_ferdinand_merci
+[Marchand Ferdinand] Revenez quand la vallée ira mieux. Je vous ferai un prix d'ami.
+
+# --- La Rivière --------------------------------------------------------------------
+== sr_riviere_arrivee
+[] Une large rivière… grise et presque immobile. Sur l'autre rive, l'entrée d'une grotte.
+[Kaël] Pas de pont. Évidemment.
+[Élina] La source de la rivière est juste là, en amont. Si je la soigne, l'eau reprendra peut-être de la force.
+
+== sr_meunier
+[Meunier] Mon moulin à eau est arrêté. Sans courant, la rivière ne pousse plus la roue, et les radeaux de rondins restent coincés sous la rive.
+[Meunier] Si la rivière se remettait à couler, ils remonteraient d'eux-mêmes, et on pourrait traverser.
+
+== sr_moulin_riviere
+[] Un vieux moulin à eau. Sa roue est immobile, pleine de mousse grise.
+
+== sr_source_riviere_soignee
+[] Élina plonge les mains dans la source. La lueur verte de ses yeux se reflète dans l'eau.
+[] Avec un grondement, la rivière se réveille. L'eau grise devient bleue, et le courant fait remonter une file de rondins entre les deux rives.
+[Élina|sourire] La première grande source !
+[Kaël] Et un pont tout neuf. Merci, la rivière.
+
+== sr_coffre_riviere
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_riviere_2
+[] Dans le coffre, une plume de vent. Elle est arrivée jusqu'ici en flottant sur la rivière.
+
+# --- La Grotte aux Fontaines ------------------------------------------------------------
+== sr_grotte_arrivee
+[] Une grotte humide. Au fond, une porte de pierre, et des plaques dorées sur le sol.
+[Soren] Des rochers et des plaques. Je m'en occupe. Pousser des trucs, c'est mon domaine.
+
+== sr_plaque_grotte_texte
+[] « Que chaque plaque porte sa pierre, et l'eau vous ouvrira la porte. »
+[Kaël] Il faut pousser les rochers sur les plaques. Et ne pas les coincer contre un mur.
+[] (Si un rocher est coincé, sors de la grotte et reviens : tout est remis en place.)
+
+== sr_grotte_ouverte
+[] Les deux plaques s'enfoncent sous les rochers. Avec un bruit d'eau, la porte de pierre s'ouvre.
+
+== sr_source_grotte_soignee
+[] La petite source de la grotte reprend vie. Élina remplit deux fioles d'eau claire.
+[Élina|sourire] Pour Basile. Ses remèdes vont marcher à nouveau.
+
+== sr_coffre_hamecon
+[] Dans le coffre, un hameçon d'argent, finement ciselé. Quelqu'un doit le chercher.
+[] Tu obtiens l'Hameçon d'argent.
+
+== sr_coffre_grotte
+[] Dans le coffre, une plume de vent.
+
+# --- Les Prés fleuris --------------------------------------------------------------------
+== sr_pres_arrivee
+[] Des prés immenses… couverts de fleurs fanées. Au milieu, un étang gris et silencieux.
+[Élina|inquiet] Même les fleurs ont la langueur.
+
+== sr_capucine
+[Bergère Capucine] Mes moutons ne veulent plus boire, et ils ont bien raison. Mais ils ont soif…
+[Bergère Capucine] La source de l'étang est juste au nord. Avant, ses fleurs étaient les plus belles de la vallée.
+
+== sr_source_pres_soignee
+[] Élina s'agenouille au bord de la source. Sa lueur verte court sur l'eau grise… qui redevient claire comme du verre.
+[] Autour de l'étang, les fleurs relèvent la tête, une à une.
+[Élina|sourire] La deuxième grande source.
+[Léo|sourire] Les fleurs se redressent ! On dirait qu'elles t'applaudissent.
+
+== sr_coffre_pres
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_pres_2
+[] Dans le coffre, une graine de nuage, venue d'on ne sait où.
+
+# --- Le Lac des Saules -------------------------------------------------------------------
+== sr_lac_arrivee
+[] Le Lac des Saules. Au milieu, une petite île et un saule pleureur dont les branches trempent dans l'eau grise.
+[Noam] …Il a l'air triste, cet arbre.
+
+== sr_ernest
+[Pêcheur Ernest] Pas de poisson aujourd'hui. Pas de poisson depuis une semaine. Et en plus, j'ai perdu mon hameçon d'argent.
+[Pêcheur Ernest] Je l'ai laissé tomber en allant pêcher dans la Grotte aux Fontaines, de l'autre côté de la rivière.
+
+== sr_ernest_rendu
+[Pêcheur Ernest|sourire] Mon hameçon ! Mon père me l'a donné, et son père le lui avait donné. Merci, merci !
+
+== sr_ernest_merci
+[Pêcheur Ernest|sourire] Avec mon hameçon et une eau claire, je vais pêcher le plus gros poisson de la vallée.
+
+== sr_stele_lac
+[] Une stèle couverte de mousse, au bord du lac.
+
+== sr_h2_question
+[] « J'ai une bouche, mais je ne mange pas. J'ai un lit, mais je ne dors jamais. Qui suis-je ? »
+
+== sr_h2_bravo
+[] Une rivière ! Sa bouche est là où elle se jette, son lit est là où elle coule. La mousse de la stèle brille un instant.
+
+== sr_coffre_lac_ile
+[] Dans le coffre, un champignon doré, à l'abri du saule.
+
+== sr_coffre_lac_rive
+[] Dans le coffre, une fiole d'eau de source.
+
+# --- Le Bois des Murmures et le Cerf des sources ------------------------------------------
+== sr_bois_arrivee
+[] Le Bois des Murmures. Les feuilles chuchotent, même sans vent. Au nord, une haute cascade grise ferme le chemin.
+[Élina] Il y a quelqu'un ici. Quelqu'un de très fatigué. Je le sens.
+
+== sr_cascade_bois_fermee
+[] Une cascade d'eau grise, épaisse comme un rideau. Impossible de passer.
+[Angel] Ondine parlait d'un cerf qui sait ouvrir le chemin.
+
+== sr_cascade_bois_ouverte
+[] La cascade s'écarte en deux, comme un rideau qu'on tire. Derrière, un sentier monte vers les gorges.
+
+== sr_source_bois_soignee
+[] Au cœur de la clairière, Élina soigne la Source des Murmures. L'eau claire jaillit en riant.
+[] Les feuilles du bois se mettent à chuchoter plus fort, comme si elles se racontaient la nouvelle.
+[Élina|sourire] La troisième grande source !
+[Kaël] Il faut prévenir Mère Ondine.
+
+== sr_cerf_soigne
+[] Dans l'herbe, un grand cerf blanc est couché. Ses bois dorés sont ternes, sa respiration lente.
+[Élina] Le Cerf des sources… Il a bu l'eau grise, lui aussi.
+[] Élina s'agenouille et pose les mains sur son flanc. Pendant un long moment, rien ne se passe.
+[Élina|inquiet] Il est trop faible. Je n'y arrive pas…
+[Soren] Si. Tu vas y arriver. On est là.
+[] Un à un, les autres posent la main sur l'épaule d'Élina. Sa lueur verte grandit, grandit…
+[] Le cerf ouvre les yeux. Ses bois se mettent à briller comme de l'or.
+
+== sr_cerf_parti
+[] Le Cerf des sources se lève, regarde Élina longuement, puis s'éloigne vers la cascade.
+[] D'un mouvement de tête, il écarte le rideau d'eau grise. Derrière, un sentier monte vers les gorges.
+[] Puis il disparaît entre les arbres.
+[Élina|sourire] …Merci à vous tous. Je n'y serais jamais arrivée seule.
+[Seth|sourire] Note bien ce que tu viens de dire. On te le rappellera.
+
+== sr_cerf_deja
+[] L'herbe est encore couchée là où le cerf se reposait.
+
+== sr_coffre_bois
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_bois_2
+[] Dans le coffre, un champignon doré, poussé au pied d'un vieux chêne.
+
+# --- Les Gorges -------------------------------------------------------------------------
+== sr_gorges_arrivee
+[] Des gorges profondes, creusées par un torrent gris. Le sentier monte en lacets jusqu'au Temple de la Cascade.
+[Xavier] Le temple est en haut. Prenez le temps de vous soigner au cristal.
+
+== sr_porte_temple_fermee
+[] Une grande porte de pierre, couverte de gouttes sculptées. Elle ne bouge pas.
+[Élina] Ondine a dit qu'elle s'ouvre quand les trois grandes sources chantent ensemble.
+
+== sr_statue_gorges_texte
+[] La statue d'une femme qui porte une jarre d'où coule… rien. « La Porteuse d'eau, première gardienne de la vallée. »
+
+== sr_gorges_plaques
+[] Les rochers s'enfoncent sur les plaques. Dans une niche, un vieux coffret s'ouvre : une fiole d'eau de source.
+
+== sr_coffre_gorges
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_gorges_2
+[] Dans le coffre, une plume de vent.
+
+# --- Le Temple de la Cascade (donjon) --------------------------------------------------
+== sr_temple_arrivee
+[] L'intérieur du temple résonne du bruit de l'eau. Des bassins, des plaques dorées, et partout cette eau grise.
+[Angel] L'ancre est tout au fond, près de la Source-Mère.
+[Soren] Encore des rochers. Laissez-moi faire.
+
+== sr_plaque_bassins_texte
+[] « Trois pierres pour trois bassins. Que l'eau retrouve son chemin. »
+
+== sr_bassins_ouverts
+[] Les trois plaques s'enfoncent. La porte du fond s'ouvre dans un murmure d'eau.
+
+== sr_coffre_bassins
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_bassins_2
+[] Dans le coffre, un champignon doré.
+
+== sr_vasiere_arrivee
+[] Une galerie basse. Au milieu, un passage étroit… et une masse de vase grise qui bouge toute seule.
+[Léo|inquiet] Ça… ça respire ?
+[Elior] Restez derrière moi.
+
+== sr_source_vasiere_soignee
+[] Élina soigne la petite source de la galerie. Le bassin gris redevient clair, et elle remplit une fiole.
+
+== sr_vasiere_battue
+[] La Vasière se défait en une flaque de boue… qui sèche aussitôt. Au milieu, une clé de nacre brille.
+[] Tu obtiens la Clé de nacre.
+
+== sr_coffre_vasiere
+[] Dans le coffre, une plume de vent.
+
+== sr_coffre_vasiere_2
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_ecluses_arrivee
+[] La Salle des Écluses. Une porte de nacre au nord, et des passages fermés sur les côtés.
+[Kaël] Une écluse, à l'est. Elle doit s'ouvrir avec un mécanisme, quelque part à l'ouest.
+
+== sr_ecluse_ouverte
+[] Le rocher s'enfonce sur la plaque. Avec un long grincement, l'écluse de l'est se lève.
+
+== sr_plaque_ecluses
+[] Une plaque de nacre, au milieu de la salle.
+
+== sr_h3_question
+[] « Trois bassins. Dans chaque bassin, trois poissons. Combien de poissons en tout ? »
+
+== sr_h3_bravo
+[] Neuf ! Trois fois trois. Un poisson de lumière traverse la plaque.
+
+== sr_porte_nacre
+[] Une porte de nacre, sans poignée. Une serrure en forme de coquillage.
+
+== sr_porte_nacre_ouverte
+[] La Clé de nacre tourne. La porte s'ouvre sur un grondement d'eau : la Source-Mère est juste derrière.
+
+== sr_coffre_ecluses
+[] Dans le coffre, une fiole d'eau de source.
+
+== sr_coffre_ecluses_2
+[] Dans le coffre, un champignon doré.
+
+# --- La Source-Mère -----------------------------------------------------------------------
+== sr_source_mere_arrivee
+[] Une salle immense, entre deux cascades. Au centre, un grand bassin de pierre : la Source-Mère. Elle est presque à sec.
+[] Penché dessus, un long serpent d'eau grise boit sans s'arrêter. Derrière lui, l'ancre d'ombre.
+[Angel|inquiet] Le Buveur de sources. C'est lui qui la vide pour nourrir l'ancre.
+[Élina] Il lui fait mal. Je l'entends pleurer.
+[Xavier] Alors on l'arrête. Ensemble. Soignez-vous au cristal.
+
+== sr_source_mere_avant
+[] La Source-Mère est presque tarie. Le Buveur de sources la boit encore.
+[Élina] Il faut d'abord l'éloigner d'elle.
+
+== sr_ancre
+[] Une ancre d'ombre, plantée derrière la Source-Mère.
+
+== sr_buveur_battu
+[] Le Buveur de sources se tord, puis éclate en une pluie de gouttes grises qui s'évaporent.
+
+== sr_ancre_detruite
+[] Le cristal noir de l'ancre se fend… puis éclate.
+[Seth] Quatre.
+[Angel] Quatre ancres. La moitié. La barrière de Nox ne tient plus qu'à un fil sur deux.
+[] Mais la Source-Mère, elle, ne coule toujours pas. Il ne reste au fond qu'un peu d'eau grise.
+[Élina] Elle est trop faible pour repartir seule. Il faut la soigner.
+
+== sr_source_mere_deja
+[] La Source-Mère déborde d'une eau claire et chantante.
+
+== sr_renouveau
+[] Élina s'agenouille au bord de la Source-Mère. Ses mains tremblent.
+[Élina] Elle est immense… Je ne sais pas si j'ai assez de force.
+[Soren] Tu n'as pas à en avoir assez. Pas toute seule.
+[] Soren pose la main sur son épaule. Puis Xavier. Kaël, Léo, Noam. Angel, Elior. Et même Seth, en soupirant.
+[] La lueur verte des yeux d'Élina devient une lumière immense, qui descend dans la source…
+[] …et la Source-Mère jaillit. Une gerbe d'eau claire monte jusqu'au plafond du temple.
+[] Les deux cascades redeviennent bleues. Dans toute la vallée, les cent sources se remettent à chanter.
+
+== sr_source_mere_apres
+[Élina|sourire] Je n'aurais jamais pu le faire seule.
+[Xavier] Personne ne peut tout faire seul. C'est pour ça qu'on est neuf.
+[Seth|sourire] Huit et demi. Je compte Léo pour une moitié.
+[Léo|colere] Hé !
+[Élina|sourire] Merci. À vous tous.
+
+# --- La fête à Clairefont -------------------------------------------------------------------
+== sr_fete
+[] À Clairefont, la fontaine chante. Les habitants se sont réveillés, un à un, et sont tous sortis sur la place.
+[Guérisseur Basile|sourire] La langueur est partie ! Mes remèdes marchent à nouveau. Et Nino ne tient plus en place.
+[Petit Nino|sourire] Élina ! Quand je serai grand, je serai guérisseur. Comme toi !
+[Élina|sourire] Tu as déjà le meilleur maître, Nino.
+[Mère Ondine] Prends ceci, Élina. Une fiole de la Source-Mère. On dit qu'une seule goutte peut ranimer une source entière.
+[] Tu obtiens la Fiole de la Source-Mère.
+[Soren] …Élina. Tu te sens bien ? Pas trop fatiguée ?
+[Élina|sourire] Très bien. Grâce à toi. Grâce à vous tous.
+[Seth|sourire] Soren qui s'inquiète pour quelqu'un. Je note la date. Léo m'a donné l'idée.
+
+== sr_fin_partie
+[Angel] La cinquième ancre… Je la sens brûler. Des montagnes de pierre noire, pleines de feu et de forges.
+[Soren] Des forges ? Enfin un monde à ma mesure.
+[] Le monde 4 est terminé pour l'instant. La suite (le monde 5, les Forges de Basalte) arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer la vallée.

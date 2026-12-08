@@ -1,0 +1,49 @@
+# Monde 4 — Vallée des Sources : 1. Le Bassin du Cercle (arrivée)
+# PROPOSITION de Claude (détails à valider).
+# piece: Bassin du Cercle ; 12 ; 19
+# piece: Cascade ; 20 ; 1
+lieu: Sources — Bassin du Cercle
+theme sources
+exterieur
+ambiance petales
+au_chargement sr_arrivee
+entree arrivee 15 15 gauche
+entree village 12 1 bas
+sortie 10 0 sources_clairefont cercle
+sortie 11 0 sources_clairefont cercle
+sortie 12 0 sources_clairefont cercle
+sortie 13 0 sources_clairefont cercle
+sortie 14 0 sources_clairefont cercle
+sortie 15 0 sources_clairefont cercle
+sortie 16 14 reflets_esplanade arrivee
+sortie 17 14 reflets_esplanade arrivee
+sortie 16 15 reflets_esplanade arrivee
+sortie 17 15 reflets_esplanade arrivee
+source cercle 15 9 sr_source_cercle source_soignee
+si source_cercle remplacer ; ~
+si source_cercle tuile 15 9 ?
+panneau 10 11 sr_borne_cercle
+coffre cercle 5 14 sr_coffre_cercle Eau de source
+rencontre 7 9 gouttes
+
+== grille
+aaaaaaaaaa,,,,,,aaaaaaaaaa
+AAAAAAAAAA,,,,,,AAAAAAAAAA
+###.........,,.....''''###
+###.........,,.....''''###
+###.........,,.....''''###
+###..a......,,.....''''###
+###..A...f..,,..;;;;;;;###
+###.........,,..;;;;;;;###
+###.........,,..;;;;;;;###
+###.f.......,,.";;;;;;;###
+###.........,,..;;;;;;;###
+###.......s.,,..;;;;;;;###
+###....a....,,.........###
+###....A....,,......f..###
+###..c......,,..RR.....###
+###.....f...,,..RR.....###
+###.........,,.....a...###
+###...a.....,,.....A...###
+###...A.....,,.........###
+###....................###

@@ -1,0 +1,30 @@
+# Monde 4 — Vallée des Sources : 3. Intérieur — l'infirmerie de Basile
+# PROPOSITION de Claude (détails à valider).
+# piece: Infirmerie ; 8 ; 9
+lieu: Sources — Infirmerie
+theme sources
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 sources_clairefont infirmerie
+pnj basile P_HABITANT 8 7 gauche evenement sr_basile_ev
+si_pas source_nino panneau 5 3 sr_nino_malade
+source nino 5 4 sr_source_nino sr_nino_deja
+panneau 2 3 sr_lit_malade
+panneau 10 3 sr_lit_malade_2
+panneau 13 3 sr_lit_malade_3
+panneau 1 7 sr_remedes
+panneau 7 6 sr_table_basile
+coffre infirmerie 14 8 sr_coffre_infirmerie Eau de source
+
+== grille
+################
+##j##########j##
+#mmmmmmmmmmmmmm#
+#mLmmLmmmmLmmLm#
+#mlmmlmmmmlmmlm#
+#mmmmmmmmmmmmmm#
+#mmmmmmTmmmmmmm#
+#emmmmmmmmmmmmm#
+#emmmmmmmmmmmmc#
+#mmmmmmmmmmmmmm#
+########O#######

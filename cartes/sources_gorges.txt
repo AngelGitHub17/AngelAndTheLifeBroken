@@ -1,0 +1,61 @@
+# Monde 4 — Vallée des Sources : 11. Les Gorges
+# PROPOSITION de Claude (détails à valider).
+# piece: Gorges ; 9 ; 25
+# piece: Torrent ; 22 ; 25
+# piece: Porte du temple ; 14 ; 0
+lieu: Sources — Les Gorges
+theme sources
+exterieur
+ambiance petales
+au_chargement sr_gorges_ev
+entree bois 14 24 haut
+entree temple 14 3 bas
+sortie 14 25 sources_bois gorges
+sortie 15 25 sources_bois gorges
+sortie 14 2 sources_temple_bassins gorges
+sortie 15 2 sources_temple_bassins gorges
+si_pas sources_rendues tuile 14 2 D
+si_pas sources_rendues tuile 15 2 D
+si sources_rendues tuile 14 2 O
+si sources_rendues tuile 15 2 O
+si_pas sources_rendues examiner 14 2 sr_porte_temple_fermee
+plaques gorges sr_plaques_gorges
+sol_rocher ,
+si plaques_gorges tuile 10 13 ,
+si plaques_gorges tuile 18 13 ,
+si plaques_gorges tuile 9 12 !
+si plaques_gorges tuile 20 14 !
+examiner 13 4 sr_statue_gorges
+coffre gorges_1 24 6 sr_coffre_gorges Eau de source
+coffre gorges_2 9 17 sr_coffre_gorges_2 Plume de vent
+rencontre 6 14 crapauds
+rencontre 23 10 bois_gris
+rencontre 15 6 vallee
+
+== grille
+##############################
+##############################
+############,,DD,,############
+############,,,,,,############
+############,s,,,,############
+##########,,,,,,,,##,,,,,,####
+##########,,,,,,,,##,,,,c,####
+##########,,,,,,,,,,,,,,,,####
+##########,,,,,,,,,,,,,,,,####
+######################,,,,####
+######################,,,,####
+######################,,,,####
+####,,,,,9,,,,,,,,,,,,,,,,####
+####,,,,,,0,,,,,,,0,,,,,,,####
+####,,,,,,,,,,,,,,,,9,,,,,####
+####,,,,,,,,,,,,,,,,,,,,,,####
+####,,,,,,,,,####;;;;;;;;;;;;#
+####,,,,,c,,,####;;;;;;;;;;;;#
+####,,,,,,,,,####;;;;;;;;;;;;#
+####,,,,,,,,,,,,,;;;;;;;;;;;;#
+####,S,,,,,,,,,,,;;;;;;;;;;;;#
+####,,,,,,,,,,,,,;;;;;;;;;;;;#
+####,,,,,,,,,,,,,;;;;;;;;;;;;#
+#############,,,,;;;;;;;;;;;;#
+#############,,,,;;;;;;;;;;;;#
+#############,,,,#############

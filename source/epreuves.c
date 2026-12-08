@@ -25,6 +25,8 @@ static struct {
     bool tenu;
     // ombre (v0.19) : position et vitesse en 1/16 de pixel, main (croix)
     int ox, oy, vx, vy, mx, my, calme;
+    // soin (v0.20) : rayon de l'anneau (1/16 px), réussites, éclat d'une réussite
+    int anneau, reussites, eclat, rate;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -254,6 +256,60 @@ static int maj_ombre(void)
     return E.calme >= 1000 ? fin(1) : 0;
 }
 
+// --- soin (v0.20) -----------------------------------------------------------
+#define SOIN_CX 128
+#define SOIN_CY 106
+#define SOIN_R 22            // le cercle vert
+#define SOIN_BUT 5
+
+static void dessiner_soin(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(20, 40, 34));
+    anneau(s, SOIN_CX, SOIN_CY, SOIN_R, 3, E.eclat ? COUL(200, 255, 200) : COUL(70, 200, 110));
+    int r = E.anneau / 16;
+    if (r > 4 && r < 49)
+        anneau(s, SOIN_CX, SOIN_CY, r, 2, E.rate ? COUL(220, 120, 120) : COUL(170, 255, 210));
+    // le cœur de la source : il grandit à chaque réussite
+    disque(s, SOIN_CX, SOIN_CY, 6 + E.reussites * 2, COUL(90 + E.reussites * 30, 220, 160));
+    for (int k = 0; k < SOIN_BUT; k++)
+        disque(s, 92 + k * 18, 146, 4, k < E.reussites ? COUL(120, 255, 160) : COUL(50, 70, 60));
+    ui_jauge(s, 100, 168, 146, 10, E.reussites, SOIN_BUT);
+}
+
+static void dessiner_soin_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Élina soigne", COUL(40, 120, 80), COUL(16, 50, 34), false);
+    texte_centre(s, 128, 28, "Touche l'écran (ou A) quand l'anneau", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "passe sur le cercle vert. 5 fois !", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_soin();
+}
+
+static int maj_soin(void)
+{
+    E.anneau -= 16 + E.reussites * 3;              // de plus en plus vite
+    if (E.anneau < 2 * 16) { E.anneau = 50 * 16; E.rate = 0; }
+    if (E.eclat) E.eclat--;
+    bool tape = (entrees.appuis & KEY_A)
+                || (entrees.touche && !bouton_touche(&b_annuler, entrees.tx, entrees.ty));
+    if (tape) {
+        int ecart = E.anneau / 16 - SOIN_R;
+        if (ecart >= -5 && ecart <= 5) {
+            E.reussites++;
+            E.eclat = 12;
+            E.anneau = 50 * 16;
+        } else {
+            if (E.reussites > 0) E.reussites--;
+            E.rate = 1;
+        }
+    }
+    if (E.t % 2 == 0 || tape) dessiner_soin();
+    return E.reussites >= SOIN_BUT ? fin(1) : 0;
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -266,6 +322,9 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_SOIN) {
+        E.anneau = 50 * 16;
+        dessiner_soin_cadre();
     } else if (type == EPREUVE_OMBRE) {
         srand(graine * 17 + 3);
         E.ox = 128 * 16; E.oy = 104 * 16; E.mx = 128; E.my = 148;
@@ -331,6 +390,7 @@ int epreuve_maj(void)
     }
 
     if (E.type == EPREUVE_OMBRE) return maj_ombre();
+    if (E.type == EPREUVE_SOIN) return maj_soin();
 
     if (E.type == EPREUVE_FLAMME) {
         bool tient = (entrees.maintenues & KEY_A)

@@ -42,7 +42,8 @@ typedef struct {
     const char *id, *nom;
     int pv, att, def, vit, xp;
     int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce,
-                          // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché
+                          // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché,
+                          // 11 crapaud, 12 vasière, 13 buveur de sources
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -66,6 +67,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "ombre_errante", "Ombre volée", 30, 8, 3, 5, 13, 0, COUL(16, 20, 48), COUL(70, 96, 180), M_ONDE | M_RUEE, false },
     { "double", "Le Double", 110, 10, 5, 7, 60, 9, COUL(120, 140, 190), COUL(235, 245, 255), M_RUEE | M_ONDE | M_PIQUE, true },
     { "psyche", "Psyché noire", 190, 12, 6, 7, 140, 10, COUL(18, 14, 30), COUL(190, 200, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 4 : Vallée des Sources (v0.20)
+    { "goutte", "Goutte grise", 28, 9, 3, 6, 13, 0, COUL(110, 120, 116), COUL(200, 220, 210), M_RUEE | M_ONDE, false },
+    { "crapaud", "Crapaud de vase", 34, 10, 4, 6, 15, 11, COUL(80, 96, 70), COUL(230, 200, 90), M_RUEE | M_PIQUE, true },
+    { "libellule", "Libellule fanée", 20, 9, 2, 11, 11, 1, COUL(120, 130, 140), COUL(220, 240, 255), M_PIQUE | M_ORBE, false },
+    { "vasiere", "La Vasière", 130, 11, 5, 6, 75, 12, COUL(70, 76, 66), COUL(230, 220, 120), M_RUEE | M_ONDE | M_ORBE, true },
+    { "buveur", "Buveur de sources", 220, 13, 6, 7, 170, 13, COUL(50, 60, 70), COUL(160, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -98,6 +105,14 @@ static const Groupe GROUPES[] = {
     { "ombres", { "ombre_errante", "ombre_errante", NULL }, false },
     { "double", { "eclat", "double", "eclat" }, true },
     { "psyche", { "psyche", NULL, NULL }, true },
+    { "gouttes", { "goutte", "goutte", NULL }, false },
+    { "crapauds", { "crapaud", "goutte", NULL }, false },
+    { "libellules", { "libellule", "libellule", "libellule" }, false },
+    { "vallee", { "goutte", "libellule", NULL }, false },
+    { "bois_gris", { "crapaud", "libellule", NULL }, false },
+    { "temple_eaux", { "crapaud", "goutte", "libellule" }, false },
+    { "vasiere", { "goutte", "vasiere", "goutte" }, true },
+    { "buveur", { "buveur", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -115,6 +130,7 @@ static const ObjetCombat OBJETS[] = {
     { "Graine de nuage", 0, 8, false, false },
     { "Plume de vent", 0, 0, false, true },
     { "Thé d'argent", 15, 6, false, false },   // v0.19 : Cité des Reflets
+    { "Eau de source", 25, 0, false, false },   // v0.20 : Vallée des Sources
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -426,11 +442,17 @@ static void etoile(int x, int y)
         if (etoiles[i].t <= 0) { etoiles[i].t = 14; etoiles[i].x = x; etoiles[i].y = y; return; }
 }
 
+static u16 eclaircir_c(u16 c)
+{
+    int r = (c & 31) + 6, g = ((c >> 5) & 31) + 6, b = ((c >> 10) & 31) + 6;
+    return (r > 31 ? 31 : r) | ((g > 31 ? 31 : g) << 5) | ((b > 31 ? 31 : b) << 10) | 0x8000;
+}
+
 static int hauteur_vol(const Ennemi *e)
 {
     return e->t->forme == 1 || e->t->forme == 4 || e->t->forme == 8 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -519,6 +541,31 @@ static void dessiner_un_ennemi(Surface *s, int i)
             disque(s, x - 26 + ((horloge / 6 + k * 9) % 52), y + 30 - (k * 7) % 14, 5, 4, c1);
         surf_rect(s, x - 14, y + 32, 28, 6, c1);
         break;
+    case 11: { // crapaud de vase : gros corps, yeux sur le dessus, il gonfle sa gorge
+        int g = (horloge / 10) % 2 ? 2 : 0;
+        disque(s, x, y + 14, 16, 11, c1);
+        disque(s, x, y + 19, 10 + g, 6 + g, eclaircir_c(c1));
+        disque(s, x - 7, y + 3, 4, 4, c1); disque(s, x + 7, y + 3, 4, 4, c1);
+        surf_rect(s, x - 16, y + 22, 6, 4, c1); surf_rect(s, x + 10, y + 22, 6, 4, c1);
+        break;
+    }
+    case 12:  // la Vasière : monticule de vase qui ondule, avec des bulles
+        disque(s, x, y + 12, 30, 18 + ((horloge / 8) % 2), c1);
+        disque(s, x - 6, y - 2, 18, 14, c1);
+        for (int k = 0; k < 4; k++)
+            disque(s, x - 20 + k * 13, y + 4 - ((horloge / 3 + k * 7) % 20), 3, 3, eclaircir_c(c1));
+        surf_rect(s, x - 30, y + 26, 60, 4, c1);
+        break;
+    case 13:  // buveur de sources : grand serpent d'eau grise, enroulé
+        for (int k = 0; k < 5; k++)
+            disque(s, x - 18 + k * 9, y + 24 - (k % 2) * 4, 9, 7, k & 1 ? c1 : eclaircir_c(c1));
+        for (int k = 0; k < 6; k++) {
+            int o = ((horloge / 5 + k) % 4) - 2;
+            disque(s, x + 10 + o, y + 16 - k * 7, 8 - k / 2, 6, c1);
+        }
+        disque(s, x + 12, y - 28, 13, 10, c1);
+        surf_rect(s, x + 18, y - 22, 12, 3, eclaircir_c(c1));
+        break;
     default:
         disque(s, x, y + 6, 28, 28, c1);
         disque(s, x, y - 16, 15, 13, c1);
@@ -530,8 +577,9 @@ static void dessiner_un_ennemi(Surface *s, int i)
         disque(s, x, y + 6, 14, 12, c1);
         break;
     }
-    int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8 : 2);
-    int ex = f == 5 ? x - 18 : x;
+    int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
+                  : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : 2);
+    int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : x;
     surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
     surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
     if (e->affaibli > 0) surf_rect(s, x - 10, e->y + 6, 20, 2, COUL(120, 120, 255));

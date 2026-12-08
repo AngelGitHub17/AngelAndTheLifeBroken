@@ -1154,6 +1154,354 @@ CINEMATIQUES += [
 
 
 # --------------------------------------------------------------------------
+# v0.20 : histoire des mondes 1 et 2 (aspect : PROPOSITION)
+# --------------------------------------------------------------------------
+def ilot_flottant(t, sc, x, y, w, h, rnd, herbe=(110, 170, 110), roche=(120, 110, 130), maisons=0, moulin=False):
+    """Une île qui flotte : herbe sur le dessus, roche en pointe dessous."""
+    dessous = [(x - w / 2, y)] + [(x - w / 2 + w * k / 6, y + h * (0.4 + 0.6 * math.sin(k / 6 * math.pi)) + rnd.uniform(-2, 2))
+                                  for k in range(1, 6)] + [(x + w / 2, y)]
+    m = t.forme(dessous + [(x, y + h * 1.4)], roche, contour=(50, 40, 60), ep=0.5)
+    t.poser(t.couche_degrade(eclaircir(roche, 0.2), assombrir(roche, 0.6), y, y + h * 1.4), m, 0.7)
+    t.forme(lisse([(x - w / 2 - 1, y + 1), (x - w / 3, y - 3), (x + w / 3, y - 3), (x + w / 2 + 1, y + 1),
+                   (x, y + 3)], 6), herbe, contour=(40, 70, 40), ep=0.4)
+    for k in range(maisons):
+        hx = x - w / 3 + k * (w / 1.5) / max(1, maisons - 1 or 1)
+        t.forme([(hx - 4, y - 2), (hx + 4, y - 2), (hx + 4, y - 9), (hx - 4, y - 9)], (230, 220, 200),
+                contour=(70, 60, 60), ep=0.4)
+        t.forme([(hx - 5, y - 9), (hx + 5, y - 9), (hx, y - 14)], (90, 120, 180), contour=(40, 50, 80), ep=0.4)
+    if moulin:
+        mx = x + w / 4
+        t.forme([(mx - 3, y - 2), (mx + 3, y - 2), (mx + 2, y - 16), (mx - 2, y - 16)], (220, 210, 190),
+                contour=(70, 60, 60), ep=0.4)
+        for a in range(4):
+            ang = a * math.pi / 2 + 0.3
+            t.trait([(mx, y - 15), (mx + 11 * math.cos(ang), y - 15 + 11 * math.sin(ang))], (200, 180, 150), 1.4)
+
+
+def mer_de_nuages(t, y0, W, rnd, teinte=(236, 236, 246), ombre=(170, 176, 210)):
+    for rang in range(4):
+        y = y0 + rang * 14
+        x = -20
+        while x < W + 20:
+            r = rnd.uniform(12, 24)
+            t.ellipse(x, y + rnd.uniform(-3, 3), r * 1.4, r * 0.7, melange(teinte, ombre, rang / 4), contour=None)
+            x += r * 1.6
+
+
+def brumevent_archipel():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(7)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((120, 170, 230), (230, 236, 246), 0, 192), plein)
+    mer_de_nuages(t, 128, W, rnd)
+    # au loin : le temple sur la plus haute île, une tache noire à son sommet
+    ilot_flottant(t, sc, W * 0.72, 66, 60, 26, rnd, roche=(150, 145, 170))
+    tx, ty = W * 0.72, 64
+    t.forme([(tx - 14, ty), (tx + 14, ty), (tx + 12, ty - 22), (tx - 12, ty - 22)], (244, 244, 250),
+            contour=(80, 80, 110), ep=0.5)
+    for k in range(4):
+        t.forme([(tx - 11 + k * 7, ty - 2), (tx - 9 + k * 7, ty - 2), (tx - 9 + k * 7, ty - 20),
+                 (tx - 11 + k * 7, ty - 20)], (210, 214, 230), contour=None)
+    t.forme([(tx - 16, ty - 22), (tx + 16, ty - 22), (tx, ty - 34)], (230, 230, 240), contour=(80, 80, 110), ep=0.5)
+    tache = ellipse_pts(tx, ty - 40, 5, 6, 16)
+    mt = t.forme(tache, (26, 14, 40), contour=(120, 70, 180), ep=0.4)
+    t.lueur(tache, (110, 50, 170), 4, 0.9)
+    sc.marquer_lueur(mt.filter(ImageFilter.MaxFilter(7)))
+    # les îles de l'archipel, immobiles
+    ilot_flottant(t, sc, W * 0.18, 110, 70, 30, rnd, maisons=3, moulin=True)
+    ilot_flottant(t, sc, W * 0.45, 96, 44, 22, rnd, maisons=1)
+    ilot_flottant(t, sc, W * 0.92, 118, 40, 20, rnd, moulin=True)
+    ilot_flottant(t, sc, W * 0.32, 150, 54, 24, rnd)
+    # le cercle de runes, au premier plan, qui s'éteint
+    for k in range(8):
+        a = k * math.pi / 4
+        x, y = W * 0.32 + 14 * math.cos(a), 146 + 4 * math.sin(a)
+        m = t.masque(ellipse_pts(x, y, 1.6, 1.0, 8))
+        t.poser(t.couche_unie((150, 230, 255)), m)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(5)))
+    vignette(t, 0.3)
+    return sc, dict(pan=1, particules=PART_POUSSIERE, pulse=1)
+
+
+def brumevent_vent():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(12)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((90, 160, 240), (220, 236, 250), 0, 192), plein)
+    mer_de_nuages(t, 138, W, rnd)
+    ilot_flottant(t, sc, W * 0.5, 120, 150, 40, rnd, maisons=4, moulin=True)
+    ilot_flottant(t, sc, W * 0.12, 80, 40, 18, rnd, moulin=True)
+    ilot_flottant(t, sc, W * 0.88, 70, 44, 20, rnd, maisons=1)
+    # le vent revient : de longues traînées blanches
+    for k in range(9):
+        y = 30 + k * 13
+        pts = [(x, y + 5 * math.sin(x / 26 + k)) for x in range(-10, W + 10, 16)]
+        t.trait_effile(pts, (255, 255, 255), 1.6, 0.2, opacite=0.6)
+    # des cerfs-volants de toutes les couleurs
+    for k, coul in enumerate(((240, 90, 90), (250, 200, 70), (90, 170, 240), (140, 220, 120), (220, 120, 230))):
+        x, y = 30 + k * 48 + rnd.uniform(-8, 8), 26 + (k % 3) * 18
+        t.forme([(x, y - 7), (x + 5, y), (x, y + 8), (x - 5, y)], coul, contour=(60, 50, 60), ep=0.4)
+        t.trait([(x, y + 8), (x - 6, y + 20), (x + 2, y + 32), (x - 10, y + 60)], (90, 80, 90), 0.5)
+    vignette(t, 0.2)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def sapin_noir(t, x, base, h, c=(14, 18, 26)):
+    t.forme([(x - h * 0.28, base), (x + h * 0.28, base), (x, base - h)], c, contour=None)
+
+
+def cendrelune_nuit():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(21)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((10, 10, 30), (40, 36, 80), 0, 192), plein)
+    etoiles(t, 70, 110, graine=4)
+    lune = ellipse_pts(W * 0.18, 34, 14, 14, 32)
+    ml = t.forme(lune, (230, 230, 210), contour=None)
+    t.lueur(lune, (180, 180, 220), 8, 0.6)
+    sc.marquer_lueur(ml.filter(ImageFilter.MaxFilter(5)), 140)
+    # l'Arbre-Cendre, immense, au loin, avec le cristal noir dans sa couronne
+    ax, base = W * 0.66, 170
+    t.forme([(ax - 16, base), (ax + 16, base), (ax + 8, base - 70), (ax - 8, base - 70)], (40, 34, 40), contour=None)
+    for k in range(7):
+        a = -math.pi + k * math.pi / 6
+        t.trait([(ax, base - 66), (ax + 48 * math.cos(a), base - 70 + 30 * math.sin(a))], (40, 34, 40), 3)
+    for k in range(11):                          # couronne bosselée
+        ang = k / 11 * 2 * math.pi
+        t.ellipse(ax + 40 * math.cos(ang), base - 92 + 18 * math.sin(ang), 22, 16, (54, 50, 60), contour=None)
+    t.ellipse(ax, base - 92, 40, 22, (54, 50, 60), contour=None)
+    for k in range(40):                          # feuilles de cendre grise
+        x, y = ax + rnd.uniform(-50, 50), base - 92 + rnd.uniform(-24, 24)
+        t.ellipse(x, y, 3, 2, (90, 86, 96), contour=None, opacite=0.6)
+    cristal = [(ax, base - 120), (ax + 6, base - 108), (ax + 3, base - 100), (ax - 3, base - 100), (ax - 6, base - 108)]
+    mc = t.forme(cristal, (20, 10, 30), contour=(130, 70, 190), ep=0.5)
+    t.lueur(cristal, (110, 50, 170), 5, 0.9)
+    sc.marquer_lueur(mc.filter(ImageFilter.MaxFilter(7)))
+    # la forêt au premier plan et des lanternes éteintes
+    for k in range(26):
+        x = k * 13 + rnd.uniform(-4, 4)
+        sapin_noir(t, x, 192, rnd.uniform(40, 90))
+    for x in (40, 130, 250):
+        t.trait([(x, 192), (x, 150)], (30, 26, 30), 1.2)
+        t.forme([(x - 4, 150), (x + 4, 150), (x + 4, 140), (x - 4, 140)], (60, 56, 50), contour=(20, 18, 20), ep=0.4)
+    # une seule petite flamme : celle de Léo
+    fl = [(96, 168), (99, 160), (100, 152), (102, 160), (105, 168), (100, 172)]
+    mf = t.forme(fl, (255, 170, 60), contour=None)
+    t.lueur(fl, (255, 140, 40), 9, 0.9)
+    sc.marquer_lueur(mf.filter(ImageFilter.MaxFilter(9)))
+    vignette(t, 0.45)
+    return sc, dict(pan=1, particules=PART_ETINCELLES, pulse=2)
+
+
+def cendrelune_aube():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(33)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((120, 150, 220), (255, 200, 150), 0, 150), plein)
+    soleil = ellipse_pts(W * 0.5, 120, 26, 26, 32)
+    ms = t.forme(soleil, (255, 236, 170), contour=None)
+    t.lueur(soleil, (255, 190, 110), 12, 0.8)
+    sc.marquer_lueur(ms.filter(ImageFilter.MaxFilter(5)))
+    for k in range(7):                           # rayons entre les arbres
+        a = -1.2 + k * 0.4
+        ray = [(W * 0.5, 120), (W * 0.5 + 220 * math.sin(a) - 8, 120 + 220 * math.cos(a) * 0.4),
+               (W * 0.5 + 220 * math.sin(a) + 8, 120 + 220 * math.cos(a) * 0.4)]
+        t.poser(t.couche_unie((255, 230, 170)), t.masque(ray), 0.15)
+    # l'Arbre-Cendre reverdit : sa couronne se couvre de feuilles lumineuses
+    ax, base = W * 0.5, 192
+    t.forme([(ax - 14, base), (ax + 14, base), (ax + 7, base - 60), (ax - 7, base - 60)], (80, 60, 50), contour=None)
+    for k in range(11):
+        ang = k / 11 * 2 * math.pi
+        t.ellipse(ax + 42 * math.cos(ang), base - 82 + 18 * math.sin(ang), 24, 16, (60, 120, 70), contour=None)
+    t.ellipse(ax, base - 82, 44, 22, (66, 130, 76), contour=None)
+    for k in range(50):
+        x, y = ax + rnd.uniform(-56, 56), base - 82 + rnd.uniform(-24, 24)
+        m = t.masque(ellipse_pts(x, y, 2.4, 1.6, 8))
+        t.poser(t.couche_unie((200, 255, 160) if k % 3 else (255, 240, 150)), m, 0.9)
+        if k % 4 == 0:
+            sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    for k in range(22):
+        x = k * 12 + rnd.uniform(-4, 4)
+        if abs(x - ax) > 40:
+            sapin_noir(t, x, 192, rnd.uniform(40, 80), c=(30, 60, 50))
+    for x in (30, 220):                          # les lanternes rallumées
+        t.trait([(x, 192), (x, 154)], (50, 40, 30), 1.2)
+        lt = [(x - 4, 154), (x + 4, 154), (x + 4, 144), (x - 4, 144)]
+        m = t.forme(lt, (255, 210, 120), contour=(60, 40, 20), ep=0.4)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(7)))
+    vignette(t, 0.25)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+CINEMATIQUES += [
+    ("brumevent_archipel", brumevent_archipel, "Monde 1 : l'archipel sans vent (PROPOSITION)"),
+    ("brumevent_vent", brumevent_vent, "Monde 1 : le vent revient (PROPOSITION)"),
+    ("cendrelune_nuit", cendrelune_nuit, "Monde 2 : la nuit qui ne finit pas (PROPOSITION)"),
+    ("cendrelune_aube", cendrelune_aube, "Monde 2 : le soleil se lève sur Cendrelune (PROPOSITION)"),
+]
+
+
+# --------------------------------------------------------------------------
+# v0.20 : monde 4, la Vallée des Sources (aspect : PROPOSITION)
+# --------------------------------------------------------------------------
+def vallee(t, sc, W, rnd, vive):
+    """Deux montagnes, une falaise entre elles, un temple au bord de la falaise et sa
+    grande cascade ; au fond de la vallée, Clairefont. vive : eau bleue, sinon grise."""
+    eau = (120, 190, 240) if vive else (130, 136, 130)
+    eau_c = (230, 250, 255) if vive else (170, 174, 166)
+    herbe = (90, 170, 90) if vive else (120, 136, 110)
+    roche, roche_o = (120, 126, 146), (78, 84, 104)
+    # les deux montagnes (crêtes irrégulières, ombrées)
+    for (x0, x1, h, g) in ((-30, W * 0.48, 118, 3), (W * 0.52, W + 30, 128, 4)):
+        r = random.Random(g)
+        n = 9
+        crete = [(x0 + (x1 - x0) * k / n, 150 - h * math.sin(k / n * math.pi) ** 0.8 + r.uniform(-6, 6))
+                 for k in range(n + 1)]
+        m = t.forme([(x0, 150)] + crete + [(x1, 150)], roche, contour=None)
+        t.poser(t.couche_degrade(eclaircir(roche, 0.2), roche_o, 150 - h, 150), m, 0.8)
+        haut = min(crete, key=lambda p: p[1])
+        t.forme([(haut[0] - 10, haut[1] + 9), haut, (haut[0] + 10, haut[1] + 9)], (236, 240, 246), contour=None)
+    # la falaise du fond, entre les montagnes, et le temple posé dessus
+    cx = W * 0.5
+    fal = t.forme([(cx - 50, 150), (cx - 44, 92), (cx + 44, 92), (cx + 50, 150)], (104, 110, 128), contour=None)
+    t.poser(t.couche_degrade((136, 142, 160), (84, 90, 108), 92, 150), fal, 0.8)
+    t.forme([(cx - 20, 92), (cx + 20, 92), (cx + 20, 72), (cx - 20, 72)], (206, 210, 200), contour=(70, 80, 70), ep=0.5)
+    for k in range(4):
+        t.forme([(cx - 16 + k * 10, 90), (cx - 13 + k * 10, 90), (cx - 13 + k * 10, 74), (cx - 16 + k * 10, 74)],
+                (180, 186, 176), contour=None)
+    t.forme([(cx - 24, 72), (cx + 24, 72), (cx, 58)], (120, 160, 110) if vive else (130, 140, 120),
+            contour=(60, 70, 60), ep=0.5)
+    m = t.forme([(cx - 10, 92), (cx + 10, 92), (cx + 13, 150), (cx - 13, 150)], eau, contour=None, opacite=0.9)
+    t.poser(t.couche_degrade(eau_c, eau, 92, 150), m, 0.6)
+    for k in range(5):                           # filets d'eau dans la cascade
+        x = cx - 8 + k * 4
+        t.trait([(x, 94), (x + (k % 2), 148)], eau_c, 0.6, opacite=0.6)
+    if not vive:
+        cristal = [(cx, 76), (cx + 5, 83), (cx + 3, 90), (cx - 3, 90), (cx - 5, 83)]
+        mc = t.forme(cristal, (24, 14, 36), contour=(130, 70, 190), ep=0.5)
+        t.lueur(cristal, (110, 50, 170), 4, 0.9)
+        sc.marquer_lueur(mc.filter(ImageFilter.MaxFilter(7)))
+    # d'autres cascades sur les flancs des montagnes
+    for (x, y0) in ((W * 0.18, 96), (W * 0.32, 108), (W * 0.70, 104), (W * 0.84, 92)):
+        t.forme([(x - 2.5, y0), (x + 2.5, y0), (x + 3.5, 150), (x - 3.5, 150)], eau, contour=None, opacite=0.85)
+    # le fond de la vallée : prés, rivière, Clairefont
+    t.forme([(-10, 150), (W + 10, 150), (W + 10, 192), (-10, 192)], herbe, contour=None)
+    for k in range(30):                          # bosquets
+        x, y = rnd.uniform(0, W), rnd.uniform(152, 162)
+        t.ellipse(x, y, rnd.uniform(4, 8), 3.5, assombrir(herbe, 0.75), contour=None)
+    riv = lisse_ouvert([(cx, 150), (cx - 24, 164), (cx + 12, 178), (cx - 16, 192)], 8)
+    t.trait(riv, eau, 7)
+    for k in range(18):
+        x, y = rnd.uniform(0, W), rnd.uniform(160, 190)
+        c = (250, 220, 120) if (vive and k % 2) else (240, 160, 190) if vive else (150, 150, 130)
+        t.ellipse(x, y, 1.6, 1.2, c, contour=None)
+    for k in range(10):                          # les toits de mousse de Clairefont
+        x = W * 0.08 + k * 11 + (W * 0.5 if k > 4 else 0)
+        y = 172 + (k % 3) * 3
+        t.forme([(x - 5, y), (x + 5, y), (x + 5, y - 7), (x - 5, y - 7)], (220, 210, 190), contour=(70, 60, 50), ep=0.4)
+        t.forme([(x - 6, y - 7), (x + 6, y - 7), (x, y - 13)], (90, 140, 80) if vive else (110, 120, 100),
+                contour=(40, 60, 40), ep=0.4)
+
+
+def sources_vallee():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(51)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((150, 160, 170), (210, 214, 206), 0, 150), plein)
+    vallee(t, sc, W, rnd, vive=False)
+    vignette(t, 0.4)
+    return sc, dict(pan=1, particules=PART_POUSSIERE, pulse=1)
+
+
+def sources_cerf():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(52)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((40, 70, 60), (90, 130, 100), 0, 192), plein)
+    for k in range(14):                          # le bois, en arrière-plan
+        x = k * 20 + rnd.uniform(-6, 6)
+        t.forme([(x - 6, 192), (x + 6, 192), (x + 3, 40), (x - 3, 40)], (30, 50, 40), contour=None)
+    # le cerf blanc, debout de profil, ses bois dorés qui brillent
+    blanc, ombre_c, trait_c = (242, 242, 234), (206, 206, 198), (110, 110, 100)
+    cx, base = 116, 176
+    for (dx, k) in ((-30, 0), (-20, 1), (22, 0), (32, 1)):     # pattes fines
+        c = ombre_c if k else blanc
+        t.forme([(cx + dx - 3, base - 40), (cx + dx + 3, base - 40), (cx + dx + 2, base - 18),
+                 (cx + dx + 1.5, base), (cx + dx - 1.5, base), (cx + dx - 2, base - 18)], c, contour=trait_c, ep=0.5)
+    corps = lisse([(cx - 40, base - 52), (cx - 10, base - 60), (cx + 26, base - 58), (cx + 42, base - 46),
+                   (cx + 36, base - 34), (cx, base - 32), (cx - 36, base - 36)], 8)
+    m = t.forme(corps, blanc, contour=trait_c, ep=0.6)
+    t.poser(t.couche_degrade(blanc, ombre_c, base - 60, base - 32), m, 0.6)
+    t.forme([(cx - 42, base - 52), (cx - 48, base - 58), (cx - 44, base - 46)], blanc, contour=trait_c, ep=0.4)   # queue
+    cou = lisse([(cx + 26, base - 56), (cx + 40, base - 96), (cx + 52, base - 94), (cx + 44, base - 48)], 8)
+    t.forme(cou, blanc, contour=trait_c, ep=0.6)
+    tete = lisse([(cx + 40, base - 100), (cx + 52, base - 106), (cx + 70, base - 96), (cx + 72, base - 90),
+                  (cx + 54, base - 88)], 8)
+    t.forme(tete, blanc, contour=trait_c, ep=0.6)
+    t.forme([(cx + 44, base - 104), (cx + 38, base - 112), (cx + 48, base - 106)], ombre_c, contour=trait_c, ep=0.4)
+    t.ellipse(cx + 56, base - 98, 1.8, 1.6, (30, 30, 30), contour=None)
+    t.ellipse(cx + 71, base - 92, 1.2, 1.0, (60, 50, 50), contour=None)
+    bois = []
+    for side in (-1, 1):                         # les bois, ramifiés
+        x0, y0 = cx + 50 + side * 2, base - 106
+        tronc = [(x0, y0), (x0 + side * 4 - 2, y0 - 14), (x0 + side * 10 - 4, y0 - 28), (x0 + side * 12 - 6, y0 - 40)]
+        t.trait(tronc, (250, 210, 90), 2.2)
+        for (i, l) in ((1, 9), (2, 8), (3, 6)):
+            px, py = tronc[i]
+            t.trait([(px, py), (px + side * l, py - 6)], (250, 210, 90), 1.6)
+        bois += tronc
+    t.lueur(bois, (255, 220, 120), 6, 0.7)
+    sc.marquer_lueur(t.masque(ellipse_pts(cx + 50, base - 130, 26, 20, 20)))
+    for k in range(20):
+        x, y = rnd.uniform(70, 190), rnd.uniform(90, 180)
+        m = t.masque(ellipse_pts(x, y, 1.4, 1.4, 8))
+        t.poser(t.couche_unie((170, 255, 190)), m, 0.9)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def sources_renouveau():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(53)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((110, 180, 250), (230, 246, 255), 0, 150), plein)
+    vallee(t, sc, W, rnd, vive=True)
+    # un arc-en-ciel au-dessus de la grande cascade
+    for k, c in enumerate(((240, 90, 90), (250, 170, 70), (250, 230, 90), (110, 210, 110), (90, 160, 240), (150, 110, 220))):
+        arc = ellipse_pts(W * 0.5, 120, 96 - k * 3, 76 - k * 3, 40, a0=math.pi, a1=2 * math.pi)
+        t.trait(arc, c, 2.2, opacite=0.45)
+    for k in range(24):                          # des gouttes qui scintillent
+        x, y = rnd.uniform(W * 0.35, W * 0.65), rnd.uniform(90, 150)
+        m = t.masque(ellipse_pts(x, y, 1.2, 1.2, 8))
+        t.poser(t.couche_unie((255, 255, 255)), m)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.2)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("sources_vallee", sources_vallee, "Monde 4 : la vallée grise (PROPOSITION)"),
+    ("sources_cerf", sources_cerf, "Monde 4 : le Cerf des sources (PROPOSITION)"),
+    ("sources_renouveau", sources_renouveau, "Monde 4 : la Source-Mère jaillit (PROPOSITION)"),
+]
+
+
+# --------------------------------------------------------------------------
 # Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
 # les lueurs qui pulseront dans le jeu
 # --------------------------------------------------------------------------
@@ -1215,14 +1563,14 @@ def ecrire(resultats):
     for i, (nom, leg, W, data, pal, ap, prm) in enumerate(resultats):
         c.append("static const unsigned short cine_pal_%d[256] = { %s };" % (
             i, ", ".join("0x%04X" % rgb15(x) for x in pal)))
-        c.append("static const unsigned char cine_img_%d[%d] = {" % (i, len(data)))
-        for k in range(0, len(data), 64):
-            c.append("    " + ",".join(str(v) for v in data[k:k + 64]) + ",")
-        c.append("};")
+        # v0.20 : l'image va dans NitroFS (nitrofs/cine/NOM.bin), lue au moment voulu
+        import assets
+        os.makedirs(os.path.join(RACINE, "nitrofs", "cine"), exist_ok=True)
+        assets.ecrire_si_change(os.path.join(RACINE, "nitrofs", "cine", nom + ".bin"), bytes(data))
     c.append("const CinematiqueDonnees cinematiques[%d] = {" % len(resultats))
     for i, (nom, leg, W, data, pal, ap, prm) in enumerate(resultats):
-        c.append('    { "%s", %d, cine_img_%d, cine_pal_%d, %d, %d, %d },' % (
-            nom, W, i, i, prm["pan"], prm["particules"], prm["pulse"]))
+        c.append('    { "%s", %d, "nitro:/cine/%s.bin", cine_pal_%d, %d, %d, %d },' % (
+            nom, W, nom, i, prm["pan"], prm["particules"], prm["pulse"]))
     c += ["};", "const int cinematiques_nb = %d;" % len(resultats)]
     h = ["// Généré automatiquement par outils/cinematiques.py — ne pas modifier",
          "#pragma once", "",
@@ -1230,7 +1578,7 @@ def ecrire(resultats):
          "typedef struct {",
          "    const char *nom;",
          "    int largeur;                 // 256, ou plus pour un panoramique",
-         "    const unsigned char *image;  // largeur x 192, 8 bits",
+         "    const char *fichier;         // v0.20 : image dans NitroFS (largeur x 192, 8 bits)",
          "    const unsigned short *palette; // 0-223 : image, 224-255 : lueurs animées",
          "    int panoramique, particules, pulsation;",
          "} CinematiqueDonnees;",
@@ -1269,7 +1617,9 @@ if __name__ == "__main__":
             h.update(open(os.path.join(ICI, f), "rb").read())
         marque = os.path.join(GEN, "cinematiques.empreinte")
         if (os.path.exists(marque) and open(marque).read() == h.hexdigest()
-                and os.path.exists(os.path.join(GEN, "cinematiques.c"))):
+                and os.path.exists(os.path.join(GEN, "cinematiques.c"))
+                and os.path.exists(os.path.join(RACINE, "nitrofs", "cine"))
+                and len(os.listdir(os.path.join(RACINE, "nitrofs", "cine"))) == len(CINEMATIQUES)):
             sys.exit(0)
         ecrire(generer())
         open(marque, "w").write(h.hexdigest())

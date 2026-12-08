@@ -1,0 +1,25 @@
+# Monde 4 — Vallée des Sources : 5. Intérieur — l'auberge de la Goutte d'Or
+# PROPOSITION de Claude (détails à valider).
+# piece: Auberge de la Goutte d'Or ; 8 ; 9
+lieu: Sources — Auberge de la Goutte d'Or
+theme sources
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 sources_clairefont auberge
+pnj rosine P_HABITANT 8 3 bas evenement sr_rosine_ev
+pnj voyageur P_HABITANT 5 7 gauche parler sr_voyageur
+panneau 3 4 sr_table_auberge
+coffre auberge_s 14 8 sr_coffre_auberge Eau de source
+
+== grille
+################
+##j##########j##
+#ommmmmmmmmmmmo#
+#mmmmmmmmmmmmmm#
+#mmTTmmmmmmTTmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#mmTmmmmmmmmTmm#
+#mmmmmmmmmmmmmc#
+#mmmmmmmmmmmmmm#
+########O#######

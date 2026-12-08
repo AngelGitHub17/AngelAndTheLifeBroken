@@ -1,5 +1,7 @@
 #include <string.h>
 #include "portrait.h"
+#include "fichiers.h"
+#include <string.h>
 #include "ui.h"
 
 int portrait_expression(const char *n)
@@ -32,6 +34,25 @@ static void blit(Surface *s, int x, int y, const unsigned char *src, int w, int 
     }
 }
 
+// v0.20 : les images de base sont lues dans NitroFS ; on en garde 4 en mémoire
+// (les dialogues alternent souvent entre deux ou trois personnages)
+static const unsigned char *portrait_base(Personnage p, int expr)
+{
+    enum { NB_CACHE = 4, TAILLE = PORTRAIT_T * PORTRAIT_T };
+    static unsigned char cache[NB_CACHE][TAILLE];
+    static int cle[NB_CACHE] = { -1, -1, -1, -1 }, age[NB_CACHE], horloge;
+    int k = (int)p * PORTRAIT_EXPR + expr, vieux = 0;
+    for (int i = 0; i < NB_CACHE; i++) {
+        if (cle[i] == k) { age[i] = ++horloge; return cache[i]; }
+        if (age[i] < age[vieux]) vieux = i;
+    }
+    if (!fichier_lire_morceau("nitro:/portraits.bin", (long)k * TAILLE, cache[vieux], TAILLE))
+        memset(cache[vieux], 0, TAILLE);
+    cle[vieux] = k;
+    age[vieux] = ++horloge;
+    return cache[vieux];
+}
+
 void portrait_dessiner(Surface *s, int x, int y, Personnage p, int expr, int yeux,
                        int bouche, int dy)
 {
@@ -42,7 +63,7 @@ void portrait_dessiner(Surface *s, int x, int y, Personnage p, int expr, int yeu
                     COUL(255, 226, 140), COUL(170, 120, 50));
     // respiration : l'image monte d'un pixel, la ligne du bas se répète
     const unsigned short *pal = portraits_pal[p];
-    const unsigned char *b = portraits_base[p][expr];
+    const unsigned char *b = portrait_base(p, expr);
     blit(s, x, y, b + dy * T, T, T - dy, pal);
     if (dy)
         blit(s, x, y + T - 1, b + (T - 1) * T, T, 1, pal);

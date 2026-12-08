@@ -218,6 +218,10 @@
 == cl_cime_arrivee
 [] La cime de l'Arbre-Cendre. Là-haut, quelque chose avale la lumière des braseros.
 [Angel|inquiet] La deuxième ancre. Et sa gardienne.
+[] Une à une, les flammes des braseros pâlissent, aspirées vers le haut. Bientôt, il ne reste qu'une lumière : la petite flamme dans la main de Léo.
+[Léo|inquiet] Elle… elle tire sur ma flamme. Je la sens partir.
+[Élina] Léo. On est là.
+[Léo] …Tant que je brûle, vous voyez où vous mettez les pieds. Alors je brûle.
 [Xavier] Soignez-vous au cristal. Elle ne nous laissera pas de répit.
 
 == cl_porte_braise
@@ -244,6 +248,8 @@
 == cl_fete
 [] À Lueurval, le soleil se lève pour la première fois depuis des jours. Toutes les lanternes brûlent quand même, pour la fête.
 [Veilleur Ambroise] La nuit est finie ! Voyageurs, Cendrelune ne vous oubliera jamais.
+[Petit Tim|sourire] Léo ! Regarde ! J'ai allumé ma lanterne tout seul ! Je n'ai même pas eu peur !
+[Léo|sourire] Pas mal du tout. Tu feras un super Veilleur.
 [Léo|sourire] Si vous avez encore besoin de quelqu'un pour allumer vos feux… vous savez où me trouver.
 
 == cl_fin_partie
@@ -310,6 +316,10 @@
 == cl_selene
 [Ermite Sélène] Vous marchez sous la lune comme si elle vous appartenait. Asseyez-vous, voyageurs.
 [Ermite Sélène] Avant l'ancre, la lune venait seulement la nuit. Maintenant, elle ne s'en va plus.
+[Ermite Sélène] Connaissez-vous la légende du premier Veilleur ? Une nuit sans fin, déjà, il y a très longtemps. Toute la forêt avait peur.
+[Ermite Sélène] Un enfant a trouvé une braise tombée du ciel. Il l'a mise dans une lanterne, et il a marché toute la nuit pour que chacun puisse y rallumer sa flamme.
+[Ermite Sélène] Au matin, on l'a appelé le premier Veilleur. Il disait : « Une petite flamme ne chasse pas la nuit. Mais elle montre qu'on peut y marcher. »
+[Léo] …Elle me plaît, votre légende.
 
 == cl_f6_question
 [Ermite Sélène] Dis-moi : plus on en fait, moins on l'entend. Qu'est-ce que c'est ?
@@ -420,3 +430,42 @@
 
 == cl_coffre_branches_2
 [] Dans le coffre, une plume de vent, accrochée aux branches.
+
+# =============================================================================
+#  v0.20 — L'histoire de Cendrelune (PROPOSITION)
+#  Demande de DidiKaria (8/12) : « que les 2 autres mondes puissent avoir aussi
+#  une histoire ». Fil rouge : Léo, la petite flamme du groupe, dans une forêt où
+#  quelque chose dévore la lumière. La légende du premier Veilleur.
+# =============================================================================
+== cl_arrivee_cine
+[] Une forêt immense, sous une lune qui ne se couche plus. Les lanternes des chemins sont toutes éteintes.
+[] Au loin, au-dessus des arbres, la couronne grise de l'Arbre-Cendre. Dans ses branches, un cristal noir boit la lumière des étoiles.
+[] Au milieu de tout ce noir, une seule petite flamme s'allume. Celle de Léo.
+
+== cl_veillee
+[] Ce soir-là, le groupe s'assoit autour du Grand Feu de Lueurval. Les Veilleurs, rassurés, sont allés dormir pour la première fois depuis des jours.
+[] Le petit Tim, lui, ne dort pas. Il s'est faufilé près de Léo.
+[Petit Tim] Tu n'as jamais peur du noir, toi ? Avec ton feu ?
+[Léo] Moi ? Jamais ! …Bon. Un peu. Tout le monde a un peu peur du noir.
+[Petit Tim|surpris] Même toi ?
+[Léo] Même moi. C'est pour ça que j'ai appris à faire du feu. Regarde : tu tends la main, comme ça…
+[] Une minuscule flamme danse un instant au bout des doigts de Léo, puis s'éteint.
+[Petit Tim|sourire] Encore !
+[Soren] Il te faudra plus qu'une flammèche contre ce qui vit dans l'arbre.
+[Léo] …Je sais. Et si ma flamme ne suffisait pas, là-haut ? Si cette chose l'avale, comme elle avale les lanternes ?
+[Élina] Alors on la rallumera. Tous ensemble.
+[Xavier] Le feu, Léo, ce n'est pas une question de taille. Une braise, bien gardée, rallume toute une forêt.
+[Noam] …Et le noir, ce n'est pas si terrible. Quand on n'y est pas seul.
+[Seth|sourire] Notre petite ombre qui console notre petit feu follet. Je devrais écrire tout ça.
+[Léo|sourire] Toi, tu n'écris rien, tu te moques.
+[Angel] Dormez. L'Arbre-Cendre nous attend.
+
+== cl_aube
+[] La lumière avalée par la Dévoreuse s'échappe de la cime et retombe sur la forêt comme une pluie d'étincelles.
+[] Pour la première fois depuis des jours, le soleil se lève sur Cendrelune. Les feuilles grises de l'Arbre-Cendre reverdissent, une à une.
+
+== cl_leo_flamme
+[Léo] J'ai eu peur que ma flamme ne suffise pas.
+[Xavier] Elle a suffi.
+[Léo|sourire] …Ouais. Elle a suffi.
+[Angel|sourire] Le premier Veilleur aurait été fier de toi.

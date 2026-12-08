@@ -12,7 +12,7 @@
 
 typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
 
-enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUNE, THEME_REFLETS };
+enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUNE, THEME_REFLETS, THEME_SOURCES };
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -103,6 +103,11 @@ typedef struct {
     int nb_prismes, nb_cibles;
     struct { int x, y, dir; } prismes[4];
     struct { int x, y; char id[16]; char evenement[NOM_MAX]; } cibles[4];
+    // v0.20 : Vallée des Sources — rochers à pousser sur des plaques
+    //   plaques ID EVENEMENT : quand il ne reste plus de plaque libre (« 9 »),
+    //                          drapeau plaques_ID + événement
+    //   sol_rocher C         : case laissée derrière un rocher poussé (« , » par défaut)
+    char plaques_id[16], plaques_evenement[NOM_MAX], sol_rocher;
 } Carte;
 
 // Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont

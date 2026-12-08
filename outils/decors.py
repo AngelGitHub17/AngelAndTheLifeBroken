@@ -80,6 +80,9 @@ R = {
     "ombre": [(14, 6, 24), (36, 12, 56), (64, 24, 98), (104, 48, 146), (156, 94, 200)],
     "marais": [(10, 24, 30), (16, 38, 44), (26, 56, 60), (44, 84, 80), (90, 140, 120)],
     "luciole": [(120, 160, 60), (180, 220, 90), (230, 255, 150), (255, 255, 220)],
+    # v0.20 : Vallée des Sources
+    "mousse": [(34, 60, 40), (52, 90, 52), (78, 124, 66), (112, 160, 84), (156, 196, 112)],
+    "vase": [(56, 62, 58), (80, 88, 82), (104, 112, 104), (132, 140, 130), (170, 176, 166)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -130,6 +133,10 @@ NOMS = [
     "R_MUR_MIROIR", "R_MUR_FENETRE", "R_MAISON", "R_MAISON_FEN", "R_TOIT", "R_TOIT_BAS",
     "R_REVERBERE", "R_MIROIR_SL", "R_MIROIR_BS", "R_PRISME", "R_CIBLE", "R_CIBLE_ON",
     "R_RAYON_H", "R_RAYON_V", "R_RAYON_EAU_H", "R_RAYON_EAU_V", "R_VOILE", "R_OMBRE_PERDUE",
+    # v0.20 : monde 4, la Vallée des Sources (thème « sources »)
+    "S_CASCADE_1", "S_CASCADE_2", "S_EAU_GRISE", "S_SOURCE_TARIE", "S_SOURCE_VIVE", "S_ROCHER",
+    "S_PLAQUE", "S_PLAQUE_ROCHER", "S_ROSEAUX", "S_MUR_FACE", "S_MUR_DESSUS", "S_SOL_1", "S_SOL_2",
+    "S_TOIT", "S_TOIT_BAS", "S_CERF",
 ]
 
 
@@ -1888,6 +1895,139 @@ def r_ombre_perdue(fond):
 
 
 # --------------------------------------------------------------------------
+# v0.20 : la Vallée des Sources — cascades, eau grise, pierres moussues
+# --------------------------------------------------------------------------
+def s_sol(graine):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "roche", 3 if (x * 5 + y * 3 + graine) % 7 else 2)
+    for x in range(16):                       # dalles irrégulières
+        t.met(x, (7 + graine) % 16, "roche", 1)
+    for y in range(16):
+        t.met((5 + graine * 3) % 16, y, "roche", 1)
+    for _ in range(10):                       # mousse entre les dalles
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "mousse", g.randrange(1, 4))
+    return t
+
+
+def s_eau_grise(graine=0):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "vase", 1 if (x * 3 + y + graine) % 11 else 0)
+    for (x, y) in ((3, 4), (10, 9), (6, 13)):
+        t.met(x, y, "vase", 3); t.met(x + 1, y, "vase", 2)
+    return t
+
+
+def s_cascade(phase):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (y + phase * 4 + (x * 7) % 5) % 8
+            t.met(x, y, "eau", 4 if v == 0 else 3 if v < 3 else 2)
+    for x in (0, 15):
+        for y in range(16):
+            t.met(x, y, "roche", 2)
+    return t
+
+
+def s_bassin(vive):
+    t = herbe(141)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 7) ** 2 + ((y - 8) / 6) ** 2
+            if d < 1:
+                t.met(x, y, "roche", 2 if d > 0.6 else 1)
+            if d < 0.55:
+                if vive:
+                    t.met(x, y, "eau", 4 if (x + y) % 5 == 0 else 3)
+                else:
+                    t.met(x, y, "vase", 0 if (x * y) % 4 else 1)
+    if vive:
+        for (x, y) in ((7, 3), (8, 2), (6, 1)):
+            t.met(x, y, "eau", 4)
+    return t
+
+
+def s_rocher(fond, plaque=False):
+    t = fond.copie()
+    if plaque:
+        t.rect(1, 1, 14, 14, "or", 1)
+        t.rect(2, 2, 13, 13, "or", 2)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 6.5) ** 2 + ((y - 8.5) / 6) ** 2
+            if d < 1:
+                t.met(x, y, "roche", 3 if (x < 8 and y < 8) else 2 if d < 0.7 else 1)
+    t.met(5, 5, "roche", 4); t.met(6, 4, "roche", 4)
+    for (x, y) in ((9, 3), (10, 4), (4, 11)):
+        t.met(x, y, "mousse", 3)
+    return t
+
+
+def s_plaque(fond):
+    t = fond.copie()
+    t.rect(2, 2, 13, 13, "or", 1)
+    t.rect(3, 3, 12, 12, "or", 3)
+    t.rect(5, 5, 10, 10, "or", 2)
+    return t
+
+
+def s_roseaux():
+    t = s_eau_grise(3)
+    for k in range(6):
+        x = 2 + k * 2
+        h = 8 + (k * 5) % 6
+        for y in range(16 - h, 16):
+            t.met(x, y, "mousse", 2 if y > 10 else 3)
+        t.met(x, 16 - h - 1, "bois", 2)
+    return t
+
+
+def s_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            rang = y // 5
+            joint = y % 5 == 0 or (x + rang * 6) % 9 == 0
+            t.met(x, y, "roche", 1 if joint else 2 if y % 5 > 2 else 3)
+    for (x, y) in ((2, 1), (3, 1), (9, 6), (10, 6), (13, 11), (5, 12)):
+        t.met(x, y, "mousse", 2); t.met(x, y + 1, "mousse", 1)
+    return t
+
+
+def s_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "mousse", 2 if (x + y * 3) % 5 else 1)
+    for x in range(16):
+        t.met(x, 15, "roche", 3); t.met(x, 14, "mousse", 3)
+    return t
+
+
+def s_cerf():
+    """Le Cerf des sources, couché dans l'herbe, fatigué (blanc, bois dorés)."""
+    t = herbe(143)
+    for y in range(16):
+        for x in range(16):
+            if ((x - 8) / 6.5) ** 2 + ((y - 11) / 3.5) ** 2 < 1:       # le corps couché
+                t.met(x, y, "creme", 4 if y < 11 else 3)
+    for y in range(4, 10):                                          # le cou et la tête
+        t.met(4, y, "creme", 4); t.met(5, y, "creme", 4)
+    t.rect(2, 3, 5, 5, "creme", 4)
+    t.met(2, 4, "noir", 0)                                          # l'œil, mi-clos
+    for (x, y) in ((4, 2), (5, 1), (6, 0), (3, 1), (2, 0), (6, 2), (7, 1)):   # les bois
+        t.met(x, y, "or", 3)
+    t.rect(1, 14, 14, 14, "mousse", 1)
+    return t
+
+
+# --------------------------------------------------------------------------
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -2051,6 +2191,21 @@ def main():
     tuiles["R_RAYON_EAU_V"] = r_rayon(True, r_eau(1))
     tuiles["R_VOILE"] = r_voile()
     tuiles["R_OMBRE_PERDUE"] = r_ombre_perdue(RP)
+    # Monde 4 : Vallée des Sources
+    SS = s_sol(1)
+    tuiles["S_CASCADE_1"], tuiles["S_CASCADE_2"] = s_cascade(0), s_cascade(1)
+    tuiles["S_EAU_GRISE"] = s_eau_grise()
+    tuiles["S_SOURCE_TARIE"], tuiles["S_SOURCE_VIVE"] = s_bassin(False), s_bassin(True)
+    tuiles["S_ROCHER"] = s_rocher(SS)
+    tuiles["S_PLAQUE"] = s_plaque(SS)
+    tuiles["S_PLAQUE_ROCHER"] = s_rocher(SS, plaque=True)
+    tuiles["S_ROSEAUX"] = s_roseaux()
+    tuiles["S_MUR_FACE"] = s_mur_face()
+    tuiles["S_MUR_DESSUS"] = s_mur_dessus()
+    tuiles["S_SOL_1"], tuiles["S_SOL_2"] = SS, s_sol(2)
+    tuiles["S_TOIT"] = teinter(toit(False), {"toit": "mousse"})
+    tuiles["S_TOIT_BAS"] = teinter(toit(True), {"toit": "mousse"})
+    tuiles["S_CERF"] = s_cerf()
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

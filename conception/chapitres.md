@@ -62,7 +62,7 @@ marquant clairement ce que je propose.
 1. Archipel de Brumevent (Kaël) — **en jeu depuis la v0.14** (donjon : le Temple des Quatre Vents, v0.16)
 2. Forêt de Cendrelune (Léo) — **en jeu depuis la v0.17** (avec son donjon, l'Arbre-Cendre)
 3. Cité des Reflets (Noam) — **en jeu depuis la v0.19** (15 cartes, donjon : le Palais des Glaces ; détail : conception/monde3_reflets.md)
-4. Vallée des Sources (Élina)
+4. Vallée des Sources (Élina) — **en jeu depuis la v0.20** (15 cartes, donjon : le Temple de la Cascade ; détail : conception/monde4_sources.md)
 5. Forges de Basalte (Soren)
 6. Plateau des Orages (Seth)
 7. Bastion des Remparts (Elior)

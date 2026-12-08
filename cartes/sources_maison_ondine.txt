@@ -1,0 +1,24 @@
+# Monde 4 — Vallée des Sources : 4. Intérieur — la maison de Mère Ondine
+# PROPOSITION de Claude (détails à valider).
+# piece: Maison de Mère Ondine ; 7 ; 8
+lieu: Sources — Maison de Mère Ondine
+theme sources
+ambiance poussiere
+entree dehors 7 8 haut
+sortie 7 9 sources_clairefont ondine
+pnj ondine P_HABITANT 9 4 gauche evenement sr_ondine_ev
+panneau 1 2 sr_livres_ondine
+panneau 6 4 sr_carte_vallee
+coffre ondine 2 7 sr_coffre_ondine Eau de source
+
+== grille
+##############
+##j########j##
+#eemmmmmmmmmv#
+#mmmmmmmmmmmm#
+#mmmmmTTmmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmLm#
+#mcmmmmmmmmlm#
+#mmmmmmmmmmmm#
+#######O######

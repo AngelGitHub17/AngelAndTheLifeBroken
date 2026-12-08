@@ -34,6 +34,7 @@ si moulin_venteclair tuile 15 2 :
 si moulin_venteclair tuile 16 2 :
 si moulin_venteclair tuile 15 3 :
 si moulin_venteclair tuile 16 3 :
+si moulin_ilots si_pas ancre_1 si_pas veillee_brumevent au_chargement brumevent_veillee
 si ancre_1 si_pas brumevent_fete_vue au_chargement brumevent_fete
 pnj doyenne P_HABITANT 9 10 bas evenement bv_doyenne_ev
 pnj tobias P_HABITANT 12 10 bas evenement bv_tobias_ev

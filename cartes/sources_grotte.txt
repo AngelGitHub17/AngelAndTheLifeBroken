@@ -1,0 +1,44 @@
+# Monde 4 — Vallée des Sources : 9. La Grotte aux Fontaines
+# PROPOSITION de Claude (détails à valider).
+# piece: Grotte ; 12 ; 17
+# piece: Salle aux fontaines ; 12 ; 0
+lieu: Sources — Grotte aux Fontaines
+theme sources
+ambiance lucioles
+au_chargement sr_grotte_ev
+entree riviere 12 15 haut
+sortie 12 16 sources_riviere grotte
+plaques grotte sr_plaques_grotte
+sol_rocher ,
+si plaques_grotte tuile 8 12 ,
+si plaques_grotte tuile 16 12 ,
+si plaques_grotte tuile 6 10 !
+si plaques_grotte tuile 18 10 !
+si plaques_grotte tuile 12 8 O
+source grotte 12 4 sr_source_grotte sr_source_vive
+si source_grotte tuile 12 4 ?
+examiner 2 10 sr_plaque_grotte
+coffre grotte_hamecon 5 3 sr_coffre_hamecon Hameçon d'argent
+coffre grotte_tresor 19 3 sr_coffre_grotte Plume de vent
+rencontre 4 13 gouttes
+rencontre 20 12 crapauds
+
+== grille
+##########################
+##########################
+#,,,,,,,,[,,,,,[,,,,,,,,,#
+#,,,,c,,,,,,,,,,,,,c,,,,,#
+#,,,,,,,,,,,",,,,,,,,,,,,#
+#,,[,,,,,,,,,,,,,,,,,[,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############D#############
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,q,,,9,,,,,,,,,,,9,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,S,,#
+#,,,,,,,0,,,,,,,0,,,,,,,,#
+####,,,,,,,,,,,,,,,,,,####
+####,,,,,,,,,,,,,,,,,,####
+####,,,,,,,,,,,,,,,,,,####
+#,,,,,,,,,,,O,,,,,,,,,,,,#
+##########################

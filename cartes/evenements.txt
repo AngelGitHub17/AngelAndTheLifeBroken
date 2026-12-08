@@ -333,18 +333,28 @@ aller brumevent_quai arrivee
 == brumevent_arrivee
 si_pas vu_brumevent
 attendre 20
+cinematique brumevent_archipel
+dialogue bv_arrivee_cine
+fin_cinematique
 dialogue bv_arrivee
 drapeau vu_brumevent
 
 == brumevent_ilots_arrivee
 si_pas vu_ilots
 dialogue bv_ilots_arrivee
+dialogue bv_kael_doute
 drapeau vu_ilots
 
 == brumevent_temple_arrivee
 si_pas vu_temple
 dialogue bv_temple_arrivee
+dialogue bv_fresque_vents
 drapeau vu_temple
+
+== brumevent_veillee
+si_pas veillee_brumevent
+drapeau veillee_brumevent
+dialogue bv_veillee
 
 == brumevent_courants_arrivee
 si_pas vu_courants
@@ -525,6 +535,10 @@ flash
 tuile 11 3 -
 drapeau ancre_1
 dialogue bv_ancre_detruite
+cinematique brumevent_vent
+dialogue bv_vent_revient
+fin_cinematique
+dialogue bv_brise
 flash
 aller brumevent_village fete
 
@@ -913,6 +927,10 @@ flash
 tuile 11 3 -
 drapeau ancre_2
 dialogue cl_ancre_detruite
+cinematique cendrelune_aube
+dialogue cl_aube
+fin_cinematique
+dialogue cl_leo_flamme
 flash
 aller cendrelune_lueurval fete
 
@@ -982,8 +1000,16 @@ dialogue_selon choix_f5 cl_f5_bravo bv_enigme_rate
 == cl_arrivee
 si_pas vu_cendrelune
 attendre 20
+cinematique cendrelune_nuit
+dialogue cl_arrivee_cine
+fin_cinematique
 dialogue cl_arrivee
 drapeau vu_cendrelune
+
+== cl_veillee_ev
+si_pas veillee_cendrelune
+drapeau veillee_cendrelune
+dialogue cl_veillee
 
 == cl_racines_arrivee
 si_pas vu_racines
@@ -1423,3 +1449,298 @@ drapeau reflets_fete_vue
 objet Dessin de Lison
 dialogue rf_fin_partie
 # === fin du monde 3 (généré) ===
+
+# === Monde 4 : Vallée des Sources (généré par outils/construire_sources.py) ===
+== sr_source_cercle
+remplacer ; ~
+tuile 15 9 ?
+dialogue sr_source_cercle_soignee
+
+== sr_ronces_nord
+tuile 15 2 ,
+tuile 16 2 ,
+dialogue sr_ronces_brulees
+
+== sr_source_nino
+dialogue sr_nino_soigne
+drapeau nino_gueri
+
+== sr_source_riviere
+remplacer ; ~
+tuile 13 13 =
+tuile 14 13 =
+tuile 15 13 =
+tuile 16 13 =
+tuile 13 14 =
+tuile 14 14 =
+tuile 15 14 =
+tuile 16 14 =
+tuile 21 2 ?
+drapeau grande_source_riviere
+dialogue sr_source_riviere_soignee
+
+== sr_source_pres
+remplacer ; ~
+tuile 14 7 ?
+drapeau grande_source_pres
+dialogue sr_source_pres_soignee
+
+== sr_plaques_grotte
+attendre 10
+flash
+tuile 12 8 O
+dialogue sr_grotte_ouverte
+
+== sr_source_grotte
+tuile 12 4 ?
+objet Eau de source
+objet Eau de source
+dialogue sr_source_grotte_soignee
+
+== sr_source_bois
+tuile 6 5 ?
+drapeau grande_source_bois
+dialogue sr_source_bois_soignee
+
+== sr_source_cerf
+cinematique sources_cerf
+dialogue sr_cerf_soigne
+fin_cinematique
+tuile 17 14 .
+tuile 15 0 ,
+tuile 16 0 ,
+tuile 15 1 ,
+tuile 16 1 ,
+tuile 15 2 ,
+tuile 16 2 ,
+drapeau cerf_gueri
+dialogue sr_cerf_parti
+
+== sr_plaques_gorges
+attendre 10
+flash
+dialogue sr_gorges_plaques
+objet Eau de source
+
+== sr_plaques_bassins
+attendre 10
+flash
+tuile 14 6 O
+dialogue sr_bassins_ouverts
+
+== sr_source_vasiere_bassin
+remplacer ; ~
+tuile 5 12 ?
+objet Eau de source
+dialogue sr_source_vasiere_soignee
+
+== sr_vasiere_vaincue
+dialogue sr_vasiere_battue
+objet Clé de nacre
+drapeau vasiere_vaincue
+
+== sr_plaques_ecluses
+attendre 10
+flash
+tuile 18 13 O
+dialogue sr_ecluse_ouverte
+
+== sr_porte_nacre
+arreter_si sr_porte_nacre
+dialogue sr_porte_nacre
+arreter_si_pas_objet Clé de nacre
+retirer_objet Clé de nacre
+tuile 14 6 O
+drapeau sr_porte_nacre
+dialogue sr_porte_nacre_ouverte
+
+== sr_source_source_mere
+cinematique sources_renouveau
+dialogue sr_renouveau
+fin_cinematique
+tuile 11 7 ?
+dialogue sr_source_mere_apres
+flash
+aller sources_clairefont fete
+
+== sr_buveur_vaincu
+dialogue sr_buveur_battu
+secousse 20
+flash
+tuile 11 3 -
+drapeau ancre_4
+dialogue sr_ancre_detruite
+aller sources_temple_source_mere apres
+
+== sr_rosine_ev
+dialogue sr_rosine
+arreter_si choix_h1
+dialogue sr_h1_question
+choix h1 3 Le feu|La glace|L'eau|Le vent
+dialogue_selon choix_h1 sr_h1_bravo bv_enigme_rate
+
+== sr_stele_lac_ev
+dialogue sr_stele_lac
+arreter_si choix_h2
+dialogue sr_h2_question
+choix h2 1 Une rivière|Un arbre|Une route|Un nuage
+dialogue_selon choix_h2 sr_h2_bravo bv_enigme_rate
+
+== sr_plaque_ecluses_ev
+dialogue sr_plaque_ecluses
+arreter_si choix_h3
+dialogue sr_h3_question
+choix h3 2 8|9|10|12
+dialogue_selon choix_h3 sr_h3_bravo bv_enigme_rate
+
+== sr_arrivee
+si_pas vu_sources
+attendre 20
+cinematique sources_vallee
+dialogue sr_arrivee_cine
+fin_cinematique
+dialogue sr_arrivee
+drapeau vu_sources
+
+== sr_clairefont_ev
+si_pas vu_clairefont
+dialogue sr_clairefont_arrivee
+drapeau vu_clairefont
+
+== sr_fatigue_ev
+si_pas sources_fatigue_vue
+drapeau sources_fatigue_vue
+dialogue sr_fatigue
+
+== sr_basile_ev
+dialogue_selon nino_gueri sr_basile_apres sr_basile
+
+== sr_ondine_ev
+dialogue_selon ancre_4 sr_ondine_fin sr_ondine
+arreter_si ancre_4
+arreter_si sources_rendues
+arreter_si_moins grande_source_ 3
+dialogue sr_ondine_trois
+drapeau sources_rendues
+aller sources_clairefont fete
+
+== sr_anatole_ev
+dialogue_selon coquillage_anatole sr_anatole_merci sr_anatole
+arreter_si coquillage_anatole
+dialogue sr_anatole_enigmes
+arreter_si_moins choix_h 3
+dialogue sr_anatole_cadeau
+objet Coquillage chantant
+drapeau coquillage_anatole
+
+== sr_nina_ev
+dialogue_selon grenouille_rendue sr_nina_merci sr_nina
+arreter_si grenouille_rendue
+arreter_si_pas_objet Grenouille Pistache
+retirer_objet Grenouille Pistache
+dialogue sr_nina_rendu
+objet Eau de source
+objet Champignon doré
+drapeau grenouille_rendue
+
+== sr_grenouille_ev
+arreter_si grenouille_prise
+dialogue sr_grenouille_trouvee
+objet Grenouille Pistache
+drapeau grenouille_prise
+
+== sr_ernest_ev
+dialogue_selon hamecon_rendu sr_ernest_merci sr_ernest
+arreter_si hamecon_rendu
+arreter_si_pas_objet Hameçon d'argent
+retirer_objet Hameçon d'argent
+dialogue sr_ernest_rendu
+objet Plume de vent
+objet Eau de source
+drapeau hamecon_rendu
+
+== sr_ferdinand_ev
+dialogue_selon cadeau_ferdinand sr_ferdinand_merci sr_ferdinand
+arreter_si cadeau_ferdinand
+objet Eau de source
+drapeau cadeau_ferdinand
+
+== sr_riviere_ev
+si_pas vu_riviere_s
+dialogue sr_riviere_arrivee
+drapeau vu_riviere_s
+
+== sr_pres_ev
+si_pas vu_pres
+dialogue sr_pres_arrivee
+drapeau vu_pres
+
+== sr_lac_ev
+si_pas vu_lac_saules
+dialogue sr_lac_arrivee
+drapeau vu_lac_saules
+
+== sr_grotte_ev
+si_pas vu_grotte_fontaines
+dialogue sr_grotte_arrivee
+drapeau vu_grotte_fontaines
+
+== sr_bois_ev
+si_pas vu_bois_murmures
+dialogue sr_bois_arrivee
+drapeau vu_bois_murmures
+
+== sr_gorges_ev
+si_pas vu_gorges
+dialogue sr_gorges_arrivee
+drapeau vu_gorges
+
+== sr_temple_ev
+si_pas vu_temple_cascade
+dialogue sr_temple_arrivee
+drapeau vu_temple_cascade
+
+== sr_vasiere_ev
+si_pas vu_vasiere
+dialogue sr_vasiere_arrivee
+drapeau vu_vasiere
+
+== sr_ecluses_ev
+si_pas vu_ecluses
+dialogue sr_ecluses_arrivee
+drapeau vu_ecluses
+
+== sr_source_mere_ev
+si_pas vu_source_mere
+dialogue sr_source_mere_arrivee
+drapeau vu_source_mere
+
+== sr_source_mere_avant
+dialogue sr_source_mere_avant
+
+== sr_fontaine_place
+dialogue_selon sources_rendues sr_fontaine_place_vive sr_fontaine_place_tarie
+
+== sr_cascade_bois
+dialogue_selon cerf_gueri sr_cascade_bois_ouverte sr_cascade_bois_fermee
+
+== sr_porte_temple_fermee
+dialogue sr_porte_temple_fermee
+
+== sr_statue_gorges
+dialogue sr_statue_gorges_texte
+
+== sr_plaque_grotte
+dialogue sr_plaque_grotte_texte
+
+== sr_plaque_bassins
+dialogue sr_plaque_bassins_texte
+
+== sr_fete
+si ancre_4
+si_pas sources_fete_vue
+dialogue sr_fete
+drapeau sources_fete_vue
+objet Fiole de la Source-Mère
+dialogue sr_fin_partie
+# === fin du monde 4 (généré) ===

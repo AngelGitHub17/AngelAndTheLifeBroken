@@ -196,6 +196,7 @@ si moulin_venteclair tuile 15 2 :
 si moulin_venteclair tuile 16 2 :
 si moulin_venteclair tuile 15 3 :
 si moulin_venteclair tuile 16 3 :
+si moulin_ilots si_pas ancre_1 si_pas veillee_brumevent au_chargement brumevent_veillee
 si ancre_1 si_pas brumevent_fete_vue au_chargement brumevent_fete
 %s
 panneau 7 8 bv_porte_doyenne
@@ -666,6 +667,10 @@ flash
 tuile 11 3 -
 drapeau ancre_1
 dialogue bv_ancre_detruite
+cinematique brumevent_vent
+dialogue bv_vent_revient
+fin_cinematique
+dialogue bv_brise
 flash
 aller brumevent_village fete
 """)

@@ -559,5 +559,7 @@
 [Xavier] Trois mondes. Cinq encore. Reposez-vous ce soir : la route continue demain.
 
 == rf_fin_partie
-[] Le monde 3 est terminé pour l'instant. La suite (le monde 4, la Vallée des Sources) arrivera dans une prochaine version.
-[] Vous pouvez continuer à explorer Miroval.
+[Angel] La quatrième ancre… Je l'entends couler. Une vallée pleine de sources, quelque part au-delà du cercle de l'Esplanade.
+[Élina] Des sources ? Alors il y aura des gens à soigner.
+[Elior] Il y en a toujours, avec toi.
+[] (Le cercle de l'Esplanade mène maintenant à la Vallée des Sources.)

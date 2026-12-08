@@ -179,14 +179,16 @@ def esplanade():
     gr[23, 13] = "s"
     corps = """
 au_chargement rf_arrivee
-entree arrivee 12 13 haut
+entree arrivee 14 12 gauche
 entree place 13 1 bas
 sortie 12 0 reflets_grand_place esplanade
 sortie 13 0 reflets_grand_place esplanade
 sortie 14 0 reflets_grand_place esplanade
 sortie 15 0 reflets_grand_place esplanade
-sortie 12 11 cendrelune_lisiere arrivee
-sortie 13 11 cendrelune_lisiere arrivee
+si_pas ancre_3 sortie 12 11 cendrelune_lisiere arrivee
+si_pas ancre_3 sortie 13 11 cendrelune_lisiere arrivee
+si ancre_3 sortie 12 11 sources_cercle arrivee
+si ancre_3 sortie 13 11 sources_cercle arrivee
 panneau 13 7 rf_statue_fondateurs
 panneau 23 13 rf_miroir_lac
 panneau 10 3 rf_reverbere
@@ -196,7 +198,7 @@ rencontre 20 11 reflets
 """ % eclat(1, 6, 9)
     ecrire("reflets_esplanade", entete(1, "L'Esplanade du Cercle (arrivée)", "Esplanade du Cercle",
                                        [("Esplanade du Cercle", 13, 17), ("Statue des fondateurs", 13, 9)], corps),
-           gr, (12, 13), [(13, 0, "nord"), (4, 12, "coffre"), (13, 7, "statue")])
+           gr, (14, 12), [(13, 0, "nord"), (4, 12, "coffre"), (13, 7, "statue")])
 
 
 # ---------------------------------------------------------------------------

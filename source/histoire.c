@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "histoire.h"
+#include "fichiers.h"
+#include <stdio.h>
 #include "gen/textes.h"
 
 #define MAX_SCENES 2048   // v0.19 : 512 ne suffisait plus (des scènes étaient perdues)
@@ -25,10 +27,13 @@ void histoire_charger(void)
 {
     // Chaque fichier d'histoire est copié (le texte d'origine reste intact dans
     // la ROM) puis la copie est découpée en lignes.
+    // v0.20 : les fichiers sont lus dans NitroFS (nitro:/histoire/*.txt)
     for (int f = 0; f < textes_histoire_nb; f++) {
-        char *copie = malloc(textes_histoire[f].taille + 1);
-        memcpy(copie, textes_histoire[f].contenu, textes_histoire[f].taille + 1);
-        analyser(copie);
+        char chemin[96];
+        snprintf(chemin, sizeof(chemin), "nitro:/histoire/%s.txt", textes_histoire[f].nom);
+        char *copie = fichier_lire(chemin, NULL);
+        if (copie)
+            analyser(copie);
     }
 }
 

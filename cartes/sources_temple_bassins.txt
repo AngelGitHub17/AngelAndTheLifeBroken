@@ -1,0 +1,50 @@
+# Monde 4 — Vallée des Sources : 12. Donjon 1 — La Salle des Bassins
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle des Bassins ; 14 ; 22
+# piece: Escalier ; 14 ; 0
+lieu: Sources — Temple : Salle des Bassins
+theme sources
+ambiance lucioles
+au_chargement sr_temple_ev
+entree gorges 14 20 haut
+entree vasiere 14 4 bas
+sortie 14 21 sources_gorges temple
+sortie 14 3 sources_temple_vasiere bassins
+plaques bassins sr_plaques_bassins
+sol_rocher ,
+si plaques_bassins tuile 14 12 ,
+si plaques_bassins tuile 8 14 ,
+si plaques_bassins tuile 20 14 ,
+si plaques_bassins tuile 5 9 !
+si plaques_bassins tuile 14 9 !
+si plaques_bassins tuile 23 9 !
+si plaques_bassins tuile 14 6 O
+examiner 2 8 sr_plaque_bassins
+coffre bassins_1 3 3 sr_coffre_bassins Eau de source
+coffre bassins_2 24 3 sr_coffre_bassins_2 Champignon doré
+rencontre 6 18 temple_eaux
+rencontre 21 11 gouttes
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,c,,,,,,,,,,Y,,,,,,,,,c,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,q,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,9,,,,,,,,9,,,,,,,,9,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,0,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,0,,,,,,,,,,,0,,,,,,#
+#,,,,,,,,,;;;,,,;;;,,,,,,,,#
+#,;;;,,,,,;;;,,,;;;,,,,;;;,#
+#,;;;,,,,,;;;,,,;;;,,,,;;;,#
+#,;;;,,,,,,,,,,,,,,,,,,;;;,#
+#,;;;,,,,,,,,,,,,,,,,,,;;;,#
+#,,,,,,,,,,,,,,,,,,,,,,,,S,#
+##############O#############

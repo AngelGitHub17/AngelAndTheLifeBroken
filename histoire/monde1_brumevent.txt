@@ -290,6 +290,9 @@
 [Doyenne Maëlle] Le vent est revenu ! Voyageurs, Venteclair vous doit tout.
 [Doyenne Maëlle] Si un jour vous repassez par ici, il y aura toujours une soupe chaude et un courant d'air frais pour vous.
 [Xavier] Merci. Mais notre route ne fait que commencer.
+[Ventois] (au loin) Voyageurs ! Ma sœur est là ! Son île est revenue toute seule contre la nôtre !
+[Ventois] Et toi, le garçon aux portails : sans tes pierres de passage, on aurait attendu des semaines.
+[Kaël|sourire] Relier les gens, c'est à ça que servent les portails. Je crois que je viens de le comprendre.
 [Élina|sourire] On reviendra. Promis.
 
 == bv_fin_partie
@@ -688,3 +691,60 @@
 
 == bv_courant_nid
 [] Un courant d'air qui monte tout droit. Les oiseaux s'en servent pour décoller.
+
+# =============================================================================
+#  v0.20 — L'histoire de Brumevent (PROPOSITION)
+#  Demande de DidiKaria (8/12) : « que les 2 autres mondes puissent avoir aussi
+#  une histoire ». Fil rouge : Kaël, qui relie les endroits, dans un archipel dont
+#  les îles s'éloignent les unes des autres. La légende des Quatre Vents.
+# =============================================================================
+== bv_arrivee_cine
+[] Le cercle dépose le groupe sur une île minuscule, au-dessus d'une mer de nuages.
+[] Partout, des îles flottent, immobiles. Pas un souffle. Les moulins sont arrêtés, les cerfs-volants posés au sol.
+[] Tout au loin, sur la plus haute île, un temple blanc. À son sommet, une tache noire bat comme un cœur.
+
+== bv_kael_doute
+[] Kaël s'approche de la première pierre… puis s'arrête au bord du vide.
+[Kaël|inquiet] Je n'ai jamais tracé de portail au-dessus du vide. À l'école, si je ratais, je tombais sur un tapis.
+[Seth|sourire] Ici, le tapis est un peu plus loin. Mille mètres, à vue d'œil.
+[Élina] Seth !
+[Xavier] Kaël. Je t'ai vu tracer des runes que la moitié de mes élèves de dernière année ne savent pas lire.
+[Xavier] Prends ton temps. Une rune après l'autre. On ne bougera pas tant que tu n'es pas prêt.
+[Kaël] …D'accord. Une rune après l'autre.
+
+== bv_veillee
+[] Le soir tombe sur Venteclair. Le groupe s'est assis autour de la fontaine. Sans vent, la fumée des cheminées monte toute droite.
+[Léo] Je n'aurais jamais cru dire ça, mais le vent me manque. Même le froid me manque.
+[Soren] Tu te plains toujours, de toute façon.
+[Élina|sourire] Kaël, tu as été génial, aujourd'hui, sur les îlots.
+[Kaël] J'ai eu peur à chaque pierre. Et si je m'étais trompé de rune ? Vous seriez tous…
+[Noam] Tu ne t'es pas trompé.
+[Kaël] Cette fois-ci.
+[Angel] Tu sais ce que j'ai vu, moi ? Un garçon qui avait peur, et qui a tracé le chemin quand même. C'est ça, le courage. Pas l'absence de peur.
+[Seth|sourire] Elle a raison. Et puis, si tu rates, on a toujours Léo pour amortir la chute.
+[Léo|colere] Hé !
+[Elior] Les îles s'éloignent un peu plus chaque heure. Les gens d'ici ne peuvent plus se voir.
+[Kaël] Alors c'est à ça que servent mes portails, ici. À ce qu'ils puissent se revoir.
+[Xavier] Dormez. Demain, les falaises.
+
+== bv_fresque_vents
+[] Sur le mur du grand hall, une fresque immense raconte une histoire.
+[] « Autrefois, Brumevent n'était qu'une seule île. Une tempête la brisa en mille morceaux, qui partirent à la dérive. »
+[] « Quatre vents eurent pitié des habitants. Le Nord, l'Est et l'Ouest soufflèrent ensemble pour rapprocher les îles. »
+[] « Et le Sud, le plus jeune, à peine né, fit tourner les moulins et monter les cerfs-volants, pour que les enfants n'aient plus peur du vide. »
+[Kaël] Les vents tiennent les îles ensemble. Sans eux…
+[Angel] …l'archipel se défait. L'ancre ne fait pas que voler le vent. Elle sépare les gens.
+
+== bv_vent_revient
+[] Une bourrasque traverse tout l'archipel. Les moulins repartent, l'un après l'autre.
+[] Les cerfs-volants s'envolent. Lentement, les îles se rapprochent à nouveau.
+
+== bv_brise
+[] Au sommet du temple, un petit tourbillon de vent se forme… et prend la forme d'une enfant, faite de brise et de plumes.
+[] La plus jeune des Quatre Vents. Le Vent du Sud.
+[] Elle tourne autour de Kaël en riant, si vite qu'il en a les cheveux tout ébouriffés.
+[Kaël|surpris] Euh… bonjour ?
+[] « L'ombre m'avait enfermée tout en haut. Les grands vents se sont tus pour ne pas souffler sans moi. Merci, le garçon qui relie. »
+[] Puis elle file dans le ciel. Un long sifflement joyeux parcourt les îles.
+[Léo|sourire] Kaël. Un vent vient de te faire un câlin.
+[Kaël|sourire] Je crois… oui.

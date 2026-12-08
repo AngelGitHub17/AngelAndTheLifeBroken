@@ -1,5 +1,6 @@
 #include <nds.h>
 #include "console.h"
+#include "fichiers.h"
 #include <filesystem.h>
 #include <stdio.h>
 #include <string.h>
@@ -60,7 +61,7 @@ void console_tester_fichiers(void)
     // Sur R4, le lanceur doit indiquer le chemin du jeu (argv) ; sur émulateur ou
     // vraie cartouche, la ROM est lue directement.
     console_fichiers_ok = false;
-    if (!nitroFSInit(NULL))
+    if (!fichiers_init())
         return;
     FILE *f = fopen("nitro:/verification.bin", "rb");
     if (!f)

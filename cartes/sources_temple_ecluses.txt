@@ -1,0 +1,50 @@
+# Monde 4 — Vallée des Sources : 14. Donjon 3 — La Salle des Écluses
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle des Écluses ; 13 ; 22
+# piece: Aile ouest ; 4 ; 13
+# piece: Aile est ; 23 ; 13
+lieu: Sources — Temple : Salle des Écluses
+theme sources
+ambiance lucioles
+au_chargement sr_ecluses_ev
+entree vasiere 14 20 haut
+entree source 14 4 bas
+sortie 14 21 sources_temple_vasiere ecluses
+sortie 14 3 sources_temple_source_mere ecluses
+plaques ecluses sr_plaques_ecluses
+sol_rocher ,
+si plaques_ecluses tuile 5 14 ,
+si plaques_ecluses tuile 5 10 !
+si plaques_ecluses tuile 18 13 O
+examiner 14 6 sr_porte_nacre
+si sr_porte_nacre tuile 14 6 O
+examiner 13 9 sr_plaque_ecluses_ev
+coffre ecluses_1 23 9 sr_coffre_ecluses Eau de source
+coffre ecluses_2 4 18 sr_coffre_ecluses_2 Champignon doré
+rencontre 5 17 temple_eaux
+rencontre 13 15 gouttes
+rencontre 22 16 temple_eaux
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D#############
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,s,,,,#,,,,c,,,#
+#,,,,9,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,D,,,,,,,,#
+#,,,,0,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,c,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,S,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+##############O#############

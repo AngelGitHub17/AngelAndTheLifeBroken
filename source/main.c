@@ -6,6 +6,7 @@
 #include <stdio.h>
 
 #include "console.h"
+#include "fichiers.h"
 #include "ecran.h"
 #include "entrees.h"
 #include "graphismes.h"
@@ -221,6 +222,17 @@ int main(int argc, char **argv)
     console_detecter();
     ecran_init();
     graphismes_init();
+    if (!fichiers_init()) {
+        // v0.20 : l'histoire, les cartes et les images sont dans NitroFS
+        ui_fond(&ecran_bas);
+        texte_centre(&ecran_bas, 128, 50, "Fichiers du jeu introuvables", COUL(255, 200, 120), UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 80, "Le lanceur n'a pas indiqué où", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 94, "se trouve le fichier du jeu (argv).", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 122, "Essaie TWiLight Menu++, ou le", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 136, "dernier noyau de ton linker R4.", UI_TEXTE, UI_FOND_HAUT, 1);
+        while (1)
+            swiWaitForVBlank();
+    }
     histoire_charger();
     cloches_init();
     sauvegarde_init();

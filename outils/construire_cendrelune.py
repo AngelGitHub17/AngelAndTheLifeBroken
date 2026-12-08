@@ -233,6 +233,7 @@ sortie 15 0 cendrelune_sous_bois village
 sortie 16 0 cendrelune_sous_bois village
 sortie 31 14 cendrelune_marais village
 sortie 31 15 cendrelune_marais village
+si brasero_grand_feu si_pas ancre_2 si_pas veillee_cendrelune au_chargement cl_veillee_ev
 si ancre_2 si_pas cendrelune_fete_vue au_chargement cl_fete
 %s
 %s
@@ -508,6 +509,10 @@ flash
 tuile 11 3 -
 drapeau ancre_2
 dialogue cl_ancre_detruite
+cinematique cendrelune_aube
+dialogue cl_aube
+fin_cinematique
+dialogue cl_leo_flamme
 flash
 aller cendrelune_lueurval fete
 """)
@@ -536,8 +541,16 @@ dialogue_selon choix_%s cl_%s_bravo bv_enigme_rate
     E.append("""== cl_arrivee
 si_pas vu_cendrelune
 attendre 20
+cinematique cendrelune_nuit
+dialogue cl_arrivee_cine
+fin_cinematique
 dialogue cl_arrivee
 drapeau vu_cendrelune
+
+== cl_veillee_ev
+si_pas veillee_cendrelune
+drapeau veillee_cendrelune
+dialogue cl_veillee
 
 == cl_racines_arrivee
 si_pas vu_racines

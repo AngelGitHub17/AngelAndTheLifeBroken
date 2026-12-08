@@ -58,3 +58,14 @@ Nouvelles quêtes :
 
 Le donjon de l'Arbre-Cendre compte maintenant **4 salles** (Racines → Cœur → Branches → Cime).
 Durée estimée du monde 2 : environ 6 h 30 à 7 h, si l'on fait tout.
+
+## v0.20 : l'histoire de Cendrelune (8/12)
+
+Tout ce qui suit est une **PROPOSITION**. Le fil rouge, c'est **Léo**, la petite flamme du groupe, dans une forêt où quelque chose dévore la lumière.
+
+- **Cinématique d'arrivée** (`cendrelune_nuit`) : la forêt sous une lune qui ne se couche plus, l'Arbre-Cendre et son cristal noir, et une seule petite flamme, celle de Léo.
+- **La veillée du Grand Feu** : elle a lieu quand on revient à Lueurval après avoir rallumé le Grand Feu. Le petit Tim demande à Léo s'il n'a jamais peur du noir. Léo avoue : « Un peu. Tout le monde a un peu peur du noir. » Il lui montre comment faire une flamme. Puis il confie sa peur que sa flamme ne suffise pas face à ce qui vit dans l'arbre. Xavier : « Une braise, bien gardée, rallume toute une forêt. »
+- **La légende du premier Veilleur** (racontée par Sélène) : un enfant a porté une braise tombée du ciel toute une nuit sans fin, pour que chacun puisse y rallumer sa flamme. « Une petite flamme ne chasse pas la nuit. Mais elle montre qu'on peut y marcher. »
+- **À la Cime** : la Dévoreuse aspire la lumière des braseros. Il ne reste que la flamme de Léo. « Tant que je brûle, vous voyez où vous mettez les pieds. Alors je brûle. »
+- **Après l'ancre** : la cinématique `cendrelune_aube` montre le soleil qui se lève, et l'Arbre-Cendre qui reverdit. Léo : « J'ai eu peur que ma flamme ne suffise pas. » Xavier : « Elle a suffi. »
+- **La fête** : Tim a allumé sa lanterne tout seul, sans avoir peur.

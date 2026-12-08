@@ -6,6 +6,8 @@
 #include "gen/cinematiques.h"
 #include "ui.h"
 #include <stdio.h>
+#include <stdlib.h>
+#include "fichiers.h"
 
 #define FONDU 16             // images d'un fondu (16 niveaux de luminosité)
 #define MAX_PARTICULES 48
@@ -21,6 +23,7 @@ typedef struct {
 
 static Phase phase;
 static const CinematiqueDonnees *cine;
+static u8 *image;                     // v0.20 : image lue dans NitroFS
 static char titre1[48], titre2[96];   // carte de chapitre (cine == NULL)
 static int temps, compteur, secousse;
 static void (*a_restaurer)(void);
@@ -48,6 +51,11 @@ bool cinematique_lancer(const char *nom)
     for (int i = 0; i < cinematiques_nb; i++) {
         if (strcmp(cinematiques[i].nom, nom))
             continue;
+        u8 *nouvelle = (u8 *)fichier_lire(cinematiques[i].fichier, NULL);
+        if (!nouvelle)
+            return false;
+        free(image);
+        image = nouvelle;
         cine = &cinematiques[i];
         // si une cinématique est déjà affichée, on enchaîne par un fondu au noir
         phase = C_ENTREE_NOIR;
@@ -62,6 +70,8 @@ bool cinematique_lancer(const char *nom)
 void cinematique_titre(const char *l1, const char *l2)
 {
     cine = NULL;
+    free(image);
+    image = NULL;
     snprintf(titre1, sizeof(titre1), "%s", l1 ? l1 : "");
     snprintf(titre2, sizeof(titre2), "%s", l2 ? l2 : "");
     phase = C_ENTREE_NOIR;
@@ -243,7 +253,7 @@ static void dessiner_image(void)
     for (int y = 0; y < 192; y++) {
         int ys = y + choc_y;
         ys = ys < 0 ? 0 : ys > 191 ? 191 : ys;
-        const u8 *src = cine->image + ys * cine->largeur;
+        const u8 *src = image + ys * cine->largeur;
         u16 *d = ecr + y * 256;
         for (int x = 0; x < 256; x += 2) {
             d[x] = pal[src[colonnes[x]]];

@@ -3,6 +3,7 @@
 #include <string.h>
 #include "carte.h"
 #include "gen/textes.h"
+#include "fichiers.h"
 #include "gen/gfx_personnages.h"
 
 // ---------------------------------------------------------------------------
@@ -190,6 +191,11 @@ static void ligne_objet(Carte *c, char *ligne)
         int x = atoi(m[1]), y = atoi(m[2]);
         if (x >= 0 && y >= 0 && x < c->w && y < c->h)
             c->grille[y][x] = m[3][0];
+    } else if (!strcmp(m[0], "remplacer") && n >= 3) {
+        // remplacer A B : toutes les cases A de la carte deviennent B (v0.20)
+        for (int y = 0; y < c->h; y++)
+            for (int x = 0; x < c->w; x++)
+                if (c->grille[y][x] == m[1][0]) c->grille[y][x] = m[2][0];
     } else if (!strcmp(m[0], "declencheur") && n >= 4 && c->nb_decl < CARTE_MAX_DECL) {
         Declencheur *d = &c->decl[c->nb_decl++];
         d->x = atoi(m[1]);
@@ -200,7 +206,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "manoir") ? THEME_MANOIR
                  : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT
                  : !strcmp(m[1], "cendrelune") ? THEME_CENDRELUNE
-                 : !strcmp(m[1], "reflets") ? THEME_REFLETS : THEME_PRISON;
+                 : !strcmp(m[1], "reflets") ? THEME_REFLETS
+                 : !strcmp(m[1], "sources") ? THEME_SOURCES : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -250,6 +257,22 @@ static void ligne_objet(Carte *c, char *ligne)
         c->cibles[c->nb_cibles].y = atoi(m[3]);
         copier(c->cibles[c->nb_cibles].evenement, m[4], sizeof(c->cibles[0].evenement));
         c->nb_cibles++;
+    } else if (!strcmp(m[0], "plaques") && n >= 3) {
+        copier(c->plaques_id, m[1], sizeof(c->plaques_id));
+        copier(c->plaques_evenement, m[2], sizeof(c->plaques_evenement));
+    } else if (!strcmp(m[0], "sol_rocher") && n >= 2) {
+        c->sol_rocher = m[1][0];
+    } else if (!strcmp(m[0], "source") && n >= 5) {
+        // source ID X Y EVENEMENT [SCENE] : Élina soigne une source (v0.20)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_MOULIN;
+        o->code[0] = 'L';
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->evenement, m[4], sizeof(o->evenement));
+        copier(o->scene, n >= 6 ? m[5] : "source_soignee", sizeof(o->scene));
     } else if (!strcmp(m[0], "ombre") && n >= 5) {
         // ombre ID X Y EVENEMENT [SCENE] : Noam apaise une ombre (v0.19)
         if (c->nb_objets >= CARTE_MAX_OBJETS) return;
@@ -355,11 +378,15 @@ bool carte_charger(Carte *c, const char *nom)
         return false;
 
     memset(c, 0, sizeof(*c));
-    copier(c->nom, nom, sizeof(c->nom));
+    copier(c->nom, nom, sizeof(c->nom));   // (le contenu est lu plus bas)
     copier(c->lieu, nom, sizeof(c->lieu));
 
-    char *copie = malloc(f->taille + 1);
-    memcpy(copie, f->contenu, f->taille + 1);
+    // v0.20 : la carte est lue dans NitroFS
+    char chemin[96];
+    snprintf(chemin, sizeof(chemin), "nitro:/cartes/%s.txt", f->nom);
+    char *copie = fichier_lire(chemin, NULL);
+    if (!copie)
+        return false;
 
     // Deux passes : la grille d'abord (les lignes « tuile » la modifient ensuite)
     char *objets[160];

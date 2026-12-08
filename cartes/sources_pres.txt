@@ -1,0 +1,50 @@
+# Monde 4 — Vallée des Sources : 7. Les Prés fleuris
+# PROPOSITION de Claude (détails à valider).
+# piece: Prés fleuris ; 15 ; 23
+# piece: Étang ; 15 ; 4
+lieu: Sources — Prés fleuris
+theme sources
+exterieur
+ambiance petales
+au_chargement sr_pres_ev
+entree village 1 13 droite
+entree lac 28 13 gauche
+sortie 0 13 sources_clairefont pres
+sortie 0 14 sources_clairefont pres
+sortie 29 13 sources_lac pres
+sortie 29 14 sources_lac pres
+source pres 14 7 sr_source_pres sr_source_vive
+si source_pres remplacer ; ~
+si source_pres tuile 14 7 ?
+examiner 11 16 sr_grenouille_ev
+pnj capucine P_HABITANT 5 15 droite parler sr_capucine
+coffre pres_1 18 20 sr_coffre_pres Eau de source
+coffre pres_2 27 7 sr_coffre_pres_2 Graine de nuage
+rencontre 24 16 libellules
+rencontre 6 8 vallee
+
+== grille
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+..............................
+..f...f................f...f..
+...a....................a.....
+..fA..f................fA..f..
+..............................
+..f...f......."........f...c..
+..........[;;;;;;;;[..........
+..f...f...;;;;;;;;;;...f...f..
+..........;;;;;;;;;;..........
+..f...f...;;;;;;;;;;...f...f..
+....b.....;;;;;;;;;;..b.......
+,,,,,,,,,,,;;;;;;;;;,,,,,,,,,,
+,,,,,,,,,,;;;;;;;;;;,,,,,,,,,,
+..f...f..,[;;;;;;;;[,..f...f..
+.........,.[........,.........
+..f...f..,,,,,,,,,,,,..f...f..
+.......a......................
+..f...fA...............f..af..
+..................c.......A...
+..f...f................f...f..
+..............................
+..............................

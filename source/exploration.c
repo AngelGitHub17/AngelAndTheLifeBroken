@@ -4,6 +4,7 @@
 #include <string.h>
 #include "exploration.h"
 #include "carte.h"
+#include "fichiers.h"
 #include "epreuves.h"
 #include "combat.h"
 #include "equipe.h"
@@ -171,6 +172,7 @@ static int toast_duree;
 static unsigned char faisceau[CARTE_MAX][CARTE_MAX];
 static bool rayons_en_calcul;
 static void rayons_calculer(bool declencher);
+static bool pousser_rocher(int x, int y, Direction d);
 
 // ---------------------------------------------------------------------------
 static char case_de(int x, int y)
@@ -223,10 +225,29 @@ static int bloc_a(int x, int y)
     bool brume = carte.theme == THEME_BRUMEVENT;
     bool nuit = carte.theme == THEME_CENDRELUNE;
     bool refl = carte.theme == THEME_REFLETS;
+    bool src = carte.theme == THEME_SOURCES;
     if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
         bool v = faisceau[y][x] == 2;
         if (c == '~') return v ? T_R_RAYON_EAU_V : T_R_RAYON_EAU_H;
         return v ? T_R_RAYON_V : T_R_RAYON_H;
+    }
+    if (src) {                 // Vallée des Sources (v0.20)
+        switch (c) {
+        case '~': return variante(x, y, 3) ? T_R_EAU_1 : T_R_EAU_2;
+        case ';': return T_S_EAU_GRISE;
+        case '\'': return (y & 1) ? T_S_CASCADE_1 : T_S_CASCADE_2;
+        case '"': return T_S_SOURCE_TARIE;
+        case '?': return T_S_SOURCE_VIVE;
+        case '0': return T_S_ROCHER;
+        case '9': return T_S_PLAQUE;
+        case '!': return T_S_PLAQUE_ROCHER;
+        case '[': return T_S_ROSEAUX;
+        case '<': return T_S_CERF;
+        case 'U': {
+            char b = case_de(x, y + 1);
+            return (b == 'Z' || b == 'I' || b == 'D' || b == 'O') ? T_S_TOIT_BAS : T_S_TOIT;
+        }
+        }
     }
     if (refl) {
         switch (c) {
@@ -341,8 +362,12 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
+        if (!face) return src ? T_S_MUR_DESSUS : refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
                                  : manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (src) {             // Vallée des Sources : pierre moussue
+            if (c == 'q') return T_PLAQUE;
+            return T_S_MUR_FACE;
+        }
         if (refl) {            // Cité des Reflets : pierre blanche et miroirs
             if (c == 't' || c == 'y') return T_R_MUR_MIROIR;
             if (c == 'j') return T_R_MUR_FENETRE;
@@ -390,6 +415,8 @@ static int bloc_a(int x, int y)
             return variante(x, y, 2) ? T_B_SOL_2 : T_B_SOL_1;
         if (refl)
             return ombre ? T_R_PAVE_OMBRE : ((x + y) & 1) ? T_R_PAVE_2 : T_R_PAVE_1;
+        if (src)
+            return variante(x, y, 2) ? T_S_SOL_2 : T_S_SOL_1;
         if (nuit)
             return variante(x, y, 2) ? T_C_SOL_2 : T_C_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
@@ -536,6 +563,8 @@ static bool bloquant(int x, int y)
         return true;   // mobilier de la maison d'Angel
     if (strchr("_%@&$*^-ZIUWV{}();<>?|][", c))
         return true;
+    if (c == '9' && carte.theme == THEME_SOURCES)
+        return false;  // plaque libre : on marche dessus
     if (strchr("/\\!09'\"", c))
         return true;   // Cité des Reflets : miroirs, prisme, cibles, voile et ombres perdues   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
     if (pnj_en(x, y, NULL)) return true;
@@ -555,12 +584,20 @@ static void mini_case(int x, int y)
     int sx = mini_x + x * k, sy = mini_y + y * k;
     u16 c;
     char ch = case_de(x, y);
-    if (ch == '~' && carte.theme == THEME_BRUMEVENT) c = COUL(150, 196, 240);
+    bool src = carte.theme == THEME_SOURCES;
+    if (src && ch == ';') c = COUL(120, 130, 120);                    // v0.20 : eau grise
+    else if (src && ch == '~') c = COUL(80, 170, 220);
+    else if (src && (ch == '0' || ch == '!')) c = COUL(150, 140, 120);  // rochers
+    else if (src && ch == '9') c = COUL(230, 200, 90);                 // plaques
+    else if (src && (ch == '?' || ch == '\'')) c = COUL(120, 220, 250);
+    else if (src && ch == '"') c = COUL(110, 120, 110);
+    else if (src && ch == '<') c = COUL(240, 240, 230);
+    else if (ch == '~' && carte.theme == THEME_BRUMEVENT) c = COUL(150, 196, 240);
     else if (ch == '~' && carte.theme == THEME_REFLETS) c = COUL(90, 150, 210);
     else if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) c = COUL(255, 240, 150);
-    else if (ch == '/' || ch == '\\') c = COUL(200, 230, 255);
-    else if (ch == '!' || ch == '0' || ch == '9') c = COUL(250, 220, 90);
-    else if (ch == '\'' || ch == '"') c = COUL(40, 30, 70);
+    else if (carte.theme == THEME_REFLETS && (ch == '/' || ch == '\\')) c = COUL(200, 230, 255);
+    else if (carte.theme == THEME_REFLETS && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 90);
+    else if (carte.theme == THEME_REFLETS && (ch == '\'' || ch == '"')) c = COUL(40, 30, 70);
     else if (est_mur(ch) || ch == '~') c = COUL(92, 86, 100);
     else if (est_sol(ch) || ch == 'O' || ch == 'R' || ch == 'x') c = COUL(170, 162, 150);
     else if (ch == 'k') c = COUL(170, 50, 60);
@@ -999,6 +1036,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_SOURCES && carte.exterieur && !drapeau("ancre_4")) {
+        lumiere_lieu(206, 212, 204);                                // une vallée grise et fanée
     } else if (carte.theme == THEME_REFLETS && carte.exterieur && !drapeau("ancre_3")) {
         lumiere_lieu(214, 218, 246);                                // une ville pâle, sans ombres
     } else if (carte.exterieur) {
@@ -1381,7 +1420,11 @@ static void traverser_portail(ObjetCarte *o)
 static bool utiliser_objet(int x, int y)
 {
     ObjetCarte *o = objet_en(x, y);
-    if ((case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
+    if (carte.theme == THEME_SOURCES && case_de(x, y) == '0' && !o) {
+        pousser_rocher(x, y, joueur.dir);
+        return true;
+    }
+    if (carte.theme == THEME_REFLETS && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
         changer_case(x, y, case_de(x, y) == '/' ? '\\' : '/');   // le miroir pivote
         if (!script.actif) toast("Le miroir pivote");
         return true;
@@ -1433,17 +1476,19 @@ static bool utiliser_objet(int x, int y)
         return true;
     case OBJ_MOULIN:
         snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N' ? "ombre_%s"
-                 : "moulin_%s", o->id);
+                 : o->code[0] == 'L' ? "source_%s" : "moulin_%s", o->id);
         if (drapeau(f)) {
             dialogue_lancer(o->scene, ETQ_PNJ);
         } else if (o->code[0] == 'F' && !membre_present(P_LEO)) {
             dialogue_lancer("brasero_sans_leo", ETQ_PNJ);
         } else if (o->code[0] == 'N' && !membre_present(P_NOAM)) {
             dialogue_lancer("ombre_sans_noam", ETQ_PNJ);
+        } else if (o->code[0] == 'L' && !membre_present(P_ELINA)) {
+            dialogue_lancer("source_sans_elina", ETQ_PNJ);
         } else {
             objet_epreuve = o;
             epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : o->code[0] == 'N' ? EPREUVE_OMBRE
-                           : EPREUVE_SOUFFLE, o->x * 5 + o->y);
+                           : o->code[0] == 'L' ? EPREUVE_SOIN : EPREUVE_SOUFFLE, o->x * 5 + o->y);
         }
         return true;
     case OBJ_CACHETTE:
@@ -1600,6 +1645,37 @@ void exploration_apres_fuite(void)
     exploration_reprendre();
 }
 
+// v0.20 : Vallée des Sources — pousser un rocher (« 0 ») d'une case. Sur une plaque
+// (« 9 »), il s'y bloque (« ! »). Quand il n'y a plus de plaque libre sur la carte,
+// le drapeau plaques_ID est levé et l'événement de la carte est lancé.
+static bool pousser_rocher(int x, int y, Direction d)
+{
+    if (abs(joueur.gx - x) + abs(joueur.gy - y) != 1) return false;
+    int bx, by, i;
+    voisin(x, y, d, &bx, &by);
+    if (bx < 0 || by < 0 || bx >= carte.w || by >= carte.h) return false;
+    char b = case_de(bx, by);
+    if (b != '9' && (bloquant(bx, by) || pnj_en(bx, by, &i) || rencontre_en(bx, by) >= 0)) {
+        toast("Le rocher ne bouge pas");
+        return false;
+    }
+    changer_case(x, y, carte.sol_rocher ? carte.sol_rocher : ',');
+    changer_case(bx, by, b == '9' ? '!' : '0');
+    if (b == '9' && carte.plaques_id[0]) {
+        bool reste = false;
+        for (int yy = 0; yy < carte.h && !reste; yy++)
+            for (int xx = 0; xx < carte.w; xx++)
+                if (carte.grille[yy][xx] == '9') { reste = true; break; }
+        char f[NOM_MAX];
+        snprintf(f, sizeof(f), "plaques_%s", carte.plaques_id);
+        if (!reste && !drapeau(f)) {
+            drapeau_lever(f);
+            script_lancer(carte.plaques_evenement);
+        }
+    }
+    return true;
+}
+
 // Essaie de faire un pas. Renvoie true si le joueur touche l'ennemi.
 static bool essayer_pas(Direction d)
 {
@@ -1608,6 +1684,8 @@ static bool essayer_pas(Direction d)
     voisin(joueur.gx, joueur.gy, d, &x, &y);
     if ((rencontre_active = rencontre_en(x, y)) >= 0)
         return true;
+    if (carte.theme == THEME_SOURCES && case_de(x, y) == '0')
+        pousser_rocher(x, y, d);       // v0.20 : on pousse le rocher, puis on avance
     if (!bloquant(x, y)) {
         int ax = joueur.gx, ay = joueur.gy;
         joueur.gx = x;
@@ -1625,6 +1703,13 @@ static Direction direction_vers(int x, int y, int nx, int ny)
     if (ny > y) return BAS;
     if (nx < x) return GAUCHE;
     return DROITE;
+}
+
+static bool sortie_en(int x, int y)
+{
+    for (int i = 0; i < carte.nb_sorties; i++)
+        if (carte.sorties[i].x == x && carte.sorties[i].y == y) return true;
+    return false;
 }
 
 // Plus court chemin sur la grille (parcours en largeur)
@@ -1650,6 +1735,8 @@ static bool calculer_chemin(int cx, int cy, bool adjacent)
             if (nx < 0 || ny < 0 || nx >= W || ny >= carte.h) continue;
             int n = ny * W + nx;
             if (precedent[n] != -2 || bloquant(nx, ny)) continue;
+            if (!(nx == cx && ny == cy) && sortie_en(nx, ny))
+                continue;   // v0.20 : le chemin automatique ne passe jamais par une sortie (cercles !)
             precedent[n] = c;
             file[fin++] = n;
         }
@@ -1683,7 +1770,9 @@ static void toucher_mini_carte(int tx, int ty)
     // toucher derrière une barrière = viser la personne derrière
     int i;
     char cc = case_de(cx, cy);
-    bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c' || cc == '/' || cc == '\\';
+    bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
+                      || (carte.theme == THEME_REFLETS && (cc == '/' || cc == '\\'))
+                      || (carte.theme == THEME_SOURCES && cc == '0');
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;
@@ -1742,10 +1831,11 @@ static bool suivre_chemin(void)
 // ===========================================================================
 static const char *chercher_evenement(const char *nom, const char **fin)
 {
-    for (int f = 0; f < textes_cartes_nb; f++) {
-        if (strcmp(textes_cartes[f].nom, "evenements"))
-            continue;
-        const char *p = textes_cartes[f].contenu;
+    static char *evenements;          // v0.20 : lu une fois dans NitroFS, gardé en RAM
+    if (!evenements)
+        evenements = fichier_lire("nitro:/cartes/evenements.txt", NULL);
+    for (int f = 0; f < 1 && evenements; f++) {
+        const char *p = evenements;
         size_t l = strlen(nom);
         while (*p) {
             if (p[0] == '=' && p[1] == '=') {
@@ -1871,6 +1961,13 @@ static void script_maj(void)
         } else if (!strcmp(c, "tuile")) {             // tuile X Y CARACTERE
             changer_case(atoi(m[1]), atoi(m[2]), m[3][0]);
             mini_case(atoi(m[1]), atoi(m[2]));
+        } else if (!strcmp(c, "remplacer")) {         // v0.20 : remplacer A B (toute la carte)
+            for (int y = 0; y < carte.h; y++)
+                for (int x = 0; x < carte.w; x++)
+                    if (carte.grille[y][x] == m[1][0]) {
+                        changer_case(x, y, m[2][0]);
+                        mini_case(x, y);
+                    }
         } else if (!strcmp(c, "drapeau")) {
             drapeau_lever(m[1]);
         } else if (!strcmp(c, "drapeau_baisser")) {   // v0.14
@@ -2143,7 +2240,7 @@ ResultatExplo exploration_maj(void)
                 dialogue_lancer("portail_relie", ETQ_PNJ);
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
                 snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N'
-                         ? "ombre_%s" : "moulin_%s", o->id);
+                         ? "ombre_%s" : o->code[0] == 'L' ? "source_%s" : "moulin_%s", o->id);
                 drapeau_lever(f);
                 exploration_reprendre();
                 script_lancer(o->evenement);

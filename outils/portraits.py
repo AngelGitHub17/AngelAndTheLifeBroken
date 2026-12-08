@@ -915,7 +915,8 @@ def generer():
 
     c = ["// Généré automatiquement par outils/portraits.py — ne pas modifier",
          '#include "portraits.h"', ""]
-    pal_lignes, base_lignes, rect_lignes, patch_lignes = [], [], [], []
+    pal_lignes, rect_lignes, patch_lignes = [], [], []
+    base_octets = bytearray()
     for i, (p, par_expr) in enumerate(zip(persos, tout)):
         # une palette de 256 couleurs commune à toutes les images du personnage
         bande = Image.new("RGB", (T * 15, T))
@@ -940,9 +941,7 @@ def generer():
             bm = union_boites([boite_diff(qm[0].convert("RGB"), x.convert("RGB")) for x in qm[1:]])
             if not (by[3] <= bm[1] or bm[3] <= by[1] or by[2] <= bm[0] or bm[2] <= by[0]):
                 raise SystemExit("%s/%s : yeux et bouche se chevauchent" % (p["nom"], EXPRESSIONS[j]))
-            base_lignes.append("    // %s — %s" % (p["nom"], EXPRESSIONS[j]))
-            donnees = list(qb.getdata())
-            base_lignes.append("    { " + ",".join(str(v) for v in donnees) + " },")
+            base_octets.extend(bytes(qb.getdata()))   # v0.20 : dans NitroFS
             rect_lignes.append("    { {%d,%d,%d,%d}, {%d,%d,%d,%d} }," % (
                 by[0], by[1], by[2] - by[0], by[3] - by[1], bm[0], bm[1], bm[2] - bm[0], bm[3] - bm[1]))
             for nom, qs, bb in (("y", qy, by), ("m", qm, bm)):
@@ -954,13 +953,10 @@ def generer():
     ne = len(EXPRESSIONS)
     c.append("const unsigned short portraits_pal[%d][256] = {" % nb)
     c += pal_lignes + ["};", ""]
-    c.append("const unsigned char portraits_base[%d][%d][%d] = {" % (nb, ne, T * T))
-    # regroupe par personnage
-    for i in range(nb):
-        c.append("  {")
-        c += base_lignes[i * ne * 2:(i + 1) * ne * 2]
-        c.append("  },")
-    c += ["};", ""]
+    # v0.20 : les images de base sont dans nitrofs/portraits.bin, dans l'ordre
+    # [personnage][expression], PORTRAIT_T x PORTRAIT_T octets chacune
+    import assets
+    assets.ecrire_si_change(os.path.join(RACINE, "nitrofs", "portraits.bin"), bytes(base_octets))
     c.append("const PortraitRects portraits_rects[%d][%d] = {" % (nb, ne))
     for i in range(nb):
         c.append("  {")
@@ -984,7 +980,7 @@ def generer():
     h += ["", "typedef struct { unsigned char x, y, w, h; } PortraitRect;",
           "typedef struct { PortraitRect yeux, bouche; } PortraitRects;",
           "extern const unsigned short portraits_pal[PERSO_NB][256];",
-          "extern const unsigned char portraits_base[PERSO_NB][PORTRAIT_EXPR][PORTRAIT_T * PORTRAIT_T];",
+          "// v0.20 : images de base dans nitro:/portraits.bin ([perso][expression], T*T octets)",
           "extern const PortraitRects portraits_rects[PERSO_NB][PORTRAIT_EXPR];",
           "// [personnage][expression][état] : 0 ouvert / fermée, 1 mi-clos / entrouverte, 2 fermé / ouverte",
           "extern const unsigned char *const portraits_yeux[PERSO_NB][PORTRAIT_EXPR][3];",
@@ -1043,7 +1039,8 @@ if __name__ == "__main__":
         empreinte = h.hexdigest()
         marque = os.path.join(GEN, "portraits.empreinte")
         if (os.path.exists(marque) and open(marque).read() == empreinte
-                and os.path.exists(os.path.join(GEN, "portraits.c"))):
+                and os.path.exists(os.path.join(GEN, "portraits.c"))
+                and os.path.exists(os.path.join(RACINE, "nitrofs", "portraits.bin"))):
             sys.exit(0)
         generer()
         open(marque, "w").write(empreinte)
