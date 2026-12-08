@@ -1,0 +1,52 @@
+# Monde 5 — Forges de Basalte : 11. La Bouche du volcan
+# PROPOSITION de Claude (détails à valider).
+# piece: Bouche du volcan ; 15 ; 23
+# piece: Porte de la Grande Forge ; 14 ; 0
+lieu: Basalte — Bouche du volcan
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_bouche_ev
+entree ville 14 22 haut
+entree forge 14 3 bas
+sortie 14 23 basalte_hautefonte bouche
+sortie 15 23 basalte_hautefonte bouche
+sortie 14 2 basalte_forge_soufflets bouche
+sortie 15 2 basalte_forge_soufflets bouche
+si_pas foyers_rallumes examiner 14 2 fb_porte_forge_fermee
+si foyers_rallumes tuile 14 2 O
+si foyers_rallumes tuile 15 2 O
+roc bouche 8 20 fb_roc_bouche
+si roc_bouche tuile 8 20 ,
+coffre bouche_1 2 10 fb_coffre_bouche Pain de forgeron
+coffre bouche_2 26 20 fb_coffre_bouche_2 Plume de vent
+coffre bouche_3 8 22 fb_coffre_bouche_3 Champignon doré
+rencontre 15 14 cratere
+rencontre 6 9 braises
+rencontre 22 21 salamandres
+
+== grille
+##############################
+##############################
+#'''##########DD##########'''#
+#''',,,,,,,,,,,,,,,,,,,,,,'''#
+#''',,,,,,,;;;,,;;;;,,,,,,'''#
+#''',,,,,;;;;;,,;;;;;;,,,,'''#
+#''',,,,;;;;;;,,;;;;;;;,,,'''#
+#,,,,,,;;;;;;;,,;;;;;;;;,,,,,#
+#,,,,,,;;;;;;;,,;;;;;;;;,,,,,#
+#,,,,,,,,,,,,,,,;;;;;;;;;,,,,#
+#,c,,,,;;;;;;;,,;;;;;;;;,,,,,#
+#,,,,,,;;;;;;;,,;;;;;;;;,,,,,#
+#,,,,,,,;;;;;;,,;;;;;;;,,,,,,#
+#,,,,,,,,;;;;;,,;;;;;;,,,,,,,#
+#,,,,,,,,,,;;;,,;;;;,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,S,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,#"#,,,,,,,,,,,,,,,,c,,#
+#,,,,,,#,#,,,,,,,,,,,,,,,,,,,#
+#,,,,,,#c#,,,,,,,,,,,,,,,,,,,#
+##############OO##############

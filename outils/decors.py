@@ -83,6 +83,8 @@ R = {
     # v0.20 : Vallée des Sources
     "mousse": [(34, 60, 40), (52, 90, 52), (78, 124, 66), (112, 160, 84), (156, 196, 112)],
     "vase": [(56, 62, 58), (80, 88, 82), (104, 112, 104), (132, 140, 130), (170, 176, 166)],
+    # v0.21 : Forges de Basalte
+    "basalte": [(26, 26, 34), (44, 44, 56), (64, 64, 80), (90, 90, 108), (124, 124, 144)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -137,6 +139,9 @@ NOMS = [
     "S_CASCADE_1", "S_CASCADE_2", "S_EAU_GRISE", "S_SOURCE_TARIE", "S_SOURCE_VIVE", "S_ROCHER",
     "S_PLAQUE", "S_PLAQUE_ROCHER", "S_ROSEAUX", "S_MUR_FACE", "S_MUR_DESSUS", "S_SOL_1", "S_SOL_2",
     "S_TOIT", "S_TOIT_BAS", "S_CERF",
+    # v0.21 : monde 5, les Forges de Basalte (thème « basalte »)
+    "F_SOL_1", "F_SOL_2", "F_MUR_FACE", "F_MUR_DESSUS", "F_LAVE_1", "F_LAVE_2", "F_LAVE_FIGEE",
+    "F_COULEE_1", "F_COULEE_2", "F_ROC_FELE", "F_MINERAI", "F_TOIT", "F_TOIT_BAS",
 ]
 
 
@@ -2010,6 +2015,104 @@ def s_mur_dessus():
     return t
 
 
+def f_sol(graine):
+    """Sol de cendre tassée et de dalles de basalte, plus clair que les murs."""
+    t = Tuile()
+    g = rnd(graine + 40)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "roche", 2 if (x * 3 + y * 5 + graine) % 7 else 1)
+    for _ in range(3):                                # quelques dalles sombres
+        x0, y0 = g.randrange(0, 11), g.randrange(0, 11)
+        w, h = g.randrange(3, 6), g.randrange(3, 5)
+        for y in range(y0, min(16, y0 + h)):
+            for x in range(x0, min(16, x0 + w)):
+                t.met(x, y, "basalte", 3 if (x + y) % 4 else 4)
+    for _ in range(5):
+        t.met(g.randrange(16), g.randrange(16), "roche", 3)
+    return t
+
+
+def f_mur_face():
+    """Orgues basaltiques : colonnes verticales."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            col = x // 4
+            bord = x % 4 == 0
+            t.met(x, y, "basalte", 1 if bord else (3 if x % 4 == 1 else 2))
+            if (y + col * 5) % 13 == 0:
+                t.met(x, y, "basalte", 1)
+    return t
+
+
+def f_mur_dessus():
+    t = f_sol(5)
+    for x in range(16):
+        t.met(x, 15, "basalte", 4); t.met(x, 14, "basalte", 3)
+    return t
+
+
+def f_lave(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (x * 5 + y * 3 + graine * 7) % 11
+            t.met(x, y, "flamme", 1 if v < 4 else 2 if v < 8 else 3)
+    for (x, y) in ((3, 4), (10, 9), (6, 13)):
+        t.met(x, y, "flamme", 4); t.met(x + 1, y, "flamme", 3)
+    for (x, y) in ((12, 2), (1, 9), (8, 6)):
+        t.met(x, y, "basalte", 1); t.met(x + 1, y, "basalte", 2)
+    return t
+
+
+def f_lave_figee():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "basalte", 1 if (x * 7 + y * 3) % 5 else 0)
+    for (x0, y0, x1, y1) in ((2, 3, 7, 6), (7, 6, 9, 12), (9, 12, 14, 13)):   # fissures où rougeoie un reste de lave
+        for k in range(8):
+            x = x0 + (x1 - x0) * k // 7
+            y = y0 + (y1 - y0) * k // 7
+            t.met(x, y, "flamme", 1)
+    return t
+
+
+def f_coulee(phase):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (y + phase * 4 + (x * 5) % 6) % 8
+            t.met(x, y, "flamme", 4 if v == 0 else 3 if v < 3 else 2)
+    for y in range(16):
+        t.met(0, y, "basalte", 2); t.met(15, y, "basalte", 2)
+    return t
+
+
+def f_roc_fele(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) / 7) ** 2 + ((y - 8.5) / 6.5) ** 2
+            if d < 1:
+                t.met(x, y, "roche", 3 if (x < 8 and y < 8) else 2 if d < 0.7 else 1)
+    for (x, y) in ((7, 2), (8, 3), (7, 4), (8, 5), (9, 6), (8, 7), (7, 8), (6, 9), (7, 10), (8, 11), (9, 12)):
+        t.met(x, y, "basalte", 0)
+    t.met(10, 4, "basalte", 0); t.met(11, 5, "basalte", 0); t.met(5, 8, "basalte", 0)
+    return t
+
+
+def f_minerai(fond):
+    t = fond.copie()
+    for (cx, cy, h) in ((5, 12, 8), (9, 13, 11), (12, 12, 6)):
+        for k in range(h):
+            l = max(1, (h - k) // 3)
+            for dx in range(-l, l + 1):
+                t.met(cx + dx, cy - k, "cristal" if dx <= 0 else "or", 3 if dx < 0 else 2)
+    return t
+
+
 def s_cerf():
     """Le Cerf des sources, couché dans l'herbe, fatigué (blanc, bois dorés)."""
     t = herbe(143)
@@ -2206,6 +2309,18 @@ def main():
     tuiles["S_TOIT"] = teinter(toit(False), {"toit": "mousse"})
     tuiles["S_TOIT_BAS"] = teinter(toit(True), {"toit": "mousse"})
     tuiles["S_CERF"] = s_cerf()
+    # Monde 5 : Forges de Basalte
+    FS = f_sol(1)
+    tuiles["F_SOL_1"], tuiles["F_SOL_2"] = FS, f_sol(2)
+    tuiles["F_MUR_FACE"] = f_mur_face()
+    tuiles["F_MUR_DESSUS"] = f_mur_dessus()
+    tuiles["F_LAVE_1"], tuiles["F_LAVE_2"] = f_lave(1), f_lave(2)
+    tuiles["F_LAVE_FIGEE"] = f_lave_figee()
+    tuiles["F_COULEE_1"], tuiles["F_COULEE_2"] = f_coulee(0), f_coulee(1)
+    tuiles["F_ROC_FELE"] = f_roc_fele(FS)
+    tuiles["F_MINERAI"] = f_minerai(FS)
+    tuiles["F_TOIT"] = teinter(toit(False), {"toit": "basalte"})
+    tuiles["F_TOIT_BAS"] = teinter(toit(True), {"toit": "basalte"})
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

@@ -14,7 +14,11 @@
 // SOIN (v0.20)   : Élina soigne : des anneaux de lumière se resserrent vers le cœur ;
 //                  toucher l'écran (ou A) quand un anneau passe sur le cercle vert.
 //                  5 réussites (un raté en retire une).
-typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME, EPREUVE_OMBRE, EPREUVE_SOIN } TypeEpreuve;
+// FRAPPE (v0.21) : Soren brise un roc fêlé : un marteau va et vient sur la roche ;
+//                  frapper (écran ou A) quand il passe sur la fissure. 3 coups justes.
+//                  « Le bon forgeron ne frappe pas fort. Il frappe juste. »
+typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME, EPREUVE_OMBRE, EPREUVE_SOIN,
+               EPREUVE_FRAPPE } TypeEpreuve;
 
 void epreuve_lancer(TypeEpreuve type, int graine);
 bool epreuve_active(void);

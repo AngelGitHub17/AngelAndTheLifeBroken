@@ -1,0 +1,61 @@
+# Monde 5 — Forges de Basalte : 7. Les Ponts suspendus
+# PROPOSITION de Claude (détails à valider).
+# piece: Gouffre de lave ; 15 ; 21
+# piece: Île du foyer ; 25 ; 7
+lieu: Basalte — Ponts suspendus
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_ponts_ev
+entree ville 1 11 droite
+entree fumerolles 14 2 bas
+sortie 0 11 basalte_hautefonte ponts
+sortie 0 12 basalte_hautefonte ponts
+sortie 13 1 basalte_fumerolles ponts
+sortie 14 1 basalte_fumerolles ponts
+sortie 15 1 basalte_fumerolles ponts
+portail bp1 12 11
+portail bp1 13 4
+si portail_bp1 tuile 12 11 &
+si portail_bp1 tuile 13 4 &
+portail bp2 16 6
+portail bp2 13 17
+si portail_bp2 tuile 16 6 &
+si portail_bp2 tuile 13 17 &
+portail bp3 17 16
+portail bp3 23 12
+si portail_bp3 tuile 17 16 &
+si portail_bp3 tuile 23 12 &
+brasero ponts 25 11 fb_foyer_ponts fb_foyer_deja
+si brasero_ponts tuile 25 11 >
+panneau 4 10 fb_statue_ponts
+coffre ponts_1 25 9 fb_coffre_ponts Plume de vent
+coffre ponts_2 16 4 fb_coffre_ponts_2 Pain de forgeron
+coffre ponts_3 17 18 fb_coffre_ponts_3 Champignon doré
+rencontre 4 13 cendres
+rencontre 15 5 braises
+rencontre 26 13 salamandres
+
+== grille
+##############################
+#############,,,##############
+#~~~~~~~~~~~~,,,~~~~~~~~~~~~~#
+#~~~~~~~~~~,,,S,,,~~~~~~~~~~~#
+#~~~~~~~~~~,,@,,c,~~~~~~~~~~~#
+#~~~~~~~~~~,,,,,,,~~~~~~~~~~~#
+#~~~~~~~~~~,,,,,@,~~~~~~~~~~~#
+#~~~~~~~~~~,,,,,,,~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~,,,,,,,#
+#,,,,,,,~~~~~~~~~~~~~~,,,c,,,#
+#,,,s,,,~~~,,,~~~~~~~~,,,,,,,#
+,,,,,,,,===,@,~~~~~~~~,,,<,,,#
+,,,,,,,,~~~,,,~~~~~~~~,@,,,,,#
+#,,,,,,,~~~~~~~~~~~~~~,,,,,,,#
+#,,,,,,,~~~~~~~~~~~~~~,,,,,,,#
+#~~~~~~~~~~~,,,,,,,~~~~~~~~~~#
+#~~~~~~~~~~~,,,,,@,~~~~~~~~~~#
+#~~~~~~~~~~~,@,,,,,~~~~~~~~~~#
+#~~~~~~~~~~~,,,,,c,~~~~~~~~~~#
+#~~~~~~~~~~~,,,,,,,~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+##############################

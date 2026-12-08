@@ -1,0 +1,49 @@
+# Monde 5 — Forges de Basalte : 14. Donjon 3 — La Salle des Enclumes
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle des Enclumes ; 13 ; 22
+# piece: Aile ouest ; 4 ; 13
+# piece: Aile est ; 23 ; 13
+lieu: Basalte — Forge : Salle des Enclumes
+theme basalte
+ambiance cendres
+au_chargement fb_enclumes_ev
+entree moules 14 20 haut
+entree coeur 14 4 bas
+sortie 14 21 basalte_forge_moules enclumes
+sortie 14 3 basalte_forge_coeur enclumes
+roc enclumes_o 9 13 fb_roc_enclumes_o
+si roc_enclumes_o tuile 9 13 ,
+roc enclumes_e 18 11 fb_roc_enclumes_e
+si roc_enclumes_e tuile 18 11 ,
+examiner 14 6 fb_porte_fer
+si fb_porte_fer tuile 14 6 O
+examiner 13 9 fb_plaque_enclumes_ev
+coffre encl_1 3 9 fb_coffre_enclumes Pain de forgeron
+coffre encl_2 23 18 fb_coffre_enclumes_2 Champignon doré
+rencontre 5 18 cratere
+rencontre 13 15 braises
+rencontre 22 14 salamandres
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D#############
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,c,,,,,#,,,s,,,,#,,,X,,,,#
+#,,,X,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,",,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,S,,#
+#,,,,,,,,",,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,X,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,X,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,c,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+##############O#############

@@ -1450,6 +1450,273 @@ objet Dessin de Lison
 dialogue rf_fin_partie
 # === fin du monde 3 (généré) ===
 
+# === Monde 5 : Forges de Basalte (généré par outils/construire_basalte.py) ===
+== fb_roc_col
+tuile 13 6 ,
+dialogue fb_roc_col
+
+== fb_roc_mines_galerie
+tuile 10 15 ,
+dialogue fb_roc_brise
+
+== fb_roc_pia
+tuile 15 8 ,
+dialogue fb_pia_liberee
+drapeau pia_sauvee
+
+== fb_foyer_mines
+tuile 12 4 >
+drapeau grand_foyer_mines
+dialogue fb_foyer_mines
+
+== fb_plaques_mines
+attendre 10
+flash
+tuile 3 1 O
+dialogue fb_mines_porte
+
+== fb_foyer_ponts
+tuile 25 11 >
+drapeau grand_foyer_ponts
+dialogue fb_foyer_ponts
+
+== fb_plaques_fumerolles
+attendre 10
+flash
+tuile 14 10 O
+dialogue fb_fumerolles_ouvertes
+
+== fb_foyer_fumerolles
+tuile 14 5 >
+drapeau grand_foyer_fumerolles
+dialogue fb_foyer_fumerolles
+
+== fb_roc_lac
+tuile 20 11 ,
+dialogue fb_roc_brise
+
+== fb_roc_belvedere
+tuile 23 16 ,
+dialogue fb_roc_brise
+
+== fb_roc_bouche
+tuile 8 20 ,
+dialogue fb_roc_brise
+
+== fb_plaques_soufflets
+attendre 10
+flash
+tuile 14 6 O
+dialogue fb_soufflets_ouverts
+
+== fb_roc_moules
+tuile 20 15 ,
+dialogue fb_roc_brise
+
+== fb_golem_vaincu
+dialogue fb_golem_battu
+objet Clé de fer
+drapeau golem_vaincu
+
+== fb_roc_enclumes_o
+tuile 9 13 ,
+dialogue fb_roc_brise
+
+== fb_roc_enclumes_e
+tuile 18 11 ,
+dialogue fb_roc_brise
+
+== fb_porte_fer
+arreter_si fb_porte_fer
+dialogue fb_porte_fer
+arreter_si_pas_objet Clé de fer
+retirer_objet Clé de fer
+tuile 14 6 O
+drapeau fb_porte_fer
+dialogue fb_porte_fer_ouverte
+
+== fb_givrenoir_vaincu
+dialogue fb_givrenoir_battu
+secousse 20
+drapeau givrenoir_vaincu
+aller basalte_forge_coeur apres
+
+== fb_roc_ancre
+cinematique basalte_feu
+dialogue fb_feu_revient
+fin_cinematique
+tuile 11 3 -
+drapeau ancre_5
+dialogue fb_ancre_detruite
+flash
+aller basalte_hautefonte fete
+
+== fb_marcel_ev
+dialogue fb_marcel
+arreter_si choix_i1
+dialogue fb_i1_question
+choix i1 4 Le feu|L'eau|Le vent|Un clou
+dialogue_selon choix_i1 fb_i1_bravo bv_enigme_rate
+
+== fb_stele_lac_ev
+dialogue fb_stele_lac
+arreter_si choix_i2
+dialogue fb_i2_question
+choix i2 2 Un marteau|Une ombre|Une pierre|Une étoile
+dialogue_selon choix_i2 fb_i2_bravo bv_enigme_rate
+
+== fb_plaque_enclumes_ev
+dialogue fb_plaque_enclumes
+arreter_si choix_i3
+dialogue fb_i3_question
+choix i3 1 Le silence|Le fer|Le feu|L'eau
+dialogue_selon choix_i3 fb_i3_bravo bv_enigme_rate
+
+== fb_arrivee
+si_pas vu_basalte
+attendre 20
+cinematique basalte_montagne
+dialogue fb_arrivee_cine
+fin_cinematique
+dialogue fb_arrivee
+drapeau vu_basalte
+
+== fb_ville_ev
+si_pas vu_hautefonte
+dialogue fb_hautefonte_arrivee
+drapeau vu_hautefonte
+
+== fb_forge_ev
+si_pas lecon_tobias
+arreter_si_pas vu_hautefonte
+drapeau lecon_tobias
+cinematique basalte_forge
+dialogue fb_lecon
+fin_cinematique
+dialogue fb_lecon_suite
+
+== fb_veillee_ev
+si_pas veillee_basalte
+drapeau veillee_basalte
+dialogue fb_veillee
+
+== fb_tobias_ev
+dialogue_selon pia_sauvee fb_tobias_merci fb_tobias
+
+== fb_garance_ev
+dialogue_selon ancre_5 fb_garance_fin fb_garance
+arreter_si ancre_5
+arreter_si foyers_rallumes
+arreter_si_moins grand_foyer_ 3
+dialogue fb_garance_trois
+drapeau foyers_rallumes
+aller basalte_hautefonte fete
+
+== fb_barnabe_ev
+dialogue_selon lanterne_barnabe fb_barnabe_merci fb_barnabe
+arreter_si lanterne_barnabe
+dialogue fb_barnabe_enigmes
+arreter_si_moins choix_i 3
+dialogue fb_barnabe_cadeau
+objet Lanterne de mineur
+drapeau lanterne_barnabe
+
+== fb_lou_ev
+dialogue_selon pioche_rendue fb_lou_merci fb_lou
+arreter_si pioche_rendue
+arreter_si_pas_objet Pioche d'étoile
+retirer_objet Pioche d'étoile
+dialogue fb_lou_rendu
+objet Pain de forgeron
+objet Plume de vent
+drapeau pioche_rendue
+
+== fb_mines_ev
+si_pas vu_mines
+dialogue fb_mines_arrivee
+drapeau vu_mines
+
+== fb_pia_cris
+dialogue fb_pia_cris
+
+== fb_ponts_ev
+si_pas vu_ponts
+dialogue fb_ponts_arrivee
+drapeau vu_ponts
+
+== fb_fumerolles_ev
+si_pas vu_fumerolles
+dialogue fb_fumerolles_arrivee
+drapeau vu_fumerolles
+
+== fb_lac_ev
+si_pas vu_lac_lave
+dialogue fb_lac_arrivee
+drapeau vu_lac_lave
+
+== fb_belvedere_ev
+si_pas vu_belvedere
+dialogue fb_belvedere_arrivee
+drapeau vu_belvedere
+
+== fb_statue_fondeur
+dialogue fb_statue_fondeur_texte
+
+== fb_stele_fumerolles
+dialogue fb_stele_fumerolles_texte
+
+== fb_bouche_ev
+si_pas vu_bouche
+dialogue fb_bouche_arrivee
+drapeau vu_bouche
+
+== fb_porte_bouche_fermee
+dialogue fb_porte_bouche_fermee
+
+== fb_porte_forge_fermee
+dialogue fb_porte_forge_fermee
+
+== fb_grand_foyer_froid
+dialogue fb_grand_foyer_froid
+
+== fb_grand_foyer_allume
+dialogue fb_grand_foyer_allume
+
+== fb_forge_entree_ev
+si_pas vu_grande_forge
+dialogue fb_forge_arrivee
+drapeau vu_grande_forge
+
+== fb_plaque_soufflets
+dialogue fb_plaque_soufflets_texte
+
+== fb_moules_ev
+si_pas vu_moules
+dialogue fb_moules_arrivee
+drapeau vu_moules
+
+== fb_enclumes_ev
+si_pas vu_enclumes
+dialogue fb_enclumes_arrivee
+drapeau vu_enclumes
+
+== fb_coeur_ev
+si_pas vu_coeur_montagne
+dialogue fb_coeur_arrivee
+drapeau vu_coeur_montagne
+
+== fb_ancre_avant
+dialogue fb_ancre_avant
+
+== fb_fete
+si ancre_5
+si_pas basalte_fete_vue
+dialogue fb_fete
+drapeau basalte_fete_vue
+objet Marteau de Hautefonte
+dialogue fb_fin_partie
+# === fin du monde 5 (généré) ===
+
 # === Monde 4 : Vallée des Sources (généré par outils/construire_sources.py) ===
 == sr_source_cercle
 remplacer ; ~

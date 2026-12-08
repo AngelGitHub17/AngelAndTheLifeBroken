@@ -1,0 +1,48 @@
+# Monde 5 — Forges de Basalte : 1. Le Col du Cercle (arrivée)
+# PROPOSITION de Claude (détails à valider).
+# piece: Col du Cercle ; 13 ; 19
+# piece: Coulée figée ; 2 ; 19
+lieu: Basalte — Col du Cercle
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_arrivee
+entree arrivee 16 15 gauche
+entree ville 13 2 bas
+entree lac 1 10 droite
+sortie 12 0 basalte_hautefonte col
+sortie 13 0 basalte_hautefonte col
+sortie 14 0 basalte_hautefonte col
+sortie 0 10 basalte_lac_lave col
+sortie 0 11 basalte_lac_lave col
+sortie 17 13 sources_cercle arrivee
+sortie 18 13 sources_cercle arrivee
+sortie 17 14 sources_cercle arrivee
+sortie 18 14 sources_cercle arrivee
+roc col 13 6 fb_roc_col
+si roc_col tuile 13 6 ,
+panneau 6 10 fb_borne_col
+coffre col 21 17 fb_coffre_col Pain de forgeron
+rencontre 6 15 braises
+
+== grille
+############,,,###########
+############,,,###########
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,[,,,,,,,,,,,,,,,,,,[,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,####"####,,,,,,,#
+#,,,,,,,,#,,,,,,,#,,,,,,,#
+#,,,,,,,,#,,,,,,,#,,,,,,,#
+#,,,,,,,,#,,,,,,,#,,,,,,,#
+,,,,,,s,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#;;;;,,,,,,,,,,,,RR,,,,,,#
+#;;;;,,,,,,,,,,,,RR,,,,,,#
+#;;;;,,,,,,,,,,,,,,,,,,,,#
+#;;;;,,,,,,,,,,,,,,,,,,,,#
+#;;;;,,,,,,,,,,,,,,,,c,,,#
+#;;;;,,,,,,,,,,,,,,,,,,,,#
+##########################

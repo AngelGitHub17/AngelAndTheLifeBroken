@@ -43,7 +43,8 @@ typedef struct {
     int pv, att, def, vit, xp;
     int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce,
                           // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché,
-                          // 11 crapaud, 12 vasière, 13 buveur de sources
+                          // 11 crapaud, 12 vasière, 13 buveur de sources,
+                          // 14 golem de basalte, 15 givrenoir
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -73,6 +74,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "libellule", "Libellule fanée", 20, 9, 2, 11, 11, 1, COUL(120, 130, 140), COUL(220, 240, 255), M_PIQUE | M_ORBE, false },
     { "vasiere", "La Vasière", 130, 11, 5, 6, 75, 12, COUL(70, 76, 66), COUL(230, 220, 120), M_RUEE | M_ONDE | M_ORBE, true },
     { "buveur", "Buveur de sources", 220, 13, 6, 7, 170, 13, COUL(50, 60, 70), COUL(160, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 5 : Forges de Basalte (v0.21)
+    { "braise_morte", "Braise éteinte", 30, 10, 3, 9, 15, 4, COUL(80, 70, 70), COUL(200, 210, 230), M_PIQUE | M_ORBE, false },
+    { "salamandre", "Salamandre gelée", 40, 11, 4, 8, 17, 5, COUL(110, 140, 170), COUL(255, 240, 200), M_RUEE | M_PIQUE, true },
+    { "chauve_cendre", "Chauve-souris de cendre", 24, 10, 2, 12, 13, 1, COUL(70, 66, 70), COUL(255, 150, 80), M_PIQUE | M_RUEE, false },
+    { "golem", "Golem fêlé", 150, 12, 7, 5, 85, 14, COUL(56, 56, 66), COUL(255, 160, 60), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "givrenoir", "Le Givrenoir", 250, 14, 7, 7, 200, 15, COUL(30, 34, 48), COUL(170, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -113,6 +120,13 @@ static const Groupe GROUPES[] = {
     { "temple_eaux", { "crapaud", "goutte", "libellule" }, false },
     { "vasiere", { "goutte", "vasiere", "goutte" }, true },
     { "buveur", { "buveur", NULL, NULL }, true },
+    { "braises", { "braise_morte", "braise_morte", NULL }, false },
+    { "salamandres", { "salamandre", "braise_morte", NULL }, false },
+    { "cendres", { "chauve_cendre", "chauve_cendre", "chauve_cendre" }, false },
+    { "mines", { "salamandre", "chauve_cendre", NULL }, false },
+    { "cratere", { "salamandre", "braise_morte", "chauve_cendre" }, false },
+    { "golem", { "braise_morte", "golem", "braise_morte" }, true },
+    { "givrenoir", { "givrenoir", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -131,6 +145,7 @@ static const ObjetCombat OBJETS[] = {
     { "Plume de vent", 0, 0, false, true },
     { "Thé d'argent", 15, 6, false, false },   // v0.19 : Cité des Reflets
     { "Eau de source", 25, 0, false, false },   // v0.20 : Vallée des Sources
+    { "Pain de forgeron", 20, 4, false, false }, // v0.21 : Forges de Basalte
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -452,7 +467,7 @@ static int hauteur_vol(const Ennemi *e)
 {
     return e->t->forme == 1 || e->t->forme == 4 || e->t->forme == 8 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -549,6 +564,24 @@ static void dessiner_un_ennemi(Surface *s, int i)
         surf_rect(s, x - 16, y + 22, 6, 4, c1); surf_rect(s, x + 10, y + 22, 6, 4, c1);
         break;
     }
+    case 14:  // golem de basalte : blocs empilés, fissures rougeoyantes
+        surf_rect(s, x - 16, y - 14, 32, 30, c1);
+        surf_rect(s, x - 11, y - 32, 22, 18, c1);
+        surf_rect(s, x - 28, y - 10, 10, 26, c1); surf_rect(s, x + 18, y - 10, 10, 26, c1);
+        surf_rect(s, x - 14, y + 16, 10, 14, c1); surf_rect(s, x + 4, y + 16, 10, 14, c1);
+        surf_rect(s, x - 2, y - 12, 3, 24, (horloge / 8) % 2 ? c2 : eclaircir_c(c1));
+        surf_rect(s, x - 12, y + 2, 10, 2, c2);
+        break;
+    case 15:  // le Givrenoir : colosse de pierre noire couvert de givre
+        disque(s, x, y + 4, 30, 32, c1);
+        disque(s, x, y - 30, 16, 14, c1);
+        for (int k = 0; k < 6; k++) {          // pointes de givre
+            int px = x - 26 + k * 10;
+            surf_rect(s, px, y - 30 - (k % 3) * 6 - ((horloge / 6 + k) % 3), 3, 12, c2);
+        }
+        surf_rect(s, x - 40, y - 4, 12, 30, c1); surf_rect(s, x + 28, y - 4, 12, 30, c1);
+        disque(s, x - 10, y + 6, 6, 5, eclaircir_c(c1));
+        break;
     case 12:  // la Vasière : monticule de vase qui ondule, avec des bulles
         disque(s, x, y + 12, 30, 18 + ((horloge / 8) % 2), c1);
         disque(s, x - 6, y - 2, 18, 14, c1);
@@ -578,7 +611,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
         break;
     }
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
-                  : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : 2);
+                  : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32 : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : x;
     surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
     surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));

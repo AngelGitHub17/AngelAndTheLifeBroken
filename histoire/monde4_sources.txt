@@ -517,5 +517,4 @@
 == sr_fin_partie
 [Angel] La cinquième ancre… Je la sens brûler. Des montagnes de pierre noire, pleines de feu et de forges.
 [Soren] Des forges ? Enfin un monde à ma mesure.
-[] Le monde 4 est terminé pour l'instant. La suite (le monde 5, les Forges de Basalte) arrivera dans une prochaine version.
-[] Vous pouvez continuer à explorer la vallée.
+[] (Le cercle du Bassin mène maintenant aux Forges de Basalte.)

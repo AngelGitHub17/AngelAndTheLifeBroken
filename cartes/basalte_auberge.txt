@@ -1,0 +1,25 @@
+# Monde 5 — Forges de Basalte : 5. Intérieur — l'auberge de l'Enclume Joyeuse
+# PROPOSITION de Claude (détails à valider).
+# piece: Enclume Joyeuse ; 8 ; 9
+lieu: Basalte — Enclume Joyeuse
+theme basalte
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 basalte_hautefonte auberge
+pnj marcel P_HABITANT 8 3 bas evenement fb_marcel_ev
+pnj mineur P_HABITANT 5 7 gauche parler fb_mineur
+panneau 3 4 fb_table_auberge
+coffre auberge_b 14 8 fb_coffre_auberge Pain de forgeron
+
+== grille
+################
+##j##########j##
+#ommmmmmmmmmmmo#
+#mmmmmmmmmmmmmm#
+#mmTTmmmmmmTTmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#mmTmmmmmmmmTmm#
+#mmmmmmmmmmmmmc#
+#mmmmmmmmmmmmmm#
+########O#######

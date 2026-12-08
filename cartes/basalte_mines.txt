@@ -1,0 +1,56 @@
+# Monde 5 — Forges de Basalte : 6. Les Mines de Fer
+# PROPOSITION de Claude (détails à valider).
+# piece: Mines (entrée) ; 24 ; 23
+# piece: Galeries ; 14 ; 23
+# piece: Galerie de Pia ; 10 ; 0
+lieu: Basalte — Mines de Fer
+theme basalte
+ambiance poussiere
+au_chargement fb_mines_ev
+entree ville 28 12 gauche
+entree belvedere 3 2 bas
+sortie 29 12 basalte_hautefonte mines
+sortie 3 1 basalte_belvedere mines
+roc mines_galerie 10 15 fb_roc_mines_galerie
+si roc_mines_galerie tuile 10 15 ,
+roc pia 15 8 fb_roc_pia
+si roc_pia tuile 15 8 ,
+brasero mines 12 4 fb_foyer_mines fb_foyer_deja
+si brasero_mines tuile 12 4 >
+plaques mines fb_plaques_mines
+sol_rocher ,
+si plaques_mines tuile 4 13 ,
+si plaques_mines tuile 4 18 !
+si plaques_mines tuile 3 1 O
+si_pas pia_sauvee examiner 16 8 fb_pia_cris
+coffre mines_1 28 19 fb_coffre_mines Pain de forgeron
+coffre mines_pioche 2 21 fb_coffre_pioche Pioche d'étoile
+rencontre 24 8 mines
+rencontre 15 14 cendres
+rencontre 6 4 salamandres
+
+== grille
+##############################
+###D##########################
+#,,,,,,,,,,,,,,,,,,,#,,,,,,,,#
+#,,,,,,[,,,,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,<,,,,[,,#,,,[,,,,#
+#,,,,,,,,,,,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,#,,,,,,,,#
+###############"#####,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,O
+#,,,0,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,",,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,9,,,,,#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,c#
+#,,,,,,,,,#,,S[,,,,,#,,,,,,,,#
+#,c,,,,,,,#,,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,#,,,,,,,,,#,,,,,,,,#
+##############################

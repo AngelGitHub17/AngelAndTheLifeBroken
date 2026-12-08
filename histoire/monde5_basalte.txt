@@ -1,0 +1,466 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 5 : les Forges de Basalte (Soren)
+#
+#  Demande de DidiKaria (8 décembre 2026) : « On continue » (un monde de plus,
+#  avec une histoire). Tous les dialogues, noms, lieux et quêtes ci-dessous sont
+#  des PROPOSITIONS de Claude, à valider. Aucun secret de l'histoire n'y est
+#  dévoilé.
+#
+#  Hautefonte (nom inventé) : la ville des fondeurs, accrochée aux flancs d'un
+#  volcan. Depuis que l'ancre d'ombre est plantée au Cœur de la Montagne, la
+#  montagne a froid : les forges s'éteignent, la lave se fige, la pierre se fend.
+#  Fil rouge : Soren, le plus costaud du groupe, apprend à frapper juste.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== roc_sans_soren
+[] Un gros roc, fendu en son milieu. Il faudrait quelqu'un de vraiment fort pour le briser.
+
+== roc_brise
+[] Il ne reste du roc que quelques éclats.
+
+== fb_roc_brise
+[] Soren vise la fissure… et frappe. Le roc se fend proprement en deux.
+[Soren] Pas fort. Juste.
+
+== fb_foyer_deja
+[] Le foyer brûle, haut et clair.
+
+# --- Arrivée (cinématique) -----------------------------------------------------
+== fb_arrivee_cine
+[] Le cercle dépose le groupe sur un col de pierre noire. Autour, des montagnes de basalte, coupées en colonnes comme des orgues.
+[] Au loin, un volcan. Une ville s'accroche à ses flancs : des cheminées partout… et pas une seule fumée.
+[] Au sommet, là où devrait rougeoyer la lave, un cristal noir couvert de givre.
+
+== fb_arrivee
+[Léo|surpris] Il fait froid ! Sur un volcan ! Ce n'est pas normal, ça !
+[Angel] L'ancre a éteint le cœur de la montagne. Sans sa chaleur, la lave se fige… et la roche se fend.
+[Kaël] Le chemin est bloqué. Un roc énorme, fendu en deux.
+[Soren] Laissez. Ça, c'est pour moi.
+[Élina|inquiet] Soren, attends, regarde d'abord où…
+[Soren] Pas besoin de regarder. On frappe, ça casse.
+
+== fb_roc_col
+[] Soren frappe de toutes ses forces. Le roc éclate d'un coup, et une pluie de pierres vole dans tous les sens.
+[] Un éclat frôle la tête de Kaël.
+[Kaël|surpris] Hé ! Ça va pas ?!
+[Soren] …Ça a marché, non ?
+[Xavier] Ça a marché. Et ça aurait pu mal finir. La force, ça se dose, Soren.
+[Soren] …Ouais. Désolé, Kaël.
+
+== fb_borne_col
+[] Une borne de basalte : « Hautefonte, au nord. Fondeurs, gardez vos foyers allumés. »
+
+== fb_coffre_col
+[] Dans le coffre, un pain de forgeron, dur comme une enclume mais très nourrissant.
+
+# --- Hautefonte -----------------------------------------------------------------
+== fb_hautefonte_arrivee
+[] Hautefonte. Des maisons de pierre noire, des enclumes dans les rues… et partout, des forges froides.
+[] Au milieu de la place, un grand foyer éteint. Autour, les fondeurs se frottent les mains pour se réchauffer.
+[Maître Tobias] (de loin) J'ai vu ce que tu as fait au col, mon garçon. Un roc pareil, d'un seul coup !
+[Maître Tobias] Mais tu as bien failli assommer ton ami. Passe donc à ma forge, à l'est. On a deux mots à se dire.
+[Soren] …Il a tout vu.
+[Seth|sourire] Tout le monde a tout vu. Tu n'es pas très discret, quand tu casses des montagnes.
+
+== fb_grand_foyer_froid
+[] Le Grand Foyer de Hautefonte. Les pierres sont glacées.
+[Léo] Je pourrais essayer de l'allumer… mais il est trop froid. Il faudrait d'abord réchauffer la montagne.
+
+== fb_grand_foyer_allume
+[] Le Grand Foyer brûle haut et clair. Toute la place est tiède.
+
+== fb_porte_bouche_fermee
+[] Une porte de fer, couverte de givre, ferme le chemin de la Bouche du volcan.
+[] Une inscription : « Elle ne s'ouvre qu'au chaud. »
+
+== fb_fondeur
+[Fondeur] Trente ans que je forge ici. C'est la première fois que mon foyer s'éteint. On dirait que la montagne s'est arrêtée de respirer.
+
+== fb_lucie
+[Lucie] Mon père dit que si la montagne continue de se fendre, la ville va finir par glisser dans la vallée.
+
+== fb_veilleuse
+[Veilleuse du foyer] Je suis la veilleuse du Grand Foyer. Mon travail, c'est qu'il ne s'éteigne jamais. Et il s'est éteint…
+
+== fb_coffre_ville
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_ville_2
+[] Dans le coffre, une fiole d'eau de source, venue de la Vallée des Sources.
+
+# --- La forge de Tobias : la leçon ------------------------------------------------
+== fb_lecon
+[] Dans la forge de Tobias, il fait presque chaud : le vieux forgeron entretient un petit feu de charbon, à l'abri du vent.
+[Maître Tobias] Prends ce marteau, mon garçon. Et forge-moi un clou. Un seul.
+[] Soren frappe le métal rouge de toutes ses forces. Le clou se tord, s'aplatit… et finit en crêpe de fer.
+[Soren] Il est nul, ce fer.
+[Maître Tobias] Le fer est très bien. C'est toi qui frappes comme si tu étais fâché contre lui.
+[Maître Tobias] Regarde.
+[] Tobias frappe à petits coups réguliers, toujours au même endroit. Le clou prend forme, droit et pointu.
+[Maître Tobias] Le bon forgeron ne frappe pas fort. Il frappe juste.
+
+== fb_lecon_suite
+[Soren] …Moi, je ne sais faire que ça, frapper. Kaël lit les runes. Élina soigne. Léo fait du feu. Moi, je suis le costaud. C'est tout.
+[Maître Tobias] Alors apprends à bien le faire. Un marteau qui frappe juste peut tout réparer. Un marteau qui frappe fort ne sait que casser.
+[Maître Tobias] Sous la montagne, il y a des rocs fendus partout. Vise la fissure. Toujours la fissure.
+[Soren] …La fissure. D'accord.
+[Maître Tobias] Et autre chose : ma petite apprentie, Pia, est partie dans les Mines de Fer ce matin. Elle voulait rallumer le Foyer des Mines toute seule. Elle n'est pas revenue.
+[Élina|inquiet] Toute seule ? Dans les mines ?
+[Soren] On va la chercher.
+
+== fb_tobias
+[Maître Tobias] Pia est quelque part dans les Mines de Fer, à l'ouest de la ville. Ramenez-la-moi, je vous en prie.
+
+== fb_tobias_merci
+[Maître Tobias|sourire] Ma Pia est rentrée. Merci, mon garçon. Et tu as frappé juste, à ce qu'elle m'a raconté.
+
+== fb_foyer_forge
+[] Le foyer de la forge de Tobias.
+
+== fb_enclume_tobias
+[] Une vieille enclume, polie par des milliers de coups. Il y a un petit creux, toujours au même endroit.
+
+== fb_outils_tobias
+[] Des marteaux de toutes les tailles. Le plus petit est le plus usé.
+
+== fb_coffre_forge
+[] Dans le coffre, un pain de forgeron. Tobias en garde toujours un pour ses apprentis.
+
+== fb_pia_forge
+[Petite Pia|sourire] Soren ! Maître Tobias dit que tu deviendrais un bon forgeron. Il ne dit jamais ça. À personne.
+
+# --- La Halle des Fondeurs : Garance ---------------------------------------------
+== fb_garance
+[Maîtresse Garance] Je suis Garance, maîtresse de la guilde des fondeurs. Vous venez pour le froid, je suppose.
+[Maîtresse Garance] Notre montagne a un cœur de feu. La Grande Forge, au sommet, est bâtie juste au-dessus. Depuis que le cristal noir est apparu, le cœur s'est glacé.
+[Angel] L'ancre est là-haut. Il faut l'atteindre.
+[Maîtresse Garance] La porte de la Bouche ne s'ouvre qu'au chaud. Il faudrait rallumer les trois grands foyers de la montagne : celui des Mines, celui des Ponts, et celui des Fumerolles.
+[Maîtresse Garance] Ils sont reliés au Grand Foyer de la place. S'ils brûlent tous les trois, la chaleur remontera jusqu'à la porte.
+[Léo|sourire] Des foyers à rallumer ? Enfin un travail pour moi.
+[Maîtresse Garance] Les Mines sont à l'ouest. Les Ponts, à l'est, et les Fumerolles juste au-delà.
+
+== fb_garance_trois
+[Maîtresse Garance|surpris] Les trois foyers brûlent ! Je le sens dans les murs !
+[] Sur la place, le Grand Foyer s'embrase tout seul. Une vague de chaleur traverse la ville. Partout, les forges se rallument.
+[Maîtresse Garance|sourire] La porte de la Bouche doit être ouverte. Allez, et que vos marteaux frappent juste.
+
+== fb_garance_fin
+[Maîtresse Garance|sourire] La montagne respire à nouveau. Hautefonte se souviendra de vous. Et surtout de toi, Soren.
+
+== fb_blason_fondeurs
+[] Le blason de la guilde : un marteau et une flamme. Dessous : « Frapper juste. »
+
+== fb_table_halle
+[] Une grande table couverte de plans de forges et de moules.
+
+== fb_enclume_halle
+[] Une enclume de cérémonie, gravée de noms de fondeurs.
+
+== fb_coffre_halle
+[] Dans le coffre, un pain de forgeron.
+
+# --- La veillée autour du Grand Foyer ---------------------------------------------
+== fb_veillee
+[] Ce soir-là, toute la ville se rassemble autour du Grand Foyer rallumé. Le groupe s'assoit un peu à l'écart.
+[Léo|sourire] Il fait chaud ! Enfin ! Je ne quitte plus ce feu.
+[Kaël] Soren, tout à l'heure dans les mines… pour Pia… tu as été incroyable. Tu as frappé une seule fois, pile au bon endroit.
+[Soren] J'ai pensé à ce que Tobias a dit. La fissure. Toujours la fissure.
+[Soren] …Vous savez, je croyais que j'étais juste le costaud. Celui qu'on emmène pour porter les sacs et casser les cailloux.
+[Élina] Soren. Dans la Vallée des Sources, tu m'as portée quand je ne tenais plus debout.
+[Élina] Ce n'était pas de la force. C'était de la gentillesse.
+[Soren] …
+[Noam] Tu n'es pas juste le costaud.
+[Xavier] Un élève qui écoute un vieux forgeron et qui change sa façon de faire en une seule journée, ce n'est pas « juste » quoi que ce soit. C'est rare.
+[Seth|sourire] Le costaud a un cœur. Je note la date. Léo m'a appris.
+[Léo] Je n'ai rien appris à personne !
+[Angel|sourire] Dormez. Demain, la Grande Forge.
+
+# --- L'auberge de l'Enclume Joyeuse -----------------------------------------------
+== fb_marcel
+[Aubergiste Marcel] Bienvenue à l'Enclume Joyeuse ! Joyeuse… enfin, d'habitude. Ma soupe est froide, mon four est froid, ma femme est froide. Non, ça, c'est une blague.
+[Aubergiste Marcel] Ici, on pose des devinettes aux voyageurs. Une petite ?
+
+== fb_i1_question
+[Aubergiste Marcel] « Plus on me frappe, plus je m'enfonce. Qui suis-je ? »
+
+== fb_i1_bravo
+[Aubergiste Marcel|sourire] Un clou ! Toi, le costaud, tu dois en connaître un rayon.
+
+== fb_mineur
+[Mineur] Je suis remonté des mines hier. Les galeries se fendent toutes seules. J'ai entendu une petite voix, tout au fond… j'ai cru que c'était un écho.
+
+== fb_table_auberge
+[] Une table taillée dans une seule pièce de basalte. Elle ne bougera jamais.
+
+== fb_coffre_auberge
+[] Dans le coffre, un pain de forgeron.
+
+# --- Barnabé et Lou ----------------------------------------------------------------------
+== fb_barnabe
+[Vieux Barnabé] Hé, les jeunes ! J'ai été mineur pendant cinquante ans. Maintenant, je collectionne les devinettes.
+[Vieux Barnabé] Il y en a une à l'auberge, une au Lac de lave figé, et une dans la Grande Forge.
+
+== fb_barnabe_enigmes
+[Vieux Barnabé] Résolvez les trois, et je vous donne ma lanterne de mineur. Elle a vu plus de galeries que vous n'en verrez jamais.
+
+== fb_barnabe_cadeau
+[Vieux Barnabé|sourire] Les trois ! Tenez, ma lanterne. Prenez-en soin.
+[] Tu obtiens la Lanterne de mineur.
+
+== fb_barnabe_merci
+[Vieux Barnabé] Ma lanterne est entre de bonnes mains. Je le sens dans mes vieux os.
+
+== fb_lou
+[Prospectrice Lou] Je cherche des pierres d'étoile, les plus belles pierres de la montagne. Mais j'ai perdu ma pioche dans les Mines de Fer, tout au fond de la galerie ouest.
+[Prospectrice Lou] Sans elle, je ne peux rien faire. Vous ne l'auriez pas vue ?
+
+== fb_lou_rendu
+[Prospectrice Lou|sourire] Ma pioche d'étoile ! Merci ! Tenez, c'est pour vous. Et si je trouve une pierre d'étoile, je vous la garde.
+
+== fb_lou_merci
+[Prospectrice Lou|sourire] Avec la chaleur revenue, la croûte du lac est plus tendre. Je vais trouver des merveilles.
+
+# --- Les Mines de Fer ----------------------------------------------------------------
+== fb_mines_arrivee
+[] Les Mines de Fer. Des galeries sombres, des rails rouillés, et des fissures partout dans les murs.
+[Léo] Pia ? PIA !
+[] Tout au fond, une petite voix répond… puis plus rien.
+
+== fb_pia_cris
+[] Derrière un roc fêlé qui retient la galerie du nord, une petite voix appelle : « Il y a quelqu'un ? Je suis coincée ! »
+[Kaël|inquiet] Soren… ce roc retient tout le plafond. Si tu frappes trop fort, tout s'écroule sur elle.
+[Soren] Je sais. Je vais frapper juste.
+
+== fb_pia_liberee
+[] Soren respire, vise la fissure… et frappe une seule fois. Le roc se fend en deux, proprement. Le plafond ne bouge pas.
+[Petite Pia] Vous êtes venus ! Le roc est tombé derrière moi quand je suis entrée, et je ne pouvais plus sortir !
+[Petite Pia] Je voulais rallumer le Foyer des Mines toute seule, pour aider Maître Tobias…
+[Soren] La prochaine fois, emmène quelqu'un. Même les costauds ne font pas tout tout seuls.
+[Élina|sourire] …Il a dit ça. Vous l'avez entendu ?
+[Petite Pia] Le foyer est juste là ! Vous pouvez le rallumer ?
+
+== fb_foyer_mines
+[] Léo souffle sur ses mains, et une flamme jaillit dans le Foyer des Mines. Les galeries se réchauffent d'un coup.
+[Léo|sourire] Un foyer sur trois !
+
+== fb_mines_porte
+[] Le rocher s'enfonce sur la plaque. Tout au nord, une vieille porte de mine s'ouvre sur un escalier qui monte vers la lumière.
+
+== fb_coffre_mines
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_pioche
+[] Dans le coffre, une pioche à manche court, gravée d'une petite étoile.
+[] Tu obtiens la Pioche d'étoile.
+
+# --- Le Belvédère -----------------------------------------------------------------
+== fb_belvedere_arrivee
+[] Le Belvédère, tout en haut des mines. On voit toute la montagne, et la ville, et la vallée en dessous.
+[Kaël|sourire] Ça valait les escaliers.
+
+== fb_statue_fondeur_texte
+[] La statue du premier fondeur, un marteau à la main. Sur le socle, une légende est gravée.
+[] « Le premier fondeur voulait dompter le volcan. Il frappa la montagne de toutes ses forces, et la montagne se fendit. »
+[] « Alors il écouta. Il trouva les fissures où la chaleur voulait sortir, et il frappa juste là. La montagne lui offrit son feu. »
+[Soren] …Même lui a commencé par frapper trop fort.
+
+== fb_ermite
+[Ermite de la crête] Je viens ici depuis vingt ans pour regarder la montagne respirer. Elle s'est arrêtée il y a quelques jours. Je l'attends.
+
+== fb_coffre_belvedere
+[] Dans le coffre, un champignon doré, poussé dans une fissure tiède.
+
+# --- Les Ponts suspendus --------------------------------------------------------------
+== fb_ponts_arrivee
+[] Un gouffre plein de lave, presque figée. Les ponts suspendus se sont effondrés. Il reste des îlots de pierre, et de vieilles pierres de passage.
+[Kaël|sourire] Des pierres de portail ! Comme à Brumevent. Laissez-moi faire. Une rune après l'autre.
+
+== fb_statue_ponts
+[] La statue d'un bâtisseur de ponts, les bras tendus vers l'autre rive.
+
+== fb_foyer_ponts
+[] Léo rallume le Foyer des Ponts. La lave du gouffre se remet à rougeoyer doucement.
+[Léo|sourire] Deux foyers sur trois !
+
+== fb_coffre_ponts
+[] Dans le coffre, une plume de vent.
+
+== fb_coffre_ponts_2
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_ponts_3
+[] Dans le coffre, un champignon doré.
+
+# --- Les Fumerolles -----------------------------------------------------------------
+== fb_fumerolles_arrivee
+[] Un champ de fumerolles… qui ne fument plus. Une grille ferme le chemin du dernier foyer.
+[Soren] Des rochers et des plaques. Cette fois, je les pousse doucement.
+
+== fb_stele_fumerolles_texte
+[] « Deux pierres sur deux sceaux, et la grille s'ouvrira. »
+
+== fb_fumerolles_ouvertes
+[] Les deux plaques s'enfoncent. La grille des fumerolles se lève dans un nuage de givre.
+
+== fb_foyer_fumerolles
+[] Le dernier foyer s'embrase. Partout autour, les fumerolles se remettent à souffler une vapeur chaude.
+[Léo|sourire] Trois foyers ! Il faut prévenir Garance !
+
+== fb_coffre_fumerolles
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_fumerolles_2
+[] Dans le coffre, une fiole d'eau de source.
+
+# --- Le Lac de lave figé ---------------------------------------------------------------
+== fb_lac_arrivee
+[] Un lac de lave, figé en une croûte noire. Au milieu, une veine rouge brille encore faiblement.
+[Élina] On dirait que la montagne saigne.
+
+== fb_stele_lac
+[] Une stèle au bord du lac figé.
+
+== fb_i2_question
+[] « Le feu me fait naître, le feu me fait danser, mais je ne brûle jamais. Qui suis-je ? »
+
+== fb_i2_bravo
+[] Une ombre ! Celle que dessine la flamme. Noam hoche la tête, l'air satisfait.
+
+== fb_coffre_lac
+[] Dans le coffre, une plume de vent, posée sur la croûte de lave.
+
+== fb_coffre_lac_2
+[] Dans le coffre, un pain de forgeron.
+
+# --- La Bouche du volcan ---------------------------------------------------------------
+== fb_bouche_arrivee
+[] La Bouche du volcan. Un cratère immense, figé et silencieux. Au fond, la porte de la Grande Forge.
+[Angel] L'ancre est sous nos pieds. Au Cœur de la Montagne.
+
+== fb_porte_forge_fermee
+[] La porte de la Grande Forge est prise dans le givre. Elle ne s'ouvrira qu'au chaud.
+
+== fb_coffre_bouche
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_bouche_2
+[] Dans le coffre, une plume de vent.
+
+== fb_coffre_bouche_3
+[] Dans le coffre, un champignon doré, à l'abri derrière le roc.
+
+# --- La Grande Forge (donjon) -----------------------------------------------------------
+== fb_forge_arrivee
+[] La Grande Forge. D'immenses soufflets, des enclumes grandes comme des maisons… tout est couvert de givre.
+[Soren] Une forge pareille… et elle est froide. Ça me met en colère.
+[Xavier] Garde ta colère pour le bon endroit, Soren.
+[Soren] …La fissure. Je sais.
+
+== fb_plaque_soufflets_texte
+[] « Trois pierres pour trois soufflets. Que le souffle revienne. »
+
+== fb_soufflets_ouverts
+[] Les trois plaques s'enfoncent. Les soufflets géants se gonflent une fois, dans un grand soupir, et la porte du fond s'ouvre.
+
+== fb_coffre_soufflets
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_soufflets_2
+[] Dans le coffre, un champignon doré.
+
+== fb_moules_arrivee
+[] La Galerie des Moules. Au milieu d'un passage étroit, un golem de basalte, plein de fissures, monte la garde.
+[Léo|inquiet] Il est énorme…
+[Soren] Il est fêlé. Partout. Je vois où frapper.
+
+== fb_golem_battu
+[] Le Golem fêlé s'effondre en un tas de pierres. Au milieu, une clé de fer est restée accrochée à sa poitrine.
+[] Tu obtiens la Clé de fer.
+
+== fb_coffre_moules
+[] Dans le coffre, une plume de vent.
+
+== fb_coffre_moules_2
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_moules_3
+[] Dans le coffre, un champignon doré.
+
+== fb_enclumes_arrivee
+[] La Salle des Enclumes. Une porte de fer au nord, et deux rocs fêlés qui ferment les ailes de la salle.
+
+== fb_plaque_enclumes
+[] Une plaque de fer, au milieu des enclumes.
+
+== fb_i3_question
+[] « Il suffit de dire mon nom pour me briser. Qui suis-je ? »
+
+== fb_i3_bravo
+[] Le silence ! Toutes les enclumes de la salle tintent en même temps.
+
+== fb_porte_fer
+[] Une lourde porte de fer, avec une serrure en forme de marteau.
+
+== fb_porte_fer_ouverte
+[] La Clé de fer tourne dans la serrure. La porte s'ouvre : une vague de froid sort du Cœur de la Montagne.
+
+== fb_coffre_enclumes
+[] Dans le coffre, un pain de forgeron.
+
+== fb_coffre_enclumes_2
+[] Dans le coffre, un champignon doré.
+
+== fb_coeur_arrivee
+[] Le Cœur de la Montagne. Une salle immense, où coulait autrefois la lave. Tout est figé, noir, couvert de givre.
+[] Au centre, l'ancre d'ombre, prise dans une gangue de glace noire. Et devant elle, un colosse de pierre et de givre.
+[Angel|inquiet] Le Givrenoir. C'est lui qui a gelé le cœur de la montagne.
+[Soren] Alors c'est lui qu'on va casser.
+[Xavier] Ensemble. Soignez-vous au cristal.
+
+== fb_ancre_avant
+[] L'ancre d'ombre, prise dans la glace noire. Le Givrenoir la garde.
+
+== fb_givrenoir_battu
+[] Le Givrenoir vacille, puis s'écroule en blocs de glace noire.
+[] Mais l'ancre est toujours là, enfermée dans sa gangue de glace, dure comme du diamant.
+[Léo] Je n'arrive même pas à la réchauffer…
+[Soren] Elle est fêlée. Là. Une toute petite fissure.
+[Soren] Pas fort. Juste.
+
+== fb_ancre_deja
+[] Il ne reste de l'ancre qu'une tige brisée.
+
+== fb_feu_revient
+[] Soren frappe une seule fois, exactement sur la fissure. La glace noire éclate, et l'ancre avec elle.
+[] Dans un grondement immense, la lave remonte du fond de la montagne. Le Cœur se remet à battre.
+[] Sur toute la ville, les cheminées crachent leur fumée. Le Grand Foyer de Hautefonte s'embrase plus haut que jamais.
+
+== fb_ancre_detruite
+[Seth] Cinq.
+[Angel] Cinq ancres. Il n'en reste plus que trois.
+[Elior] Nox doit commencer à avoir peur.
+[Kaël|sourire] Soren… ce coup-là, c'était magnifique.
+[Soren] …C'était juste.
+[Élina|sourire] Il sourit !
+[Soren] Non.
+[Léo|sourire] Je note la date.
+
+# --- La fête à Hautefonte ---------------------------------------------------------------
+== fb_fete
+[] À Hautefonte, toutes les forges chantent. Les fondeurs ont sorti les tables sur la place, autour du Grand Foyer.
+[Maîtresse Garance|sourire] Voyageurs ! La montagne vous doit son cœur. Et la guilde vous doit sa forge.
+[Maître Tobias] Soren. Approche.
+[] Tobias lui tend un marteau, petit et lourd, au manche patiné.
+[Maître Tobias] C'est le premier marteau que j'ai eu. Il a forgé des milliers de clous. Tous droits.
+[Maître Tobias] Il est à toi. Frappe juste, mon garçon. Toujours.
+[] Tu obtiens le Marteau de Hautefonte.
+[Soren] …Merci, Maître Tobias. Je… je le garderai.
+[Petite Pia|sourire] Et moi, quand je serai grande, je serai aussi forte que Soren ! Mais je frapperai juste dès le début.
+[Seth|sourire] Elle a tout compris, la petite.
+
+== fb_fin_partie
+[Angel] La sixième ancre… Je la sens. Un plateau, très haut, où l'orage gronde sans jamais pleuvoir.
+[Seth] Un orage sans pluie, hein ? …Ce sera bientôt mon tour, on dirait.
+[] Le monde 5 est terminé pour l'instant. La suite (le monde 6, le Plateau des Orages) arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer la montagne.

@@ -15,10 +15,14 @@ sortie 12 0 sources_clairefont cercle
 sortie 13 0 sources_clairefont cercle
 sortie 14 0 sources_clairefont cercle
 sortie 15 0 sources_clairefont cercle
-sortie 16 14 reflets_esplanade arrivee
-sortie 17 14 reflets_esplanade arrivee
-sortie 16 15 reflets_esplanade arrivee
-sortie 17 15 reflets_esplanade arrivee
+si_pas ancre_4 sortie 16 14 reflets_esplanade arrivee
+si_pas ancre_4 sortie 17 14 reflets_esplanade arrivee
+si_pas ancre_4 sortie 16 15 reflets_esplanade arrivee
+si_pas ancre_4 sortie 17 15 reflets_esplanade arrivee
+si ancre_4 sortie 16 14 basalte_col arrivee
+si ancre_4 sortie 17 14 basalte_col arrivee
+si ancre_4 sortie 16 15 basalte_col arrivee
+si ancre_4 sortie 17 15 basalte_col arrivee
 source cercle 15 9 sr_source_cercle source_soignee
 si source_cercle remplacer ; ~
 si source_cercle tuile 15 9 ?

@@ -1502,6 +1502,124 @@ CINEMATIQUES += [
 
 
 # --------------------------------------------------------------------------
+# v0.21 : monde 5, les Forges de Basalte (aspect : PROPOSITION)
+# --------------------------------------------------------------------------
+def volcan(t, sc, W, rnd, chaud):
+    cx = W * 0.55
+    roche, roche_o = (70, 70, 88), (40, 40, 54)
+    pente = [(cx - 150, 160), (cx - 60, 70), (cx - 22, 44), (cx + 22, 44), (cx + 60, 70), (cx + 160, 160)]
+    m = t.forme(pente, roche, contour=None)
+    t.poser(t.couche_degrade((96, 96, 116), roche_o, 44, 160), m, 0.8)
+    if chaud:                                        # coulées de lave sur les flancs
+        for (x0, d) in ((cx - 12, -1), (cx + 8, 1), (cx - 2, -0.3)):
+            pts = [(x0 + d * k * 6 + 3 * math.sin(k), 46 + k * 11) for k in range(10)]
+            t.trait(pts, (255, 120, 40), 2.6)
+            t.lueur(pts, (255, 110, 30), 5, 0.7)
+            sc.marquer_lueur(t.masque(lisse_ouvert(pts, 4) + [(x0 + 4, 150), (x0 - 4, 150)]))
+        lave = ellipse_pts(cx, 45, 22, 5, 24)
+        t.forme(lave, (255, 170, 60), contour=None)
+        t.lueur(lave, (255, 120, 40), 10, 0.9)
+        for k in range(5):                           # fumée
+            t.ellipse(cx - 6 + k * 4, 34 - k * 8, 10 + k * 3, 6 + k * 2, (120, 110, 110), contour=None, opacite=0.5)
+    else:
+        givre = ellipse_pts(cx, 45, 22, 5, 24)
+        t.forme(givre, (200, 220, 240), contour=None)
+        cristal = [(cx, 22), (cx + 6, 34), (cx + 3, 42), (cx - 3, 42), (cx - 6, 34)]
+        mc = t.forme(cristal, (24, 14, 36), contour=(150, 200, 255), ep=0.5)
+        t.lueur(cristal, (110, 50, 170), 4, 0.9)
+        sc.marquer_lueur(mc.filter(ImageFilter.MaxFilter(7)))
+    # orgues de basalte au premier plan
+    x = -4
+    while x < W + 4:
+        w = rnd.uniform(5, 9)
+        h = rnd.uniform(24, 60)
+        m = t.forme([(x, 192), (x + w, 192), (x + w, 192 - h), (x + w / 2, 192 - h - 3), (x, 192 - h)],
+                    (54, 54, 70), contour=(24, 24, 32), ep=0.5)
+        t.poser(t.couche_degrade((90, 90, 110), (36, 36, 48), 192 - h, 192), m, 0.7)
+        x += w
+    # la ville de Hautefonte, accrochée au flanc
+    for k in range(12):
+        hx = cx - 90 + k * 13 + rnd.uniform(-3, 3)
+        hy = 140 - abs(k - 6) * 3
+        t.forme([(hx - 5, hy), (hx + 5, hy), (hx + 5, hy - 8), (hx - 5, hy - 8)], (90, 84, 92), contour=(30, 28, 34), ep=0.4)
+        t.forme([(hx - 6, hy - 8), (hx + 6, hy - 8), (hx, hy - 13)], (50, 50, 64), contour=(30, 28, 34), ep=0.4)
+        t.forme([(hx + 2, hy - 12), (hx + 4, hy - 12), (hx + 4, hy - 17), (hx + 2, hy - 17)], (70, 66, 74), contour=None)
+        if chaud:
+            t.ellipse(hx + 3, hy - 21, 3, 2.5, (150, 140, 140), contour=None, opacite=0.6)
+            t.forme([(hx - 2, hy - 2), (hx + 1, hy - 2), (hx + 1, hy - 5), (hx - 2, hy - 5)], (255, 200, 110), contour=None)
+
+
+def basalte_montagne():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(61)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 80, 120), (170, 180, 210), 0, 160), plein)
+    etoiles(t, 30, 60, graine=12)
+    volcan(t, sc, W, rnd, chaud=False)
+    for k in range(40):                              # des flocons de givre
+        t.ellipse(rnd.uniform(0, W), rnd.uniform(0, 190), 0.8, 0.8, (240, 245, 255), contour=None, opacite=0.8)
+    vignette(t, 0.4)
+    return sc, dict(pan=1, particules=PART_POUSSIERE, pulse=1)
+
+
+def basalte_forge():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(62)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((30, 22, 22), (70, 44, 30), 0, 192), plein)
+    # le foyer de charbon, au fond
+    foyer = ellipse_pts(60, 120, 34, 16, 24)
+    t.forme(foyer, (255, 130, 40), contour=None)
+    t.lueur(foyer, (255, 110, 30), 16, 0.9)
+    sc.marquer_lueur(t.masque(foyer))
+    # l'enclume
+    enclume = [(96, 150), (190, 150), (176, 136), (206, 128), (196, 120), (110, 120), (100, 128), (112, 136)]
+    m = t.forme(enclume, (80, 84, 96), contour=(20, 20, 26), ep=0.8)
+    t.poser(t.couche_degrade((150, 150, 170), (50, 52, 60), 120, 150), m, 0.7)
+    t.forme([(132, 150), (164, 150), (170, 192), (126, 192)], (60, 62, 70), contour=(20, 20, 26), ep=0.8)
+    # le clou rouge sur l'enclume, et le marteau qui tombe juste
+    clou = [(140, 119), (176, 119), (180, 116), (176, 113), (140, 113)]
+    mc = t.forme(clou, (255, 150, 60), contour=None)
+    t.lueur(clou, (255, 120, 40), 6, 0.8)
+    sc.marquer_lueur(t.masque(clou))
+    t.forme([(150, 66), (160, 66), (170, 108), (160, 108)], (120, 84, 50), contour=(40, 26, 16), ep=0.6)
+    t.forme([(144, 92), (184, 82), (188, 98), (148, 108)], (150, 156, 170), contour=(30, 30, 36), ep=0.6)
+    # des étincelles
+    for k in range(40):
+        a = rnd.uniform(-math.pi, 0)
+        r = rnd.uniform(6, 60)
+        x, y = 166 + r * math.cos(a), 112 + r * math.sin(a) * 0.8
+        mm = t.masque(ellipse_pts(x, y, 1.0, 1.0, 6))
+        t.poser(t.couche_unie((255, 220, 140)), mm)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
+
+
+def basalte_feu():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(63)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((60, 40, 70), (250, 150, 90), 0, 160), plein)
+    volcan(t, sc, W, rnd, chaud=True)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
+
+
+CINEMATIQUES += [
+    ("basalte_montagne", basalte_montagne, "Monde 5 : la montagne qui a froid (PROPOSITION)"),
+    ("basalte_forge", basalte_forge, "Monde 5 : la leçon de Tobias (PROPOSITION)"),
+    ("basalte_feu", basalte_feu, "Monde 5 : le cœur de la montagne se rallume (PROPOSITION)"),
+]
+
+
+# --------------------------------------------------------------------------
 # Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
 # les lueurs qui pulseront dans le jeu
 # --------------------------------------------------------------------------

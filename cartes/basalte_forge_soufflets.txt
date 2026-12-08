@@ -1,0 +1,50 @@
+# Monde 5 — Forges de Basalte : 12. Donjon 1 — La Salle des Soufflets
+# PROPOSITION de Claude (détails à valider).
+# piece: Salle des Soufflets ; 14 ; 22
+# piece: Escalier ; 14 ; 0
+lieu: Basalte — Forge : Salle des Soufflets
+theme basalte
+ambiance cendres
+au_chargement fb_forge_entree_ev
+entree bouche 14 20 haut
+entree moules 14 4 bas
+sortie 14 21 basalte_bouche forge
+sortie 14 3 basalte_forge_moules soufflets
+plaques soufflets fb_plaques_soufflets
+sol_rocher ,
+si plaques_soufflets tuile 7 13 ,
+si plaques_soufflets tuile 21 13 ,
+si plaques_soufflets tuile 14 15 ,
+si plaques_soufflets tuile 4 9 !
+si plaques_soufflets tuile 14 9 !
+si plaques_soufflets tuile 24 9 !
+si plaques_soufflets tuile 14 6 O
+examiner 2 8 fb_plaque_soufflets
+coffre souf_1 3 3 fb_coffre_soufflets Pain de forgeron
+coffre souf_2 24 3 fb_coffre_soufflets_2 Champignon doré
+rencontre 6 18 cratere
+rencontre 21 10 braises
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,c,,,,,,,,,,Y,,,,,,,,,c,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,q,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,9,,,,,,,,,9,,,,,,,,,9,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,0,,,,,,,,,,,,,0,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,0,,,,,,,,,,S,#
+#,,,,,,,,,~~~,,,~~~,,,,,,,,#
+#;;;,,,,,,~~~,,,~~~,,,,,;;;#
+#;;;,,,,,,~~~,,,~~~,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,,,,,;;;#
+##############O#############

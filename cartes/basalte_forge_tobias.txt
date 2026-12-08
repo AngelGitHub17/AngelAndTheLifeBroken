@@ -1,0 +1,29 @@
+# Monde 5 — Forges de Basalte : 4. Intérieur — la forge de Tobias
+# PROPOSITION de Claude (détails à valider).
+# piece: Forge de Tobias ; 8 ; 9
+lieu: Basalte — Forge de Tobias
+theme basalte
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 basalte_hautefonte forge
+au_chargement fb_forge_ev
+pnj tobias P_HABITANT 8 5 gauche evenement fb_tobias_ev
+si pia_sauvee pnj pia P_HABITANT 5 7 droite parler fb_pia_forge
+si foyers_rallumes tuile 2 3 >
+panneau 2 3 fb_foyer_forge
+panneau 7 4 fb_enclume_tobias
+panneau 1 6 fb_outils_tobias
+coffre forge_t 13 8 fb_coffre_forge Pain de forgeron
+
+== grille
+################
+##j##########j##
+#mmmmmmmmmmmmmm#
+#m<Xmmmmmmmoomm#
+#mmmmmmXmmmmmmm#
+#mmmmmmmmmmmmmm#
+#emmmmmmmmmmmmm#
+#emmmmmmmmmmmmm#
+#mmmmmmmmmmmmcm#
+#mmmmmmmmmmmmmm#
+########O#######

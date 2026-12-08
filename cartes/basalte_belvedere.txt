@@ -1,0 +1,39 @@
+# Monde 5 — Forges de Basalte : 10. Le Belvédère
+# PROPOSITION de Claude (détails à valider).
+# piece: Belvédère ; 12 ; 19
+# piece: Statue du premier fondeur ; 13 ; 0
+lieu: Basalte — Belvédère
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_belvedere_ev
+entree mines 12 18 haut
+sortie 12 19 basalte_mines belvedere
+roc belvedere 23 16 fb_roc_belvedere
+si roc_belvedere tuile 23 16 ,
+examiner 13 3 fb_statue_fondeur
+pnj ermite_f P_HABITANT 9 8 bas parler fb_ermite
+coffre belvedere 23 17 fb_coffre_belvedere Champignon doré
+rencontre 18 10 cendres
+
+== grille
+##########################
+##########################
+#bbbbbbbbbbbbbbbbbbbbbbbb#
+#............s...........#
+#...[................[...#
+#........................#
+#........................#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,S,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,#"##
+#,,,,,,,,,,,,,,,,,,,,,#c##
+#,,,,,,,,,,,,,,,,,,,,,####
+############O#############

@@ -1,0 +1,42 @@
+# Monde 5 — Forges de Basalte : 13. Donjon 2 — La Galerie des Moules
+# PROPOSITION de Claude (détails à valider).
+# piece: Galerie basse ; 14 ; 19
+# piece: Galerie haute ; 14 ; 8
+lieu: Basalte — Forge : Galerie des Moules
+theme basalte
+ambiance cendres
+au_chargement fb_moules_ev
+entree soufflets 3 17 droite
+entree enclumes 14 3 bas
+sortie 2 17 basalte_forge_soufflets moules
+sortie 14 2 basalte_forge_enclumes moules
+roc moules 20 15 fb_roc_moules
+si roc_moules tuile 20 15 ,
+si_pas golem_vaincu rencontre 14 10 golem fb_golem_vaincu
+coffre moules_1 2 12 fb_coffre_moules Plume de vent
+coffre moules_2 22 4 fb_coffre_moules_2 Pain de forgeron
+coffre moules_3 20 14 fb_coffre_moules_3 Champignon doré
+rencontre 20 17 cratere
+rencontre 8 5 cendres
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,Y,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,c,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############,#############
+##############,#############
+##############,#############
+#,c,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,~~~~~~,,,,,,,,,###,,,,,#
+#,,,~~~~~~,,,,,,,,,#c#,,,,,#
+#,,,~~~~~~,,,,,,,,,#"#,,,,,#
+#,,,~~~~~~,,,,,,,,,,,,,,,,,#
+#,Y,,,,,,,,,,,,,,,,,,,,,,S,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

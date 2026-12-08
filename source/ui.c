@@ -327,6 +327,13 @@ int ui_perso_par_nom(const char *nom)
         { "Petite Nina", P_HABITANT }, { "Marchand Ferdinand", P_HABITANT },
         { "Meunier", P_HABITANT }, { "Bergère Capucine", P_HABITANT },
         { "Pêcheur Ernest", P_HABITANT },
+        // Forges de Basalte (monde 5)
+        { "Maîtresse Garance", P_HABITANT }, { "Maître Tobias", P_HABITANT },
+        { "Petite Pia", P_HABITANT }, { "Aubergiste Marcel", P_HABITANT },
+        { "Vieux Barnabé", P_HABITANT }, { "Fondeur", P_HABITANT },
+        { "Lucie", P_HABITANT }, { "Veilleuse du foyer", P_HABITANT },
+        { "Mineur", P_HABITANT }, { "Prospectrice Lou", P_HABITANT },
+        { "Ermite de la crête", P_HABITANT },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++)
         if (strcmp(nom, T[i].nom) == 0)

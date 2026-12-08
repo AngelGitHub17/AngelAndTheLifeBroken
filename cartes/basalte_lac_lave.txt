@@ -1,0 +1,43 @@
+# Monde 5 — Forges de Basalte : 9. Le Lac de lave figé
+# PROPOSITION de Claude (détails à valider).
+# piece: Lac de lave figé ; 14 ; 21
+lieu: Basalte — Lac de lave figé
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_lac_ev
+entree col 26 10 gauche
+sortie 27 10 basalte_col lac
+sortie 27 11 basalte_col lac
+roc lac 20 11 fb_roc_lac
+si roc_lac tuile 20 11 ,
+pnj lou P_HABITANT 23 14 haut evenement fb_lou_ev
+examiner 2 4 fb_stele_lac_ev
+coffre lac_bout 9 11 fb_coffre_lac Plume de vent
+coffre lac_rive 3 18 fb_coffre_lac_2 Pain de forgeron
+rencontre 8 17 salamandres
+rencontre 22 4 braises
+
+== grille
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,s,,,,,,,,,,,~,,,,,,,,,[,,#
+#,,,,,,,,;;;;;~;;;;;,,,,,,,#
+#,,,,,,,;;;;;;~;;;;;;,,,,,,#
+#,,,,,;;;;;;;;~;;;;;;;;,,,,#
+#,,,,;;;;;;;;;~;;;;;;;;;,,,#
+#,,,,;;;;;;;;;~;;;;;;;;;,,,#
+#,,,,;;;;;;;;;~;;;;;;;;;,,,,
+#,,,;;;;;c,,,,=,,,,,",,,,,,,
+#,,,,;;;;;;;;;~;;;;;;;;;,,,#
+#,,,,;;;;;;;;;~;;;;;;;;;,,,#
+#,,,,;;;;;;;;;~;;;;;;;;,,,,#
+#,,,,,;;;;;;;;~;;;;;;;;,,,,#
+#,,,,,,,;;;;;;~;;;;;;,,,,,,#
+#,,,,,,,,;;;;;~;;;;;,,,,,,,#
+#,,c,,,,,,,,,,~,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

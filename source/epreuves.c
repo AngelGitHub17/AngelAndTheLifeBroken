@@ -27,6 +27,8 @@ static struct {
     int ox, oy, vx, vy, mx, my, calme;
     // soin (v0.20) : rayon de l'anneau (1/16 px), réussites, éclat d'une réussite
     int anneau, reussites, eclat, rate;
+    // frappe (v0.21) : position du marteau (1/16 px), sens, fissure, coups justes
+    int mx16, sens, fissure, coups, secousse;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -310,6 +312,72 @@ static int maj_soin(void)
     return E.reussites >= SOIN_BUT ? fin(1) : 0;
 }
 
+// --- frappe (v0.21) ---------------------------------------------------------
+#define FR_X0 52
+#define FR_X1 204
+#define FR_LARGE 8           // demi-largeur de la fissure
+
+static void dessiner_frappe(void)
+{
+    Surface *s = &ecran_bas;
+    int dx = E.secousse ? ((E.t & 1) ? 2 : -2) : 0;
+    surf_rect(s, 40, 56, 176, 100, COUL(40, 34, 38));
+    // le roc
+    surf_rect(s, FR_X0 - 4 + dx, 92, FR_X1 - FR_X0 + 8, 40, COUL(110, 104, 100));
+    surf_rect(s, FR_X0 - 4 + dx, 92, FR_X1 - FR_X0 + 8, 4, COUL(150, 144, 138));
+    // la fissure, qui s'agrandit à chaque coup juste
+    for (int k = 0; k <= E.coups; k++)
+        surf_rect(s, E.fissure - 1 + dx + (k & 1 ? k : -k), 96 + k * 6, 3, 40 - k * 6 > 6 ? 12 : 6,
+                  COUL(30, 20, 20));
+    surf_rect(s, E.fissure - FR_LARGE + dx, 88, 2 * FR_LARGE, 3, COUL(255, 200, 80));
+    // le marteau de Soren
+    int m = E.mx16 / 16;
+    surf_rect(s, m - 2, 62, 4, 22, COUL(120, 80, 50));
+    surf_rect(s, m - 9, 78, 18, 10, COUL(170, 176, 190));
+    for (int k = 0; k < 3; k++)
+        disque(s, 110 + k * 18, 146, 4, k < E.coups ? COUL(255, 190, 80) : COUL(70, 60, 60));
+    ui_jauge(s, 100, 168, 146, 10, E.coups, 3);
+}
+
+static void nouvelle_fissure(void)
+{
+    E.fissure = FR_X0 + 14 + rand() % (FR_X1 - FR_X0 - 28);
+}
+
+static void dessiner_frappe_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Soren brise le roc", COUL(140, 70, 40), COUL(50, 24, 16), false);
+    texte_centre(s, 128, 28, "Frappe (écran ou A) quand le marteau", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "passe sur la fissure. 3 coups justes !", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_frappe();
+}
+
+static int maj_frappe(void)
+{
+    int v = 30 + E.coups * 10;                       // de plus en plus vite
+    E.mx16 += E.sens * v;
+    if (E.mx16 < FR_X0 * 16) { E.mx16 = FR_X0 * 16; E.sens = 1; }
+    if (E.mx16 > FR_X1 * 16) { E.mx16 = FR_X1 * 16; E.sens = -1; }
+    if (E.secousse) E.secousse--;
+    bool tape = (entrees.appuis & KEY_A)
+                || (entrees.touche && !bouton_touche(&b_annuler, entrees.tx, entrees.ty));
+    if (tape) {
+        int ecart = E.mx16 / 16 - E.fissure;
+        if (ecart >= -FR_LARGE && ecart <= FR_LARGE) {
+            E.coups++;
+            E.secousse = 10;
+            if (E.coups < 3) nouvelle_fissure();
+        } else {
+            E.secousse = 4;                          // le roc sonne, rien ne casse
+        }
+    }
+    if (E.t % 2 == 0 || tape) dessiner_frappe();
+    return E.coups >= 3 ? fin(1) : 0;
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -322,6 +390,11 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_FRAPPE) {
+        srand(graine * 31 + 7);
+        E.mx16 = FR_X0 * 16; E.sens = 1;
+        nouvelle_fissure();
+        dessiner_frappe_cadre();
     } else if (type == EPREUVE_SOIN) {
         E.anneau = 50 * 16;
         dessiner_soin_cadre();
@@ -391,6 +464,7 @@ int epreuve_maj(void)
 
     if (E.type == EPREUVE_OMBRE) return maj_ombre();
     if (E.type == EPREUVE_SOIN) return maj_soin();
+    if (E.type == EPREUVE_FRAPPE) return maj_frappe();
 
     if (E.type == EPREUVE_FLAMME) {
         bool tient = (entrees.maintenues & KEY_A)

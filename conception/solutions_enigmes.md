@@ -65,3 +65,15 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 - h1 (Rosine, auberge) : L'eau.
 - h2 (stèle du Lac des Saules) : Une rivière.
 - h3 (plaque de la Salle des Écluses) : 9.
+
+# Monde 5 — Forges de Basalte (v0.21, PROPOSITION)
+
+## Rochers et plaques (vérifiées par le solveur)
+- **Mines de Fer** (galerie ouest, après le roc) : pousser le rocher (4,13) vers le bas jusqu'à la plaque (4,18). La porte du nord (vers le Belvédère) s'ouvre.
+- **Fumerolles** : un rocher sur chaque plaque, (8,12) et (20,12). La grille du foyer s'ouvre.
+- **Salle des Soufflets** : trois rochers sur les plaques (4,9), (14,9) et (24,9).
+
+## Devinettes (i1 à i3 ; les 3 donnent la Lanterne de mineur)
+- i1 (Marcel, auberge) : Un clou.
+- i2 (stèle du Lac de lave figé) : Une ombre.
+- i3 (plaque de la Salle des Enclumes) : Le silence.

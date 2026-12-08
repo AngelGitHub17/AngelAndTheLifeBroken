@@ -1,0 +1,80 @@
+# Monde 5 — Forges de Basalte : 2. Hautefonte
+# PROPOSITION de Claude (détails à valider).
+# piece: Hautefonte ; 15 ; 27
+# piece: Grand Foyer ; 15 ; 9
+# piece: Halle des Fondeurs ; 6 ; 2
+# piece: Forge de Tobias ; 25 ; 2
+# piece: Auberge de l'Enclume Joyeuse ; 5 ; 18
+# piece: Porte de la Bouche ; 15 ; 0
+lieu: Basalte — Hautefonte
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_ville_ev
+si foyers_rallumes si_pas veillee_basalte si_pas ancre_5 au_chargement fb_veillee_ev
+si ancre_5 si_pas basalte_fete_vue au_chargement fb_fete
+entree col 13 26 haut
+entree mines 1 13 droite
+entree ponts 30 13 gauche
+entree bouche 15 3 bas
+entree halle 6 6 bas
+entree forge 25 6 bas
+entree auberge 5 22 bas
+entree fete 15 16 haut
+sortie 12 27 basalte_col ville
+sortie 13 27 basalte_col ville
+sortie 14 27 basalte_col ville
+sortie 0 12 basalte_mines ville
+sortie 0 13 basalte_mines ville
+sortie 0 14 basalte_mines ville
+sortie 31 12 basalte_ponts ville
+sortie 31 13 basalte_ponts ville
+sortie 31 14 basalte_ponts ville
+sortie 15 2 basalte_bouche ville
+sortie 16 2 basalte_bouche ville
+sortie 6 5 basalte_halle ville
+sortie 25 5 basalte_forge_tobias ville
+sortie 5 21 basalte_auberge ville
+si_pas foyers_rallumes examiner 15 2 fb_porte_bouche_fermee
+si foyers_rallumes tuile 15 2 O
+si foyers_rallumes tuile 16 2 O
+si_pas foyers_rallumes examiner 15 13 fb_grand_foyer_froid
+si foyers_rallumes tuile 15 13 >
+si foyers_rallumes examiner 15 13 fb_grand_foyer_allume
+coffre ville_1 29 24 fb_coffre_ville Pain de forgeron
+coffre ville_2 1 9 fb_coffre_ville_2 Eau de source
+pnj barnabe P_HABITANT 20 23 haut evenement fb_barnabe_ev
+pnj gaspard_f P_HABITANT 11 13 droite parler fb_fondeur
+pnj lucie P_HABITANT 8 24 droite parler fb_lucie
+pnj veilleuse P_HABITANT 20 13 gauche parler fb_veilleuse
+rencontre 27 15 salamandres
+
+== grille
+##############,,,,##############
+##############,,,,##############
+#,,,,,,,,,,,,##DD##,,,,,,,,,,,,#
+#,UUUUUUUU,,,,,,,,,,,,UUUUUUU,,#
+#,UUUUUUUU,,,,,,,,,,,,UUUUUUU,,#
+#,ZIZZOZIZ,UUUU,,,,,,,ZIZOZIZ,,#
+#,,,,,,,,,,UUUU,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,ZDIZ,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#c,,,,,,,X,,,,,,,,,,,,X,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,S,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,;;;;,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,;<;;,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,;;;;,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,X,,,,,,,,,,,,X,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,UUUUUUU,,,,,,,,,,,,,UUUUUU,,,#
+#,UUUUUUU,,,,,,,,,,,,,UUUUUU,,,#
+#,ZIZOZIZ,,,,,,,,,,,,,ZIDZIZ,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,$,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,,#################

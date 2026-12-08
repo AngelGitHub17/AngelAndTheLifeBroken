@@ -207,7 +207,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "brumevent") ? THEME_BRUMEVENT
                  : !strcmp(m[1], "cendrelune") ? THEME_CENDRELUNE
                  : !strcmp(m[1], "reflets") ? THEME_REFLETS
-                 : !strcmp(m[1], "sources") ? THEME_SOURCES : THEME_PRISON;
+                 : !strcmp(m[1], "sources") ? THEME_SOURCES
+                 : !strcmp(m[1], "basalte") ? THEME_BASALTE : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -262,6 +263,17 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->plaques_evenement, m[2], sizeof(c->plaques_evenement));
     } else if (!strcmp(m[0], "sol_rocher") && n >= 2) {
         c->sol_rocher = m[1][0];
+    } else if (!strcmp(m[0], "roc") && n >= 5) {
+        // roc ID X Y EVENEMENT [SCENE] : Soren brise un roc fêlé (v0.21)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_MOULIN;
+        o->code[0] = 'B';
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->evenement, m[4], sizeof(o->evenement));
+        copier(o->scene, n >= 6 ? m[5] : "roc_brise", sizeof(o->scene));
     } else if (!strcmp(m[0], "source") && n >= 5) {
         // source ID X Y EVENEMENT [SCENE] : Élina soigne une source (v0.20)
         if (c->nb_objets >= CARTE_MAX_OBJETS) return;

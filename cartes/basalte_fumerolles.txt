@@ -1,0 +1,54 @@
+# Monde 5 — Forges de Basalte : 8. Les Fumerolles
+# PROPOSITION de Claude (détails à valider).
+# piece: Champ de fumerolles ; 14 ; 23
+# piece: Foyer des Fumerolles ; 14 ; 2
+lieu: Basalte — Fumerolles
+theme basalte
+exterieur
+ambiance cendres
+au_chargement fb_fumerolles_ev
+entree ponts 14 22 haut
+sortie 13 23 basalte_ponts fumerolles
+sortie 14 23 basalte_ponts fumerolles
+sortie 15 23 basalte_ponts fumerolles
+plaques fumerolles fb_plaques_fumerolles
+sol_rocher ,
+si plaques_fumerolles tuile 9 15 ,
+si plaques_fumerolles tuile 19 15 ,
+si plaques_fumerolles tuile 8 12 !
+si plaques_fumerolles tuile 20 12 !
+si plaques_fumerolles tuile 14 10 O
+brasero fumerolles 14 5 fb_foyer_fumerolles fb_foyer_deja
+si brasero_fumerolles tuile 14 5 >
+examiner 5 12 fb_stele_fumerolles
+coffre fum_1 27 2 fb_coffre_fumerolles Pain de forgeron
+coffre fum_2 2 21 fb_coffre_fumerolles_2 Eau de source
+rencontre 24 13 braises
+rencontre 6 13 cratere
+rencontre 10 3 cendres
+
+== grille
+##############################
+##############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,;;;;;;;,,#
+#,,;;;;;;,,,,,,,,,,,;;;;;;;,,#
+#,,;;;;;;,,,,,<,,,,,;;;;;;;,,#
+#,,;;;;;;,,,,,,,,,,,;;;;;;;,,#
+#,,;;;;;;,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############D###############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,s,,9,,,,,,,,,,,9,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,;;;;;,,0,,,,,,,,,0,,,,,,,,,#
+#,;;;;;,,,,,,,,,,,,,,,;;;;;;,#
+#,;;;;;,,,,,,,,,,,,,,,;;;;;;,#
+#,;;;;;,,,,S,,,,,,,,,,;;;;;;,#
+#,;;;;;,,,,,,,,,,,,,,,;;;;;;,#
+#,,,,,,,,,,,,,,,,,,,,,;;;;;;,#
+#,c,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#############,,,##############

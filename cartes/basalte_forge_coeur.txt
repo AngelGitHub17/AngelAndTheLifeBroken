@@ -1,0 +1,35 @@
+# Monde 5 — Forges de Basalte : 15. Donjon 4 — Le Cœur de la Montagne (fin)
+# PROPOSITION de Claude (détails à valider).
+# piece: Cœur de la Montagne (ancre d'ombre) ; 11 ; 0
+lieu: Basalte — Forge : Cœur de la Montagne
+theme basalte
+ambiance cendres
+au_chargement fb_coeur_ev
+entree enclumes 11 16 haut
+entree apres 11 5 haut
+sortie 11 17 basalte_forge_enclumes coeur
+si_pas givrenoir_vaincu rencontre 11 6 givrenoir fb_givrenoir_vaincu
+si givrenoir_vaincu si_pas ancre_5 roc ancre 11 3 fb_roc_ancre fb_ancre_deja
+si_pas givrenoir_vaincu examiner 11 3 fb_ancre_avant
+si ancre_5 tuile 11 3 -
+si ancre_5 remplacer ; ~
+
+== grille
+########################
+########################
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,^,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+#;;;,,,,,,,,,,,,,,S,;;;#
+#;;;,,,,,,,,,,,,,,,,;;;#
+###########O############

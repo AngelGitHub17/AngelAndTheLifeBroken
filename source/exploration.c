@@ -226,10 +226,27 @@ static int bloc_a(int x, int y)
     bool nuit = carte.theme == THEME_CENDRELUNE;
     bool refl = carte.theme == THEME_REFLETS;
     bool src = carte.theme == THEME_SOURCES;
+    bool bas = carte.theme == THEME_BASALTE;
     if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
         bool v = faisceau[y][x] == 2;
         if (c == '~') return v ? T_R_RAYON_EAU_V : T_R_RAYON_EAU_H;
         return v ? T_R_RAYON_V : T_R_RAYON_H;
+    }
+    if (bas) {                 // Forges de Basalte (v0.21)
+        switch (c) {
+        case '~': return variante(x, y, 3) ? T_F_LAVE_1 : T_F_LAVE_2;
+        case ';': return T_F_LAVE_FIGEE;
+        case '\'': return (y & 1) ? T_F_COULEE_1 : T_F_COULEE_2;
+        case '"': return T_F_ROC_FELE;
+        case '[': return T_F_MINERAI;
+        case '0': return T_S_ROCHER;
+        case '9': return T_S_PLAQUE;
+        case '!': return T_S_PLAQUE_ROCHER;
+        case 'U': {
+            char b = case_de(x, y + 1);
+            return (b == 'Z' || b == 'I' || b == 'D' || b == 'O') ? T_F_TOIT_BAS : T_F_TOIT;
+        }
+        }
     }
     if (src) {                 // Vallée des Sources (v0.20)
         switch (c) {
@@ -362,8 +379,12 @@ static int bloc_a(int x, int y)
     if (est_mur(c)) {
         bool face = !est_mur(dessous) && dessous != 'D' && dessous != 'O' && dessous != 'K'
                     && dessous != 'H';
-        if (!face) return src ? T_S_MUR_DESSUS : refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
+        if (!face) return bas ? T_F_MUR_DESSUS : src ? T_S_MUR_DESSUS : refl ? T_R_MUR_DESSUS : (brume || nuit) ? T_B_MUR_DESSUS
                                  : manoir ? T_M_MUR_DESSUS : ecole ? T_E_MUR_DESSUS : T_MUR_DESSUS;
+        if (bas) {             // Forges de Basalte : orgues de basalte
+            if (c == 'q') return T_PLAQUE;
+            return T_F_MUR_FACE;
+        }
         if (src) {             // Vallée des Sources : pierre moussue
             if (c == 'q') return T_PLAQUE;
             return T_S_MUR_FACE;
@@ -417,6 +438,8 @@ static int bloc_a(int x, int y)
             return ombre ? T_R_PAVE_OMBRE : ((x + y) & 1) ? T_R_PAVE_2 : T_R_PAVE_1;
         if (src)
             return variante(x, y, 2) ? T_S_SOL_2 : T_S_SOL_1;
+        if (bas)
+            return variante(x, y, 2) ? T_F_SOL_2 : T_F_SOL_1;
         if (nuit)
             return variante(x, y, 2) ? T_C_SOL_2 : T_C_SOL_1;
         if (dessus == 't') return T_SOL_LUMIERE;     // halo de la torche au-dessus
@@ -563,7 +586,7 @@ static bool bloquant(int x, int y)
         return true;   // mobilier de la maison d'Angel
     if (strchr("_%@&$*^-ZIUWV{}();<>?|][", c))
         return true;
-    if (c == '9' && carte.theme == THEME_SOURCES)
+    if (c == '9' && (carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE))
         return false;  // plaque libre : on marche dessus
     if (strchr("/\\!09'\"", c))
         return true;   // Cité des Reflets : miroirs, prisme, cibles, voile et ombres perdues   // Brumevent : pont levé, courant, pierres, étal, puits, ancre, maisons, moulins
@@ -585,7 +608,13 @@ static void mini_case(int x, int y)
     u16 c;
     char ch = case_de(x, y);
     bool src = carte.theme == THEME_SOURCES;
-    if (src && ch == ';') c = COUL(120, 130, 120);                    // v0.20 : eau grise
+    bool bas = carte.theme == THEME_BASALTE;
+    if (bas && (ch == '~' || ch == '\'')) c = COUL(240, 110, 40);         // v0.21 : lave
+    else if (bas && ch == ';') c = COUL(70, 60, 64);
+    else if (bas && ch == '"') c = COUL(170, 150, 130);                // rocs fêlés
+    else if (bas && (ch == '0' || ch == '!')) c = COUL(150, 140, 120);
+    else if (bas && ch == '9') c = COUL(230, 200, 90);
+    else if (src && ch == ';') c = COUL(120, 130, 120);               // v0.20 : eau grise
     else if (src && ch == '~') c = COUL(80, 170, 220);
     else if (src && (ch == '0' || ch == '!')) c = COUL(150, 140, 120);  // rochers
     else if (src && ch == '9') c = COUL(230, 200, 90);                 // plaques
@@ -1036,6 +1065,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_BASALTE && carte.exterieur && !drapeau("ancre_5")) {
+        lumiere_lieu(190, 198, 222);                                // une montagne qui a froid
     } else if (carte.theme == THEME_SOURCES && carte.exterieur && !drapeau("ancre_4")) {
         lumiere_lieu(206, 212, 204);                                // une vallée grise et fanée
     } else if (carte.theme == THEME_REFLETS && carte.exterieur && !drapeau("ancre_3")) {
@@ -1420,7 +1451,7 @@ static void traverser_portail(ObjetCarte *o)
 static bool utiliser_objet(int x, int y)
 {
     ObjetCarte *o = objet_en(x, y);
-    if (carte.theme == THEME_SOURCES && case_de(x, y) == '0' && !o) {
+    if ((carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE) && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
         return true;
     }
@@ -1476,7 +1507,7 @@ static bool utiliser_objet(int x, int y)
         return true;
     case OBJ_MOULIN:
         snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N' ? "ombre_%s"
-                 : o->code[0] == 'L' ? "source_%s" : "moulin_%s", o->id);
+                 : o->code[0] == 'L' ? "source_%s" : o->code[0] == 'B' ? "roc_%s" : "moulin_%s", o->id);
         if (drapeau(f)) {
             dialogue_lancer(o->scene, ETQ_PNJ);
         } else if (o->code[0] == 'F' && !membre_present(P_LEO)) {
@@ -1485,10 +1516,13 @@ static bool utiliser_objet(int x, int y)
             dialogue_lancer("ombre_sans_noam", ETQ_PNJ);
         } else if (o->code[0] == 'L' && !membre_present(P_ELINA)) {
             dialogue_lancer("source_sans_elina", ETQ_PNJ);
+        } else if (o->code[0] == 'B' && !membre_present(P_SOREN)) {
+            dialogue_lancer("roc_sans_soren", ETQ_PNJ);
         } else {
             objet_epreuve = o;
             epreuve_lancer(o->code[0] == 'F' ? EPREUVE_FLAMME : o->code[0] == 'N' ? EPREUVE_OMBRE
-                           : o->code[0] == 'L' ? EPREUVE_SOIN : EPREUVE_SOUFFLE, o->x * 5 + o->y);
+                           : o->code[0] == 'L' ? EPREUVE_SOIN : o->code[0] == 'B' ? EPREUVE_FRAPPE
+                           : EPREUVE_SOUFFLE, o->x * 5 + o->y);
         }
         return true;
     case OBJ_CACHETTE:
@@ -1684,7 +1718,7 @@ static bool essayer_pas(Direction d)
     voisin(joueur.gx, joueur.gy, d, &x, &y);
     if ((rencontre_active = rencontre_en(x, y)) >= 0)
         return true;
-    if (carte.theme == THEME_SOURCES && case_de(x, y) == '0')
+    if ((carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE) && case_de(x, y) == '0')
         pousser_rocher(x, y, d);       // v0.20 : on pousse le rocher, puis on avance
     if (!bloquant(x, y)) {
         int ax = joueur.gx, ay = joueur.gy;
@@ -1772,7 +1806,7 @@ static void toucher_mini_carte(int tx, int ty)
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
                       || (carte.theme == THEME_REFLETS && (cc == '/' || cc == '\\'))
-                      || (carte.theme == THEME_SOURCES && cc == '0');
+                      || ((carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE) && cc == '0');
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;
@@ -2240,7 +2274,8 @@ ResultatExplo exploration_maj(void)
                 dialogue_lancer("portail_relie", ETQ_PNJ);
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
                 snprintf(f, sizeof(f), o->code[0] == 'F' ? "brasero_%s" : o->code[0] == 'N'
-                         ? "ombre_%s" : o->code[0] == 'L' ? "source_%s" : "moulin_%s", o->id);
+                         ? "ombre_%s" : o->code[0] == 'L' ? "source_%s" : o->code[0] == 'B' ? "roc_%s"
+                         : "moulin_%s", o->id);
                 drapeau_lever(f);
                 exploration_reprendre();
                 script_lancer(o->evenement);

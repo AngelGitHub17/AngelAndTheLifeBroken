@@ -62,6 +62,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "basalte":
+        F = {";": "F_LAVE_FIGEE", '"': "F_ROC_FELE", "[": "F_MINERAI", "0": "S_ROCHER", "9": "S_PLAQUE",
+             "!": "S_PLAQUE_ROCHER"}
+        if c == "~": return "F_LAVE_1" if variante(x, y, 3) else "F_LAVE_2"
+        if c == "'": return "F_COULEE_1" if y & 1 else "F_COULEE_2"
+        if c in F: return F[c]
+        if c == "U": return "F_TOIT_BAS" if dessous in "ZIDO" else "F_TOIT"
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "F_MUR_DESSUS"
+            return "PLAQUE" if c == "q" else "F_MUR_FACE"
+        if c == ",":
+            return "F_SOL_2" if variante(x, y, 2) else "F_SOL_1"
     if theme == "sources":
         S = {";": "S_EAU_GRISE", '"': "S_SOURCE_TARIE", "?": "S_SOURCE_VIVE", "0": "S_ROCHER",
              "9": "S_PLAQUE", "!": "S_PLAQUE_ROCHER", "[": "S_ROSEAUX", "<": "S_CERF"}
@@ -185,7 +197,7 @@ def lire(chemin):
             info["cachettes"].append((int(m[1]), int(m[2]), int(m[3]), m[4]))
         if m := re.match(r"theme (\w+)", l):
             info["theme"] = m[1]
-        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible|source) (\w+) (\d+) (\d+)", l):
+        if m := re.match(r"(?:si(?:_pas)? \w+ )*(portail|moulin|brasero|ombre|prisme|cible|source|roc) (\w+) (\d+) (\d+)", l):
             info.setdefault("objets", []).append((m[1], m[2], int(m[3]), int(m[4])))
         if m := re.match(r"(?:si(?:_pas)? \w+ )*(?:ennemi|rencontre) (\d+) (\d+)", l):
             info.setdefault("objets", []).append(("ennemi", "", int(m[1]), int(m[2])))
@@ -233,6 +245,9 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
+    if prefixe == "basalte":
+        ordre = ["col", "hautefonte", "halle", "forge_tobias", "auberge", "mines", "ponts", "fumerolles",
+                 "lac_lave", "belvedere", "bouche", "forge_soufflets", "forge_moules", "forge_enclumes", "forge_coeur"]
     if prefixe == "sources":
         ordre = ["cercle", "clairefont", "infirmerie", "maison_ondine", "auberge", "riviere", "pres", "lac",
                  "grotte", "bois", "gorges", "temple_bassins", "temple_vasiere", "temple_ecluses",
@@ -287,6 +302,8 @@ def main():
             elif genre == "ombre":
                 texte_contour(d, (cx, cy - 18), "Noam" if ident.startswith("voile") else "ombre perdue",
                               p_petit, coul=(170, 190, 255))
+            elif genre == "roc":
+                texte_contour(d, (cx, cy - 18), "Soren", p_petit, coul=(255, 170, 90))
             elif genre == "source":
                 texte_contour(d, (cx, cy - 18), "Élina", p_petit, coul=(140, 255, 170))
             elif genre in ("prisme", "cible"):
@@ -319,7 +336,8 @@ def main():
     titre_plan = {"manoir": "Maison d'Angel", "brumevent": "Monde 1 — Archipel de Brumevent",
                   "cendrelune": "Monde 2 — Forêt de Cendrelune",
                   "reflets": "Monde 3 — Cité des Reflets",
-                  "sources": "Monde 4 — Vallée des Sources"}.get(prefixe, prefixe)
+                  "sources": "Monde 4 — Vallée des Sources",
+                  "basalte": "Monde 5 — Forges de Basalte"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90
@@ -348,6 +366,13 @@ def main():
     if prefixe == "cendrelune":
         for (coul, txt) in (((255, 240, 200), "Braseros et ronces : Léo les allume (maintenir le stylet, lâcher dans le vert) ; un brasero dissipe la brume noire"),
                             ((255, 80, 80), "Combat : groupes d'ennemis ; donjon de l'Arbre-Cendre (Racines, Cœur, Cime) : Gardien d'écorce puis Dévoreuse de lumière")):
+            d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
+            d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
+            y += 22
+    if prefixe == "basalte":
+        for (coul, txt) in (((255, 170, 90), "Rocs fêlés : Soren les brise (frapper, écran ou A, quand le marteau passe sur la fissure)"),
+                            ((255, 120, 40), "Foyers : Léo les rallume ; portails : Kaël ; rochers et plaques dorées : à pousser"),
+                            ((255, 80, 80), "Combat : groupes d'ennemis ; la Grande Forge (cartes 12 à 15) : le Golem fêlé puis le Givrenoir")):
             d.rectangle((marge, y + 2, marge + 14, y + 16), outline=coul, width=2)
             d.text((marge + 24, y), txt, font=p_petit, fill=(220, 220, 230))
             y += 22

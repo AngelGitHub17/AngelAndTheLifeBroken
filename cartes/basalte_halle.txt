@@ -1,0 +1,27 @@
+# Monde 5 — Forges de Basalte : 3. Intérieur — la Halle des Fondeurs
+# PROPOSITION de Claude (détails à valider).
+# piece: Halle des Fondeurs ; 9 ; 10
+lieu: Basalte — Halle des Fondeurs
+theme basalte
+ambiance poussiere
+entree dehors 9 10 haut
+sortie 9 11 basalte_hautefonte halle
+pnj garance P_HABITANT 9 4 bas evenement fb_garance_ev
+panneau 9 2 fb_blason_fondeurs
+panneau 6 7 fb_table_halle
+panneau 2 3 fb_enclume_halle
+coffre halle 16 9 fb_coffre_halle Pain de forgeron
+
+== grille
+##################
+##j############j##
+#mmmmmmmmqmmmmmmm#
+#mXmmXmmmmmmXmmXm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm#
+#mmmmmTTmmTTmmmmm#
+#mmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmc#
+#emmmmmmmmmmmmmmm#
+#########O########
