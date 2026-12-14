@@ -68,3 +68,6 @@ marquant clairement ce que je propose.
 7. Bastion des Remparts (Elior) — **en jeu depuis la v0.23** (32 cartes, donjon : la Citadelle ; détail : conception/monde7_remparts.md)
 8. Ruines du Sablier (Angel) — **en jeu depuis la v0.23** (32 cartes, donjon : le Palais du Sablier ; détail : conception/monde8_sablier.md), puis le château de Nox (à venir)
 
+
+
+Carte des huit mondes (v0.24, PROPOSITION) : `conception/carte_des_mondes.png`, et dans le jeu : Menu → « Mondes ».

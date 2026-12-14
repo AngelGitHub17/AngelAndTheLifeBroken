@@ -15,9 +15,9 @@ coffre armu1 14 8 vr_coffre_pain Pain de forgeron
 ################
 #mmmmmmmmmmmmmm#
 #mmXXmmmmmmTTmm#
+#mmmmmmXmXmmmmm#
 #mmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmm#
+#mmmmmmmmmXmmmm#
 #ommmmmmmmmmmmm#
 #mmmmmmmmmmmmmc#
 #mmmmmmmmmmmmmm#

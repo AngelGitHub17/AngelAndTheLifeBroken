@@ -47,8 +47,9 @@ def coffre(c, id_, x, y, objet, texte=None):
     c.voir(x, y, "coffre " + id_)
 
 
-def arrivee(c, ev_nom, drapeau, scene):
-    ev("== %s\nsi_pas %s\ndialogue %s\ndrapeau %s" % (ev_nom, drapeau, scene, drapeau))
+def arrivee(c, ev_nom, drapeau, scene, apres=None):
+    ev("== %s\nsi_pas %s\ndialogue %s\n%sdrapeau %s" % (ev_nom, drapeau, scene,
+                                                     ("dialogue %s\n" % apres) if apres else "", drapeau))
     c.debut.append("au_chargement %s" % ev_nom)
 
 
@@ -161,7 +162,6 @@ for (x, y) in ((5, 5), (18, 4), (4, 13), (19, 13)):
     c[x, y] = ";"
 coffre(c, "cercle", 20, 15, "Datte dorée")
 c.debut.append("au_chargement sb_arrivee")
-c.garnir("A;", 6, sur=".")
 c.l("rencontre 6 9 tourbillons")
 
 # =============================================================================
@@ -174,7 +174,6 @@ coffre(c, "dunes1", 2, 21, "Datte dorée")
 coffre(c, "dunes2", 27, 2, "Champignon doré")
 c.l("rencontre 10 13 scarabees", "rencontre 18 10 tourbillons", "rencontre 23 21 desert",
     "panneau 6 16 sb_borne_dunes")
-c.garnir("A;", 10, sur=".")
 arrivee(c, "sb_dunes_ev", "vu_dunes", "sb_dunes_arrivee")
 
 # =============================================================================
@@ -194,7 +193,6 @@ c.l("pnj nour P_HABITANT 20 16 gauche parler sb_nour",
     "panneau 13 6 sb_palmier_oasis")
 coffre(c, "oasis1", 28, 20, "Datte dorée")
 c[2, 19] = "S"; c.voir(2, 19, "cristal")
-c.garnir("oX", 6)
 c.debut.append("au_chargement sb_oasis_ev")
 ev("""== sb_oasis_ev
 si_pas vu_oasis
@@ -249,7 +247,6 @@ for (x, y) in ((5, 10), (20, 10), (5, 15), (20, 15)):
     c[x, y] = ";"
 coffre(c, "porte1", 2, 17, "Datte dorée")
 c.l("rencontre 7 13 scarabees", "rencontre 18 13 faucons")
-c.garnir("A", 4, sur=".")
 arrivee(c, "sb_porte_ev", "vu_porte_heures", "sb_porte_arrivee")
 
 # =============================================================================
@@ -388,8 +385,7 @@ biblio.l("sortie %d %d %s bibliotheque" % (biblio.w // 2, biblio.h - 1, jardins.
 figes(c, "sceau_s3", [("jardiniere", 6, 12, "droite", "sb_jardiniere"), ("poete", 21, 12, "gauche", "sb_poete")])
 coffre(c, "jardins1", 26, 22, "Datte dorée")
 c.l("rencontre 6 20 desert", "rencontre 21 20 tourbillons")
-c.garnir("f", 10, sur=".")
-arrivee(c, "sb_jardins_ev", "vu_jardins", "sb_jardins_arrivee")
+arrivee(c, "sb_jardins_ev", "vu_jardins", "sb_jardins_arrivee", "sb_histoire_elina")
 
 c = biblio
 for x in range(1, 21, 3):
@@ -423,7 +419,7 @@ tuile 15 2 ,
 dialogue sb_canal_rideau""")
 coffre(c, "canal1", 28, 18, "Champignon doré")
 c.l("rencontre 7 15 scarabees", "rencontre 22 4 heures")
-arrivee(c, "sb_canal_ev", "vu_canal", "sb_canal_arrivee")
+arrivee(c, "sb_canal_ev", "vu_canal", "sb_canal_arrivee", "sb_histoire_noam")
 
 # =============================================================================
 # 17. La Place des Cadrans (leviers ; vers le Palais)
@@ -668,7 +664,7 @@ c.l("brasero meca1 4 14 sb_feu_meca", "brasero meca2 21 14 sb_feu_meca",
 ev("== sb_feu_meca\nattendre 10\nflash\ndialogue sb_feu_meca")
 coffre(c, "meca1", 24, 17, "Plume de vent")
 c.l("rencontre 8 15 heures")
-arrivee(c, "sb_meca_ev", "vu_mecanisme", "sb_meca_arrivee")
+arrivee(c, "sb_meca_ev", "vu_mecanisme", "sb_meca_arrivee", "sb_histoire_leo")
 relier_escalier(c, 12, 3, antich, 11, 13)
 
 c = antich
@@ -763,10 +759,14 @@ drapeau cadeau_selim""")
 biblio.L = [l.replace("parler sb_bibliothecaire", "evenement sb_bibliothecaire_ev") for l in biblio.L]
 horloger.L = [l.replace("parler sb_ozias", "evenement sb_ozias_ev") for l in horloger.L]
 
-# --- décor semé ---------------------------------------------------------------
-for (carte, cars, n) in ((avenue, ";o", 10), (marche, "oX", 8), (artisans, "oX;", 10), (cadrans, ";o", 10),
-                         (nord, ";o", 8), (echos, ";", 8), (canal, ";", 6), (pporte, ";", 6),
-                         (vestibule, "p", 2), (galeries, ";", 6), (galeries2, ";", 4)):
+# --- décor semé (v0.24 : jarres « o », obélisques « } », auvents « ) », colonnes « ; »...) ------
+for (carte, cars, n) in ((cercle, "A;}", 10), (dunes, "A;", 16), (oasis, "oX)A", 14), (porte, "A;}", 10),
+                         (avenue, ";o})", 22), (marche, "o)X", 16), (artisans, "oX;)", 18), (jardins, "fA", 18),
+                         (canal, ";}", 10), (cadrans, ";o}", 18), (nord, ";o)", 14), (echos, ";}", 12),
+                         (arenes, "A", 8), (puits, ";o", 8), (galeries, ";", 8), (galeries2, ";", 6),
+                         (pporte, ";}", 10), (vestibule, "po", 4), (sable, "o", 4), (galerie, "o", 3), (meca, "o", 3),
+                         (coeur, "p", 2), (potier, "o", 3), (bains, "p", 2), (horloger, "o", 2), (biblio, "e", 3),
+                         (observ, "o", 2), (maison_c, "o", 2), (tribunal, "g", 2), (tente, "o", 3), (ermitage, "o", 2)):
     carte.garnir(cars, n)
 
 if __name__ == "__main__":

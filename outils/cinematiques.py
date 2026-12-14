@@ -1993,6 +1993,130 @@ def sablier_barriere():
     return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
 
 
+# --------------------------------------------------------------------------
+# v0.24 : la carte des mondes (menu « Mondes ») — PROPOSITION
+# --------------------------------------------------------------------------
+MONDES_CARTE = [  # (numéro, x, y, nom) : autour du château de Nox
+    (1, 46, 44, "Archipel de Brumevent"), (2, 34, 104, "Forêt de Cendrelune"),
+    (3, 58, 160, "Cité des Reflets"), (4, 128, 168, "Vallée des Sources"),
+    (5, 198, 160, "Forges de Basalte"), (6, 222, 104, "Plateau des Orages"),
+    (7, 208, 44, "Bastion des Remparts"), (8, 128, 30, "Ruines du Sablier"),
+]
+
+
+def carte_mondes_dessin(t, sc, W):
+    rnd = random.Random(140)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((236, 220, 180), (206, 180, 136), 0, H), plein)      # parchemin
+    t.grain(6, 3, masque=plein)
+    for k in range(30):                                                         # taches
+        t.ellipse(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(6, 20), rnd.uniform(4, 12),
+                  (190, 160, 116), contour=None, opacite=0.18)
+    # la route des cercles, en pointillés : 1 -> 8, puis le château
+    pts = [(x, y) for (_, x, y, _) in MONDES_CARTE] + [(128, 92)]
+    for (a, b) in zip(pts, pts[1:]):
+        n = int(math.hypot(b[0] - a[0], b[1] - a[1]) / 6)
+        for i in range(1, n, 2):
+            x0, y0 = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+            x1, y1 = a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n
+            t.trait([(x0, y0), (x1, y1)], (130, 70, 50), 0.8)
+    # le château de Nox, sous sa barrière d'ombre
+    cx, cy = 128, 98
+    dome = [(cx + 34 * math.cos(a), cy - 30 * math.sin(a)) for a in [i * math.pi / 24 for i in range(25)]]
+    t.forme(dome + [(cx - 34, cy + 6), (cx + 34, cy + 6)], (60, 30, 80), contour=None, opacite=0.35)
+    t.trait(dome, (90, 40, 120), 1.0)
+    sil = [(cx - 18, cy + 4), (cx - 18, cy - 8), (cx - 12, cy - 8), (cx - 12, cy - 20), (cx - 8, cy - 26),
+           (cx - 4, cy - 20), (cx - 4, cy - 12), (cx - 2, cy - 12), (cx - 2, cy - 30), (cx, cy - 36),
+           (cx + 2, cy - 30), (cx + 2, cy - 12), (cx + 4, cy - 12), (cx + 4, cy - 20), (cx + 8, cy - 26),
+           (cx + 12, cy - 20), (cx + 12, cy - 8), (cx + 18, cy - 8), (cx + 18, cy + 4)]
+    t.forme(sil, (30, 20, 36), contour=None)
+    # les huit mondes, chacun avec sa petite vignette
+    for (num, x, y, nom) in MONDES_CARTE:
+        if num == 1:   # îles flottantes
+            for (dx, dy) in ((-8, 2), (6, -3), (2, 8)):
+                t.forme(ellipse_pts(x + dx, y + dy, 7, 3, 12), (110, 170, 110), contour=(70, 90, 70), ep=0.4)
+                t.forme([(x + dx - 6, y + dy + 1), (x + dx + 6, y + dy + 1), (x + dx, y + dy + 7)], (120, 110, 130),
+                        contour=None)
+        elif num == 2:  # forêt sous la lune
+            t.ellipse(x + 10, y - 12, 4, 4, (250, 246, 210), contour=None)
+            for dx in (-10, -4, 2, 8):
+                t.forme([(x + dx - 4, y + 6), (x + dx + 4, y + 6), (x + dx, y - 8)], (40, 60, 56), contour=None)
+        elif num == 3:  # ville blanche au bord d'un lac
+            t.forme(ellipse_pts(x, y + 6, 16, 4, 16), (120, 160, 210), contour=None)
+            for dx in (-8, -2, 4):
+                t.forme([(x + dx, y + 3), (x + dx + 5, y + 3), (x + dx + 5, y - 5), (x + dx, y - 5)], (240, 236, 244),
+                        contour=(140, 130, 160), ep=0.3)
+                t.forme([(x + dx - 1, y - 5), (x + dx + 6, y - 5), (x + dx + 2.5, y - 9)], (110, 70, 150), contour=None)
+        elif num == 4:  # vallée verte et cascade
+            t.forme([(x - 16, y + 6), (x - 6, y - 8), (x, y), (x + 6, y - 9), (x + 16, y + 6)], (90, 150, 90),
+                    contour=(60, 100, 60), ep=0.4)
+            t.trait([(x - 1, y - 3), (x - 1, y + 6)], (150, 200, 240), 1.0)
+        elif num == 5:  # volcan
+            t.forme([(x - 16, y + 6), (x - 4, y - 10), (x + 4, y - 10), (x + 16, y + 6)], (70, 66, 76),
+                    contour=(40, 36, 44), ep=0.4)
+            t.forme([(x - 4, y - 10), (x + 4, y - 10), (x, y - 6)], (240, 110, 40), contour=None)
+        elif num == 6:  # plateau rouge et éclair
+            t.forme([(x - 16, y + 6), (x - 12, y - 4), (x + 12, y - 4), (x + 16, y + 6)], (180, 100, 70),
+                    contour=(110, 60, 40), ep=0.4)
+            t.trait([(x + 2, y - 16), (x - 2, y - 10), (x + 2, y - 9), (x - 1, y - 4)], (240, 200, 60), 0.9)
+        elif num == 7:  # ville fortifiée
+            for r in (14, 9):
+                t.forme([(x - r, y + 5), (x + r, y + 5), (x + r, y - 10 + r * 0.6), (x - r, y - 10 + r * 0.6)],
+                        (160, 160, 172), contour=(80, 80, 90), ep=0.3)
+            t.forme([(x - 3, y - 8), (x + 3, y - 8), (x + 3, y - 15), (x - 3, y - 15)], (150, 150, 164), contour=None)
+            t.forme([(x, y - 15), (x + 5, y - 13), (x, y - 11)], (190, 40, 50), contour=None)
+        elif num == 8:  # désert et sablier
+            t.forme(ellipse_pts(x, y + 6, 18, 4, 16), (230, 200, 140), contour=None)
+            t.forme([(x - 5, y - 10), (x + 5, y - 10), (x + 1, y - 3), (x + 5, y + 4), (x - 5, y + 4), (x - 1, y - 3)],
+                    (230, 200, 120), contour=(120, 90, 50), ep=0.4)
+        # le numéro, dans un cercle
+        t.forme(ellipse_pts(x + 13, y + 9, 5, 5, 14), (250, 240, 210), contour=(120, 70, 50), ep=0.6)
+    # rose des vents
+    t.trait([(240, 160), (240, 180)], (120, 70, 50), 0.6)
+    t.trait([(230, 170), (250, 170)], (120, 70, 50), 0.6)
+    vignette(t, 0.35)
+
+
+def carte_mondes():
+    W = 256
+    sc = Scene(W, 3)
+    carte_mondes_dessin(sc.t, sc, W)
+    # les numéros (dessinés après la toile, en pixels de la DS)
+    d = ImageDraw.Draw(sc.t.img)
+    try:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(7 * sc.t.k))
+    except OSError:
+        f = ImageFont.load_default()
+    for (num, x, y, nom) in MONDES_CARTE:
+        d.text(((x + 13) * sc.t.k, (y + 9) * sc.t.k), str(num), fill=(110, 50, 30), font=f, anchor="mm")
+    return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
+
+
+def carte_mondes_grande(chemin):
+    """La même carte, en grand, avec le nom de chaque monde (pour la documentation)."""
+    from dessin import Toile as _T
+    k = 5
+    t = _T(256, H, k)
+    sc = type("S", (), {"marquer_lueur": lambda self, *a, **b: None})()
+    carte_mondes_dessin(t, sc, 256)
+    im = t.img.convert("RGB")
+    d = ImageDraw.Draw(im)
+    fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+    fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+    persos = {1: "Kaël", 2: "Léo", 3: "Noam", 4: "Élina", 5: "Soren", 6: "Seth", 7: "Elior", 8: "Angel"}
+    for (num, x, y, nom) in MONDES_CARTE:
+        d.text(((x + 13) * k, (y + 9) * k), str(num), fill=(110, 50, 30), font=fb, anchor="mm")
+        d.text((x * k, (y + 18) * k), "%s (%s)" % (nom, persos[num]), fill=(60, 30, 20), font=fs, anchor="mm",
+               stroke_width=3, stroke_fill=(240, 226, 190))
+    d.text((128 * k, 112 * k), "Château de Nox", fill=(50, 20, 60), font=fb, anchor="mm",
+           stroke_width=3, stroke_fill=(240, 226, 190))
+    d.text((128 * k, 8 * k), "Carte des huit mondes (PROPOSITION)", fill=(80, 40, 20), font=fb, anchor="mm",
+           stroke_width=3, stroke_fill=(240, 226, 190))
+    im.save(chemin)
+
+
+CINEMATIQUES += [("carte_mondes", carte_mondes, "Menu : la carte des huit mondes (PROPOSITION)")]
+
 CINEMATIQUES += [
     ("remparts_siege", remparts_siege, "Monde 7 : Haute-Garde assiégée (PROPOSITION)"),
     ("remparts_egide", remparts_egide, "Monde 7 : la Grande Égide se referme (PROPOSITION)"),

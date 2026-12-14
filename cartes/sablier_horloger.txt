@@ -21,7 +21,7 @@ coffre horloger1 13 8 sb_coffre_champignon Champignon doré
 #mmmmmmm|mmmmmm#
 #mmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmm#
-#emmmmmmmmmmmme#
-#mmmmmmmmmmmmcm#
+#emmmmmmmommmme#
+#mmommmmmmmmmcm#
 #mmmmmmmmmmmmmm#
 ########O#######

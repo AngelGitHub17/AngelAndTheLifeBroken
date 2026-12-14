@@ -15,12 +15,12 @@ coffre caserne1 18 10 vr_coffre_pain Pain de forgeron
 ####################
 ####################
 #mmmmmmmmmmmmmmmmmm#
-#mLmmLmmmmmmmmLmmLm#
+#mLmmLmmmommmmLmmLm#
 #mlmmlmmmmmmmmlmmlm#
 #mmmmmmmTTTTmmmmmmm#
-#mmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmm#
+#mmmommmmmmmmmmmmmm#
+#mmmmmmmmmmmommmmmm#
 #XXmmmmmmmmmmmmmmmo#
-#mmmmmmmmmmmmmmmmmm#
+#mmmXmmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmmmc#
 ##########O#########

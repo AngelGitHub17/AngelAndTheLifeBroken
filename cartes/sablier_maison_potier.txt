@@ -18,8 +18,8 @@ panneau 2 3 sb_jarres
 #mmmmmmmmmmmm#
 #mooommmmmTmm#
 #mmmmmm|mmmmm#
-#mmmmmmmmmmmm#
-#mmmmmmmmmmmm#
-#mmmmmmmmmmmc#
+#mmmmmmmmmmom#
+#mmommmmmmmmm#
+#mmmmmmmmmomc#
 #mmmmmmmmmmmm#
 #######O######

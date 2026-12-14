@@ -18,12 +18,12 @@ panneau 3 3 sb_bains_mosaique
 #MMMMMMMMMMMMMMMMMMMM#
 #MMpMMMMMMMMMMMMMMpMM#
 #MMM%%%%%%%%%%%%%%MMM#
-#MMM%%%%%%%%%%%%%%MMM#
+#MpM%%%%%%%%%%%%%%MMM#
 #MMM%%%%%%%%%%%%%%MMM#
 #MMM%%%%%%%%%%%%%%MMM#
 #MMM%%%%%%%%%%%%%%MMM#
 #####MMMMMMMMMMMMMpMM#
 #MMM#MMMM0MMMMMMMMMMM#
-#McMDMMMMMMMMMMMMMMMM#
+#McMDMMMMMMMMMMMMpMMM#
 #MMM#MMMM9MMMMMMMMMMM#
 ###########O##########

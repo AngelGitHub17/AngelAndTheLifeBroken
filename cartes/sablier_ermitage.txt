@@ -16,8 +16,8 @@ coffre ermitage1 11 8 sb_coffre_champignon Champignon doré
 ##############
 #mmmmmmmmmmmm#
 #meemmmmmmTmm#
-#mmmmmmmmmmmm#
-#mmmmmmmmmmmm#
+#mmmmommmmmmm#
+#mmmmmmmommmm#
 #mLmmmmmmmm[m#
 #mlmmmmmmmmmm#
 #mmmmmmmmmmcm#

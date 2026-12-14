@@ -19,10 +19,10 @@ coffre taverne1 16 9 vr_coffre_ration Ration du rempart
 #ommmmmmmmmmmmmmo#
 #mTTTTTTTTmmmmmmo#
 #mmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmTTmmm#
-#mmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmm#
-#mmmTmmmmmmmTTmmm#
+#mmommmmmommTTmmm#
+#mmmmmmmmmmmmmmTm#
+#mTmmmmmmmmmmmmmm#
+#mmmTmmmTmmmTTmmm#
 #mmmmmmmmmmmmmmmc#
 #mmmmmmmmmmmmmmmm#
 #########O########

@@ -151,9 +151,11 @@ NOMS = [
     # v0.23 : monde 7, le Bastion des Remparts (thème « remparts »)
     "V_PAVE_1", "V_PAVE_2", "V_MUR_FACE", "V_MUR_DESSUS", "V_CRENEAU", "V_BORNE", "V_BORNE_ON", "V_HERSE",
     "V_BRECHE", "V_ETENDARD", "V_TOIT", "V_TOIT_BAS", "V_TENTE", "V_LIT_SOIN", "V_SOLDAT",
+    "V_CHARRETTE", "V_BAC_FLEURS",
     # v0.23 : monde 8, les Ruines du Sablier (thème « sablier »)
     "A_DALLE_1", "A_DALLE_2", "A_SABLE_1", "A_SABLE_2", "A_MUR_FACE", "A_MUR_DESSUS", "A_MOUVANT_1",
     "A_MOUVANT_2", "A_SCEAU", "A_SABLIER", "A_SABLIER_ON", "A_COLONNE", "A_RIDEAU", "A_FIGE", "A_PALMIER",
+    "A_JARRE", "A_OBELISQUE", "A_AUVENT",
 ]
 
 
@@ -2240,6 +2242,34 @@ def v_soldat(fond):
     return t
 
 
+def v_charrette(fond):
+    t = fond.copie()
+    t.rect(2, 5, 13, 10, "bois", 3)
+    t.rect(2, 5, 13, 5, "bois", 5)
+    t.rect(3, 6, 12, 9, "bois", 2)
+    for (x, y) in ((4, 6), (7, 7), (10, 6)):
+        t.rect(x, y, x + 1, y + 1, "toile", 2)                       # des sacs
+    for cx in (4, 11):
+        for y in range(10, 15):
+            for x in range(cx - 2, cx + 3):
+                if (x - cx) ** 2 + (y - 12) ** 2 <= 5:
+                    t.met(x, y, "bois", 1 if (x - cx) ** 2 + (y - 12) ** 2 > 2 else 4)
+    t.rect(13, 7, 15, 7, "bois", 2)
+    return t
+
+
+def v_bac_fleurs(fond):
+    t = fond.copie()
+    t.rect(2, 8, 13, 14, "pave", 2)
+    t.rect(2, 8, 13, 8, "pave", 5)
+    t.rect(3, 4, 12, 8, "herbe", 3)
+    g = rnd(33)
+    for _ in range(9):
+        x, y = g.randrange(3, 13), g.randrange(3, 8)
+        t.met(x, y, g.choice(("fleur_rose", "fleur_jaune", "fleur_bleue")), 1)
+    return t
+
+
 def v_lit_soin():
     t = Tuile()
     for y in range(16):
@@ -2371,6 +2401,42 @@ def a_fige(fond):
     t.rect(6, 12, 7, 15, "pales", 0); t.rect(9, 12, 9, 15, "pales", 0)
     for (x, y) in ((7, 2), (6, 7), (9, 9)):
         t.met(x, y, "or", 3)
+    return t
+
+
+def a_jarre(fond):
+    t = fond.copie()
+    for y in range(3, 15):
+        w = (2, 3, 4, 5, 5, 5, 5, 4, 4, 3, 3, 2)[y - 3]
+        for x in range(8 - w, 8 + w):
+            t.met(x, y, "gres", 3 if x < 8 else 2)
+    t.rect(6, 2, 9, 3, "gres", 1)
+    t.rect(5, 7, 10, 7, "or", 2)
+    t.met(6, 5, "gres", 4); t.met(6, 6, "gres", 4)
+    return t
+
+
+def a_obelisque(fond):
+    t = fond.copie()
+    t.rect(4, 13, 11, 15, "gres", 1)
+    for y in range(1, 13):
+        w = 1 + y // 4
+        t.rect(8 - w, y, 7 + w, y, "gres", 3 if y % 4 else 2)
+    t.met(7, 0, "or", 4); t.met(8, 0, "or", 4)
+    for (x, y) in ((7, 5), (8, 5), (7, 8), (8, 9)):
+        t.met(x, y, "or", 2)
+    return t
+
+
+def a_auvent(fond):
+    t = fond.copie()
+    for x in range(16):
+        for y in range(2, 8):
+            t.met(x, y, "rouge" if (x // 3) % 2 else "toile", 3 if y > 2 else 4)
+    t.rect(1, 8, 1, 15, "bois", 2); t.rect(14, 8, 14, 15, "bois", 2)
+    t.rect(3, 11, 12, 13, "bois", 3)
+    for x in (4, 7, 10):
+        t.met(x, 10, "or", 3); t.met(x + 1, 10, "fleur_jaune", 1)
     return t
 
 
@@ -2737,6 +2803,8 @@ def main():
     tuiles["V_TENTE"] = v_tente(VP)
     tuiles["V_LIT_SOIN"] = v_lit_soin()
     tuiles["V_SOLDAT"] = v_soldat(VP)
+    tuiles["V_CHARRETTE"] = v_charrette(VP)
+    tuiles["V_BAC_FLEURS"] = v_bac_fleurs(VP)
     # Monde 8 : Ruines du Sablier
     AD, AS = a_dalle(0), a_sable(0)
     tuiles["A_DALLE_1"], tuiles["A_DALLE_2"] = AD, a_dalle(2)
@@ -2749,6 +2817,9 @@ def main():
     tuiles["A_RIDEAU"] = a_rideau(AD)
     tuiles["A_FIGE"] = a_fige(AD)
     tuiles["A_PALMIER"] = a_palmier(AS)
+    tuiles["A_JARRE"] = a_jarre(AD)
+    tuiles["A_OBELISQUE"] = a_obelisque(AD)
+    tuiles["A_AUVENT"] = a_auvent(AD)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

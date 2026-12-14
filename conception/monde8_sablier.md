@@ -63,3 +63,9 @@ On y arrive par le cercle de la Lande (Bastion des Remparts), une fois la 7e anc
 | 25 | Galeries profondes | Rocher et plaque ; Clé de l'horloger |
 | 26 | Parvis du Palais | Le grand sceau |
 | 27–32 | Le Palais | Vestibule, Sable, Galerie, Mécanisme, Antichambre, Cœur |
+
+## L'histoire des élèves (v0.24, PROPOSITION)
+
+- **Léo** (Salle du Mécanisme) : il a toujours eu du mal à maîtriser son feu (le pupitre brûlé le premier jour) ; Xavier lui fait remarquer qu'il a rallumé les feux de plusieurs mondes sans accident grave.
+- **Élina** (Jardins suspendus) : enfant, elle n'a rien pu faire pour un ami blessé ; elle a décidé d'apprendre la magie pour ne plus jamais rester les mains vides.
+- **Noam** (Canal sec) : son passé reste volontairement mystérieux (fiche) ; il ne dit qu'une chose : « Je sais ce que c'est d'être loin de l'endroit où on devrait être. » Rien n'est inventé sur son histoire.

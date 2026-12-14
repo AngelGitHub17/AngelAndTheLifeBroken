@@ -58,9 +58,10 @@ def coffre(c, id_, x, y, objet, texte=None):
     c.voir(x, y, "coffre " + id_)
 
 
-def arrivee(c, ev_nom, drapeau, scene):
+def arrivee(c, ev_nom, drapeau, scene, apres=None):
     """Première arrivée dans un lieu : une scène, une seule fois."""
-    ev("== %s\nsi_pas %s\ndialogue %s\ndrapeau %s" % (ev_nom, drapeau, scene, drapeau))
+    ev("== %s\nsi_pas %s\ndialogue %s\n%sdrapeau %s" % (ev_nom, drapeau, scene,
+                                                     ("dialogue %s\n" % apres) if apres else "", drapeau))
     c.debut.append("au_chargement %s" % ev_nom)
 
 
@@ -228,7 +229,7 @@ c.l("pnj instructeur P_HABITANT 12 9 bas parler vr_instructeur",
     "panneau 8 7 vr_mannequin")
 coffre(c, "lices1", 2, 17, "Pain de forgeron")
 c.l("rencontre 15 11 soldats")
-arrivee(c, "vr_lices_ev", "vu_lices", "vr_lices_arrivee")
+arrivee(c, "vr_lices_ev", "vu_lices", "vr_lices_arrivee", "vr_histoire_soren")
 
 # =============================================================================
 # 6. Le Marché des Réfugiés
@@ -601,6 +602,7 @@ c.l("examiner 16 5 vr_stele_archives_ev")
 c.voir(16, 5, "devinette")
 devinette("vr_stele_archives_ev", "vr_stele_archives", "k2", 2, "La nuit|L'ombre|Le silence|Le vent")
 coffre(c, "archives1", 18, 11, "Plume de vent")
+arrivee(c, "vr_archives_ev", "vu_archives_egide", "vr_archives_arrivee", "vr_histoire_kael")
 
 # =============================================================================
 # 24. Le Rempart du Sud (5e borne, Seth)
@@ -820,13 +822,16 @@ devinette("vr_sergent_ev", "vr_sergent", "k3", 1, "Un mur|Un toit|Un pont|Une po
 EVENEMENTS.append("")
 
 # --- décor semé (gardé seulement s'il ne bloque aucun passage) -------------------
-for (carte, cars, n) in ((cercle, "Ab", 10), (camp, "Ab;", 12), (porte_o, "Ab", 8), (faubourg, "oX)g", 14),
-                         (lices, "oX", 6), (marche, "oX$g", 12), (breche, ";X", 8), (ronde_o, "o", 4),
-                         (ronde_e, "o", 4), (porte_m, "oXg", 8), (ville, "gos", 14), (maisons, "oXg", 10),
-                         (jardin, "Abf", 14), (douves, "oX", 6), (rempart_s, "oX", 6), (pont, "oX", 4),
-                         (cour, "pX", 6), (hall, "pX", 4), (herses, "oX", 4), (escalier, "o", 3),
-                         (sommet, "p", 2)):
-    carte.garnir(cars, n, sur="." if carte.fond == "." else ",")
+# v0.24 : beaucoup plus de décor (charrettes « { », bacs à fleurs « v », tonneaux, caisses...)
+for (carte, cars, n) in ((cercle, "Abf", 18), (camp, "Ab;", 18), (porte_o, "Abf", 14), (faubourg, "oX){vg", 26),
+                         (lices, "oXg", 12), (marche, "oX{vg", 22), (breche, ";X{", 14), (ronde_o, "oX", 8),
+                         (ronde_e, "oX", 8), (porte_m, "oXgv{", 14), (ville, "gosv{", 28), (maisons, "oXgv{", 18),
+                         (jardin, "Abfv", 24), (douves, "oX", 10), (rempart_s, "oX", 10), (pont, "oX", 6),
+                         (cour, "pXo", 10), (hall, "pX", 6), (herses, "oX", 6), (armu, "X", 4), (escalier, "o", 4),
+                         (sommet, "p", 2), (tour, "oX", 3), (hospice, "e", 4), (taverne, "oT", 5),
+                         (caserne, "oX", 4), (atelier, "Xe", 3), (forge, "oX", 3), (maison_lise, "o", 2),
+                         (archives, "e", 4), (chapelle, "g", 2)):
+    carte.garnir(cars, n)
 
 if __name__ == "__main__":
     # la caserne : le sergent pose la 3e devinette

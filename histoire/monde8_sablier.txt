@@ -576,3 +576,52 @@
 [Elior] Rien. Reste près de moi, demain.
 [] Le chapitre continue : le château de Nox arrivera dans une prochaine version.
 [] Vous pouvez continuer à explorer Ammaré.
+
+# =============================================================================
+#  L'HISTOIRE DES ÉLÈVES (v0.24) — PROPOSITION de Claude
+#  DidiKaria a demandé le 14/12 : « tu peux créer l'histoire des élèves ».
+#  Point de départ : la section « Passé » de chaque fiche (Léo : il a toujours eu
+#  du mal à maîtriser ses pouvoirs ; Élina : elle étudie la magie pour aider et
+#  protéger les autres ; Noam : son passé reste volontairement mystérieux, donc
+#  RIEN n'est inventé à son sujet, il garde son secret). Scènes inventées.
+# =============================================================================
+
+== sb_histoire_leo
+[Léo] Deux braseros. Facile.
+[Léo] …
+[Kaël] Tu ne les allumes pas ?
+[Léo] Si, si. J'attends juste… que mes mains arrêtent de chauffer toutes seules.
+[Léo] Vous savez, le premier jour d'école, j'ai mis le feu à mon pupitre. Pas exprès. J'étais content, c'est tout. Quand je suis content, ça chauffe.
+[Léo] Et quand j'ai peur, ça chauffe aussi. Et quand je suis en colère, n'en parlons pas.
+[Élina] Mais depuis le début du voyage, tu n'as rien brûlé. Rien du tout.
+[Léo|surpris] …C'est vrai ?
+[Xavier] Tu as rallumé les feux de plusieurs mondes, Léo. Les braseros de Cendrelune, les foyers de Hautefonte, les feux de guet de Haute-Garde. Sans un seul accident.
+[Léo] Il y a eu les sourcils de Soren.
+[Soren] IL Y A EU MES SOURCILS.
+[Xavier] Sans un seul accident grave.
+[Léo|sourire] Bon. Alors je les allume. Doucement.
+
+== sb_histoire_elina
+[Élina] …
+[Noam] Tu t'es arrêtée devant le premier palmier.
+[Élina] Quand j'étais petite, un ami est tombé d'un arbre, juste devant moi. Il s'était fait très mal. Personne ne savait quoi faire. Moi non plus.
+[Élina] J'ai juste pu lui tenir la main en attendant les grands. Ça a duré très longtemps.
+[Élina] Ce jour-là, j'ai décidé d'apprendre la magie. Pour ne plus jamais rester là, les mains vides, quand quelqu'un a mal.
+[Kaël] Tu ne restes jamais les mains vides. Même quand tu devrais te reposer.
+[Élina|sourire] Je sais. Ça m'a valu des ennuis, dans la vallée des sources.
+[Soren] Et c'est moi qui t'ai portée.
+[Élina|sourire] Et c'est toi qui m'as portée.
+
+== sb_histoire_noam
+[Léo] Noam, tu parles de ces ombres comme si tu les connaissais.
+[Noam] …
+[Léo] Allez. Tout le monde finit par raconter un petit bout de son histoire. À toi.
+[Noam] Mon passé ?
+[Noam] …Un jour, peut-être.
+[Léo] C'est ce que tu dis à chaque fois !
+[Noam] Et c'est vrai à chaque fois.
+[Élina] Tu n'es pas obligé, Noam. Mais si un jour tu veux, on sera là.
+[Noam] Je sais.
+[Noam] Je vais juste dire une chose. Je sais ce que c'est d'être loin de l'endroit où on devrait être. C'est pour ça que je comprends les ombres perdues.
+[Seth] Tu gardes bien tes secrets, toi. Et les miens aussi, d'ailleurs.
+[Noam|sourire] C'est le but d'un sceau.

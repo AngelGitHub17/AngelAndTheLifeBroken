@@ -17,9 +17,9 @@ coffre maison_c1 12 7 sb_coffre_datte Datte dorée
 ##############
 #mmmmmmmmmmmm#
 #mLmmmmmmmhmm#
-#mlmmmmmmmmmm#
+#mlmmommmmmmm#
 #mmmmmm|mmmmm#
 #mmmmmmmmmmTm#
-#mmmmmmmmmmmc#
+#mommmmmmmmmc#
 #mmmmmmmmmmmm#
 #######O######

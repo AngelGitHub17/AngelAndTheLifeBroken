@@ -65,3 +65,9 @@ On y arrive par le cercle du Plateau des Orages, une fois la 6e ancre détruite.
 | 25 | Pont-levis | Baissé par Ysolde |
 | 26 | Cour de la Citadelle | 6e borne : la porte du donjon |
 | 27–32 | La Citadelle | Hall, Herses, Armurerie noire, Escalier, Chapelle, Sommet |
+
+## L'histoire des élèves (v0.24, PROPOSITION)
+
+DidiKaria a demandé le 14/12 : « tu peux créer l'histoire des élèves ». Les scènes partent de la section « Passé » des fiches :
+- **Soren** (aux Lices, devant un instructeur trop dur) : sa famille exigeante ; « Chez moi, deuxième, c'est perdant. » ; « Mes parents voulaient que je sois le meilleur. Alors je suis devenu le plus fort. »
+- **Kaël** (aux Archives) : sa famille, réputée pour ses connaissances magiques ; « Chez nous, on ne demandait pas "tu as réussi ?". On demandait : "tu as compris ?" » ; il réfléchit avant de parler pour ne jamais avoir l'air de ne pas savoir.

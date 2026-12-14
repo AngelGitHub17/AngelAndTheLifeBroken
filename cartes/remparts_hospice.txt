@@ -22,9 +22,9 @@ coffre hospice1 18 10 vr_coffre_bouillon Bouillon de pluie
 #mmlmmmlmmmmlmmmlmm#
 #mmmmmmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmm#
+#mmmmmmmmemmemmmmmm#
 #eemmmmmmmmmmmmmmmm#
-#eemmmmmmmmmmmmmmTm#
-#mmmmmmmmmmmmmmmmmc#
+#eemmmmmmemmmmmmmTm#
+#mmmmmmmmmmmmemmmmc#
 #mmmmmmmmmmmmmmmmmm#
 ##########O#########

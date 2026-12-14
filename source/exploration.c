@@ -141,6 +141,7 @@ static void dessiner_choix(void)
 
 static bool script_lancer(const char *nom);
 static void charger_carte(const char *nom, const char *entree);
+static void redessiner_haut(void);
 static ObjetCarte *objet_en(int x, int y);
 
 // ===========================================================================
@@ -252,6 +253,8 @@ static int bloc_a(int x, int y)
         case '\'': return T_V_ETENDARD;
         case ')': return T_V_TENTE;
         case '|': return T_V_SOLDAT;
+        case '{': return T_V_CHARRETTE;                                    // v0.24 : décors
+        case 'v': return T_V_BAC_FLEURS;
         case 'L': case 'l': return T_V_LIT_SOIN;
         case '0': return T_S_ROCHER;
         case '9': return T_S_PLAQUE;
@@ -274,6 +277,9 @@ static int bloc_a(int x, int y)
         case '\'': return T_A_RIDEAU;
         case '|': return T_A_FIGE;
         case 'A': case 'a': return T_A_PALMIER;
+        case 'o': return T_A_JARRE;                                        // v0.24 : décors
+        case '}': return T_A_OBELISQUE;
+        case ')': return T_A_AUVENT;
         case '0': return T_S_ROCHER;
         case '9': return T_S_PLAQUE;
         case '!': return T_S_PLAQUE_ROCHER;
@@ -817,10 +823,12 @@ static void toast(const char *msg)
     toast_duree = 150;
 }
 
-static const Bouton b_menu_console = { 6, 156, 58, 30, "Console", ICONE_AUCUNE };
-static const Bouton b_menu_equipe = { 68, 156, 66, 30, "Équipe", ICONE_ETOILE };
-static const Bouton b_menu_titre = { 138, 156, 54, 30, "Titre", ICONE_AUCUNE };
-static const Bouton b_menu_retour = { 196, 156, 54, 30, "Retour", ICONE_AUCUNE };
+static const Bouton b_menu_console = { 4, 156, 50, 30, "Console", ICONE_AUCUNE };
+static const Bouton b_menu_equipe = { 56, 156, 50, 30, "Équipe", ICONE_AUCUNE };
+static const Bouton b_menu_mondes = { 108, 156, 50, 30, "Mondes", ICONE_AUCUNE };   // v0.24
+static const Bouton b_menu_titre = { 160, 156, 44, 30, "Titre", ICONE_AUCUNE };
+static const Bouton b_menu_retour = { 206, 156, 46, 30, "Retour", ICONE_AUCUNE };
+static bool menu_mondes;            // v0.24 : la carte des mondes est affichée
 static int page_sac, sac_pages;   // v0.19 : le sac a plusieurs pages
 
 // --- v0.17 : choix des 3 héros qui combattent ---------------------------------
@@ -894,9 +902,47 @@ static void toucher_menu_equipe(int x, int y)
     }
 }
 
+// v0.24 : la carte des huit mondes (image en haut, état de chaque monde en bas)
+static void dessiner_menu_mondes(void)
+{
+    static const char *const NOMS_M[8] = { "Archipel de Brumevent", "Forêt de Cendrelune", "Cité des Reflets",
+        "Vallée des Sources", "Forges de Basalte", "Plateau des Orages", "Bastion des Remparts",
+        "Ruines du Sablier" };
+    static const char *const VUS[8] = { "vu_brumevent", "vu_cendrelune", "vu_reflets", "vu_sources",
+        "vu_basalte", "vu_orages", "vu_remparts", "vu_sablier" };
+    static const int THEMES[8] = { THEME_BRUMEVENT, THEME_CENDRELUNE, THEME_REFLETS, THEME_SOURCES,
+        THEME_BASALTE, THEME_ORAGES, THEME_REMPARTS, THEME_SABLIER };
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Les huit mondes", COUL(150, 100, 50), COUL(80, 50, 24), true);
+    ui_panneau(s, 6, 28, 244, 152, PANNEAU_SOMBRE);
+    u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
+    int liberes = 0;
+    for (int i = 0; i < 8; i++) {
+        char anc[12], l[64];
+        snprintf(anc, sizeof(anc), "ancre_%d", i + 1);
+        bool libre = drapeau(anc), vu = drapeau(VUS[i]), ici = carte.theme == THEMES[i];
+        liberes += libre;
+        const char *etat = libre ? "libéré" : vu ? "en cours" : "???";
+        snprintf(l, sizeof(l), "%d. %s", i + 1, vu || libre || ici ? NOMS_M[i] : "Monde inconnu");
+        int y = 34 + i * 15;
+        texte(s, 14, y, l, -1, ici ? UI_OR : UI_TEXTE, fond, 1);
+        texte(s, 186, y, ici ? "ici" : etat, -1,
+              ici ? UI_OR : libre ? COUL(140, 230, 150) : UI_TEXTE_DOUX, fond, 1);
+    }
+    char b[48];
+    snprintf(b, sizeof(b), "Ancres détruites : %d / 8", liberes);
+    texte(s, 14, 156, b, -1, UI_OR, fond, 1);
+    texte(s, 14, 168, "Touche l'écran pour revenir.", -1, UI_TEXTE_DOUX, fond, 1);
+}
+
 static void dessiner_menu(void)
 {
     Surface *s = &ecran_bas;
+    if (menu_mondes) {
+        dessiner_menu_mondes();
+        return;
+    }
     if (menu_console) {
         infos_dessiner(s, "Touche l'écran pour revenir");
         return;
@@ -948,6 +994,7 @@ static void dessiner_menu(void)
     texte(s, 168, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
     bouton_dessiner(s, &b_menu_console, false);
     bouton_dessiner(s, &b_menu_equipe, false);
+    bouton_dessiner(s, &b_menu_mondes, false);
     bouton_dessiner(s, &b_menu_titre, false);
     bouton_dessiner(s, &b_menu_retour, false);
 }
@@ -2444,7 +2491,10 @@ ResultatExplo exploration_maj(void)
     // --- écran tactile (pas pendant une scène) ---
     if (entrees.touche && !script.actif) {
         if (panneau_infos) {
-            if (menu_console) {
+            if (menu_mondes) {
+                menu_mondes = false;
+                cinematique_finir(redessiner_haut);
+            } else if (menu_console) {
                 menu_console = false;
             } else if (menu_equipe) {
                 toucher_menu_equipe(entrees.tx, entrees.ty);
@@ -2452,6 +2502,9 @@ ResultatExplo exploration_maj(void)
                 menu_equipe = true;
             } else if (bouton_touche(&b_menu_console, entrees.tx, entrees.ty)) {
                 menu_console = true;
+            } else if (bouton_touche(&b_menu_mondes, entrees.tx, entrees.ty)) {
+                menu_mondes = true;
+                cinematique_lancer("carte_mondes");
             } else if (bouton_touche(&b_menu_retour, entrees.tx, entrees.ty)) {
                 panneau_infos = false;
             } else if (bouton_touche(&b_menu_titre, entrees.tx, entrees.ty)) {
@@ -2475,7 +2528,11 @@ ResultatExplo exploration_maj(void)
     }
     if (entrees.maintenues & (KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
         chemin.actif = false;
-    if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
+    if (menu_mondes && (entrees.appuis & (KEY_START | KEY_X | KEY_B))) {   // v0.24
+        menu_mondes = false;
+        cinematique_finir(redessiner_haut);
+        dessiner_panneau();
+    } else if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
         panneau_infos = !panneau_infos;
         menu_console = false; menu_equipe = false;
         chemin.actif = false;

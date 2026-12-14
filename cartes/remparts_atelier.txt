@@ -16,11 +16,11 @@ coffre atelier1 13 9 vr_coffre_ration Ration du rempart
 ################
 ################
 #mmmmmmmmmmmmmm#
-#mTTTTmmmmTTmmm#
+#mTTTTmXmmTTmmm#
 #mmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmm#
-#emmmmmXmmmmmme#
+#emmmmmXmmemmme#
 #mmmmmmmmmmmmme#
-#mmmmmmmmmmmmmm#
+#memmmmmmmmmmmm#
 #mmmmmmmmmmmmcm#
 ########O#######

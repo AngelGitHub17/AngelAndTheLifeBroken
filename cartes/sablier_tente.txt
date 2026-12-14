@@ -16,9 +16,9 @@ coffre tente1 14 8 sb_coffre_datte Datte dorée
 #mmmmmmmmmmmmmm#
 #mmkkmmmmmmoomm#
 #mmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmm#
+#mmmmmmmmommmmm#
+#mmmmmmommmmmmm#
 #mXmmmmmmmmmmXm#
-#mmmmmmmmmmmmmc#
+#mmmmmmmmmommmc#
 #mmmmmmmmmmmmmm#
 ########O#######

@@ -15,7 +15,7 @@ coffre observ1 19 3 sb_coffre_plume Plume de vent
 ######################
 ######################
 #MMMMMMMMMMMMMMMMMMMM#
-#MSMMMMMMMRRMMMMMMMcM#
+#MSMMMMMoMRRMMMMMMMcM#
 #MMMMMMMMMMMMMMM@MMMM#
 #MMMMMMMMMMMMMMMMMMMM#
 #~~~~~~~~~~~~~~~~~~~~#
@@ -24,7 +24,7 @@ coffre observ1 19 3 sb_coffre_plume Plume de vent
 #MMMMMMMMMMMMMMMMMMMM#
 #MMMM@MMMMMMMMMMMMMMM#
 #MMMMMMMMMMMMMMMMMMMM#
-#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMoMMMMMM#
 #MMMMMMMMMMMMMMMMMMMM#
 #MMMMMMMMMMMMMMMMMMMM#
 ###########O##########

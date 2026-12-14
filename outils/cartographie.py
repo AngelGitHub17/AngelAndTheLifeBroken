@@ -64,7 +64,8 @@ def bloc_a(g, theme, x, y):
     nuit = theme == "cendrelune"
     if theme == "remparts":
         V = {'"': "V_BORNE", "?": "V_BORNE_ON", "[": "V_HERSE", ";": "V_BRECHE", "'": "V_ETENDARD",
-             ")": "V_TENTE", "L": "V_LIT_SOIN", "l": "V_LIT_SOIN", "|": "V_SOLDAT", "0": "S_ROCHER",
+             ")": "V_TENTE", "L": "V_LIT_SOIN", "l": "V_LIT_SOIN", "|": "V_SOLDAT",
+             "{": "V_CHARRETTE", "v": "V_BAC_FLEURS", "0": "S_ROCHER",
              "9": "S_PLAQUE", "!": "S_PLAQUE_ROCHER"}
         if c == "~": return "R_EAU_1" if variante(x, y, 3) else "R_EAU_2"
         if c in V: return V[c]
@@ -77,7 +78,8 @@ def bloc_a(g, theme, x, y):
             return "V_PAVE_2" if variante(x, y, 2) else "V_PAVE_1"
     if theme == "sablier":
         A = {'"': "A_SCEAU", "[": "A_SABLIER", "?": "A_SABLIER_ON", ";": "A_COLONNE", "'": "A_RIDEAU",
-             "|": "A_FIGE", "A": "A_PALMIER", "a": "A_PALMIER", "0": "S_ROCHER", "9": "S_PLAQUE",
+             "|": "A_FIGE", "A": "A_PALMIER", "a": "A_PALMIER",
+             "o": "A_JARRE", "}": "A_OBELISQUE", ")": "A_AUVENT", "0": "S_ROCHER", "9": "S_PLAQUE",
              "!": "S_PLAQUE_ROCHER"}
         if c == "~": return "A_MOUVANT_1" if variante(x, y, 2) else "A_MOUVANT_2"
         if c == "%": return "R_EAU_1" if variante(x, y, 3) else "R_EAU_2"

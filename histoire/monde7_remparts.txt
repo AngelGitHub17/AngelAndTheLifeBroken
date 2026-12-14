@@ -613,3 +613,46 @@
 [Angel] La dernière ancre… Je la sens. Loin, dans le désert. Une ville où le temps s'est arrêté.
 [Seth] Le désert. Évidemment. Moi qui aime tant le sable dans les chaussures.
 [] Le cercle de la Lande mène désormais aux Ruines du Sablier.
+
+# =============================================================================
+#  L'HISTOIRE DES ÉLÈVES (v0.24) — PROPOSITION de Claude
+#  DidiKaria a demandé le 14/12 : « tu peux créer l'histoire des élèves ».
+#  Point de départ : la section « Passé » de chaque fiche (Kaël : famille
+#  démoniaque réputée pour ses connaissances magiques ; Soren : famille
+#  exigeante, pression pour réussir). Les scènes et les détails sont inventés.
+# =============================================================================
+
+== vr_histoire_soren
+[] L'instructeur fait faire des exercices à deux recrues. L'une rate, et il la reprend sèchement.
+[Soren] …
+[Élina] Soren ? Tu regardes ça avec une drôle de tête.
+[Soren] Chez moi, on m'entraînait comme ça. Tous les jours. Une erreur, et on recommençait. Encore. Encore.
+[Soren] Chez moi, deuxième, c'est perdant. Il n'y a pas de deuxième.
+[Léo|surpris] Même pour un dessert ?
+[Soren] Léo.
+[Léo] Pardon.
+[Soren] Mes parents voulaient que je sois le meilleur. Alors je suis devenu le plus fort. Ce n'est pas pareil, mais personne n'a vu la différence.
+[Kaël] Tobias l'a vue, lui. « Le bon forgeron ne frappe pas fort. Il frappe juste. »
+[Soren] …Oui. Il l'a vue.
+[Soren] Ne racontez ça à personne. Surtout pas à toi, Kaël.
+[Kaël] Je suis juste à côté de toi, Soren.
+[Soren] Justement.
+[Élina|sourire] Tu n'as pas besoin d'être le premier avec nous. Tu le sais ?
+[Soren] …Je commence à le savoir.
+
+== vr_archives_arrivee
+[] Les Archives de l'Égide. Des étagères jusqu'au plafond, des livres partout. Ça sent la poussière et le vieux papier.
+
+== vr_histoire_kael
+[Kaël|sourire] …
+[Léo] Kaël sourit. Kaël sourit dans une bibliothèque. Je le savais.
+[Kaël] Ça me rappelle chez moi. Ma famille est connue pour ses connaissances en magie. Il y avait des livres dans toutes les pièces. Même dans la cuisine.
+[Kaël] Chez nous, on ne demandait pas « tu as réussi ? ». On demandait : « tu as compris ? »
+[Soren] Chez moi, on demandait « tu as gagné ? ».
+[Kaël] Je sais. Ça se voit.
+[Kaël] Le problème, avec une famille comme la mienne, c'est qu'on attend de toi que tu saches déjà tout. Alors j'ai appris à réfléchir avant de parler. Pour ne jamais avoir l'air de ne pas savoir.
+[Élina] C'est pour ça que tu es toujours si calme ?
+[Kaël] En partie. Et parce que si je ne réfléchis pas, Léo met le feu à quelque chose.
+[Léo] Une fois !
+[Kaël] Quatre fois.
+[Léo] …Quatre fois.
