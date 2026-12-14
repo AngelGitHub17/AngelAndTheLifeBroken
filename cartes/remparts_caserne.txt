@@ -1,0 +1,26 @@
+# Monde 7 — Bastion des Remparts — Caserne : 15. Intérieur — la caserne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Caserne ; 10 ; 11
+lieu: Remparts — Caserne
+theme remparts
+ambiance poussiere
+entree dehors 10 10 haut
+sortie 10 11 remparts_ville_haute caserne
+pnj ysolde P_HABITANT 9 3 bas evenement vr_ysolde_ev
+pnj sergent P_HABITANT 15 7 gauche evenement vr_sergent_ev
+panneau 8 5 vr_carte_ville
+coffre caserne1 18 10 vr_coffre_pain Pain de forgeron
+
+== grille
+####################
+####################
+#mmmmmmmmmmmmmmmmmm#
+#mLmmLmmmmmmmmLmmLm#
+#mlmmlmmmmmmmmlmmlm#
+#mmmmmmmTTTTmmmmmmm#
+#mmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmm#
+#XXmmmmmmmmmmmmmmmo#
+#mmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmc#
+##########O#########

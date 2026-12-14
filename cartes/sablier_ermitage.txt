@@ -1,0 +1,24 @@
+# Monde 8 — Ruines du Sablier — Ermitage de Sélim : 5. Intérieur — l'ermitage de Sélim
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Ermitage de Sélim ; 7 ; 9
+lieu: Sablier — Ermitage de Sélim
+theme sablier
+ambiance poussiere
+entree dehors 7 8 haut
+sortie 7 9 sablier_oasis ermitage
+pnj selim P_HABITANT 7 4 bas evenement sb_selim_ev
+examiner 11 6 sb_selim_cadeau_ev
+panneau 2 3 sb_livres_selim
+coffre ermitage1 11 8 sb_coffre_champignon Champignon doré
+
+== grille
+##############
+##############
+#mmmmmmmmmmmm#
+#meemmmmmmTmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#mLmmmmmmmm[m#
+#mlmmmmmmmmmm#
+#mmmmmmmmmmcm#
+#######O######

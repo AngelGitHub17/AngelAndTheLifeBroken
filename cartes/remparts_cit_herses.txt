@@ -1,0 +1,38 @@
+# Monde 7 — Bastion des Remparts — Citadelle — Salle des Herses : 28. Donjon 2 — La Salle des Herses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Citadelle — Salle des Herses ; 13 ; 19
+lieu: Remparts — Citadelle — Salle des Herses
+theme remparts
+ambiance poussiere
+au_chargement vr_herses_ev
+entree cit_hall 13 18 bas
+sortie 13 17 remparts_cit_hall cit_herses
+si enigme_remparts_cit_herses tuile 12 5 O
+enigme 3142 porte 12 5 ok vr_leviers_ok erreur vr_leviers_erreur
+panneau 11 8 vr_plaque_leviers
+coffre herses1 23 16 vr_coffre_champignon Champignon doré
+rencontre 6 14 soldats
+entree cit_armurerie 12 4 bas
+sortie 12 3 remparts_cit_armurerie cit_herses
+
+== grille
+##########################
+##########################
+############,#############
+############Y#############
+############,#############
+############D#############
+############,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,s,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,o,#
+#,,,1,,X,2,,,,,,3,,,,4,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,X,,,,,,,,,,,,,,,,,#
+#,,,X,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,Y,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

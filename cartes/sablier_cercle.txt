@@ -1,0 +1,38 @@
+# Monde 8 — Ruines du Sablier — Cercle des Dunes : 1. Le Cercle des Dunes (arrivée)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Cercle des Dunes ; 12 ; 17
+lieu: Sablier — Cercle des Dunes
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_arrivee
+entree dunes 12 1 bas
+sortie 11 0 sablier_dunes cercle
+sortie 12 0 sablier_dunes cercle
+entree arrivee 12 11 haut
+sortie 11 8 remparts_cercle arrivee
+sortie 12 8 remparts_cercle arrivee
+sortie 11 9 remparts_cercle arrivee
+sortie 12 9 remparts_cercle arrivee
+coffre cercle 20 15 sb_coffre_datte Datte dorée
+rencontre 6 9 tourbillons
+
+== grille
+~~~~~~~~~~~..~~~~~~~~~~~
+~......................~
+~......................~
+~......................~
+~.................;....~
+~....;.................~
+~......................~
+~......................~
+~..........RR.;........~
+~.A...;....RR..........~
+~.................;.A..~
+~......................~
+~....................A.~
+~...;..............;...~
+~......................~
+~...................c..~
+~......................~
+~~~~~~~~~~~~~~~~~~~~~~~~

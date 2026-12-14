@@ -1,0 +1,38 @@
+# Monde 7 — Bastion des Remparts — Aqueduc : 22. L'Aqueduc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Aqueduc ; 14 ; 17
+lieu: Remparts — Aqueduc
+theme remparts
+ambiance poussiere
+au_chargement vr_aqueduc_ev
+entree douves 1 9 droite
+sortie 0 8 remparts_douves aqueduc
+sortie 0 9 remparts_douves aqueduc
+roc aqueduc 14 10 vr_roc_aqueduc
+si roc_aqueduc tuile 14 10 ,
+si roc_aqueduc tuile 14 9 ,
+si roc_aqueduc tuile 14 8 ,
+coffre aqueduc1 25 4 vr_coffre_fil Fil d'argent
+coffre aqueduc2 2 15 vr_coffre_ration Ration du rempart
+rencontre 8 9 rodeurs
+rencontre 20 15 siege
+
+== grille
+############################
+############################
+############################
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,~~~~~~~~~~~~~~~~~~~~,,,#
+#,,,~~~~~~~~~~~~~~~~~~~~,,,#
+,,,,,,,,,,,,,#;#,,,,,,,,,,,#
+,,,,,,,,,,,,,#;#,,,,,,,,,,,#
+#,,,,,,,,,,,,#;#,,,,,,,,,,,#
+#,,,~~~~~~~~~~~~~~~~~~~~,,,#
+#,,,~~~~~~~~~~~~~~~~~~~~,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,c,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

@@ -458,5 +458,4 @@
 == or_fin_partie
 [Angel] La septième ancre… Je la sens. Derrière de hauts remparts, quelque part où l'on se bat depuis très longtemps.
 [Elior] Des remparts…
-[] Le monde 6 est terminé pour l'instant. La suite (le monde 7) arrivera dans une prochaine version.
-[] Vous pouvez continuer à explorer le plateau.
+[] Le cercle du Plateau mène désormais au Bastion des Remparts.

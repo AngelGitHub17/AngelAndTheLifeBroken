@@ -1,0 +1,44 @@
+# Monde 7 — Bastion des Remparts — Porte de l'Ouest : 3. La Porte de l'Ouest
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Porte de l'Ouest ; 13 ; 19
+lieu: Remparts — Porte de l'Ouest
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_porte_ouest_ev
+entree camp 13 18 haut
+sortie 12 19 remparts_camp porte_ouest
+sortie 13 19 remparts_camp porte_ouest
+entree faubourg 13 1 bas
+sortie 12 0 remparts_faubourg porte_ouest
+sortie 13 0 remparts_faubourg porte_ouest
+si porte_ouest_ouverte tuile 12 3 ,
+si porte_ouest_ouverte tuile 13 3 ,
+si_pas porte_ouest_ouverte panneau 12 3 vr_herse_ouest
+provoc ouest 12 10 vr_provoc_ouest
+si provoc_ouest tuile 12 10 ,
+coffre porte1 2 17 vr_coffre_ration Ration du rempart
+rencontre 5 12 soldats
+rencontre 20 13 rodeurs
+
+== grille
+AAAAAAAAAAAA..AAAAAAAAAAAA
+A###########,,###########A
+A#'#########,,#########'#A
+A###########[[###########A
+A###########,,###########A
+A###########,,###########A
+A###########,,###########A
+A~~~~~~~~~~====~~~~~~~~~~A
+A........................A
+A........................A
+A...........|............A
+A...............b......A.A
+A........................A
+A..........A...........b.A
+A................b.......A
+A.........A..............A
+A......b.................A
+A.c.......A..............A
+A........................A
+AAAAAAAAAAAA..AAAAAAAAAAAA

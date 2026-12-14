@@ -1,0 +1,23 @@
+# Monde 7 — Bastion des Remparts — Maison de Lise : 19. Intérieur — la maison de Lise
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Maison de Lise ; 7 ; 9
+lieu: Remparts — Maison de Lise
+theme remparts
+ambiance poussiere
+entree dehors 7 8 haut
+sortie 7 9 remparts_ruelles maison_lise
+pnj mere_lise P_HABITANT 7 4 bas parler vr_mere_lise
+panneau 10 3 vr_dessins_lise
+coffre lise1 12 7 vr_coffre_ration Ration du rempart
+
+== grille
+##############
+##############
+#mmmmmmmmmmmm#
+#mLmmmmmmmTTm#
+#mlmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmme#
+#mmmmmmmmmmmc#
+#mmmmmmmmmmmm#
+#######O######

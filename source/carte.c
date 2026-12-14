@@ -209,7 +209,9 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "reflets") ? THEME_REFLETS
                  : !strcmp(m[1], "sources") ? THEME_SOURCES
                  : !strcmp(m[1], "basalte") ? THEME_BASALTE
-                 : !strcmp(m[1], "orages") ? THEME_ORAGES : THEME_PRISON;
+                 : !strcmp(m[1], "orages") ? THEME_ORAGES
+                 : !strcmp(m[1], "remparts") ? THEME_REMPARTS
+                 : !strcmp(m[1], "sablier") ? THEME_SABLIER : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
@@ -264,6 +266,19 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->plaques_evenement, m[2], sizeof(c->plaques_evenement));
     } else if (!strcmp(m[0], "sol_rocher") && n >= 2) {
         c->sol_rocher = m[1][0];
+    } else if ((!strcmp(m[0], "egide") || !strcmp(m[0], "sceau")) && n >= 5) {
+        // egide ID X Y EVENEMENT [SCENE] : Elior relève une borne d'égide (v0.23)
+        // sceau ID X Y EVENEMENT [SCENE] : Angel brise un sceau du temps (v0.23)
+        if (c->nb_objets >= CARTE_MAX_OBJETS) return;
+        bool eg = !strcmp(m[0], "egide");
+        ObjetCarte *o = &c->objets[c->nb_objets++];
+        memset(o, 0, sizeof(*o));
+        o->type = OBJ_MOULIN;
+        o->code[0] = eg ? 'E' : 'A';
+        copier(o->id, m[1], sizeof(o->id));
+        o->x = atoi(m[2]); o->y = atoi(m[3]);
+        copier(o->evenement, m[4], sizeof(o->evenement));
+        copier(o->scene, n >= 6 ? m[5] : (eg ? "egide_finie" : "sceau_fini"), sizeof(o->scene));
     } else if (!strcmp(m[0], "provoc") && n >= 5) {
         // provoc ID X Y EVENEMENT [SCENE] : Seth provoque une sentinelle d'orage (v0.22)
         if (c->nb_objets >= CARTE_MAX_OBJETS) return;

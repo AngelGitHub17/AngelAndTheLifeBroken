@@ -1,0 +1,44 @@
+# Monde 8 — Ruines du Sablier — Parvis du Palais : 26. Le Parvis du Palais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Parvis du Palais ; 14 ; 21
+lieu: Sablier — Parvis du Palais
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_pporte_ev
+entree cadrans 14 20 haut
+sortie 13 21 sablier_cadrans palais_porte
+sortie 14 21 sablier_cadrans palais_porte
+sceau palais 13 6 sb_sceau_palais
+si sceau_palais tuile 13 6 ,
+si sceau_palais tuile 14 6 ,
+coffre pporte1 26 20 sb_coffre_datte Datte dorée
+rencontre 6 13 heures
+rencontre 21 13 ruines
+entree vestibule 13 1 bas
+sortie 13 0 sablier_pal_vestibule parvis
+sortie 14 0 sablier_pal_vestibule parvis
+
+== grille
+#############OO#############
+#############,,#############
+#############,,#############
+#############,,#############
+#############,,#############
+#############,,#############
+#############""#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,;,,,,,,,,,,,,,,;,,,,#
+#,,,,,,,,p,,,;,,,,p,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,;,#
+#,,,,,,,,p,,,,,,,,p,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,;,,,p,,,,,,,,p,,,,,,,,#
+#,,S,,,,,,,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#############,,#############

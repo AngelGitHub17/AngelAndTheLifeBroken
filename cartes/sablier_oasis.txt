@@ -1,0 +1,43 @@
+# Monde 8 — Ruines du Sablier — Oasis : 3. L'Oasis de la caravane
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Oasis ; 15 ; 21
+lieu: Sablier — Oasis
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_oasis_ev
+entree dunes 1 11 droite
+sortie 0 10 sablier_dunes oasis
+sortie 0 11 sablier_dunes oasis
+entree tente 24 5 bas
+sortie 24 4 sablier_tente dehors
+entree ermitage 5 5 bas
+sortie 5 4 sablier_ermitage dehors
+pnj nour P_HABITANT 20 16 gauche parler sb_nour
+pnj chamelier P_HABITANT 6 17 droite parler sb_chamelier
+panneau 13 6 sb_palmier_oasis
+coffre oasis1 28 20 sb_coffre_datte Datte dorée
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~............................~
+~..UUUUU..X..........UUUUUU..~
+~..UUUUU.............UUUUUU..~
+~..ZIOIZ.............ZIZOIZ..~
+~............................~
+~............A...............~
+~.......A..........A.........~
+~.........%%%%%%%%...........~
+~.........%%%%%%%%...........~
+..........%%%%%%%%...........~
+..........%%%%%%%%...........~
+~..X......%%%%%%%%.........X.~
+~.........%%%%%%%%...........~
+~.......A..........A.........~
+~....X........A..............~
+~............................~
+~.o..........................~
+~..........................X.~
+~.S..........................~
+~...........................c~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

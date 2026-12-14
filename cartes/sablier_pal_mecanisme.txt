@@ -1,0 +1,42 @@
+# Monde 8 — Ruines du Sablier — Palais — Salle du Mécanisme : 30. Donjon 4 — La Salle du Mécanisme
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Palais — Salle du Mécanisme ; 13 ; 19
+lieu: Sablier — Palais — Salle du Mécanisme
+theme sablier
+ambiance poussiere
+au_chargement sb_meca_ev
+entree pal_galerie 12 18 bas
+sortie 12 17 sablier_pal_galerie pal_mecanisme
+si enigme_sablier_pal_mecanisme tuile 12 5 O
+enigme 2413 porte 12 5 ok sb_leviers_ok erreur sb_leviers_erreur
+panneau 12 9 sb_plaque_mecanisme
+brasero meca1 4 14 sb_feu_meca
+brasero meca2 21 14 sb_feu_meca
+si brasero_meca1 tuile 4 14 >
+si brasero_meca2 tuile 21 14 >
+coffre meca1 24 17 sb_coffre_plume Plume de vent
+rencontre 8 15 heures
+entree pal_antichambre 12 4 bas
+sortie 12 3 sablier_pal_antichambre pal_mecanisme
+
+== grille
+##########################
+##########################
+############,#############
+############Y#############
+############,#############
+############D#############
+############,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,s,,,,,,,,,,,,#
+#,,,1,,,,2,,,,,,3,,,,4,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,,,,,<,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,Y,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

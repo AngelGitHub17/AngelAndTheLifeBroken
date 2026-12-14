@@ -1,0 +1,43 @@
+# Monde 7 — Bastion des Remparts — Cercle de la Lande : 1. Le Cercle de la Lande (arrivée)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Cercle de la Lande ; 12 ; 17
+lieu: Remparts — Cercle de la Lande
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_arrivee
+entree camp 12 1 bas
+sortie 11 0 remparts_camp cercle
+sortie 12 0 remparts_camp cercle
+entree arrivee 12 12 haut
+si_pas ancre_7 sortie 11 9 orages_cercle arrivee
+si ancre_7 sortie 11 9 sablier_cercle arrivee
+si_pas ancre_7 sortie 12 9 orages_cercle arrivee
+si ancre_7 sortie 12 9 sablier_cercle arrivee
+si_pas ancre_7 sortie 11 10 orages_cercle arrivee
+si ancre_7 sortie 11 10 sablier_cercle arrivee
+si_pas ancre_7 sortie 12 10 orages_cercle arrivee
+si ancre_7 sortie 12 10 sablier_cercle arrivee
+coffre cercle 20 2 vr_coffre_ration Ration du rempart
+panneau 7 10 vr_borne_lande
+rencontre 6 7 corbeaux_guet
+
+== grille
+AAAAAAAAAAA..AAAAAAAAAAA
+A......................A
+A.......b..,,.......c..A
+A..........,,..........A
+A...s......,,..........A
+A..........,,......s...A
+A.b.....,,,,,,,,.......A
+A..........,,..........A
+A.....b..A.,,.b........A
+A..........RR....b.....A
+A......,...RR........b.A
+A......................A
+A................bbbbb.A
+A.bbbbb..........bbbbb.A
+A.bbbbb....b.b...bbbbb.A
+A.bbbbb..b.......bbbbb.A
+A......................A
+AAAAAAAAAAAAAAAAAAAAAAAA

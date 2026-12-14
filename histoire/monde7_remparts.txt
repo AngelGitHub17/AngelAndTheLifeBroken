@@ -1,0 +1,615 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 7 : le Bastion des Remparts (Elior)
+#
+#  Demande de DidiKaria (14 décembre 2026) : les mondes 7 et 8, de 30 à 35 cartes,
+#  qui racontent leur propre histoire ET un peu celle de nos personnages.
+#  Tous les dialogues, noms, lieux et quêtes ci-dessous sont des PROPOSITIONS de
+#  Claude, à valider.
+#
+#  Passé d'Elior : DidiKaria a autorisé (14/12) deux souvenirs tirés de sa fiche :
+#    - la rencontre d'Angel et d'Elior dans un bar (le défi de boisson SEULEMENT) ;
+#    - sa mère, paralysée et hospitalisée (Angel connaissait déjà cette situation).
+#  Les détails autour (ce qu'ils se disent, la chambre, la visite) sont inventés.
+#  Rien d'autre n'est dévoilé : ni le démon supérieur, ni la raison de la méfiance
+#  d'Elior, ni le mot « mari », ni les secrets d'Angel.
+#  L'histoire des cinq élèves : DidiKaria va la donner lui-même (rien n'est inventé).
+#
+#  Haute-Garde (nom inventé) : une ville fortifiée, protégée depuis des siècles par
+#  la Grande Égide, un dôme tissé dans ses remparts par les Gardiens de l'Égide.
+#  Depuis que l'ancre est plantée au sommet de la Citadelle, l'égide s'effiloche,
+#  et une armée d'ombres assiège la ville.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== egide_sans_elior
+[] Une borne d'égide, éteinte. Des runes de protection y sont gravées.
+[] Il faudrait quelqu'un qui connaisse la magie de protection pour la relever.
+
+== egide_finie
+[] La borne d'égide brille doucement. Ses runes vertes et dorées tiennent bon.
+
+== vr_borne_relevee
+[] Les runes de la borne s'allument une à une. Un fil de lumière monte vers le ciel et rejoint la Grande Égide.
+[Elior] Une de plus. Elle tiendra.
+
+== vr_borne_premiere
+[Xavier|surpris] Une magie de protection aussi fine… Je n'en avais pas vu depuis longtemps.
+[Elior] C'est la seule que je connaisse vraiment. Alors je la connais bien.
+[Angel|sourire] Il est modeste. C'est nouveau.
+[Elior|sourire] Angie, tais-toi.
+
+== vr_coffre_ration
+[] Dans le coffre, une ration du rempart.
+
+== vr_coffre_champignon
+[] Dans le coffre, un champignon doré.
+
+== vr_coffre_plume
+[] Dans le coffre, une plume de vent.
+
+== vr_coffre_bouillon
+[] Dans le coffre, un bouillon de pluie.
+
+== vr_coffre_pain
+[] Dans le coffre, un pain de forgeron.
+
+# --- Arrivée (cinématique) -----------------------------------------------------
+== vr_arrivee_cine
+[] Le cercle dépose le groupe sur une lande, au crépuscule.
+[] Plus loin, une ville fortifiée sur sa colline : trois enceintes, des tours, et tout en haut, une citadelle.
+[] Autour de la ville, une armée d'ombres, immobile. Et au-dessus, les restes d'un dôme de lumière, déchiré de partout.
+
+== vr_arrivee
+[Kaël|inquiet] Ils sont des centaines…
+[Angel] Une ville assiégée. L'ancre doit être là-haut, dans la citadelle.
+[Elior] Ce dôme, c'est une protection. Une très vieille protection. Et elle est en train de lâcher.
+[Seth] Tu sais réparer ça, toi ?
+[Elior] Peut-être. Il faut voir de près.
+[Xavier] Alors allons voir de près. Mais restez groupés.
+
+== vr_borne_lande
+[] Une vieille borne de pierre : « Haute-Garde. Que l'Égide te garde, voyageur. »
+
+# --- Le Camp des Ombres -----------------------------------------------------------
+== vr_camp_arrivee
+[] Le camp des assiégeants. Des machines de siège faites d'ombre, des étendards noirs qui ne bougent pas avec le vent.
+[] Au milieu du camp, une borne de pierre gravée de runes, éteinte.
+[Elior] Cette borne… elle fait partie du dôme. Si je la relève, l'égide tiendra un peu mieux de ce côté.
+
+# --- La Porte de l'Ouest -------------------------------------------------------------
+== vr_porte_ouest_arrivee
+[] La Porte de l'Ouest. Le pont-levis est baissé, mais la herse est fermée.
+[] Devant le pont, un soldat d'ombre monte la garde, immobile.
+[Léo] Il ne nous a pas encore vus.
+[Seth|sourire] Laissez-moi faire. Je vais aller lui parler.
+
+== vr_herse_ouest
+[] La herse de la Porte de l'Ouest est fermée. Derrière, on entend des voix.
+
+== vr_provoc_ouest
+[] Le soldat d'ombre fonce sur Seth, frappe à côté, encore à côté… puis repart en grondant vers le camp.
+[Seth|sourire] Pas très causant.
+
+== vr_herse_ouest_ouvre
+[Voix sur le rempart] Il est parti ! Vite, levez la herse ! Entrez, entrez !
+[] La herse remonte dans un grand bruit de chaînes.
+
+# --- Le Faubourg -------------------------------------------------------------------
+== vr_faubourg_arrivee
+[] Le Faubourg, entre la première et la deuxième enceinte. Des tentes partout, des familles assises par terre.
+[] Ce sont les gens des fermes de la lande. Ils sont venus se mettre à l'abri des murs.
+[Élina|inquiet] Il y a tant de monde…
+[Garde du faubourg] Vous êtes qui, vous ? Comment avez-vous passé le camp ?
+
+== vr_garde_faubourg
+[Garde du faubourg] Vous avez fait fuir un soldat d'ombre ? Avec des mots ?
+[Garde du faubourg] La capitaine Ysolde voudra vous voir. Elle est à la caserne, dans la Ville Haute.
+[Garde du faubourg] Mais la Porte du Milieu est fermée. Il faudrait d'abord que l'égide tienne mieux, et que les feux de guet brûlent.
+
+== vr_refugie_a
+[Réfugié] On a laissé nos maisons, nos bêtes… Les ombres sont arrivées en une nuit.
+[Réfugié] Tant que le dôme tient, on est à l'abri. Mais chaque soir, il y a un trou de plus.
+
+== vr_refugie_b
+[Réfugiée] Ma fille demande quand on rentre. Je lui dis « bientôt ». Je ne sais pas si c'est vrai.
+
+== vr_enfant_faubourg
+[Petit réfugié] C'est vrai que tu as des cornes, toi ?
+[Elior] Parfois.
+[Petit réfugié|surpris] Elles sont où ?
+[Elior|sourire] Rangées. Comme tes jouets. Enfin, j'espère que tu ranges tes jouets.
+
+== vr_statue_gardien
+[] La statue d'un Gardien de l'Égide, les deux mains levées. Sur le socle : « Nous avons tissé le ciel pour que nos enfants dorment. »
+
+== vr_puits_faubourg
+[] Le puits du faubourg. L'eau est fraîche.
+
+# --- Les Lices -----------------------------------------------------------------------
+== vr_lices_arrivee
+[] Les Lices, le terrain d'entraînement de la garde. Des mannequins de paille, des barrières.
+
+== vr_instructeur
+[Instructeur] Le bouclier ne sert à rien si on le lève trop tard. Il faut le lever AVANT le coup.
+[Elior] C'est vrai.
+[Instructeur] Toi, tu as l'air d'en savoir quelque chose.
+[Elior] Un peu.
+
+== vr_mannequin
+[] Un mannequin d'entraînement, couvert d'entailles.
+
+# --- Le Marché des Réfugiés ------------------------------------------------------------
+== vr_marche_arrivee
+[] Le Marché. Les étals sont presque vides. On échange ce qu'on a : un pain contre une couverture, du fil contre du sel.
+
+== vr_marchande
+[Marchande de tissus] Des draps, des toiles… Mais personne n'achète plus de tissu. On achète du pain.
+
+== vr_marchande_drap
+[Marchande de tissus] Pour l'étendard de la ville ? Mabel en a besoin ?
+[Marchande de tissus] Alors prenez celui-là. Mon plus beau drap rouge. Pour l'étendard, je ne veux rien.
+[] Tu obtiens le Drap rouge.
+
+== vr_marchande_merci
+[Marchande de tissus] Faites-en quelque chose de beau.
+
+== vr_vieil_homme
+[Vieil homme] J'ai vu l'Égide se refermer une fois, quand j'étais petit. Le ciel est devenu vert et doré.
+[Vieil homme] J'aimerais le revoir avant la fin.
+
+== vr_garcon_marche
+[Garçon] Mon père est sur le rempart. Il dit qu'il n'a pas peur. Moi je crois qu'il a un peu peur.
+[Seth] C'est normal. Ceux qui n'ont jamais peur, c'est eux qu'il faut surveiller.
+
+# --- La Brèche du Nord -------------------------------------------------------------------
+== vr_breche_arrivee
+[] La Brèche du Nord. Le rempart s'est effondré. Des pierres partout, et une borne d'égide à moitié enterrée.
+[Maçon] N'approchez pas ! Tout peut encore tomber !
+
+== vr_macon
+[Maçon] Un bélier d'ombre a frappé ici toute la nuit. Le mur a cédé au matin.
+[Maçon] Il faudrait dégager les pierres pour atteindre la borne. Mais il faudrait un costaud.
+[Soren] J'en connais un.
+
+== vr_breche_degagee
+[] Soren déplace les pierres une à une, sans forcer, à la bonne place. Le passage vers la borne est libre.
+[Maçon|surpris] Eh bien… Tu aurais fait un bon maçon, toi.
+
+# --- Les chemins de ronde et la tour de guet --------------------------------------------------
+== vr_ronde_arrivee
+[] Le chemin de ronde. D'ici, on voit tout le camp des ombres, et la lande jusqu'à l'horizon.
+
+== vr_guetteur_ouest
+[Guetteur] Les feux de guet sont éteints. Sans eux, les archers ne voient rien la nuit.
+[Guetteur] Il y en a un ici, et un autre en haut de la tour.
+[Léo|sourire] Des feux ? Vous auriez dû commencer par là.
+
+== vr_guetteuse_est
+[Guetteuse] La borne de l'est faiblit. Chaque nuit, les ombres frappent un peu plus fort de ce côté.
+
+== vr_tour_caisses
+[] Des caisses de flèches. Elles sont presque vides.
+
+== vr_feu_guet_1
+[] Le feu de guet s'allume, haut et clair. Sur le rempart, les archers lèvent la main.
+
+== vr_feu_guet_2
+[] Le deuxième feu s'allume. Toute la lande s'éclaire, jusqu'au camp des ombres, qui recule un peu.
+
+# --- La Porte du Milieu -------------------------------------------------------------------------
+== vr_herse_milieu
+[] La herse de la Porte du Milieu. Un garde, de l'autre côté : « On n'ouvre pas tant que la deuxième enceinte n'est pas protégée ! Il faut trois bornes, et les feux de guet ! »
+
+== vr_garde_milieu
+[Garde de la Porte] Ordre de la capitaine Ysolde : personne ne passe tant que les bornes du faubourg ne tiennent pas.
+
+== vr_milieu_ouvre
+[Garde de la Porte|surpris] Les trois bornes… et les deux feux ! C'est vous qui avez fait ça ?
+[Garde de la Porte] Ouvrez ! Ouvrez la herse ! La capitaine voudra vous voir.
+
+# --- La Ville Haute ------------------------------------------------------------------------------------
+== vr_ville_arrivee
+[] La Ville Haute. Des maisons de pierre, des toits d'ardoise, une grande place avec une fontaine.
+[] Au centre, un grand mât, sans drapeau.
+[Elior] Une ville sans drapeau, c'est une ville qui a perdu courage.
+
+== vr_crieur
+[Crieur] Oyez ! La capitaine Ysolde rappelle que les démons sont interdits dans la Ville Haute !
+[Crieur|surpris] Ah. Bonjour.
+[Seth|sourire] Bonjour. Continuez, c'était passionnant.
+
+== vr_vieille_ville
+[Vieille dame] On dit que les ombres viennent de la citadelle. Que quelque chose est planté là-haut.
+[Vieille dame] Moi, je dis que tant qu'il y aura du pain et des enfants qui rient, la ville tiendra.
+
+== vr_soldat_pont
+[Soldat] La Citadelle est fermée. Seule la capitaine peut faire baisser le pont-levis.
+
+== vr_statue_gardiens
+[] Deux Gardiens de l'Égide, dos à dos, qui tiennent un grand bouclier rond.
+
+== vr_mat
+[] Le grand mât de la Ville Haute. L'étendard de Haute-Garde n'y flotte plus : il a été déchiré pendant le premier assaut.
+
+== vr_mat_hisse
+[] L'étendard de Haute-Garde flotte en haut du mât, rouge et or.
+
+== vr_etendard_hisse
+[] L'étendard monte en haut du mât. Le vent le déplie d'un coup : rouge et or, tout neuf.
+[] Sur la place, les gens s'arrêtent. Puis quelqu'un applaudit. Puis tout le monde.
+[Élina|sourire] Regardez-les…
+[Elior] C'est juste un morceau de tissu.
+[Angel|sourire] Tu ne le penses pas une seconde.
+[Elior] Non.
+
+# --- La Maison des Soins : la mère d'Elior ----------------------------------------------------------
+== vr_guerisseuse
+[Guérisseuse] Trois blessés de la brèche, et je n'ai plus de baume. Ils ont besoin de soins, et vite.
+[Élina] Je peux aider. Je suis guérisseuse, moi aussi. Enfin… j'apprends.
+[Guérisseuse] Alors apprenez vite, petite.
+
+== vr_guerisseuse_merci
+[Guérisseuse] Tes mains font des merveilles. Reviens quand tu veux.
+
+== vr_soin_un
+[] La lumière verte d'Élina passe sur le blessé. Il respire mieux.
+
+== vr_soin_fini
+[] Le blessé dort, apaisé.
+
+== vr_soins_tous
+[Guérisseuse|sourire] Tous les trois… Merci.
+[Guérisseuse] Il reste Agathe, au fond. Pour elle, je ne peux rien faire. Elle ne peut plus bouger depuis longtemps.
+[Guérisseuse] Mais elle aime qu'on vienne lui parler.
+
+== vr_herbes_hospice
+[] Des bocaux d'herbes séchées. La plupart sont vides.
+
+== vr_agathe
+[Agathe] Bonjour, les enfants. Approchez, je ne vous vois pas bien.
+[Agathe] Ne faites pas cette tête. Je ne peux plus marcher, mais je peux encore parler. Et je parle beaucoup.
+[] Elior s'assoit près du lit. Il ne dit rien. Il reste là longtemps.
+
+== vr_souvenir_mere
+[] Une autre chambre, ailleurs. Une fenêtre, un lit blanc.
+[] Dans le lit, une femme qui ne peut plus bouger. Debout à côté, Elior.
+
+== vr_souvenir_mere_fin
+[Élina|inquiet] Elior… ça va ?
+[Elior] Ma mère était paralysée. Elle était à l'hôpital.
+[Elior] Je n'en parle pas. Jamais.
+[Angel] Je sais.
+[Elior] …Oui. Toi, tu savais.
+[Élina] Tu n'es pas obligé d'en dire plus.
+[Elior] Je sais. Merci.
+[Agathe|sourire] Vous êtes un gentil garçon, vous. Ça se voit à la façon dont vous vous asseyez.
+[Elior|sourire] Ne le répétez pas. J'ai une réputation.
+
+== vr_agathe_apres
+[Agathe|sourire] Revenez me voir, le garçon aux bagues d'argent. Vous écoutez bien.
+
+# --- La Chope du Guet : la rencontre d'Angel et d'Elior ------------------------------------------------
+== vr_defi
+[] Dans la taverne, deux soldats font un concours : à celui qui videra le plus de chopes.
+[] Tout le monde crie autour d'eux.
+[Léo|sourire] Un défi ! Qui va gagner, à votre avis ?
+[Angel|sourire] Ça me rappelle quelque chose…
+[Elior] Non.
+[Angel] Si.
+[Seth] Ah ? Racontez.
+
+== vr_souvenir_bar
+[] Un autre bar, une autre nuit. Une longue rangée de verres vides.
+[] D'un côté du comptoir, Angel. De l'autre, un inconnu aux cheveux gris et verts, qui le regarde de travers.
+[] Chacun veut prouver qu'il boit plus que l'autre.
+
+== vr_souvenir_bar_fin
+[Angel|sourire] C'est comme ça qu'on s'est rencontrés. Il m'a défié.
+[Elior] C'est TOI qui m'as défié.
+[Angel] Et j'ai gagné.
+[Elior] J'ai gagné.
+[Seth|sourire] Donc personne ne se souvient de qui a gagné. Je vois.
+[Léo] Et après ? Il s'est passé quoi, après ?
+[Elior] Après, ça ne te regarde pas.
+[Xavier] Et aucun de vous ne participe à ce concours-ci. Compris ?
+[Léo] Oui, professeur…
+
+== vr_tavernier
+[Tavernier] Bienvenue à la Chope du Guet ! Ici, même les soldats d'ombre n'osent pas entrer.
+[Tavernier] Vous aimez les devinettes ? J'en ai une.
+
+== vr_k1_question
+[Tavernier] « Plus solide qu'un rempart quand on la tient, plus fragile que le verre quand on la brise. Qu'est-ce que c'est ? »
+
+== vr_k1_bravo
+[Tavernier|sourire] Une promesse ! Bien trouvé. Ici, on en fait beaucoup. On en tient un peu moins.
+
+== vr_buveur_a
+[Soldat] Je… je vais gagner… hic.
+
+== vr_buveur_b
+[Soldate] Il dit ça depuis une heure.
+
+== vr_table_taverne
+[] Une table gravée de dizaines de noms. Ceux des soldats de la garde, depuis des générations.
+
+# --- La caserne : la capitaine Ysolde -------------------------------------------------------------
+== vr_ysolde
+[Capitaine Ysolde] Des étrangers. Et parmi eux, des démons. Dans ma ville.
+[Elior] Ça vous dérange.
+[Capitaine Ysolde] Ce sont des ombres qui assiègent ma ville. Pardonnez-moi de me méfier de tout ce qui a des cornes.
+[Elior] Je comprends. Moi non plus, je ne fais pas confiance facilement.
+[Capitaine Ysolde] …Alors on se comprend.
+[Capitaine Ysolde] Relevez nos bornes. Rendez courage à mes soldats. Alors je vous ouvrirai la Citadelle. Pas avant.
+
+== vr_ysolde_change
+[Capitaine Ysolde] Cinq bornes relevées. L'étendard sur le mât. Mes soldats chantent sur le rempart, ce soir.
+[Capitaine Ysolde] Je me suis trompée sur vous. Sur toi, surtout.
+[Elior] Vous avez eu raison de vous méfier. Il faut se méfier.
+[Capitaine Ysolde] Et il faut savoir arrêter. Je fais baisser le pont-levis de la Citadelle.
+[Capitaine Ysolde] Elior… merci.
+
+== vr_ysolde_confiance
+[Capitaine Ysolde] Le pont-levis est baissé. Que l'Égide vous garde. Tous.
+
+== vr_sergent
+[Sergent] La capitaine est dure, mais elle a perdu beaucoup d'hommes à la brèche. Ne lui en voulez pas.
+[Sergent] Tiens, une devinette de caserne, pour passer le temps.
+
+== vr_k3_question
+[Sergent] « On me bâtit pour séparer, mais aussi pour protéger. On m'escalade, on me défend, on me répare. Qui suis-je ? »
+
+== vr_k3_bravo
+[Sergent|sourire] Un mur ! Évidemment. Ici, tout le monde trouve.
+
+== vr_carte_ville
+[] Une carte de Haute-Garde. Les bornes d'égide sont marquées en vert : six, autour de la ville.
+
+# --- L'atelier de Mabel : Elior, costumier ----------------------------------------------------------
+== vr_mabel
+[Mabel la couturière] Vous voyez ça ? L'étendard de Haute-Garde. Déchiré en trois morceaux pendant le premier assaut.
+[Mabel la couturière] Il me faudrait un drap rouge pour le refaire, et du fil d'argent pour broder les armes de la ville.
+[Mabel la couturière] Mais avec mes yeux, je n'y arriverai pas à temps.
+[Elior] Trouvez-moi le drap et le fil. Je le coudrai.
+[Mabel la couturière|surpris] Toi ? Tu sais coudre ?
+[Elior] C'est mon métier. Je suis costumier.
+[Seth|surpris] Attends. Tu fais des costumes ?
+[Elior] Ta veste est mal coupée, Seth. Je le vois depuis le début.
+
+== vr_elior_coud
+[] Elior s'installe à la table de Mabel. Il coupe, épingle, coud. Ses mains vont vite, sans une hésitation.
+[] En une heure, l'étendard est refait. Les armes de la ville brillent, brodées au fil d'argent.
+[Mabel la couturière|surpris] C'est… plus beau que l'ancien.
+[Elior] L'ancien était mal doublé.
+[] Tu obtiens l'Étendard de Haute-Garde. Il faut le hisser sur le grand mât de la Ville Haute.
+
+== vr_mabel_merci
+[Mabel la couturière|sourire] Si un jour tu cherches du travail, mon atelier est à toi.
+[Elior] Je m'en souviendrai.
+
+== vr_table_couture
+[] Une table couverte de bobines, d'aiguilles, de patrons de vêtements.
+
+== vr_etendard_dechire
+[] Les morceaux de l'ancien étendard, rouge et or, brûlés sur les bords.
+
+== vr_lise
+[Lise] Tu es un démon ? Tu n'as pas de cornes.
+[Elior] Je les range. Comme toi tes aiguilles.
+[Lise] Moi, je collectionne les devinettes. Il y en a trois en ville : à la taverne, aux archives et à la caserne.
+[Lise] Si tu les trouves toutes, je te fais un cadeau.
+
+== vr_lise_apres
+[Lise|sourire] Tu as cousu l'étendard ! Je l'ai vu monter sur le mât ! Tu m'apprendras ?
+[Elior] Si tu ranges tes aiguilles.
+
+== vr_lise_cadeau
+[Lise|sourire] Les trois devinettes ! Tiens, c'est pour toi. Je l'ai cousu toute seule.
+[] Tu obtiens le Ruban de Lise.
+[Elior] …Les points sont réguliers. C'est du bon travail.
+[Lise] C'est vrai ?
+[Elior] Je ne mens jamais sur les coutures.
+
+# --- L'armurerie -------------------------------------------------------------------------------------
+== vr_armuriere
+[Armurière] Des épées, des lances… Mais contre des ombres, l'acier ne sert pas à grand-chose. Il faut l'Égide.
+
+== vr_ratelier
+[] Un râtelier d'armes. Il en manque la moitié.
+
+# --- Les Ruelles et la maison de Lise ------------------------------------------------------------------
+== vr_ruelles_arrivee
+[] Les Ruelles. Des passages étroits, du linge aux fenêtres. Au fond, la porte des Archives de l'Égide.
+
+== vr_ruelle_a
+[Voisin] Les archives ? Le vieux Barnabé y passe ses journées. Il dit que la réponse est dans les livres.
+
+== vr_ruelle_chat
+[Chat des ruelles] Mrrrr.
+[Noam] …Il a l'air de savoir quelque chose.
+
+== vr_mere_lise
+[Mère de Lise] Lise est chez Mabel, à l'atelier. Elle ne parle que de couture.
+
+== vr_dessins_lise
+[] Des dessins de robes et de capes, signés « Lise ».
+
+# --- Le Jardin des Remparts ------------------------------------------------------------------------------
+== vr_jardin_arrivee
+[] Le Jardin des Remparts, entre deux murs. Un bassin, des arbres. Une borne d'égide, au bord de l'eau.
+
+== vr_jardinier
+[Jardinier] Les arbres de ce jardin ont été plantés par les Gardiens de l'Égide. On dit qu'ils tiennent le mur avec leurs racines.
+
+# --- Les Douves et l'Aqueduc ------------------------------------------------------------------------------
+== vr_douves_arrivee
+[] Les Douves. Une eau sombre entre deux murs. Sur l'autre rive, une vieille pierre de portail.
+[Kaël] Une pierre de portail ! Je peux nous faire passer.
+
+== vr_douves_grille
+[] La plaque s'enfonce. Plus loin, la grille de l'aqueduc se lève.
+
+== vr_aqueduc_arrivee
+[] L'Aqueduc. L'eau coule dans deux canaux de pierre. Au milieu, un éboulis bouche le passage.
+
+== vr_aqueduc_degage
+[] Soren déplace les blocs un par un. Le passage est dégagé.
+
+== vr_coffre_fil
+[] Dans le coffre, une bobine de fil d'argent. Exactement ce qu'il faut pour broder des armes.
+[] Tu obtiens le Fil d'argent.
+
+# --- Les Archives de l'Égide ----------------------------------------------------------------------------
+== vr_archiviste
+[Barnabé l'archiviste] Vous voulez savoir comment marche l'Égide ? Asseyez-vous, j'en ai pour trois jours.
+[Barnabé l'archiviste] Bon. En court : six bornes autour de la ville, tissées ensemble. Si elles tiennent, le dôme tient.
+[Barnabé l'archiviste] Mais quelque chose, en haut de la Citadelle, tire sur les fils. Comme on tire sur une maille.
+
+== vr_livre_egide
+[] « La Grande Égide ne repousse pas les ennemis. Elle protège ceux qui sont dessous. Ce n'est pas la même chose. »
+
+== vr_livre_gardiens
+[] « Les Gardiens de l'Égide n'avaient pas de soldats. Ils avaient des aiguilles, du fil, et de la patience. »
+
+== vr_livre_siege
+[] Le registre du siège. Chaque jour, une ligne : « Une borne de moins. » La dernière ligne est d'hier.
+
+== vr_stele_archives
+[] Une stèle, entre les étagères. Une devinette y est gravée.
+
+== vr_k2_question
+[] « Plus il y a de lumière, plus je suis nette. Dans le noir complet, je n'existe plus. Qui suis-je ? »
+
+== vr_k2_bravo
+[] L'ombre ! Celles qui assiègent la ville, elles aussi, ont besoin de la lumière de quelqu'un d'autre.
+
+# --- Le Rempart du Sud ---------------------------------------------------------------------------------------
+== vr_sud_arrivee
+[] Le Rempart du Sud. Une petite tour abrite la cinquième borne. Un soldat d'ombre garde son entrée.
+
+== vr_provoc_sud
+[] Le soldat d'ombre s'acharne sur Seth, qui l'esquive en sifflant. Vexé, il saute du rempart.
+[Seth] Ils manquent tous d'humour, ici.
+
+== vr_archere
+[Archère] Tu as vu ce que tu viens de faire ? Tu l'as fait tomber du mur sans le toucher !
+[Seth|sourire] C'est un don.
+
+# --- Le Pont-levis et la Cour de la Citadelle ------------------------------------------------------------
+== vr_pont_arrivee
+[] Le pont-levis de la Citadelle, relevé au-dessus des douves.
+
+== vr_pont_releve
+[] Le pont-levis est relevé. Seule la capitaine Ysolde peut donner l'ordre de le baisser.
+
+== vr_cour_arrivee
+[] La Cour de la Citadelle. Les ombres sont partout ici, plus épaisses qu'ailleurs.
+[] La dernière borne est là. Et la porte du donjon, fermée par l'Égide elle-même.
+[Elior] La dernière. Après, on monte.
+
+== vr_porte_donjon
+[] La porte du donjon. Elle ne s'ouvrira que si les six bornes tiennent.
+
+== vr_donjon_ouvert
+[] Les six bornes brillent. Le dôme se referme d'un coup, vert et or, au-dessus de toute la ville.
+[] Dans la cour, la porte du donjon s'ouvre.
+[Elior] C'est tout ce que je pouvais faire. Le reste, c'est l'ancre.
+
+# --- La Citadelle ----------------------------------------------------------------------------------------------
+== vr_hall_arrivee
+[] Le Hall des Boucliers. Des centaines de boucliers accrochés aux murs. Deux rochers, deux plaques dorées.
+
+== vr_hall_ouvert
+[] Les deux plaques s'enfoncent. La porte de l'escalier s'ouvre.
+
+== vr_herses_arrivee
+[] La Salle des Herses. Quatre leviers, et une herse qui ferme l'escalier.
+
+== vr_plaque_leviers
+[] Une statue de gardien tient une plaque : « D'abord le troisième, puis le premier, puis le quatrième, et enfin le deuxième. » (Les leviers se comptent de gauche à droite.)
+
+== vr_leviers_ok
+[] Les quatre leviers sont levés. La porte de l'escalier s'ouvre.
+
+== vr_leviers_erreur
+[] Mauvais ordre. Les leviers retombent dans un grand bruit.
+
+== vr_armu_arrivee
+[] L'Armurerie noire. Au milieu, dans le seul passage vers l'escalier, un énorme bélier fait d'ombre.
+
+== vr_belier_battu
+[] Le Bélier noir s'effondre en fumée. Il laisse tomber une lourde clé.
+[] Tu obtiens la Clé de la Citadelle.
+
+== vr_escalier_arrivee
+[] L'Escalier des Guetteurs. Il s'est effondré au milieu : un gouffre. De l'autre côté, deux feux éteints, et une pierre de portail.
+
+== vr_escalier_eclaire
+[] Les deux feux s'allument. La porte de l'escalier s'ouvre.
+
+== vr_porte_cle
+[] Une lourde porte, frappée des armes de Haute-Garde. Elle est fermée à clé.
+
+== vr_porte_cle_ouverte
+[] La Clé de la Citadelle tourne. La porte s'ouvre sur l'escalier du sommet.
+
+== vr_vitrail
+[] Un vitrail : des Gardiens de l'Égide, une aiguille à la main, qui cousent un ciel vert et doré au-dessus d'une ville.
+
+# --- La veillée (Chapelle de l'Égide) ----------------------------------------------------------------------------
+== vr_veillee
+[] La Chapelle de l'Égide. Avant de monter, le groupe s'arrête un moment. Il fait calme, ici.
+[Léo] Elior… tu as vraiment cousu l'étendard en une heure ?
+[Elior] Cinquante minutes.
+[Kaël] Et les bornes. Tu les as toutes relevées.
+[Elior] Je n'ai rien fait d'extraordinaire. J'ai protégé des gens. C'est la seule chose que je sais faire.
+[Élina|sourire] C'est beaucoup, protéger des gens.
+[Elior] …
+[Seth|sourire] Il rougit.
+[Elior] Je ne rougis pas.
+[Angel|sourire] Un peu.
+[Elior] Angie.
+[Xavier] Assez. Reposez-vous. Là-haut, il y a l'ancre. Et ce qui la garde.
+
+# --- Le sommet -----------------------------------------------------------------------------------------------------
+== vr_sommet_arrivee
+[] Le sommet du donjon. Le vent hurle. Au centre, l'ancre d'ombre.
+[] Devant elle, une silhouette immense, faite de boucliers brisés et d'ombre : le Briseur d'égides.
+[Elior] C'est lui qui tirait sur les fils.
+[Angel] Alors on coupe le fil. Ensemble.
+
+== vr_ancre
+[] L'ancre d'ombre, plantée au sommet du donjon.
+
+== vr_briseur_battu
+[] Le Briseur d'égides se fend de haut en bas. Ses boucliers tombent un par un, dans un grand fracas.
+[] L'ancre d'ombre se fissure… et se brise.
+
+== vr_egide_revient
+[] Au-dessus de Haute-Garde, la Grande Égide se referme entièrement : un ciel vert et doré, cousu de runes.
+[] Dans la lande, l'armée d'ombres se défait, comme de la fumée au vent.
+
+== vr_ancre_detruite
+[Seth] Sept.
+[Angel] Sept ancres. Il n'en reste qu'une.
+[Elior] La ville est à l'abri. C'est tout ce qui compte.
+[Élina|sourire] Tu as entendu ? On chante, en bas.
+
+# --- La fête --------------------------------------------------------------------------------------------------------
+== vr_fete
+[] Sur la place de la Ville Haute, tout le monde est dehors. Le vieil homme du marché pleure en regardant le ciel vert et or.
+[Capitaine Ysolde|sourire] Haute-Garde est debout. Grâce à vous. Grâce à toi, Elior.
+[Capitaine Ysolde] Prends ceci. L'insigne de la Garde. Personne ne le porte s'il n'a pas protégé la ville.
+[] Tu obtiens l'Insigne de la Garde.
+[Elior] …Merci, capitaine.
+[Capitaine Ysolde] Et si un jour tu veux t'engager…
+[Elior] J'ai déjà quelqu'un à protéger.
+[Angel|sourire] …
+
+== vr_ysolde_apres
+[Capitaine Ysolde|sourire] Que l'Égide vous garde, partout où vous irez.
+
+== vr_fin_partie
+[Angel] La dernière ancre… Je la sens. Loin, dans le désert. Une ville où le temps s'est arrêté.
+[Seth] Le désert. Évidemment. Moi qui aime tant le sable dans les chaussures.
+[] Le cercle de la Lande mène désormais aux Ruines du Sablier.

@@ -1,0 +1,31 @@
+# Monde 8 — Ruines du Sablier — Bibliothèque des Heures : 14. Intérieur — la Bibliothèque des Heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Bibliothèque des Heures ; 11 ; 13
+lieu: Sablier — Bibliothèque des Heures
+theme sablier
+ambiance poussiere
+entree dehors 11 12 haut
+sortie 11 13 sablier_jardins bibliotheque
+si sceau_s3 tuile 11 4 ,
+si sceau_s3 pnj bibliothecaire P_HABITANT 11 4 bas evenement sb_bibliothecaire_ev
+si_pas sceau_s3 panneau 11 4 sb_fige
+panneau 10 4 sb_livre_ammare
+panneau 3 5 sb_livre_sablier
+panneau 13 9 sb_livre_ecole
+coffre biblio1 20 11 sb_coffre_plume Plume de vent
+
+== grille
+######################
+######################
+#eMMeMMeMMeMMeMMeMMeM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMd|MMMMMMMMM#
+#MMeeeeeeMMMMeeeeeeMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMeeeeeeMMMMeeeeeeMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMc#
+#MMMMMMMMMMMMMMMMMMMM#
+###########O##########

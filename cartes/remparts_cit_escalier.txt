@@ -1,0 +1,45 @@
+# Monde 7 — Bastion des Remparts — Citadelle — Escalier des Guetteurs : 30. Donjon 4 — L'Escalier des Guetteurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Citadelle — Escalier des Guetteurs ; 12 ; 21
+lieu: Remparts — Citadelle — Escalier des Guetteurs
+theme remparts
+ambiance poussiere
+au_chargement vr_escalier_ev
+entree cit_armurerie 12 20 bas
+sortie 12 19 remparts_cit_armurerie cit_escalier
+portail vresc 6 13
+portail vresc 17 7
+brasero esc1 4 6 vr_feu_escalier
+brasero esc2 19 6 vr_feu_escalier
+si brasero_esc1 tuile 4 6 >
+si brasero_esc2 tuile 19 6 >
+si escalier_eclaire tuile 12 5 O
+coffre esc1 21 17 vr_coffre_champignon Champignon doré
+rencontre 8 16 assaut
+rencontre 15 6 corbeaux_guet
+entree cit_chapelle 12 3 bas
+sortie 12 2 remparts_cit_chapelle cit_escalier
+
+== grille
+########################
+########################
+############Y###########
+############,###########
+############,###########
+#,,,,,,,,,,,D,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,,,<,,,#
+#,,,,,,o,,,,,,,,,@,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,@,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,o,,,,o,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,Y,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

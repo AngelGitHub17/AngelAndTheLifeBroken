@@ -1,0 +1,56 @@
+# Monde 7 — Bastion des Remparts — Faubourg : 4. Le Faubourg
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Faubourg ; 16 ; 25
+lieu: Remparts — Faubourg
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_faubourg_ev
+entree porte_ouest 16 24 haut
+sortie 15 25 remparts_porte_ouest faubourg
+sortie 16 25 remparts_porte_ouest faubourg
+entree lices 1 13 droite
+sortie 0 12 remparts_lices faubourg
+sortie 0 13 remparts_lices faubourg
+entree marche 30 13 gauche
+sortie 31 12 remparts_marche faubourg
+sortie 31 13 remparts_marche faubourg
+entree porte_milieu 16 1 bas
+sortie 15 0 remparts_porte_milieu faubourg
+sortie 16 0 remparts_porte_milieu faubourg
+pnj refugie_a P_HABITANT 11 12 droite parler vr_refugie_a
+pnj refugie_b P_HABITANT 20 15 gauche parler vr_refugie_b
+pnj garde_f P_HABITANT 17 3 bas parler vr_garde_faubourg
+pnj enfant_f P_HABITANT 8 20 haut parler vr_enfant_faubourg
+panneau 16 7 vr_statue_gardien
+panneau 6 15 vr_puits_faubourg
+coffre faub1 30 2 vr_coffre_bouillon Bouillon de pluie
+coffre faub2 1 23 vr_coffre_ration Ration du rempart
+
+== grille
+###############,,###############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#,,)),,,,)),,,,,,,,,)),,,,)),,,#
+#,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,UUUUUU,,,,,,,,,,,,,UUUUUU,,,#
+#,,UUUUUU,,,,,,,s,,,,,UUUUUU,,,#
+#,,ZIZZIZ,,,,,,,,,,,,,ZIZZIZ,,,#
+#,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,o,,,,,#
+#,,,,o,,,,o,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,),,,,,,,,g,,,
+#,,),,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,*,,,,,,,,,,,,,,o,X,$,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,)),,,,)),,,,,,,,,)),,,,)),,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,),,o,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,X,,,,,,,,,,,,,,,o,,S,,#
+#c,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+###############,,###############

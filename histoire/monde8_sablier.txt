@@ -1,0 +1,578 @@
+# =============================================================================
+#  CHAPITRE 1 — Monde 8 : les Ruines du Sablier (Angel)
+#
+#  Demande de DidiKaria (14 décembre 2026) : 30 à 35 cartes, et raconter aussi un
+#  peu l'histoire de nos personnages. Tous les dialogues, noms, lieux et quêtes
+#  ci-dessous sont des PROPOSITIONS de Claude, à valider.
+#
+#  Passé des personnages : DidiKaria a autorisé (14/12) les souvenirs suivants,
+#  tirés des fiches (Seth §4 et §7, Xavier §8 et §9, Nox §5) :
+#    - Angel, Seth et Nox à l'École de Magie : un groupe d'amis qui faisait les
+#      quatre cents coups ; ce que Xavier pensait de chacun ;
+#    - Angel quitte l'école sans jamais y revenir (LA RAISON N'EST PAS DONNÉE) ;
+#    - Nox tue un élève qui l'avait énervé ; Seth prend sa défense ; l'école les
+#      renvoie tous les deux ; on colle à Seth l'étiquette de « méchant » ;
+#    - Angel enferme Nox dans la prison des âmes, puis Seth, pour ses anciennes
+#      actions ; en prison, Seth remet ses choix en question et décide de changer.
+#  Restent cachés : la raison du départ d'Angel, la nature du lien entre Angel et
+#  Nox, l'âge de Nox, la malédiction d'Amanda, Marie, l'œil d'Angel, le démon
+#  supérieur, le mot de déverrouillage de Seth.
+#  Les anecdotes précises de l'école ne sont pas inventées (on reste général).
+#  L'histoire des cinq élèves : DidiKaria va la donner lui-même.
+#
+#  Ammaré, la Cité des Heures (nom inventé) : une ville du désert dont le temps
+#  s'est arrêté quand l'ancre a été plantée au cœur du Palais du Sablier.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== sceau_sans_angel
+[] Un sceau du temps : deux anneaux, l'un rouge, l'autre orange, qui tournent l'un dans l'autre.
+[] Il faudrait quelqu'un qui maîtrise à la fois la magie démoniaque et la magie angélique.
+
+== sceau_fini
+[] Le sceau est brisé. Il n'en reste qu'un cercle de sable doré.
+
+== sb_fige
+[] Un habitant d'Ammaré, figé au milieu d'un geste, couvert d'une fine poussière dorée. Ses yeux ne clignent pas.
+
+== sb_garde_fige
+[] Un garde du palais, figé, la lance à la main. Il n'a pas eu le temps de comprendre.
+
+== sb_coffre_datte
+[] Dans le coffre, une datte dorée.
+
+== sb_coffre_champignon
+[] Dans le coffre, un champignon doré.
+
+== sb_coffre_plume
+[] Dans le coffre, une plume de vent.
+
+# --- Arrivée (cinématique) -----------------------------------------------------
+== sb_arrivee_cine
+[] Le cercle dépose le groupe au milieu des dunes. Au loin, une ville de grès pâle, et un palais surmonté d'un immense sablier.
+[] Au-dessus de la ville, le sable ne retombe pas. Il reste suspendu dans l'air, immobile, comme une photographie.
+[] En haut du sablier, un cristal noir.
+
+== sb_arrivee
+[Léo|surpris] Le sable… il flotte ?
+[Xavier] Non. Il ne flotte pas. Il est arrêté. Le temps est arrêté, là-bas.
+[Angel] La dernière ancre.
+[Seth] La dernière. On y est presque.
+[Angel] Alors on y va. Tout de suite.
+[Elior] Angie. On regarde d'abord. On fonce après.
+[Angel] …D'accord. On regarde. Vite.
+
+# --- La Mer de dunes ------------------------------------------------------------
+== sb_dunes_arrivee
+[] La Mer de dunes. Le vent souffle encore ici, hors de la ville : le sable bouge, le temps passe.
+[Noam] À l'est, il y a de la fumée. Un campement.
+
+== sb_borne_dunes
+[] Une colonne brisée. On y lit encore : « Ammaré, la Cité des Heures. Chaque grain compte. »
+
+# --- L'Oasis et la veillée : l'École de Magie ------------------------------------
+== sb_oasis_arrivee
+[] Une oasis, au pied des dunes. Des tentes, des chameaux, un feu.
+[Zahra la caravanière] Des voyageurs ! Venez, venez. Le soleil se couche, et le désert est froid la nuit.
+[] Le soir, le groupe s'assoit autour du feu de la caravane.
+
+== sb_veillee_ecole
+[Léo] Professeur… vous connaissez Seth et Angel depuis longtemps, non ?
+[Xavier] Depuis l'École de Magie. Ils étaient mes élèves. Avec un troisième : Nox.
+[Kaël|surpris] Nox ? Il était dans votre classe ?
+[Xavier] Tous les trois. Inséparables.
+
+== sb_souvenir_trois
+[] L'École de Magie, il y a longtemps. Trois élèves en uniforme : Seth, Angel et Nox.
+[] Un groupe d'amis. Ils passaient leurs journées ensemble, et faisaient les quatre cents coups.
+
+== sb_veillee_ecole_2
+[Xavier] Je ne compte plus les fois où j'ai dû les rappeler à l'ordre.
+[Seth|sourire] Moi, je les compte. Il y en a beaucoup. La plupart, c'était moi.
+[Xavier] Seth était un plaisantin. Turbulent, provocateur. Mais il avait un potentiel immense.
+[Xavier] Nox était très intelligent. Mais difficile à cerner. Il faisait semblant d'être irréprochable. Je me méfiais de lui.
+[Xavier] Et Angel… Angel était l'un des élèves les plus doués que j'aie jamais eus. Curieux. Trop curieux, parfois. Les règles, pour lui, c'étaient des suggestions.
+[Angel|sourire] Ce n'étaient pas des suggestions ?
+[Xavier] Non.
+[Léo] Et après ? Ils ont fini l'école ensemble ?
+[Xavier] …Non.
+
+== sb_souvenir_depart
+[] Un soir, Angel a quitté l'École de Magie.
+[] Il n'y est jamais revenu.
+
+== sb_veillee_ecole_fin
+[Kaël] Pourquoi tu es parti ?
+[Angel] …
+[Angel] Pas ce soir.
+[Seth] Il a dit « pas ce soir ». On respecte.
+[Xavier] J'ai été surpris, ce jour-là. Je le suis encore un peu.
+[Seth] Après ce départ, pour Nox et moi, tout a changé. Et pas en mieux.
+[Élina|inquiet] Qu'est-ce qui s'est passé ?
+[Seth] Une autre fois. Il y a des histoires qui ne se racontent pas autour d'un feu.
+[Zahra la caravanière] Dormez, maintenant. Demain, je vous dirai ce qui est arrivé à Ammaré.
+
+# --- La caravane et l'ermite ---------------------------------------------------------
+== sb_zahra
+[Zahra la caravanière] Ma caravane devait entrer à Ammaré le matin où tout s'est arrêté. On était encore à une heure de marche.
+[Zahra la caravanière] On a vu le sable s'arrêter dans le ciel. Depuis, on attend. Personne ne sort de la ville. Personne n'y entre.
+[Zahra la caravanière] Mon frère est là-dedans. Il vend des tapis sur l'avenue.
+
+== sb_zahra_cadeau
+[Zahra la caravanière] Prenez ça, pour la route. Des dattes de l'oasis. Elles donnent des forces.
+[] Tu obtiens deux Dattes dorées.
+
+== sb_zahra_fin
+[Zahra la caravanière|sourire] Mon frère est sorti de la ville en courant ! Il a cru qu'il avait dormi trois secondes !
+
+== sb_marchandises
+[] Des tapis roulés, des jarres d'huile, des épices.
+
+== sb_nour
+[Nour] Le vieux Sélim dit que le temps est un fleuve. Et que quelqu'un a mis un barrage.
+
+== sb_chamelier
+[Chamelier] Les chameaux refusent d'approcher de la ville. Ils sentent que quelque chose ne va pas.
+
+== sb_palmier_oasis
+[] Un grand palmier. Ses dattes sont dorées.
+
+== sb_selim
+[Sélim l'ermite] Ah. Des gens qui bougent. Ça faisait longtemps.
+[Sélim l'ermite] Ammaré mesurait le temps pour tout le désert. Le Grand Sablier du palais faisait couler les heures.
+[Sélim l'ermite] Quelqu'un a planté une épine noire dans son cœur. Le sable s'est arrêté. Et le temps avec lui.
+[Sélim l'ermite] Pour le faire repartir, il faut d'abord remettre en marche les sabliers des quartiers. Trois.
+[Sélim l'ermite] Tiens. Une devinette, pour voir si tu as la tête claire.
+
+== sb_m1_question
+[Sélim l'ermite] « Il passe sans jamais bouger. Il s'enfuit sans avoir de jambes. On le perd, on le gagne, on le tue. Qui est-ce ? »
+
+== sb_m1_bravo
+[Sélim l'ermite|sourire] Le temps. Bien sûr. Ici, c'est la seule réponse qui compte.
+
+== sb_petit_sablier
+[] Un petit sablier, sur l'étagère de Sélim. Le sable y coule encore : hors de la ville, le temps passe.
+
+== sb_selim_cadeau
+[Sélim l'ermite] Les trois devinettes d'Ammaré ? Alors tu mérites ceci. Un grain du Grand Sablier. Il ne tombe jamais.
+[] Tu obtiens le Grain d'éternité.
+
+== sb_livres_selim
+[] Des livres sur les étoiles, sur le sable et sur les heures.
+
+# --- La Porte des Heures ----------------------------------------------------------------
+== sb_porte_arrivee
+[] La Porte des Heures. Un grand sceau rouge et orange ferme le passage.
+[Angel] Un sceau du temps. Il est fait de deux magies mélangées : démoniaque et angélique.
+[Elior] Tu sais l'ouvrir ?
+[Angel] Je sais tout ouvrir. Enfin, presque. Je vais utiliser des petits sorts. Pas besoin de plus.
+[Xavier] Toujours la même prudence avec ta magie, Angel.
+[Angel] Toujours.
+
+== sb_porte_ouverte
+[] Le sceau se défait en sable doré. La Porte des Heures s'ouvre.
+
+# --- La Grande Avenue ----------------------------------------------------------------------
+== sb_avenue_arrivee
+[] La Grande Avenue. Des dizaines de gens, figés au milieu d'un pas, d'un geste, d'un rire.
+[] Un porteur, une jarre sur l'épaule. Une fillette qui court. Pas un bruit.
+[Élina|inquiet] Ils sont vivants ?
+[Xavier] Oui. Pour eux, aucune seconde n'est passée. Ils ne savent même pas qu'ils sont arrêtés.
+[Angel] Alors il faut les sortir de là. Vite.
+
+== sb_avenue_sol
+[] Une rose des vents gravée dans le sol de l'avenue. À l'ouest : le Marché. À l'est : les Artisans. Au nord : la Place des Cadrans.
+
+== sb_passant_a
+[Passant] …et je lui ai dit… Hein ? Qu'est-ce qui… Il fait déjà nuit ?
+
+== sb_passant_b
+[Passante] J'ai l'impression d'avoir cligné des yeux pendant très longtemps.
+
+== sb_porteur
+[Porteur] Ma jarre ! Ah, elle n'est pas tombée. Ouf.
+
+== sb_fillette
+[Fillette] Je jouais à chat. J'ai gagné, non ?
+
+# --- Le Marché figé (1er sablier) ------------------------------------------------------------
+== sb_marche_arrivee
+[] Le Marché. Les marchands sont figés derrière leurs étals. Au milieu, un grand sablier arrêté, entouré d'un rideau de sable immobile.
+
+== sb_sablier_repart_1
+[] Le sceau se brise. Dans le grand sablier, un grain tombe. Puis deux. Puis tous.
+[] Autour, le rideau de sable retombe en pluie dorée. Le marché se remet à bouger, au milieu d'une phrase.
+
+== sb_marchand
+[Marchand de tapis] …et ce tapis-là, je vous le fais à moitié prix. Tiens ? Vous étiez là, vous ?
+[Marchand de tapis] Ma sœur Zahra devait arriver ce matin. Elle est en retard.
+
+== sb_cliente
+[Cliente] Je suis sûre que j'avais une pièce dans la main.
+
+== sb_chien
+[Chien] Wouf !
+
+== sb_enfant_marche
+[Enfant] Pourquoi tout le monde a l'air surpris ?
+
+== sb_potier
+[Potier] Ma roue s'est arrêtée toute seule. Bizarre. Elle n'est pas cassée, pourtant.
+
+== sb_jarres
+[] Des jarres alignées, encore humides d'argile.
+
+== sb_bains_mosaique
+[] Une mosaïque : un grand sablier entouré d'étoiles.
+
+== sb_bains_porte
+[] La plaque s'enfonce. La porte de la réserve des bains s'ouvre.
+
+# --- Le Quartier des Artisans (2e sablier) -----------------------------------------------------
+== sb_artisans_arrivee
+[] Le Quartier des Artisans. Un forgeron figé, le marteau levé. Une tisserande au métier.
+[] Le sablier du quartier est dans une cour fermée à clé.
+
+== sb_porte_cour
+[] La porte de la cour du sablier. Une plaque : « Atelier d'Ozias, horloger. Clé chez le maître. » Le maître est figé.
+
+== sb_porte_cour_ouverte
+[] La Clé de l'horloger tourne. La porte de la cour s'ouvre.
+
+== sb_sablier_repart_2
+[] Le sablier des artisans se remet à couler. Le marteau du forgeron retombe sur l'enclume : DONG.
+[] Tout le quartier sursaute, et se remet au travail comme si de rien n'était.
+
+== sb_forgeron_a
+[Forgeron] DONG ! …Tiens, j'ai raté mon clou. Ça ne m'arrive jamais.
+
+== sb_tisserande
+[Tisserande] Mon fil s'est cassé. Non… il est intact. C'est étrange.
+
+== sb_apprenti
+[Apprenti] Maître Ozias va me gronder. J'ai l'impression d'être en retard d'une semaine.
+
+== sb_ozias
+[Ozias l'horloger] La clé de la cour ? C'est vous qui l'avez ? Je l'avais perdue dans les galeries, il y a… hier ? Il y a un an ?
+[Ozias l'horloger] Mes horloges sont toutes arrêtées à la même minute. Toutes. C'est la première fois de ma vie.
+[Ozias l'horloger] Une devinette d'horloger, pour me remettre les idées en place ?
+
+== sb_m3_question
+[Ozias l'horloger] « J'ai des aiguilles, mais je ne couds pas. J'ai un visage, mais pas de bouche. Je parle toutes les heures. Qui suis-je ? »
+
+== sb_m3_bravo
+[Ozias l'horloger|sourire] Une horloge ! Et une horloge qui marche, maintenant.
+
+== sb_etabli
+[] Un établi couvert de petits rouages et de ressorts.
+
+== sb_horloges
+[] Des dizaines d'horloges au mur.
+
+== sb_carte_ciel
+[] Une carte du ciel. Les étoiles y sont reliées par des lignes, comme des aiguilles.
+
+# --- Les Jardins suspendus (3e sablier) ------------------------------------------------------------
+== sb_jardins_arrivee
+[] Les Jardins suspendus. Des palmiers secs, figés au milieu d'une bourrasque.
+[] Le sablier du quartier est au milieu, enfermé dans un rideau de sable.
+[Élina] Ces palmiers… ils ne sont pas figés. Ils sont malades. Je peux les aider.
+
+== sb_palme_un
+[] La lumière verte d'Élina remonte le long du tronc. Les palmes reverdissent.
+
+== sb_palme_soignee
+[] Le palmier est vert et plein de dattes.
+
+== sb_jardins_rideau
+[] Les deux palmiers retrouvent leurs couleurs. Le vent revient dans le jardin, et le rideau de sable autour du sablier s'effondre.
+
+== sb_sablier_repart_3
+[] Le troisième sablier se remet à couler. Les jardins frémissent. Une fontaine se met à chanter.
+[Angel|sourire] Trois.
+
+== sb_jardiniere
+[Jardinière] Mes palmiers ! Ils étaient en train de mourir hier. Et aujourd'hui… regardez-les !
+
+== sb_poete
+[Poète] « Le temps s'est arrêté, et je n'ai rien vu »… Non. C'est mauvais. Je recommence.
+
+# --- La Bibliothèque des Heures ---------------------------------------------------------------------
+== sb_bibliothecaire
+[Bibliothécaire] Chut ! On est dans une bibliothèque. Même quand le temps s'arrête.
+[Bibliothécaire] Une devinette ? Si vous trouvez, je vous laisse emprunter un livre.
+
+== sb_m2_question
+[Bibliothécaire] « J'ai des feuilles, mais je ne suis pas un arbre. J'ai un dos, mais pas de jambes. On m'ouvre, et je parle sans bruit. Qui suis-je ? »
+
+== sb_m2_bravo
+[Bibliothécaire|sourire] Un livre ! Vous avez la tête faite pour une bibliothèque.
+
+== sb_livre_ammare
+[] « Ammaré mesure le temps pour tout le désert. Si son Grand Sablier s'arrête, que les dieux nous gardent. »
+
+== sb_livre_sablier
+[] « Le Grand Sablier ne crée pas le temps. Il le fait couler dans le bon sens. Comme une rivière dans son lit. »
+
+== sb_livre_ecole
+[] Un livre venu de loin : « Histoire de l'École de Magie ». Une page est cornée : la liste des professeurs. Le nom de Xavier y figure.
+[Xavier|surpris] Je ne pensais pas être célèbre jusqu'ici.
+[Seth|sourire] Vous êtes partout, professeur. C'est effrayant.
+
+# --- Le Canal sec ----------------------------------------------------------------------------------
+== sb_canal_arrivee
+[] Le Canal sec. Pas une goutte d'eau. Au fond, deux ombres, détachées de leurs propriétaires, tremblent de peur.
+[Noam] Elles se sont détachées quand le temps s'est arrêté. Elles ont peur. Je m'en occupe.
+
+== sb_ombre_un
+[] L'ombre se calme. Elle glisse le long du canal, vers la maison de son propriétaire.
+
+== sb_canal_rideau
+[] La deuxième ombre se calme. Le rideau de sable qui fermait le nord du canal retombe.
+[Noam] Elles ne voulaient pas faire de mal. Elles étaient juste perdues.
+
+# --- La Place des Cadrans ----------------------------------------------------------------------------
+== sb_cadrans_arrivee
+[] La Place des Cadrans. Quatre grands cadrans solaires dans le sol. Au nord, le chemin du palais, fermé par un mur de sable.
+
+== sb_cadran_n
+[] Le cadran du nord. Son ombre est figée sur la même heure.
+
+== sb_cadran_e
+[] Le cadran de l'est. « Le temps est un prêt. »
+
+== sb_cadran_o
+[] Le cadran de l'ouest. « Rends chaque heure comme tu l'as reçue. »
+
+== sb_cadran_s
+[] Le cadran du sud. Quelqu'un a gravé en dessous : « Trois sabliers, puis le palais. »
+
+== sb_rideau_palais
+[] Un mur de sable figé ferme le chemin du palais. Il ne tombera que si les trois sabliers des quartiers repartent.
+
+== sb_trois_sabliers
+[] Les trois sabliers coulent. Sur la place, le mur de sable qui fermait le chemin du palais retombe d'un coup.
+[Angel] Le palais. Allons-y.
+
+== sb_astronome
+[Astronome] Les étoiles n'ont pas bougé pendant tout ce temps. Je l'ai remarqué tout de suite. J'aime les étoiles.
+
+== sb_crieur
+[Crieur] Oyez ! Oyez ! …Euh, quelle heure est-il ?
+
+# --- Le Quartier du Nord ----------------------------------------------------------------------------
+== sb_nord_arrivee
+[] Le Quartier du Nord. Des maisons basses, et, au bout de la rue, un vieux puits.
+
+== sb_veilleur
+[Veilleur] Je devais allumer les lanternes. J'ai l'impression d'avoir dormi debout.
+
+== sb_vieille_nord
+[Vieille dame] Les galeries, sous le puits ? On n'y descend plus depuis longtemps. Il y a des choses, en bas.
+
+== sb_famille
+[Mère de famille] Les enfants, à table ! …Pourquoi vous me regardez comme ça ?
+
+== sb_cadran_maison
+[] Une petite horloge de famille.
+
+# --- La Cour des Échos ---------------------------------------------------------------------------------
+== sb_echos_arrivee
+[] La Cour des Échos. Des colonnes brisées. Au fond, la porte de la Salle du Jugement.
+
+== sb_echo
+[] Une rosace gravée au sol. Quand on y parle, la cour répète.
+[Léo] Bonjouuur !
+[] …jouuur… ouuur…
+[Seth] Seth le plus charmant !
+[] …charmant… mant…
+[Kaël] Même ici, l'écho n'y croit pas.
+
+# --- La Salle du Jugement : l'histoire de Seth ---------------------------------------------------------
+== sb_tribunal_arrivee
+[] La Salle du Jugement. Des statues de juges, alignées. Une grande table de pierre.
+[Seth] …
+[Élina] Seth ? Tu ne dis rien. C'est rare.
+[Seth] Ce genre d'endroit me rappelle des souvenirs.
+[Seth] L'autre soir, Élina a demandé ce qui s'était passé, après le départ d'Angel. Je vais vous le dire. Ici, c'est l'endroit.
+
+== sb_souvenir_renvoi
+[] Un jour, à l'École de Magie, un élève a énervé Nox.
+[] Nox l'a tué. De sang-froid.
+[] Seth a pris la défense de Nox. L'école les a renvoyés tous les deux.
+
+== sb_souvenir_renvoi_fin
+[Léo|surpris] Il… il a tué quelqu'un ? Juste parce qu'il était énervé ?
+[Seth] Oui. Et moi, je l'ai défendu.
+[Kaël] Pourquoi ?
+[Seth] C'était mon ami. J'étais jeune, et bête. Je ne cherche pas d'excuse.
+[Seth] Après ça, l'école m'a mis dans le même sac que lui. « Seth, le méchant. » On me l'a répété tellement de fois…
+[Seth] …qu'à la fin, je le suis devenu. J'ai pris ce chemin-là. Longtemps.
+[Élina|inquiet] Seth…
+[Seth|sourire] Ne faites pas ces têtes. C'est du passé. Je ne le nie pas, je ne l'oublie pas. Mais je n'y habite plus.
+[Xavier] Ton renvoi m'a déçu, Seth. Beaucoup.
+[Xavier] Mais je n'ai jamais cessé de croire que tu pouvais devenir quelqu'un de bien.
+[Seth|surpris] …Vous ne m'aviez jamais dit ça.
+[Xavier] Tu étais en prison. Ce n'était pas le moment.
+[Seth|sourire] Et maintenant, c'est le moment ?
+[Xavier] Maintenant, oui.
+
+== sb_statue_juge
+[] La statue d'un juge, les yeux bandés, une balance à la main.
+
+# --- Les Arènes ------------------------------------------------------------------------------------------
+== sb_arenes_arrivee
+[] Les Arènes. Au centre, un champion de sable garde sa loge. Lui, il n'est pas figé : c'est une créature de l'ancre.
+[Seth|sourire] Un champion ? Il a l'air sûr de lui. J'adore ça.
+
+== sb_champion_parti
+[] Le champion de sable charge, rate, charge encore, rate encore… et s'effondre en tas de sable, vexé.
+[Seth] Il n'a pas aimé que je critique sa coiffure.
+
+# --- Le Puits et les galeries ----------------------------------------------------------------------------
+== sb_puits_arrivee
+[] Le Puits des Heures. Un escalier descend le long de la paroi.
+
+== sb_puits_inscription
+[] « Sous Ammaré, les galeries où l'on rangeait le sable du Grand Sablier. »
+
+== sb_galeries_arrivee
+[] Les Galeries de sable. Des couloirs creusés dans la roche, pleins de sable doré.
+
+== sb_galeries_porte
+[] La plaque s'enfonce. Une porte s'ouvre au fond de la galerie.
+
+== sb_coffre_cle_horloger
+[] Dans le coffre, une clé ouvragée, avec un petit cadran gravé dessus.
+[] Tu obtiens la Clé de l'horloger.
+
+# --- Le Parvis du Palais --------------------------------------------------------------------------------
+== sb_pporte_arrivee
+[] Le Parvis du Palais du Sablier. Les portes sont fermées par un sceau énorme, rouge et orange.
+[Angel] Le dernier sceau. Il est plus solide que les autres. Mais je peux le briser.
+
+== sb_palais_ouvert
+[] Le grand sceau éclate en pluie de sable doré. Les portes du palais s'ouvrent lentement.
+
+# --- Le Palais -------------------------------------------------------------------------------------------
+== sb_vestibule_arrivee
+[] Le Vestibule du Palais. Des gardes figés, lance à la main. Un escalier monte vers les salles du sablier.
+
+== sb_sable_arrivee
+[] La Salle du Sable. Deux rochers, deux plaques dorées, et un grand bassin de sable suspendu.
+
+== sb_sable_ouvert
+[] Les deux plaques s'enfoncent. La porte de l'escalier s'ouvre.
+
+== sb_galerie_arrivee
+[] La Galerie des Heures. Au milieu du seul passage, un colosse de grès, des aiguilles d'horloge à la place des bras.
+
+== sb_colosse_battu
+[] Le Colosse des Heures s'effondre en sable. Au milieu, une clé en forme de sablier.
+[] Tu obtiens la Clé du Sablier.
+
+== sb_meca_arrivee
+[] La Salle du Mécanisme. Des rouages immenses, arrêtés. Quatre leviers, et deux braseros éteints.
+
+== sb_plaque_mecanisme
+[] Une statue tient une plaque : « Deux, puis quatre. Un, puis trois. » (Les leviers se comptent de gauche à droite.)
+
+== sb_leviers_ok
+[] Les leviers s'abaissent dans le bon ordre. Les rouages grincent, la porte de l'escalier s'ouvre.
+
+== sb_leviers_erreur
+[] Mauvais ordre. Les leviers remontent tout seuls.
+
+== sb_feu_meca
+[] Le brasero s'allume. La salle s'éclaire, et les rouages brillent.
+
+# --- L'Antichambre : l'histoire d'Angel et de Seth ----------------------------------------------------------
+== sb_porte_coeur
+[] La porte du Cœur du Sablier. Une serrure en forme de sablier.
+
+== sb_porte_coeur_ouverte
+[] La Clé du Sablier tourne. Derrière la porte, l'escalier qui monte au Cœur du Sablier.
+
+== sb_aveu_angel
+[] L'Antichambre. Juste derrière cette porte, la dernière ancre.
+[] Angel s'arrête.
+[Angel] Avant d'y aller… je vous dois quelque chose. Je vais vous raconter un morceau de mon histoire.
+[Angel] Pas tout. Il y a des choses que je garde. Mais celle-là, vous devez la savoir.
+
+== sb_souvenir_nox
+[] La prison des âmes. Une barrière de lumière, et derrière elle, Nox.
+[] C'est Angel qui l'a enfermé là, dans cette prison construite pour retenir les êtres les plus dangereux.
+
+== sb_aveu_angel_2
+[Angel] Nox était déjà dangereux. Je l'ai enfermé. Je pensais que c'était pour toujours.
+[Noam] Tu le connais depuis longtemps.
+[Angel] Depuis très longtemps. Mais le reste, je ne le raconterai pas aujourd'hui.
+[Angel] Et puis il y a autre chose.
+
+== sb_souvenir_seth
+[] Une cellule à l'écart, dans la même prison. Seth, seul.
+[] C'est Angel, aussi, qui l'y a envoyé. Pour ses anciennes actions.
+
+== sb_aveu_angel_fin
+[Angel] Seth. Je ne t'ai jamais demandé si tu m'en voulais.
+[Seth] Pourquoi je t'en voudrais ? J'avais fait des bêtises. Beaucoup. Tu as bien fait.
+[Seth] C'est là-bas, tout seul, que j'ai compris. Que je ne voulais plus être ce type-là.
+[Seth|sourire] Alors, d'une certaine façon… merci.
+[Angel] …
+[Angel|sourire] Tu es devenu pénible à force d'être gentil, tu sais.
+[Seth|sourire] J'ai eu de bons professeurs.
+[Elior] Si vous avez fini de vous faire des câlins avec les yeux, il y a une ancre à casser.
+[Xavier] Elior a raison. Montons. Tous ensemble.
+
+# --- Le Cœur du Sablier -------------------------------------------------------------------------------------
+== sb_coeur_arrivee
+[] Le Cœur du Sablier. Le Grand Sablier, immense, au milieu de la salle. Le sable y est figé à mi-chemin.
+[] Devant lui, l'ancre d'ombre. Et une grande horloge noire, sans aiguilles, qui s'ouvre comme un œil.
+[Angel] La dernière.
+[Elior] Ensemble, Angie.
+[Angel] Ensemble.
+
+== sb_ancre
+[] L'ancre d'ombre, plantée au cœur du Grand Sablier.
+
+== sb_horloge_battue
+[] L'Horloge noire se fige, se fend… puis éclate en mille rouages d'ombre.
+[] L'ancre d'ombre se brise. La dernière.
+
+== sb_temps_repart
+[] Dans le Grand Sablier, un grain tombe.
+[] Puis le sable retombe partout sur Ammaré, en pluie dorée. Le soleil se couche, enfin.
+[] Dans toute la ville, les gens se remettent à bouger, au milieu d'un pas, d'une phrase, d'un rire.
+
+== sb_ancre_detruite
+[Seth] Huit.
+[Angel] Huit ancres. Toutes.
+[Kaël] Alors… la barrière de Nox ?
+[Angel] Regardez.
+
+== sb_barriere_tombe
+[] Très loin, au-delà du désert, un dôme d'ombre se fend de partout.
+[] Derrière lui, une silhouette noire apparaît sur l'horizon : un château.
+[Xavier] Le château de Nox.
+[Angel] Plus rien ne le protège, maintenant.
+[Seth] Plus rien ne NOUS protège de lui, non plus.
+
+# --- La fin : la ville se réveille ----------------------------------------------------------------------------
+== sb_fete
+[] Sur la Grande Avenue, les habitants d'Ammaré ne comprennent rien. Pour eux, il ne s'est rien passé.
+[Zahra la caravanière|sourire] Vous l'avez fait ! Mon frère est sorti en courant, il m'a prise dans ses bras !
+[Zahra la caravanière] Il croit qu'il a dormi trois secondes. Je ne lui ai pas dit combien de temps ça a duré.
+[Zahra la caravanière] Prenez ceci. Un sablier de poche. Pour que vous n'oubliiez jamais qu'ici, chaque grain compte.
+[] Tu obtiens le Sablier de poche.
+
+== sb_fete_apres
+[Zahra la caravanière|sourire] Que le sable vous soit doux, partout où vous irez.
+
+== sb_fin_partie
+[Angel] Les huit mondes sont libres. Il ne reste que lui.
+[Xavier] Reposons-nous cette nuit. Demain, nous irons au château de Nox.
+[Elior] …Angie.
+[Angel] Hm ?
+[Elior] Rien. Reste près de moi, demain.
+[] Le chapitre continue : le château de Nox arrivera dans une prochaine version.
+[] Vous pouvez continuer à explorer Ammaré.

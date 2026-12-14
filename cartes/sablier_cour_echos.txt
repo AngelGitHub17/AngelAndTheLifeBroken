@@ -1,0 +1,47 @@
+# Monde 8 — Ruines du Sablier — Cour des Échos : 20. La Cour des Échos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Cour des Échos ; 14 ; 21
+lieu: Sablier — Cour des Échos
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_echos_arr
+entree canal 14 20 haut
+sortie 13 21 sablier_canal cour_echos
+sortie 14 21 sablier_canal cour_echos
+entree arenes 26 11 gauche
+sortie 27 10 sablier_arenes cour_echos
+sortie 27 11 sablier_arenes cour_echos
+entree quartier_nord 14 1 bas
+sortie 13 0 sablier_quartier_nord cour_echos
+sortie 14 0 sablier_quartier_nord cour_echos
+entree tribunal 8 2 bas
+sortie 8 1 sablier_tribunal dehors
+examiner 14 10 sb_echo_ev
+coffre echos1 26 20 sb_coffre_datte Datte dorée
+rencontre 8 12 ruines
+rencontre 19 7 heures
+
+== grille
+#############,,#############
+########O####,,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,;,,,,,,#
+#,,,,,,,,,,,;,,,,,,,,,,,,,,#
+#,,,,;,,,,,,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,R,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,;,,,,,,,,,,,,,,,,,,,,#
+#,;,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,;,,,,,,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,;,,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,;,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#############,,#############

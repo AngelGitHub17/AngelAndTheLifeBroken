@@ -20,8 +20,16 @@
 // ESQUIVE (v0.22): Seth provoque une sentinelle d'orage, qui lance des éclairs :
 //                  changer de couloir (toucher le couloir, ou gauche/droite) avant
 //                  que l'éclair tombe. Tenir 8 éclairs.
+// BOUCLIER (v0.23): Elior relève une borne d'égide : des traits d'ombre tombent sur
+//                  l'un des trois couloirs ; placer son bouclier dans le bon couloir
+//                  (toucher, ou gauche/droite) avant l'impact. Arrêter 8 traits.
+// SCEAUX (v0.23) : Angel brise un sceau du temps : chaque anneau du sceau est
+//                  démoniaque (rouge) ou angélique (orange) ; répondre avec la bonne
+//                  magie (bouton Rouge / Orange, ou L / R) avant que l'anneau se
+//                  referme. Règle des yeux : ils prennent la couleur du sort, et
+//                  brillent si c'est déjà leur couleur. 6 anneaux.
 typedef enum { EPREUVE_TRACE, EPREUVE_SOUFFLE, EPREUVE_FLAMME, EPREUVE_OMBRE, EPREUVE_SOIN,
-               EPREUVE_FRAPPE, EPREUVE_ESQUIVE } TypeEpreuve;
+               EPREUVE_FRAPPE, EPREUVE_ESQUIVE, EPREUVE_BOUCLIER, EPREUVE_SCEAUX } TypeEpreuve;
 
 void epreuve_lancer(TypeEpreuve type, int graine);
 bool epreuve_active(void);

@@ -1,0 +1,43 @@
+# Monde 7 — Bastion des Remparts — Brèche du Nord : 7. La Brèche du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Brèche du Nord ; 13 ; 19
+lieu: Remparts — Brèche du Nord
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_breche_ev
+entree marche 13 18 haut
+sortie 12 19 remparts_marche breche_nord
+sortie 13 19 remparts_marche breche_nord
+roc breche 12 8 vr_roc_breche
+si roc_breche tuile 12 8 ,
+si roc_breche tuile 13 8 ,
+egide b2 12 11 vr_borne_b2
+si egide_b2 tuile 12 11 ?
+pnj macon P_HABITANT 6 9 droite parler vr_macon
+coffre breche1 13 9 vr_coffre_ration Ration du rempart
+coffre breche2 23 17 vr_coffre_plume Plume de vent
+rencontre 18 16 breche
+rencontre 6 16 rodeurs
+
+== grille
+##########################
+##########################
+##########################
+#########;;;;;;;;#########
+#########;;;;;;;;#########
+#########;;;;;;;;#########
+#########;;;;;;;;#########
+#########;;;;;;;;#########
+#,,,,,,,,,,,;;,,,,,,,,,,,#
+#,,',,,,,,,,,c,,,,,,,,',,#
+#,,,,,,,,X,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,",,,,;;;;;,,,#
+#,,,XXXXX,,,,,,,,;;;;;,,,#
+#,,,XXXXX,,,,,,,,;;;;;,,,#
+#,,,XXXXX,,,,;,,,;;;;;,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,;,;,,;,,,X,,,,,X,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,X,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

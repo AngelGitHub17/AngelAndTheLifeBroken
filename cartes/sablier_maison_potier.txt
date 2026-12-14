@@ -1,0 +1,25 @@
+# Monde 8 — Ruines du Sablier — Maison du potier : 9. Intérieur — la maison du potier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Maison du potier ; 7 ; 9
+lieu: Sablier — Maison du potier
+theme sablier
+ambiance poussiere
+entree dehors 7 8 haut
+sortie 7 9 sablier_marche maison_potier
+si sceau_s1 tuile 7 4 ,
+si sceau_s1 pnj potier P_HABITANT 7 4 bas parler sb_potier
+si_pas sceau_s1 panneau 7 4 sb_fige
+coffre potier1 12 7 sb_coffre_datte Datte dorée
+panneau 2 3 sb_jarres
+
+== grille
+##############
+##############
+#mmmmmmmmmmmm#
+#mooommmmmTmm#
+#mmmmmm|mmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmc#
+#mmmmmmmmmmmm#
+#######O######

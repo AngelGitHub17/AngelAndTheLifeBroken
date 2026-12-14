@@ -1,0 +1,57 @@
+# Monde 7 — Bastion des Remparts — Pont-levis : 25. Le Pont-levis de la Citadelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Pont-levis ; 12 ; 21
+lieu: Remparts — Pont-levis
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_pont_ev
+entree ville_haute 12 20 haut
+sortie 11 21 remparts_ville_haute pont_levis
+sortie 12 21 remparts_ville_haute pont_levis
+entree cour 12 1 bas
+sortie 11 0 remparts_cour pont_levis
+sortie 12 0 remparts_cour pont_levis
+si ysolde_confiance tuile 11 6 :
+si ysolde_confiance tuile 11 7 :
+si ysolde_confiance tuile 11 8 :
+si ysolde_confiance tuile 11 9 :
+si ysolde_confiance tuile 11 10 :
+si ysolde_confiance tuile 11 11 :
+si ysolde_confiance tuile 11 12 :
+si ysolde_confiance tuile 11 13 :
+si ysolde_confiance tuile 12 6 :
+si ysolde_confiance tuile 12 7 :
+si ysolde_confiance tuile 12 8 :
+si ysolde_confiance tuile 12 9 :
+si ysolde_confiance tuile 12 10 :
+si ysolde_confiance tuile 12 11 :
+si ysolde_confiance tuile 12 12 :
+si ysolde_confiance tuile 12 13 :
+si_pas ysolde_confiance panneau 11 14 vr_pont_releve
+coffre pont1 21 17 vr_coffre_ration Ration du rempart
+rencontre 6 17 soldats
+
+== grille
+###########,,###########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,',,,,,,,,,,o,,,,,',,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,o,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#~~~~~~~~~~__~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,X,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,o,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

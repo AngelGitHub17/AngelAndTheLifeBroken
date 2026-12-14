@@ -1,0 +1,32 @@
+# Monde 7 — Bastion des Remparts — Citadelle — le Sommet : 32. Donjon 6 — Le Sommet du Donjon (fin)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Citadelle — le Sommet ; 12 ; 17
+lieu: Remparts — Citadelle — le Sommet
+theme remparts
+ambiance poussiere
+au_chargement vr_sommet_ev
+entree cit_chapelle 11 16 bas
+sortie 11 15 remparts_cit_chapelle cit_sommet
+si_pas ancre_7 rencontre 11 6 briseur vr_briseur_vaincu
+si ancre_7 tuile 11 3 -
+panneau 11 3 vr_ancre
+
+== grille
+########################
+########################
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,^,,,,,,,,,~~#
+#~~,,p,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,p,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,S,,~~#
+#~~,,,,,,,,Y,,,,,,,,,~~#
+#~~,,,,,,,,,,,,,,,,,,~~#
+########################

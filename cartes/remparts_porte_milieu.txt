@@ -1,0 +1,41 @@
+# Monde 7 — Bastion des Remparts — Porte du Milieu : 11. La Porte du Milieu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Porte du Milieu ; 12 ; 17
+lieu: Remparts — Porte du Milieu
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_milieu_ev
+entree faubourg 12 16 haut
+sortie 11 17 remparts_faubourg porte_milieu
+sortie 12 17 remparts_faubourg porte_milieu
+entree ville_haute 12 1 bas
+sortie 11 0 remparts_ville_haute porte_milieu
+sortie 12 0 remparts_ville_haute porte_milieu
+si milieu_ouverte tuile 10 4 ,
+si milieu_ouverte tuile 11 4 ,
+si milieu_ouverte tuile 12 4 ,
+si milieu_ouverte tuile 13 4 ,
+si_pas milieu_ouverte panneau 11 4 vr_herse_milieu
+pnj garde_m P_HABITANT 15 9 gauche parler vr_garde_milieu
+coffre milieu1 21 15 vr_coffre_bouillon Bouillon de pluie
+
+== grille
+###########,,###########
+##########,,,,##########
+##########,,,,##########
+##########,,,,##########
+##########[[[[##########
+##########,,,,##########
+########'#,,,,#'########
+##########,,,,##########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,X,,,,,,,,,,,,,#
+#,,,,g,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,g,,,,,,,,g,,,#
+#,o,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,X,g,,,,g,,,,#
+#,,,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

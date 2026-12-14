@@ -1,0 +1,49 @@
+# Monde 8 — Ruines du Sablier — Quartier du Nord : 18. Le Quartier du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Quartier du Nord ; 14 ; 21
+lieu: Sablier — Quartier du Nord
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_nord_ev
+entree cour_echos 14 20 haut
+sortie 13 21 sablier_cour_echos quartier_nord
+sortie 14 21 sablier_cour_echos quartier_nord
+entree puits 26 11 gauche
+sortie 27 10 sablier_puits quartier_nord
+sortie 27 11 sablier_puits quartier_nord
+entree maison_cadran 6 5 bas
+sortie 6 4 sablier_maison_cadran dehors
+si ancre_8 tuile 14 6 ,
+si ancre_8 pnj veilleur P_HABITANT 14 6 bas parler sb_veilleur
+si_pas ancre_8 panneau 14 6 sb_fige
+si ancre_8 tuile 20 11 ,
+si ancre_8 pnj vieille_n P_HABITANT 20 11 gauche parler sb_vieille_nord
+si_pas ancre_8 panneau 20 11 sb_fige
+coffre nord1 26 20 sb_coffre_champignon Champignon doré
+rencontre 7 10 ruines
+rencontre 20 16 faucons
+
+== grille
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,UUUUUU,,,,,,,,,UUUUUU,,,#
+#,,UUUUUU,,,,,,o,,UUUUUU,,,#
+#,,ZIZOIZ,,,,,,,,,ZIZZIZ,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,|,,,,;,,,,,,,#
+#,,,,,,,,;,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,;,,,,;,,#
+#,,,,,,,,,,,,,,,,o,,,,,,,,,,
+#,,,,,,,,o,,,,,,,,,,|,,,,,,,
+#,,,,;,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,UUUUUU,,,,,,,,,,,,,,,,,,#
+#,,UUUUUU,,,,,,,,,,,,,,,,,,#
+#,,ZIZZIZ,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#############,,#############

@@ -1,0 +1,33 @@
+# Monde 7 — Bastion des Remparts — Chemin de ronde est : 9. Le Chemin de ronde est
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Chemin de ronde est ; 15 ; 13
+lieu: Remparts — Chemin de ronde est
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_ronde_e_ev
+entree marche 1 7 droite
+sortie 0 6 remparts_marche ronde_est
+sortie 0 7 remparts_marche ronde_est
+egide b3 24 6 vr_borne_b3
+si egide_b3 tuile 24 6 ?
+pnj guetteuse_e P_HABITANT 14 6 bas parler vr_guetteuse_est
+coffre ronde2 2 11 vr_coffre_champignon Champignon doré
+rencontre 9 9 corbeaux_guet
+rencontre 18 7 siege
+
+== grille
+##############################
+##############################
+##############################
+##############################
+##############################
+#,,,,,,,,,',,,,,,',,,,,,,,,,,#
+,,,o,,,,,,,,,o,,,,,,,,,,",,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,o,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,o,,,,~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,~~~~~~~~~#
+#,c,,,,,,,,,,,,,,,,,~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,~~~~~~~~~#
+##############################

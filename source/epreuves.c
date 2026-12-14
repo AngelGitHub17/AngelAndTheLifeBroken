@@ -31,6 +31,8 @@ static struct {
     int mx16, sens, fissure, coups, secousse;
     // esquive (v0.22) : couloir de Seth, minuterie, couloirs visés, éclairs tenus
     int couloir, minuterie, vises, tenus, touche;
+    // sceaux (v0.23) : couleur de l'anneau (0 rouge, 1 orange), anneaux brisés, sort lancé
+    int couleur, brises, sort, yeux_angel;
 } E;
 
 static const Bouton b_annuler = { 8, 160, 80, 26, "Annuler", 0 };
@@ -449,6 +451,142 @@ static int maj_esquive(void)
     return E.tenus >= ES_BUT ? fin(1) : 0;
 }
 
+// --- bouclier (v0.23) : Elior ------------------------------------------------
+#define BO_BUT 8
+
+static int bo_chute(void) { return 64 - E.tenus * 3; }      // le trait tombe de plus en plus vite
+
+static void bo_viser(void)
+{
+    E.vises = rand() % 3;
+    E.minuterie = bo_chute();
+}
+
+static void dessiner_bouclier(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(36, 40, 60));
+    int total = bo_chute();
+    for (int k = 0; k < 3; k++) {
+        int x = 62 + k * 48;
+        surf_rect(s, x, 60, 36, 92, COUL(50, 56, 80));
+        // l'habitant à protéger, en bas du couloir
+        disque(s, x + 18, 136, 5, COUL(230, 200, 170));
+        surf_rect(s, x + 13, 141, 10, 9, COUL(110, 90, 80));
+    }
+    // le trait d'ombre qui tombe
+    int x = 62 + E.vises * 48 + 18;
+    int y = 62 + (total - E.minuterie) * 56 / (total > 0 ? total : 1);
+    for (int k = 0; k < 4; k++)
+        if (y - k * 5 >= 66) disque(s, x, y - k * 5, 5 - k, COUL(70 + k * 10, 30, 110 + k * 20));
+    // le bouclier d'Elior (runes vertes et dorées)
+    int bx = 62 + E.couloir * 48;
+    u16 c = E.touche ? COUL(255, 120, 120) : COUL(150, 230, 170);
+    surf_rect(s, bx + 2, 120, 32, 4, c);
+    for (int k = 0; k < 4; k++) disque(s, bx + 6 + k * 8, 118, 2, COUL(246, 206, 96));
+    for (int k = 0; k < BO_BUT; k++)
+        disque(s, 72 + k * 16, 156, 3, k < E.tenus ? COUL(150, 230, 170) : COUL(70, 70, 90));
+    ui_jauge(s, 100, 168, 146, 10, E.tenus, BO_BUT);
+}
+
+static void dessiner_bouclier_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Elior relève la borne", COUL(60, 110, 90), COUL(20, 46, 40), false);
+    texte_centre(s, 128, 28, "Place le bouclier sous le trait d'ombre", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "(toucher le couloir, ou gauche/droite).", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_bouclier();
+}
+
+static int maj_bouclier(void)
+{
+    if ((entrees.appuis & KEY_LEFT) && E.couloir > 0) E.couloir--;
+    if ((entrees.appuis & KEY_RIGHT) && E.couloir < 2) E.couloir++;
+    if (entrees.stylet && entrees.ty > 56 && entrees.ty < 156 && entrees.tx >= 62 && entrees.tx < 206)
+        E.couloir = (entrees.tx - 62) / 48;
+    if (E.touche) E.touche--;
+    if (--E.minuterie <= 0) {
+        if (E.couloir == E.vises) E.tenus++;
+        else { E.tenus = E.tenus >= 1 ? E.tenus - 1 : 0; E.touche = 20; }
+        if (E.tenus < BO_BUT) bo_viser();
+    }
+    if (E.t % 2 == 0) dessiner_bouclier();
+    return E.tenus >= BO_BUT ? fin(1) : 0;
+}
+
+// --- sceaux (v0.23) : Angel --------------------------------------------------
+#define SC_BUT 6
+static const Bouton b_rouge = { 40, 132, 80, 22, "Rouge", 0 };
+static const Bouton b_orange = { 136, 132, 80, 22, "Orange", 0 };
+
+static int sc_delai(void) { return 110 - E.brises * 10; }
+
+static void sc_nouveau(void)
+{
+    E.couleur = rand() % 2;
+    E.minuterie = sc_delai();
+}
+
+static void dessiner_sceaux(void)
+{
+    Surface *s = &ecran_bas;
+    surf_rect(s, 40, 56, 176, 100, COUL(40, 34, 30));
+    u16 c = E.couleur ? COUL(255, 160, 50) : COUL(220, 50, 50);
+    int r = 8 + 22 * E.minuterie / (sc_delai() > 0 ? sc_delai() : 1);
+    anneau(s, 128, 100, 30, 2, COUL(120, 100, 70));
+    anneau(s, 128, 100, r, 4, c);
+    disque(s, 128, 100, 5, COUL(246, 206, 96));
+    // les yeux d'Angel : couleur du dernier sort (orange : ils brillent déjà de cette couleur)
+    if (E.yeux_angel) {
+        const char *t = E.sort == 1 ? "Les yeux d'Angel brillent (orange)"
+                                    : "Les yeux d'Angel deviennent rouges";
+        texte_centre(s, 128, 58, t, E.sort == 1 ? COUL(255, 190, 90) : COUL(255, 110, 110), COUL(40, 34, 30), 1);
+    }
+    bouton_dessiner(s, &b_rouge, false);
+    bouton_dessiner(s, &b_orange, false);
+    for (int k = 0; k < SC_BUT; k++)
+        disque(s, 88 + k * 16, 160, 3, k < E.brises ? COUL(246, 206, 96) : COUL(70, 70, 90));
+}
+
+static void dessiner_sceaux_cadre(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Angel brise le sceau", COUL(140, 70, 60), COUL(60, 26, 24), false);
+    texte_centre(s, 128, 28, "Anneau rouge : magie démoniaque (L).", UI_TEXTE, UI_FOND_HAUT, 1);
+    texte_centre(s, 128, 42, "Anneau orange : magie angélique (R).", UI_TEXTE, UI_FOND_HAUT, 1);
+    bouton_dessiner(s, &b_annuler, false);
+    dessiner_sceaux();
+}
+
+static int maj_sceaux(void)
+{
+    int choix = -1;
+    if (entrees.appuis & KEY_L) choix = 0;
+    if (entrees.appuis & KEY_R) choix = 1;
+    if (entrees.touche && bouton_touche(&b_rouge, entrees.tx, entrees.ty)) choix = 0;
+    if (entrees.touche && bouton_touche(&b_orange, entrees.tx, entrees.ty)) choix = 1;
+    if (choix >= 0) {
+        E.sort = choix;
+        E.yeux_angel = 40;
+        if (choix == E.couleur) {
+            E.brises++;
+            if (E.brises < SC_BUT) sc_nouveau();
+        } else {
+            E.brises = E.brises > 0 ? E.brises - 1 : 0;      // mauvaise magie : l'anneau se renforce
+            sc_nouveau();
+        }
+    } else if (--E.minuterie <= 0) {
+        E.brises = E.brises > 0 ? E.brises - 1 : 0;          // trop tard
+        sc_nouveau();
+    }
+    if (E.yeux_angel) E.yeux_angel--;
+    if (E.t % 2 == 0 || choix >= 0) dessiner_sceaux();
+    return E.brises >= SC_BUT ? fin(1) : 0;
+}
+
 // --- logique --------------------------------------------------------------
 void epreuve_lancer(TypeEpreuve type, int graine)
 {
@@ -461,6 +599,17 @@ void epreuve_lancer(TypeEpreuve type, int graine)
         E.px[1] = 128; E.py[1] = 70 + rand() % 70;
         E.px[2] = 216; E.py[2] = 80 + rand() % 60;
         dessiner_trace();
+    } else if (type == EPREUVE_BOUCLIER) {
+        srand(graine * 11 + 9);
+        E.couloir = 1;
+        bo_viser();
+        E.minuterie += 40;
+        dessiner_bouclier_cadre();
+    } else if (type == EPREUVE_SCEAUX) {
+        srand(graine * 19 + 1);
+        sc_nouveau();
+        E.minuterie += 40;
+        dessiner_sceaux_cadre();
     } else if (type == EPREUVE_ESQUIVE) {
         srand(graine * 13 + 5);
         E.couloir = 1;
@@ -543,6 +692,8 @@ int epreuve_maj(void)
     if (E.type == EPREUVE_SOIN) return maj_soin();
     if (E.type == EPREUVE_FRAPPE) return maj_frappe();
     if (E.type == EPREUVE_ESQUIVE) return maj_esquive();
+    if (E.type == EPREUVE_BOUCLIER) return maj_bouclier();
+    if (E.type == EPREUVE_SCEAUX) return maj_sceaux();
 
     if (E.type == EPREUVE_FLAMME) {
         bool tient = (entrees.maintenues & KEY_A)

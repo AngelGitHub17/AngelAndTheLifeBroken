@@ -65,6 +65,6 @@ marquant clairement ce que je propose.
 4. Vallée des Sources (Élina) — **en jeu depuis la v0.20** (15 cartes, donjon : le Temple de la Cascade ; détail : conception/monde4_sources.md)
 5. Forges de Basalte (Soren) — **en jeu depuis la v0.21** (15 cartes, donjon : la Grande Forge ; détail : conception/monde5_basalte.md)
 6. Plateau des Orages (Seth) — **en jeu depuis la v0.22** (15 cartes, donjon : la Tour des Pluies ; détail : conception/monde6_orages.md)
-7. Bastion des Remparts (Elior)
-8. Ruines du Sablier (Angel), puis le château de Nox
+7. Bastion des Remparts (Elior) — **en jeu depuis la v0.23** (32 cartes, donjon : la Citadelle ; détail : conception/monde7_remparts.md)
+8. Ruines du Sablier (Angel) — **en jeu depuis la v0.23** (32 cartes, donjon : le Palais du Sablier ; détail : conception/monde8_sablier.md), puis le château de Nox (à venir)
 

@@ -1,0 +1,30 @@
+# Monde 8 — Ruines du Sablier — Observatoire : 15. Intérieur — l'Observatoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Observatoire ; 11 ; 15
+lieu: Sablier — Observatoire
+theme sablier
+ambiance poussiere
+entree dehors 11 14 haut
+sortie 11 15 sablier_artisans observatoire
+portail sbobs 5 10
+portail sbobs 16 4
+panneau 10 3 sb_carte_ciel
+coffre observ1 19 3 sb_coffre_plume Plume de vent
+
+== grille
+######################
+######################
+#MMMMMMMMMMMMMMMMMMMM#
+#MSMMMMMMMRRMMMMMMMcM#
+#MMMMMMMMMMMMMMM@MMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMM@MMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+###########O##########

@@ -1,0 +1,71 @@
+# Monde 7 — Bastion des Remparts — Ville Haute : 12. La Ville Haute
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Ville Haute ; 16 ; 29
+lieu: Remparts — Ville Haute
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_ville_ev
+entree porte_milieu 16 28 haut
+sortie 15 29 remparts_porte_milieu ville_haute
+sortie 16 29 remparts_porte_milieu ville_haute
+entree ruelles 1 15 droite
+sortie 0 14 remparts_ruelles ville_haute
+sortie 0 15 remparts_ruelles ville_haute
+entree jardin 30 15 gauche
+sortie 31 14 remparts_jardin ville_haute
+sortie 31 15 remparts_jardin ville_haute
+entree pont_levis 16 1 bas
+sortie 15 0 remparts_pont_levis ville_haute
+sortie 16 0 remparts_pont_levis ville_haute
+entree hospice 5 6 bas
+sortie 5 5 remparts_hospice dehors
+entree taverne 26 6 bas
+sortie 26 5 remparts_taverne dehors
+entree caserne 5 23 bas
+sortie 5 22 remparts_caserne dehors
+entree atelier 26 23 bas
+sortie 26 22 remparts_atelier dehors
+entree armurerie_ville 9 11 bas
+sortie 9 10 remparts_armurerie_ville dehors
+examiner 20 10 vr_mat_ev
+si etendard_hisse tuile 20 10 '
+pnj crieur P_HABITANT 12 18 droite parler vr_crieur
+pnj vieille P_HABITANT 19 17 gauche parler vr_vieille_ville
+si_pas ancre_7 pnj soldat_v P_HABITANT 15 2 bas parler vr_soldat_pont
+si ancre_7 pnj ysolde_f P_HABITANT 17 13 bas evenement vr_ysolde_fete
+panneau 10 26 vr_statue_gardiens
+coffre ville1 30 28 vr_coffre_ration Ration du rempart
+coffre ville2 1 1 vr_coffre_pain Pain de forgeron
+
+== grille
+###############,,###############
+#c,,,,,,,,,,,,,,,,,,,S,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,UUUUUUU,,,,,,,,,,,,,,,UUUUUUU#
+#,UUUUUUU,,,,,,,,,,,,,,,UUUUUUU#
+#,ZIZOZIZ,,,,,,,s,,,,,,,ZIOZZIZ#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,s,,,,,,,,#
+#,,,,,,,UUUU,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,UUUU,s,,,,,,,,,,,,,,,,,#
+#,,,,,,,ZOIZ,,,FF,,,',,,,,,,,,,#
+#,,,,,,,,,,,,,,FF,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,s,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,o,,,,,,,o,,,s,,,,,,,,,#
+#,,o,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,o,,,,,,,,,,,,,,,,,,,,#
+#,UUUUUUU,,,,,,,,,,,s,,,UUUUUUU#
+#,UUUUUUU,,,,,,,,,,,,,,,UUUUUUU#
+#,ZIZOZIZ,,,,,,,,,,,,s,,ZIOZZIZ#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,s,,,,,,,,,,,,,#
+#,,,,,,o,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,s,,,,,,,,,,s,,,,,o,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,c#
+###############,,###############

@@ -1,0 +1,44 @@
+# Monde 7 — Bastion des Remparts — Jardin des Remparts : 20. Le Jardin des Remparts
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Jardin des Remparts ; 14 ; 21
+lieu: Remparts — Jardin des Remparts
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_jardin_ev
+entree ville_haute 1 11 droite
+sortie 0 10 remparts_ville_haute jardin
+sortie 0 11 remparts_ville_haute jardin
+entree douves 14 20 haut
+sortie 13 21 remparts_douves jardin
+sortie 14 21 remparts_douves jardin
+egide b4 18 11 vr_borne_b4
+si egide_b4 tuile 18 11 ?
+pnj jardinier P_HABITANT 7 11 droite parler vr_jardinier
+coffre jardin1 26 2 vr_coffre_plume Plume de vent
+rencontre 17 6 corbeaux_guet
+rencontre 6 18 rodeurs
+
+== grille
+############################
+#..........................#
+#.........................c#
+#.f..........A.........A...#
+#...A...............A......#
+#..........................#
+#.....f.A..................#
+#...............b........f.#
+#......................A...#
+#.........~~~~.......A.....#
+..........~+~~.............#
+..........~~~~..A."........#
+#.........~~~~..........f..#
+#..........................#
+#.f....A...................#
+#....A.....................#
+#....................A.....#
+#........A.................#
+#..........................#
+#.f.........f......A.......#
+#..........................#
+#############..#############

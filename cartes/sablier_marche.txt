@@ -1,0 +1,74 @@
+# Monde 8 — Ruines du Sablier — Marché figé : 8. Le Marché figé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Marché figé ; 14 ; 23
+lieu: Sablier — Marché figé
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_marche_ev
+entree avenue 26 12 gauche
+sortie 27 11 sablier_avenue marche
+sortie 27 12 sablier_avenue marche
+si sceau_s1 tuile 6 5 ,
+si sceau_s1 pnj marchand P_HABITANT 6 5 bas parler sb_marchand
+si_pas sceau_s1 panneau 6 5 sb_fige
+si sceau_s1 tuile 11 6 ,
+si sceau_s1 pnj cliente P_HABITANT 11 6 haut parler sb_cliente
+si_pas sceau_s1 panneau 11 6 sb_fige
+si sceau_s1 tuile 18 7 ,
+si sceau_s1 pnj chien P_HABITANT 18 7 gauche parler sb_chien
+si_pas sceau_s1 panneau 18 7 sb_fige
+si sceau_s1 tuile 22 17 ,
+si sceau_s1 pnj enfant P_HABITANT 22 17 haut parler sb_enfant_marche
+si_pas sceau_s1 panneau 22 17 sb_fige
+si sceau_s1 tuile 12 10 ,
+si sceau_s1 tuile 12 11 ,
+si sceau_s1 tuile 12 12 ,
+si sceau_s1 tuile 12 13 ,
+si sceau_s1 tuile 13 10 ,
+si sceau_s1 tuile 13 11 ,
+si sceau_s1 tuile 13 12 ,
+si sceau_s1 tuile 13 13 ,
+si sceau_s1 tuile 14 10 ,
+si sceau_s1 tuile 14 11 ,
+si sceau_s1 tuile 14 12 ,
+si sceau_s1 tuile 14 13 ,
+si sceau_s1 tuile 15 10 ,
+si sceau_s1 tuile 15 11 ,
+si sceau_s1 tuile 15 12 ,
+si sceau_s1 tuile 15 13 ,
+sceau s1 13 9 sb_sablier_1
+si sceau_s1 tuile 13 9 ?
+entree maison_potier 5 22 bas
+sortie 5 21 sablier_maison_potier dehors
+entree bains 22 22 bas
+sortie 22 21 sablier_bains dehors
+coffre marche1 26 2 sb_coffre_champignon Champignon doré
+rencontre 7 14 scarabees
+rencontre 21 12 heures
+
+== grille
+############################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,$$$,,$$$,,,,$$$,,$$$,,,#
+#,,,,,|,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,|,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,|,,,,,,,,#
+#,,o,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,X,,,,,;;[;;;,,,,,,,,,,#
+#,,,,,,,,,,,'''',,,,,,,,,o,#
+#,,,,,,,,,,,',,',,,,,,,,,,,,
+#,,,,,,,,,,,',,',,,,,,,,,,,,
+#,,,,,,,,,,,'''',,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,o,,,,,,,,#
+#,X,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,o,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,|,,,,#
+#,,,$$$,,$$$,,,,$$$,,$$$,,,#
+#,UUUUUU,,,,,,,,,,,UUUUUU,,#
+#,UUUUUU,,,,,,,,o,,UUUUUU,,#
+#,ZIZOIZ,,,,,X,,,,,ZIZOIZ,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

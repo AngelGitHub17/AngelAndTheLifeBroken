@@ -1,0 +1,46 @@
+# Monde 7 — Bastion des Remparts — Cour de la Citadelle : 26. La Cour de la Citadelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Cour de la Citadelle ; 14 ; 21
+lieu: Remparts — Cour de la Citadelle
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_cour_ev
+entree pont_levis 14 20 haut
+sortie 13 21 remparts_pont_levis cour
+sortie 14 21 remparts_pont_levis cour
+si egide_b6 tuile 13 5 O
+si egide_b6 tuile 14 5 O
+si_pas egide_b6 panneau 13 5 vr_porte_donjon
+egide b6 8 12 vr_borne_b6
+si egide_b6 tuile 8 12 ?
+coffre cour1 25 19 vr_coffre_bouillon Bouillon de pluie
+rencontre 18 16 assaut
+rencontre 6 18 siege
+entree hall 13 6 bas
+sortie 13 5 remparts_cit_hall cour
+sortie 14 5 remparts_cit_hall cour
+
+== grille
+############################
+############################
+############################
+############################
+############################
+#############DD#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,X,,,,,,,,,,,,,,,,,#
+#,,,p,,,,,,,,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,p,,,,,,,,X,,,,X,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,",,,,,,,,,,S,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,p,,,,,,,,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,p,,,,X,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#############,,#############

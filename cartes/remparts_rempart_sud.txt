@@ -1,0 +1,37 @@
+# Monde 7 — Bastion des Remparts — Rempart du Sud : 24. Le Rempart du Sud
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Rempart du Sud ; 15 ; 15
+lieu: Remparts — Rempart du Sud
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_sud_ev
+entree ruelles 28 8 gauche
+sortie 29 7 remparts_ruelles rempart_sud
+sortie 29 8 remparts_ruelles rempart_sud
+egide b5 7 7 vr_borne_b5
+si egide_b5 tuile 7 7 ?
+provoc sud 7 10 vr_provoc_sud
+si provoc_sud tuile 7 10 ,
+pnj archere P_HABITANT 20 6 bas parler vr_archere
+coffre sud1 27 10 vr_coffre_champignon Champignon doré
+rencontre 16 8 assaut
+rencontre 24 9 soldats
+
+== grille
+##############################
+##############################
+##############################
+##############################
+#,,,,,,,,,,,,,,,,,',,,,,',,,,#
+#,,,#######,,,,,,,,,,,,,,,,,,#
+#,,,#,,,,,#,,,,,,,,,,,,,,,,,,#
+#,,,#,,",,#,X,,,o,,,X,,,,,,,,,
+#,,,#,,,,,#,,,,,,,,,,,,,,,X,,,
+#,,,#,,,,,#,,,,,,,,,,,,o,,,,,#
+#,,,###|###,,,,,,,,,o,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+##############################

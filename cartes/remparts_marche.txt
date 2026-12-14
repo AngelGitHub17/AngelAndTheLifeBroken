@@ -1,0 +1,46 @@
+# Monde 7 — Bastion des Remparts — Marché des Réfugiés : 6. Le Marché des Réfugiés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Marché des Réfugiés ; 14 ; 21
+lieu: Remparts — Marché des Réfugiés
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_marche_ev
+entree faubourg 1 11 droite
+sortie 0 10 remparts_faubourg marche
+sortie 0 11 remparts_faubourg marche
+entree breche_nord 14 1 bas
+sortie 13 0 remparts_breche_nord marche
+sortie 14 0 remparts_breche_nord marche
+entree ronde_est 26 11 gauche
+sortie 27 10 remparts_ronde_est marche
+sortie 27 11 remparts_ronde_est marche
+pnj marchande P_HABITANT 6 7 bas evenement vr_marchande_ev
+pnj vieil_homme P_HABITANT 19 13 haut parler vr_vieil_homme
+pnj garcon P_HABITANT 11 19 droite parler vr_garcon_marche
+coffre marche1 26 2 vr_coffre_champignon Champignon doré
+rencontre 21 10 rodeurs
+
+== grille
+#############,,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,$$$,,$$$,,,,,$$$,,$$$,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,o,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,$,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,g,,,,,
+,,,,,g,,g,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,X,,,,,,,#
+#,,,,,,,,,o,,,,,,X,,,,,,,,,#
+#,,,,,,,,,,,,FF,,,,,,,,,,,,#
+#,$,$$$,,$$$,FF,,$$$,,$$$,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,$,,,,,,,,,,,,,o,,,,,g,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

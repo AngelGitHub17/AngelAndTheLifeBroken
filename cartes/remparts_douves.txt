@@ -1,0 +1,46 @@
+# Monde 7 — Bastion des Remparts — Douves : 21. Les Douves
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Douves ; 15 ; 21
+lieu: Remparts — Douves
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_douves_ev
+entree jardin 15 1 bas
+sortie 14 0 remparts_jardin douves
+sortie 15 0 remparts_jardin douves
+portail vrdouves 6 7
+portail vrdouves 22 14
+plaques douves vr_plaque_douves
+sol_rocher ,
+si plaques_douves tuile 27 17 O
+entree aqueduc 26 17 gauche
+sortie 27 17 remparts_aqueduc douves
+coffre douves1 2 20 vr_coffre_bouillon Bouillon de pluie
+coffre douves2 28 4 vr_coffre_champignon Champignon doré
+rencontre 10 5 rodeurs
+rencontre 10 17 breche
+
+== grille
+##############,,##############
+##############,,##############
+##############,,##############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,o,,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,@,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,X,,,,,,,,,,,,,,,@,,,,,,#
+#,,,,,,,,,,,o,,,,,,,,,,,,,,###
+#,,,,,,,,,,,,,,,,,0,,,,,,,,###
+#,,,,,,,,,,,,,,,,,,,,,,,,,,D##
+#,,,,,,,,,,,,,,,,,,,,,,,,,,###
+#,,,o,,,,,,o,,,,,,9,,,,,o,,###
+#,c,,,,,,,,,,,,,,,,,,,,,,,,###
+##############################

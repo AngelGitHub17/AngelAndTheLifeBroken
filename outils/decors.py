@@ -148,6 +148,12 @@ NOMS = [
     # v0.22 : monde 6, le Plateau des Orages (thème « orages »)
     "O_SOL_1", "O_SOL_2", "O_MUR_FACE", "O_MUR_DESSUS", "O_NUAGES", "O_NUAGES_2", "O_DEFLECT_SL",
     "O_DEFLECT_BS", "O_PYLONE", "O_TOUR", "O_TOUR_ON", "O_ARC_H", "O_ARC_V", "O_SENTINELLE", "O_BLE",
+    # v0.23 : monde 7, le Bastion des Remparts (thème « remparts »)
+    "V_PAVE_1", "V_PAVE_2", "V_MUR_FACE", "V_MUR_DESSUS", "V_CRENEAU", "V_BORNE", "V_BORNE_ON", "V_HERSE",
+    "V_BRECHE", "V_ETENDARD", "V_TOIT", "V_TOIT_BAS", "V_TENTE", "V_LIT_SOIN", "V_SOLDAT",
+    # v0.23 : monde 8, les Ruines du Sablier (thème « sablier »)
+    "A_DALLE_1", "A_DALLE_2", "A_SABLE_1", "A_SABLE_2", "A_MUR_FACE", "A_MUR_DESSUS", "A_MOUVANT_1",
+    "A_MOUVANT_2", "A_SCEAU", "A_SABLIER", "A_SABLIER_ON", "A_COLONNE", "A_RIDEAU", "A_FIGE", "A_PALMIER",
 ]
 
 
@@ -2119,6 +2125,265 @@ def f_minerai(fond):
     return t
 
 
+# Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
+BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
+                    "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_"}
+
+
+# ---------------------------------------------------------------------------
+# v0.23 : Bastion des Remparts (pierre grise, ardoise, étendards rouges, égide)
+# ---------------------------------------------------------------------------
+def v_pave(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            bx, by = (x + (4 if (y // 4) % 2 else 0)) // 8, y // 4
+            joint = (y % 4 == 3) or ((x + (4 if (y // 4) % 2 else 0)) % 8 == 7)
+            t.met(x, y, "pave", 1 if joint else 3 + ((bx * 3 + by * 5 + graine) % 3))
+    return t
+
+
+def v_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            dec = 8 if (y // 8) % 2 else 0
+            joint = y % 8 == 7 or (x + dec) % 16 == 15
+            t.met(x, y, "pave", 0 if joint else (2 if y % 8 < 2 else 3 if (x + y) % 5 else 2))
+    return t
+
+
+def v_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "pave", 4 if (x + y) % 6 else 3)
+    for x in range(16):
+        t.met(x, 15, "pave", 1)
+    return t
+
+
+def v_creneau():
+    t = v_mur_dessus()
+    for x in range(16):
+        for y in range(0, 6):
+            if (x // 4) % 2 == 0:
+                t.met(x, y, "pave", 5 if y < 2 else 4)
+            else:
+                t.met(x, y, "pave", 1)
+    return t
+
+
+def v_borne(allumee, fond):
+    t = fond.copie()
+    t.rect(4, 6, 11, 15, "pave", 2)
+    t.rect(5, 4, 10, 6, "pave", 4)
+    t.rect(6, 2, 9, 4, "pave", 5)
+    for (x, y) in ((7, 8), (8, 8), (6, 10), (9, 10), (7, 12), (8, 12)):
+        t.met(x, y, "barriere" if allumee else "pave", 4 if allumee else 1)
+    if allumee:
+        for (x, y) in ((7, 0), (8, 1), (3, 5), (12, 5), (7, 1)):
+            t.met(x, y, "barriere", 5)
+    return t
+
+
+def v_herse(fond):
+    t = fond.copie()
+    for x in range(1, 16, 3):
+        t.rect(x, 0, x, 15, "fer", 2)
+        t.met(x, 15, "fer", 4)
+    for y in range(2, 16, 4):
+        t.rect(0, y, 15, y, "fer", 1)
+    return t
+
+
+def v_breche(fond):
+    t = fond.copie()
+    g = rnd(91)
+    for _ in range(9):
+        x, y, r = g.randrange(2, 14), g.randrange(4, 14), g.randrange(2, 4)
+        t.rect(x - r, y - r // 2, x + r, y + r // 2, "pave", g.choice((1, 2, 3)))
+        t.met(x, y - r // 2, "pave", 5)
+    return t
+
+
+def v_etendard(fond):
+    t = fond.copie()
+    t.rect(3, 0, 3, 15, "bois", 2)
+    t.rect(4, 1, 12, 10, "rouge", 3)
+    t.rect(4, 1, 12, 1, "or", 3)
+    for k in range(5):
+        t.met(4 + k * 2, 10 + (k % 2), "rouge", 2)
+    t.met(8, 5, "or", 4); t.met(7, 6, "or", 3); t.met(9, 6, "or", 3); t.met(8, 7, "or", 3)
+    return t
+
+
+def v_tente(fond):
+    t = fond.copie()
+    for y in range(3, 15):
+        d = (y - 3) * 6 // 11
+        t.rect(7 - d, y, 8 + d, y, "toile", 2 if y % 3 else 1)
+    t.rect(7, 9, 8, 14, "bois", 1)
+    return t
+
+
+def v_soldat(fond):
+    """Un soldat d'ombre, en armure noire, qui garde un passage (Seth le provoque)."""
+    t = fond.copie()
+    t.rect(6, 1, 9, 4, "ombre", 1)
+    t.met(7, 2, "barriere", 4); t.met(8, 2, "barriere", 4)
+    t.rect(4, 5, 11, 11, "ombre", 0)
+    t.rect(5, 6, 10, 10, "ombre", 2)
+    t.rect(3, 6, 3, 11, "ombre", 1); t.rect(12, 6, 12, 11, "ombre", 1)
+    t.rect(5, 12, 6, 15, "ombre", 0); t.rect(9, 12, 10, 15, "ombre", 0)
+    t.rect(13, 1, 13, 13, "fer", 3); t.met(13, 0, "fer", 4)
+    return t
+
+
+def v_lit_soin():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "pave", 3 if (x + y) % 4 else 2)
+    t.rect(2, 1, 13, 14, "bois", 3)
+    t.rect(3, 2, 12, 13, "draps", 2)
+    t.rect(4, 2, 11, 4, "draps", 3)
+    return t
+
+
+# ---------------------------------------------------------------------------
+# v0.23 : Ruines du Sablier (grès pâle, sable, or terni)
+# ---------------------------------------------------------------------------
+def a_dalle(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 8 == 7 or y % 8 == 7
+            t.met(x, y, "creme", 1 if joint else 3 + ((x // 8 + y // 8 * 2 + graine) % 2))
+    if graine == 2:
+        for k in range(5):
+            t.met(3 + k, 10 + k // 2, "creme", 0)
+    return t
+
+
+def a_sable(graine):
+    t = Tuile()
+    g = rnd(150 + graine)
+    for y in range(16):
+        for x in range(16):
+            v = 4 if ((x + y * 2 + graine * 5) % 7) else 3
+            t.met(x, y, "pales", v - 1)
+    for _ in range(6):
+        t.met(g.randrange(16), g.randrange(16), "pales", 0)
+    for x in range(16):                                      # ride du vent
+        t.met(x, (x // 3 + 5 + graine * 4) % 16, "pales", 1)
+    return t
+
+
+def a_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 5 == 4 or (x + (5 if (y // 5) % 2 else 0)) % 10 == 9
+            t.met(x, y, "creme", 1 if joint else 2 if (x * 3 + y) % 7 else 1)
+    for (x, y) in ((5, 7), (6, 7), (7, 7), (6, 6), (6, 8), (10, 2), (11, 2), (10, 3)):   # glyphes
+        t.met(x, y, "or", 1)
+    return t
+
+
+def a_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 3 if (x * 2 + y) % 5 else 2)
+    for x in range(0, 16, 3):
+        t.met(x, 0, "creme", 1); t.met(x + 1 if x < 15 else x, 15, "creme", 1)
+    return t
+
+
+def a_mouvant(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            d = (x - 8) ** 2 + (y - 8) ** 2
+            t.met(x, y, "pales", 1 if (d + graine * 9) % 20 < 6 else 2)
+    for (x, y) in ((3 + graine, 4), (11, 9 + graine), (6, 13)):
+        t.met(x, y, "pales", 3)
+    return t
+
+
+def a_sceau(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+            if 30 < d < 48:
+                t.met(x, y, "rouge", 4)
+            elif 10 < d < 16:
+                t.met(x, y, "flamme", 2)
+    for (x, y) in ((7, 3), (8, 3), (7, 12), (8, 12), (3, 7), (3, 8), (12, 7), (12, 8)):
+        t.met(x, y, "or", 4)
+    return t
+
+
+def a_sablier(coule, fond):
+    t = fond.copie()
+    t.rect(3, 13, 12, 15, "bois", 2)
+    t.rect(3, 0, 12, 1, "bois", 2)
+    t.rect(4, 2, 4, 12, "bois", 1); t.rect(11, 2, 11, 12, "bois", 1)
+    for y in range(2, 13):
+        d = abs(y - 7)
+        t.rect(8 - d // 2 - 1, y, 7 + d // 2 + 1, y, "cristal", 3)
+    for y in range(9 if coule else 3, 12):
+        d = abs(y - 7)
+        t.rect(8 - d // 2, y, 7 + d // 2, y, "or", 3)
+    if coule:
+        for y in range(3, 6):
+            t.rect(7, y, 8, y, "or", 3)
+        t.met(7, 7, "or", 4); t.met(8, 8, "or", 4)
+    return t
+
+
+def a_colonne(fond):
+    t = fond.copie()
+    t.rect(4, 6, 11, 15, "creme", 2)
+    t.rect(5, 6, 6, 15, "creme", 4)
+    for (x, y) in ((4, 6), (6, 5), (8, 6), (10, 4), (11, 6)):
+        t.met(x, y, "creme", 1)
+    t.rect(1, 13, 3, 15, "creme", 3)
+    return t
+
+
+def a_rideau(fond):
+    t = fond.copie()
+    g = rnd(77)
+    for _ in range(70):
+        t.met(g.randrange(16), g.randrange(16), "or", g.choice((2, 3, 4)))
+    return t
+
+
+def a_fige(fond):
+    """Un habitant figé dans le temps, couvert d'une fine couche de sable doré."""
+    t = fond.copie()
+    t.rect(6, 1, 9, 4, "pales", 2)
+    t.rect(5, 5, 10, 11, "pales", 1)
+    t.rect(4, 6, 4, 10, "pales", 1); t.rect(11, 5, 12, 7, "pales", 1)
+    t.rect(6, 12, 7, 15, "pales", 0); t.rect(9, 12, 9, 15, "pales", 0)
+    for (x, y) in ((7, 2), (6, 7), (9, 9)):
+        t.met(x, y, "or", 3)
+    return t
+
+
+def a_palmier(fond):
+    t = fond.copie()
+    for y in range(6, 16):
+        t.met(7 + (y % 3 == 0), y, "bois", 2 if y % 2 else 3)
+    for k in range(7):
+        t.met(7 - k, 5 + k // 2, "feuille", 4); t.met(8 + k, 5 + k // 2, "feuille", 4)
+        t.met(7 - k // 2, 4 - k // 3, "feuille", 5); t.met(8 + k // 2, 4 - k // 3, "feuille", 5)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -2458,11 +2723,53 @@ def main():
     tuiles["O_ARC_H"], tuiles["O_ARC_V"] = o_arc(False, OS), o_arc(True, OS)
     tuiles["O_SENTINELLE"] = o_sentinelle(OS)
     tuiles["O_BLE"] = o_ble()
+    # Monde 7 : Bastion des Remparts
+    VP = v_pave(0)
+    tuiles["V_PAVE_1"], tuiles["V_PAVE_2"] = VP, v_pave(1)
+    tuiles["V_MUR_FACE"], tuiles["V_MUR_DESSUS"] = v_mur_face(), v_mur_dessus()
+    tuiles["V_CRENEAU"] = v_creneau()
+    tuiles["V_BORNE"], tuiles["V_BORNE_ON"] = v_borne(False, VP), v_borne(True, VP)
+    tuiles["V_HERSE"] = v_herse(VP)
+    tuiles["V_BRECHE"] = v_breche(VP)
+    tuiles["V_ETENDARD"] = v_etendard(VP)
+    tuiles["V_TOIT"] = teinter(toit(False), {"toit": "fer"})
+    tuiles["V_TOIT_BAS"] = teinter(toit(True), {"toit": "fer"})
+    tuiles["V_TENTE"] = v_tente(VP)
+    tuiles["V_LIT_SOIN"] = v_lit_soin()
+    tuiles["V_SOLDAT"] = v_soldat(VP)
+    # Monde 8 : Ruines du Sablier
+    AD, AS = a_dalle(0), a_sable(0)
+    tuiles["A_DALLE_1"], tuiles["A_DALLE_2"] = AD, a_dalle(2)
+    tuiles["A_SABLE_1"], tuiles["A_SABLE_2"] = AS, a_sable(1)
+    tuiles["A_MUR_FACE"], tuiles["A_MUR_DESSUS"] = a_mur_face(), a_mur_dessus()
+    tuiles["A_MOUVANT_1"], tuiles["A_MOUVANT_2"] = a_mouvant(0), a_mouvant(1)
+    tuiles["A_SCEAU"] = a_sceau(AD)
+    tuiles["A_SABLIER"], tuiles["A_SABLIER_ON"] = a_sablier(False, AD), a_sablier(True, AD)
+    tuiles["A_COLONNE"] = a_colonne(AS)
+    tuiles["A_RIDEAU"] = a_rideau(AD)
+    tuiles["A_FIGE"] = a_fige(AD)
+    tuiles["A_PALMIER"] = a_palmier(AS)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 
-    if len(NOMS) > 224:
-        raise SystemExit("trop de tuiles : %d (224 au maximum en mémoire vidéo)" % len(NOMS))
+    # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent
+    # les mêmes cases de la mémoire vidéo ; le jeu charge la banque du lieu.
+    communes = {"R_EAU_1", "R_EAU_2", "S_ROCHER", "S_PLAQUE", "S_PLAQUE_ROCHER"}
+    prefixes = BANQUES_PREFIXES
+    banques = {}
+    for n in NOMS:
+        for theme, pre in prefixes.items():
+            if n.startswith(pre) and n not in communes:
+                banques.setdefault(theme, []).append(n)
+    nb_communes = len(NOMS) - sum(len(v) for v in banques.values())
+    plus_grande = max(len(v) for v in banques.values())
+    if nb_communes + plus_grande > 224:
+        raise SystemExit("trop de tuiles : %d communes + %d (banque) > 224" % (nb_communes, plus_grande))
+    with open(os.path.join(RACINE, "graphismes", "decors_banques.txt"), "w") as f:
+        for theme, v in banques.items():
+            f.write(theme + " " + " ".join("T_" + n for n in v) + "\n")
+    print("banques :", nb_communes, "tuiles communes +", plus_grande, "au plus par thème ;",
+          ", ".join("%s %d" % (t, len(v)) for t, v in banques.items()))
     manquantes = [n for n in NOMS if n not in tuiles]
     if manquantes:
         raise SystemExit("tuiles manquantes : %s" % manquantes)

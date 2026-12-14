@@ -1,0 +1,24 @@
+# Monde 7 — Bastion des Remparts — Armurerie : 17. Intérieur — l'armurerie de la ville
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Armurerie ; 8 ; 10
+lieu: Remparts — Armurerie
+theme remparts
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 remparts_ville_haute armurerie_ville
+pnj armuriere P_HABITANT 8 4 bas parler vr_armuriere
+panneau 3 3 vr_ratelier
+coffre armu1 14 8 vr_coffre_pain Pain de forgeron
+
+== grille
+################
+################
+#mmmmmmmmmmmmmm#
+#mmXXmmmmmmTTmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#ommmmmmmmmmmmm#
+#mmmmmmmmmmmmmc#
+#mmmmmmmmmmmmmm#
+########O#######

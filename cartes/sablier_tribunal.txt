@@ -1,0 +1,28 @@
+# Monde 8 — Ruines du Sablier — Salle du Jugement : 21. Intérieur — la Salle du Jugement
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Salle du Jugement ; 11 ; 14
+lieu: Sablier — Salle du Jugement
+theme sablier
+ambiance poussiere
+au_chargement sb_tribunal_ev
+entree dehors 11 13 haut
+sortie 11 14 sablier_cour_echos tribunal
+panneau 3 6 sb_statue_juge
+coffre tribunal1 20 12 sb_coffre_champignon Champignon doré
+
+== grille
+######################
+######################
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMddddddddddddMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMsMMMsMMMMMMsMMMsMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMgMMgMMgMMgMMgMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#SMMMMMMMMMMMMMMMMMMc#
+#MMMMMMMMMMMMMMMMMMMM#
+###########O##########

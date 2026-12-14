@@ -1,0 +1,40 @@
+# Monde 7 — Bastion des Remparts — Lices : 5. Les Lices
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Lices ; 13 ; 19
+lieu: Remparts — Lices
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_lices_ev
+entree faubourg 24 10 gauche
+sortie 25 9 remparts_faubourg lices
+sortie 25 10 remparts_faubourg lices
+entree ronde_ouest 13 1 bas
+sortie 12 0 remparts_ronde_ouest lices
+sortie 13 0 remparts_ronde_ouest lices
+pnj instructeur P_HABITANT 12 9 bas parler vr_instructeur
+panneau 8 7 vr_mannequin
+coffre lices1 2 17 vr_coffre_pain Pain de forgeron
+rencontre 15 11 soldats
+
+== grille
+############,,############
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,BBBBBBBB,,BBBBBBBB,,,#
+#,X,B................B,,,#
+#,,,B................B,,,#
+#,X,B...X........X...B,X,#
+#,,,B................B,,,#
+#,,,,................,,,,,
+#,X,,................,,,,,
+#,,,B................B,,,#
+#,,,B...X........X...B,,,#
+#,,,B................B,,,#
+#,,,B................B,,,#
+#,,,BBBBBBBB,,BBBBBBBB,X,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,c,,,,,,,,o,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

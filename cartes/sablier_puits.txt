@@ -1,0 +1,36 @@
+# Monde 8 — Ruines du Sablier — Puits des Heures : 23. Le Puits des Heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Puits des Heures ; 11 ; 17
+lieu: Sablier — Puits des Heures
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_puits_ev
+entree quartier_nord 1 9 droite
+sortie 0 8 sablier_quartier_nord puits
+sortie 0 9 sablier_quartier_nord puits
+entree galeries 10 13 bas
+sortie 10 12 sablier_galeries puits
+coffre puits1 20 16 sb_coffre_datte Datte dorée
+rencontre 15 13 scarabees
+panneau 3 3 sb_puits_inscription
+
+== grille
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,~~~~~~,,,,,,,#
+#,,,,,,,~~~~~~,,,,,,,#
+,,,,,,,,~~~~~~,,,,,,,#
+,,,,,,,,~~~~~~,,,,,,,#
+#,,,,,,,~~~~~~,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,Y,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,c#
+######################

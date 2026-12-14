@@ -1,0 +1,41 @@
+# Monde 8 — Ruines du Sablier — Arènes : 22. Les Arènes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Arènes ; 14 ; 21
+lieu: Sablier — Arènes
+theme sablier
+exterieur
+ambiance poussiere
+au_chargement sb_arenes_ev
+entree cour_echos 1 11 droite
+sortie 0 10 sablier_cour_echos arenes
+sortie 0 11 sablier_cour_echos arenes
+coffre arenes1 13 5 sb_coffre_plume Plume de vent
+provoc champion 13 8 sb_provoc_champion
+si provoc_champion tuile 13 8 ,
+coffre arenes2 26 20 sb_coffre_datte Datte dorée
+rencontre 9 14 heures
+rencontre 18 14 ruines
+
+== grille
+############################
+#..........................#
+#..........................#
+#...####################...#
+#...#,,,,,,,###,,,,,,,,#...#
+#...#,,,,,,,#c#,,,,,,,,#...#
+#...#,,,,,,,#,#,,,,,,,,#...#
+#...#,,,,,,,#,#,,,,,,,,#...#
+#...#,,,,,,,,|,,,,,,,,,#...#
+#...,,,,,,,,,,,,,,,,,,,#...#
+....,,,,,,,,,,,,,,,,,,,#...#
+....,,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...#,,,,,,,,,,,,,,,,,,#...#
+#...####################...#
+#..........................#
+#.........................c#
+############################

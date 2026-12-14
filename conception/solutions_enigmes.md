@@ -99,3 +99,40 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 
 ## Quête du seau
 - Le Seau de cuivre est dans un coffre au fond du Puits sec (derrière la sentinelle des Champs secs). Le rapporter à Gédéon : Bouillon de pluie + Plume de vent.
+
+# Monde 7 — Bastion des Remparts (v0.23, PROPOSITION)
+
+## Bornes d'égide (Elior, mini-jeu « Bouclier »)
+- Placer le bouclier dans le couloir où tombe le trait d'ombre (toucher le couloir, ou gauche/droite). Arrêter 8 traits ; un trait raté en retire un.
+- Six bornes : Camp des Ombres, Brèche du Nord, Chemin de ronde est, Jardin des Remparts, Rempart du Sud, Cour de la Citadelle.
+- Porte du Milieu : 3 bornes et les 2 feux de guet (chemin de ronde ouest, haut de la tour de guet). Pont-levis : 5 bornes et l'étendard hissé, puis parler à Ysolde. Porte du donjon : la 6e borne.
+
+## Étendard
+- Visiter l'atelier de Mabel, puis parler à la marchande de tissus (marché) : Drap rouge. Le Fil d'argent est dans l'aqueduc, derrière l'éboulis (Soren). Revenir chez Mabel : Elior coud l'étendard ; le hisser sur le grand mât de la Ville Haute.
+
+## Rochers et leviers
+- **Douves** : pousser le rocher (18,16) vers le bas jusqu'à la plaque (18,19) : la grille de l'aqueduc s'ouvre.
+- **Hall des Boucliers** : pousser (6,11) vers le haut jusqu'à (6,8), et (19,14) vers le haut jusqu'à (19,8).
+- **Salle des Herses** : leviers dans l'ordre 3, 1, 4, 2 (de gauche à droite).
+- **Escalier des Guetteurs** : Kaël relie les deux portails, Léo allume les deux feux.
+
+## Devinettes (k1 à k3 ; les 3 donnent le Ruban de Lise)
+- k1 (tavernier) : Une promesse. — k2 (stèle des Archives) : L'ombre. — k3 (sergent, caserne) : Un mur.
+
+# Monde 8 — Ruines du Sablier (v0.23, PROPOSITION)
+
+## Sceaux du temps (Angel, mini-jeu « Sceaux »)
+- Anneau rouge : magie démoniaque (bouton Rouge ou L). Anneau orange : magie angélique (bouton Orange ou R). 6 anneaux ; une erreur ou un retard en retire un.
+- Sceaux : Porte des Heures, les trois sabliers (Marché, Artisans, Jardins), le grand sceau du palais.
+
+## Sabliers et chemins
+- **Artisans** : la porte de la cour s'ouvre avec la Clé de l'horloger, au fond des Galeries profondes (pousser le rocher (3,5) vers le bas sur la plaque (3,7)).
+- **Jardins** : Élina soigne les deux palmiers : le rideau de sable tombe.
+- **Canal sec** : Noam apaise les deux ombres : le chemin de la Cour des Échos s'ouvre.
+- **Place des Cadrans** : les trois sabliers ouvrent le chemin du palais.
+- **Bains** : pousser (9,10) vers le bas sur (9,12) : la réserve s'ouvre.
+- **Salle du Sable** : pousser (5,12) vers le haut jusqu'à (5,9), et (20,13) vers le haut jusqu'à (20,9).
+- **Salle du Mécanisme** : leviers dans l'ordre 2, 4, 1, 3 (de gauche à droite).
+
+## Devinettes (m1 à m3 ; les 3 donnent le Grain d'éternité, sur l'étagère de Sélim)
+- m1 (Sélim) : Le temps. — m2 (bibliothécaire, après le 3e sablier) : Un livre. — m3 (Ozias, après le 2e sablier) : Une horloge.

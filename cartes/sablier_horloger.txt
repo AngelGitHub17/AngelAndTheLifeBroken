@@ -1,0 +1,27 @@
+# Monde 8 — Ruines du Sablier — Atelier de l'horloger : 12. Intérieur — l'atelier de l'horloger
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Atelier de l'horloger ; 8 ; 10
+lieu: Sablier — Atelier de l'horloger
+theme sablier
+ambiance poussiere
+entree dehors 8 9 haut
+sortie 8 10 sablier_artisans horloger
+si sceau_s2 tuile 8 4 ,
+si sceau_s2 pnj ozias P_HABITANT 8 4 bas evenement sb_ozias_ev
+si_pas sceau_s2 panneau 8 4 sb_fige
+panneau 2 3 sb_etabli
+panneau 10 3 sb_horloges
+coffre horloger1 13 8 sb_coffre_champignon Champignon doré
+
+== grille
+################
+################
+#mmmmmmmmmmmmmm#
+#mTTTTmmmmhmhmm#
+#mmmmmmm|mmmmmm#
+#mmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#
+#emmmmmmmmmmmme#
+#mmmmmmmmmmmmcm#
+#mmmmmmmmmmmmmm#
+########O#######

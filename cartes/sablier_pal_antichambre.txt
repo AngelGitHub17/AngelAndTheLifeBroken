@@ -1,0 +1,31 @@
+# Monde 8 — Ruines du Sablier — Palais — Antichambre : 31. Donjon 5 — L'Antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Palais — Antichambre ; 11 ; 15
+lieu: Sablier — Palais — Antichambre
+theme sablier
+ambiance poussiere
+au_chargement sb_antich_ev
+entree pal_mecanisme 11 14 bas
+sortie 11 13 sablier_pal_mecanisme pal_antichambre
+examiner 11 5 sb_porte_coeur_ev
+si sb_porte_coeur tuile 11 5 O
+entree pal_coeur 11 4 bas
+sortie 11 3 sablier_pal_coeur pal_antichambre
+
+== grille
+######################
+######################
+######################
+###########Y##########
+###########,##########
+###########D##########
+#MMMMMMMMMMMMMMMMMMMM#
+#MSMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMgMMgMMMMMMgMMgMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMYMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+######################

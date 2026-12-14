@@ -1,0 +1,37 @@
+# Monde 8 — Ruines du Sablier — Galeries de sable : 24. Les Galeries de sable
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Galeries de sable ; 14 ; 19
+lieu: Sablier — Galeries de sable
+theme sablier
+ambiance poussiere
+au_chargement sb_galeries_ev
+entree galeries_profondes 26 10 gauche
+sortie 27 9 sablier_galeries_profondes galeries
+sortie 27 10 sablier_galeries_profondes galeries
+entree puits 3 18 bas
+sortie 3 17 sablier_puits galeries
+coffre gal1 10 5 sb_coffre_champignon Champignon doré
+rencontre 17 10 scarabees
+rencontre 10 14 tourbillons
+
+== grille
+############################
+############################
+############################
+############################
+#,,,,,##,,,,,,,,,,,,##,,,,,#
+#,,,,,##,,c,,,;,,,,,##,,,,,#
+#,,,,,##,,,,,,,,,,,,##,,,,,#
+#,,,,,##,,,,,##,,,,,##,,,;,#
+#,,,,,##,,,,,##,,,,,##,,,,,#
+#,,,,,##'''''##,,,,,##,,,,,,
+#,,,,,##,,,,,##,,,,,##,,,,,,
+#,,;,,##,,,,,##,,,,,##,,,,,#
+#,,,,,##,,,,,##,,,,,##,,,,,#
+#,,,,,##,,,,,##,,,,,##,,,,,#
+#,,,,,##,,,,,##,,,,,##,;,,,#
+#,,,,,,,,;,,,##,,;,,,,,,,,,#
+#,,,,,,,,,,,,##,,,,,,,,,,,,#
+#,,Y,,,,,,,,,##,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

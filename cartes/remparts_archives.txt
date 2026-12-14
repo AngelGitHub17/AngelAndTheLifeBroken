@@ -1,0 +1,30 @@
+# Monde 7 — Bastion des Remparts — Archives de l'Égide : 23. Intérieur — les Archives de l'Égide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Archives de l'Égide ; 10 ; 13
+lieu: Remparts — Archives de l'Égide
+theme remparts
+ambiance poussiere
+entree dehors 10 12 haut
+sortie 10 13 remparts_ruelles archives
+pnj archiviste P_HABITANT 10 4 bas parler vr_archiviste
+panneau 9 4 vr_livre_egide
+panneau 3 5 vr_livre_gardiens
+panneau 12 8 vr_livre_siege
+examiner 16 5 vr_stele_archives_ev
+coffre archives1 18 11 vr_coffre_plume Plume de vent
+
+== grille
+####################
+####################
+#eMMeMMeMMeMMeMMeMM#
+#MMMMMMMMMMMMMMMMMM#
+#MMMMMMMMdMMMMMMMMM#
+#MMeeeeeMMMMeeeeeMM#
+#MMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMM#
+#MMeeeeeMMMMeeeeeMM#
+#MMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMc#
+#MMMMMMMMMMMMMMMMMM#
+##########O#########

@@ -1,0 +1,29 @@
+# Monde 8 — Ruines du Sablier — Bains : 10. Intérieur — les Bains d'Ammaré
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Bains ; 11 ; 13
+lieu: Sablier — Bains
+theme sablier
+ambiance poussiere
+entree dehors 11 12 haut
+sortie 11 13 sablier_marche bains
+plaques bains sb_plaque_bains
+sol_rocher M
+si plaques_bains tuile 4 11 O
+coffre bains1 2 11 sb_coffre_plume Plume de vent
+panneau 3 3 sb_bains_mosaique
+
+== grille
+######################
+######################
+#MMMMMMMMMMMMMMMMMMMM#
+#MMpMMMMMMMMMMMMMMpMM#
+#MMM%%%%%%%%%%%%%%MMM#
+#MMM%%%%%%%%%%%%%%MMM#
+#MMM%%%%%%%%%%%%%%MMM#
+#MMM%%%%%%%%%%%%%%MMM#
+#MMM%%%%%%%%%%%%%%MMM#
+#####MMMMMMMMMMMMMpMM#
+#MMM#MMMM0MMMMMMMMMMM#
+#McMDMMMMMMMMMMMMMMMM#
+#MMM#MMMM9MMMMMMMMMMM#
+###########O##########

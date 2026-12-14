@@ -1,0 +1,26 @@
+# Monde 7 — Bastion des Remparts — Tour de guet : 10. Intérieur — la Tour de guet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Tour de guet ; 7 ; 11
+lieu: Remparts — Tour de guet
+theme remparts
+ambiance poussiere
+entree dehors 7 10 haut
+sortie 7 11 remparts_ronde_ouest tour_guet
+brasero guet2 6 4 vr_feu_guet
+si brasero_guet2 tuile 6 4 >
+coffre tour1 11 8 vr_coffre_ration Ration du rempart
+panneau 2 8 vr_tour_caisses
+
+== grille
+##############
+##############
+#mommmmmmmmom#
+#mmmmmmmmmmmm#
+#mmmmm<mmmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#mXmmmmmmmmcm#
+#mmmmmmmmmmmm#
+#mmmmmmmmmmmm#
+#######O######

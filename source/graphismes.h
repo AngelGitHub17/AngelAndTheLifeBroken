@@ -39,6 +39,7 @@ void lumiere_lieu(int r, int g, int b);
 
 // Animation des couleurs des décors (torches, barrières, runes, cristaux)
 void decors_animer(int temps);
+void decors_banque(int theme);   // v0.23 : tuiles du thème du lieu
 
 
 

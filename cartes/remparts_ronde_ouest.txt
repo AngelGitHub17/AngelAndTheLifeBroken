@@ -1,0 +1,34 @@
+# Monde 7 — Bastion des Remparts — Chemin de ronde ouest : 8. Le Chemin de ronde ouest
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Chemin de ronde ouest ; 15 ; 13
+lieu: Remparts — Chemin de ronde ouest
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_ronde_o_ev
+entree lices 15 12 haut
+sortie 14 13 remparts_lices ronde_ouest
+sortie 15 13 remparts_lices ronde_ouest
+entree tour_guet 22 5 bas
+sortie 22 4 remparts_tour_guet dehors
+brasero guet1 5 5 vr_feu_guet
+si brasero_guet1 tuile 5 5 >
+pnj guetteur_o P_HABITANT 12 6 bas parler vr_guetteur_ouest
+coffre ronde1 27 11 vr_coffre_bouillon Bouillon de pluie
+rencontre 18 9 corbeaux_guet
+
+== grille
+##############################
+##############################
+##############################
+##############################
+######################O#######
+#,,,,<,,,,,,,,,,,,,,,,,,,,,,,#
+#,o,,,,,,,,,,,,,',,,,,,,,,,',#
+#,,,,,,,,,,,,,,,,,,,,,,,o,,,,#
+#,,,,,,,,,,o,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~,,,,,,,,,,,,,o,,,,,#
+#~~~~~~~~~,,,,,,,,,,,,,,,,,c,#
+#~~~~~~~~~,,,,,,,,,,,,,,,,,,,#
+##############,,##############

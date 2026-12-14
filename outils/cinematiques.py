@@ -1715,6 +1715,301 @@ CINEMATIQUES += [
 
 
 # --------------------------------------------------------------------------
+# v0.23 : souvenirs (sépia) — mondes 7 et 8 (PROPOSITION)
+# --------------------------------------------------------------------------
+def sepia(fn):
+    """Un souvenir : l'image d'origine, en sépia, bords assombris."""
+    def f():
+        sc, opts = fn()
+        im = sc.t.img
+        r, g, b, a = im.split()
+        lum = Image.merge("RGB", (r, g, b)).convert("L")
+        sr = lum.point(lambda v: min(255, int(v * 1.05 + 28)))
+        sg = lum.point(lambda v: min(255, int(v * 0.86 + 14)))
+        sb = lum.point(lambda v: min(255, int(v * 0.62 + 4)))
+        sep = Image.merge("RGBA", (sr, sg, sb, a))
+        sc.t.img = Image.blend(im, sep, 0.82)
+        vignette(sc.t, 0.6)
+        opts = dict(opts)
+        opts["particules"] = PART_POUSSIERE
+        return sc, opts
+    return f
+
+
+def buste(t, nom, expr, cx, larg, tenue=None):
+    b = PO.portrait(PERSO[nom], expr, 0, 0, k=8, cadrage=(6, 6, 94, 100), taille="rgba",
+                    fond_fn=lambda tt: None, tenue_force=tenue)
+    haut_b = larg * 94 / 88
+    y0 = H - haut_b + 2
+    b = b.resize((int(larg * t.k), int(haut_b * t.k)), Image.LANCZOS)
+    t.img.paste(b, (int((cx - larg / 2) * t.k), int(y0 * t.k)), b)
+
+
+def flash_bar():
+    """Le défi de boisson : la rencontre d'Angel et d'Elior, dans un bar (fiche d'Elior §10).
+    Le décor du bar est une PROPOSITION ; Angel a ici sa forme masculine."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 40, 30), (140, 86, 50), 0, H), plein)
+    # étagères et bouteilles
+    rnd = random.Random(81)
+    for y in (30, 62):
+        t.forme([(0, y), (W, y), (W, y + 4), (0, y + 4)], (60, 36, 24), contour=None)
+        x = 4
+        while x < W - 6:
+            hb = rnd.uniform(14, 24)
+            c = rnd.choice(((90, 140, 80), (140, 60, 40), (200, 170, 90), (80, 90, 150)))
+            t.forme([(x, y), (x + 6, y), (x + 6, y - hb + 6), (x + 4, y - hb), (x + 2, y - hb), (x, y - hb + 6)],
+                    c, contour=(30, 20, 16), ep=0.4, opacite=0.9)
+            x += rnd.uniform(9, 14)
+    # lampes
+    for x in (60, 196):
+        lamp = ellipse_pts(x, 14, 10, 6, 16)
+        t.forme(lamp, (255, 210, 130), contour=None)
+        t.lueur(lamp, (255, 170, 80), 18, 0.8)
+    # les deux (bustes)
+    buste(t, "Angel (démon)", "sourire", 76, 126)
+    buste(t, "Elior", "sourire", 184, 120)
+    # le comptoir et la rangée de verres vides
+    t.forme([(0, 178), (W, 178), (W, H), (0, H)], (96, 56, 32), contour=(40, 24, 16), ep=0.8)
+    t.forme([(0, 175), (W, 175), (W, 180), (0, 180)], (130, 80, 46), contour=None)
+    for k in range(16):
+        x = 8 + k * 15.5
+        verre = [(x, 175), (x + 6, 175), (x + 7, 163), (x - 1, 163)]
+        t.forme(verre, (230, 240, 250), contour=(160, 170, 180), ep=0.4, opacite=0.45)
+        if k % 5 == 0:
+            t.forme([(x + 0.5, 175), (x + 5.5, 175), (x + 6, 171), (x, 171)], (230, 170, 60), contour=None, opacite=0.8)
+    vignette(t, 0.4)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def flash_mere():
+    """La mère d'Elior, paralysée et hospitalisée (fiche d'Elior §9). Elior est vu de dos ;
+    le visage de sa mère n'est pas montré (aucun détail inventé)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((214, 220, 226), (170, 180, 190), 0, H), plein)
+    # la fenêtre et sa lumière
+    fen = [(150, 20), (230, 20), (230, 100), (150, 100)]
+    t.forme(fen, (250, 246, 230), contour=(120, 120, 130), ep=1.0)
+    t.trait([(190, 20), (190, 100)], (120, 120, 130), 1.0)
+    t.trait([(150, 60), (230, 60)], (120, 120, 130), 1.0)
+    t.flou_couche([(130, 20), (240, 20), (200, 192), (60, 192)], (255, 246, 210), 6, 0.35)
+    # le lit
+    t.forme([(40, 120), (210, 120), (214, 160), (36, 160)], (236, 238, 244), contour=(140, 144, 160), ep=0.8)
+    t.forme([(36, 160), (214, 160), (214, 176), (36, 176)], (150, 156, 170), contour=(100, 104, 120), ep=0.6)
+    t.forme(ellipse_pts(70, 118, 26, 10, 20), (250, 250, 255), contour=(170, 170, 190), ep=0.6)
+    # la mère, endormie (cheveux, couverture)
+    t.forme(ellipse_pts(70, 112, 12, 9, 20), (150, 146, 150), contour=None)
+    t.forme([(84, 118), (200, 116), (206, 150), (84, 148)], (180, 200, 214), contour=(120, 140, 160), ep=0.6)
+    # une main posée sur la couverture
+    t.forme(ellipse_pts(132, 128, 6, 3, 12), (236, 206, 190), contour=None)
+    # Elior, debout près du lit, de dos
+    elior = dict(PERSO["Elior"]); elior["_coiffure"] = "long"
+    silhouette_dos(t, 168, 200, 92, elior, "eleve", rim=(255, 240, 210))
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+# --------------------------------------------------------------------------
+# v0.23 : Monde 7, le Bastion des Remparts (PROPOSITION)
+# --------------------------------------------------------------------------
+def haute_garde(t, sc, W, rnd, egide):
+    """La ville fortifiée sur sa colline : trois enceintes, la citadelle au sommet."""
+    colline = [(-4, 192), (-4, 150), (60, 130), (W / 2, 110), (W - 60, 130), (W + 4, 150), (W + 4, 192)]
+    m = t.forme(lisse_ouvert(colline, 8) + [(W + 4, 192)], (70, 80, 66), contour=None)
+    t.poser(t.couche_degrade((90, 100, 80), (30, 34, 30), 110, 192), m, 0.8)
+    pierre, pierre_o = (150, 150, 164), (90, 90, 106)
+    for (r, y, h) in ((118, 150, 16), (84, 128, 18), (50, 106, 20)):
+        cx = W / 2
+        mur = [(cx - r, y), (cx + r, y), (cx + r, y - h), (cx - r, y - h)]
+        mm = t.forme(mur, pierre, contour=(40, 40, 50), ep=0.6)
+        t.poser(t.couche_degrade(pierre, pierre_o, y - h, y), mm, 0.6)
+        for x in range(int(cx - r), int(cx + r), 6):                 # créneaux
+            t.forme([(x, y - h), (x + 3, y - h), (x + 3, y - h - 3), (x, y - h - 3)], pierre, contour=None)
+        for s in (-1, 1):                                            # tours
+            tx = cx + s * r
+            t.forme([(tx - 6, y + 2), (tx + 6, y + 2), (tx + 6, y - h - 10), (tx - 6, y - h - 10)], pierre_o,
+                    contour=(40, 40, 50), ep=0.6)
+            t.forme([(tx - 8, y - h - 10), (tx + 8, y - h - 10), (tx, y - h - 22)], (70, 74, 90), contour=None)
+    # la citadelle
+    t.forme([(W / 2 - 16, 86), (W / 2 + 16, 86), (W / 2 + 16, 46), (W / 2 - 16, 46)], pierre,
+            contour=(40, 40, 50), ep=0.6)
+    t.forme([(W / 2 - 20, 46), (W / 2 + 20, 46), (W / 2, 26)], (70, 74, 90), contour=None)
+    # étendards rouges
+    for x in (W / 2 - 84, W / 2 + 84, W / 2):
+        y0 = 104 if x != W / 2 else 26
+        t.trait([(x, y0), (x, y0 - 18)], (60, 40, 30), 0.8)
+        t.forme([(x, y0 - 18), (x + 10, y0 - 15), (x, y0 - 11)], (190, 40, 50), contour=None)
+    # la Grande Égide (dôme)
+    pts = [(W / 2 + 130 * math.cos(a), 150 - 130 * math.sin(a)) for a in [i * math.pi / 40 for i in range(41)]]
+    if egide:
+        t.trait(pts, (150, 240, 190), 2.2)
+        t.trait(pts, (220, 255, 230), 0.8)
+        for k in range(18):                                          # runes
+            a = rnd.uniform(0.2, math.pi - 0.2)
+            x, y = W / 2 + 128 * math.cos(a), 150 - 128 * math.sin(a)
+            mm = t.masque(ellipse_pts(x, y, 1.6, 1.6, 8))
+            t.poser(t.couche_unie((250, 230, 140)), mm)
+            sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    else:
+        for i in range(0, 40, 2):                                    # l'égide en lambeaux
+            if rnd.random() < 0.45:
+                t.trait(pts[i:i + 2], (150, 120, 220), 0.6)
+
+
+def remparts_siege():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(91)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((40, 30, 70), (150, 100, 130), 0, 150), plein)
+    haute_garde(t, sc, W, rnd, egide=False)
+    # l'armée d'ombres, au premier plan
+    for k in range(60):
+        x, y = rnd.uniform(0, W), rnd.uniform(166, 190)
+        h = rnd.uniform(10, 16)
+        t.forme([(x - 3, y), (x + 3, y), (x + 2, y - h), (x - 2, y - h)], (20, 12, 30), contour=None)
+        t.forme(ellipse_pts(x, y - h - 2, 2.6, 2.6, 10), (20, 12, 30), contour=None)
+        for e in (-1, 1):
+            mm = t.masque(ellipse_pts(x + e, y - h - 2.4, 0.6, 0.5, 6))
+            t.poser(t.couche_unie((200, 130, 255)), mm)
+            sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.4)
+    return sc, dict(pan=1, particules=PART_OMBRES, pulse=2)
+
+
+def remparts_egide():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(92)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((110, 150, 210), (255, 210, 160), 0, 150), plein)
+    haute_garde(t, sc, W, rnd, egide=True)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
+
+
+# --------------------------------------------------------------------------
+# v0.23 : Monde 8, les Ruines du Sablier (PROPOSITION)
+# --------------------------------------------------------------------------
+def ammare(t, sc, W, rnd, temps_arrete, ancre=True):
+    """Ammaré : ruines de grès pâle, le palais au grand sablier."""
+    m = t.forme([(-4, 150), (W + 4, 150), (W + 4, 192), (-4, 192)], (230, 200, 140), contour=None)
+    t.poser(t.couche_degrade((240, 214, 160), (170, 130, 80), 150, 192), m, 0.8)
+    gres, gres_o = (226, 204, 160), (170, 140, 100)
+    for k in range(10):                                               # maisons en ruine
+        x = rnd.uniform(0, W)
+        h = rnd.uniform(14, 34)
+        w = rnd.uniform(16, 30)
+        haut = [(x, 152), (x + w, 152), (x + w, 152 - h + rnd.uniform(0, 8)), (x + w * 0.6, 152 - h),
+                (x + w * 0.3, 152 - h + rnd.uniform(2, 10)), (x, 152 - h + 4)]
+        mm = t.forme(haut, gres, contour=(110, 86, 60), ep=0.5)
+        t.poser(t.couche_degrade(gres, gres_o, 152 - h, 152), mm, 0.6)
+    # le palais et sa tour au sablier
+    px = W * 0.5
+    t.forme([(px - 50, 152), (px + 50, 152), (px + 46, 100), (px - 46, 100)], gres, contour=(110, 86, 60), ep=0.6)
+    t.forme([(px - 14, 100), (px + 14, 100), (px + 12, 40), (px - 12, 40)], gres, contour=(110, 86, 60), ep=0.6)
+    hg = [(px - 10, 22), (px + 10, 22), (px + 1.5, 32), (px + 10, 42), (px - 10, 42), (px - 1.5, 32)]
+    t.forme(hg, (200, 230, 240), contour=(120, 100, 60), ep=0.6, opacite=0.85)
+    t.forme([(px - 7, 40), (px + 7, 40), (px, 33)], (240, 200, 90), contour=None)
+    if not temps_arrete:
+        t.trait([(px, 30), (px, 39)], (240, 200, 90), 0.6)
+    if ancre:
+        cristal = [(px, 6), (px + 5, 13), (px + 2, 19), (px - 2, 19), (px - 5, 13)]
+        t.forme(cristal, (24, 14, 36), contour=(170, 120, 255), ep=0.5)
+        t.lueur(cristal, (110, 50, 170), 4, 0.9)
+        sc.marquer_lueur(t.masque(cristal).filter(ImageFilter.MaxFilter(7)))
+    # le sable suspendu (le temps arrêté) ou qui retombe
+    for k in range(160 if temps_arrete else 80):
+        x, y = rnd.uniform(0, W), rnd.uniform(40, 150)
+        if temps_arrete:
+            t.ellipse(x, y, 0.7, 0.7, (240, 210, 140), contour=None, opacite=0.9)
+        else:
+            t.trait([(x, y), (x - 1, y + 4)], (240, 210, 140), 0.4)
+
+
+def sablier_ruines():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(101)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((150, 180, 220), (250, 220, 170), 0, 150), plein)
+    t.ellipse(260, 50, 14, 14, (255, 240, 200), contour=None)
+    ammare(t, sc, W, rnd, temps_arrete=True)
+    vignette(t, 0.3)
+    return sc, dict(pan=1, particules=PART_AUCUNE, pulse=1)
+
+
+def sablier_temps():
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(102)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((120, 90, 150), (255, 170, 100), 0, 150), plein)
+    t.ellipse(60, 120, 18, 18, (255, 220, 150), contour=None)
+    t.lueur(ellipse_pts(60, 120, 18, 18), (255, 160, 80), 14, 1.0)
+    ammare(t, sc, W, rnd, temps_arrete=False, ancre=False)
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def sablier_barriere():
+    """Au loin, la barrière d'ombre de Nox se déchire : un château apparaît (silhouette)."""
+    W = 256
+    sc = Scene(W, 3)
+    t = sc.t
+    rnd = random.Random(103)
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((30, 24, 50), (120, 80, 110), 0, 150), plein)
+    etoiles(t, 40, 80, graine=12)
+    m = t.forme([(-4, 150), (W + 4, 150), (W + 4, 192), (-4, 192)], (60, 50, 60), contour=None)
+    t.poser(t.couche_degrade((90, 70, 80), (20, 16, 24), 150, 192), m, 0.8)
+    # le château (silhouette seulement)
+    cx = W / 2
+    sil = [(cx - 40, 150), (cx - 40, 110), (cx - 30, 110), (cx - 30, 80), (cx - 22, 70), (cx - 14, 80),
+           (cx - 14, 100), (cx - 4, 100), (cx - 4, 60), (cx, 44), (cx + 4, 60), (cx + 4, 100), (cx + 14, 100),
+           (cx + 14, 84), (cx + 22, 74), (cx + 30, 84), (cx + 30, 110), (cx + 40, 110), (cx + 40, 150)]
+    t.forme(sil, (14, 10, 20), contour=None)
+    # la barrière qui se brise : un dôme d'ombre fendu
+    pts = [(cx + 100 * math.cos(a), 150 - 100 * math.sin(a)) for a in [i * math.pi / 30 for i in range(31)]]
+    for i in range(0, 30):
+        if rnd.random() < 0.6:
+            t.trait(pts[i:i + 2], (120, 60, 180), 1.2)
+    for k in range(24):
+        a = rnd.uniform(0.1, math.pi - 0.1)
+        r = rnd.uniform(70, 110)
+        x, y = cx + r * math.cos(a), 150 - r * math.sin(a)
+        t.forme([(x, y), (x + 4, y + 1), (x + 1, y + 5)], (90, 40, 140), contour=None, opacite=0.8)
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("remparts_siege", remparts_siege, "Monde 7 : Haute-Garde assiégée (PROPOSITION)"),
+    ("remparts_egide", remparts_egide, "Monde 7 : la Grande Égide se referme (PROPOSITION)"),
+    ("flash_bar", sepia(flash_bar), "Souvenir : la rencontre d'Angel et d'Elior, le défi de boisson"),
+    ("flash_mere", sepia(flash_mere), "Souvenir : Elior au chevet de sa mère"),
+    ("sablier_ruines", sablier_ruines, "Monde 8 : Ammaré, le temps arrêté (PROPOSITION)"),
+    ("sablier_temps", sablier_temps, "Monde 8 : le temps repart (PROPOSITION)"),
+    ("sablier_barriere", sablier_barriere, "Monde 8 : la barrière de Nox se déchire (PROPOSITION)"),
+    ("flash_trois", sepia(intro_trois), "Souvenir : Seth, Angel et Nox à l'École de Magie"),
+    ("flash_depart", sepia(intro_depart), "Souvenir : Angel quitte l'école"),
+    ("flash_exclusion", sepia(intro_exclusion), "Souvenir : Nox et Seth renvoyés"),
+    ("flash_nox_enferme", sepia(intro_nox_enferme), "Souvenir : Angel enferme Nox"),
+    ("flash_seth_enferme", sepia(intro_seth_enferme), "Souvenir : Seth en prison"),
+]
+
+
+# --------------------------------------------------------------------------
 # Conversion pour la DS : 224 couleurs pour l'image, 32 couleurs (224-255) pour
 # les lueurs qui pulseront dans le jeu
 # --------------------------------------------------------------------------

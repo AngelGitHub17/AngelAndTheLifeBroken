@@ -1,0 +1,36 @@
+# Monde 7 — Bastion des Remparts — Citadelle — Armurerie noire : 29. Donjon 3 — L'Armurerie noire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Citadelle — Armurerie noire ; 13 ; 19
+lieu: Remparts — Citadelle — Armurerie noire
+theme remparts
+ambiance poussiere
+au_chargement vr_armu_ev
+entree cit_herses 12 18 bas
+sortie 12 17 remparts_cit_herses cit_armurerie
+si_pas belier_vaincu rencontre 12 8 belier vr_belier_vaincu
+coffre armu_n1 23 17 vr_coffre_ration Ration du rempart
+coffre armu_n2 1 9 vr_coffre_plume Plume de vent
+entree cit_escalier 12 4 bas
+sortie 12 3 remparts_cit_escalier cit_armurerie
+
+== grille
+##########################
+##########################
+############,#############
+############Y#############
+############,#############
+############,#############
+############,#############
+############,#############
+############,#############
+#c,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,XX,,,,,,,,,,,,,XX,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,X,,,,,,,,,,,,,,,X,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,S,,,,,,,,,Y,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

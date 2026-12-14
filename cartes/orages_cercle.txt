@@ -16,10 +16,14 @@ sortie 13 0 orages_haut_tonnerre cercle
 sortie 14 0 orages_haut_tonnerre cercle
 sortie 0 9 orages_paratonnerres cercle
 sortie 0 10 orages_paratonnerres cercle
-sortie 17 13 basalte_col arrivee
-sortie 18 13 basalte_col arrivee
-sortie 17 14 basalte_col arrivee
-sortie 18 14 basalte_col arrivee
+si_pas ancre_6 sortie 17 13 basalte_col arrivee
+si_pas ancre_6 sortie 18 13 basalte_col arrivee
+si_pas ancre_6 sortie 17 14 basalte_col arrivee
+si_pas ancre_6 sortie 18 14 basalte_col arrivee
+si ancre_6 sortie 17 13 remparts_cercle arrivee
+si ancre_6 sortie 18 13 remparts_cercle arrivee
+si ancre_6 sortie 17 14 remparts_cercle arrivee
+si ancre_6 sortie 18 14 remparts_cercle arrivee
 panneau 6 11 or_borne_cercle
 coffre cercle_o 22 17 or_coffre_cercle Bouillon de pluie
 rencontre 11 8 etincelles

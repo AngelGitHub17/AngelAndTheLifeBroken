@@ -2226,3 +2226,670 @@ drapeau orages_fete_vue
 objet Pièce de cuivre de Tomas
 dialogue or_fin_partie
 # === fin du monde 6 (généré) ===
+
+# === Monde 7 : Bastion des Remparts (généré par outils/construire_remparts.py) ===
+== vr_borne_b1
+tuile 15 11 ?
+flash
+dialogue vr_borne_relevee
+drapeau premiere_borne
+dialogue vr_borne_premiere
+
+== vr_camp_ev
+si_pas vu_camp_ombres
+dialogue vr_camp_arrivee
+drapeau vu_camp_ombres
+
+== vr_provoc_ouest
+dialogue vr_provoc_ouest
+attendre 20
+dialogue vr_herse_ouest_ouvre
+tuile 12 3 ,
+tuile 13 3 ,
+drapeau porte_ouest_ouverte
+
+== vr_porte_ouest_ev
+si_pas vu_porte_ouest
+dialogue vr_porte_ouest_arrivee
+drapeau vu_porte_ouest
+
+== vr_faubourg_ev
+si_pas vu_faubourg
+dialogue vr_faubourg_arrivee
+drapeau vu_faubourg
+
+== vr_lices_ev
+si_pas vu_lices
+dialogue vr_lices_arrivee
+drapeau vu_lices
+
+== vr_marche_ev
+si_pas vu_marche
+dialogue vr_marche_arrivee
+drapeau vu_marche
+
+== vr_marchande_ev
+dialogue_selon drap_rouge_recu vr_marchande_merci vr_marchande
+arreter_si drap_rouge_recu
+arreter_si_pas atelier_vu
+dialogue vr_marchande_drap
+objet Drap rouge
+drapeau drap_rouge_recu
+
+== vr_roc_breche
+tuile 12 8 ,
+tuile 13 8 ,
+secousse 10
+dialogue vr_breche_degagee
+
+== vr_borne_b2
+tuile 12 11 ?
+flash
+dialogue vr_borne_relevee
+
+== vr_breche_ev
+si_pas vu_breche
+dialogue vr_breche_arrivee
+drapeau vu_breche
+
+== vr_ronde_o_ev
+si_pas vu_ronde_ouest
+dialogue vr_ronde_arrivee
+drapeau vu_ronde_ouest
+
+== vr_borne_b3
+tuile 24 6 ?
+flash
+dialogue vr_borne_relevee
+
+== vr_ronde_e_ev
+si_pas vu_ronde_est
+dialogue vr_ronde_arrivee
+drapeau vu_ronde_est
+
+== vr_feu_guet
+attendre 10
+flash
+dialogue_selon brasero_guet2 vr_feu_guet_2 vr_feu_guet_1
+
+== vr_milieu_ev
+arreter_si milieu_ouverte
+arreter_si_moins egide_b 3
+arreter_si_moins brasero_guet 2
+dialogue vr_milieu_ouvre
+tuile 10 4 ,
+tuile 11 4 ,
+tuile 12 4 ,
+tuile 13 4 ,
+flash
+drapeau milieu_ouverte
+
+== vr_ville_ev
+si_pas vu_ville_haute
+dialogue vr_ville_arrivee
+drapeau vu_ville_haute
+
+== vr_mat_ev
+dialogue_selon etendard_hisse vr_mat_hisse vr_mat
+arreter_si etendard_hisse
+arreter_si_pas_objet Étendard de Haute-Garde
+retirer_objet Étendard de Haute-Garde
+tuile 20 10 '
+flash
+dialogue vr_etendard_hisse
+drapeau etendard_hisse
+
+== vr_soin_ev
+dialogue vr_soin_un
+arreter_si_moins source_vrsoin 3
+arreter_si soins_hospice
+drapeau soins_hospice
+dialogue vr_soins_tous
+
+== vr_taverne_ev
+si_pas souvenir_bar
+attendre 20
+dialogue vr_defi
+cinematique flash_bar
+dialogue vr_souvenir_bar
+fin_cinematique
+dialogue vr_souvenir_bar_fin
+drapeau souvenir_bar
+
+== vr_tavernier_ev
+dialogue vr_tavernier
+arreter_si choix_k1
+dialogue vr_k1_question
+choix k1 3 Une épée|Un bouclier|Une promesse|Une clé
+dialogue_selon choix_k1 vr_k1_bravo bv_enigme_rate
+
+== vr_ysolde_ev
+dialogue_selon ysolde_confiance vr_ysolde_confiance vr_ysolde
+arreter_si ysolde_confiance
+arreter_si_moins egide_b 5
+arreter_si_pas etendard_hisse
+dialogue vr_ysolde_change
+drapeau ysolde_confiance
+
+== vr_mabel_ev
+drapeau atelier_vu
+dialogue_selon etendard_recousu vr_mabel_merci vr_mabel
+arreter_si etendard_recousu
+arreter_si_pas_objet Drap rouge
+arreter_si_pas_objet Fil d'argent
+retirer_objet Drap rouge
+retirer_objet Fil d'argent
+dialogue vr_elior_coud
+objet Étendard de Haute-Garde
+drapeau etendard_recousu
+
+== vr_lise_ev
+dialogue_selon etendard_recousu vr_lise_apres vr_lise
+arreter_si cadeau_lise
+arreter_si_moins choix_k 3
+dialogue vr_lise_cadeau
+objet Ruban de Lise
+drapeau cadeau_lise
+
+== vr_ruelles_ev
+si_pas vu_ruelles
+dialogue vr_ruelles_arrivee
+drapeau vu_ruelles
+
+== vr_borne_b4
+tuile 18 11 ?
+flash
+dialogue vr_borne_relevee
+
+== vr_jardin_ev
+si_pas vu_jardin
+dialogue vr_jardin_arrivee
+drapeau vu_jardin
+
+== vr_plaque_douves
+tuile 27 17 O
+dialogue vr_douves_grille
+
+== vr_douves_ev
+si_pas vu_douves
+dialogue vr_douves_arrivee
+drapeau vu_douves
+
+== vr_roc_aqueduc
+tuile 14 10 ,
+tuile 14 9 ,
+tuile 14 8 ,
+secousse 10
+dialogue vr_aqueduc_degage
+
+== vr_aqueduc_ev
+si_pas vu_aqueduc
+dialogue vr_aqueduc_arrivee
+drapeau vu_aqueduc
+
+== vr_stele_archives_ev
+dialogue vr_stele_archives
+arreter_si choix_k2
+dialogue vr_k2_question
+choix k2 2 La nuit|L'ombre|Le silence|Le vent
+dialogue_selon choix_k2 vr_k2_bravo bv_enigme_rate
+
+== vr_borne_b5
+tuile 7 7 ?
+flash
+dialogue vr_borne_relevee
+
+== vr_provoc_sud
+tuile 7 10 ,
+dialogue vr_provoc_sud
+
+== vr_sud_ev
+si_pas vu_rempart_sud
+dialogue vr_sud_arrivee
+drapeau vu_rempart_sud
+
+== vr_pont_ev
+si_pas vu_pont_levis
+dialogue vr_pont_arrivee
+drapeau vu_pont_levis
+
+== vr_borne_b6
+tuile 8 12 ?
+flash
+dialogue vr_borne_relevee
+tuile 13 5 O
+tuile 14 5 O
+dialogue vr_donjon_ouvert
+
+== vr_cour_ev
+si_pas vu_cour_citadelle
+dialogue vr_cour_arrivee
+drapeau vu_cour_citadelle
+
+== vr_plaques_hall
+tuile 12 6 O
+tuile 13 6 O
+flash
+dialogue vr_hall_ouvert
+
+== vr_hall_ev
+si_pas vu_hall_boucliers
+dialogue vr_hall_arrivee
+drapeau vu_hall_boucliers
+
+== vr_herses_ev
+si_pas vu_salle_herses
+dialogue vr_herses_arrivee
+drapeau vu_salle_herses
+
+== vr_belier_vaincu
+dialogue vr_belier_battu
+objet Clé de la Citadelle
+drapeau belier_vaincu
+
+== vr_armu_ev
+si_pas vu_armurerie_noire
+dialogue vr_armu_arrivee
+drapeau vu_armurerie_noire
+
+== vr_feu_escalier
+attendre 10
+flash
+arreter_si_moins brasero_esc 2
+tuile 12 5 O
+dialogue vr_escalier_eclaire
+drapeau escalier_eclaire
+
+== vr_escalier_ev
+si_pas vu_escalier_guetteurs
+dialogue vr_escalier_arrivee
+drapeau vu_escalier_guetteurs
+
+== vr_porte_citadelle
+arreter_si vr_porte_citadelle
+dialogue vr_porte_cle
+arreter_si_pas_objet Clé de la Citadelle
+retirer_objet Clé de la Citadelle
+tuile 11 5 O
+drapeau vr_porte_citadelle
+dialogue vr_porte_cle_ouverte
+
+== vr_chapelle_ev
+si_pas vu_chapelle_egide
+dialogue vr_veillee
+drapeau vu_chapelle_egide
+
+== vr_sommet_ev
+si_pas vu_sommet_donjon
+dialogue vr_sommet_arrivee
+drapeau vu_sommet_donjon
+
+== vr_briseur_vaincu
+dialogue vr_briseur_battu
+secousse 20
+flash
+tuile 11 3 -
+drapeau ancre_7
+cinematique remparts_egide
+dialogue vr_egide_revient
+fin_cinematique
+dialogue vr_ancre_detruite
+flash
+aller remparts_ville_haute porte_milieu
+
+== vr_ysolde_fete
+dialogue_selon remparts_fete_vue vr_ysolde_apres vr_fete
+arreter_si remparts_fete_vue
+drapeau remparts_fete_vue
+objet Insigne de la Garde
+dialogue vr_fin_partie
+
+== vr_arrivee
+si_pas vu_remparts
+attendre 20
+cinematique remparts_siege
+dialogue vr_arrivee_cine
+fin_cinematique
+dialogue vr_arrivee
+drapeau vu_remparts
+
+== vr_guerisseuse_ev
+dialogue_selon soins_hospice vr_guerisseuse_merci vr_guerisseuse
+
+== vr_agathe_ev
+arreter_si_pas soins_hospice
+dialogue_selon souvenir_mere vr_agathe_apres vr_agathe
+arreter_si souvenir_mere
+cinematique flash_mere
+dialogue vr_souvenir_mere
+fin_cinematique
+dialogue vr_souvenir_mere_fin
+drapeau souvenir_mere
+
+== vr_sergent_ev
+dialogue vr_sergent
+arreter_si choix_k3
+dialogue vr_k3_question
+choix k3 1 Un mur|Un toit|Un pont|Une porte
+dialogue_selon choix_k3 vr_k3_bravo bv_enigme_rate
+
+
+# === fin du monde 7 (généré) ===
+
+# === Monde 8 : Ruines du Sablier (généré par outils/construire_sablier.py) ===
+== sb_dunes_ev
+si_pas vu_dunes
+dialogue sb_dunes_arrivee
+drapeau vu_dunes
+
+== sb_oasis_ev
+si_pas vu_oasis
+dialogue sb_oasis_arrivee
+drapeau vu_oasis
+dialogue sb_veillee_ecole
+cinematique flash_trois
+dialogue sb_souvenir_trois
+fin_cinematique
+dialogue sb_veillee_ecole_2
+cinematique flash_depart
+dialogue sb_souvenir_depart
+fin_cinematique
+dialogue sb_veillee_ecole_fin
+drapeau souvenir_ecole
+
+== sb_zahra_ev
+dialogue_selon ancre_8 sb_zahra_fin sb_zahra
+arreter_si dattes_zahra
+dialogue sb_zahra_cadeau
+objet Datte dorée
+objet Datte dorée
+drapeau dattes_zahra
+
+== sb_selim_ev
+dialogue sb_selim
+arreter_si choix_m1
+dialogue sb_m1_question
+choix m1 4 L'eau|Le vent|Le feu|Le temps
+dialogue_selon choix_m1 sb_m1_bravo bv_enigme_rate
+
+== sb_sceau_porte
+tuile 12 5 ,
+tuile 13 5 ,
+flash
+dialogue sb_porte_ouverte
+
+== sb_porte_ev
+si_pas vu_porte_heures
+dialogue sb_porte_arrivee
+drapeau vu_porte_heures
+
+== sb_avenue_ev
+si_pas vu_avenue
+dialogue sb_avenue_arrivee
+drapeau vu_avenue
+
+== sb_sablier_1
+tuile 13 9 ?
+flash
+dialogue sb_sablier_repart_1
+aller sablier_marche avenue
+
+== sb_marche_ev
+si_pas vu_marche
+dialogue sb_marche_arrivee
+drapeau vu_marche
+
+== sb_plaque_bains
+tuile 4 11 O
+dialogue sb_bains_porte
+
+== sb_porte_atelier_ev
+arreter_si porte_cour_artisans
+dialogue sb_porte_cour
+arreter_si_pas_objet Clé de l'horloger
+retirer_objet Clé de l'horloger
+tuile 20 15 O
+drapeau porte_cour_artisans
+dialogue sb_porte_cour_ouverte
+
+== sb_sablier_2
+tuile 21 19 ?
+flash
+dialogue sb_sablier_repart_2
+aller sablier_artisans avenue
+
+== sb_artisans_ev
+si_pas vu_artisans
+dialogue sb_artisans_arrivee
+drapeau vu_artisans
+
+== sb_sablier_3
+tuile 13 10 ?
+flash
+dialogue sb_sablier_repart_3
+aller sablier_jardins cadrans
+
+== sb_palme_ev
+dialogue sb_palme_un
+arreter_si_moins source_palme 2
+arreter_si jardins_rideau
+drapeau jardins_rideau
+dialogue sb_jardins_rideau
+aller sablier_jardins cadrans
+
+== sb_jardins_ev
+si_pas vu_jardins
+dialogue sb_jardins_arrivee
+drapeau vu_jardins
+
+== sb_ombre_canal
+dialogue sb_ombre_un
+arreter_si_moins ombre_canal 2
+arreter_si canal_rideau
+drapeau canal_rideau
+tuile 14 1 ,
+tuile 15 1 ,
+tuile 14 2 ,
+tuile 15 2 ,
+dialogue sb_canal_rideau
+
+== sb_canal_ev
+si_pas vu_canal
+dialogue sb_canal_arrivee
+drapeau vu_canal
+
+== sb_cadrans_ev
+arreter_si sabliers_trois
+arreter_si_moins sceau_s 3
+dialogue sb_trois_sabliers
+tuile 13 1 ,
+tuile 14 1 ,
+tuile 15 1 ,
+tuile 16 1 ,
+tuile 13 2 ,
+tuile 14 2 ,
+tuile 15 2 ,
+tuile 16 2 ,
+flash
+drapeau sabliers_trois
+
+== sb_nord_ev
+si_pas vu_quartier_nord
+dialogue sb_nord_arrivee
+drapeau vu_quartier_nord
+
+== sb_echos_arr
+si_pas vu_cour_echos
+dialogue sb_echos_arrivee
+drapeau vu_cour_echos
+
+== sb_echo_ev
+dialogue sb_echo
+
+== sb_tribunal_ev
+si souvenir_ecole
+si_pas souvenir_renvoi
+attendre 20
+dialogue sb_tribunal_arrivee
+cinematique flash_exclusion
+dialogue sb_souvenir_renvoi
+fin_cinematique
+dialogue sb_souvenir_renvoi_fin
+drapeau souvenir_renvoi
+
+== sb_provoc_champion
+tuile 13 8 ,
+dialogue sb_champion_parti
+
+== sb_arenes_ev
+si_pas vu_arenes
+dialogue sb_arenes_arrivee
+drapeau vu_arenes
+
+== sb_puits_ev
+si_pas vu_puits_heures
+dialogue sb_puits_arrivee
+drapeau vu_puits_heures
+
+== sb_galeries_ev
+si_pas vu_galeries
+dialogue sb_galeries_arrivee
+drapeau vu_galeries
+
+== sb_plaque_galeries
+tuile 21 9 O
+tuile 21 10 O
+dialogue sb_galeries_porte
+
+== sb_sceau_palais
+tuile 13 6 ,
+tuile 14 6 ,
+flash
+secousse 10
+dialogue sb_palais_ouvert
+
+== sb_pporte_ev
+si_pas vu_parvis_palais
+dialogue sb_pporte_arrivee
+drapeau vu_parvis_palais
+
+== sb_vestibule_ev
+si_pas vu_vestibule
+dialogue sb_vestibule_arrivee
+drapeau vu_vestibule
+
+== sb_plaques_sable
+tuile 12 6 O
+tuile 13 6 O
+flash
+dialogue sb_sable_ouvert
+
+== sb_sable_ev
+si_pas vu_salle_sable
+dialogue sb_sable_arrivee
+drapeau vu_salle_sable
+
+== sb_colosse_vaincu
+dialogue sb_colosse_battu
+objet Clé du Sablier
+drapeau colosse_heures_vaincu
+
+== sb_galerie_ev
+si_pas vu_galerie_heures
+dialogue sb_galerie_arrivee
+drapeau vu_galerie_heures
+
+== sb_feu_meca
+attendre 10
+flash
+dialogue sb_feu_meca
+
+== sb_meca_ev
+si_pas vu_mecanisme
+dialogue sb_meca_arrivee
+drapeau vu_mecanisme
+
+== sb_porte_coeur_ev
+arreter_si sb_porte_coeur
+dialogue sb_porte_coeur
+arreter_si_pas_objet Clé du Sablier
+retirer_objet Clé du Sablier
+tuile 11 5 O
+drapeau sb_porte_coeur
+dialogue sb_porte_coeur_ouverte
+
+== sb_antich_ev
+si_pas souvenir_prison
+attendre 20
+dialogue sb_aveu_angel
+cinematique flash_nox_enferme
+dialogue sb_souvenir_nox
+fin_cinematique
+dialogue sb_aveu_angel_2
+cinematique flash_seth_enferme
+dialogue sb_souvenir_seth
+fin_cinematique
+dialogue sb_aveu_angel_fin
+drapeau souvenir_prison
+
+== sb_coeur_ev
+si_pas vu_coeur_sablier
+dialogue sb_coeur_arrivee
+drapeau vu_coeur_sablier
+
+== sb_horloge_vaincue
+dialogue sb_horloge_battue
+secousse 20
+flash
+tuile 11 3 -
+tuile 6 5 ?
+tuile 16 5 ?
+drapeau ancre_8
+cinematique sablier_temps
+dialogue sb_temps_repart
+fin_cinematique
+dialogue sb_ancre_detruite
+cinematique sablier_barriere
+dialogue sb_barriere_tombe
+fin_cinematique
+flash
+aller sablier_avenue cadrans
+
+== sb_fete_ev
+dialogue_selon sablier_fete_vue sb_fete_apres sb_fete
+arreter_si sablier_fete_vue
+drapeau sablier_fete_vue
+objet Sablier de poche
+dialogue sb_fin_partie
+
+== sb_arrivee
+si_pas vu_sablier
+attendre 20
+cinematique sablier_ruines
+dialogue sb_arrivee_cine
+fin_cinematique
+dialogue sb_arrivee
+drapeau vu_sablier
+
+== sb_bibliothecaire_ev
+dialogue sb_bibliothecaire
+arreter_si choix_m2
+dialogue sb_m2_question
+choix m2 1 Un livre|Une ombre|Un écho|Un miroir
+dialogue_selon choix_m2 sb_m2_bravo bv_enigme_rate
+
+== sb_ozias_ev
+dialogue sb_ozias
+arreter_si choix_m3
+dialogue sb_m3_question
+choix m3 3 Le soleil|La lune|Une horloge|Une bougie
+dialogue_selon choix_m3 sb_m3_bravo bv_enigme_rate
+
+== sb_selim_cadeau_ev
+dialogue sb_petit_sablier
+arreter_si cadeau_selim
+arreter_si_moins choix_m 3
+dialogue sb_selim_cadeau
+objet Grain d'éternité
+drapeau cadeau_selim
+# === fin du monde 8 (généré) ===

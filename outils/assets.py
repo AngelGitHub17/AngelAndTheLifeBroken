@@ -140,17 +140,40 @@ def convertir_decors():
     if len(couleurs) > 255:
         raise SystemExit("decors.png : %d couleurs (255 maximum)" % len(couleurs))
     n = img.width // 16
-    donnees = bytearray()
-    for b in range(n):
+
+    def bloc(b):
+        d = bytearray()
         for ty in range(2):
             for tx in range(2):
                 for y in range(8):
                     for x in range(8):
-                        donnees.append(index[img.getpixel((b * 16 + tx * 8 + x,
-                                                           ty * 8 + y))])
+                        d.append(index[img.getpixel((b * 16 + tx * 8 + x, ty * 8 + y))])
+        return d
+    # v0.23 : banques par thème (graphismes/decors_banques.txt)
+    banques = []
+    chemin_bq = os.path.join(RACINE, "graphismes", "decors_banques.txt")
+    if os.path.exists(chemin_bq):
+        for l in open(chemin_bq).read().splitlines():
+            if l.strip():
+                banques.append((l.split()[0], l.split()[1:]))
+    dans_banque = {t for _, v in banques for t in v}
+    communes = [nm for nm in noms if nm not in dans_banque]
+    valeur = {nm: i for i, nm in enumerate(communes)}
+    nc = len(communes)
+    donnees = bytearray()
+    for nm in communes:
+        donnees += bloc(noms.index(nm))
+    donnees_bq = []
+    for _, v in banques:
+        d = bytearray()
+        for k, nm in enumerate(v):
+            valeur[nm] = nc + k
+            d += bloc(noms.index(nm))
+        donnees_bq.append(d)
+    taille_bq = max([len(v) for _, v in banques] or [0])
     pal = [0] + [rgb15(*c) for c in couleurs]
     c = ["// Généré automatiquement depuis graphismes/decors.png — ne pas modifier",
-         '#include "gfx_decors.h"', "",
+         '#include "gfx_decors.h"', '#include "carte.h"', "",
          "const unsigned short gfx_decors_pal[%d] = {" % len(pal)]
     for k in range(0, len(pal), 12):
         c.append("    " + ", ".join("0x%04X" % v for v in pal[k:k + 12]) + ",")
@@ -159,6 +182,17 @@ def convertir_decors():
     for k in range(0, len(donnees), 16):
         c.append("    " + ", ".join("0x%02X" % v for v in donnees[k:k + 16]) + ",")
     c.append("};")
+    for i, d in enumerate(donnees_bq):
+        c.append("static const unsigned char banque_%d[%d] __attribute__((aligned(4))) = {" % (i, max(1, len(d))))
+        for k in range(0, len(d), 16):
+            c.append("    " + ", ".join("0x%02X" % v for v in d[k:k + 16]) + ",")
+        c.append("};")
+    c.append("const unsigned char *const gfx_decors_banques[%d] = { %s };"
+             % (max(1, len(banques)), ", ".join("banque_%d" % i for i in range(len(banques))) or "0"))
+    c.append("const unsigned short gfx_decors_banques_taille[%d] = { %s };"
+             % (max(1, len(banques)), ", ".join(str(len(d)) for d in donnees_bq) or "0"))
+    c.append("const signed char gfx_decors_banque_theme[%d] = { %s };"
+             % (max(1, len(banques)), ", ".join(t for t, _ in banques) or "0"))
     # couleurs animées (torches, barrières, runes, cristaux) : index dans la palette
     anim = []
     groupes = ["flamme", "barriere", "rune", "cristal", "eau", "nuage", "pales", "vent", "ombre"]
@@ -176,8 +210,13 @@ def convertir_decors():
     c += ["};", "const int gfx_decors_anim_nb = %d;" % len(anim)]
     h = ["// Généré automatiquement — ne pas modifier", "#pragma once", "",
          "// Tuiles 16x16 de graphismes/decors.png (même ordre)", "enum {"]
-    h += ["    %s," % nm for nm in noms]
-    h += ["    T_NB", "};", "",
+    h += ["    %s = %d," % (nm, valeur[nm]) for nm in noms]
+    h += ["    T_NB = %d" % (nc + taille_bq), "};", "",
+          "#define T_COMMUNES %d   // tuiles toujours en mémoire vidéo ; ensuite, la banque du thème" % nc,
+          "#define GFX_DECORS_NB_BANQUES %d" % len(banques),
+          "extern const unsigned char *const gfx_decors_banques[];",
+          "extern const unsigned short gfx_decors_banques_taille[];",
+          "extern const signed char gfx_decors_banque_theme[];   // THEME_xxx de chaque banque",
           "#define GFX_DECORS_COULEURS %d" % len(pal),
           "extern const unsigned short gfx_decors_pal[%d];" % len(pal),
           "extern const unsigned char gfx_decors_tiles[%d];" % len(donnees),

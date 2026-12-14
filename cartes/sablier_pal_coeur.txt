@@ -1,0 +1,34 @@
+# Monde 8 — Ruines du Sablier — Palais — Cœur du Sablier : 32. Donjon 6 — Le Cœur du Sablier (fin)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Palais — Cœur du Sablier ; 12 ; 17
+lieu: Sablier — Palais — Cœur du Sablier
+theme sablier
+ambiance poussiere
+au_chargement sb_coeur_ev
+entree pal_antichambre 11 16 bas
+sortie 11 15 sablier_pal_antichambre pal_coeur
+si_pas ancre_8 rencontre 11 6 horloge_noire sb_horloge_vaincue
+si ancre_8 tuile 11 3 -
+si ancre_8 tuile 6 5 ?
+si ancre_8 tuile 16 5 ?
+panneau 11 3 sb_ancre
+
+== grille
+########################
+########################
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,^,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,[,,,,,,,,,[,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,S,~~~#
+#~~~,,,,,,,Y,,,,,,,,~~~#
+#~~~,,,,,,,,,,,,,,,,~~~#
+########################

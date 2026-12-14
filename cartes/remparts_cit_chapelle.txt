@@ -1,0 +1,32 @@
+# Monde 7 — Bastion des Remparts — Citadelle — Chapelle de l'Égide : 31. Donjon 5 — La Chapelle de l'Égide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Citadelle — Chapelle de l'Égide ; 11 ; 15
+lieu: Remparts — Citadelle — Chapelle de l'Égide
+theme remparts
+ambiance poussiere
+au_chargement vr_chapelle_ev
+entree cit_escalier 11 14 bas
+sortie 11 13 remparts_cit_escalier cit_chapelle
+examiner 11 5 vr_porte_citadelle
+si vr_porte_citadelle tuile 11 5 O
+panneau 18 8 vr_vitrail
+entree cit_sommet 11 4 bas
+sortie 11 3 remparts_cit_sommet cit_chapelle
+
+== grille
+######################
+######################
+######################
+###########Y##########
+###########,##########
+###########D##########
+#MSMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMgMMgMMMMMMMMgMMgMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMgMMgMMMMMMMMgMMgMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMMMMYMMMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMM#
+######################

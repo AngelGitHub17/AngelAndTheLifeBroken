@@ -24,6 +24,22 @@ static int nb_dessins;
 static int vram_perso[PERSO_EMPLACEMENTS], vram_image[PERSO_EMPLACEMENTS];
 static bool vram_a_copier[PERSO_EMPLACEMENTS];
 
+// v0.23 : charge dans la mémoire vidéo les tuiles propres au thème du lieu (elles
+// partagent toutes les mêmes cases, juste après les tuiles communes)
+void decors_banque(int theme)
+{
+    static int actuel = -2;
+    if (theme == actuel) return;
+    actuel = theme;
+    for (int b = 0; b < GFX_DECORS_NB_BANQUES; b++)
+        if (gfx_decors_banque_theme[b] == theme) {
+            DC_FlushRange(gfx_decors_banques[b], gfx_decors_banques_taille[b]);
+            dmaCopy(gfx_decors_banques[b], (u8 *)bgGetGfxPtr(bg0) + T_COMMUNES * 256,
+                    gfx_decors_banques_taille[b]);
+            return;
+        }
+}
+
 void graphismes_init(void)
 {
     // BG0 : tuiles 256 couleurs de 0 à 56 Ko (224 tuiles de 16 x 16 au maximum),
@@ -34,6 +50,7 @@ void graphismes_init(void)
     dmaCopy(gfx_decors_pal, BG_PALETTE, sizeof(gfx_decors_pal));
     carte = bgGetMapPtr(bg0);
     carte_remplir(T_HERBE_1);
+    decors_banque(-1);
 
     // Ombres semi-transparentes sous les personnages (mélange avec le décor)
     REG_BLDCNT = BLEND_ALPHA | BLEND_DST_BG0;

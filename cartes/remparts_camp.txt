@@ -1,0 +1,45 @@
+# Monde 7 — Bastion des Remparts — Camp des Ombres : 2. Le Camp des Ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_remparts.py.
+# piece: Camp des Ombres ; 15 ; 21
+lieu: Remparts — Camp des Ombres
+theme remparts
+exterieur
+ambiance poussiere
+au_chargement vr_camp_ev
+entree cercle 15 20 haut
+sortie 14 21 remparts_cercle camp
+sortie 15 21 remparts_cercle camp
+entree porte_ouest 15 1 bas
+sortie 14 0 remparts_porte_ouest camp
+sortie 15 0 remparts_porte_ouest camp
+egide b1 15 11 vr_borne_b1
+si egide_b1 tuile 15 11 ?
+coffre camp1 2 2 vr_coffre_ration Ration du rempart
+coffre camp2 27 19 vr_coffre_champignon Champignon doré
+rencontre 6 12 soldats
+rencontre 23 12 siege
+rencontre 14 5 rodeurs
+
+== grille
+AAAAAAAAAAAAAA..AAAAAAAAAAAAAA
+A............,,,,............A
+A.c..........,,,,............A
+A............,,,,............A
+A..;;;.......,,,,.....;;;....A
+A..;;;.......,,,,.b...;;;....A
+A........'...,,,,............A
+A.....A......,,,,...'........A
+A............,,,,............A
+A.....;;;....,,,,...;..A.....A
+A.....;;;...#,,,,.#......;;;.A
+A..;........#,,",.#......;;;.A
+A....A.A....#,,,,.#..........A
+A............,,,,......b.....A
+A............,,,,............A
+A..;;;.......,,,,....;;;.....A
+A..;;;...'...,,,,....;;;.....A
+A............,,,,...'........A
+A.b.b........,,,,............A
+A.........A..,,,,......A...c.A
+A............,,,,............A
+AAAAAAAAAAAAAA..AAAAAAAAAAAAAA

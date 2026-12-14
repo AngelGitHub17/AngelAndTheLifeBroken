@@ -1,0 +1,38 @@
+# Monde 8 — Ruines du Sablier — Galeries profondes : 25. Les Galeries profondes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Galeries profondes ; 14 ; 19
+lieu: Sablier — Galeries profondes
+theme sablier
+ambiance poussiere
+entree galeries 1 10 droite
+sortie 0 9 sablier_galeries galeries_profondes
+sortie 0 10 sablier_galeries galeries_profondes
+plaques galeries sb_plaque_galeries
+sol_rocher ,
+si plaques_galeries tuile 21 9 O
+si plaques_galeries tuile 21 10 O
+coffre cle_horloger 25 9 sb_coffre_cle_horloger Clé de l'horloger
+coffre gal2 25 17 sb_coffre_datte Datte dorée
+rencontre 15 14 heures
+
+== grille
+############################
+############################
+############################
+############################
+#,,,,,,,#,,,,,,,,,,,,#,,,,,#
+#,,0,,,,#,,,,,,,,,,,,#,,,,,#
+#,,,,,,,#,,,,,,,,,,,,#,,,,,#
+#,,9,,,,#,,,,,,,,,,,,#,;,,,#
+#,,,,,,,#,,,,,,,,,,,,#,,,,,#
+,,,,~~~~~~~~~~~~~~,,,D,,,c,#
+,,,,~~~~~~~~~~~~~~,,,D,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#,,,,,#
+#,,,,,,,,,,,,,,,,;,,,#,,,,,#
+#,,,,,,,,,;,,,,,,,,,,#,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#,,,,,#
+#,,,,,,,,,,;,,,,,,,,,#,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

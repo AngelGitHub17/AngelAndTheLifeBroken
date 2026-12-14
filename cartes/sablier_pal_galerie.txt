@@ -1,0 +1,36 @@
+# Monde 8 — Ruines du Sablier — Palais — Galerie des Heures : 29. Donjon 3 — La Galerie des Heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sablier.py.
+# piece: Palais — Galerie des Heures ; 13 ; 19
+lieu: Sablier — Palais — Galerie des Heures
+theme sablier
+ambiance poussiere
+au_chargement sb_galerie_ev
+entree pal_salle_sable 12 18 bas
+sortie 12 17 sablier_pal_salle_sable pal_galerie
+si_pas colosse_heures_vaincu rencontre 12 8 colosse_heures sb_colosse_vaincu
+panneau 3 12 sb_garde_fige
+coffre galerie1 1 17 sb_coffre_datte Datte dorée
+entree pal_mecanisme 12 4 bas
+sortie 12 3 sablier_pal_mecanisme pal_galerie
+
+== grille
+##########################
+##########################
+############,#############
+############Y#############
+############,#############
+############,#############
+############,#############
+############,#############
+############,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,|,,,|,,,,,,,,,|,,,|,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#c,,,,,,,,,,Y,,,,,,,,,,S,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

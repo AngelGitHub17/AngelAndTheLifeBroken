@@ -86,6 +86,20 @@ static const TypeEnnemi ENNEMIS[] = {
     { "sentinelle_orage", "Sentinelle d'orage", 50, 12, 6, 6, 21, 2, COUL(90, 110, 150), COUL(255, 240, 140), M_ONDE | M_RUEE, true },
     { "colosse", "Colosse de cuivre", 170, 13, 7, 6, 95, 14, COUL(170, 100, 60), COUL(140, 230, 200), M_RUEE | M_ONDE | M_PIQUE, true },
     { "oeil_orage", "L'Œil de l'Orage", 270, 15, 7, 8, 230, 16, COUL(50, 50, 80), COUL(255, 240, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 7 : Bastion des Remparts (v0.23)
+    { "soldat_ombre", "Soldat d'ombre", 46, 13, 5, 7, 20, 2, COUL(40, 30, 60), COUL(170, 120, 230), M_RUEE | M_ONDE, true },
+    { "rodeur", "Rôdeur de brèche", 40, 13, 3, 11, 19, 5, COUL(50, 44, 60), COUL(200, 120, 220), M_RUEE, true },
+    { "corbeau_guet", "Corbeau de guet", 30, 12, 2, 13, 17, 1, COUL(30, 26, 40), COUL(240, 90, 90), M_PIQUE | M_RUEE, false },
+    { "boulet", "Boulet d'ombre", 34, 14, 3, 9, 18, 4, COUL(30, 20, 40), COUL(160, 90, 240), M_ORBE | M_PIQUE, false },
+    { "belier", "Le Bélier noir", 200, 14, 8, 5, 110, 14, COUL(36, 30, 46), COUL(190, 120, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "briseur", "Le Briseur d'égides", 310, 16, 8, 8, 260, 15, COUL(26, 20, 36), COUL(140, 230, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Monde 8 : Ruines du Sablier (v0.23)
+    { "scarabee", "Scarabée de sable", 48, 14, 6, 6, 21, 11, COUL(150, 110, 50), COUL(250, 220, 120), M_RUEE | M_PIQUE, true },
+    { "tourbillon", "Tourbillon de sable", 36, 14, 3, 12, 19, 0, COUL(200, 170, 110), COUL(255, 240, 190), M_RUEE | M_ONDE, false },
+    { "faucon", "Faucon des heures", 34, 15, 2, 14, 20, 1, COUL(120, 90, 50), COUL(255, 210, 90), M_PIQUE | M_RUEE, false },
+    { "echo", "Écho figé", 44, 15, 4, 9, 22, 7, COUL(200, 180, 120), COUL(255, 245, 210), M_RUEE | M_PIQUE, true },
+    { "colosse_heures", "Le Colosse des Heures", 220, 15, 8, 5, 120, 14, COUL(190, 160, 110), COUL(255, 220, 110), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "horloge_noire", "L'Horloge noire", 340, 17, 8, 8, 300, 10, COUL(20, 16, 20), COUL(255, 210, 90), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -140,6 +154,24 @@ static const Groupe GROUPES[] = {
     { "tour", { "sentinelle_orage", "vautour", "etincelle" }, false },
     { "colosse", { "etincelle", "colosse", "etincelle" }, true },
     { "oeil_orage", { "oeil_orage", NULL, NULL }, true },
+    // v0.23 : Bastion des Remparts
+    { "soldats", { "soldat_ombre", "soldat_ombre", NULL }, false },
+    { "rodeurs", { "rodeur", "rodeur", NULL }, false },
+    { "corbeaux_guet", { "corbeau_guet", "corbeau_guet", "corbeau_guet" }, false },
+    { "siege", { "soldat_ombre", "boulet", NULL }, false },
+    { "breche", { "rodeur", "corbeau_guet", "boulet" }, false },
+    { "assaut", { "soldat_ombre", "rodeur", "soldat_ombre" }, false },
+    { "belier", { "boulet", "belier", "boulet" }, true },
+    { "briseur", { "briseur", NULL, NULL }, true },
+    // v0.23 : Ruines du Sablier
+    { "scarabees", { "scarabee", "scarabee", NULL }, false },
+    { "tourbillons", { "tourbillon", "tourbillon", "tourbillon" }, false },
+    { "faucons", { "faucon", "faucon", NULL }, false },
+    { "desert", { "scarabee", "tourbillon", NULL }, false },
+    { "ruines", { "echo", "faucon", NULL }, false },
+    { "heures", { "echo", "scarabee", "tourbillon" }, false },
+    { "colosse_heures", { "tourbillon", "colosse_heures", "tourbillon" }, true },
+    { "horloge_noire", { "horloge_noire", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -160,6 +192,8 @@ static const ObjetCombat OBJETS[] = {
     { "Eau de source", 25, 0, false, false },   // v0.20 : Vallée des Sources
     { "Pain de forgeron", 20, 4, false, false }, // v0.21 : Forges de Basalte
     { "Bouillon de pluie", 30, 0, false, false }, // v0.22 : Plateau des Orages
+    { "Ration du rempart", 35, 0, false, false }, // v0.23 : Bastion des Remparts
+    { "Datte dorée", 40, 0, false, false },       // v0.23 : Ruines du Sablier
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
