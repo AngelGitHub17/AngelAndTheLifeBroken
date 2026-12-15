@@ -206,7 +206,8 @@ static bool rochers_actifs(void)
 {
     return carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE
            || carte.theme == THEME_REMPARTS || carte.theme == THEME_SABLIER || carte.theme == THEME_CHATEAU
-           || carte.theme == THEME_ETOILES;   // v0.33 : on pousse les étoiles tombées
+           || carte.theme == THEME_ETOILES      // v0.33 : on pousse les étoiles tombées
+           || carte.theme == THEME_GEANT;       // v0.34 : et les morceaux de sucre
 }
 
 static int interrupteur_indice(char c)
@@ -239,6 +240,40 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_GEANT) {         // v0.34 : le Pays Géant (dimension 4)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_G_BORD;
+            return variante(x, y, 3) ? T_G_VIDE_1 : T_G_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_G_BOIS_1 : T_G_BOIS_2;
+        case '.': case 'f': return T_G_TISSU;
+        case 'm': return T_G_CARRELAGE;
+        case ':': return T_G_CHEMIN;
+        case '=': return T_G_PONT;
+        case 'A': return T_G_BOBINE;
+        case 'a': return T_G_DE_COUDRE;
+        case 'r': return T_G_BOUTON;
+        case 'h': return T_G_MAISON;
+        case 'l': return T_G_BOUGIE;
+        case '{': return T_G_SOCLE;
+        case '}': return T_G_ETAL;
+        case 'p': return T_G_CRAYON;
+        case 'n': return T_G_TASSE;
+        case 'G': return T_G_DE_JEU;
+        case 'v': return T_G_LIVRES;
+        case 'Z': return T_G_MONTRE;
+        case 'W': return T_G_EPINGLE;
+        case '0': return T_G_SUCRE;
+        case '9': return T_G_MARQUE;
+        case '!': return T_G_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_G_MUR_DESSUS : T_G_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_ETOILES) {       // v0.33 : le Désert des Étoiles (dimension 3)
         switch (c) {
         case '~': {
@@ -861,7 +896,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_ETOILES && ch == '~') c = COUL(30, 20, 60);                     // v0.33 : abîme
+    if (carte.theme == THEME_GEANT && ch == '~') c = COUL(30, 40, 36);                       // v0.34 : le vide
+    else if (carte.theme == THEME_GEANT && (ch == '0' || ch == '!')) c = COUL(250, 250, 240);
+    else if (carte.theme == THEME_ETOILES && ch == '~') c = COUL(30, 20, 60);                     // v0.33 : abîme
     else if (carte.theme == THEME_ETOILES && (ch == '0' || ch == '!')) c = COUL(250, 220, 120);
     else if (carte.theme == THEME_VERRE && ch == '~') c = COUL(40, 70, 80);                       // v0.32 : fourré
     else if (carte.theme == THEME_VERRE && (ch == '/' || ch == '\\' || ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 120);

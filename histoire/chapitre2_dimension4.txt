@@ -1,0 +1,251 @@
+# Chapitre 2 — Dimension 4 : le Pays Géant (30 cartes)
+# Thème validé par DidiKaria : le groupe est devenu minuscule dans une maison immense.
+# Nox contrôle Chaos (magie violette). Le reste : PROPOSITION.
+
+== d4_arrivee
+[] La lumière s'éteint. Le sol est froid, carrelé, immense. Chaque carreau est grand comme une place de village.
+[] Au loin, une table s'élève comme une montagne. Un bruit énorme résonne, lent et régulier : quelqu'un respire.
+[Léo|surpris] On a… rétréci ?!
+[Soren] Ou alors tout le reste a grandi.
+[Kaël] Une maison. On est dans une maison de géants.
+
+== d4_chaos_1
+[] Chaos est debout sur un grain de sucre tombé par terre, comme sur un rocher.
+[Chaos] Bienvenue chez la géante. Elle dort. Ne la réveillez pas, elle est de mauvaise humeur depuis que j'ai éteint sa veilleuse.
+[Voix de Nox] Sans sa veilleuse, ses cauchemars sortent de son sommeil. Bientôt, ils rempliront toute la maison.
+[Elior] Chaos… la bague.
+[Chaos] Encore cette bague. Tu ne te lasses jamais, hein ?
+[] Il saute du grain de sucre et disparaît sous un meuble.
+
+== d4_chaos_parle
+[Chaos] …
+
+# --- Pépin et le Bourg du Placard -------------------------------------------------------------
+== d4_pepin
+[] Un petit être pas plus haut qu'eux s'approche, une aiguille à la main comme une lance.
+[Pépin] Halte ! Vous êtes des Menus ? Non… Vous êtes trop bizarres pour être des Menus.
+[Xavier] Des voyageurs. On cherche notre ami, et une façon de rallumer une veilleuse.
+[Pépin] La Veilleuse ! Tout le Petit Peuple la cherche des yeux depuis qu'elle s'est éteinte. Venez au Bourg du Placard. Grand-Mère Bobine saura.
+
+== d4_pepin_parle
+[Pépin] Le Bourg est dans le placard, au sud. Attention aux miettes : certaines bougent toutes seules, maintenant.
+
+== d4_bourg
+[] Le Bourg du Placard : des maisons faites de boîtes d'allumettes, des rues en ficelle, des lanternes en bouts de bougie.
+[] Les Menus vivent ici depuis toujours, cachés de la géante qui dort au-dessus.
+[Élina|sourire] C'est le plus joli village qu'on ait vu.
+[Pépin] Merci. On a tout trouvé par terre.
+
+== d4_montre_place
+[] Une montre de poche, posée debout au milieu de la place. Elle sert d'horloge à tout le village.
+
+== d4_enfant
+[Habitant] Avant, la nuit, la Veilleuse faisait des étoiles au plafond. Maintenant, il y a des ombres qui marchent sur les murs.
+
+== d4_couturier
+[Habitant] Je fais des tentes en mouchoir. Si vous voulez dormir, j'ai de la place. Enfin… si vous arrivez à dormir avec les cauchemars qui rôdent.
+
+== d4_gardien
+[Habitant] La porte de la chambre est fermée par trois serrures : le tiroir à sucre, le coffre à jouets et le piano. C'est la géante qui les a inventées, quand elle était petite.
+
+== d4_bobine
+[] Une vieille Menue est assise sur une bobine de fil. Elle tricote avec deux épingles.
+[Bobine] Des grands-petits. On n'en voit pas souvent.
+[Bobine] La Veilleuse est sur la table de nuit, dans la chambre, à l'étage. Pour y monter : la salle à manger, le salon, puis l'escalier.
+[Bobine] La porte de la chambre a trois serrures : il faut ranger les sucres du tiroir, ouvrir le coffre à jouets, et jouer l'air du piano.
+[Bobine] Et votre ami aux yeux violets est passé par le salon. Il est monté sur les étagères.
+[Elior] Alors on y va.
+
+== d4_bobine_parle
+[Bobine] Le tiroir à sucre est au-dessus du buffet, à l'est. Le coffre à jouets et le piano sont dans le salon, au sud.
+[Bobine] Puis l'escalier, l'étage, et la chambre. La Veilleuse vous attend.
+
+== d4_bobine_fil
+[] Une bobine de fil bleu, aussi grosse qu'un tonneau. Grand-Mère Bobine s'en sert de fauteuil.
+
+== d4_marchand
+[Habitant] Miettes de gâteau ! Fraîches de ce matin ! Enfin… d'hier soir. La géante a mangé un gâteau au lit.
+
+== d4_etal
+[] Un étal fait de deux capsules de bouteille. On y vend des miettes, des perles et des bouts de ficelle.
+
+# --- La salle à manger ------------------------------------------------------------------------
+== d4_note_sucre
+[] Une étiquette écrite en grand : « SUCRE ». En dessous, en petit : « Ranger chaque morceau sur sa marque, ou la géante va encore se fâcher. »
+
+== d4_sucre_ok
+[] Les trois morceaux de sucre sont rangés. Quelque part, un mécanisme fait « clic ».
+
+== d4_chambre_ok
+[] Les trois serrures de la chambre se sont ouvertes : le sucre, le coffre et le piano. Le passage de l'étage est libre.
+
+== d4_nappe
+[] La nappe de la salle à manger : des collines de tissu à perte de vue.
+[Noam] On dirait un pays tout entier.
+
+== d4_feu_ok
+[] Léo allume la mèche de la bougie. Sa lumière repousse les ombres, et le passage vers le sud s'ouvre.
+[Léo|sourire] Même les bougies géantes m'écoutent.
+
+== d4_roc_ok
+[] Soren brise le bloc de sucre. Il s'effondre en une pluie de grains.
+[Soren] C'était sucré.
+[Léo] Tu l'as goûté ?!
+[Soren] …Un peu.
+
+== d4_source_ok
+[] Élina remet de l'eau dans la théière. Elle se remet à fumer doucement, et le Menu qui avait soif peut enfin boire.
+[Élina] Voilà. Tout le monde a le droit de boire.
+
+== d4_menu_soif
+[Habitant] La théière s'est vidée d'un coup quand les ombres sont passées. Et moi, j'ai si soif…
+
+# --- Le salon ---------------------------------------------------------------------------------
+== d4_tapis
+[] Le Grand Tapis du salon. Ses motifs forment des chemins, des places, des labyrinthes.
+[] Au fond, un coffre à jouets aussi grand qu'un château, et un piano qui touche presque le plafond.
+
+== d4_de_5
+[] Un dé géant. Sa face du dessus montre cinq points.
+
+== d4_de_2
+[] Un dé géant. Sa face du dessus montre deux points.
+
+== d4_de_6
+[] Un dé géant. Sa face du dessus montre six points.
+
+== d4_de_1
+[] Un dé géant. Sa face du dessus montre un seul point.
+
+== d4_regle_coffre
+[] Un mot d'enfant, écrit au crayon de couleur : « Mon coffre s'ouvre si on compte. Du plus petit au plus grand ! »
+
+== d4_coffre_ok
+[] Le coffre à jouets s'ouvre dans un grincement joyeux.
+[Kaël|sourire] Du plus petit au plus grand. Une serrure d'enfant.
+
+== d4_leviers_erreur
+[] Les leviers remontent tous en même temps. Raté.
+
+== d4_touche_re
+[] Une touche de piano, grande comme un pont. Sur le bois, quelqu'un a écrit : « Ré ».
+
+== d4_touche_mi
+[] Une touche de piano. Écrit dessus : « Mi ».
+
+== d4_touche_fa
+[] Une touche de piano. Écrit dessus : « Fa ».
+
+== d4_touche_sol
+[] Une touche de piano. Écrit dessus : « Sol ».
+
+== d4_partition
+[] Une partition d'enfant, posée sur le pupitre. Quatre notes seulement : « Fa, Ré, Sol, Mi. » En dessous : « Ma chanson pour dormir. »
+
+== d4_piano_ok
+[] Le piano joue la petite chanson. Là-haut, très loin, la géante soupire dans son sommeil, plus calme.
+[Élina] C'était sa berceuse.
+
+== d4_coffre
+[] Une Miette de gâteau, grosse comme un rocher. Elle redonne beaucoup de forces.
+
+== d4_cheminee
+[] La cheminée est éteinte. Entre le salon et les étagères, un grand vide.
+[Kaël] Deux pierres de portail. Je m'en occupe.
+
+# --- Le combat contre Chaos ---------------------------------------------------------------------
+== d4_etagere
+[] En haut de l'étagère, entre deux livres géants, Chaos attend.
+[Chaos] Vous montez toujours plus haut. C'est agaçant.
+[Voix de Nox] Assez joué. Montre-leur ce que tu sais faire.
+[Chaos] …Avec plaisir.
+[] Une aura violette l'entoure. Il se met en garde.
+[Xavier] Ne lui faites pas de mal. C'est toujours Chaos.
+[Seth] Lui, il n'a pas l'air d'avoir les mêmes scrupules.
+
+== d4_chaos_bague
+[] Au milieu du combat, Elior lève la bague d'argent.
+[Elior] CHAOS ! Regarde !
+[] Le poing de Chaos s'arrête à quelques centimètres d'Elior.
+
+== d4_chaos_lutte
+[Chaos] Elior…
+[] Ses yeux passent du violet au noir, puis au violet, encore et encore.
+[Voix de Nox] Frappe.
+[Chaos] Non.
+[Voix de Nox] FRAPPE.
+[Chaos] NON !
+[] Une onde de magie violette souffle tout autour de lui. Les livres de l'étagère tremblent.
+
+== d4_chaos_part
+[Chaos] Allez… allez-vous-en. Je ne vais pas tenir longtemps.
+[Chaos] La Veilleuse. Rallumez-la. Moi, je… je vais essayer de le retenir.
+[] Il recule, se plie en deux, puis disparaît dans un éclair violet.
+[Élina|inquiet] Il souffre.
+[Elior] Il se bat. Pour nous.
+[Xavier] Alors on ne perd pas une seconde. L'escalier est libre.
+
+# --- L'escalier et l'étage ---------------------------------------------------------------------
+== d4_escalier
+[] L'escalier : chaque marche est une falaise. Sous la première, une ombre se recroqueville.
+[Noam] Elle a peur des cauchemars, elle aussi.
+
+== d4_ombre_ok
+[] L'ombre se calme et se glisse dans un coin. Le chemin vers la marche suivante s'ouvre.
+[Noam] Elle a juste besoin qu'on lui laisse un coin tranquille.
+
+== d4_egide_ok
+[] De la poussière tombe de la rampe, comme une avalanche. Le bouclier d'Elior la repousse. Le passage est libre.
+[Elior] Montez. Vite.
+
+== d4_provoc_ok
+[] Seth attire l'araignée d'ombre loin du couloir. Elle le poursuit, se prend dans sa propre toile et disparaît.
+[Seth] Les araignées géantes, c'est pire que Nox. Presque.
+
+# --- La chambre -----------------------------------------------------------------------------------
+== d4_porte_chambre
+[] La porte de la chambre est entrouverte, mais un énorme jouet bloque le passage.
+[] Il ne bougera que lorsque les trois serrures seront ouvertes : le tiroir à sucre, le coffre à jouets et le piano.
+
+== d4_chambre
+[] La chambre de la géante. Elle dort dans un lit immense, sous une couverture grande comme une montagne.
+[] Autour du lit, des ombres violettes rampent sur le tapis : ses cauchemars.
+[Pépin] La table de nuit est là-bas. La Veilleuse est tout en haut.
+
+== d4_table_nuit
+[] Sur la table de nuit, Chaos est assis contre le pied de la Veilleuse éteinte. Il respire mal.
+[Chaos] Vous… êtes arrivés. Je l'ai retenu. Le plus longtemps possible.
+[Voix de Nox] Mais pas assez.
+[] Le violet remplit ses yeux d'un coup. Il se relève, droit, froid.
+[Chaos] Le Cauchemar vous attend là-haut. Il est né d'elle. Elle ne s'en remettra peut-être jamais.
+
+== d4_cauchemar_vaincu
+[] Le Cauchemar se tord, puis s'évapore comme une fumée noire.
+
+== d4_veilleuse_rallumee
+[] Le groupe rallume la Veilleuse. Une lumière douce remplit la chambre, et des étoiles apparaissent au plafond.
+[] Dans son lit, la géante sourit dans son sommeil. Les ombres violettes disparaissent une à une.
+
+== d4_chaos_fuite
+[] Une dernière porte de lumière s'ouvre, toute blanche. Chaos est devant.
+[Chaos] La dernière porte. Le Seuil Blanc.
+[Chaos] Angel disait de ne pas l'ouvrir en premier. Il avait raison. C'est la dernière.
+[] Il se retourne vers Elior.
+[Chaos] Là-bas, ce sera lui ou moi. Gardez la bague près de vous.
+[] Il franchit la porte.
+[Xavier] La cinquième dimension. La dernière.
+[Elior] Cette fois, on le ramène.
+
+== d4_fin_version
+[] Le Pays Géant dort en paix. La porte vers la cinquième et dernière dimension, le Seuil Blanc, est ouverte.
+[] (La cinquième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== d4_veilleuse
+[] La Veilleuse de la géante, éteinte. Une fumée violette s'en échappe.
+
+== d4_veilleuse_apres
+[] La Veilleuse brille doucement. Des étoiles tournent lentement au plafond.
+
+== d4_pepin_fin
+[Pépin] Vous l'avez fait ! La maison dort tranquille !
+[Pépin] Si un jour vous rapetissez encore, revenez nous voir. On vous gardera une boîte d'allumettes.

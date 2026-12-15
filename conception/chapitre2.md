@@ -28,4 +28,5 @@ Fiche du personnage : `personnages/11-chaos.md`.
 - **v0.31** : la **dimension 1, l'Archipel Suspendu** (30 cartes, `conception/dimension1.md`).
 - **v0.32** : la **dimension 2, la Forêt de Verre** (30 cartes, `conception/dimension2.md`).
 - **v0.33** : la **dimension 3, le Désert des Étoiles** (30 cartes, `conception/dimension3.md`).
-- À venir : les dimensions 4 et 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).
+- **v0.34** : la **dimension 4, le Pays Géant** (30 cartes, `conception/dimension4.md`).
+- À venir : la dimension 5, le Seuil Blanc (libération de Chaos, révélation de Léo et du sort de résurrection) (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).

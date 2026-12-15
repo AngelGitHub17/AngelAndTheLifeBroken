@@ -18,7 +18,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LABO,                       // v0.26 : les laboratoires d'Angel
        THEME_ARCHIPEL,                   // v0.31 : dimension 1, l'Archipel Suspendu
        THEME_VERRE,                      // v0.32 : dimension 2, la Forêt de Verre
-       THEME_ETOILES };                  // v0.33 : dimension 3, le Désert des Étoiles
+       THEME_ETOILES,                    // v0.33 : dimension 3, le Désert des Étoiles
+       THEME_GEANT };                    // v0.34 : dimension 4, le Pays Géant
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;

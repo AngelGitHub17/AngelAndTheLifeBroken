@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 4 — Rampe : 21. La Rampe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Rampe ; 14 ; 17
+lieu: Pays Géant — Rampe
+theme geant
+exterieur
+ambiance poussiere
+entree marche_2 1 9 droite
+sortie 0 8 dim4_marche_2 rampe
+sortie 0 9 dim4_marche_2 rampe
+entree palier 14 1 bas
+sortie 13 0 dim4_palier rampe
+sortie 14 0 dim4_palier rampe
+si egide_d4eg tuile 13 1 =
+si egide_d4eg tuile 13 2 =
+si egide_d4eg tuile 14 1 =
+si egide_d4eg tuile 14 2 =
+egide d4eg 18 9 d4_egide
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~n,,,~~,,,~~~~~~~~~~
+~~~~~~~~,,,,,::,,,,,W~~~~~~~
+~~~~~~~~rn,,,::,,,ff,,A~~~~~
+~~~~~~~G,,,,G::,,.,,,p,,~~~~
+~~~~~~,,,,,,f::.,,,.,,W,~~~~
+~~~~,,,,f,,.,::.,,,,,,,,~~~~
+,=:::::::::::::,,,,,,,,,,~~~
+,::::::::::::::,,,{,,,fp,~~~
+~,,,,,.,,,,,,,.,,,,,,,,,.,~~
+~,,,,,,,fWf,,,,.,,,f,,,,,r,~
+~~.,,,,f,,,,.,,,,,,,,,,.,,,~
+~~~~,v.,,,,,,,,,,,,,,.,A,,,~
+~~~~~~,,f.,,,,,,,,f,,,..ap~~
+~~~~~~~~,a,.,A,~~~~~,W,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

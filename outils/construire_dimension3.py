@@ -272,6 +272,8 @@ zenith[14, 4] = "n"
 zenith.l("si_pas d3_eclipse rencontre 14 10 d3_eclipse d3_apres_eclipse",
          "examiner 14 4 d3_astrolabe_ev", "si d3_fini pnj lyse P_HABITANT 17 12 gauche parler d3_lyse_fin")
 zenith.voir(14, 5, "Grand Astrolabe")
+zenith.l("si d3_fini tuile 17 14 Y", "si d3_fini sortie 17 14 dim4_carrelage zenith")   # v0.34 : vers la dimension 4
+zenith.voir(17, 14, "porte vers la dimension 4")
 
 # =============================================================================
 # Événements

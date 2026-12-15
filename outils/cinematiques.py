@@ -2384,6 +2384,36 @@ def desert_vue():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def geant_vue():
+    """Dimension 4 : le Pays Géant, vu du sol de la cuisine (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 60, 70), (150, 120, 100), 0, H), plein)
+    for y in range(120, H, 18):                           # le carrelage, en perspective
+        t.trait([(0, y), (W, y)], (110, 100, 96), 1.0)
+    for x in range(-200, W + 200, 40):
+        t.trait([(W / 2 + (x - W / 2) * 0.3, 120), (x, H)], (110, 100, 96), 1.0)
+    t.forme([(20, 0), (44, 0), (44, 150), (20, 150)], (120, 80, 50), contour=(80, 50, 30), ep=1.5)   # pied de table
+    t.forme([(200, 0), (226, 0), (226, 140), (200, 140)], (120, 80, 50), contour=(80, 50, 30), ep=1.5)
+    t.forme([(0, 0), (W, 0), (W, 22), (0, 22)], (140, 96, 60), contour=None)                         # le plateau
+    t.forme(ellipse_pts(150, 160, 14, 8, 16), (245, 245, 240), contour=(200, 200, 200), ep=1.0)     # un morceau de sucre
+    t.forme([(90, 150), (108, 140), (112, 158), (94, 166)], (250, 250, 245), contour=(200, 200, 200), ep=1.0)
+    rnd = random.Random(44)
+    for _ in range(5):                                    # des ombres violettes au loin
+        x, y = rnd.randint(60, 200), rnd.randint(60, 110)
+        f = ellipse_pts(x, y, 10, 5, 12)
+        t.forme(f, (60, 30, 90), contour=None)
+        t.lueur(f, (140, 60, 220), 6, 0.6)
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("geant_vue", geant_vue, "Dimension 4 : le Pays Géant (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("desert_vue", desert_vue, "Dimension 3 : le Désert des Étoiles (PROPOSITION)"),
 ]

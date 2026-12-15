@@ -184,6 +184,11 @@ NOMS = [
     "X_CACTUS", "X_ROCHER", "X_DUNE", "X_TENTE", "X_LANTERNE", "X_SOCLE", "X_ETAL", "X_OBELISQUE",
     "X_ASTROLABE", "X_TELESCOPE", "X_MUR_FACE", "X_MUR_DESSUS", "X_DALLE", "X_ETOILE_TOMBEE",
     "X_ETOILE", "X_SOCLE_VIDE", "X_SOCLE_ALLUME", "X_CARTE_CIEL",
+    # v0.34 : dimension 4, le Pays Géant (thème « geant »)
+    "G_BOIS_1", "G_BOIS_2", "G_TISSU", "G_CHEMIN", "G_PONT", "G_VIDE_1", "G_VIDE_2", "G_BORD",
+    "G_BOBINE", "G_DE_COUDRE", "G_BOUTON", "G_MAISON", "G_BOUGIE", "G_SOCLE", "G_ETAL", "G_CRAYON",
+    "G_TASSE", "G_DE_JEU", "G_LIVRES", "G_MONTRE", "G_MUR_FACE", "G_MUR_DESSUS", "G_CARRELAGE",
+    "G_SUCRE", "G_MARQUE", "G_MARQUE_PLEINE", "G_EPINGLE", "G_TOUCHE",
 ]
 
 
@@ -2159,7 +2164,7 @@ def f_minerai(fond):
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
-                    "THEME_ETOILES": "X_"}
+                    "THEME_ETOILES": "X_", "THEME_GEANT": "G_"}
 
 
 # ---------------------------------------------------------------------------
@@ -3642,6 +3647,229 @@ def x_carte_ciel(fond):
     return t
 
 
+# --- v0.34 : le Pays Géant (dimension 4) ------------------------------------------------------
+def g_bois(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            lame = (y + graine * 4) // 8
+            t.met(x, y, "bois", 3 if (x * 3 + lame * 5 + y // 3) % 11 else 2)
+    for x in range(16):
+        t.met(x, (7 + graine * 4) % 16, "bois", 1)
+    t.met(4 + graine * 5, 3, "bois", 1); t.met(11, 12 - graine, "bois", 4)
+    return t
+
+
+def g_tissu():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "rouge", 2 if (x + y) % 4 < 2 else 1)
+    for k in range(0, 16, 4):
+        t.rect(k, 0, k, 15, "or", 2)
+    return t
+
+
+def g_chemin():
+    t = g_bois(0)
+    t.rect(6, 0, 9, 15, "toile", 3)
+    for y in range(0, 16, 3):
+        t.met(7, y, "toile", 1)
+    return t
+
+
+def g_pont():
+    t = g_vide(0)
+    t.rect(0, 4, 15, 11, "or", 3)
+    t.rect(0, 4, 15, 4, "or", 4); t.rect(0, 11, 15, 11, "bois", 1)
+    for x in range(1, 16, 3):
+        t.rect(x, 5, x, 7, "noir", 0)
+    return t
+
+
+def g_vide(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ardoise", 0 if (x * 5 + y * 3 + graine) % 9 else 1)
+    return t
+
+
+def g_bord():
+    t = g_vide(1)
+    t.rect(0, 0, 15, 4, "bois", 1)
+    t.rect(0, 5, 15, 6, "noir", 0)
+    return t
+
+
+def g_bobine(fond):
+    t = fond.copie()
+    t.rect(2, 1, 13, 3, "bois", 4); t.rect(2, 12, 13, 14, "bois", 3)
+    for y in range(4, 12):
+        t.rect(3, y, 12, y, "bleu", 3 if y % 2 else 2)
+    return t
+
+
+def g_de_coudre(fond):
+    t = fond.copie()
+    for y in range(3, 15):
+        w = 4 + (y - 3) // 3
+        t.rect(8 - w, y, 7 + w, y, "fer", 3 if y > 4 else 4)
+    for y in range(5, 14, 2):
+        for x in range(4, 12, 2):
+            t.met(x + (y // 2) % 2, y, "fer", 1)
+    return t
+
+
+def g_bouton(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5
+            if d < 7:
+                t.met(x, y, "rouge", 3 if d < 5.5 else 2)
+    for (x, y) in ((6, 6), (9, 6), (6, 9), (9, 9)):
+        t.met(x, y, "rouge", 0)
+    return t
+
+
+def g_maison(fond):
+    t = fond.copie()
+    t.rect(1, 4, 14, 15, "creme", 3)
+    t.rect(1, 1, 14, 4, "rouge", 3); t.rect(1, 1, 14, 1, "rouge", 4)
+    t.rect(6, 9, 9, 15, "bois", 1)
+    t.rect(2, 6, 4, 8, "bleu", 3); t.rect(11, 6, 13, 8, "bleu", 3)
+    return t
+
+
+def g_bougie(fond):
+    t = fond.copie()
+    t.rect(5, 6, 10, 15, "creme", 4); t.rect(5, 6, 10, 6, "creme", 5)
+    t.rect(7, 3, 8, 5, "noir", 1); t.met(7, 1, "flamme", 3); t.met(7, 2, "flamme", 4); t.met(8, 2, "flamme", 2)
+    return t
+
+
+def g_socle(fond):
+    t = fond.copie()
+    t.rect(2, 3, 13, 15, "creme", 5)
+    t.rect(2, 3, 13, 4, "creme", 4); t.rect(12, 3, 13, 15, "creme", 3)
+    for (x, y) in ((5, 7), (9, 10), (6, 12)):
+        t.met(x, y, "creme", 3)
+    return t
+
+
+def g_etal(fond):
+    t = fond.copie()
+    for (cx, c) in ((4, "rouge"), (11, "bleu")):
+        for y in range(4, 15):
+            w = 3
+            t.rect(cx - w, y, cx + w, y, c, 3 if y % 3 else 2)
+    t.rect(1, 3, 14, 4, "or", 3)
+    return t
+
+
+def g_crayon(fond):
+    t = fond.copie()
+    t.rect(6, 4, 9, 15, "or", 3); t.rect(6, 4, 6, 15, "or", 4)
+    for y in range(0, 4):
+        t.rect(7 - (y + 1) // 2 + 1, y, 8 + (y + 1) // 2 - 1, y, "bois", 3)
+    t.met(7, 0, "noir", 1); t.met(8, 0, "noir", 1)
+    return t
+
+
+def g_tasse(fond):
+    t = fond.copie()
+    t.rect(2, 4, 11, 14, "creme", 5); t.rect(2, 4, 11, 5, "creme", 4)
+    t.rect(3, 5, 10, 7, "bois", 1)
+    t.rect(12, 6, 14, 11, "creme", 4); t.rect(13, 7, 13, 10, "noir", 0)
+    t.rect(4, 10, 9, 10, "bleu", 3)
+    return t
+
+
+def g_de_jeu(fond):
+    t = fond.copie()
+    t.rect(2, 2, 13, 13, "creme", 5); t.rect(2, 12, 13, 13, "creme", 3)
+    for (x, y) in ((4, 4), (7, 7), (10, 10), (10, 4), (4, 10)):
+        t.rect(x, y, x + 1, y + 1, "noir", 0)
+    return t
+
+
+def g_livres(fond):
+    t = fond.copie()
+    for k, (x0, w, c) in enumerate(((1, 4, "rouge"), (5, 3, "bleu"), (8, 4, "feuille"), (12, 3, "violet"))):
+        t.rect(x0, 2 + k % 2, x0 + w - 1, 15, c, 2)
+        t.rect(x0, 6, x0 + w - 1, 6, "or", 3)
+    return t
+
+
+def g_montre(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8.5) ** 2) ** 0.5
+            if d < 6.5:
+                t.met(x, y, "creme", 5 if d < 5.5 else 4)
+            elif d < 7.6:
+                t.met(x, y, "or", 3)
+    t.rect(7, 0, 8, 2, "or", 4)
+    t.rect(7, 4, 8, 9, "noir", 0); t.rect(8, 8, 11, 9, "noir", 0)
+    return t
+
+
+def g_mur_face():
+    t = Tuile()
+    for x in range(16):
+        c = ("rouge", "bleu", "feuille", "violet", "or")[(x // 3) % 5]
+        for y in range(16):
+            t.met(x, y, c, 2 if x % 3 else 1)
+    t.rect(0, 4, 15, 4, "or", 3); t.rect(0, 11, 15, 11, "or", 3)
+    return t
+
+
+def g_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 3 if (x + y) % 5 else 2)
+    return t
+
+
+def g_carrelage():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 4 if (x // 8 + y // 8) % 2 else 2)
+    return t
+
+
+def g_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x in (1, 14) or y in (1, 14)) and 1 <= x <= 14 and 1 <= y <= 14:
+                t.met(x, y, "or", 4)
+    if pleine:
+        t.rect(3, 3, 12, 12, "creme", 5); t.rect(3, 11, 12, 12, "creme", 3)
+    return t
+
+
+def g_epingle(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 15, "fer", 4)
+    for y in range(0, 5):
+        t.rect(5, y, 10, y, "rouge", 3 if y else 4)
+    return t
+
+
+def g_touche(fond):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 5 if x not in (0, 15) else 2)
+    t.rect(5, 0, 10, 8, "noir", 0)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -4083,6 +4311,18 @@ def main():
     tuiles["X_DALLE"], tuiles["X_ETOILE_TOMBEE"], tuiles["X_ETOILE"] = x_dalle(0), x_etoile_tombee(XS), x_etoile(XS)
     tuiles["X_SOCLE_VIDE"], tuiles["X_SOCLE_ALLUME"] = x_socle_etoile(False, XS), x_socle_etoile(True, XS)
     tuiles["X_CARTE_CIEL"] = x_carte_ciel(XS)
+    # Pays Géant (dimension 4)
+    GB = g_bois(0)
+    tuiles["G_BOIS_1"], tuiles["G_BOIS_2"], tuiles["G_TISSU"] = GB, g_bois(1), g_tissu()
+    tuiles["G_CHEMIN"], tuiles["G_PONT"] = g_chemin(), g_pont()
+    tuiles["G_VIDE_1"], tuiles["G_VIDE_2"], tuiles["G_BORD"] = g_vide(0), g_vide(1), g_bord()
+    tuiles["G_BOBINE"], tuiles["G_DE_COUDRE"], tuiles["G_BOUTON"] = g_bobine(GB), g_de_coudre(GB), g_bouton(GB)
+    tuiles["G_MAISON"], tuiles["G_BOUGIE"], tuiles["G_SOCLE"] = g_maison(GB), g_bougie(GB), g_socle(GB)
+    tuiles["G_ETAL"], tuiles["G_CRAYON"], tuiles["G_TASSE"] = g_etal(GB), g_crayon(GB), g_tasse(GB)
+    tuiles["G_DE_JEU"], tuiles["G_LIVRES"], tuiles["G_MONTRE"] = g_de_jeu(GB), g_livres(GB), g_montre(GB)
+    tuiles["G_MUR_FACE"], tuiles["G_MUR_DESSUS"], tuiles["G_CARRELAGE"] = g_mur_face(), g_mur_dessus(), g_carrelage()
+    tuiles["G_SUCRE"], tuiles["G_MARQUE"], tuiles["G_MARQUE_PLEINE"] = g_socle(GB), g_marque(False, GB), g_marque(True, GB)
+    tuiles["G_EPINGLE"], tuiles["G_TOUCHE"] = g_epingle(GB), g_touche(GB)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

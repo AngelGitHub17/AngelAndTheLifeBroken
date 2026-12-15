@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 4 — Nappe : 9. La Nappe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Nappe ; 14 ; 17
+lieu: Pays Géant — Nappe
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_nappe_ev
+entree buffet 1 9 droite
+sortie 0 8 dim4_buffet nappe
+sortie 0 9 dim4_buffet nappe
+entree table 26 9 gauche
+sortie 27 8 dim4_table nappe
+sortie 27 9 dim4_table nappe
+rencontre 9 6 d4_miettes
+rencontre 20 12 d4_araignees
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,Af,,,,~~~~~~~~~
+~~~~~~~,fv,,,,,,,,,,,~~~~~~~
+~~~~~~,,,,,v,,,,,,p,,,~~~~~~
+~~~~~,,,,,,nfA,,.,,,,,~~~~~~
+~~~~~.,,,,,,,,,G,,,,.,,~~~~~
+~~~~~.,,,,,,,,,.,,,,,,,,~~~~
+,====:::::::::::::::::::::=,
+,===:::::::::::::::::::::::,
+~~,,,,,,,f,A,,,,,,,,,,,,,,,~
+~~a,,,,,f,,,,,W,,,,,,,,,,,,~
+~,,,,,.,,,,.,,,,W.,,,,f,,,,~
+~~,Af,,,,,,,,,,A,,,,,,,,,,~~
+~~~~,,,,v,p,r,,,,,,,,n~~~~~~
+~~~~~~~~~~,W,W,,,,.~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

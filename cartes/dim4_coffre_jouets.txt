@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 4 — Coffre à jouets : 14. Le Coffre à jouets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Coffre à jouets ; 13 ; 17
+lieu: Pays Géant — Coffre à jouets
+theme geant
+exterieur
+ambiance poussiere
+entree tapis 1 9 droite
+sortie 0 8 dim4_tapis coffre_jouets
+sortie 0 9 dim4_tapis coffre_jouets
+panneau 6 4 d4_de_5
+panneau 10 4 d4_de_2
+panneau 14 4 d4_de_6
+panneau 18 4 d4_de_1
+enigme 4213 porte 13 2 ok d4_coffre_ok erreur d4_leviers_erreur
+si enigme_dim4_coffre_jouets tuile 13 2 O
+panneau 3 6 d4_regle_coffre
+coffre d4_c_jouets 13 1 d4_coffre Miette de gâteau
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~c~~~~~~~~~~~~
+~~~~~~~,p,,~~D~~~~~~~~~~~~
+~~~~~,,,,,,,,,~~~~~~~~~~~~
+~~~~~,G,,,G,,,G,,,G,,,,~~~
+~~~~,,,,,,,,A,,,,,,,,,G,~~
+~~~Z,,,,,,,,,,,,,,,,,,,,.~
+~~~,,,,,,,.v,W,,,,,f,G,,,~
+,==:::::::::::,,.,,.,,,,,~
+,==:::::::::::,,.,,,,,,,,~
+~~~,,,,.,,,.,,,,,r,,,,.,~~
+~~~~,,,,,,,,,,,,,,,,,,,,~~
+~~~~~,,,r,,,,,,,,,,,,,.~~~
+~~~~~~1~,~2~,~3~.~4~,,~~~~
+~~~~~~~~,~~~,~~~,~~~~~~~~~
+~~~~~~~A,.,,,,v,,~~~~~~~~~
+~~~~~~~~,f,,,,A~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

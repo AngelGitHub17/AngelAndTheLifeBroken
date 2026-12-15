@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 4 — Porte de la chambre : 24. La Porte de la chambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Porte de la chambre ; 13 ; 19
+lieu: Pays Géant — Porte de la chambre
+theme geant
+exterieur
+ambiance poussiere
+entree couloir 1 10 droite
+sortie 0 9 dim4_couloir chambre_porte
+sortie 0 10 dim4_couloir chambre_porte
+entree chambre_tapis 13 1 bas
+sortie 12 0 dim4_chambre_tapis chambre_porte
+sortie 13 0 dim4_chambre_tapis chambre_porte
+panneau 10 13 d4_porte_chambre
+si plaques_sucre si enigme_dim4_coffre_jouets si enigme_dim4_piano tuile 12 1 =
+si plaques_sucre si enigme_dim4_coffre_jouets si enigme_dim4_piano tuile 12 2 =
+si plaques_sucre si enigme_dim4_coffre_jouets si enigme_dim4_piano tuile 13 1 =
+si plaques_sucre si enigme_dim4_coffre_jouets si enigme_dim4_piano tuile 13 2 =
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~v,,,,~==~~~,,,,,~~~~
+~~~~,,,aGv,,::,,,,,,.,,~~~
+~~~~,.v,,,W,::.,,n,,.fGr~~
+~~~,,,,rr.,f::,,,,,,AG,p~~
+~~~,,,v,,,,,::,,,.Wf,,,,~~
+~~~,,.,,.,,,::,,,,,,,,r,~~
+,=::::::::::::,,,,,,,,,,~~
+,=::::::::::::,f,,.,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,p,f~~
+~~~.,.,ff,,,,,,,,,A,,,,f~~
+~~~~,,,,f,Z,,,,,,.,,,,A~~~
+~~~~~~.v,,,,,,,,.,,,,,~~~~
+~~~~~~~,,,.,.,,,,,W,~~~~~~
+~~~~~~~~,,,.,,r,,,f~~~~~~~
+~~~~~~~~~A,,,,,,,.~~~~~~~~
+~~~~~~~~~,a,,,f,A~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

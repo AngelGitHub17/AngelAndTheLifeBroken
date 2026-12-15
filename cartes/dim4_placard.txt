@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 4 — Entrée du Placard : 4. L'Entrée du Placard
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Entrée du Placard ; 14 ; 15
+lieu: Pays Géant — Entrée du Placard
+theme geant
+exterieur
+ambiance poussiere
+entree sous_table 7 1 bas
+sortie 6 0 dim4_sous_table placard
+sortie 7 0 dim4_sous_table placard
+entree bourg 26 8 gauche
+sortie 27 7 dim4_bourg placard
+sortie 27 8 dim4_bourg placard
+rencontre 21 10 d4_araignees
+
+== grille
+~~~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~p,::,,,,~~~~~~~G,,,,~~~~
+~~~,,.::f,,,~~~~fv,,,,,,,,~~
+~~~,,,::,f,v~~~~,AA,,,,,,,,~
+~~,,,f::,..,~~~~,,,,,::::::,
+~~,,Af::::::=====::::::::::,
+~~,,,,,r,,,,~~~~~,,,,,,,,,~~
+~~~.,r,G,,r,~~~~~~,,,,,,,~~~
+~~~~~,n,,,,~~~~~~~,,,,,,A~~~
+~~~~~,,,G.~~~~~~~~.a,,,,,~~~
+~~~~~~f,,~~~~~~~~~~~,,.,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

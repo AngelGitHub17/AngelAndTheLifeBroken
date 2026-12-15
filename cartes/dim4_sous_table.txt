@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 4 — Sous la table : 3. Sous la table
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Sous la table ; 13 ; 19
+lieu: Pays Géant — Sous la table
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_pepin_ev
+entree plinthe 1 10 droite
+sortie 0 9 dim4_plinthe sous_table
+sortie 0 10 dim4_plinthe sous_table
+entree placard 13 18 haut
+sortie 12 19 dim4_placard sous_table
+sortie 13 19 dim4_placard sous_table
+pnj pepin P_HABITANT 16 9 bas parler d4_pepin_parle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~mmmmmmmmmmmmmm~~~~~~~~
+~~~mmmmmmmmmmmmmmmmm~~~~~~
+~~~mmmmmmmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~
+,===::::::::::mmmmmmmmmmm~
+,===::::::::::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmm~~
+~~~~mmmmmmmm::mmmmmmm~~~~~
+~~~~mmmmmmmm::mmmmm~~~~~~~
+~~~~~~mmmmmm::mmmm~~~~~~~~
+~~~~~~~mmmmm::mmmm~~~~~~~~
+~~~~~~~~~~mm::mmm~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

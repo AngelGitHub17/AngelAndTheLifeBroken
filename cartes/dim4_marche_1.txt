@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 4 — Première marche : 19. La Première marche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Première marche ; 13 ; 19
+lieu: Pays Géant — Première marche
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_escalier_ev
+entree etagere_haute 13 18 haut
+sortie 12 19 dim4_etagere_haute marche_1
+sortie 13 19 dim4_etagere_haute marche_1
+entree marche_2 13 1 bas
+sortie 12 0 dim4_marche_2 marche_1
+sortie 13 0 dim4_marche_2 marche_1
+si ombre_d4om tuile 12 1 =
+si ombre_d4om tuile 12 2 =
+si ombre_d4om tuile 13 1 =
+si ombre_d4om tuile 13 2 =
+ombre d4om 9 9 d4_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~,,~~~~~~~~~~
+~~~~~~~~,,.,::,,,~~~~~~~~~
+~~~~~~~,,f,,::,.,p~~~~~~~~
+~~~~~~,,,,,,::,f,,,~~~~~~~
+~~~~~n,fA,p,::.,ff,v,,~~~~
+~~~~f,,v,.,,::,,,,,,,,,.~~
+~~~,.,,,,,,,::,.,,,,,,,,A~
+~~~,,.,,,,,,::.,,,,a,,,,,~
+~~~,,,,,,,,,::,A,A,,,,,,,~
+~~~,Ga,,,,,,::,,,,,,A,,,,~
+~~~~.,f,,,.,::,,,,,,,,,.,~
+~~~~,,,,,,,,::.,,,,p,f,.~~
+~~~~,,,,,,,,::,,,..,.,,f~~
+~~~~,f,,,,,,::,,fv.,,W,~~~
+~~~~fA,,,,A,::,,n,r,.,~~~~
+~~~~~,v,,,,,:=~~~~~~~~~~~~
+~~~~~~~,,,~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

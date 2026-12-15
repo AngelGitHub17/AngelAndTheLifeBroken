@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 4 — Étagère basse : 17. L'Étagère basse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Étagère basse ; 14 ; 15
+lieu: Pays Géant — Étagère basse
+theme geant
+exterieur
+ambiance poussiere
+entree cheminee 1 8 droite
+sortie 0 7 dim4_cheminee etagere_basse
+sortie 0 8 dim4_cheminee etagere_basse
+entree etagere_haute 26 8 gauche
+sortie 27 7 dim4_etagere_haute etagere_basse
+sortie 27 8 dim4_etagere_haute etagere_basse
+rencontre 20 6 d4_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,~~~~~~~~~~~~~~
+~~~~~~~~~.A,,,,v,,~~~~~~~~~~
+~~~~~~~~,,,,,G,,f,,~~~~~~~~~
+~~~~~~~,n,,,,,,W,,,,,,~~~~~~
+~~~~~,,,.,,,,,,.,,,,,,,,,~~~
+,==:::::::::::::::::::::::=,
+,==::::::::::::::::::::::::,
+~~~,,,,.,,,,,f,,,,.f,,,,,,,~
+~~~,.v,,,,,,,f,,,,.,W,,f.,~~
+~~~~,,,,,,,,v,.,f,,,,npv,,~~
+~~~~~rG,,,,,,rv~~,,,,,,A~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

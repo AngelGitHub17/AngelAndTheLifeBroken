@@ -1,0 +1,44 @@
+# Chapitre 2 — Dimension 4 — Grand Tapis : 13. Le Grand Tapis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Grand Tapis ; 15 ; 19
+lieu: Pays Géant — Grand Tapis
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_tapis_ev
+entree bourg 15 1 bas
+sortie 14 0 dim4_bourg tapis
+sortie 15 0 dim4_bourg tapis
+entree coffre_jouets 28 10 gauche
+sortie 29 9 dim4_coffre_jouets tapis
+sortie 29 10 dim4_coffre_jouets tapis
+entree piano 1 10 droite
+sortie 0 9 dim4_piano tapis
+sortie 0 10 dim4_piano tapis
+entree cheminee 15 18 haut
+sortie 14 19 dim4_cheminee tapis
+sortie 15 19 dim4_cheminee tapis
+rencontre 22 6 d4_araignees
+rencontre 7 14 d4_miettes
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~..,....a.::.,..~~~~~~~~~~
+~~~...f....f..::,....,.~~~~~~~
+~~~..f....,...::....,....~~~~~
+~~~.,....,....::...,.......~~~
+~~~,....,....,::..,....,....,~
+~~~~...,....,.::.,....f....,.~
+,===:::::::::::::::::::::::::,
+,====::::::::::::::::::::::::,
+~~~~~....,....::...,....,....~
+~~~~~...,....,::..,....,....,~
+~~~~...,....,.::.,....,....~~~
+~~~~..,....n..::,....,..~~~~~~
+~~~~~,....,...::....,..~~~~~~~
+~~~~~~...,....::...,..~~~~~~~~
+~~~~~~~~,....,::..,..~~~~~~~~~
+~~~~~~~~~~~...::.f.~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

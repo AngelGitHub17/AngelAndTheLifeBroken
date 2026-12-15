@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 4 — Piano : 15. Le Piano
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Piano ; 13 ; 17
+lieu: Pays Géant — Piano
+theme geant
+exterieur
+ambiance poussiere
+entree tapis 24 9 gauche
+sortie 25 8 dim4_tapis piano
+sortie 25 9 dim4_tapis piano
+panneau 6 4 d4_touche_re
+panneau 10 4 d4_touche_mi
+panneau 14 4 d4_touche_fa
+panneau 18 4 d4_touche_sol
+enigme 3142 porte 13 2 ok d4_piano_ok erreur d4_leviers_erreur
+si enigme_dim4_piano tuile 13 2 O
+panneau 3 6 d4_partition
+coffre d4_c_piano 13 1 d4_coffre Miette de gâteau
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~c~,,~~~~~~~~~
+~~~~~~~~~~~,~D~,,,~~~~~~~~
+~~~~~~~~~~,,,,,,,,,~~~~~~~
+~~~~~~v~~,v,,,v,f,v,~~~~~~
+~~~~~~,,r,,,p,,,,,,,,~~~~~
+~~~Z,,,,n,,,,,,,,,,,,,~~~~
+~~~,,,,,,,,,,,,pv,,,,,,~~~
+~~r,,,,,f.,,,:::::::::::=,
+~~,,.,,,,A,,v:::::::::::=,
+~~v,,,f,,,,.,,,,,,,,,,,,~~
+~~p,f,,,,,,,,,,,f,,,,,,,~~
+~~~G,,,,,,,,,,,,.,,,A,,,~~
+~~~,.~1~,~2~,~3~,~4~.,,~~~
+~~~~W~~~,~~~,~~~,~~~,,,~~~
+~~~~~~~~~~~~~~~p.G.,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

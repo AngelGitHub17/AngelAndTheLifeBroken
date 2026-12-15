@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 4 — Étagère haute : 18. L'Étagère haute
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Étagère haute ; 14 ; 17
+lieu: Pays Géant — Étagère haute
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_etagere_ev
+entree etagere_basse 1 9 droite
+sortie 0 8 dim4_etagere_basse etagere_haute
+sortie 0 9 dim4_etagere_basse etagere_haute
+entree marche_1 14 1 bas
+sortie 13 0 dim4_marche_1 etagere_haute
+sortie 14 0 dim4_marche_1 etagere_haute
+si d4_chaos_combat tuile 13 1 =
+si d4_chaos_combat tuile 13 2 =
+si d4_chaos_combat tuile 14 1 =
+si d4_chaos_combat tuile 14 2 =
+si_pas d4_chaos_combat pnj chaos P_CHAOS 14 6 bas parler d4_chaos_parle
+si_pas d4_chaos_combat rencontre 14 8 chaos_d4 d4_apres_chaos
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,G,,,~~~~~~~~~~~~~~~~
+~~~~~r,,,,W,,::,,f,~~~~~~~~~
+~~~~A,,,,,.,,::,.,,,,,~~~~~~
+~~~~,,,.,,,,,::,f,,,,.,~~~~~
+~~~~~,,,r,r,,::,,,,f,,,,~~~~
+~~~~~.,,,,,,,::,,,,.,..,,,~~
+,====::::::::::,,,f,,,,f,,,~
+,===:::::::::::,W,,,,,,,,,,~
+~~~,,,fr,.,,,,,,,,r,,,,,,.,~
+~~~,,,,,,,,,,,,,,W,,,,,,,,,~
+~~~,,,,,,,,,,n,nWv,,,,,,,,,~
+~~~~,,A,A,,,,,,,,,A,,,A,~~~~
+~~~~~,,,,,,f,,,,,,W~~~~~~~~~
+~~~~~~~r,,,.,,,,,n~~~~~~~~~~
+~~~~~~~~~~f,,p,v~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -141,6 +141,11 @@ static const TypeEnnemi ENNEMIS[] = {
     { "poussiere_ombre", "Poussière d'ombre", 88, 31, 10, 18, 54, 1, COUL(60, 40, 100), COUL(200, 180, 255), M_PIQUE | M_RUEE, false },
     { "eclipse_ombre", "Petite éclipse", 122, 32, 14, 12, 58, 4, COUL(30, 20, 60), COUL(255, 220, 140), M_ONDE | M_ORBE, true },
     { "eclipse", "L'Éclipse", 920, 35, 16, 13, 720, 14, COUL(30, 15, 60), COUL(255, 210, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Dimension 4, le Pays Géant (v0.34)
+    { "miette_ombre", "Miette d'ombre", 96, 34, 11, 19, 60, 1, COUL(70, 50, 90), COUL(220, 190, 255), M_PIQUE | M_RUEE, false },
+    { "araignee_ombre", "Araignée d'ombre", 134, 35, 15, 13, 64, 4, COUL(40, 25, 70), COUL(200, 120, 255), M_ONDE | M_RUEE, true },
+    { "cauchemar", "Le Cauchemar", 1020, 38, 17, 14, 800, 14, COUL(40, 20, 70), COUL(230, 150, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "chaos_ennemi", "Chaos", 900, 30, 14, 16, 0, 9, COUL(20, 14, 26), COUL(170, 80, 245), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -266,6 +271,12 @@ static const Groupe GROUPES[] = {
     { "d3_eclipses", { "eclipse_ombre", "eclipse_ombre", NULL }, false },
     { "d3_mix", { "eclipse_ombre", "poussiere_ombre", "echo_ombre" }, false },
     { "d3_eclipse", { "eclipse_ombre", "eclipse", "eclipse_ombre" }, true },
+    // v0.34 : dimension 4
+    { "d4_miettes", { "miette_ombre", "miette_ombre", "miette_ombre" }, false },
+    { "d4_araignees", { "araignee_ombre", "araignee_ombre", NULL }, false },
+    { "d4_mix", { "araignee_ombre", "miette_ombre", "eclipse_ombre" }, false },
+    { "d4_cauchemar", { "araignee_ombre", "cauchemar", "araignee_ombre" }, true },
+    { "chaos_d4", { "chaos_ennemi", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -292,6 +303,7 @@ static const ObjetCombat OBJETS[] = {
     { "Plume de vent", 50, 12, false, false },    // v0.31 : Archipel Suspendu
     { "Éclat chantant", 60, 14, false, false },   // v0.32 : Forêt de Verre
     { "Poussière d'étoile", 70, 16, false, false },  // v0.33 : Désert des Étoiles
+    { "Miette de gâteau", 80, 18, false, false },   // v0.34 : Pays Géant
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -1478,7 +1490,7 @@ void combat_demarrer(void)
             e->att = e->t->att;
         }
         fuite_possible = !g->boss;
-        combat_scripte = !strcmp(g->id, "nox_final");
+        combat_scripte = !strcmp(g->id, "nox_final") || !strcmp(g->id, "chaos_d4");   // v0.34 : Chaos contrôlé
         tours_scriptes = 0;
     } else {
         Ennemi *e = &E[nb_enn++];

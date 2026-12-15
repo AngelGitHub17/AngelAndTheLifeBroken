@@ -1,0 +1,43 @@
+# Chapitre 2 — Dimension 4 — Cheminée : 16. La Cheminée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Cheminée ; 13 ; 19
+lieu: Pays Géant — Cheminée
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_cheminee_ev
+entree tapis 7 1 bas
+sortie 6 0 dim4_tapis cheminee
+sortie 7 0 dim4_tapis cheminee
+entree etagere_basse 24 10 gauche
+sortie 25 9 dim4_etagere_basse cheminee
+sortie 25 10 dim4_etagere_basse cheminee
+si jamais_d4 tuile 12 10 =
+si jamais_d4 tuile 13 10 =
+si jamais_d4 tuile 14 10 =
+portail d4p 10 10
+portail d4p 17 10
+si portail_d4p tuile 10 10 &
+si portail_d4p tuile 17 10 &
+
+== grille
+~~~~~~,,~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~,.,~~~~
+~~~~~~=:,,~~~~~~~~.,,,,,~~
+~~~,,a::,,W~~~~~~~,,,.,,.~
+~~fr,,::,,,,~~~~~,nf,,,,,~
+~~,,..::,,,,,~~~~G,,,.,,,~
+~~,G,,::,,,,A~~,,,..,,,,,~
+~~,,,f::,,,,,~~,,,,,::::=,
+~~,aW,::,,@,~~~,,@,,:::::,
+~~~A,,,.,,,,~~~,,,,,,,,,,~
+~~~,,,.,,,,~~~~,a,,,,,W,,~
+~~~~rf,,,,,~~~~~A,,,v,,,A~
+~~~~,,,.,,,~~~~~~GA,,,,.W~
+~~~~,.,,v,,~~~~~~~,,,,,,A~
+~~~~~,,,,,v~~~~~~~~,r,n,~~
+~~~~~~~,,,~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

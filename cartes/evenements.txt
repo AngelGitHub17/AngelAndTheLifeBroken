@@ -4785,3 +4785,164 @@ tuile 26 9 =
 tuile 25 9 =
 dialogue d3_provoc_ok
 # === fin du monde 22 (généré) ===
+
+# === Monde 23 : Dimension 4 (généré par outils/construire_dimension4.py) ===
+== d4_sucre_ev
+flash
+secousse 10
+dialogue d4_sucre_ok
+arreter_si_pas plaques_sucre
+arreter_si_pas enigme_dim4_coffre_jouets
+arreter_si_pas enigme_dim4_piano
+arreter_si chambre_ok
+drapeau chambre_ok
+dialogue d4_chambre_ok
+
+== d4_arrivee
+sort P_CHAOS violet
+si_pas d4_arrivee_vue
+attendre 20
+cinematique geant_vue
+dialogue d4_arrivee
+fin_cinematique
+dialogue d4_chaos_1
+flash
+cacher chaos
+drapeau d4_arrivee_vue
+sauvegarder
+
+== d4_pepin_ev
+si_pas vu_d4_pepin_ev
+attendre 10
+dialogue d4_pepin
+drapeau vu_d4_pepin_ev
+
+== d4_bourg_ev
+si_pas vu_d4_bourg_ev
+attendre 10
+dialogue d4_bourg
+drapeau vu_d4_bourg_ev
+
+== d4_bobine_ev
+si_pas vu_d4_bobine_ev
+attendre 10
+dialogue d4_bobine
+drapeau vu_d4_bobine_ev
+
+== d4_nappe_ev
+si_pas vu_d4_nappe_ev
+attendre 10
+dialogue d4_nappe
+drapeau vu_d4_nappe_ev
+
+== d4_tapis_ev
+si_pas vu_d4_tapis_ev
+attendre 10
+dialogue d4_tapis
+drapeau vu_d4_tapis_ev
+
+== d4_cheminee_ev
+si_pas vu_d4_cheminee_ev
+attendre 10
+dialogue d4_cheminee
+drapeau vu_d4_cheminee_ev
+
+== d4_escalier_ev
+si_pas vu_d4_escalier_ev
+attendre 10
+dialogue d4_escalier
+drapeau vu_d4_escalier_ev
+
+== d4_chambre_ev
+si_pas vu_d4_chambre_ev
+attendre 10
+dialogue d4_chambre
+drapeau vu_d4_chambre_ev
+
+== d4_etagere_ev
+sort P_CHAOS violet
+si_pas vu_d4_etagere_ev
+attendre 10
+dialogue d4_etagere
+drapeau vu_d4_etagere_ev
+
+== d4_table_nuit_ev
+sort P_CHAOS violet
+si_pas vu_d4_table_nuit_ev
+attendre 10
+dialogue d4_table_nuit
+drapeau vu_d4_table_nuit_ev
+
+== d4_apres_chaos
+drapeau d4_chaos_combat
+sort P_CHAOS violet
+dialogue d4_chaos_bague
+cinematique chaos_controle
+dialogue d4_chaos_lutte
+fin_cinematique
+dialogue d4_chaos_part
+cacher chaos
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+sauvegarder
+
+== d4_apres_cauchemar
+drapeau d4_cauchemar
+dialogue d4_cauchemar_vaincu
+dialogue d4_veilleuse_rallumee
+flash
+secousse 20
+dialogue d4_chaos_fuite
+drapeau d4_fini
+sauvegarder
+dialogue d4_fin_version
+
+== d4_veilleuse_ev
+dialogue_selon d4_fini d4_veilleuse_apres d4_veilleuse
+
+== d4_feu
+flash
+tuile 12 16 =
+tuile 12 15 =
+tuile 13 16 =
+tuile 13 15 =
+dialogue d4_feu_ok
+
+== d4_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue d4_roc_ok
+
+== d4_source
+flash
+dialogue d4_source_ok
+
+== d4_ombre
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue d4_ombre_ok
+
+== d4_egide
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue d4_egide_ok
+
+== d4_provoc
+flash
+tuile 28 7 =
+tuile 27 7 =
+tuile 28 8 =
+tuile 27 8 =
+dialogue d4_provoc_ok
+# === fin du monde 23 (généré) ===

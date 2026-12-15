@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 4 — Long de la plinthe : 2. Le Long de la plinthe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Long de la plinthe ; 14 ; 15
+lieu: Pays Géant — Long de la plinthe
+theme geant
+exterieur
+ambiance poussiere
+entree carrelage 1 8 droite
+sortie 0 7 dim4_carrelage plinthe
+sortie 0 8 dim4_carrelage plinthe
+entree sous_table 26 8 gauche
+sortie 27 7 dim4_sous_table plinthe
+sortie 27 8 dim4_sous_table plinthe
+rencontre 20 6 d4_miettes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~mmmm~~~~~~~~~mmmm~~~~~
+~~~~mmmmmmm~~~~~~mmmmmmmm~~~
+~~~~mmmmmmm~~~~~~mmmmmmmm~~~
+~~~~mmmmmmm~~~~~mmmmmmmmm~~~
+,==:::::mmmm~~mmmmmm:::::==,
+,=::::::::::==::::::::::::=,
+~~mmmmmmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmm~mmmmmmmmmmmmm~
+~~mmmmmmmmmm~~~~mmmmmmmmmmm~
+~~~~~~mmmm~~~~~~~~mmmmmmm~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 4 — Bas de la table de nuit : 27. Le Bas de la table de nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Bas de la table de nuit ; 12 ; 17
+lieu: Pays Géant — Bas de la table de nuit
+theme geant
+exterieur
+ambiance poussiere
+entree pied_lit 1 9 droite
+sortie 0 8 dim4_pied_lit table_nuit_bas
+sortie 0 9 dim4_pied_lit table_nuit_bas
+entree table_nuit 12 1 bas
+sortie 11 0 dim4_table_nuit table_nuit_bas
+sortie 12 0 dim4_table_nuit table_nuit_bas
+rencontre 6 12 d4_mix
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~::,,,~~~~~~~~
+~~~~~~~~~,,::,,,,,f~~~~~
+~~~~~~~~,,,::,,f,,,,A~~~
+~~~~~~~Gf,,::.,,,,A,,A~~
+~~~,,,,,,,,::,,,,,,.,,~~
+~,,,,,,,.,A::,a,f,W.f,~~
+,::::::::::::pA,,,.AG~~~
+,::::::::::::,,,.,,,,~~~
+~,,,,,,,A,,,,,,,,,,,,~~~
+~~,,,,,,,,,,,.,,,,p,,~~~
+~~~~,,,,,,f,,,,,,a,,.~~~
+~~~~~,,,,,,,,,,,pG,,,,~~
+~~~~~~~,,,,W,,,.,G,,,~~~
+~~~~~~~~p,,,,,,,W,,f,~~~
+~~~~~~~~~~~~~~~~~.~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

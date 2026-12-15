@@ -225,7 +225,7 @@
 
 == d3_fin_version
 [] Le Désert des Étoiles a retrouvé son ciel. La porte vers la quatrième dimension, le Pays Géant, est ouverte.
-[] (La quatrième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Au Zénith, la porte de lumière attend. (La partie a été sauvegardée.)
 
 == d3_astrolabe
 [] Le Grand Astrolabe. Une ombre violette tourne autour de ses anneaux.

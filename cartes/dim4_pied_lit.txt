@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 4 — Pied du lit : 26. Le Pied du lit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Pied du lit ; 13 ; 19
+lieu: Pays Géant — Pied du lit
+theme geant
+exterieur
+ambiance poussiere
+entree chambre_tapis 13 18 haut
+sortie 12 19 dim4_chambre_tapis pied_lit
+sortie 13 19 dim4_chambre_tapis pied_lit
+entree table_nuit_bas 24 10 gauche
+sortie 25 9 dim4_table_nuit_bas pied_lit
+sortie 25 10 dim4_table_nuit_bas pied_lit
+rencontre 18 12 d4_araignees
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,,v~~~~~~~~~~~~~~~
+~~~~~,,,,,r,A~~~~~~~~~~~~~
+~~~~.,,,,,,,,fpA,,,.,,~~~~
+~~~~,,,,,,a,,,,..,,,,,,,~~
+~~~~,,,,,,,,,,,,,fn,,,A.~~
+~~~~,,..,,,,,p,,,A,,,W,,,~
+~~~,v,,,,v,,,,,,,,,,,,,,,~
+~~~,,,,,,,,,,::::::::::::,
+~~~,,,,,,A,,:::::::::::::,
+~~~,r,,,,,,,::,,,,,,,,,,,~
+~~~~,,,,,,,.::,,,,,,,,,,,~
+~~~~G,,,,,,,::,,.,,,,.,,~~
+~~~~~,,,,,,,::,,,,,,,,.~~~
+~~~~~~,,..,,::,,,A,p~~~~~~
+~~~~~~~,,,.,::,,,,~~~~~~~~
+~~~~~~~,p,,,::,,,~~~~~~~~~
+~~~~~~~~f,,,::,,~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

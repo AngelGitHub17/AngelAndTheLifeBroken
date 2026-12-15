@@ -224,3 +224,18 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
   - Nuit noire : Noam apaise l'ombre.
   - Pluie d'étoiles : Elior lève le bouclier.
   - Gorge d'éclipse : Seth attire le gardien d'ombre.
+
+## Chapitre 2 — Dimension 4, le Pays Géant (v0.34)
+- **Tiroir à sucre** : pousser le sucre (8,6) vers le haut, (12,9) vers la droite, (16,12) vers le bas.
+- **Coffre à jouets** : les dés montrent 5, 2, 6, 1 ; « du plus petit au plus grand » → leviers **4, 2, 1, 3**.
+- **Piano** : les touches sont Ré, Mi, Fa, Sol ; la partition dit « Fa, Ré, Sol, Mi » → leviers **3, 1, 4, 2**.
+- La **porte de la chambre** s'ouvre quand le sucre est rangé, le coffre ouvert et la berceuse jouée.
+- **Épreuves.**
+  - Dessus de la table : Léo allume la bougie.
+  - Sucrier : Soren brise le bloc.
+  - Théière : Élina la remplit.
+  - Cheminée : Kaël relie les portails.
+  - Première marche : Noam apaise l'ombre.
+  - Rampe : Elior lève le bouclier.
+  - Couloir : Seth attire l'araignée.
+- **Étagère haute** : le combat contre Chaos s'arrête tout seul après quelques tours. Il ouvre l'escalier.

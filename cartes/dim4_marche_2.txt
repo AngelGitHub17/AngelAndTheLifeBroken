@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 4 — Deuxième marche : 20. La Deuxième marche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Deuxième marche ; 13 ; 15
+lieu: Pays Géant — Deuxième marche
+theme geant
+exterieur
+ambiance poussiere
+entree marche_1 13 14 haut
+sortie 12 15 dim4_marche_1 marche_2
+sortie 13 15 dim4_marche_1 marche_2
+entree rampe 24 8 gauche
+sortie 25 7 dim4_rampe marche_2
+sortie 25 8 dim4_rampe marche_2
+rencontre 18 6 d4_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~p.v,,A,,.,,,,,,,,,~~~
+~~~~,A,,,.,,W,,,,,,,,,,,~~
+~~~p,,,,,,,,,,,,,,,,,,,,~~
+~~,,,.G,,,,,,:::::::::::=,
+~~.,,,,,,,,,::::::::::::=,
+~~,,.,,,f,,,::,,,,,,,,,,~~
+~~~~.Gfn,,,,::,,,,,,,,p~~~
+~~~~~~~,,fA,::,,,W,,,~~~~~
+~~~~~~~~~,,,::,,Gp,~~~~~~~
+~~~~~~~~~~,,::,,,~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 4 — Palier : 22. Le Palier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Palier ; 13 ; 19
+lieu: Pays Géant — Palier
+theme geant
+exterieur
+ambiance poussiere
+entree rampe 13 18 haut
+sortie 12 19 dim4_rampe palier
+sortie 13 19 dim4_rampe palier
+entree couloir 24 10 gauche
+sortie 25 9 dim4_couloir palier
+sortie 25 10 dim4_couloir palier
+rencontre 13 6 d4_araignees
+rencontre 7 13 d4_miettes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,A~~~~~~~~~~~~
+~~~~~~~~n,,,r,n,~~~~~~~~~~
+~~~~~~~,,,n,.,,.W~~~~~~~~~
+~~~~~~,,,,v,,,,,pA~~~~~~~~
+~~~~~,,,a,,,,,,,,,,~~~~~~~
+~~~~,,,.,.,,,,,,,,,,.,,~~~
+~~~~,,,.,,W,,,,,,,,G,,,,,~
+~~~,,a,.,r,,,,.,,,,,p,,,,~
+~~~f,,,,,f,,,::::::::::::,
+~~~~.,,r,f,,:::::::::::::,
+~~~~,,,,,,,f::,.,,,r,,,,,~
+~~~~,,,,,,,,::,,,a,,,,,,,~
+~~~~,f,,,,,,::,,,,,,,,,,~~
+~~~~,,,,,,,,::,,r,.n,f,~~~
+~~~~,,,,,n,,::,,,,,,.av~~~
+~~~~,,.,,,,,::,,.,,,,~~~~~
+~~~~~,,,..,,:=~~~~~~~~~~~~
+~~~~~~,.W,r~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,48 @@
+# Chapitre 2 — Dimension 4 — Bourg du Placard : 5. Le Bourg du Placard
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Bourg du Placard ; 15 ; 21
+lieu: Pays Géant — Bourg du Placard
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_bourg_ev
+entree placard 1 11 droite
+sortie 0 10 dim4_placard bourg
+sortie 0 11 dim4_placard bourg
+entree grand_mere 15 1 bas
+sortie 14 0 dim4_grand_mere bourg
+sortie 15 0 dim4_grand_mere bourg
+entree buffet 28 11 gauche
+sortie 29 10 dim4_buffet bourg
+sortie 29 11 dim4_buffet bourg
+entree tapis 15 20 haut
+sortie 14 21 dim4_tapis bourg
+sortie 15 21 dim4_tapis bourg
+panneau 15 11 d4_montre_place
+pnj enfant P_HABITANT 11 13 droite parler d4_enfant
+pnj couturier P_HABITANT 19 9 bas parler d4_couturier
+pnj gardien P_HABITANT 9 9 droite parler d4_gardien
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~.,,,.,,,~==~~~~~~~~~~~~~~
+~~~~,,,,,p,,,,::,,,,,,,,f,~~~~
+~~~~,,h,A,,,,h::ffa,,,,h,n,~~~
+~~~~a,,,,,,,,,::,,a,l,,,,,,,~~
+~~~ll,,,pa,,,,::f,,,,,,,,,f,~~
+~~~p,,f,,,,,,A::,f,,,.,,.,,,~~
+~~~,,,,,,,,,n,::,,,,,,.A,,,,,~
+,==::::::::::::::::::::::::::,
+,==::::::::::::Z:::::::::::::,
+~~~,,,f,ap,,,,::,,,,l,,fA,,,,~
+~~~l,,.,,,,,,.::f,,,l,.,,,,a,~
+~~~~,,,,l,,,,,::f.,,,,,,,,,p~~
+~~~~~,nAf,,,,,::,,,,,,,n,,~~~~
+~~~~~~.,,,,aa,::,,,,h,fA~~~~~~
+~~~~~~~h,.,,,,::,n.,,,~~~~~~~~
+~~~~~~~~,.,,,,::,,,,,~~~~~~~~~
+~~~~~~~~~,a,,,::,,p,~~~~~~~~~~
+~~~~~~~~~~,,p,::,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

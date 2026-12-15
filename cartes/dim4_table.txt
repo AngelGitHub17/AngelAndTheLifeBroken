@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 4 — Dessus de la table : 10. Le Dessus de la table
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Dessus de la table ; 13 ; 17
+lieu: Pays Géant — Dessus de la table
+theme geant
+exterieur
+ambiance poussiere
+entree nappe 1 9 droite
+sortie 0 8 dim4_nappe table
+sortie 0 9 dim4_nappe table
+entree sucrier 13 16 haut
+sortie 12 17 dim4_sucrier table
+sortie 13 17 dim4_sucrier table
+si brasero_d4feu tuile 12 16 =
+si brasero_d4feu tuile 12 15 =
+si brasero_d4feu tuile 13 16 =
+si brasero_d4feu tuile 13 15 =
+brasero d4feu 18 6 d4_feu
+rencontre 8 12 d4_miettes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,.n,,,,n~~~~~~
+~~~~~~~~,,,,p.,,,,AW,~~~~~
+~~~~~~,A,,,r,,.f,,,,,~~~~~
+~~~~~~,,,,,,,.,,,,,,,~~~~~
+~~~~~.,,n,,,,,v,,,l,,~~~~~
+~~~~~a,,,,,,,,,,p,,,A,~~~~
+,==:::::::::::.,,,,,,,,~~~
+,=::::::::::::f,,,,v,,,,~~
+~,,,,,,a,,,,::,,v,f,f,,,,~
+~,,,,,,,,,fG::,,.,f,,,,,,~
+~,,,.pa,,,,,::.,f,,.,,,v,~
+~~,,,r,,,,,,::,,,,,,..,,~~
+~~~~~~.a,,,,::,,,,,.,,~~~~
+~~~~~~~~~~~,~~,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

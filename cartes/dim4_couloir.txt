@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 4 — Couloir de l'étage : 23. Le Couloir de l'étage
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Couloir de l'étage ; 15 ; 15
+lieu: Pays Géant — Couloir de l'étage
+theme geant
+exterieur
+ambiance poussiere
+entree palier 1 8 droite
+sortie 0 7 dim4_palier couloir
+sortie 0 8 dim4_palier couloir
+entree chambre_porte 28 8 gauche
+sortie 29 7 dim4_chambre_porte couloir
+sortie 29 8 dim4_chambre_porte couloir
+si provoc_d4pv tuile 28 7 =
+si provoc_d4pv tuile 27 7 =
+si provoc_d4pv tuile 28 8 =
+si provoc_d4pv tuile 27 8 =
+provoc d4pv 24 8 d4_provoc
+si provoc_d4pv tuile 24 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,,,a,,,,,,,,,A,v,a,,~~~~~~
+~~,n,,,.,,,,,,.,,,,,,,,v,,~~~~
+~~,,,,,,ff,,,.,,,,,,,.,,,,,,,~
+,==::::::::::::::::::::::::~~,
+,===::::::::::::::::::::W::~~,
+~~~~,.,,,r,,,,,,.,,,.,,,,,,,~~
+~~~~~,f,,,,,,,f,.,,,ff,,,~~~~~
+~~~~~~,fp,.,,,,,,W,,,,A~~~~~~~
+~~~~~~~~,,,,,,,,,,,,,,~~~~~~~~
+~~~~~~~~~~~~v,,,fn,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

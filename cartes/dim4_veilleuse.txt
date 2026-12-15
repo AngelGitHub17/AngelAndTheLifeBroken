@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 4 — Veilleuse : 30. La Veilleuse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Veilleuse ; 14 ; 21
+lieu: Pays Géant — Veilleuse
+theme geant
+exterieur
+ambiance poussiere
+entree veilleuse_anti 14 20 haut
+sortie 13 21 dim4_veilleuse_anti veilleuse
+sortie 14 21 dim4_veilleuse_anti veilleuse
+si_pas d4_cauchemar rencontre 14 10 d4_cauchemar d4_apres_cauchemar
+examiner 14 4 d4_veilleuse_ev
+si d4_fini pnj pepin P_HABITANT 17 12 gauche parler d4_pepin_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~.,.,,~~~~~~~~~~~~
+~~~~~~~~~,,,,fA,,,~~~~~~~~~~
+~~~~~~~~~.v.,,,,,,,~~~~~~~~~
+~~~~~~~~,,,,,,l,,,,,,~~~~~~~
+~~~~~~~~,,,,,,,,v.,,,A~~~~~~
+~~~~~~~,,n,,,,,,,,,,Gr,,~~~~
+~~~~~~,,,,,,.,,,,,,rn,GA,~~~
+~~~~,,Af,,,,f,,,,.,,,,,,,~~~
+~~~G,,,,,n,,,,,,,,.,,,,,,~~~
+~~,,.,G,,G,,,,,,,p,,,,,,,~~~
+~~.,,.,,,,,,A::,,,,,f,,,,,~~
+~~,,,.,,,,,,,::,,,,.,,,,,,~~
+~~,a,,v,,,,,,::,,,,,,,,,,a~~
+~~,,,,p,,,,,,::,,,,,,,,,,,,~
+~~~a,.,,,,a,,::,,,,,,,,v.,f~
+~~~~,,.,,,,,,::,,,rG,,,,,,,~
+~~~~~,.,f,,f,::,,,AG,,,,Af~~
+~~~~~~,,,,,,,::,,,,,.,,,,~~~
+~~~~~~~,,,,,,==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

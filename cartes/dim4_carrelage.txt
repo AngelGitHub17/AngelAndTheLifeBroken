@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 4 — Carrelage de la cuisine : 1. Le Carrelage de la cuisine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
+# piece: Carrelage de la cuisine ; 13 ; 19
+lieu: Pays Géant — Carrelage de la cuisine
+theme geant
+exterieur
+ambiance poussiere
+au_chargement d4_arrivee
+entree plinthe 24 10 gauche
+sortie 25 9 dim4_plinthe carrelage
+sortie 25 10 dim4_plinthe carrelage
+entree zenith 13 10 haut
+si_pas d4_arrivee_vue pnj chaos P_CHAOS 13 5 bas parler d4_chaos_parle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~mmmmm~~~~~~
+~~~~~~~~~~~~~mmmmmmmm~~~~~
+~~~~~~~~~~~mmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmm~~~~
+~~mmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmm:::::::::::=,
+~~mmmmmmmmmmm:::::::::::=,
+~~mmmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmm~~~~
+~~~~mmmmmmmmmmmmmmmmm~~~~~
+~~~~~~mmmmmmmmmmmmmmm~~~~~
+~~~~~~~~~mmmmmmmmmmmm~~~~~
+~~~~~~~~~~~mmmmmmmmmm~~~~~
+~~~~~~~~~~~~~mmmmmmm~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
