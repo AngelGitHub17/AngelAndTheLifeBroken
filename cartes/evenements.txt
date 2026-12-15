@@ -3910,3 +3910,150 @@ drapeau labo3_fini
 sauvegarder
 dialogue l3_fin_version
 # === fin du monde 12 (généré) ===
+
+# === Monde 13 : Laboratoire 4 (généré par outils/construire_labo4.py) ===
+== l4_arr_sas
+si_pas vu_labo4_sas
+attendre 10
+dialogue l4_sas
+drapeau vu_labo4_sas
+
+== l4_arr_hall
+si_pas vu_labo4_hall
+attendre 10
+dialogue l4_hall
+drapeau vu_labo4_hall
+
+== l4_arr_infirmerie
+si_pas vu_labo4_infirmerie
+attendre 10
+dialogue l4_infirmerie
+drapeau vu_labo4_infirmerie
+
+== l4_arr_ombres
+si_pas vu_labo4_ombres
+attendre 10
+dialogue l4_ombres
+drapeau vu_labo4_ombres
+
+== l4_arr_dynamo
+si_pas vu_labo4_dynamo
+attendre 10
+dialogue l4_dynamo_salle
+drapeau vu_labo4_dynamo
+
+== l4_arr_archives
+si_pas vu_labo4_archives
+attendre 10
+dialogue l4_archives
+drapeau vu_labo4_archives
+
+== l4_arr_lasers_1
+si_pas vu_labo4_lasers_1
+attendre 10
+dialogue l4_arcs
+drapeau vu_labo4_lasers_1
+
+== l4_arr_bobines
+si_pas vu_labo4_bobines
+attendre 10
+dialogue l4_bobines
+drapeau vu_labo4_bobines
+
+== l4_arr_enigme
+si_pas vu_labo4_enigme
+attendre 10
+dialogue l4_enigme_salle
+drapeau vu_labo4_enigme
+
+== l4_arr_lasers_3
+si_pas vu_labo4_lasers_3
+attendre 10
+dialogue l4_arcs3
+drapeau vu_labo4_lasers_3
+
+== l4_arr_fosses
+si_pas vu_labo4_fosses
+attendre 10
+dialogue l4_fosses
+drapeau vu_labo4_fosses
+
+== l4_arr_antichambre
+si_pas vu_labo4_antichambre
+attendre 10
+dialogue l4_antichambre
+drapeau vu_labo4_antichambre
+
+== l4_arr_coeur
+si_pas vu_labo4_coeur
+attendre 10
+dialogue l4_coeur
+drapeau vu_labo4_coeur
+
+== l4_arrivee
+si_pas vu_labo4
+attendre 20
+dialogue l4_arrivee
+drapeau vu_labo4
+
+== l4_laser_b1
+tuile 20 8 O
+tuile 20 9 O
+flash
+dialogue l1_porte_ouverte
+
+== l4_laser_b2
+tuile 11 16 O
+tuile 12 16 O
+flash
+dialogue l1_porte_ouverte
+
+== l4_laser_b3
+tuile 12 2 O
+tuile 13 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l4_source
+flash
+dialogue l4_source_ok
+arreter_si_pas ombre_l4ombre
+dialogue l4_deux_ok
+
+== l4_ombre
+flash
+dialogue l4_ombre_ok
+arreter_si_pas source_l4soin
+dialogue l4_deux_ok
+
+== l4_dynamo_ev
+dialogue_selon labo4_dynamo l4_dynamo_marche l4_dynamo
+arreter_si labo4_dynamo
+secousse 14
+flash
+drapeau labo4_dynamo
+dialogue l4_dynamo_ok
+
+== l4_enregistrement_ev
+dialogue_selon l4_enregistrement l4_enregistrement_revu l4_enregistrement
+drapeau l4_enregistrement
+
+== l4_enigme_ev
+dialogue l4_enigme_salut
+arreter_si choix_l4
+dialogue l4_enigme_question
+choix l4 2 Une étoile|Le tonnerre|Le vent|La pluie
+dialogue_selon choix_l4 l4_enigme_bravo bv_enigme_rate
+arreter_si_pas choix_l4
+tuile 10 2 O
+tuile 11 2 O
+flash
+
+== l4_apres_gardien
+drapeau labo4_gardien
+dialogue l4_gardien_vaincu
+dialogue l4_indice
+drapeau labo4_fini
+sauvegarder
+dialogue l4_fin_version
+# === fin du monde 13 (généré) ===

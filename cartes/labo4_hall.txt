@@ -1,0 +1,43 @@
+# Chapitre 2 — Laboratoire 4 — Hall des bobines : 3. Le Hall des bobines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Hall des bobines ; 13 ; 8
+lieu: Laboratoire des orages — Hall des bobines
+theme labo
+ambiance poussiere
+au_chargement l4_arr_hall
+entree sas 14 1 bas
+sortie 13 0 labo4_sas hall
+sortie 14 0 labo4_sas hall
+entree infirmerie 1 9 droite
+sortie 0 8 labo4_infirmerie hall
+sortie 0 9 labo4_infirmerie hall
+entree ombres 26 9 gauche
+sortie 27 8 labo4_ombres hall
+sortie 27 9 labo4_ombres hall
+entree archives 14 16 haut
+sortie 13 17 labo4_archives hall
+sortie 14 17 labo4_archives hall
+si source_l4soin si ombre_l4ombre tuile 13 16 O
+si source_l4soin si ombre_l4ombre tuile 14 16 O
+panneau 11 15 l4_hall_porte
+rencontre 20 6 etincelles
+
+== grille
+#############,,#############
+#############,,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,),,,,,#
+#,,,;,,,,,,,,,,,,,,,,,,;,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,;,,,),,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,},,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,;,,,,,,,,,,,,,,,,,,;,,,#
+#,,,,,,,,,,,,,,,,,,?,,,,,,,#
+#,,,,,,,,,,{,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,DD,,,,,,,,,,,,#
+#############,,#############

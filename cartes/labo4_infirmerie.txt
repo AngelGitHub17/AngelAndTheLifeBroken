@@ -1,0 +1,29 @@
+# Chapitre 2 — Laboratoire 4 — Infirmerie : 4. L'Infirmerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Infirmerie ; 10 ; 8
+lieu: Laboratoire des orages — Infirmerie
+theme labo
+ambiance poussiere
+au_chargement l4_arr_infirmerie
+entree hall 20 7 gauche
+sortie 21 6 labo4_hall infirmerie
+sortie 21 7 labo4_hall infirmerie
+source l4soin 10 4 l4_source
+panneau 17 3 l4_infirmerie_note
+coffre l4_c_infirmerie 2 7 l1_coffre_fiole Fiole d'Angel
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,},,,,,,,,,,,,,},,,#
+#,,,,,,,,,?,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,
+#,c,,,,},,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,),,,,,,,,,,,,?,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,},,,,;,,,,,?,,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

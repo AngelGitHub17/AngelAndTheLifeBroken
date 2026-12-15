@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 4 — Cœur du laboratoire : 15. Le Cœur du laboratoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Cœur du laboratoire ; 12 ; 10
+lieu: Laboratoire des orages — Cœur du laboratoire
+theme labo
+ambiance poussiere
+au_chargement l4_arr_coeur
+entree antichambre 13 18 haut
+sortie 12 19 labo4_antichambre coeur
+sortie 13 19 labo4_antichambre coeur
+si_pas labo4_gardien rencontre 12 9 conducteur l4_apres_gardien
+si labo4_fini pnj chaos P_CHAOS 14 11 gauche parler l4_chaos_apres
+
+== grille
+##########################
+##########################
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,{{{{{{,,,,,,,,,#
+#,,,;,,,,,{{{{{{,,,,,;,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,;,,,,,,,,,,,,,,,,;,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

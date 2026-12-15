@@ -1,0 +1,42 @@
+# Chapitre 2 — Laboratoire 4 — Arcs III : 12. Les Arcs III
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Arcs III ; 13 ; 14
+lieu: Laboratoire des orages — Arcs III
+theme labo
+ambiance poussiere
+au_chargement l4_arr_lasers_3
+entree enigme 13 18 haut
+sortie 12 19 labo4_enigme lasers_3
+sortie 13 19 labo4_enigme lasers_3
+entree fosses 13 1 bas
+sortie 12 0 labo4_fosses lasers_3
+sortie 13 0 labo4_fosses lasers_3
+si cible_b3 tuile 12 2 O
+si cible_b3 tuile 13 2 O
+si labo4_dynamo prisme 2 17 haut
+cible b3 23 15 l4_laser_b3
+si cible_b3 tuile 23 15 9
+si_pas labo4_dynamo panneau 2 17 l4_emetteur_eteint
+rencontre 6 16 labo4_mix
+
+== grille
+############,,############
+############,,############
+#,,,,,,,,,,,DD,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,\,,,,,,,,,,/,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,\,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,\,,,,,,\,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,/,,0,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,!,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

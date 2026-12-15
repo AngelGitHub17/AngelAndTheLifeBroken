@@ -1,0 +1,28 @@
+# Chapitre 2 — Laboratoire 4 — Ombre perdue : 5. La Salle de l'ombre perdue
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Ombre perdue ; 11 ; 9
+lieu: Laboratoire des orages — Ombre perdue
+theme labo
+ambiance poussiere
+au_chargement l4_arr_ombres
+entree hall 1 7 droite
+sortie 0 6 labo4_hall ombres
+sortie 0 7 labo4_hall ombres
+ombre l4ombre 11 5 l4_ombre
+panneau 18 3 l4_ombre_note
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,),,),,,,,,,,,,,,},,#
+,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,;,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

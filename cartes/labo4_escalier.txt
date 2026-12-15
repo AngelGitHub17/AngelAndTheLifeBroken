@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 4 — Puits de cuivre : 1. Le Puits de cuivre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Puits de cuivre ; 8 ; 7
+lieu: Laboratoire des orages — Puits de cuivre
+theme labo
+ambiance poussiere
+au_chargement l4_arrivee
+entree champ 8 2 bas
+sortie 8 1 orages_paratonnerres labo4
+entree sas 8 12 haut
+sortie 7 13 labo4_sas escalier
+sortie 8 13 labo4_sas escalier
+panneau 2 3 l4_plaque
+si_pas labo4_fini pnj chaos P_CHAOS 11 5 gauche parler l4_chaos_escalier
+
+== grille
+################
+########Y#######
+#,,,,,,,,,,,,,,#
+#,},,?,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,;,,,,,,,,,,#
+#,,,,,,,,,,),,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#######,,#######

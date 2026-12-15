@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 4 — Dynamo : 6. La Dynamo
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Dynamo ; 10 ; 10
+lieu: Laboratoire des orages — Dynamo
+theme labo
+ambiance poussiere
+au_chargement l4_arr_dynamo
+examiner 10 7 l4_dynamo_ev
+rencontre 15 11 bobines
+entree bobines 20 8 gauche
+sortie 21 7 labo4_bobines dynamo
+sortie 21 8 labo4_bobines dynamo
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,),,,{{{{,,,,,,,,#
+#,,,,,,,,{{{{,,,,,,,,#
+#,,,,,,,,{{{{,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,;,,,,,),,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,?,,?,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

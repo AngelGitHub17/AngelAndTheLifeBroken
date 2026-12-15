@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 4 — Arcs II : 9. Les Arcs II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Arcs II ; 4 ; 9
+lieu: Laboratoire des orages — Arcs II
+theme labo
+ambiance poussiere
+entree lasers_1 1 9 droite
+sortie 0 8 labo4_lasers_1 lasers_2
+sortie 0 9 labo4_lasers_1 lasers_2
+entree bobines 12 16 haut
+sortie 11 17 labo4_bobines lasers_2
+sortie 12 17 labo4_bobines lasers_2
+si cible_b2 tuile 11 16 O
+si cible_b2 tuile 12 16 O
+prisme 2 3 droite
+cible b2 15 6 l4_laser_b2
+si cible_b2 tuile 15 6 9
+rencontre 14 10 etincelles
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,!,,,,,,,,,,,,,,,,,/,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,\,,,,,,0,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,/,,,,,,,,,,,\,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,/,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,DD,,,,,,,,,,#
+###########,,###########

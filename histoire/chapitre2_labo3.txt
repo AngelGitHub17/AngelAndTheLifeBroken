@@ -194,8 +194,8 @@
 [Xavier] On repart. Et cette fois, on n'oublie personne derrière.
 
 == l3_fin_version
-[] Le laboratoire n° 4 se trouve sur le Plateau des Orages.
-[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Le laboratoire n° 4 se trouve sur le Plateau des Orages. Une trappe s'est ouverte dans l'enclos du Champ des Paratonnerres.
+[] (La partie a été sauvegardée.)
 
 == l3_chaos_apres
 [Chaos] Le Plateau des Orages. De la foudre, du vent, du bruit. Enfin un endroit à ma hauteur.

@@ -1,0 +1,39 @@
+# Chapitre 2 — Laboratoire 4 — Archives de l'orage : 7. Les Archives de l'orage
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Archives de l'orage ; 10 ; 11
+lieu: Laboratoire des orages — Archives de l'orage
+theme labo
+ambiance poussiere
+au_chargement l4_arr_archives
+entree hall 11 1 bas
+sortie 10 0 labo4_hall archives
+sortie 11 0 labo4_hall archives
+entree lasers_1 20 8 gauche
+sortie 21 7 labo4_lasers_1 archives
+sortie 21 8 labo4_lasers_1 archives
+panneau 2 2 l4_note_1
+panneau 5 2 l4_note_2
+panneau 8 2 l4_note_3
+panneau 11 2 l4_note_4
+panneau 14 2 l4_note_5
+panneau 17 2 l4_note_6
+examiner 10 8 l4_enregistrement_ev
+si_pas labo4_fini pnj chaos P_CHAOS 5 10 droite parler l4_chaos_archives
+
+== grille
+##########,,##########
+##########,,##########
+#,},,},,},,,,,},,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,?,,,,,,},,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,
+#,,,,?,,,,{,,,,,,,,,,,
+#,,,,,,,,,,,,,?,,,,,,#
+#,,,,,,,,},,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

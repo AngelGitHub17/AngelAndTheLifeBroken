@@ -121,6 +121,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "braise", "Braise vagabonde", 48, 20, 4, 14, 30, 1, COUL(240, 110, 40), COUL(255, 230, 120), M_PIQUE | M_RUEE, false },
     { "enclume", "Automate-enclume", 76, 20, 11, 5, 33, 2, COUL(90, 90, 100), COUL(255, 150, 60), M_RUEE | M_ONDE, true },
     { "forgeuse", "La Grande Forgeuse", 460, 22, 11, 8, 380, 14, COUL(130, 80, 60), COUL(255, 170, 60), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Laboratoire 4 (v0.29)
+    { "etincelle", "Étincelle errante", 52, 22, 4, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
+    { "bobine", "Bobine vivante", 82, 21, 12, 6, 36, 2, COUL(170, 110, 60), COUL(160, 220, 255), M_ONDE | M_ORBE, true },
+    { "conducteur", "Le Grand Conducteur", 520, 24, 12, 9, 420, 14, COUL(150, 100, 60), COUL(170, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -221,6 +225,11 @@ static const Groupe GROUPES[] = {
     { "enclumes", { "enclume", "enclume", NULL }, false },
     { "labo3_mix", { "enclume", "braise", "bulle" }, false },
     { "forgeuse", { "enclume", "forgeuse", "enclume" }, true },
+    // v0.29 : laboratoire 4
+    { "etincelles", { "etincelle", "etincelle", "etincelle" }, false },
+    { "bobines", { "bobine", "bobine", NULL }, false },
+    { "labo4_mix", { "bobine", "etincelle", "enclume" }, false },
+    { "conducteur", { "bobine", "conducteur", "bobine" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 

@@ -1,0 +1,37 @@
+# Chapitre 2 — Laboratoire 4 — Salle des bobines : 10. La Salle des bobines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Salle des bobines ; 12 ; 7
+lieu: Laboratoire des orages — Salle des bobines
+theme labo
+ambiance poussiere
+au_chargement l4_arr_bobines
+entree lasers_2 11 1 bas
+sortie 10 0 labo4_lasers_2 bobines
+sortie 11 0 labo4_lasers_2 bobines
+entree dynamo 1 8 droite
+sortie 0 7 labo4_dynamo bobines
+sortie 0 8 labo4_dynamo bobines
+entree enigme 22 8 gauche
+sortie 23 7 labo4_enigme bobines
+sortie 23 8 labo4_enigme bobines
+coffre l4_c_bobines 21 3 l1_coffre_fiole Fiole d'Angel
+rencontre 8 7 bobines
+rencontre 16 9 labo4_mix
+
+== grille
+##########,,############
+##########,,############
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,;,c,#
+#,,,,;,,,,,,,,;,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,},,,
+#,,,,,,,,,,,,,,,,?,,,,,#
+#,),,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,;,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,?,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

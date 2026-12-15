@@ -1,0 +1,208 @@
+# Chapitre 2 — Laboratoire n° 4 : sous le Champ des Paratonnerres (Plateau des Orages)
+# Lieu validé par DidiKaria (« Nickel », 15/12/2026). Salles, notes, dialogues : PROPOSITION.
+
+== l4_arrivee
+[] Sous l'enclos, un puits de cuivre s'enfonce dans le plateau. À chaque coup de tonnerre, les murs vibrent.
+[] Des lumières bleues courent le long des câbles, comme si le laboratoire respirait au rythme de l'orage.
+[Chaos|sourire] Ah. Enfin un endroit qui fait autant de bruit que moi.
+[Soren] Tout ce cuivre… La foudre tombe sur les paratonnerres et descend jusqu'ici.
+[Kaël] Il s'en servait pour alimenter ses machines. C'est… génial, en fait.
+
+== l4_plaque
+[] Une plaque : « Laboratoire n° 4. L'orage. Ne touchez pas les câbles. Ne touchez pas non plus les câbles qui ont l'air éteints. »
+
+== l4_chaos_escalier
+[Chaos] Allez devant. J'aime bien écouter l'orage d'ici.
+[Chaos] Les petits ont du travail : il y a des fosses, une ombre qui pleure, et une cuve qui fuit. Angel adorait ce genre de désordre.
+
+== l4_sas
+[] Une fosse coupe le sas en deux. Au fond, on ne voit rien, sauf des étincelles.
+[Kaël] Deux pierres de portail, une de chaque côté. Je peux les relier.
+[Léo] Tu es sûr ? Si tu te trompes, on tombe ?
+[Kaël|sourire] Si je me trompe, tu tombes. Moi, je reste là pour réfléchir à mon erreur.
+
+== l4_fosse
+[] Une plaque : « Fosse de décharge. Ne pas sauter. Ceux qui sautent le regrettent. Moi, par exemple. »
+
+== l4_hall
+[] Un grand hall rempli de bobines de cuivre qui grésillent. Au sud, une porte avec deux voyants éteints.
+[Xavier] Deux voyants… Deux choses à faire avant de passer.
+
+== l4_hall_porte
+[] Une plaque sous les deux voyants.
+[] Voyant de gauche : « La cuve doit être guérie. » Voyant de droite : « L'ombre doit être calme. »
+[] En dessous : « Je ne laisse passer que ceux qui prennent soin des choses. »
+
+== l4_infirmerie
+[] Une petite infirmerie. Des lits, des bandages, et au milieu, une cuve fêlée d'où s'échappe une lueur verte.
+[Élina] La cuve… elle fuit. Elle est presque vide.
+[Élina] Laissez-moi essayer de la soigner.
+
+== l4_infirmerie_note
+[] « Cuve n° 7 : un sort de soin qui grandit tout seul. Il faut le nourrir avec un autre sort de soin, très doux. Je n'ai jamais su être assez doux. »
+
+== l4_source_ok
+[] La fêlure de la cuve se referme. La lueur verte reprend des forces.
+[] À côté de la porte du hall, un voyant doit s'être allumé.
+[Élina|inquiet] …
+[Elior] Élina ?
+[Élina] J'aurais aimé pouvoir le soigner, lui. Au château. Je n'ai pas eu le temps.
+[Elior] Personne n'a eu le temps.
+[Chaos] Il n'aurait pas voulu que tu essaies. Il aurait voulu que tu restes vivante. C'est réussi.
+
+== l4_ombres
+[] Une salle sombre, calme. Au centre, une ombre recroquevillée tremble sur elle-même.
+[Seth] Une forme d'ombre ? Ici ?
+[Chaos] Non. Ce n'est pas une créature de Nox. C'est une ombre perdue. Angel en recueillait, parfois.
+[Noam] …Elle a peur. Je m'en occupe.
+
+== l4_ombre_note
+[] « Ombre trouvée près du lac. Elle ne fait de mal à personne. Elle a juste peur du noir. Oui, une ombre qui a peur du noir. Je la garde ici, avec la lumière allumée. »
+
+== l4_ombre_ok
+[] L'ombre cesse de trembler. Elle se redresse doucement, puis se fond dans la lumière de la salle.
+[Noam] Elle avait peur d'être oubliée.
+[Élina] Comment tu sais ça ?
+[Noam] …Je sais, c'est tout.
+[] À côté de la porte du hall, un voyant doit s'être allumé.
+
+== l4_deux_ok
+[] Les deux voyants sont allumés. La porte au sud du hall doit être ouverte.
+
+== l4_dynamo_salle
+[] Une immense dynamo, reliée à des dizaines de câbles qui montent vers le plafond.
+[Kaël] Elle transforme la foudre en énergie. Si on la remet en marche, tout le laboratoire fonctionnera.
+
+== l4_dynamo
+[] Une grande manivelle, et une plaque : « Tourner. Beaucoup. Encore. Voilà. »
+[] Le groupe tourne la manivelle à tour de rôle.
+
+== l4_dynamo_ok
+[] Au-dessus, un éclair frappe le Champ des Paratonnerres. La dynamo s'emballe, et toutes les lumières du laboratoire passent au bleu vif.
+[Chaos|sourire] Magnifique. Je n'ai rien fait, mais je suis fier de moi.
+
+== l4_dynamo_marche
+[] La dynamo tourne. Le laboratoire a de l'énergie.
+
+== l4_archives
+[] Les archives de l'orage. Des centaines de feuilles, couvertes de schémas et de calculs, épinglées aux murs.
+[Xavier] Tout ça… C'est la machine.
+[Chaos] Les plans de la machine. Enfin, une partie. Il ne mettait jamais tout au même endroit.
+
+== l4_note_1
+[] « La machine a besoin d'énormément d'énergie. Plus que tout ce que je peux produire. Il me faut l'orage. »
+
+== l4_note_2
+[] « Calcul n° 214 : la machine pourrait ouvrir cinq portes. Cinq dimensions. Pas une de plus. »
+[Seth] Cinq dimensions…
+[Chaos] Cinq laboratoires, cinq dimensions. Il aimait les choses qui tombent juste.
+
+== l4_note_3
+[] « Une dimension, c'est un monde à côté du nôtre. Si proche qu'on pourrait le toucher. Si loin qu'on ne l'a jamais vu. »
+
+== l4_note_4
+[] « Le royaume ancien serait au-delà des cinq portes. Ou derrière l'une d'elles. Ou nulle part. Je déteste ne pas savoir. »
+
+== l4_note_5
+[] « Danger : quelqu'un de puissant pourrait se servir des portes. Il faudra les garder fermées derrière nous. »
+[Elior] « Quelqu'un de puissant »… Nox.
+[Chaos] …Ou n'importe qui d'autre. Le monde est plein de gens puissants et mal élevés.
+
+== l4_note_6
+[] « La machine sera dans le dernier laboratoire. Là où le temps ne bouge plus. Comme ça, si je me trompe, j'aurai le temps de corriger. »
+
+== l4_enregistrement
+[] Vous appuyez sur le bouton. L'appareil grésille. Derrière la voix, on entend l'orage.
+[Voix d'Angel] Enregistrement n° 4. Il tonne tellement fort que je ne m'entends plus penser. C'est reposant, en fait.
+[Voix d'Angel] Chaos, si tu écoutes ça un jour : tu avais raison sur un point. Un seul. Ne t'habitue pas.
+[Voix d'Angel] Les autres… Si vous écoutez : pardon pour le désordre. Et merci d'être venus jusqu'ici.
+[Voix d'Angel] Bon. Je vais aller voir pourquoi la dynamo fait ce bruit-là.
+[] L'enregistrement s'arrête.
+[Kaël] Raison sur quel point ?
+[Chaos] …
+[Chaos|sourire] Aucune idée. J'ai raison sur tellement de choses.
+[] Mais pendant un moment, Chaos garde les yeux fixés sur l'appareil, sans rien dire.
+
+== l4_enregistrement_revu
+[] L'appareil grésille.
+[Voix d'Angel] … Chaos, si tu écoutes ça un jour : tu avais raison sur un point. Un seul.
+
+== l4_chaos_archives
+[Chaos] Cinq portes. Cinq dimensions. Et un royaume qui n'existe peut-être pas.
+[Chaos] Mon frère a passé sa vie à chercher des choses qui n'existent peut-être pas. Et il en a trouvé beaucoup.
+
+== l4_arcs
+[] Les rayons, ici, crépitent comme de petits éclairs.
+[Léo] Ils sont plus énervés que dans les autres laboratoires.
+[Kaël] Les miroirs, eux, sont pareils. On y va.
+
+== l4_bobines
+[] Une salle remplie de bobines, certaines plus grandes que Soren. Quelques-unes bougent toutes seules.
+[Soren] Elles bougent. Pourquoi est-ce qu'elles bougent ?
+[Chaos] Parce qu'Angel trouvait ça drôle. C'était souvent sa seule raison.
+
+== l4_enigme_salle
+[] Une salle où le tonnerre résonne plus fort qu'ailleurs. Un appareil de cuivre attend contre le mur.
+
+== l4_enigme_salut
+[] Vous appuyez sur le bouton.
+[Voix d'Angel] Avant-dernière énigme ! Enfin, je crois. Je ne compte pas très bien quand il y a de l'orage.
+
+== l4_enigme_question
+[Voix d'Angel] « On ne me voit jamais. Mais on m'entend toujours juste après l'éclair. Qui suis-je ? »
+
+== l4_enigme_bravo
+[Voix d'Angel] Le tonnerre ! Évidemment. Vous l'entendez en ce moment, d'ailleurs.
+[] Pile à ce moment, un coup de tonnerre fait trembler toute la salle.
+[Léo] …Il l'a fait exprès ?
+[Chaos] Avec lui, on ne sait jamais.
+
+== l4_arcs3
+[] La dernière salle des rayons. L'émetteur est éteint.
+[Kaël] Il faut l'énergie de la dynamo. Elle est à l'ouest de la salle des bobines.
+
+== l4_emetteur_eteint
+[] L'émetteur est éteint. Il faudrait remettre en marche la dynamo.
+
+== l4_fosses
+[] Deux grandes fosses coupent la salle. Entre elles, une petite île de métal.
+[Kaël] Deux portails. Un pour l'île, un pour l'autre côté. Facile.
+[Noam] Tu dis toujours « facile ».
+[Kaël|sourire] Et j'ai toujours raison.
+
+== l4_antichambre
+[] Derrière la porte, un bourdonnement énorme, comme mille bobines qui tournent en même temps.
+[Chaos] Le Grand Conducteur. Le gardien de l'orage.
+[] Chaos s'arrête. Il serre les dents et ferme les yeux.
+[Élina|inquiet] Chaos ? Encore ta tête ?
+[Chaos] Tu entends ça ? …Non ? Rien. Le bruit de la salle, sûrement.
+[Seth] Chaos. Qu'est-ce que tu as entendu ?
+[Chaos|sourire] Une voix qui me dit que je suis beau. Classique. Allez-y, le gardien vous attend.
+
+== l4_chaos_anti
+[Chaos] Allez-y. Je… je reste ici un moment.
+
+== l4_coeur
+[] Le cœur du laboratoire. Au centre, un automate immense, couvert de cuivre et de câbles. Des éclairs courent sur ses bras.
+[] Il se tourne vers vous, et toutes les lampes de la salle s'allument en même temps.
+
+== l4_gardien_vaincu
+[] Le Grand Conducteur s'immobilise. Les éclairs sur ses bras s'éteignent un à un.
+[] Dans sa poitrine, derrière une petite vitre, un dernier cylindre de métal.
+
+== l4_indice
+[] Dans le cylindre, un papier roulé. L'écriture d'Angel est plus serrée que d'habitude.
+[] « Laboratoire n° 5. Le dernier. Là où le temps s'est arrêté. La machine vous y attend. »
+[Kaël] Là où le temps s'est arrêté… Les Ruines du Sablier !
+[Seth] La machine. Enfin.
+[Chaos] Enfin…
+[] Chaos regarde le papier un long moment, comme s'il n'arrivait pas à lire.
+[Xavier] Chaos ?
+[Chaos|sourire] Rien. Le dernier laboratoire. Après, les dimensions. Ça va être amusant.
+
+== l4_fin_version
+[] Le dernier laboratoire se trouve dans les Ruines du Sablier.
+[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== l4_chaos_apres
+[Chaos] Les Ruines du Sablier. Là où le temps ne bouge plus. Parfait. J'ai tout mon temps.

@@ -479,6 +479,9 @@ sortie 27 9 orages_cercle paratonnerres
 sortie 27 10 orages_cercle paratonnerres
 %s
 si_pas tomas_sauve pnj tomas_p P_HABITANT 14 15 haut parler or_tomas_coince
+si labo3_fini tuile 14 16 Y
+si labo3_fini sortie 14 16 labo4_escalier champ
+entree labo4 14 17 bas
 panneau 3 3 or_vieux_paratonnerre
 coffre para_1 2 20 or_coffre_paratonnerres Bouillon de pluie
 coffre para_2 25 2 or_coffre_paratonnerres_2 Plume de vent

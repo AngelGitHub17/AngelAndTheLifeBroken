@@ -173,3 +173,12 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 - **Rayons ardents II** : tourner (22,4), (14,4), (14,12) et (4,12) ; le miroir (19,10) ne sert à rien.
 - **Énigme enregistrée** : « Plus je mange, plus je grandis ; si je bois, je meurs » → **Le feu**.
 - **Rayons ardents III** (grand four allumé) : tourner (17,17), (17,10), (6,10) et (6,4) ; le miroir (10,14) ne sert à rien.
+
+## Chapitre 2 — Laboratoire n° 4 (v0.29)
+- **Sas des fosses** : Kaël relie les deux pierres de portail.
+- **Hall des bobines** : la porte sud s'ouvre quand **Élina** a soigné la cuve (infirmerie, à l'ouest) **et** que **Noam** a apaisé l'ombre (salle à l'est).
+- **Arcs I** : tourner (10,4), (16,4) et (16,12) ; le miroir (4,13) ne sert à rien.
+- **Arcs II** : tourner (20,3), (20,13), (8,13) et (8,6) ; le miroir (4,15) ne sert à rien.
+- **Énigme enregistrée** : « jamais vu, toujours entendu après l'éclair » → **Le tonnerre**.
+- **Arcs III** : d'abord la **dynamo** (à l'ouest de la salle des bobines). Ensuite, tourner (2,12), (9,12), (9,6), (20,6) et (20,15) ; le miroir (15,10) ne sert à rien.
+- **Grandes Fosses** : Kaël relie le portail de droite (vers l'île), puis celui de gauche (vers le nord).

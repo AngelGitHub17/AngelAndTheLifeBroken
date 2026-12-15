@@ -1,0 +1,43 @@
+# Chapitre 2 — Laboratoire 4 — Grandes Fosses : 13. Les Grandes Fosses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo4.py.
+# piece: Grandes Fosses ; 11 ; 17
+lieu: Laboratoire des orages — Grandes Fosses
+theme labo
+ambiance poussiere
+au_chargement l4_arr_fosses
+entree lasers_3 12 18 haut
+sortie 11 19 labo4_lasers_3 fosses
+sortie 12 19 labo4_lasers_3 fosses
+entree antichambre 12 1 bas
+sortie 11 0 labo4_antichambre fosses
+sortie 12 0 labo4_antichambre fosses
+portail l4b 18 16
+portail l4b 18 10
+si portail_l4b tuile 18 16 &
+si portail_l4b tuile 18 10 &
+portail l4c 5 10
+portail l4c 5 4
+si portail_l4c tuile 5 10 &
+si portail_l4c tuile 5 4 &
+
+== grille
+###########,,###########
+###########,,###########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,@,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,@,,,,,,,,,,,,@,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,@,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########
