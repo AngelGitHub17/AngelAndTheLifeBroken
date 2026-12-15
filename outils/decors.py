@@ -189,6 +189,10 @@ NOMS = [
     "G_BOBINE", "G_DE_COUDRE", "G_BOUTON", "G_MAISON", "G_BOUGIE", "G_SOCLE", "G_ETAL", "G_CRAYON",
     "G_TASSE", "G_DE_JEU", "G_LIVRES", "G_MONTRE", "G_MUR_FACE", "G_MUR_DESSUS", "G_CARRELAGE",
     "G_SUCRE", "G_MARQUE", "G_MARQUE_PLEINE", "G_EPINGLE", "G_TOUCHE",
+    # v0.35 : dimension 5, le Seuil Blanc (thème « seuil »)
+    "U_SOL_1", "U_SOL_2", "U_SOL_FISSURE", "U_CHEMIN", "U_PONT", "U_VIDE_1", "U_VIDE_2", "U_BORD",
+    "U_COLONNE", "U_FRAGMENT", "U_ROCHER", "U_STELE", "U_LAMPE", "U_SOCLE", "U_MIROIR", "U_ARBRE",
+    "U_PORTE", "U_VIOLET", "U_MUR_FACE", "U_MUR_DESSUS", "U_DALLE", "U_POUSSE", "U_MARQUE", "U_MARQUE_PLEINE",
 ]
 
 
@@ -2164,7 +2168,7 @@ def f_minerai(fond):
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
-                    "THEME_ETOILES": "X_", "THEME_GEANT": "G_"}
+                    "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_"}
 
 
 # ---------------------------------------------------------------------------
@@ -3870,6 +3874,167 @@ def g_touche(fond):
     return t
 
 
+# --- v0.35 : le Seuil Blanc (dimension 5) ---------------------------------------------------
+def b_sol(graine, fissure=False):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 4 if (x * 3 + y * 5 + graine) % 13 else 3)
+    if fissure:
+        for (x, y) in ((3, 2), (4, 3), (5, 5), (5, 6), (7, 8), (8, 9), (8, 11), (10, 13)):
+            t.met(x, y, "marbre", 1)
+    return t
+
+
+def b_vide(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 5)
+    for k in range(2):
+        y0 = 4 + k * 7 + graine
+        for x in range(16):
+            if (x + graine * 3) % 6 < 3:
+                t.met(x, y0, "ciel", 4)
+    return t
+
+
+def b_bord():
+    t = b_vide(0)
+    t.rect(0, 0, 15, 2, "marbre", 3)
+    for x in range(16):
+        t.rect(x, 3, x, 3 + (x * 5) % 4, "marbre", 2)
+    return t
+
+
+def b_colonne(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "marbre", 3)
+    t.rect(5, 2, 10, 12, "marbre", 4); t.rect(5, 2, 5, 12, "marbre", 2)
+    t.met(10, 2, "marbre", 1); t.met(9, 3, "marbre", 1); t.met(7, 2, "marbre", 2)
+    return t
+
+
+def b_fragment(fond):
+    t = fond.copie()
+    for y in range(3, 11):
+        w = 5 - abs(y - 6)
+        if w > 0:
+            t.rect(8 - w, y, 7 + w, y, "marbre", 3 if y < 7 else 2)
+    t.rect(5, 13, 10, 13, "ciel", 3)
+    return t
+
+
+def b_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "marbre", 2 if y > 10 else 3)
+    return t
+
+
+def b_stele(fond):
+    t = fond.copie()
+    t.rect(4, 1, 11, 15, "marbre", 3); t.rect(4, 1, 11, 2, "marbre", 4)
+    for y in (4, 6, 8, 10, 12):
+        t.rect(6, y, 9 - (y % 3), y, "ciel", 2)
+    return t
+
+
+def b_lampe(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "marbre", 2)
+    for y in range(0, 6):
+        w = 3 - abs(y - 3) // 2
+        t.rect(8 - w, y, 7 + w, y, "or", 4)
+    return t
+
+
+def b_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "marbre", 3); t.rect(3, 9, 12, 10, "marbre", 4)
+    t.rect(6, 3, 9, 8, "ciel", 4)
+    return t
+
+
+def b_miroir(fond):
+    t = fond.copie()
+    t.rect(3, 1, 12, 15, "or", 2)
+    t.rect(4, 2, 11, 14, "ciel", 4)
+    t.rect(5, 3, 6, 9, "creme", 5)
+    t.met(9, 11, "violet", 3); t.met(10, 12, "violet", 3)
+    return t
+
+
+def b_arbre(fond):
+    t = fond.copie()
+    t.rect(7, 8, 8, 15, "marbre", 2)
+    for y in range(0, 10):
+        w = 5 - abs(y - 4)
+        if w > 0:
+            t.rect(8 - w - 1, y, 7 + w + 1, y, "creme", 4 if (x_pair(y)) else 3)
+    return t
+
+
+def b_porte(fond):
+    t = fond.copie()
+    t.rect(1, 1, 14, 15, "marbre", 2)
+    t.rect(3, 3, 12, 15, "or", 3)
+    t.rect(4, 4, 11, 15, "violet", 0)
+    t.rect(7, 4, 8, 15, "or", 2)
+    for (x, y) in ((5, 7), (10, 9), (6, 12), (9, 5)):
+        t.met(x, y, "creme", 5)
+    return t
+
+
+def b_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    t.met(7, 5, "creme", 5)
+    return t
+
+
+def b_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 8 == 0 or (x + (y // 8) * 4) % 8 == 0
+            t.met(x, y, "marbre", 3 if joint else 4)
+    t.rect(0, 13, 15, 13, "or", 3)
+    return t
+
+
+def b_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 4 if (x + y) % 6 else 3)
+    return t
+
+
+def b_pousse(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 6 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "ciel", 3 if y < 8 else 2)
+    t.rect(6, 5, 9, 6, "creme", 5)
+    return t
+
+
+def b_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "or", 4)
+    if pleine:
+        return b_pousse(t)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -4323,6 +4488,17 @@ def main():
     tuiles["G_MUR_FACE"], tuiles["G_MUR_DESSUS"], tuiles["G_CARRELAGE"] = g_mur_face(), g_mur_dessus(), g_carrelage()
     tuiles["G_SUCRE"], tuiles["G_MARQUE"], tuiles["G_MARQUE_PLEINE"] = g_socle(GB), g_marque(False, GB), g_marque(True, GB)
     tuiles["G_EPINGLE"], tuiles["G_TOUCHE"] = g_epingle(GB), g_touche(GB)
+    # Seuil Blanc (dimension 5)
+    BS = b_sol(0)
+    tuiles["U_SOL_1"], tuiles["U_SOL_2"], tuiles["U_SOL_FISSURE"] = BS, b_sol(5), b_sol(2, True)
+    tuiles["U_CHEMIN"], tuiles["U_PONT"] = k_dalle(1), k_pont_nuage()
+    tuiles["U_VIDE_1"], tuiles["U_VIDE_2"], tuiles["U_BORD"] = b_vide(0), b_vide(1), b_bord()
+    tuiles["U_COLONNE"], tuiles["U_FRAGMENT"], tuiles["U_ROCHER"] = b_colonne(BS), b_fragment(BS), b_rocher(BS)
+    tuiles["U_STELE"], tuiles["U_LAMPE"], tuiles["U_SOCLE"] = b_stele(BS), b_lampe(BS), b_socle(BS)
+    tuiles["U_MIROIR"], tuiles["U_ARBRE"], tuiles["U_PORTE"] = b_miroir(BS), b_arbre(BS), b_porte(BS)
+    tuiles["U_VIOLET"], tuiles["U_MUR_FACE"], tuiles["U_MUR_DESSUS"] = b_violet(BS), b_mur_face(), b_mur_dessus()
+    tuiles["U_DALLE"], tuiles["U_POUSSE"] = k_dalle(0), b_pousse(BS)
+    tuiles["U_MARQUE"], tuiles["U_MARQUE_PLEINE"] = b_marque(False, BS), b_marque(True, BS)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

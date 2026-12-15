@@ -1,0 +1,47 @@
+# Chapitre 2 — Dimension 5 — Carrefour des portes : 6. Le Carrefour des portes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Carrefour des portes ; 15 ; 21
+lieu: Seuil Blanc — Carrefour des portes
+theme seuil
+exterieur
+ambiance poussiere
+au_chargement d5_carrefour_ev
+entree sentinelles 1 11 droite
+sortie 0 10 dim5_sentinelles carrefour
+sortie 0 11 dim5_sentinelles carrefour
+entree souvenir_fiole 15 1 bas
+sortie 14 0 dim5_souvenir_fiole carrefour
+sortie 15 0 dim5_souvenir_fiole carrefour
+entree jardin_blanc 15 20 haut
+sortie 14 21 dim5_jardin_blanc carrefour
+sortie 15 21 dim5_jardin_blanc carrefour
+entree eclats 28 11 gauche
+sortie 29 10 dim5_eclats carrefour
+sortie 29 11 dim5_eclats carrefour
+panneau 6 5 d5_cadre
+panneau 23 5 d5_cadre
+rencontre 22 16 d5_souvenirs
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~=:,h,,,,~~~~~~~~
+~~~~~~,,h,,p,,::,,p,,,,,~~~~~~
+~~~,,,p,,,,,,,::a,,,,.,p,,~~~~
+~~,.,,,,,,,,,,::f,,,,r,,,,,,~~
+~,,,A,,,,,,,,,::,,,aA,,,,,,hf~
+~l,,,,,,,.,,,,::,,,f,.a,,p,,,~
+~~,,,,,,,,a,,f::,a,,.,,,,,,,,~
+,=:::::::::::::::::::::::::::,
+,==::::::::::::::::::::::::::,
+~~~~,,,a,,,,.,::,.,,.,a,,,,,~~
+~~~~~,,,.,,,,,::,.,,,,.,h,~~~~
+~~~~~,,,,.,,,,::,,,a,,,Al~~~~~
+~~~~~,,,,A.,,r::,.,,,,,,~~~~~~
+~~~~~~,a,,,,,,::,,.A,,,,~~~~~~
+~~~~~~,a,,,,,,::,,,,,,,,~~~~~~
+~~~~~~~~a,,,,,::,,,,A,,,~~~~~~
+~~~~~~~~~~,r,,::,,f,,,,~~~~~~~
+~~~~~~~~~~~~~,::,r,,,l~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

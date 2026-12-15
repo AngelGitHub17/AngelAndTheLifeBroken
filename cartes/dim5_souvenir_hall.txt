@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 5 — Premier Souvenir : 3. Le Premier Souvenir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Premier Souvenir ; 13 ; 19
+lieu: Seuil Blanc — Premier Souvenir
+theme seuil
+exterieur
+ambiance poussiere
+au_chargement d5_hall_ev
+entree grand_blanc 1 10 droite
+sortie 0 9 dim5_grand_blanc souvenir_hall
+sortie 0 10 dim5_grand_blanc souvenir_hall
+entree halte_lumen 13 18 haut
+sortie 12 19 dim5_halte_lumen souvenir_hall
+sortie 13 19 dim5_halte_lumen souvenir_hall
+panneau 13 5 d5_miroir_hall
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~a,,~~~~~~~~
+~~~~~~~~~~~~a,,,.,,~~~~~~~
+~~~~~~~~~~,,,p,,.,,,~~~~~~
+~~~~~~~,p,,,,,,a,,Ah,~~~~~
+~~~~~~,,,A.,,n,,,,,,r~~~~~
+~~~~~,.,,,,,,,,f,,.,,~~~~~
+~~~~,,,,,,,,,,,,,,,,,~~~~~
+~~~~,,,,,,,f,,,,,,.,,,~~~~
+,==:::::::::::,,,,,,A,al~~
+,==:::::::::::,.,Al,,,a,,~
+~~,,,,,,,,.,::,h,,l,.,,,a~
+~,,,,l,,,,,l::,.,,,.,,,,,~
+~,,,,f,,,,,,::,,,,p.,,f,,~
+~~,,,,,a,,,p::,,,,,,.,,f~~
+~~l,,,,,,,,,::,.pf,,,.,~~~
+~~~~~A,,r,,,::,A.,,,,~~~~~
+~~~~~~~~~~~~=:,,,,,p~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

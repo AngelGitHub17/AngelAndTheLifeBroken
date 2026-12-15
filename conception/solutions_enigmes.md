@@ -239,3 +239,18 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
   - Rampe : Elior lève le bouclier.
   - Couloir : Seth attire l'araignée.
 - **Étagère haute** : le combat contre Chaos s'arrête tout seul après quelques tours. Il ouvre l'escalier.
+
+## Chapitre 2 — Dimension 5, le Seuil Blanc (v0.35)
+- **Pont des fragments I** : pousser le fragment (8,6) vers le haut, (14,9) vers la droite, (11,12) vers le bas.
+- **Pont des fragments II** : pousser le fragment (15,6) vers le haut, (9,9) vers la gauche, (12,12) vers le bas.
+- **Grande Stèle** : les leviers sont étiquetés Forêt (1), Géant (2), Archipel (3), Désert (4) ; l'ordre du voyage est Archipel, Forêt, Désert, Géant → leviers **3, 1, 4, 2**.
+- **Porte du Royaume ancien** : elle reste fermée ; le chemin de lumière à côté s'ouvre quand les deux ponts sont reconstruits et la Stèle résolue (examiner la porte).
+- **Épreuves.**
+  - Salle des éclats : Soren brise le cristal.
+  - Lampes éteintes : Léo rallume la lampe.
+  - Source blanche : Élina ranime la source.
+  - Abîme blanc : Kaël relie les portails.
+  - Ombre dans le blanc : Noam apaise l'ombre.
+  - Tempête violette : Elior lève le bouclier.
+  - Gardiens corrompus : Seth attire le gardien.
+- **Cercle** : le combat contre Chaos s'arrête tout seul après quelques tours. **Cœur de l'Emprise** : le boss (1300 PV).

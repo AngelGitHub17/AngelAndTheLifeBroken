@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 5 — Marches hautes : 23. Les Marches hautes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Marches hautes ; 13 ; 19
+lieu: Seuil Blanc — Marches hautes
+theme seuil
+exterieur
+ambiance poussiere
+entree marches_blanches 13 18 haut
+sortie 12 19 dim5_marches_blanches marches_hautes
+sortie 13 19 dim5_marches_blanches marches_hautes
+entree belvedere_royaume 13 1 bas
+sortie 12 0 dim5_belvedere_royaume marches_hautes
+sortie 13 0 dim5_belvedere_royaume marches_hautes
+rencontre 8 12 d5_souvenirs
+rencontre 19 7 d5_gardiens
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~=:,.,,,,~~~~~~
+~~~~~~~~~~r,::,,,,,,,~~~~~
+~~~~~~~..,,,::,,.,,,,~~~~~
+~~~~~~,,,,,f::,,p,fl,~~~~~
+~~~~~,,,,,,,::a,,f,,,~~~~~
+~~~~,,,,,,,,::,,.,,,,~~~~~
+~~~~,f,,,,,.::,,,,,,,,~~~~
+~~~,,la,p,,,::,,,,r,,.,~~~
+~~,a.A,,,,,f::,,f,A,,,,A~~
+~,,,,,,,,,,f::,,,,,,,a,,f~
+~,.,,,,,,,a,::,p.,,,,,,a,~
+~,,,,.,,,,la::,,,,,A,,,.,~
+~~,.,,,p,,,,::,,,,,,,,,,~~
+~~~,,A,,.,,,::,,,,,,,pa~~~
+~~~~~~~~~~l,::,,,,,,,,~~~~
+~~~~~~~~~~~~::,,,,,.~~~~~~
+~~~~~~~~~~~~==~,,~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 5 — Gardiens corrompus : 19. Les Gardiens corrompus
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Gardiens corrompus ; 14 ; 17
+lieu: Seuil Blanc — Gardiens corrompus
+theme seuil
+exterieur
+ambiance poussiere
+entree tempete 1 9 droite
+sortie 0 8 dim5_tempete gardiens
+sortie 0 9 dim5_tempete gardiens
+entree grande_stele 26 9 gauche
+sortie 27 8 dim5_grande_stele gardiens
+sortie 27 9 dim5_grande_stele gardiens
+si provoc_d5pv tuile 26 8 =
+si provoc_d5pv tuile 25 8 =
+si provoc_d5pv tuile 26 9 =
+si provoc_d5pv tuile 25 9 =
+provoc d5pv 20 9 d5_provoc
+si provoc_d5pv tuile 20 9 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,,,,,,,r,,~~~~~
+~~~~~~~,.Ap,,,,.,Al,,,,.A,~~
+~~~~,,,,,,a.,,,.,,,f,,,,,,,~
+~~.,,,,,,,.f,,,,f,,.,,,,,h,~
+~,,,,,,,,,,l.,,,,p,,,,l,,,,~
+,::::::::::::::::::::::::~~,
+,:::::::::::::::::::v::::~~,
+~~,,,,.,,,,,,,,,,,,,,,r,~~~~
+~~~~,,,,,r,,A.,,,,,,.,,,~~~~
+~~~~~~,,,,,,,,,,,p,,,,,,~~~~
+~~~~~~~,,,f,,a,,,.,f,,l,~~~~
+~~~~~~~~,.,,A,,,,A,fff,~~~~~
+~~~~~~~~,,f,,,,,a,,l,,~~~~~~
+~~~~~~~~~~,,,,,,,.~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 5 — Salle des éclats : 13. La Salle des éclats
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Salle des éclats ; 13 ; 19
+lieu: Seuil Blanc — Salle des éclats
+theme seuil
+exterieur
+ambiance poussiere
+entree carrefour 1 14 droite
+sortie 0 13 dim5_carrefour eclats
+sortie 0 14 dim5_carrefour eclats
+entree lampes 13 18 haut
+sortie 12 19 dim5_lampes eclats
+sortie 13 19 dim5_lampes eclats
+si roc_d5roc tuile 12 18 =
+si roc_d5roc tuile 12 17 =
+si roc_d5roc tuile 13 18 =
+si roc_d5roc tuile 13 17 =
+roc d5roc 13 8 d5_roc
+si roc_d5roc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,h,,a,~~~~~~~~~~~
+~~~~~~~,a,,,,,,,,~~~~~~~~~
+~~~~~,,,,,,,,.,,,,,,,,,~~~
+~~~~~,,A,f,,,:f.,,,,,,,~~~
+~~~~~~.,,,,,,:,,,,,,.,~~~~
+~~~~~~.f,,,,,:,,,,,,a~~~~~
+~~~~~~~r,,,~~v~~~~~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~,,,,~~=~~~~~~~~~~~~
+~~~~~~,,,,,,.:h,.,,~~~~~~~
+~~~~~~,,,,,lf:a,,,a,,~~~~~
+,=====::::::::,,,.,,a,l~~~
+,=====::::::::,,,,,,,,,,~~
+~~~~~,,p,,,,::,,,,,.,,r~~~
+~~~~~~a,,,,,::,,,,,,,~~~~~
+~~~~~~~~,,,,~~,,,~~~~~~~~~
+~~~~~~~~~,,,~~,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

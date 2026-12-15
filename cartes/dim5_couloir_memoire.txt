@@ -1,0 +1,31 @@
+# Chapitre 2 — Dimension 5 — Couloir de mémoire : 21. Le Couloir de mémoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Couloir de mémoire ; 15 ; 15
+lieu: Seuil Blanc — Couloir de mémoire
+theme seuil
+exterieur
+ambiance poussiere
+entree grande_stele 14 14 haut
+sortie 14 15 dim5_grande_stele couloir_memoire
+entree marches_blanches 28 8 gauche
+sortie 29 7 dim5_marches_blanches couloir_memoire
+sortie 29 8 dim5_marches_blanches couloir_memoire
+rencontre 22 8 d5_gardiens
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,A.lp.~~~~~~~~~~~~~~~~
+~~~~~~,,,.,,,Ah,.~~~~~~~~~~~~~
+~~~~~hf,,,,,,,,,,,,,,,,,,,,A~~
+~~~~,,,,,,,,.,,l,,,,p,,,f,,,,~
+~~~.,,f,,,,,f,,::::::::::::::,
+~~~f,,,,,pfl,,:::::::::::::::,
+~~~~,,.,h,,,f,:,,,A,,,,,,,,,~~
+~~~~~~r,,,,A,,:,,,,,,,,,.,,.~~
+~~~~~~,,l,,,,,:,lA,a.,,.,~~~~~
+~~~~~~~l,,p,,,:,,,,A~~~~~~~~~~
+~~~~~~~~,,,,.,:,.~~~~~~~~~~~~~
+~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,~~~~~~~~~~~~~~~

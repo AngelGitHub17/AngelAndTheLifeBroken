@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 5 — Sentinelles brisées : 5. Les Sentinelles brisées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Sentinelles brisées ; 14 ; 17
+lieu: Seuil Blanc — Sentinelles brisées
+theme seuil
+exterieur
+ambiance poussiere
+entree halte_lumen 1 9 droite
+sortie 0 8 dim5_halte_lumen sentinelles
+sortie 0 9 dim5_halte_lumen sentinelles
+entree carrefour 26 9 gauche
+sortie 27 8 dim5_carrefour sentinelles
+sortie 27 9 dim5_carrefour sentinelles
+rencontre 20 12 d5_gardiens
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,l,,,,,,fa,~~~~~~~~~~
+~~~~,a,,,,,,,,,.,,a,~~~~~~~~
+~~r,,f,f,f.a,,,,,f,,,r,,,~~~
+~~,,,,,,l,,f,,,,f,,,,,,,,h,~
+~~,,,,,,,,,,A,,,,,.,,,,,,,,~
+,==::::::::::::::::::::::::,
+,===:::::::::::::::::::::::,
+~~~~~,,a,,,,,,,,h,,,,,.,,,,~
+~~~~~,,f,f,,,,,,,,,,,,h,,~~~
+~~~~~,,,,,,r,,,,,,,,,,,~~~~~
+~~~~~,,,f,,,,,,.,r,,,,~~~~~~
+~~~~~,a,a,,,f,,.,ll,,~~~~~~~
+~~~~~~,,p..,,a,,,al,~~~~~~~~
+~~~~~~~~.,,ff,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

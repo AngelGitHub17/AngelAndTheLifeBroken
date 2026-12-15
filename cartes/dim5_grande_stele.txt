@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 5 — Grande Stèle : 20. La Grande Stèle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Grande Stèle ; 13 ; 17
+lieu: Seuil Blanc — Grande Stèle
+theme seuil
+exterieur
+ambiance poussiere
+entree gardiens 1 9 droite
+sortie 0 8 dim5_gardiens grande_stele
+sortie 0 9 dim5_gardiens grande_stele
+entree couloir_memoire 12 1 bas
+sortie 12 0 dim5_couloir_memoire grande_stele
+panneau 6 4 d5_porte_foret
+panneau 10 4 d5_porte_geant
+panneau 14 4 d5_porte_archipel
+panneau 18 4 d5_porte_desert
+enigme 3142 porte 12 1 ok d5_stele_ok erreur d5_stele_erreur
+si enigme_dim5_grande_stele tuile 12 1 O
+panneau 3 6 d5_grande_stele
+
+== grille
+~~~~~~~~~~~~,~~~~~~~~~~~~~
+~~~~~~~~~~~~D~~~~~~~~~~~~~
+~~~~~~~~~~~~=~~~~~~~~~~~~~
+~~~~~,,,,,,,:,,,f,~~~~~~~~
+~~~~.,p,,,p,:,p,,,p,~~~~~~
+~~~,,,,,,,,,:,,,,,,,,~~~~~
+~~~Z,,,,f,,,:,,,,,,,,,,~~~
+~~~~,.A,,,,,:,,,,..,,,,,a~
+,===::::::::::,,,,,,,,,,,~
+,====:::::::::,f,l,,,,,,f~
+~~~~,,,fh,,,,,,,,,,,.,,,,~
+~~~~,,,,,,,,,,,,,,,,,A.,,~
+~~~A,,,,,,,,.,,,,,,,,,,~~~
+~~~~,~1~a~2~,~3~,~4~~~~~~~
+~~~~,~~~p~~~,~~~,~~~~~~~~~
+~~~~~~,pp,,h,,,,,l~~~~~~~~
+~~~~~~~~~~,f,,.,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

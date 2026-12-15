@@ -280,6 +280,8 @@ veilleuse[14, 4] = "l"
 veilleuse.l("si_pas d4_cauchemar rencontre 14 10 d4_cauchemar d4_apres_cauchemar",
             "examiner 14 4 d4_veilleuse_ev", "si d4_fini pnj pepin P_HABITANT 17 12 gauche parler d4_pepin_fin")
 veilleuse.voir(14, 5, "Veilleuse")
+veilleuse.l("si d4_fini tuile 17 14 Y", "si d4_fini sortie 17 14 dim5_seuil veilleuse")   # v0.35 : la dernière porte
+veilleuse.voir(17, 14, "porte vers la dimension 5")
 
 # =============================================================================
 # Événements

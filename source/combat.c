@@ -146,6 +146,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "araignee_ombre", "Araignée d'ombre", 134, 35, 15, 13, 64, 4, COUL(40, 25, 70), COUL(200, 120, 255), M_ONDE | M_RUEE, true },
     { "cauchemar", "Le Cauchemar", 1020, 38, 17, 14, 800, 14, COUL(40, 20, 70), COUL(230, 150, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "chaos_ennemi", "Chaos", 900, 30, 14, 16, 0, 9, COUL(20, 14, 26), COUL(170, 80, 245), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Dimension 5, le Seuil Blanc (v0.35)
+    { "souvenir_ombre", "Souvenir d'ombre", 104, 37, 12, 20, 66, 1, COUL(90, 60, 130), COUL(240, 230, 255), M_PIQUE | M_RUEE, false },
+    { "gardien_blanc", "Gardien corrompu", 150, 38, 17, 14, 72, 2, COUL(210, 210, 225), COUL(170, 80, 245), M_ONDE | M_RUEE, true },
+    { "emprise", "L'Emprise de Nox", 1300, 42, 19, 15, 1000, 14, COUL(50, 20, 80), COUL(180, 80, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -277,6 +281,12 @@ static const Groupe GROUPES[] = {
     { "d4_mix", { "araignee_ombre", "miette_ombre", "eclipse_ombre" }, false },
     { "d4_cauchemar", { "araignee_ombre", "cauchemar", "araignee_ombre" }, true },
     { "chaos_d4", { "chaos_ennemi", NULL, NULL }, true },
+    // v0.35 : dimension 5
+    { "d5_souvenirs", { "souvenir_ombre", "souvenir_ombre", "souvenir_ombre" }, false },
+    { "d5_gardiens", { "gardien_blanc", "gardien_blanc", NULL }, false },
+    { "d5_mix", { "gardien_blanc", "souvenir_ombre", "araignee_ombre" }, false },
+    { "chaos_d5", { "chaos_ennemi", NULL, NULL }, true },
+    { "d5_emprise", { "souvenir_ombre", "emprise", "souvenir_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -304,6 +314,7 @@ static const ObjetCombat OBJETS[] = {
     { "Éclat chantant", 60, 14, false, false },   // v0.32 : Forêt de Verre
     { "Poussière d'étoile", 70, 16, false, false },  // v0.33 : Désert des Étoiles
     { "Miette de gâteau", 80, 18, false, false },   // v0.34 : Pays Géant
+    { "Larme de lumière", 90, 20, false, false },   // v0.35 : Seuil Blanc
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -1490,7 +1501,8 @@ void combat_demarrer(void)
             e->att = e->t->att;
         }
         fuite_possible = !g->boss;
-        combat_scripte = !strcmp(g->id, "nox_final") || !strcmp(g->id, "chaos_d4");   // v0.34 : Chaos contrôlé
+        combat_scripte = !strcmp(g->id, "nox_final") || !strcmp(g->id, "chaos_d4")   // v0.34 : Chaos contrôlé
+                         || !strcmp(g->id, "chaos_d5");
         tours_scriptes = 0;
     } else {
         Ennemi *e = &E[nb_enn++];

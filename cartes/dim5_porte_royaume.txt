@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 5 — Porte du Royaume ancien : 26. La Porte du Royaume ancien
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Porte du Royaume ancien ; 14 ; 19
+lieu: Seuil Blanc — Porte du Royaume ancien
+theme seuil
+exterieur
+ambiance poussiere
+au_chargement d5_porte_ev
+entree avant_porte 14 18 haut
+sortie 13 19 dim5_avant_porte porte_royaume
+sortie 14 19 dim5_avant_porte porte_royaume
+entree parvis_final 26 10 gauche
+sortie 27 9 dim5_parvis_final porte_royaume
+sortie 27 10 dim5_parvis_final porte_royaume
+examiner 13 4 d5_porte_royaume_ev
+si plaques_f1 si plaques_f2 si enigme_dim5_grande_stele tuile 26 9 =
+si plaques_f1 si plaques_f2 si enigme_dim5_grande_stele tuile 25 9 =
+si plaques_f1 si plaques_f2 si enigme_dim5_grande_stele tuile 26 10 =
+si plaques_f1 si plaques_f2 si enigme_dim5_grande_stele tuile 25 10 =
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~fAA,,~~~~~~~~~~~~~~~~~
+~~~~~,,,,,,a,,~~~~~~~~~~~~~~
+~~~~,,,,,,,,,Z,,,,,,,a~~~~~~
+~~~~,,,,,l,,,,,a.,f,,,,.~~~~
+~~~~,,,,,,,,,,,.A,,,,,,,,~~~
+~~~~,,,,,,,,,,,,,,,,,.,,,.~~
+~~~~,,,,a,a,,,,,,,,,,,,,,,,~
+~~~~.,,,,,,,f,:::::::::::~~,
+~~~~f,,,p,,,,::::::::::::~~,
+~~~~,,,,,,,h,::,,,,,,,,,,,,~
+~~~,a,,,,,.,,::,ff,,,,,,,,a~
+~~~~,,,,,a,,,::l,.,ff,,fp,,~
+~~~~l.,,,,,,A::,,,,p.A,Aa~~~
+~~~~~,,a,,,,,::,,,,h~~~~~~~~
+~~~~~~~,.,,,,::,,a.~~~~~~~~~
+~~~~~~~~,,,.,::,,,~~~~~~~~~~
+~~~~~~~~~,,a,::,.~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

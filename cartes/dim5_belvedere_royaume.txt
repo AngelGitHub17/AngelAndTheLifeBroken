@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 5 — Belvédère du Royaume : 24. Le Belvédère du Royaume
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Belvédère du Royaume ; 14 ; 19
+lieu: Seuil Blanc — Belvédère du Royaume
+theme seuil
+exterieur
+ambiance poussiere
+au_chargement d5_belvedere_ev
+entree marches_hautes 14 18 haut
+sortie 13 19 dim5_marches_hautes belvedere_royaume
+sortie 14 19 dim5_marches_hautes belvedere_royaume
+entree avant_porte 26 10 gauche
+sortie 27 9 dim5_avant_porte belvedere_royaume
+sortie 27 10 dim5_avant_porte belvedere_royaume
+panneau 14 4 d5_porte_lointaine
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,~~~~~~,,.,,,,~~~~
+~~~~~,A,,,,,,,Z,,a,,,,,,,,~~
+~~~~,,,,,.,f,,,,a,,,,,,,.a~~
+~~~,.f,,,,A.,,,,,,,,..,,,,~~
+~~~,p,f,a,,,,,,,,,,,f,,,,,~~
+~~,,,,f,,,,,,,,,,,a.,,,,,,~~
+~~,,,,,,f,,,,,:::::::::::==,
+~,,f,,,,,,.,h::::::::::::==,
+~~,,a,.,,,a.,::,,.,f.,,,,~~~
+~~p,a,,,,,,,,::,,,fa,,,,,~~~
+~~~~,,,,,,,,,::,,,,,,,,,,~~~
+~~~~~~~,,,,,,::,,,,,,,,,~~~~
+~~~~~~~~a.,,,::,,,,,,h,~~~~~
+~~~~~~~~~,,,,::,,,,,,~~~~~~~
+~~~~~~~~~~,,,::,,,,,~~~~~~~~
+~~~~~~~~~~,,,::,,l,~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

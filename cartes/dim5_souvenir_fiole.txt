@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 5 — Souvenir de la fiole : 7. Le Souvenir de la fiole
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Souvenir de la fiole ; 12 ; 17
+lieu: Seuil Blanc — Souvenir de la fiole
+theme seuil
+exterieur
+ambiance poussiere
+entree carrefour 12 16 haut
+sortie 11 17 dim5_carrefour souvenir_fiole
+sortie 12 17 dim5_carrefour souvenir_fiole
+entree souvenir_bague 22 9 gauche
+sortie 23 8 dim5_souvenir_bague souvenir_fiole
+sortie 23 9 dim5_souvenir_bague souvenir_fiole
+panneau 12 5 d5_miroir_fiole
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,,~~~~~
+~~~~~~~~~~~~~f,,A,,,,~~~
+~~~~~,hr,h,,,,,,.,,,,~~~
+~~~p,f,.,,,,n,,,p,A,,~~~
+~~~,,.,,,,f,,,.A,,,,l~~~
+~~,f,,,,,fa,,,,,,.,,,~~~
+~~h,,,.a,,,,::::::::::=,
+~~h,A,,,.,.:::::::::::=,
+~~.,,,,,AA,::,,,,,,,,,~~
+~~,,,,a,,,,::,,a,,,a,,~~
+~~~,,f,,,,,::,,,h,,,,~~~
+~~~~~~,,,,,::,,,,.,,~~~~
+~~~~~~~~p,,::,a,,,,~~~~~
+~~~~~~~~~,,::,,a,,~~~~~~
+~~~~~~~~~~,::,,,,~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

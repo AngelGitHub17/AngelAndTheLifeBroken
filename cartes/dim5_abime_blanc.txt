@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 5 — Abîme blanc : 16. L'Abîme blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Abîme blanc ; 13 ; 19
+lieu: Seuil Blanc — Abîme blanc
+theme seuil
+exterieur
+ambiance poussiere
+entree source_blanche 1 10 droite
+sortie 0 9 dim5_source_blanche abime_blanc
+sortie 0 10 dim5_source_blanche abime_blanc
+entree ombre_blanche 24 10 gauche
+sortie 25 9 dim5_ombre_blanche abime_blanc
+sortie 25 10 dim5_ombre_blanche abime_blanc
+si jamais_d5 tuile 12 10 =
+si jamais_d5 tuile 13 10 =
+si jamais_d5 tuile 14 10 =
+portail d5p 10 10
+portail d5p 17 10
+si portail_d5p tuile 10 10 &
+si portail_d5p tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,~~~~~~~~~~~~~~~~~~~
+~~~~~,,,,~~~~~~~~~~~~~~~~~
+~~~~~,,,,.~~~~~~~~f.,,~~~~
+~~~~~f,f,,,~~~~~~,,,,,,,.~
+~~~~~,,,,,,~~~~~,,,,,f,,,~
+~~~~,A,,,,,,~~~.,,,l,,,,,~
+~~~,,,f.,,,,~~~,a,,,,,,,,~
+,=::::::,,,,~~~,,,,,:::::,
+,=::::::,,@,~~~,,@,,:::::,
+~~,,,,,,,,,,~~~~,,,r,,,,,~
+~~,,,r,,,,fA,~~~~,a,,,,.~~
+~~,.,,A,,,,,l~~~~.,,,,,,~~
+~~~.A,,,,.f,,~~~~,,,,,,,~~
+~~~~.,,,,,l,~~~~~a,r,,,A~~
+~~~~~,,,~~,~~~~~~a,,,,,~~~
+~~~~~~~~~~~~~~~~~~.,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

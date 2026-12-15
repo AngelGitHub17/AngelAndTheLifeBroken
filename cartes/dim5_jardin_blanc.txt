@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 5 — Jardin blanc : 10. Le Jardin blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Jardin blanc ; 13 ; 17
+lieu: Seuil Blanc — Jardin blanc
+theme seuil
+exterieur
+ambiance poussiere
+entree carrefour 13 1 bas
+sortie 12 0 dim5_carrefour jardin_blanc
+sortie 13 0 dim5_carrefour jardin_blanc
+entree fragments_1 24 9 gauche
+sortie 25 8 dim5_fragments_1 jardin_blanc
+sortie 25 9 dim5_fragments_1 jardin_blanc
+entree fragments_2 1 9 droite
+sortie 0 8 dim5_fragments_2 jardin_blanc
+sortie 0 9 dim5_fragments_2 jardin_blanc
+coffre d5_c_jardin 20 11 d5_coffre Larme de lumière
+rencontre 8 12 d5_souvenirs
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~,,::,,,~~~~~~~~~
+~~~~,,,,,l,,::,,A,,,,a~~~~
+~~.,,a,,,,,,::,.,,,,,f,,h~
+~,,,,A,,.,,,::,,.,,,,,,,,~
+~,,,,,,,f,,r::,.,,,,f,,,,~
+,=:::::::::::::::::::::::,
+,==::::::::::::::::::::::,
+~~~~,,f,,,,,,,,,,,r,,,,~~~
+~~~~~,,,,,,,,f,,.,.,c,~~~~
+~~~~~,,,,,,,.,,,,,,,,~~~~~
+~~~~~~,,,,,,,,,,,,,,h~~~~~
+~~~~~~r,,,,f,,,,,,,,f~~~~~
+~~~~~~~,a,.,,,,,,,f,~~~~~~
+~~~~~~~~~,,,,,.,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

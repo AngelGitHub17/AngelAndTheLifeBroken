@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 5 — Grand Blanc : 2. Le Grand Blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Grand Blanc ; 14 ; 15
+lieu: Seuil Blanc — Grand Blanc
+theme seuil
+exterieur
+ambiance poussiere
+entree seuil 1 8 droite
+sortie 0 7 dim5_seuil grand_blanc
+sortie 0 8 dim5_seuil grand_blanc
+entree souvenir_hall 26 8 gauche
+sortie 27 7 dim5_souvenir_hall grand_blanc
+sortie 27 8 dim5_souvenir_hall grand_blanc
+rencontre 20 6 d5_souvenirs
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~h,,l,~~~~~~~~,p,,,,,~~~~
+~~~,.A.,a,,,.~~~~,,,,,,,,~~~
+~~,,,,,,,,,,,~~~~,,,,,f,,,~~
+,=::::::,,,.f~~~~a,,,::::::,
+,=::::::::::=====::::::::::,
+~~~,,,,,,,,,~~~~~p,,,,,,,,,~
+~~~~,la,r,,,~~~~~,,,,,,,ar~~
+~~~~,,lA.,.~~~~~~,,,,,,,~~~~
+~~~~,,,,,,~~~~~~~~,,,,,~~~~~
+~~~~~a,,~~~~~~~~~~~~A,A~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

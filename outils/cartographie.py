@@ -62,6 +62,16 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "seuil":                          # v0.35 : dimension 5
+        U = {".": "U_SOL_FISSURE", "f": "U_SOL_FISSURE", ":": "U_CHEMIN", "=": "U_PONT", "m": "U_DALLE",
+             "A": "U_COLONNE", "a": "U_FRAGMENT", "r": "U_ROCHER", "p": "U_STELE", "l": "U_LAMPE", "{": "U_SOCLE",
+             "n": "U_MIROIR", "h": "U_ARBRE", "Z": "U_PORTE", "v": "U_VIOLET", "0": "U_POUSSE", "9": "U_MARQUE",
+             "!": "U_MARQUE_PLEINE"}
+        if c in U: return U[c]
+        if c == "~":
+            return "U_BORD" if (y > 0 and dessus not in "~=") else ("U_VIDE_1" if variante(x, y, 3) else "U_VIDE_2")
+        if c == "#": return "U_MUR_DESSUS" if dessous == "#" else "U_MUR_FACE"
+        if c == ",": return "U_SOL_1" if variante(x, y, 4) else "U_SOL_2"
     if theme == "geant":                          # v0.34 : dimension 4
         G = {".": "G_TISSU", "f": "G_TISSU", "m": "G_CARRELAGE", ":": "G_CHEMIN", "=": "G_PONT", "A": "G_BOBINE",
              "a": "G_DE_COUDRE", "r": "G_BOUTON", "h": "G_MAISON", "l": "G_BOUGIE", "{": "G_SOCLE", "}": "G_ETAL",
@@ -351,7 +361,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -468,7 +478,8 @@ def main():
                   "dim1": "Chapitre 2 — Dimension 1 : l'Archipel Suspendu (30 cartes)",
                   "dim2": "Chapitre 2 — Dimension 2 : la Forêt de Verre (30 cartes)",
                   "dim3": "Chapitre 2 — Dimension 3 : le Désert des Étoiles (30 cartes)",
-                  "dim4": "Chapitre 2 — Dimension 4 : le Pays Géant (30 cartes)"}.get(prefixe, prefixe)
+                  "dim4": "Chapitre 2 — Dimension 4 : le Pays Géant (30 cartes)",
+                  "dim5": "Chapitre 2 — Dimension 5 : le Seuil Blanc (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

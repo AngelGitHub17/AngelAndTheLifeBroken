@@ -1,0 +1,219 @@
+# Chapitre 2 — Dimension 5 : le Seuil Blanc (30 cartes). Fin du chapitre 2.
+# De DidiKaria : à la fin du chapitre, on récupère Chaos, qui révèle qu'un autre de ses frères,
+# Léo (pas l'élève), connaîtrait un sort de résurrection qui pourrait ramener Angel.
+# Chaos rejoint l'équipe (fiche de Chaos). Le reste : PROPOSITION.
+
+== d5_arrivee
+[] Du blanc. Partout. Pas de ciel, pas de sol, seulement des îlots de pierre claire posés dans une lumière sans fin.
+[] Le silence est si complet qu'on entend battre son propre cœur.
+[Élina] C'est… vide.
+[Kaël] Le Seuil. L'endroit où toutes les portes se rejoignent. Angel l'avait écrit.
+
+== d5_chaos_1
+[] Chaos est là, debout au bord du vide blanc. Pour la première fois, il semble fatigué.
+[Chaos] La dernière porte. La plus dangereuse.
+[Voix de Nox] Ici, plus personne ne viendra l'aider. Ni vous, ni son frère.
+[Elior] On est venus jusqu'ici. On ira jusqu'au bout.
+[Chaos|sourire] Je sais. C'est bien ça le problème.
+[] Il disparaît dans la lumière.
+
+== d5_chaos_parle
+[Chaos] …
+
+# --- Les souvenirs ----------------------------------------------------------------------------------
+== d5_hall
+[] Un grand miroir flotte au-dessus du sol. Dans le reflet, quelque chose bouge : des images.
+[Noam] Ce ne sont pas nos reflets.
+[Kaël] Ce sont… des souvenirs. Ceux de Chaos.
+
+== d5_miroir_hall
+[] Dans le miroir : le grand hall de la maison d'Angel. Le groupe entre, épuisé, en deuil.
+[] Une pensée résonne, à peine un murmure : « Ils ont l'air perdus. Il les a choisis. Je vais les aider. Sans le dire. »
+
+== d5_miroir_fiole
+[] Dans le miroir : la bibliothèque engloutie. Une fiole bleue entre les mains de Chaos.
+[] Le murmure : « Il pensait à moi. Même là. Même pour une fiole. »
+
+== d5_miroir_bague
+[] Dans le miroir : les Racines de la Forêt de Verre. Chaos lance sa bague à Elior.
+[] Le murmure : « Si je l'oublie, qu'ils s'en souviennent pour moi. »
+
+== d5_miroir_voix
+[] Dans le miroir : les Archives de l'orage. Chaos fixe un appareil de cuivre. Une voix froide murmure déjà, derrière la sienne.
+[] « Je l'entends depuis le laboratoire de l'orage. Je n'ai rien dit. J'aurais dû. »
+[Seth] Il savait. Depuis le début, il savait que Nox était là.
+[Elior] Et il est quand même venu avec nous.
+
+# --- Lumen -----------------------------------------------------------------------------------------
+== d5_lumen
+[] Une silhouette de lumière pure, sans visage, se tient près d'une lanterne blanche.
+[Lumen] Des voyageurs vivants. Cela n'arrive presque jamais.
+[Lumen] Je suis Lumen. Je garde le Seuil, et la porte qui se trouve au bout : la porte du Royaume ancien.
+[Kaël|surpris] Le Royaume ancien ! Celui dont parlait Angel !
+[Lumen] Celui qui contrôle votre ami veut qu'il ouvre cette porte. Ses pouvoirs à lui ne suffisent pas. Ceux de votre ami, si.
+[Xavier] Alors on l'arrête avant.
+[Lumen] La route passe par la Porte du Royaume. Pour l'approcher, il faut reconstruire les ponts de fragments, et répondre à la Grande Stèle.
+
+== d5_lumen_parle
+[Lumen] Les ponts de fragments, de part et d'autre du Jardin blanc. La Grande Stèle, après les épreuves. Puis la Porte.
+[Lumen] Ne vous perdez pas dans les souvenirs. Ils sont beaux, mais ils ne mènent nulle part.
+
+== d5_carrefour
+[] Le Carrefour des portes. Quatre cadres vides se dressent dans le blanc. Chacun garde la trace d'une dimension traversée.
+[Léo] L'Archipel, la Forêt, le Désert, le Pays Géant… On a fait tout ça ?
+[Soren] On a fait tout ça.
+
+== d5_cadre
+[] Un cadre de pierre blanche, vide. Une brise, un tintement, du sable, une odeur de sucre : un peu de chaque dimension s'y est accroché.
+
+== d5_coffre
+[] Une Larme de lumière : une goutte de clarté pure, qui redonne beaucoup de forces.
+
+# --- Les ponts de fragments et la Stèle ---------------------------------------------------------------
+== d5_note_fragments
+[] Une stèle : « Les fragments du pont sont tombés. Remettez chacun à sa place. »
+
+== d5_fragments_ok
+[] Les fragments retrouvent leur place. Quelque part, un pont de lumière se reforme.
+
+== d5_porte_foret
+[] Une stèle : « La Forêt de Verre. »
+
+== d5_porte_geant
+[] Une stèle : « Le Pays Géant. »
+
+== d5_porte_archipel
+[] Une stèle : « L'Archipel Suspendu. »
+
+== d5_porte_desert
+[] Une stèle : « Le Désert des Étoiles. »
+
+== d5_grande_stele
+[] La Grande Stèle : « Dites-moi par quelles portes vous êtes venus, dans l'ordre où vous les avez franchies. »
+
+== d5_stele_ok
+[] Les quatre stèles s'illuminent dans l'ordre du voyage : l'Archipel, la Forêt, le Désert, le Géant. Le chemin s'ouvre.
+[Élina|sourire] Tout notre voyage, gravé dans la pierre.
+
+== d5_stele_erreur
+[] Les stèles s'éteignent. Ce n'était pas l'ordre du voyage.
+
+# --- Les épreuves --------------------------------------------------------------------------------------
+== d5_roc_ok
+[] Soren brise le cristal violet. Il éclate sans un bruit, comme si le blanc avalait le son.
+[Soren] Plus que quelques-uns.
+
+== d5_feu_ok
+[] La flamme de Léo rallume la lampe blanche. Le chemin de l'est apparaît dans la lumière.
+[Léo] Même ici, le feu marche. C'est rassurant.
+
+== d5_source_ok
+[] Élina ranime la source. Une eau claire se remet à couler dans le blanc.
+[Élina] On dirait qu'elle attendait quelqu'un.
+
+== d5_ombre_ok
+[] Noam calme l'ombre perdue. Ici, au milieu du blanc, c'était la seule ombre du monde. Elle avait très peur.
+[Noam] Elle n'est plus seule.
+
+== d5_egide_ok
+[] Une tempête de magie violette s'abat. Le bouclier d'Elior tient bon. Quand le vent retombe, le passage est libre.
+[Elior] On y est presque. Tiens bon, Chaos.
+
+== d5_provoc_ok
+[] Seth attire le gardien corrompu loin du passage. Il le suit jusqu'au bord du vide blanc et s'y perd.
+[Seth] Les gardiens de Nox se ressemblent tous. Aucun ne sait s'arrêter.
+
+# --- Le Royaume ancien -----------------------------------------------------------------------------------
+== d5_belvedere
+[] Du Belvédère, on la voit enfin : très loin, une porte immense, dorée, posée dans le blanc.
+[Kaël] La porte du Royaume ancien…
+[Lumen] Elle ne s'ouvre pas. Pas encore. Pas pour vous, et surtout pas pour lui.
+
+== d5_porte_lointaine
+[] Au loin, la porte du Royaume ancien. Même d'ici, on sent quelque chose de très vieux derrière.
+
+== d5_porte
+[] La Porte du Royaume ancien se dresse devant vous. Elle est fermée. Une lueur violette court sur ses bords : quelqu'un a essayé de l'ouvrir.
+[Xavier] Il est passé par ici. Il a essayé.
+
+== d5_porte_royaume
+[] La Porte du Royaume ancien. Elle reste fermée.
+[] Sur le côté, un chemin de lumière s'ouvre quand les ponts de fragments sont reconstruits et que la Grande Stèle a répondu.
+
+== d5_seuil_ok
+[] Le chemin de lumière s'allume, sur le côté de la porte.
+[Lumen] Allez. Il vous attend dans le Cercle.
+
+# --- Le Cercle : le combat contre Chaos ----------------------------------------------------------------
+== d5_cercle
+[] Le Cercle. Un anneau de pierre blanche, et au centre, Chaos. Ses yeux brillent d'un violet presque noir.
+[Voix de Nox] Ouvre la porte. Maintenant.
+[Chaos] …Non.
+[Voix de Nox] Alors détruis-les. Ensuite, tu ouvriras la porte.
+[] Chaos se met en garde. Ses mains tremblent.
+[Xavier] Ensemble. On ne le blesse pas. On le ramène.
+
+== d5_chaos_bague
+[] Au milieu du combat, Elior s'avance, la bague levée.
+[Elior] Chaos. C'est ta bague. Tu me l'as donnée pour ce moment-là.
+[Elior] Tu nous as attendus dans le hall. Tu nous as appris à nous entraîner. Tu as bu les fioles d'Angel. Tu t'appelles Chaos, et tu es le frère d'Angel.
+
+== d5_chaos_lutte
+[Chaos] Elior…
+[Voix de Nox] Il ne t'écoute pas.
+[Chaos] Si. Je l'écoute.
+[Chaos] Je pense à mon frère. Tout le temps. Et toi, tu ne peux pas entendre ça.
+[] Les yeux de Chaos passent au noir. Cette fois, le violet ne revient pas.
+
+== d5_chaos_emprise
+[] Une fumée violette s'arrache de Chaos et se rassemble derrière lui. Elle prend forme : une silhouette d'ombre, immense, sans visage.
+[Voix de Nox] Puisqu'il ne veut plus servir… mon Emprise se passera de lui.
+[] Chaos tombe à genoux. L'Emprise s'éloigne vers le cœur du Cercle.
+[Chaos] Allez-y. Détruisez-la. Je… je vous rejoins.
+
+== d5_emprise_arrivee
+[] Au cœur du Cercle, l'Emprise de Nox attend. Elle est faite de la même magie violette que celle qui tenait Chaos.
+[Seth] C'est tout ce que Nox avait mis en lui.
+[Elior] Alors on le libère pour de bon.
+
+== d5_emprise_vaincue
+[] L'Emprise se déchire dans un cri qui ressemble à la voix de Nox. Puis plus rien.
+[] Le blanc redevient silencieux.
+
+# --- La libération ----------------------------------------------------------------------------------------
+== d5_chaos_libre
+[] Chaos est assis par terre, au milieu du Cercle. Ses yeux sont noirs. Les siens.
+[Chaos] …C'est fini ?
+[Elior] C'est fini.
+[Chaos] Il n'est plus là. Je ne l'entends plus. C'est… c'est calme.
+
+== d5_retrouvailles
+[] Elior lui tend la bague d'argent. Chaos la regarde longtemps, puis la remet à son doigt.
+[Chaos|sourire] Tu l'as bien gardée. Je retire tout ce que j'ai dit sur toi. Enfin, presque tout.
+[Xavier] Tu viens avec nous, cette fois. Pour de vrai.
+[Chaos] …Oui. Pour de vrai. Et je me battrai, cette fois. Assez regardé.
+[Léo|sourire] Enfin !
+[Chaos] Ne t'habitue pas, le petit.
+[] (Chaos rejoint l'équipe.)
+
+== d5_revelation
+[] Un chemin de lumière mène à une porte simple, blanche : la porte du retour. Avant de la passer, Chaos s'arrête.
+[Chaos] Attendez. Il y a quelque chose que je dois vous dire.
+[Chaos] Pendant que Nox était dans ma tête, j'ai pensé à mon frère sans arrêt. Pour lui échapper. Et je me suis promis une chose : si je m'en sortais, je vous dirais tout ce qui pourrait le ramener.
+[Chaos] Angel n'était pas mon seul frère. J'ai un autre frère. Il s'appelle Léo.
+[Léo|surpris] Léo ?!
+[Chaos] Un autre Léo. Pas toi. Toi, tu es le Léo qui met le feu partout.
+[Chaos] Notre frère Léo connaîtrait un sort. Un sort de résurrection.
+[Elior] …Un sort qui pourrait…
+[Chaos] Qui pourrait ramener Angel. Oui.
+[] Personne ne parle pendant un long moment.
+[Xavier] Alors on le trouve.
+[Elior] On le trouve. Et on ramène Angel.
+
+== d5_fin_chapitre
+[] Fin du chapitre 2.
+[] (Le chapitre 3 arrivera dans une prochaine version. La partie a été sauvegardée. Passez la porte blanche pour rentrer à la maison d'Angel.)
+
+== d5_lumen_fin
+[Lumen] La porte blanche vous ramène chez vous. Le Royaume ancien restera fermé, pour l'instant.
+[Lumen] Mais je crois qu'un jour, vous reviendrez frapper à sa porte.

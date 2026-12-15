@@ -238,7 +238,7 @@
 
 == d4_fin_version
 [] Le Pays Géant dort en paix. La porte vers la cinquième et dernière dimension, le Seuil Blanc, est ouverte.
-[] (La cinquième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Sur la table de nuit, la dernière porte de lumière attend. (La partie a été sauvegardée.)
 
 == d4_veilleuse
 [] La Veilleuse de la géante, éteinte. Une fumée violette s'en échappe.

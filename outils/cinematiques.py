@@ -2410,6 +2410,62 @@ def geant_vue():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def seuil_vue():
+    """Dimension 5 : le Seuil Blanc ; au loin, la porte du Royaume ancien (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((250, 250, 255), (220, 225, 240), 0, H), plein)
+    porte = t.forme([(112, 40), (144, 40), (144, 110), (112, 110)], (220, 180, 90), contour=(170, 130, 60), ep=1.5)
+    t.forme([(117, 46), (139, 46), (139, 110), (117, 110)], (70, 40, 90), contour=None)
+    t.lueur([(112, 40), (144, 40), (144, 110), (112, 110)], (255, 220, 140), 10, 0.7)
+    sc.marquer_lueur(porte.filter(ImageFilter.MaxFilter(3)))
+    rnd = random.Random(55)
+    for _ in range(9):                                    # îlots de pierre blanche
+        x, y, r = rnd.randint(10, W - 10), rnd.randint(120, 185), rnd.randint(10, 26)
+        t.forme(ellipse_pts(x, y, r, r * 0.3, 18), (235, 235, 240), contour=(190, 190, 205), ep=1.0)
+    vignette(t, 0.2)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+def chaos_libere():
+    """Fin du chapitre 2 : Chaos est libéré ; ses yeux sont de nouveau les siens (noirs)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((235, 235, 250), (190, 200, 230), 0, H), plein)
+    rnd = random.Random(8)
+    for _ in range(16):
+        x, y = rnd.randint(10, W - 10), rnd.randint(10, 170)
+        mm = t.forme(ellipse_pts(x, y, 1.5, 1.5, 6), (255, 245, 210), contour=None)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    buste(t, "Chaos", "sourire", W / 2, 140)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+def fin_chapitre_2():
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    t.poser(t.couche_unie((4, 2, 6)), Image.new("L", t.img.size, 255))
+    d = ImageDraw.Draw(t.img)
+    try:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", int(16 * t.k))
+    except OSError:
+        f = ImageFont.load_default()
+    d.text((128 * t.k, 92 * t.k), "Fin du chapitre 2", fill=(200, 190, 215), font=f, anchor="mm")
+    return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("seuil_vue", seuil_vue, "Dimension 5 : le Seuil Blanc (PROPOSITION)"),
+    ("chaos_libere", chaos_libere, "Fin du chapitre 2 : Chaos libéré (DidiKaria : on récupère Chaos)"),
+    ("fin_chapitre_2", fin_chapitre_2, "Fin du chapitre 2"),
+]
+
 CINEMATIQUES += [
     ("geant_vue", geant_vue, "Dimension 4 : le Pays Géant (PROPOSITION)"),
 ]

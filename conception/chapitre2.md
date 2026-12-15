@@ -29,4 +29,5 @@ Fiche du personnage : `personnages/11-chaos.md`.
 - **v0.32** : la **dimension 2, la Forêt de Verre** (30 cartes, `conception/dimension2.md`).
 - **v0.33** : la **dimension 3, le Désert des Étoiles** (30 cartes, `conception/dimension3.md`).
 - **v0.34** : la **dimension 4, le Pays Géant** (30 cartes, `conception/dimension4.md`).
-- À venir : la dimension 5, le Seuil Blanc (libération de Chaos, révélation de Léo et du sort de résurrection) (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).
+- **v0.35** : la **dimension 5, le Seuil Blanc** (30 cartes, `conception/dimension5.md`) : libération de Chaos, qui rejoint l'équipe ; révélation de son frère Léo et du sort de résurrection. **Le chapitre 2 est complet.**
+- À venir : le chapitre 3 (à définir par DidiKaria).

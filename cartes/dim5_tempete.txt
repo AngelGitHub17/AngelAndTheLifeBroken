@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 5 — Tempête violette : 18. La Tempête violette
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Tempête violette ; 14 ; 17
+lieu: Seuil Blanc — Tempête violette
+theme seuil
+exterieur
+ambiance poussiere
+entree ombre_blanche 14 16 haut
+sortie 13 17 dim5_ombre_blanche tempete
+sortie 14 17 dim5_ombre_blanche tempete
+entree gardiens 26 9 gauche
+sortie 27 8 dim5_gardiens tempete
+sortie 27 9 dim5_gardiens tempete
+si egide_d5eg tuile 26 8 =
+si egide_d5eg tuile 25 8 =
+si egide_d5eg tuile 26 9 =
+si egide_d5eg tuile 25 9 =
+egide d5eg 18 9 d5_egide
+rencontre 8 6 d5_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~r,,~~~~~~~,,a,r.f~~~~~
+~~~~,,a,f,f..,.,,,fp,,,,,~~~
+~~~,a,.,,,,,,,,,,,,,,f.,.~~~
+~~,Ah,,,,,.l,,,,,,pa.,,,,A~~
+~~,,,,,,,,,,,A,h,,,.,,,,,,~~
+~~~,,.,,,ll,,,:::::::::::~~,
+~~~,.,,,f,,,.:::::{::::::~~,
+~~~p,,f,f,,,,::p,,,,.,,,,,~~
+~~~,,,,,,,,,,::,,,,,,,,,,~~~
+~~~~,p,,,,,,.::,l,,,Ah,~~~~~
+~~~~~~p,A,,.,::,,,,,.,~~~~~~
+~~~~~~~~~,,,,::,,,,,,~~~~~~~
+~~~~~~~~~~,,,::,,,a,,~~~~~~~
+~~~~~~~~~~~A,::,p,A,~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

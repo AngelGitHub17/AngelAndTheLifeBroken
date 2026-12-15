@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 5 — Source blanche : 15. La Source blanche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Source blanche ; 13 ; 17
+lieu: Seuil Blanc — Source blanche
+theme seuil
+exterieur
+ambiance poussiere
+entree lampes 1 9 droite
+sortie 0 8 dim5_lampes source_blanche
+sortie 0 9 dim5_lampes source_blanche
+entree abime_blanc 24 9 gauche
+sortie 25 8 dim5_abime_blanc source_blanche
+sortie 25 9 dim5_abime_blanc source_blanche
+si source_d5src tuile 24 8 =
+si source_d5src tuile 23 8 =
+si source_d5src tuile 24 9 =
+si source_d5src tuile 23 9 =
+source d5src 11 7 d5_source
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,a,,,,~~~~~
+~~~~~~~~~~,,,,,,,,p..,~~~~
+~~~~~~~,ap.,,,,,,,,ph,~~~~
+~~~~~,,p,,,f,,,,,,,,,,~~~~
+~~~~,r,,,,,,,,,,,,,,A,~~~~
+~~~,,,,,,f,{,,,,,,,,f,~~~~
+,=::::::::::::::::::::=~~,
+,::::::::::::::::::::::~~,
+~,,,,a,,,.,,,,,,h,,,,,,,~~
+~,,,,,,,,,,,,,,..,,,.,,.~~
+~~,,,,,,.,,.,,,,,,,h,,,,~~
+~~~~l,,,,,.,p,,,A,A,,r,~~~
+~~~~~~~~~,,,,,,,a,,,,,~~~~
+~~~~~~~~~~~,,,,,,aha~~~~~~
+~~~~~~~~~~~~~,f,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

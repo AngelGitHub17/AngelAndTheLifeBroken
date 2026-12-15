@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 5 — Souvenir de la voix : 9. Le Souvenir de la voix
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Souvenir de la voix ; 12 ; 17
+lieu: Seuil Blanc — Souvenir de la voix
+theme seuil
+exterieur
+ambiance poussiere
+entree souvenir_bague 1 9 droite
+sortie 0 8 dim5_souvenir_bague souvenir_voix
+sortie 0 9 dim5_souvenir_bague souvenir_voix
+panneau 12 5 d5_miroir_voix
+coffre d5_c_voix 20 10 d5_coffre Larme de lumière
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~A,,,~~~~~~~~~~
+~~~~~~~~~,,,,,,,~~~~~~~~
+~~~~~~~~,p,.,,.,,~~~~~~~
+~~~~~~~,h,A,,,,.,~~~~~~~
+~~~~~~,,,,,,n,h,,f,~~~~~
+~~~~,,,,,,,,,,,,,,,,A~~~
+~~~,,,,,,Af,,,,f,lf,,,~~
+,==::::::::::af,,.,,,,,~
+,==::::::::::,f,,.,,,,,~
+~~~,,,,,,,,,l,,,,,,,c,.~
+~~~,,,.,,,,a,f,,,,,,,,~~
+~~~f,.p,,,,,.p,,f,,,.l~~
+~~~,,,,,,.,,,,,,,h,,,A~~
+~~~~,lh,r,,a,,,,,.,,r~~~
+~~~~~a,.,,,~~~~,,a,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

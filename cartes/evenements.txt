@@ -4946,3 +4946,171 @@ tuile 28 8 =
 tuile 27 8 =
 dialogue d4_provoc_ok
 # === fin du monde 23 (généré) ===
+
+# === Monde 24 : Dimension 5 (généré par outils/construire_dimension5.py) ===
+== d5_f1_ev
+flash
+secousse 10
+dialogue d5_fragments_ok
+
+== d5_f2_ev
+flash
+secousse 10
+dialogue d5_fragments_ok
+
+== d5_arrivee
+sort P_CHAOS violet
+si_pas d5_arrivee_vue
+attendre 20
+cinematique seuil_vue
+dialogue d5_arrivee
+fin_cinematique
+dialogue d5_chaos_1
+flash
+cacher chaos
+drapeau d5_arrivee_vue
+sauvegarder
+
+== d5_hall_ev
+si_pas vu_d5_hall_ev
+attendre 10
+dialogue d5_hall
+drapeau vu_d5_hall_ev
+
+== d5_lumen_ev
+si_pas vu_d5_lumen_ev
+attendre 10
+dialogue d5_lumen
+drapeau vu_d5_lumen_ev
+
+== d5_carrefour_ev
+si_pas vu_d5_carrefour_ev
+attendre 10
+dialogue d5_carrefour
+drapeau vu_d5_carrefour_ev
+
+== d5_belvedere_ev
+si_pas vu_d5_belvedere_ev
+attendre 10
+dialogue d5_belvedere
+drapeau vu_d5_belvedere_ev
+
+== d5_porte_ev
+si_pas vu_d5_porte_ev
+attendre 10
+dialogue d5_porte
+drapeau vu_d5_porte_ev
+
+== d5_cercle_ev
+sort P_CHAOS violet
+si_pas vu_d5_cercle_ev
+attendre 10
+dialogue d5_cercle
+drapeau vu_d5_cercle_ev
+
+== d5_emprise_ev
+si_pas vu_d5_emprise_ev
+attendre 10
+dialogue d5_emprise_arrivee
+drapeau vu_d5_emprise_ev
+
+== d5_porte_royaume_ev
+dialogue d5_porte_royaume
+arreter_si_pas plaques_f1
+arreter_si_pas plaques_f2
+arreter_si_pas enigme_dim5_grande_stele
+arreter_si seuil_ok
+drapeau seuil_ok
+dialogue d5_seuil_ok
+tuile 26 9 =
+tuile 25 9 =
+tuile 26 10 =
+tuile 25 10 =
+
+== d5_apres_chaos
+drapeau d5_chaos_combat
+sort P_CHAOS violet
+dialogue d5_chaos_bague
+cinematique chaos_controle
+dialogue d5_chaos_lutte
+fin_cinematique
+dialogue d5_chaos_emprise
+cacher chaos
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+sauvegarder
+
+== d5_apres_emprise
+drapeau d5_emprise_vaincue
+dialogue d5_emprise_vaincue
+fin_sort P_CHAOS
+cinematique chaos_libere
+dialogue d5_chaos_libre
+fin_cinematique
+dialogue d5_retrouvailles
+groupe_ajouter P_CHAOS
+drapeau chaos_rejoint
+sauvegarder
+aller dim5_retour liberation
+
+== d5_retour_ev
+si_pas d5_revelation
+attendre 20
+dialogue d5_revelation
+drapeau d5_revelation
+drapeau chapitre_2_fini
+cinematique fin_chapitre_2
+dialogue d5_fin_chapitre
+fin_cinematique
+sauvegarder
+
+== d5_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue d5_roc_ok
+
+== d5_feu
+flash
+tuile 24 8 =
+tuile 23 8 =
+tuile 24 9 =
+tuile 23 9 =
+dialogue d5_feu_ok
+
+== d5_source
+flash
+tuile 24 8 =
+tuile 23 8 =
+tuile 24 9 =
+tuile 23 9 =
+dialogue d5_source_ok
+
+== d5_ombre
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue d5_ombre_ok
+
+== d5_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue d5_egide_ok
+
+== d5_provoc
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue d5_provoc_ok
+# === fin du monde 24 (généré) ===

@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 5 — Pont des fragments I : 11. Le Pont des fragments I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Pont des fragments I ; 12 ; 17
+lieu: Seuil Blanc — Pont des fragments I
+theme seuil
+exterieur
+ambiance poussiere
+entree jardin_blanc 1 9 droite
+sortie 0 8 dim5_jardin_blanc fragments_1
+sortie 0 9 dim5_jardin_blanc fragments_1
+plaques f1 d5_f1_ev
+sol_rocher ,
+si plaques_f1 remplacer 9 !
+si plaques_f1 remplacer 0 ,
+panneau 2 2 d5_note_fragments
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~p,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,9,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,0,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+,:,,,,,,,,,,,,,,,,,,,,~~
+,:,,,,,,,,,,,,0,,,9,,,~~
+~,,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,0,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,9,,,,,,,,,,~~
+~~~~~~~~~~,,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

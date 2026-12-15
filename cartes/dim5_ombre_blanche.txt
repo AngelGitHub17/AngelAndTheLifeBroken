@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 5 — Ombre dans le blanc : 17. L'Ombre dans le blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Ombre dans le blanc ; 13 ; 19
+lieu: Seuil Blanc — Ombre dans le blanc
+theme seuil
+exterieur
+ambiance poussiere
+entree abime_blanc 1 10 droite
+sortie 0 9 dim5_abime_blanc ombre_blanche
+sortie 0 10 dim5_abime_blanc ombre_blanche
+entree tempete 13 1 bas
+sortie 12 0 dim5_tempete ombre_blanche
+sortie 13 0 dim5_tempete ombre_blanche
+si ombre_d5om tuile 12 1 =
+si ombre_d5om tuile 12 2 =
+si ombre_d5om tuile 13 1 =
+si ombre_d5om tuile 13 2 =
+ombre d5om 9 9 d5_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~,,.,,::,ar,,,,l.,~~
+~~~~~,,h,,a,::r,af,.,,,a,~
+~~~,,,f,.,,a::,,f,,.A,,,,~
+~h,,,,,,,,,,::,,f,,,,,,,,~
+~,,,,,,,,,,,::,a,,,f,,,,,~
+,:::::::::::::a,,,a.,,,,~~
+,:::::::::::::,,,,f,,,,~~~
+~~,,,,,,,,,,,,lh.,,,,,,~~~
+~~~~,,,,,,,,,,,,.,,,.r~~~~
+~~~~~~,,,r,,.,,,.,,,AA~~~~
+~~~~~~,,,,,,,r,A.,,,,,~~~~
+~~~~~~~,l,,,,f,,,,A,,,~~~~
+~~~~~~~,,,,r,,,,..,.f~~~~~
+~~~~~~~~h..,,.,,,,,,~~~~~~
+~~~~~~~~~,,,,,,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

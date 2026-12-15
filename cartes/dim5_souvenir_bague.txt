@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 5 — Souvenir de la bague : 8. Le Souvenir de la bague
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Souvenir de la bague ; 12 ; 17
+lieu: Seuil Blanc — Souvenir de la bague
+theme seuil
+exterieur
+ambiance poussiere
+entree souvenir_fiole 1 9 droite
+sortie 0 8 dim5_souvenir_fiole souvenir_bague
+sortie 0 9 dim5_souvenir_fiole souvenir_bague
+entree souvenir_voix 22 9 gauche
+sortie 23 8 dim5_souvenir_voix souvenir_bague
+sortie 23 9 dim5_souvenir_voix souvenir_bague
+panneau 12 5 d5_miroir_bague
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,p,,f,,,,,.,~~~
+~~~~~~l,,,,,,,,,f,,fra~~
+~~~~~,,f,.,,n,,,.l,f,,~~
+~~~a,.,,,,,,,,,.,,,,,,~~
+~,,,,,,,,,,,,,,,,,,,,,~~
+,::::::::::::::::::::==,
+,::::::::::::::::::::==,
+~,,,,,,,,,f,,r,,,,,,,~~~
+~~~,,,,,,,,,,,,,,..,,~~~
+~~~~~,rA,,,,,.,,,,fr.~~~
+~~~~~~~,,..,,,,.,,a,,~~~
+~~~~~~~,,,Aa,,,,,.,,~~~~
+~~~~~~~~,r,,,,,,,,A~~~~~
+~~~~~~~~~.,A,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

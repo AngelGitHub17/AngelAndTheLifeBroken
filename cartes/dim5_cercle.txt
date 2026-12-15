@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 5 — Cercle : 28. Le Cercle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
+# piece: Cercle ; 14 ; 19
+lieu: Seuil Blanc — Cercle
+theme seuil
+exterieur
+ambiance poussiere
+au_chargement d5_cercle_ev
+entree parvis_final 14 18 haut
+sortie 13 19 dim5_parvis_final cercle
+sortie 14 19 dim5_parvis_final cercle
+entree emprise 14 1 bas
+sortie 13 0 dim5_emprise cercle
+sortie 14 0 dim5_emprise cercle
+si d5_chaos_combat tuile 13 1 =
+si d5_chaos_combat tuile 13 2 =
+si d5_chaos_combat tuile 14 1 =
+si d5_chaos_combat tuile 14 2 =
+si_pas d5_chaos_combat pnj chaos P_CHAOS 14 6 bas parler d5_chaos_parle
+si_pas d5_chaos_combat rencontre 14 8 chaos_d5 d5_apres_chaos
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,::,,,,,,,,,~~~~
+~~~~~~~~,,,,,::,f,,,,,a,,,~~
+~~~~~~,,,,,,,::,A,,,,.h,,,~~
+~~~~,,,,,,f,.::,,,,,,,f,,,~~
+~~,Aa,,,r,,,a::,,,.,,.,,,,~~
+~,,,,,,,,.,,,::,,,,,,.,f,r~~
+~,,,,h,.f,,,,::,,,,,,,,h,~~~
+~,,,,,,,,,,f,::a,.a,,,,A~~~~
+~,,,,,,.,,,,,::.,,.,r,,,~~~~
+~~,,,,,.,,rf,::,,,,A,,l,~~~~
+~~~~~,,,,,r,A::.,,,,.,,,a~~~
+~~~~~~~,,,,,r::,A,,,.,,,a~~~
+~~~~~~~~,,,,,::,A,,,,,,,,~~~
+~~~~~~~~,.,,,::,,,,,,,,A~~~~
+~~~~~~~~~.AA,::,,lr,,,~~~~~~
+~~~~~~~~~~~,,::,,,~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
