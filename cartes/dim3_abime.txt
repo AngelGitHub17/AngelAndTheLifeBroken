@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 3 — Abîme étoilé : 18. L'Abîme étoilé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Abîme étoilé ; 13 ; 19
+lieu: Désert des Étoiles — Abîme étoilé
+theme etoiles
+exterieur
+ambiance poussiere
+entree trace_lyre 1 9 droite
+sortie 0 9 dim3_trace_lyre abime
+entree nuit_noire 24 10 gauche
+sortie 25 9 dim3_nuit_noire abime
+sortie 25 10 dim3_nuit_noire abime
+si jamais_d3 tuile 12 10 =
+si jamais_d3 tuile 13 10 =
+si jamais_d3 tuile 14 10 =
+portail d3p 10 10
+portail d3p 17 10
+si portail_d3p tuile 10 10 &
+si portail_d3p tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,a~~~~~~~~~~,r,~~~~
+~~~~~,,,,,,~~~~~~~,A,,,,~~
+~~~~~,,f,,,~~~~~~~v,,,f,~~
+~~~~~,,r,,,.~~~~~~.,,,,,,~
+~~~~,.,,,,,,~~~~~,,,,,,,v~
+~~,,,,,A,,,,~~~A,.,,.,,,,~
+,=::::::.,,,~~~,,,,,:::::,
+~~,,,,a:.,@,~~~,,@,.:::::,
+~~,,r,.,,,,,~~~,,,,,,,,,,~
+~~,,,r,,,,,f~~~rf,A,,,,,r~
+~~~Ar,,,,,,a~~~~,,.,,r,.,~
+~~~~,,,,,,,,~~~~~.,,,.,,,~
+~~~~~,.,,,,r~~~~~,,,.,,,,~
+~~~~~,f,,,rA~~~~~~,aAr,a,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

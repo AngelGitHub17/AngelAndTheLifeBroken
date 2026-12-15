@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 3 — Entrée de l'oasis : 5. L'Entrée de l'Oasis de Minuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Entrée de l'oasis ; 13 ; 19
+lieu: Désert des Étoiles — Entrée de l'oasis
+theme etoiles
+exterieur
+ambiance poussiere
+entree arche 1 10 droite
+sortie 0 9 dim3_arche oasis_entree
+sortie 0 10 dim3_arche oasis_entree
+entree oasis_place 24 10 gauche
+sortie 25 9 dim3_oasis_place oasis_entree
+sortie 25 10 dim3_oasis_place oasis_entree
+entree astronome 13 1 bas
+sortie 12 0 dim3_astronome oasis_entree
+sortie 13 0 dim3_astronome oasis_entree
+entree marche_nuit 13 18 haut
+sortie 12 19 dim3_marche_nuit oasis_entree
+sortie 13 19 dim3_marche_nuit oasis_entree
+pnj guetteur P_HABITANT 15 11 gauche parler d3_guetteur
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==,,,,,,~~~~~~
+~~~~~~~~~~~~=:,,,,a,,~~~~~
+~~~~~~~~~~.,::,,,,,,,,~~~~
+~~~~f,h,,,,,::,.,,,h,,~~~~
+~~~A,,,,.,f,::,,,,,,,,,~~~
+~~A,,,,,f,l,::,,,,,,,.,~~~
+~~,,,p,f,,f,::f,,,,a,,,~~~
+,=::::::::::::::::::::::=,
+,=::::::::::::::::::::::=,
+~~,,,,,,,,,f::,,,,,,l,,,~~
+~~.,,,,,,,.,::,,,,,,,,,~~~
+~~p,,,,a,,.,::,,,f,,.,p~~~
+~~~.p,h,,n,,::,,,,,,,,~~~~
+~~~~~,,,,,a,::,,.,,,,,~~~~
+~~~~~~~~~~l,::,,,,f.,~~~~~
+~~~~~~~~~~~,::,,,,,,~~~~~~
+~~~~~~~~~~~~=:,,,,,,~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

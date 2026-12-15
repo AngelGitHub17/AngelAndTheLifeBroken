@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 3 — Arche de sable : 4. L'Arche de sable
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Arche de sable ; 14 ; 15
+lieu: Désert des Étoiles — Arche de sable
+theme etoiles
+exterieur
+ambiance poussiere
+entree puits 7 1 bas
+sortie 6 0 dim3_puits arche
+sortie 7 0 dim3_puits arche
+entree oasis_entree 26 8 gauche
+sortie 27 7 dim3_oasis_entree arche
+sortie 27 8 dim3_oasis_entree arche
+rencontre 21 10 d3_eclipses
+
+== grille
+~~~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~,,::,,,~~~~~~~~~.,,A,~~~
+~~~,,,::,,,,,~~~~,,r,,,,,a~~
+~~,,,v::,,,,,~~~v..,,.,,,,,~
+~~,,,,::,,,,r~~~,,,,A:::::=,
+~~A,,,::::::====::::::::::=,
+~~~a,,,.,,,,~~~~~.,,,,,,,~~~
+~~~~,,,,,,A,~~~~~~,,,,,,,~~~
+~~~~,,v,,,,~~~~~~~fa,,,ra~~~
+~~~~~,,,,,~~~~~~~~~,,,,,,~~~
+~~~~~,,r,~~~~~~~~~~~~,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

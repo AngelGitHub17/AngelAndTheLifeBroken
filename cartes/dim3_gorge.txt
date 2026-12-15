@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 3 — Gorge d'éclipse : 23. La Gorge d'éclipse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Gorge d'éclipse ; 14 ; 17
+lieu: Désert des Étoiles — Gorge d'éclipse
+theme etoiles
+exterieur
+ambiance poussiere
+entree canyon 1 9 droite
+sortie 0 8 dim3_canyon gorge
+sortie 0 9 dim3_canyon gorge
+entree message 26 9 gauche
+sortie 27 8 dim3_message gorge
+sortie 27 9 dim3_message gorge
+si provoc_d3pv tuile 26 8 =
+si provoc_d3pv tuile 25 8 =
+si provoc_d3pv tuile 26 9 =
+si provoc_d3pv tuile 25 9 =
+provoc d3pv 20 9 d3_provoc
+si provoc_d3pv tuile 20 9 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,.~~~~~~~~~~
+~~~~~~~~~~~,,.,,,,,,~~~~~~~~
+~~~~~~~~~~,,,,,,,,,r,~~~~~~~
+~~~~~~~~,v,,,,,,r,,,,~~~~~~~
+~~~~~~.,,,,,,.,,v,,AA,~~~~~~
+~~~~,,,,,,,,,av.f,,v,,.~~~~~
+~~~~,,,,,,,,,,.,,f,,,,,,,~~~
+,==::::::::::::::::::::::~~,
+,==:::::::::::::::::r::::~~,
+~~~,,,r,,,,,.,a,,,,,,,,,,,,~
+~~f,,,,a,f,,,,,,,,,,,,A,A,,~
+~~a,,.,,,,,,,,,f,,,,,,,,a,~~
+~~,r,,,,,,,,a.,,,A,,,,,aa~~~
+~~~a,.,,,,,Aa,.,,,,,,r,.~~~~
+~~~~~~,,,~~~~~~,,,,fa,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

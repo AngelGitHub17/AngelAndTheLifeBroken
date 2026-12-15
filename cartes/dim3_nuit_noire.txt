@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 3 — Nuit noire : 19. La Nuit noire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Nuit noire ; 13 ; 19
+lieu: Désert des Étoiles — Nuit noire
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_nuit_ev
+entree abime 1 10 droite
+sortie 0 9 dim3_abime nuit_noire
+sortie 0 10 dim3_abime nuit_noire
+entree pluie 13 1 bas
+sortie 12 0 dim3_pluie nuit_noire
+sortie 13 0 dim3_pluie nuit_noire
+si ombre_d3om tuile 12 1 =
+si ombre_d3om tuile 12 2 =
+si ombre_d3om tuile 13 1 =
+si ombre_d3om tuile 13 2 =
+ombre d3om 9 9 d3_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,,,,,~~~~~~~~~~~~~~
+~~~~~~f.,,,,::,,~~~~~~~~~~
+~~~~~,,f,,f,::,,a,,.~~~~~~
+~~~~~Aa,,,r,::,,,.,,,,~~~~
+~~~~~a,f,,,,::,,,,,,,v,~~~
+~~~~~,a.,f,.::ar.,,.,,,~~~
+~~~~~,,a,,,,::,,f,,,,a,,~~
+,===::::::::::f,,,,,,,,,,~
+,==:::::::::::,,,,,,a,,,,~
+~~~,,,,,,,,,.,,f,.,a,,.,,~
+~~~,,f,,,,.r,,,,,.,,,,,.,~
+~~~,,,,,,,,,,,,,,,,,f,,,.~
+~~~v,,,,,,,,,,,,,,,.,.,,,~
+~~~~,A,,,,.,,,,,,A.,,,.~~~
+~~~~~~.,f,f,,,r,,~~~~~~~~~
+~~~~~~~,,,,v,.,~~~~~~~~~~~
+~~~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

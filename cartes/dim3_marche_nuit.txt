@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 3 — Marché de la nuit : 7. Le Marché de la nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Marché de la nuit ; 13 ; 17
+lieu: Désert des Étoiles — Marché de la nuit
+theme etoiles
+exterieur
+ambiance poussiere
+entree oasis_entree 13 1 bas
+sortie 12 0 dim3_oasis_entree marche_nuit
+sortie 13 0 dim3_oasis_entree marche_nuit
+pnj marchand P_HABITANT 12 10 haut parler d3_marchand
+panneau 12 8 d3_etal
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~,,,,,::,.,~~~~~~~~~
+~~~~,A,,,,,,::,a,,,~~~~~~~
+~~~,,h,,,,,,::,,,,,,h,,~~~
+~~,,,,,,,,,,::,,,,,,,,.,,~
+~~,,,,,,,.,,::,,n,a,,,n,,~
+~~~,,,,.}.n,}:a,},,,,,,,,~
+~~~~,.,f,,,,::,,,,,,.,,,,~
+~~~~~.,A,,,,,,,,,,,.,,,.,~
+~~~~~,,A,,,,,,,,,,a,,,,~~~
+~~~~~,f,p,,,,,,,f,,,nl~~~~
+~~~~~,,,,a,f,,,,,,,,,~~~~~
+~~~~~,a,f,...A,,,,n,~~~~~~
+~~~~~,,fp,,,,,.,nf,~~~~~~~
+~~~~~~~~,,,.,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

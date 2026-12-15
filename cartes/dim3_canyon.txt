@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 3 — Entrée du canyon : 22. L'Entrée du canyon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Entrée du canyon ; 13 ; 19
+lieu: Désert des Étoiles — Entrée du canyon
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_canyon_ev
+entree trace_couronne 12 18 haut
+sortie 12 19 dim3_trace_couronne canyon
+entree gorge 24 10 gauche
+sortie 25 9 dim3_gorge canyon
+sortie 25 10 dim3_gorge canyon
+rencontre 18 6 d3_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~vr,,A,~~~~~~~~~~~~
+~~~~~~~,,,,,,,,.~~~~~~~~~~
+~~~~~~,A,,.,,,,,,~~~~~~~~~
+~~~~~,,,,,,f,,,,,,,,,,~~~~
+~~~~,,,,,,,a,,,,,,,,,,,,~~
+~~~~A,.,,,,,f,,,,,,,,,,,,~
+~~~,,,,,,,,a,f,,.,,,,,,,,~
+~~~f,,,,,a,,,::::::::::::,
+~~~,,f,,,,,,:::::::::::::,
+~~~~,,,,,,,,:,,,,,,,a,,,,~
+~~~~a,,.,,,,:v,,,,,.,,,a~~
+~~~~~fAvv,,,:,,,,,,,.,r,~~
+~~~~~.,,,AA,:,,,,.,,,,,~~~
+~~~~~,,,.,.,:,,f.,,,,,~~~~
+~~~~~,,,,,,,:,,,,,a,~~~~~~
+~~~~~,,,,.,,:,,~~~~~~~~~~~
+~~~~~~,,r,,,:~~~~~~~~~~~~~
+~~~~~~~~~~~~,~~~~~~~~~~~~~

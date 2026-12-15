@@ -4618,3 +4618,170 @@ tuile 21 9 :
 flash
 dialogue d2_prisme_ok
 # === fin du monde 21 (généré) ===
+
+# === Monde 22 : Dimension 3 (généré par outils/construire_dimension3.py) ===
+== d3_lyre_ev
+flash
+secousse 10
+dialogue d3_lyre_ok
+arreter_si_pas plaques_lyre
+arreter_si_pas plaques_chariot
+arreter_si_pas plaques_couronne
+arreter_si constellations_ok
+drapeau constellations_ok
+dialogue d3_constellations_ok
+
+== d3_chariot_ev
+flash
+secousse 10
+dialogue d3_chariot_ok
+arreter_si_pas plaques_lyre
+arreter_si_pas plaques_chariot
+arreter_si_pas plaques_couronne
+arreter_si constellations_ok
+drapeau constellations_ok
+dialogue d3_constellations_ok
+
+== d3_couronne_ev
+flash
+secousse 10
+dialogue d3_couronne_ok
+arreter_si_pas plaques_lyre
+arreter_si_pas plaques_chariot
+arreter_si_pas plaques_couronne
+arreter_si constellations_ok
+drapeau constellations_ok
+dialogue d3_constellations_ok
+
+== d3_arrivee
+sort P_CHAOS violet
+si_pas d3_arrivee_vue
+attendre 20
+cinematique desert_vue
+dialogue d3_arrivee
+fin_cinematique
+dialogue d3_chaos_1
+flash
+cacher chaos
+drapeau d3_arrivee_vue
+sauvegarder
+
+== d3_puits_ev
+si_pas vu_d3_puits_ev
+attendre 10
+dialogue d3_lyse
+drapeau vu_d3_puits_ev
+
+== d3_place_ev
+si_pas vu_d3_place_ev
+attendre 10
+dialogue d3_place
+drapeau vu_d3_place_ev
+
+== d3_azur_ev
+si_pas vu_d3_azur_ev
+attendre 10
+dialogue d3_azur
+drapeau vu_d3_azur_ev
+
+== d3_champ_ev
+si_pas vu_d3_champ_ev
+attendre 10
+dialogue d3_champ
+drapeau vu_d3_champ_ev
+
+== d3_dalles_ev
+si_pas vu_d3_dalles_ev
+attendre 10
+dialogue d3_dalles
+drapeau vu_d3_dalles_ev
+
+== d3_nuit_ev
+si_pas vu_d3_nuit_ev
+attendre 10
+dialogue d3_nuit
+drapeau vu_d3_nuit_ev
+
+== d3_canyon_ev
+si_pas vu_d3_canyon_ev
+attendre 10
+dialogue d3_canyon
+drapeau vu_d3_canyon_ev
+
+== d3_message_ev
+si_pas vu_d3_message_ev
+attendre 10
+dialogue d3_message
+drapeau vu_d3_message_ev
+
+== d3_cour_ev
+si_pas vu_d3_cour_ev
+attendre 10
+dialogue d3_cour
+drapeau vu_d3_cour_ev
+
+== d3_escalier_ev
+sort P_CHAOS violet
+si_pas vu_d3_escalier_ev
+attendre 10
+dialogue d3_escalier
+drapeau vu_d3_escalier_ev
+
+== d3_apres_eclipse
+drapeau d3_eclipse
+dialogue d3_eclipse_vaincue
+dialogue d3_ciel_rendu
+flash
+secousse 20
+dialogue d3_chaos_fuite
+drapeau d3_fini
+sauvegarder
+dialogue d3_fin_version
+
+== d3_astrolabe_ev
+dialogue_selon d3_fini d3_astrolabe_apres d3_astrolabe
+
+== d3_source
+flash
+dialogue d3_source_ok
+
+== d3_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue d3_roc_ok
+
+== d3_feu
+flash
+tuile 24 8 =
+tuile 23 8 =
+tuile 24 9 =
+tuile 23 9 =
+dialogue d3_feu_ok
+
+== d3_ombre
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue d3_ombre_ok
+
+== d3_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue d3_egide_ok
+
+== d3_provoc
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue d3_provoc_ok
+# === fin du monde 22 (généré) ===

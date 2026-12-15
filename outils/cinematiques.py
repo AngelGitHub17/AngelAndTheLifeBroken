@@ -2359,6 +2359,35 @@ def foret_vue():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def desert_vue():
+    """Dimension 3 : le Désert des Étoiles, ciel vide et étoiles tombées dans le sable (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((8, 6, 24), (40, 30, 70), 0, H), plein)
+    rnd = random.Random(33)
+    for _ in range(6):                                    # les rares étoiles restées dans le ciel
+        x, y = rnd.randint(10, W - 10), rnd.randint(8, 70)
+        mm = t.forme(ellipse_pts(x, y, 1.2, 1.2, 6), (240, 240, 255), contour=None)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    for k, (y0, col) in enumerate(((120, (70, 50, 70)), (140, (95, 66, 74)), (165, (120, 82, 80)))):
+        pts = [(0, H)] + [(x, y0 + 12 * math.sin(x / (28 + 9 * k) + k)) for x in range(0, W + 8, 8)] + [(W, H)]
+        t.forme(pts, col, contour=None)
+    for _ in range(14):                                   # les étoiles tombées, dans le sable
+        x, y = rnd.randint(10, W - 10), rnd.randint(130, 185)
+        f = ellipse_pts(x, y, 2.5, 2.5, 8)
+        mm = t.forme(f, (255, 230, 150), contour=None)
+        t.lueur(f, (255, 200, 110), 7, 0.9)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("desert_vue", desert_vue, "Dimension 3 : le Désert des Étoiles (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("foret_vue", foret_vue, "Dimension 2 : la Forêt de Verre (PROPOSITION)"),
 ]

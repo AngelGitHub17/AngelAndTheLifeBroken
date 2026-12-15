@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 3 — Pluie d'étoiles : 20. La Pluie d'étoiles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Pluie d'étoiles ; 14 ; 17
+lieu: Désert des Étoiles — Pluie d'étoiles
+theme etoiles
+exterieur
+ambiance poussiere
+entree nuit_noire 14 16 haut
+sortie 13 17 dim3_nuit_noire pluie
+sortie 14 17 dim3_nuit_noire pluie
+entree trace_couronne 26 9 gauche
+sortie 27 8 dim3_trace_couronne pluie
+sortie 27 9 dim3_trace_couronne pluie
+si egide_d3eg tuile 26 8 =
+si egide_d3eg tuile 25 8 =
+si egide_d3eg tuile 26 9 =
+si egide_d3eg tuile 25 9 =
+egide d3eg 18 9 d3_egide
+rencontre 8 6 d3_eclipses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,,,,~~~~~~~~
+~~~rAf.fAf,,,,f,,,,.aA,~~~~~
+~~,,,,,,,,,,,,,,A,,..,,fA,~~
+~,,,A,,,,,,.,,,r,,,,,,,,a,f~
+~,,..,,,,,,,,,,,,.,rv,,,,,,~
+~~,r,,,,f,,,,,:::::::::::~~,
+~~~,a,,f,,,,,:::::{::::::~~,
+~~~~Aaa,.r,A,::.,,,,,,,,,,~~
+~~~~~,,,,,,.,::,A,,,,,,.~~~~
+~~~~~,,,,,,,f::,,,,,,,,~~~~~
+~~~~~,,,,.,,,::,a,r,,.~~~~~~
+~~~~~~A,,,,,,::,,r.,,,~~~~~~
+~~~~~~~~a,,,,::,,,,,,~~~~~~~
+~~~~~~~~~~~~,::,,,,r~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

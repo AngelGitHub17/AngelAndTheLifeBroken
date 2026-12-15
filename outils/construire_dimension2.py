@@ -276,6 +276,8 @@ c_cloche.l("si_pas d2_brisure rencontre 14 10 d2_brisure d2_apres_brisure",
            "examiner 14 4 d2_cloche_ev", "si d2_fini pnj cristelle P_HABITANT 17 12 gauche parler d2_cristelle_fin",
            )
 c_cloche.voir(14, 5, "Grande Cloche")
+c_cloche.l("si d2_fini tuile 17 15 Y", "si d2_fini sortie 17 15 dim3_dunes cloche")   # v0.33 : vers la dimension 3
+c_cloche.voir(17, 15, "porte vers la dimension 3")
 
 # =============================================================================
 # Événements

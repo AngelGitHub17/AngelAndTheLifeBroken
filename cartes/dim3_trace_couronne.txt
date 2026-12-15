@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 3 — Tracé de la Couronne : 21. Le Tracé de la Couronne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Tracé de la Couronne ; 13 ; 17
+lieu: Désert des Étoiles — Tracé de la Couronne
+theme etoiles
+exterieur
+ambiance poussiere
+entree pluie 1 9 droite
+sortie 0 8 dim3_pluie trace_couronne
+sortie 0 9 dim3_pluie trace_couronne
+entree canyon 12 1 bas
+sortie 12 0 dim3_canyon trace_couronne
+panneau 6 4 d3_eclat_1
+panneau 10 4 d3_eclat_3
+panneau 14 4 d3_eclat_4
+panneau 18 4 d3_eclat_2
+enigme 1423 porte 12 1 ok d3_trace_ok erreur d3_trace_erreur
+si enigme_dim3_trace_couronne tuile 12 1 O
+panneau 3 6 d3_regle_couronne
+
+== grille
+~~~~~~~~~~~~,~~~~~~~~~~~~~
+~~~~~~~~~~~~D~~~~~~~~~~~~~
+~~~~~~~~~~~~,~,,,,,,,~~~~~
+~~~~~~~~~~~~:,,,,,,,,,~~~~
+~~~~~~p,,,p,:,p,,,p,,r~~~~
+~~~~,,,,,,,,:,,,,,,,,,~~~~
+~~~Z,,,,.,,,:,,,.,,,,,~~~~
+~~~,,,,,,,,,:,,.,,f,,,,~~~
+,=::::::::::::,.,,r,,,,~~~
+,=::::::::::::,,,f,,,,,,~~
+~~,,,f,,,,,,,,,,,,,,,,.,~~
+~~f,,,,,,,,,,,,,,,,,.,a,~~
+~~,A,,,,,,,,,,,,,,,,,.,~~~
+~~~~,~1~,~2~,~3~r~4~,,~~~~
+~~~~~~~~~~~~A~~~A~~~,~~~~~
+~~~~~~~~~~~,,,,a,,,a~~~~~~
+~~~~~~~~~~~~~,,v,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

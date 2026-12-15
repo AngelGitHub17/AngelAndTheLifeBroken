@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 3 — Dunes de minuit : 1. Les Dunes de minuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Dunes de minuit ; 13 ; 19
+lieu: Désert des Étoiles — Dunes de minuit
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_arrivee
+entree piste 24 10 gauche
+sortie 25 9 dim3_piste dunes
+sortie 25 10 dim3_piste dunes
+entree cloche 13 10 haut
+si_pas d3_arrivee_vue pnj chaos P_CHAOS 13 5 bas parler d3_chaos_parle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,f.,,f~~~~~~~~
+~~~~vA,,,,,r,,,,,,r,,~~~~~
+~~,,,,,,,,,,,,,,,,,,,,,~~~
+~,,a,,,r,,,,,,,,,,,,,,,.r~
+~A,,,,,,,,,,,,,,.,,,.,,,,~
+~~,.,,,,,,,,,,,,,,v,,,,,,~
+~~,,,.,,,A,.,::::::::::::,
+~~~,,,,,,.,,,::::::::::::,
+~~~~Ar,,A,a.,,,,,,f,,,,,~~
+~~~~~a,,,,,,.A,r,.,,A,~~~~
+~~~~~,,,,A,,,,r,,r,,f~~~~~
+~~~~~,,A,,f,,,.,,,.,,~~~~~
+~~~~~.,,,,f,,,,.,,,,a~~~~~
+~~~~~~.,,,r,,,,.f,,,~~~~~~
+~~~~~~~~,,,,,f.,,,,,~~~~~~
+~~~~~~~~~~~f,,,,,fA~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

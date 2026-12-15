@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 3 — Tracé de la Lyre : 17. Le Tracé de la Lyre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Tracé de la Lyre ; 13 ; 17
+lieu: Désert des Étoiles — Tracé de la Lyre
+theme etoiles
+exterieur
+ambiance poussiere
+entree dalles 13 16 haut
+sortie 12 17 dim3_dalles trace_lyre
+sortie 13 17 dim3_dalles trace_lyre
+entree abime 24 8 gauche
+sortie 25 8 dim3_abime trace_lyre
+panneau 6 4 d3_eclat_2
+panneau 10 4 d3_eclat_4
+panneau 14 4 d3_eclat_1
+panneau 18 4 d3_eclat_3
+enigme 2413 porte 24 8 ok d3_trace_ok erreur d3_trace_erreur
+si enigme_dim3_trace_lyre tuile 24 8 O
+panneau 3 6 d3_regle_lyre
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,v,~~~~~~~
+~~~~~~~~~~~~~,,,,,,,,~~~~~
+~~~~,,p,.,p,,,p,r,p,,,~~~~
+~~,,,,,,,,,,f,,,,,,,..,~~~
+~~,Z,,,,f,,,,,,,,,,,,,,,~~
+~~,,,,,A,f,,.,,,f,,,,,,,~~
+~~a,,,,,,,.,,::::::::::,D,
+~~v,,,,,,,,.::,,,,,,,,,,~~
+~~~,,,A.,,,.::,a,,,,,,,r~~
+~~~.a,,,,,,,::,,,,,,r,,~~~
+~~~~,,,,A,,,::,,,,,,,~~~~~
+~~~~~~1~,~2~:~3~,~4~,~~~~~
+~~~~~~~~,~~~:~~~,~~~a~~~~~
+~~~~~~~~~~v,::,,,,,.~~~~~~
+~~~~~~~~~~~~::,,f,a,~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

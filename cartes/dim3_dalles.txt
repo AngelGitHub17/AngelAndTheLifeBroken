@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 3 — Entrée des Dalles : 16. L'Entrée des Dalles du ciel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Entrée des Dalles ; 13 ; 19
+lieu: Désert des Étoiles — Entrée des Dalles
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_dalles_ev
+entree oasis_place 13 18 haut
+sortie 12 19 dim3_oasis_place dalles
+sortie 13 19 dim3_oasis_place dalles
+entree trace_lyre 13 1 bas
+sortie 12 0 dim3_trace_lyre dalles
+sortie 13 0 dim3_trace_lyre dalles
+rencontre 8 14 d3_eclipses
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~,,::~~~~~~~~~~~~
+~~~~~~~,,,.,::,,~~~~~~~~~~
+~~~~~,,,,,,,::,fAa~~~~~~~~
+~~~,,,,,,f,,::,,,,,,~~~~~~
+~~~,f,,,,,,,::,A,,,,.,.,~~
+~~~.,,,,,,,,::,,,,,,,,,,,~
+~~~,,.,,.,,,::,,,,,,a,,.,~
+~~~,,,,,,,v.::,,,ff,,,,,,~
+~~~~r,,,,,.,::f,,,,,,,,,,~
+~~~~~,,,,A..::,,,,,,,,.,.~
+~~~~~,,,,,,.::,,afA,,a,,~~
+~~~~~,,,,,,,::,,,,,,,,,~~~
+~~~~~,,,,,,,::.a.,,,,,~~~~
+~~~~~,r,,,,,::,,,,,,A~~~~~
+~~~~~,,,,,,,::,,,,,,~~~~~~
+~~~~~Ar,,,,,::,,,.~~~~~~~~
+~~~~~~~,,,,,==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

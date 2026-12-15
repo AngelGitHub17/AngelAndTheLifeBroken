@@ -27,4 +27,5 @@ Fiche du personnage : `personnages/11-chaos.md`.
 - Réponses de DidiKaria (15/12/2026) : la magie de Nox est **violette** ; Nox contrôle Chaos avec **ses propres pouvoirs** ; les thèmes des cinq dimensions sont validés (Archipel Suspendu, Forêt de Verre, Désert des Étoiles, Pays Géant, Seuil Blanc).
 - **v0.31** : la **dimension 1, l'Archipel Suspendu** (30 cartes, `conception/dimension1.md`).
 - **v0.32** : la **dimension 2, la Forêt de Verre** (30 cartes, `conception/dimension2.md`).
-- À venir : les dimensions 3 à 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).
+- **v0.33** : la **dimension 3, le Désert des Étoiles** (30 cartes, `conception/dimension3.md`).
+- À venir : les dimensions 4 et 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).

@@ -62,6 +62,16 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "etoiles":                        # v0.33 : dimension 3
+        X = {".": "X_SABLE_ETOILES", "f": "X_SABLE_ETOILES", ":": "X_CHEMIN", "=": "X_PASSAGE", "A": "X_CACTUS",
+             "a": "X_DUNE", "r": "X_ROCHER", "h": "X_TENTE", "l": "X_LANTERNE", "{": "X_SOCLE", "}": "X_ETAL",
+             "p": "X_OBELISQUE", "n": "X_ASTROLABE", "G": "X_TELESCOPE", "m": "X_DALLE", "v": "X_ETOILE",
+             "Z": "X_CARTE_CIEL", "0": "X_ETOILE_TOMBEE", "9": "X_SOCLE_VIDE", "!": "X_SOCLE_ALLUME"}
+        if c in X: return X[c]
+        if c == "~":
+            return "X_BORD" if (y > 0 and dessus not in "~=") else ("X_ABIME_1" if variante(x, y, 3) else "X_ABIME_2")
+        if c == "#": return "X_MUR_DESSUS" if dessous == "#" else "X_MUR_FACE"
+        if c == ",": return "X_SABLE_1" if variante(x, y, 4) else "X_SABLE_2"
     if theme == "verre":                          # v0.32 : dimension 2
         J = {".": "J_SOL_FLEURS", "f": "J_SOL_FLEURS", ":": "J_CHEMIN", "=": "J_PASSAGE", "A": "J_ARBRE",
              "a": "J_ARBUSTE", "r": "J_ROCHER", "n": "J_CLOCHE", "h": "J_HUTTE", "l": "J_LANTERNE", "{": "J_SOCLE",
@@ -331,7 +341,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -446,7 +456,8 @@ def main():
                   "labo4": "Chapitre 2 — Laboratoire 4 : sous le Champ des Paratonnerres",
                   "labo5": "Chapitre 2 — Laboratoire 5 : sous la Place des Cadrans",
                   "dim1": "Chapitre 2 — Dimension 1 : l'Archipel Suspendu (30 cartes)",
-                  "dim2": "Chapitre 2 — Dimension 2 : la Forêt de Verre (30 cartes)"}.get(prefixe, prefixe)
+                  "dim2": "Chapitre 2 — Dimension 2 : la Forêt de Verre (30 cartes)",
+                  "dim3": "Chapitre 2 — Dimension 3 : le Désert des Étoiles (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

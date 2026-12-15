@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 3 — Haut du canyon : 25. Le Haut du canyon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Haut du canyon ; 13 ; 19
+lieu: Désert des Étoiles — Haut du canyon
+theme etoiles
+exterieur
+ambiance poussiere
+entree message 13 18 haut
+sortie 12 19 dim3_message canyon_haut
+sortie 13 19 dim3_message canyon_haut
+entree canyon_sortie 13 1 bas
+sortie 12 0 dim3_canyon_sortie canyon_haut
+sortie 13 0 dim3_canyon_sortie canyon_haut
+rencontre 13 6 d3_mix
+rencontre 7 12 d3_poussieres
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~=:,.Av~~~~~~~~
+~~~~~~~~~~~,::,,r,,~~~~~~~
+~~~~~~~~~~,,::,,.,,.~~~~~~
+~~~~~~~~~,f,::,,,,,,~~~~~~
+~~~~~~,,,,,,::,,,,,,~~~~~~
+~~~~av,r,f,,::,,,,,,,~~~~~
+~~~~,,r,,,,,::,,,,.,,a~~~~
+~~~,,,r,,,,,::,,,,r,,,r~~~
+~~~a.,,,,,,,::,,,,,,.,,,~~
+~~~,.,f,,a,,::,,.,,,,,,,,~
+~~,AA,,,,,.,::,,,.,v,,,,,~
+~~,ava,,,,,.::,,,,,,,.,,~~
+~~,,,,,,,,f,::,,A,,,a,,a~~
+~~,,.r,,,v,,::,,,,,a,f,~~~
+~~~,,,,,,,,,::,,,,,,,,,~~~
+~~~~,a,,,,,,::,,A,,,r,~~~~
+~~~~~~~~~~~~==,,,,.A,~~~~~
+~~~~~~~~~~~~==~~~,.~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 3 — Cour de l'Observatoire : 28. La Cour de l'Observatoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Cour de l'Observatoire ; 15 ; 21
+lieu: Désert des Étoiles — Cour de l'Observatoire
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_cour_ev
+entree obs_porte 15 20 haut
+sortie 14 21 dim3_obs_porte obs_cour
+sortie 15 21 dim3_obs_porte obs_cour
+entree obs_escalier 15 1 bas
+sortie 14 0 dim3_obs_escalier obs_cour
+sortie 15 0 dim3_obs_escalier obs_cour
+rencontre 9 12 d3_mix
+rencontre 21 14 d3_eclipses
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~r,,::,~~~~~~~~~~~~~
+~~~~~~~~~~,,,,::,,~~~~~~~~~~~~
+~~~~~~~~~,a,,,::,,,~~~~~~~~~~~
+~~~~~~~~.,,,,,::,,v,~~~~~~~~~~
+~~~~~~~,,.,,,,::,,v.,~~~~~~~~~
+~~~~~~A,,G,,r,::,,a,,n,,,~~~~~
+~~~~~f,,,,,,,v::,,,,,,,,r,,~~~
+~~~~,r,,,.,.,,::Aa,af,,,,r,,,~
+~~~,,,,,,,.,f,::,,,,,,,,,.,,,~
+~~~,,,,,,,,,.,::,.,,,,,A,,,.,~
+~~~~,,,,,,,,,.::,,,,,,a,,,,A,~
+~~~~f,,,,,,,,A::,,,,.,,,,,,,,~
+~~~~,,,,,,,,,,::A,,.,,,,,,,,,~
+~~~~v,,,,a,,,,::,,,,,,,,,,.,~~
+~~~~A,,,,,a,,,::,,,A,,,,,,,r~~
+~~~~,.,,,,,,,,::,,,.f,,,,,,~~~
+~~~~,,,,.,.,,,::,,.,,,,,,,~~~~
+~~~~~,.,,,,.,,::,,,,A,,r~~~~~~
+~~~~~,,,,,,fa,==~~~~~~~~~~~~~~
+~~~~~~~f,a,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

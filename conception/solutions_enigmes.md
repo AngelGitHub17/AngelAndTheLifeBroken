@@ -206,3 +206,21 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
   - **II** : tourner (13,3), (13,13) et (5,13) ; le miroir (17,10) ne sert à rien ;
   - **III** : tourner (3,12), (9,12), (9,5), (16,5) et (16,14) ; le miroir (12,9) ne sert à rien.
 - **La porte de la Grande Clairière** s'ouvre quand les trois mélodies ont été rejouées.
+
+## Chapitre 2 — Dimension 3, le Désert des Étoiles (v0.33)
+- **Les constellations.** Il faut pousser chaque étoile tombée sur son socle :
+  - **la Lyre** : pousser l'étoile (8,6) vers le haut, l'étoile (12,9) vers le bas, l'étoile (16,6) vers la droite ;
+  - **le Chariot** : l'étoile (7,8) vers la gauche, (12,6) vers le haut, (17,10) vers le bas ;
+  - **la Couronne** : l'étoile (9,9) vers le bas, (14,7) vers la droite, (12,12) vers la gauche.
+  - L'Observatoire s'ouvre quand les trois constellations brillent.
+- **Les tracés.** Les dalles se comptent de gauche à droite :
+  - **Tracé de la Lyre** : éclats 2, 4, 1, 3 ; règle « de la plus brillante à la plus pâle » → dalles **2, 4, 1, 3** ;
+  - **Tracé de la Couronne** : éclats 1, 3, 4, 2 ; règle « de la plus pâle à la plus brillante » → dalles **1, 4, 2, 3**.
+- **Les épreuves.**
+  - Bassin de minuit : Élina soigne l'eau.
+  - Cratère : Soren brise le rocher.
+  - Colline des fanaux : Léo allume le fanal.
+  - Abîme étoilé : Kaël relie les portails.
+  - Nuit noire : Noam apaise l'ombre.
+  - Pluie d'étoiles : Elior lève le bouclier.
+  - Gorge d'éclipse : Seth attire le gardien d'ombre.

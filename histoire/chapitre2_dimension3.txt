@@ -1,0 +1,238 @@
+# Chapitre 2 — Dimension 3 : le Désert des Étoiles (30 cartes)
+# Thème validé par DidiKaria. Nox contrôle Chaos (magie violette). Le reste : PROPOSITION.
+
+== d3_arrivee
+[] De l'autre côté, la nuit. Une nuit immense, sans lune, au-dessus d'un désert de sable sombre.
+[] Le ciel est presque vide. Par endroits, entre les dunes, des étoiles brillent… par terre.
+[Kaël|surpris] Les étoiles… elles sont tombées.
+[Noam] Il fait si noir.
+[Élina] Restez près les uns des autres.
+
+== d3_chaos_1
+[] Chaos est debout sur une dune, une étoile tombée à ses pieds. Il la regarde s'éteindre.
+[Chaos] Joli, non ? Un ciel tout neuf. Tout noir.
+[Elior] Chaos. La bague. Tu te souviens ?
+[] Elior lève la bague d'argent. Pendant un instant, Chaos fronce les sourcils.
+[Voix de Nox] Ce désert vivait de ses étoiles. Je les ai décrochées. Sans elles, la nuit avalera tout.
+[] Chaos détourne les yeux de la bague, comme si elle le brûlait. Puis il disparaît dans un tourbillon de sable.
+
+== d3_chaos_parle
+[Chaos] …
+
+# --- Lyse et l'Oasis de Minuit -------------------------------------------------------------------
+== d3_lyse
+[] Une jeune femme en long manteau sombre, un bâton de voyage surmonté d'une lanterne, s'approche du puits.
+[Lyse] Des voyageurs ? Ici ? Personne ne voyage plus depuis que le ciel s'est vidé.
+[Lyse] Je suis Lyse. Je suis une Veilleuse : nous guidons les caravanes en lisant les étoiles. Enfin, nous les guidions.
+[Kaël] Les étoiles ont été arrachées du ciel. Par quelqu'un qu'on connaît.
+[Lyse] Alors venez à l'Oasis de Minuit. L'Astronome Azur voudra vous entendre.
+
+== d3_lyse_parle
+[Lyse] L'Oasis de Minuit est au sud-est, après l'Arche de sable. Suivez les lanternes.
+
+== d3_puits
+[] Le Puits d'étoiles. Avant, il reflétait le ciel. Maintenant, il ne reflète que du noir.
+
+== d3_guetteur
+[Habitant] Halte ! …Ah, pardon. Depuis que le ciel s'est vidé, on sursaute au moindre bruit.
+
+== d3_place
+[] La Place de l'Oasis. Des tentes de toile sombre, quelques lanternes, et une grande carte du ciel posée au milieu.
+[] Les gens parlent tout bas. Certains lèvent les yeux, encore et encore, vers le ciel vide.
+[Élina] Ils attendent que les étoiles reviennent.
+
+== d3_carte_place
+[] La grande carte du ciel de l'Oasis. Trois constellations y sont dessinées : la Lyre, le Chariot, la Couronne.
+
+== d3_enfant
+[Habitant] Ma maman dit qu'avant, on pouvait lire dans le ciel comme dans un livre. Moi, je ne l'ai jamais vu.
+
+== d3_conteuse
+[Habitante] Les étoiles tombées sont dans le Champ, à l'est. Si on les remettait sur leurs socles, les constellations se rallumeraient.
+
+== d3_marchand
+[Habitant] Lanternes ! Lanternes ! Elles n'ont jamais été aussi demandées. C'est triste, mais c'est bon pour les affaires.
+
+== d3_etal
+[] Un étal de lanternes de toutes les tailles. Leurs flammes sont la seule lumière de la rue.
+
+== d3_azur
+[] Sous une grande tente, entouré de cartes et de télescopes, un vieil homme aux yeux voilés lève la tête.
+[Azur] Je ne vois plus très bien. Mais je vous entends. Vous êtes huit… et il y avait un neuvième, n'est-ce pas ?
+[Xavier] Notre ami. Quelqu'un le contrôle.
+[Azur] Celui qui a décroché le ciel. Il est parti vers l'Observatoire du Zénith, au nord.
+[Azur] L'Observatoire est fermé par les étoiles elles-mêmes. Il faut rallumer trois constellations : la Lyre, le Chariot, et la Couronne.
+[Azur] Leurs étoiles sont tombées dans le Champ, à l'est. Remettez-les sur leurs socles. Et au nord, sur les Dalles du ciel, retracez les constellations à pied.
+[Kaël] Pousser des étoiles. C'est… le plus beau travail que j'aie jamais eu.
+
+== d3_azur_parle
+[Azur] Les trois constellations dans le Champ, à l'est. Puis les Dalles du ciel, au nord, et le canyon. L'Observatoire est au bout.
+
+== d3_telescope
+[] Un télescope pointé vers le ciel vide. Dessus, une étiquette : « Ne pas toucher. Il est réglé sur la Lyre. Enfin, il l'était. »
+
+== d3_source_ok
+[] L'eau du bassin se remet à briller doucement, comme si un peu de lumière y était revenue.
+[Élina] L'eau était épuisée. Elle avait besoin qu'on prenne soin d'elle.
+
+== d3_coffre
+[] De la Poussière d'étoile, dans une petite fiole. Elle réchauffe le cœur et redonne des forces.
+
+== d3_porteuse
+[Habitante] Sans étoiles, l'eau du bassin s'est assombrie. Les enfants ont peur de la boire.
+
+# --- Le Champ des étoiles tombées -----------------------------------------------------------------
+== d3_champ
+[] Le Champ des étoiles tombées. Partout, des étoiles brillent dans le sable, comme des braises.
+[Kaël] Il faut les pousser sur leurs socles. Doucement. Une étoile, ça ne se pousse pas n'importe comment.
+[Soren] Ça se pousse comment, alors ?
+[Kaël] …Doucement. Je l'ai dit.
+
+== d3_carte_lyre
+[] Une carte gravée : la Lyre. Trois étoiles, trois socles. « Poussez chaque étoile jusqu'à son socle. »
+
+== d3_carte_chariot
+[] Une carte gravée : le Chariot. Trois étoiles, trois socles.
+
+== d3_carte_couronne
+[] Une carte gravée : la Couronne. Trois étoiles, trois socles.
+
+== d3_lyre_ok
+[] Les trois étoiles de la Lyre s'allument sur leurs socles. Au-dessus, dans le ciel noir, trois points de lumière apparaissent.
+[Kaël|sourire] La Lyre !
+
+== d3_chariot_ok
+[] Les étoiles du Chariot s'allument. Une nouvelle constellation se dessine dans le ciel.
+[Soren|sourire] Le Chariot. Il est plus lourd qu'il en a l'air.
+
+== d3_couronne_ok
+[] La Couronne s'allume, étoile après étoile. Le ciel s'éclaircit un peu.
+[Élina|sourire] Elle est belle.
+
+== d3_constellations_ok
+[] Les trois constellations brillent de nouveau. Au loin, au nord, une lumière s'allume au sommet de l'Observatoire.
+[Kaël] L'Observatoire s'est ouvert !
+
+== d3_roc_ok
+[] Le rocher noir vole en éclats. Le chemin vers le sud est libre.
+[Soren] Un caillou de moins dans ce désert.
+
+== d3_feu_ok
+[] Le fanal s'allume. Sa lumière dessine un passage dans la nuit, vers l'est.
+[Léo|sourire] Si les étoiles ne brillent plus, on peut toujours faire du feu.
+
+# --- Les Dalles du ciel ---------------------------------------------------------------------------
+== d3_dalles
+[] Les Dalles du ciel : de grandes dalles gravées d'étoiles, posées dans le sable. Chacune correspond à une étoile.
+[Kaël] Ici, on retrace les constellations en marchant. Dans le bon ordre.
+
+== d3_eclat_1
+[] Un obélisque. L'étoile gravée dessus brille à peine. (Éclat : ★)
+
+== d3_eclat_2
+[] Un obélisque. L'étoile gravée dessus brille doucement. (Éclat : ★★)
+
+== d3_eclat_3
+[] Un obélisque. L'étoile gravée dessus brille fort. (Éclat : ★★★)
+
+== d3_eclat_4
+[] Un obélisque. L'étoile gravée dessus éblouit. (Éclat : ★★★★)
+
+== d3_regle_lyre
+[] Une carte gravée : « La Lyre se trace de la plus brillante à la plus pâle. »
+
+== d3_regle_couronne
+[] Une carte gravée : « La Couronne se trace de la plus pâle à la plus brillante. »
+
+== d3_trace_ok
+[] Les quatre dalles s'illuminent l'une après l'autre. Une porte de pierre s'ouvre.
+[Kaël|sourire] Tracé parfait.
+
+== d3_trace_erreur
+[] Les dalles s'éteignent toutes en même temps. Ce n'était pas le bon ordre.
+
+== d3_nuit
+[] La Nuit noire. Ici, même les lanternes ont du mal à briller.
+[Noam] …
+[Élina] Noam ? Ça va ?
+[Noam] Il y a une ombre, là-bas. Elle a peur du noir.
+[Noam] Je m'en occupe.
+
+== d3_ombre_ok
+[] L'ombre perdue se calme et se glisse sous la lanterne de Noam. Le chemin du nord s'ouvre.
+[Noam] Elle voulait juste un peu de lumière.
+
+== d3_egide_ok
+[] Une pluie d'étoiles filantes s'abat. Elior lève son bouclier, et les étoiles rebondissent dessus en gerbes d'étincelles. Le passage est libre.
+[Elior] Elles tombent encore. Il faut se dépêcher.
+
+# --- Le canyon -------------------------------------------------------------------------------------
+== d3_canyon
+[] Le Canyon d'éclipse. Les parois sont si hautes que le peu de ciel qui reste devient une fine ligne noire.
+[Xavier] Restez groupés. Ici, on ne voit rien venir.
+
+== d3_provoc_ok
+[] Seth attire le gardien d'ombre hors du passage. Il le poursuit jusqu'au fond de la gorge et ne revient pas.
+[Seth] Il n'avait pas l'air très malin. Pour une ombre.
+
+== d3_message
+[] Au milieu du canyon, des mots sont tracés dans le sable, d'une écriture tremblante.
+[Elior] C'est… l'écriture de Chaos.
+
+== d3_sable_ecrit
+[] Dans le sable, ces mots :
+[] « NE LÂCHEZ PAS. GARDEZ LA BAGUE. IL N'ENTEND PAS QUAND JE PENSE À MON FRÈRE. »
+[Elior] « Quand je pense à mon frère »… Il pense à Angel pour lui échapper.
+[Seth] Alors il se bat vraiment. De l'intérieur.
+[Xavier] On ne le laissera pas seul là-dedans.
+
+# --- L'Observatoire ---------------------------------------------------------------------------------
+== d3_porte_obs
+[] Une grande carte du ciel gravée dans la pierre. Trois emplacements : la Lyre, le Chariot, la Couronne.
+[] La porte de l'Observatoire s'ouvre quand les trois constellations brillent.
+
+== d3_cour
+[] La Cour de l'Observatoire. Des télescopes immenses pointent vers le ciel, tous immobiles.
+[Lyse] Vous y êtes arrivés ! Je n'ai pas le droit d'entrer plus loin. Mais je vous attendrai ici, avec une lanterne.
+
+== d3_escalier
+[] Sur l'escalier du Zénith, Chaos vous attend. Ses yeux violets brillent dans le noir.
+[Chaos] Vous avez lu le sable.
+[Elior] Oui.
+[Chaos] Moi, je ne me souviens pas l'avoir écrit. C'est bizarre, non ?
+[Voix de Nox] Il a triché. Ça ne se reproduira pas.
+[Chaos|sourire] En haut, l'Éclipse vous attend. Elle a mangé le ciel. Elle a encore faim.
+[] Il recule dans l'ombre, et l'ombre se referme sur lui.
+
+== d3_eclipse_vaincue
+[] L'Éclipse se déchire. Derrière elle, une lumière blanche éclate.
+
+== d3_ciel_rendu
+[] Une à une, les étoiles tombées s'élèvent du sable et remontent vers le ciel.
+[] Les constellations se redessinent. Le Désert des Étoiles retrouve sa lumière.
+[Kaël] C'est… le plus beau ciel que j'aie jamais vu.
+
+== d3_chaos_fuite
+[] Une porte de lumière s'ouvre au sommet de l'Observatoire. Chaos est devant.
+[Chaos] Trois.
+[Elior] Chaos. Pense à ton frère.
+[] Chaos s'arrête. Ses yeux vacillent, longtemps cette fois.
+[Chaos] …Je pense à lui tout le temps, Elior. C'est tout ce qui me reste.
+[Voix de Nox] Assez.
+[] Le violet revient. Chaos franchit la porte.
+[Xavier] La quatrième dimension.
+[Seth] Il tient de plus en plus longtemps. Il revient vers nous.
+
+== d3_fin_version
+[] Le Désert des Étoiles a retrouvé son ciel. La porte vers la quatrième dimension, le Pays Géant, est ouverte.
+[] (La quatrième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== d3_astrolabe
+[] Le Grand Astrolabe. Une ombre violette tourne autour de ses anneaux.
+
+== d3_astrolabe_apres
+[] Le Grand Astrolabe tourne doucement. Les étoiles se reflètent dans ses anneaux.
+
+== d3_lyse_fin
+[Lyse] Le ciel est revenu ! Les caravanes vont pouvoir repartir.
+[Lyse] Si un jour vous vous perdez, levez les yeux. On vous guidera.

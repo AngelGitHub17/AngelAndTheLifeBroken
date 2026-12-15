@@ -205,7 +205,8 @@ static int variante(int x, int y, int n)
 static bool rochers_actifs(void)
 {
     return carte.theme == THEME_SOURCES || carte.theme == THEME_BASALTE
-           || carte.theme == THEME_REMPARTS || carte.theme == THEME_SABLIER || carte.theme == THEME_CHATEAU;
+           || carte.theme == THEME_REMPARTS || carte.theme == THEME_SABLIER || carte.theme == THEME_CHATEAU
+           || carte.theme == THEME_ETOILES;   // v0.33 : on pousse les étoiles tombées
 }
 
 static int interrupteur_indice(char c)
@@ -238,6 +239,39 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_ETOILES) {       // v0.33 : le Désert des Étoiles (dimension 3)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_X_BORD;
+            return variante(x, y, 3) ? T_X_ABIME_1 : T_X_ABIME_2;
+        }
+        case ',': return variante(x, y, 4) ? T_X_SABLE_1 : T_X_SABLE_2;
+        case '.': case 'f': return T_X_SABLE_ETOILES;
+        case ':': return T_X_CHEMIN;
+        case '=': return T_X_PASSAGE;
+        case 'A': return T_X_CACTUS;
+        case 'a': return T_X_DUNE;
+        case 'r': return T_X_ROCHER;
+        case 'h': return T_X_TENTE;
+        case 'l': return T_X_LANTERNE;
+        case '{': return T_X_SOCLE;
+        case '}': return T_X_ETAL;
+        case 'p': return T_X_OBELISQUE;
+        case 'n': return T_X_ASTROLABE;
+        case 'G': return T_X_TELESCOPE;
+        case 'm': return T_X_DALLE;
+        case 'v': return T_X_ETOILE;
+        case 'Z': return T_X_CARTE_CIEL;
+        case '0': return T_X_ETOILE_TOMBEE;
+        case '9': return T_X_SOCLE_VIDE;
+        case '!': return T_X_SOCLE_ALLUME;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_X_MUR_DESSUS : T_X_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_VERRE) {         // v0.32 : la Forêt de Verre (dimension 2)
         if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x])
             return faisceau[y][x] == 2 ? T_J_RAYON_V : T_J_RAYON_H;
@@ -827,7 +861,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_VERRE && ch == '~') c = COUL(40, 70, 80);                       // v0.32 : fourré
+    if (carte.theme == THEME_ETOILES && ch == '~') c = COUL(30, 20, 60);                     // v0.33 : abîme
+    else if (carte.theme == THEME_ETOILES && (ch == '0' || ch == '!')) c = COUL(250, 220, 120);
+    else if (carte.theme == THEME_VERRE && ch == '~') c = COUL(40, 70, 80);                       // v0.32 : fourré
     else if (carte.theme == THEME_VERRE && (ch == '/' || ch == '\\' || ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 120);
     else if (carte.theme == THEME_ARCHIPEL && (ch == '~' || ch == '%')) c = COUL(130, 180, 235);   // v0.31 : ciel
     else if (carte.theme == THEME_ARCHIPEL && (ch == '=' || ch == 'x')) c = COUL(245, 245, 255);
@@ -1362,6 +1398,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_ETOILES) {
+        lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
     } else if (carte.theme == THEME_LABO) {
         lumiere_lieu(235, 250, 240);                                // la lumière des laboratoires
     } else if (carte.theme == THEME_CHATEAU) {

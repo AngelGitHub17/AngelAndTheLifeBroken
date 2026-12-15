@@ -137,6 +137,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "eclat_ombre", "Éclat d'ombre", 78, 28, 9, 17, 48, 1, COUL(80, 40, 120), COUL(210, 160, 255), M_PIQUE | M_RUEE, false },
     { "echo_ombre", "Écho d'ombre", 108, 29, 13, 12, 52, 4, COUL(70, 50, 120), COUL(180, 200, 255), M_ONDE | M_ORBE, true },
     { "brisure", "La Brisure", 820, 32, 15, 12, 640, 14, COUL(70, 30, 110), COUL(220, 170, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Dimension 3, le Désert des Étoiles (v0.33) : formes d'ombre nées de la magie de Nox
+    { "poussiere_ombre", "Poussière d'ombre", 88, 31, 10, 18, 54, 1, COUL(60, 40, 100), COUL(200, 180, 255), M_PIQUE | M_RUEE, false },
+    { "eclipse_ombre", "Petite éclipse", 122, 32, 14, 12, 58, 4, COUL(30, 20, 60), COUL(255, 220, 140), M_ONDE | M_ORBE, true },
+    { "eclipse", "L'Éclipse", 920, 35, 16, 13, 720, 14, COUL(30, 15, 60), COUL(255, 210, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -257,6 +261,11 @@ static const Groupe GROUPES[] = {
     { "d2_echos", { "echo_ombre", "echo_ombre", NULL }, false },
     { "d2_mix", { "echo_ombre", "eclat_ombre", "plume_ombre" }, false },
     { "d2_brisure", { "echo_ombre", "brisure", "echo_ombre" }, true },
+    // v0.33 : dimension 3
+    { "d3_poussieres", { "poussiere_ombre", "poussiere_ombre", "poussiere_ombre" }, false },
+    { "d3_eclipses", { "eclipse_ombre", "eclipse_ombre", NULL }, false },
+    { "d3_mix", { "eclipse_ombre", "poussiere_ombre", "echo_ombre" }, false },
+    { "d3_eclipse", { "eclipse_ombre", "eclipse", "eclipse_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -282,6 +291,7 @@ static const ObjetCombat OBJETS[] = {
     { "Fiole d'Angel", 30, 8, false, false },     // v0.26 : laboratoire d'Angel
     { "Plume de vent", 50, 12, false, false },    // v0.31 : Archipel Suspendu
     { "Éclat chantant", 60, 14, false, false },   // v0.32 : Forêt de Verre
+    { "Poussière d'étoile", 70, 16, false, false },  // v0.33 : Désert des Étoiles
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

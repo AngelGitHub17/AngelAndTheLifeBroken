@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 3 — Piste des caravanes : 2. La Piste des caravanes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Piste des caravanes ; 14 ; 17
+lieu: Désert des Étoiles — Piste des caravanes
+theme etoiles
+exterieur
+ambiance poussiere
+entree dunes 1 9 droite
+sortie 0 8 dim3_dunes piste
+sortie 0 9 dim3_dunes piste
+entree puits 26 9 gauche
+sortie 27 8 dim3_puits piste
+sortie 27 9 dim3_puits piste
+rencontre 20 6 d3_poussieres
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~,,~~~~~~~
+~~~~~f,,,~~~~~~~~~.v,,~~~~~~
+~~~~~,,,,~~~~~~~~,arA,,~~~~~
+~~~~,.,,vA~~~~~~~.,,,,,~~~~~
+~~~,,.,,,r,,~~~~r,,,,,,A,~~~
+~~~,,,,,,,,,.~~,a,,,,,,,,,~~
+,==:::::,A,Av~~,,,r,:::::::,
+,==::::::::::==::::::::::::,
+~~~,,,,.,,.,,~~,,r,,,,,,,,,~
+~~~,,,.,,fr,~~~,,,,,,,,.,v~~
+~~~,,,,,,,,,~~~v,,.,,,,,,,~~
+~~~,,,,f,,,~~~~,,,,r.,r,,,~~
+~~~,,r,,~v~~~~~~f.r,~~,,,~~~
+~~~~,,~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

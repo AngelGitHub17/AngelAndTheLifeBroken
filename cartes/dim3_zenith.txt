@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 3 — Zénith : 30. Le Zénith
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Zénith ; 14 ; 21
+lieu: Désert des Étoiles — Zénith
+theme etoiles
+exterieur
+ambiance poussiere
+entree obs_escalier 14 20 haut
+sortie 13 21 dim3_obs_escalier zenith
+sortie 14 21 dim3_obs_escalier zenith
+si_pas d3_eclipse rencontre 14 10 d3_eclipse d3_apres_eclipse
+examiner 14 4 d3_astrolabe_ev
+si d3_fini pnj lyse P_HABITANT 17 12 gauche parler d3_lyse_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~A,,r~~~~~~~~~~~~~~~
+~~~~~~~~,,,r,,,~~~~~~~~~~~~~
+~~~~~~~A,,,f,,,,~~~~~~~~~~~~
+~~~~~~,,f,,,,,n,,,~~~~~~~~~~
+~~~~~~,,,a,,,,,,,,,a,.~~~~~~
+~~~~~,,,,,,,r,,,,,..,,,,A~~~
+~~~~~A,,f,,,.,,,,,,,,,,v,,~~
+~~~~,a,,ff.,,,,,v,,,,,,,ff,~
+~~~~,,,,,.,rr,,,,,,,,,,r,,r~
+~~~,.,,f,ar,,,,,,r,,,,,,,,.~
+~~~,,,,,,,A,,::,,,,,f,,av,,~
+~~~,a,,,,,,,,::,,,,,,,,r,,a~
+~~~~v,,,,,,,r::,,,,a,vf,,,,~
+~~~~,,,,,,,,,::,,,,,,.,,,,,~
+~~~~~,,,,,.a,::,,,,a,f,.,,~~
+~~~~~,,A,,,,,::,,r.,r,,,r~~~
+~~~~~.,,a.,.,::,,f,,,,,,~~~~
+~~~~~~,,r,,,,::,A~~~~~~~~~~~
+~~~~~~,f,,,,,::,~~~~~~~~~~~~
+~~~~~~~,A.,,,:=~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

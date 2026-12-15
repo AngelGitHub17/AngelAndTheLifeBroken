@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 3 — Socle de la Couronne : 15. Le Socle de la Couronne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Socle de la Couronne ; 12 ; 17
+lieu: Désert des Étoiles — Socle de la Couronne
+theme etoiles
+exterieur
+ambiance poussiere
+entree fanaux 1 9 droite
+sortie 0 8 dim3_fanaux couronne
+sortie 0 9 dim3_fanaux couronne
+plaques couronne d3_couronne_ev
+sol_rocher ,
+si plaques_couronne remplacer 9 !
+si plaques_couronne remplacer 0 ,
+panneau 2 2 d3_carte_couronne
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~Z,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,0,,,9,,,~~
+,=,,,,,,,,,,,,,,,,,,,,~~
+,=,,,,,,,0,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,9,,,,0,,,,,,,,,~~
+~~,,,,,,,9,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~~~~~~~~,,,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

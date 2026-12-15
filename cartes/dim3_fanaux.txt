@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 3 — Colline des fanaux : 14. La Colline des fanaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Colline des fanaux ; 13 ; 17
+lieu: Désert des Étoiles — Colline des fanaux
+theme etoiles
+exterieur
+ambiance poussiere
+entree cratere 1 9 droite
+sortie 0 8 dim3_cratere fanaux
+sortie 0 9 dim3_cratere fanaux
+entree couronne 24 9 gauche
+sortie 25 8 dim3_couronne fanaux
+sortie 25 9 dim3_couronne fanaux
+si brasero_d3feu tuile 24 8 =
+si brasero_d3feu tuile 23 8 =
+si brasero_d3feu tuile 24 9 =
+si brasero_d3feu tuile 23 9 =
+brasero d3feu 18 6 d3_feu
+si brasero_d3feu tuile 18 6 >
+rencontre 8 12 d3_poussieres
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,,A,~~~~~~~~~~
+~~~~,,,,,,A.,,,,,,A~~~~~~~
+~~,,f,f.,,,,,,,,,,,,,,,,~~
+~~,.ff,,,a,,,,,,,,<,,,,.,~
+~~,,,,,,,,.,.,f,,,,,,,,,,~
+,=:::::::::::::::::::::~~,
+,==::::::::::::::::::::~~,
+~~~~~r,,,,.,,A.,,,,,A,,,~~
+~~~~~,,,,,,,,,,,..,v,,,~~~
+~~~~~a.,,,,,fr,,,,,,,,~~~~
+~~~~~,,,,,,A,,,.,,a,f~~~~~
+~~~~~,,v,.,,,,,,,,,,~~~~~~
+~~~~~~,,,,,.,,,,,.,~~~~~~~
+~~~~~~~~,,,,.,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

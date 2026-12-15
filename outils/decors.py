@@ -179,6 +179,11 @@ NOMS = [
     "J_ARBUSTE", "J_ROCHER", "J_CLOCHE", "J_HUTTE", "J_LANTERNE", "J_SOCLE", "J_ETAL", "J_RACINE",
     "J_EMETTEUR", "J_CIBLE", "J_CIBLE_ON", "J_MIROIR_SL", "J_MIROIR_BS", "J_RAYON_H", "J_RAYON_V",
     "J_FISSURE", "J_GRANDE_CLOCHE", "J_MUR_FACE", "J_MUR_DESSUS",
+    # v0.33 : dimension 3, le Désert des Étoiles (thème « etoiles »)
+    "X_SABLE_1", "X_SABLE_2", "X_SABLE_ETOILES", "X_CHEMIN", "X_PASSAGE", "X_ABIME_1", "X_ABIME_2", "X_BORD",
+    "X_CACTUS", "X_ROCHER", "X_DUNE", "X_TENTE", "X_LANTERNE", "X_SOCLE", "X_ETAL", "X_OBELISQUE",
+    "X_ASTROLABE", "X_TELESCOPE", "X_MUR_FACE", "X_MUR_DESSUS", "X_DALLE", "X_ETOILE_TOMBEE",
+    "X_ETOILE", "X_SOCLE_VIDE", "X_SOCLE_ALLUME", "X_CARTE_CIEL",
 ]
 
 
@@ -2153,7 +2158,8 @@ def f_minerai(fond):
 # Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
-                    "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_"}
+                    "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
+                    "THEME_ETOILES": "X_"}
 
 
 # ---------------------------------------------------------------------------
@@ -3431,6 +3437,211 @@ def j_mur_dessus():
     return t
 
 
+# --- v0.33 : le Désert des Étoiles (dimension 3) -------------------------------------------
+def x_sable(graine, etoiles=0):
+    t = Tuile()
+    g = rnd(graine + 300)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "gres", 1 if (x * 3 + y * 5 + graine) % 7 else 0)
+    for k in range(3):                                   # rides de sable
+        y0 = 3 + k * 5 + graine % 2
+        for x in range(16):
+            t.met(x, y0 + (1 if (x // 4) % 2 else 0), "gres", 2)
+    for _ in range(2 + etoiles):
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "creme", 5 if etoiles else 4)
+    return t
+
+
+def x_abime(graine):
+    t = Tuile()
+    g = rnd(graine + 500)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "violet", 0 if (x + y) % 5 else 1)
+    for _ in range(5):
+        x, y = g.randrange(16), g.randrange(16)
+        t.met(x, y, "creme", 5)
+    t.met(g.randrange(16), g.randrange(16), "bleu", 4)
+    return t
+
+
+def x_bord():
+    t = x_abime(1)
+    t.rect(0, 0, 15, 2, "gres", 1)
+    for x in range(16):
+        h = 3 + (x * 7) % 4
+        t.rect(x, 3, x, h + 2, "gres", 0)
+    return t
+
+
+def x_cactus(fond):
+    t = fond.copie()
+    t.rect(7, 2, 9, 15, "cristal", 2); t.rect(8, 2, 8, 15, "cristal", 3)
+    t.rect(3, 6, 6, 7, "cristal", 2); t.rect(3, 3, 4, 7, "cristal", 2)
+    t.rect(10, 8, 13, 9, "cristal", 2); t.rect(12, 5, 13, 9, "cristal", 2)
+    for (x, y) in ((8, 1), (3, 2), (12, 4)):
+        t.met(x, y, "creme", 5)
+    return t
+
+
+def x_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "basalte", 2 if y < 9 else 1)
+    t.rect(6, 6, 9, 6, "basalte", 3)
+    return t
+
+
+def x_dune(fond):
+    t = fond.copie()
+    for y in range(6, 16):
+        w = (y - 5) + 1
+        t.rect(max(0, 8 - w), y, min(15, 7 + w), y, "gres", 2 if y < 10 else 1)
+    return t
+
+
+def x_tente(fond):
+    t = fond.copie()
+    for y in range(1, 16):
+        w = y // 2 + 1
+        t.rect(8 - w, y, 7 + w, y, "toile", 2 if (y // 3) % 2 else 1)
+    t.rect(7, 10, 8, 15, "noir", 0)
+    t.met(8, 0, "or", 4)
+    return t
+
+
+def x_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "bois", 1)
+    t.rect(5, 1, 10, 6, "fer", 2); t.rect(6, 2, 9, 5, "flamme", 3)
+    return t
+
+
+def x_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "gres", 3); t.rect(3, 9, 12, 10, "gres", 4)
+    t.rect(6, 3, 9, 8, "bleu", 3); t.met(7, 5, "creme", 5)
+    return t
+
+
+def x_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 15, "bois", 2)
+    for x in range(16):
+        t.rect(x, 2, x, 6, "violet" if (x // 2) % 2 else "bleu", 3)
+    for (x, c) in ((3, "or"), (7, "creme"), (11, "cristal")):
+        t.rect(x, 9, x + 1, 11, c, 4)
+    return t
+
+
+def x_obelisque(fond):
+    t = fond.copie()
+    for y in range(0, 16):
+        w = 1 + y // 5
+        t.rect(8 - w, y, 7 + w, y, "gres", 3 if y % 4 else 2)
+    for y in (4, 8, 12):
+        t.met(7, y, "creme", 5)
+    return t
+
+
+def x_astrolabe(fond):
+    t = fond.copie()
+    t.rect(6, 12, 9, 15, "gres", 2)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 6.5) ** 2) ** 0.5
+            if 4.5 < d < 6.2:
+                t.met(x, y, "or", 3)
+    t.rect(2, 6, 13, 6, "or", 2); t.rect(7, 1, 8, 12, "or", 2)
+    return t
+
+
+def x_telescope(fond):
+    t = fond.copie()
+    t.rect(4, 13, 11, 15, "bois", 1)
+    t.rect(7, 9, 8, 13, "bois", 2)
+    for k in range(9):
+        t.rect(3 + k, 9 - k, 4 + k, 10 - k, "cuivre", 3 if k % 3 else 2)
+    t.met(13, 1, "creme", 5)
+    return t
+
+
+def x_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 5 == 0 or (x + (y // 5) * 6) % 9 == 0
+            t.met(x, y, "gres", 2 if joint else 3)
+    t.rect(0, 13, 15, 13, "bleu", 2)
+    return t
+
+
+def x_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "gres", 3 if (x + y) % 6 else 4)
+    return t
+
+
+def x_dalle(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 8 == 7 or y % 8 == 7
+            t.met(x, y, "ardoise", 1 if joint else 2 + (x // 8 + y // 8 + graine) % 2)
+    t.met(3, 3, "creme", 5); t.met(11, 12, "creme", 4)
+    return t
+
+
+def x_etoile_tombee(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 6 - abs(y - 8)
+        if w > 0:
+            t.rect(8 - w, y, 7 + w, y, "or", 3 if abs(y - 8) < 3 else 2)
+    t.rect(2, 7, 13, 8, "or", 2); t.rect(7, 1, 8, 14, "or", 3)
+    t.rect(6, 6, 9, 9, "creme", 5)
+    return t
+
+
+def x_socle_etoile(allume, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d < 7:
+                t.met(x, y, "gres", 3 if d > 5.5 else 1)
+    if allume:
+        t2 = x_etoile_tombee(t)
+        return t2
+    for (x, y) in ((7, 3), (12, 7), (7, 12), (3, 7)):
+        t.met(x, y, "bleu", 3)
+    return t
+
+
+def x_etoile(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 11, "creme", 5); t.rect(4, 7, 11, 8, "creme", 5)
+    for (x, y) in ((5, 5), (10, 5), (5, 10), (10, 10)):
+        t.met(x, y, "creme", 4)
+    return t
+
+
+def x_carte_ciel(fond):
+    t = fond.copie()
+    t.rect(1, 3, 14, 14, "bois", 1); t.rect(2, 4, 13, 13, "violet", 0)
+    pts = ((4, 6), (7, 5), (10, 7), (8, 10), (5, 11), (11, 11))
+    for (x, y) in pts:
+        t.met(x, y, "creme", 5)
+    for (a, b) in zip(pts, pts[1:]):
+        t.met((a[0] + b[0]) // 2, (a[1] + b[1]) // 2, "bleu", 3)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -3860,6 +4071,18 @@ def main():
     tuiles["J_RAYON_H"], tuiles["J_RAYON_V"] = j_rayon(False, JS), j_rayon(True, JS)
     tuiles["J_FISSURE"], tuiles["J_GRANDE_CLOCHE"] = j_fissure(JS), j_grande_cloche(JS)
     tuiles["J_MUR_FACE"], tuiles["J_MUR_DESSUS"] = j_mur_face(), j_mur_dessus()
+    # Désert des Étoiles (dimension 3)
+    XS = x_sable(0)
+    tuiles["X_SABLE_1"], tuiles["X_SABLE_2"], tuiles["X_SABLE_ETOILES"] = XS, x_sable(1), x_sable(2, 4)
+    tuiles["X_CHEMIN"], tuiles["X_PASSAGE"] = x_dalle(1), k_pont_nuage()
+    tuiles["X_ABIME_1"], tuiles["X_ABIME_2"], tuiles["X_BORD"] = x_abime(0), x_abime(1), x_bord()
+    tuiles["X_CACTUS"], tuiles["X_ROCHER"], tuiles["X_DUNE"] = x_cactus(XS), x_rocher(XS), x_dune(XS)
+    tuiles["X_TENTE"], tuiles["X_LANTERNE"], tuiles["X_SOCLE"] = x_tente(XS), x_lanterne(XS), x_socle(XS)
+    tuiles["X_ETAL"], tuiles["X_OBELISQUE"], tuiles["X_ASTROLABE"] = x_etal(XS), x_obelisque(XS), x_astrolabe(XS)
+    tuiles["X_TELESCOPE"], tuiles["X_MUR_FACE"], tuiles["X_MUR_DESSUS"] = x_telescope(XS), x_mur_face(), x_mur_dessus()
+    tuiles["X_DALLE"], tuiles["X_ETOILE_TOMBEE"], tuiles["X_ETOILE"] = x_dalle(0), x_etoile_tombee(XS), x_etoile(XS)
+    tuiles["X_SOCLE_VIDE"], tuiles["X_SOCLE_ALLUME"] = x_socle_etoile(False, XS), x_socle_etoile(True, XS)
+    tuiles["X_CARTE_CIEL"] = x_carte_ciel(XS)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

@@ -1,0 +1,47 @@
+# Chapitre 2 — Dimension 3 — Place de l'Oasis : 6. La Place de l'Oasis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Place de l'Oasis ; 15 ; 21
+lieu: Désert des Étoiles — Place de l'Oasis
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_place_ev
+entree oasis_entree 1 11 droite
+sortie 0 10 dim3_oasis_entree oasis_place
+sortie 0 11 dim3_oasis_entree oasis_place
+entree dalles 15 1 bas
+sortie 14 0 dim3_dalles oasis_place
+sortie 15 0 dim3_dalles oasis_place
+entree champ 28 11 gauche
+sortie 29 10 dim3_champ oasis_place
+sortie 29 11 dim3_champ oasis_place
+entree bassin 15 20 haut
+sortie 14 21 dim3_bassin oasis_place
+sortie 15 21 dim3_bassin oasis_place
+panneau 15 11 d3_carte_place
+pnj enfant P_HABITANT 11 13 droite parler d3_enfant
+pnj conteuse P_HABITANT 19 9 bas parler d3_conteuse
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~,,,,l,==~~~~~~~~~~~~~~
+~~~~~~~,A,,,,,::~~~~~~~~~~~~~~
+~~~~~~,,,,,,.,::,,~~~~~~~~~~~~
+~~~~~,h,,,,,n,::,,,,,,,h,,,~~~
+~~~~l,,,,,,,,,::.,.,,,,,,,,.,~
+~~~~,,,,,,f.,,::,,,,,,,,,,,,,~
+~~~,,.,,,.,.,a::,,,,,f,,,.,.,~
+~~~,,,,,,,,,,,::,.,,,.,,,,,,,~
+,==::::::::::::::::::::::::::,
+,==::::::::::::Z:::::::::::::,
+~~~,,.,,,p,,,,::,,a,.,,,,,,,~~
+~~~~,a,,,,,,,,::,,,,.,,,f,,,~~
+~~~~~,,,,,,,,A::,,l,,,,,,,,,~~
+~~~~~~,,,,,.,,::,,,,,,,.f,,~~~
+~~~~~~fa,,f,,l::,f,,h,,,,A~~~~
+~~~~~~~h,A,,,,::,,,,,,.,~~~~~~
+~~~~~~~,,,.,,,::,,n,~~~~~~~~~~
+~~~~~~~,,,,,,,::,,~~~~~~~~~~~~
+~~~~~~~~,,,,f,::,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

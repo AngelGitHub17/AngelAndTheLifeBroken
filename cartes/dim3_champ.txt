@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 3 — Champ des étoiles tombées : 10. Le Champ des étoiles tombées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Champ des étoiles tombées ; 14 ; 19
+lieu: Désert des Étoiles — Champ des étoiles tombées
+theme etoiles
+exterieur
+ambiance poussiere
+au_chargement d3_champ_ev
+entree oasis_place 1 10 droite
+sortie 0 9 dim3_oasis_place champ
+sortie 0 10 dim3_oasis_place champ
+entree lyre 26 10 gauche
+sortie 27 9 dim3_lyre champ
+sortie 27 10 dim3_lyre champ
+entree cratere 14 18 haut
+sortie 13 19 dim3_cratere champ
+sortie 14 19 dim3_cratere champ
+rencontre 9 6 d3_poussieres
+rencontre 20 14 d3_eclipses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,A,.,,,A~~~~~~~
+~~~~~~~~~,,,,,,,,,,,,r~~~~~~
+~~~~~~~,,.,,,,,,,,,.,,,~~~~~
+~~~~~~v,,,,,,,,,,,f,a,,~~~~~
+~~~~~~,,,,,a,,,,,,f,,,A~~~~~
+~~~~~,,,,,,,,,,,a,.,,f,~~~~~
+~~~~,,,,,,,a,,,,.,f,,r,,~~~~
+,==::::::::::::::::::::::==,
+,=::::::::::::::::::::::::=,
+~,,,,,,,,,,fv::,r,,,,.,,,,,~
+~.,,,.,,,,,,A::fAa,,,,,,,,,~
+~r,,,,,,,,var::,,,,,,,,,,.,~
+~.,,a,.,,,,,,::,,,,,,,,r,,,~
+~~~a.,A,,,,,,::,,,.,,,,,,~~~
+~~~~~~~~~~f,,::,,,,,,,,~~~~~
+~~~~~~~~~~~~,::,,.,,,~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 3 — Socle du Chariot : 13. Le Socle du Chariot
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
+# piece: Socle du Chariot ; 12 ; 17
+lieu: Désert des Étoiles — Socle du Chariot
+theme etoiles
+exterieur
+ambiance poussiere
+entree cratere 12 1 bas
+sortie 11 0 dim3_cratere chariot
+sortie 12 0 dim3_cratere chariot
+plaques chariot d3_chariot_ev
+sol_rocher ,
+si plaques_chariot remplacer 9 !
+si plaques_chariot remplacer 0 ,
+panneau 2 2 d3_carte_chariot
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~Z,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,9,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,0,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,9,,0,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,0,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,9,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

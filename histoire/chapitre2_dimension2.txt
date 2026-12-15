@@ -224,7 +224,7 @@
 
 == d2_fin_version
 [] La Forêt de Verre chante de nouveau. La porte vers la troisième dimension, le Désert des Étoiles, est ouverte.
-[] (La troisième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Dans le clocher, la porte de lumière attend. (La partie a été sauvegardée.)
 
 == d2_cloche
 [] La Grande Cloche, fendue de haut en bas. Une lueur violette bat dans la fissure.
