@@ -1,0 +1,38 @@
+# Chapitre 2 — Dimension 1 — Marché suspendu : 7. Le Marché suspendu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Marché suspendu ; 14 ; 11
+lieu: Archipel Suspendu — Marché suspendu
+theme archipel
+exterieur
+ambiance poussiere
+entree place 1 10 droite
+sortie 0 9 dim1_place marche
+sortie 0 10 dim1_place marche
+entree moulins 26 10 gauche
+sortie 27 9 dim1_moulins marche
+sortie 27 10 dim1_moulins marche
+pnj marchande P_HABITANT 11 9 haut parler d1_marchande
+pnj tisseur P_HABITANT 18 9 haut parler d1_tisseur
+panneau 14 7 d1_etal
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,l,~~~~~~~~~~~~~
+~~~~~~~,,,f,ap,,,~~~~~~~~~~~
+~~~~~~,a,f,,,,,a,,,..~~~~~~~
+~~~~~~hp,,,.,,,,,,Af,,,~~~~~
+~~~~~~,,},,},,},l},,},,,~~~~
+~~~~~~,,,,,,,,,,,,,,,..,,~~~
+,====:::::::::::::::::::::=,
+,===::::::::::::::::::::::=,
+~~~~,,,.,,,,.,,,,,,,,,,,,,,~
+~~~~,,,,,,,,,p,,p,,f.a,.,,.~
+~~~~,,,,,a,,,,,.,a,,,,a,A,~~
+~~~~~,,A,.,,,p,,,,,,,h,,,~~~
+~~~~~~A,.,.,,,,,,a~~~~~~~~~~
+~~~~~~~,l.,l,,,,~~~~~~~~~~~~
+~~~~~~~~~,,,pf~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

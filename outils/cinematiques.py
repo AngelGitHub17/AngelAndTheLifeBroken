@@ -2277,6 +2277,62 @@ def machine_dimensions():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
 
 
+YEUX_CHAOS = [(118, 115), (147, 115)]     # position des yeux du buste de Chaos (centré en 128, 140)
+
+
+def chaos_controle():
+    """Dimension 1 : Nox contrôle Chaos avec ses propres pouvoirs (DidiKaria). La magie de Nox est
+    violette : les yeux de Chaos prennent cette couleur (règle des yeux)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((24, 10, 40), (70, 30, 100), 0, H), plein)
+    rnd = random.Random(31)
+    for _ in range(18):                                   # volutes de magie violette
+        x, y = rnd.randint(10, W - 10), rnd.randint(10, 170)
+        f = ellipse_pts(x, y, rnd.randint(2, 5), rnd.randint(2, 4), 10)
+        mm = t.forme(f, (170, 90, 245), contour=None)
+        t.lueur(f, (120, 50, 210), 8, 0.8)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    buste(t, "Chaos", "neutre", W / 2, 140)
+    for (x, y) in YEUX_CHAOS:                             # les yeux deviennent violets
+        f = ellipse_pts(x, y, 4, 2.6, 12)
+        mm = t.forme(f, (175, 80, 250), contour=None)
+        t.lueur(f, (160, 70, 235), 6, 1.0)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    vignette(t, 0.55)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
+
+
+def archipel_vue():
+    """Dimension 1 : l'arrivée dans l'Archipel Suspendu (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((120, 170, 235), (220, 235, 250), 0, H), plein)
+    rnd = random.Random(7)
+    for _ in range(9):                                    # nuages
+        x, y = rnd.randint(0, W), rnd.randint(20, 170)
+        for k in range(4):
+            t.forme(ellipse_pts(x + k * 9, y + (k % 2) * 3, 12, 6, 16), (250, 250, 255), contour=None)
+    for (cx, cy, rx) in ((60, 110, 40), (180, 80, 32), (225, 150, 20), (110, 170, 18), (20, 60, 14)):
+        t.forme([(cx - rx, cy), (cx + rx, cy), (cx + rx * 0.4, cy + rx * 0.9), (cx - rx * 0.3, cy + rx * 1.1)],
+                (110, 96, 90), contour=(80, 70, 66), ep=1.0)
+        t.forme(ellipse_pts(cx, cy, rx, rx * 0.28, 24), (80, 160, 70), contour=None)
+        t.forme([(cx - 4, cy - 2), (cx + 4, cy - 2), (cx, cy - rx * 0.5)], (60, 120, 60), contour=None)
+    for k in range(4):                                    # un pont de nuages
+        t.forme(ellipse_pts(100 + k * 18, 104 - k * 6, 10, 4, 12), (255, 255, 255), contour=None)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("chaos_controle", chaos_controle, "Dimension 1 : Nox contrôle Chaos, yeux violets (DidiKaria : violet)"),
+    ("archipel_vue", archipel_vue, "Dimension 1 : l'Archipel Suspendu (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("machine_dimensions", machine_dimensions, "Chapitre 2 : la machine d'Angel se réveille (PROPOSITION)"),
 ]

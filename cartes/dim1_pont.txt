@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 1 — Pont des Nuages : 3. Le Pont des Nuages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Pont des Nuages ; 15 ; 8
+lieu: Archipel Suspendu — Pont des Nuages
+theme archipel
+exterieur
+ambiance poussiere
+entree falaise 1 8 droite
+sortie 0 7 dim1_falaise pont
+sortie 0 8 dim1_falaise pont
+entree belvedere 28 8 gauche
+sortie 29 7 dim1_belvedere pont
+sortie 29 8 dim1_belvedere pont
+rencontre 25 9 d1_rafales
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,~~~~~~~~~~~~~~~~a,,~~~
+~~~~r,a,,~~~~~~~~~~~~~~a,,,~~~
+~~,a,,,,,~~~~~~~~~~~~~,a,,,.~~
+~~,,,,,,,~~~~~~~~~~~~~.,,,,,,~
+,:::::ff,~~~~~~~~~~~~~,,,::::,
+,::::::::=============:::::::,
+~,,,,.,,,~~~~~~~~~~~~~,,,,,,,~
+~,A,,,,,,~~~~~~~~~~~~~,,,,,A,~
+~~~,,,,,,~~~~~~~~~~~~~,,,a,,~~
+~~~~,,,,~~~~~~~~~~~~~~,,.,af~~
+~~~~~,a~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

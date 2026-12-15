@@ -250,7 +250,7 @@
 
 == l5_fin_version
 [] La machine à voyager à travers les dimensions est réveillée.
-[] (La première dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La première porte de la machine attend. (La partie a été sauvegardée.)
 
 == l5_chaos_apres
 [Chaos] La première porte. Quand vous voulez. Je… je suis prêt.
@@ -260,3 +260,6 @@
 
 == l5_machine_apres
 [] La machine d'Angel tourne doucement. Cinq lumières attendent dans l'anneau.
+
+== l5_partir
+[Xavier] La première porte est ouverte. On y va ?

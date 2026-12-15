@@ -1,0 +1,44 @@
+# Chapitre 2 — Dimension 1 — Volières : 19. Les Volières
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Volières ; 9 ; 10
+lieu: Archipel Suspendu — Volières
+theme archipel
+exterieur
+ambiance poussiere
+entree rafales 10 18 haut
+sortie 9 19 dim1_rafales volieres
+sortie 10 19 dim1_rafales volieres
+entree ombres 26 10 gauche
+sortie 27 9 dim1_ombres volieres
+sortie 27 10 dim1_ombres volieres
+si courant_provoc tuile 14 10 =
+si courant_provoc tuile 15 10 =
+si courant_provoc tuile 16 10 =
+si courant_provoc tuile 17 10 =
+si courant_provoc tuile 18 10 =
+si courant_provoc tuile 19 10 =
+provoc d1pv 12 10 d1_c_provoc
+si provoc_d1pv tuile 12 10 ,
+rencontre 7 14 d1_plumes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~f,,,,~~~~~~~~~~,~~~~~
+~~~~~,,A,.,,,~~~~~~~~,a,~~~~
+~~,.,,,,,,,,,,~~~~~~,A.r,,,~
+~~a,,,,,,,f,,,f~~~~~,,,,,,,~
+~~,,.,,,,f.,,,.~~~~,fa.,,,,~
+~~,,,,,,,,,,,,,~~~~,,,,::::,
+~~,,,,,,:::,n,~~~~~~,,,::::,
+~~~.,,l,,::,,~~~~~~~,,,,,,,~
+~~~~,,,,A::,,~~~~~~~~,,.,,,~
+~~~~,,,,,::,A~~~~~~~~r,,,,,~
+~~~~a,,,,::,.~~~~~~~~.,.,,~~
+~~~~~a,,,::,a~~~~~~~~,,,,~~~
+~~~~~,,,,::,a~~~~~~~~,,,~~~~
+~~~~~~~~,::,~~~~~~~~~~~~~~~~
+~~~~~~~~~==~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,~~~~~~~~~~~~~~~~~

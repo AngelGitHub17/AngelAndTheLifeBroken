@@ -213,7 +213,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "remparts") ? THEME_REMPARTS
                  : !strcmp(m[1], "sablier") ? THEME_SABLIER
                  : !strcmp(m[1], "chateau") ? THEME_CHATEAU
-                 : !strcmp(m[1], "labo") ? THEME_LABO : THEME_PRISON;
+                 : !strcmp(m[1], "labo") ? THEME_LABO
+                 : !strcmp(m[1], "archipel") ? THEME_ARCHIPEL : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {

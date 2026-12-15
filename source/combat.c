@@ -129,6 +129,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "rouage", "Rouage fou", 88, 23, 13, 9, 38, 2, COUL(190, 150, 70), COUL(255, 230, 150), M_RUEE | M_ONDE, true },
     { "petit_sablier", "Petit sablier", 58, 23, 5, 15, 36, 4, COUL(230, 200, 130), COUL(255, 250, 210), M_ORBE | M_PIQUE, false },
     { "gardien_temps", "Le Gardien du Temps", 600, 26, 13, 10, 480, 14, COUL(170, 140, 80), COUL(255, 240, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Dimension 1, l'Archipel Suspendu (v0.31) : formes d'ombre nées de la magie de Nox
+    { "plume_ombre", "Plume d'ombre", 70, 25, 8, 16, 42, 1, COUL(70, 40, 110), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
+    { "rafale_ombre", "Rafale d'ombre", 96, 26, 12, 12, 46, 4, COUL(90, 60, 140), COUL(220, 180, 255), M_ONDE | M_ORBE, true },
+    { "heraut", "Le Héraut d'ombre", 720, 29, 14, 11, 560, 14, COUL(60, 30, 100), COUL(190, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -239,6 +243,11 @@ static const Groupe GROUPES[] = {
     { "petits_sabliers", { "petit_sablier", "petit_sablier", "petit_sablier" }, false },
     { "labo5_mix", { "rouage", "petit_sablier", "bobine" }, false },
     { "gardien_temps", { "rouage", "gardien_temps", "rouage" }, true },
+    // v0.31 : dimension 1
+    { "d1_plumes", { "plume_ombre", "plume_ombre", "plume_ombre" }, false },
+    { "d1_rafales", { "rafale_ombre", "rafale_ombre", NULL }, false },
+    { "d1_mix", { "rafale_ombre", "plume_ombre", "plume_ombre" }, false },
+    { "d1_heraut", { "rafale_ombre", "heraut", "rafale_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -262,6 +271,7 @@ static const ObjetCombat OBJETS[] = {
     { "Ration du rempart", 35, 0, false, false }, // v0.23 : Bastion des Remparts
     { "Datte dorée", 40, 0, false, false },       // v0.23 : Ruines du Sablier
     { "Fiole d'Angel", 30, 8, false, false },     // v0.26 : laboratoire d'Angel
+    { "Plume de vent", 50, 12, false, false },    // v0.31 : Archipel Suspendu
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

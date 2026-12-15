@@ -1,0 +1,50 @@
+# Chapitre 2 — Dimension 1 — Port des Vents : 10. Le Port des Vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Port des Vents ; 10 ; 11
+lieu: Archipel Suspendu — Port des Vents
+theme archipel
+exterieur
+ambiance poussiere
+entree place 10 1 bas
+sortie 9 0 dim1_place port
+sortie 10 0 dim1_place port
+entree brume 10 20 haut
+sortie 9 21 dim1_brume port
+sortie 10 21 dim1_brume port
+entree spirale 28 11 gauche
+sortie 29 10 dim1_spirale port
+sortie 29 11 dim1_spirale port
+si girouettes_ok tuile 18 11 =
+si girouettes_ok tuile 19 11 =
+si girouettes_ok tuile 20 11 =
+si girouettes_ok tuile 21 11 =
+si girouettes_ok tuile 18 12 =
+si girouettes_ok tuile 19 12 =
+si girouettes_ok tuile 20 12 =
+si girouettes_ok tuile 21 12 =
+pnj passeur P_HABITANT 13 8 droite parler d1_passeur
+panneau 15 13 d1_grand_pont
+
+== grille
+~~~~~~~~~,,~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~==~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~==~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~==~~~~~~~~~~~~~~~~~~~
+~~~~~,p,,==~~~~~~~~~~~~~~~~~~~
+~~~~,,,,,::,aA,,,a~~~~~~~~~~~~
+~~~,AhA,,::,.Aa,,,~~~~~~~Aa~~~
+~~~,,.a,,::,,,,,,p~~~~~~l,A,~~
+~~~,,,,f,::,,,,.,,,~~~~,,A,l~~
+~~~,A,,,,::,,,,,,,~~~~~,,,,,~~
+~~.Aa,,,.::,,l,,,,~~~~~,,:::=,
+~~,,,a,,,::l,a.,,,~~~~,f,:::=,
+~~~,,,,,,::.,,,,,,~~~~,,,,,,,~
+~~~,f,,,f::,,,,p,,~~~~,,,,,,~~
+~~~~,,,,,::,.,,,,l~~~~~,,,,,~~
+~~~~~,,,,::.,.,,,~~~~~~~~,,,~~
+~~~~~~,,,::,,,,~~~~~~~~~~~,~~~
+~~~~~~,,,::,,.~~~~~~~~~~~~~~~~
+~~~~~~~,,::,a~~~~~~~~~~~~~~~~~
+~~~~~~~,,::,,~~~~~~~~~~~~~~~~~
+~~~~~~~~,::,~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,~~~~~~~~~~~~~~~~~~~

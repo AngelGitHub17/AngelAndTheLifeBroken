@@ -1,0 +1,33 @@
+# Chapitre 2 — Dimension 1 — Terrasse de la Doyenne : 9. La Terrasse de la Doyenne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Terrasse de la Doyenne ; 13 ; 10
+lieu: Archipel Suspendu — Terrasse de la Doyenne
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_doyenne_ev
+entree place 13 16 haut
+sortie 12 17 dim1_place doyenne
+sortie 13 17 dim1_place doyenne
+pnj doyenne P_HABITANT 13 7 bas parler d1_doyenne_parle
+panneau 13 5 d1_nid_doyenne
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,,,~~~~~~~
+~~~~~~~~~~~,,,,,,,,.~~~~~~
+~~~~~~~~,,l,,n,,,,,,,~~~~~
+~~~~,,ah,,,,,,,a,,,,p~~~~~
+~~~,p,,,,,,,,,,l,,,,,,~~~~
+~~~,l,,,,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,fA::,.,,,p,,,~~~
+~~~,,,,,,,p,::l,,,,.,,,~~~
+~~~ap.,,,,..::.,,,,,,,~~~~
+~~~~,,.,,.,,::,,,,p,f,~~~~
+~~~~~,,f,,,,::,a,.a,,~~~~~
+~~~~~~~~~~~~::,,,,A,,~~~~~
+~~~~~~~~~~~~==,pA,A,~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -190,3 +190,7 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 - **Heures figées II** : tourner (22,4), (14,4), (14,12) et (4,12) ; le miroir (18,9) ne sert à rien.
 - **Dernière question** : « je passe sans jamais revenir… » → **Le temps**.
 - **Heures figées III** : d'abord charger le **condensateur** (à l'est de la salle des sabliers). Ensuite, tourner (17,17), (17,10), (6,10) et (6,4) ; le miroir (10,14) ne sert à rien.
+
+## Chapitre 2 — Dimension 1, l'Archipel Suspendu (v0.31)
+- **Les quatre girouettes** (Îles basses, sous le Port des Vents) : **Soren** brise le rocher (Île du Rocher), **Léo** allume le fanal (Île du Fanal), **Élina** soigne la source (Île de la Source), **Kaël** relie les portails puis on examine la girouette (Île coupée). Les quatre ensemble déploient le **grand pont** du Port vers la Spirale.
+- **Les trois courants** (Jardin des Courants, au nord des moulins) : **Elior** relève le bouclier au pupitre (Couloir des rafales), **Seth** attire l'oiseau d'ombre hors du nid (Volières), **Noam** apaise l'ombre perdue (Bosquet des ombres). Les trois ensemble ouvrent le pont de la **Porte du Nid**.

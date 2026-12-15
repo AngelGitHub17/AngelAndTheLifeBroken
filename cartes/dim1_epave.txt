@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 1 — Épave volante : 14. L'Épave volante
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Épave volante ; 13 ; 9
+lieu: Archipel Suspendu — Épave volante
+theme archipel
+exterieur
+ambiance poussiere
+entree brume 13 1 bas
+sortie 12 0 dim1_brume epave
+sortie 13 0 dim1_brume epave
+entree ile_source 13 16 haut
+sortie 12 17 dim1_ile_source epave
+sortie 13 17 dim1_ile_source epave
+entree ile_coupee 1 9 droite
+sortie 0 8 dim1_ile_coupee epave
+sortie 0 9 dim1_ile_coupee epave
+panneau 13 6 d1_epave
+coffre d1_c_epave 19 11 d1_coffre Plume de vent
+rencontre 7 11 d1_plumes
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~,,::,a,,~~~~~~~~
+~~~~~,,,,,,,::,,f,,,.,,~~~
+~~~,,.,,,,,,xxxf,f,,,,,a~~
+~~,,,,,,f,,,::,,,,,,.,,A,~
+,=::::::::::::,,,f,,,,,,~~
+,==:::::::::::,,f,,,,,,~~~
+~~~~~,,,,f,,::,,,,,,,,~~~~
+~~~~~~,,,,,,::,,,.,c,~~~~~
+~~~~~~~,,f,,::,,,,,,,~~~~~
+~~~~~~~.,A,,::,,,,,,,~~~~~
+~~~~~~~~.,,,::,,a,,,~~~~~~
+~~~~~~~~~~,,::,,,,~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

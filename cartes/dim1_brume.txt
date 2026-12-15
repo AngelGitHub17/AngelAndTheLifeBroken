@@ -1,0 +1,44 @@
+# Chapitre 2 — Dimension 1 — Brumes basses : 11. Les Brumes basses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Brumes basses ; 14 ; 10
+lieu: Archipel Suspendu — Brumes basses
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_brume_ev
+entree port 14 1 bas
+sortie 13 0 dim1_port brume
+sortie 14 0 dim1_port brume
+entree ile_roc 1 10 droite
+sortie 0 9 dim1_ile_roc brume
+sortie 0 10 dim1_ile_roc brume
+entree ile_feu 26 10 gauche
+sortie 27 9 dim1_ile_feu brume
+sortie 27 10 dim1_ile_feu brume
+entree epave 14 18 haut
+sortie 13 19 dim1_epave brume
+sortie 14 19 dim1_epave brume
+rencontre 9 12 d1_plumes
+rencontre 19 7 d1_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~::,,r,~~~~~~~~~
+~~~~~,,,,aa,,::,,,,,,~~~~~~~
+~~~~,.,,,,.,,::,,,,,,,,~~~~~
+~~~~,,,,r,,,,::,.,,,,r,A,~~~
+~~~~,,a.,,.,.::A.,,,,,,,,,~~
+,====:::::::::::::::::::::=,
+,=====::::::::::::::::::::=,
+~~~~~~,,,,,,.::f.Aa,,,l,,~~~
+~~~~~~,,,,,fa::,,r,,.,,~~~~~
+~~~~~~l,,,,.,::.,,,,,~~~~~~~
+~~~~~~~,,,,,,::..,,,,~~~~~~~
+~~~~~~~,,,,a,::,,,l.~~~~~~~~
+~~~~~~~~~.,.,::,,,.,~~~~~~~~
+~~~~~~~~~~~~,::,,,.~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

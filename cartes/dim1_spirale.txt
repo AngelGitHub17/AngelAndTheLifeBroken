@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Pied de la Spirale : 23. Le Pied de la Spirale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Pied de la Spirale ; 13 ; 12
+lieu: Archipel Suspendu — Pied de la Spirale
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_spirale_ev
+entree port 1 10 droite
+sortie 0 9 dim1_port spirale
+sortie 0 10 dim1_port spirale
+entree marches 13 1 bas
+sortie 12 0 dim1_marches spirale
+sortie 13 0 dim1_marches spirale
+rencontre 13 6 d1_mix
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~,::,~~~~~~~~~~~
+~~~~~~~~~~,,::,f,~~~~~~~~~
+~~~~~~~~~,,,::,,,~~~~~~~~~
+~~~~~~~~f,.,::,,A,~~~~~~~~
+~~~~~~r..,,,::,,a,,~~~~~~~
+~~~~~,A,,,,,::,.,l,a,l~~~~
+~~~~,f,,,.,A::,,,,,,,,.~~~
+,===::::::::::,AA,,,,,..~~
+,===::::::::::,,,,,A,.,,~~
+~~~~,,,,l,,aa,,,fA,,,a,,~~
+~~~~,,A,f,.,,,,,,,.,,,,a~~
+~~~~,,,.,,,,,,,,,a,f.,,~~~
+~~~~,,,,.,,,,,,a,f.,f,,~~~
+~~~~,,,,,,.Af,raA,,,a.~~~~
+~~~~~,,.,,,,~~~~,,,l~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

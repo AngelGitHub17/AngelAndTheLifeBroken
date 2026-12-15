@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 1 — Île du Seuil : 1. La Porte d'arrivée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Île du Seuil ; 13 ; 10
+lieu: Archipel Suspendu — Île du Seuil
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_arrivee
+entree falaise 24 10 gauche
+sortie 25 9 dim1_falaise porte
+sortie 25 10 dim1_falaise porte
+entree machine 13 10 haut
+si_pas d1_chaos_parti pnj chaos P_CHAOS 13 6 bas parler d1_chaos_parle
+panneau 6 7 d1_porte_reste
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,a,.,,A,,,~~~~~~~~~
+~~~~~rf,,,,,,,,,a,,~~~~~~~
+~~~~~,,,,,,,,,,,,a,a,~~~~~
+~~~~~,{,,..,,,,a,,,.,,~~~~
+~~~~~,,,,,,,f,,,,,,,,,,~~~
+~~~~~~f,.,a,,:::::::::::=,
+~~~~~~l,,,,,,:::::::::::=,
+~~~~~~,r,,,.,,,,f,,,,,,,~~
+~~~~~~,,,,,,,.,.a,,,,,r~~~
+~~~~~~,,,,a,,,,.,.,f,~~~~~
+~~~~~~.,,,,,,,,,A,~~~~~~~~
+~~~~~~~f,,.,,.,,,,~~~~~~~~
+~~~~~~~~Afa,,,,,,~~~~~~~~~
+~~~~~~~~~~,,,,a,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

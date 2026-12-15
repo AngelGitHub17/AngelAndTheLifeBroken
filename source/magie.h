@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include "gen/gfx_personnages.h"
 
-typedef enum { SORT_AUCUN = -1, SORT_DEMONIAQUE, SORT_ANGELIQUE, SORT_SOIN, SORT_INTERDIT } CategorieSort;
+typedef enum { SORT_AUCUN = -1, SORT_DEMONIAQUE, SORT_ANGELIQUE, SORT_SOIN, SORT_INTERDIT, SORT_NOX } CategorieSort;
 
 // "rouge", "orange", "vert", "noir" (ou demoniaque, angelique, soin, interdite)
 CategorieSort magie_categorie(const char *nom);

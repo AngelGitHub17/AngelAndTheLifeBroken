@@ -4,11 +4,12 @@
 #include "graphismes.h"
 
 // Couleur de chaque catégorie de sort
-static const u8 COULEURS[4][3] = {
+static const u8 COULEURS[5][3] = {
     { 232, 28, 36 },    // démoniaque : rouge
     { 250, 140, 28 },   // angélique : orange
     { 60, 212, 90 },    // soin : vert
     { 26, 20, 32 },     // interdite : noir
+    { 160, 70, 235 },   // v0.31 : la magie de Nox est violette (DidiKaria)
 };
 
 // Catégorie de la couleur NATURELLE des yeux (d'après les fiches), sinon aucune
@@ -35,6 +36,8 @@ CategorieSort magie_categorie(const char *n)
         return SORT_SOIN;
     if (!strcmp(n, "noir") || !strcmp(n, "interdite") || !strcmp(n, "interdit"))
         return SORT_INTERDIT;
+    if (!strcmp(n, "violet") || !strcmp(n, "nox"))
+        return SORT_NOX;
     return SORT_AUCUN;
 }
 

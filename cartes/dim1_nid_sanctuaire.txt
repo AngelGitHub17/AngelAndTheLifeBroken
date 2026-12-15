@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 1 — Sanctuaire du Nid : 29. Le Sanctuaire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Sanctuaire ; 12 ; 10
+lieu: Archipel Suspendu — Sanctuaire du Nid
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_sanct_ev
+entree nid_parvis 12 16 haut
+sortie 11 17 dim1_nid_parvis nid_sanctuaire
+sortie 12 17 dim1_nid_parvis nid_sanctuaire
+entree nid_coeur 12 1 bas
+sortie 11 0 dim1_nid_coeur nid_sanctuaire
+sortie 12 0 dim1_nid_coeur nid_sanctuaire
+panneau 12 5 d1_sanctuaire
+si_pas d1_fini pnj chaos P_CHAOS 15 8 gauche parler d1_chaos_sanct
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~,,,::,,,,,,,~~~~
+~~~~~~,,,,,:{,,.,,,,,,~~
+~~~~,,.,,.,::,,,,,,,,,~~
+~~~A,,,,lfr::,,,,A,,,,~~
+~~,.,,,,.A,::,,,,,,rf~~~
+~~,aA,,,,,,::,,,,,,,~~~~
+~~~,fa,,,,,::,,,,,,,~~~~
+~~~~~,,,,,,::,,,,,,,~~~~
+~~~~~~~,,,,::,,,f,,,~~~~
+~~~~~~~,,,,::,,,,,,~~~~~
+~~~~~~~~,,,::,,,al~~~~~~
+~~~~~~~~~,,::,,~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 1 — Sommet des Courants : 22. Le Sommet des Courants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Sommet des Courants ; 14 ; 10
+lieu: Archipel Suspendu — Sommet des Courants
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_sommet_ev
+entree serre 1 10 droite
+sortie 0 9 dim1_serre sommet
+sortie 0 10 dim1_serre sommet
+si_pas d1_sommet_vu pnj chaos P_CHAOS 19 8 gauche parler d1_chaos_sommet
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,~~~~~~~~~~~~~
+~~~~~~~~~~,,,,,,,~~~~~~~~~~~
+~~~~~~~~~,f,,,,Ar,~~~~~~~~~~
+~~~~~~~~~,,,,r,,l,,~~~~~~~~~
+~~~~~~~~,,,,,,,,..,,,,~~~~~~
+~~~~~~~,,,,,.,,,,,,,,a,~~~~~
+~~~~~~.,,,,.,,,,,,,,,,,,~~~~
+,====::::::::::,,A,,,,,,~~~~
+,===:::::::::::,,,,,,.,,~~~~
+~~~~,f,,,,,,,,,,,A.,,,,,,~~~
+~~~~~,,,,,l,l,,Af,,,a,,,.~~~
+~~~~~,l,,,f,,,,,,l,,,,,,A~~~
+~~~~~~,,,,,a,,,,A,,,.A,,~~~~
+~~~~~~,,,,,f,,A,,l,,,f,.~~~~
+~~~~~~~,A,,,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

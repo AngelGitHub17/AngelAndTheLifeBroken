@@ -1,0 +1,33 @@
+# Chapitre 2 — Dimension 1 — Île de la Source : 15. L'Île de la Source
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Île de la Source ; 12 ; 10
+lieu: Archipel Suspendu — Île de la Source
+theme archipel
+exterieur
+ambiance poussiere
+entree epave 12 1 bas
+sortie 11 0 dim1_epave ile_source
+sortie 12 0 dim1_epave ile_source
+source d1src 9 8 d1_g_source
+panneau 12 6 d1_girouette_cassee
+pnj plume P_HABITANT 15 9 gauche parler d1_plume_blesse
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~,::,,,~~~~~~~~
+~~~~~~~,,,,::,,,,~~~~~~~
+~~~~~~,a,,,::,.,l,~~~~~~
+~~~~~,,,,a,:G,,,,,~~~~~~
+~~~~~,,a,,,::,,,,,,,~~~~
+~~~~~,,,,{,::,,,,Aa,aA~~
+~~~~~,.,,,,::,,,,,,,,,,~
+~~~~,,,,,,,,a,,,,,A,,,,~
+~~~,,,,a,,,,,,,,,,,,,,~~
+~~~.,,,,,,,,,,,,,,,,,~~~
+~~~,,,,f,,,,A,,,,,.~~~~~
+~~~~~~,,,,,.,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

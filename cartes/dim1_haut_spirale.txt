@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Haut de la Spirale : 27. Le Haut de la Spirale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Haut de la Spirale ; 13 ; 12
+lieu: Archipel Suspendu — Haut de la Spirale
+theme archipel
+exterieur
+ambiance poussiere
+entree porte_nid 13 18 haut
+sortie 12 19 dim1_porte_nid haut_spirale
+sortie 13 19 dim1_porte_nid haut_spirale
+entree nid_parvis 13 1 bas
+sortie 12 0 dim1_nid_parvis haut_spirale
+sortie 13 0 dim1_nid_parvis haut_spirale
+rencontre 13 7 d1_plumes
+rencontre 8 12 d1_rafales
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~,a,::,~~~~~~~~~~~
+~~~~~~~~,r,,::,,~~~~~~~~~~
+~~~~~~,,,,,,::,,,~~~~~~~~~
+~~~~~f,,.f,,::,,.,,.~~~~~~
+~~~~,a,,,,,,::,r,,,,,,,.~~
+~~~~,,A,r,,,::,a,,,,,,,,r~
+~~~~a,,,,fAA::a,,,.,..,,f~
+~~~~~,,,,,,,::,,,,,,,,,,A~
+~~~~~,,,,,,f::,,,,,..,,,~~
+~~~~~,,,,,,a::,.,,.,,,,~~~
+~~~~~ll,,,,,::.,f,,,,,~~~~
+~~~~~,a.ra,,::,,,.,,,~~~~~
+~~~~~f,,,,,,::,,f,l,~~~~~~
+~~~~~.A.,,,,::,.,~~~~~~~~~
+~~~~~~~,,.,~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

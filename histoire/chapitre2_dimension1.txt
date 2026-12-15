@@ -1,0 +1,288 @@
+# Chapitre 2 — Dimension 1 : l'Archipel Suspendu (30 cartes)
+# De DidiKaria : dès l'arrivée dans la première dimension, Nox contrôle Chaos ; il le fait avec
+# ses propres pouvoirs ; la magie de Nox est violette (les yeux de Chaos deviennent violets).
+# Les thèmes des cinq dimensions ont été validés. Tout le reste : PROPOSITION.
+
+# --- L'arrivée : Nox prend le contrôle de Chaos ---------------------------------------------
+== d1_arrivee
+[] La lumière de la machine s'éteint. Sous leurs pieds, de l'herbe. Autour d'eux, rien : le ciel, partout.
+[] Des îles flottent dans l'air, reliées par des ponts de nuages. Le vent sent la pluie et les fleurs.
+[Kaël|surpris] On… on est dans une autre dimension. Pour de vrai.
+[Élina|sourire] C'est magnifique…
+[Léo] Personne ne regarde en bas. D'accord ? Personne.
+
+== d1_chaos_1
+[Xavier] Chaos ? Tu es là ?
+[] Chaos est un peu plus loin, dos à eux, immobile au bord de l'île.
+[Chaos] …
+[Elior] Chaos. Réponds.
+[] Il se retourne lentement.
+
+== d1_chaos_controle
+[] Les yeux de Chaos ont pris une couleur violette. La couleur de la magie de Nox.
+[Chaos] Merci.
+[] Deux voix parlent en même temps. Celle de Chaos, et une autre, plus froide, par-dessous.
+[Voix de Nox] Merci de m'avoir ouvert la porte.
+
+== d1_chaos_2
+[Seth|colere] Nox.
+[Seth] Cette magie violette… C'est la sienne. Il est dans sa tête.
+[Voix de Nox] Ce garçon m'entendait depuis des jours. Il a résisté. Plus longtemps que je ne pensais.
+[Voix de Nox] Mais mes pouvoirs ne demandent pas la permission.
+[Elior|colere] Rends-le-nous !
+[Chaos] « Rends-le-nous »… C'est mignon. Venez le chercher, alors.
+[Voix de Nox] Cette dimension tient en l'air grâce à une seule pierre. Je vais la lui prendre.
+[] Un éclair violet. Chaos a disparu.
+
+== d1_apres
+[] Au loin, une île se détache et tombe lentement à travers les nuages.
+[Noam] …Les îles tombent.
+[Xavier] Il s'en prend à quelque chose qui garde tout ça en l'air.
+[Kaël] Et la porte de la machine s'est refermée derrière nous.
+[Xavier] Alors on avance. On retrouve Chaos, et on trouve le chemin du retour. Ensemble.
+[] (La partie a été sauvegardée.)
+
+== d1_chaos_parle
+[Chaos] …
+
+== d1_porte_reste
+[] Une pierre posée là où la porte s'est ouverte. Elle est tiède. Plus aucune lumière ne passe.
+
+# --- Le Belvédère : Aëlle ----------------------------------------------------------------------
+== d1_aelle_rencontre
+[] Une jeune femme au long manteau à plumes atterrit devant vous, en planant.
+[Aëlle] Vous ! Vous n'êtes pas d'ici. Vous êtes arrivés en même temps que l'homme aux yeux violets ?
+[Xavier] C'est notre ami. Quelqu'un le contrôle. Il s'appelle Chaos.
+[Aëlle] Il est passé au-dessus du bourg comme une tempête. Il allait vers le Nid du Vent.
+[Aëlle] Je m'appelle Aëlle. Je suis messagère des Ailés. Venez, la Doyenne voudra vous voir.
+
+== d1_aelle_belvedere
+[Aëlle] Le Bourg-des-Vents est au sud. Suivez le chemin, et ne vous approchez pas trop du bord.
+
+# --- Le Bourg-des-Vents ---------------------------------------------------------------------------
+== d1_garde
+[Habitant] Des visiteurs ? Ça n'arrive jamais. Enfin, à part l'homme violet de ce matin. Ça fait deux fois dans la même journée.
+
+== d1_place
+[] La Place des Vents. Des maisons rondes, des rubans qui claquent au vent, et une grande girouette au milieu, immobile.
+[Aëlle] D'habitude, elle tourne sans arrêt. Depuis ce matin, plus rien. Le vent s'est arrêté.
+[Élina] Et sans vent… ?
+[Aëlle] Sans vent, les îles tombent.
+
+== d1_girouette_place
+[] La grande girouette de la place. Elle ne bouge plus. Sur son socle : « Quand les quatre petites tournent, la grande tourne aussi. »
+
+== d1_enfant
+[Plume] Vous avez vu ? Une île est tombée ! Ma tante habitait dessus ! Enfin, elle habite toujours sur l'île, mais l'île est plus bas maintenant.
+
+== d1_ancien
+[Habitant] Le vent vient du Nid, tout en haut de la Spirale. La pierre de vent souffle, et les girouettes le répartissent. Si quelqu'un a touché à la pierre…
+
+== d1_marchande
+[Habitante] Plumes, rubans, cerfs-volants ! Enfin… je vendrais mieux s'il y avait du vent.
+
+== d1_tisseur
+[Habitant] Je tisse les capes-ailes. Avec une bonne cape, on plane d'une île à l'autre. Sans vent, on plane… vers le bas.
+
+== d1_etal
+[] Un étal de cerfs-volants aux couleurs vives. Ils pendent, immobiles.
+
+== d1_moulin
+[] Un moulin des Ailés. Ses ailes de toile sont arrêtées. Sur la porte : « Fermé faute de vent. »
+
+== d1_meunier
+[Habitant] Mes moulins pompent l'eau des nuages. Sans vent, plus d'eau. Sans eau, plus de jardins. Vous voyez le problème.
+[Habitant] Le Jardin des Courants est au nord. C'est là que le vent se repose, d'habitude.
+
+# --- La Doyenne ---------------------------------------------------------------------------------
+== d1_doyenne
+[] Sur une terrasse au bord du vide, une vieille femme est assise près d'un grand nid. Ses ailes de tissu sont pliées sur ses épaules.
+[Doyenne Céleste] Aëlle m'a parlé de vous. Des voyageurs d'une autre dimension, et un ami qui n'est plus lui-même.
+[Doyenne Céleste] Celui qui le contrôle veut notre pierre de vent. Elle est au Nid, en haut de la Spirale.
+[Doyenne Céleste] Pour monter là-haut, il faut le grand pont du Port. Il ne s'ouvre que si le vent souffle dans les quatre girouettes des Îles basses.
+[Xavier] Et les Îles basses ?
+[Doyenne Céleste] Ce sont celles qui sont déjà tombées. Elles flottent sous les nuages. Pour l'instant.
+[Doyenne Céleste] Et le Nid lui-même est fermé. Seul le souffle des Courants peut ouvrir sa porte.
+[Elior] Les girouettes, puis les Courants. Et ensuite, Chaos.
+
+== d1_doyenne_parle
+[Doyenne Céleste] Les quatre girouettes des Îles basses, puis les trois souffles du Jardin des Courants. Ensuite, le Nid.
+[Doyenne Céleste] Votre ami se bat encore, je crois. Quand le vent passe près de lui, il a l'air triste.
+
+== d1_nid_doyenne
+[] Le grand nid de la Doyenne. Dedans, des lettres, des plumes, et un petit cerf-volant d'enfant.
+
+# --- Le Port des Vents ---------------------------------------------------------------------------
+== d1_passeur
+[Habitant] Le grand pont vers la Spirale est replié. Il ne se déploie que si le vent souffle dans les quatre girouettes d'en bas.
+[Habitant] Pour descendre aux Îles basses, prenez la passerelle au sud.
+
+== d1_grand_pont
+[] Le mécanisme du grand pont. Quatre petites girouettes de métal, une par île. Elles attendent le vent.
+
+== d1_girouettes_ok
+[] Partout dans l'archipel, les girouettes se mettent à tourner. Le vent revient !
+[] Au Port des Vents, le grand pont de nuages s'est déployé vers la Spirale.
+[Aëlle] Vous avez réussi ! Le grand pont est ouvert !
+
+# --- Les Îles basses : quatre girouettes ---------------------------------------------------------
+== d1_brume
+[] Sous les nuages, les îles tombées flottent dans une brume épaisse. Il fait plus froid, plus sombre.
+[Noam] Ici, tout est silencieux.
+[Soren] Quatre îles, quatre girouettes. On s'en occupe.
+
+== d1_girouette_cassee
+[] Une girouette des Îles basses. Elle est arrêtée. Il faut trouver ce qui l'empêche de tourner.
+
+== d1_girouette_roc
+[] Le rocher qui bloquait la girouette vole en éclats. Elle se remet à tourner.
+[Soren|sourire] Une.
+
+== d1_girouette_feu
+[] Le fanal s'allume. Sa chaleur fait monter l'air, et la girouette repart.
+[Léo|sourire] Le feu, c'est aussi du vent. En quelque sorte.
+
+== d1_girouette_source
+[] L'eau de la source reprend vie, et la girouette, nettoyée de sa poussière d'ombre, se remet à tourner.
+[Élina] Elle était juste… malade. Comme le reste.
+
+== d1_girouette_portail
+[] Kaël donne un petit coup sur la girouette. Elle grince, puis se met à tourner.
+[Kaël|sourire] Il fallait juste quelqu'un d'assez malin pour venir jusqu'ici.
+
+== d1_epave
+[] L'épave d'un bateau volant des Ailés. Sa voile est déchirée. Sur la coque, un nom : « La Brise ».
+
+== d1_coffre
+[] Une plume argentée, légère et tiède : une Plume de vent. Elle donne de l'énergie à celui qui la tient.
+
+== d1_plume_blesse
+[Habitant] Aïe… Je suis tombé avec l'île. Mon aile est abîmée. La source pourrait m'aider, si elle coulait encore.
+
+== d1_passerelle
+[] La passerelle vers la petite île est cassée. Il faudrait un autre moyen de passer.
+
+# --- Le Jardin des Courants ----------------------------------------------------------------------
+== d1_courants
+[] Le Jardin des Courants. Ici, d'habitude, le vent se repose entre deux voyages.
+[] Mais des formes d'ombre violettes tournent dans l'air, et les courants sont bloqués.
+[Seth] La magie de Nox. Elle étouffe le vent.
+
+== d1_rafale_panneau
+[] Un panneau : « Couloir des rafales. Ne traversez pas sans protection. »
+
+== d1_courant_egide
+[] Le bouclier d'Elior repousse la rafale d'ombre. Un courant d'air pur se libère, et un pont de nuages se forme au nord.
+[Elior] Passez. Je tiens.
+
+== d1_courant_provoc
+[] L'oiseau d'ombre poursuit Seth, se prend dans le vent et se dissout. Un pont de nuages se forme.
+[Seth] Il était plus bête que les automates d'Angel.
+
+== d1_courant_ombre
+[] L'ombre perdue s'apaise. Elle s'élève doucement, et un pont de nuages se forme vers le nord.
+[Noam] Elle avait peur du vent. Maintenant, elle est le vent.
+
+== d1_courants_ok
+[] Les trois courants sont libres. Un grand souffle monte vers le haut de la Spirale.
+[Aëlle] Le souffle des Courants ! La porte du Nid peut s'ouvrir, maintenant.
+
+== d1_petit_aile
+[Habitant] Mon ombre a eu peur et elle est partie toute seule. Vous pouvez la ramener ? Elle est gentille, je vous promets.
+
+== d1_serre_note
+[] Un carnet de jardinier : « Les fleurs du vent ne poussent que si elles entendent la girouette. Ce matin, elles se sont toutes fermées. »
+
+== d1_jardiniere
+[Habitante] Mes fleurs ont fermé leurs pétales quand l'homme violet est passé au-dessus de la serre.
+[Habitante] Mais il s'est arrêté, un instant. Il a regardé les fleurs, comme s'il essayait de se souvenir de quelque chose.
+
+== d1_sommet
+[] Au Sommet des Courants, Chaos vous attend, assis au bord du vide.
+[Chaos] Vous êtes lents. Il m'avait prévenu que vous seriez lents.
+[Elior] Chaos, écoute-moi. Ce n'est pas toi.
+[Chaos] …
+[] Pendant une seconde, ses yeux redeviennent noirs.
+[Chaos] Elior. Partez. Il… il veut que vous me suiviez. Ne…
+[] Le violet revient d'un coup.
+[Voix de Nox] Il parle trop.
+[] Chaos disparaît dans un tourbillon violet.
+[Élina|inquiet] Il est encore là, dedans. Il se bat.
+[Xavier] Alors on se bat avec lui.
+
+== d1_chaos_sommet
+[Chaos] …
+
+# --- La Spirale et le Nid ------------------------------------------------------------------------
+== d1_spirale
+[] La Spirale : une montagne de petites îles, posées les unes au-dessus des autres jusqu'aux nuages.
+[] Tout en haut, on devine le Nid du Vent, entouré d'une lueur violette.
+[Kaël] Il est là-haut.
+
+== d1_corniche
+[Chaos] Vous montez toujours ? C'est courageux. Inutile, mais courageux.
+[Léo|colere] Rends-nous notre ami !
+[Chaos|sourire] « Notre ami. » Vous le connaissez depuis combien de temps ? Quelques jours ?
+[Seth] Assez pour savoir qu'il ne parle pas comme ça.
+[Voix de Nox] Montez. Je vous attends au Nid. Je vous ai préparé quelqu'un.
+[] Un éclair violet. Il est parti.
+
+== d1_chaos_corniche
+[Chaos] …
+
+== d1_porte_nid
+[] La porte du Nid. Une plaque : « Je ne m'ouvre qu'au souffle des Courants. »
+[] Un pont de nuages ne pourra se former qu'une fois les trois courants libérés.
+
+== d1_parvis
+[] Le Parvis du Nid. Des lanternes de verre bordent le chemin. Le vent hurle autour, sans pouvoir entrer.
+[Aëlle] Je ne peux pas aller plus loin. La pierre m'empêcherait de repartir. Je vous attends ici.
+[Aëlle] Ramenez-nous le vent. Et votre ami.
+
+== d1_sanct
+[] Le Sanctuaire. Au centre, un socle vide.
+[Chaos] Ah. Vous voilà.
+[Chaos] La pierre est dans la salle suivante. Avec un… invité.
+[Voix de Nox] Une forme née de ma magie. Je l'ai appelée le Héraut. Elle va vous expliquer pourquoi vous auriez dû rester chez vous.
+[Elior] Et toi ?
+[Chaos|sourire] Moi ? Je regarde. Vous avez besoin d'entraînement, non ?
+[] Elior se fige. C'est exactement ce que disait Chaos, avant.
+
+== d1_chaos_sanct
+[Chaos] Allez-y. Je ne vais nulle part. Pas encore.
+
+== d1_sanctuaire
+[] Le socle du Sanctuaire. Une inscription : « Ici dort le vent quand le Nid se repose. »
+
+== d1_pierre
+[] Derrière le Héraut d'ombre, la pierre de vent flotte au-dessus de son socle. Elle est couverte d'une lueur violette.
+
+== d1_pierre_apres
+[] La pierre de vent tourne doucement sur son socle. Tout l'archipel respire.
+
+== d1_heraut_vaincu
+[] Le Héraut d'ombre se déchire comme un drap dans la tempête, et disparaît.
+[] La lueur violette quitte la pierre de vent.
+
+== d1_pierre_rendue
+[] La pierre de vent se remet à tourner. Un souffle immense part du Nid et traverse tout l'archipel.
+[] Partout, les îles tombées remontent lentement vers la lumière.
+
+== d1_chaos_fuite
+[] Chaos est là, au bord du Nid. Derrière lui, une porte de lumière vient de s'ouvrir dans le ciel.
+[Chaos] Bien joué. Vraiment.
+[Voix de Nox] Une dimension de sauvée. Il en reste quatre. Et à chaque fois, il sera un peu plus à moi.
+[Elior] Chaos !
+[Chaos] …Suivez-moi. Pas pour lui. Pour moi.
+[] Il franchit la porte. Elle reste ouverte derrière lui.
+[Xavier] La deuxième dimension.
+[Seth] Il nous a demandé de le suivre. Lui. Pas Nox.
+[Elior] Alors on le suit.
+
+== d1_fin_version
+[] L'Archipel Suspendu est sauvé. La porte vers la deuxième dimension, la Forêt de Verre, est ouverte.
+[] (La deuxième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== d1_aelle_fin
+[Aëlle] Le vent est revenu. Les îles remontent. Je ne sais pas comment vous remercier.
+[Aëlle] Partez sauver votre ami. Et si un jour vous repassez par ici, il y aura toujours une cape-aile pour vous.

@@ -238,6 +238,38 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_ARCHIPEL) {      // v0.31 : l'Archipel Suspendu (dimension 1)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '%' && h != '=' && h != 'x') return T_K_FALAISE;
+            return variante(x, y, 5) ? T_K_CIEL_1 : T_K_CIEL_2;
+        }
+        case '%': return T_K_COURANT;
+        case ',': return variante(x, y, 4) ? T_K_HERBE_1 : T_K_HERBE_2;
+        case '.': return T_K_HERBE_FLEURS;
+        case 'f': return T_K_FLEURS;
+        case ':': return T_K_CHEMIN;
+        case '=': return T_K_PONT_NUAGE;
+        case 'x': return T_K_PONT_BOIS;
+        case 'A': return T_K_ARBRE;
+        case 'a': return T_K_ARBUSTE;
+        case 'r': return T_K_ROCHER;
+        case 'h': return T_K_HUTTE;
+        case 'W': return T_K_MOULIN;
+        case 'n': return T_K_NID;
+        case 'l': return T_K_LANTERNE;
+        case 'p': return T_K_POTEAU;
+        case '{': return T_K_SOCLE;
+        case '}': return T_K_ETAL;
+        case 'G': return T_K_GIROUETTE;
+        case 'm': return T_K_DALLE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_K_MUR_DESSUS : T_K_MUR_FACE;
+        }
+        }
+    }
     if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
         bool v = faisceau[y][x] == 2;
         if (ora) return v ? T_O_ARC_V : T_O_ARC_H;      // v0.22 : arc électrique
@@ -764,7 +796,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
+    if (carte.theme == THEME_ARCHIPEL && (ch == '~' || ch == '%')) c = COUL(130, 180, 235);   // v0.31 : ciel
+    else if (carte.theme == THEME_ARCHIPEL && (ch == '=' || ch == 'x')) c = COUL(245, 245, 255);
+    else if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
     else if (lab && ch == '%') c = COUL(70, 150, 220);                       // v0.27 : eau
     else if (lab && strchr("TdlbvrgnZuzo|", ch)) c = COUL(120, 96, 80);      // v0.30 : mobilier
     else if (lab && (ch == '/' || ch == '\\')) c = COUL(200, 240, 255);    // miroirs

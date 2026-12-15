@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Entrée des Courants : 17. L'Entrée des Courants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Entrée des Courants ; 13 ; 12
+lieu: Archipel Suspendu — Entrée des Courants
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_courants_ev
+entree moulins 13 18 haut
+sortie 12 19 dim1_moulins courants
+sortie 13 19 dim1_moulins courants
+entree rafales 13 1 bas
+sortie 12 0 dim1_rafales courants
+sortie 13 0 dim1_rafales courants
+rencontre 18 8 d1_rafales
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~,::,l,,l~~~~~~~
+~~~~~~~~~rA,::,,,,,,,,~~~~
+~~~~a,,,,,,,::,,,,,.,,,~~~
+~~,,,,ff,,f,::,,,,,,,,,f~~
+~~,,,,,,,,,,::,,,,,,aA.,~~
+~~,,,.,,,,,,::,f,,,,,,a~~~
+~~a,,,,l,.,,::,f,.,,,,~~~~
+~~~~,A,A,,,,::a,,,,,,~~~~~
+~~~~~a,,.,.,::a,,,,a,~~~~~
+~~~~~~,,,,,.::,,,,a,f~~~~~
+~~~~~~~a,,,.::,,,.,,l~~~~~
+~~~~~~~,,,,,::,,,,,,,~~~~~
+~~~~~~~~~fa,::,,,,,,.~~~~~
+~~~~~~~~~~~~=:,rf,a~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

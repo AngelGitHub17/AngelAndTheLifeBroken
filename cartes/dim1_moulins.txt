@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Colline des moulins : 8. La Colline des moulins
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Colline des moulins ; 14 ; 10
+lieu: Archipel Suspendu — Colline des moulins
+theme archipel
+exterieur
+ambiance poussiere
+entree marche 1 10 droite
+sortie 0 9 dim1_marche moulins
+sortie 0 10 dim1_marche moulins
+entree courants 14 1 bas
+sortie 13 0 dim1_courants moulins
+sortie 14 0 dim1_courants moulins
+panneau 13 5 d1_moulin
+pnj meunier P_HABITANT 15 9 bas parler d1_meunier
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~,,,::~~~~~~~~~~~~~
+~~~~~~~~,,,,,::,,~~~~~~~~~~~
+~~~~~~,a,,,,,W:,,,f~~~~~~~~~
+~~~~,,,W,,,,,::,,,.,W,.,~~~~
+~~~~,f,f,.,,,::,,,,,,.,,a,,~
+~~~~,,A,,,,,,::,,.,,,,ff,,,~
+,===:::::::::::,,,,,,,,.,,A~
+,====::::::::::,,,,,,,,,,Al~
+~~~~~~,,,a,..,,,,.,,,,,,,,~~
+~~~~~~,,,,,,,,,l,,,,a,f,~~~~
+~~~~~~,,,,lAp,,,,,,,,,,~~~~~
+~~~~~~,,,W,,,pA,A,,WAa~~~~~~
+~~~~~~,,,,,,,.p,,.,,,~~~~~~~
+~~~~~~a,,,,,,,,,,f.~~~~~~~~~
+~~~~~~~,,l,,,l~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

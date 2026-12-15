@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 1 — Parvis du Nid : 28. Le Parvis du Nid
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Parvis du Nid ; 14 ; 10
+lieu: Archipel Suspendu — Parvis du Nid
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_parvis_ev
+entree haut_spirale 14 18 haut
+sortie 13 19 dim1_haut_spirale nid_parvis
+sortie 14 19 dim1_haut_spirale nid_parvis
+entree nid_sanctuaire 14 1 bas
+sortie 13 0 dim1_nid_sanctuaire nid_parvis
+sortie 14 0 dim1_nid_sanctuaire nid_parvis
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~.,,::~~~~~~~~~~~~~
+~~~~~~~~,.,l,::,,~~~~~~~~~~~
+~~~~~~,A,,,,f::,,,.~~~~~~~~~
+~~~~l,,Al,,,,::,.,lll,,f,~~~
+~~~~A,a,,,,,,::r.,,,,,l,,,,~
+~~~,,,f,,.,,,::,,A,,,a,,,,,~
+~~~~,,A..,.,,::,,,,,,,,,,,A~
+~~~~.,,,,..,,::.,.,,,,,,.,~~
+~~~~~~,,,,,,,::,,,,,.,,A,~~~
+~~~~~~,,.,a,,::,,,,,,,r,~~~~
+~~~~~~,f,,,,r::.,,,A,,,~~~~~
+~~~~~~a,l,,,,::,,,,,l,,~~~~~
+~~~~~~,,,,,f,::,,,,Aa~~~~~~~
+~~~~~~l,,,.f,::,,,~~~~~~~~~~
+~~~~~~~~,,,,,:=~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

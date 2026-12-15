@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Belvédère : 4. Le Belvédère
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Belvédère ; 13 ; 10
+lieu: Archipel Suspendu — Belvédère
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_belvedere_ev
+entree pont 1 10 droite
+sortie 0 9 dim1_pont belvedere
+sortie 0 10 dim1_pont belvedere
+entree bourg_entree 13 18 haut
+sortie 12 19 dim1_bourg_entree belvedere
+sortie 13 19 dim1_bourg_entree belvedere
+pnj aelle P_HABITANT 15 8 bas parler d1_aelle_belvedere
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~a,,r,,~~~~~~~~~~~
+~~~~~~~~,,,,,,,,~~~~~~~~~~
+~~~~~~~,,f,,,,,l,~~~~~~~~~
+~~~~~~aA,,,,,,f.,a,,~~~~~~
+~~~~~,.,,,,,,,,,,,,,,,,~~~
+~~~~,,,A,,,,,,,,,,,,,,,,~~
+,===::::::::::,,,,,,,A,.~~
+,===::::::::::,,,.A,,,,,~~
+~~~~~l,,,,,,::af,,,,,,l,~~
+~~~~~a,,,,,,::,f,,,,,,,,~~
+~~~~~,,,.,,,::,,,.,.,,f~~~
+~~~~~,,,,,,,::,,,,A,.,~~~~
+~~~~~,,.,,,,::,,,,,,,~~~~~
+~~~~~r,,f,a,::~~~~~~~~~~~~
+~~~~~~~,,,,~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

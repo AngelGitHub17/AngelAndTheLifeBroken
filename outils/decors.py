@@ -168,6 +168,11 @@ NOMS = [
     "Y_SOL_OMBRE", "Y_GRILLE", "Y_CABLES", "Y_MUR_TABLEAU", "Y_MUR_TUYAUX", "Y_MUR_ECRAN", "Y_MUR_HUBLOT",
     "Y_MUR_HORLOGE", "Y_PAILLASSE", "Y_BUREAU", "Y_LIVRES", "Y_CAISSES", "Y_BONBONNE", "Y_ARMOIRE",
     "Y_CONSOLE", "Y_LAMPE", "Y_TESLA", "Y_SABLIER", "Y_ENGRENAGES", "Y_TUYAU_SOL", "Y_TABOURET",
+    # v0.31 : dimension 1, l'Archipel Suspendu (thème « archipel »)
+    "K_HERBE_1", "K_HERBE_2", "K_HERBE_FLEURS", "K_FLEURS", "K_CHEMIN", "K_PONT_NUAGE", "K_PONT_BOIS",
+    "K_CIEL_1", "K_CIEL_2", "K_FALAISE", "K_ARBRE", "K_ARBUSTE", "K_ROCHER", "K_HUTTE", "K_MOULIN",
+    "K_NID", "K_LANTERNE", "K_POTEAU", "K_SOCLE", "K_ETAL", "K_MUR_FACE", "K_MUR_DESSUS", "K_DALLE",
+    "K_COURANT", "K_GIROUETTE",
 ]
 
 
@@ -2142,7 +2147,7 @@ def f_minerai(fond):
 # Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
-                    "THEME_LABO": "Y_"}
+                    "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_"}
 
 
 # ---------------------------------------------------------------------------
@@ -2997,6 +3002,209 @@ def y_tabouret(fond):
     return t
 
 
+# --- v0.31 : l'Archipel Suspendu (dimension 1) --------------------------------------------
+def k_ciel(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ciel", 3 if (x * 7 + y * 3 + graine) % 13 else 4)
+    if graine:
+        for (x0, y0, l) in ((2, 5, 7), (4, 4, 4), (9, 11, 5), (10, 10, 3)):
+            t.rect(x0, y0, x0 + l - 1, y0, "creme", 5)
+            t.rect(x0 + 1, y0 + 1, x0 + l - 2, y0 + 1, "creme", 4)
+    return t
+
+
+def k_falaise():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ciel", 3)
+    for y in range(16):
+        w = 8 - y // 2
+        for x in range(8 - w, 8 + w):
+            t.met(x, y, "roche", 2 if (x + y) % 5 else 1)
+    t.rect(0, 0, 15, 1, "herbe", 2)
+    t.rect(0, 2, 15, 3, "roche", 3)
+    for (x, y) in ((4, 6), (10, 5), (7, 10)):
+        t.met(x, y, "feuille", 2)
+    return t
+
+
+def k_chemin(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "gres", 3 if (x * 5 + y * 7 + graine) % 11 else 2)
+    for (x, y) in ((3, 4), (11, 9), (6, 13)):
+        t.met(x, y, "gres", 4)
+    return t
+
+
+def k_pont_nuage():
+    t = k_ciel(0)
+    for y in range(1, 15):
+        for x in range(16):
+            v = 5 if (x + y) % 4 else 4
+            t.met(x, y, "creme", v if 2 < y < 13 else 3)
+    for x in range(0, 16, 4):
+        t.met(x, 1, "creme", 4); t.met(x + 2, 14, "creme", 4)
+    return t
+
+
+def k_pont_bois():
+    t = k_ciel(0)
+    for x in range(16):
+        t.rect(x, 2, x, 13, "bois", 3 if x % 4 else 1)
+    t.rect(0, 1, 15, 1, "toile", 1); t.rect(0, 14, 15, 14, "toile", 1)
+    return t
+
+
+def k_arbre(fond):
+    t = fond.copie()
+    t.rect(7, 9, 8, 15, "bois", 2)
+    for y in range(0, 11):
+        w = 6 - abs(y - 5)
+        t.rect(8 - w - 1, y, 7 + w + 1, y, "feuille", 3 if y < 5 else 2)
+    for (x, y) in ((3, 4), (12, 3), (5, 8), (10, 7), (8, 1)):     # des plumes blanches
+        t.met(x, y, "creme", 5); t.met(x, y + 1, "creme", 4)
+    return t
+
+
+def k_arbuste(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        w = 5 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "feuille", 3 if y < 10 else 2)
+    t.met(6, 8, "fleur_bleue", 2); t.met(10, 9, "fleur_blanche", 1)
+    return t
+
+
+def k_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "roche", 3 if y < 9 else 2)
+    t.rect(6, 6, 9, 6, "roche", 4); t.met(5, 11, "mousse", 3)
+    return t
+
+
+def k_hutte(fond):
+    t = fond.copie()
+    t.rect(2, 7, 13, 15, "creme", 3)
+    for y in range(0, 8):
+        w = y + 1
+        t.rect(8 - w, y, 7 + w, y, "toit", 3 if y % 2 else 2)
+    t.rect(6, 10, 9, 15, "bois", 1); t.met(8, 12, "or", 3)
+    t.rect(3, 9, 4, 10, "ciel", 4); t.rect(11, 9, 12, 10, "ciel", 4)
+    return t
+
+
+def k_moulin(fond):
+    t = fond.copie()
+    t.rect(5, 6, 10, 15, "creme", 3); t.rect(7, 11, 8, 15, "bois", 1)
+    for k in range(7):
+        t.met(8 + k, 6 - k, "pales", 2); t.met(8 - k, 6 - k, "pales", 2)
+        t.met(8 + k, 6 + k // 2, "pales", 1); t.met(8 - k, 6 + k // 2, "pales", 1)
+    t.rect(7, 5, 8, 6, "bois", 2)
+    return t
+
+
+def k_nid(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        w = 7 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "bois", 2 if (y % 2) else 3)
+    t.rect(3, 6, 12, 7, "bois", 4)
+    t.rect(6, 3, 9, 7, "creme", 5); t.met(7, 4, "ciel", 4)
+    return t
+
+
+def k_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 5, 8, 15, "bois", 1)
+    t.rect(5, 1, 10, 5, "or", 2); t.rect(6, 2, 9, 4, "flamme", 3)
+    return t
+
+
+def k_poteau(fond):
+    t = fond.copie()
+    t.rect(7, 1, 8, 15, "bois", 2)
+    for k in range(6):
+        t.met(9 + k, 2 + k // 2, "rouge", 3); t.met(9 + k, 5 + k // 3, "bleu", 3)
+        t.met(6 - k // 2, 3 + k, "creme", 5)
+    return t
+
+
+def k_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "marbre", 3); t.rect(3, 9, 12, 10, "marbre", 4)
+    for y in range(2, 9):
+        w = 3 - abs(y - 5) // 2
+        t.rect(8 - w, y, 7 + w, y, "cristal", 3)
+    t.met(7, 4, "cristal", 4)
+    return t
+
+
+def k_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 15, "bois", 2)
+    for x in range(0, 16):
+        t.rect(x, 2, x, 6, "rouge" if (x // 2) % 2 else "creme", 3)
+    t.rect(1, 7, 14, 7, "bois", 1)
+    for (x, c) in ((3, "fleur_rose"), (6, "or"), (9, "feuille"), (12, "bleu")):
+        t.rect(x, 9, x + 1, 10, c, 2)
+    return t
+
+
+def k_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 8 == 0 or (x + (y // 8) * 4) % 8 == 0
+            t.met(x, y, "marbre", 2 if joint else 4)
+    t.rect(0, 12, 15, 13, "bleu", 3)
+    return t
+
+
+def k_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marbre", 3 if (x + y) % 7 else 4)
+    t.rect(0, 15, 15, 15, "marbre", 1)
+    return t
+
+
+def k_dalle(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 8 == 7 or y % 8 == 7
+            t.met(x, y, "marbre", 2 if joint else 3 + (x // 8 + y // 8 + graine) % 2)
+    t.met(4, 4, "ciel", 4); t.met(11, 11, "ciel", 4)
+    return t
+
+
+def k_courant():
+    t = k_ciel(0)
+    for k in range(3):
+        y0 = 3 + k * 5
+        for x in range(16):
+            y = y0 + (1 if (x // 3 + k) % 2 else 0)
+            t.met(x, y, "vent", 2); t.met(x, y + 1, "creme", 4 if x % 3 else 5)
+    return t
+
+
+def k_girouette(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 15, "fer", 2); t.rect(5, 13, 10, 15, "marbre", 3)
+    t.rect(2, 3, 13, 3, "fer", 3)
+    t.rect(11, 1, 13, 5, "or", 3); t.rect(2, 2, 4, 4, "fer", 3)
+    t.met(8, 0, "or", 4)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -3401,6 +3609,18 @@ def main():
     tuiles["Y_CONSOLE"], tuiles["Y_LAMPE"], tuiles["Y_TESLA"] = y_console(YS), y_lampe(YS), y_tesla(YS)
     tuiles["Y_SABLIER"], tuiles["Y_ENGRENAGES"] = y_sablier(YS), y_engrenages(YS)
     tuiles["Y_TUYAU_SOL"], tuiles["Y_TABOURET"] = y_tuyau_sol(YS), y_tabouret(YS)
+    # Archipel Suspendu (dimension 1)
+    KH = herbe(71, 0)
+    tuiles["K_HERBE_1"], tuiles["K_HERBE_2"] = KH, herbe(72, 2)
+    tuiles["K_HERBE_FLEURS"] = herbe(73, 5, ("fleur_bleue", "fleur_blanche"))
+    tuiles["K_FLEURS"] = herbe(74, 9, ("fleur_bleue", "fleur_blanche", "fleur_rose"))
+    tuiles["K_CHEMIN"], tuiles["K_PONT_NUAGE"], tuiles["K_PONT_BOIS"] = k_chemin(0), k_pont_nuage(), k_pont_bois()
+    tuiles["K_CIEL_1"], tuiles["K_CIEL_2"], tuiles["K_FALAISE"] = k_ciel(0), k_ciel(1), k_falaise()
+    tuiles["K_ARBRE"], tuiles["K_ARBUSTE"], tuiles["K_ROCHER"] = k_arbre(KH), k_arbuste(KH), k_rocher(KH)
+    tuiles["K_HUTTE"], tuiles["K_MOULIN"], tuiles["K_NID"] = k_hutte(KH), k_moulin(KH), k_nid(KH)
+    tuiles["K_LANTERNE"], tuiles["K_POTEAU"], tuiles["K_SOCLE"] = k_lanterne(KH), k_poteau(KH), k_socle(KH)
+    tuiles["K_ETAL"], tuiles["K_MUR_FACE"], tuiles["K_MUR_DESSUS"] = k_etal(KH), k_mur_face(), k_mur_dessus()
+    tuiles["K_DALLE"], tuiles["K_COURANT"], tuiles["K_GIROUETTE"] = k_dalle(0), k_courant(), k_girouette(KH)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

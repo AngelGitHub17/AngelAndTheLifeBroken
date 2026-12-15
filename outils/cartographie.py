@@ -62,6 +62,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "archipel":                       # v0.31 : dimension 1
+        K = {"%": "K_COURANT", ".": "K_HERBE_FLEURS", "f": "K_FLEURS", ":": "K_CHEMIN", "=": "K_PONT_NUAGE",
+             "x": "K_PONT_BOIS", "A": "K_ARBRE", "a": "K_ARBUSTE", "r": "K_ROCHER", "h": "K_HUTTE", "W": "K_MOULIN",
+             "n": "K_NID", "l": "K_LANTERNE", "p": "K_POTEAU", "{": "K_SOCLE", "}": "K_ETAL", "G": "K_GIROUETTE",
+             "m": "K_DALLE"}
+        if c in K: return K[c]
+        if c == "~":
+            return "K_FALAISE" if (y > 0 and dessus not in "~%=x") else ("K_CIEL_1" if variante(x, y, 5) else "K_CIEL_2")
+        if c == "#":
+            return "K_MUR_DESSUS" if dessous == "#" else "K_MUR_FACE"
+        if c == ",":
+            return "K_HERBE_1" if variante(x, y, 4) else "K_HERBE_2"
     if theme == "labo":
         Y = {"?": "Y_CUVE", "{": "Y_MACHINE", "}": "Y_FIOLES", "!": "Y_EMETTEUR", "0": "Y_RECEPTEUR",
              "9": "Y_RECEPTEUR_ON", "/": "Y_MIROIR_SL", "\\": "Y_MIROIR_BS", ";": "Y_CRISTAL", ")": "Y_PLANTE",
@@ -310,7 +322,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -423,7 +435,8 @@ def main():
                   "labo2": "Chapitre 2 — Laboratoire 2 : sous le Lac-Miroir",
                   "labo3": "Chapitre 2 — Laboratoire 3 : sous la Bouche du volcan",
                   "labo4": "Chapitre 2 — Laboratoire 4 : sous le Champ des Paratonnerres",
-                  "labo5": "Chapitre 2 — Laboratoire 5 : sous la Place des Cadrans"}.get(prefixe, prefixe)
+                  "labo5": "Chapitre 2 — Laboratoire 5 : sous la Place des Cadrans",
+                  "dim1": "Chapitre 2 — Dimension 1 : l'Archipel Suspendu (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

@@ -1,0 +1,36 @@
+# Chapitre 2 — Dimension 1 — Corniche : 25. La Corniche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Corniche ; 14 ; 9
+lieu: Archipel Suspendu — Corniche
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_corniche_ev
+entree marches 1 9 droite
+sortie 0 8 dim1_marches corniche
+sortie 0 9 dim1_marches corniche
+entree porte_nid 26 9 gauche
+sortie 27 8 dim1_porte_nid corniche
+sortie 27 9 dim1_porte_nid corniche
+si_pas d1_corniche_vu pnj chaos P_CHAOS 20 9 gauche parler d1_chaos_corniche
+rencontre 9 10 d1_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,,,~~~~~~~~~
+~~~~~~~~~~~aa,.,a,a.,~~~~~~~
+~~~~~~~~~a,,,f,,,,,,,,,~~~~~
+~~~~,.,a..,,,,,,,,,,,,,,~~~~
+,=:::::::::::::::::::::::==,
+,=::::::::::::::::::::::===,
+~~~,,f,,,,,,,,,,,f,,,,,,~~~~
+~~~~,Af,,,,,,,,,,,,,rA,,~~~~
+~~~~~,,a,,,Aa,,,.,,,,,,,~~~~
+~~~~~~~~,,.,f,,r,,lA,,,,~~~~
+~~~~~~~~~~~~~~~~~~rA,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

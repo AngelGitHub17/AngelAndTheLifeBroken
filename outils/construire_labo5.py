@@ -282,7 +282,14 @@ drapeau labo5_fini
 drapeau chapitre2_machine
 sauvegarder
 dialogue l5_fin_version""")
-ev("== l5_machine_ev\ndialogue_selon labo5_fini l5_machine_apres l5_machine")
+ev("""== l5_machine_ev
+dialogue_selon labo5_fini l5_machine_apres l5_machine
+arreter_si_pas labo5_fini
+dialogue l5_partir
+choix d1go 1 Passer la première porte|Pas encore
+arreter_si_pas choix_d1go
+flash
+aller dim1_porte machine""")
 
 if __name__ == "__main__":
     for cc in list(Carte.TOUTES.values()):

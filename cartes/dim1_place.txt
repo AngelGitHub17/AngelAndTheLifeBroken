@@ -1,0 +1,47 @@
+# Chapitre 2 — Dimension 1 — Place des Vents : 6. La Place des Vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Place des Vents ; 15 ; 14
+lieu: Archipel Suspendu — Place des Vents
+theme archipel
+exterieur
+ambiance poussiere
+au_chargement d1_place_ev
+entree bourg_entree 1 11 droite
+sortie 0 10 dim1_bourg_entree place
+sortie 0 11 dim1_bourg_entree place
+entree doyenne 15 1 bas
+sortie 14 0 dim1_doyenne place
+sortie 15 0 dim1_doyenne place
+entree marche 28 11 gauche
+sortie 29 10 dim1_marche place
+sortie 29 11 dim1_marche place
+entree port 15 20 haut
+sortie 14 21 dim1_port place
+sortie 15 21 dim1_port place
+panneau 15 11 d1_girouette_place
+pnj plume_enfant P_HABITANT 11 13 droite parler d1_enfant
+pnj ancien P_HABITANT 19 9 bas parler d1_ancien
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~A,,,,::~~~~~~~~~~~~~~
+~~~~~~~,,,,,,,::,a,,,,,,,,~~~~
+~~~~~,,h,.,.,,::,,,,,,h,,,,l~~
+~~~~,,,,,a,f,,::,,,,,,,,,,,,~~
+~~~,,f,,,,,,,,::.,,,,,,.,,,a~~
+~~,,,,a,,,,,,,::,,,,,,,,,,,,~~
+,=:::::::::::::::::::::::::==,
+,==::::::::::::G:::::::::::==,
+~~~~,,.,,,,,,,::,,,,a,...,~~~~
+~~~~~,,,.,,,,,::a,,,,,,.,~~~~~
+~~~~~~~l,a,,,,::,,f,,,,,,~~~~~
+~~~~~~~~h,,a,,::,A,,f,,,A~~~~~
+~~~~~~~~,f,,f,::,f,,,,lh~~~~~~
+~~~~~~~~,,f,,,::,,,,Alp~~~~~~~
+~~~~~~~~~,,,,,::,.p.,~~~~~~~~~
+~~~~~~~~~~p,,,::,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,:=~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

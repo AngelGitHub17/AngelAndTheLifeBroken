@@ -15,7 +15,8 @@ typedef enum { HAUT, BAS, GAUCHE, DROITE } Direction;
 enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUNE, THEME_REFLETS, THEME_SOURCES, THEME_BASALTE, THEME_ORAGES,
        THEME_REMPARTS, THEME_SABLIER,    // v0.23 : mondes 7 et 8
        THEME_CHATEAU,                    // v0.25 : le château de Nox
-       THEME_LABO };                     // v0.26 : les laboratoires d'Angel
+       THEME_LABO,                       // v0.26 : les laboratoires d'Angel
+       THEME_ARCHIPEL };                 // v0.31 : dimension 1, l'Archipel Suspendu
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;

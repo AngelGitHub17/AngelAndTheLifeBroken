@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 1 — Cœur du Nid : 30. Le Cœur du Nid
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Cœur du Nid ; 14 ; 12
+lieu: Archipel Suspendu — Cœur du Nid
+theme archipel
+exterieur
+ambiance poussiere
+entree nid_sanctuaire 14 20 haut
+sortie 13 21 dim1_nid_sanctuaire nid_coeur
+sortie 14 21 dim1_nid_sanctuaire nid_coeur
+si_pas d1_heraut rencontre 14 10 d1_heraut d1_apres_heraut
+examiner 14 5 d1_pierre_ev
+si d1_fini pnj aelle P_HABITANT 17 12 gauche parler d1_aelle_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~,,l,,,,,A,~~~~~~~~~~
+~~~~~a,,,,,a,n{n,f,~~~~~~~~~
+~~~~,,f,,,.,,,,,,aa,.~~~~~~~
+~~~~,A,,,.,,,,,,,,f,,,,,~~~~
+~~~~,,f,,,,.,,,,,,,f,,f,,,~~
+~~~~l,,,f,f,,,,,A,,,,,,a,,,~
+~~~~~A,a,,,,,,,,.,,,,,,.,.,~
+~~~~~~.,,,,,,::,,,,,,,,.,,,~
+~~~~~~,,,,,,,::,,,,,,,,,,,a~
+~~~~~~,,a,,a,::,,,,,,,,,,,~~
+~~~~~af,,,,.,::,,,,a,,,,~~~~
+~~~~~,,,,,,a,::,,,,,,,~~~~~~
+~~~~~.,..,,,,::,,f,,,~~~~~~~
+~~~~~,,,,,,.,::,,,,f~~~~~~~~
+~~~~~~,,,,,,,::,.,,~~~~~~~~~
+~~~~~~~~~,ff~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

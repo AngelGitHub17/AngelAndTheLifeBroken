@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 1 — Couloir des rafales : 18. Le Couloir des rafales
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Couloir des rafales ; 14 ; 16
+lieu: Archipel Suspendu — Couloir des rafales
+theme archipel
+exterieur
+ambiance poussiere
+entree courants 14 18 haut
+sortie 13 19 dim1_courants rafales
+sortie 14 19 dim1_courants rafales
+entree volieres 14 1 bas
+sortie 13 0 dim1_volieres rafales
+sortie 14 0 dim1_volieres rafales
+si courant_egide tuile 14 9 =
+si courant_egide tuile 14 10 =
+egide d1eg 14 13 d1_c_egide
+panneau 6 14 d1_rafale_panneau
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~,,,,,,,.,::,,,,A,,~~~~~~
+~~~~~,a,,,,a,::,,,,,,,A,,,~~
+~~~~~,.,a,,,,::a,,,,,,,,,,,~
+~~~~~,,,,,,,,,,,.,,,,,,,,,~~
+~~~~~~,,,,,,,,,,,,,,~~~~~~~~
+~~~~~~~~~~~,,,,,f~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,,,,~~~~~~~
+~~~~~~~~~~~,,,,,,,,..,~~~~~~
+~~~~f,,,,,,,,,{,,.,,,,A~~~~~
+~~~,,,p,f,,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,::,A,,,,,.,l~~~
+~~~.a,,,,,,,,::,,,,,,,r,~~~~
+~~~~,lA,,.fA,::,,,,,,f,~~~~~
+~~~~~~~~~~~.,::,r.,,.,f~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

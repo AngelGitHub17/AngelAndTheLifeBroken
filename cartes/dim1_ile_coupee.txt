@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 1 — Île coupée : 16. L'Île coupée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
+# piece: Île coupée ; 18 ; 12
+lieu: Archipel Suspendu — Île coupée
+theme archipel
+exterieur
+ambiance poussiere
+entree epave 24 10 gauche
+sortie 25 9 dim1_epave ile_coupee
+sortie 25 10 dim1_epave ile_coupee
+si jamais_d1 tuile 9 10 =
+si jamais_d1 tuile 10 10 =
+si jamais_d1 tuile 11 10 =
+si jamais_d1 tuile 12 10 =
+portail d1p 14 10
+portail d1p 6 11
+si portail_d1p tuile 14 10 &
+si portail_d1p tuile 6 11 &
+examiner 5 9 d1_g_portail
+panneau 14 13 d1_passerelle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~l,,~~~~~~~
+~~~~~~~~~~~~~~~.,,,,~~~~~~
+~~~~~~~~~~~~~~,,,,,,,~~~~~
+~~~~,,~~~~~~~,f.,,.,,,,,~~
+~~~,r,,~~~~~~,,,,,,,,r,,,~
+~~~,,,,,~~~~~,,,,,,,,,,,,~
+~~~,,G,,,~~~~,,,,,:::::::,
+~~~,,,,,,~~~~,@,,,:::::::,
+~~~a,,@,,~~~~~,,,,ra,,,,,~
+~~~.,,,,~~~~~~,,,,,,,,,,~~
+~~~,a,,~~~~~~~p,a,,,,f,~~~
+~~~~~~~~~~~~~~,,,,,,,,,~~~
+~~~~~~~~~~~~~~,,,,.a,,~~~~
+~~~~~~~~~~~~~~f,,,,,~~~~~~
+~~~~~~~~~~~~~~~,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
