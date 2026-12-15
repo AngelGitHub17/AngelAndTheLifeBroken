@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 3 — Cœur du laboratoire : 15. Le Cœur du laboratoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Cœur du laboratoire ; 12 ; 10
+lieu: Laboratoire du volcan — Cœur du laboratoire
+theme labo
+ambiance poussiere
+au_chargement l3_arr_coeur
+entree antichambre 13 18 haut
+sortie 12 19 labo3_antichambre coeur
+sortie 13 19 labo3_antichambre coeur
+si_pas labo3_gardien rencontre 12 9 forgeuse l3_apres_gardien
+si labo3_fini pnj chaos P_CHAOS 14 11 gauche parler l3_chaos_apres
+
+== grille
+##########################
+##########################
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,{{{{{{,,,,,,,,,#
+#,,,>,,,,,{{{{{{,,,,,>,},#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,?,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,?,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,},,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,),,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,>,,,,,,,,,,,,,,,,>,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 3 — Descente de basalte : 1. La Descente de basalte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Descente de basalte ; 8 ; 7
+lieu: Laboratoire du volcan — Descente de basalte
+theme labo
+ambiance poussiere
+au_chargement l3_arrivee
+entree bouche 8 2 bas
+sortie 8 1 basalte_bouche labo3
+entree sas 8 12 haut
+sortie 7 13 labo3_sas escalier
+sortie 8 13 labo3_sas escalier
+panneau 2 3 l3_plaque
+si_pas labo3_fini pnj chaos P_CHAOS 11 5 gauche parler l3_chaos_escalier
+
+== grille
+################
+########Y#######
+#,,,,,,,,,,,,,,#
+#,},,,,,,,,),,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,),,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,),,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#######,,#######

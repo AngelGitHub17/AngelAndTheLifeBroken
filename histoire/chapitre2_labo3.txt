@@ -1,0 +1,201 @@
+# Chapitre 2 — Laboratoire n° 3 : sous la Bouche du volcan (Forges de Basalte)
+# Lieu validé par DidiKaria (« Nickel », 15/12/2026). Salles, notes, dialogues : PROPOSITION.
+
+== l3_arrivee
+[] Sous la glace de la Bouche du volcan, un escalier de basalte descend vers une chaleur douce.
+[] Plus bas, le volcan n'est pas tout à fait endormi. Il respire.
+[Léo|sourire] Enfin ! Il fait chaud ! Je me sens chez moi.
+[Chaos] Moi, je me sens dans un four. J'avais dit que je détestais le froid ? Je déteste aussi le chaud.
+[Xavier] Tu détestes beaucoup de choses.
+[Chaos|sourire] Je les déteste avec méthode, professeur. C'est différent.
+
+== l3_plaque
+[] Une plaque, un peu fondue sur les bords : « Laboratoire n° 3. Le feu. »
+[] En dessous : « Si quelque chose brûle, c'est normal. Si TOUT brûle, ce n'est pas normal. »
+
+== l3_chaos_escalier
+[Chaos] Allez devant. Je surveille l'escalier. Et l'escalier me surveille, je crois.
+[Chaos] Ici, il faudra vos talents. Le feu de Léo, les bras de Soren, le bouclier d'Elior… et la grande gueule de Seth.
+
+== l3_sas
+[] Le sas est rempli de jets de vapeur brûlante qui sortent des murs.
+[Elior] On ne passera pas comme ça. Restez derrière moi.
+[Kaël] Le pupitre, là-bas… Il sert à fermer les jets ?
+
+== l3_vapeur
+[] Une plaque : « Jets de vapeur. Pour passer : un bon bouclier, ou une très bonne excuse. »
+
+== l3_egide_ok
+[] Le bouclier d'Elior a tenu. La vapeur retombe, et la porte du sas s'ouvre.
+[Elior] Ça va, tout le monde ?
+[Chaos|sourire] Joli. Il disait que tu protégeais bien. Il n'exagérait pas, pour une fois.
+
+== l3_hall
+[] Un hall noir et rouge. Les foyers éteints alignés le long des murs ressemblent à des bouches fermées.
+[Soren] Tout est froid. Pour un laboratoire du feu, c'est bizarre.
+[Kaël] Le grand four doit être éteint. Sans lui, rien ne marche.
+
+== l3_hall_foyer
+[] Un foyer éteint, couvert de cendre. Une étiquette : « Celui-là, je ne l'allume jamais. Il fume. »
+
+== l3_fonderie
+[] Une fonderie. Au fond, un grand four de métal, éteint, avec trois foyers autour.
+[Léo] Trois foyers… Laissez-moi faire. Ça, je sais.
+
+== l3_grand_four
+[] Le grand four. Une plaque : « Alimente tout le laboratoire. Allumer les trois foyers. Doucement. »
+[] Juste en dessous : « J'ai dit doucement. »
+
+== l3_foyer
+[] Le foyer s'embrase.
+
+== l3_four
+[] Les trois foyers rugissent ensemble. Le grand four s'allume dans un souffle, et une lumière orange court dans tous les tuyaux du laboratoire.
+[Léo|sourire] Et voilà !
+[Chaos|sourire] Pas mal, le petit. Angel aurait dit « trop fort ». Puis il aurait applaudi.
+
+== l3_moules
+[] Une salle remplie de moules de métal. Certains ont la forme d'outils. D'autres, de choses que personne ne reconnaît.
+[Élina] Celui-là ressemble à une cuillère géante.
+[Chaos] C'est une cuillère géante. Il ne faut pas chercher plus loin.
+
+== l3_moule
+[] Un moule en forme de clé, très ancienne. Étiquette : « Copie d'une clé trouvée dans un vieux livre. Elle n'ouvre rien. Encore. »
+
+== l3_reserve
+[] La réserve d'Angel. Des livres brûlés aux coins, des cartes, des carnets. Un appareil de cuivre, sur une table.
+[Xavier] Il a travaillé ici plus longtemps que dans les autres.
+[Chaos] Il aimait le feu. Il disait que c'était la seule magie honnête : elle prévient avant de brûler.
+
+== l3_note_1
+[] « Un petit feu bien tenu chauffe une maison. Un grand feu mal tenu la remplace par un tas de cendres. »
+[] « Morale : les petits sorts. Toujours. »
+
+== l3_note_2
+[] « Le volcan s'est endormi. Je n'y suis pour rien. Enfin, presque rien. »
+
+== l3_note_3
+[] « Essai : une forge qui marche sans charbon, juste avec un sort de feu très faible, répété mille fois. »
+[] « Résultat : la forge marche. Moi, un peu moins. J'ai dormi deux jours. »
+
+== l3_note_4
+[] « Les automates-enclumes frappent tout ce qui ressemble à du métal chaud. Note pour moi : ne pas porter mon manteau à boutons ici. »
+
+== l3_note_5
+[] « Dans les vieux livres de la forge, on parle d'un royaume d'avant les mondes. Un royaume qu'on n'atteint qu'en passant de l'autre côté. »
+[] « Si la machine marche, j'irai voir. Juste voir. Promis. »
+[Kaël] Le royaume ancien… C'est de ça que parlait Chaos.
+[Chaos] « Juste voir. Promis. » Il ne tenait jamais ce genre de promesse.
+
+== l3_note_6
+[] « Le quatrième laboratoire, je le construirai là où le ciel ne se calme jamais. La machine aura besoin de beaucoup d'énergie. »
+
+== l3_enregistrement
+[] Vous appuyez sur le bouton. L'appareil grésille, puis une voix, un peu fatiguée.
+[Voix d'Angel] Enregistrement n° 3. Il est tard. Le four ronronne. C'est le seul bruit ici.
+[Voix d'Angel] Je me demande parfois si je fais tout ça pour les bonnes raisons. Pour aider. Ou juste parce que je suis curieux.
+[Voix d'Angel] Les deux, sûrement. Ce n'est pas si grave, d'être curieux.
+[Voix d'Angel] Si un jour je ne reviens pas d'un de mes voyages… que quelqu'un pense à éteindre les fours. Et à arroser Gérard.
+[] Un petit rire, puis l'enregistrement s'arrête.
+[Elior] …
+[Élina|inquiet] Elior…
+[Elior] Ça va. Il… il savait. Il savait que ça pouvait arriver.
+[Chaos] Il le savait toujours. Il y allait quand même. C'est ce qui le rendait insupportable.
+[Chaos] Et c'est pour ça qu'on l'aimait.
+
+== l3_enregistrement_revu
+[] L'appareil grésille.
+[Voix d'Angel] … que quelqu'un pense à éteindre les fours. Et à arroser Gérard.
+
+== l3_chaos_reserve
+[Xavier] Chaos. Pourquoi n'étais-tu pas avec lui, au château ?
+[Chaos] …
+[Chaos|sourire] Il y a des questions qu'on pose après avoir gagné, professeur. Pas avant.
+[Xavier] Ce n'est pas une réponse.
+[Chaos] Non. C'est un conseil.
+
+== l3_cristaux
+[] La salle est coupée en deux par un mur de basalte. Au milieu, un gros cristal noir bouche le passage.
+[Soren] Ça, c'est pour moi.
+
+== l3_roc_ok
+[] Le cristal noir éclate en mille morceaux. Le passage est libre.
+[Soren|sourire] Fait.
+[Chaos] Rappelle-moi de ne jamais te contrarier.
+
+== l3_galerie
+[] Une longue galerie où l'air tremble de chaleur. Des braises dansent au-dessus du sol.
+[Noam] Elles nous ont vus.
+
+== l3_rayons
+[] Des miroirs de métal, un émetteur qui rougeoie. Les rayons, ici, sont presque orange.
+[Kaël] Même principe. Ne touchez pas les rayons avec les doigts, cette fois.
+
+== l3_atelier
+[] Un atelier d'enclumes. Au fond, un gros automate est planté devant le seul passage, immobile.
+[Seth] Il nous bloque.
+[Chaos|sourire] Et toi, avec tes pouvoirs scellés, tu vas faire quoi ? Lui parler ?
+[Seth] Non. Je vais l'énerver. Pas besoin de pouvoirs pour ça.
+
+== l3_enclume_note
+[] Une note : « L'automate de garde suit tout ce qui bouge vite. Si quelqu'un l'attire assez loin, il oubliera de revenir. »
+
+== l3_provoc_ok
+[] L'automate charge Seth, le rate, et va s'écraser dans le coin de l'atelier. Il ne se relève pas.
+[Seth] Voilà. Il est occupé.
+[Chaos] Je retire ce que j'ai dit. Tu sais énerver les gens. C'est un vrai talent.
+
+== l3_enigme_salle
+[] Une petite salle chaude. Contre le mur, un appareil de cuivre recouvert de suie.
+[Léo] Une énigme sur le feu, j'espère. Celle-là, je la trouve.
+
+== l3_enigme_salut
+[] Vous appuyez sur le bouton.
+[Voix d'Angel] Bonjour, bonjour ! Encore une question. Celle-ci est chaude. Enfin, vous verrez.
+
+== l3_enigme_question
+[Voix d'Angel] « Plus je mange, plus je grandis. Mais si je bois, je meurs. Qui suis-je ? »
+
+== l3_enigme_bravo
+[Voix d'Angel] Le feu ! Bravo. Je savais qu'elle était trop facile. Je l'ai gardée quand même. J'aime bien les énigmes faciles.
+[Léo|sourire] Je l'avais dit !
+
+== l3_rayons3
+[] La dernière salle des rayons. Tout est froid, l'émetteur aussi.
+[Kaël] Il lui faut de l'énergie.
+
+== l3_emetteur_froid
+[] L'émetteur est froid. Il faudrait rallumer le grand four, dans la fonderie.
+
+== l3_antichambre
+[] Derrière la porte, un bruit régulier : un marteau qui frappe une enclume. Toujours au même rythme.
+[Chaos] La Grande Forgeuse. Angel l'a construite pour forger ses machines.
+[] Chaos porte soudain la main à sa tempe. Une seconde à peine.
+[Élina|inquiet] Chaos ? Ça va ?
+[Chaos|sourire] La chaleur. Je vous l'ai dit : je déteste la chaleur. Allez-y.
+
+== l3_chaos_anti
+[Chaos] La Forgeuse frappe fort, mais elle frappe toujours au même rythme. Écoutez-la.
+
+== l3_coeur
+[] Le cœur du laboratoire. Une immense forge, éclairée par quatre foyers.
+[] Devant l'enclume, un automate aux longs bras de métal lève lentement son marteau.
+
+== l3_gardien_vaincu
+[] La Grande Forgeuse pose son marteau. Le feu de ses yeux passe de l'orange au bleu.
+[] Elle ouvre sa main de métal : un cylindre, encore chaud.
+
+== l3_indice
+[] Dans le cylindre, un papier roulé, un peu roussi.
+[] « Laboratoire n° 4. Là où le ciel frappe toujours au même endroit. »
+[Élina] Le ciel qui frappe… La foudre !
+[Kaël|surpris] Le Plateau des Orages !
+[Chaos|sourire] Trois sur trois. Bon. Je vais arrêter de compter, ça me déprime.
+[Xavier] On repart. Et cette fois, on n'oublie personne derrière.
+
+== l3_fin_version
+[] Le laboratoire n° 4 se trouve sur le Plateau des Orages.
+[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== l3_chaos_apres
+[Chaos] Le Plateau des Orages. De la foudre, du vent, du bruit. Enfin un endroit à ma hauteur.

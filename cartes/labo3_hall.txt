@@ -1,0 +1,41 @@
+# Chapitre 2 — Laboratoire 3 — Hall des forges : 3. Le Hall des forges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Hall des forges ; 13 ; 9
+lieu: Laboratoire du volcan — Hall des forges
+theme labo
+ambiance poussiere
+au_chargement l3_arr_hall
+entree sas 1 9 droite
+sortie 0 8 labo3_sas hall
+sortie 0 9 labo3_sas hall
+entree fonderie 14 1 bas
+sortie 13 0 labo3_fonderie hall
+sortie 14 0 labo3_fonderie hall
+entree moules 26 9 gauche
+sortie 27 8 labo3_moules hall
+sortie 27 9 labo3_moules hall
+entree cristaux 14 16 haut
+sortie 13 17 labo3_cristaux hall
+sortie 14 17 labo3_cristaux hall
+panneau 4 4 l3_hall_foyer
+rencontre 20 10 braises
+
+== grille
+#############,,#############
+#############,,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,,,),,<,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,},;,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,?,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,?,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,,,,,,<,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#############,,#############

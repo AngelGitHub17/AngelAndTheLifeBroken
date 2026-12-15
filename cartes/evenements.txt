@@ -3757,3 +3757,156 @@ drapeau labo2_fini
 sauvegarder
 dialogue l2_fin_version
 # === fin du monde 11 (généré) ===
+
+# === Monde 12 : Laboratoire 3 (généré par outils/construire_labo3.py) ===
+== l3_arr_sas
+si_pas vu_labo3_sas
+attendre 10
+dialogue l3_sas
+drapeau vu_labo3_sas
+
+== l3_arr_hall
+si_pas vu_labo3_hall
+attendre 10
+dialogue l3_hall
+drapeau vu_labo3_hall
+
+== l3_arr_fonderie
+si_pas vu_labo3_fonderie
+attendre 10
+dialogue l3_fonderie
+drapeau vu_labo3_fonderie
+
+== l3_arr_moules
+si_pas vu_labo3_moules
+attendre 10
+dialogue l3_moules
+drapeau vu_labo3_moules
+
+== l3_arr_reserve
+si_pas vu_labo3_reserve
+attendre 10
+dialogue l3_reserve
+drapeau vu_labo3_reserve
+
+== l3_arr_cristaux
+si_pas vu_labo3_cristaux
+attendre 10
+dialogue l3_cristaux
+drapeau vu_labo3_cristaux
+
+== l3_arr_galerie
+si_pas vu_labo3_galerie
+attendre 10
+dialogue l3_galerie
+drapeau vu_labo3_galerie
+
+== l3_arr_lasers_1
+si_pas vu_labo3_lasers_1
+attendre 10
+dialogue l3_rayons
+drapeau vu_labo3_lasers_1
+
+== l3_arr_atelier
+si_pas vu_labo3_atelier
+attendre 10
+dialogue l3_atelier
+drapeau vu_labo3_atelier
+
+== l3_arr_enigme
+si_pas vu_labo3_enigme
+attendre 10
+dialogue l3_enigme_salle
+drapeau vu_labo3_enigme
+
+== l3_arr_lasers_3
+si_pas vu_labo3_lasers_3
+attendre 10
+dialogue l3_rayons3
+drapeau vu_labo3_lasers_3
+
+== l3_arr_antichambre
+si_pas vu_labo3_antichambre
+attendre 10
+dialogue l3_antichambre
+drapeau vu_labo3_antichambre
+
+== l3_arr_coeur
+si_pas vu_labo3_coeur
+attendre 10
+dialogue l3_coeur
+drapeau vu_labo3_coeur
+
+== l3_arrivee
+si_pas vu_labo3
+attendre 20
+dialogue l3_arrivee
+drapeau vu_labo3
+
+== l3_laser_a1
+tuile 20 8 O
+tuile 20 9 O
+flash
+dialogue l1_porte_ouverte
+
+== l3_laser_a2
+tuile 11 16 O
+tuile 12 16 O
+flash
+dialogue l1_porte_ouverte
+
+== l3_laser_a3
+tuile 12 2 O
+tuile 13 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l3_egide_sas
+tuile 18 6 O
+tuile 18 7 O
+flash
+dialogue l3_egide_ok
+
+== l3_feu
+attendre 10
+flash
+dialogue l3_foyer
+arreter_si_moins brasero_l3f 3
+arreter_si labo3_four
+secousse 14
+drapeau labo3_four
+dialogue l3_four
+
+== l3_roc
+tuile 10 10 ,
+secousse 10
+dialogue l3_roc_ok
+
+== l3_provoc
+tuile 16 7 ,
+flash
+dialogue l3_provoc_ok
+
+== l3_enregistrement_ev
+dialogue_selon l3_enregistrement l3_enregistrement_revu l3_enregistrement
+drapeau l3_enregistrement
+
+== l3_enigme_ev
+dialogue l3_enigme_salut
+arreter_si choix_l3
+dialogue l3_enigme_question
+choix l3 3 Le vent|La pluie|Le feu|La nuit
+dialogue_selon choix_l3 l3_enigme_bravo bv_enigme_rate
+arreter_si_pas choix_l3
+tuile 10 2 O
+tuile 11 2 O
+flash
+
+== l3_apres_gardien
+drapeau labo3_gardien
+dialogue l3_gardien_vaincu
+dialogue l3_indice
+drapeau labo3_fini
+sauvegarder
+dialogue l3_fin_version
+# === fin du monde 12 (généré) ===

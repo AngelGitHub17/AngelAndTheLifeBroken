@@ -518,6 +518,9 @@ def bouche():
 au_chargement fb_bouche_ev
 entree ville 14 22 haut
 entree forge 14 3 bas
+si labo2_fini tuile 26 13 Y
+si labo2_fini sortie 26 13 labo3_escalier bouche
+entree labo3 26 14 bas
 sortie 14 23 basalte_hautefonte bouche
 sortie 15 23 basalte_hautefonte bouche
 sortie 14 2 basalte_forge_soufflets bouche

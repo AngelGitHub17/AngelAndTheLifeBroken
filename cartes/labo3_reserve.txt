@@ -1,0 +1,37 @@
+# Chapitre 2 — Laboratoire 3 — Réserve d'Angel : 6. La Réserve d'Angel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Réserve d'Angel ; 10 ; 10
+lieu: Laboratoire du volcan — Réserve d'Angel
+theme labo
+ambiance poussiere
+au_chargement l3_arr_reserve
+entree moules 1 8 droite
+sortie 0 7 labo3_moules reserve
+sortie 0 8 labo3_moules reserve
+panneau 2 2 l3_note_1
+panneau 5 2 l3_note_2
+panneau 8 2 l3_note_3
+panneau 11 2 l3_note_4
+panneau 14 2 l3_note_5
+panneau 17 2 l3_note_6
+examiner 10 7 l3_enregistrement_ev
+coffre l3_c_reserve 19 12 l1_coffre_fiole Fiole d'Angel
+si_pas labo3_fini pnj chaos P_CHAOS 6 10 droite parler l3_chaos_reserve
+
+== grille
+######################
+######################
+#,},,},,},,},,},,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,},,#
+#,,,?,,,,,,,,,,,,,,,,#
+,,,,,,,,,,{,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,;,,,,,,,,,,,,,,},,,#
+#,,,,,,,,,},,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

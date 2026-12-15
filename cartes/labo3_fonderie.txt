@@ -1,0 +1,36 @@
+# Chapitre 2 — Laboratoire 3 — Fonderie : 4. La Fonderie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Fonderie ; 11 ; 8
+lieu: Laboratoire du volcan — Fonderie
+theme labo
+ambiance poussiere
+au_chargement l3_arr_fonderie
+entree hall 12 14 haut
+sortie 11 15 labo3_hall fonderie
+sortie 12 15 labo3_hall fonderie
+panneau 11 5 l3_grand_four
+brasero l3f1 4 5 l3_feu
+si brasero_l3f1 tuile 4 5 >
+brasero l3f2 19 5 l3_feu
+si brasero_l3f2 tuile 19 5 >
+brasero l3f3 11 11 l3_feu
+si brasero_l3f3 tuile 11 11 >
+rencontre 18 11 braises
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,{{{{{{,,,,,,,,#
+#,,,,,,,,{{{{{{,,,,,,,,#
+#,,,<,,,,{{{{{{,,,,<,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,},,,,,,,,,,,#
+#,,,,,,,?,,,,,,),,,,,),#
+#,,,,;,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,<,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

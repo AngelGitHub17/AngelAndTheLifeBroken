@@ -1,0 +1,35 @@
+# Chapitre 2 — Laboratoire 3 — Cristaux noirs : 7. La Salle des cristaux noirs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Cristaux noirs ; 10 ; 6
+lieu: Laboratoire du volcan — Cristaux noirs
+theme labo
+ambiance poussiere
+au_chargement l3_arr_cristaux
+entree hall 11 1 bas
+sortie 10 0 labo3_hall cristaux
+sortie 11 0 labo3_hall cristaux
+entree galerie 11 16 haut
+sortie 10 17 labo3_galerie cristaux
+sortie 11 17 labo3_galerie cristaux
+roc cristal3 10 10 l3_roc
+si roc_cristal3 tuile 10 10 ,
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,;,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########;###########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,;,,,,,,,,;,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

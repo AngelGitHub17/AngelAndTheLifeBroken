@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 3 — Salle des moules : 5. La Salle des moules
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Salle des moules ; 11 ; 8
+lieu: Laboratoire du volcan — Salle des moules
+theme labo
+ambiance poussiere
+au_chargement l3_arr_moules
+entree hall 1 8 droite
+sortie 0 7 labo3_hall moules
+sortie 0 8 labo3_hall moules
+entree reserve 20 8 gauche
+sortie 21 7 labo3_reserve moules
+sortie 21 8 labo3_reserve moules
+panneau 7 4 l3_moule
+rencontre 10 8 enclumes
+rencontre 16 13 labo3_mix
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,?,,,?,,,?,},?,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,?,,,,,,),,,;,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,),,,,,,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,?,,,?,,,?,,,?,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

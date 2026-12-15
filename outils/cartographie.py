@@ -416,7 +416,8 @@ def main():
                   "sablier": "Monde 8 — Ruines du Sablier",
                   "chateau": "Le château de Nox (70 cartes)",
                   "labo1": "Chapitre 2 — Laboratoire 1 : sous la maison d'Angel",
-                  "labo2": "Chapitre 2 — Laboratoire 2 : sous le Lac-Miroir"}.get(prefixe, prefixe)
+                  "labo2": "Chapitre 2 — Laboratoire 2 : sous le Lac-Miroir",
+                  "labo3": "Chapitre 2 — Laboratoire 3 : sous la Bouche du volcan"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

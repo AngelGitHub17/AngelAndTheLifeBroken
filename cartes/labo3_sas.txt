@@ -1,0 +1,33 @@
+# Chapitre 2 — Laboratoire 3 — Sas brûlant : 2. Le Sas brûlant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Sas brûlant ; 10 ; 8
+lieu: Laboratoire du volcan — Sas brûlant
+theme labo
+ambiance poussiere
+au_chargement l3_arr_sas
+entree escalier 10 1 bas
+sortie 9 0 labo3_escalier sas
+sortie 10 0 labo3_escalier sas
+entree hall 18 7 gauche
+sortie 19 6 labo3_hall sas
+sortie 19 7 labo3_hall sas
+si egide_sas3 tuile 18 6 O
+si egide_sas3 tuile 18 7 O
+egide sas3 9 4 l3_egide_sas
+panneau 15 3 l3_vapeur
+
+== grille
+#########,,#########
+#########,,#########
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,{,,,#
+#,,,},,,,{,,,?,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,?,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+####################

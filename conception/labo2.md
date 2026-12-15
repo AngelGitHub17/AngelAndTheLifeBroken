@@ -12,8 +12,8 @@ Les laboratoires sont « à des endroits différents que tu peux inventer (même
 | 1 | Sous la maison d'Angel | Chaos ouvre la porte du bureau |
 | 2 | **Sous le Lac-Miroir** (monde 3, Cité des Reflets) | « Regarder une carte… à l'envers » : Kaël pense au lac, qui montre tout à l'envers |
 | 3 | **Les Forges de Basalte** (monde 5) | « Là où le feu dort sous la glace » : le volcan que l'ancre avait gelé |
-| 4 | À définir (proposition : le Plateau des Orages) | — |
-| 5 | À définir. Une note d'Angel dit que la machine est « dans le plus ancien de mes laboratoires, celui que j'ai construit en dernier » | — |
+| 4 | **Le Plateau des Orages** (monde 6), validé | « Là où le ciel frappe toujours au même endroit » |
+| 5 | **Les Ruines du Sablier** (monde 8), validé : la machine y serait. Une note d'Angel dit que la machine est « dans le plus ancien de mes laboratoires, celui que j'ai construit en dernier » | — |
 
 ## Le laboratoire n° 2, 15 cartes
 On y entre par une **trappe sur l'îlot du Lac-Miroir**. Elle apparaît quand le laboratoire n° 1 est terminé.

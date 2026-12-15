@@ -163,3 +163,13 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 - **Grand Bassin** : rallumer la pompe (carte 10), puis traverser par le fond.
 - **Énigme enregistrée** : « ta main droite est ma main gauche » → **Ton reflet**.
 - **Miroirs d'eau III** : tourner (2,9), (9,9), (9,5), (18,5), (18,14) et (22,14) ; le miroir (13,12) ne sert à rien.
+
+## Chapitre 2 — Laboratoire n° 3 (v0.28)
+- **Sas brûlant** : Elior relève l'égide (mini-jeu du bouclier) au pupitre.
+- **Fonderie** : Léo allume les **trois foyers** pour rallumer le grand four. C'est obligatoire pour les Rayons ardents III.
+- **Cristaux noirs** : Soren brise le cristal au milieu du mur.
+- **Atelier des enclumes** : Seth attire l'automate qui bloque le passage (mini-jeu d'esquive).
+- **Rayons ardents I** : tourner (12,3), (12,14) et (17,14) ; le miroir (6,12) ne sert à rien.
+- **Rayons ardents II** : tourner (22,4), (14,4), (14,12) et (4,12) ; le miroir (19,10) ne sert à rien.
+- **Énigme enregistrée** : « Plus je mange, plus je grandis ; si je bois, je meurs » → **Le feu**.
+- **Rayons ardents III** (grand four allumé) : tourner (17,17), (17,10), (6,10) et (6,4) ; le miroir (10,14) ne sert à rien.

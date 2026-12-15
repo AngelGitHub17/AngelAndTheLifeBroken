@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 3 — Salle de la braise : 12. La Salle de la braise
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Salle de la braise ; 11 ; 9
+lieu: Laboratoire du volcan — Salle de la braise
+theme labo
+ambiance poussiere
+au_chargement l3_arr_enigme
+entree atelier 1 8 droite
+sortie 0 7 labo3_atelier enigme
+sortie 0 8 labo3_atelier enigme
+entree lasers_3 11 1 bas
+sortie 10 0 labo3_lasers_3 enigme
+sortie 11 0 labo3_lasers_3 enigme
+si choix_l3 tuile 10 2 O
+si choix_l3 tuile 11 2 O
+examiner 16 8 l3_enigme_ev
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,DD,,,,,,,,,#
+#,,,,,,,,,,,,,},,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,?,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,),,,,,{,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,;,,),,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

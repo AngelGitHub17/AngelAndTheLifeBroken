@@ -117,6 +117,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "bulle", "Bulle vivante", 44, 18, 3, 13, 27, 4, COUL(120, 200, 255), COUL(230, 250, 255), M_ORBE | M_PIQUE, false },
     { "crabe", "Crabe mécanique", 66, 19, 9, 6, 30, 2, COUL(170, 90, 60), COUL(255, 200, 120), M_RUEE | M_ONDE, true },
     { "scaphandrier", "Le Scaphandrier", 400, 20, 10, 8, 340, 14, COUL(150, 120, 70), COUL(120, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Laboratoire 3 (v0.28)
+    { "braise", "Braise vagabonde", 48, 20, 4, 14, 30, 1, COUL(240, 110, 40), COUL(255, 230, 120), M_PIQUE | M_RUEE, false },
+    { "enclume", "Automate-enclume", 76, 20, 11, 5, 33, 2, COUL(90, 90, 100), COUL(255, 150, 60), M_RUEE | M_ONDE, true },
+    { "forgeuse", "La Grande Forgeuse", 460, 22, 11, 8, 380, 14, COUL(130, 80, 60), COUL(255, 170, 60), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -212,6 +216,11 @@ static const Groupe GROUPES[] = {
     { "crabes", { "crabe", "crabe", NULL }, false },
     { "labo2_mix", { "crabe", "bulle", "automate" }, false },
     { "scaphandrier", { "crabe", "scaphandrier", "crabe" }, true },
+    // v0.28 : laboratoire 3
+    { "braises", { "braise", "braise", "braise" }, false },
+    { "enclumes", { "enclume", "enclume", NULL }, false },
+    { "labo3_mix", { "enclume", "braise", "bulle" }, false },
+    { "forgeuse", { "enclume", "forgeuse", "enclume" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 

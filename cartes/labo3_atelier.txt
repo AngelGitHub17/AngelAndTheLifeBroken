@@ -1,0 +1,35 @@
+# Chapitre 2 — Laboratoire 3 — Atelier des enclumes : 11. L'Atelier des enclumes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Atelier des enclumes ; 8 ; 8
+lieu: Laboratoire du volcan — Atelier des enclumes
+theme labo
+ambiance poussiere
+au_chargement l3_arr_atelier
+entree lasers_2 11 1 bas
+sortie 10 0 labo3_lasers_2 atelier
+sortie 11 0 labo3_lasers_2 atelier
+entree enigme 22 8 gauche
+sortie 23 7 labo3_enigme atelier
+sortie 23 8 labo3_enigme atelier
+provoc enclume3 16 7 l3_provoc
+si provoc_enclume3 tuile 16 7 ,
+panneau 3 4 l3_enclume_note
+rencontre 8 9 enclumes
+
+== grille
+##########,,############
+##########,,############
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,{,,,,{,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,{,,,,,,,
+#,,,,,,,,,,,,,,,#,,,,,,,
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,{,,,,,,,{,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+#,,,,,,,,,,,,,,,#,,,,,,#
+########################

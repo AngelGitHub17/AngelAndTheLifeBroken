@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 3 — Rayons ardents I : 9. Les Rayons ardents I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo3.py.
+# piece: Rayons ardents I ; 8 ; 9
+lieu: Laboratoire du volcan — Rayons ardents I
+theme labo
+ambiance poussiere
+au_chargement l3_arr_lasers_1
+entree galerie 1 9 droite
+sortie 0 8 labo3_galerie lasers_1
+sortie 0 9 labo3_galerie lasers_1
+entree lasers_2 20 9 gauche
+sortie 21 8 labo3_lasers_2 lasers_1
+sortie 21 9 labo3_lasers_2 lasers_1
+si cible_a1 tuile 20 8 O
+si cible_a1 tuile 20 9 O
+prisme 3 3 droite
+cible a1 17 5 l3_laser_a1
+si cible_a1 tuile 17 5 9
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,!,,,,,,,,/,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,0,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,D,
+,,,,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,/,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,/,,,,\,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

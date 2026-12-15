@@ -199,8 +199,8 @@
 [Xavier] Alors on repart. Vers Hautefonte.
 
 == l2_fin_version
-[] Le laboratoire n° 3 se trouve dans les Forges de Basalte.
-[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Le laboratoire n° 3 se trouve dans les Forges de Basalte. Une trappe s'est ouverte dans la Bouche du volcan.
+[] (La partie a été sauvegardée.)
 
 == l2_chaos_apres
-[Chaos] Hautefonte, hein ? Il fera chaud. Enfin, j'espère. Je déteste avoir froid.
+[Chaos] La Bouche du volcan, hein ? Il fera chaud. Enfin, j'espère. Je déteste avoir froid.
