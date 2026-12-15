@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — Réserve des archives (PROPOSITION)
 lieu: Prison des âmes — Réserve des archives
 entree sud 8 10 haut
@@ -17,10 +18,10 @@ panneau 12 8 reserve_caisses
 ###t########t###
 #XXX,,,,,,,,,,e#
 #,,,,,,,,,,,,,e#
-#,,,,,,,c,,,,,,#
+#,X,,,X,c,,,X,,#
 #,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,#
+#,,,,,,o,,,,,,,#
 #,,,,,,,,,,,XX,#
 #,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,#

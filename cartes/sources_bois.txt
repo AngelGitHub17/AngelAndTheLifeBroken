@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 4 — Vallée des Sources : 10. Le Bois des Murmures
 # PROPOSITION de Claude (détails à valider).
 # piece: Bois des Murmures ; 15 ; 25
@@ -42,14 +43,14 @@ AAbc......bAAAA,,AAA...AA.AAAA
 aaa...,..aa.b..,,bbbaaaaaaaa..
 AAAbbb,..AA....,,...AAAAAAAA..
 a.aaaa,.b......,......baaaaaaa
-A.AAAA,................AAAAAAA
+A.AAAA,............f...AAAAAAA
 aaaaaa,,,,,,,,,.........aa.a.a
 AAAAAA..................AA.A.A
 .a...a...........<.......a.aaa
 .A...A...................A.AAA
-aaa.aa.....S......,,,,,,,aaa..
+aaa.aa.....S...f..,,,,,,,aaa..
 AAA.AA.................b,AAA..
-a.aaaa..................,..baa
+a.aaaa.......f....b.....,..baa
 A.AAAA...b.....,,...b.......AA
 a...aaaaa.aaaaa,,a.a.........a
 A...AAAAA.AAAAA,,A.Ab...c...bA

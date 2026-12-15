@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 4 — Vallée des Sources : 5. Intérieur — l'auberge de la Goutte d'Or
 # PROPOSITION de Claude (détails à valider).
 # piece: Auberge de la Goutte d'Or ; 8 ; 9
@@ -20,6 +21,6 @@ coffre auberge_s 14 8 sr_coffre_auberge Eau de source
 #mmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmm#
 #mmTmmmmmmmmTmm#
-#mmmmmmmmmmmmmc#
+#mmmmmmmmmvmmmc#
 #mmmmmmmmmmmmmm#
 ########O#######

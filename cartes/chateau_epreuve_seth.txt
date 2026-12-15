@@ -1,0 +1,30 @@
+# Château de Nox — Épreuve de Seth : 42. Aile est — L'Épreuve de Seth
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Seth ; 11 ; 15
+lieu: Château — Épreuve de Seth
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_seth
+entree est_couloir_6 11 14 haut
+sortie 10 15 chateau_est_couloir_6 epreuve_seth
+sortie 11 15 chateau_est_couloir_6 epreuve_seth
+provoc epseth 10 7 nx_eclat_seth
+si provoc_epseth tuile 10 7 ,
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,p,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,p,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########'###########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,;,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

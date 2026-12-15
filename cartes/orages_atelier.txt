@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 6 — Plateau des Orages : 4. Intérieur — l'atelier de Gédéon
 # PROPOSITION de Claude (détails à valider).
 # piece: Atelier de Gédéon ; 8 ; 9
@@ -19,7 +20,7 @@ coffre atelier_o 13 8 or_coffre_atelier Bouillon de pluie
 #mXXmmmmmmmmomm#
 #mmmmmmTTmmmmmm#
 #mmmmmmmmmmmmmm#
-#emmmmmmmmmmmmm#
+#emommmmmmmmmmm#
 #emmmmmmmmmmmmm#
 #mmmmmmmmmmmmcm#
 #mmmmmmmmmmmmmm#

@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 6 — Plateau des Orages : 5. Intérieur — l'auberge du Paratonnerre
 # PROPOSITION de Claude (détails à valider).
 # piece: Auberge du Paratonnerre ; 8 ; 9
@@ -20,6 +21,6 @@ coffre auberge_o 14 8 or_coffre_auberge Bouillon de pluie
 #mmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmm#
 #mmTmmmmmmmmTmm#
-#mmmmmmmmmmmmmc#
+#mmmmmmmmmommmc#
 #mmmmmmmmmmmmmm#
 ########O#######

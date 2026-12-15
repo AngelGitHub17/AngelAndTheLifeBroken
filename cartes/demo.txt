@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Zone de test : énigme des interrupteurs et combat (démo technique)
 lieu: Zone de test
 entree depart 1 4 bas
@@ -19,7 +20,7 @@ sortie 12 1 cendrelune_lisiere arrivee
 ####t######t####
 #.....b.....Rfb#
 #.f...........R#
-#........1.....#
+#......f.1.....#
 #.............R#
 #..2.......3...#
 #.....f......f.#

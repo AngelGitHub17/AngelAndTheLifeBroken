@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 5 — Forges de Basalte : 5. Intérieur — l'auberge de l'Enclume Joyeuse
 # PROPOSITION de Claude (détails à valider).
 # piece: Enclume Joyeuse ; 8 ; 9
@@ -19,7 +20,7 @@ coffre auberge_b 14 8 fb_coffre_auberge Pain de forgeron
 #mmTTmmmmmmTTmm#
 #mmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmm#
-#mmTmmmmmmmmTmm#
+#mmTmmmmmmomTmm#
 #mmmmmmmmmmmmmc#
 #mmmmmmmmmmmmmm#
 ########O#######

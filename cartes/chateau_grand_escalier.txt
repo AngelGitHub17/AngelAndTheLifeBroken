@@ -1,0 +1,50 @@
+# Château de Nox — Grand Escalier : 18. Le Grand Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Grand Escalier ; 15 ; 21
+lieu: Château — Grand Escalier
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_grand_escalier
+entree galerie_portraits 15 20 haut
+sortie 14 21 chateau_galerie_portraits grand_escalier
+sortie 15 21 chateau_galerie_portraits grand_escalier
+entree ouest_1 1 10 droite
+sortie 0 9 chateau_ouest_1 grand_escalier
+sortie 0 10 chateau_ouest_1 grand_escalier
+entree est_couloir_1 28 10 gauche
+sortie 29 9 chateau_est_couloir_1 grand_escalier
+sortie 29 10 chateau_est_couloir_1 grand_escalier
+entree sous_1 5 19 bas
+sortie 5 18 chateau_sous_1 grand_escalier
+entree tour_1 24 19 bas
+sortie 24 18 chateau_tour_1 grand_escalier
+entree porte_tenebres 15 1 bas
+sortie 14 0 chateau_porte_tenebres grand_escalier
+sortie 15 0 chateau_porte_tenebres grand_escalier
+si porte_tenebres_ouverte tuile 14 2 ,
+si porte_tenebres_ouverte tuile 15 2 ,
+examiner 14 3 nx_porte_tenebres_ev
+
+== grille
+##############,,##############
+#############,,,,#############
+#,,|,,,,|,,,,,"",,|,,,,|,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,|,,,,,,,,,,#
+#,,,,,;,,,,,,,,,,,,,,,,,,,;,,#
+#,,,,,,,,p,},,,,,,,,p,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,p,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,p,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,p,,,,,,,,,,p,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,Y,,,,,,,,,,,,,,,,,,Y,,,,#
+#,S,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+##############,,##############

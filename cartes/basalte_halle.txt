@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 5 — Forges de Basalte : 3. Intérieur — la Halle des Fondeurs
 # PROPOSITION de Claude (détails à valider).
 # piece: Halle des Fondeurs ; 9 ; 10
@@ -20,8 +21,8 @@ coffre halle 16 9 fb_coffre_halle Pain de forgeron
 #mmmmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmm#
-#mmmmmTTmmTTmmmmm#
+#mmmmmTTmmTTmommm#
 #mmmmmmmmmmmmmmmm#
-#emmmmmmmmmmmmmmc#
+#emmmmmmmmmommmmc#
 #emmmmmmmmmmmmmmm#
 #########O########

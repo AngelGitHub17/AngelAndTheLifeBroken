@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Intérieur — la maison d'Ambroise
 # PROPOSITION de Claude.
 # piece: Maison d'Ambroise ; 7 ; 8
@@ -18,6 +19,6 @@ coffre doyen 11 7 cl_coffre_doyen Graine de nuage
 #mmmmmTmmmddm#
 #mmmmmmmmmmmm#
 #mLmmmmmmmmmm#
-#mlmmmmmmmmcm#
+#mlmmommmmmcm#
 #mmmmmmmmmmmm#
 #######O######

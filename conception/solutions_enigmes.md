@@ -136,3 +136,13 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 
 ## Devinettes (m1 à m3 ; les 3 donnent le Grain d'éternité, sur l'étagère de Sélim)
 - m1 (Sélim) : Le temps. — m2 (bibliothécaire, après le 3e sablier) : Un livre. — m3 (Ozias, après le 2e sablier) : Une horloge.
+
+# Le château de Nox (v0.25, PROPOSITION)
+
+- **Pointes** : attendre qu'elles soient baissées, puis passer.
+- **Dalles fêlées** : il y a toujours un chemin sans fêlure (Salle des Dalles : la colonne du milieu ; Couloir des Trappes : les deux rangées du milieu ; Oubliettes : la colonne du milieu ; Pont suspendu : zigzaguer).
+- **Cellier** : pousser (5,6) vers le haut jusqu'à (5,3), et (10,10) vers le bas jusqu'à (10,13).
+- **Salle des Rochers (aile ouest)** : pousser (5,13) et (15,12) vers le bas sur les plaques.
+- **Catacombes profondes** : pousser (6,14) et (19,13) vers le bas sur les plaques.
+- **Leviers** (comptés de gauche à droite) : Salle des Leviers 4, 2, 1, 3 ; Crypte 1, 3, 4, 2 ; sommet de la tour sud 3, 4, 2, 1.
+- **Porte des Ténèbres** : les 8 Éclats de la Porte (aile est), la Clé d'argent (Grande Forme, aile ouest), la Clé d'ombre (Écho de Nox, souterrains), la Clé du ciel (Chambre du Ciel, tours).

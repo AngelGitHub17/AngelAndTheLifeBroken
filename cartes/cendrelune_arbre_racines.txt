@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Donjon 1 — Les Racines
 # DONJON (fin de zone). PROPOSITION de Claude.
 # piece: Racines ouest ; 4 ; 14
@@ -34,19 +35,19 @@ rencontre 22 11 meute
 #mcmmmmmm#mmmcmmmm#mmmmmmYm#
 #mmmmmmmm#mm]]mmmm#mmmmmmmm#
 #mmmmmmmm#mmmmmmmm#mmmmmmmm#
-#mmmmm[mm#mmmmmmmmDmmmmmmmm#
-#mmmmmmmm#mmmmmmmm#mmmmmmmm#
-#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmm[mm#mmmmmmmmDmmmommmm#
+#mommmmmm#mommommm#mmmmmmmm#
+#mmmmommm#mmmmmmmm#mmmmmmmm#
 #mmmmmmmm#mmmmmmmm#mmmmmmmm#
 #mmm<mmmm#mmmmmmmm#mmmmmmmm#
-#mmmmmmmm#mmmmmmmm#mmmmmmmm#
-#mmmmmmmm#mmmmm[mm#mmmmmmmm#
-#mmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmmmm#mommmmmm#mmmmmmmm#
+#mmmommmm#mmmmm[mm#mmmmmmom#
+#mmmmmmmm#mommmmmm#mommmmmm#
 #mmSmmmmm#mmmmmmmm#mmm[mmmm#
 #mmmmmmmm#mmmmmmmm#mmmmmmmm#
 #mmmmmmmm?mmmmmmmm#mmmmmmmm#
-#mmmmmmmm?mmmmmmmm#mmmmmmmm#
-mmmmmmmmm#mmmmmmmm#mmmmmmmm#
-mmmmmmmmm#mmmmmmmm#mmmmmmmm#
+#mmmmmomm?mmmmmmmm#mmmmomom#
+mmmommmmm#mmmmmmmm#mmommmmm#
+mmmmmmomm#mmmmmmmm#mmmmmmmm#
 #mmmmmmmm#mmmmmmmm#mmmmmmmm#
 ############################

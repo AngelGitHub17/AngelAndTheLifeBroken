@@ -1,0 +1,33 @@
+# Château de Nox — Souterrains — Salle des Cages : 53. Souterrains — La Salle des Cages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Salle des Cages ; 11 ; 15
+lieu: Château — Souterrains — Salle des Cages
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_7
+entree sous_6 1 8 droite
+sortie 0 7 chateau_sous_6 sous_7
+sortie 0 8 chateau_sous_6 sous_7
+entree sous_8 20 8 gauche
+sortie 21 7 chateau_sous_8 sous_7
+sortie 21 8 chateau_sous_8 sous_7
+panneau 3 6 nx_cages_texte
+coffre s7 20 13 nx_coffre_datte Datte dorée
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,bbb,bbb,bbb,bbb,bbb
+#,,bbb,bbb,bbb,bbb,bbb
+#,,bbb,bbb,bbb,bbb,bbb
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,},,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,p,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,p,,,,,,,,,,#
+#,,,,,,,,,,,,,,p,,,,c#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 3. Aile ouest : grand salon, salle de musique, galerie
 # PROPOSITION de Claude, à valider.
 # piece: Grand salon ; 10 ; 6
@@ -53,20 +54,20 @@ panneau 29 15 maison_galerie_statue_2
 #mmmmmmkkkkkkkmmmmmmmm#mmmkkmmm#
 #mmmmmmkkTTTkkmmmmmmmm#mmmkkmmm#
 #mmmmmmnkkkkknmmmmmrmmmmmmkkmmm#
-#mmmmmmkkkkkkkmmmmmmmmmmsmkkmsm#
+#mmmmomkkkkkkkmmmmmmmmmmsmkkmsm#
 #mmmmmmknnnnnkmmmmmmmm#mmmkkmmm#
 #mmmmmmkkkkkkkmmmmmmmm#mmmkkmmm#
-#mvmmmmmmmmmmmmmmmmmvm#mmmkkmmm#
+#mvmmvmmmmmmmmmmmmmmvm#mmmkkmmm#
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmmk
 #####Q##########j######mmmkkmmmk
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
-#emmmmmmmmmmmmmmmmmmvm#mmmkkmmm#
-#emmmzzmmmmmmmmmmmmmmm#msmkkmsm#
+#emmmmmmmmmmmmmmmommvm#mmmkkmmm#
+#emmmzzmvmmmmmvmmmmmmm#msmkkmsm#
 #emmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmkkmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmkkmmm#
-#emmmmmmmmnnnnmmmmmmmm#mmmkkmmm#
+#emmmmmmmmmmmmmmvmmmmmmmmmkkmmm#
+#emmmmmmmmmmmmmmmmmmommmmmkkmmm#
+#emmmmmmmmnnnnmmmmommm#mmmkkmmm#
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
-#mmmmmmmmmmmmmmmmsmmvm#vmmkkmmv#
+#mmvmmmmmvmmommmmsmmvm#vmmkkmmv#
 #mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
 ##########################OO####

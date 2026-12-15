@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 10. La grande bibliothèque
 # PROPOSITION de Claude, à valider.
 # piece: Grande bibliothèque ; 14 ; 11
@@ -27,7 +28,11 @@ panneau 10 1 maison_biblio_tableau
 ##############################
 ###j###j##Q#t#OO#t#Q##j###j#i#
 #mmmmmmmmmmmmkkkkmmmmmmmmmmmm#
+#emmmommmmmmmkkkkmmmmmmvmmmme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emvmmmmmmommkkkkmmommmmmmmme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
 #emeeeeeeeemmkkkkmmeeeeeeeeme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
@@ -35,11 +40,7 @@ panneau 10 1 maison_biblio_tableau
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
 #emeeeeeeeemmkkkkmmeeeeeeeeme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
-#emmmmmmmmmmmkkkkmmmmmmmmmmme#
-#emmmmmmmmmmmkkkkmmmmmmmmmmme#
-#emeeeeeeeemmkkkkmmeeeeeeeeme#
-#emmmmmmmmmmmkkkkmmmmmmmmmmme#
-#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmvmmmmmmmkkkkmmmmmmmmmmme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#
 #emeeeeeeeemmkkkkmmeeeeeeeeme#
 #emmmmmmmmmmmkkkkmmmmmmmmmmme#

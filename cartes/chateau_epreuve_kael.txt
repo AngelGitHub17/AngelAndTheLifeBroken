@@ -1,0 +1,31 @@
+# Château de Nox — Épreuve de Kaël : 32. Aile est — L'Épreuve de Kaël
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Kaël ; 11 ; 15
+lieu: Château — Épreuve de Kaël
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_kael
+entree est_couloir_1 11 14 haut
+sortie 10 15 chateau_est_couloir_1 epreuve_kael
+sortie 11 15 chateau_est_couloir_1 epreuve_kael
+portail nxkael 4 11
+portail nxkael 17 4
+si_pas eclat_kael examiner 10 3 nx_eclat_kael
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,?,,,,,,,,,,#
+#,,,,,,,,,,,|,,,,@,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~~~~~~#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,@,,,,,,,},,,,;,,,#
+#,,,,,,,,p,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

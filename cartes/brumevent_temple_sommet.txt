@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 1 — Archipel de Brumevent : Donjon 4 — Sommet des Vents (fin)
 # PROPOSITION de Claude. La porte scellée s'ouvre avec la Clé des vents.
 # Boss : le Gardien d'ombre (et deux brumes). Puis l'ancre d'ombre est détruite.
@@ -21,17 +22,17 @@ panneau 11 1 bv_inscription_sommet
 ####j###j##t###j###j####
 #MMMMMMMMMMMMMMMMMMMMMM#
 #MMMMMMMMMM^MMMMMMMMMMM#
-#MMMMMpMMMMMMMMMpMMMMMM#
-#MMMMMMMMMMMMMMMMMMMMMM#
+#MvMMMpMMMMMMMMMpMMMMvM#
+#MMMMMMMvMMMMMMMMMMMMMM#
 #MMMMMMMMMMMMMMMMMMMMMM#
 #MMMMMMMMMMMMMMMMMMMMMM#
 ###########D############
 #MMMMMMMMMkkkMMMMMMMMMM#
 #MMMMMMMMMkkkMMMMMMMMMM#
-#MMMMMMMMMkkkMMMMMMMMMM#
-#MMMMMpMMMkkkMMMpMMMMMM#
-#MMMMMMMMMkkkMMMMMMMMMM#
-#MMMMMMMMMkkkMMMMMMSMMM#
+#MMvMMMMMMkkkMMMMMMMMMM#
+#MMMMMpMMMkkkMMMpMMMvMM#
+#MvMMMMMMMkkkMMMMMMMMMM#
+#MMMMMvMMMkkkMMMMvMSMMM#
 #MMMMMMMMMkkkMMMMMMMMMM#
 #MYMMMMMMMkkkMMMMMMMMMM#
 ########################

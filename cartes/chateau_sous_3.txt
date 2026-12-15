@@ -1,0 +1,57 @@
+# Château de Nox — Souterrains — Oubliettes : 49. Souterrains — Les Oubliettes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Oubliettes ; 11 ; 17
+lieu: Château — Souterrains — Oubliettes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_3
+entree sous_2 1 9 droite
+sortie 0 8 chateau_sous_2 sous_3
+sortie 0 9 chateau_sous_2 sous_3
+entree sous_4 20 9 gauche
+sortie 21 8 chateau_sous_4 sous_3
+sortie 21 9 chateau_sous_4 sous_3
+declencheur 3 9 nx_trappe_sous_3
+declencheur 4 6 nx_trappe_sous_3
+declencheur 4 12 nx_trappe_sous_3
+declencheur 5 9 nx_trappe_sous_3
+declencheur 6 6 nx_trappe_sous_3
+declencheur 6 12 nx_trappe_sous_3
+declencheur 7 9 nx_trappe_sous_3
+declencheur 8 6 nx_trappe_sous_3
+declencheur 8 12 nx_trappe_sous_3
+declencheur 9 9 nx_trappe_sous_3
+declencheur 10 6 nx_trappe_sous_3
+declencheur 10 12 nx_trappe_sous_3
+declencheur 12 6 nx_trappe_sous_3
+declencheur 12 12 nx_trappe_sous_3
+declencheur 13 9 nx_trappe_sous_3
+declencheur 14 6 nx_trappe_sous_3
+declencheur 14 12 nx_trappe_sous_3
+declencheur 15 9 nx_trappe_sous_3
+declencheur 16 6 nx_trappe_sous_3
+declencheur 16 12 nx_trappe_sous_3
+declencheur 17 9 nx_trappe_sous_3
+declencheur 18 6 nx_trappe_sous_3
+declencheur 18 12 nx_trappe_sous_3
+coffre s3 20 2 nx_coffre_champignon Champignon doré
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,c#
+#,,,,,,;,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,},,,,,,,,,,,,,,,,,,#
+#,,,.,.,.,.,.,.,.,.,,#
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,
+,,,.,.,.,.,,,.,.,.,,,,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,.,.,.,.,.,.,.,.,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,},,,,,,,,},,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

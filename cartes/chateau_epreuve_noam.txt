@@ -1,0 +1,30 @@
+# Château de Nox — Épreuve de Noam : 36. Aile est — L'Épreuve de Noam
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Noam ; 11 ; 15
+lieu: Château — Épreuve de Noam
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_noam
+entree est_couloir_3 11 14 haut
+sortie 10 15 chateau_est_couloir_3 epreuve_noam
+sortie 11 15 chateau_est_couloir_3 epreuve_noam
+ombre epnoam1 5 5 nx_ombre_noam
+ombre epnoam2 16 10 nx_ombre_noam
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,|,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,;,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,|,,,,,,,#
+#,;,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

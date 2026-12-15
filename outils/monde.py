@@ -175,6 +175,10 @@ class Carte:
             x0, y0, x1, y1 = zone or (1, 1, self.w - 2, self.h - 2)
             sur = sur or self.fond
             interdit = {(x, y) for (x, y, _) in self.cibles}
+            rocs = [(x, y) for y in range(self.h) for x in range(self.w) if self.gr[x, y] in "09!"]
+            if rocs:                          # jamais dans la zone des rochers à pousser
+                interdit |= {(x, y) for x in range(min(a for a, _ in rocs) - 3, max(a for a, _ in rocs) + 4)
+                             for y in range(min(b for _, b in rocs) - 3, max(b for _, b in rocs) + 4)}
             for (x, y, _) in self.cibles:
                 interdit |= {(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
             essais = 0

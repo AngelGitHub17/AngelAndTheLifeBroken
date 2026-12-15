@@ -1,0 +1,51 @@
+# Château de Nox — Grande Cour : 7. La Grande Cour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Grande Cour ; 15 ; 23
+lieu: Château — Grande Cour
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_grande_cour
+entree vestibule 15 22 haut
+sortie 14 23 chateau_vestibule grande_cour
+sortie 15 23 chateau_vestibule grande_cour
+entree ecuries 1 12 droite
+sortie 0 11 chateau_ecuries grande_cour
+sortie 0 12 chateau_ecuries grande_cour
+entree cuisines 28 12 gauche
+sortie 29 11 chateau_cuisines grande_cour
+sortie 29 12 chateau_cuisines grande_cour
+entree cour_interieure 15 1 bas
+sortie 14 0 chateau_cour_interieure grande_cour
+sortie 15 0 chateau_cour_interieure grande_cour
+panneau 14 10 nx_fontaine_seche
+coffre cour1 28 22 nx_coffre_ration Ration du rempart
+rencontre 8 12 lames
+rencontre 21 12 griffes
+rencontre 14 4 ailes
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,;,,,,,,,,,,,,,,,,,~
+~,,,,,*,,,,,,,,,,,,,,,,*,,;,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,;,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,;,,,,,,~
+~,,,,,,,,,,,,~~~~,,,,,,,,,,,,~
+~,,,,,,,,,,,,~;~~,,,,,,,,,,,,~
+,,,,,,,,,,,,,~~~~,,,,,,,,,,,,,
+,,,,,,,,,,,,,~~~~,,,,,,,,,,,,,
+~,,,,,,,,,,,,,,,,,,;,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,;,,,,,,,,,,,,,,,,,;,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,;,*,,,,,,,,,,,,,,,,*,,,,,~
+~,,,,,,,,;,,,,,,,,,,,;,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,,c~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

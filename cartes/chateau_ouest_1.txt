@@ -1,0 +1,31 @@
+# Château de Nox — Aile ouest — Entrée : 19. Aile ouest — L'entrée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Entrée ; 10 ; 13
+lieu: Château — Aile ouest — Entrée
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_1
+entree grand_escalier 18 7 gauche
+sortie 19 6 chateau_grand_escalier ouest_1
+sortie 19 7 chateau_grand_escalier ouest_1
+entree ouest_2 10 1 bas
+sortie 9 0 chateau_ouest_2 ouest_1
+sortie 10 0 chateau_ouest_2 ouest_1
+coffre o1 17 11 nx_coffre_datte Datte dorée
+rencontre 6 8 lames
+
+== grille
+#########,,#########
+#########,,#########
+#,,|,,,,|,,,,|,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,|,,,,,,,,,,,,,,,#
+#,,,,,},,,,,,p,,,,,,
+#,,,,,,,,,,,,,,},,,,
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,#
+####################

@@ -1,0 +1,41 @@
+# Château de Nox — Parvis : 5. Le Parvis du château
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Parvis ; 13 ; 19
+lieu: Château — Parvis
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_parvis
+entree jardins 13 18 haut
+sortie 12 19 chateau_jardins parvis
+sortie 13 19 chateau_jardins parvis
+entree vestibule 13 1 bas
+sortie 12 0 chateau_vestibule parvis
+sortie 13 0 chateau_vestibule parvis
+sceau parvis 12 6 nx_sceau_parvis
+si sceau_parvis tuile 12 6 ,
+si sceau_parvis tuile 13 6 ,
+rencontre 6 14 ombres
+rencontre 19 14 lames
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~###########,,###########~
+~###########,,###########~
+~###########,,###########~
+~###########,,###########~
+~###########,,###########~
+~###########""###########~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,|,,,|,,,,,,,,|,,,|,,,~
+~,,,,,,,,,,,,;,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,|,,,~
+~,,,|,,,|,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,|,,,;,,,,,,,,,,~
+~,,,,|,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,S,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

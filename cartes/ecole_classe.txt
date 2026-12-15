@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # École de Magie — 1. Salle de classe du professeur Xavier (PROLOGUE)
 # Plan : PROPOSITION de Claude.
 lieu: École de Magie — Salle de classe
@@ -27,7 +28,7 @@ panneau 2 1 ecole_fenetre_classe
 #emmmmmmmmmmmmmme#
 #emmmmmmmmmmmmmme#
 #emmmmmmddmmmmmme#
-#emmmmmmmmmmmmmme#
+#emmvmmmmmmmmmmme#
 #mmmmmkmmmmkmmmmm#
 #mmddmkmddmkmddmm#
 #mmmmmkmmmmkmmmmm#

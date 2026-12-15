@@ -1,0 +1,25 @@
+# Château de Nox — Souterrains — Passage secret : 55. Souterrains — Le Passage secret
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Passage secret ; 14 ; 9
+lieu: Château — Souterrains — Passage secret
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_9
+entree sous_8 1 5 droite
+sortie 0 4 chateau_sous_8 sous_9
+sortie 0 5 chateau_sous_8 sous_9
+entree sous_10 26 5 gauche
+sortie 27 4 chateau_sous_10 sous_9
+sortie 27 5 chateau_sous_10 sous_9
+
+== grille
+############################
+############################
+#,,,,,+,,,,,++,,,,,,+,,,,,S#
+#,,,,,+,,,},++,,,,,,+,,,,,,#
+,,,,,,+,,,,,++,,,,,,+,,,,,,,
+,,,,,,+,,,,,++,,,,;,+,,,,,,,
+#,,,,,+,,,,,++,p,,,,+,,,,,,#
+#,,,},+,,,,,++,,,,,,+,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

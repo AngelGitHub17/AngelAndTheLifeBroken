@@ -1,0 +1,28 @@
+# Château de Nox — Aile ouest — Couloir des Pointes : 20. Aile ouest — Le Couloir des Pointes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Couloir des Pointes ; 14 ; 11
+lieu: Château — Aile ouest — Couloir des Pointes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_2
+entree ouest_1 14 10 haut
+sortie 13 11 chateau_ouest_1 ouest_2
+sortie 14 11 chateau_ouest_1 ouest_2
+entree ouest_3 14 1 bas
+sortie 13 0 chateau_ouest_3 ouest_2
+sortie 14 0 chateau_ouest_3 ouest_2
+coffre o2 26 2 nx_coffre_champignon Champignon doré
+
+== grille
+#############,,#############
+#############,,#############
+#,,,,,++,,,,,++,,,,,++,,,,c#
+#,,,},++,,,,,++,,,,,++,,,,,#
+#,,,,,++,,,,,++,,,,,++,},,,#
+#,,,,,++,,,,,++,,,,,++,,,,,#
+#,,,,,++,,,,,++,,,,,++,,,,,#
+#,},|,++,,,,,++,,,,,++,,,,,#
+#,,,,,++,,,,,++,,,,,++,,,,,#
+#,,,,,++,,,,,++,,,,,++,,,,,#
+#,,,,,++,,,,,++,,,,,++,,,,,#
+#############,,#############

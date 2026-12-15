@@ -1,0 +1,29 @@
+# Château de Nox — Tours — Pied de la tour nord : 59. Tours — Le Pied de la tour nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Tours — Pied de la tour nord ; 9 ; 13
+lieu: Château — Tours — Pied de la tour nord
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_tour_1
+entree grand_escalier 8 12 bas
+sortie 8 11 chateau_grand_escalier tour_1
+entree tour_2 9 1 bas
+sortie 8 0 chateau_tour_2 tour_1
+sortie 9 0 chateau_tour_2 tour_1
+coffre t1 16 2 nx_coffre_datte Datte dorée
+
+== grille
+########,,########
+########,,########
+#,,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,;,p,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,;,,,,,,#
+#,,,,,,,,,,,;,,,,#
+#,,,,,,,Y,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+##################

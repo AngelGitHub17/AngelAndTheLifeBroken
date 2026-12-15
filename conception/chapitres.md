@@ -71,3 +71,5 @@ marquant clairement ce que je propose.
 
 
 Carte des huit mondes (v0.24, PROPOSITION) : `conception/carte_des_mondes.png`, et dans le jeu : Menu → « Mondes ».
+
+Château de Nox : **en jeu depuis la v0.25** (70 cartes, combat scripté de fin de chapitre ; détail : conception/chateau_nox.md).

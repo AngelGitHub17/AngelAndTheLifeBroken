@@ -156,6 +156,10 @@ NOMS = [
     "A_DALLE_1", "A_DALLE_2", "A_SABLE_1", "A_SABLE_2", "A_MUR_FACE", "A_MUR_DESSUS", "A_MOUVANT_1",
     "A_MOUVANT_2", "A_SCEAU", "A_SABLIER", "A_SABLIER_ON", "A_COLONNE", "A_RIDEAU", "A_FIGE", "A_PALMIER",
     "A_JARRE", "A_OBELISQUE", "A_AUVENT",
+    # v0.25 : le château de Nox (thème « chateau »)
+    "N_DALLE_1", "N_DALLE_2", "N_MUR_FACE", "N_MUR_DESSUS", "N_VIDE_1", "N_VIDE_2", "N_PIQUES_HAUT",
+    "N_PIQUES_BAS", "N_TORCHE", "N_STATUE", "N_BARRIERE", "N_ORBE", "N_TRONE", "N_CHANDELIER", "N_RIDEAU",
+    "N_FORME", "N_FELURE",
 ]
 
 
@@ -2129,7 +2133,7 @@ def f_minerai(fond):
 
 # Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
-                    "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_"}
+                    "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_"}
 
 
 # ---------------------------------------------------------------------------
@@ -2447,6 +2451,166 @@ def a_palmier(fond):
     for k in range(7):
         t.met(7 - k, 5 + k // 2, "feuille", 4); t.met(8 + k, 5 + k // 2, "feuille", 4)
         t.met(7 - k // 2, 4 - k // 3, "feuille", 5); t.met(8 + k // 2, 4 - k // 3, "feuille", 5)
+    return t
+
+
+# ---------------------------------------------------------------------------
+# v0.25 : le château de Nox (pierre noire, veines violettes, argent)
+# ---------------------------------------------------------------------------
+def n_dalle(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 8 == 7 or y % 8 == 7
+            t.met(x, y, "fer", 1 if joint else 2 + ((x // 8 + y // 8 + graine) % 2))
+    if graine:
+        for k in range(6):
+            t.met(3 + k, 4 + (k * 2) % 5, "ombre", 3)                      # une veine violette
+    return t
+
+
+def n_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            dec = 8 if (y // 4) % 2 else 0
+            joint = y % 4 == 3 or (x + dec) % 16 == 15
+            t.met(x, y, "ombre", 1 if joint else (2 if (x + y) % 6 else 3))
+    for (x, y) in ((4, 5), (5, 6), (6, 6), (11, 10), (12, 9)):
+        t.met(x, y, "barriere", 0)
+    return t
+
+
+def n_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ombre", 3 if (x * 3 + y) % 7 else 2)
+    for x in range(16):
+        t.met(x, 15, "ombre", 1)
+    return t
+
+
+def n_vide(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "ombre", 0)
+    g = rnd(400 + graine)
+    for _ in range(4):
+        t.met(g.randrange(16), g.randrange(16), "violet", 1)
+    return t
+
+
+def n_piques(hautes, fond):
+    t = fond.copie()
+    for cx in (3, 8, 13):
+        for cy in (6, 13):
+            if hautes:                                   # pointes levées : bien visibles
+                for k in range(6):
+                    w = 0 if k > 3 else 1
+                    for x in range(cx - w, cx + w + 1):
+                        t.met(x, cy - k, "pave", 6 if x == cx - w else 4)
+                t.met(cx + 1, cy + 1, "fer", 0)
+            else:                                        # baissées : trois trous sombres
+                t.met(cx, cy, "fer", 0); t.met(cx - 1, cy, "fer", 0); t.met(cx, cy - 1, "fer", 0)
+    if hautes:
+        for x in range(16):
+            t.met(x, 15, "rouge", 2)
+    return t
+
+
+def n_torche(fond):
+    t = fond.copie()
+    t.rect(7, 7, 8, 15, "fer", 2)
+    t.rect(5, 6, 10, 7, "fer", 3)
+    for (x, y, v) in ((7, 5, 2), (8, 5, 2), (7, 4, 3), (8, 3, 3), (7, 2, 4), (8, 4, 4)):
+        t.met(x, y, "barriere", v)
+    return t
+
+
+def n_statue(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "fer", 1)
+    t.rect(6, 1, 9, 4, "ombre", 2)
+    t.rect(5, 5, 10, 11, "ombre", 1)
+    t.rect(3, 5, 4, 9, "ombre", 2); t.rect(11, 5, 12, 9, "ombre", 2)
+    t.met(4, 0, "ombre", 3); t.met(11, 0, "ombre", 3)                   # des cornes
+    t.met(7, 2, "barriere", 3); t.met(8, 2, "barriere", 3)
+    return t
+
+
+def n_barriere(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x + y * 2) % 5 < 2 or (x * 2 - y) % 7 == 0:
+                t.met(x, y, "barriere", 1 + (x + y) % 3)
+    return t
+
+
+def n_orbe(fond):
+    t = fond.copie()
+    t.rect(5, 11, 10, 15, "fer", 2)
+    t.rect(6, 10, 9, 10, "fer", 3)
+    for y in range(2, 10):
+        for x in range(3, 13):
+            d = (x - 7.5) ** 2 + (y - 6) ** 2
+            if d < 14:
+                t.met(x, y, "ombre", 3 if d > 8 else 4)
+    t.met(6, 4, "barriere", 5)
+    return t
+
+
+def n_trone(fond):
+    t = fond.copie()
+    t.rect(3, 0, 12, 12, "ombre", 1)
+    t.rect(4, 1, 11, 11, "rouge", 2)
+    t.rect(2, 10, 13, 15, "ombre", 2)
+    t.rect(4, 11, 11, 13, "rouge", 3)
+    for x in (3, 12):
+        t.met(x, 0, "fer", 4)
+    t.met(7, 0, "fer", 4); t.met(8, 0, "fer", 4)
+    return t
+
+
+def n_chandelier(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 15, "fer", 3)
+    t.rect(3, 5, 12, 5, "fer", 3)
+    t.rect(5, 12, 10, 15, "fer", 2)
+    for x in (3, 7, 12):
+        t.met(x, 4, "fer", 4)
+        t.met(x, 3, "barriere", 4); t.met(x, 2, "barriere", 5)
+    return t
+
+
+def n_rideau(fond):
+    t = fond.copie()
+    for x in range(16):
+        for y in range(16):
+            t.met(x, y, "rouge", 1 + (x % 4 == 1) + (x % 4 == 2) * 2)
+    for x in range(16):
+        t.met(x, 0, "or", 3); t.met(x, 1, "or", 2)
+    return t
+
+
+def n_forme(fond):
+    """Une forme d'ombre créée par la magie de Nox (pas un serviteur : un sort)."""
+    t = fond.copie()
+    for y in range(1, 16):
+        w = 3 if y < 5 else 5 if y < 12 else 4
+        for x in range(8 - w, 8 + w):
+            if (x + y) % 3 or y < 5:
+                t.met(x, y, "ombre", 0 if y > 4 else 1)
+    t.met(6, 3, "barriere", 5); t.met(9, 3, "barriere", 5)
+    return t
+
+
+def n_felure(fond):
+    t = fond.copie()
+    for (x, y) in ((4, 6), (5, 7), (6, 7), (7, 8), (8, 8), (9, 9), (10, 9), (7, 9), (6, 10)):
+        t.met(x, y, "fer", 0)
     return t
 
 
@@ -2820,6 +2984,21 @@ def main():
     tuiles["A_JARRE"] = a_jarre(AD)
     tuiles["A_OBELISQUE"] = a_obelisque(AD)
     tuiles["A_AUVENT"] = a_auvent(AD)
+    # Château de Nox
+    ND = n_dalle(0)
+    tuiles["N_DALLE_1"], tuiles["N_DALLE_2"] = ND, n_dalle(1)
+    tuiles["N_MUR_FACE"], tuiles["N_MUR_DESSUS"] = n_mur_face(), n_mur_dessus()
+    tuiles["N_VIDE_1"], tuiles["N_VIDE_2"] = n_vide(0), n_vide(1)
+    tuiles["N_PIQUES_HAUT"], tuiles["N_PIQUES_BAS"] = n_piques(True, ND), n_piques(False, ND)
+    tuiles["N_TORCHE"] = n_torche(ND)
+    tuiles["N_STATUE"] = n_statue(ND)
+    tuiles["N_BARRIERE"] = n_barriere(ND)
+    tuiles["N_ORBE"] = n_orbe(ND)
+    tuiles["N_TRONE"] = n_trone(ND)
+    tuiles["N_CHANDELIER"] = n_chandelier(ND)
+    tuiles["N_RIDEAU"] = n_rideau(ND)
+    tuiles["N_FORME"] = n_forme(ND)
+    tuiles["N_FELURE"] = n_felure(ND)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

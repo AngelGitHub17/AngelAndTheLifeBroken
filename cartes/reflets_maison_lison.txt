@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 3 — Cité des Reflets : 6. Intérieur — la maison de Lison
 # PROPOSITION de Claude (idée validée le 7/12, détails à valider).
 # piece: Maison de Lison ; 7 ; 8
@@ -15,7 +16,7 @@ coffre lison 11 7 rf_coffre_lison Baie de brume
 ##############
 ##j####y###j##
 #rMMMMMMMMMMv#
-#MMMMMMMMMMMM#
+#MMMMMMMMvMMM#
 #MMMMMTTMMMMM#
 #MMMMMMMMMMMM#
 #MLMMMMMMMMMM#

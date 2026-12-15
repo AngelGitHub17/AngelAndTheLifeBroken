@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Intérieur — la forge de Brune
 # PROPOSITION de Claude.
 # piece: Forge ; 7 ; 8
@@ -17,7 +18,7 @@ coffre forge 11 7 cl_coffre_forge Champignon doré
 #m>Xmmmmmmmoo#
 #mmmmmXXmmmmm#
 #mmmmmmmmmmmm#
-#emmmmmmmmmmm#
+#emmmmmmmommm#
 #emmmmmmmmmcm#
 #mmmmmmmmmmmm#
 #######O######

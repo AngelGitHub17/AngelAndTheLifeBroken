@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 5. Aile est : salle à manger, cuisine, galerie
 # PROPOSITION de Claude, à valider.
 # piece: Galerie ; 4 ; 12
@@ -41,24 +42,24 @@ panneau 7 16 maison_galerie_est_statue
 ################################
 ##QOO#Q#####j#Q#j###i###j#Q#j###
 #mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
-#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
-#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+#mmkkmmmm#mmmmommmmommmmmmmmmmm#
+#mmkkmmmm#mmmmmmmmmmmmmommmmmmm#
 #mmkkmmmm#mmmmmmmmmmmmmmmmmmmmr#
 #mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
 #mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
 #smkkmmsm#mmmmmmmmmmmmmmmmmmmmr#
-#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
-#mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
+#mmkkmmmm#mmmmmmmmvmmmmmmmmmmmm#
+#mmkkmmmm#vmmmmmmmmmommmommmmmv#
 kmmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
 kmmkkmmmm#############i#########
 #mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
 #mmkkmmmm#,XXXXXXXXX,,,,,,,ooo,#
 #mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
-#smkkmmsm#,,,,,,,,,,,,,,,,,,,,e#
-#mmkkmmmmm,,,,,,,,,,,,,,,,,,,,,,
+#smkkmmsm#,,,,,,v,,,,,,,,,,,,,e#
+#mmkkmmmmm,v,o,,,,,,,,,,,,,v,,,,
 #mmkkmmmmm,,,,,TTTT,,,,,,,,,,,,,
-#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,e#
-#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,e#
-#vmkkmmvm#,,,,,,,,,,,,,,,,,,,,e#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,o,e#
+#mmkkmmmm#,,,,,,,o,,,,,,,v,,,,e#
+#vmkkmmvm#,,,,,,,,,,,,,o,,,,,,e#
 #mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
 ####################OO##########

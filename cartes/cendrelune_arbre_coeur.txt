@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Donjon 2 — Le Cœur
 # PROPOSITION de Claude. Mini-boss : le Gardien d'écorce (il garde la Clé de braise).
 # Dalles : l'ordre du conte de Gaspard (« la flamme naît en bas, grandit à droite,
@@ -23,20 +24,20 @@ si_pas gardien_ecorce_vaincu rencontre 13 11 gardien_ecorce cl_gardien_ecorce_ev
 #mmmmmmmmmmmmmmmmmmmmmmmmYm#
 #############D##############
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmm>1mmmmmmmmmmmmmmmm2>mmm#
-#mmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmm>1mmmmmmmmommmmmmm2>mom#
+#mmmmmmmmmmmmmmmmommmmmmmmm#
+#mmmommmmmmmmmmmmmmmmmommmm#
+#mmmmmmmmmkkkkkkkkmmommmomm#
 #mmmmmmmmmkkkkkkkkmmmmmmmmm#
 #mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmmommom#
+#mommmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmmmmmkkkkkkkkmmmommmmm#
 #mmmmmmmmmkkkkkkkkmmmmmmmmm#
-#mmmmmmmmmkkkkkkkkmmmmmmmmm#
-#mmmmmmmmmkkkkkkkkmmmmmmmmm#
-#mmmmmmmmmkkkkkkkkmmmmmmmmm#
-#mmmmmmmmmkkkkkkkkmmmmmmmmm#
-#mmmmmmmmmkkkkkkkkmmmmmmmmm#
+#mmmmmommmkkkkkkkkmmmmmmmom#
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
 #mmm>3mmmmmmmmmmmmmmmm4>mmm#
 #mYmmmmmmmmmmmmmmmmmmmmmmSm#
-#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmommmommmmmommmm#
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
 ############################

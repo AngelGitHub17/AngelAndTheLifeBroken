@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 15. L'observatoire, en haut de la tour
 # PROPOSITION de Claude, à valider.
 # piece: Observatoire (tour) ; 10 ; 12
@@ -24,14 +25,14 @@ panneau 12 13 maison_obs_caisse
 #mmmmmmkkkkkkkmmmme#
 #mmddmmkkkkkkkmmmme#
 #mmmmmmkkkskkkmmmme#
-#mmmmmmkkkkkkkmmmme#
+#mmommmkkkkkkkmmmme#
 #mmmmmmkkkkkkkmmmme#
 #mmmmmmkkkkkkkmmmme#
 #mvmmmmmmmmmmmmmmme#
 #mmmmmmmmmmmmmmmmme#
-#mmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmXmmmmmm#
-mmmmmmmmmmmmmmmmsmm#
+#mommommmmommmmmmmm#
+#mmmmmmommmmXmmmmmm#
+mmmmmmmmmommmmmmsmm#
 mmmmmmmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmmmm#
 ####################

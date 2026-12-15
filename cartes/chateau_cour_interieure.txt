@@ -1,0 +1,45 @@
+# Château de Nox — Cour intérieure : 13. La Cour intérieure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Cour intérieure ; 13 ; 19
+lieu: Château — Cour intérieure
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_cour_interieure
+entree grande_cour 13 18 haut
+sortie 12 19 chateau_grande_cour cour_interieure
+sortie 13 19 chateau_grande_cour cour_interieure
+entree salle_gardes 1 10 droite
+sortie 0 9 chateau_salle_gardes cour_interieure
+sortie 0 10 chateau_salle_gardes cour_interieure
+entree lavoir 24 10 gauche
+sortie 25 9 chateau_lavoir cour_interieure
+sortie 25 10 chateau_lavoir cour_interieure
+entree galerie_portraits 13 1 bas
+sortie 12 0 chateau_galerie_portraits cour_interieure
+sortie 13 0 chateau_galerie_portraits cour_interieure
+panneau 12 9 nx_orbe_cour
+rencontre 5 15 ombres
+rencontre 20 15 cauchemar
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,;,,,,,,,,,,,,,,,,,,|,S,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,;,,;;;;;;;;,,,,,,,,~
+~,|,,,,,,;,,,,,,;,,,|,,,,~
+~,,,,,,,,;,,,,,,;,,,,,,,,~
+,,,,,,,,,;,,?,,,;,,,,,,,,,
+,,,,;,,,,;,,,,,,;,,,,,,,,,
+~,,,,,,,,;,,,,,,;,,,,,,,,~
+~,,,,,,,,;;;,;;;;,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,|,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

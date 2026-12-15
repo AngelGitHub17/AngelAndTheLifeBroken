@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — 6. Salle des sceaux
 lieu: Prison des âmes — Salle des sceaux
 entree sud 8 12 haut
@@ -27,8 +28,8 @@ panneau 15 9 sceaux_pilier
 ##################
 ##t#q##t##t####t##
 #,,,,,,,,,,,,,,,,#
-#,p,,,,,,,,,,,,p,#
-#,,,,,,RRRR,,,,,,#
+#,p,,,,,,,,,,o,p,#
+#,,,,o,RRRR,,,,,,#
 #,,,,,,RRRR,,,,,,#
 #,,,,,,RRRR,,,,,,#
 #,,,,,,RRRR,,,,,,#

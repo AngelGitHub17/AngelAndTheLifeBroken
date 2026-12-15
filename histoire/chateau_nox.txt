@@ -1,0 +1,583 @@
+# =============================================================================
+#  CHAPITRE 1 — Le château de Nox (fin du chapitre 1)
+#
+#  Demande de DidiKaria (15 décembre 2026) : « fait le château (en 70 maps) ».
+#  De l'histoire de DidiKaria : le château de Nox, avec « quelques puzzles et pièges » ;
+#  le combat de fin de chapitre est scripté, et Angel est tué en voulant sauver
+#  Elior d'une mort certaine (Nox en est responsable, fiche de Nox §8).
+#  De la fiche de Nox : il agit seul (aucun allié, aucun serviteur : les ennemis
+#  du château sont des formes d'ombre créées par sa magie) ; il est poli, élégant,
+#  sarcastique, et il exploite les faiblesses des autres ; il veut vivre sans
+#  aucune règle ; il annule la magie par contact tant qu'il reste concentré, et
+#  une distraction peut briser cette concentration.
+#  Tout le reste (sa voix dans les ombres, les épreuves, les répliques, la mise en
+#  scène du combat) : PROPOSITION de Claude, à valider.
+#  Restent cachés : la nature du lien entre Angel et Nox, la raison de l'âge de
+#  Nox, et tout ce qui se passe APRÈS la mort d'Angel (l'écran passe au noir).
+#  Pourquoi Nox vise Xavier : proposition (« le premier à vouloir me poser des
+#  règles »), en accord avec son objectif de liberté sans règles.
+# =============================================================================
+
+# --- Messages généraux ---------------------------------------------------------
+== nx_coffre_datte
+[] Dans le coffre, une datte dorée.
+
+== nx_coffre_champignon
+[] Dans le coffre, un champignon doré.
+
+== nx_coffre_plume
+[] Dans le coffre, une plume de vent.
+
+== nx_coffre_ration
+[] Dans le coffre, une ration du rempart.
+
+== nx_coffre_bouillon
+[] Dans le coffre, un bouillon de pluie.
+
+== nx_trappe
+[] La dalle fêlée s'effondre sous les pieds du groupe ! Tout le monde se rattrape de justesse… et se retrouve à l'entrée de la salle.
+[Léo|inquiet] Personne n'a vu la fêlure ?
+[Kaël] Si. Toi, tu ne regardes jamais par terre.
+
+== nx_porte_ouverte
+[] Les plaques s'enfoncent. Une porte s'ouvre dans un grondement.
+
+== nx_leviers_ok
+[] Les leviers s'abaissent dans le bon ordre. La porte s'ouvre.
+
+== nx_leviers_erreur
+[] Mauvais ordre. Les leviers remontent, et une voix rit doucement quelque part dans les murs.
+
+== nx_feu
+[] Le brasero s'allume. Une flamme violette d'abord, puis orange : la magie de Léo chasse celle du château.
+
+== nx_pointes_aide
+[] Des pointes de fer sortent du sol, rentrent, sortent encore.
+[Kaël] Elles suivent un rythme. On passe quand elles sont baissées. Pas avant.
+[Léo] Et si on se trompe ?
+[Soren] Alors on se trompe une seule fois.
+[Élina] Soren !
+
+# --- L'arrivée ----------------------------------------------------------------
+== nx_arrivee_cine
+[] Là où se dressait la barrière d'ombre, il ne reste qu'une brèche. Et derrière, le château.
+[] Il est posé sur un rocher noir, au-dessus du vide. Pas un bruit. Pas un oiseau. Pas une lumière, sauf une, tout en haut.
+
+== nx_arrivee
+[Xavier] Nous y sommes.
+[Angel] Il nous attend. Il sait qu'on est là depuis qu'on a brisé la première ancre.
+[Kaël] Alors il a eu le temps de préparer des pièges.
+[Seth] Nox ? Des pièges ? Lui ? Jamais de la vie. Il est tellement honnête.
+[Élina|inquiet] Seth…
+[Seth] Pardon. Quand j'ai peur, je fais des blagues. Je pensais que vous aviez remarqué.
+[Elior] Restez groupés. Tous. Personne ne fonce devant. Angie, c'est pour toi que je dis ça.
+[Angel] …D'accord.
+
+== nx_lande
+[] La Lande noire. L'herbe est grise, sèche, morte. Des formes d'ombre glissent entre les rochers.
+[Noam] Ce ne sont pas des créatures. Ce sont des sorts. Ses ombres à lui, qui marchent toutes seules.
+
+== nx_pont
+[] Le Pont des Ombres. Une langue de pierre au-dessus du vide. Certaines dalles sont fêlées.
+[Kaël] Ne marchez pas sur les dalles fêlées. Je suis sérieux, Léo.
+[Léo] Pourquoi tout le monde dit toujours « Léo » ?
+
+== nx_jardins
+[] Les Jardins de pierre. Pas une fleur : seulement des statues noires, toutes tournées vers le château.
+
+== nx_statue_jardin
+[] Une statue noire, sans visage. Sur le socle, un seul mot gravé : « Libre ».
+
+== nx_parvis
+[] Le parvis du château. Les grandes portes sont fermées par un sceau d'ombre, rouge et orange, comme ceux du désert.
+[Angel] Il a copié mes sceaux. Il veut que ce soit moi qui ouvre.
+[Elior] C'est un piège.
+[Angel] Évidemment. Mais c'est la seule porte.
+
+== nx_parvis_ouvert
+[] Le sceau se brise. Les portes du château s'ouvrent toutes seules, lentement, sans un grincement.
+[Seth] Ah. Il a huilé les gonds. Quel hôte.
+
+== nx_vestibule
+[] Le vestibule. Un tapis rouge, des chandeliers allumés de flammes violettes. Tout est propre, rangé, élégant.
+
+== nx_voix_bienvenue
+[] Une voix monte des ombres, douce, polie, presque amicale.
+[Voix de Nox] Bienvenue chez moi. Vous avez fait un si long voyage. Huit mondes. Huit ancres. Je suis impressionné, sincèrement.
+[Voix de Nox] Faites comme chez vous. Ah, non. Ici, il n'y a pas de règles. Faites donc comme chez MOI.
+[Xavier] Montre-toi, Nox.
+[Voix de Nox] Patience, professeur. Vous m'avez appris la patience. Enfin… vous avez essayé.
+
+# --- La cour et l'aile basse ---------------------------------------------------
+== nx_cour
+[] La Grande Cour. Une fontaine sèche, des pointes de fer qui sortent du sol par endroits.
+
+== nx_fontaine_seche
+[] Une fontaine sans eau. Au fond, des pièces noircies. Personne n'y fait plus de vœux.
+
+== nx_ecuries
+[] Les écuries. Vides. Pas une bête, pas un brin de paille.
+
+== nx_ecuries_vides
+[Seth] Pas de chevaux. Pas de serviteurs. Pas d'amis. Il vit vraiment tout seul ici.
+[Élina] Ça doit être…
+[Seth] Ne dis pas « triste ». Il déteste qu'on le plaigne.
+
+== nx_cuisines
+[] Les cuisines. Des tables, des marmites, propres et froides. On n'y a jamais cuisiné.
+
+== nx_cuisines_table
+[] Une seule assiette, une seule chaise.
+
+== nx_cellier
+[] Le cellier. Deux gros rochers, deux plaques dorées dans le sol, et une porte fermée.
+
+== nx_gardes
+[] La Salle des Gardes. Pas un garde. Seulement des pointes de fer qui sortent du sol, en rythme.
+
+== nx_lavoir
+[] Le lavoir. L'eau est noire et immobile.
+
+== nx_cour_int
+[] La Cour intérieure. Au centre, un orbe d'ombre entouré de statues.
+
+== nx_orbe_cour
+[] Un orbe d'ombre, posé sur un socle. Il bat doucement, comme un cœur.
+
+== nx_portraits
+[] La Galerie des cadres vides. Des dizaines de cadres dorés, accrochés aux murs. Pas une seule peinture.
+
+== nx_voix_portraits
+[Voix de Nox] Vous cherchez mes souvenirs ? Je n'en garde aucun. Les souvenirs, ce sont des chaînes.
+[Voix de Nox] Vous, vous en avez plein. C'est pratique. On sait toujours où tirer.
+
+== nx_cadres_vides
+[] Un cadre vide. Le mur derrière est plus clair : il y avait quelque chose, avant.
+
+== nx_cadre_brise
+[] Un cadre brisé, posé par terre, face contre le sol. Angel le regarde un moment, et ne le retourne pas.
+
+== nx_echos
+[] La Salle des Échos. Chaque pas résonne longtemps.
+
+== nx_echo
+[Léo] Coucou !
+[] …coucou… coucou…
+[Voix de Nox] …coucou.
+[Léo|surpris] AAAH !
+[Seth] Il nous écoute. Évidemment qu'il nous écoute.
+
+== nx_biblio
+[] La Bibliothèque noire. Des milliers de livres. Tous les livres de lois et de règles qu'on peut imaginer.
+
+== nx_livre_regles
+[] « Règlement de l'École de Magie ». Chaque page est rayée d'un grand trait noir.
+[Xavier] …Ma propre écriture, dans la marge. « Ne jamais utiliser la magie contre un camarade. » Rayé aussi.
+
+== nx_livre_liberte
+[] Un carnet, d'une écriture fine et élégante : « Une règle, c'est quelqu'un qui décide à ta place. Je ne laisserai plus jamais personne décider à ma place. »
+
+== nx_livre_dechire
+[] Un livre dont toutes les pages ont été arrachées. Il ne reste que la couverture : « Loi des Prisons Magiques ».
+
+== nx_cartes
+[] La Salle des Cartes. Huit cartes, une pour chaque monde. Sur chacune, une croix noire.
+
+== nx_carte_mondes
+[] Brumevent, Cendrelune, les Reflets, les Sources, Basalte, les Orages, les Remparts, le Sablier. Huit mondes, huit croix.
+[Kaël] Il a choisi chaque endroit. Avec soin.
+
+== nx_carte_croix
+[] Sur chaque carte, la croix noire a été barrée d'un trait rouge. Récemment.
+[Seth] Il a suivi notre voyage. Il barrait les croix au fur et à mesure.
+[Elior] Comme un spectateur.
+
+== nx_hub
+[] Le Grand Escalier. Au nord, une porte de ténèbres pures. Une aile à l'ouest, une aile à l'est. Des escaliers qui descendent, et d'autres qui montent.
+
+== nx_voix_xavier
+[Voix de Nox] Professeur Xavier. Enfin.
+[Voix de Nox] Vous étiez le seul professeur qui ne me croyait pas. Tous les autres me trouvaient charmant. Pas vous.
+[Xavier] Je ne me suis pas trompé.
+[Voix de Nox] Non. Vous avez été le premier à vouloir me poser des règles. Le premier à me surveiller. Vous comprenez pourquoi c'est vous que je veux, maintenant ?
+[Kaël] Il ne vous touchera pas, professeur.
+[Voix de Nox] Que c'est mignon. Vos élèves vous protègent. Voyons combien de temps.
+[Voix de Nox] La porte des ténèbres s'ouvrira avec huit éclats et trois clés. L'argent à l'ouest. L'ombre en dessous. Le ciel au-dessus. Et les éclats… à l'est, où chacun de vous m'attend.
+
+== nx_porte_tenebres
+[] La Porte des Ténèbres. Huit encoches pour les Éclats de la Porte, et trois serrures : une d'argent, une d'ombre, une de ciel.
+
+== nx_porte_tenebres_ouverte
+[] Les huit éclats s'allument. Les trois clés tournent. La porte des ténèbres se déchire comme un rideau.
+[Angel] Il est en haut.
+
+# --- Aile ouest : les pièges ------------------------------------------------------
+== nx_ouest
+[] L'aile ouest. Un long couloir de pierre noire. Ça sent le métal.
+
+== nx_pointes_couloir
+[] Le Couloir des Pointes. Trois rangées de pointes, qui montent et descendent toutes ensemble.
+
+== nx_dalles
+[] La Salle des Dalles. Beaucoup de dalles fêlées. Un seul chemin sûr.
+
+== nx_dalles_indice
+[] Une plaque au mur : « Celui qui marche droit ne tombe pas. »
+[Kaël] Une ligne droite. Il y a une rangée sans aucune fêlure.
+
+== nx_rochers
+[] La Salle des Rochers. Un mur, une porte fermée, deux rochers et deux plaques.
+
+== nx_long_couloir
+[] Le Long Couloir. Des pointes, encore. Et quelque chose qui rôde.
+
+== nx_leviers
+[] La Salle des Leviers. Quatre leviers, une porte.
+
+== nx_leviers_indice
+[] Une statue tient une plaque : « Quatre, puis deux. Un, puis trois. » (Les leviers se comptent de gauche à droite.)
+
+== nx_vide
+[] La Galerie du Vide. Le sol s'arrête au milieu de la salle. De l'autre côté, une pierre de portail.
+[Kaël] Je m'en occupe.
+
+== nx_obscure
+[] La Salle obscure. Le noir est si épais qu'on ne voit plus ses mains.
+[Léo] Bon. Là, j'ai le droit d'allumer des feux.
+
+== nx_couloir_trappes
+[] Le Couloir des Trappes. Des dalles fêlées partout, et des pointes au milieu.
+
+== nx_statues
+[] La Salle des Statues. Une statue noire, énorme, bouche le passage.
+[Soren] Celle-là, je la casse avec plaisir.
+
+== nx_statue_brisee
+[] La statue éclate en morceaux. Le passage est libre.
+[Soren] Ça soulage.
+
+== nx_antichambre_ouest
+[] L'antichambre de l'aile ouest. Derrière la porte, quelque chose de grand respire.
+
+== nx_grande_forme
+[] La Salle de la Grande Forme. Une ombre immense se dresse au milieu. Elle tient une clé d'argent dans sa main.
+
+== nx_grande_forme_battue
+[] La Grande Forme se défait en fumée. La clé d'argent tombe par terre.
+[] Tu obtiens la Clé d'argent.
+
+# --- Aile est : les épreuves -------------------------------------------------------
+== nx_est_couloir
+[] Un couloir de l'aile est. Au nord, une porte, et un nom gravé au-dessus.
+
+== nx_epreuve_kael_voix
+[] Au-dessus de la porte : « Kaël ».
+[Voix de Nox] Kaël. La famille qui sait tout. Et toi, tu sais quoi, sans tes livres ?
+[Voix de Nox] Rien. Tu réfléchis pour qu'on ne voie pas que tu as peur de ne pas savoir.
+[Kaël] …
+[Kaël] Tu as raison. J'ai peur de ne pas savoir.
+[Kaël] Mais j'ai compris une chose pendant ce voyage : je n'ai pas besoin de tout savoir. J'ai besoin de comprendre ce qui est devant moi. Et devant moi, il y a un gouffre et deux portails.
+
+== nx_epreuve_kael_fin
+[] L'éclat brille dans la main de Kaël.
+[Kaël] « Tu as compris ? » Oui. Ça suffit.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_leo_voix
+[] Au-dessus de la porte : « Léo ».
+[Voix de Nox] Léo. Le petit feu qui ne se contrôle pas. Un jour, tu brûleras quelqu'un que tu aimes. Tu le sais.
+[Léo|inquiet] …Arrête.
+[Voix de Nox] Ici, il fait noir. Il faut trois feux. Vas-y. Allume-les. Et prie pour que tes mains t'obéissent.
+[Élina] Léo. Regarde-moi. Tu as rallumé des feux dans sept mondes. Personne n'a brûlé.
+[Léo] …Doucement. Je les allume doucement.
+
+== nx_epreuve_leo_fin
+[] Les trois braseros brûlent, droits et calmes. Pas une étincelle de trop.
+[Léo|sourire] Tu as vu, Nox ? Doucement !
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_noam_voix
+[] Au-dessus de la porte : « Noam ».
+[Voix de Nox] Noam. Les ombres m'obéissent. Pourquoi pas toi ? Toi aussi, tu vis dans l'ombre. Toi aussi, tu caches tout.
+[Noam] Je garde des choses pour moi. Ça ne fait pas de moi une de tes ombres.
+[Voix de Nox] Tu en es sûr ?
+[Noam] Oui.
+[] Dans la salle, deux ombres prisonnières tremblent.
+
+== nx_ombre_liberee
+[] Noam pose la main sur l'ombre. Elle se calme, et s'enfuit par une fissure, vers la lumière du dehors.
+
+== nx_epreuve_noam_fin
+[Noam] Elles sont libres. Ce sont des ombres. Pas des esclaves.
+[Voix de Nox] …Intéressant.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_elina_voix
+[] Au-dessus de la porte : « Élina ».
+[Voix de Nox] Élina. Tu veux sauver tout le monde. Mais tu ne pourras pas. Un jour, tu seras encore là, les mains vides, comme avec ton ami tombé de l'arbre.
+[Élina|inquiet] …Comment tu…
+[Voix de Nox] Les ombres entendent tout, petite guérisseuse.
+[Élina] Alors elles vont m'entendre. Je ne peux pas sauver tout le monde. Mais je peux soigner ce qui est devant moi.
+
+== nx_orbe_purifie
+[] L'orbe est clair, maintenant. Une lumière douce bat à l'intérieur.
+
+== nx_epreuve_elina_fin
+[] La lumière verte d'Élina traverse l'orbe. L'ombre qui le rongeait s'efface.
+[Élina] Celui-là, je l'ai sauvé. C'est déjà ça.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_soren_voix
+[] Au-dessus de la porte : « Soren ».
+[Voix de Nox] Soren. « Deuxième, c'est perdant. » Ta famille avait raison. Et ici, tu ne seras jamais premier. Je serai toujours devant toi.
+[Soren] …
+[Soren] Je ne joue plus à ce jeu-là.
+[Soren] Une statue bloque le passage. Je la casse. Pas pour être le premier. Parce que mes amis doivent passer.
+
+== nx_epreuve_soren_fin
+[] La statue s'effondre. Derrière, l'éclat brille.
+[Kaël] Pas mal. Pour un deuxième.
+[Soren|sourire] Tais-toi, Kaël.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_seth_voix
+[] Au-dessus de la porte : « Seth ».
+[Voix de Nox] Seth. Mon vieil ami. Tu m'as défendu, tu te souviens ? Tu as tout perdu pour moi.
+[Seth] Je me souviens.
+[Voix de Nox] Et te voilà de l'autre côté. Avec le professeur. Avec Angel. Tu crois qu'ils t'ont pardonné ?
+[Seth] Je ne sais pas. Mais eux, ils ne m'ont jamais demandé de faire du mal à quelqu'un.
+[] Une forme d'ombre garde l'éclat. Seth sourit.
+[Seth|sourire] Bon. On va voir si tes ombres ont autant d'humour que toi.
+
+== nx_epreuve_seth_fin
+[] La forme d'ombre se jette sur Seth, rate, rate encore… et se dissout, vexée.
+[Seth] Même ses sorts n'aiment pas qu'on se moque d'eux. C'est de famille.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_elior_voix
+[] Au-dessus de la porte : « Elior ».
+[Voix de Nox] Elior. Le protecteur qui ne fait confiance à personne. Tu as bien raison. Ils te lâcheront tous. Les gens lâchent toujours.
+[Elior] Peut-être.
+[Voix de Nox] Alors pourquoi tu les protèges ?
+[Elior] Parce que eux, je leur fais confiance. C'est nouveau. Ça m'énerve. Mais c'est comme ça.
+
+== nx_epreuve_elior_fin
+[] Le bouclier d'Elior tient. L'orbe est intact.
+[Angel|sourire] « Je leur fais confiance. » Je l'ai entendu.
+[Elior] Tu n'as rien entendu.
+[] Tu obtiens un Éclat de la Porte.
+
+== nx_epreuve_angel_voix
+[] Au-dessus de la porte : « Angel ».
+[Voix de Nox] Angel.
+[Voix de Nox] Pas de discours pour toi. Tu sais très bien pourquoi je suis là. Tu l'as toujours su.
+[Angel] Pas devant eux, Nox.
+[Voix de Nox] Comme tu veux. On a le temps. Enfin… toi, peut-être pas.
+[Elior] Qu'est-ce qu'il veut dire ?
+[Angel] Rien. Il veut que tu aies peur. Ne lui donne pas ça.
+
+== nx_epreuve_angel_fin
+[] Le sceau se brise. Angel ramasse l'éclat sans un mot.
+[] Tu obtiens un Éclat de la Porte.
+
+# --- Les souterrains ----------------------------------------------------------------------
+== nx_descente
+[] Un escalier humide, qui s'enfonce sous le château.
+
+== nx_cachots
+[] Les cachots. Des cellules, toutes vides, toutes ouvertes.
+
+== nx_cachots_seth
+[Seth] Des cachots. Dans le château de quelqu'un qui déteste les prisons.
+[Angel] Il les a laissés ouverts.
+[Seth] Évidemment. Pour lui, une porte fermée, c'est une règle.
+[Seth] Moi, j'ai passé longtemps dans une cellule comme ça. C'est là que j'ai arrêté de lui ressembler.
+
+== nx_cachot
+[] Une cellule vide. Sur le mur, quelqu'un a gravé des traits pour compter les jours. Puis il a arrêté de compter.
+
+== nx_oubliettes
+[] Les Oubliettes. Le sol est criblé de fêlures. Un seul passage, au milieu.
+
+== nx_citerne
+[] La Citerne. Une eau noire. Une passerelle étroite la traverse.
+
+== nx_catacombes
+[] Les Catacombes. Des niches vides dans les murs. Des pointes au sol.
+
+== nx_catacombes_2
+[] Les Catacombes profondes. Une porte, deux rochers.
+
+== nx_cages
+[] La Salle des Cages. Des cages de fer, toutes ouvertes, toutes vides.
+
+== nx_cages_texte
+[] Une cage ouverte.
+
+== nx_forge_noire
+[] La Forge noire. Une forge éteinte. Des chaînes brisées partout.
+
+== nx_forge
+[] La forge s'allume. Les chaînes brisées brillent dans la lumière : il les a toutes cassées lui-même.
+
+== nx_passage
+[] Un passage secret, étroit. Des pointes à intervalles réguliers.
+
+== nx_crypte
+[] La Crypte. Quatre leviers, une porte fermée.
+
+== nx_crypte_indice
+[] Une plaque : « Un, puis trois. Quatre, puis deux. » (Les leviers se comptent de gauche à droite.)
+
+== nx_puits
+[] Le Puits d'ombre. Un trou noir au milieu de la salle. On entend une voix, tout au fond, qui répète nos pas.
+
+== nx_salle_echo
+[] La Salle de l'Écho. Au centre, une silhouette d'ombre : la même taille, la même allure… que Nox.
+[Angel] Ce n'est pas lui. C'est un écho. Une copie faite d'ombre.
+[Xavier] Elle garde la clé d'ombre. Préparez-vous.
+
+== nx_echo_battu
+[] L'Écho de Nox se dissout. Une clé noire tombe là où il se tenait.
+[] Tu obtiens la Clé d'ombre.
+
+# --- Les tours --------------------------------------------------------------------------------
+== nx_tour_nord
+[] Le pied de la tour nord. Un escalier en colimaçon monte dans le noir.
+
+== nx_escalier_tour
+[] L'escalier de la tour. Des pointes à chaque palier.
+
+== nx_sommet_nord
+[] Le sommet de la tour nord. Le vent souffle par les fenêtres.
+
+== nx_vue_monde
+[] Par la grande fenêtre, on voit loin. Très loin. Au-delà du vide, on devine des lumières.
+[Élina] Là-bas, c'est… Haute-Garde ? Le dôme vert ?
+[Kaël] Et là, les nuages de Brumevent. Et la lueur des forges.
+[Léo] On a fait tout ce chemin.
+[Soren] Huit mondes. Et on est encore tous là.
+[Seth] Pour l'instant.
+[Élina] Seth.
+[Seth] Pardon. C'est la peur. Encore.
+[Xavier] Regardez bien. Quoi qu'il arrive là-haut, ça, vous l'avez fait. Ensemble.
+
+== nx_vue_tour
+[] Une grande fenêtre ronde.
+
+== nx_ronde
+[] Le chemin de ronde. Le vide de chaque côté. Des pointes au milieu.
+
+== nx_pont_suspendu
+[] Le Pont suspendu, entre les deux tours. Des dalles fêlées un peu partout.
+
+== nx_tour_sud
+[] Le pied de la tour sud.
+
+== nx_sommet_sud
+[] Le sommet de la tour sud. Quatre leviers, une porte.
+
+== nx_tour_indice
+[] Une plaque : « Trois, quatre, deux, un. » (Les leviers se comptent de gauche à droite.)
+
+== nx_chambre_ciel
+[] La Chambre du Ciel. Une petite pièce ronde, ouverte sur les étoiles. Sur un socle, une clé claire.
+
+== nx_cle_ciel
+[] La clé est légère comme une plume, et froide comme la nuit.
+[] Tu obtiens la Clé du ciel.
+
+# --- Le donjon -----------------------------------------------------------------------------------
+== nx_donjon
+[] Derrière la Porte des Ténèbres, un escalier monte vers le sommet du donjon.
+
+== nx_banc
+[] Un banc de pierre, assez long pour tout le monde.
+
+== nx_veillee_finale
+[] La Galerie des Adieux. Un long couloir, des bancs de pierre. Personne ne parle pendant un long moment.
+[] Puis, un par un, ils s'assoient.
+[Léo] Si on gagne… on rentre à l'école ?
+[Xavier] On rentre à l'école.
+[Léo] Il y aura un contrôle ?
+[Xavier] Il y aura un contrôle.
+[Léo|sourire] Bon. Alors il faut vraiment qu'on gagne. Sinon j'aurai une excuse, et ce serait trop facile.
+[Soren] Kaël.
+[Kaël] Soren.
+[Soren] …Si on sort d'ici, je te laisse gagner une fois. Une seule.
+[Kaël|sourire] Je prends.
+[Élina] Noam, tu nous raconteras ton histoire, un jour ?
+[Noam] Un jour.
+[Élina] Promis ?
+[Noam] …Promis.
+[Seth] Professeur. Je voulais vous dire…
+[Xavier] Je sais, Seth. Moi aussi.
+[] Angel et Elior sont assis un peu à l'écart.
+[Elior] Tu te souviens de ce que je t'ai dit, dans le désert ?
+[Angel] « Reste près de moi. »
+[Elior] Je suis sérieux, Angie.
+[Angel|sourire] Je sais. Je reste près de toi.
+[Xavier] Il est temps.
+
+== nx_antichambre
+[] L'Antichambre du Trône. Deux rideaux rouges. Derrière, une lumière violette, et le silence.
+[Angel] …
+[Elior] Angie ?
+[Angel] Rien. On y va.
+
+# --- La salle du trône : la fin du chapitre 1 ----------------------------------------------------
+== nx_trone_1
+[] La Salle du Trône. Au fond, sur un trône noir, quelqu'un attend, une jambe croisée sur l'autre.
+[] Longs cheveux blanc argenté, peau très pâle, yeux violet sombre. Un sourire élégant.
+[Nox] Vous voilà. Tous. Même toi, Seth. Surtout toi, Angel.
+
+== nx_trone_2
+[Nox] Huit mondes. Huit ancres. Vous avez été parfaits. Exactement comme je l'espérais.
+[Kaël] Comme tu… l'espérais ?
+[Nox] Bien sûr. Il fallait bien que quelqu'un vienne jusqu'ici. Et que ce soit vous.
+[Xavier] C'est moi que tu veux. Laisse-les partir.
+[Nox] Professeur. Toujours à fixer les règles. « Laisse-les partir. » Non.
+[Nox] Ici, il n'y a pas de règles. Il n'y a que moi.
+[Angel] Nox.
+[Nox] Angel.
+[Nox] Tu n'as pas changé. Enfin… si. Un peu. Mais tu sais de quoi je parle.
+[Angel] Ça suffit.
+[Nox] Alors venez. Tous ensemble, si ça vous rassure.
+
+== nx_nox_parle
+[Nox] Approche. Je ne mords pas. Enfin, pas tout de suite.
+
+== nx_apres_combat
+[] Les sorts du groupe s'éteignent l'un après l'autre en touchant Nox. Il annule la magie. Toute la magie.
+[Kaël] Il annule nos sorts dès qu'il nous touche !
+[Xavier] Il doit rester concentré pour ça. Il faut le distraire !
+[Seth|sourire] Me voilà dans mon élément.
+[Seth] Dis-moi, Nox. Ton château. Il est grand, il est beau… et il est vide. Même tes cadres sont vides.
+[Seth] Tu as tout ce que tu voulais. Pas de règles. Pas de maître. Et personne. Ça te plaît, la liberté ?
+[Nox] …
+[] Un instant, Nox se fige. Son regard se trouble. L'annulation se brise : la magie revient dans les mains de tous.
+[Nox|colere] Tu parles trop, Seth.
+[] Les ombres de toute la salle se rassemblent dans la main de Nox, en une lance noire.
+[] Il ne vise pas Xavier. Il ne vise pas Seth.
+[] Il vise Elior.
+
+== nx_sacrifice
+[] La lance part.
+[] Elior lève son bouclier. Trop tard. Il le sait. Une mort certaine.
+[] Angel ne réfléchit pas. Angel ne réfléchit jamais.
+[] Angel se jette devant lui.
+
+== nx_derniers_mots
+[Elior] ANGIE !
+[] Angel tombe dans ses bras.
+[Elior] Non. Non, non, non. Élina ! ÉLINA !
+[Élina|inquiet] Je… je n'arrive pas… ça ne prend pas…
+[Angel|sourire] Elior…
+[Angel] Tu vois. Je suis resté près de toi.
+[Elior] Tais-toi. Garde tes forces. Tais-toi…
+[Angel] …
+[] Angel ne répond plus.
+
+== nx_noir
+[] …
+[] (Le chapitre 2 arrivera dans une prochaine version. La partie a été sauvegardée.)

@@ -1,0 +1,28 @@
+# Château de Nox — Écuries : 8. Les Écuries vides
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Écuries ; 10 ; 13
+lieu: Château — Écuries
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ecuries
+entree grande_cour 18 7 gauche
+sortie 19 6 chateau_grande_cour ecuries
+sortie 19 7 chateau_grande_cour ecuries
+panneau 3 8 nx_ecuries_vides
+coffre ecuries1 17 3 nx_coffre_champignon Champignon doré
+
+== grille
+####################
+####################
+#,#,,#,,#,,#,,#,,#,#
+#,#,,#,,#,,#,,#,,c,#
+#,#,,#,,#,,#,,#,,#,#
+#,#,,#,,#,,#,,#,,#,#
+#,#,,#,,#,,#,,#,,#,,
+#,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,|,,,,,,,#
+#,,},,,,,,,,,},,,p,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+####################

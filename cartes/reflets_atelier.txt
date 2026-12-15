@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 3 — Cité des Reflets : 5. Intérieur — l'atelier d'Opaline
 # PROPOSITION de Claude (idée validée le 7/12, détails à valider).
 # piece: Atelier d'Opaline ; 8 ; 9
@@ -16,11 +17,11 @@ coffre atelier 13 8 rf_coffre_atelier Thé d'argent
 ################
 ##j#y###y##y#j##
 #yMMMMMMMMMMMMy#
-#MMMMMMMMMMMMMM#
+#MMMMvMMMMMMMMM#
 #MMMMMMMMMMMMMM#
 #eMMMTTMMMTMMMM#
 #eMMMMMMMMMMMMM#
 #MMMMMMMMMMMMMM#
-#MXMMMMMMMMMMcM#
+#MXMMvMMMMMMMcM#
 #MMMMMMMMMMMMMM#
 ########O#######

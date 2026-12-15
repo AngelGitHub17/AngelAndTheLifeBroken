@@ -1,0 +1,35 @@
+# Château de Nox — Souterrains — Cachots vides : 48. Souterrains — Les Cachots vides
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Cachots vides ; 14 ; 17
+lieu: Château — Souterrains — Cachots vides
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_2
+entree sous_1 1 9 droite
+sortie 0 8 chateau_sous_1 sous_2
+sortie 0 9 chateau_sous_1 sous_2
+entree sous_3 26 9 gauche
+sortie 27 8 chateau_sous_3 sous_2
+sortie 27 9 chateau_sous_3 sous_2
+panneau 4 6 nx_cachot
+rencontre 14 12 griffes
+
+== grille
+############################
+############################
+#,,####,####,####,####,#####
+#,,#,,#,#,,#,#,,#,#,,#,#,,##
+#,,#,,#,#,,#,#,,#,#,,#,#,,##
+#,,#b,#,#b,#,#b,#,#b,#,#b,##
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,p,,,,,,,,,,,,,,,
+,,,,,,,,;,p,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,},,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,},,,,,,,,,,,,,,#
+#,,,,,},,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

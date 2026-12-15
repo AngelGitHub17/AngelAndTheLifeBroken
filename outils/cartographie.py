@@ -62,6 +62,17 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "chateau":
+        N = {"*": "N_PIQUES_HAUT", "+": "N_PIQUES_BAS", "|": "N_TORCHE", ";": "N_STATUE", '"': "N_BARRIERE",
+             "?": "N_ORBE", "{": "N_TRONE", "}": "N_CHANDELIER", ")": "N_RIDEAU", "'": "N_FORME", ".": "N_FELURE",
+             "0": "S_ROCHER", "9": "S_PLAQUE", "!": "S_PLAQUE_ROCHER"}
+        if c == "~": return "N_VIDE_1" if variante(x, y, 2) else "N_VIDE_2"
+        if c in N: return N[c]
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "N_MUR_DESSUS"
+            return "PLAQUE" if c == "q" else "N_MUR_FACE"
+        if c == ",":
+            return "N_DALLE_1" if variante(x, y, 3) else "N_DALLE_2"
     if theme == "remparts":
         V = {'"': "V_BORNE", "?": "V_BORNE_ON", "[": "V_HERSE", ";": "V_BRECHE", "'": "V_ETENDARD",
              ")": "V_TENTE", "L": "V_LIT_SOIN", "l": "V_LIT_SOIN", "|": "V_SOLDAT",
@@ -227,7 +238,7 @@ def lire(chemin):
     for l in tete.split("\n"):
         if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ")) and not info["titre"]:
             t = l[2:].replace("Maison d'Angel — ", "")
-            t = re.sub(r"^Monde \d+ — [^:]+: ", "", t)
+            t = re.sub(r"^(?:Monde \d+|Château de Nox) — [^:]+: ", "", t)
             if mn := re.match(r"^(\d+)\. ", t):
                 info["num"] = int(mn[1])
             info["titre"] = re.sub(r"^\d+\. ", "", t.split(" : ")[0] if "Maison" in l else t)
@@ -285,7 +296,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier"):
+    if prefixe in ("remparts", "sablier", "chateau"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -392,7 +403,8 @@ def main():
                   "basalte": "Monde 5 — Forges de Basalte",
                   "orages": "Monde 6 — Plateau des Orages",
                   "remparts": "Monde 7 — Bastion des Remparts",
-                  "sablier": "Monde 8 — Ruines du Sablier"}.get(prefixe, prefixe)
+                  "sablier": "Monde 8 — Ruines du Sablier",
+                  "chateau": "Le château de Nox (70 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

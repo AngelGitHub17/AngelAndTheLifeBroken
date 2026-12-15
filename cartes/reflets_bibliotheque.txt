@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 3 — Cité des Reflets : 7. Intérieur — la bibliothèque
 # PROPOSITION de Claude (idée validée le 7/12, détails à valider).
 # piece: Bibliothèque ; 10 ; 12
@@ -20,14 +21,14 @@ coffre biblio 18 11 rf_coffre_biblio Graine de nuage
 ####################
 ##j#######y######j##
 #eeeMMMMMMMMMMMMeee#
-#MMMMMMMMMMMMMMMMMM#
-#MMMMMMMMMMMMMMMMMM#
-#MMMeeeMMMMMMeeeMMM#
-#MMMMMMMMddMMMMMMMM#
+#MMMMMMMMMvMMMMMMMM#
 #MMMMMMMMMMMMMMMMMM#
 #MMMeeeMMMMMMeeeMMM#
+#MMMMMMMMddMMMMMMvM#
 #MMMMMMMMMMMMMMMMMM#
-#kkMMMMMMMMMMMMMMMM#
+#MMMeeeMMMMMMeeeMMM#
+#MMMMMMMMMMMMMMMMMM#
+#kkMvMMMMMMvMMMMMMM#
 #MMMMMMMMMMMMMMMMMc#
 #MMMMMMMMMMMMMMMMMM#
 ##########O#########

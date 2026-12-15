@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : 8. La Clairière de la lune
 # PROPOSITION de Claude. L'ermite Sélène, l'autel de la lune (devinette f6).
 # piece: Clairière de la lune ; 15 ; 16
@@ -30,12 +31,12 @@ aaaaaaab,,,,,,,,..;...b.a..aaa
 AAAAAAA.................A..AAA
 a.aaa.....s.........s....aa..a
 A.AAA....................AA..A
-aaaaa.........RR..........aa.a
-AAAAA..;......RR........c.AA.A
+aaaaa....f....RR..........aa.a
+AAAAA..;......RR...b....c.AA.A
 aaaaaa...................aaaaa
-AAAAAA...................AAAAA
+AAAAAA........b..........AAAAA
 .aa.aa....s.........s....aaaa.
-.AA.AAb...............;.bAAAA.
+.AA.AAb..........b....;.bAAAA.
 .aaa.aaaa..|............aaaaaa
 .AAA.AAAAb...........b..AAAAAA
 aaaaaaaaaa.a.aa.a.aa.a.aaaa.aa

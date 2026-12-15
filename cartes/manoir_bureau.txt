@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 4. Le bureau d'Angel
 # Demandé par DidiKaria : les livres liés aux pouvoirs d'Angel et l'accès au
 # laboratoire (on y aura accès plus tard : porte scellée). Plan : PROPOSITION.
@@ -40,20 +41,20 @@ panneau 26 15 livre_angel_ouvrages
 ############################
 #####j###Q###i####t###j##H##
 #mvmmmmmmmmmmmmmmmmmmmmmvmm#
-#emmmmmmmmmmmmmmmmmmmmmmmme#
-#emmmmmmmmmmmmmmmmmmmmmmmme#
-#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmommmmmmmmommmmmmmme#
+#emmommmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmmmmommommmmmmmmme#
 #emmeeeeeemmmmmmmmeeeeeemme#
 #emmmmmmmmkkkkkkkkmmmmmmmme#
-#emmmmmmmmkkknkkkkmmmmmmmme#
-#emmmmmmmmkkdddkskmmmmmmmme#
-#emmmmmmmmkkkkkkkkmmmmmmmme#
+#emmmmmmmmkkknkkkkmmommmmme#
+#emmmmmommkkdddkskmmmmmvmme#
+#emmmvmmmmkkkkkkkkmmmmmmmme#
 #emmmmmmmmkkkkkkkkmmmmmmmme#
 #emmeeeeeekkkkkkkkeeeeeemme#
 #emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmmmmmommmmmmmmmmmmmmme#
 #emmmmmmmmmmmmmmmmmmmmmmmme#
-#emmmmmmmmmmmmmmmmmmmmmmmme#
-#emmmmmmmmmmmmmmmmmmmmmmmme#
+#emmmmommmmmmmmmmmmvmmmmmme#
 #emvmmmmmmmmmmmmmmmmmmmmvme#
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
 #############OO#############

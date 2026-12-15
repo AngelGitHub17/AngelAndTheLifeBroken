@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 8. Le grenier
 # PROPOSITION de Claude, à valider.
 # piece: Grenier ; 15 ; 9
@@ -28,15 +29,15 @@ panneau 16 1 maison_lucarne
 ######j#########j#########j#####
 #mmmmmmmmXXmmmmmrrmmmmmmrmmmmmm#
 #emmXXmmmmmmommmmmmmXXmmmmmmmrm#
-#emmXmmmmmmmmmmmmmmmmXmmmmommmm#
+#emmXmmvmmmmmmmmmmmmmXmmmmommmm#
 #emmmmmmmmmmmXXmmmmmmmmmmmmmmmm#
-#mmmmmmmrrmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmsmmmmmmmmXXmm#
-#mmrmmmmmmmmmmmmmmmmmmmmmmmmmme#
-#mmmmmmmmmmmrmmmmmmmmmrmmmmmmme#
-#mmmmmmmmmmmmmmmmmmmmmmmmmmmmme#
-#mmmmmXXmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmommmmmmmmXXmmmrm#
+#mmommmmrrmmmmmmmmmmmommmmmmmmm#
+#mmmmmvmmmmmmommmmsmmmmmmomXXmm#
+#mmrmmmmmvmmmmmmmmmmmmmmmmmmmme#
+#mmmmmmommmmrmmmmmmmmmrmmmmmmme#
+#mmvmmmmmmmmmmmmmmmmmmmmmmmmmme#
+#mmmmmXXmmmmmmmmmmmmmvmmmmmmmmm#
+#mmmmmmmmmmmvmmommmmmmmmXXmmmrm#
 #mmmommmmmmmmmmmmmXXmmmmmmmmmmm#
 #mmmmmmmsmmmmmmmmmmmmmmmmmmmmmmm
 #YYmmmmmmmmXmmmmmmmmmmmvmmmommmm

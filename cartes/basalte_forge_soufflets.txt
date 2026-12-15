@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 5 — Forges de Basalte : 12. Donjon 1 — La Salle des Soufflets
 # PROPOSITION de Claude (détails à valider).
 # piece: Salle des Soufflets ; 14 ; 22
@@ -29,8 +30,8 @@ rencontre 21 10 braises
 ############################
 ############################
 #,,,,,,,,,,,,,,,,,,,,,,,,,,#
-#,,c,,,,,,,,,,Y,,,,,,,,,c,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,c,X,,,,,,,,Y,,,,,,,,,c,,#
+#,,,,,,,,,,o,,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,,,,,,,,,,,,,#
 ##############D#############
 #,,,,,,,,,,,,,,,,,,,,,,,,,,#

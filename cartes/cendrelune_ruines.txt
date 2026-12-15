@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : 9. Les Ruines des Veilleurs
 # PROPOSITION de Claude. Deux braseros ouvrent la vieille tour ; la Lanterne
 # ancestrale (quête d'Ambroise) y attend.
@@ -32,18 +33,18 @@ AAAAAAAAA.AAAAAAA..AAAAAAAAA.A
 a.aaaaaabbbbbb.bbbbba.a.a.aaa.
 A.AAAAAA###########.A.A.A.AAA.
 aaaaaab.#.........#.,,,,,,,,,,
-AAAAAA..#.......s.#.,,,,,,,,,,
+AAAAAA..#.f.....s.#.,,,,,,,,,,
 aaaab...#....c....#.,,..baaa.a
 AAAA....#.........#.,,...AAA.A
-..aa....#.........#.,,...a.aaa
+..aa....#......A..#.,,...a.aaa
 ..AA....#.........#.,,...A.AAA
 aaa.]...#.[.......#.,,....aaaa
 AAAc....#.........#.....]bAAAA
 .aaa....#.........#......aaaaa
-.AAA....#####D#####......AAAAA
+.AAA....#####D#####..f...AAAAA
 aaaa....................aaaaaa
-AAAA.b<..............<.bAAAAAA
-aa.aaaa................a.aaaaa
+AAAA.b<.....b........<.bAAAAAA
+aa.aaaa...A............a.aaaaa
 AA.AAAAbb............b.A.AAAAA
 .aaaaaaaaaa..a.aa.aaaaaaaaa..a
 .AAAAAAAAAA..A.AA.AAAAAAAAA..A

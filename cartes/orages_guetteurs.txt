@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 6 — Plateau des Orages : 3. Intérieur — la Maison des Guetteurs
 # PROPOSITION de Claude (détails à valider).
 # piece: Maison des Guetteurs ; 9 ; 10
@@ -16,12 +17,12 @@ coffre guetteurs 16 9 or_coffre_guetteurs Bouillon de pluie
 ##################
 ##j############j##
 #eemmmmmmqmmmmmee#
-#mmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmommm#
+#mmmmmmmmmmommmmm#
 #mmmmmmmmmmmmmmmm#
 #mmmmmTTmmTTmmmmm#
+#mmmmmmmmmmmmmomm#
 #mmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmc#
+#mmmmmmmmmmommmmc#
 #mmmmmmmmmmmmmmmm#
 #########O########

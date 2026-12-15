@@ -1,0 +1,33 @@
+# Château de Nox — Salle des Échos : 15. La Salle des Échos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Salle des Échos ; 10 ; 15
+lieu: Château — Salle des Échos
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_salle_echos
+entree galerie_portraits 1 8 droite
+sortie 0 7 chateau_galerie_portraits salle_echos
+sortie 0 8 chateau_galerie_portraits salle_echos
+entree bibliotheque 10 1 bas
+sortie 9 0 chateau_bibliotheque salle_echos
+sortie 10 0 chateau_bibliotheque salle_echos
+examiner 9 7 nx_echo_ev
+coffre echos1 18 13 nx_coffre_datte Datte dorée
+
+== grille
+#########,,#########
+#########,,#########
+#,,|,,,,|,,,,|,,,,,#
+#,,,,,,,,,;,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,;,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,R,,,,,,,,,#
+,,,,,,,,,,,,,|,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,},,#
+#,,,,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,,,#
+####################

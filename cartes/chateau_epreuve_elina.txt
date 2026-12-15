@@ -1,0 +1,29 @@
+# Château de Nox — Épreuve de Élina : 38. Aile est — L'Épreuve de Élina
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Élina ; 11 ; 15
+lieu: Château — Épreuve de Élina
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_elina
+entree est_couloir_4 11 14 haut
+sortie 10 15 chateau_est_couloir_4 epreuve_elina
+sortie 11 15 chateau_est_couloir_4 epreuve_elina
+source epelina 10 5 nx_eclat_elina nx_orbe_purifie
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,?,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,|,,,|,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,p,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

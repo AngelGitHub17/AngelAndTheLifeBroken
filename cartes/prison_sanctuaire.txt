@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — Sanctuaire des cloches (PROPOSITION, récompense de l'énigme de 18h00)
 lieu: Prison des âmes — Sanctuaire des cloches
 entree sud 8 10 haut
@@ -19,8 +20,8 @@ panneau 12 4 sanctuaire_statue_cloche
 #,,s,,RRRR,,s,,#
 #,,,,,RRRR,,,,,#
 #,,,,,RRRR,,,,,#
-#,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,#
+#,o,,,,,,,,,,,,#
+#,,,,,,,,,,,X,,#
 #,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,#
 ########O#######

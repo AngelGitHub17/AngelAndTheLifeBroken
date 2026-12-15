@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Intérieur — l'herboristerie d'Iris
 # PROPOSITION de Claude.
 # piece: Herboristerie ; 7 ; 8
@@ -18,7 +19,7 @@ si champi_6 tuile 1 7 .
 #eemmmmmmmmee#
 #mmmmmmmmmmmm#
 #mmmmmTTmmmmm#
-#mvvmmmmmmmmm#
+#mvvmmmmmommm#
 #mmmmmmmmmmvm#
 #;mmmmmmmmmmc#
 #mmmmmmmmmmmm#

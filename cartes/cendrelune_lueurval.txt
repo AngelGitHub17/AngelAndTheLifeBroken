@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : 2. Lueurval (village)
 # PROPOSITION de Claude.
 # piece: Lueurval ; 16 ; 22
@@ -56,17 +57,17 @@ A.AAUUUUUU.....,,....UUUUUUAAAAA
 .A.A...........,,...........;...
 aaaa.......|...,,...|........aaa
 AAAA...........,,............AAA
-aaa...|.....s..,,<........|...aa
+aaa...|.A...s..,,<........|...aa
 AAA............,,.............AA
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 .a.;...........,,.S...........aa
 .A.b...........,,............bAA
-.aaa.......|...,,...|........aa.
+.aaa.......|.f.,,...|........aa.
 .AAAUUUUU......,,.....UUUUU..AA.
-a.a.UUUUU......,,.....UUUUU.aaaa
+a.a.UUUUU.A....,,.....UUUUU.aaaa
 A.A.ZIOIZ......,,.....ZIDIZ.AAAA
-aaaaaa.........,,.........a;aa.a
+aaaaaa.........,,.b.......a;aa.a
 AAAAAAbbb......,,.......b.AbAA.A
 .aaaaa.aa|a....,,.....a|aaaaaa..
 .AAAAA.AAbA.bbb,,bb.b.AbAAAAAA..

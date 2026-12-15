@@ -1,0 +1,31 @@
+# Château de Nox — Souterrains — Salle de l'Écho : 58. Souterrains — La Salle de l'Écho
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Salle de l'Écho ; 12 ; 17
+lieu: Château — Souterrains — Salle de l'Écho
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_12
+entree sous_11 1 9 droite
+sortie 0 8 chateau_sous_11 sous_12
+sortie 0 9 chateau_sous_11 sous_12
+si_pas echo_vaincu rencontre 11 8 echo_nox nx_echo_vaincu
+
+== grille
+########################
+########################
+#,,|,,,,|,,,,|,,,,|,,,,#
+#,,,,,,,,,,,,,,,},,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,;,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,|,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,},#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,,,,,,,,,,p,,|,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,S,,,,;,,,,,,,,,},,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

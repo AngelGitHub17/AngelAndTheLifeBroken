@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Donjon 3 — Les Branches
 # PROPOSITION de Claude. Planchers de branches au-dessus du vide, ronces, combats.
 # piece: Branches basses ; 5 ; 19
@@ -36,7 +37,7 @@ rencontre 25 9 sous_bois
 ~~~~~~~~mmm~~~~~~~~~~~~~mmm~~~
 ~~~~~~~~mmm~~~~~~~~~~~~~mmmmm~
 ~mmmmSmmmmm~~~~~~~~~~~~~mmmmY~
-~Ymmmmmmmmm~~~~~~~~~~~~~mmmmm~
+~Ymmmmmommm~~~~~~~~~~~~~mmmmm~
 ~mmmmmmmmmm~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

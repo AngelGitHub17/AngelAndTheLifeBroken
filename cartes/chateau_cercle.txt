@@ -1,0 +1,35 @@
+# Château de Nox — Cercle de la Brèche : 1. Le Cercle de la Brèche (arrivée)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Cercle de la Brèche ; 11 ; 15
+lieu: Château — Cercle de la Brèche
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arrivee
+entree lande 11 1 bas
+sortie 10 0 chateau_lande cercle
+sortie 11 0 chateau_lande cercle
+entree arrivee 11 10 haut
+sortie 10 7 sablier_cercle arrivee
+sortie 11 7 sablier_cercle arrivee
+sortie 10 8 sablier_cercle arrivee
+sortie 11 8 sablier_cercle arrivee
+coffre cercle 19 13 nx_coffre_datte Datte dorée
+
+== grille
+~~~~~~~~~~,,~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,~
+~,,,|,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,|,,,,,,~
+~,,,,,;,,,,,,,,,,,,,,~
+~,;,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,RR,,,,,,,,,~
+~,,,,,,,,,RR,,,,,,,,,~
+~,,,,,,,,,,,,,,,|,,,,~
+~,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,~
+~,,;,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,c,~
+~,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~~~~~~~~~

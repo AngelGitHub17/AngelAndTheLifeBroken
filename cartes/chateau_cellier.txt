@@ -1,0 +1,33 @@
+# Château de Nox — Cellier : 10. Le Cellier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Cellier ; 10 ; 15
+lieu: Château — Cellier
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_cellier
+entree cuisines 10 14 haut
+sortie 9 15 chateau_cuisines cellier
+sortie 10 15 chateau_cuisines cellier
+si plaques_cellier tuile 14 7 O
+plaques cellier nx_rochers_cellier
+sol_rocher ,
+coffre cellier1 17 4 nx_coffre_ration Ration du rempart
+coffre cellier2 17 11 nx_coffre_plume Plume de vent
+
+== grille
+####################
+####################
+#,,,,,,,,,,,,,#,,,,#
+#,,,,9,,,,,,,,#,,,,#
+#,,,,,,,,,,,,,#,,c,#
+#,,,,,,,,,,,,,#,,,,#
+#,,,,0,,,,,,,,#,,p,#
+#,,,,,,,,,,,,,D,,,,#
+#,,,,,,,,,,,,,#,,|,#
+#,,,,,,,,,,,,,#,,,,#
+#,,,,,,,,,0,,,#,,,,#
+#,,,,,,,,,,,,,#,,c,#
+#,,,,,,,,,,,,,#,,,,#
+#,,,,,,,,,9,,,#,,;,#
+#,,,,,,,,,,,,,,,,,,#
+#########,,#########

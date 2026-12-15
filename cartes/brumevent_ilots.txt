@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 1 — Archipel de Brumevent : 3. Les Îlots épars
 # PROPOSITION de Claude (idée validée le 7/12, détails à valider).
 # piece: Îlot d'arrivée ; 16 ; 29
@@ -57,7 +58,7 @@ rencontre 27 11 brume
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~.......~~~~~~~~~~~~
-~~~~~~~~~~~~......WW.~~~~~~...~~
+~~~~~~~~~~~~..b...WW.~~~~~~...~~
 ~~~~~~~~~~~.@.....WW..~~~~.f...~
 ~~~~~~~~~~~...........____....==
 ~~~~~~~~~~~...f.......____....==

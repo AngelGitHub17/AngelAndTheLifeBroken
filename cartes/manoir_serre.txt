@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 6. La serre (jardin d'hiver)
 # PROPOSITION de Claude, à valider.
 # piece: Serre (jardin d'hiver) ; 12 ; 13
@@ -22,11 +23,11 @@ panneau 8 1 maison_verriere
 ##j##j##j##j##j##j##j##j##
 #..........,,,,..........#
 #..a...a...,,,,...a...a..#
-#..A...A...,FF,...A...A..#
+#..A...A...,FF,...A.f.A..#
 #..........,FF,..........#
 #.ff.vv....,,,,....vv....#
 #.ff.....v.,,,,.v........#
-#..........,,,,..........#
+#..........,v,,..........#
 ,,,,,,,,,,g,,,,,,,,,,,,,,#
 ,,,,,,,,,,,,,,,g,,,,,,,,,#
 #..........,,,,..........#

@@ -2117,6 +2117,117 @@ def carte_mondes_grande(chemin):
 
 CINEMATIQUES += [("carte_mondes", carte_mondes, "Menu : la carte des huit mondes (PROPOSITION)")]
 
+
+# --------------------------------------------------------------------------
+# v0.25 : le château de Nox, et la fin du chapitre 1 (PROPOSITION de mise en scène)
+# --------------------------------------------------------------------------
+def silhouette_chateau(t, cx, base, h, couleur):
+    sil = [(cx - 0.55 * h, base), (cx - 0.55 * h, base - 0.35 * h), (cx - 0.4 * h, base - 0.35 * h),
+           (cx - 0.4 * h, base - 0.6 * h), (cx - 0.33 * h, base - 0.72 * h), (cx - 0.26 * h, base - 0.6 * h),
+           (cx - 0.26 * h, base - 0.48 * h), (cx - 0.08 * h, base - 0.48 * h), (cx - 0.08 * h, base - 0.86 * h),
+           (cx, base - h), (cx + 0.08 * h, base - 0.86 * h), (cx + 0.08 * h, base - 0.48 * h),
+           (cx + 0.26 * h, base - 0.48 * h), (cx + 0.26 * h, base - 0.62 * h), (cx + 0.33 * h, base - 0.74 * h),
+           (cx + 0.4 * h, base - 0.62 * h), (cx + 0.4 * h, base - 0.35 * h), (cx + 0.55 * h, base - 0.35 * h),
+           (cx + 0.55 * h, base)]
+    return t.forme(sil, couleur, contour=None)
+
+
+def chateau_nox():
+    W = 320
+    sc = Scene(W, 3)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((14, 8, 26), (70, 40, 90), 0, H), plein)
+    etoiles(t, 70, 100, graine=21)
+    # le rocher au-dessus du vide
+    roc = [(W / 2 - 90, 150), (W / 2 + 90, 150), (W / 2 + 60, 178), (W / 2 + 20, 192), (W / 2 - 30, 190),
+           (W / 2 - 70, 172)]
+    t.forme(roc, (30, 22, 36), contour=(60, 40, 80), ep=0.6)
+    silhouette_chateau(t, W / 2, 152, 110, (18, 12, 24))
+    fen = ellipse_pts(W / 2, 64, 2.2, 3, 10)
+    m = t.forme(fen, (190, 140, 255), contour=None)
+    t.lueur(fen, (150, 90, 230), 8, 0.9)
+    sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(5)))
+    # les restes de la barrière, au premier plan
+    rnd = random.Random(31)
+    for k in range(30):
+        x, y = rnd.uniform(0, W), rnd.uniform(110, 192)
+        t.forme([(x, y), (x + 5, y + 1), (x + 1, y + 6)], (80, 40, 120), contour=None, opacite=0.7)
+    vignette(t, 0.45)
+    return sc, dict(pan=1, particules=PART_OMBRES, pulse=2)
+
+
+def nox_trone():
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((24, 12, 34), (60, 20, 40), 0, H), plein)
+    # rideaux rouges et trône
+    for x0 in (0, W - 40):
+        t.forme([(x0, 0), (x0 + 40, 0), (x0 + 40, H), (x0, H)], (90, 20, 36), contour=None)
+        for k in range(5):
+            t.trait([(x0 + 4 + k * 8, 0), (x0 + 4 + k * 8, H)], (60, 12, 26), 1.2)
+    t.forme([(W / 2 - 60, H), (W / 2 - 60, 30), (W / 2 - 40, 10), (W / 2 + 40, 10), (W / 2 + 60, 30), (W / 2 + 60, H)],
+            (30, 14, 30), contour=(120, 60, 140), ep=1.0)
+    t.forme([(W / 2 - 46, H), (W / 2 - 46, 36), (W / 2 + 46, 36), (W / 2 + 46, H)], (110, 24, 44), contour=None)
+    for x in (60, 196):                               # flammes violettes
+        f = ellipse_pts(x, 26, 4, 7, 12)
+        mm = t.forme(f, (200, 150, 255), contour=None)
+        t.lueur(f, (150, 80, 230), 10, 0.9)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(5)))
+    buste(t, "Nox", "neutre", W / 2, 140)
+    vignette(t, 0.5)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=2)
+
+
+def angel_sacrifice():
+    """Angel se jette devant Elior. Vu de loin, en silhouettes, dans une grande lumière :
+    pas de blessure montrée."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((20, 10, 30), (50, 24, 60), 0, H), plein)
+    # la lance d'ombre, venue de la gauche
+    lance = [(0, 96), (150, 100), (0, 104)]
+    t.forme(lance, (10, 4, 16), contour=(140, 80, 220), ep=1.0)
+    t.lueur(lance, (110, 50, 180), 8, 0.8)
+    # la lumière, au point d'impact
+    lum = ellipse_pts(150, 100, 26, 26, 24)
+    m = t.forme(lum, (255, 236, 200), contour=None, opacite=0.85)
+    t.lueur(lum, (255, 200, 140), 30, 1.0)
+    sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(9)), 120)
+    # Angel (bras ouverts) et Elior derrière : de simples silhouettes à contre-jour
+    angel = dict(PERSO["Angel (ange)"]) if "Angel (ange)" in PERSO else dict(PERSO["Angel (démon)"])
+    silhouette_dos(t, 160, 176, 96, angel, "eleve", rim=(255, 230, 190))
+    elior = dict(PERSO["Elior"]); elior["_coiffure"] = "long"
+    silhouette_dos(t, 214, 186, 84, elior, "eleve", rim=(200, 170, 255))
+    vignette(t, 0.55)
+    return sc, dict(pan=0, particules=PART_AMES, pulse=1)
+
+
+def fin_chapitre_1():
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    t.poser(t.couche_unie((4, 2, 6)), Image.new("L", t.img.size, 255))
+    d = ImageDraw.Draw(t.img)
+    try:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", int(16 * t.k))
+    except OSError:
+        f = ImageFont.load_default()
+    d.text((128 * t.k, 92 * t.k), "Fin du chapitre 1", fill=(200, 190, 215), font=f, anchor="mm")
+    return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("fin_chapitre_1", fin_chapitre_1, "Fin du chapitre 1 (écran noir)"),
+    ("chateau_nox", chateau_nox, "Le château de Nox (PROPOSITION)"),
+    ("nox_trone", nox_trone, "Nox sur son trône (PROPOSITION)"),
+    ("angel_sacrifice", angel_sacrifice, "Fin du chapitre 1 : Angel se jette devant Elior (PROPOSITION de mise en scène)"),
+]
+
 CINEMATIQUES += [
     ("remparts_siege", remparts_siege, "Monde 7 : Haute-Garde assiégée (PROPOSITION)"),
     ("remparts_egide", remparts_egide, "Monde 7 : la Grande Égide se referme (PROPOSITION)"),

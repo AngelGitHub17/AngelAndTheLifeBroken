@@ -1,0 +1,41 @@
+# Château de Nox — Lande noire : 2. La Lande noire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Lande noire ; 14 ; 21
+lieu: Château — Lande noire
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_lande
+entree cercle 14 20 haut
+sortie 13 21 chateau_cercle lande
+sortie 14 21 chateau_cercle lande
+entree pont 14 1 bas
+sortie 13 0 chateau_pont lande
+sortie 14 0 chateau_pont lande
+rencontre 9 12 lames
+rencontre 19 6 ailes
+coffre lande1 26 2 nx_coffre_champignon Champignon doré
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,;,,,,c~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,~~~~~,,,,,,,,,,,,,,,,,,,~
+~,,~~~~~,,,,,,,,,,,;,,,,,,,~
+~,,~~~~~,,,,,,,,,,,,,;,,,,,~
+~,,~~~~~,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,;,,;,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,;,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,~~~~~,,~
+~,,,,,,,,,,,,,,,,,,,~~~~~,,~
+~,,,,,,,,,,,;,,,,,,,~~~~~,,~
+~,,,,,,,,,,,,,,,,,,,~~~~~,,~
+~,,,,,,,,,,,,,,;,,,,~~~~~,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,;,,,,,,,,~
+~,,,,;,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

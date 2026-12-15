@@ -1,0 +1,30 @@
+# Château de Nox — Galerie des Adieux : 68. Le Donjon — La Galerie des Adieux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Galerie des Adieux ; 13 ; 13
+lieu: Château — Galerie des Adieux
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_galerie_finale
+entree porte_tenebres 13 12 haut
+sortie 12 13 chateau_porte_tenebres galerie_finale
+sortie 13 13 chateau_porte_tenebres galerie_finale
+entree antichambre 13 1 bas
+sortie 12 0 chateau_antichambre galerie_finale
+sortie 13 0 chateau_antichambre galerie_finale
+panneau 3 11 nx_banc
+
+== grille
+############,,############
+############,,############
+#,,|,,,,|,,,,,,,,,|,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,S,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,|,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,},,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,;,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,g,;,g,,,g,,,g,,,g,,,g,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

@@ -1,0 +1,29 @@
+# Château de Nox — Épreuve de Elior : 44. Aile est — L'Épreuve de Elior
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Elior ; 11 ; 15
+lieu: Château — Épreuve de Elior
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_elior
+entree est_couloir_7 11 14 haut
+sortie 10 15 chateau_est_couloir_7 epreuve_elior
+sortie 11 15 chateau_est_couloir_7 epreuve_elior
+egide epelior 10 5 nx_eclat_elior
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,},,,,,;,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,?,,,,,,,,,,#
+#,,,,},,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,;,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

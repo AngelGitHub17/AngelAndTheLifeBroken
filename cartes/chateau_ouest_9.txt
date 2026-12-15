@@ -1,0 +1,49 @@
+# Château de Nox — Aile ouest — Couloir des Trappes : 27. Aile ouest — Le Couloir des Trappes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Couloir des Trappes ; 14 ; 13
+lieu: Château — Aile ouest — Couloir des Trappes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_9
+entree ouest_8 14 12 haut
+sortie 13 13 chateau_ouest_8 ouest_9
+sortie 14 13 chateau_ouest_8 ouest_9
+entree ouest_10 14 1 bas
+sortie 13 0 chateau_ouest_10 ouest_9
+sortie 14 0 chateau_ouest_10 ouest_9
+declencheur 3 9 nx_trappe_ouest_9
+declencheur 4 5 nx_trappe_ouest_9
+declencheur 5 8 nx_trappe_ouest_9
+declencheur 6 4 nx_trappe_ouest_9
+declencheur 8 3 nx_trappe_ouest_9
+declencheur 8 10 nx_trappe_ouest_9
+declencheur 10 9 nx_trappe_ouest_9
+declencheur 11 5 nx_trappe_ouest_9
+declencheur 12 8 nx_trappe_ouest_9
+declencheur 13 4 nx_trappe_ouest_9
+declencheur 15 3 nx_trappe_ouest_9
+declencheur 15 10 nx_trappe_ouest_9
+declencheur 17 9 nx_trappe_ouest_9
+declencheur 18 5 nx_trappe_ouest_9
+declencheur 19 8 nx_trappe_ouest_9
+declencheur 20 4 nx_trappe_ouest_9
+declencheur 22 3 nx_trappe_ouest_9
+declencheur 22 10 nx_trappe_ouest_9
+declencheur 24 9 nx_trappe_ouest_9
+coffre o9 26 2 nx_coffre_champignon Champignon doré
+
+== grille
+#############,,#############
+#############,,#############
+#,,,,,,,,,,,,+,,,,,,,,,,,,c#
+#,,,,,,,.,,,,+,.,,,,,,.,,,,#
+#,,,,,.,,,,,,+,,,,,,.,,,,;,#
+#,,,.,,,,,,.,+,,p,.,,,,,,,,#
+#,,,,,,,,,,,,+,,,,,,|,,,,,,#
+#,,,,,,,,,,,,+,,,,,,,,,,,,,#
+#,,,,.,,,,,,.+,,,,,.,,,,,,,#
+#,,.,,,,,,.,,+,,,.,,,,,,.,,#
+#,,,,,,,.,,,,+,.,,,,,,.,,,,#
+#,,,,,,,,,,,,+,,,,,,,,,,,|,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#############,,#############

@@ -1,0 +1,53 @@
+# Château de Nox — Pont des Ombres : 3. Le Pont des Ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Pont des Ombres ; 8 ; 27
+lieu: Château — Pont des Ombres
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_pont
+entree lande 8 26 haut
+sortie 7 27 chateau_lande pont
+sortie 8 27 chateau_lande pont
+entree jardins 8 1 bas
+sortie 7 0 chateau_jardins pont
+sortie 8 0 chateau_jardins pont
+declencheur 6 8 nx_trappe_pont
+declencheur 7 8 nx_trappe_pont
+declencheur 8 13 nx_trappe_pont
+declencheur 9 13 nx_trappe_pont
+declencheur 6 18 nx_trappe_pont
+declencheur 7 18 nx_trappe_pont
+declencheur 8 22 nx_trappe_pont
+declencheur 9 22 nx_trappe_pont
+rencontre 7 4 ailes
+
+== grille
+~~~~~~~,,~~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~|,,|,|~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,|,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~|,,,,|~~~~~
+~~~~~~..,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~|,,;,|~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,..~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~|,,|,|~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~..,,~~~~~~
+~~~~~|,,,,|~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,..~~~~~~
+~~~~~|,,,,|~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~~~,,~~~~~~~

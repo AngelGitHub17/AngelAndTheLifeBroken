@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — Archives (PROPOSITION)
 lieu: Prison des âmes — Archives
 entree ouest 1 9 droite
@@ -31,11 +32,11 @@ panneau 17 4 archives_rapports
 #,,,,,,,,,,,,,,,,,,,,,X#
 #,,eeeeeee,,,,eeeeeee,,#
 #,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,X,,,,,,,,,,#
 #,,eeeeeee,,,,eeeeeee,,#
 #,,,,,,,,,,,,,,,,,,,,,,#
 O,,,,,,,,,kkkk,,,,,,,,,#
-#,,,,,,,,,kkkk,,,,,,,,,#
+#,,,,,,,,,kkkk,,,,,,X,,#
 #,,,,,,,,,,,,,,,,,,,,,,#
 #,,eeeeeee,,,,eeeeeee,,#
 #,,,,,,,,,,,,,,,,,,,,,,#

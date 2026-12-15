@@ -1,0 +1,31 @@
+# Château de Nox — Aile est — Couloir 4 : 37. Aile est — Couloir 4
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile est — Couloir 4 ; 12 ; 11
+lieu: Château — Aile est — Couloir 4
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_est_couloir_4
+entree est_couloir_3 1 6 droite
+sortie 0 5 chateau_est_couloir_3 est_couloir_4
+sortie 0 6 chateau_est_couloir_3 est_couloir_4
+entree epreuve_elina 12 1 bas
+sortie 11 0 chateau_epreuve_elina est_couloir_4
+sortie 12 0 chateau_epreuve_elina est_couloir_4
+entree est_couloir_5 22 6 gauche
+sortie 23 5 chateau_est_couloir_5 est_couloir_4
+sortie 23 6 chateau_est_couloir_5 est_couloir_4
+coffre est_c4 21 9 nx_coffre_ration Ration du rempart
+
+== grille
+###########,,###########
+###########,,###########
+#,,|,,,+|,,,,|,,+,|,,,,#
+#,,,,,,+,,,,,,,,+,,,,,,#
+#,,,,,,+,,,,,,,,+,,,,,,#
+,,,,,,,+,|,,p,,,+,,,,,,,
+,,,,,,,+,,,,,,,,+,,,,,,,
+#,,,,,,+,,,,;,,,+,,,,,,#
+#,,,,,,+,,,,,,,,+,,,,,,#
+#,p,,,,+,,,,,,,,+,,,,c,#
+#,,,,,,+,,,,,,,,+,,,,,,#
+########################

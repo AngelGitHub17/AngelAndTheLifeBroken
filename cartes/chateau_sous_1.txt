@@ -1,0 +1,31 @@
+# Château de Nox — Souterrains — Descente : 47. Souterrains — La Descente
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Descente ; 9 ; 15
+lieu: Château — Souterrains — Descente
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_1
+entree grand_escalier 8 14 bas
+sortie 8 13 chateau_grand_escalier sous_1
+entree sous_2 16 8 gauche
+sortie 17 7 chateau_sous_2 sous_1
+sortie 17 8 chateau_sous_2 sous_1
+coffre s1 16 2 nx_coffre_datte Datte dorée
+
+== grille
+##################
+##################
+#,,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,;,p,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,
+#,,,,,,,,,;,,,,,,#
+#,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#,,,,,,,Y,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+##################

@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 7. L'étage : chambres, dressing, salle de bain, petit salon
 # PROPOSITION de Claude, à valider.
 # piece: Salle de bain ; 5 ; 7
@@ -57,7 +58,7 @@ panneau 6 24 maison_petit_salon_canape
 #mmmmmmmmm#mmmmllmmmmm#mmmmmmmm#
 #mmmmmmmmm#mmmmmmmmmmm#mrrrrrrm#
 #mmmmmmmmm#mmkkkkkkmmm#mmmmmmmm#
-#mmmmmmmmm#mmkkkkkkmmm#mmmmmmmm#
+#mmmvmmmmm#mmkkkkkkmmm#mmmmmmmm#
 #mrmmmmmmm#mmkkkkkkmmm#mrrrrrrm#
 #mmmmmmmmm#vmmmmmmmmmv#mmmmmmmm#
 #mmmmmmmmm#mmmmmmmmmmm#mmmmmmmm#
@@ -66,14 +67,14 @@ kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 ######m########kk#######m#######
 #mmLmmmmmmmmrm#kk#mrmmmmmmmmLmm#
-#mmlmmmmmmmmmm#kk#mmmmmmmmmmlmm#
-#mmmmmmmmvmmmm#kk#mmmmvmmmmmmmm#
+#mmlmmmmmmmmmm#kk#mmmmmmmmomlmm#
+#mmmmmmmmvmmmm#kk#mvmmvmmmmmmmm#
 #mmmmmmmmmmmmm#kk#mmmmmmmmmmmmm#
 ###############kk###############
 #emmmmmmmmmmmm#kk#mXXmmmmmmmmmm#
-#emmmmmmmmmzzm#kk#mmmmmmmmmmmmm#
+#emmmmmmmmmzzm#kk#mmmmmmmmmvmmm#
 #emmmmmmmmmmmmmkkmmmmmmmmmmmmmm#
-#emmmnnnnmmmmm#kk#mmmmmmmmmmYYm#
-#emmmmmmmmmmmm#YY#mmmmmvmmmmYYm#
+#emomnnnnmmmmm#kk#mvmmmmmmmmYYm#
+#emmmmmmmmvmmm#YY#mmmmmvmmmmYYm#
 #emmmmmmmmmmmm#YY#mmmmmmmmmmmmm#
 ################################

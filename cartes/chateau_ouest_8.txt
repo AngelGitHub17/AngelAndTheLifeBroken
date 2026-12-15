@@ -1,0 +1,38 @@
+# Château de Nox — Aile ouest — Salle obscure : 26. Aile ouest — La Salle obscure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Salle obscure ; 11 ; 15
+lieu: Château — Aile ouest — Salle obscure
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_8
+entree ouest_7 11 14 haut
+sortie 10 15 chateau_ouest_7 ouest_8
+sortie 11 15 chateau_ouest_7 ouest_8
+entree ouest_9 11 1 bas
+sortie 10 0 chateau_ouest_9 ouest_8
+sortie 11 0 chateau_ouest_9 ouest_8
+brasero ouest1 4 4 nx_feu_ouest
+si brasero_ouest1 tuile 4 4 >
+brasero ouest2 17 4 nx_feu_ouest
+si brasero_ouest2 tuile 17 4 >
+brasero ouest3 10 12 nx_feu_ouest
+si brasero_ouest3 tuile 10 12 >
+coffre o8 20 13 nx_coffre_plume Plume de vent
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,<,,,,,,,,,,,,<,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,|,,,,,,,,,,,;,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,<,,,,,,,,,,#
+#,,,,,,,},,,,,,,,,p,c#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

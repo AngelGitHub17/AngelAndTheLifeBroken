@@ -1,0 +1,32 @@
+# Château de Nox — Aile ouest — Salle de la Grande Forme : 30. Aile ouest — La Salle de la Grande Forme
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Salle de la Grande Forme ; 12 ; 17
+lieu: Château — Aile ouest — Salle de la Grande Forme
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_12
+entree ouest_11 12 16 haut
+sortie 11 17 chateau_ouest_11 ouest_12
+sortie 12 17 chateau_ouest_11 ouest_12
+si_pas grande_forme_vaincue rencontre 11 8 grande_forme nx_grande_forme_vaincue
+coffre o12 22 15 nx_coffre_ration Ration du rempart
+
+== grille
+########################
+########################
+#,,|,,,,|,,,,|,,,,|,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,p,},,,|,,},,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,},,,,#
+#,,,,,,},,,,|,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,},,,,,,,,,,,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

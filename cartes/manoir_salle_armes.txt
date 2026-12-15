@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Maison d'Angel — 16. La salle d'armes (étage, aile ouest)
 # PROPOSITION de Claude, à valider.
 # piece: Salle d'armes ; 13 ; 6
@@ -23,16 +24,16 @@ panneau 5 1 maison_armes_trophee
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
 #emsmmsmmsmmsmmsmmsmmsmmsmv#
 #emmmmmmmmmmmmmmmmmmmmmmmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmmmmmmmmmmmmmmmmvmomm#
+#emmmmmmmmmmmmvmmmmmmmmmmmm#
+#emmmmmmvmmvmmmmmmmmmmmvmmm#
 #emmmmmmmmmmmmmmmmmmmmmmmmm#
 #emkkkkkkkkkkkkkkkkkkkkkkkkk
 #emkkkkkkkkkkkkkkkkkkkkkkkkk
 #emmmmmmmmmmmmmmmmmmmmmmmmm#
 #emmmmmmmmmTTTTTTmmmmmmmmmm#
 #emmmmmmmmmTTTTTTmmmmmmmmmm#
-#emmmmmmmmmmmmmmmmmmmmmmmmm#
+#emmmmmommmmmmmmmmmmmommmmm#
 #emmmmmmmmmmmmmmmmmmmmmmmmm#
 #emsmmsmmsmmsmmsmmsmmsmmsmm#
 #mmmmmmmmmmmmmmmmmmmmmmmmmv#

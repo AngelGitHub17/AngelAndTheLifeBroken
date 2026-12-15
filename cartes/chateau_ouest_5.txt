@@ -1,0 +1,28 @@
+# Château de Nox — Aile ouest — Long Couloir : 23. Aile ouest — Le Long Couloir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Long Couloir ; 15 ; 11
+lieu: Château — Aile ouest — Long Couloir
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_5
+entree ouest_4 15 10 haut
+sortie 14 11 chateau_ouest_4 ouest_5
+sortie 15 11 chateau_ouest_4 ouest_5
+entree ouest_6 15 1 bas
+sortie 14 0 chateau_ouest_6 ouest_5
+sortie 15 0 chateau_ouest_6 ouest_5
+rencontre 14 6 griffes
+
+== grille
+##############,,##############
+##############,,##############
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+#,,;,+,,,,++,,,,,+,,,,,++,,,,#
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+#,;,,+,,,,++,,,,,+,,,,,++,,,,#
+#,,,,+,},,++,,,,,+,,|,,++,,,,#
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+#,,,,+,,,,++,,,,,+,,,,,++,,,,#
+##############,,##############

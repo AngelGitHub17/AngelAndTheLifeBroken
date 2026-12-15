@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — 5. Cellule de haute sécurité (cellule de Nox)
 lieu: Prison des âmes — Haute sécurité
 entree ouest 1 7 droite
@@ -24,14 +25,14 @@ panneau 17 10 haute_securite_pilier
 ####################
 ###t####CCCC####t###
 #,,,,,,#CCCC#,,,,,,#
-#,p,,,,#CCCC#,,,,p,#
+#,p,o,,#CCCC#,,,,p,#
 #,,,,,,##BB##,,,,,,#
 #,,,,,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,,,,,#
-O,,,,,,,,RR,,,,,,,,#
+O,,,,,,,,RR,,,,,,o,#
 #,,,,,,,,RR,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,o,,,,#
 #,p,,,,,,,,,,,,,,p,#
-#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,o,,,#
 #,,,,,,,,,,,,,,,,,,#
 ####################

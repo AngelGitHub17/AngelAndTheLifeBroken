@@ -1,0 +1,30 @@
+# Château de Nox — Salle des Gardes : 11. La Salle des Gardes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Salle des Gardes ; 11 ; 15
+lieu: Château — Salle des Gardes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_salle_gardes
+entree cour_interieure 20 8 gauche
+sortie 21 7 chateau_cour_interieure salle_gardes
+sortie 21 8 chateau_cour_interieure salle_gardes
+coffre gardes1 2 3 nx_coffre_champignon Champignon doré
+rencontre 13 8 lames
+
+== grille
+######################
+######################
+#,,|,,+,|,,+,|,,+,|,,#
+#,c,,,+,,,,+,,,,+,,,,#
+#,,,,,+,,,,+,},,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,,
+#,,,,,+,,,,+,,,,+,,,,,
+#,,,,,+,},,+,,,,+,,,,#
+#,,;,,+,,,,+,,,,+,,,,#
+#,,,,,+,,p,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

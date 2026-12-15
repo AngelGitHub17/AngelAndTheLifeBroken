@@ -100,6 +100,15 @@ static const TypeEnnemi ENNEMIS[] = {
     { "echo", "Écho figé", 44, 15, 4, 9, 22, 7, COUL(200, 180, 120), COUL(255, 245, 210), M_RUEE | M_PIQUE, true },
     { "colosse_heures", "Le Colosse des Heures", 220, 15, 8, 5, 120, 14, COUL(190, 160, 110), COUL(255, 220, 110), M_RUEE | M_ONDE | M_PIQUE, true },
     { "horloge_noire", "L'Horloge noire", 340, 17, 8, 8, 300, 10, COUL(20, 16, 20), COUL(255, 210, 90), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Le château de Nox (v0.25) : des formes d'ombre créées par sa magie (pas des serviteurs)
+    { "lame_ombre", "Lame d'ombre", 56, 16, 6, 8, 24, 2, COUL(20, 10, 30), COUL(190, 140, 255), M_RUEE | M_ONDE, true },
+    { "griffe_ombre", "Griffe d'ombre", 50, 16, 4, 12, 23, 5, COUL(24, 12, 34), COUL(220, 120, 255), M_RUEE, true },
+    { "aile_ombre", "Aile d'ombre", 40, 15, 3, 14, 22, 1, COUL(16, 8, 24), COUL(200, 160, 255), M_PIQUE | M_RUEE, false },
+    { "orbe_ombre", "Orbe d'ombre", 44, 17, 3, 10, 23, 4, COUL(30, 14, 44), COUL(230, 190, 255), M_ORBE | M_PIQUE, false },
+    { "reflet_ombre", "Reflet d'ombre", 54, 16, 5, 10, 25, 7, COUL(40, 30, 60), COUL(240, 230, 255), M_RUEE | M_PIQUE, true },
+    { "grande_forme", "La Grande Forme", 260, 17, 9, 6, 150, 14, COUL(14, 6, 22), COUL(170, 110, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "echo_nox", "L'Écho de Nox", 290, 18, 8, 10, 180, 9, COUL(20, 16, 26), COUL(220, 220, 235), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -172,6 +181,17 @@ static const Groupe GROUPES[] = {
     { "heures", { "echo", "scarabee", "tourbillon" }, false },
     { "colosse_heures", { "tourbillon", "colosse_heures", "tourbillon" }, true },
     { "horloge_noire", { "horloge_noire", NULL, NULL }, true },
+    // v0.25 : le château de Nox
+    { "lames", { "lame_ombre", "lame_ombre", NULL }, false },
+    { "griffes", { "griffe_ombre", "griffe_ombre", NULL }, false },
+    { "ailes", { "aile_ombre", "aile_ombre", "aile_ombre" }, false },
+    { "orbes", { "orbe_ombre", "orbe_ombre", NULL }, false },
+    { "reflets_o", { "reflet_ombre", "lame_ombre", NULL }, false },
+    { "ombres", { "lame_ombre", "griffe_ombre", "orbe_ombre" }, false },
+    { "cauchemar", { "reflet_ombre", "aile_ombre", "griffe_ombre" }, false },
+    { "grande_forme", { "orbe_ombre", "grande_forme", "orbe_ombre" }, true },
+    { "echo_nox", { "echo_nox", NULL, NULL }, true },
+    { "nox_final", { "nox", NULL, NULL }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -1276,9 +1296,27 @@ static void distribuer_recompenses(void)
     }
 }
 
+// v0.25 : le combat scripté de fin de chapitre (Nox) : son issue est fixée par l'histoire.
+// Il s'arrête après quelques tours, ou quand Nox est blessé, ou quand un héros tombe.
+static bool combat_scripte;
+static int tours_scriptes;
+
 static void tour_suivant(void)
 {
     for (int i = 0; i < nb_heros; i++) { H[i].x = H[i].x0; H[i].y = H[i].y0; }
+    if (combat_scripte) {
+        bool un_ko = false;
+        for (int i = 0; i < nb_heros; i++) un_ko |= H[i].pv <= 0;
+        if (un_ko || tours_scriptes >= 4 || E[0].pv * 10 < E[0].pv_max * 8) {
+            for (int i = 0; i < nb_heros; i++) {
+                if (H[i].pv <= 0) H[i].pv = 1;
+                equipe_regler(H[i].p, H[i].pv, H[i].pm);
+            }
+            phase = P_FIN;
+            resultat = COMBAT_VICTOIRE;      // l'histoire reprend la main
+            return;
+        }
+    }
     orbe_x = -40;
     if (tous_ennemis_ko()) {
         distribuer_recompenses();
@@ -1314,6 +1352,7 @@ static void tour_suivant(void)
         tour++;
         if (tour >= nb_ordre) {
             tour = 0;
+            tours_scriptes++;
             if (bouclier > 0) bouclier--;
             for (int i = 0; i < nb_heros; i++) if (H[i].provoque > 0) H[i].provoque--;
             for (int i = 0; i < nb_enn; i++) if (E[i].affaibli > 0) E[i].affaibli--;
@@ -1361,6 +1400,8 @@ void combat_demarrer(void)
             e->att = e->t->att;
         }
         fuite_possible = !g->boss;
+        combat_scripte = !strcmp(g->id, "nox_final");
+        tours_scriptes = 0;
     } else {
         Ennemi *e = &E[nb_enn++];
         memset(e, 0, sizeof(*e));

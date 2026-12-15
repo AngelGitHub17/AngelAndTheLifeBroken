@@ -1,0 +1,36 @@
+# Château de Nox — Aile ouest — Salle des Statues : 28. Aile ouest — La Salle des Statues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Salle des Statues ; 11 ; 17
+lieu: Château — Aile ouest — Salle des Statues
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_10
+entree ouest_9 11 16 haut
+sortie 10 17 chateau_ouest_9 ouest_10
+sortie 11 17 chateau_ouest_9 ouest_10
+entree ouest_11 11 1 bas
+sortie 10 0 chateau_ouest_11 ouest_10
+sortie 11 0 chateau_ouest_11 ouest_10
+roc statue 10 8 nx_roc_statue
+si roc_statue tuile 10 8 ,
+coffre o10 2 3 nx_coffre_datte Datte dorée
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,,,,,,,,,,,,#
+#,c,,,,,,},,,,,,,,,,,#
+#,,,;,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########;###########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,|,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,p,,,,,,,#
+#,,,,,},,,,,,,,,,,,,,#
+#,,,;,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

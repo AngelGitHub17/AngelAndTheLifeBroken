@@ -1,0 +1,37 @@
+# Château de Nox — Souterrains — Crypte : 56. Souterrains — La Crypte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Crypte ; 11 ; 17
+lieu: Château — Souterrains — Crypte
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_10
+entree sous_9 1 9 droite
+sortie 0 8 chateau_sous_9 sous_10
+sortie 0 9 chateau_sous_9 sous_10
+entree sous_11 20 9 gauche
+sortie 21 8 chateau_sous_11 sous_10
+sortie 21 9 chateau_sous_11 sous_10
+enigme 1342 porte 10 8 ok nx_leviers_ok erreur nx_leviers_erreur
+si enigme_chateau_sous_10 tuile 10 8 O
+panneau 2 14 nx_crypte_indice
+coffre s10 19 3 nx_coffre_champignon Champignon doré
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,p,,,,,,c,#
+#,,,,p,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,######D#######,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,},,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,1,,,2,,,3,,,4,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,;,,,,,,},,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

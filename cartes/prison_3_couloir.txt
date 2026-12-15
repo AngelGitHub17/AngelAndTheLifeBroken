@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Prison des âmes — 3. Couloir des cellules
 lieu: Prison des âmes — Couloir des cellules
 entree sud 15 9 haut
@@ -25,7 +26,7 @@ pnj detenu7 P_DETENU 28 8 haut parler couloir_detenu7
 ##CC#CC#CC#CC##,##CC#CC#CC#CC###
 ##BB#BB#BB#BB##,##BB#BB#BB#BB###
 #,,,,,,,,,,,,q,,,,,,,,,,,,,,,,,#
-D,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O
+D,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,O
 #,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
 ##BB#BB#BB#BB##,##BB#BB#BB#BB###
 ##CC#CC#CC#CC##,##CC#CC#CC#CC###

@@ -1,0 +1,30 @@
+# Château de Nox — Épreuve de Soren : 40. Aile est — L'Épreuve de Soren
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Soren ; 11 ; 15
+lieu: Château — Épreuve de Soren
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_soren
+entree est_couloir_5 11 14 haut
+sortie 10 15 chateau_est_couloir_5 epreuve_soren
+sortie 11 15 chateau_est_couloir_5 epreuve_soren
+roc epsoren 10 7 nx_eclat_soren
+si roc_epsoren tuile 10 7 ,
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########;###########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,},,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,|,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

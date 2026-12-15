@@ -1,0 +1,29 @@
+# Château de Nox — Salle des Cartes : 17. La Salle des Cartes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Salle des Cartes ; 10 ; 13
+lieu: Château — Salle des Cartes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_salle_cartes
+entree galerie_portraits 18 7 gauche
+sortie 19 6 chateau_galerie_portraits salle_cartes
+sortie 19 7 chateau_galerie_portraits salle_cartes
+panneau 6 5 nx_carte_mondes
+panneau 13 8 nx_carte_croix
+coffre cartes1 2 11 nx_coffre_champignon Champignon doré
+
+== grille
+####################
+####################
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,},,,,},,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,TTTTTTTT,,,,,#
+#,,,,,TTTTTTTT,,,,,,
+#,,,,,TTTTTTTT,,,,,,
+#,,,,,TTTTTTTT,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,c,,,,,|,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,#
+####################

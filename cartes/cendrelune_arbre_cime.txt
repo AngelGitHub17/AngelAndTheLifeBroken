@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 2 — Forêt de Cendrelune : Donjon 4 — La Cime (fin)
 # PROPOSITION de Claude. Porte : Clé de braise. Boss : la Dévoreuse de lumière.
 # piece: Antichambre ; 11 ; 13
@@ -18,17 +19,17 @@ panneau 11 3 cl_ancre
 ########################
 ########################
 #mmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmm^mmmmmmmmmmm#
+#mmmmmmommm^mmmommmmmmm#
 #mmmm>mmmmmmmmmmm>mmmmm#
-#mmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmomom#
+#mmmmmmommmmmmmmmmmmmmm#
 #mmmmmmmmmmmmmmmmmmmmmm#
 ###########D############
 #mmmmmmmmmkkkmmmmmmmmmm#
-#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmmmmommkkkmommmmmmmm#
 #mmmmmmmmmkkkmmmmmmmmmm#
 #mmmm>mmmmkkkmmmm>mmmmm#
-#mmmmmmmmmkkkmmmmmmmmmm#
+#mmmmmmmmmkkkmommmmmmmm#
 #mmmmmmmmmkkkmmmmmmSmmm#
 #mmmmmmmmmkkkmmmmmmmmmm#
 #mYmmmmmmmkkkmmmmmmmmmm#

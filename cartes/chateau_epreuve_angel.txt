@@ -1,0 +1,30 @@
+# Château de Nox — Épreuve de Angel : 46. Aile est — L'Épreuve de Angel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Épreuve de Angel ; 11 ; 15
+lieu: Château — Épreuve de Angel
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_epreuve_angel
+entree est_couloir_8 11 14 haut
+sortie 10 15 chateau_est_couloir_8 epreuve_angel
+sortie 11 15 chateau_est_couloir_8 epreuve_angel
+sceau epangel 10 7 nx_eclat_angel
+si sceau_epangel tuile 10 7 ,
+
+== grille
+######################
+######################
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,p,,,,,,,#
+#,,,,,,,,,,,,,,,,,},,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########"###########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,p,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,},,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

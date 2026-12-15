@@ -1,0 +1,31 @@
+# Château de Nox — Porte des Ténèbres : 67. Le Donjon — La Porte des Ténèbres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Porte des Ténèbres ; 11 ; 15
+lieu: Château — Porte des Ténèbres
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_porte_tenebres
+entree grand_escalier 11 14 haut
+sortie 10 15 chateau_grand_escalier porte_tenebres
+sortie 11 15 chateau_grand_escalier porte_tenebres
+entree galerie_finale 11 1 bas
+sortie 10 0 chateau_galerie_finale porte_tenebres
+sortie 11 0 chateau_galerie_finale porte_tenebres
+
+== grille
+##########,,##########
+##########,,##########
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,|,,,,,,,,,,#
+#,,},p,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,;,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,|,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,p,,,,,,,,,,p,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,S,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

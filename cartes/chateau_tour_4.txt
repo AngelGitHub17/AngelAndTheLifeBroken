@@ -1,0 +1,29 @@
+# Château de Nox — Tours — Chemin de ronde : 62. Tours — Le Chemin de ronde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Tours — Chemin de ronde ; 15 ; 11
+lieu: Château — Tours — Chemin de ronde
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_tour_4
+entree tour_3 1 6 droite
+sortie 0 5 chateau_tour_3 tour_4
+sortie 0 6 chateau_tour_3 tour_4
+entree tour_5 28 6 gauche
+sortie 29 5 chateau_tour_5 tour_4
+sortie 29 6 chateau_tour_5 tour_4
+rencontre 14 6 ailes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,,+,,,,,,,,,+,,,,,,,,,~
+,,,,,,,,,+,|,,,,,;,+,,,,,,,,,,
+,,,,,;,,,+,,,,,,,,,+,,,,,,,,,,
+~,,,,,,,,+,,,,;,,,,+,,,,,,,,,~
+~,,,,,,,,+,,,,,,,,,+,,,,,,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

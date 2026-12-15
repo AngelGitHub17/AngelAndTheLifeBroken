@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 4 — Vallée des Sources : 4. Intérieur — la maison de Mère Ondine
 # PROPOSITION de Claude (détails à valider).
 # piece: Maison de Mère Ondine ; 7 ; 8
@@ -19,6 +20,6 @@ coffre ondine 2 7 sr_coffre_ondine Eau de source
 #mmmmmTTmmmmm#
 #mmmmmmmmmmmm#
 #mmmmmmmmmmLm#
-#mcmmmmmmmmlm#
+#mcmmmmmmvmlm#
 #mmmmmmmmmmmm#
 #######O######

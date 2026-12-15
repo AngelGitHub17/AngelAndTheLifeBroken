@@ -1,0 +1,51 @@
+# Château de Nox — Aile ouest — Salle des Dalles : 21. Aile ouest — La Salle des Dalles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Salle des Dalles ; 11 ; 17
+lieu: Château — Aile ouest — Salle des Dalles
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_3
+entree ouest_2 11 16 haut
+sortie 10 17 chateau_ouest_2 ouest_3
+sortie 11 17 chateau_ouest_2 ouest_3
+entree ouest_4 11 1 bas
+sortie 10 0 chateau_ouest_4 ouest_3
+sortie 11 0 chateau_ouest_4 ouest_3
+declencheur 4 9 nx_trappe_ouest_3
+declencheur 5 10 nx_trappe_ouest_3
+declencheur 6 6 nx_trappe_ouest_3
+declencheur 6 11 nx_trappe_ouest_3
+declencheur 7 7 nx_trappe_ouest_3
+declencheur 8 8 nx_trappe_ouest_3
+declencheur 9 9 nx_trappe_ouest_3
+declencheur 11 6 nx_trappe_ouest_3
+declencheur 11 11 nx_trappe_ouest_3
+declencheur 12 7 nx_trappe_ouest_3
+declencheur 13 8 nx_trappe_ouest_3
+declencheur 14 9 nx_trappe_ouest_3
+declencheur 15 10 nx_trappe_ouest_3
+declencheur 16 6 nx_trappe_ouest_3
+declencheur 16 11 nx_trappe_ouest_3
+declencheur 17 7 nx_trappe_ouest_3
+panneau 3 3 nx_dalles_indice
+coffre o3 20 2 nx_coffre_plume Plume de vent
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,,,,,,,,,,,c#
+#,,q,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,|,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,.,,,,.,,,,.,,,,#
+#,,,,,,.,,,,.,,,,.,,,#
+#,,,,,,,.,,,,.,,,,,,,#
+#,,,.,,,,.,,,,.,,,,,,#
+#,,,,.,,,,,,,,,.,,,,,#
+#,,,,,.,,,,.,,,,.,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,;,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,;,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

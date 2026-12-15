@@ -1,0 +1,34 @@
+# Château de Nox — Souterrains — Citerne : 50. Souterrains — La Citerne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Citerne ; 13 ; 17
+lieu: Château — Souterrains — Citerne
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_4
+entree sous_3 1 9 droite
+sortie 0 8 chateau_sous_3 sous_4
+sortie 0 9 chateau_sous_3 sous_4
+entree sous_5 24 9 gauche
+sortie 25 8 chateau_sous_5 sous_4
+sortie 25 9 chateau_sous_5 sous_4
+coffre s4 24 15 nx_coffre_bouillon Bouillon de pluie
+
+== grille
+##########################
+##########################
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,~~~~~~~~~~~~~~~~,,,,#
+#,,p,~~~~~~~~~~~~~~~~,,,,#
+#,,,,~~~~~~~~~~~~~~~~,,;,#
+#,,,,~~~~~~~~~~~~~~~~,,,,#
+,,,,,================,,,,,
+,,,,,~~~~~~~~~~~~~~~~,,,,,
+#,,,,~~~~~~~~~~~~~~~~,,,,#
+#,,},~~~~~~~~~~~~~~~~,,,,#
+#,,,,~~~~~~~~~~~~~~~~,,,,#
+#,,,,~~~~~~~~~~~~~~~~,,;,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,;,,,,,p,,,,,|,,,,,c#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 1 — Archipel de Brumevent : 7. La maison du pêcheur de nuages
 # PROPOSITION de Claude.
 # piece: Maison du pêcheur ; 7 ; 7
@@ -17,7 +18,7 @@ panneau 2 6 bv_lit_pecheur
 ##############
 ###j###t##j###
 #{{mmmmmmmm{{#
-#mmmmmmmmmmmm#
+#mmmommmmmmmm#
 #mmmmmTTmmmmm#
 #mmmmmmmmmmmm#
 #mLmmmmmmmmcm#

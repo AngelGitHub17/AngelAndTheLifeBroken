@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 1 — Archipel de Brumevent : Donjon 3 — Salle des Passerelles
 # PROPOSITION de Claude. Dalles : 1 Nord, 2 Est, 3 Ouest, 4 Sud. Du plus jeune au
 # plus vieux : Sud, Est, Ouest, Nord -> 4, 2, 3, 1. Puis la Sentinelle de brume.
@@ -41,8 +42,8 @@ si_pas sentinelle_vaincue rencontre 22 3 sentinelle bv_sentinelle_ev
 ~~,,,,,,,,,,,~~~~~~~~~~~:~~~~~~~
 ~~,,,,,,,,,@,~~~~~~~~~~~D~~~~~~~
 ~~~,s,s,s,s,~~~~~~~~~,,,,,,,~~~~
-~~~~,,,,,,,~~~~~~~~~,,,,,,,,,~~~
-~~~~~~:,,~~~~~~~~~~,,,,,,,,,,,~~
+~~~~,,,,,,,~~~~~~~~~,,,,,,v,,~~~
+~~~~~~:,,~~~~~~~~~~,,,X,,,,,,,~~
 ~~~~~~:~~~~~~~~~~~~,@,,,,,,,,,~~
 ~~~~~~:~~~~~~~~~~~~,,,,,,,,,,,~~
 ~~~~~~:~~~~~~~~~~~~~,,,,,,,,,~~~

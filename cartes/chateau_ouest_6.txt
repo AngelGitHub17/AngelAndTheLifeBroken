@@ -1,0 +1,35 @@
+# Château de Nox — Aile ouest — Salle des Leviers : 24. Aile ouest — La Salle des Leviers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile ouest — Salle des Leviers ; 12 ; 15
+lieu: Château — Aile ouest — Salle des Leviers
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_ouest_6
+entree ouest_5 12 14 haut
+sortie 11 15 chateau_ouest_5 ouest_6
+sortie 12 15 chateau_ouest_5 ouest_6
+entree ouest_7 12 1 bas
+sortie 11 0 chateau_ouest_7 ouest_6
+sortie 12 0 chateau_ouest_7 ouest_6
+enigme 4213 porte 11 6 ok nx_leviers_ok erreur nx_leviers_erreur
+si enigme_chateau_ouest_6 tuile 11 6 O
+panneau 2 12 nx_leviers_indice
+coffre o6 22 3 nx_coffre_champignon Champignon doré
+
+== grille
+###########,,###########
+###########,,###########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,},,,,,,c#
+#,,,,,,,,,,,,,,,,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########D############
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,;,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,;,#
+#,,,1,,,,2,,,,3,,,,4,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,;,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

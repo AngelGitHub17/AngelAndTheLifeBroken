@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------------
 // Drapeaux
 // ---------------------------------------------------------------------------
-#define MAX_DRAPEAUX 1024   // v0.19 : de la place pour les 8 mondes
+#define MAX_DRAPEAUX 2048   // v0.19 : de la place pour les 8 mondes
 static char drapeaux[MAX_DRAPEAUX][NOM_MAX];
 static int nb_drapeaux;
 
@@ -211,7 +211,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "basalte") ? THEME_BASALTE
                  : !strcmp(m[1], "orages") ? THEME_ORAGES
                  : !strcmp(m[1], "remparts") ? THEME_REMPARTS
-                 : !strcmp(m[1], "sablier") ? THEME_SABLIER : THEME_PRISON;
+                 : !strcmp(m[1], "sablier") ? THEME_SABLIER
+                 : !strcmp(m[1], "chateau") ? THEME_CHATEAU : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {

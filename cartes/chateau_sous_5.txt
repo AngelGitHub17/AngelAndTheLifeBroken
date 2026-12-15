@@ -1,0 +1,36 @@
+# Château de Nox — Souterrains — Catacombes : 51. Souterrains — Les Catacombes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Souterrains — Catacombes ; 13 ; 19
+lieu: Château — Souterrains — Catacombes
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_sous_5
+entree sous_4 1 10 droite
+sortie 0 9 chateau_sous_4 sous_5
+sortie 0 10 chateau_sous_4 sous_5
+entree sous_6 24 10 gauche
+sortie 25 9 chateau_sous_6 sous_5
+sortie 25 10 chateau_sous_6 sous_5
+rencontre 12 9 ombres
+
+== grille
+##########################
+##########################
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,;,,,;,,,;,,,;+,,;,,,,#
+#,,,,,,,+,,,,,p,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,|,,+,,,,,p,,+,,,,,,,#
+,,,,,,,,+,,,,,,,,+,,,,,,,,
+,,,,,,,,+,,,,,,,,+,;,,,,,,
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,p,,#
+#,,,,,},+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,p,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,+,,,,,,,,+,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+##########################

@@ -1,0 +1,43 @@
+# Château de Nox — Jardins de pierre : 4. Les Jardins de pierre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Jardins de pierre ; 14 ; 21
+lieu: Château — Jardins de pierre
+theme chateau
+exterieur
+ambiance poussiere
+au_chargement nx_arr_jardins
+entree pont 14 20 haut
+sortie 13 21 chateau_pont jardins
+sortie 14 21 chateau_pont jardins
+entree parvis 14 1 bas
+sortie 13 0 chateau_parvis jardins
+sortie 14 0 chateau_parvis jardins
+panneau 13 9 nx_statue_jardin
+coffre jardins1 1 20 nx_coffre_plume Plume de vent
+coffre jardins2 26 1 nx_coffre_datte Datte dorée
+rencontre 7 11 griffes
+rencontre 20 11 lames
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,,,c~
+~,,,,,,,,,,,,,,,,;,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,;,,,;,,,,,,,,;,,,;,,,,~
+~,,,,,,,,,,,,,;,,,,,,,,,,,,~
+~,,,,,,,,,,;,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,;,,,,,,,~
+~,,,,,,,,,;,,;,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,;,;,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,;,,,;,,,,,,,,;,,,;,,,,~
+~,,,,,,,,,,,,;,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,,,,,,,,,,~
+~c,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

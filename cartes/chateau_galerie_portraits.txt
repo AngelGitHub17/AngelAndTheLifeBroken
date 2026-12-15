@@ -1,0 +1,37 @@
+# Château de Nox — Galerie des cadres : 14. La Galerie des cadres vides
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Galerie des cadres ; 14 ; 13
+lieu: Château — Galerie des cadres
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_galerie_portraits
+entree cour_interieure 14 12 haut
+sortie 13 13 chateau_cour_interieure galerie_portraits
+sortie 14 13 chateau_cour_interieure galerie_portraits
+entree salle_echos 26 7 gauche
+sortie 27 6 chateau_salle_echos galerie_portraits
+sortie 27 7 chateau_salle_echos galerie_portraits
+entree salle_cartes 1 7 droite
+sortie 0 6 chateau_salle_cartes galerie_portraits
+sortie 0 7 chateau_salle_cartes galerie_portraits
+entree grand_escalier 14 1 bas
+sortie 13 0 chateau_grand_escalier galerie_portraits
+sortie 14 0 chateau_grand_escalier galerie_portraits
+panneau 5 2 nx_cadres_vides
+panneau 20 2 nx_cadre_brise
+
+== grille
+#############,,#############
+#############,,#############
+#,Q,,Q,,Q,,Q,,,,,Q,,Q,,Q,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,p,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,|,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,;,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,},,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#############,,#############

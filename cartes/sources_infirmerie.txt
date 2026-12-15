@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 4 — Vallée des Sources : 3. Intérieur — l'infirmerie de Basile
 # PROPOSITION de Claude (détails à valider).
 # piece: Infirmerie ; 8 ; 9
@@ -20,7 +21,7 @@ coffre infirmerie 14 8 sr_coffre_infirmerie Eau de source
 ################
 ##j##########j##
 #mmmmmmmmmmmmmm#
-#mLmmLmmmmLmmLm#
+#mLmmLmmomLmmLm#
 #mlmmlmmmmlmmlm#
 #mmmmmmmmmmmmmm#
 #mmmmmmTmmmmmmm#

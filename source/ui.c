@@ -327,6 +327,8 @@ int ui_perso_par_nom(const char *nom)
         { "Petite Nina", P_HABITANT }, { "Marchand Ferdinand", P_HABITANT },
         { "Meunier", P_HABITANT }, { "Bergère Capucine", P_HABITANT },
         { "Pêcheur Ernest", P_HABITANT },
+        // Château de Nox (v0.25) : sa voix sort des ombres
+        { "Voix de Nox", P_NOX },
         // Bastion des Remparts (monde 7) et Ruines du Sablier (monde 8), v0.23
         { "Agathe", P_HABITANT }, { "Apprenti", P_HABITANT }, { "Archère", P_HABITANT },
         { "Armurière", P_HABITANT }, { "Astronome", P_HABITANT }, { "Barnabé l'archiviste", P_HABITANT },

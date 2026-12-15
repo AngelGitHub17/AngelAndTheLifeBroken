@@ -1,0 +1,36 @@
+# Château de Nox — Salle du Trône : 70. Le Donjon — La Salle du Trône (fin du chapitre 1)
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Salle du Trône ; 13 ; 21
+lieu: Château — Salle du Trône
+theme chateau
+ambiance poussiere
+au_chargement nx_trone_ev
+entree antichambre 13 20 haut
+sortie 12 21 chateau_antichambre salle_trone
+sortie 13 21 chateau_antichambre salle_trone
+si_pas nox_affronte pnj nox P_NOX 12 6 bas parler nx_nox_parle
+si_pas nox_affronte rencontre 12 8 nox_final nx_fin_chapitre
+
+== grille
+##########################
+##########################
+#))))))))))))))))))))))))#
+#))))))))))))))))))))))))#
+#,,,,,,,,,,,{{,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,|,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,},},,,,},,,,,,},,,,},,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,;,p,,,#
+#,,,,,,,,,,,,,,;,,,,,,,,,#
+#,,,,,,,,,,,,;,,,,,,,,,,,#
+#,,,},,,,},,,,,,},,,,},,,#
+#,,,,,,,,,,,|,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+############,,############

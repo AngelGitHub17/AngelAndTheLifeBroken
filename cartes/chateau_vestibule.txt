@@ -1,0 +1,31 @@
+# Château de Nox — Vestibule : 6. Le Vestibule
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Vestibule ; 11 ; 15
+lieu: Château — Vestibule
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_vestibule
+entree parvis 11 14 haut
+sortie 10 15 chateau_parvis vestibule
+sortie 11 15 chateau_parvis vestibule
+entree grande_cour 11 1 bas
+sortie 10 0 chateau_grande_cour vestibule
+sortie 11 0 chateau_grande_cour vestibule
+
+== grille
+##########,,##########
+##########,,##########
+#,,|,,,,|,,,,|,,,,|,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,p,,,,,,},,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,p,,,,,,,,,,,,p,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,p,,,,,,,,,,,,p,,,#
+#,,,,,,,,,,,,;,,,,,,,#
+#,,,,;,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

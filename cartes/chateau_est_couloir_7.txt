@@ -1,0 +1,32 @@
+# Château de Nox — Aile est — Couloir 7 : 43. Aile est — Couloir 7
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
+# piece: Aile est — Couloir 7 ; 12 ; 11
+lieu: Château — Aile est — Couloir 7
+theme chateau
+ambiance poussiere
+au_chargement nx_arr_est_couloir_7
+entree est_couloir_6 1 6 droite
+sortie 0 5 chateau_est_couloir_6 est_couloir_7
+sortie 0 6 chateau_est_couloir_6 est_couloir_7
+entree epreuve_elior 12 1 bas
+sortie 11 0 chateau_epreuve_elior est_couloir_7
+sortie 12 0 chateau_epreuve_elior est_couloir_7
+entree est_couloir_8 22 6 gauche
+sortie 23 5 chateau_est_couloir_8 est_couloir_7
+sortie 23 6 chateau_est_couloir_8 est_couloir_7
+rencontre 6 6 cauchemar
+coffre est_c7 21 9 nx_coffre_plume Plume de vent
+
+== grille
+###########,,###########
+###########,,###########
+#,,|,,,,|,,,,|,,,,|,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,|,,,,,,p,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,|,,,,,,,,,,#
+#,,,,,,},,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

@@ -1,3 +1,4 @@
+# décor semé (outils/garnir_cartes.py)
 # Monde 1 — Archipel de Brumevent : 8. Le phare (île du Cercle)
 # PROPOSITION de Claude. Quête « La lanterne du phare » ; énigme e6 (plaque).
 # piece: Phare ; 6 ; 10
@@ -24,6 +25,6 @@ panneau 1 9 bv_huile_phare
 #mmmmmmmmmm#
 #ommmmmmmYY#
 #ommmmmmmYY#
-#mXmmmmmmmm#
+#mXmmmmommm#
 #mmmmmmmmmm#
 #####OO#####
