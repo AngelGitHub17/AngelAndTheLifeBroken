@@ -20,5 +20,5 @@ Fiche du personnage : `personnages/11-chaos.md`.
 
 ## Avancement
 - **v0.26** : la découverte de Chaos (PROPOSITION : il attend dans le grand hall de la maison d'Angel) et le **laboratoire n° 1**, sous la maison (15 cartes). Détails : `conception/labo1.md`.
-- À venir : les laboratoires n° 2 à 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).
-- Questions pour DidiKaria : où se trouvent les laboratoires 2 à 5 ? Lequel contient la machine ? Le sous-titre du chapitre (« Les laboratoires d'Angel ») te convient-il ?
+- **v0.27** : le **laboratoire n° 2**, sous le Lac-Miroir (15 cartes). DidiKaria a répondu : les laboratoires sont à des endroits que je peux inventer, même dans des mondes déjà visités ; le sous-titre « Les laboratoires d'Angel » et le portrait de Chaos lui conviennent. Les lieux des laboratoires sont dans `conception/labo2.md`.
+- À venir : les laboratoires n° 3 à 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).

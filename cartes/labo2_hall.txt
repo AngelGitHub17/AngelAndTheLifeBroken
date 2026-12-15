@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 2 — Hall des reflets : 3. Le Hall des reflets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Hall des reflets ; 13 ; 4
+lieu: Laboratoire du Lac-Miroir — Hall des reflets
+theme labo
+ambiance poussiere
+au_chargement l2_arr_hall
+entree sas 14 1 bas
+sortie 13 0 labo2_sas hall
+sortie 14 0 labo2_sas hall
+entree aquarium 1 9 droite
+sortie 0 8 labo2_aquarium hall
+sortie 0 9 labo2_aquarium hall
+entree leviers 26 9 gauche
+sortie 27 8 labo2_leviers hall
+sortie 27 9 labo2_leviers hall
+panneau 24 3 l2_hall_cristal
+rencontre 21 12 bulles
+
+== grille
+#############,,#############
+#############,,#############
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,%%%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%%%,,,;,,,,#
+,,,,,,,},%%%%%%%%%%,,,,,,,,,
+,,,,,,,,,%%%%%%%%%%,,,,,,,,,
+#,,,,,,,,%%%%%%%%%%,,,,,,,,#
+#,,,,,,?,%%%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%%%,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,),,},,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+############################

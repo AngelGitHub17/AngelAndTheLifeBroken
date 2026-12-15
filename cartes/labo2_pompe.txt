@@ -1,0 +1,33 @@
+# Chapitre 2 — Laboratoire 2 — Salle de la pompe : 10. La Salle de la pompe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Salle de la pompe ; 10 ; 11
+lieu: Laboratoire du Lac-Miroir — Salle de la pompe
+theme labo
+ambiance poussiere
+au_chargement l2_arr_pompe
+entree lasers_2 11 1 bas
+sortie 10 0 labo2_lasers_2 pompe
+sortie 11 0 labo2_lasers_2 pompe
+entree bassin 1 8 droite
+sortie 0 7 labo2_bassin pompe
+sortie 0 8 labo2_bassin pompe
+examiner 10 8 l2_pompe_ev
+rencontre 15 11 labo2_mix
+
+== grille
+##########,,##########
+##########,,##########
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,?,,,,,,,,,,,,),?,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,{{{{,,,,,,,,#
+,,,,,,,),{{{{,,,,,,,,#
+,,,,,,,,,{{{{,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,;,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,?,,,,;,,,,,,,,,?,,#
+#,,,,,,,,,,,,,,,;,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

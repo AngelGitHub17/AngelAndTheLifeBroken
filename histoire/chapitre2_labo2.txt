@@ -1,0 +1,206 @@
+# Chapitre 2 — Laboratoire n° 2 : sous le Lac-Miroir (Cité des Reflets)
+# DidiKaria (15/12/2026) : « ils sont à des endroits différents que tu peux inventer
+# (même dire qu'ils sont dans certains mondes déjà visités) ».
+# Le lieu, les salles, les notes et les dialogues : PROPOSITION.
+
+== l2_arrivee
+[] Sous l'îlot, un escalier de verre descend dans le lac. Autour, l'eau est retenue par des murs transparents.
+[] Des poissons argentés passent derrière les vitres. La lumière du jour arrive, verte et tremblante.
+[Élina|sourire] On est sous le lac…
+[Léo|inquiet] Sous beaucoup d'eau. Beaucoup trop d'eau. Moi, je suis plutôt du côté du feu.
+[Chaos|sourire] Si les murs cèdent, tu nous feras du thé.
+[Noam] …Il y a quelqu'un dans la vitre.
+[] Tous se retournent. Ce n'est que leur reflet, déformé par l'eau.
+[Noam] Ah. Pardon.
+
+== l2_ponton_plaque
+[] Une plaque : « Laboratoire n° 2. Les reflets. »
+[] Plus bas : « Si vous êtes arrivés par la trappe, bravo. Si vous êtes arrivés en nageant, je suis inquiet. »
+
+== l2_chaos_ponton
+[Chaos] Allez devant. J'ai horreur de me mouiller les bottes.
+[Chaos] Il y a des vannes partout. Tournez-les. Et si une salle est pleine d'eau, ne plongez pas : cherchez la vanne.
+
+== l2_sas
+[] Le sas est à moitié noyé. Une bande d'eau barre le passage vers le sud.
+[Soren] Je peux porter tout le monde de l'autre côté. Un par un.
+[Xavier] Ou on cherche une vanne, comme l'a dit Chaos.
+[Soren] …Ou ça. Oui.
+
+== l2_vanne_sas
+[] Une grande roue de métal. Il faut s'y mettre à plusieurs.
+[] La roue tourne en grinçant. L'eau s'écoule par des grilles dans le sol.
+
+== l2_vanne_deja
+[] La vanne est ouverte. L'eau est partie.
+
+== l2_hall
+[] Un grand hall rond. Au centre, un bassin parfaitement immobile, comme un miroir.
+[Kaël] Dans le reflet, la salle est… différente. Il y a une porte de plus.
+[Seth] Ne fais pas confiance au reflet. Il te montre ce qu'il veut.
+[Chaos|sourire] Ça, c'est une phrase que mon frère aurait aimée.
+
+== l2_hall_cristal
+[] Un cristal bleu. Dans sa surface, vous vous voyez à l'envers, la tête en bas.
+
+== l2_aquarium
+[] Une salle d'aquariums. La plupart sont vides. Dans les autres, des bulles tournent lentement, sans poisson.
+[Élina|inquiet] Elles nous suivent ?
+[Chaos] Les bulles vivantes. Une de ses expériences. Elles ne sont pas méchantes. Juste… collantes.
+
+== l2_aquarium_poisson
+[] Un seul poisson, tout petit, nage en rond. Étiquette : « Monsieur Pierre. Ne pas manger. Ne pas non plus lui parler de Gérard. »
+
+== l2_aquarium_etiquette
+[] « Essai : faire vivre une bulle avec un sort d'air très faible. Elle a vécu trois jours. Puis elle a eu des enfants. Je ne comprends pas. »
+
+== l2_leviers
+[] Quatre leviers, alignés devant une porte fermée. Sur le mur, des tuyaux partent dans tous les sens.
+[Léo] Encore une énigme…
+[Kaël] Il y a une note, là-bas.
+
+== l2_leviers_indice
+[] Une note d'Angel : « Ordre des vannes : 2413. »
+[] En dessous : « Attention. Je l'ai écrite en me regardant dans le bassin. »
+[Kaël] En se regardant dans le bassin… Donc on la lit dans un miroir. À l'envers !
+
+== l2_leviers_ok
+[] Les quatre leviers claquent l'un après l'autre. L'eau gronde dans les tuyaux, et la porte s'ouvre.
+[Kaël|sourire] 3142 ! Le reflet de 2413 !
+
+== l2_leviers_erreur
+[] Les leviers retombent tous en même temps, avec un bruit de casserole. Ce n'était pas le bon ordre.
+
+== l2_biblio
+[] Une bibliothèque sous l'eau. Les livres sont protégés par des cloches de verre. Un appareil de cuivre attend sur un pupitre.
+[Elior] Encore sa voix ?
+[Chaos] Probablement. Il adorait s'entendre parler.
+[Elior] …Moi aussi, j'adorais l'entendre.
+[] Chaos ne répond pas.
+
+== l2_note_1
+[] « Un reflet garde la forme. Il ne garde pas la force. C'est pour ça que les miroirs ne font jamais mal. »
+
+== l2_note_2
+[] « Question du jour : quand je me regarde dans le lac, est-ce que le lac me regarde aussi ? »
+[] « Réponse : non. Mais un poisson, oui. »
+
+== l2_note_3
+[] « Un laboratoire sous l'eau, c'est calme. Personne ne vient frapper à la porte. Personne ne sait où est la porte. »
+
+== l2_note_4
+[] « Les sorts d'eau me résistent. J'en lance un tout petit : rien. Un un peu plus fort : la moitié de la salle est mouillée. Il n'y a pas de milieu. »
+
+== l2_note_5
+[] « La machine. Je n'ai pas le droit de me tromper. Si je me trompe, on peut se perdre entre deux mondes. »
+[] « Je la mettrai loin. Dans le plus ancien de mes laboratoires. Celui que j'ai construit en dernier. »
+[Kaël] Le plus ancien… construit en dernier ? Ça ne veut rien dire.
+[Chaos|sourire] Bienvenue dans la tête de mon frère.
+
+== l2_note_6
+[] « Pour Chaos, s'il passe : la fiole bleue est pour toi. Ne bois pas les autres. Je sais que tu vas boire les autres. »
+[Chaos] …
+[Chaos] Je n'ai pas vu de fiole bleue.
+[Soren] Il y en a une, là, sous la cloche de verre. Tiens.
+[] Chaos regarde la fiole un long moment. Puis il la range dans son manteau, sans un mot.
+
+== l2_enregistrement
+[] Vous appuyez sur le bouton. L'appareil grésille.
+[Voix d'Angel] Enregistrement n° 2. Si vous m'entendez, vous avez trouvé le lac. Je suis fier de vous. Ou de moi. Des deux.
+[Voix d'Angel] Ici, j'étudie les reflets. Un reflet, c'est nous, mais à l'envers. Ce qu'on montre et ce qu'on cache changent de côté.
+[Voix d'Angel] Je crois que tout le monde a un reflet qu'il n'aime pas regarder. Moi le premier.
+[Voix d'Angel] Bon. C'était profond. Je vais manger quelque chose.
+[] L'appareil se tait.
+[Noam] « Un reflet qu'il n'aime pas regarder »…
+[Élina] Noam ?
+[Noam] Rien. Ce n'est rien.
+
+== l2_enregistrement_revu
+[] L'appareil grésille.
+[Voix d'Angel] … Bon. C'était profond. Je vais manger quelque chose.
+
+== l2_chaos_biblio
+[Chaos] Vous savez ce qu'il y a de pire avec les morts ? Ils ont toujours le dernier mot.
+[Chaos|sourire] Bon. Ne me regardez pas comme ça. Lisez, au lieu de me fixer.
+
+== l2_bulles
+[] Une salle pleine de bulles qui flottent dans l'air, lentement.
+[Léo] Si j'en touche une, elle éclate ?
+[Chaos] Si tu en touches une, elle t'adopte. Bonne chance.
+
+== l2_miroirs
+[] Des miroirs posés au bord de l'eau. Un émetteur envoie son rayon rouge à travers la salle.
+[Kaël] Comme au premier laboratoire. Mais avec de l'eau partout.
+[Xavier] Prenez votre temps. Un mauvais pas, et c'est le bain.
+
+== l2_pompe_salle
+[] Une salle de machines. Au centre, une pompe énorme, couverte de cadrans.
+[Seth] Si on la remet en marche, elle videra peut-être le grand bassin.
+
+== l2_pompe
+[] Une plaque : « Pompe du Grand Bassin. Appuyer sur le gros bouton. Non, pas celui-là. L'autre. »
+[] Le groupe appuie sur l'autre.
+
+== l2_pompe_ok
+[] La pompe se met à tourner. Quelque part, très loin, on entend une énorme quantité d'eau partir.
+[Chaos|sourire] Voilà. Quelque part, un poisson a perdu sa maison.
+
+== l2_pompe_marche
+[] La pompe tourne. Le Grand Bassin doit être vide.
+
+== l2_bassin
+[] Un bassin immense coupe la salle en deux.
+[Xavier] Si la pompe a fonctionné, on doit pouvoir traverser par le fond.
+
+== l2_enigme_salle
+[] Une salle calme. Une flaque d'eau dans un coin, un appareil de cuivre contre le mur.
+[Noam] …On dirait qu'il nous attendait.
+
+== l2_enigme_salut
+[] Vous appuyez sur le bouton.
+[Voix d'Angel] Ah, vous voilà. Une petite question, et je vous laisse passer. Promis.
+
+== l2_enigme_question
+[Voix d'Angel] « Je te ressemble. Je fais tout comme toi. Mais ta main droite est ma main gauche. Qui suis-je ? »
+
+== l2_enigme_bravo
+[Voix d'Angel] Ton reflet ! Bravo. C'était facile, ici. Le laboratoire suivant sera plus dur. Peut-être.
+[Chaos] « Peut-être. » Il n'a jamais su faire une énigme difficile. Il les trouvait toutes géniales.
+
+== l2_miroirs3
+[] La dernière salle des miroirs. Plus de miroirs, plus de détours.
+[Kaël|sourire] Six miroirs. Je m'occupe de ceux de gauche.
+[Léo] Il n'y a pas de miroirs à gauche.
+[Kaël] Justement.
+
+== l2_antichambre
+[] Derrière la porte, un bruit sourd, comme quelqu'un qui marche au fond de l'eau. Lentement.
+[Chaos] Le Scaphandrier. Un automate qu'Angel avait construit pour réparer les vitres du lac.
+[Chaos] Il est solide. Et il n'aime pas qu'on mette les pieds sur son carrelage.
+[Elior] Tu ne viens toujours pas ?
+[Chaos|sourire] Toujours pas. Mais je crie très bien les encouragements.
+
+== l2_chaos_anti
+[Chaos] Allez-y quand vous êtes prêts. Le Scaphandrier, lui, est toujours prêt.
+
+== l2_coeur
+[] Le cœur du laboratoire. Deux bassins encadrent une grande salle. Au milieu, un automate de cuivre, avec un casque de verre rond.
+[] Il se lève lentement. De l'eau coule de ses épaules.
+
+== l2_gardien_vaincu
+[] Le Scaphandrier s'arrête. La lumière de son casque passe doucement au bleu.
+[] Il ouvre une petite trappe dans sa poitrine. Dedans, un cylindre de métal, comme celui du premier laboratoire.
+
+== l2_indice
+[] Dans le cylindre, un papier roulé, de l'écriture d'Angel.
+[] « Laboratoire n° 3. Là où le feu dort sous la glace. »
+[Soren|surpris] Le feu sous la glace… Les Forges de Basalte ! Le volcan que l'ancre avait gelé !
+[Chaos|sourire] Deux sur deux pour les élèves. Je commence à être jaloux.
+[Xavier] Alors on repart. Vers Hautefonte.
+
+== l2_fin_version
+[] Le laboratoire n° 3 se trouve dans les Forges de Basalte.
+[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== l2_chaos_apres
+[Chaos] Hautefonte, hein ? Il fera chaud. Enfin, j'espère. Je déteste avoir froid.

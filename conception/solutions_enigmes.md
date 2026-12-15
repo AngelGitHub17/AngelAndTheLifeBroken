@@ -154,3 +154,12 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 - **Lasers II** : tourner (8,15), (8,9), (15,9) et (15,5) ; le miroir (12,12) ne sert à rien.
 - **Lasers III** : d'abord rallumer le **générateur** (carte 13, au nord de l'atelier). Ensuite, tourner (7,17), (7,12), (16,12), (16,7) et (21,7) ; le miroir (11,15) ne sert à rien.
 - **Énigme enregistrée** (Salle des cristaux) : « Plus on m'en retire, plus je grandis » → **Un trou**.
+
+## Chapitre 2 — Laboratoire n° 2 (v0.27)
+- **Sas inondé** : tourner la vanne au nord-ouest.
+- **Salle des vannes** : la note dit 2413, mais « lue dans un miroir » : marcher sur les leviers **3, 1, 4, 2** (comptés de gauche à droite).
+- **Miroirs d'eau I** : tourner (6,15), (6,5), (14,5) et (14,12).
+- **Miroirs d'eau II** : tourner (16,3), (16,10), (5,10) et (5,14) ; le miroir (19,13) ne sert à rien.
+- **Grand Bassin** : rallumer la pompe (carte 10), puis traverser par le fond.
+- **Énigme enregistrée** : « ta main droite est ma main gauche » → **Ton reflet**.
+- **Miroirs d'eau III** : tourner (2,9), (9,9), (9,5), (18,5), (18,14) et (22,14) ; le miroir (13,12) ne sert à rien.

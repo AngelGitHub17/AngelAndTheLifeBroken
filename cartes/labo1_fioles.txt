@@ -11,7 +11,7 @@ sortie 10 13 labo1_couloir fioles
 panneau 5 6 l1_etiquettes
 panneau 14 6 l1_etiquettes_2
 coffre l1_c_fioles 17 9 l1_coffre_fiole Fiole d'Angel
-rencontre 9 9 fioles_agitees
+rencontre 6 4 fioles_agitees
 
 == grille
 ####################

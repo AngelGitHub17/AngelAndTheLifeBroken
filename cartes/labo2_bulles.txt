@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 2 — Salle des bulles : 7. La Salle des bulles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Salle des bulles ; 12 ; 7
+lieu: Laboratoire du Lac-Miroir — Salle des bulles
+theme labo
+ambiance poussiere
+au_chargement l2_arr_bulles
+entree bibliotheque 1 8 droite
+sortie 0 7 labo2_bibliotheque bulles
+sortie 0 8 labo2_bibliotheque bulles
+entree lasers_1 12 14 haut
+sortie 11 15 labo2_lasers_1 bulles
+sortie 12 15 labo2_lasers_1 bulles
+rencontre 7 7 bulles
+rencontre 16 8 crabes
+rencontre 19 6 labo2_mix
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,?,,,,,,,,,,,,,,?,,#
+#,),,,,,,,,,,,?,,,,,,,,#
+#,,,;,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,},,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,;,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,?,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,?,,,,#
+#,},,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

@@ -302,13 +302,17 @@ Les laboratoires d'Angel
 [] Dans le cylindre, un papier roulé, de l'écriture d'Angel.
 [] « Laboratoire n° 2. Pour le trouver, il faudra regarder une carte… à l'envers. »
 [Chaos] Évidemment. Il ne pouvait pas écrire une adresse, comme tout le monde.
+[Kaël] À l'envers… comme dans un reflet ?
+[Kaël|surpris] Le Lac-Miroir ! Dans la Cité des Reflets, le lac montre tout à l'envers !
+[Chaos|sourire] Tiens. Il y en a un qui réfléchit. C'est le cas de le dire.
 [Elior] On les trouvera. Les cinq.
 [Chaos] Et la machine.
 [Seth] Et ensuite, Nox.
 
 == l1_fin_version
-[] (Le laboratoire n° 2 arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Le laboratoire n° 2 se trouve sous le Lac-Miroir, dans la Cité des Reflets. Une trappe s'est ouverte sur l'îlot du lac.
+[] (La partie a été sauvegardée.)
 
 == l1_chaos_apres
 [Chaos] Le deuxième laboratoire, maintenant.
-[Chaos|sourire] Quoi ? Vous croyiez que j'allais le trouver pour vous ?
+[Chaos|sourire] Le Lac-Miroir, d'après le petit génie. Allez-y, je vous suis.

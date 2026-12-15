@@ -555,6 +555,9 @@ examiner 11 4 rf_stele_lac_ev
 examiner 14 10 rf_reflet_lac
 coffre lac_ile 25 13 rf_coffre_lac Champignon doré
 coffre lac_rive 1 4 rf_coffre_lac_2 Thé d'argent
+si labo1_fini tuile 25 17 Y
+si labo1_fini sortie 25 17 labo2_ponton lac
+entree labo2 25 16 bas
 rencontre 21 14 reflets
 rencontre 12 10 eclats
 """ % o

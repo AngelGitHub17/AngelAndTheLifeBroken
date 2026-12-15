@@ -65,7 +65,7 @@ def bloc_a(g, theme, x, y):
     if theme == "labo":
         Y = {"?": "Y_CUVE", "{": "Y_MACHINE", "}": "Y_FIOLES", "!": "Y_EMETTEUR", "0": "Y_RECEPTEUR",
              "9": "Y_RECEPTEUR_ON", "/": "Y_MIROIR_SL", "\\": "Y_MIROIR_BS", ";": "Y_CRISTAL", ")": "Y_PLANTE",
-             "~": "Y_VIDE"}
+             "~": "Y_VIDE", "%": "R_EAU_1"}
         if c in Y: return Y[c]
         if c in MUR:
             if dessous in MUR or dessous in PORTES: return "Y_MUR_DESSUS"
@@ -415,7 +415,8 @@ def main():
                   "remparts": "Monde 7 — Bastion des Remparts",
                   "sablier": "Monde 8 — Ruines du Sablier",
                   "chateau": "Le château de Nox (70 cartes)",
-                  "labo1": "Chapitre 2 — Laboratoire 1 : sous la maison d'Angel"}.get(prefixe, prefixe)
+                  "labo1": "Chapitre 2 — Laboratoire 1 : sous la maison d'Angel",
+                  "labo2": "Chapitre 2 — Laboratoire 2 : sous le Lac-Miroir"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

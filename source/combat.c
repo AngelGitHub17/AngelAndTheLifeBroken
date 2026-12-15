@@ -113,6 +113,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "fiole_agitee", "Fiole agitée", 42, 17, 3, 12, 24, 4, COUL(90, 200, 140), COUL(240, 255, 200), M_ORBE | M_PIQUE, false },
     { "spore", "Spore lumineuse", 36, 16, 2, 14, 23, 1, COUL(140, 220, 120), COUL(255, 255, 180), M_PIQUE | M_RUEE, false },
     { "gardien_labo", "Le Gardien du laboratoire", 340, 18, 9, 8, 300, 14, COUL(110, 116, 130), COUL(110, 255, 180), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Laboratoire 2 (v0.27)
+    { "bulle", "Bulle vivante", 44, 18, 3, 13, 27, 4, COUL(120, 200, 255), COUL(230, 250, 255), M_ORBE | M_PIQUE, false },
+    { "crabe", "Crabe mécanique", 66, 19, 9, 6, 30, 2, COUL(170, 90, 60), COUL(255, 200, 120), M_RUEE | M_ONDE, true },
+    { "scaphandrier", "Le Scaphandrier", 400, 20, 10, 8, 340, 14, COUL(150, 120, 70), COUL(120, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -203,6 +207,11 @@ static const Groupe GROUPES[] = {
     { "spores", { "spore", "spore", NULL }, false },
     { "labo_mix", { "automate", "fiole_agitee", "spore" }, false },
     { "gardien_labo", { "automate", "gardien_labo", "automate" }, true },
+    // v0.27 : laboratoire 2
+    { "bulles", { "bulle", "bulle", "bulle" }, false },
+    { "crabes", { "crabe", "crabe", NULL }, false },
+    { "labo2_mix", { "crabe", "bulle", "automate" }, false },
+    { "scaphandrier", { "crabe", "scaphandrier", "crabe" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 

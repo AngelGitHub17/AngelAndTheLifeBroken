@@ -3598,3 +3598,162 @@ dialogue l1_fin_version
 == l1_machine_ev
 dialogue_selon labo1_fini l1_machine_apres l1_machine
 # === fin du monde 10 (généré) ===
+
+# === Monde 11 : Laboratoire 2 (généré par outils/construire_labo2.py) ===
+== l2_vanne_sas
+dialogue_selon vanne_sas l2_vanne_deja l2_vanne_sas
+arreter_si vanne_sas
+secousse 8
+tuile 1 9 ,
+tuile 2 9 ,
+tuile 3 9 ,
+tuile 4 9 ,
+tuile 5 9 ,
+tuile 6 9 ,
+tuile 7 9 ,
+tuile 8 9 ,
+tuile 9 9 ,
+tuile 10 9 ,
+tuile 11 9 ,
+tuile 12 9 ,
+tuile 13 9 ,
+tuile 14 9 ,
+tuile 15 9 ,
+tuile 16 9 ,
+tuile 17 9 ,
+tuile 18 9 ,
+drapeau vanne_sas
+
+== l2_arr_sas
+si_pas vu_labo2_sas
+attendre 10
+dialogue l2_sas
+drapeau vu_labo2_sas
+
+== l2_arr_hall
+si_pas vu_labo2_hall
+attendre 10
+dialogue l2_hall
+drapeau vu_labo2_hall
+
+== l2_arr_aquarium
+si_pas vu_labo2_aquarium
+attendre 10
+dialogue l2_aquarium
+drapeau vu_labo2_aquarium
+
+== l2_arr_leviers
+si_pas vu_labo2_leviers
+attendre 10
+dialogue l2_leviers
+drapeau vu_labo2_leviers
+
+== l2_arr_bibliotheque
+si_pas vu_labo2_bibliotheque
+attendre 10
+dialogue l2_biblio
+drapeau vu_labo2_bibliotheque
+
+== l2_arr_bulles
+si_pas vu_labo2_bulles
+attendre 10
+dialogue l2_bulles
+drapeau vu_labo2_bulles
+
+== l2_arr_lasers_1
+si_pas vu_labo2_lasers_1
+attendre 10
+dialogue l2_miroirs
+drapeau vu_labo2_lasers_1
+
+== l2_arr_pompe
+si_pas vu_labo2_pompe
+attendre 10
+dialogue l2_pompe_salle
+drapeau vu_labo2_pompe
+
+== l2_arr_bassin
+si_pas vu_labo2_bassin
+attendre 10
+dialogue l2_bassin
+drapeau vu_labo2_bassin
+
+== l2_arr_enigme
+si_pas vu_labo2_enigme
+attendre 10
+dialogue l2_enigme_salle
+drapeau vu_labo2_enigme
+
+== l2_arr_lasers_3
+si_pas vu_labo2_lasers_3
+attendre 10
+dialogue l2_miroirs3
+drapeau vu_labo2_lasers_3
+
+== l2_arr_antichambre
+si_pas vu_labo2_antichambre
+attendre 10
+dialogue l2_antichambre
+drapeau vu_labo2_antichambre
+
+== l2_arr_coeur
+si_pas vu_labo2_coeur
+attendre 10
+dialogue l2_coeur
+drapeau vu_labo2_coeur
+
+== l2_arrivee
+si_pas vu_labo2
+attendre 20
+dialogue l2_arrivee
+drapeau vu_labo2
+
+== l2_laser_m1
+tuile 20 8 O
+tuile 20 9 O
+flash
+dialogue l1_porte_ouverte
+
+== l2_laser_m2
+tuile 11 16 O
+tuile 12 16 O
+flash
+dialogue l1_porte_ouverte
+
+== l2_laser_m3
+tuile 12 2 O
+tuile 13 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l2_enregistrement_ev
+dialogue_selon l2_enregistrement l2_enregistrement_revu l2_enregistrement
+drapeau l2_enregistrement
+
+== l2_enigme_ev
+dialogue l2_enigme_salut
+arreter_si choix_l2
+dialogue l2_enigme_question
+choix l2 1 Ton reflet|Ton ombre|Ton jumeau|Ton écho
+dialogue_selon choix_l2 l2_enigme_bravo bv_enigme_rate
+arreter_si_pas choix_l2
+tuile 10 2 O
+tuile 11 2 O
+flash
+
+== l2_pompe_ev
+dialogue_selon pompe_labo2 l2_pompe_marche l2_pompe
+arreter_si pompe_labo2
+secousse 14
+flash
+drapeau pompe_labo2
+dialogue l2_pompe_ok
+
+== l2_apres_gardien
+drapeau labo2_gardien
+dialogue l2_gardien_vaincu
+dialogue l2_indice
+drapeau labo2_fini
+sauvegarder
+dialogue l2_fin_version
+# === fin du monde 11 (généré) ===

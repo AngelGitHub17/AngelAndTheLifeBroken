@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 2 — Grand Bassin : 11. Le Grand Bassin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Grand Bassin ; 20 ; 10
+lieu: Laboratoire du Lac-Miroir — Grand Bassin
+theme labo
+ambiance poussiere
+au_chargement l2_arr_bassin
+entree pompe 24 9 gauche
+sortie 25 8 labo2_pompe bassin
+sortie 25 9 labo2_pompe bassin
+entree enigme 1 10 droite
+sortie 0 9 labo2_enigme bassin
+sortie 0 10 labo2_enigme bassin
+si pompe_labo2 remplacer % ,
+coffre l2_c_bassin 12 10 l1_coffre_fiole Fiole d'Angel
+rencontre 4 4 crabes
+
+== grille
+##########################
+##########################
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,;,,,,,%%%%%%%%,,,,,;,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,,
+,,,,,,,,,%%%%%%%%,,,,,,,,,
+,,,,,,,,,%%%c%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,;,,,,,%%%%%%%%,,,,,;,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+#,,,,,,,,%%%%%%%%,,,,,,,,#
+##########################

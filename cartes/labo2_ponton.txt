@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 2 — Ponton immergé : 1. Le Ponton immergé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Ponton immergé ; 9 ; 7
+lieu: Laboratoire du Lac-Miroir — Ponton immergé
+theme labo
+ambiance poussiere
+au_chargement l2_arrivee
+entree lac 9 2 bas
+sortie 9 1 reflets_lac labo2
+entree sas 9 12 haut
+sortie 8 13 labo2_sas ponton
+sortie 9 13 labo2_sas ponton
+panneau 2 3 l2_ponton_plaque
+si_pas labo2_fini pnj chaos P_CHAOS 11 4 gauche parler l2_chaos_ponton
+
+== grille
+##################
+#########Y########
+#,,,,,,,,,,,,,,,,#
+#,},,?,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,#
+#%%%%,,,,,,,,%%%%#
+#%%%%,,},,,,,%%%%#
+#%%%%,,,,,,,,%%%%#
+#%%%%,,,,,,,,%%%%#
+#%%%%,,,,,,,,%%%%#
+#%%%%,,?,,,,,%%%%#
+#%%%%,,,,,,,,%%%%#
+#,,,,,,,,,,,,,,,,#
+########,,########

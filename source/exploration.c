@@ -248,6 +248,7 @@ static int bloc_a(int x, int y)
     if (lab) {                 // les laboratoires d'Angel (v0.26)
         switch (c) {
         case '~': return T_Y_VIDE;
+        case '%': return variante(x, y, 3) ? T_R_EAU_1 : T_R_EAU_2;   // v0.27 : l'eau du laboratoire n° 2
         case '?': return T_Y_CUVE;
         case '{': return T_Y_MACHINE;
         case '}': return T_Y_FIOLES;
@@ -743,6 +744,7 @@ static void mini_case(int x, int y)
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
     if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
+    else if (lab && ch == '%') c = COUL(70, 150, 220);                       // v0.27 : eau
     else if (lab && (ch == '/' || ch == '\\')) c = COUL(200, 240, 255);    // miroirs
     else if (lab && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 90, 80);
     else if (lab && (ch == '?' || ch == ';' || ch == ')')) c = COUL(120, 220, 150);

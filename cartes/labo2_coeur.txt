@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 2 — Cœur du laboratoire : 15. Le Cœur du laboratoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Cœur du laboratoire ; 12 ; 10
+lieu: Laboratoire du Lac-Miroir — Cœur du laboratoire
+theme labo
+ambiance poussiere
+au_chargement l2_arr_coeur
+entree antichambre 13 18 haut
+sortie 12 19 labo2_antichambre coeur
+sortie 13 19 labo2_antichambre coeur
+si_pas labo2_gardien rencontre 12 9 scaphandrier l2_apres_gardien
+si labo2_fini pnj chaos P_CHAOS 14 11 gauche parler l2_chaos_apres
+
+== grille
+##########################
+##########################
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#%%%%%%,,,{{{{{{,,,%%%%%%#
+#%%%%%%,,,{{{{{{,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,;,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,;,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,},?,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+#%%%%%%,,,,,,,,},,,%%%%%%#
+#%%%%%%,,,,,,,,,,,,%%%%%%#
+############,,############

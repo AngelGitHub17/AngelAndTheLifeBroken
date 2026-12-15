@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 2 — Bibliothèque engloutie : 6. La Bibliothèque engloutie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Bibliothèque engloutie ; 10 ; 8
+lieu: Laboratoire du Lac-Miroir — Bibliothèque engloutie
+theme labo
+ambiance poussiere
+au_chargement l2_arr_bibliotheque
+entree leviers 10 14 haut
+sortie 10 15 labo2_leviers bibliotheque
+entree bulles 20 8 gauche
+sortie 21 7 labo2_bulles bibliotheque
+sortie 21 8 labo2_bulles bibliotheque
+panneau 2 2 l2_note_1
+panneau 5 2 l2_note_2
+panneau 8 2 l2_note_3
+panneau 11 2 l2_note_4
+panneau 14 2 l2_note_5
+panneau 17 2 l2_note_6
+examiner 10 6 l2_enregistrement_ev
+si_pas labo2_fini pnj chaos P_CHAOS 10 10 haut parler l2_chaos_biblio
+
+== grille
+######################
+######################
+#,},,},,},,},,},,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,),,,,,,,,,,,},#
+#,,,,,,,,,,,,,,,,,,,,#
+#,;,,,,,,,{,,,,,,,,,,#
+#,,,,,,;,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,;,,,,,,,,,,,,,#
+#%%%%%,,,,,,,,,,%%%%%#
+#%%%%%,,,,,,,,,,%%%%%#
+#%%%%%,,,,,,,,,,%%%%%#
+#%%%%%,,,,,,,,,,%%%%%#
+##########,###########

@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 2 — Miroirs d'eau II : 9. Les Miroirs d'eau II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Miroirs d'eau II ; 12 ; 8
+lieu: Laboratoire du Lac-Miroir — Miroirs d'eau II
+theme labo
+ambiance poussiere
+entree lasers_1 1 9 droite
+sortie 0 8 labo2_lasers_1 lasers_2
+sortie 0 9 labo2_lasers_1 lasers_2
+entree pompe 12 16 haut
+sortie 11 17 labo2_pompe lasers_2
+sortie 12 17 labo2_pompe lasers_2
+si cible_m2 tuile 11 16 O
+si cible_m2 tuile 12 16 O
+prisme 21 3 gauche
+cible m2 9 14 l2_laser_m2
+si cible_m2 tuile 9 14 9
+rencontre 20 7 crabes
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,\,,,,!,#
+#,,,,,,,%%%%%,,,,,,,,,,#
+#,,,,,,,%%%%%,,,,,,,,,,#
+#,,,,,,,%%%%%,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,\,,,,,,,,,,\,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,/,,,#
+#,,,,/,,,0,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,DD,,,,,,,,,,#
+###########,,###########

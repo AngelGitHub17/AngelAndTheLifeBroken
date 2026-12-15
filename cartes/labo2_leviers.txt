@@ -1,0 +1,33 @@
+# Chapitre 2 — Laboratoire 2 — Salle des vannes : 5. La Salle des vannes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo2.py.
+# piece: Salle des vannes ; 11 ; 8
+lieu: Laboratoire du Lac-Miroir — Salle des vannes
+theme labo
+ambiance poussiere
+au_chargement l2_arr_leviers
+entree hall 1 8 droite
+sortie 0 7 labo2_hall leviers
+sortie 0 8 labo2_hall leviers
+entree bibliotheque 10 1 bas
+sortie 10 0 labo2_bibliotheque leviers
+enigme 3142 porte 10 2 ok l2_leviers_ok erreur l2_leviers_erreur
+si enigme_labo2_leviers tuile 10 2 O
+panneau 2 11 l2_leviers_indice
+
+== grille
+##########,###########
+##########,###########
+#,,,,,,,,,D,,,,,,,,,,#
+#,,),,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,%%%%%,,,,,,%%%%%,,#
+#,,%%%%%,,,,,,%%%%%,,#
+,,,%%%%%,,,,,,%%%%%,,#
+,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,),;,,,#
+#,,,,,,,,,,,,),,,,,,,#
+#,},,,,,,,,,,,,,,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#####1###2###3###4####
+######################
+######################
