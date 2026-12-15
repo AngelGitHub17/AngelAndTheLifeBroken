@@ -111,6 +111,7 @@ biblio = C("bibliotheque", 14, "Intérieur — la Bibliothèque des Heures", "Bi
 observ = C("observatoire", 15, "Intérieur — l'Observatoire", "Observatoire", 22, 16, interieur=True, fond="M")
 canal = C("canal", 16, "Le Canal sec", "Canal sec", 30, 20)
 cadrans = C("cadrans", 17, "La Place des Cadrans", "Place des Cadrans", 30, 26)
+cadrans.l("si labo4_fini tuile 14 9 Y", "si labo4_fini sortie 14 9 labo5_escalier cadrans", "entree labo5 14 10 bas")  # v0.30 : la trappe du laboratoire n° 5
 nord = C("quartier_nord", 18, "Le Quartier du Nord", "Quartier du Nord", 28, 22)
 maison_c = C("maison_cadran", 19, "Intérieur — la maison du cadran", "Maison du cadran", 14, 10, interieur=True, fond="m")
 echos = C("cour_echos", 20, "La Cour des Échos", "Cour des Échos", 28, 22)

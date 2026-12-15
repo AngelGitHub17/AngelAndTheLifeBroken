@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 5 — Dernière question : 10. La Salle de la dernière question
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Dernière question ; 11 ; 9
+lieu: Laboratoire du Temps — Dernière question
+theme labo
+ambiance poussiere
+au_chargement l5_arr_enigme
+entree atelier 1 8 droite
+sortie 0 7 labo5_atelier enigme
+sortie 0 8 labo5_atelier enigme
+entree lasers_3 11 1 bas
+sortie 10 0 labo5_lasers_3 enigme
+sortie 11 0 labo5_lasers_3 enigme
+si choix_l5 tuile 10 2 O
+si choix_l5 tuile 11 2 O
+examiner 16 8 l5_enigme_ev
+
+== grille
+##########,,##########
+##h#####y#,,#######h##
+#llllddnn,DD,Z,,,kZZr#
+#l,,,,kkk,,,,,,,,,,kr#
+#n,,,,,,,,,,,,,,m,,,u#
+#,,,ZT,,,,,m,,,,,,,,u#
+#,,,,,,,,,,,,,,,,,,,Z#
+,,,,,,,,,,,,,,,,,,,,Z#
+,,,,,,,,,,,,,,,m{kkk,#
+#,,,,,,,,,ZT,,,,,,,,T#
+#u,,,,,,,,,,,,,,,,,,u#
+#,,,,,,,,,m,,,,,,kkku#
+#,,,,,,,,,,,,,,,kkkZZ#
+#,,,,,,,,,,,,,,m,,,,l#
+#llZZ,uudd,dnn,l,dluu#
+######################

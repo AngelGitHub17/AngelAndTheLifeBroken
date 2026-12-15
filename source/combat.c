@@ -125,6 +125,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "etincelle", "Étincelle errante", 52, 22, 4, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
     { "bobine", "Bobine vivante", 82, 21, 12, 6, 36, 2, COUL(170, 110, 60), COUL(160, 220, 255), M_ONDE | M_ORBE, true },
     { "conducteur", "Le Grand Conducteur", 520, 24, 12, 9, 420, 14, COUL(150, 100, 60), COUL(170, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Laboratoire 5 (v0.30)
+    { "rouage", "Rouage fou", 88, 23, 13, 9, 38, 2, COUL(190, 150, 70), COUL(255, 230, 150), M_RUEE | M_ONDE, true },
+    { "petit_sablier", "Petit sablier", 58, 23, 5, 15, 36, 4, COUL(230, 200, 130), COUL(255, 250, 210), M_ORBE | M_PIQUE, false },
+    { "gardien_temps", "Le Gardien du Temps", 600, 26, 13, 10, 480, 14, COUL(170, 140, 80), COUL(255, 240, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -230,6 +234,11 @@ static const Groupe GROUPES[] = {
     { "bobines", { "bobine", "bobine", NULL }, false },
     { "labo4_mix", { "bobine", "etincelle", "enclume" }, false },
     { "conducteur", { "bobine", "conducteur", "bobine" }, true },
+    // v0.30 : laboratoire 5
+    { "rouages", { "rouage", "rouage", NULL }, false },
+    { "petits_sabliers", { "petit_sablier", "petit_sablier", "petit_sablier" }, false },
+    { "labo5_mix", { "rouage", "petit_sablier", "bobine" }, false },
+    { "gardien_temps", { "rouage", "gardien_temps", "rouage" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 

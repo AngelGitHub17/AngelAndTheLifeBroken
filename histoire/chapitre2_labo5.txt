@@ -1,0 +1,262 @@
+# Chapitre 2 — Laboratoire n° 5, le dernier : sous la Place des Cadrans (Ruines du Sablier)
+# Lieu validé par DidiKaria (« Nickel », 15/12/2026). La machine à voyager à travers les
+# dimensions est ici (demande de DidiKaria). Salles, notes, dialogues : PROPOSITION.
+
+== l5_arrivee
+[] Sous la Place des Cadrans, un escalier descend en spirale autour d'un sablier géant, posé la tête en bas.
+[] Le sable ne coule pas. Il reste suspendu, immobile, au milieu de sa chute.
+[Noam] …Le temps ne bouge pas, ici non plus.
+[Kaël] Le plus ancien de ses laboratoires… construit en dernier. Dans un endroit où le temps est arrêté. Ça y est, je comprends.
+[Chaos|sourire] Tu m'expliqueras. Moi, j'ai renoncé il y a longtemps.
+[Xavier] C'est le dernier. Restez ensemble.
+
+== l5_plaque
+[] Une plaque dorée : « Laboratoire n° 5. Le temps. »
+[] En dessous, plus petit : « Si vous êtes arrivés jusqu'ici, je n'ai plus d'énigmes faciles. Désolé. Enfin, presque plus. »
+
+== l5_chaos_escalier
+[Chaos] Allez devant. Je… je regarde le sablier. Il me fait penser à quelque chose.
+[Chaos] Non, rien. Allez-y.
+
+== l5_sas
+[] Un sas silencieux. Au sud, une porte fermée et quatre leviers, chacun dans une niche du mur.
+[Léo] Encore des leviers.
+[Kaël] Il y a une note sur l'étagère.
+
+== l5_leviers_indice
+[] Une note d'Angel : « Les quatre heures du laboratoire : deux heures, quatre heures, une heure, trois heures. »
+[] « Dans cet ordre. Ne cherchez pas de logique, il n'y en a pas. C'est l'ordre dans lequel je me suis réveillé cette semaine. »
+
+== l5_leviers_ok
+[] Les quatre leviers claquent. Quelque part, une horloge sonne une seule fois, et la porte s'ouvre.
+
+== l5_leviers_erreur
+[] Les leviers retombent ensemble. Une petite voix enregistrée dit : « Non. » Puis plus rien.
+
+== l5_hall
+[] Un grand hall rempli d'horloges. Toutes indiquent une heure différente. Aucune ne bouge.
+[] Au centre, quatre sabliers dorés entourent un socle vide.
+[Élina] Elles sont toutes arrêtées…
+[Chaos] Pas arrêtées. En attente. Comme tout ici.
+
+== l5_grand_sablier
+[] Les sabliers du hall. Une plaque : « Ici, j'ai arrêté le temps pour finir la machine. Je n'ai pas vu les jours passer. Littéralement. »
+
+== l5_serrures
+[] Une grande salle ronde. Six serrures étranges sont posées un peu partout : un foyer, une cuve, une ombre, un cristal, un pupitre, un automate.
+[] Au sud, une lourde porte, sans poignée.
+[Xavier] Six serrures… Et une porte.
+[Kaël] Il y a un portail, aussi. Pour rejoindre l'automate, de l'autre côté de la fosse.
+[Seth] Il a préparé une épreuve pour chacun de nous ?
+[Chaos] Pour chacun de vous, non. Pour « ceux qui viendraient ». Il savait qu'on ne viendrait pas seuls.
+
+== l5_serrures_plaque
+[] Une plaque : « Une seule personne ne peut pas ouvrir cette porte. Il faut un feu, un soin, un calme, une force, un bouclier, et quelqu'un d'assez fou pour énerver un automate. »
+[] « Et quelqu'un pour ouvrir le chemin vers lui. »
+
+== l5_serrure_leo_ok
+[] Le foyer s'embrase. Une première serrure s'ouvre avec un déclic.
+
+== l5_serrure_elina_ok
+[] La cuve s'illumine. Une serrure s'ouvre.
+
+== l5_serrure_noam_ok
+[] L'ombre s'apaise et disparaît. Une serrure s'ouvre.
+
+== l5_serrure_soren_ok
+[] Le cristal vole en éclats. Une serrure s'ouvre.
+
+== l5_serrure_elior_ok
+[] Le bouclier d'Elior a tenu. Une serrure s'ouvre.
+
+== l5_serrure_seth_ok
+[] L'automate s'écrase dans le mur. Une serrure s'ouvre.
+
+== l5_serrures_ouvertes
+[] Les six serrures sont ouvertes. La grande porte s'ouvre lentement, dans un bruit de mécanisme qui ne s'est pas réveillé depuis longtemps.
+[Kaël|sourire] Et le chemin vers Seth, c'était moi. Sept sur sept.
+[Chaos] Tous ensemble. Il aurait adoré voir ça.
+
+== l5_biblio
+[] Une bibliothèque immobile. Une feuille est restée suspendue en l'air, au milieu de sa chute.
+[] Sur un pupitre, le dernier appareil de cuivre.
+[Elior] Le dernier enregistrement…
+[Chaos] Tu veux qu'on te laisse seul ?
+[Elior] Non. Restez.
+
+== l5_note_1
+[] « Le temps ne s'arrête pas vraiment. Il attend. Comme quelqu'un qui retient sa respiration. »
+
+== l5_note_2
+[] « Ce laboratoire est le plus ancien parce que j'y ai passé plus de temps que dans tous les autres réunis. Même si dehors, il ne s'est passé qu'une semaine. »
+
+== l5_note_3
+[] « La machine est finie. Je n'ose pas l'allumer. Je n'ai jamais eu peur d'une expérience. Celle-là me fait peur. »
+
+== l5_note_4
+[] « Cinq portes. Derrière chacune, une dimension. Je ne sais pas ce qu'il y a de l'autre côté. Personne ne le sait. »
+
+== l5_note_5
+[] « Si quelqu'un se sert de la machine sans moi : restez ensemble. Une dimension, c'est grand. Et on s'y perd vite, même dans sa tête. »
+[Seth] « Même dans sa tête »…
+[Chaos] Il aimait les phrases mystérieuses. Ne te fais pas de souci.
+
+== l5_note_6
+[] « Note pour plus tard : arroser Gérard. Nourrir Monsieur Pierre. Ne pas oublier de revenir. »
+[] Personne ne dit rien pendant un moment.
+
+== l5_enregistrement
+[] Vous appuyez sur le bouton. L'appareil grésille longtemps. Puis la voix d'Angel, très calme.
+[Voix d'Angel] Enregistrement n° 5. Le dernier, je crois.
+[Voix d'Angel] Si vous écoutez ça, c'est que vous avez trouvé les cinq laboratoires. Bravo. Vraiment.
+[Voix d'Angel] Et si vous les avez trouvés sans moi… alors je suis désolé. Je n'aime pas les fins. Je préfère les débuts.
+[Voix d'Angel] Alors voilà un début : la machine est derrière la dernière porte. Elle vous attend.
+[Voix d'Angel] Chaos, si tu es là : merci d'être venu. Je savais que tu viendrais, même si tu dis toujours le contraire.
+[Voix d'Angel] Elior, si c'est toi : ne fais pas cette tête. Je te connais. Tu fais cette tête.
+[Voix d'Angel] Allez. Soyez prudents. Et curieux. Les deux à la fois, c'est le plus difficile.
+[] L'enregistrement s'arrête. Cette fois, il ne reprend pas.
+[Elior] …
+[Elior] Je faisais cette tête.
+[Chaos] …Moi aussi. Ne le répète à personne.
+
+== l5_enregistrement_revu
+[] L'appareil grésille.
+[Voix d'Angel] … Soyez prudents. Et curieux. Les deux à la fois, c'est le plus difficile.
+
+== l5_chaos_biblio
+[Chaos] « Je savais que tu viendrais. » Évidemment qu'il savait. Il savait toujours tout avant moi.
+[Chaos|sourire] C'était sa façon d'être insupportable.
+
+== l5_heures
+[] Une salle où les rayons laser restent figés dans l'air, comme des fils rouges tendus.
+[Kaël] Même ici, ils bougent quand on tourne les miroirs. Le temps ne les arrête pas.
+[Léo] Évidemment. Sinon, ce serait trop simple.
+
+== l5_sabliers
+[] Une salle pleine de sabliers, du plus petit au plus grand. Certains, minuscules, roulent tout seuls sur le sol.
+[Soren] Ils… roulent vers nous.
+[Chaos|sourire] Ils sont pressés. C'est ironique, dans un endroit où le temps ne passe pas.
+
+== l5_atelier
+[] L'atelier de la machine. Des pièces de cuivre partout, des schémas cloués au mur, des outils posés en plein travail.
+[Chaos] C'est ici qu'il l'a construite.
+[] Chaos s'approche d'un schéma. Il le regarde longtemps. Trop longtemps.
+[Seth] Chaos.
+[Chaos] …Hein ? Oui. Pardon. J'ai cru entendre quelqu'un m'appeler.
+[Seth] Personne ne t'a appelé.
+[Chaos|sourire] Alors c'est que je suis très demandé.
+
+== l5_plans
+[] Le plan de la machine : un grand anneau, cinq points lumineux, et une note.
+[] « Chaque porte s'ouvre une fois. On ne revient qu'après avoir trouvé le chemin du retour. »
+
+== l5_chaos_atelier
+[Chaos] Cette voix… Non. Ce n'est rien. Il fait trop silencieux ici, c'est tout. Je me fais des idées.
+[Chaos] Allez, on a une machine à réveiller.
+
+== l5_enigme_salle
+[] Une petite salle vide, à part un dernier appareil de cuivre, posé à hauteur d'enfant.
+[Élina] La dernière énigme.
+
+== l5_enigme_salut
+[] Vous appuyez sur le bouton.
+[Voix d'Angel] La dernière question ! Après celle-là, je n'en ai plus. J'ai gardé la meilleure pour la fin. Enfin, je crois.
+
+== l5_enigme_question
+[Voix d'Angel] « Je passe sans jamais revenir. Tout le monde me perd, et personne ne me retrouve. Qui suis-je ? »
+
+== l5_enigme_bravo
+[Voix d'Angel] Le temps. Oui. Ne le perdez pas trop, d'accord ? Moi, j'en ai perdu beaucoup ici. Mais c'était pour une bonne raison.
+[Elior] Une bonne raison…
+[Chaos] Nous. La bonne raison, c'était nous. Ne fais pas semblant de ne pas avoir compris.
+
+== l5_heures3
+[] La dernière salle des rayons. L'émetteur est éteint, couvert d'une fine poussière dorée.
+[Kaël] Il faut l'énergie du condensateur. Il est à l'est de la salle des sabliers.
+
+== l5_emetteur_eteint
+[] L'émetteur est éteint. Il faudrait charger le condensateur.
+
+== l5_condensateur_salle
+[] Une machine en forme de grand cylindre, couverte de cadrans immobiles.
+[Xavier] Le condensateur. Il garde l'énergie de tous les autres laboratoires.
+
+== l5_condensateur
+[] Une plaque : « Relier les quatre laboratoires. Abaisser le levier. Prier un peu, si vous voulez. »
+[] Le groupe abaisse le levier, tous ensemble.
+
+== l5_condensateur_ok
+[] Une lumière court le long des câbles : rouge, bleue, orange, blanche. L'énergie des quatre autres laboratoires arrive ici.
+[Kaël|surpris] Les quatre laboratoires étaient reliés depuis le début !
+[Chaos|sourire] Il ne faisait jamais rien à moitié. Sauf ranger.
+
+== l5_condensateur_plein
+[] Le condensateur est chargé. Les cadrans vibrent doucement.
+
+== l5_galerie
+[] Une longue galerie. Sur les murs, cinq grands cadres vides, entourés de cuivre.
+[Noam] Cinq cadres… cinq portes ?
+[Chaos] Cinq dimensions. Il les a dessinées avant même de savoir à quoi elles ressemblaient.
+
+== l5_cadre_1
+[] Le premier cadre. Une étiquette : « Porte n° 1. » Le reste est effacé.
+
+== l5_cadre_2
+[] Le deuxième cadre. « Porte n° 2. » Une phrase, à moitié écrite : « Il fait… »
+
+== l5_cadre_3
+[] Le troisième cadre. « Porte n° 3. » Rien d'autre.
+
+== l5_cadre_4
+[] Le quatrième cadre. « Porte n° 4. » Une petite flèche, qui ne pointe nulle part.
+
+== l5_cadre_5
+[] Le cinquième cadre. « Porte n° 5. » Et en dessous, très petit : « À ne pas ouvrir en premier. »
+
+== l5_antichambre
+[] Derrière la dernière porte, un tic-tac énorme. Le seul bruit du laboratoire.
+[Chaos] Le Gardien du Temps. Le dernier automate de mon frère.
+[Chaos] Écoutez-moi. Quand on passera la première porte de la machine… restez groupés.
+[Chaos] Et si je dis quelque chose de bizarre, ne m'écoutez pas.
+[Élina|inquiet] Tu dis toujours des choses bizarres.
+[Chaos|sourire] Justement. Ça va être difficile de faire la différence. Bonne chance.
+
+== l5_chaos_anti
+[Chaos] Allez-y. Le Gardien ne vous laissera pas toucher la machine sans se battre.
+
+== l5_machine_salle
+[] Une immense salle ronde. Au fond, derrière un mur de cuivre et de verre, on devine un grand anneau.
+[] Devant, un automate en forme d'horloge, plus grand que tous les autres, déplie lentement ses aiguilles.
+
+== l5_gardien_vaincu
+[] Le Gardien du Temps s'arrête. Ses aiguilles retombent, et pour la première fois, le tic-tac se tait.
+[] Puis, derrière lui, quelque chose s'allume.
+
+== l5_machine_cine
+[] L'anneau de cuivre se met à tourner. Dedans, cinq lumières s'allument, une par une.
+[] La machine d'Angel se réveille.
+[Kaël|surpris] Elle… elle marche !
+[Xavier] Cinq portes.
+[Seth] Et derrière, cinq dimensions.
+
+== l5_decision
+[Xavier] On ne sait pas ce qu'il y a derrière. Mais c'est notre seule chance de devenir assez forts pour Nox.
+[Elior] Et de trouver ce royaume dont il parlait.
+[Léo] On y va tous ensemble, alors ?
+[Chaos] Tous ensemble. Moi compris, cette fois.
+[] Chaos regarde la première lumière de l'anneau. Pendant un instant, ses yeux ne bougent plus du tout.
+[Seth] …Chaos ?
+[Chaos|sourire] Je suis là. On ouvre la première porte quand vous voulez.
+
+== l5_fin_version
+[] La machine à voyager à travers les dimensions est réveillée.
+[] (La première dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== l5_chaos_apres
+[Chaos] La première porte. Quand vous voulez. Je… je suis prêt.
+
+== l5_machine
+[] Derrière le mur de verre, l'anneau de la machine. Il est éteint, et le Gardien veille devant lui.
+
+== l5_machine_apres
+[] La machine d'Angel tourne doucement. Cinq lumières attendent dans l'anneau.

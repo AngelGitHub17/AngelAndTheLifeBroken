@@ -182,3 +182,11 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 - **Énigme enregistrée** : « jamais vu, toujours entendu après l'éclair » → **Le tonnerre**.
 - **Arcs III** : d'abord la **dynamo** (à l'ouest de la salle des bobines). Ensuite, tourner (2,12), (9,12), (9,6), (20,6) et (20,15) ; le miroir (15,10) ne sert à rien.
 - **Grandes Fosses** : Kaël relie le portail de droite (vers l'île), puis celui de gauche (vers le nord).
+
+## Chapitre 2 — Laboratoire n° 5 (v0.30)
+- **Sas des heures** : leviers **2, 4, 1, 3** (comptés de gauche à droite), comme le dit la note.
+- **Salle des sept serrures** : Léo allume le foyer, Élina soigne la cuve, Noam apaise l'ombre, Soren brise le cristal, Elior relève le bouclier au pupitre. Kaël relie les deux portails pour rejoindre l'alcôve derrière la fosse, où Seth attire l'automate. La porte sud s'ouvre quand les six serrures sont ouvertes.
+- **Heures figées I** : tourner (12,3), (12,14) et (17,14) ; le miroir (6,12) ne sert à rien.
+- **Heures figées II** : tourner (22,4), (14,4), (14,12) et (4,12) ; le miroir (18,9) ne sert à rien.
+- **Dernière question** : « je passe sans jamais revenir… » → **Le temps**.
+- **Heures figées III** : d'abord charger le **condensateur** (à l'est de la salle des sabliers). Ensuite, tourner (17,17), (17,10), (6,10) et (6,4) ; le miroir (10,14) ne sert à rien.

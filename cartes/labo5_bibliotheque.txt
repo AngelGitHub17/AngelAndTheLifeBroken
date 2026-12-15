@@ -1,0 +1,37 @@
+# Chapitre 2 — Laboratoire 5 — Bibliothèque du temps : 5. La Bibliothèque du temps
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Bibliothèque du temps ; 10 ; 10
+lieu: Laboratoire du Temps — Bibliothèque du temps
+theme labo
+ambiance poussiere
+au_chargement l5_arr_bibliotheque
+entree hall 20 8 gauche
+sortie 21 7 labo5_hall bibliotheque
+sortie 21 8 labo5_hall bibliotheque
+panneau 2 2 l5_note_1
+panneau 5 2 l5_note_2
+panneau 8 2 l5_note_3
+panneau 11 2 l5_note_4
+panneau 14 2 l5_note_5
+panneau 17 2 l5_note_6
+examiner 10 7 l5_enregistrement_ev
+coffre l5_c_biblio 3 12 l1_coffre_fiole Fiole d'Angel
+si_pas labo5_fini pnj chaos P_CHAOS 6 10 droite parler l5_chaos_biblio
+
+== grille
+######################
+###################h##
+#,l,,l,,lkkl,,lkkl,dl#
+#,,m,,,,,m,,,,,,,,,,Z#
+#,,,,,,,,,,,,,,,,m,,,#
+#ZZ,,,,,,,,,,,,,,,,,T#
+#,,,,,,,,,,,,,,,,,,,,#
+#m,,,,,,m,{,,,,,,,,,,,
+#,,,,,,,,,,,,,ZT,,,,,,
+#,,,,,,,,,ZT,kk,,,,,,#
+#,,,,,,,,,,,,,,,,,,,l#
+#d,,,,,,,,,,,,,,,,,,,#
+#d,c,,,,,,,,,,,,,,,,,#
+#l,,,,,,,m,,,,,,,m,,,#
+#r,,,lnZln,r,Tnnlll,n#
+######################

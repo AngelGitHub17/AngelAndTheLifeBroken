@@ -1,0 +1,36 @@
+# Chapitre 2 — Laboratoire 5 — Atelier de la machine : 9. L'Atelier de la machine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Atelier de la machine ; 11 ; 13
+lieu: Laboratoire du Temps — Atelier de la machine
+theme labo
+ambiance poussiere
+au_chargement l5_arr_atelier
+entree lasers_2 11 1 bas
+sortie 10 0 labo5_lasers_2 atelier
+sortie 11 0 labo5_lasers_2 atelier
+entree enigme 22 9 gauche
+sortie 23 8 labo5_enigme atelier
+sortie 23 9 labo5_enigme atelier
+panneau 11 10 l5_plans
+si_pas labo5_fini pnj chaos P_CHAOS 4 12 droite parler l5_chaos_atelier
+rencontre 19 14 labo5_mix
+
+== grille
+##########,,############
+#J##y#y###,,#######y####
+#,,nnZZTlkkk,d,,,,u,llr#
+#n,,,,,Tl,,,,,,,,,u,,,,#
+#uu,,,kkk,,,,,,,,,,,,,n#
+#,m,kk,,,,,,,,,,,,ZT,,,#
+#TT,ZT,,{{{{{{{{,,,,,,u#
+#,,,,,,,{{{{{{{{,,,,,,k#
+#Z,kk,,,{{{{{{{{,,,,,,,,
+#,,,,,,,{{{{{{{{,,kkk,,,
+#l,,,,,m{{{{{{{{,,,kkk,#
+#l,,,,,,kk,,m,,,,,,,,mn#
+#,,,,,,,,,,ZT,,,,,,,,uu#
+#,,,,,,,,,,,,,,,,,,,,rr#
+#,,,,,,,,,,,,,,,,,m,,nn#
+#ll,,,,,,,,,,,,,,,,,,,,#
+#lr,ldll,ldT,TTrll,Zmll#
+########################

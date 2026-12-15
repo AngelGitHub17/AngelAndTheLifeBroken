@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 5 — Salle des sabliers : 8. La Salle des sabliers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Salle des sabliers ; 12 ; 7
+lieu: Laboratoire du Temps — Salle des sabliers
+theme labo
+ambiance poussiere
+au_chargement l5_arr_sabliers
+entree hall 1 8 droite
+sortie 0 7 labo5_hall sabliers
+sortie 0 8 labo5_hall sabliers
+entree condensateur 22 8 gauche
+sortie 23 7 labo5_condensateur sabliers
+sortie 23 8 labo5_condensateur sabliers
+coffre l5_c_sabliers 21 3 l1_coffre_fiole Fiole d'Angel
+rencontre 8 7 petits_sabliers
+rencontre 16 9 labo5_mix
+
+== grille
+########################
+##y#J###h####h#y###h####
+#T,,uT,d,,TTl,,,nnn,,m,#
+#l,,u,,,,,,,l,,,,,,,,c,#
+#,,,,Z,m,,,m,,Z,,,m,,,,#
+#,,,,,kkk,,,,,,,,,,,muu#
+#,,,,,,,,,,,,,,,kk,,,,,#
+,,,kk,,,,,,,,,,m,,,kk,,,
+,,,,kZT,,,,,,,,,m,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,#
+#kkkm,,,,,,ZT,,,,,,,,,l#
+#,,,kkk,,Z,,,,,,,kZk,kZ#
+#,m,,,kkk,,,,kk,,,,,,ll#
+#,,,,,,,kkk,,,,,,,,m,uu#
+#,ZZ,lnn,T,Z,rZurT,rrrk#
+########################

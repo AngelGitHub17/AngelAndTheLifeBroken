@@ -164,6 +164,10 @@ NOMS = [
     "Y_SOL_1", "Y_SOL_2", "Y_MUR_FACE", "Y_MUR_DESSUS", "Y_CUVE", "Y_MACHINE", "Y_FIOLES", "Y_EMETTEUR",
     "Y_RECEPTEUR", "Y_RECEPTEUR_ON", "Y_MIROIR_SL", "Y_MIROIR_BS", "Y_LASER_H", "Y_LASER_V", "Y_CRISTAL",
     "Y_PLANTE", "Y_VIDE",
+    # v0.30 : mobilier et détails des laboratoires
+    "Y_SOL_OMBRE", "Y_GRILLE", "Y_CABLES", "Y_MUR_TABLEAU", "Y_MUR_TUYAUX", "Y_MUR_ECRAN", "Y_MUR_HUBLOT",
+    "Y_MUR_HORLOGE", "Y_PAILLASSE", "Y_BUREAU", "Y_LIVRES", "Y_CAISSES", "Y_BONBONNE", "Y_ARMOIRE",
+    "Y_CONSOLE", "Y_LAMPE", "Y_TESLA", "Y_SABLIER", "Y_ENGRENAGES", "Y_TUYAU_SOL", "Y_TABOURET",
 ]
 
 
@@ -2760,6 +2764,239 @@ def y_vide():
     return t
 
 
+# --- v0.30 : mobilier et détails des laboratoires -----------------------------------------
+def y_sol_ombre(fond):
+    t = fond.copie()
+    for y in range(5):
+        for x in range(16):
+            t.met(x, y, "pave", 3 if y < 3 else 4)
+    return t
+
+
+def y_grille(fond):
+    t = fond.copie()
+    t.rect(1, 1, 14, 14, "fer", 1)
+    for k in range(2, 14, 3):
+        t.rect(1, k, 14, k, "fer", 3)
+        t.rect(k, 1, k, 14, "fer", 3)
+    t.rect(1, 1, 14, 1, "fer", 4)
+    return t
+
+
+def y_cables(fond):
+    t = fond.copie()
+    for x in range(16):
+        y1 = 5 + (1 if (x // 4) % 2 else 0)
+        y2 = 10 - (1 if (x // 3) % 2 else 0)
+        t.met(x, y1, "noir", 1); t.met(x, y1 + 1, "fer", 1)
+        t.met(x, y2, "rouge", 2); t.met(x, y2 + 1, "rouge", 1)
+    return t
+
+
+def y_mur_deco(base):
+    t = base.copie()
+    return t
+
+
+def y_mur_tableau(base):
+    t = base.copie()
+    t.rect(1, 2, 14, 12, "bois", 2)
+    t.rect(2, 3, 13, 11, "ardoise", 1)
+    for (x0, y0, l) in ((3, 4, 6), (4, 6, 8), (3, 8, 4), (9, 8, 3), (3, 10, 7)):
+        t.rect(x0, y0, x0 + l - 1, y0, "creme", 4)
+    t.met(11, 4, "creme", 4); t.met(12, 5, "creme", 4); t.met(10, 5, "creme", 4)
+    return t
+
+
+def y_mur_tuyaux(base):
+    t = base.copie()
+    for x in (3, 10):
+        t.rect(x, 0, x + 2, 15, "cuivre", 1); t.rect(x + 1, 0, x + 1, 15, "cuivre", 3)
+    t.rect(2, 7, 13, 9, "cuivre", 2)
+    t.rect(6, 4, 9, 7, "fer", 3); t.rect(7, 5, 8, 6, "creme", 4); t.met(8, 5, "rouge", 3)
+    return t
+
+
+def y_mur_ecran(base):
+    t = base.copie()
+    t.rect(1, 2, 14, 12, "fer", 3)
+    t.rect(2, 3, 13, 10, "noir", 0)
+    for x in range(2, 14):
+        y = 6 + ((x * 3) % 5) - 2
+        t.met(x, y, "feuille", 5)
+    t.met(4, 11, "rouge", 4); t.met(6, 11, "feuille", 5); t.met(11, 11, "or", 4)
+    return t
+
+
+def y_mur_hublot(base):
+    t = base.copie()
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+            if d < 42:
+                t.met(x, y, "eau", 2 if y > 6 else 3)
+            elif d < 56:
+                t.met(x, y, "cuivre", 2)
+    t.met(6, 8, "or", 4); t.met(7, 8, "or", 3); t.met(5, 8, "or", 4)
+    t.met(10, 5, "creme", 4); t.met(9, 11, "creme", 3)
+    return t
+
+
+def y_mur_horloge(base):
+    t = base.copie()
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+            if d < 36:
+                t.met(x, y, "creme", 4)
+            elif d < 49:
+                t.met(x, y, "or", 2)
+    t.rect(7, 3, 8, 8, "noir", 0); t.rect(8, 7, 11, 8, "noir", 0)
+    return t
+
+
+def y_paillasse(fond):
+    t = fond.copie()
+    t.rect(0, 6, 15, 15, "fer", 2)
+    t.rect(0, 6, 15, 7, "ardoise", 2)
+    t.rect(1, 10, 6, 14, "fer", 1); t.rect(9, 10, 14, 14, "fer", 1)
+    t.rect(2, 2, 3, 6, "cristal", 3); t.met(2, 4, "feuille", 5); t.met(3, 5, "feuille", 5)
+    t.rect(6, 3, 8, 6, "cristal", 2); t.rect(6, 5, 8, 6, "rouge", 3); t.met(7, 2, "cristal", 4)
+    t.rect(11, 4, 13, 6, "fer", 3); t.met(12, 3, "flamme", 3); t.met(12, 2, "flamme", 2)
+    return t
+
+
+def y_bureau(fond):
+    t = fond.copie()
+    t.rect(0, 5, 15, 12, "bois", 2)
+    t.rect(0, 5, 15, 6, "bois", 4)
+    t.rect(1, 12, 2, 15, "bois", 1); t.rect(13, 12, 14, 15, "bois", 1)
+    t.rect(2, 2, 7, 6, "creme", 5); t.rect(3, 3, 6, 3, "noir", 1); t.rect(3, 5, 5, 5, "noir", 1)
+    t.rect(10, 1, 10, 5, "fer", 3); t.rect(9, 0, 12, 1, "or", 3); t.met(10, 2, "or", 4)
+    t.met(13, 4, "rouge", 3); t.met(13, 3, "creme", 5)
+    return t
+
+
+def y_livres(fond):
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "bois", 1)
+    for y0 in (1, 6, 11):
+        t.rect(0, y0 + 4, 15, y0 + 4, "bois", 4)
+        for k, x in enumerate(range(1, 15, 2)):
+            c = ("rouge", "bleu", "feuille", "or", "violet", "livre", "creme")[(k + y0) % 7]
+            h = 3 + (k + y0) % 2
+            t.rect(x, y0 + 4 - h, x, y0 + 3, c, 2)
+            t.met(x, y0 + 4 - h, c, 3)
+    return t
+
+
+def y_caisses(fond):
+    t = fond.copie()
+    t.rect(0, 6, 9, 15, "bois", 3); t.rect(0, 6, 9, 6, "bois", 5)
+    t.rect(0, 10, 9, 10, "bois", 1); t.rect(4, 6, 4, 15, "bois", 1)
+    t.rect(7, 1, 15, 9, "bois", 2); t.rect(7, 1, 15, 1, "bois", 4)
+    t.rect(7, 5, 15, 5, "bois", 1); t.rect(11, 1, 11, 9, "bois", 1)
+    t.rect(10, 11, 15, 15, "fer", 2); t.rect(10, 11, 15, 11, "fer", 4)
+    return t
+
+
+def y_bonbonne(fond):
+    t = fond.copie()
+    for (x0, c) in ((2, "feuille"), (9, "cuivre")):
+        t.rect(x0, 3, x0 + 4, 15, c, 2); t.rect(x0 + 1, 3, x0 + 1, 15, c, 3)
+        t.rect(x0 + 1, 1, x0 + 3, 2, "fer", 3); t.met(x0 + 2, 0, "rouge", 3)
+    return t
+
+
+def y_armoire(fond):
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "fer", 2)
+    t.rect(7, 0, 8, 15, "fer", 1)
+    for x0 in (1, 9):
+        for y in (2, 4):
+            t.rect(x0 + 1, y, x0 + 4, y, "fer", 1)
+    t.met(6, 8, "or", 4); t.met(9, 8, "or", 4)
+    t.rect(2, 11, 5, 12, "creme", 4)
+    return t
+
+
+def y_console(fond):
+    t = fond.copie()
+    t.rect(0, 4, 15, 15, "fer", 2)
+    t.rect(0, 4, 15, 6, "fer", 3)
+    t.rect(1, 1, 14, 4, "noir", 0)
+    for x in range(2, 14, 2):
+        t.met(x, 2, ("feuille", "rouge", "or")[x % 3], 4)
+    for k, x in enumerate(range(2, 14, 3)):
+        t.rect(x, 8, x + 1, 9, ("rouge", "feuille", "bleu", "or")[k], 3)
+    t.rect(2, 12, 13, 12, "fer", 4)
+    return t
+
+
+def y_lampe(fond):
+    t = fond.copie()
+    t.rect(7, 5, 8, 15, "fer", 1); t.rect(5, 14, 10, 15, "fer", 2)
+    for y in range(0, 6):
+        w = 2 + y // 2
+        t.rect(8 - w, y, 7 + w, y, "or", 3 if y < 4 else 2)
+    t.rect(6, 5, 9, 6, "creme", 5)
+    return t
+
+
+def y_tesla(fond):
+    t = fond.copie()
+    t.rect(5, 12, 10, 15, "fer", 1)
+    for y in range(5, 12):
+        t.rect(6, y, 9, y, "cuivre", 3 if y % 2 else 1)
+    t.rect(4, 1, 11, 5, "fer", 3); t.rect(5, 2, 10, 4, "fer", 4)
+    for (x, y) in ((2, 1), (1, 3), (13, 0), (14, 3), (12, 6)):
+        t.met(x, y, "cristal", 4)
+    return t
+
+
+def y_sablier(fond):
+    t = fond.copie()
+    t.rect(2, 0, 13, 1, "or", 3); t.rect(2, 14, 13, 15, "or", 3)
+    t.rect(2, 0, 3, 15, "or", 2); t.rect(12, 0, 13, 15, "or", 2)
+    for y in range(2, 14):
+        w = abs(y - 7.5) * 0.7 + 0.5
+        t.rect(int(8 - w), y, int(7 + w), y, "cristal", 2)
+    for y in range(9, 14):
+        w = (y - 8) * 0.7
+        t.rect(int(8 - w), y, int(7 + w), y, "creme", 3)
+    t.rect(7, 3, 8, 4, "creme", 3); t.met(7, 7, "creme", 3); t.met(8, 8, "creme", 3)
+    return t
+
+
+def y_engrenages(fond):
+    t = fond.copie()
+    for (cx, cy, r, c) in ((5, 9, 5, "cuivre"), (11, 5, 4, "or")):
+        for y in range(16):
+            for x in range(16):
+                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if d <= r and (d < r - 1 or (x + y) % 2 == 0):
+                    t.met(x, y, c, 2 if d < r - 2 else 3)
+                if d < 1.5:
+                    t.met(x, y, "fer", 1)
+    return t
+
+
+def y_tuyau_sol(fond):
+    t = fond.copie()
+    t.rect(5, 0, 10, 15, "cuivre", 2); t.rect(6, 0, 7, 15, "cuivre", 3)
+    t.rect(3, 6, 12, 9, "cuivre", 1); t.rect(4, 7, 11, 8, "fer", 3)
+    t.met(7, 7, "rouge", 3); t.met(8, 8, "rouge", 3)
+    return t
+
+
+def y_tabouret(fond):
+    t = fond.copie()
+    t.rect(4, 6, 11, 8, "bois", 4)
+    t.rect(4, 9, 5, 14, "bois", 2); t.rect(10, 9, 11, 14, "bois", 2)
+    t.rect(4, 12, 11, 12, "bois", 1)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -3155,6 +3392,15 @@ def main():
     tuiles["Y_MIROIR_SL"], tuiles["Y_MIROIR_BS"] = y_miroir(True, YS), y_miroir(False, YS)
     tuiles["Y_LASER_H"], tuiles["Y_LASER_V"] = y_laser(False, YS), y_laser(True, YS)
     tuiles["Y_CRISTAL"], tuiles["Y_PLANTE"], tuiles["Y_VIDE"] = y_cristal(YS), y_plante(YS), y_vide()
+    YM = tuiles["Y_MUR_FACE"]
+    tuiles["Y_SOL_OMBRE"], tuiles["Y_GRILLE"], tuiles["Y_CABLES"] = y_sol_ombre(YS), y_grille(YS), y_cables(YS)
+    tuiles["Y_MUR_TABLEAU"], tuiles["Y_MUR_TUYAUX"] = y_mur_tableau(YM), y_mur_tuyaux(YM)
+    tuiles["Y_MUR_ECRAN"], tuiles["Y_MUR_HUBLOT"], tuiles["Y_MUR_HORLOGE"] = y_mur_ecran(YM), y_mur_hublot(YM), y_mur_horloge(YM)
+    tuiles["Y_PAILLASSE"], tuiles["Y_BUREAU"], tuiles["Y_LIVRES"] = y_paillasse(YS), y_bureau(YS), y_livres(YS)
+    tuiles["Y_CAISSES"], tuiles["Y_BONBONNE"], tuiles["Y_ARMOIRE"] = y_caisses(YS), y_bonbonne(YS), y_armoire(YS)
+    tuiles["Y_CONSOLE"], tuiles["Y_LAMPE"], tuiles["Y_TESLA"] = y_console(YS), y_lampe(YS), y_tesla(YS)
+    tuiles["Y_SABLIER"], tuiles["Y_ENGRENAGES"] = y_sablier(YS), y_engrenages(YS)
+    tuiles["Y_TUYAU_SOL"], tuiles["Y_TABOURET"] = y_tuyau_sol(YS), y_tabouret(YS)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

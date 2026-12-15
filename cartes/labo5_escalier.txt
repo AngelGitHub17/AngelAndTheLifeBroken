@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 5 — Sablier inversé : 1. Le Sablier inversé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Sablier inversé ; 8 ; 7
+lieu: Laboratoire du Temps — Sablier inversé
+theme labo
+ambiance poussiere
+au_chargement l5_arrivee
+entree cadrans 8 2 bas
+sortie 8 1 sablier_cadrans labo5
+entree sas 8 12 haut
+sortie 7 13 labo5_sas escalier
+sortie 8 13 labo5_sas escalier
+panneau 2 3 l5_plaque
+si_pas labo5_fini pnj chaos P_CHAOS 11 5 gauche parler l5_chaos_escalier
+
+== grille
+################
+#####h##Y#h#h#J#
+#,,,,,,,kk,n,rr#
+#,},,,,,,,,n,,,#
+#,,,,,m,,,,,,ll#
+#ll,,mkk,,,,,,,#
+#ll,,,,,,,,,,,,#
+#,,,,kkk,,,,,,n#
+#,,,,,,mkkkm,kl#
+#m,,,,,,,kkk,,l#
+#ll,,,,m,,,,,,,#
+#ZZ,,,,,,,,,,,d#
+#uuZZd,,,mmuT,u#
+#######,,#######

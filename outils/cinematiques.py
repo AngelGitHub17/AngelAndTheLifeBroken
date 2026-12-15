@@ -2246,6 +2246,41 @@ def chaos_apparition():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
 
 
+def machine_dimensions():
+    """Chapitre 2, fin du laboratoire n° 5 : la machine d'Angel se réveille (PROPOSITION).
+    Un grand anneau de cuivre ; dedans, cinq lueurs, une par porte."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((20, 18, 30), (60, 46, 40), 0, H), plein)
+    cx, cy = W / 2, 92
+    for r, c in ((78, (120, 74, 40)), (70, (186, 112, 60)), (64, (60, 40, 30))):
+        t.forme(ellipse_pts(cx, cy, r, r, 64), c, contour=None)
+    fond_anneau = t.forme(ellipse_pts(cx, cy, 58, 58, 64), (30, 26, 50), contour=None)
+    t.lueur(ellipse_pts(cx, cy, 58, 58, 64), (150, 120, 255), 10, 0.9)
+    sc.marquer_lueur(fond_anneau.filter(ImageFilter.MaxFilter(3)))
+    couleurs = [(255, 120, 90), (120, 200, 255), (255, 210, 110), (150, 255, 170), (210, 140, 255)]
+    import math
+    for k, col in enumerate(couleurs):
+        a = -math.pi / 2 + k * 2 * math.pi / 5
+        x, y = cx + 34 * math.cos(a), cy + 34 * math.sin(a)
+        f = ellipse_pts(x, y, 7, 7, 16)
+        mm = t.forme(f, col, contour=None)
+        t.lueur(f, col, 8, 0.9)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    for x0 in (20, 214):                          # sabliers de chaque côté
+        t.forme([(x0, 110), (x0 + 22, 110), (x0 + 11, 140)], (230, 200, 130), contour=(190, 150, 70), ep=1.0)
+        t.forme([(x0 + 11, 140), (x0, 170), (x0 + 22, 170)], (230, 200, 130), contour=(190, 150, 70), ep=1.0)
+    t.forme([(0, 172), (W, 172), (W, H), (0, H)], (40, 34, 36), contour=None)
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
+
+
+CINEMATIQUES += [
+    ("machine_dimensions", machine_dimensions, "Chapitre 2 : la machine d'Angel se réveille (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("chaos_apparition", chaos_apparition, "Chapitre 2 : Chaos dans le hall de la maison d'Angel (PROPOSITION)"),
 ]

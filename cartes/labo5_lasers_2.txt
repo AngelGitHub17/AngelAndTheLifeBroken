@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 5 — Heures figées II : 7. Les Heures figées II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Heures figées II ; 9 ; 9
+lieu: Laboratoire du Temps — Heures figées II
+theme labo
+ambiance poussiere
+entree lasers_1 1 9 droite
+sortie 0 8 labo5_lasers_1 lasers_2
+sortie 0 9 labo5_lasers_1 lasers_2
+entree atelier 12 16 haut
+sortie 11 17 labo5_atelier lasers_2
+sortie 12 17 labo5_atelier lasers_2
+si cible_h2 tuile 11 16 O
+si cible_h2 tuile 12 16 O
+prisme 22 16 haut
+cible h2 4 5 l5_laser_h2
+si cible_h2 tuile 4 5 9
+rencontre 9 7 rouages
+
+== grille
+########################
+#J#h#y#J##J####J#h#J####
+#dTdnnlllm,,ZZr,ZdT,,Zl#
+#d,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,m,,,,,,,\,,,,,,,/#
+#,,,0,,,,,,ZT,,,,,,,,,,#
+#,,,,,,,kk,kk,,,,,,,,,,#
+#m,,,,,,,,,,,,,,,ZT,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,/,,,,#
+#,,k,,ZT,,,,,,,,,kkk,,,#
+#,,,,,,,,,,,m,,,,,m,,,,#
+#d,,/,,,,,,,,,\,,,,,,,,#
+#d,,,,,,,,,,,,,,,,,,,,,#
+#dd,,mm,,,kk,,,,,,,,,k,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#lTrruTddlmDD,rrdl,r,,!#
+###########,,###########

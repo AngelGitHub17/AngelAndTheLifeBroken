@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 5 — Condensateur : 12. Le Condensateur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Condensateur ; 10 ; 10
+lieu: Laboratoire du Temps — Condensateur
+theme labo
+ambiance poussiere
+au_chargement l5_arr_condensateur
+entree sabliers 1 8 droite
+sortie 0 7 labo5_sabliers condensateur
+sortie 0 8 labo5_sabliers condensateur
+examiner 10 7 l5_condensateur_ev
+rencontre 15 11 rouages
+
+== grille
+######################
+#h#J#y#########J###y##
+#llu,,,r,,udnnll,,,ll#
+#,l,,,,,,,,,,,,,,kk,,#
+#dd,,,,m,,,,,,,,,,,,,#
+#,,,,,m,,{{{{,ZT,,,kk#
+#,,,,,,,,{{{{,,,,,,,Z#
+,,,,,,,,,{{{{,,,,,,,,#
+,,,,,,ZT,,,kk,,,,,,,m#
+#,,,,kkk,,,,,,,,,,,,,#
+#ll,,,,,,,,,,,,,,,,,d#
+#n,,,,,,,,,,,,,,,kk,d#
+#,,,,,,,,,,,,,,,,,,,r#
+#ll,,,,,,,m,,,,,,,,dd#
+#r,rddrr,ll,,,,,dduu,#
+######################

@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 5 — Galerie des cinq portes : 13. La Galerie des cinq portes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Galerie des cinq portes ; 12 ; 7
+lieu: Laboratoire du Temps — Galerie des cinq portes
+theme labo
+ambiance poussiere
+au_chargement l5_arr_galerie
+entree lasers_3 13 12 haut
+sortie 12 13 labo5_lasers_3 galerie
+sortie 13 13 labo5_lasers_3 galerie
+entree antichambre 13 1 bas
+sortie 12 0 labo5_antichambre galerie
+sortie 13 0 labo5_antichambre galerie
+panneau 3 3 l5_cadre_1
+panneau 8 3 l5_cadre_2
+panneau 17 3 l5_cadre_3
+panneau 22 3 l5_cadre_4
+panneau 3 10 l5_cadre_5
+
+== grille
+############,,############
+##########h#,,#h####y###h#
+#u,,,Zl,,m,,,,,u,,,dd,,,,#
+#,,},,lk}k,,,,,,,},,,,},,#
+#l,,,,,,,,,,,,,,,,,,,,kkl#
+#l,,,,,,,ZT,,,,,,,,,mkkkd#
+#,,,,,kkk,,,,,,,,,,,,,,,d#
+#T,,,,,,,,,,,m,,,,,,,,,,l#
+#nn,,,,,,,,,,,,,ZT,,,m,ll#
+#,,,m,,,,,,,,,,,,,,,,,,,r#
+#l,},,,m,,,,,,,,,,,,,,,,d#
+#m,,,,,,,kk,,,,,,,,,,,,,T#
+#,nlllmZnn,,,,,,Z,lldZ,,r#
+############,,############

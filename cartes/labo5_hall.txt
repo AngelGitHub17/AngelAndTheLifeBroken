@@ -1,0 +1,40 @@
+# Chapitre 2 — Laboratoire 5 — Hall des horloges : 3. Le Hall des horloges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Hall des horloges ; 13 ; 4
+lieu: Laboratoire du Temps — Hall des horloges
+theme labo
+ambiance poussiere
+au_chargement l5_arr_hall
+entree sas 13 1 bas
+sortie 13 0 labo5_sas hall
+entree bibliotheque 1 9 droite
+sortie 0 8 labo5_bibliotheque hall
+sortie 0 9 labo5_bibliotheque hall
+entree sabliers 26 9 gauche
+sortie 27 8 labo5_sabliers hall
+sortie 27 9 labo5_sabliers hall
+entree serrures 14 16 haut
+sortie 13 17 labo5_serrures hall
+sortie 14 17 labo5_serrures hall
+panneau 13 10 l5_grand_sablier
+rencontre 21 13 rouages
+
+== grille
+#############,##############
+###h######h##,###h#h##J#h###
+#,,,,ZZZZd,m,,,,ddTTnn,,,,,#
+#,,,,m,,,,kk,,,,,,,,,,,,,ll#
+#ll,,,,,,,,,,,,,,,,,,,,,,,,#
+#n,,,,ZT,,,,,,,,,,,,,,,,,,Z#
+#T,,,,,,,,,kkk,,,,,,,,,,,mT#
+#,,,,,m,,,,ZZZZZZ,,,,,m,,,,#
+,,,,,,,,,,,ZZZZZZ,,,,,,,,,,,
+,mm,,,,,ZT,ZZZZZZ,,ZT,,,,,,,
+#,,,,,,,,kkZZZZZZ,,,,,m,,,,#
+#l,,,,,,,,,,,,,,,,m,,,,,,rr#
+#l,,,,,,,,,,,,,,,,,,,,m,,ll#
+#,,m,,,,,,m,,,,,,,m,,,kk,ll#
+#,,,,,,,,,kkk,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,kk,,,r#
+#Zlnn,,ull,kkk,,u,nn,,rrlld#
+#############,,#############

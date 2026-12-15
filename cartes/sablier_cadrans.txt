@@ -12,6 +12,9 @@ sortie 15 25 sablier_avenue cadrans
 entree jardins 1 13 droite
 sortie 0 12 sablier_jardins cadrans
 sortie 0 13 sablier_jardins cadrans
+si labo4_fini tuile 14 9 Y
+si labo4_fini sortie 14 9 labo5_escalier cadrans
+entree labo5 14 10 bas
 entree canal 28 13 gauche
 sortie 29 12 sablier_canal cadrans
 sortie 29 13 sablier_canal cadrans

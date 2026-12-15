@@ -259,6 +259,27 @@ static int bloc_a(int x, int y)
         case '\\': return T_Y_MIROIR_BS;
         case ';': return T_Y_CRISTAL;
         case ')': return T_Y_PLANTE;
+        // v0.30 : mobilier et détails
+        case 'm': return T_Y_GRILLE;
+        case 'k': return T_Y_CABLES;
+        case 'J': return T_Y_MUR_TABLEAU;
+        case 't': return T_Y_MUR_TUYAUX;
+        case 'y': return T_Y_MUR_ECRAN;
+        case 'j': return T_Y_MUR_HUBLOT;
+        case 'h': return T_Y_MUR_HORLOGE;
+        case 'T': return T_Y_PAILLASSE;
+        case 'd': return T_Y_BUREAU;
+        case 'l': return T_Y_LIVRES;
+        case 'b': return T_Y_CAISSES;
+        case 'v': return T_Y_BONBONNE;
+        case 'r': return T_Y_ARMOIRE;
+        case 'g': return T_Y_CONSOLE;
+        case 'n': return T_Y_LAMPE;
+        case '|': return T_Y_TESLA;
+        case 'Z': return T_Y_SABLIER;
+        case 'u': return T_Y_ENGRENAGES;
+        case 'z': return T_Y_TUYAU_SOL;
+        case 'o': return T_Y_TABOURET;
         }
     }
     if (cha) {                 // le château de Nox (v0.25)
@@ -567,7 +588,7 @@ static int bloc_a(int x, int y)
         if (cha)
             return variante(x, y, 3) ? T_N_DALLE_1 : T_N_DALLE_2;
         if (lab)
-            return variante(x, y, 3) ? T_Y_SOL_1 : T_Y_SOL_2;
+            return ombre ? T_Y_SOL_OMBRE : variante(x, y, 3) ? T_Y_SOL_1 : T_Y_SOL_2;
         if (sab)
             return variante(x, y, 3) ? T_A_DALLE_1 : T_A_DALLE_2;
         if (nuit)
@@ -745,6 +766,7 @@ static void mini_case(int x, int y)
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
     if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
     else if (lab && ch == '%') c = COUL(70, 150, 220);                       // v0.27 : eau
+    else if (lab && strchr("TdlbvrgnZuzo|", ch)) c = COUL(120, 96, 80);      // v0.30 : mobilier
     else if (lab && (ch == '/' || ch == '\\')) c = COUL(200, 240, 255);    // miroirs
     else if (lab && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 90, 80);
     else if (lab && (ch == '?' || ch == ';' || ch == ')')) c = COUL(120, 220, 150);

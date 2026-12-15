@@ -201,8 +201,8 @@
 [Chaos|sourire] Rien. Le dernier laboratoire. Après, les dimensions. Ça va être amusant.
 
 == l4_fin_version
-[] Le dernier laboratoire se trouve dans les Ruines du Sablier.
-[] (Il arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Le dernier laboratoire se trouve dans les Ruines du Sablier. Une trappe s'est ouverte au milieu de la Place des Cadrans.
+[] (La partie a été sauvegardée.)
 
 == l4_chaos_apres
 [Chaos] Les Ruines du Sablier. Là où le temps ne bouge plus. Parfait. J'ai tout mon temps.

@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monde import Carte, relier, ev, ecrire_evenements, tout_ecrire  # noqa: E402
-from labo_commun import configurer, coffre, arrivee, porte, panneau, circuit, rangee, PORTES  # noqa: E402
+from labo_commun import meubler, configurer, coffre, arrivee, porte, panneau, circuit, rangee, PORTES  # noqa: E402
 
 M = {"prefixe": "labo1_", "titre": "Chapitre 2 — Laboratoire 1", "lieu": "Laboratoire d'Angel",
      "outil": "construire_labo1.py", "ambiance": "poussiere"}
@@ -301,6 +301,9 @@ for cc in list(Carte.TOUTES.values()):
         cc.garnir("?};)", 3 if cc.w * cc.h < 300 else 5)
 
 if __name__ == "__main__":
+    for cc in list(Carte.TOUTES.values()):          # v0.30 : du mobilier et des détails partout
+        if cc.nom.startswith(M["prefixe"]):
+            meubler(cc, "maison")
     n = tout_ecrire(M["prefixe"])
     ecrire_evenements(10, "Laboratoire 1", M["outil"])
     print("laboratoire 1 :", n, "cartes,", len([e for e in ev.__globals__["EVENEMENTS"] if e.strip()]), "événements")

@@ -1,0 +1,51 @@
+# Chapitre 2 — Laboratoire 5 — Sept serrures : 4. La Salle des sept serrures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Sept serrures ; 9 ; 9
+lieu: Laboratoire du Temps — Sept serrures
+theme labo
+ambiance poussiere
+au_chargement l5_arr_serrures
+entree hall 14 1 bas
+sortie 13 0 labo5_hall serrures
+sortie 14 0 labo5_hall serrures
+entree lasers_1 14 18 haut
+sortie 13 19 labo5_lasers_1 serrures
+sortie 14 19 labo5_lasers_1 serrures
+si serrures_ok tuile 13 18 O
+si serrures_ok tuile 14 18 O
+provoc l5v 23 4 l5_serrure_seth
+si provoc_l5v tuile 23 4 ,
+portail l5p 15 12
+portail l5p 22 7
+si portail_l5p tuile 15 12 &
+si portail_l5p tuile 22 7 &
+brasero l5f 4 4 l5_serrure_leo
+si brasero_l5f tuile 4 4 >
+source l5s 9 4 l5_serrure_elina
+egide l5e 14 4 l5_serrure_elior
+ombre l5o 4 12 l5_serrure_noam
+roc l5r 9 14 l5_serrure_soren
+si roc_l5r tuile 9 14 ,
+panneau 11 16 l5_serrures_plaque
+
+== grille
+#############,,#############
+#h#y#J#######,,#h#h#h##h#y##
+#,,,uurr,dd,,m,,r,~,kddnlT,#
+#,,,,,,,,,kk,,,,,k~,,,,,,TT#
+#,,,<,,,,?,,,,{,,,~kkk,{,,Z#
+#n,,,,,,,,,,,,,,,,~,kkkkkuu#
+#,,,,,,,,,,,,,,,,,~,,,,,,,,#
+#,,,,,,ZT,,ZT,,,,,~,,,@,,,,#
+#,,,,,,,,,,,,,,,,,~,,,,kk,,#
+#d,,,,,,,,,,,,,,,,~~~~~~~~~#
+#d,,,,,,,,,ZT,,,,,m,,,,,,,,#
+#ll,,,,,,,,,,,m,,,,,,,,,,,,#
+#m,,,m,,,,,,,,,@,,kk,,,,,,r#
+#,,,,kk,,,,m,,,,,,,,,,,,,,Z#
+#,,,,,,,k;,kk,m,,,,,,,,,,ll#
+#,,,,,,,,,,,,,,,,,,,,,kkk,,#
+#,,,,,,,,,,},,,,,,,,,,,,,,,#
+#rr,,,,,m,,,,kk,,,,,,,,,,,u#
+#,,,TnnnuuTT,DD,l,ru,dd,,Td#
+#############,,#############

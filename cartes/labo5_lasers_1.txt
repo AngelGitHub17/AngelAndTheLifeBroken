@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 5 — Heures figées I : 6. Les Heures figées I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Heures figées I ; 8 ; 9
+lieu: Laboratoire du Temps — Heures figées I
+theme labo
+ambiance poussiere
+au_chargement l5_arr_lasers_1
+entree serrures 11 1 bas
+sortie 10 0 labo5_serrures lasers_1
+sortie 11 0 labo5_serrures lasers_1
+entree lasers_2 20 9 gauche
+sortie 21 8 labo5_lasers_2 lasers_1
+sortie 21 9 labo5_lasers_2 lasers_1
+si cible_h1 tuile 20 8 O
+si cible_h1 tuile 20 9 O
+prisme 3 3 droite
+cible h1 17 5 l5_laser_h1
+si cible_h1 tuile 17 5 9
+
+== grille
+##########,,##########
+##########,,#####h#y##
+#Z,,,,,,,,,,,,TT,TTll#
+#Z,!,,,,,,,,/,,,,,kkk#
+#,,,,,,,,,,,,,,kk,,,Z#
+#d,,,,,m,ZT,,kkk,0,,l#
+#dd,,,,,,m,,,,,,,,kkk#
+#,,,,m,,m,,k,k,,,,,kk#
+#l,kkkm,,,,,,,,,,,,,D,
+#,,,,,,,,,m,,,ZT,,,,D,
+#r,,,,,mm,,,,,,,,,,,,#
+#u,,,,,,,,,,,,,,,,,,l#
+#ll,,,\,,,m,,,,,,,,,l#
+#,,,,,,,,,,,,,,,,,,ll#
+#,,,,,,,,,,,/,,,,\,,k#
+#,kk,,,,,,,,,,,,,,,,,#
+#,,llr,nlZ,TTTT,u,dlk#
+######################

@@ -65,7 +65,11 @@ def bloc_a(g, theme, x, y):
     if theme == "labo":
         Y = {"?": "Y_CUVE", "{": "Y_MACHINE", "}": "Y_FIOLES", "!": "Y_EMETTEUR", "0": "Y_RECEPTEUR",
              "9": "Y_RECEPTEUR_ON", "/": "Y_MIROIR_SL", "\\": "Y_MIROIR_BS", ";": "Y_CRISTAL", ")": "Y_PLANTE",
-             "~": "Y_VIDE", "%": "R_EAU_1"}
+             "~": "Y_VIDE", "%": "R_EAU_1", "m": "Y_GRILLE", "k": "Y_CABLES", "J": "Y_MUR_TABLEAU",
+             "t": "Y_MUR_TUYAUX", "y": "Y_MUR_ECRAN", "j": "Y_MUR_HUBLOT", "h": "Y_MUR_HORLOGE",
+             "T": "Y_PAILLASSE", "d": "Y_BUREAU", "l": "Y_LIVRES", "b": "Y_CAISSES", "v": "Y_BONBONNE",
+             "r": "Y_ARMOIRE", "g": "Y_CONSOLE", "n": "Y_LAMPE", "|": "Y_TESLA", "Z": "Y_SABLIER",
+             "u": "Y_ENGRENAGES", "z": "Y_TUYAU_SOL", "o": "Y_TABOURET"}
         if c in Y: return Y[c]
         if c in MUR:
             if dessous in MUR or dessous in PORTES: return "Y_MUR_DESSUS"
@@ -418,7 +422,8 @@ def main():
                   "labo1": "Chapitre 2 — Laboratoire 1 : sous la maison d'Angel",
                   "labo2": "Chapitre 2 — Laboratoire 2 : sous le Lac-Miroir",
                   "labo3": "Chapitre 2 — Laboratoire 3 : sous la Bouche du volcan",
-                  "labo4": "Chapitre 2 — Laboratoire 4 : sous le Champ des Paratonnerres"}.get(prefixe, prefixe)
+                  "labo4": "Chapitre 2 — Laboratoire 4 : sous le Champ des Paratonnerres",
+                  "labo5": "Chapitre 2 — Laboratoire 5 : sous la Place des Cadrans"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

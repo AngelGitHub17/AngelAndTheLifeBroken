@@ -1,0 +1,33 @@
+# Chapitre 2 — Laboratoire 5 — Sas des heures : 2. Le Sas des heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo5.py.
+# piece: Sas des heures ; 10 ; 6
+lieu: Laboratoire du Temps — Sas des heures
+theme labo
+ambiance poussiere
+au_chargement l5_arr_sas
+entree escalier 11 1 bas
+sortie 10 0 labo5_escalier sas
+sortie 11 0 labo5_escalier sas
+entree hall 10 14 haut
+sortie 10 15 labo5_hall sas
+enigme 2413 porte 10 14 ok l5_leviers_ok erreur l5_leviers_erreur
+si enigme_labo5_sas tuile 10 14 O
+panneau 2 4 l5_leviers_indice
+
+== grille
+##########,,##########
+######J###,,###h####h#
+#ZZ,l,rTT,,,,TTnrulld#
+#,,,,,r,,,,,kk,,,u,,m#
+#,},,mm,,,,,,,,,,m,uu#
+#,,,,,,,,,,,,,,ZT,,,Z#
+#,,,,,,,,,,,,,,m,kkdd#
+#,mm,,,,,,,,,,,,,,,,r#
+#u,,,,,,,,,ZT,,,,,kkT#
+#u,,,,,,,,,,,,,,,,,,T#
+#,,,,,,,,,,,,,,,,,,,Z#
+#,,,,,m,,,,,l,,,,,,ld#
+####1##2##,###3##4####
+##########,###########
+##########D###########
+##########,###########

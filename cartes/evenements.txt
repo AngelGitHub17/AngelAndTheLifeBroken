@@ -4057,3 +4057,217 @@ drapeau labo4_fini
 sauvegarder
 dialogue l4_fin_version
 # === fin du monde 13 (généré) ===
+
+# === Monde 14 : Laboratoire 5 (généré par outils/construire_labo5.py) ===
+== l5_arr_sas
+si_pas vu_labo5_sas
+attendre 10
+dialogue l5_sas
+drapeau vu_labo5_sas
+
+== l5_arr_hall
+si_pas vu_labo5_hall
+attendre 10
+dialogue l5_hall
+drapeau vu_labo5_hall
+
+== l5_arr_serrures
+si_pas vu_labo5_serrures
+attendre 10
+dialogue l5_serrures
+drapeau vu_labo5_serrures
+
+== l5_arr_bibliotheque
+si_pas vu_labo5_bibliotheque
+attendre 10
+dialogue l5_biblio
+drapeau vu_labo5_bibliotheque
+
+== l5_arr_lasers_1
+si_pas vu_labo5_lasers_1
+attendre 10
+dialogue l5_heures
+drapeau vu_labo5_lasers_1
+
+== l5_arr_sabliers
+si_pas vu_labo5_sabliers
+attendre 10
+dialogue l5_sabliers
+drapeau vu_labo5_sabliers
+
+== l5_arr_atelier
+si_pas vu_labo5_atelier
+attendre 10
+dialogue l5_atelier
+drapeau vu_labo5_atelier
+
+== l5_arr_enigme
+si_pas vu_labo5_enigme
+attendre 10
+dialogue l5_enigme_salle
+drapeau vu_labo5_enigme
+
+== l5_arr_lasers_3
+si_pas vu_labo5_lasers_3
+attendre 10
+dialogue l5_heures3
+drapeau vu_labo5_lasers_3
+
+== l5_arr_condensateur
+si_pas vu_labo5_condensateur
+attendre 10
+dialogue l5_condensateur_salle
+drapeau vu_labo5_condensateur
+
+== l5_arr_galerie
+si_pas vu_labo5_galerie
+attendre 10
+dialogue l5_galerie
+drapeau vu_labo5_galerie
+
+== l5_arr_antichambre
+si_pas vu_labo5_antichambre
+attendre 10
+dialogue l5_antichambre
+drapeau vu_labo5_antichambre
+
+== l5_arr_machine
+si_pas vu_labo5_machine
+attendre 10
+dialogue l5_machine_salle
+drapeau vu_labo5_machine
+
+== l5_arrivee
+si_pas vu_labo5
+attendre 20
+dialogue l5_arrivee
+drapeau vu_labo5
+
+== l5_laser_h1
+tuile 20 8 O
+tuile 20 9 O
+flash
+dialogue l1_porte_ouverte
+
+== l5_laser_h2
+tuile 11 16 O
+tuile 12 16 O
+flash
+dialogue l1_porte_ouverte
+
+== l5_laser_h3
+tuile 12 2 O
+tuile 13 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l5_serrure_leo
+flash
+drapeau serrure_leo
+dialogue l5_serrure_leo_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_serrure_elina
+flash
+drapeau serrure_elina
+dialogue l5_serrure_elina_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_serrure_noam
+flash
+drapeau serrure_noam
+dialogue l5_serrure_noam_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_serrure_soren
+flash
+drapeau serrure_soren
+dialogue l5_serrure_soren_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_serrure_elior
+flash
+drapeau serrure_elior
+dialogue l5_serrure_elior_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_serrure_seth
+flash
+drapeau serrure_seth
+dialogue l5_serrure_seth_ok
+arreter_si_moins serrure_ 6
+arreter_si serrures_ok
+tuile 13 18 O
+tuile 14 18 O
+secousse 12
+drapeau serrures_ok
+dialogue l5_serrures_ouvertes
+
+== l5_enregistrement_ev
+dialogue_selon l5_enregistrement l5_enregistrement_revu l5_enregistrement
+drapeau l5_enregistrement
+
+== l5_condensateur_ev
+dialogue_selon labo5_condensateur l5_condensateur_plein l5_condensateur
+arreter_si labo5_condensateur
+secousse 14
+flash
+drapeau labo5_condensateur
+dialogue l5_condensateur_ok
+
+== l5_enigme_ev
+dialogue l5_enigme_salut
+arreter_si choix_l5
+dialogue l5_enigme_question
+choix l5 4 Le silence|L'oubli|La nuit|Le temps
+dialogue_selon choix_l5 l5_enigme_bravo bv_enigme_rate
+arreter_si_pas choix_l5
+tuile 10 2 O
+tuile 11 2 O
+flash
+
+== l5_apres_gardien
+drapeau labo5_gardien
+dialogue l5_gardien_vaincu
+cinematique machine_dimensions
+dialogue l5_machine_cine
+fin_cinematique
+dialogue l5_decision
+drapeau labo5_fini
+drapeau chapitre2_machine
+sauvegarder
+dialogue l5_fin_version
+
+== l5_machine_ev
+dialogue_selon labo5_fini l5_machine_apres l5_machine
+# === fin du monde 14 (généré) ===
