@@ -23,6 +23,9 @@ si maison_salon_fini si_pas maison_depart_fini declencheur 17 21 maison_depart
 si maison_salon_fini si_pas maison_depart_fini declencheur 18 21 maison_depart
 si maison_salon_fini si_pas maison_depart_fini declencheur 19 21 maison_depart
 entree domaine 15 22 haut
+entree chapitre2 15 20 haut
+si chapitre_2 si_pas ch2_chaos_fini au_chargement ch2_ouverture
+si chapitre_2 si_pas ch2_chaos_fini pnj chaos P_CHAOS 15 16 bas
 entree escalier 15 5 bas
 entree ouest 1 11 droite
 entree est 30 11 gauche

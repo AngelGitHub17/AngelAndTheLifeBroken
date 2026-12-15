@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 1 — Atelier des automates : 10. L'Atelier des automates
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Atelier des automates ; 12 ; 9
+lieu: Laboratoire d'Angel — Atelier des automates
+theme labo
+ambiance poussiere
+au_chargement l1_arr_atelier
+entree cuves 1 8 droite
+sortie 0 7 labo1_cuves atelier
+sortie 0 8 labo1_cuves atelier
+entree generateur 12 1 bas
+sortie 11 0 labo1_generateur atelier
+sortie 12 0 labo1_generateur atelier
+panneau 4 4 l1_automate_eteint
+panneau 20 13 l1_plans_automate
+coffre l1_c_atelier 21 8 l1_coffre_fiole Fiole d'Angel
+rencontre 8 10 automates
+rencontre 16 14 labo_mix
+
+== grille
+###########,,###########
+###########,,###########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,{,,,{,,,,,,,{,,,{,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,,,,#
+,,,,,,),,,,,,,,,},,,,c,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,;,,,,,,,,#
+#,,,{,,,,,,,,,,,,,,,{,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,),,,},,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

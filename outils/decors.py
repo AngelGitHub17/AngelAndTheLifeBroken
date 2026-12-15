@@ -160,6 +160,10 @@ NOMS = [
     "N_DALLE_1", "N_DALLE_2", "N_MUR_FACE", "N_MUR_DESSUS", "N_VIDE_1", "N_VIDE_2", "N_PIQUES_HAUT",
     "N_PIQUES_BAS", "N_TORCHE", "N_STATUE", "N_BARRIERE", "N_ORBE", "N_TRONE", "N_CHANDELIER", "N_RIDEAU",
     "N_FORME", "N_FELURE",
+    # v0.26 : les laboratoires d'Angel (thème « labo »)
+    "Y_SOL_1", "Y_SOL_2", "Y_MUR_FACE", "Y_MUR_DESSUS", "Y_CUVE", "Y_MACHINE", "Y_FIOLES", "Y_EMETTEUR",
+    "Y_RECEPTEUR", "Y_RECEPTEUR_ON", "Y_MIROIR_SL", "Y_MIROIR_BS", "Y_LASER_H", "Y_LASER_V", "Y_CRISTAL",
+    "Y_PLANTE", "Y_VIDE",
 ]
 
 
@@ -2133,7 +2137,8 @@ def f_minerai(fond):
 
 # Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
-                    "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_"}
+                    "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
+                    "THEME_LABO": "Y_"}
 
 
 # ---------------------------------------------------------------------------
@@ -2614,6 +2619,147 @@ def n_felure(fond):
     return t
 
 
+# ---------------------------------------------------------------------------
+# v0.26 : les laboratoires d'Angel (carrelage clair, métal, verre, lumière verte)
+# ---------------------------------------------------------------------------
+def y_sol(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 8 == 7 or y % 8 == 7
+            t.met(x, y, "pave", 3 if joint else 5 + ((x // 8 + y // 8 + graine) % 2))
+    return t
+
+
+def y_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 2 if y % 8 else 1)
+    t.rect(0, 5, 15, 6, "cuivre", 2)                                     # un tuyau de cuivre
+    t.rect(0, 5, 15, 5, "cuivre", 3)
+    for x in (3, 11):
+        t.rect(x, 9, x + 1, 13, "fer", 3)
+    return t
+
+
+def y_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 3 if (x + y * 3) % 9 else 2)
+    for x in range(16):
+        t.met(x, 15, "fer", 1)
+    return t
+
+
+def y_cuve(fond):
+    t = fond.copie()
+    t.rect(3, 13, 12, 15, "fer", 2)
+    t.rect(3, 0, 12, 1, "fer", 2)
+    t.rect(4, 2, 11, 12, "feuille", 4)
+    t.rect(4, 2, 4, 12, "cristal", 4)
+    for (x, y) in ((7, 10), (8, 7), (6, 5), (9, 3)):
+        t.met(x, y, "cristal", 4)                                          # des bulles
+    return t
+
+
+def y_machine(fond):
+    t = fond.copie()
+    t.rect(1, 3, 14, 15, "fer", 2)
+    t.rect(2, 4, 13, 8, "fer", 1)
+    for x in range(3, 13, 3):
+        t.met(x, 6, "flamme", 3); t.met(x + 1, 6, "feuille", 4)
+    t.rect(4, 10, 11, 13, "cuivre", 2)
+    t.rect(7, 0, 8, 3, "cuivre", 3)
+    return t
+
+
+def y_fioles(fond):
+    t = fond.copie()
+    t.rect(1, 2, 14, 15, "bois", 2)
+    for y in (6, 11):
+        t.rect(1, y, 14, y, "bois", 4)
+    for k, x in enumerate(range(2, 14, 3)):
+        c = ("rouge", "feuille", "barriere", "or")[k % 4]
+        t.rect(x, 3, x + 1, 5, c, 3); t.rect(x + 1, 8, x + 2, 10, c, 4)
+        t.met(x, 13, c, 3); t.met(x + 1, 13, c, 4)
+    return t
+
+
+def y_emetteur(fond):
+    t = fond.copie()
+    t.rect(4, 4, 11, 15, "fer", 2)
+    t.rect(5, 5, 10, 10, "fer", 1)
+    for (x, y) in ((7, 7), (8, 7), (7, 8), (8, 8)):
+        t.met(x, y, "rouge", 5)
+    t.rect(6, 1, 9, 3, "fer", 3)
+    return t
+
+
+def y_recepteur(allume, fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "fer", 2)
+    for y in range(2, 10):
+        w = 5 - abs(y - 5)
+        t.rect(8 - max(1, w), y, 7 + max(1, w), y, "cristal" if allume else "fer", 4 if allume else 3)
+    if allume:
+        for (x, y) in ((7, 0), (8, 1), (3, 3), (12, 3)):
+            t.met(x, y, "cristal", 4)
+    return t
+
+
+def y_miroir(slash, fond):
+    t = fond.copie()
+    t.rect(6, 12, 9, 15, "fer", 1)
+    for k in range(13):
+        x = 1 + k
+        y = (13 - k) if slash else (1 + k)
+        for e in (-1, 0, 1):
+            t.met(x + e, y, "cristal" if e == 0 else "fer", 4 if e == 0 else 3)
+    return t
+
+
+def y_laser(vertical, fond):
+    t = fond.copie()
+    for i in range(16):
+        x, y = (7, i) if vertical else (i, 7)
+        t.met(x, y, "rouge", 5)
+        x2, y2 = (8, i) if vertical else (i, 8)
+        t.met(x2, y2, "rouge", 4)
+    return t
+
+
+def y_cristal(fond):
+    t = fond.copie()
+    t.rect(5, 12, 10, 15, "fer", 2)
+    for y in range(1, 12):
+        w = 3 - abs(y - 6) // 2
+        t.rect(8 - w, y, 7 + w, y, "barriere", 3 if y < 6 else 2)
+    t.met(7, 3, "barriere", 5)
+    return t
+
+
+def y_plante(fond):
+    t = fond.copie()
+    t.rect(5, 12, 10, 15, "cuivre", 2)
+    for k in range(10):
+        t.met(7 + (k % 3) - 1, 11 - k, "feuille", 3)
+    for (x, y) in ((3, 4), (12, 3), (5, 2), (10, 6), (4, 8), (11, 9)):
+        t.met(x, y, "barriere", 4); t.met(x + 1, y, "feuille", 4)
+    return t
+
+
+def y_vide():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 0)
+    for (x, y) in ((3, 4), (11, 9), (7, 13)):
+        t.met(x, y, "feuille", 2)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -2999,6 +3145,16 @@ def main():
     tuiles["N_RIDEAU"] = n_rideau(ND)
     tuiles["N_FORME"] = n_forme(ND)
     tuiles["N_FELURE"] = n_felure(ND)
+    # Laboratoires d'Angel
+    YS = y_sol(0)
+    tuiles["Y_SOL_1"], tuiles["Y_SOL_2"] = YS, y_sol(1)
+    tuiles["Y_MUR_FACE"], tuiles["Y_MUR_DESSUS"] = y_mur_face(), y_mur_dessus()
+    tuiles["Y_CUVE"], tuiles["Y_MACHINE"], tuiles["Y_FIOLES"] = y_cuve(YS), y_machine(YS), y_fioles(YS)
+    tuiles["Y_EMETTEUR"] = y_emetteur(YS)
+    tuiles["Y_RECEPTEUR"], tuiles["Y_RECEPTEUR_ON"] = y_recepteur(False, YS), y_recepteur(True, YS)
+    tuiles["Y_MIROIR_SL"], tuiles["Y_MIROIR_BS"] = y_miroir(True, YS), y_miroir(False, YS)
+    tuiles["Y_LASER_H"], tuiles["Y_LASER_V"] = y_laser(False, YS), y_laser(True, YS)
+    tuiles["Y_CRISTAL"], tuiles["Y_PLANTE"], tuiles["Y_VIDE"] = y_cristal(YS), y_plante(YS), y_vide()
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

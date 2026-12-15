@@ -237,12 +237,28 @@ static int bloc_a(int x, int y)
     bool bas = carte.theme == THEME_BASALTE;
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
-    bool cha = carte.theme == THEME_CHATEAU;
+    bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
     if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) {   // rayon de lumière
         bool v = faisceau[y][x] == 2;
         if (ora) return v ? T_O_ARC_V : T_O_ARC_H;      // v0.22 : arc électrique
+        if (lab) return v ? T_Y_LASER_V : T_Y_LASER_H;  // v0.26 : laser
         if (c == '~') return v ? T_R_RAYON_EAU_V : T_R_RAYON_EAU_H;
         return v ? T_R_RAYON_V : T_R_RAYON_H;
+    }
+    if (lab) {                 // les laboratoires d'Angel (v0.26)
+        switch (c) {
+        case '~': return T_Y_VIDE;
+        case '?': return T_Y_CUVE;
+        case '{': return T_Y_MACHINE;
+        case '}': return T_Y_FIOLES;
+        case '!': return T_Y_EMETTEUR;
+        case '0': return T_Y_RECEPTEUR;
+        case '9': return T_Y_RECEPTEUR_ON;
+        case '/': return T_Y_MIROIR_SL;
+        case '\\': return T_Y_MIROIR_BS;
+        case ';': return T_Y_CRISTAL;
+        case ')': return T_Y_PLANTE;
+        }
     }
     if (cha) {                 // le château de Nox (v0.25)
         switch (c) {
@@ -468,6 +484,10 @@ static int bloc_a(int x, int y)
             if (c == 'q') return T_PLAQUE;
             return face ? T_N_MUR_FACE : T_N_MUR_DESSUS;
         }
+        if (lab) {
+            if (c == 'q') return T_PLAQUE;
+            return face ? T_Y_MUR_FACE : T_Y_MUR_DESSUS;
+        }
         if (!face && rem) return (y > 0 && est_mur(dessus)) ? T_V_MUR_DESSUS : T_V_CRENEAU;
         if (!face && sab) return T_A_MUR_DESSUS;
         if (rem || sab) {      // v0.23 : remparts de pierre grise ; ruines de grès pâle
@@ -545,6 +565,8 @@ static int bloc_a(int x, int y)
             return variante(x, y, 2) ? T_V_PAVE_2 : T_V_PAVE_1;
         if (cha)
             return variante(x, y, 3) ? T_N_DALLE_1 : T_N_DALLE_2;
+        if (lab)
+            return variante(x, y, 3) ? T_Y_SOL_1 : T_Y_SOL_2;
         if (sab)
             return variante(x, y, 3) ? T_A_DALLE_1 : T_A_DALLE_2;
         if (nuit)
@@ -719,8 +741,13 @@ static void mini_case(int x, int y)
     bool bas = carte.theme == THEME_BASALTE;
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
-    bool cha = carte.theme == THEME_CHATEAU;
-    if (cha && ch == '~') c = COUL(10, 4, 16);                               // v0.25 : le vide
+    bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
+    else if (lab && (ch == '/' || ch == '\\')) c = COUL(200, 240, 255);    // miroirs
+    else if (lab && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 90, 80);
+    else if (lab && (ch == '?' || ch == ';' || ch == ')')) c = COUL(120, 220, 150);
+    else if (lab && (ch == '{' || ch == '}')) c = COUL(110, 110, 130);
+    else if (cha && ch == '~') c = COUL(10, 4, 16);                               // v0.25 : le vide
     else if (cha && ch == '*') c = COUL(220, 60, 60);                        // pointes levées
     else if (cha && ch == '+') c = COUL(110, 60, 70);                        // pointes baissées
     else if (cha && (ch == '"' || ch == '\'')) c = COUL(150, 110, 240);     // barrières, formes d'ombre
@@ -1244,6 +1271,8 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_LABO) {
+        lumiere_lieu(235, 250, 240);                                // la lumière des laboratoires
     } else if (carte.theme == THEME_CHATEAU) {
         lumiere_lieu(220, 205, 240);                                // le château de Nox
     } else if (carte.theme == THEME_SABLIER && carte.exterieur && !drapeau("ancre_8")) {
@@ -1657,7 +1686,7 @@ static bool utiliser_objet(int x, int y)
         pousser_rocher(x, y, joueur.dir);
         return true;
     }
-    if ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES) && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
+    if ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO) && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
         changer_case(x, y, case_de(x, y) == '/' ? '\\' : '/');   // le miroir pivote
         if (!script.actif) toast("Le miroir pivote");
         return true;
@@ -2013,7 +2042,7 @@ static void toucher_mini_carte(int tx, int ty)
     int i;
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
-                      || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES) && (cc == '/' || cc == '\\'))
+                      || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO) && (cc == '/' || cc == '\\'))
                       || (rochers_actifs() && cc == '0');
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)

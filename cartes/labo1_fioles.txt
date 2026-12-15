@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 1 — Réserve des fioles : 5. La Réserve des fioles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Réserve des fioles ; 9 ; 8
+lieu: Laboratoire d'Angel — Réserve des fioles
+theme labo
+ambiance poussiere
+au_chargement l1_arr_fioles
+entree couloir 10 12 haut
+sortie 9 13 labo1_couloir fioles
+sortie 10 13 labo1_couloir fioles
+panneau 5 6 l1_etiquettes
+panneau 14 6 l1_etiquettes_2
+coffre l1_c_fioles 17 9 l1_coffre_fiole Fiole d'Angel
+rencontre 9 9 fioles_agitees
+
+== grille
+####################
+####################
+#,}}}}}}},,}}}}}}},#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,?,,,,,,,,,,,,,,,,#
+#,,,}}}},,,,}}}},,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,},,,,,,,,,#
+#,,,,,,,,,,,,,,,,c,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,),,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#########,,#########

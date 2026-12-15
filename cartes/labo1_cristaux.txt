@@ -1,0 +1,34 @@
+# Chapitre 2 — Laboratoire 1 — Salle des cristaux : 11. La Salle des cristaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Salle des cristaux ; 10 ; 8
+lieu: Laboratoire d'Angel — Salle des cristaux
+theme labo
+ambiance poussiere
+au_chargement l1_arr_cristaux
+entree lasers_2 11 14 haut
+sortie 10 15 labo1_lasers_2 cristaux
+sortie 11 15 labo1_lasers_2 cristaux
+entree lasers_3 20 7 gauche
+sortie 21 6 labo1_lasers_3 cristaux
+sortie 21 7 labo1_lasers_3 cristaux
+si choix_l1 tuile 20 6 O
+si choix_l1 tuile 20 7 O
+examiner 10 4 l1_enigme_ev
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,{,,,;,,,),,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,),,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,;,,,,;,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,;,,,#
+#,,,;,,,,,,,),,,,,,,,#
+#,,,,,,,,,,,,,,,),,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

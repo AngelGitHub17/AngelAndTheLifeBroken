@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 1 — Salle des carnets : 6. La Salle des carnets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Salle des carnets ; 10 ; 9
+lieu: Laboratoire d'Angel — Salle des carnets
+theme labo
+ambiance poussiere
+au_chargement l1_arr_carnets
+entree couloir 11 14 haut
+sortie 10 15 labo1_couloir carnets
+sortie 11 15 labo1_couloir carnets
+panneau 2 2 l1_carnet_1
+panneau 5 2 l1_carnet_2
+panneau 8 2 l1_carnet_3
+panneau 11 2 l1_carnet_4
+panneau 14 2 l1_carnet_5
+panneau 17 2 l1_carnet_6
+panneau 6 6 l1_carnet_7
+panneau 15 6 l1_carnet_8
+examiner 10 4 l1_enregistrement_ev
+si_pas labo1_fini pnj chaos P_CHAOS 10 10 haut parler l1_chaos_carnets
+
+== grille
+######################
+######################
+#,},,},,},,},,},,},,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,{,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,?,#
+#,,,}}}}},,,,}}}}},,,#
+#,,,,,,,,,,},,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,),,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,},,,,,,},,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

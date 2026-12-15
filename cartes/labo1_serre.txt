@@ -1,0 +1,36 @@
+# Chapitre 2 — Laboratoire 1 — Serre souterraine : 4. La Serre souterraine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Serre souterraine ; 12 ; 9
+lieu: Laboratoire d'Angel — Serre souterraine
+theme labo
+ambiance poussiere
+au_chargement l1_arr_serre
+entree couloir 12 16 haut
+sortie 11 17 labo1_couloir serre
+sortie 12 17 labo1_couloir serre
+panneau 5 5 l1_serre_fleur
+panneau 18 11 l1_serre_etiquette
+panneau 11 7 l1_serre_cristal
+coffre l1_c_serre 21 3 l1_coffre_fiole Fiole d'Angel
+rencontre 6 8 spores
+rencontre 18 14 spores
+
+== grille
+########################
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,c,#
+#,,)))))),,,,;,)))))),,#
+#,,)))))),,,,,,)))))),,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,;;,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,)))))),,,,,,)))))),,#
+#,,)))))),,,,,,)))))),,#
+#,,,,,,,,,,,,},,,,,,,,,#
+#,,,,,,,?,,,,,,,,},,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,;,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+###########,,###########

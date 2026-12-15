@@ -23,7 +23,7 @@ des 6 chapitres, soit au moins 432 h**, plus le prologue et l'épilogue.
 |---|---|---|---|
 | Prologue | École de Magie : la leçon, la classe, le couloir, la bibliothèque, la cour | ta demande du 4/12 ; textes proposés | 1 h |
 | Chapitre 1 | Prison des âmes, évasion de Nox, Seth, **maison d'Angel** (très grande, plan proposé le 6/12), **8 mondes**, château de Nox, combat de fin (Angel meurt en sauvant Elior) | **ton déroulé** (conception/chapitre1.md) | 72 h |
-| Chapitre 2 | **à me donner** | — | 72 h |
+| Chapitre 2 | Après la mort d'Angel, on découvre **Chaos** (frère d'Angel, fiche 11-chaos.md) ; il révèle **5 laboratoires** (5 « mondes »), dont un avec une **machine à voyager à travers les dimensions** (pour trouver un ancien royaume, ou s'entraîner pour battre Nox) ; puis **5 nouvelles dimensions** à sauver ; dès l'arrivée dans la première, **Nox prend le contrôle de Chaos**, qui devient le grand ennemi du chapitre ; à la fin, on **libère Chaos**, qui rejoint l'équipe et révèle qu'un autre de ses frères, **Léo**, connaîtrait un **sort de résurrection** qui pourrait ramener Angel | **ton déroulé** (15/12/2026) ; v0.26 : l'ouverture (découverte de Chaos, PROPOSITION) et le laboratoire n° 1 (`conception/labo1.md`) | 72 h |
 | Chapitre 3 | **à me donner** | — | 72 h |
 | Chapitre 4 | **à me donner** | — | 72 h |
 | Chapitre 5 | **à me donner** | — | 72 h |

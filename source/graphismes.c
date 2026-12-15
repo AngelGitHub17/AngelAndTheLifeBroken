@@ -26,6 +26,14 @@ static bool vram_a_copier[PERSO_EMPLACEMENTS];
 
 // v0.23 : charge dans la mémoire vidéo les tuiles propres au thème du lieu (elles
 // partagent toutes les mêmes cases, juste après les tuiles communes)
+// v0.26 : la DS n'a que 16 palettes étendues de sprites. Le 17e personnage (Chaos)
+// partage celle du détenu (P_DETENU, qu'on ne voit qu'au prologue) : la palette
+// chargée dans cet emplacement change selon celui des deux qui est dessiné.
+static Personnage partage = P_DETENU;
+static int pal_emplacement(Personnage p) { return p < 16 ? (int)p : (int)P_DETENU; }
+static Personnage pal_source(int s) { return s == (int)P_DETENU ? partage : (Personnage)s; }
+static void partager_palette(Personnage p);
+
 void decors_banque(int theme)
 {
     static int actuel = -2;
@@ -62,7 +70,7 @@ void graphismes_init(void)
     oamInit(&oamMain, SpriteMapping_1D_64, true);
     vramSetBankF(VRAM_F_LCD);
     for (int p = 0; p < PERSO_NB && p < 16; p++)
-        dmaCopy(gfx_personnages_pal[p], VRAM_F_EXT_SPR_PALETTE[p], 512);
+        dmaCopy(gfx_personnages_pal[pal_source(p)], VRAM_F_EXT_SPR_PALETTE[p], 512);
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
     dmaCopy(gfx_sprites16_tiles, SPRITE_GFX, sizeof(gfx_sprites16_tiles));
     dmaCopy(gfx_sprites32_tiles, SPRITE_GFX + TUILE_S32_DEBUT * 16,
@@ -190,10 +198,10 @@ static void appliquer_yeux(void)
     for (int p = 0; p < PERSO_NB && p < 16; p++) {
         if (yeux_voulus[p] == yeux_actuels[p])
             continue;
-        int i = gfx_personnages_yeux[p];
+        int i = gfx_personnages_yeux[pal_source(p)];
         if (i)
             VRAM_F_EXT_SPR_PALETTE[p][i] = yeux_voulus[p] ? yeux_voulus[p]
-                                                          : teinter(gfx_personnages_pal[p][i]);
+                                                          : teinter(gfx_personnages_pal[pal_source(p)][i]);
         yeux_actuels[p] = yeux_voulus[p];
     }
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
@@ -254,10 +262,18 @@ static void teinter_persos(void)
     vramSetBankF(VRAM_F_LCD);
     for (int p = 0; p < PERSO_NB && p < 16; p++)
         for (int i = 1; i < 256; i++)
-            VRAM_F_EXT_SPR_PALETTE[p][i] = teinter(gfx_personnages_pal[p][i]);
+            VRAM_F_EXT_SPR_PALETTE[p][i] = teinter(gfx_personnages_pal[pal_source(p)][i]);
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
     for (int p = 0; p < PERSO_NB; p++)       // les yeux « de sort » seront réappliqués
         yeux_actuels[p] = 0xFFFF;
+}
+
+static void partager_palette(Personnage p)
+{
+    if (partage == p)
+        return;
+    partage = p;
+    teinte_persos_a_faire = true;          // rechargée au prochain retour vertical
 }
 
 // Torches qui vacillent, barrières qui ondulent, runes et cristaux qui pulsent
@@ -353,6 +369,7 @@ void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pi
     Dessin *d = &dessins[nb_dessins++];
     d->emplacement = emplacement;
     d->perso = p;
+    if (p == P_CHAOS || p == P_DETENU) partager_palette(p);
     d->image = image;
     d->x = pieds_x - 16; // le personnage est centré dans le sprite 32x64
     d->y = pieds_y - 63; // ses pieds sont sur la dernière ligne
@@ -397,7 +414,7 @@ void persos_fin(void)
             oamSetHidden(&oamMain, OAM_OMBRES + i, true);
             continue;
         }
-        oamSet(&oamMain, i, d->x & 511, d->y & 255, 1, d->perso, SpriteSize_32x64,
+        oamSet(&oamMain, i, d->x & 511, d->y & 255, 1, pal_emplacement(d->perso), SpriteSize_32x64,
                SpriteColorFormat_256Color, vram_emplacement(d->emplacement), -1, false,
                false, d->miroir, false, false);
         oamSet(&oamMain, OAM_OMBRES + i, d->ombre_x & 511, d->ombre_y & 255, 1, 0,

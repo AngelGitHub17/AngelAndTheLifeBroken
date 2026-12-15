@@ -146,3 +146,11 @@ Cour (recoin secret), Sanctuaire (Cloche d'argent).
 - **Catacombes profondes** : pousser (6,14) et (19,13) vers le bas sur les plaques.
 - **Leviers** (comptés de gauche à droite) : Salle des Leviers 4, 2, 1, 3 ; Crypte 1, 3, 4, 2 ; sommet de la tour sud 3, 4, 2, 1.
 - **Porte des Ténèbres** : les 8 Éclats de la Porte (aile est), la Clé d'argent (Grande Forme, aile ouest), la Clé d'ombre (Écho de Nox, souterrains), la Clé du ciel (Chambre du Ciel, tours).
+
+## Chapitre 2 — Laboratoire n° 1 (v0.26)
+Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
+- **Sas** : tourner le miroir (12,13).
+- **Lasers I** : tourner les trois miroirs (9,13), (9,4) et (16,4).
+- **Lasers II** : tourner (8,15), (8,9), (15,9) et (15,5) ; le miroir (12,12) ne sert à rien.
+- **Lasers III** : d'abord rallumer le **générateur** (carte 13, au nord de l'atelier). Ensuite, tourner (7,17), (7,12), (16,12), (16,7) et (21,7) ; le miroir (11,15) ne sert à rien.
+- **Énigme enregistrée** (Salle des cristaux) : « Plus on m'en retire, plus je grandis » → **Un trou**.

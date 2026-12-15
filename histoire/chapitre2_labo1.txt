@@ -1,0 +1,314 @@
+# Chapitre 2 — ouverture et laboratoire n° 1 (sous la maison d'Angel)
+# Ce qui vient de DidiKaria (conception/chapitre2.md, personnages/11-chaos.md) :
+#   après la mort d'Angel, on découvre Chaos, frère d'Angel ; il révèle 5 laboratoires,
+#   dont l'un contient une machine à voyager à travers les dimensions (retrouver un ancien
+#   royaume, ou s'entraîner assez pour battre Nox) ; le laboratoire de la maison d'Angel
+#   est l'un des cinq. Caractère de Chaos : sarcastique, détaché, taquine Elior, provoque
+#   les élèves mais les protège, aime faire perdre patience à Xavier.
+# Tout le reste (la façon dont on le découvre, les notes d'Angel, les salles) : PROPOSITION.
+
+== titre_chapitre_2
+Les laboratoires d'Angel
+
+# --- L'ouverture : le grand hall ---------------------------------------------------------
+== ch2_retour
+[] Quand la lumière est revenue, Nox n'était plus là.
+[] Le cercle les a ramenés là où tout avait commencé : la maison d'Angel.
+[] Personne n'a parlé pendant le chemin. Personne n'en avait la force.
+[Elior] …
+[Xavier] Attendez. Il y a quelqu'un dans le hall.
+
+== ch2_chaos_cine
+[Inconnu|sourire] Vous en avez mis, du temps.
+[] Un jeune homme très grand, en long manteau noir, est assis sur la rampe du grand escalier.
+[] Des reflets violets dans ses cheveux noirs. Il fait tourner une bague d'argent autour de son doigt.
+
+== ch2_chaos_1
+[Xavier|colere] Qui êtes-vous ? Comment êtes-vous entré ?
+[Chaos|sourire] Par la porte. C'est l'usage, professeur. Vous voulez que je ressorte et que je frappe ?
+[Xavier] Répondez.
+[Chaos] Chaos. Je suis le frère d'Angel.
+[Kaël|surpris] Le… frère ?
+[Chaos|sourire] On ne se ressemble pas, je sais. J'ai eu la meilleure part.
+[Chaos] …
+[Chaos] Je sais ce qui s'est passé. Inutile de me le raconter.
+
+== ch2_chaos_2
+[Elior] Si vous savez, alors vous n'avez rien à faire ici.
+[Chaos|sourire] Toujours aussi aimable, Elior. Il m'avait prévenu : « Il a l'air froid, mais c'est un tendre. » Je cherche encore.
+[Elior|colere] Ne parlez pas de lui comme ça.
+[Chaos] Comme quoi ? Comme s'il était encore là ?
+[] Un silence. Le sourire de Chaos s'efface, une seconde à peine.
+[Chaos] C'est la seule façon que j'ai d'en parler. Fais avec.
+
+== ch2_chaos_3
+[Seth] Pourquoi es-tu venu ?
+[Chaos] Parce que mon frère avait des secrets. Beaucoup. Et quelques-uns pourraient vous servir.
+[Chaos] Angel avait cinq laboratoires. Cinq. Cachés là où personne n'irait les chercher.
+[Chaos] Le premier est sous vos pieds. Derrière la porte scellée du bureau.
+[Léo|surpris] La porte avec le sceau lumineux ? On n'a jamais réussi à l'ouvrir !
+[Chaos|sourire] Normal. Elle ne s'ouvre que pour la famille. C'est fait, au passage. De rien.
+
+== ch2_chaos_4
+[Chaos] Dans l'un de ces laboratoires, il y a une machine. Angel en parlait comme d'une porte.
+[Chaos] Une porte vers d'autres dimensions.
+[Soren|surpris] D'autres… dimensions ?
+[Chaos] Il disait qu'avec elle, on pourrait retrouver un ancien royaume. Ou s'entraîner ailleurs, assez longtemps pour devenir assez forts.
+[Chaos] Assez forts pour battre Nox.
+[Xavier] Et dans lequel des cinq se trouve-t-elle, cette machine ?
+[Chaos|sourire] Aucune idée. C'est ça qui est amusant.
+[Xavier|colere] Amusant…
+[Chaos] Vous voyez ? Vous perdez déjà patience. On va très bien s'entendre.
+[Élina|inquiet] Et Angel… Qu'est-ce qu'il aurait dit, lui ?
+[Chaos] « Allez-y. Et ne cassez rien. » Il le disait toujours. Et il cassait toujours tout.
+[Chaos] Je viens avec vous. Pas pour me battre à votre place : vous avez besoin d'entraînement. Moi, je regarde.
+[Chaos] Et si l'un de vous se fait mal, je serai déçu. Voilà. Allons-y.
+
+== ch2_objectif
+[] La porte scellée du bureau d'Angel, dans l'aile ouest, est maintenant ouverte.
+
+# --- Le laboratoire n° 1 ----------------------------------------------------------------
+== l1_arrivee
+[] Un escalier de métal descend sous la maison. L'air sent le verre chaud et les plantes.
+[] Des lumières s'allument une à une, comme si le laboratoire se réveillait.
+[Kaël|surpris] Tout ça… sous la maison ?
+[Chaos|sourire] Il aimait les caves. Moi, je préfère les toits.
+[Elior] Il n'en avait jamais parlé.
+[Chaos] Il ne parlait jamais de ce qu'il n'avait pas fini.
+
+== l1_chaos_escalier
+[Chaos] Allez devant, je vous rejoins. Quelqu'un doit surveiller la sortie, et ce quelqu'un est le plus beau d'entre nous.
+[Chaos] Les miroirs se tournent quand on les touche. Les lasers piquent. Voilà, vous savez tout.
+
+== l1_escalier_etagere
+[] Des bocaux étiquetés à la main : « Poussière d'étoile (fausse). » « Poussière d'étoile (vraie). » « Poussière tout court. »
+
+== l1_sas
+[] Un sas de métal. Au fond, une porte fermée, et un appareil qui projette un rayon rouge.
+[Léo] Un rayon… comme les miroirs de la Cité des Reflets !
+[Chaos] Touchez le miroir pour le tourner, et envoyez le rayon dans le récepteur. Même Xavier y arriverait.
+[Xavier] …
+
+== l1_sas_panneau
+[] Une plaque gravée : « Laboratoire n° 1. Si vous lisez ceci et que vous n'êtes pas moi : bonjour. Ne touchez à rien. »
+[] Plus bas, en plus petit : « Enfin, touchez aux miroirs. »
+
+== l1_coffre_fiole
+[] Une fiole tiède, bouchée à la cire, de l'écriture d'Angel : « À boire en cas de besoin. Goût : discutable. »
+
+== l1_porte_ouverte
+[] Le récepteur s'allume. Quelque part, une porte se déverrouille.
+
+== l1_couloir
+[] Un long couloir blanc. Des cuves bouillonnent doucement contre les murs.
+[Soren|inquiet] Ça bouge, là-dedans.
+[Chaos] Les expériences d'Angel. Laissées seules trop longtemps. Elles ont dû s'ennuyer.
+[Chaos] Les automates d'entretien aussi. Ils n'obéissent plus à personne. Comme moi.
+
+== l1_cuve_couloir
+[] Dans la cuve, une petite plante tourne lentement sur elle-même.
+[] Étiquette : « Elle tourne. Je ne sais pas pourquoi. Je ne veux pas savoir. »
+
+== l1_plan_mural
+[] Un plan du laboratoire, dessiné à la main. Au centre, une salle entourée de traits : « Cœur ».
+[] À côté, souligné deux fois : « Le générateur d'abord. Toujours le générateur d'abord. »
+
+== l1_serre
+[] Une serre, sous la terre. Des plantes lumineuses éclairent la salle d'une lueur verte.
+[Élina|sourire] C'est magnifique…
+[Chaos] Ne les touche pas. Certaines mordent. Je te dirai lesquelles après.
+
+== l1_serre_fleur
+[] Une fleur qui se tourne vers vous quand vous approchez.
+[] Étiquette : « Elle aime la compagnie. Moi aussi, en fait. »
+
+== l1_serre_etiquette
+[] « Essai n° 41 : faire pousser une plante avec un sort de lumière très faible. »
+[] « Résultat : ça marche mieux qu'avec un sort fort. Je le savais. »
+
+== l1_serre_cristal
+[] Deux cristaux verts, tièdes. Ils pulsent lentement, comme une respiration.
+
+== l1_fioles
+[] Des centaines de fioles, rangées sur des étagères jusqu'au plafond.
+[Noam] … Il y en a qui bougent.
+[Chaos|sourire] Celles-là, ce sont les agitées. Elles n'aiment pas qu'on les regarde.
+
+== l1_etiquettes
+[] Des étiquettes : « Soin léger. » « Soin léger (raté). » « Soin léger (raté, mais sent bon). »
+
+== l1_etiquettes_2
+[] « NE PAS BOIRE. »
+[] Juste en dessous, d'une autre écriture : « Je l'ai bu. — C. »
+[Chaos|sourire] Quoi ? Il ne fallait pas l'écrire en si gros.
+
+== l1_carnets
+[] Une salle remplie de carnets. Sur un bureau, un appareil de cuivre, avec un bouton.
+[Chaos] Ses notes. Il écrivait tout. Même ce qu'il mangeait le matin.
+[Elior] Laissez-moi les lire.
+
+== l1_carnet_1
+[] « Jour 1. Je m'installe sous la maison. La cave était trop petite. »
+[] « La cave était aussi la réserve de confiture. Je n'ai rien dit à personne. »
+
+== l1_carnet_2
+[] « Les sorts puissants, tout le monde sait les lancer. »
+[] « Un sort faible, bien dosé, au bon endroit : c'est plus difficile. Et c'est plus beau. »
+
+== l1_carnet_3
+[] « Expérience : allumer une bougie avec le plus petit sort de feu possible. »
+[] « 37 essais. La bougie a survécu au 38e. Pas mes sourcils. »
+
+== l1_carnet_4
+[] « Les automates d'entretien rangent tout. Absolument tout. Je ne retrouve plus rien. »
+[] « Il faut que je leur apprenne à ne pas ranger. »
+
+== l1_carnet_5
+[] « Un seul laboratoire, ce n'est pas assez. Si quelqu'un trouve celui-ci, il ne doit pas tout trouver. »
+[] « Il y en aura cinq. »
+
+== l1_carnet_6
+[] « Les miroirs : ma serrure préférée. Une clé, ça se vole. Un rayon de lumière, il faut le comprendre. »
+
+== l1_carnet_7
+[] « Note pour moi : arrêter de donner des noms aux plantes. Ça rend les expériences difficiles. »
+[] « (Pardon, Gérard.) »
+
+== l1_carnet_8
+[] « Le prochain laboratoire est loin d'ici. Je laisse l'indice au cœur, au gardien. »
+[] « Il est gentil. Enfin, avec moi. »
+
+== l1_enregistrement
+[] Vous appuyez sur le bouton. L'appareil grésille.
+[Voix d'Angel] Essai… essai. Bon. Ça enregistre, je crois.
+[Voix d'Angel] Si quelqu'un écoute ceci, c'est que je ne suis pas là. Ou que j'ai oublié d'éteindre l'appareil. Plutôt la deuxième.
+[Voix d'Angel] Ce laboratoire n'est pas dangereux. Enfin, pas très. Soyez gentils avec le gardien.
+[Voix d'Angel] Et si c'est toi, Chaos : ne touche pas à mes fioles.
+[] L'appareil se tait.
+[Elior] …
+[Chaos] Trop tard.
+[Kaël|inquiet] Elior… ça va ?
+[Elior] Sa voix. Juste… sa voix.
+
+== l1_enregistrement_revu
+[] L'appareil grésille.
+[Voix d'Angel] … et si c'est toi, Chaos : ne touche pas à mes fioles.
+[Chaos] Oui, oui.
+
+== l1_chaos_carnets
+[Chaos] Lis tant que tu veux, Elior. Je ne dirai rien. Pour une fois.
+[Chaos] Tu sais ce qui m'agace ? Il avait raison, pour les petits sorts. Il avait souvent raison. C'est insupportable.
+
+== l1_lasers
+[] Une grande salle, traversée de miroirs. Un émetteur ronronne dans un coin.
+[Kaël] Trois miroirs, cette fois.
+[Chaos] Et un seul bon chemin. Comme dans la vie. Sauf que dans la vie, on ne peut pas tourner les miroirs.
+
+== l1_lasers_consigne
+[] Une plaque : « Le rayon part toujours tout droit. Les miroirs, eux, savent changer d'avis. »
+
+== l1_cuves
+[] Des cuves géantes, alignées. Dans la plupart, un liquide vert. L'une d'elles est vide.
+[Soren|inquiet] Quelque chose est sorti de celle-là ?
+[Chaos|sourire] Ou quelque chose n'y est jamais entré. On parie ?
+
+== l1_cuve_vide
+[] La cuve vide. Étiquette : « Ne pas ouvrir. Sérieusement. »
+[] Au fond, un petit mot : « Partie en vacances. — Expérience n° 12. »
+
+== l1_cuve_etiquette
+[] « Cuve n° 3 : un sort de soin, laissé à mijoter. Mélanger une fois par semaine. Ne pas goûter avant l'été. »
+
+== l1_atelier
+[] Un atelier encombré d'engrenages. Des automates éteints sont assis contre les murs.
+[Léo|surpris] Il fabriquait des robots ?!
+[Chaos] Des aides. Pour ranger. Ils ont fini par ranger la maison, le jardin, et une partie de la colline.
+
+== l1_automate_eteint
+[] Un automate éteint. Sur sa plaque : « Bob. Il range. » Quelqu'un a ajouté : « Trop. »
+
+== l1_plans_automate
+[] Des plans : « Le gardien du cœur. Le plus solide de tous. »
+[] « Il ne laisse passer que ceux qui savent se battre ensemble. »
+
+== l1_cristaux
+[] Une salle pleine de cristaux. Au centre, un appareil de cuivre, comme celui de la salle des carnets.
+[Noam] Encore un enregistrement ?
+
+== l1_enigme_salut
+[] Vous appuyez sur le bouton.
+[Voix d'Angel] Ah ! Vous êtes arrivés jusqu'ici. Bravo. Maintenant, une petite question : on ne passe pas sans répondre.
+
+== l1_enigme_question
+[Voix d'Angel] « Plus on m'en retire, plus je grandis. Qu'est-ce que je suis ? »
+
+== l1_enigme_bravo
+[Voix d'Angel] Un trou ! Évidemment. Vous êtes moins bêtes que mes automates. La porte est ouverte.
+[Chaos|sourire] « Moins bêtes que mes automates. » Venant de lui, c'est un compliment.
+
+== l1_lasers3
+[] La dernière salle des lasers. L'émetteur est éteint, froid.
+[Xavier] Rien ne fonctionne. Il n'y a plus de courant.
+[Chaos] « Le générateur d'abord. Toujours le générateur d'abord. » Il l'a écrit sur un mur, je crois.
+
+== l1_emetteur_eteint
+[] L'émetteur est éteint. Il faudrait remettre le courant.
+
+== l1_generateur_salle
+[] Une machine énorme occupe le centre de la salle. Elle est silencieuse.
+[Seth] Le générateur. Il est à l'arrêt.
+
+== l1_generateur
+[] Un grand levier, et une plaque : « Tirer fort. Plus fort. Non, encore plus fort. »
+[] Le groupe tire, tous ensemble.
+
+== l1_courant
+[] Le générateur se réveille dans un grondement. Les lumières de tout le laboratoire s'intensifient.
+[Chaos|sourire] Et voilà. La maison respire à nouveau.
+
+== l1_generateur_marche
+[] Le générateur ronronne. Le courant passe partout.
+
+== l1_antichambre
+[] Une petite salle, devant une grande porte. Derrière, on entend des pas lourds et réguliers.
+[Chaos] Le gardien du cœur. Angel l'a construit lui-même. Il ne vous connaît pas.
+[Xavier] Tu ne viens pas avec nous ?
+[Chaos|sourire] Je vous l'ai dit : vous avez besoin d'entraînement. Moi, je regarde.
+[Xavier|colere] …
+
+== l1_chaos_anti
+[Chaos] Rien ne presse. Le gardien n'a nulle part où aller.
+[Chaos] Pensez à vous soigner. Les fioles d'Angel, par exemple. Elles ont un goût de vieux bonbon, mais elles marchent.
+
+== l1_coeur
+[] Le cœur du laboratoire. Une immense machine de cuivre et de verre, éteinte.
+[] Devant elle, un automate deux fois plus grand que les autres se tourne vers vous. Ses yeux s'allument en vert.
+[Kaël|surpris] C'est… la machine pour voyager entre les dimensions ?
+[Chaos] Non. Trop petite. Et surtout, trop facile.
+
+== l1_machine
+[] Une grande machine de cuivre et de verre. Une plaque : « Distillateur. »
+[] Et en dessous : « NE PAS CONFONDRE avec l'autre machine. L'autre machine est ailleurs. »
+
+== l1_machine_apres
+[] Le distillateur d'Angel. Le gardien veillait sur lui avec soin.
+
+== l1_gardien_vaincu
+[] Le gardien pose un genou à terre. Ses yeux passent du vert au bleu, doucement.
+[] Il ne se relève pas pour combattre. Il tend la main : dans sa paume, un petit cylindre de métal.
+[Chaos] Il vous a acceptés. Bon signe. À moi, il n'a jamais rien donné.
+
+== l1_indice
+[] Dans le cylindre, un papier roulé, de l'écriture d'Angel.
+[] « Laboratoire n° 2. Pour le trouver, il faudra regarder une carte… à l'envers. »
+[Chaos] Évidemment. Il ne pouvait pas écrire une adresse, comme tout le monde.
+[Elior] On les trouvera. Les cinq.
+[Chaos] Et la machine.
+[Seth] Et ensuite, Nox.
+
+== l1_fin_version
+[] (Le laboratoire n° 2 arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== l1_chaos_apres
+[Chaos] Le deuxième laboratoire, maintenant.
+[Chaos|sourire] Quoi ? Vous croyiez que j'allais le trouver pour vous ?

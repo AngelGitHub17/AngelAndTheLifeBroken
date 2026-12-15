@@ -108,6 +108,11 @@ static const TypeEnnemi ENNEMIS[] = {
     { "reflet_ombre", "Reflet d'ombre", 54, 16, 5, 10, 25, 7, COUL(40, 30, 60), COUL(240, 230, 255), M_RUEE | M_PIQUE, true },
     { "grande_forme", "La Grande Forme", 260, 17, 9, 6, 150, 14, COUL(14, 6, 22), COUL(170, 110, 255), M_RUEE | M_ONDE | M_PIQUE, true },
     { "echo_nox", "L'Écho de Nox", 290, 18, 8, 10, 180, 9, COUL(20, 16, 26), COUL(220, 220, 235), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Laboratoire 1 (v0.26) : expériences et automates d'Angel laissés seuls
+    { "automate", "Automate d'entretien", 60, 17, 7, 7, 26, 2, COUL(120, 124, 136), COUL(120, 240, 170), M_RUEE | M_ONDE, true },
+    { "fiole_agitee", "Fiole agitée", 42, 17, 3, 12, 24, 4, COUL(90, 200, 140), COUL(240, 255, 200), M_ORBE | M_PIQUE, false },
+    { "spore", "Spore lumineuse", 36, 16, 2, 14, 23, 1, COUL(140, 220, 120), COUL(255, 255, 180), M_PIQUE | M_RUEE, false },
+    { "gardien_labo", "Le Gardien du laboratoire", 340, 18, 9, 8, 300, 14, COUL(110, 116, 130), COUL(110, 255, 180), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -192,6 +197,12 @@ static const Groupe GROUPES[] = {
     { "grande_forme", { "orbe_ombre", "grande_forme", "orbe_ombre" }, true },
     { "echo_nox", { "echo_nox", NULL, NULL }, true },
     { "nox_final", { "nox", NULL, NULL }, true },
+    // v0.26 : chapitre 2, laboratoire 1
+    { "automates", { "automate", "automate", NULL }, false },
+    { "fioles_agitees", { "fiole_agitee", "fiole_agitee", "fiole_agitee" }, false },
+    { "spores", { "spore", "spore", NULL }, false },
+    { "labo_mix", { "automate", "fiole_agitee", "spore" }, false },
+    { "gardien_labo", { "automate", "gardien_labo", "automate" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -214,6 +225,7 @@ static const ObjetCombat OBJETS[] = {
     { "Bouillon de pluie", 30, 0, false, false }, // v0.22 : Plateau des Orages
     { "Ration du rempart", 35, 0, false, false }, // v0.23 : Bastion des Remparts
     { "Datte dorée", 40, 0, false, false },       // v0.23 : Ruines du Sablier
+    { "Fiole d'Angel", 30, 8, false, false },     // v0.26 : laboratoire d'Angel
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

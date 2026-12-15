@@ -162,6 +162,9 @@ si maison_salon_fini si_pas maison_depart_fini declencheur 17 21 maison_depart
 si maison_salon_fini si_pas maison_depart_fini declencheur 18 21 maison_depart
 si maison_salon_fini si_pas maison_depart_fini declencheur 19 21 maison_depart
 entree domaine 15 22 haut
+entree chapitre2 15 20 haut
+si chapitre_2 si_pas ch2_chaos_fini au_chargement ch2_ouverture
+si chapitre_2 si_pas ch2_chaos_fini pnj chaos P_CHAOS 15 16 bas
 entree escalier 15 5 bas
 entree ouest 1 11 droite
 entree est 30 11 gauche
@@ -309,7 +312,10 @@ ambiance poussiere
 entree galerie 13 18 haut
 sortie 13 19 manoir_aile_ouest bureau
 sortie 14 19 manoir_aile_ouest bureau
-panneau 25 1 maison_porte_laboratoire
+si_pas labo_ouvert panneau 25 1 maison_porte_laboratoire
+si labo_ouvert tuile 25 1 O
+si labo_ouvert sortie 25 1 labo1_escalier bureau
+entree labo 25 2 bas
 panneau 13 1 maison_cheminee_bureau
 panneau 9 1 maison_tableau_bureau
 panneau 12 9 maison_bureau_papiers

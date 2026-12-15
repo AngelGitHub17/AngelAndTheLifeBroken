@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 1 — Escalier : 1. L'Escalier du laboratoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Escalier du laboratoire ; 8 ; 6
+lieu: Laboratoire d'Angel — Escalier
+theme labo
+ambiance poussiere
+au_chargement l1_arrivee
+entree bureau 8 2 bas
+sortie 8 1 manoir_bureau labo
+entree sas 8 12 haut
+sortie 7 13 labo1_sas escalier
+sortie 8 13 labo1_sas escalier
+si_pas labo1_fini pnj chaos P_CHAOS 11 5 gauche parler l1_chaos_escalier
+panneau 2 3 l1_escalier_etagere
+
+== grille
+################
+########Y#######
+#,,,,,,,,,,,,,,#
+#,},,,,,,,,,,},#
+#,,,,;,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,},,,,,,,,?,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,#
+#,),,,,,,,,,,),#
+#,,,,,,,,,,,,,,#
+#######,,#######

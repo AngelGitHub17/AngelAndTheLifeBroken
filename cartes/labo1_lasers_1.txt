@@ -1,0 +1,37 @@
+# Chapitre 2 — Laboratoire 1 — Salle des lasers I : 7. La Salle des lasers I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Salle des lasers I ; 11 ; 8
+lieu: Laboratoire d'Angel — Salle des lasers I
+theme labo
+ambiance poussiere
+au_chargement l1_arr_lasers_1
+entree couloir 1 7 droite
+sortie 0 6 labo1_couloir lasers_1
+sortie 0 7 labo1_couloir lasers_1
+entree lasers_2 20 7 gauche
+sortie 21 6 labo1_lasers_2 lasers_1
+sortie 21 7 labo1_lasers_2 lasers_1
+si cible_l1 tuile 20 6 O
+si cible_l1 tuile 20 7 O
+prisme 2 13 droite
+cible l1 16 10 l1_laser_l1
+si cible_l1 tuile 16 10 9
+panneau 19 3 l1_lasers_consigne
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,?,,,,,,,,,,,,,,},#
+#,,,,,,,,\,,,,,,/,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,,,,,,D,
+,,,,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,0,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,?,#
+#,!,,,,,,\,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+######################

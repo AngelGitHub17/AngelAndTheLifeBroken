@@ -644,9 +644,14 @@ fin_cinematique
 dialogue nx_derniers_mots
 cinematique fin_chapitre_1
 dialogue nx_noir
-sauvegarder
+groupe_retirer P_ANGEL_ANGE
+groupe_retirer P_ANGEL_DEMON
+drapeau chapitre_2
 fin_cinematique
-retour_titre""")
+chapitre 2
+attendre 160
+fin_cinematique
+aller manoir_hall chapitre2""")
 
 # --- l'arrivée -------------------------------------------------------------------
 ev("""== nx_arrivee

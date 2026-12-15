@@ -779,6 +779,13 @@ PERSOS = [
          peau=PEAU_HALEE, peau_ombre=PEAU_HALEE_OMBRE, cheveux=(196, 170, 110),
          reflet=(236, 214, 160), style="decoiffe", yeux=(70, 130, 170), haut=(56, 120, 140),
          ceinture=(118, 76, 46), pantalon=(120, 100, 80), chaussures=(80, 56, 40)),
+    # Chapitre 2 : Chaos, frère d'Angel (fiche personnages/11-chaos.md, 15/12/2026)
+    dict(nom="Chaos", info="1,90 m", taille_px=taille_px(1.90), boutons=ARGENT, doublure=(110, 50, 170),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(26, 22, 32),
+         reflet=(130, 70, 190), longueur="epaules", yeux=(22, 18, 26),
+         boucles=ARGENT, bagues=ARGENT, haut=(24, 20, 30), chemise=(30, 26, 36),
+         manteau=(20, 18, 26), manteau_bord=(140, 70, 210), pantalon=(20, 18, 26),
+         chaussures=(30, 28, 36), sourire=True),
 ]
 
 

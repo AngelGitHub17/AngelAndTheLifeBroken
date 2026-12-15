@@ -2221,6 +2221,35 @@ def fin_chapitre_1():
     return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
 
 
+def chaos_apparition():
+    """Chapitre 2 : Chaos attend dans le grand hall de la maison d'Angel (PROPOSITION).
+    Marques violettes de sa magie, aucune forme démoniaque montrée."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((30, 24, 36), (70, 50, 60), 0, H), plein)
+    # le hall : hautes fenêtres sombres, grand escalier
+    for x0 in (18, 72, 156, 210):
+        t.forme([(x0, 18), (x0 + 28, 18), (x0 + 28, 96), (x0, 96)], (40, 46, 70), contour=(110, 90, 70), ep=1.0)
+        t.trait([(x0 + 14, 18), (x0 + 14, 96)], (110, 90, 70), 1.0)
+    t.forme([(70, H), (100, 120), (156, 120), (186, H)], (80, 40, 40), contour=None)
+    rnd = random.Random(26)
+    for _ in range(14):                                  # éclats de magie du Chaos
+        x, y = rnd.randint(20, W - 20), rnd.randint(20, 150)
+        f = ellipse_pts(x, y, 2, 2, 8)
+        mm = t.forme(f, (200, 140, 255), contour=None)
+        t.lueur(f, (140, 70, 220), 6, 0.8)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    buste(t, "Chaos", "sourire", W / 2, 140)
+    vignette(t, 0.5)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=2)
+
+
+CINEMATIQUES += [
+    ("chaos_apparition", chaos_apparition, "Chapitre 2 : Chaos dans le hall de la maison d'Angel (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("fin_chapitre_1", fin_chapitre_1, "Fin du chapitre 1 (écran noir)"),
     ("chateau_nox", chateau_nox, "Le château de Nox (PROPOSITION)"),

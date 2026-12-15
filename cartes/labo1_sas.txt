@@ -1,0 +1,38 @@
+# Chapitre 2 — Laboratoire 1 — Sas : 2. Le Sas
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Sas ; 10 ; 8
+lieu: Laboratoire d'Angel — Sas
+theme labo
+ambiance poussiere
+au_chargement l1_arr_sas
+entree escalier 10 1 bas
+sortie 9 0 labo1_escalier sas
+sortie 10 0 labo1_escalier sas
+entree couloir 18 8 gauche
+sortie 19 7 labo1_couloir sas
+sortie 19 8 labo1_couloir sas
+si cible_sas tuile 18 7 O
+si cible_sas tuile 18 8 O
+prisme 3 13 droite
+cible sas 12 4 l1_laser_sas
+si cible_sas tuile 12 4 9
+panneau 2 3 l1_sas_panneau
+coffre l1_c_sas 16 3 l1_coffre_fiole Fiole d'Angel
+
+== grille
+#########,,#########
+#########,,#########
+#,,,,,,,,,,,,,,,,,,#
+#,{,,,,,,,,,,,,,c,,#
+#,,,,,,,,,,,0,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,D,
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,!,,,,,,,,\,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+####################

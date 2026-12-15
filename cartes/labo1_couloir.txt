@@ -1,0 +1,42 @@
+# Chapitre 2 — Laboratoire 1 — Couloir principal : 3. Le Couloir principal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Couloir principal ; 15 ; 6
+lieu: Laboratoire d'Angel — Couloir principal
+theme labo
+ambiance poussiere
+au_chargement l1_arr_couloir
+entree sas 1 6 droite
+sortie 0 5 labo1_sas couloir
+sortie 0 6 labo1_sas couloir
+entree serre 5 1 bas
+sortie 4 0 labo1_serre couloir
+sortie 5 0 labo1_serre couloir
+entree fioles 14 1 bas
+sortie 13 0 labo1_fioles couloir
+sortie 14 0 labo1_fioles couloir
+entree carnets 23 1 bas
+sortie 22 0 labo1_carnets couloir
+sortie 23 0 labo1_carnets couloir
+entree lasers_1 28 6 gauche
+sortie 29 5 labo1_lasers_1 couloir
+sortie 29 6 labo1_lasers_1 couloir
+entree cuves 14 10 haut
+sortie 13 11 labo1_cuves couloir
+sortie 14 11 labo1_cuves couloir
+panneau 11 2 l1_cuve_couloir
+panneau 26 2 l1_plan_mural
+rencontre 17 7 automates
+
+== grille
+####,,#######,,#######,,######
+####,,#######,,#######,,######
+#,?,,,,,?,,?,,,,,?,,?,,,,,?,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,?,,,,,,,,,,,,,,,?,,,,,,,,,,#
+,,,,,,,,,?,,,,,,,,,,,,,,,,,,,,
+,,,,,,?,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,),,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,},,,,,},,,,,,,,,},,,,,},,,#
+#############,,###############

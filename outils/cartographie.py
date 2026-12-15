@@ -62,6 +62,16 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "labo":
+        Y = {"?": "Y_CUVE", "{": "Y_MACHINE", "}": "Y_FIOLES", "!": "Y_EMETTEUR", "0": "Y_RECEPTEUR",
+             "9": "Y_RECEPTEUR_ON", "/": "Y_MIROIR_SL", "\\": "Y_MIROIR_BS", ";": "Y_CRISTAL", ")": "Y_PLANTE",
+             "~": "Y_VIDE"}
+        if c in Y: return Y[c]
+        if c in MUR:
+            if dessous in MUR or dessous in PORTES: return "Y_MUR_DESSUS"
+            return "PLAQUE" if c == "q" else "Y_MUR_FACE"
+        if c == ",":
+            return "Y_SOL_1" if variante(x, y, 3) else "Y_SOL_2"
     if theme == "chateau":
         N = {"*": "N_PIQUES_HAUT", "+": "N_PIQUES_BAS", "|": "N_TORCHE", ";": "N_STATUE", '"': "N_BARRIERE",
              "?": "N_ORBE", "{": "N_TRONE", "}": "N_CHANDELIER", ")": "N_RIDEAU", "'": "N_FORME", ".": "N_FELURE",
@@ -236,9 +246,9 @@ def lire(chemin):
     info = {"nom": os.path.basename(chemin)[:-4], "grille": g, "theme": None, "pieces": [],
             "cachettes": [], "sorties": [], "lieu": "", "titre": ""}
     for l in tete.split("\n"):
-        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ")) and not info["titre"]:
+        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2")) and not info["titre"]:
             t = l[2:].replace("Maison d'Angel — ", "")
-            t = re.sub(r"^(?:Monde \d+|Château de Nox) — [^:]+: ", "", t)
+            t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre 2) — [^:]+: ", "", t)
             if mn := re.match(r"^(\d+)\. ", t):
                 info["num"] = int(mn[1])
             info["titre"] = re.sub(r"^\d+\. ", "", t.split(" : ")[0] if "Maison" in l else t)
@@ -296,7 +306,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -404,7 +414,8 @@ def main():
                   "orages": "Monde 6 — Plateau des Orages",
                   "remparts": "Monde 7 — Bastion des Remparts",
                   "sablier": "Monde 8 — Ruines du Sablier",
-                  "chateau": "Le château de Nox (70 cartes)"}.get(prefixe, prefixe)
+                  "chateau": "Le château de Nox (70 cartes)",
+                  "labo1": "Chapitre 2 — Laboratoire 1 : sous la maison d'Angel"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

@@ -23,13 +23,15 @@ static const Fiche FICHES[PERSO_NB] = {
     [P_ANGEL_ANGE]  = { { 28, 20, 7, 4, 7 }, { "Petit sort", SORT_DEGATS, 1, 120, SORT_ANGELIQUE } },
     [P_ELIOR]       = { { 30, 14, 6, 5, 5 }, { "Bouclier", SORT_BOUCLIER, 4, 50, -1 } },
     [P_SETH]        = { { 32, 0, 7, 5, 5 }, { "Provocation", SORT_PROVOCATION, 0, 0, -1 } },
+    // Chaos (chapitre 2) : sa magie du Chaos dérègle les sorts (PROPOSITION)
+    [P_CHAOS]       = { { 30, 18, 8, 4, 8 }, { "Désordre", SORT_DEGATS_TOUS, 4, 110, -1 } },
 };
 
 const char *perso_nom(Personnage p)
 {
     static const char *const N[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior", "Elior",
-        "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant" };
+        "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant", "Chaos" };
     return (p >= 0 && p < PERSO_NB) ? N[p] : "?";
 }
 

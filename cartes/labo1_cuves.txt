@@ -1,0 +1,35 @@
+# Chapitre 2 — Laboratoire 1 — Salle des cuves : 9. La Salle des cuves
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Salle des cuves ; 12 ; 7
+lieu: Laboratoire d'Angel — Salle des cuves
+theme labo
+ambiance poussiere
+au_chargement l1_arr_cuves
+entree couloir 12 1 bas
+sortie 11 0 labo1_couloir cuves
+sortie 12 0 labo1_couloir cuves
+entree atelier 22 7 gauche
+sortie 23 6 labo1_atelier cuves
+sortie 23 7 labo1_atelier cuves
+panneau 12 13 l1_cuve_vide
+panneau 6 4 l1_cuve_etiquette
+rencontre 8 7 fioles_agitees
+rencontre 17 13 labo_mix
+
+== grille
+###########,,###########
+###########,,###########
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,?,,?,,?,,?,,?,,?,,,,#
+#,,,,,,,,,,,,,,,,,,,),,#
+#,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,,,,,
+#,,,,,,,,,,,,,,,,,,,?,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,?,,?,,?,,?,,?,,?,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,},,,},,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,?,,,,,,,},,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+########################

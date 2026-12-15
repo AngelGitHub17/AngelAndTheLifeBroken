@@ -93,7 +93,7 @@ int carte_perso_par_nom(const char *nom)
     static const char *const NOMS[] = {
         "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
-        "P_DETENU", "P_ELEVE", "P_HABITANT",
+        "P_DETENU", "P_ELEVE", "P_HABITANT", "P_CHAOS",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -212,7 +212,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "orages") ? THEME_ORAGES
                  : !strcmp(m[1], "remparts") ? THEME_REMPARTS
                  : !strcmp(m[1], "sablier") ? THEME_SABLIER
-                 : !strcmp(m[1], "chateau") ? THEME_CHATEAU : THEME_PRISON;
+                 : !strcmp(m[1], "chateau") ? THEME_CHATEAU
+                 : !strcmp(m[1], "labo") ? THEME_LABO : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {

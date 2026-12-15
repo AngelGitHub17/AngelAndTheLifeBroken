@@ -1,0 +1,30 @@
+# Chapitre 2 — Laboratoire 1 — Générateur : 13. Le Générateur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_labo1.py.
+# piece: Générateur ; 10 ; 10
+lieu: Laboratoire d'Angel — Générateur
+theme labo
+ambiance poussiere
+au_chargement l1_arr_generateur
+entree atelier 11 14 haut
+sortie 10 15 labo1_atelier generateur
+sortie 11 15 labo1_atelier generateur
+examiner 10 7 l1_generateur_ev
+rencontre 15 10 automates
+
+== grille
+######################
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,,,,,,,,,,,;,,#
+#,,,,,,,,{{{{,,,,,,,,#
+#,,,;,,,,{{{{,,,,,,,,#
+#,,,,,,,,{{{{,,,,,,,,#
+#,),,,},,,,,,,,,,,,,,#
+#,,,,,,,,,,,,;,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,;,,,,),,,,,,,,,;,,#
+#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+##########,,##########

@@ -53,6 +53,7 @@ RETOUCHES = {
     "Detenu": dict(tenue="detenu", visage="mature", coiffure="decoiffe_court"),
     "Eleve": dict(tenue="uniforme", visage="jeune", coiffure="soigne"),
     "Habitant": dict(tenue="detenu", visage="doux", coiffure="decoiffe_court"),
+    "Chaos": dict(tenue="nox", visage="mature", coiffure="epaules", regard="froid", sourire_neutre=True),
 }
 
 
