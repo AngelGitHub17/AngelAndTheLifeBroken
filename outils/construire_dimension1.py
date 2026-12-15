@@ -370,6 +370,8 @@ coeur[14, 5] = "{"; coeur[13, 5] = "n"; coeur[15, 5] = "n"
 coeur.l("si_pas d1_heraut rencontre 14 10 d1_heraut d1_apres_heraut",
         "examiner 14 5 d1_pierre_ev", "si d1_fini pnj aelle P_HABITANT 17 12 gauche parler d1_aelle_fin")
 coeur.voir(14, 6, "pierre de vent")
+coeur.l("si d1_fini tuile 17 13 Y", "si d1_fini sortie 17 13 dim2_lisiere nid")   # v0.32 : la porte de lumière
+coeur.voir(17, 13, "porte vers la dimension 2")
 coeur.piece("Cœur du Nid", 14, 12)
 
 # =============================================================================

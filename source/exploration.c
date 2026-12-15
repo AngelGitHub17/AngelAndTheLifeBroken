@@ -238,6 +238,37 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_VERRE) {         // v0.32 : la Forêt de Verre (dimension 2)
+        if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x])
+            return faisceau[y][x] == 2 ? T_J_RAYON_V : T_J_RAYON_H;
+        switch (c) {
+        case '~': return variante(x, y, 3) ? T_J_FOURRE_1 : T_J_FOURRE_2;
+        case ',': return variante(x, y, 4) ? T_J_SOL_1 : T_J_SOL_2;
+        case '.': case 'f': return T_J_SOL_FLEURS;
+        case ':': return T_J_CHEMIN;
+        case '=': return T_J_PASSAGE;
+        case 'A': return T_J_ARBRE;
+        case 'a': return T_J_ARBUSTE;
+        case 'r': return T_J_ROCHER;
+        case 'n': return T_J_CLOCHE;
+        case 'h': return T_J_HUTTE;
+        case 'l': return T_J_LANTERNE;
+        case '{': return T_J_SOCLE;
+        case '}': return T_J_ETAL;
+        case 'p': return T_J_RACINE;
+        case '!': return T_J_EMETTEUR;
+        case '0': return T_J_CIBLE;
+        case '9': return T_J_CIBLE_ON;
+        case '/': return T_J_MIROIR_SL;
+        case '\\': return T_J_MIROIR_BS;
+        case 'v': return T_J_FISSURE;
+        case 'Z': return T_J_GRANDE_CLOCHE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_J_MUR_DESSUS : T_J_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_ARCHIPEL) {      // v0.31 : l'Archipel Suspendu (dimension 1)
         switch (c) {
         case '~': {
@@ -796,7 +827,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_ARCHIPEL && (ch == '~' || ch == '%')) c = COUL(130, 180, 235);   // v0.31 : ciel
+    if (carte.theme == THEME_VERRE && ch == '~') c = COUL(40, 70, 80);                       // v0.32 : fourré
+    else if (carte.theme == THEME_VERRE && (ch == '/' || ch == '\\' || ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 120);
+    else if (carte.theme == THEME_ARCHIPEL && (ch == '~' || ch == '%')) c = COUL(130, 180, 235);   // v0.31 : ciel
     else if (carte.theme == THEME_ARCHIPEL && (ch == '=' || ch == 'x')) c = COUL(245, 245, 255);
     else if (lab && ch == '~') c = COUL(20, 30, 24);                              // v0.26 : fosse
     else if (lab && ch == '%') c = COUL(70, 150, 220);                       // v0.27 : eau
@@ -1744,7 +1777,7 @@ static bool utiliser_objet(int x, int y)
         pousser_rocher(x, y, joueur.dir);
         return true;
     }
-    if ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO) && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
+    if ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (case_de(x, y) == '/' || case_de(x, y) == '\\') && !o) {
         changer_case(x, y, case_de(x, y) == '/' ? '\\' : '/');   // le miroir pivote
         if (!script.actif) toast("Le miroir pivote");
         return true;
@@ -2100,7 +2133,7 @@ static void toucher_mini_carte(int tx, int ty)
     int i;
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
-                      || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO) && (cc == '/' || cc == '\\'))
+                      || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (cc == '/' || cc == '\\'))
                       || (rochers_actifs() && cc == '0');
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)

@@ -281,7 +281,7 @@
 
 == d1_fin_version
 [] L'Archipel Suspendu est sauvé. La porte vers la deuxième dimension, la Forêt de Verre, est ouverte.
-[] (La deuxième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] Au milieu du Nid, la porte de lumière attend. (La partie a été sauvegardée.)
 
 == d1_aelle_fin
 [Aëlle] Le vent est revenu. Les îles remontent. Je ne sais pas comment vous remercier.

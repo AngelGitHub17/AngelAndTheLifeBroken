@@ -1,0 +1,47 @@
+# Chapitre 2 — Dimension 2 — Place de Carillon : 6. La Place de Carillon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Place de Carillon ; 15 ; 21
+lieu: Forêt de Verre — Place de Carillon
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_place_ev
+entree carillon_entree 1 11 droite
+sortie 0 10 dim2_carillon_entree carillon_place
+sortie 0 11 dim2_carillon_entree carillon_place
+entree prismes 15 1 bas
+sortie 14 0 dim2_prismes carillon_place
+sortie 15 0 dim2_prismes carillon_place
+entree bois_echos 28 11 gauche
+sortie 29 10 dim2_bois_echos carillon_place
+sortie 29 11 dim2_bois_echos carillon_place
+entree fontaine 15 20 haut
+sortie 14 21 dim2_fontaine carillon_place
+sortie 15 21 dim2_fontaine carillon_place
+panneau 15 11 d2_grande_place
+pnj enfant P_HABITANT 11 13 droite parler d2_enfant
+pnj sonneuse P_HABITANT 19 9 bas parler d2_sonneuse
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,:=~~~~~~~~~~~~~~
+~~~~~~~,,n,.,,::,n,,,,,,,,,~~~
+~~~~~,h,A,,,,,::n,,,,,,h,,,n,~
+~~~~,,,,f,,a,,::n,nl,,,,,,,,,~
+~~,,,,,,,.,,nl::,,,,..,,,,nn,~
+~~,,,,,,,,A,,,::,a,,,A,,,,,,,~
+~,,,,,,,,,,,.l::,,,,,A,,,,,,,~
+,:::::::::::::::::::::::::::=,
+,=:::::::::::::Z::::::::::::=,
+~~~,,,,,,l,,,,::,,,,.,,,n,,~~~
+~~~~f,,,,,,,,.::,,,,,.,,.,,~~~
+~~~~~~,,l,,,,f::.,f,,,,,,,~~~~
+~~~~~~~l,.,,,,::,,a,,ffa,.~~~~
+~~~~~~~,,,,,,,::,,..,,,n,,~~~~
+~~~~~~~h,,nn,,::,,,,,,h,,~~~~~
+~~~~~~~~,nn.,,::,,,,,,,~~~~~~~
+~~~~~~~~,,,,l,::,,,,.~~~~~~~~~
+~~~~~~~~~ff,,,::,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

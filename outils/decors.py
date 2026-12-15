@@ -11,6 +11,7 @@ qui scintillent dans le jeu : leurs couleurs sont modifiées en direct par le je
 Produit graphismes/decors.png (bande de tuiles), decors.txt (noms T_...) et
 decors_anim.txt (couleurs animées). La conversion 256 couleurs : outils/assets.py.
 """
+import math
 import os
 import random
 from PIL import Image
@@ -173,6 +174,11 @@ NOMS = [
     "K_CIEL_1", "K_CIEL_2", "K_FALAISE", "K_ARBRE", "K_ARBUSTE", "K_ROCHER", "K_HUTTE", "K_MOULIN",
     "K_NID", "K_LANTERNE", "K_POTEAU", "K_SOCLE", "K_ETAL", "K_MUR_FACE", "K_MUR_DESSUS", "K_DALLE",
     "K_COURANT", "K_GIROUETTE",
+    # v0.32 : dimension 2, la Forêt de Verre (thème « verre »)
+    "J_SOL_1", "J_SOL_2", "J_SOL_FLEURS", "J_CHEMIN", "J_PASSAGE", "J_FOURRE_1", "J_FOURRE_2", "J_ARBRE",
+    "J_ARBUSTE", "J_ROCHER", "J_CLOCHE", "J_HUTTE", "J_LANTERNE", "J_SOCLE", "J_ETAL", "J_RACINE",
+    "J_EMETTEUR", "J_CIBLE", "J_CIBLE_ON", "J_MIROIR_SL", "J_MIROIR_BS", "J_RAYON_H", "J_RAYON_V",
+    "J_FISSURE", "J_GRANDE_CLOCHE", "J_MUR_FACE", "J_MUR_DESSUS",
 ]
 
 
@@ -2147,7 +2153,7 @@ def f_minerai(fond):
 # Préfixe des tuiles propres à chaque thème (chargées à la demande, v0.23)
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
-                    "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_"}
+                    "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_"}
 
 
 # ---------------------------------------------------------------------------
@@ -3205,6 +3211,226 @@ def k_girouette(fond):
     return t
 
 
+# --- v0.32 : la Forêt de Verre (dimension 2) -----------------------------------------------
+def j_sol(graine, fleurs=0):
+    t = Tuile()
+    g = rnd(graine)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "mousse", 2 if g.random() < 0.6 else 3)
+    for _ in range(5):
+        x, y = g.randrange(1, 15), g.randrange(1, 15)
+        t.met(x, y, "cristal", 4); t.met(x + 1, y, "cristal", 3)
+    for _ in range(fleurs):
+        x, y = g.randrange(2, 14), g.randrange(3, 14)
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+            t.met(x + dx, y + dy, "cristal", 3)
+        t.met(x, y, "violet", 4)
+    return t
+
+
+def j_chemin(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 3 if (x * 5 + y * 7 + graine) % 9 else 4)
+    for (x, y) in ((3, 4), (11, 9), (6, 13), (13, 2)):
+        t.met(x, y, "cristal", 4)
+    return t
+
+
+def j_passage():
+    t = j_chemin(3)
+    for x in range(16):
+        t.met(x, 0, "cristal", 2); t.met(x, 15, "cristal", 2)
+    return t
+
+
+def j_fourre(graine):
+    t = Tuile()
+    g = rnd(graine + 40)
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "mousse", 1)
+    for _ in range(7):
+        x, h = g.randrange(0, 15), g.randrange(6, 15)
+        for y in range(15, 15 - h, -1):
+            t.met(x, y, "cristal", 2 if y > 8 else 3)
+            if x + 1 < 16:
+                t.met(x + 1, y, "cristal", 1)
+        t.met(x, 15 - h, "cristal", 4)
+    return t
+
+
+def j_arbre(fond):
+    t = fond.copie()
+    t.rect(7, 9, 8, 15, "cristal", 2)
+    for y in range(0, 11):
+        w = 6 - abs(y - 5)
+        for x in range(8 - w - 1, 8 + w + 1):
+            t.met(x, y, "cristal", 3 if (x + y) % 3 else 4)
+    for (x, y) in ((4, 4), (11, 3), (8, 7)):
+        t.met(x, y, "violet", 3)
+    return t
+
+
+def j_arbuste(fond):
+    t = fond.copie()
+    for y in range(7, 15):
+        w = 4 - abs(y - 11) // 2
+        t.rect(8 - w, y, 7 + w, y, "cristal", 3 if y < 11 else 2)
+    t.met(7, 8, "cristal", 4)
+    return t
+
+
+def j_rocher(fond):
+    t = fond.copie()
+    for y in range(4, 15):
+        w = 5 - abs(y - 9) // 2
+        t.rect(8 - w, y, 7 + w, y, "cristal", 2 if x_pair(y) else 3)
+    t.rect(6, 5, 9, 6, "cristal", 4)
+    return t
+
+
+def x_pair(v):
+    return v % 2 == 0
+
+
+def j_cloche(fond):
+    t = fond.copie()
+    t.rect(7, 1, 8, 15, "cristal", 2)
+    for (cx, cy) in ((4, 6), (11, 4), (10, 10)):
+        for y in range(cy - 2, cy + 3):
+            w = 1 + (y - cy + 2) // 2
+            t.rect(cx - w, y, cx + w, y, "or", 3)
+        t.met(cx, cy + 3, "or", 4)
+    return t
+
+
+def j_hutte(fond):
+    t = fond.copie()
+    for y in range(2, 16):
+        w = 7 - abs(y - 9) // 2 if y > 5 else (y - 1)
+        t.rect(8 - w, y, 7 + w, y, "cristal", 3 if y < 9 else 2)
+    t.rect(6, 10, 9, 15, "violet", 1)
+    t.met(4, 8, "or", 4); t.met(11, 8, "or", 4)
+    return t
+
+
+def j_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "cristal", 2)
+    for y in range(0, 7):
+        w = 3 - abs(y - 3) // 2
+        t.rect(8 - w, y, 7 + w, y, "luciole", 3)
+    t.rect(7, 2, 8, 4, "luciole", 2 if False else 3)
+    return t
+
+
+def j_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "cristal", 2); t.rect(3, 9, 12, 10, "cristal", 3)
+    for y in range(2, 9):
+        w = 3 - abs(y - 5) // 2
+        t.rect(8 - w, y, 7 + w, y, "or", 3)
+    return t
+
+
+def j_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 15, "cristal", 2)
+    for x in range(16):
+        t.rect(x, 2, x, 6, "violet" if (x // 2) % 2 else "cristal", 3)
+    for (x, c) in ((3, "or"), (7, "cristal"), (11, "violet")):
+        t.rect(x, 9, x + 1, 11, c, 4)
+    return t
+
+
+def j_racine(fond):
+    t = fond.copie()
+    for k in range(16):
+        y = 8 + int(3 * math.sin(k / 2.5))
+        t.rect(k, y - 2, k, y + 2, "cristal", 2)
+        t.met(k, y - 2, "cristal", 3)
+    return t
+
+
+def j_emetteur(fond):
+    t = fond.copie()
+    for y in range(3, 15):
+        w = 5 - abs(y - 9) // 2
+        t.rect(8 - w, y, 7 + w, y, "cristal", 3)
+    t.rect(6, 7, 9, 10, "or", 4)
+    return t
+
+
+def j_cible(allume, fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "or" if allume else "cristal", 4 if allume else 2)
+    if allume:
+        for (x, y) in ((2, 2), (13, 3), (3, 13), (12, 12)):
+            t.met(x, y, "or", 4)
+    return t
+
+
+def j_miroir(slash, fond):
+    t = fond.copie()
+    for k in range(13):
+        x = 1 + k
+        y = (13 - k) if slash else (1 + k)
+        for e in (-1, 0, 1):
+            t.met(x + e, y, "cristal", 4 if e == 0 else 3)
+    return t
+
+
+def j_rayon(vertical, fond):
+    t = fond.copie()
+    for i in range(16):
+        x, y = (7, i) if vertical else (i, 7)
+        t.met(x, y, "or", 4)
+        x2, y2 = (8, i) if vertical else (i, 8)
+        t.met(x2, y2, "or", 3)
+    return t
+
+
+def j_fissure(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "cristal", 2)
+    for (x, y) in ((6, 3), (7, 5), (8, 7), (7, 9), (9, 11), (8, 13)):
+        t.met(x, y, "violet", 4); t.met(x + 1, y, "violet", 3)
+    return t
+
+
+def j_grande_cloche(fond):
+    t = fond.copie()
+    for y in range(1, 15):
+        w = 2 + y // 2
+        t.rect(8 - w, y, 7 + w, y, "or", 3 if y < 12 else 2)
+    t.rect(7, 0, 8, 1, "or", 4); t.rect(7, 14, 8, 15, "or", 4)
+    return t
+
+
+def j_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "cristal", 2 if (x + y // 4) % 5 else 1)
+    t.rect(0, 13, 15, 15, "mousse", 1)
+    return t
+
+
+def j_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "cristal", 3 if (x * 3 + y) % 7 else 4)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -3621,6 +3847,19 @@ def main():
     tuiles["K_LANTERNE"], tuiles["K_POTEAU"], tuiles["K_SOCLE"] = k_lanterne(KH), k_poteau(KH), k_socle(KH)
     tuiles["K_ETAL"], tuiles["K_MUR_FACE"], tuiles["K_MUR_DESSUS"] = k_etal(KH), k_mur_face(), k_mur_dessus()
     tuiles["K_DALLE"], tuiles["K_COURANT"], tuiles["K_GIROUETTE"] = k_dalle(0), k_courant(), k_girouette(KH)
+    # Forêt de Verre (dimension 2)
+    JS = j_sol(81)
+    tuiles["J_SOL_1"], tuiles["J_SOL_2"], tuiles["J_SOL_FLEURS"] = JS, j_sol(82), j_sol(83, 4)
+    tuiles["J_CHEMIN"], tuiles["J_PASSAGE"] = j_chemin(0), j_passage()
+    tuiles["J_FOURRE_1"], tuiles["J_FOURRE_2"] = j_fourre(1), j_fourre(2)
+    tuiles["J_ARBRE"], tuiles["J_ARBUSTE"], tuiles["J_ROCHER"] = j_arbre(JS), j_arbuste(JS), j_rocher(JS)
+    tuiles["J_CLOCHE"], tuiles["J_HUTTE"], tuiles["J_LANTERNE"] = j_cloche(JS), j_hutte(JS), j_lanterne(JS)
+    tuiles["J_SOCLE"], tuiles["J_ETAL"], tuiles["J_RACINE"] = j_socle(JS), j_etal(JS), j_racine(JS)
+    tuiles["J_EMETTEUR"], tuiles["J_CIBLE"], tuiles["J_CIBLE_ON"] = j_emetteur(JS), j_cible(False, JS), j_cible(True, JS)
+    tuiles["J_MIROIR_SL"], tuiles["J_MIROIR_BS"] = j_miroir(True, JS), j_miroir(False, JS)
+    tuiles["J_RAYON_H"], tuiles["J_RAYON_V"] = j_rayon(False, JS), j_rayon(True, JS)
+    tuiles["J_FISSURE"], tuiles["J_GRANDE_CLOCHE"] = j_fissure(JS), j_grande_cloche(JS)
+    tuiles["J_MUR_FACE"], tuiles["J_MUR_DESSUS"] = j_mur_face(), j_mur_dessus()
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

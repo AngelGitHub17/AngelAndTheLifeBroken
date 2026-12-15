@@ -194,3 +194,15 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
 ## Chapitre 2 — Dimension 1, l'Archipel Suspendu (v0.31)
 - **Les quatre girouettes** (Îles basses, sous le Port des Vents) : **Soren** brise le rocher (Île du Rocher), **Léo** allume le fanal (Île du Fanal), **Élina** soigne la source (Île de la Source), **Kaël** relie les portails puis on examine la girouette (Île coupée). Les quatre ensemble déploient le **grand pont** du Port vers la Spirale.
 - **Les trois courants** (Jardin des Courants, au nord des moulins) : **Elior** relève le bouclier au pupitre (Couloir des rafales), **Seth** attire l'oiseau d'ombre hors du nid (Volières), **Noam** apaise l'ombre perdue (Bosquet des ombres). Les trois ensemble ouvrent le pont de la **Porte du Nid**.
+
+## Chapitre 2 — Dimension 2, la Forêt de Verre (v0.32)
+- **Les trois mélodies.** Les leviers se comptent de gauche à droite, sous les arbres-cloches :
+  - **Bois des Échos** : cloches Do, Mi, Sol, Si ; le chant dit « Sol, Do, Si, Mi » → leviers **3, 1, 4, 2** ;
+  - **Chœur des arbres** : cloches La, Ré, Fa, Do ; le chant dit « Ré, Do, La, Fa » → leviers **2, 4, 1, 3** ;
+  - **Cœur du bois** : cloches Mi, Sol, Si, Ré ; le chant dit « Ré, Mi, Si, Sol » → leviers **4, 1, 3, 2**.
+- **Les épreuves.** Futaie lumineuse : Léo ressoude la cloche fendue (foyer). Mare de cristal : Élina soigne la source. Fourré coupé : Kaël relie les portails. Bosquet sombre : Noam apaise l'ombre. Racines profondes : Elior lève le bouclier. Nid d'échos : Seth attire l'écho.
+- **Les prismes.** Il faut faire arriver le rayon doré sur le cristal :
+  - **I** : tourner (10,14), (10,4) et (18,4) ; le miroir (6,6) ne sert à rien ;
+  - **II** : tourner (13,3), (13,13) et (5,13) ; le miroir (17,10) ne sert à rien ;
+  - **III** : tourner (3,12), (9,12), (9,5), (16,5) et (16,14) ; le miroir (12,9) ne sert à rien.
+- **La porte de la Grande Clairière** s'ouvre quand les trois mélodies ont été rejouées.

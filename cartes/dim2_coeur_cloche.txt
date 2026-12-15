@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 2 — Cœur de la Cloche : 30. Le Cœur de la Cloche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Cœur de la Cloche ; 14 ; 21
+lieu: Forêt de Verre — Cœur de la Cloche
+theme verre
+exterieur
+ambiance poussiere
+entree clocher 14 20 haut
+sortie 13 21 dim2_clocher coeur_cloche
+sortie 14 21 dim2_clocher coeur_cloche
+si_pas d2_brisure rencontre 14 10 d2_brisure d2_apres_brisure
+examiner 14 4 d2_cloche_ev
+si d2_fini pnj cristelle P_HABITANT 17 12 gauche parler d2_cristelle_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~f,,.,,,~~~~~~~~~~~~
+~~~~~~,,,,,,,,Z,,r~~~~~~~~~~
+~~~~,,,.,,,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,,,,,,,,f,f,,,,~
+~~,f,,,,,,,,,,,,,,,,,.,,,,l~
+~~l,,,,,,,,ff,,A,,,,,,,n,,.~
+~~A,,,,,,,.,,,,,,,,,,,,,,,,~
+~~,f,,,,,,,A,,,,,.,,,,,,,A,~
+~~~a,,,.,,,,,::,,,,,.,,A,,,~
+~~~~,,,a,,,,,::A,,,,f,.f,,~~
+~~~~~,,,,,,,,::f,,,n,,ff,~~~
+~~~~~~,,.,,,,::,,.,,,,f,~~~~
+~~~~~~,,,,,,,::,,,,,,,,a~~~~
+~~~~~~,,l,,,,::.,,,,,A,~~~~~
+~~~~~~,,,,,,,::,,,,,A,,~~~~~
+~~~~~~,,,A,.,::,,,.a,,~~~~~~
+~~~~~~~,A,,f,::,,r,l~~~~~~~~
+~~~~~~~~Al,,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

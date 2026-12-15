@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 2 — Chemin des prismes III : 21. Le Chemin des prismes III
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Chemin des prismes III ; 12 ; 17
+lieu: Forêt de Verre — Chemin des prismes III
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_prismes3_ev
+entree prismes_ombre 12 16 haut
+sortie 11 17 dim2_prismes_ombre prismes_3
+sortie 12 17 dim2_prismes_ombre prismes_3
+entree racines 22 9 gauche
+sortie 23 8 dim2_racines prismes_3
+sortie 23 9 dim2_racines prismes_3
+si cible_q3 tuile 22 8 :
+si cible_q3 tuile 21 8 :
+si cible_q3 tuile 22 9 :
+si cible_q3 tuile 21 9 :
+prisme 3 3 bas
+cible q3 19 14 d2_laser_q3
+si cible_q3 tuile 19 14 9
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,,,,,,f,r,,,.n,,,,~~~
+~~,!,,,,n,,,,A,,,,,,,~~~
+~~,,,,,.,,,,,,,,,,,,.~~~
+~~,,,,,,,\,,,,,,/,.,,~~~
+~~,,,,,,,,,,,,,,,,a,,,.~
+~~,,,,.,,,,,,,,,,,,,,,,~
+~~,,,,f.,,,,,,.,,,,,,~~,
+~~,,,,,,,,,,/,,,,,,,,~~,
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,l,,,,,,,~~~
+~~,/,,,,,\,a,,n,,,,,,~~~
+~~,,,,,,,,,,,,,,,,,,,~~~
+~~,,,,,,,,,,,,,,/,,0,~~~
+~~,,a.,,,,,,,,,,,,,,,~~~
+~~~~~~~~~~,::,n,,~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

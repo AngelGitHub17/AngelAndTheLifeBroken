@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 2 — Chœur des arbres : 12. Le Chœur des arbres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Chœur des arbres ; 13 ; 17
+lieu: Forêt de Verre — Chœur des arbres
+theme verre
+exterieur
+ambiance poussiere
+entree futaie 1 9 droite
+sortie 0 8 dim2_futaie choeur
+sortie 0 9 dim2_futaie choeur
+entree bois_brise 12 16 haut
+sortie 12 17 dim2_bois_brise choeur
+panneau 6 4 d2_note_la
+panneau 10 4 d2_note_re
+panneau 14 4 d2_note_fa
+panneau 18 4 d2_note_do
+enigme 2413 porte 12 16 ok d2_melodie_ok erreur d2_melodie_erreur
+si enigme_dim2_choeur tuile 12 16 O
+panneau 3 6 d2_chant_2
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,f,,,,~~~~~
+~~~~~~~~~~~~,,,,,,,,,,~~~~
+~~~~~~n,r,n,,,n,,,n,,,~~~~
+~~~~~,,,,,,,f,,,,,,,,,~~~~
+~~~{,,,,.,,,,,,,,,,,,,~~~~
+~~~,,,,,,,f,,,,,,,A,,,~~~~
+,=::::::::::::,,,,,,,,,~~~
+,=::::::::::::,,,,A,.,,,~~
+~,,,,,,,,,,,:,,,,l,,,f,,~~
+~r,,,,,,,,,,:,,,,,,,,,,,~~
+~~,,A,,,a,,,:,,,,,,,,.A,~~
+~~~~,~1~,~2~:~3~,~4~Aa.~~~
+~~~~~~~~~~~~:~~~,~~~,,~~~~
+~~~~~~~~~~~,,,,,,,,,~~~~~~
+~~~~~~~~~~~~D,,,,,,~~~~~~~
+~~~~~~~~~~~~,~~~~~~~~~~~~~

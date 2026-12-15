@@ -1,0 +1,34 @@
+# Chapitre 2 — Dimension 2 — Sentier tintant : 2. Le Sentier tintant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Sentier tintant ; 14 ; 17
+lieu: Forêt de Verre — Sentier tintant
+theme verre
+exterieur
+ambiance poussiere
+entree lisiere 1 9 droite
+sortie 0 8 dim2_lisiere sentier
+sortie 0 9 dim2_lisiere sentier
+entree clairiere 26 9 gauche
+sortie 27 8 dim2_clairiere sentier
+sortie 27 9 dim2_clairiere sentier
+rencontre 20 6 d2_eclats
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~,,,,~~~~~~~
+~~~~~~,,,~~~~~~~~,,,,,~~~~~~
+~~~~~,,,a.~~~~~~.,f,,,,~~~~~
+~~~~,,,,,.~~~~~,,,,,,,,,,,n~
+~~~,,,,,,,,a~~~A,,,,,,,,,,,~
+,==:::::,a,,,~~,,l,,:::::::,
+,==::::::::::==::::::::::::,
+~~~,,.A.,,,,,~~,Al,,,a,,,,,~
+~~~,,,,..,,A~~~~,,,.,,.,,,~~
+~~~,.,,,,,,.~~~~,,,.,,,,,,~~
+~~~,,,,,f,r~~~~~,,,,,,,,,~~~
+~~~~~~~~~~~~~~~~,,,,A,~~~~~~
+~~~~~~~~~~~~~~~~~A,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

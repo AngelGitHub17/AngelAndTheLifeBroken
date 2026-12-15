@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 2 — Racines profondes : 23. Les Racines profondes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Racines profondes ; 14 ; 17
+lieu: Forêt de Verre — Racines profondes
+theme verre
+exterieur
+ambiance poussiere
+entree racines 14 1 bas
+sortie 13 0 dim2_racines racines_profondes
+sortie 14 0 dim2_racines racines_profondes
+entree racines_nid 26 9 gauche
+sortie 27 8 dim2_racines_nid racines_profondes
+sortie 27 9 dim2_racines_nid racines_profondes
+si egide_d2eg tuile 26 8 :
+si egide_d2eg tuile 25 8 :
+si egide_d2eg tuile 26 9 :
+si egide_d2eg tuile 25 9 :
+egide d2eg 20 8 d2_egide
+rencontre 8 6 d2_echos
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~,.a,a,.,==~~~~~.,~~~~~~
+~~~~,.,,,A,,,::,,,,a.,r,,~~~
+~~~~,,,,,,,.,::,A,,n,,,n,,~~
+~~~,.,a,,,,,,::,.,,,,,a,,,~~
+~~~.l,,,,,,a,::,,,,,,,,,,,,~
+~~~f,.,,,,.al:::::::{::::~~,
+~~~,,,,,,A,,,::::::::::::~~,
+~~~,,,,.,.,,A,,n,,,,f,,,,,,~
+~~~~,.a,,,,,,,,,,,f,,,,,,,~~
+~~~~~,,,,,,,,,f,,,,,,,,a,~~~
+~~~~~~~,,,,,,,,,,f,f,,~~~~~~
+~~~~~~~~,,aa,,,,,,,,~~~~~~~~
+~~~~~~~~,,,,,,,,,A,~~~~~~~~~
+~~~~~~~~~a,,l.,,,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

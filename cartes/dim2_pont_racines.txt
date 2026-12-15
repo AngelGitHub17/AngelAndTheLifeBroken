@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 2 — Pont de racines : 4. Le Pont de racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Pont de racines ; 14 ; 15
+lieu: Forêt de Verre — Pont de racines
+theme verre
+exterieur
+ambiance poussiere
+entree clairiere 7 1 bas
+sortie 6 0 dim2_clairiere pont_racines
+sortie 7 0 dim2_clairiere pont_racines
+entree carillon_entree 26 8 gauche
+sortie 27 7 dim2_carillon_entree pont_racines
+sortie 27 8 dim2_carillon_entree pont_racines
+rencontre 21 10 d2_echos
+
+== grille
+~~~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~,:=~~~~~~~~~~~~~~~~~~~~
+~~~~.,:=~~~~~~~~~~~a,,a,~~~~
+~~~Af.::,,~~~~~~~,,,,,,,,,,~
+~~~,,,::,,l~~~~~,ran,,.,,,,~
+~~~n,,::,,,~~~~~,,,,,::::::,
+~~~af,:::::=====::::::::::=,
+~~~,,,,A,,~~~~~~~,,,,,,,,~~~
+~~~A,.Aa,,~~~~~~~~,,,,,,,~~~
+~~~,,f,n,,~~~~~~~~A,,,,,,~~~
+~~~~,,,,~~~~~~~~~~,,,,,a,~~~
+~~~~n,~~~~~~~~~~~~~,.,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

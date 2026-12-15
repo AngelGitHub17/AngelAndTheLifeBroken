@@ -1,0 +1,33 @@
+# Chapitre 2 — Dimension 2 — Fontaine de verre : 9. La Fontaine de verre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Fontaine de verre ; 13 ; 17
+lieu: Forêt de Verre — Fontaine de verre
+theme verre
+exterieur
+ambiance poussiere
+entree carillon_place 13 1 bas
+sortie 12 0 dim2_carillon_place fontaine
+sortie 13 0 dim2_carillon_place fontaine
+panneau 13 8 d2_fontaine
+coffre d2_c_fontaine 20 10 d2_coffre Éclat chantant
+pnj laveuse P_HABITANT 9 10 droite parler d2_laveuse
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~,,::,,,~~~~~~~~~
+~~~~~~~a,,,,::,,l,~~~~~~~~
+~~~~~.nf,,,,::,,,,,~~~~~~~
+~~~~n,h,,,,,::,,,,,,~~~~~~
+~~~~,,,,f,,,::an,,,,,,~~~~
+~~~~f,,,,,,,::,n.,,,,,.,,~
+~~~~,a,,,,.,:{,.nlA,,n,,,~
+~~~~.,f,,,,,::,,Af,,,,,,,~
+~~~~f,,,,,,,,,,,,,,,c,,,.~
+~~~,,,,,,,,,,,,,,f,,,,,,,~
+~~~,,,a.,naf,,,f,,.l,,,,~~
+~~~,,A,,,,,,,,,a,,.,h,~~~~
+~~~,.,,,,,,,,,,,,lA,,~~~~~
+~~~~,,na,,,,,,A,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

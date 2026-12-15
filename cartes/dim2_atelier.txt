@@ -1,0 +1,32 @@
+# Chapitre 2 — Dimension 2 — Atelier des verriers : 7. L'Atelier des verriers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Atelier des verriers ; 13 ; 17
+lieu: Forêt de Verre — Atelier des verriers
+theme verre
+exterieur
+ambiance poussiere
+entree carillon_entree 13 1 bas
+sortie 12 0 dim2_carillon_entree atelier
+sortie 13 0 dim2_carillon_entree atelier
+pnj verrier P_HABITANT 12 10 haut parler d2_verrier
+panneau 12 8 d2_atelier
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~,,::,,~~~~~~~~~~
+~~~~~~~,,,,,::,a,,~~~~~~~~
+~~~~~,,,,,,,::,,,,~~~~~~~~
+~~~~,h,,,.,,::,,,,,,h~~~~~
+~~~,,,,,a,,,::,,,.,,,,,~~~
+~~~~,,,,,,n,::,..,,,,,nA,~
+~~~~,,,,},,,}:..}..,,,..,~
+~~~~f,,,,,,,::,,,,,,,,,.l~
+~~~~,,,,,,,,,,.,,,,,,.,,,~
+~~~~,,,,,.,,,,,,,,,,,,,,,~
+~~~~,,,,,,.ln,,,,,,n,,a~~~
+~~~,,,,,,,,,,,,,,,,,,f~~~~
+~~~,.f.,,.,,,,,,,f,,~~~~~~
+~~~~,a,,A,,,,,,,,A~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

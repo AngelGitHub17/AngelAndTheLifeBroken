@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 2 — Bois des Échos : 10. Le Bois des Échos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Bois des Échos ; 13 ; 17
+lieu: Forêt de Verre — Bois des Échos
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_bois_ev
+entree carillon_place 1 9 droite
+sortie 0 8 dim2_carillon_place bois_echos
+sortie 0 9 dim2_carillon_place bois_echos
+entree futaie 24 8 gauche
+sortie 25 8 dim2_futaie bois_echos
+panneau 6 4 d2_note_do
+panneau 10 4 d2_note_mi
+panneau 14 4 d2_note_sol
+panneau 18 4 d2_note_si
+enigme 3142 porte 24 8 ok d2_melodie_ok erreur d2_melodie_erreur
+si enigme_dim2_bois_echos tuile 24 8 O
+panneau 3 6 d2_chant_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,,,,~~~~~~
+~~~,,,n,,,n,,,n,,,n,,,~~~~
+~~,,,,,,f,,,,,,,,,,,.,.~~~
+~a,{,,,,,,,,,,,,,,,,,,rl,~
+~~,,,,,,,,,A,a,,,,,,,,,,,~
+,=:::::::::::::::::::::,D,
+,==:::::::::::,,,,,,,,,,,~
+~~~~,,,,,ff,,,.,f,,,,,,a~~
+~~~~,,,,n,,,,,,,,,,,,,~~~~
+~~~~~,,,,,,,l,,,A,,,f~~~~~
+~~~~~~1~n~2~,~3~,~4~A~~~~~
+~~~~~~~~,~~~,~~~,~~~~~~~~~
+~~~~~~~~~,,,.,,,r,,a~~~~~~
+~~~~~~~~~~~~A,,,fr,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

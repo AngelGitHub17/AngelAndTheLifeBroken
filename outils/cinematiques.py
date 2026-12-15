@@ -2328,6 +2328,41 @@ def archipel_vue():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def foret_vue():
+    """Dimension 2 : la Forêt de Verre, fendue de violet (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((40, 70, 90), (120, 170, 170), 0, H), plein)
+    rnd = random.Random(12)
+    arbres = sorted(((rnd.randint(0, W), rnd.randint(20, 90), rnd.uniform(0.6, 1.3)) for _ in range(11)),
+                    key=lambda a: a[2])
+    for k, (x, cy, e) in enumerate(arbres):               # troncs de verre, du plus loin au plus proche
+        w = 3 + 5 * e
+        clair = int(150 + 70 * e)
+        t.forme([(x, cy + 10), (x + w, cy + 10), (x + w + 3, 190), (x - 3, 190)],
+                (clair - 40, clair, min(255, clair + 15)), contour=(100, 160, 180), ep=1.0)
+        for (dx, dy, r) in ((0, 0, 1.0), (-12 * e, 10, 0.7), (12 * e, 8, 0.75)):
+            t.forme(ellipse_pts(x + w / 2 + dx, cy + dy, 18 * e * r, 14 * e * r, 18),
+                    (clair - 20, min(255, clair + 25), min(255, clair + 35)), contour=(110, 170, 195), ep=1.0)
+        if k % 3 == 1:                                    # une fissure violette en zigzag
+            pts = [(x + w / 2 + (6 if j % 2 else -4), cy + 20 + j * 22) for j in range(7)]
+            t.trait(pts, (175, 85, 245), 1.8)
+            t.lueur(ellipse_pts(x + w / 2, cy + 80, 6, 50, 12), (150, 60, 220), 7, 0.6)
+    for _ in range(25):
+        x, y = rnd.randint(0, W), rnd.randint(30, 180)
+        mm = t.forme(ellipse_pts(x, y, 1.5, 1.5, 6), (255, 250, 200), contour=None)
+        sc.marquer_lueur(mm.filter(ImageFilter.MaxFilter(3)))
+    t.forme([(0, 180), (W, 180), (W, H), (0, H)], (60, 100, 80), contour=None)
+    vignette(t, 0.4)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("foret_vue", foret_vue, "Dimension 2 : la Forêt de Verre (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("chaos_controle", chaos_controle, "Dimension 1 : Nox contrôle Chaos, yeux violets (DidiKaria : violet)"),
     ("archipel_vue", archipel_vue, "Dimension 1 : l'Archipel Suspendu (PROPOSITION)"),

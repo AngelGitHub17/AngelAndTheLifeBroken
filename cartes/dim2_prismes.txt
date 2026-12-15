@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 2 — Entrée des Prismes : 16. L'Entrée des Prismes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Entrée des Prismes ; 13 ; 19
+lieu: Forêt de Verre — Entrée des Prismes
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_prismes_ev
+entree carillon_place 13 18 haut
+sortie 12 19 dim2_carillon_place prismes
+sortie 13 19 dim2_carillon_place prismes
+entree prismes_1 24 10 gauche
+sortie 25 9 dim2_prismes_1 prismes
+sortie 25 10 dim2_prismes_1 prismes
+rencontre 8 14 d2_echos
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~l.f~~~~~~,,,,.,~~~~
+~~~~~,,,,,,,AA,A,,,,,.a~~~
+~~~~,,,,,,a,,,,,,,,,,,a,~~
+~~~,,,,n,,,.,,,,a,,,,,,,~~
+~~~,,.,,,,,,,,,,,f,,A,,l~~
+~~,n,,,f,,,,,,,,.,,,f,,,~~
+~~.,,,,,.,,,,:::::::::::=,
+~~,,,,,,,,,,::::::::::::=,
+~~,,,,,,,,,,::,,,,,,.,,,~~
+~~~,,,f,,,,,::,,,,,,,,,,~~
+~~~~,,n,,,,,::,,,,a,,,,~~~
+~~~~~~.,,,,,::,l,nA,f,~~~~
+~~~~~~~~,,,,::,,,,,,,~~~~~
+~~~~~~~~,,,,::,,,.,,~~~~~~
+~~~~~~~~~,,,::,,,a~~~~~~~~
+~~~~~~~~~~,,::,.n~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 2 — Fourré coupé : 19. Le Fourré coupé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Fourré coupé ; 13 ; 19
+lieu: Forêt de Verre — Fourré coupé
+theme verre
+exterieur
+ambiance poussiere
+entree prismes_2 1 10 droite
+sortie 0 9 dim2_prismes_2 prismes_fourre
+sortie 0 10 dim2_prismes_2 prismes_fourre
+entree prismes_ombre 24 10 gauche
+sortie 25 9 dim2_prismes_ombre prismes_fourre
+sortie 25 10 dim2_prismes_ombre prismes_fourre
+si jamais_d2 tuile 13 10 :
+si jamais_d2 tuile 14 10 :
+si jamais_d2 tuile 15 10 :
+portail d2p 10 10
+portail d2p 17 10
+si portail_d2p tuile 10 10 &
+si portail_d2p tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~n~~~~~~~~~~~~~~~~~~~
+~~~~~,,.,~~~~~~~.,,,,f,~~~
+~~~A,,,,,.~~~~~~,,,.,,,~~~
+~~~,A,.,,,a,~~~~,,,,,,,,~~
+~~a,.f,,.,..n~~~A,.,,.,,.~
+~~,,,,,,,,,,,~~~,,,,,,,,,~
+,==:::::,,,,,~~~,,,,:::::,
+,==:::::l,@,,~~~,@,,:::::,
+~~~~,,,A,,,,~~~~,,,f,,,,,~
+~~~~A,,,,,,,~~~~,,,,,,,,.~
+~~~~,f,,,,,~~~~~,.,,,,A,~~
+~~~~,,,f,,,~~~~~,a..,.,~~~
+~~~~,,f,n,.~~~~~~,,,..A~~~
+~~~~,,,A,,~~~~~~~,,,.,,~~~
+~~~~~a,,~~~~~~~~~~~.,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

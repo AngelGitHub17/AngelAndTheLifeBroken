@@ -1,0 +1,41 @@
+# Chapitre 2 — Dimension 2 — Bosquet sombre : 20. Le Bosquet sombre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Bosquet sombre ; 13 ; 19
+lieu: Forêt de Verre — Bosquet sombre
+theme verre
+exterieur
+ambiance poussiere
+entree prismes_fourre 1 10 droite
+sortie 0 9 dim2_prismes_fourre prismes_ombre
+sortie 0 10 dim2_prismes_fourre prismes_ombre
+entree prismes_3 13 1 bas
+sortie 12 0 dim2_prismes_3 prismes_ombre
+sortie 13 0 dim2_prismes_3 prismes_ombre
+si ombre_d2om tuile 12 1 :
+si ombre_d2om tuile 12 2 :
+si ombre_d2om tuile 13 1 :
+si ombre_d2om tuile 13 2 :
+ombre d2om 9 9 d2_ombre
+pnj sonneur_perdu P_HABITANT 16 10 gauche parler d2_sonneur_perdu
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~aa,::~~~~~A,~~~~~
+~~~~~~~,f,f,::,.,a,,,,,,~~
+~~~~~,,,,n,,::,,f,.,,,,A,~
+~~~,,,f,A,,,::.,,,,,,,,,,~
+~~,,,r.,,,f,::,,,.,,,,.,,~
+~,,,,,l,,,,f::.,,,,.,,,,~~
+,:::::::::::::,,,,,,,,,,~~
+,:::::::::::::,,,,a,,,,~~~
+~~,,,,.,,,,,,A,,,,,,,,,~~~
+~~~a,,,,,,,,,,,,,.,,,a,~~~
+~~~~~,,,.,,,A,,a,,,,,,,~~~
+~~~~~~~,a,,,,,a,Af,,,,a~~~
+~~~~~~~,,,,,,,,,,,,,.,~~~~
+~~~~~~~~,,.A,,,l,,,,a~~~~~
+~~~~~~~~,,,,.,aAf,,~~~~~~~
+~~~~~~~~~,,A,,r,f~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

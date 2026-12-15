@@ -1,0 +1,237 @@
+# Chapitre 2 — Dimension 2 : la Forêt de Verre (30 cartes)
+# Thème validé par DidiKaria. Nox contrôle Chaos (magie violette). Le reste : PROPOSITION.
+
+== d2_arrivee
+[] De l'autre côté de la porte, une forêt entière faite de verre. Les troncs sont transparents, les feuilles tintent au moindre souffle.
+[] Mais le chant de la forêt est faux. Des fissures violettes courent dans les arbres.
+[Élina] On dirait que la forêt a mal.
+[Léo] Personne ne casse rien, d'accord ? Je dis ça pour moi aussi.
+
+== d2_chaos_1
+[] Chaos est là, entre deux arbres de verre. Ses yeux sont toujours violets.
+[Chaos] Vous êtes venus. Évidemment.
+[Elior] Tu nous as demandé de te suivre.
+[Chaos] …Moi ? Je ne me souviens pas.
+[Voix de Nox] Ici, tout se brise au bon son. J'ai fait taire la Grande Cloche. Sans elle, la forêt se fendra jusqu'à la dernière feuille.
+[] Un tintement aigu. Chaos a disparu.
+
+== d2_chaos_parle
+[Chaos] …
+
+# --- Cristelle et le village de Carillon --------------------------------------------------------
+== d2_cristelle
+[] Une petite silhouette de verre s'approche. Quand elle parle, sa voix sonne comme une clochette.
+[Cristelle] Vous n'êtes pas faits de verre. Vous faites un bruit bizarre en marchant. Bonk, bonk.
+[Kaël|sourire] C'est… la première fois qu'on nous dit ça.
+[Cristelle] Je suis Cristelle, des Sonneurs. L'homme aux yeux violets a frappé la Grande Cloche. Depuis, elle ne chante plus, et la forêt se fend.
+[Cristelle] Venez à Carillon, notre village. Le Vieux Bourdon saura quoi faire.
+
+== d2_cristelle_parle
+[Cristelle] Carillon est à l'est, après le Pont de racines. Marchez doucement, la forêt est fragile en ce moment.
+
+== d2_veilleur
+[Habitant] Des voyageurs ? Bienvenue à Carillon. Ici, on se salue en tintant. Vous… vous ne tintez pas du tout, hein.
+
+== d2_place
+[] La Place de Carillon. Au centre, une petite cloche d'or, muette.
+[] Autour, des maisons de verre aux toits arrondis. Les Sonneurs parlent tout bas, comme si un bruit trop fort pouvait tout casser.
+[Noam] Ici, le silence fait peur à tout le monde.
+
+== d2_grande_place
+[] Une petite cloche d'or. Une plaque : « Sœur de la Grande Cloche. Elle chante quand sa grande sœur chante. »
+
+== d2_enfant
+[Habitant] Avant, la forêt chantait toute la journée. Maintenant, elle craque. Ça me fait peur, la nuit.
+
+== d2_sonneuse
+[Habitante] Les trois bois du sud gardent chacun une mélodie. Si on les rejoue, la Grande Cloche pourra peut-être se réveiller.
+
+== d2_verrier
+[Habitant] Je répare les arbres fendus. Mais là, il y en a trop. Il faudrait réparer la Cloche, pas les arbres.
+
+== d2_atelier
+[] Des outils de verrier : pinces, souffleurs, moules. Un arbre miniature attend d'être réparé.
+
+== d2_bourdon
+[] Un vieux Sonneur, plus grand que les autres, est assis près de la fenêtre. Sa voix est grave et lente.
+[Bourdon] Des étrangers. Et un ami perdu, d'après Cristelle.
+[Bourdon] La Grande Cloche est au cœur de la Grande Clairière, au nord. Pour y entrer, il faut rejouer les trois mélodies des bois du sud.
+[Bourdon] Et pour atteindre la clairière, il faut suivre le Chemin des Prismes, puis descendre dans les Racines.
+[Xavier] Les mélodies d'abord, ou les prismes ?
+[Bourdon] Comme vous voulez. La forêt n'aime pas qu'on se presse. Mais elle n'aime pas non plus qu'on traîne.
+
+== d2_bourdon_parle
+[Bourdon] Trois mélodies au sud, à l'est de la place. Le Chemin des Prismes au nord. Puis les Racines, et la Grande Clairière.
+
+== d2_fontaine
+[] La Fontaine de verre. L'eau qui en coule est si claire qu'on la voit à peine.
+
+== d2_coffre
+[] Un Éclat chantant : un morceau de cristal qui vibre doucement et redonne des forces.
+
+== d2_laveuse
+[Habitante] L'eau de la fontaine ne tinte plus. D'habitude, elle fait « ling-ling ». Là, elle fait juste… « splash ».
+
+# --- Les trois mélodies -----------------------------------------------------------------------
+== d2_bois
+[] Le Bois des Échos. Quatre arbres-cloches sont alignés, et sous chacun, un levier caché dans une niche du fourré.
+[Kaël] Quatre cloches, quatre leviers… Il faut jouer une mélodie dans le bon ordre.
+
+== d2_note_do
+[] Un arbre-cloche. Quand on le touche, il chante : « Do. »
+
+== d2_note_re
+[] Un arbre-cloche. Quand on le touche, il chante : « Ré. »
+
+== d2_note_mi
+[] Un arbre-cloche. Quand on le touche, il chante : « Mi. »
+
+== d2_note_fa
+[] Un arbre-cloche. Quand on le touche, il chante : « Fa. »
+
+== d2_note_sol
+[] Un arbre-cloche. Quand on le touche, il chante : « Sol. »
+
+== d2_note_la
+[] Un arbre-cloche. Quand on le touche, il chante : « La. »
+
+== d2_note_si
+[] Un arbre-cloche. Quand on le touche, il chante : « Si. »
+
+== d2_chant_1
+[] Une petite cloche de verre posée sur un socle. Elle fredonne, encore et encore : « Sol… Do… Si… Mi… »
+
+== d2_chant_2
+[] Une petite cloche de verre posée sur un socle. Elle fredonne : « Ré… Do… La… Fa… »
+
+== d2_chant_3
+[] Une petite cloche de verre posée sur un socle. Elle fredonne, très doucement : « Ré… Mi… Si… Sol… »
+
+== d2_melodie_ok
+[] Les quatre arbres-cloches chantent ensemble. Toute la forêt autour semble respirer un peu mieux.
+[Élina|sourire] C'était joli.
+
+== d2_melodie_erreur
+[] Les arbres-cloches sonnent faux, puis se taisent. Les leviers retombent.
+
+== d2_cloche_fendue
+[] Un arbre-cloche fendu en deux. Il faudrait de la chaleur pour ressouder le verre.
+
+== d2_feu_ok
+[] La flamme de Léo chauffe le verre fendu. Les deux morceaux se ressoudent, et le fourré s'écarte à l'est.
+[Léo|sourire] Le verre, c'est juste du sable qui a eu chaud. Je l'ai lu quelque part.
+
+== d2_bois_brise
+[] Un bloc de cristal fendu, veiné de violet. La magie de Nox s'est infiltrée dans la pierre.
+
+== d2_source_ok
+[] La source de la mare se remet à couler. Le cristal autour reprend sa couleur claire, et le fourré s'ouvre à l'est.
+[Élina] Elle chante de nouveau. Vous l'entendez ?
+
+== d2_coeur_bois
+[] Le Cœur du bois. Ici, les arbres sont si vieux que leur verre est devenu doré.
+[Noam] C'est la dernière mélodie.
+
+# --- Le Chemin des Prismes ---------------------------------------------------------------------
+== d2_prismes
+[] Le Chemin des Prismes. La lumière traverse les arbres et se divise en rayons dorés.
+[Kaël] Des miroirs de cristal. Comme dans les laboratoires d'Angel.
+[Elior] Il aurait adoré cet endroit.
+
+== d2_prisme_ok
+[] Le rayon touche le cristal. Le fourré s'écarte dans un bruit de grelots.
+
+== d2_ombre_ok
+[] L'ombre perdue se calme et se glisse sous un arbre de verre. Le passage au nord s'ouvre.
+[Noam] Elle s'était cachée de la lumière. Ici, il y en a beaucoup trop.
+
+== d2_sonneur_perdu
+[Habitant] Mon ombre m'a quitté quand la Cloche s'est tue. Elle est par là… Elle tremble.
+
+== d2_prismes3
+[] Le dernier chemin des prismes. Au-delà, le sol descend vers les Racines.
+
+# --- Les Racines --------------------------------------------------------------------------------
+== d2_racines
+[] Les Racines de la forêt : d'immenses racines de verre, si épaisses qu'on marche entre elles comme dans des couloirs.
+[] Par endroits, des échos d'ombre répètent les mots qu'on prononce.
+[Soren] …Écho.
+[] « Écho… écho… cho… »
+[Soren] Je n'aime pas ça.
+
+== d2_egide_ok
+[] Des éclats de verre tombent des racines. Elior lève son bouclier, et les éclats glissent dessus sans blesser personne. Le passage s'ouvre.
+[Elior] Ça va. Avancez.
+
+== d2_provoc_ok
+[] Seth attire l'écho d'ombre loin du nid. Il le suit en répétant ses insultes, jusqu'à se perdre dans les racines.
+[Seth] Il a fini par se vexer tout seul.
+
+== d2_chaos_bague
+[] Une salle remplie de miroirs brisés. Dans chacun, un morceau de Chaos.
+[Chaos] Vous êtes encore là.
+[] Ses yeux vacillent entre le violet et le noir.
+[Chaos] Écoutez. Je n'ai pas longtemps. Il dort quand je pense très fort à autre chose.
+[Elior] Chaos ! C'est toi ?
+[Chaos] Prends ça.
+[] Il ôte une bague d'argent de son doigt et la lance à Elior.
+[Chaos] Si un jour je ne me reconnais plus… montre-la-moi. Elle me rappellera qui je suis.
+[Chaos] Et dites aux petits qu'ils se battent bien. Ne leur dites pas que c'est moi qui l'ai dit.
+[] Le violet revient d'un coup dans ses yeux.
+[Voix de Nox] Assez.
+[] Chaos se brise en mille reflets et disparaît.
+[Elior] …
+[Kaël] Elior ? Qu'est-ce qu'il t'a donné ?
+[Elior] Une bague. Et une promesse.
+[] (Elior a reçu la bague d'argent de Chaos.)
+
+# --- La Grande Clairière -------------------------------------------------------------------------
+== d2_porte_clairiere
+[] La porte de la Grande Clairière : un mur de fourré si dense que la lumière ne passe pas.
+[] Une plaque : « Je m'ouvre quand les trois bois chantent. »
+
+== d2_porte_voyants
+[] Un arbre-cloche à trois branches. Chaque branche s'allume quand une mélodie des bois du sud a été rejouée.
+
+== d2_grande
+[] La Grande Clairière. Au loin, un clocher de verre immense, fendu de haut en bas par une fissure violette.
+[Cristelle] Vous êtes arrivés jusqu'ici ! La Grande Cloche est en haut du clocher.
+[Cristelle] Je ne peux pas aller plus loin. Le silence là-haut me ferait éclater. Je vous attends.
+
+== d2_clocher
+[] Au pied du clocher, Chaos attend, appuyé contre le verre fendu.
+[Chaos] La bague ne vous servira à rien. Il ne se souvient déjà plus pourquoi il vous l'a donnée.
+[Elior] Tu mens.
+[Chaos|sourire] Peut-être. On verra bien.
+[Voix de Nox] En haut, la Brisure vous attend. Elle est née de mon silence. Elle n'aime pas le bruit.
+[Léo] Ça tombe bien. On en fait beaucoup.
+
+== d2_brisure_vaincue
+[] La Brisure se fend dans un cri aigu, puis s'effondre en poussière violette.
+
+== d2_cloche_rendue
+[] La fissure de la Grande Cloche se referme lentement. Puis elle sonne : un son immense, doux et profond.
+[] Partout dans la forêt, les arbres répondent. Les fissures violettes disparaissent une à une.
+
+== d2_chaos_fuite
+[] Une nouvelle porte de lumière s'ouvre dans le clocher. Chaos est devant.
+[Chaos] Deux dimensions. Vous êtes doués.
+[] Pendant une seconde, son regard tombe sur la bague, dans la main d'Elior.
+[Chaos] …Gardez-la bien.
+[] Il franchit la porte.
+[Xavier] La troisième dimension.
+[Elior] Il s'est souvenu. Une seconde, mais il s'est souvenu.
+
+== d2_fin_version
+[] La Forêt de Verre chante de nouveau. La porte vers la troisième dimension, le Désert des Étoiles, est ouverte.
+[] (La troisième dimension arrivera dans une prochaine version. La partie a été sauvegardée.)
+
+== d2_cloche
+[] La Grande Cloche, fendue de haut en bas. Une lueur violette bat dans la fissure.
+
+== d2_cloche_apres
+[] La Grande Cloche chante doucement. Tout le clocher vibre avec elle.
+
+== d2_cristelle_fin
+[Cristelle] La forêt chante ! Merci, les voyageurs qui font bonk.
+[Cristelle] Allez retrouver votre ami. Et revenez nous voir, un jour. On vous apprendra à tinter.

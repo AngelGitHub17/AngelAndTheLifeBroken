@@ -1,0 +1,37 @@
+# Chapitre 2 — Dimension 2 — Descente des racines : 22. La Descente des racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Descente des racines ; 13 ; 19
+lieu: Forêt de Verre — Descente des racines
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_racines_ev
+entree prismes_3 1 10 droite
+sortie 0 9 dim2_prismes_3 racines
+sortie 0 10 dim2_prismes_3 racines
+entree racines_profondes 13 18 haut
+sortie 12 19 dim2_racines_profondes racines
+sortie 13 19 dim2_racines_profondes racines
+rencontre 18 6 d2_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,n,,~~~~~~~~~~~
+~~~~~~~~~f,.,,.,,~~~~~~~~~
+~~~~~~~~~,af,,,,,,~~~~~~~~
+~~~~~~~~a,,.,,.,,,,,~~~~~~
+~~~~~~~~.,,,,,,,.,,,.~~~~~
+~~~~~~p,a,f,a,,,,,,p,,~~~~
+~~~~.r,,,.l,,,,,,,,,,,A~~~
+~~~,,..A,,,,,,,a,,,,,,,~~~
+,=::::::::::::,,,,,,,,,~~~
+,=::::::::::::a,,,,,,,,n~~
+~~,,,,,,,,f,::,r,,,r,.rr~~
+~~.A,,,f,,,,::,,,.,,,,,,~~
+~~~,.,p,n,,f::l,,,,pf,,,~~
+~~~,,,f,,.,,::,,,,,,,A,,~~
+~~~~,,,,,,,,::,,,,,,,,,n~~
+~~~~~,,,a,,,::,,r,,.ff,,~~
+~~~~~~~,,f,~==~~~,,,,a~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

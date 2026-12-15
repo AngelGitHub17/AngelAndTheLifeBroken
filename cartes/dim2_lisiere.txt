@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 2 — Lisière de verre : 1. La Lisière de verre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Lisière de verre ; 13 ; 19
+lieu: Forêt de Verre — Lisière de verre
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_arrivee
+entree sentier 24 10 gauche
+sortie 25 9 dim2_sentier lisiere
+sortie 25 10 dim2_sentier lisiere
+entree nid 13 10 haut
+si_pas d2_arrivee_vue pnj chaos P_CHAOS 13 5 bas parler d2_chaos_parle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,.,r,~~~~~~~~~~~
+~~~~~~~~~f,,l.A,~~~~~~~~~~
+~~~~~~~~,,a,,r,,,,~~~~~~~~
+~~~~~~~,,,,A,,,,,r,~~~~~~~
+~~~~~~~,,,,,,,,A.,f,,~~~~~
+~~~~~~r,,,,,,,,,,,,,,f~~~~
+~~~~~,,,,,fr,.,,,,,.,,,~~~
+~~~.,f,,f,,,,,,A,,,,,,,,~~
+~~n,,,,l,,,,,:::::::::::=,
+~~,.,,,,,l,f,:::::::::::=,
+~~a,,,,l,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,.,,,.,,~
+~~~,f,,,,,,.A,..,,,,.,,,a~
+~~~f.,,,,,.,,,laa,,,,r,,,~
+~~~~a,r,,,,,r,,r,,,.a,.,~~
+~~~~~,,,,,,,A,,,f,,,,,,~~~
+~~~~~~,,,,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

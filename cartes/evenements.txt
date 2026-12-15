@@ -4058,185 +4058,6 @@ sauvegarder
 dialogue l4_fin_version
 # === fin du monde 13 (généré) ===
 
-# === Monde 20 : Dimension 1 (généré par outils/construire_dimension1.py) ===
-== d1_arrivee
-sort P_CHAOS violet
-si_pas d1_chaos_parti
-attendre 20
-cinematique archipel_vue
-dialogue d1_arrivee
-fin_cinematique
-dialogue d1_chaos_1
-cinematique chaos_controle
-dialogue d1_chaos_controle
-fin_cinematique
-dialogue d1_chaos_2
-flash
-cacher chaos
-drapeau d1_chaos_parti
-secousse 20
-dialogue d1_apres
-sauvegarder
-
-== d1_belvedere_ev
-si_pas d1_aelle_vue
-attendre 10
-dialogue d1_aelle_rencontre
-drapeau d1_aelle_vue
-
-== d1_place_ev
-si_pas d1_place_vue
-attendre 10
-dialogue d1_place
-drapeau d1_place_vue
-
-== d1_doyenne_ev
-si_pas d1_doyenne_vue
-attendre 10
-dialogue d1_doyenne
-drapeau d1_doyenne_vue
-
-== d1_brume_ev
-si_pas d1_brume_vue
-attendre 10
-dialogue d1_brume
-drapeau d1_brume_vue
-
-== d1_courants_ev
-si_pas d1_courants_vus
-attendre 10
-dialogue d1_courants
-drapeau d1_courants_vus
-
-== d1_g_roc
-arreter_si girouette_roc
-flash
-drapeau girouette_roc
-dialogue d1_girouette_roc
-arreter_si_moins girouette_ 4
-arreter_si girouettes_ok
-drapeau girouettes_ok
-secousse 12
-dialogue d1_girouettes_ok
-
-== d1_g_feu
-arreter_si girouette_feu
-flash
-drapeau girouette_feu
-dialogue d1_girouette_feu
-arreter_si_moins girouette_ 4
-arreter_si girouettes_ok
-drapeau girouettes_ok
-secousse 12
-dialogue d1_girouettes_ok
-
-== d1_g_source
-arreter_si girouette_source
-flash
-drapeau girouette_source
-dialogue d1_girouette_source
-arreter_si_moins girouette_ 4
-arreter_si girouettes_ok
-drapeau girouettes_ok
-secousse 12
-dialogue d1_girouettes_ok
-
-== d1_g_portail
-arreter_si girouette_portail
-flash
-drapeau girouette_portail
-dialogue d1_girouette_portail
-arreter_si_moins girouette_ 4
-arreter_si girouettes_ok
-drapeau girouettes_ok
-secousse 12
-dialogue d1_girouettes_ok
-
-== d1_c_egide
-flash
-tuile 14 9 =
-tuile 14 10 =
-tuile 14 11 =
-drapeau courant_egide
-dialogue d1_courant_egide
-arreter_si_moins courant_ 3
-arreter_si courants_ok
-drapeau courants_ok
-dialogue d1_courants_ok
-
-== d1_c_provoc
-flash
-tuile 16 10 =
-tuile 17 10 =
-drapeau courant_provoc
-dialogue d1_courant_provoc
-arreter_si_moins courant_ 3
-arreter_si courants_ok
-drapeau courants_ok
-dialogue d1_courants_ok
-
-== d1_c_ombre
-flash
-tuile 13 7 =
-tuile 13 8 =
-drapeau courant_ombre
-dialogue d1_courant_ombre
-arreter_si_moins courant_ 3
-arreter_si courants_ok
-drapeau courants_ok
-dialogue d1_courants_ok
-
-== d1_sommet_ev
-sort P_CHAOS violet
-si_pas d1_sommet_vu
-attendre 10
-dialogue d1_sommet
-cacher chaos
-drapeau d1_sommet_vu
-
-== d1_spirale_ev
-si_pas d1_spirale_vue
-attendre 10
-dialogue d1_spirale
-drapeau d1_spirale_vue
-
-== d1_corniche_ev
-sort P_CHAOS violet
-si_pas d1_corniche_vu
-attendre 10
-dialogue d1_corniche
-flash
-cacher chaos
-drapeau d1_corniche_vu
-
-== d1_parvis_ev
-si_pas d1_parvis_vu
-attendre 10
-dialogue d1_parvis
-drapeau d1_parvis_vu
-
-== d1_sanct_ev
-sort P_CHAOS violet
-si_pas d1_sanct_vu
-attendre 10
-dialogue d1_sanct
-drapeau d1_sanct_vu
-
-== d1_apres_heraut
-drapeau d1_heraut
-dialogue d1_heraut_vaincu
-dialogue d1_pierre_rendue
-flash
-secousse 20
-dialogue d1_chaos_fuite
-drapeau d1_fini
-sauvegarder
-dialogue d1_fin_version
-
-== d1_pierre_ev
-dialogue_selon d1_fini d1_pierre_apres d1_pierre
-# === fin du monde 20 (généré) ===
-
 # === Monde 14 : Laboratoire 5 (généré par outils/construire_labo5.py) ===
 == l5_arr_sas
 si_pas vu_labo5_sas
@@ -4456,3 +4277,344 @@ arreter_si_pas choix_d1go
 flash
 aller dim1_porte machine
 # === fin du monde 14 (généré) ===
+
+# === Monde 20 : Dimension 1 (généré par outils/construire_dimension1.py) ===
+== d1_arrivee
+sort P_CHAOS violet
+si_pas d1_chaos_parti
+attendre 20
+cinematique archipel_vue
+dialogue d1_arrivee
+fin_cinematique
+dialogue d1_chaos_1
+cinematique chaos_controle
+dialogue d1_chaos_controle
+fin_cinematique
+dialogue d1_chaos_2
+flash
+cacher chaos
+drapeau d1_chaos_parti
+secousse 20
+dialogue d1_apres
+sauvegarder
+
+== d1_belvedere_ev
+si_pas d1_aelle_vue
+attendre 10
+dialogue d1_aelle_rencontre
+drapeau d1_aelle_vue
+
+== d1_place_ev
+si_pas d1_place_vue
+attendre 10
+dialogue d1_place
+drapeau d1_place_vue
+
+== d1_doyenne_ev
+si_pas d1_doyenne_vue
+attendre 10
+dialogue d1_doyenne
+drapeau d1_doyenne_vue
+
+== d1_brume_ev
+si_pas d1_brume_vue
+attendre 10
+dialogue d1_brume
+drapeau d1_brume_vue
+
+== d1_courants_ev
+si_pas d1_courants_vus
+attendre 10
+dialogue d1_courants
+drapeau d1_courants_vus
+
+== d1_g_roc
+arreter_si girouette_roc
+flash
+drapeau girouette_roc
+dialogue d1_girouette_roc
+arreter_si_moins girouette_ 4
+arreter_si girouettes_ok
+drapeau girouettes_ok
+secousse 12
+dialogue d1_girouettes_ok
+
+== d1_g_feu
+arreter_si girouette_feu
+flash
+drapeau girouette_feu
+dialogue d1_girouette_feu
+arreter_si_moins girouette_ 4
+arreter_si girouettes_ok
+drapeau girouettes_ok
+secousse 12
+dialogue d1_girouettes_ok
+
+== d1_g_source
+arreter_si girouette_source
+flash
+drapeau girouette_source
+dialogue d1_girouette_source
+arreter_si_moins girouette_ 4
+arreter_si girouettes_ok
+drapeau girouettes_ok
+secousse 12
+dialogue d1_girouettes_ok
+
+== d1_g_portail
+arreter_si girouette_portail
+flash
+drapeau girouette_portail
+dialogue d1_girouette_portail
+arreter_si_moins girouette_ 4
+arreter_si girouettes_ok
+drapeau girouettes_ok
+secousse 12
+dialogue d1_girouettes_ok
+
+== d1_c_egide
+flash
+tuile 14 9 =
+tuile 14 10 =
+tuile 14 11 =
+drapeau courant_egide
+dialogue d1_courant_egide
+arreter_si_moins courant_ 3
+arreter_si courants_ok
+drapeau courants_ok
+dialogue d1_courants_ok
+
+== d1_c_provoc
+flash
+tuile 16 10 =
+tuile 17 10 =
+drapeau courant_provoc
+dialogue d1_courant_provoc
+arreter_si_moins courant_ 3
+arreter_si courants_ok
+drapeau courants_ok
+dialogue d1_courants_ok
+
+== d1_c_ombre
+flash
+tuile 13 7 =
+tuile 13 8 =
+drapeau courant_ombre
+dialogue d1_courant_ombre
+arreter_si_moins courant_ 3
+arreter_si courants_ok
+drapeau courants_ok
+dialogue d1_courants_ok
+
+== d1_sommet_ev
+sort P_CHAOS violet
+si_pas d1_sommet_vu
+attendre 10
+dialogue d1_sommet
+cacher chaos
+drapeau d1_sommet_vu
+
+== d1_spirale_ev
+si_pas d1_spirale_vue
+attendre 10
+dialogue d1_spirale
+drapeau d1_spirale_vue
+
+== d1_corniche_ev
+sort P_CHAOS violet
+si_pas d1_corniche_vu
+attendre 10
+dialogue d1_corniche
+flash
+cacher chaos
+drapeau d1_corniche_vu
+
+== d1_parvis_ev
+si_pas d1_parvis_vu
+attendre 10
+dialogue d1_parvis
+drapeau d1_parvis_vu
+
+== d1_sanct_ev
+sort P_CHAOS violet
+si_pas d1_sanct_vu
+attendre 10
+dialogue d1_sanct
+drapeau d1_sanct_vu
+
+== d1_apres_heraut
+drapeau d1_heraut
+dialogue d1_heraut_vaincu
+dialogue d1_pierre_rendue
+flash
+secousse 20
+dialogue d1_chaos_fuite
+drapeau d1_fini
+sauvegarder
+dialogue d1_fin_version
+
+== d1_pierre_ev
+dialogue_selon d1_fini d1_pierre_apres d1_pierre
+# === fin du monde 20 (généré) ===
+
+# === Monde 21 : Dimension 2 (généré par outils/construire_dimension2.py) ===
+== d2_arrivee
+sort P_CHAOS violet
+si_pas d2_arrivee_vue
+attendre 20
+cinematique foret_vue
+dialogue d2_arrivee
+fin_cinematique
+dialogue d2_chaos_1
+flash
+cacher chaos
+drapeau d2_arrivee_vue
+sauvegarder
+
+== d2_clairiere_ev
+si_pas vu_d2_clairiere_ev
+attendre 10
+dialogue d2_cristelle
+drapeau vu_d2_clairiere_ev
+
+== d2_place_ev
+si_pas vu_d2_place_ev
+attendre 10
+dialogue d2_place
+drapeau vu_d2_place_ev
+
+== d2_bourdon_ev
+si_pas vu_d2_bourdon_ev
+attendre 10
+dialogue d2_bourdon
+drapeau vu_d2_bourdon_ev
+
+== d2_bois_ev
+si_pas vu_d2_bois_ev
+attendre 10
+dialogue d2_bois
+drapeau vu_d2_bois_ev
+
+== d2_coeur_bois_ev
+si_pas vu_d2_coeur_bois_ev
+attendre 10
+dialogue d2_coeur_bois
+drapeau vu_d2_coeur_bois_ev
+
+== d2_prismes_ev
+si_pas vu_d2_prismes_ev
+attendre 10
+dialogue d2_prismes
+drapeau vu_d2_prismes_ev
+
+== d2_prismes3_ev
+si_pas vu_d2_prismes3_ev
+attendre 10
+dialogue d2_prismes3
+drapeau vu_d2_prismes3_ev
+
+== d2_racines_ev
+si_pas vu_d2_racines_ev
+attendre 10
+dialogue d2_racines
+drapeau vu_d2_racines_ev
+
+== d2_grande_ev
+si_pas vu_d2_grande_ev
+attendre 10
+dialogue d2_grande
+drapeau vu_d2_grande_ev
+
+== d2_clocher_ev
+sort P_CHAOS violet
+si_pas vu_d2_clocher_ev
+attendre 10
+dialogue d2_clocher
+drapeau vu_d2_clocher_ev
+
+== d2_chaos_ev
+sort P_CHAOS violet
+si_pas d2_bague
+attendre 10
+dialogue d2_chaos_bague
+cacher chaos
+drapeau d2_bague
+
+== d2_apres_brisure
+drapeau d2_brisure
+dialogue d2_brisure_vaincue
+dialogue d2_cloche_rendue
+flash
+secousse 20
+dialogue d2_chaos_fuite
+drapeau d2_fini
+sauvegarder
+dialogue d2_fin_version
+
+== d2_cloche_ev
+dialogue_selon d2_fini d2_cloche_apres d2_cloche
+
+== d2_feu
+flash
+tuile 24 8 :
+tuile 23 8 :
+tuile 24 9 :
+tuile 23 9 :
+dialogue d2_feu_ok
+
+== d2_source
+flash
+tuile 24 8 :
+tuile 23 8 :
+tuile 24 9 :
+tuile 23 9 :
+dialogue d2_source_ok
+
+== d2_ombre
+flash
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+dialogue d2_ombre_ok
+
+== d2_egide
+flash
+tuile 26 8 :
+tuile 25 8 :
+tuile 26 9 :
+tuile 25 9 :
+dialogue d2_egide_ok
+
+== d2_provoc
+flash
+tuile 12 18 :
+tuile 12 17 :
+tuile 13 18 :
+tuile 13 17 :
+dialogue d2_provoc_ok
+
+== d2_laser_q1
+tuile 22 8 :
+tuile 21 8 :
+tuile 22 9 :
+tuile 21 9 :
+flash
+dialogue d2_prisme_ok
+
+== d2_laser_q2
+tuile 22 8 :
+tuile 21 8 :
+tuile 22 9 :
+tuile 21 9 :
+flash
+dialogue d2_prisme_ok
+
+== d2_laser_q3
+tuile 22 8 :
+tuile 21 8 :
+tuile 22 9 :
+tuile 21 9 :
+flash
+dialogue d2_prisme_ok
+# === fin du monde 21 (généré) ===

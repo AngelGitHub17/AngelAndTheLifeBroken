@@ -1,0 +1,42 @@
+# Chapitre 2 — Dimension 2 — Entrée de Carillon : 5. L'Entrée de Carillon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Entrée de Carillon ; 13 ; 19
+lieu: Forêt de Verre — Entrée de Carillon
+theme verre
+exterieur
+ambiance poussiere
+entree pont_racines 1 10 droite
+sortie 0 9 dim2_pont_racines carillon_entree
+sortie 0 10 dim2_pont_racines carillon_entree
+entree carillon_place 24 10 gauche
+sortie 25 9 dim2_carillon_place carillon_entree
+sortie 25 10 dim2_carillon_place carillon_entree
+entree bourdon 13 1 bas
+sortie 12 0 dim2_bourdon carillon_entree
+sortie 13 0 dim2_bourdon carillon_entree
+entree atelier 13 18 haut
+sortie 12 19 dim2_atelier carillon_entree
+sortie 13 19 dim2_atelier carillon_entree
+pnj veilleur P_HABITANT 15 11 gauche parler d2_veilleur
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~,n~~~~==~,n,,,,~~~~~
+~~~~,l,,,af,::,,,,,nn,~~~~
+~~~.l,h,.,,,::,,,,,h,,,~~~
+~~,,,,,,,,a,::,,,,,,,,,,~~
+~~n,,,,,,,,f::.n,,,,,,,,~~
+~~~,,,,,,,,l::,n,,,,,,,,~~
+,==::::::::::::::::::::::,
+,==::::::::::::::::::::::,
+~~~,,,,,,,,,::,,,,,,,,,,,~
+~~~n,,.,,.f,::,,,..,,,,,~~
+~~~~,,,,,f,,::,,,a,,,,~~~~
+~~~~~,h,,.n,::,n,,,nl~~~~~
+~~~~~~~,,.l,::,,,,n,~~~~~~
+~~~~~~~~,,,,::,,.,,~~~~~~~
+~~~~~~~~~,n,::,,A,,~~~~~~~
+~~~~~~~~~~l,::,,l,~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,39 @@
+# Chapitre 2 — Dimension 2 — Cœur du bois : 15. Le Cœur du bois
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Cœur du bois ; 13 ; 17
+lieu: Forêt de Verre — Cœur du bois
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_coeur_bois_ev
+entree mare 1 9 droite
+sortie 0 8 dim2_mare coeur_bois
+sortie 0 9 dim2_mare coeur_bois
+panneau 6 4 d2_note_mi
+panneau 10 4 d2_note_sol
+panneau 14 4 d2_note_si
+panneau 18 4 d2_note_re
+enigme 4132 porte 22 6 ok d2_melodie_ok erreur d2_melodie_erreur
+si enigme_dim2_coeur_bois tuile 22 6 O
+panneau 3 6 d2_chant_3
+coffre d2_c_coeur 22 5 d2_coffre Éclat chantant
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~a,,A,~~~~~~
+~~~~~~~~~,,,.,,,f,,,A,~~~~
+~~~~~~n,,,n,,,n,r,n,,,~~~~
+~~~~~~,,,,,,,,,,,,,,a~c~~~
+~~~{~,,,,,,,,,,,,,,,.~D~~~
+~~~,,,,,,,,,,,,,,,,,,,,~~~
+,:::::::::::::,.,,,,,,~~~~
+,:::::::::::::,,,,,,,,A~~~
+~,,,,,,,,.,,,,a,,,,,a,,~~~
+~,,,,,,,,,,,,,,,,,,,,l,,~~
+~~,,,,,,f,,,A,,,,,,,,,,,~~
+~~~~~~1~,~2~,~3~r~4~a,,,~~
+~~~~~~~~~~~~,~~~f~~~,,,~~~
+~~~~~~~~~~,a,rf,,,,,f~~~~~
+~~~~~~~~~~~~~,,.~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -26,4 +26,5 @@ Fiche du personnage : `personnages/11-chaos.md`.
 - **v0.30** : le **laboratoire n° 5** sous la Place des Cadrans (15 cartes, `conception/labo5.md`) : la machine se réveille. DidiKaria a aussi demandé de « garnir vraiment les labos de détail » : les cinq laboratoires sont maintenant meublés.
 - Réponses de DidiKaria (15/12/2026) : la magie de Nox est **violette** ; Nox contrôle Chaos avec **ses propres pouvoirs** ; les thèmes des cinq dimensions sont validés (Archipel Suspendu, Forêt de Verre, Désert des Étoiles, Pays Géant, Seuil Blanc).
 - **v0.31** : la **dimension 1, l'Archipel Suspendu** (30 cartes, `conception/dimension1.md`).
-- À venir : les dimensions 2 à 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).
+- **v0.32** : la **dimension 2, la Forêt de Verre** (30 cartes, `conception/dimension2.md`).
+- À venir : les dimensions 3 à 5 (15 cartes chacun), la machine, puis les 5 dimensions (30 cartes chacune).

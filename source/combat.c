@@ -133,6 +133,10 @@ static const TypeEnnemi ENNEMIS[] = {
     { "plume_ombre", "Plume d'ombre", 70, 25, 8, 16, 42, 1, COUL(70, 40, 110), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
     { "rafale_ombre", "Rafale d'ombre", 96, 26, 12, 12, 46, 4, COUL(90, 60, 140), COUL(220, 180, 255), M_ONDE | M_ORBE, true },
     { "heraut", "Le Héraut d'ombre", 720, 29, 14, 11, 560, 14, COUL(60, 30, 100), COUL(190, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 2 — Dimension 2, la Forêt de Verre (v0.32) : formes d'ombre nées de la magie de Nox
+    { "eclat_ombre", "Éclat d'ombre", 78, 28, 9, 17, 48, 1, COUL(80, 40, 120), COUL(210, 160, 255), M_PIQUE | M_RUEE, false },
+    { "echo_ombre", "Écho d'ombre", 108, 29, 13, 12, 52, 4, COUL(70, 50, 120), COUL(180, 200, 255), M_ONDE | M_ORBE, true },
+    { "brisure", "La Brisure", 820, 32, 15, 12, 640, 14, COUL(70, 30, 110), COUL(220, 170, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -248,6 +252,11 @@ static const Groupe GROUPES[] = {
     { "d1_rafales", { "rafale_ombre", "rafale_ombre", NULL }, false },
     { "d1_mix", { "rafale_ombre", "plume_ombre", "plume_ombre" }, false },
     { "d1_heraut", { "rafale_ombre", "heraut", "rafale_ombre" }, true },
+    // v0.32 : dimension 2
+    { "d2_eclats", { "eclat_ombre", "eclat_ombre", "eclat_ombre" }, false },
+    { "d2_echos", { "echo_ombre", "echo_ombre", NULL }, false },
+    { "d2_mix", { "echo_ombre", "eclat_ombre", "plume_ombre" }, false },
+    { "d2_brisure", { "echo_ombre", "brisure", "echo_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -272,6 +281,7 @@ static const ObjetCombat OBJETS[] = {
     { "Datte dorée", 40, 0, false, false },       // v0.23 : Ruines du Sablier
     { "Fiole d'Angel", 30, 8, false, false },     // v0.26 : laboratoire d'Angel
     { "Plume de vent", 50, 12, false, false },    // v0.31 : Archipel Suspendu
+    { "Éclat chantant", 60, 14, false, false },   // v0.32 : Forêt de Verre
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

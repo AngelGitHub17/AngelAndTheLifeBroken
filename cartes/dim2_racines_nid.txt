@@ -1,0 +1,40 @@
+# Chapitre 2 — Dimension 2 — Nid d'échos : 24. Le Nid d'échos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Nid d'échos ; 13 ; 19
+lieu: Forêt de Verre — Nid d'échos
+theme verre
+exterieur
+ambiance poussiere
+entree racines_profondes 1 10 droite
+sortie 0 9 dim2_racines_profondes racines_nid
+sortie 0 10 dim2_racines_profondes racines_nid
+entree racines_chaos 13 18 haut
+sortie 12 19 dim2_racines_chaos racines_nid
+sortie 13 19 dim2_racines_chaos racines_nid
+si provoc_d2pv tuile 12 18 :
+si provoc_d2pv tuile 12 17 :
+si provoc_d2pv tuile 13 18 :
+si provoc_d2pv tuile 13 17 :
+provoc d2pv 12 14 d2_provoc
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,.,,,,~~~~~~~~~~~~
+~~~~~~~,,l,,,.,~~~~~~~~~~~
+~~~~~~,,,a,,,,,rf~~~~~~~~~
+~~~~~.,,.,,af,A,,al,,,,~~~
+~~~~r,f,Af,fA,,,,f,,,,a,,~
+~~~r,,,,,,A.,,,,,,lr,,,,n~
+~~~,,r,A,.,,,,,,,,,,,,,,,~
+,==:::::::::::r,,,,,,,,,,~
+,==:::::::::::,,,,n.,,,.,~
+~~~~,la,,,,.::,.,,,,,,,n,~
+~~~~~A,,,,,,::,,,,,,,,,,~~
+~~~~~a,,,,,,::,,,,,,,,,l~~
+~~~~~,,,,,,,n:.,,f,,n,,~~~
+~~~~~a,,,A,,::,.,,,,,,~~~~
+~~~~~A,.,A,,::,,,.f~~~~~~~
+~~~~~~,A,,,,~~,~~~~~~~~~~~
+~~~~~~,,a.,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

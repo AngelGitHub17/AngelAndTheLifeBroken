@@ -1,0 +1,35 @@
+# Chapitre 2 — Dimension 2 — Pied du clocher : 29. Le Pied du clocher
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
+# piece: Pied du clocher ; 12 ; 17
+lieu: Forêt de Verre — Pied du clocher
+theme verre
+exterieur
+ambiance poussiere
+au_chargement d2_clocher_ev
+entree grande_clairiere 12 16 haut
+sortie 11 17 dim2_grande_clairiere clocher
+sortie 12 17 dim2_grande_clairiere clocher
+entree coeur_cloche 12 1 bas
+sortie 11 0 dim2_coeur_cloche clocher
+sortie 12 0 dim2_coeur_cloche clocher
+si_pas d2_fini pnj chaos P_CHAOS 15 7 gauche parler d2_chaos_parle
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~.,,,a,::,,,~~~~~~~~
+~~~,,,,,,,,::,.,,~~~~~~~
+~~~,A,,,f,,::,,..,.~~~~~
+~~~,,,,n,l,::,,,,.,.,l~~
+~~~,n,,,,,,::.,,,,,.,,a~
+~~~~,,f,.,,::,,,,.,,,,,~
+~~~~.,,,,,,::,,,,,,,,,,~
+~~~~~,,,,,,::,,,A,,,,,,~
+~~~~,la,,.,::,.,,,,,,f~~
+~~~~,,,,,,,::,,,.,,,~~~~
+~~~~f,.,.,,::,.,,,,~~~~~
+~~~~A,,,,,,::,,A,a~~~~~~
+~~~~~.,,,,,::,,,n~~~~~~~
+~~~~~~~~~,,::,~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~
