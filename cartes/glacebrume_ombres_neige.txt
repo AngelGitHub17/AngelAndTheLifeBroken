@@ -1,0 +1,43 @@
+# Chapitre 3 — Monde 2 — Ombres dans la neige : 19. Les Ombres dans la neige
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Ombres dans la neige ; 13 ; 19
+lieu: Glacebrume — Ombres dans la neige
+theme glace
+exterieur
+ambiance neige
+entree arche_givre 13 1 bas
+sortie 12 0 glacebrume_arche_givre ombres_neige
+sortie 13 0 glacebrume_arche_givre ombres_neige
+entree glissades_2 1 10 droite
+sortie 0 9 glacebrume_glissades_2 ombres_neige
+sortie 0 10 glacebrume_glissades_2 ombres_neige
+entree blizzard 24 10 gauche
+sortie 25 9 glacebrume_blizzard ombres_neige
+sortie 25 10 glacebrume_blizzard ombres_neige
+si ombre_glom tuile 24 9 =
+si ombre_glom tuile 23 9 =
+si ombre_glom tuile 24 10 =
+si ombre_glom tuile 23 10 =
+ombre glom 9 9 gl_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~,,,A,,==~~~~~~~~~~~~
+~~~~~,rf.,W,::,~~~~~~~~~~~
+~~~~~..,,,.,::,,arW,~~~~~~
+~~~~,,,,.,,A::,,,,,r.,~~~~
+~~~~,,.,a,,.::,,f,,n,a,~~~
+~~~~~arf,,,.::,,,,.,,,,~~~
+~~~~~.,,,,,,::,,,,,,.,,,~~
+,===:::::::::::::::::::~~,
+,===:::::::::::::::::::~~,
+~~~,,,n,,,,,,,,n,,,,f,,,,~
+~~~,,,,,.,,,,,,,W.fn,,W,,~
+~~~,,.A.,,,,,,,,G,,,A..,,~
+~~~~,.,,,,,,,,,,,W,,,,.,~~
+~~~~,,,,,W.,,,,f,,,~~~~~~~
+~~~~~~...,,,,G,,G~~~~~~~~~
+~~~~~~~,G,,,,,,,~~~~~~~~~~
+~~~~~~~~~,,,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

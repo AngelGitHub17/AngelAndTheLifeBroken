@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 2 — Blizzard : 21. Le Blizzard
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Blizzard ; 14 ; 17
+lieu: Glacebrume — Blizzard
+theme glace
+exterieur
+ambiance neige
+entree ombres_neige 1 9 droite
+sortie 0 8 glacebrume_ombres_neige blizzard
+sortie 0 9 glacebrume_ombres_neige blizzard
+entree sentinelles 26 9 gauche
+sortie 27 8 glacebrume_sentinelles blizzard
+sortie 27 9 glacebrume_sentinelles blizzard
+si egide_gleg tuile 26 8 =
+si egide_gleg tuile 25 8 =
+si egide_gleg tuile 26 9 =
+si egide_gleg tuile 25 9 =
+egide gleg 18 9 gl_egide
+rencontre 8 6 gl_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,.~~~~~~~~~~~
+~~~~~~~~~~~,,,,fWa,~~~~~~~~~
+~~~~~~~~~~,,,,,,,,f,,~~~~~~~
+~~~~~~~~~,,,,,,G,.,,,,~~~~~~
+~~~~~~~~,,,,,,,f,.,,,,,,~~~~
+~~~~,,,,,,,a,.,,,,,,,,,A,~~~
+~~,,,,,,,,,,,,.,,f,,,f,,,~~~
+,::::::::::::::::::::::::~~,
+,:::::::::::::::::{::::::~~,
+~~,,,,faf,,,,,,,,,,,f,.,,~~~
+~~.,,,,,,,fW.,,,,,,,,,f,r~~~
+~~~,.,,,,,,,,,,,,A,a,a,,,,~~
+~~~~,,,f,,,,,,,,,,,,,,,,,,~~
+~~~~~,,,,,,,,,,nfa,,,,r,,~~~
+~~~~~~~~,,,~~~~~f,,,,,,,.~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

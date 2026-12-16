@@ -1,0 +1,41 @@
+# Chapitre 3 — Monde 2 — Arche de givre : 18. L'Arche de givre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Arche de givre ; 13 ; 19
+lieu: Glacebrume — Arche de givre
+theme glace
+exterieur
+ambiance neige
+entree col_venteux 1 14 droite
+sortie 0 13 glacebrume_col_venteux arche_givre
+sortie 0 14 glacebrume_col_venteux arche_givre
+entree ombres_neige 13 18 haut
+sortie 12 19 glacebrume_ombres_neige arche_givre
+sortie 13 19 glacebrume_ombres_neige arche_givre
+si roc_glroc tuile 12 18 =
+si roc_glroc tuile 12 17 =
+si roc_glroc tuile 13 18 =
+si roc_glroc tuile 13 17 =
+roc glroc 13 8 gl_roc
+si roc_glroc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,,A,.,,,,,,,,,~~~~~
+~~~A,,,f,,,fA,,,,,,,A,,~~~
+~~~~,,,,.,,,,:f,a,,,,,~~~~
+~~~~~~,,,,.,,:,,,,,,~~~~~~
+~~~~~~~,,,,,,:,,,,,,~~~~~~
+~~~~~~~~~~~~,v,G,,~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~~.,,~~=~~~~~~~~~~~~
+~~~~~~A,,,,,W:,,A,,a,~~~~~
+~~~~~~.,,,,,,:,,,,,,A.~~~~
+,====:::::::::W,,A.A,..~~~
+,====:::::::::,,,,,G,,,~~~
+~~~~~f,,,,,,::,,f,,,..,~~~
+~~~~~~~a,.A,::,f,,A,,~~~~~
+~~~~~~~~,,,,~~,f,~~~~~~~~~
+~~~~~~~~~,.,~~,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

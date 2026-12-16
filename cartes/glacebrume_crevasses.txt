@@ -1,0 +1,43 @@
+# Chapitre 3 — Monde 2 — Crevasses : 13. Les Crevasses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Crevasses ; 13 ; 19
+lieu: Glacebrume — Crevasses
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_crevasses_ev
+entree pont_glace 1 10 droite
+sortie 0 9 glacebrume_pont_glace crevasses
+sortie 0 10 glacebrume_pont_glace crevasses
+entree foret_blanche 24 10 gauche
+sortie 25 9 glacebrume_foret_blanche crevasses
+sortie 25 10 glacebrume_foret_blanche crevasses
+si jamais_gl tuile 13 10 =
+si jamais_gl tuile 14 10 =
+si jamais_gl tuile 15 10 =
+portail glp 10 10
+portail glp 17 10
+si portail_glp tuile 10 10 &
+si portail_glp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~,,~~~~
+~~~~~,,,,~~~~~~~~~~,,,,~~~
+~~~~~,,A,~~~~~~~~~A,,,,~~~
+~~~~,,,,.,~~~~~~~~,,,,G~~~
+~~~,,,G,,,~~~~~~~f,,,f,~~~
+~~~,,,,,,,,,~~~~,f,,,,,,~~
+~~~,,,,f,,,,,~~~a.,,A,,,,~
+,==:::::W,,,,~~~,,,.:::::,
+,==:::::,,@,,~~~,@,,:::::,
+~~~,,,,A,,,,,~~~,,,,,,,,,~
+~~~,A.,,,,.a,~~~,,.Wa,,,,~
+~~~,,f,,,,,a~~~,,,,,,,,,,~
+~~~a,,,,,,,~~~~,.,A,,,,,A~
+~~~,,,,,,.,~~~~~f,,,n,,,,~
+~~~,,,,,~~~~~~~~~,~~~,,,~~
+~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

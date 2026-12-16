@@ -1,0 +1,48 @@
+# Chapitre 3 — Monde 2 — Place de Hautegivre : 4. La Place de Hautegivre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Place de Hautegivre ; 15 ; 21
+lieu: Glacebrume — Place de Hautegivre
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_place_ev
+entree entree_village 15 20 haut
+sortie 14 21 glacebrume_entree_village place
+sortie 15 21 glacebrume_entree_village place
+entree quartier_chasseurs 1 11 droite
+sortie 0 10 glacebrume_quartier_chasseurs place
+sortie 0 11 glacebrume_quartier_chasseurs place
+entree marche_fourrures 15 1 bas
+sortie 14 0 glacebrume_marche_fourrures place
+sortie 15 0 glacebrume_marche_fourrures place
+entree lac_gele 28 11 gauche
+sortie 29 10 glacebrume_lac_gele place
+sortie 29 11 glacebrume_lac_gele place
+panneau 15 10 gl_statue_place
+pnj pipa P_HABITANT 11 13 droite parler gl_pipa
+pnj vieux P_HABITANT 19 9 bas parler gl_vieux
+pnj mere P_HABITANT 9 8 droite parler gl_mere
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~,,.,,,,:=~~~~~~~~~~~~~~
+~~~~~~A,,,<,,,::,,~,,f,,,,~~~~
+~~~~~,h,,,,,,,::,,,,,,,h,,,,~~
+~~~~,,,,,,,a,.::,,,,,,,,,,,,,~
+~~~.,,,,,,,,,,::,,,,,,,,,,,,.~
+~~,,,,,,,,,,,,::,,,,,,,..,,,,~
+~~,,,a,,,,,,f,::,,,,,,.,A,,,,~
+,=:::::::::::::Z::::::::::::=,
+,=::::::::::::::::::::::::::=,
+~~~,,,a,,.,,,,::n,,,,l,,,,,,~~
+~~~~,,<,,.,,,,::,,,,,.,,,,n~~~
+~~~~~,,,,,,,,,::,f,,,,,.,,,~~~
+~~~~~~~,,,f,,f::,,f,n,a,,,~~~~
+~~~~~~~,,,,,,,::,f,,,,h,,~~~~~
+~~~~~~~h,,,.a,::,l,,,,,,~~~~~~
+~~~~~~~~,.,..,::,,,,,~~~~~~~~~
+~~~~~~~~,,,,,,::,,,A~~~~~~~~~~
+~~~~~~~~~,,,a,::,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

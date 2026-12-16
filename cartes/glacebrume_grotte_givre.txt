@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 2 — Grotte de givre : 11. La Grotte de givre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Grotte de givre ; 13 ; 17
+lieu: Glacebrume — Grotte de givre
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_grotte_ev
+entree sapiniere 13 16 haut
+sortie 12 17 glacebrume_sapiniere grotte_givre
+sortie 13 17 glacebrume_sapiniere grotte_givre
+brasero glfeu 18 6 gl_feu
+coffre gl_c_grotte 8 6 gl_coffre Infusion chaude
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~n,f,~~~~~~~~~~~~
+~~~~~~~~~nA,nf,,~~~~~~~~~~
+~~~~~~~~,,,,,f,.a,~~~~~~~~
+~~~~~~~,f,f,,,,,,a,,~~~~~~
+~~~~~~~,,,,,,,,,f,,,,,~~~~
+~~~~~~,,c,,,.a,.,,l,,.,~~~
+~~~~,,,,,,.f,,f,,,,,,,,~~~
+~~~,.,.,,,,.,,,,,,,,,,,,~~
+~~,f,,,,,f,,::,,,,,,,,,,~~
+~~,,,,,,,,Wa::f,,,,,,,,,~~
+~~G,,,,,,G,,::,,,,n,,,,.A~
+~~~f,,,,.,A.::,,,,,,,,fA,~
+~~~~,,Ga,,,,::,,f,,.,.,W,~
+~~~~~G,,,f,,::,,a,f,,,,A~~
+~~~~~~.,.,,,:=~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

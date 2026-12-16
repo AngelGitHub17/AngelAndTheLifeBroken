@@ -182,6 +182,37 @@ static char case_de(int x, int y)
     return carte.grille[y][x];
 }
 
+// v0.37 : un pont « = » se dessine selon ses voisins : horizontal, vertical, ou large (plusieurs
+// rangées côte à côte, sans bandes d'eau entre elles), dans un sens ou dans l'autre.
+static int pont_tuile(int x, int y, int t_h, int t_v, int t_lh, int t_lv)
+{
+    int g = x, d = x, h = y, b = y;
+    while (case_de(g - 1, y) == '=') g--;
+    while (case_de(d + 1, y) == '=') d++;
+    while (case_de(x, h - 1) == '=') h--;
+    while (case_de(x, b + 1) == '=') b++;
+    int lh = d - g + 1, lv = b - h + 1;
+    // un pont relie deux terres : on regarde où chaque rangée aboutit (le bord de la carte compte)
+    bool bout_h = case_de(g - 1, y) != '~' && case_de(d + 1, y) != '~';
+    bool bout_v = case_de(x, h - 1) != '~' && case_de(x, b + 1) != '~';
+    bool eau_g = case_de(x - 1, y) == '~', eau_d = case_de(x + 1, y) == '~';
+    bool eau_h = case_de(x, y - 1) == '~', eau_b = case_de(x, y + 1) == '~';
+    bool vertical;
+    if (bout_h != bout_v) vertical = bout_v;
+    else if (lv != lh) vertical = lv > lh;
+    else vertical = (eau_g && eau_d) || (!eau_h && !eau_b && (eau_g || eau_d));
+    // large : une rangée de pont à côté, ou bien une voisine dans le sens du pont qui est large
+    // elle-même (une marche au bout d'un pont large ne fait pas une bande fine à part)
+#define EQ(a, b) (case_de(a, b) == '=')
+    // le pont fin (avec l'eau de chaque côté) seulement s'il y a vraiment de l'eau des deux côtés
+    if (vertical)
+        return (!eau_g || !eau_d || (EQ(x, y - 1) && (EQ(x - 1, y - 1) || EQ(x + 1, y - 1)))
+                || (EQ(x, y + 1) && (EQ(x - 1, y + 1) || EQ(x + 1, y + 1)))) ? t_lv : t_v;
+    return (!eau_h || !eau_b || (EQ(x - 1, y) && (EQ(x - 1, y - 1) || EQ(x - 1, y + 1)))
+            || (EQ(x + 1, y) && (EQ(x + 1, y - 1) || EQ(x + 1, y + 1)))) ? t_lh : t_h;
+#undef EQ
+}
+
 static bool est_mur(char c)
 {
     // w : faux mur ; j : fenêtre ; J : tableau noir
@@ -209,7 +240,8 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_ETOILES      // v0.33 : on pousse les étoiles tombées
            || carte.theme == THEME_GEANT        // v0.34 : et les morceaux de sucre
            || carte.theme == THEME_SEUIL        // v0.35 : et les fragments de mémoire
-           || carte.theme == THEME_ABYSSES;     // v0.36 : et les perles
+           || carte.theme == THEME_ABYSSES      // v0.36 : et les perles
+           || carte.theme == THEME_GLACE;       // v0.37 : et les blocs de glace (qui glissent)
 }
 
 static int interrupteur_indice(char c)
@@ -242,6 +274,41 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_GLACE) {         // v0.37 : Glacebrume (chapitre 3, monde 2)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_W_BORD;
+            return variante(x, y, 3) ? T_W_EAU_1 : T_W_EAU_2;
+        }
+        case ',': return variante(x, y, 4) ? T_W_NEIGE_1 : T_W_NEIGE_2;
+        case '.': case 'f': return T_W_NEIGE_TRACES;
+        case ':': return T_W_CHEMIN;
+        case '=': return pont_tuile(x, y, T_W_PONT, T_W_PONT_V, T_W_PONT_LH, T_W_PONT_LV);
+        case 'm': return T_W_GLACE;
+        case 'A': return T_W_SAPIN;
+        case 'a': return T_W_SAPIN_PETIT;
+        case 'r': return T_W_ROCHER;
+        case 'h': return T_W_CHALET;
+        case 'l': return T_W_LANTERNE;
+        case '{': return T_W_SOCLE;
+        case '}': return T_W_ETAL;
+        case 'p': return T_W_TRAINEAU;
+        case 'n': return T_W_CAIRN;
+        case 'G': return T_W_GLACON;
+        case 'W': return T_W_BUISSON;
+        case 'Z': return T_W_STATUE;
+        case 'v': return T_W_VIOLET;
+        case '<': return T_W_TOTEM;
+        case '0': return T_W_BLOC;
+        case '9': return T_W_MARQUE;
+        case '!': return T_W_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_W_MUR_DESSUS : T_W_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_ABYSSES) {       // v0.36 : les Abysses de Corail (chapitre 3, monde 1)
         switch (c) {
         case '~': {
@@ -252,7 +319,7 @@ static int bloc_a(int x, int y)
         case ',': return variante(x, y, 4) ? T_Q_SABLE_1 : T_Q_SABLE_2;
         case '.': case 'f': return T_Q_SABLE_COQUILLES;
         case ':': return T_Q_CHEMIN;
-        case '=': return T_Q_PONT;
+        case '=': return pont_tuile(x, y, T_Q_PONT, T_Q_PONT_V, T_Q_PONT_LH, T_Q_PONT_LV);
         case 'm': return T_Q_DALLE;
         case 'A': return T_Q_CORAIL;
         case 'a': return T_Q_ALGUE;
@@ -287,7 +354,7 @@ static int bloc_a(int x, int y)
         case ',': return variante(x, y, 4) ? T_U_SOL_1 : T_U_SOL_2;
         case '.': case 'f': return T_U_SOL_FISSURE;
         case ':': return T_U_CHEMIN;
-        case '=': return T_U_PONT;
+        case '=': return pont_tuile(x, y, T_U_PONT, T_U_PONT_V, T_U_PONT_LH, T_U_PONT_LV);
         case 'm': return T_U_DALLE;
         case 'A': return T_U_COLONNE;
         case 'a': return T_U_FRAGMENT;
@@ -319,7 +386,7 @@ static int bloc_a(int x, int y)
         case '.': case 'f': return T_G_TISSU;
         case 'm': return T_G_CARRELAGE;
         case ':': return T_G_CHEMIN;
-        case '=': return T_G_PONT;
+        case '=': return pont_tuile(x, y, T_G_PONT, T_G_PONT_V, T_G_PONT_LH, T_G_PONT_LV);
         case 'A': return T_G_BOBINE;
         case 'a': return T_G_DE_COUDRE;
         case 'r': return T_G_BOUTON;
@@ -352,7 +419,7 @@ static int bloc_a(int x, int y)
         case ',': return variante(x, y, 4) ? T_X_SABLE_1 : T_X_SABLE_2;
         case '.': case 'f': return T_X_SABLE_ETOILES;
         case ':': return T_X_CHEMIN;
-        case '=': return T_X_PASSAGE;
+        case '=': return pont_tuile(x, y, T_X_PASSAGE, T_X_PASSAGE_V, T_X_PASSAGE_LH, T_X_PASSAGE_LV);
         case 'A': return T_X_CACTUS;
         case 'a': return T_X_DUNE;
         case 'r': return T_X_ROCHER;
@@ -383,7 +450,7 @@ static int bloc_a(int x, int y)
         case ',': return variante(x, y, 4) ? T_J_SOL_1 : T_J_SOL_2;
         case '.': case 'f': return T_J_SOL_FLEURS;
         case ':': return T_J_CHEMIN;
-        case '=': return T_J_PASSAGE;
+        case '=': return pont_tuile(x, y, T_J_PASSAGE, T_J_PASSAGE_V, T_J_PASSAGE_LH, T_J_PASSAGE_LV);
         case 'A': return T_J_ARBRE;
         case 'a': return T_J_ARBUSTE;
         case 'r': return T_J_ROCHER;
@@ -418,7 +485,7 @@ static int bloc_a(int x, int y)
         case '.': return T_K_HERBE_FLEURS;
         case 'f': return T_K_FLEURS;
         case ':': return T_K_CHEMIN;
-        case '=': return T_K_PONT_NUAGE;
+        case '=': return pont_tuile(x, y, T_K_PONT_NUAGE, T_K_PONT_NUAGE_V, T_K_PONT_NUAGE_LH, T_K_PONT_NUAGE_LV);
         case 'x': return T_K_PONT_BOIS;
         case 'A': return T_K_ARBRE;
         case 'a': return T_K_ARBUSTE;
@@ -630,7 +697,7 @@ static int bloc_a(int x, int y)
             return variante(x, y, 3) == 0 ? T_NUAGE_2 : variante(x, y, 5) == 0 ? T_NUAGE_3 : T_NUAGE_1;
         }
         return T_VIDE;
-    case '=': return T_PONT_H;
+    case '=': return pont_tuile(x, y, T_PONT_H, T_PONT_V, T_PONT_LH, T_PONT_LV);
     case ':': return T_PONT_V;
     case '_': return T_PONT_LEVE;
     case '%': return T_COURANT;
@@ -964,7 +1031,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_ABYSSES && ch == '~') c = COUL(40, 80, 150);                      // v0.36 : la mer
+    if (carte.theme == THEME_GLACE && ch == '~') c = COUL(30, 50, 100);                        // v0.37 : l'eau glacée
+    else if (carte.theme == THEME_GLACE && ch == 'm') c = COUL(170, 215, 245);
+    else if (carte.theme == THEME_GLACE && (ch == '0' || ch == '!')) c = COUL(80, 150, 220);
+    else if (carte.theme == THEME_ABYSSES && ch == '~') c = COUL(40, 80, 150);                      // v0.36 : la mer
     else if (carte.theme == THEME_ABYSSES && (ch == '0' || ch == '!')) c = COUL(250, 245, 235);
     else if (carte.theme == THEME_SEUIL && ch == '~') c = COUL(235, 235, 250);                    // v0.35 : le blanc
     else if (carte.theme == THEME_SEUIL && (ch == '0' || ch == '!')) c = COUL(120, 170, 240);
@@ -1509,6 +1579,8 @@ static void ambiance_choisir(void)
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (carte.theme == THEME_ETOILES) {
         lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
+    } else if (carte.theme == THEME_GLACE && carte.exterieur && !drapeau("gl_fini")) {
+        lumiere_lieu(206, 218, 240);                                // v0.37 : la brume de glace
     } else if (carte.theme == THEME_LABO) {
         lumiere_lieu(235, 250, 240);                                // la lumière des laboratoires
     } else if (carte.theme == THEME_CHATEAU) {
@@ -1568,6 +1640,11 @@ static void ambiance_maj(void)
                 p->vx = 60 + amb_hasard(60); p->vy = 70 + amb_hasard(50); p->vie = 400;
                 break;
             case AMB_AMES: p->vx = amb_hasard(30) - 15; p->vy = -(30 + amb_hasard(30)); break;
+            case AMB_NEIGE:                                    // v0.37 : flocons qui tombent
+                p->x = (cam_x + amb_hasard(256)) << 8;
+                p->y = (cam_y - 8) << 8;
+                p->vx = amb_hasard(40) - 20; p->vy = 60 + amb_hasard(50); p->vie = 400;
+                break;
             }
             continue;
         }
@@ -1578,7 +1655,7 @@ static void ambiance_maj(void)
             p->vx = amb_hasard(80) - 40;
             p->vy = amb_hasard(60) - 30;
         }
-        if (amb_type == AMB_PETALES)                           // balancement
+        if (amb_type == AMB_PETALES || amb_type == AMB_NEIGE)  // balancement
             p->x += ((p->age / 20) % 2) ? 40 : -40;
         int sx = (p->x >> 8) - cam_x - 8, sy = (p->y >> 8) - cam_y - 8;
         if (sx < -16 || sx > 256 || sy < -16 || sy > 192) {
@@ -1594,7 +1671,7 @@ static void ambiance_maj(void)
             continue;
         }
         static const int IMG[] = { 0, 0, PART_IMG_POUSSIERE, PART_IMG_LUCIOLE, PART_IMG_PETALE,
-                                   PART_IMG_AME };
+                                   PART_IMG_AME, PART_IMG_POUSSIERE };
         bulle(PART_ID + i, sx, sy, IMG[amb_type]);
     }
 }
@@ -1733,7 +1810,7 @@ static void charger_carte(const char *nom, const char *entree)
     }
     joueur.gx = 1; joueur.gy = 1; joueur.dir = BAS;
     for (int i = 0; i < carte.nb_entrees; i++)
-        if (!strcmp(carte.entrees[i].nom, entree)) {
+        if (!strncmp(carte.entrees[i].nom, entree, sizeof carte.entrees[i].nom - 1)) {   // v0.37 : noms coupés à 15 lettres
             joueur.gx = carte.entrees[i].x;
             joueur.gy = carte.entrees[i].y;
             joueur.dir = carte.entrees[i].dir;
@@ -2168,8 +2245,23 @@ static bool pousser_rocher(int x, int y, Direction d)
         toast("Le rocher ne bouge pas");
         return false;
     }
+    // v0.37 : à Glacebrume, un bloc de glace glisse jusqu'à un obstacle (ou s'arrête sur sa marque)
+    if (carte.theme == THEME_GLACE && b != '9') {
+        for (;;) {
+            int nx, ny;
+            voisin(bx, by, d, &nx, &ny);
+            if (nx < 0 || ny < 0 || nx >= carte.w || ny >= carte.h) break;
+            char n = case_de(nx, ny);
+            if (n != '9' && (bloquant(nx, ny) || pnj_en(nx, ny, &i) || rencontre_en(nx, ny) >= 0)) break;
+            if (nx == joueur.gx && ny == joueur.gy) break;
+            bx = nx; by = ny; b = n;
+            if (n == '9') break;
+        }
+    }
     changer_case(x, y, carte.sol_rocher ? carte.sol_rocher : ',');
     changer_case(bx, by, b == '9' ? '!' : '0');
+    mini_case(x, y);                   // v0.37 : la mini-carte suit le rocher (ou le bloc qui glisse)
+    mini_case(bx, by);
     if (b == '9' && carte.plaques_id[0]) {
         bool reste = false;
         for (int yy = 0; yy < carte.h && !reste; yy++)

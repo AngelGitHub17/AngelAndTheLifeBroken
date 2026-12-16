@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 2 — Sentinelles de glace : 22. Les Sentinelles de glace
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Sentinelles de glace ; 14 ; 17
+lieu: Glacebrume — Sentinelles de glace
+theme glace
+exterieur
+ambiance neige
+entree blizzard 1 9 droite
+sortie 0 8 glacebrume_blizzard sentinelles
+sortie 0 9 glacebrume_blizzard sentinelles
+entree pied_glacier 14 1 bas
+sortie 13 0 glacebrume_pied_glacier sentinelles
+sortie 14 0 glacebrume_pied_glacier sentinelles
+si provoc_glpv tuile 13 1 =
+si provoc_glpv tuile 13 2 =
+si provoc_glpv tuile 14 1 =
+si provoc_glpv tuile 14 2 =
+provoc glpv 20 9 gl_provoc
+si provoc_glpv tuile 20 9 ,
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~~~
+~~~~~~~,,rrA,~~~~~~~~~~~~~~~
+~~~~~~,,,,,,,::,f~~~~~~~~~~~
+~~~~~~,,,,,.,::,r,G,,~~~~~~~
+~~~~~~A,.,,,,::,,,ff,.,a~~~~
+~~~~~~n,,,,,,::,,,,,,fr,,~~~
+~~~~~,,,,,,,f::A,,,,,,,,,.~~
+,===:::::::::::,,,,,,,,.,A~~
+,==::::::::::::,,,,,W,,,,n,~
+~~~,,,,,,A,,A,,,,,,,,,,f,,,~
+~~~,,,,,.,f,,,,.n.,,,G,,,,,~
+~~~An.,.,,,,,,,a,f,,,,,,,.a~
+~~~~,,,,,,,,,,,,,,,,,,,,,,~~
+~~~~~,,,,,,,,r.,Af,~~~~~~~~~
+~~~~~~,f,,,,.An,~~~~~~~~~~~~
+~~~~~~~~,,,,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

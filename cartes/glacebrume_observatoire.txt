@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 2 — Observatoire des aurores : 16. L'Observatoire des aurores
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Observatoire des aurores ; 13 ; 17
+lieu: Glacebrume — Observatoire des aurores
+theme glace
+exterieur
+ambiance neige
+entree col_venteux 13 16 haut
+sortie 12 17 glacebrume_col_venteux observatoire
+sortie 13 17 glacebrume_col_venteux observatoire
+panneau 6 4 gl_totem_rose
+panneau 10 4 gl_totem_bleu
+panneau 14 4 gl_totem_violet
+panneau 18 4 gl_totem_vert
+enigme 4231 porte 13 1 ok gl_aurore_ok erreur gl_aurore_erreur
+si enigme_glacebrume_observatoire tuile 13 1 O
+pnj odo P_HABITANT 3 8 droite parler gl_odo
+panneau 3 6 gl_regle_aurore
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~D~~~~~~~~~~~~
+~~~~~~~~~~~~~,~~~~~~~~~~~~
+~~~~~,,,,,,,~~~~~~,,,~~~~~
+~~~~,,<,,,<,.,<,,,<,,,.~~~
+~~~,,,,,,,,,A,,,,,,,,,,,~~
+~~~Z,,,,a,,,,,,,,,,,A,,.~~
+~~~,,.,,A,f,G,,,,,,,A,,,A~
+~~~,,,r,,.,,,,G.,a,Wf,,,,~
+~~~,,,,,,a,,::,f,,,,,,,,a~
+~~~,f.,,W.,,::,,,,,,,,,,,~
+~~~,,,,,,,,,::,,,,,,,,,,~~
+~~~~~,,,,,,,::,,,,,,,,,~~~
+~~~~~~1~,~2~:~3~,~4~~~~~~~
+~~~~~~~~.~~~:~~~a~~~~~~~~~
+~~~~~~~~a,,,::,,,,~~~~~~~~
+~~~~~~~~~a.,::,.,~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

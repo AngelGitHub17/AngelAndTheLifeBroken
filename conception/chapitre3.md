@@ -17,4 +17,5 @@
 
 ## Avancement
 - **v0.36** : l'ouverture et le **monde 1, les Abysses de Corail** (30 cartes, `conception/abysses.md`).
-- À venir : v0.37 Glacebrume, v0.38 Rouages, v0.39 Marais des Lucioles, v0.40 Jungle des Titans, v0.41 Canyons Rouges, v0.42–v0.43 la Geôle d'Obsidienne (70 cartes), le sort interdit et le retour d'Angel.
+- **v0.37** : le **monde 2, Glacebrume** (30 cartes, `conception/glacebrume.md`) ; et les ponts redessinés dans tout le jeu.
+- À venir : v0.38 Rouages, v0.39 Marais des Lucioles, v0.40 Jungle des Titans, v0.41 Canyons Rouges, v0.42–v0.43 la Geôle d'Obsidienne (70 cartes), le sort interdit et le retour d'Angel.

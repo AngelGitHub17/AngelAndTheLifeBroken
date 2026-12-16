@@ -5286,6 +5286,10 @@ sauvegarder
 
 == ab_porte_suivante
 dialogue ab_porte_suivante
+choix abgo 1 Partir pour Glacebrume|Pas encore
+arreter_si_pas choix_abgo
+flash
+aller glacebrume_crete porte
 
 == ab_feu
 flash
@@ -5327,3 +5331,190 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue ab_provoc_ok
 # === fin du monde 25 (généré) ===
+
+# === Monde 26 : Chapitre 3, Glacebrume (généré par outils/construire_glacebrume.py) ===
+== gl_g1_ev
+flash
+secousse 10
+dialogue gl_blocs_ok
+
+== gl_g2_ev
+flash
+secousse 10
+dialogue gl_blocs_ok
+
+== gl_arrivee
+si_pas gl_arrivee_vue
+attendre 20
+cinematique glacebrume_vue
+dialogue gl_arrivee
+fin_cinematique
+dialogue gl_arrivee_2
+drapeau gl_arrivee_vue
+sauvegarder
+
+== gl_entree_ev
+si_pas vu_gl_entree_ev
+attendre 10
+dialogue gl_entree
+drapeau vu_gl_entree_ev
+
+== gl_place_ev
+si_pas vu_gl_place_ev
+attendre 10
+dialogue gl_place
+drapeau vu_gl_place_ev
+
+== gl_ancienne_ev
+si_pas vu_gl_ancienne_ev
+attendre 10
+dialogue gl_ancienne
+drapeau vu_gl_ancienne_ev
+
+== gl_lac_ev
+si_pas vu_gl_lac_ev
+attendre 10
+dialogue gl_lac
+drapeau vu_gl_lac_ev
+
+== gl_grotte_ev
+si_pas vu_gl_grotte_ev
+attendre 10
+dialogue gl_grotte
+drapeau vu_gl_grotte_ev
+
+== gl_pont_ev
+si_pas vu_gl_pont_ev
+attendre 10
+dialogue gl_pont
+drapeau vu_gl_pont_ev
+
+== gl_crevasses_ev
+si_pas vu_gl_crevasses_ev
+attendre 10
+dialogue gl_crevasses
+drapeau vu_gl_crevasses_ev
+
+== gl_col_ev
+si_pas vu_gl_col_ev
+attendre 10
+dialogue gl_col
+drapeau vu_gl_col_ev
+
+== gl_pied_ev
+si_pas vu_gl_pied_ev
+attendre 10
+dialogue gl_pied
+drapeau vu_gl_pied_ev
+
+== gl_glacier_ev
+si_pas vu_gl_glacier_ev
+attendre 10
+dialogue gl_glacier
+drapeau vu_gl_glacier_ev
+
+== gl_anti_ev
+si_pas vu_gl_anti_ev
+attendre 10
+dialogue gl_anti
+drapeau vu_gl_anti_ev
+
+== gl_coeur_ev
+si_pas vu_gl_coeur_ev
+attendre 10
+dialogue gl_coeur
+drapeau vu_gl_coeur_ev
+
+== gl_porte_glacier_ev
+dialogue gl_porte_glacier
+arreter_si_pas plaques_g1
+arreter_si_pas plaques_g2
+arreter_si_pas enigme_glacebrume_observatoire
+arreter_si glacier_ouvert
+drapeau glacier_ouvert
+dialogue gl_glacier_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== gl_apres_loup
+drapeau gl_loup_vaincu
+dialogue gl_loup_vaincu
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== gl_apres_colosse
+drapeau gl_colosse_vaincu
+dialogue gl_colosse_vaincu
+cinematique cle_obsidienne
+dialogue gl_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_2
+dialogue gl_lien_leo
+flash
+secousse 20
+dialogue gl_brume_levee
+drapeau gl_fini
+sauvegarder
+aller glacebrume_sommet_aurore glacier
+
+== gl_coeur_glace_ev
+dialogue_selon gl_fini gl_coeur_glace_apres gl_coeur_glace
+
+== gl_sommet_ev
+si_pas vu_gl_sommet
+attendre 20
+cinematique aurore
+dialogue gl_sommet
+fin_cinematique
+drapeau vu_gl_sommet
+sauvegarder
+
+== gl_porte_suivante
+dialogue gl_porte_suivante
+
+== gl_feu
+flash
+dialogue gl_feu_ok
+
+== gl_source
+flash
+dialogue gl_source_ok
+
+== gl_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue gl_roc_ok
+
+== gl_ombre
+flash
+tuile 24 9 =
+tuile 23 9 =
+tuile 24 10 =
+tuile 23 10 =
+dialogue gl_ombre_ok
+
+== gl_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue gl_egide_ok
+
+== gl_provoc
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue gl_provoc_ok
+# === fin du monde 26 (généré) ===

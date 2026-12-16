@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 2 — Cœur du Glacier : 28. Le Cœur du Glacier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Cœur du Glacier ; 14 ; 21
+lieu: Glacebrume — Cœur du Glacier
+theme glace
+exterieur
+ambiance poussiere
+au_chargement gl_coeur_ev
+entree glacier_antichambre 14 20 haut
+sortie 13 21 glacebrume_glacier_antichambre glacier_coeur
+sortie 14 21 glacebrume_glacier_antichambre glacier_coeur
+si_pas gl_colosse_vaincu rencontre 14 10 gl_colosse gl_apres_colosse
+examiner 14 4 gl_coeur_glace_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~mmm~~~~~~~~~~
+~~~~~~~~~~~~~mmmmmmm~~~~~~~~
+~~~~~~~~~~~~mmmmmmmmm~~~~~~~
+~~~~~~~~~~~mmm{mmmmmmm~~~~~~
+~~~~~~~~~mmmmmmmmmmmmmmm~~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmmmmmmmmmmmmmmm~~
+~mmmmmmmmmmmmmmmmmmmmmmmmm~~
+~mmmmmmmmmmmmmmmmmmmmmmmmm~~
+~mmmmmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmm~~~~
+~~~mmmmmmmmmm::mmmmmmmmm~~~~
+~~~~mmmmmmmmm::mmmmmmmmm~~~~
+~~~~~mmmmmmmm::mmmmmmmmm~~~~
+~~~~~~mmmmmmm::mmmmmmmmm~~~~
+~~~~~~~~mmmmm::mmmmmmmmm~~~~
+~~~~~~~~~~~~~=:mmmmmmmmm~~~~
+~~~~~~~~~~~~~==~mmmmmmm~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

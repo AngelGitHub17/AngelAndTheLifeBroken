@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 2 — Glacier, les cascades figées : 26. Le Glacier — les cascades figées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Glacier, les cascades figées ; 14 ; 17
+lieu: Glacebrume — Glacier, les cascades figées
+theme glace
+exterieur
+ambiance poussiere
+entree glacier_galeries 1 9 droite
+sortie 0 8 glacebrume_glacier_galeries glacier_cascades
+sortie 0 9 glacebrume_glacier_galeries glacier_cascades
+entree glacier_antichambre 14 1 bas
+sortie 13 0 glacebrume_glacier_antichambre glacier_cascades
+sortie 14 0 glacebrume_glacier_antichambre glacier_cascades
+rencontre 8 12 gl_hiboux
+rencontre 19 7 gl_loups
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~mmm::mmmmmmmmmm~~~
+~~~~~~~mmmmmm::mmmmmmmmmm~~~
+~~~~~mmmmmmmm::mmmmmmmmmmm~~
+~~~~mmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+,::::::::::::::mmmmmmmmm~~~~
+,::::::::::::::mmmmmmmmm~~~~
+~mmmmmmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~~~
+~~~~~~~~mmmmmmmmmmmmmmmmm~~~
+~~~~~~~~~mmmmmmmmmmmmmmm~~~~
+~~~~~~~~~~mmmmmmmmmmmm~~~~~~
+~~~~~~~~~~~~mmmmmmm~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

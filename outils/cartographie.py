@@ -53,7 +53,46 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
          "c": "COFFRE"}
 
 
+PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT"):
+    PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
+
+
+def pont_forme(g, x, y):
+    """v0.37 : même choix que pont_tuile() dans source/exploration.c."""
+    def c(xx, yy):
+        if 0 <= yy < len(g) and 0 <= xx < len(g[yy]):
+            return g[yy][xx]
+        return "#"
+    g0, d0, h0, b0 = x, x, y, y
+    while c(g0 - 1, y) == "=": g0 -= 1
+    while c(d0 + 1, y) == "=": d0 += 1
+    while c(x, h0 - 1) == "=": h0 -= 1
+    while c(x, b0 + 1) == "=": b0 += 1
+    lh, lv = d0 - g0 + 1, b0 - h0 + 1
+    bout_h = c(g0 - 1, y) != "~" and c(d0 + 1, y) != "~"
+    bout_v = c(x, h0 - 1) != "~" and c(x, b0 + 1) != "~"
+    eg, ed, eh, eb = c(x - 1, y) == "~", c(x + 1, y) == "~", c(x, y - 1) == "~", c(x, y + 1) == "~"
+    if bout_h != bout_v:
+        vertical = bout_v
+    else:
+        vertical = lv > lh if lv != lh else ((eg and ed) or (not eh and not eb and (eg or ed)))
+    E = lambda a, b: c(a, b) == "="
+    if vertical:
+        return 3 if (not eg or not ed or (E(x, y - 1) and (E(x - 1, y - 1) or E(x + 1, y - 1)))
+                     or (E(x, y + 1) and (E(x - 1, y + 1) or E(x + 1, y + 1)))) else 1
+    return 2 if (not eh or not eb or (E(x - 1, y) and (E(x - 1, y - 1) or E(x - 1, y + 1)))
+                 or (E(x + 1, y) and (E(x + 1, y - 1) or E(x + 1, y + 1)))) else 0
+
+
 def bloc_a(g, theme, x, y):
+    n = _bloc_a(g, theme, x, y)
+    if g[y][x] == "=" and n in PONTS_BASES:
+        return PONTS_BASES[n][pont_forme(g, x, y)]
+    return n
+
+
+def _bloc_a(g, theme, x, y):
     def case(xx, yy):
         if 0 <= yy < len(g) and 0 <= xx < len(g[0]):
             return g[yy][xx]
@@ -62,6 +101,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "glace":                          # v0.37 : chapitre 3, monde 2
+        W_ = {".": "W_NEIGE_TRACES", "f": "W_NEIGE_TRACES", ":": "W_CHEMIN", "=": "W_PONT", "m": "W_GLACE",
+              "A": "W_SAPIN", "a": "W_SAPIN_PETIT", "r": "W_ROCHER", "h": "W_CHALET", "l": "W_LANTERNE",
+              "{": "W_SOCLE", "}": "W_ETAL", "p": "W_TRAINEAU", "n": "W_CAIRN", "G": "W_GLACON", "W": "W_BUISSON",
+              "Z": "W_STATUE", "v": "W_VIOLET", "<": "W_TOTEM", "0": "W_BLOC", "9": "W_MARQUE", "!": "W_MARQUE_PLEINE"}
+        if c in W_: return W_[c]
+        if c == "~":
+            return "W_BORD" if (y > 0 and dessus not in "~=") else ("W_EAU_1" if variante(x, y, 3) else "W_EAU_2")
+        if c == ",":
+            return "W_NEIGE_1" if variante(x, y, 4) else "W_NEIGE_2"
+        if c == "#":
+            return "W_MUR_DESSUS" if dessous == "#" else "W_MUR_FACE"
     if theme == "abysses":                        # v0.36 : chapitre 3, monde 1
         Q = {".": "Q_SABLE_COQUILLES", "f": "Q_SABLE_COQUILLES", ":": "Q_CHEMIN", "=": "Q_PONT", "m": "Q_DALLE",
              "A": "Q_CORAIL", "a": "Q_ALGUE", "r": "Q_ROCHER", "h": "Q_MAISON", "l": "Q_MEDUSE", "{": "Q_SOCLE",
@@ -373,7 +424,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -492,7 +543,8 @@ def main():
                   "dim3": "Chapitre 2 — Dimension 3 : le Désert des Étoiles (30 cartes)",
                   "dim4": "Chapitre 2 — Dimension 4 : le Pays Géant (30 cartes)",
                   "dim5": "Chapitre 2 — Dimension 5 : le Seuil Blanc (30 cartes)",
-                  "abysses": "Chapitre 3 — Monde 1 : les Abysses de Corail (30 cartes)"}.get(prefixe, prefixe)
+                  "abysses": "Chapitre 3 — Monde 1 : les Abysses de Corail (30 cartes)",
+                  "glacebrume": "Chapitre 3 — Monde 2 : Glacebrume (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

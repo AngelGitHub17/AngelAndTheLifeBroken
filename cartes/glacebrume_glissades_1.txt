@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 2 — Glissades I : 9. Les Glissades I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Glissades I ; 12 ; 17
+lieu: Glacebrume — Glissades I
+theme glace
+exterieur
+ambiance neige
+entree lac_gele 13 16 haut
+sortie 12 17 glacebrume_lac_gele glissades_1
+sortie 13 17 glacebrume_lac_gele glissades_1
+plaques g1 gl_g1_ev
+sol_rocher m
+si plaques_g1 remplacer 9 !
+si plaques_g1 remplacer 0 m
+panneau 2 2 gl_note_glissades_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~<mmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmm9mmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmrmmmmmmm0mmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmr9mmmm0mmmmmm,~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmm0mmmmmmmmmmrmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmm9mmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~~~~~~~~~~~==~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~

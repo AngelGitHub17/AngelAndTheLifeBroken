@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 2 — Forêt blanche : 15. La Forêt blanche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Forêt blanche ; 14 ; 17
+lieu: Glacebrume — Forêt blanche
+theme glace
+exterieur
+ambiance neige
+entree crevasses 1 9 droite
+sortie 0 8 glacebrume_crevasses foret_blanche
+sortie 0 9 glacebrume_crevasses foret_blanche
+entree source_chaude 14 1 bas
+sortie 13 0 glacebrume_source_chaude foret_blanche
+sortie 14 0 glacebrume_source_chaude foret_blanche
+entree col_venteux 26 9 gauche
+sortie 27 8 glacebrume_col_venteux foret_blanche
+sortie 27 9 glacebrume_col_venteux foret_blanche
+rencontre 8 6 gl_hiboux
+rencontre 20 12 gl_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~,,,,,==~~~~~~~~~~~~~
+~~~~~,,,,,,,,::,,,a,~~~~~~~~
+~~~~~,f,A,,,,::,,,f,A~~~~~~~
+~~~~,,,,,,,,,::,,,f,,,~~~~~~
+~~~~~,,,,,,,,::.,,GA,,,,~~~~
+~~~~~,,,,,A,.::,,,,,,,,,,,~~
+,====::::::::::::::::::::::,
+,====::::::::::::::::::::::,
+~~~~,,,.,,,,,.,G,,a,.,,,,,,~
+~~~AG,,,,,.,f,,,,,,,,,,.,,,~
+~~~,,,,,,,n,,,,,,,A,,,,,,..~
+~~~,,,,nA,,,,,,,,.,,,,,~~~~~
+~~~~,,,.G,,,.,,,,r,,~~~~~~~~
+~~~~~~~,G,,..,,,,,~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

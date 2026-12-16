@@ -2526,6 +2526,59 @@ def cle_obsidienne():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def glacebrume_vue():
+    """Chapitre 3, monde 2 : Glacebrume, un village de chalets dans la brume de glace (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((200, 212, 230), (236, 242, 250), 0, H), plein)
+    t.forme([(0, 120), (60, 60), (110, 100), (170, 40), (230, 95), (W, 70), (W, 192), (0, 192)], (214, 224, 240),
+            contour=None)                                  # montagnes et glacier, à peine visibles
+    t.forme([(110, 150), (140, 80), (165, 50), (178, 44), (196, 60), (220, 100), (245, 150)], (180, 206, 236), contour=(150, 180, 220), ep=1)
+    t.forme([(0, 160), (W, 150), (W, H), (0, H)], (246, 250, 255), contour=None)
+    rnd = random.Random(21)
+    for k in range(6):                                    # chalets
+        x = 20 + k * 40 + rnd.randint(-6, 6)
+        t.forme([(x, 170), (x, 150), (x + 14, 138), (x + 28, 150), (x + 28, 170)], (120, 80, 50), contour=(70, 45, 30), ep=1)
+        t.forme([(x - 3, 151), (x + 14, 135), (x + 31, 151), (x + 28, 154), (x + 14, 141), (x, 154)], (250, 252, 255),
+                contour=None)
+        f = t.forme([(x + 18, 156), (x + 24, 156), (x + 24, 162), (x + 18, 162)], (255, 200, 110), contour=None)
+        sc.marquer_lueur(f.filter(ImageFilter.MaxFilter(3)))
+    for _ in range(8):                                    # sapins
+        x = rnd.randint(0, W)
+        t.forme([(x, 175), (x + 7, 150), (x + 14, 175)], (60, 90, 80), contour=None)
+    vignette(t, 0.25)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def aurore():
+    """Chapitre 3, monde 2 : l'aurore revient au-dessus de Glacebrume (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((8, 14, 40), (30, 40, 80), 0, H), plein)
+    rnd = random.Random(5)
+    for _ in range(40):
+        x, y = rnd.randint(0, W), rnd.randint(0, 110)
+        m = t.forme(ellipse_pts(x, y, 0.8, 0.8, 6), (255, 255, 255), contour=None)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    for k, coul in enumerate(((80, 230, 150), (90, 170, 255), (170, 110, 240), (240, 130, 190))):
+        pts = [(x, 30 + k * 14 + 12 * math.sin(x / 30 + k)) for x in range(0, W + 1, 8)]
+        bande = pts + [(x, y + 10) for (x, y) in reversed(pts)]
+        a = t.forme(bande, coul, contour=None)
+        sc.marquer_lueur(a.filter(ImageFilter.MaxFilter(5)))
+    t.forme([(0, 150), (70, 120), (140, 145), (200, 115), (W, 140), (W, H), (0, H)], (230, 236, 248), contour=None)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("glacebrume_vue", glacebrume_vue, "Chapitre 3, monde 2 : Glacebrume dans la brume (PROPOSITION)"),
+    ("aurore", aurore, "Chapitre 3, monde 2 : le retour de l'aurore (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("abysses_vue", abysses_vue, "Chapitre 3, monde 1 : Nacrelle, sous la Grande Bulle (PROPOSITION)"),
     ("lien_mental", lien_mental, "Chapitre 3 : Chaos appelle Léo par le lien mental (fiche de Léo)"),

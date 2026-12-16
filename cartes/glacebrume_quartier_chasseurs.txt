@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 2 — Quartier des chasseurs : 5. Le Quartier des chasseurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Quartier des chasseurs ; 14 ; 17
+lieu: Glacebrume — Quartier des chasseurs
+theme glace
+exterieur
+ambiance neige
+entree place 26 9 gauche
+sortie 27 8 glacebrume_place quartier_chasseurs
+sortie 27 9 glacebrume_place quartier_chasseurs
+entree maison_ancienne 13 1 bas
+sortie 12 0 glacebrume_maison_ancienne quartier_chasseurs
+sortie 13 0 glacebrume_maison_ancienne quartier_chasseurs
+entree camp_chasseurs 1 9 droite
+sortie 0 8 glacebrume_camp_chasseurs quartier_chasseurs
+sortie 0 9 glacebrume_camp_chasseurs quartier_chasseurs
+pnj garen P_HABITANT 15 9 bas parler gl_garen
+pnj apprenti P_HABITANT 9 10 droite parler gl_apprenti
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~f,a,,::,~~~~~~~~~~~~~
+~~~~~~,,,,,,::,f,,~~~~~~~~~~
+~~~~~~,,,,<,h:,,,,,,,,~~~~~~
+~~~~~h,,,,,,::,,.,,,h,,,~~~~
+~~~~~~,,,n,,::,,,,,,,,,,,~~~
+~~~~~,,,,,,,::,a,,,,,,,,,~~~
+,===::::::::::::::::::::::=,
+,==::::::::::::::::::::::::,
+~~,,,..,,,,,,,,,,.,,,.,,,,,~
+~~,,,.,n,,,.,,,n,,,,A..,,,,~
+~~~f,,,,,,,,,,a,l,.ll,<n,,A~
+~~~~,A,,h,,,,.,,,,,h,A,,,,,~
+~~~~~,a,,,,<,,,.a,,,,,,~~~~~
+~~~~~~~,,,a,,,n,~~~~~~~~~~~~
+~~~~~~~~~,,,n,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

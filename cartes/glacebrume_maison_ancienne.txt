@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 2 — Maison de l'Ancienne : 7. La Maison de l'Ancienne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Maison de l'Ancienne ; 12 ; 17
+lieu: Glacebrume — Maison de l'Ancienne
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_ancienne_ev
+entree quartier_chasseurs 12 16 haut
+sortie 11 17 glacebrume_quartier_chasseurs maison_ancienne
+sortie 12 17 glacebrume_quartier_chasseurs maison_ancienne
+pnj ysolde P_HABITANT 12 8 bas parler gl_ysolde_parle
+panneau 15 7 gl_totem_ancienne
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,,,~~~~~
+~~~~~~~~~~~~~,,,,,,,~~~~
+~~~~a,,,l.l,h,,,,,,,,~~~
+~~~.,,,,,,,,,,,,l,,,,~~~
+~~,f.,,n,,,,,,,,,,..,~~~
+~~.l,,,,,n,,,,,<,,,<,,~~
+~~,,,,.,,,,,,,,,,,.,,,~~
+~~,.,,,,,,f::,,l,,A,,l~~
+~~a,,.,,,n,::,.,,,,,,,~~
+~~~,,,.,,.,::,,l,,,,,~~~
+~~~,,,,,,.,::l,,,,,l~~~~
+~~~~~,l,,,,::,,.,,,~~~~~
+~~~~~~~~,,,::,,f,aa~~~~~
+~~~~~~~~~~,::,n,,,~~~~~~
+~~~~~~~~~~~::,n,l~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

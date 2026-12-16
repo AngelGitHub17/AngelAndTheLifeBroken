@@ -1,0 +1,238 @@
+# Chapitre 3 — Monde 2 : Glacebrume (30 cartes)
+# De DidiKaria : thème validé (pays de neige éternelle) ; une clé de la Geôle d'Obsidienne par monde ;
+# Léo parle par le lien mental (sa fiche). Le reste : PROPOSITION.
+
+== gl_arrivee
+[] Le froid frappe d'un coup. Tout est blanc : la neige, le ciel, et une brume si épaisse qu'on voit à peine ses mains.
+[Élina] Brrr… Chaos avait raison pour les pulls.
+[Kaël] Cette brume… elle n'est pas normale. On dirait qu'elle est faite de minuscules cristaux de glace.
+
+== gl_arrivee_2
+[Chaos] La deuxième clé est quelque part dans ce blanc. Et je parie que cette brume, c'est encore elle.
+[Soren] Il y a de la fumée, là-bas. Une cheminée. Un village.
+[Xavier] Allons-y avant de geler sur place.
+
+== gl_entree
+[] Un grand totem de bois sculpté garde l'entrée d'un village de chalets à moitié enterrés sous la neige.
+[Veilleur] Qui va là ?! Des voyageurs… par ce temps ? Vous êtes fous ou perdus ?
+[Seth] Un peu des deux.
+[Veilleur] Bienvenue à Hautegivre. Allez voir l'Ancienne. Elle dit que la brume a une raison. Moi, je ne vois plus rien depuis des semaines.
+
+== gl_veilleur
+[Veilleur] Avant, d'ici, on voyait le Glacier. Maintenant, je ne vois même plus le bout du village.
+
+== gl_totem_entree
+[] Un totem de bois. Gravé tout en bas : « Quand l'aurore danse, Hautegivre est en paix. »
+
+== gl_place
+[] La Place de Hautegivre. Des chalets aux toits blancs, des lanternes allumées en plein jour, une statue de glace au centre.
+[Noam] Les gens restent chez eux. On voit leurs têtes derrière les fenêtres.
+[Léo] Moi aussi, je resterais chez moi. Avec une couverture. Et une soupe.
+
+== gl_statue_place
+[] Une statue de glace : une chasseuse qui lève les yeux vers le ciel. Des rubans de couleur sont accrochés à son bras.
+
+== gl_pipa
+[Pipa] Vous avez vu l'aurore, vous ? Moi jamais. Grand-mère dit qu'elle reviendra quand la brume partira.
+
+== gl_vieux
+[Vieil homme] Ça a commencé d'un coup. Une nuit, un grand froid est descendu du Glacier. Le lendemain, la brume était là, et elle n'est plus jamais repartie.
+
+== gl_mere
+[Mère de famille] Les chasseurs ne sortent plus. Il y a des loups noirs dans la brume. Des loups qui n'ont pas d'odeur.
+
+== gl_garen
+[Garen] Je chasse depuis trente ans. Ces loups-là ne laissent pas de traces dans la neige. Ce ne sont pas de vrais loups.
+[Chaos] Non. Ce sont des formes d'ombre. Elles viennent de quelqu'un qu'on connaît.
+
+== gl_apprenti
+[Apprenti] Maître Garen dit que je suis trop jeune pour aller au camp des chasseurs. Mais c'est juste à côté !
+
+== gl_mira
+[Mira] Fourrures, bonnets, et infusions chaudes ! Enfin… les infusions, je n'en ai plus beaucoup. Les plantes poussent près de la source chaude, et plus personne n'y va.
+[Mira] Si vous en trouvez dans des coffres, gardez-les. Une infusion chaude remet n'importe qui sur pied.
+
+== gl_etal
+[] Un étal plein de fourrures et de bonnets. Un pot vide porte l'étiquette « Infusions ».
+
+== gl_enfant
+[Enfant] J'ai fait un bonhomme de neige. Il a disparu dans la brume. Je pense qu'il est parti voir l'aurore.
+
+== gl_ancienne
+[] Une maison chaude, pleine de fourrures et de vieux totems. Une très vieille femme est assise près du feu.
+[Ysolde] Approchez. Je vous attendais un peu. Quand on est vieille, on sent venir les choses.
+[Ysolde] Je suis Ysolde. On m'appelle l'Ancienne. La brume est née au Cœur du Glacier. Quelqu'un y a planté une chose noire et froide. Depuis, le Glacier souffle sans arrêt.
+[Chaos] La deuxième clé. Exactement ce qu'on cherche.
+[Ysolde] Alors vous devrez entrer dans le Glacier. Sa porte de glace ne s'ouvre qu'à ceux qui savent trois choses : faire glisser la glace, deux fois, et réveiller l'aurore à l'Observatoire.
+
+== gl_ysolde_parle
+[Ysolde] Les Glissades, près du lac gelé et derrière les Ombres dans la neige. Et l'Observatoire des aurores, au-dessus du Col venteux.
+[Ysolde] Les blocs de glace glissent jusqu'à ce qu'ils touchent quelque chose. Servez-vous des rochers.
+
+== gl_totem_ancienne
+[] Un petit totem. Ses quatre visages regardent dans quatre directions.
+
+== gl_traineau
+[] Un traîneau rouge, couvert de neige. Personne ne s'en sert depuis que la brume est là.
+
+== gl_chasseuse
+[Chasseuse] Le camp est vide. On a tous peur de sortir. Prenez ce qu'il y a dans le coffre, ça vous servira plus qu'à nous.
+
+== gl_coffre
+[] Une Infusion chaude : elle réchauffe et redonne beaucoup de forces.
+
+== gl_lac
+[] Le Lac gelé. Une immense plaque de glace, lisse comme un miroir.
+[Élina] On peut marcher dessus ?
+[Seth] On peut. Mais tout ce qu'on pousse dessus glisse très loin.
+
+== gl_note_glissades_1
+[] Un totem gravé : « Poussez la glace. Elle glissera jusqu'à ce qu'elle rencontre un obstacle ou sa marque. »
+
+== gl_note_glissades_2
+[] Un totem gravé : « Trois blocs, trois marques. Le rocher est l'ami de celui qui glisse. »
+
+== gl_blocs_ok
+[] Les blocs de glace s'arrêtent sur leurs marques. Un son clair résonne jusqu'au Glacier.
+
+== gl_grotte
+[] La Grotte de givre. Les lanternes de glace sont toutes gelées, et le fond de la grotte reste noir.
+[Léo] Bon. C'est le moment où le feu sert à quelque chose.
+
+== gl_feu_ok
+[] La flamme de Léo dégèle la lanterne. Les autres s'allument une à une, et le fond de la grotte apparaît.
+[Léo] Vous voyez ? Le feu, c'est la vie.
+[Chaos] Le feu, c'est surtout toi qui en parles beaucoup.
+
+== gl_pont
+[] Un pont de glace au-dessus d'une eau noire. Il craque à chaque pas.
+[Kaël] Ne regardez pas en bas. Ne regardez surtout pas en bas.
+[Noam] J'ai regardé.
+
+== gl_crevasses
+[] Les Crevasses. Une fente immense coupe le chemin en deux. Impossible de sauter.
+[Kaël] Je m'en occupe.
+
+== gl_source_ok
+[] Élina pose les mains sur la source chaude. La glace qui la recouvrait fond d'un coup, et une vapeur douce s'élève.
+[Élina] Elle était juste gelée. Comme nous.
+
+== gl_baigneur
+[Baigneur] La source chaude ! Elle est revenue ! Je savais bien qu'en attendant assez longtemps…
+
+== gl_col
+[] Le Col venteux. Le vent souffle si fort que la neige vole à l'horizontale.
+[Seth] Accrochez-vous à quelque chose.
+[Chaos] À quoi ? Il n'y a que du vent.
+
+== gl_cairn
+[] Un cairn de pierres. Quelqu'un a gravé une flèche vers le haut : « Observatoire ».
+
+== gl_odo
+[Odo] Bienvenue à l'Observatoire ! Je suis Odo, le Veilleur des aurores. Enfin… veilleur. Je n'ai rien vu depuis des semaines.
+[Odo] Les totems font chanter l'aurore, mais seulement dans le bon ordre. Lisez la plaque.
+
+== gl_regle_aurore
+[] Une plaque : « L'aurore se lève d'abord en vert, puis en bleu, puis en violet, et s'éteint en rose. »
+
+== gl_totem_rose
+[] Un totem peint en rose.
+
+== gl_totem_bleu
+[] Un totem peint en bleu.
+
+== gl_totem_violet
+[] Un totem peint en violet.
+
+== gl_totem_vert
+[] Un totem peint en vert.
+
+== gl_aurore_ok
+[] Les totems s'illuminent dans l'ordre : vert, bleu, violet, rose. Pendant un instant, une lueur de couleur traverse la brume.
+[Odo] Vous avez vu ?! Vous avez vu ?! Elle est encore là, derrière !
+
+== gl_aurore_erreur
+[] Les totems s'éteignent. Ce n'était pas l'ordre de l'aurore.
+
+== gl_roc_ok
+[] Soren brise la glace violette d'un seul coup. Les éclats retombent comme de la neige.
+[Soren] La glace, c'est juste de la pierre qui a froid.
+
+== gl_ombre_ok
+[] Noam s'approche de l'ombre perdue dans la neige. Elle tremblait. Il la calme, et elle se dissout dans la brume.
+[Noam] Elle avait froid, elle aussi.
+
+== gl_egide_ok
+[] Le blizzard s'abat sur le groupe. Le bouclier d'Elior tient, et le vent glisse autour d'eux.
+[Elior] Encore un peu. On y est presque.
+
+== gl_provoc_ok
+[] Seth attire la sentinelle de glace loin du passage. Elle le poursuit, glisse, et s'écrase dans un tas de neige.
+[Seth] La glace, ça glisse. Même pour les sentinelles.
+
+== gl_pied
+[] Le Pied du Glacier. Un mur de glace bleue monte jusqu'au ciel. Au milieu, une porte de glace taillée, fermée.
+[Xavier] La brume sort de là. On le sent sur la peau.
+
+== gl_porte_glacier
+[] La porte du Glacier. Trois cercles y sont gravés : deux blocs de glace et une aurore.
+[] Quand les blocs des deux Glissades sont sur leurs marques et que l'aurore a chanté, les trois cercles brillent.
+
+== gl_glacier_ouvert
+[] Les trois cercles s'illuminent. La porte de glace se fend en deux et s'ouvre lentement.
+[Elior] Restez près les uns des autres. Il fait encore plus froid là-dedans.
+
+== gl_glacier
+[] L'intérieur du Glacier. Des murs bleus, transparents, et partout une lueur violette qui court sous la glace.
+[Chaos] Encore cette magie. Il en a mis partout.
+
+== gl_anti
+[] Une ombre immense se lève dans l'antichambre : un loup noir, plus grand qu'un cheval.
+[Léo] C'est le chef des loups sans odeur.
+[Seth] Alors on lui fait sentir quelque chose.
+
+== gl_loup_vaincu
+[] Le Loup noir hurle, puis se défait en fumée violette. Le passage vers le Cœur du Glacier est libre.
+
+== gl_coeur
+[] Le Cœur du Glacier. Au centre, un bloc de glace géant, et dedans, une clé noire qui pulse lentement.
+[] La glace autour se met à bouger. Elle se dresse, prend forme : un colosse de givre aux yeux violets.
+[Chaos] Toujours un gardien. Il n'a vraiment aucune imagination.
+
+== gl_colosse_vaincu
+[] Le Colosse de givre se fissure de partout, puis éclate en une pluie de glace et de fumée violette.
+
+== gl_cle
+[] Chaos tend la main vers le bloc de glace. La glace fond autour de la clé noire, qui tombe dans sa paume.
+[Chaos] La deuxième.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== gl_lien_leo
+[Voix de Léo] …Deux. J'ai senti la deuxième serrure lâcher.
+[Chaos] Bravo. Tu sais compter jusqu'à deux.
+[Voix de Léo] Et toi, tu sais toujours faire des compliments qui n'en sont pas. Tu as froid ? Je le sens d'ici.
+[Chaos] …Un peu.
+[Voix de Léo] Couvre-toi. Et merci. À vous tous.
+
+== gl_brume_levee
+[] Un grand souffle traverse le Glacier. Dehors, la brume se déchire d'un coup, et pour la première fois depuis des semaines, le ciel apparaît.
+
+== gl_coeur_glace
+[] Un bloc de glace géant. Une clé noire y pulse lentement.
+
+== gl_coeur_glace_apres
+[] Le bloc de glace est vide. Il fond doucement, goutte à goutte.
+
+== gl_sommet
+[] Au sommet du Glacier, la nuit est tombée. Et dans le ciel, l'aurore danse : verte, bleue, violette, rose.
+[Ysolde] Elle est revenue. Je savais qu'elle reviendrait.
+[Pipa] C'est ça, l'aurore ? C'est… c'est encore plus beau que ce que grand-mère disait !
+[Elior] C'est beau, oui.
+[] Au milieu du sommet, une porte de lumière s'est ouverte vers le monde suivant.
+
+== gl_ysolde_fin
+[Ysolde] Hautegivre vous doit son ciel. Allez retrouver ce garçon prisonnier. Et revenez voir l'aurore, un jour.
+
+== gl_porte_suivante
+[] La porte de lumière mène au troisième monde, Rouages.
+[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)

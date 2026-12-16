@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 2 — Entrée de Hautegivre : 3. L'Entrée de Hautegivre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Entrée de Hautegivre ; 13 ; 19
+lieu: Glacebrume — Entrée de Hautegivre
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_entree_ev
+entree plaine_blanche 1 10 droite
+sortie 0 9 glacebrume_plaine_blanche entree_village
+sortie 0 10 glacebrume_plaine_blanche entree_village
+entree place 13 1 bas
+sortie 12 0 glacebrume_place entree_village
+sortie 13 0 glacebrume_place entree_village
+panneau 13 4 gl_totem_entree
+pnj veilleur P_HABITANT 15 6 bas parler gl_veilleur
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~=:,,,,~~~~~~~~
+~~~~~~~~~~~,::,,,,,,~~~~~~
+~~~~~~~~~~,,:<,,,,,,A,~~~~
+~~~~~~,,,,,,::,,,,,,,,f~~~
+~~W,,,,,,a,,::,,,,,,,,a,~~
+~A,,a,f,,,,,::,,,,G,,,,,~~
+~,,,,,,.,,,,::,ff.,.,,AW~~
+,:::::::::::::,,,,,,.f,,~~
+,:::::::::::::,f.,,n,,,~~~
+~~,,,,,,,,,,f,a,,,W,,,~~~~
+~~~,,,,,,,,,,,,,.,.,,,~~~~
+~~~~a,,,,,,,,a,,,,,,,,~~~~
+~~~~~,,,a,,f,,A,,,,,,.~~~~
+~~~~~~W,,.,,,AA,,,,.,,~~~~
+~~~~~~~.,a,,,f,,.,,,,.~~~~
+~~~~~~~~~~~,,,,,,,f,,,~~~~
+~~~~~~~~~~~~~~~,,,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

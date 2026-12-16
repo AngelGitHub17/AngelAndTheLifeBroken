@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 2 — Glacier, l'antichambre : 27. Le Glacier — l'antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Glacier, l'antichambre ; 13 ; 17
+lieu: Glacebrume — Glacier, l'antichambre
+theme glace
+exterieur
+ambiance poussiere
+au_chargement gl_anti_ev
+entree glacier_cascades 13 16 haut
+sortie 12 17 glacebrume_glacier_cascades glacier_antichambre
+sortie 13 17 glacebrume_glacier_cascades glacier_antichambre
+entree glacier_coeur 13 1 bas
+sortie 12 0 glacebrume_glacier_coeur glacier_antichambre
+sortie 13 0 glacebrume_glacier_coeur glacier_antichambre
+si gl_loup_vaincu tuile 12 1 =
+si gl_loup_vaincu tuile 12 2 =
+si gl_loup_vaincu tuile 13 1 =
+si gl_loup_vaincu tuile 13 2 =
+si_pas gl_loup_vaincu rencontre 13 8 gl_loup_noir gl_apres_loup
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmmm~~m~~~~~~~~~~~
+~~~~~~~mmmmm::mm~~~~~~~~~~
+~~~~~~mmmmmm::mmm~~~~~~~~~
+~~~~mmmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~~mmmmmmm::mmmmmmmmmm~~
+~~~~~mmmmmmm::mmmmmmmmm~~~
+~~~~mmmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmmm~~~~~
+~~~~~mmmmmmm::m~~~~~~~~~~~
+~~~~~~mmmmmm==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -91,6 +91,9 @@ R = {
     "cuivre": [(70, 40, 24), (130, 74, 40), (186, 112, 60), (222, 156, 96), (120, 190, 160)],
     # v0.36 : chapitre 3, les Abysses de Corail
     "corail": [(90, 30, 50), (150, 50, 70), (210, 90, 100), (240, 140, 130), (255, 200, 180)],
+    # v0.37 : chapitre 3, Glacebrume
+    "neige": [(120, 140, 170), (170, 188, 214), (208, 222, 240), (234, 242, 250), (255, 255, 255)],
+    "glace": [(40, 80, 130), (80, 140, 200), (140, 196, 232), (196, 228, 248), (228, 246, 255)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -124,7 +127,7 @@ NOMS = [
     "BAIGNOIRE", "TONNEAU", "CHEMINEE", "MIROIR", "TABLEAU_PEINT",
     "M_MUR_DESSUS", "M_MUR_FACE", "M_MUR_FENETRE", "M_MUR_APPLIQUE", "M_TAPIS",
     # v0.14 : monde 1, l'Archipel de Brumevent (thème « brumevent »)
-    "NUAGE_1", "NUAGE_2", "NUAGE_3", "FALAISE", "FALAISE_2", "PONT_H", "PONT_V", "PONT_LEVE",
+    "NUAGE_1", "NUAGE_2", "NUAGE_3", "FALAISE", "FALAISE_2", "PONT_H", "PONT_V", "PONT_LH", "PONT_LV", "PONT_LEVE",
     "MOULIN_HG", "MOULIN_HD", "MOULIN_BG", "MOULIN_BD",
     "MOULIN_T_HG", "MOULIN_T_HD", "MOULIN_T_BG", "MOULIN_T_BD",
     "PORTAIL_PIERRE", "PORTAIL_ACTIF", "COURANT", "TOIT", "TOIT_BAS", "MUR_BOIS",
@@ -172,34 +175,39 @@ NOMS = [
     "Y_MUR_HORLOGE", "Y_PAILLASSE", "Y_BUREAU", "Y_LIVRES", "Y_CAISSES", "Y_BONBONNE", "Y_ARMOIRE",
     "Y_CONSOLE", "Y_LAMPE", "Y_TESLA", "Y_SABLIER", "Y_ENGRENAGES", "Y_TUYAU_SOL", "Y_TABOURET",
     # v0.31 : dimension 1, l'Archipel Suspendu (thème « archipel »)
-    "K_HERBE_1", "K_HERBE_2", "K_HERBE_FLEURS", "K_FLEURS", "K_CHEMIN", "K_PONT_NUAGE", "K_PONT_BOIS",
+    "K_HERBE_1", "K_HERBE_2", "K_HERBE_FLEURS", "K_FLEURS", "K_CHEMIN", "K_PONT_NUAGE", "K_PONT_NUAGE_V", "K_PONT_NUAGE_LH", "K_PONT_NUAGE_LV", "K_PONT_BOIS",
     "K_CIEL_1", "K_CIEL_2", "K_FALAISE", "K_ARBRE", "K_ARBUSTE", "K_ROCHER", "K_HUTTE", "K_MOULIN",
     "K_NID", "K_LANTERNE", "K_POTEAU", "K_SOCLE", "K_ETAL", "K_MUR_FACE", "K_MUR_DESSUS", "K_DALLE",
     "K_COURANT", "K_GIROUETTE",
     # v0.32 : dimension 2, la Forêt de Verre (thème « verre »)
-    "J_SOL_1", "J_SOL_2", "J_SOL_FLEURS", "J_CHEMIN", "J_PASSAGE", "J_FOURRE_1", "J_FOURRE_2", "J_ARBRE",
+    "J_SOL_1", "J_SOL_2", "J_SOL_FLEURS", "J_CHEMIN", "J_PASSAGE", "J_PASSAGE_V", "J_PASSAGE_LH", "J_PASSAGE_LV", "J_FOURRE_1", "J_FOURRE_2", "J_ARBRE",
     "J_ARBUSTE", "J_ROCHER", "J_CLOCHE", "J_HUTTE", "J_LANTERNE", "J_SOCLE", "J_ETAL", "J_RACINE",
     "J_EMETTEUR", "J_CIBLE", "J_CIBLE_ON", "J_MIROIR_SL", "J_MIROIR_BS", "J_RAYON_H", "J_RAYON_V",
     "J_FISSURE", "J_GRANDE_CLOCHE", "J_MUR_FACE", "J_MUR_DESSUS",
     # v0.33 : dimension 3, le Désert des Étoiles (thème « etoiles »)
-    "X_SABLE_1", "X_SABLE_2", "X_SABLE_ETOILES", "X_CHEMIN", "X_PASSAGE", "X_ABIME_1", "X_ABIME_2", "X_BORD",
+    "X_SABLE_1", "X_SABLE_2", "X_SABLE_ETOILES", "X_CHEMIN", "X_PASSAGE", "X_PASSAGE_V", "X_PASSAGE_LH", "X_PASSAGE_LV", "X_ABIME_1", "X_ABIME_2", "X_BORD",
     "X_CACTUS", "X_ROCHER", "X_DUNE", "X_TENTE", "X_LANTERNE", "X_SOCLE", "X_ETAL", "X_OBELISQUE",
     "X_ASTROLABE", "X_TELESCOPE", "X_MUR_FACE", "X_MUR_DESSUS", "X_DALLE", "X_ETOILE_TOMBEE",
     "X_ETOILE", "X_SOCLE_VIDE", "X_SOCLE_ALLUME", "X_CARTE_CIEL",
     # v0.34 : dimension 4, le Pays Géant (thème « geant »)
-    "G_BOIS_1", "G_BOIS_2", "G_TISSU", "G_CHEMIN", "G_PONT", "G_VIDE_1", "G_VIDE_2", "G_BORD",
+    "G_BOIS_1", "G_BOIS_2", "G_TISSU", "G_CHEMIN", "G_PONT", "G_PONT_V", "G_PONT_LH", "G_PONT_LV", "G_VIDE_1", "G_VIDE_2", "G_BORD",
     "G_BOBINE", "G_DE_COUDRE", "G_BOUTON", "G_MAISON", "G_BOUGIE", "G_SOCLE", "G_ETAL", "G_CRAYON",
     "G_TASSE", "G_DE_JEU", "G_LIVRES", "G_MONTRE", "G_MUR_FACE", "G_MUR_DESSUS", "G_CARRELAGE",
     "G_SUCRE", "G_MARQUE", "G_MARQUE_PLEINE", "G_EPINGLE", "G_TOUCHE",
     # v0.35 : dimension 5, le Seuil Blanc (thème « seuil »)
-    "U_SOL_1", "U_SOL_2", "U_SOL_FISSURE", "U_CHEMIN", "U_PONT", "U_VIDE_1", "U_VIDE_2", "U_BORD",
+    "U_SOL_1", "U_SOL_2", "U_SOL_FISSURE", "U_CHEMIN", "U_PONT", "U_PONT_V", "U_PONT_LH", "U_PONT_LV", "U_VIDE_1", "U_VIDE_2", "U_BORD",
     "U_COLONNE", "U_FRAGMENT", "U_ROCHER", "U_STELE", "U_LAMPE", "U_SOCLE", "U_MIROIR", "U_ARBRE",
     "U_PORTE", "U_VIOLET", "U_MUR_FACE", "U_MUR_DESSUS", "U_DALLE", "U_POUSSE", "U_MARQUE", "U_MARQUE_PLEINE",
     # v0.36 : chapitre 3, monde 1, les Abysses de Corail (thème « abysses »)
-    "Q_SABLE_1", "Q_SABLE_2", "Q_SABLE_COQUILLES", "Q_CHEMIN", "Q_PONT", "Q_EAU_1", "Q_EAU_2", "Q_BORD",
+    "Q_SABLE_1", "Q_SABLE_2", "Q_SABLE_COQUILLES", "Q_CHEMIN", "Q_PONT", "Q_PONT_V", "Q_PONT_LH", "Q_PONT_LV", "Q_EAU_1", "Q_EAU_2", "Q_BORD",
     "Q_CORAIL", "Q_ALGUE", "Q_ROCHER", "Q_MAISON", "Q_MEDUSE", "Q_SOCLE", "Q_ETAL", "Q_EPAVE", "Q_BULLES",
     "Q_ANCRE", "Q_OURSIN", "Q_STATUE", "Q_VIOLET", "Q_MUR_FACE", "Q_MUR_DESSUS", "Q_DALLE", "Q_PERLE",
     "Q_MARQUE", "Q_MARQUE_PLEINE", "Q_CONQUE",
+    # v0.37 : chapitre 3, monde 2, Glacebrume (thème « glace »)
+    "W_NEIGE_1", "W_NEIGE_2", "W_NEIGE_TRACES", "W_CHEMIN", "W_PONT", "W_PONT_V", "W_PONT_LH", "W_PONT_LV",
+    "W_EAU_1", "W_EAU_2", "W_BORD", "W_SAPIN", "W_SAPIN_PETIT", "W_ROCHER", "W_CHALET", "W_LANTERNE",
+    "W_SOCLE", "W_ETAL", "W_TRAINEAU", "W_CAIRN", "W_GLACON", "W_BUISSON", "W_STATUE", "W_VIOLET",
+    "W_TOTEM", "W_MUR_FACE", "W_MUR_DESSUS", "W_GLACE", "W_BLOC", "W_MARQUE", "W_MARQUE_PLEINE",
 ]
 
 
@@ -2176,7 +2184,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_"}
 
 
 # ---------------------------------------------------------------------------
@@ -4060,7 +4068,7 @@ def q_chemin():
     for y in range(16):
         for x in range(16):
             joint = y % 8 == 7 or (x + (4 if (y // 8) % 2 else 0)) % 8 == 7
-            t.met(x, y, "cristal", 2 if joint else 3)
+            t.met(x, y, "creme", 2 if joint else (4 if (x * 3 + y) % 7 else 5))
     return t
 
 
@@ -4408,6 +4416,250 @@ def s_cerf():
 
 
 # --------------------------------------------------------------------------
+
+
+# --- v0.37 : Glacebrume (chapitre 3, monde 2) ----------------------------------------------------
+def w_neige(graine, traces=False):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 37 + y * 91 + graine * 13 + x * y * 7) % 23
+            t.met(x, y, "neige", 2 if h == 0 else (4 if h == 5 else 3))
+    if traces:
+        for (x, y) in ((3, 2), (5, 6), (3, 10), (5, 14), (10, 3), (12, 7), (10, 11)):
+            t.met(x, y, "neige", 1); t.met(x + 1, y, "neige", 1)
+    return t
+
+
+def w_chemin():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 29 + y * 53 + x * y * 3) % 11
+            t.met(x, y, "neige", 1 if h == 0 else 2)
+    for y in range(0, 16, 4):
+        t.met((y * 3) % 16, y, "neige", 4)
+    return t
+
+
+def w_pont():
+    t = w_eau(0)
+    t.rect(0, 3, 15, 12, "glace", 3)
+    t.rect(0, 3, 15, 3, "glace", 4); t.rect(0, 12, 15, 12, "glace", 2)
+    for (x, y) in ((3, 6), (9, 8), (13, 5)):
+        t.met(x, y, "glace", 4); t.met(x + 1, y + 1, "glace", 2)
+    return t
+
+
+def w_eau(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "eau", 0 if (x + y * 3 + graine * 7) % 11 else 1)
+    for (x, y) in ((3 + graine * 6, 4), (11 - graine * 4, 12)):
+        t.met(x % 16, y, "glace", 3); t.met((x + 1) % 16, y, "glace", 2)
+    return t
+
+
+def w_bord():
+    t = w_eau(0)
+    t.rect(0, 0, 15, 2, "neige", 3)
+    for x in range(16):
+        t.rect(x, 3, x, 3 + (x * 5) % 3, "glace", 2)
+    return t
+
+
+def w_sapin(fond, petit=False):
+    t = fond.copie()
+    haut, bas = (5, 13) if petit else (1, 13)
+    for y in range(haut, bas):
+        w = (y - haut) // 2 + 1
+        t.rect(8 - w, y, 7 + w, y, "feuille", 1 if (y % 3) else 2)
+        t.met(8 - w, y, "neige", 4); t.met(7 + w, y, "neige", 4)
+    t.rect(7, bas, 8, 15, "bois", 1)
+    return t
+
+
+def w_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "roche", 1 if y > 10 else 2)
+    t.rect(4, 5, 11, 6, "neige", 4)
+    return t
+
+
+def w_chalet(fond):
+    t = fond.copie()
+    t.rect(2, 8, 13, 15, "bois", 2)
+    for y in range(9, 16, 2):
+        t.rect(2, y, 13, y, "bois", 1)
+    for y in range(1, 8):
+        w = y + 1
+        t.rect(8 - w, y, 7 + w, y, "neige", 4 if y < 6 else 3)
+    t.rect(6, 11, 9, 15, "bois", 0)
+    t.rect(10, 10, 12, 12, "or", 3)
+    return t
+
+
+def w_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "fer", 1)
+    t.rect(5, 2, 10, 6, "fer", 2); t.rect(6, 3, 9, 5, "flamme", 3)
+    return t
+
+
+def w_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "glace", 2); t.rect(3, 9, 12, 10, "glace", 4)
+    t.rect(6, 4, 9, 8, "glace", 3)
+    return t
+
+
+def w_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 14, "bois", 1); t.rect(1, 6, 14, 8, "bois", 3)
+    for (x, r) in ((3, "toile"), (7, "rouge"), (11, "glace")):
+        t.rect(x, 4, x + 2, 6, r, 3)
+    return t
+
+
+def w_traineau(fond):
+    t = fond.copie()
+    t.rect(2, 7, 13, 11, "rouge", 2); t.rect(2, 7, 13, 7, "rouge", 3)
+    t.rect(1, 13, 14, 13, "fer", 2); t.met(15, 12, "fer", 2); t.met(0, 12, "fer", 2)
+    t.rect(4, 12, 4, 12, "fer", 1); t.rect(11, 12, 11, 12, "fer", 1)
+    return t
+
+
+def w_cairn(fond):
+    t = fond.copie()
+    for (cy, r) in ((12, 5), (8, 4), (4, 3)):
+        t.rect(8 - r, cy - 1, 7 + r, cy + 1, "roche", 2 if r % 2 else 3)
+    t.rect(6, 2, 9, 3, "neige", 4)
+    return t
+
+
+def w_glacon(fond):
+    t = fond.copie()
+    for (x0, h) in ((4, 10), (8, 13), (11, 8)):
+        for y in range(15 - h, 15):
+            w = (y - (15 - h)) // 4
+            t.rect(x0 - w, y, x0 + w, y, "glace", 3 if y % 2 else 4)
+    return t
+
+
+def w_buisson(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        w = 6 - abs(y - 10)
+        if w > 0:
+            t.rect(8 - w, y, 7 + w, y, "feuille", 1)
+    for (x, y) in ((5, 7), (9, 8), (7, 11), (11, 12), (4, 12)):
+        t.met(x, y, "neige", 4)
+    return t
+
+
+def w_statue(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "glace", 1)
+    t.rect(6, 4, 9, 12, "glace", 3); t.rect(5, 1, 10, 4, "glace", 4)
+    t.met(6, 2, "glace", 1); t.met(9, 2, "glace", 1)
+    return t
+
+
+def w_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    return t
+
+
+def w_totem(fond):
+    t = fond.copie()
+    t.rect(6, 1, 9, 15, "bois", 2)
+    for y in (3, 8, 12):
+        t.rect(5, y, 10, y + 1, "bois", 3); t.met(6, y, "glace", 4); t.met(9, y, "glace", 4)
+    return t
+
+
+def w_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 6 == 5 or (x + (y // 6) * 5) % 7 == 0
+            t.met(x, y, "glace", 1 if joint else 2)
+    t.rect(0, 0, 15, 1, "neige", 4)
+    return t
+
+
+def w_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "neige", 3 if (x * 3 + y) % 5 else 2)
+    return t
+
+
+def w_glace():
+    """Sol de glace lisse : les blocs y glissent."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "glace", 3)
+    for k in range(4):
+        t.met(2 + k, 3 + k, "glace", 4); t.met(9 + k, 9 + k, "glace", 4)
+    t.met(12, 2, "glace", 2); t.met(4, 12, "glace", 2)
+    return t
+
+
+def w_bloc(fond):
+    t = fond.copie()
+    t.rect(2, 3, 13, 14, "glace", 2); t.rect(2, 3, 13, 4, "glace", 4)
+    t.rect(2, 3, 2, 14, "glace", 3); t.rect(13, 3, 13, 14, "glace", 1)
+    t.met(5, 7, "glace", 4); t.met(6, 8, "glace", 4)
+    return t
+
+
+def w_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "or", 3)
+    return w_bloc(t) if pleine else t
+
+
+# --- v0.37 : ponts dans les deux sens, et ponts larges -----------------------------------------
+# Les tuiles de pont étaient toutes dessinées « horizontales » (un tablier entre deux bandes d'eau) :
+# un pont vertical, ou deux rangées de pont l'une sur l'autre, faisaient des rayures bizarres.
+# On dérive de chaque tuile de pont : sa version verticale, et un tablier « plein » (sans bandes
+# d'eau) pour les ponts larges, dans les deux sens. Le jeu choisit selon les cases voisines.
+def pont_tourne(t):
+    v = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v.p[y][x] = t.p[15 - x][y]
+    return v
+
+
+def pont_large(t):
+    """Tablier plein : on répète la partie centrale (lignes 4 à 11) sur toute la hauteur."""
+    v = Tuile()
+    for y in range(16):
+        v.p[y] = t.p[4 + (y % 8)][:]
+    return v
+
+
+def ponts_derives(tuiles, base, nom_v=None):
+    h = tuiles[base]
+    tuiles[nom_v or base + "_V"] = pont_tourne(h)
+    tuiles[base + "_LH"] = pont_large(h)
+    tuiles[base + "_LV"] = pont_tourne(pont_large(h))
+
+
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -4748,8 +5000,26 @@ def main():
     tuiles["Q_DALLE"], tuiles["Q_PERLE"] = q_dalle(), q_perle(QS)
     tuiles["Q_MARQUE"], tuiles["Q_MARQUE_PLEINE"] = q_marque(False, QS), q_marque(True, QS)
     tuiles["Q_CONQUE"] = q_conque(QS)
+    # Glacebrume (chapitre 3, monde 2)
+    WN, WG = w_neige(0), w_glace()
+    tuiles["W_NEIGE_1"], tuiles["W_NEIGE_2"], tuiles["W_NEIGE_TRACES"] = WN, w_neige(5), w_neige(3, True)
+    tuiles["W_CHEMIN"], tuiles["W_PONT"] = w_chemin(), w_pont()
+    tuiles["W_EAU_1"], tuiles["W_EAU_2"], tuiles["W_BORD"] = w_eau(0), w_eau(1), w_bord()
+    tuiles["W_SAPIN"], tuiles["W_SAPIN_PETIT"], tuiles["W_ROCHER"] = w_sapin(WN), w_sapin(WN, True), w_rocher(WN)
+    tuiles["W_CHALET"], tuiles["W_LANTERNE"], tuiles["W_SOCLE"] = w_chalet(WN), w_lanterne(WN), w_socle(WN)
+    tuiles["W_ETAL"], tuiles["W_TRAINEAU"], tuiles["W_CAIRN"] = w_etal(WN), w_traineau(WN), w_cairn(WN)
+    tuiles["W_GLACON"], tuiles["W_BUISSON"], tuiles["W_STATUE"] = w_glacon(WN), w_buisson(WN), w_statue(WN)
+    tuiles["W_VIOLET"], tuiles["W_TOTEM"] = w_violet(WN), w_totem(WN)
+    tuiles["W_MUR_FACE"], tuiles["W_MUR_DESSUS"], tuiles["W_GLACE"] = w_mur_face(), w_mur_dessus(), WG
+    tuiles["W_BLOC"], tuiles["W_MARQUE"], tuiles["W_MARQUE_PLEINE"] = w_bloc(WG), w_marque(False, WG), w_marque(True, WG)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
+
+    # v0.37 : ponts verticaux et ponts larges (dérivés des tuiles de pont horizontales)
+    tuiles["PONT_LH"] = pont_large(tuiles["PONT_H"])
+    tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
+    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT"):
+        ponts_derives(tuiles, base)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent
     # les mêmes cases de la mémoire vidéo ; le jeu charge la banque du lieu.

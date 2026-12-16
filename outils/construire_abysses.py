@@ -344,7 +344,7 @@ attendre 20
 dialogue ab_puits
 drapeau vu_ab_puits
 sauvegarder""")
-ev("== ab_porte_suivante\ndialogue ab_porte_suivante")
+ev("== ab_porte_suivante\ndialogue ab_porte_suivante\nchoix abgo 1 Partir pour Glacebrume|Pas encore\narreter_si_pas choix_abgo\nflash\naller glacebrume_crete porte")
 
 if __name__ == "__main__":
     import monde

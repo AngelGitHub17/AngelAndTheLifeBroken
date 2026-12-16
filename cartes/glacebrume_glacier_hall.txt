@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 2 — Glacier, la grande salle : 24. Le Glacier — la grande salle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Glacier, la grande salle ; 13 ; 19
+lieu: Glacebrume — Glacier, la grande salle
+theme glace
+exterieur
+ambiance poussiere
+au_chargement gl_glacier_ev
+entree pied_glacier 13 18 haut
+sortie 12 19 glacebrume_pied_glacier glacier_hall
+sortie 13 19 glacebrume_pied_glacier glacier_hall
+entree glacier_galeries 24 10 gauche
+sortie 25 9 glacebrume_glacier_galeries glacier_hall
+sortie 25 10 glacebrume_glacier_galeries glacier_hall
+rencontre 13 6 gl_givrelins
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~mm~~~~~~~~~~~~~~~
+~~~~~~~mmmmmm~~~~~~~~~~~~~
+~~~~~~mmmmmmmmm~~~~~~~~~~~
+~~~~~mmmmmmmmmmmmm~~~~~~~~
+~~~~~mmmmmmmmmmmmmmmmm~~~~
+~~~~~mmmmmmmmmmmmmmmmmm~~~
+~~~~~mmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmm::::::::::::,
+~~~mmmmmmmmm:::::::::::::,
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~~mmmmmmm::mmmmmmmmm~~~
+~~~~~~mmmmmm::mmm~~~~~~~~~
+~~~~~~mmmmmm::m~~~~~~~~~~~
+~~~~~~~mmmmm::~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

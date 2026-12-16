@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 2 — Sapinière : 10. La Sapinière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Sapinière ; 14 ; 17
+lieu: Glacebrume — Sapinière
+theme glace
+exterieur
+ambiance neige
+entree lac_gele 1 9 droite
+sortie 0 8 glacebrume_lac_gele sapiniere
+sortie 0 9 glacebrume_lac_gele sapiniere
+entree grotte_givre 14 1 bas
+sortie 13 0 glacebrume_grotte_givre sapiniere
+sortie 14 0 glacebrume_grotte_givre sapiniere
+entree pont_glace 26 9 gauche
+sortie 27 8 glacebrume_pont_glace sapiniere
+sortie 27 9 glacebrume_pont_glace sapiniere
+rencontre 9 12 gl_loups
+rencontre 21 6 gl_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~G,,::~~~~~~~~~~~~~
+~~~~~~~A,,,,,::,,~~~~~~~~~~~
+~~~~~,,,.,.,,::,a.,~~~~~~~~~
+~~~~,,,,,,,,,::a,,,,,,,A,~~~
+~~~,G,,,,f,,a::,,,,f,,,,,,,~
+~~~,,,a,,,,,,::,,,,,,,,,,,,~
+,==::::::::::::::::::::::::,
+,===:::::::::::::::::::::::,
+~~~~~,A,,n,,,,A,,r,,,,,,,,,~
+~~~~~,,.,,,,,,A,.,,,,,,,.,~~
+~~~~~,a,,,,,,,,,,,A,,,,,~~~~
+~~~~~,.,,,,,,W,,,,,,fA.~~~~~
+~~~~~,,,,W,,,,.,,,,,nG~~~~~~
+~~~~~,.r,,,,..,fan,~~~~~~~~~
+~~~~~~~,,,,,G~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

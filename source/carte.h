@@ -21,8 +21,9 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_ETOILES,                    // v0.33 : dimension 3, le Désert des Étoiles
        THEME_GEANT,                      // v0.34 : dimension 4, le Pays Géant
        THEME_SEUIL,                      // v0.35 : dimension 5, le Seuil Blanc
-       THEME_ABYSSES };                  // v0.36 : chapitre 3, monde 1, les Abysses de Corail
-enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES };
+       THEME_ABYSSES,                    // v0.36 : chapitre 3, monde 1, les Abysses de Corail
+       THEME_GLACE };                    // v0.37 : chapitre 3, monde 2, Glacebrume
+enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
 

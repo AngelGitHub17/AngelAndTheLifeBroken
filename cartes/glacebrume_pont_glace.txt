@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 2 — Pont de glace : 12. Le Pont de glace
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Pont de glace ; 14 ; 15
+lieu: Glacebrume — Pont de glace
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_pont_ev
+entree sapiniere 1 8 droite
+sortie 0 7 glacebrume_sapiniere pont_glace
+sortie 0 8 glacebrume_sapiniere pont_glace
+entree crevasses 26 8 gauche
+sortie 27 7 glacebrume_crevasses pont_glace
+sortie 27 8 glacebrume_crevasses pont_glace
+rencontre 18 8 gl_givrelins
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,.,,r,W,.,,,,a,,,,~~~~~~
+~~~,,,,G,.,,,,,Wa,,,.,,,~~~~
+~~~,,,,A,f,,.,,,,,,,n,,,,,~~
+,===:::::::::::::::::::::::,
+,===:::::::::::::::::::::::,
+~~~~,f,,,,A,,,,f,,,,,,,,,,,~
+~~~~,f,,,,,,,f,,,,,,,,,,,~~~
+~~~~~f,,,,,G,,,,,,fA,~~~~~~~
+~~~~~~~.f,f,f,,,,,a,~~~~~~~~
+~~~~~~~~~~,,,,n,,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

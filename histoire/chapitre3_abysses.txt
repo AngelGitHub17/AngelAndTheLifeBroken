@@ -291,5 +291,5 @@ Le sort interdit
 [Chaos] …Peut-être.
 
 == ab_porte_suivante
-[] La porte de lumière mène au deuxième monde, Glacebrume.
-[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La porte de lumière mène au deuxième monde. De l'autre côté, on sent déjà le froid.
+[Chaos] Glacebrume. J'espère que vous avez pris des pulls.

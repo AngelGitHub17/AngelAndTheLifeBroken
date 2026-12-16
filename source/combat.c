@@ -156,6 +156,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "crabe_ombre", "Crabe d'ombre", 160, 40, 18, 12, 78, 2, COUL(60, 30, 70), COUL(255, 140, 150), M_RUEE | M_ONDE, true },
     { "crabe_noir", "Le Crabe noir", 650, 42, 19, 12, 400, 14, COUL(30, 16, 40), COUL(255, 120, 140), M_RUEE | M_ONDE | M_PIQUE, true },
     { "murene", "La Murène d'ombre", 1400, 44, 20, 16, 1100, 14, COUL(30, 20, 70), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 2, Glacebrume (v0.37) : formes d'ombre nées de la magie de Nox
+    { "loup_ombre", "Loup d'ombre", 130, 43, 14, 22, 82, 1, COUL(40, 40, 70), COUL(200, 220, 255), M_RUEE | M_PIQUE, true },
+    { "harfang_ombre", "Harfang d'ombre", 118, 44, 13, 24, 80, 4, COUL(60, 60, 90), COUL(230, 240, 255), M_ORBE | M_PIQUE, false },
+    { "givrelin", "Givrelin d'ombre", 175, 42, 20, 12, 86, 2, COUL(50, 70, 110), COUL(170, 210, 255), M_RUEE | M_ONDE, true },
+    { "loup_noir", "Le Loup noir", 720, 45, 20, 18, 440, 14, COUL(20, 20, 40), COUL(180, 200, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "colosse", "Le Colosse de givre", 1550, 46, 22, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -300,6 +306,13 @@ static const Groupe GROUPES[] = {
     { "ab_anguilles", { "anguille_ombre", "anguille_ombre", "anguille_ombre" }, false },
     { "ab_crabe_noir", { "crabe_ombre", "crabe_noir", "crabe_ombre" }, true },
     { "ab_murene", { "anguille_ombre", "murene", "anguille_ombre" }, true },
+    // v0.37 : chapitre 3, Glacebrume
+    { "gl_loups", { "loup_ombre", "loup_ombre", "loup_ombre" }, false },
+    { "gl_hiboux", { "harfang_ombre", "harfang_ombre", NULL }, false },
+    { "gl_givrelins", { "givrelin", "givrelin", NULL }, false },
+    { "gl_mix", { "loup_ombre", "givrelin", "harfang_ombre" }, false },
+    { "gl_loup_noir", { "loup_ombre", "loup_noir", "loup_ombre" }, true },
+    { "gl_colosse", { "givrelin", "colosse", "givrelin" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -329,6 +342,7 @@ static const ObjetCombat OBJETS[] = {
     { "Miette de gâteau", 80, 18, false, false },   // v0.34 : Pays Géant
     { "Larme de lumière", 90, 20, false, false },   // v0.35 : Seuil Blanc
     { "Perle de soin", 100, 22, false, false },     // v0.36 : Abysses de Corail
+    { "Infusion chaude", 110, 24, false, false },   // v0.37 : Glacebrume
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

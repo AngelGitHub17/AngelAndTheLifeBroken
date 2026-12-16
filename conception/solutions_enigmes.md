@@ -269,3 +269,25 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
   - Tourbillon : Elior lève le bouclier.
   - Sentinelles de corail : Seth attire la sentinelle.
 - **Antichambre** : mini-boss le Crabe noir. **Cœur de la Perle** : boss la Murène d'ombre (1400 PV).
+
+## Chapitre 3 — Monde 2, Glacebrume (v0.37)
+Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
+- **Glissades I.**
+  - Bloc (12,6) : le pousser vers la gauche (il bute sur le rocher), puis vers le bas.
+  - Bloc (7,12) : vers la droite (il bute sur le rocher), puis vers le haut.
+  - Bloc (15,10) : vers la gauche (il s'arrête sur la marque, devant le rocher).
+- **Glissades II.**
+  - Bloc (8,5) : vers la droite, puis vers le bas.
+  - Bloc (12,12) : vers la gauche, puis vers le haut.
+  - Bloc (11,8) : vers le haut.
+- **Observatoire** : totems rose (1), bleu (2), violet (3), vert (4) ; l'aurore va vert → bleu → violet → rose → leviers **4, 2, 3, 1**.
+- **Porte du Glacier** : l'examiner quand les deux Glissades et l'aurore sont faites.
+- **Épreuves.**
+  - Grotte de givre : Léo rallume la lanterne (facultatif).
+  - Source chaude : Élina dégèle la source (facultatif).
+  - Crevasses : Kaël relie les portails.
+  - Arche de givre : Soren brise la glace violette.
+  - Ombres dans la neige : Noam apaise l'ombre.
+  - Blizzard : Elior lève le bouclier.
+  - Sentinelles de glace : Seth attire la sentinelle.
+- **Antichambre** : mini-boss le Loup noir. **Cœur du Glacier** : boss le Colosse de givre (1550 PV).

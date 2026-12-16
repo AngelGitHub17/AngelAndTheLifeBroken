@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 2 — Pied du Glacier : 23. Le Pied du Glacier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Pied du Glacier ; 14 ; 19
+lieu: Glacebrume — Pied du Glacier
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_pied_ev
+entree sentinelles 14 18 haut
+sortie 13 19 glacebrume_sentinelles pied_glacier
+sortie 14 19 glacebrume_sentinelles pied_glacier
+entree glacier_hall 14 1 bas
+sortie 13 0 glacebrume_glacier_hall pied_glacier
+sortie 14 0 glacebrume_glacier_hall pied_glacier
+si glacier_ouvert tuile 13 1 =
+si glacier_ouvert tuile 13 2 =
+si glacier_ouvert tuile 14 1 =
+si glacier_ouvert tuile 14 2 =
+examiner 13 4 gl_porte_glacier_ev
+rencontre 20 12 gl_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,::,,,~~~~~~~~~~
+~~~~~~,,,G,,,Z:,,,,A,,,~~~~~
+~~~n,r,,A,,,,::f,,.,A,a,,,~~
+~~,W,,,,..,,,::,.,,f,f,,,A,~
+~,G,,,,,,,,n,::,,,,f,,,,,.,~
+~,,,n,,fn,,,,::,,,,,fr,,,,,~
+~~A,,,,,,A,W,::,,,,,,,f,.,,~
+~~,aG,,,,,,.,::,,f.,,,G,,,~~
+~~~~,,r,,.n,A::,,.,,,,,,,~~~
+~~~~~,a,,,,..::.,A,,,,,,~~~~
+~~~~~~n,,W,,,::,,,W,,,f~~~~~
+~~~~~~ff,,,A,::,.,,,f,,~~~~~
+~~~~~~,r,,,.,::,f,,,,.,~~~~~
+~~~~~~~,,,,,,::,,,,,f,~~~~~~
+~~~~~~~,,,,,,::,,,,,,~~~~~~~
+~~~~~~~~~a,,,::,,.,~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

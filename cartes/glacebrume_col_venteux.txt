@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 2 — Col venteux : 17. Le Col venteux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Col venteux ; 15 ; 19
+lieu: Glacebrume — Col venteux
+theme glace
+exterieur
+ambiance neige
+au_chargement gl_col_ev
+entree foret_blanche 1 10 droite
+sortie 0 9 glacebrume_foret_blanche col_venteux
+sortie 0 10 glacebrume_foret_blanche col_venteux
+entree observatoire 15 1 bas
+sortie 14 0 glacebrume_observatoire col_venteux
+sortie 15 0 glacebrume_observatoire col_venteux
+entree arche_givre 28 10 gauche
+sortie 29 9 glacebrume_arche_givre col_venteux
+sortie 29 10 glacebrume_arche_givre col_venteux
+rencontre 20 6 gl_givrelins
+rencontre 9 14 gl_loups
+panneau 15 5 gl_cairn
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,::,,,~~~~~~~~~~~
+~~~~~~~~,,,,,,::,,,,,,a,,a~~~~
+~~~~A,,,,f,A,,:n,W,,,,A,,,,,,~
+~~,na,.,,,,f,,::,,,,,,,,,,,.A~
+~A,W,,,na,,,,,::,,A,,,,A.,,.,~
+~,,,,,,,.,,,,,::,.G,,,.,,,,,,~
+,::::::::::::::::::::::::::::,
+,=::::::::::::::::::::::::::=,
+~~~,,W,,,,,,,,r,,,,a,,,,,,,~~~
+~~~~~,n,,,,,,,,,,,,,,,,,A,~~~~
+~~~~~~,n,,,,,,,..,,,,A,,,~~~~~
+~~~~~~~,,,,,,,.,a,G,,,,,,~~~~~
+~~~~~~~,,,,,,f,a,,,,f,,n,~~~~~
+~~~~~~~,,,,,,,,,,f,,,,,G~~~~~~
+~~~~~~~~W,,,f,,,,,,r,,,~~~~~~~
+~~~~~~~~~~AfG,,a,,A,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

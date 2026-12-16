@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 2 — Plaine blanche : 2. La Plaine blanche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
+# piece: Plaine blanche ; 14 ; 15
+lieu: Glacebrume — Plaine blanche
+theme glace
+exterieur
+ambiance neige
+entree crete 1 8 droite
+sortie 0 7 glacebrume_crete plaine_blanche
+sortie 0 8 glacebrume_crete plaine_blanche
+entree entree_village 26 8 gauche
+sortie 27 7 glacebrume_entree_village plaine_blanche
+sortie 27 8 glacebrume_entree_village plaine_blanche
+rencontre 20 6 gl_loups
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~,a~~~~~
+~~~,,,,,.,~~~~~~~~~,,,,W,~~~
+~~~,,,,,,aA~~~,.,,.,,,r,,a~~
+~~~,,,,,,,,,~~,,a,,,,,,,,,~~
+,==:::::.,,,.~,,,,,,:::::::,
+,==::::::::::=::::::::::::=,
+~~~,,,,A,,,,,~~.,,,,,a,,,,~~
+~~~,,f,,,,,,~~~,,G,,,,,,,~~~
+~~~,W,,,,,~~~~~~,.,,f,,f,~~~
+~~~~,f,,,,~~~~~~~~,,f,A,~~~~
+~~~~~~,,~~~~~~~~~~~~,,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
