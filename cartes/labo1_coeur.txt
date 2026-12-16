@@ -9,8 +9,9 @@ entree antichambre 13 18 haut
 sortie 12 19 labo1_antichambre coeur
 sortie 13 19 labo1_antichambre coeur
 si_pas labo1_gardien rencontre 12 9 gardien_labo l1_apres_gardien
-si labo1_fini pnj chaos P_CHAOS 14 11 gauche parler l1_chaos_apres
-examiner 12 5 l1_machine_ev
+si labo1_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l1_chaos_apres
+si_pas chapitre_3 examiner 12 5 l1_machine_ev
+si chapitre_3 examiner 12 5 c3_machine_ev
 
 == grille
 ##########################

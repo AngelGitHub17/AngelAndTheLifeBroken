@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 1 — Cœur de la Perle : 29. Le Cœur de la Perle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Cœur de la Perle ; 14 ; 21
+lieu: Abysses de Corail — Cœur de la Perle
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_coeur_ev
+entree temple_antichambre 14 20 haut
+sortie 13 21 abysses_temple_antichambre temple_coeur
+sortie 14 21 abysses_temple_antichambre temple_coeur
+si_pas ab_murene_vaincue rencontre 14 10 ab_murene ab_apres_murene
+examiner 14 4 ab_perle_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmm~~~~~~~~~~
+~~~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~~mmmmmmmmmm~~~~~~~~
+~~~~~~~~~mmmmm{mmmmmm~~~~~~~
+~~~~~~~~~mmmmmmmmmmmmm~~~~~~
+~~~~~~~mmmmmmmmmmmmmmmmm~~~~
+~~~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+~~~mmmmmmmmmm::mmmmmmmmmmm~~
+~~~mmmmmmmmmm::mmmmmmmmmmm~~
+~~~~mmmmmmmmm::mmmmmmmmmmm~~
+~~~~~mmmmmmmm::mmmmmmmmmmm~~
+~~~~~~mmmmmmm::mmmmmmmmmm~~~
+~~~~~~~~~~~~~==~~mmmmmmm~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

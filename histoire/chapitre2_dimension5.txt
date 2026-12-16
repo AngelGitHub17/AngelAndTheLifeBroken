@@ -212,7 +212,7 @@
 
 == d5_fin_chapitre
 [] Fin du chapitre 2.
-[] (Le chapitre 3 arrivera dans une prochaine version. La partie a été sauvegardée. Passez la porte blanche pour rentrer à la maison d'Angel.)
+[] (La partie a été sauvegardée. Passez la porte blanche pour rentrer à la maison d'Angel.)
 
 == d5_lumen_fin
 [Lumen] La porte blanche vous ramène chez vous. Le Royaume ancien restera fermé, pour l'instant.

@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 1 — Tourbillon : 22. Le Tourbillon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Tourbillon ; 14 ; 17
+lieu: Abysses de Corail — Tourbillon
+theme abysses
+exterieur
+ambiance poussiere
+entree ombres_recif 1 9 droite
+sortie 0 8 abysses_ombres_recif tourbillon
+sortie 0 9 abysses_ombres_recif tourbillon
+entree sentinelles 26 9 gauche
+sortie 27 8 abysses_sentinelles tourbillon
+sortie 27 9 abysses_sentinelles tourbillon
+si egide_abeg tuile 26 8 =
+si egide_abeg tuile 25 8 =
+si egide_abeg tuile 26 9 =
+si egide_abeg tuile 25 9 =
+egide abeg 18 9 ab_egide
+rencontre 8 6 ab_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,,G,,~~~~~~
+~~~~~~~~~~~~~,G,,,,,,,,~~~~~
+~~~~~~G.,.,,,,,r,,,,,,,,~~~~
+~~~~.,n,,,,,.,,.,,,,G,,,~~~~
+~~~,,,,,,,,,f,,,,,,,,,,,~~~~
+~~~,,.,,,,,,,,,A,,,A,,,,,~~~
+,=:::::::::::::::::::::::~~,
+,=::::::::::::::::{::::::~~,
+~,,,,n,,,,,,,,,,,,,,,,,,,,~~
+~~,,f,.n,,,A,,,,,,,,,,,,,.~~
+~~,,,.,,,,,,,,,,,,f,,,,,A~~~
+~~~~,,,,,f,A,,..,,.,,,,,~~~~
+~~~~~~~~~~W,,,,,,,,,,,.~~~~~
+~~~~~~~~~~~~,,.,,,,,,,~~~~~~
+~~~~~~~~~~~~~~,.,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

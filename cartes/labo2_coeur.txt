@@ -9,7 +9,7 @@ entree antichambre 13 18 haut
 sortie 12 19 labo2_antichambre coeur
 sortie 13 19 labo2_antichambre coeur
 si_pas labo2_gardien rencontre 12 9 scaphandrier l2_apres_gardien
-si labo2_fini pnj chaos P_CHAOS 14 11 gauche parler l2_chaos_apres
+si labo2_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l2_chaos_apres
 
 == grille
 ##########################

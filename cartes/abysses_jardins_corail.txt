@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 1 — Jardins de corail : 11. Les Jardins de corail
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Jardins de corail ; 14 ; 17
+lieu: Abysses de Corail — Jardins de corail
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_jardins_ev
+entree port_epaves 1 9 droite
+sortie 0 8 abysses_port_epaves jardins_corail
+sortie 0 9 abysses_port_epaves jardins_corail
+entree grotte_meduses 14 1 bas
+sortie 13 0 abysses_grotte_meduses jardins_corail
+sortie 14 0 abysses_grotte_meduses jardins_corail
+entree bord_fosse 26 9 gauche
+sortie 27 8 abysses_bord_fosse jardins_corail
+sortie 27 9 abysses_bord_fosse jardins_corail
+rencontre 9 12 ab_meduses
+rencontre 21 6 ab_crabes
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==,,~~~~~~~~~~~
+~~~~~~~~~~~.,::,,,,.~~~~~~~~
+~~~~~~~~~,,a,::,,,a,,~~~~~~~
+~~~~~~,,,A,,,::,fW,,,~~~~~~~
+~~~~~,,,f,.,,::.,,,,,,~~~~~~
+~~~~~f,a,,,,,::,,,,.,,,~~~~~
+~~~~,,,,,,..,::,,,,f,,,,,~~~
+,===:::::::::::::::::::::::,
+,===:::::::::::::::::::::::,
+~~~,,.,,,,,..,,..,,,f,,,,,,~
+~~a,,,,,,,,,a,,.,,,.,,A,,,,~
+~~,,,,,r,,,,.,.,.,,,.,,,G,.~
+~~aG,,,,,,,,,fA,,,,f,,,,,~~~
+~~~A,A,,A,AW,,,,A,,,frA~~~~~
+~~~~~~,,~~~~~~,,r,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

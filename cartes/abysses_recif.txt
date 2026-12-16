@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 1 — Récif d'arrivée : 1. Le Récif d'arrivée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Récif d'arrivée ; 13 ; 19
+lieu: Abysses de Corail — Récif d'arrivée
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_arrivee
+entree champ_algues 24 10 gauche
+sortie 25 9 abysses_champ_algues recif
+sortie 25 10 abysses_champ_algues recif
+entree machine 13 10 haut
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,,,aG~~~~~~~
+~~~~~~~~,,,G,,,,a,,,~~~~~~
+~~~~~~,f,,.,,G,,,A,,~~~~~~
+~~~~~A,.r,,,,,,,,,,A~~~~~~
+~~~~~a,,,,,f,.,,,f,,.~~~~~
+~~~~~,,a,,,r,,,,,A,,,~~~~~
+~~~~~,,,,,,.,,,.,a,,,,,~~~
+~~~~,,,,,,,.,:::::::::::=,
+~~~A,,,,,,,,,::::::::::::,
+~~~,,,,,,,,,,,,,,A,,,,,,,~
+~~,,,..A,,,,,,,,,,,,,A,,.~
+~~,,n,.a,,,f,,a,,A,,a,,n,~
+~~,,.,a,,.,,,,,,f,,,.,,G~~
+~~n,,,,,,,,,,,,,,,.,aA,~~~
+~~~~,,f.W,,,W,,.,,,.,~~~~~
+~~~~~~~~~~~~.,,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

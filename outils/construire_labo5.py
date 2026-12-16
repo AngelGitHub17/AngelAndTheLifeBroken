@@ -222,7 +222,7 @@ c.rect(8, 2, 17, 5, "{")
 for (x, y) in ((4, 4), (21, 4), (4, 15), (21, 15)):
     c[x, y] = "Z"
 c.l("si_pas labo5_gardien rencontre 12 10 gardien_temps l5_apres_gardien")
-c.l("si labo5_fini pnj chaos P_CHAOS 14 11 gauche parler l5_chaos_apres")
+c.l("si labo5_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l5_chaos_apres")
 c.l("examiner 12 5 l5_machine_ev")
 c.voir(12, 6, "machine")
 c.piece("Salle de la machine", 12, 12)

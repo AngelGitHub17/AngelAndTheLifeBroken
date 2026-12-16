@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 1 — Salle des échos : 18. La Salle des échos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Salle des échos ; 13 ; 17
+lieu: Abysses de Corail — Salle des échos
+theme abysses
+exterieur
+ambiance poussiere
+entree ruines_englouties 13 16 haut
+sortie 12 17 abysses_ruines_englouties salle_echos
+sortie 13 17 abysses_ruines_englouties salle_echos
+panneau 6 4 ab_conque_moyenne
+panneau 10 4 ab_conque_enorme
+panneau 14 4 ab_conque_minuscule
+panneau 18 4 ab_conque_grande
+enigme 2413 porte 13 1 ok ab_echos_ok erreur ab_echos_erreur
+si enigme_abysses_salle_echos tuile 13 1 O
+panneau 3 6 ab_regle_echos
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~D~~~~~~~~~~~~
+~~~~~~~~~~~~~,~~~~~~~~~~~~
+~~~~~~,,,,,,~~~~~,,,,,~~~~
+~~~~,,<,,,<,,,<,,,<,,f,,~~
+~~~~,,,,,,,,,,,,,,,,.,,,~~
+~~~Z,,,,,,,,,,,,W,,,,,,,~~
+~~,,,,,,,,,A,,ff,,,,,,,,~~
+~~,,,,,,rf,,.,,,.a,,,,,,~~
+~~,,,,,A,,,,::,,A,,,,,,,~~
+~~,W,,,,f,,,::,,,,,,,a.,~~
+~~~A.,,,,,,,::,,n,,,,,,a~~
+~~~~~,,,,,,,::,,,,,,G,a~~~
+~~~~~~1~r~2~:~3~A~4~,~~~~~
+~~~~~~~~G~~~:~~~a~~~~~~~~~
+~~~~~~~~,f,,::,G,,~~~~~~~~
+~~~~~~~~~Gf,::,,,~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

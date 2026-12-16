@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 1 — Marché aux perles : 6. Le Marché aux perles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Marché aux perles ; 13 ; 17
+lieu: Abysses de Corail — Marché aux perles
+theme abysses
+exterieur
+ambiance poussiere
+entree place 13 16 haut
+sortie 12 17 abysses_place marche_perles
+sortie 13 17 abysses_place marche_perles
+pnj myrtha P_HABITANT 12 11 haut parler ab_myrtha
+panneau 12 9 ab_etal
+pnj enfant P_HABITANT 17 13 gauche parler ab_enfant_perle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~mm,~~~~~~~~
+~~~~~~~~~~~~~.mmnmm,~~~~~~
+~~~~~~~~~~~m,mm,mm,mm~~~~~
+~~~~~~~~~mmAmm,mm,mm,~~~~~
+~~~~~hm,mmAmm,mm,mm,h~~~~~
+~~~,mm,mm,mm,mm.mmfmm,~~~~
+~~~mm,mm,mm,mm,mm,mm,mm~~~
+~~mm,mm,mm,mm,mm,mm.mm,m~~
+~~m,mm,m},mm}:m<}m,mmnmm~~
+~~,mm,mm,mm,::,mm,mm,mm,~~
+~~mmnmm,mm,m::mm,mm,mmfm~~
+~~m,mm,mmlmm::mfmm,mm,m~~~
+~~~mmlmm,mm,::,mm,mm,mm~~~
+~~~~~mmlmm,m::mm,mm,mm~~~~
+~~~~~~~~~~~~::m,mm,mm~~~~~
+~~~~~~~~~~~~==,mm,mm~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

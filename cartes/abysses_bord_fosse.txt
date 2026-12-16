@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 1 — Bord de la Fosse : 13. Le Bord de la Fosse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Bord de la Fosse ; 14 ; 15
+lieu: Abysses de Corail — Bord de la Fosse
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_fosse_ev
+entree jardins_corail 1 8 droite
+sortie 0 7 abysses_jardins_corail bord_fosse
+sortie 0 8 abysses_jardins_corail bord_fosse
+entree courants 26 8 gauche
+sortie 27 7 abysses_courants bord_fosse
+sortie 27 8 abysses_courants bord_fosse
+rencontre 18 8 ab_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,n,,,~~~~~~~~~~~~~~~~
+~~~~~,,.,,,,,,,,~~~~~~~~~~~~
+~~~~,,,,,,,,,,,,n,,a,,,,n~~~
+~~~~,,f,,f,,an,,,,,,f,,,,,~~
+,===:::::::::::::::::::::::,
+,==::::::::::::::::::::::::,
+~~~,,.A,,,,A,,,,,,,,,,,,,,,~
+~~~~~,.W,,,,,,.,,,,,,,,,,,~~
+~~~~~~,,,,,,,.,,,.,,,,,~~~~~
+~~~~~~~f,r,,,,,W,,~~~~~~~~~~
+~~~~~~~~,,G,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 1 — Portes de la Bulle : 3. Les Portes de la Bulle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Portes de la Bulle ; 13 ; 19
+lieu: Abysses de Corail — Portes de la Bulle
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_portes_ev
+entree champ_algues 1 10 droite
+sortie 0 9 abysses_champ_algues portes_bulle
+sortie 0 10 abysses_champ_algues portes_bulle
+entree place 13 1 bas
+sortie 12 0 abysses_place portes_bulle
+sortie 13 0 abysses_place portes_bulle
+panneau 13 4 ab_statue_portes
+pnj garde P_HABITANT 15 6 bas parler ab_garde
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~,,,::,,,,~~~~~~~~
+~~~~~~~na,,,::,,,,,,~~~~~~
+~~~~~~,,Af,,:Z,,,f,,,~~~~~
+~~~~~~,,,,.,::,,,,a,,~~~~~
+~~~~~~,,,,,W::,,,,,,,~~~~~
+~~~~~,,,,,,,::,,,,,,,~~~~~
+~~~~~,,,,..,::,,,,,f,,~~~~
+,===::::::::::,f,,,f,,,~~~
+,=::::::::::::,.,,,,,,A,~~
+~~,,,.,,,,.,,,,,,,A,,,,,A~
+~,A,,,,,,,,,.,,,,f,.,,,,,~
+~,,,,,.,..,,,.fG,,,.a,,,,~
+~~W,,,,,,,,,,,,,.,,,G,,,G~
+~~~,Wa,,,,,,a,,,,,,f,f,,~~
+~~~~~~,,,,,,,,,,,,,,,~~~~~
+~~~~~~~~~~~,WA,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

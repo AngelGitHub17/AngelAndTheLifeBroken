@@ -9,7 +9,7 @@ entree antichambre 13 18 haut
 sortie 12 19 labo5_antichambre machine
 sortie 13 19 labo5_antichambre machine
 si_pas labo5_gardien rencontre 12 10 gardien_temps l5_apres_gardien
-si labo5_fini pnj chaos P_CHAOS 14 11 gauche parler l5_chaos_apres
+si labo5_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l5_chaos_apres
 examiner 12 5 l5_machine_ev
 
 == grille

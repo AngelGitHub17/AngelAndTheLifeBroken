@@ -1,0 +1,44 @@
+# Chapitre 3 — Monde 1 — Courants : 14. Les Courants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Courants ; 13 ; 19
+lieu: Abysses de Corail — Courants
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_courants_ev
+entree bord_fosse 1 10 droite
+sortie 0 9 abysses_bord_fosse courants
+sortie 0 10 abysses_bord_fosse courants
+entree foret_varech 24 10 gauche
+sortie 25 9 abysses_foret_varech courants
+sortie 25 10 abysses_foret_varech courants
+si jamais_ab tuile 12 10 =
+si jamais_ab tuile 13 10 =
+si jamais_ab tuile 14 10 =
+si jamais_ab tuile 15 10 =
+portail abp 10 10
+portail abp 17 10
+si portail_abp tuile 10 10 &
+si portail_abp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,,,.~~~~~~~~~,f,~~~~~
+~~~~,,,,,W~~~~~~~,,,,,~~~~
+~~~~,,,,,,,~~~~~~,,,,,~~~~
+~~~~,,,,,,,~~~~~W,,.,a,,,~
+~~~~.,,,,,,~~~~~,,,.,,Ar,~
+~~~~,,,a,,,~~~~~r,,,,,,,,~
+,==:::::.,,,~~~~,,,,:::::,
+,=::::::.,@,~~~~,@,,:::::,
+~~,,,,,,,,,,,~~~,,,A,,,,,~
+~~f,,,,AA,.,,~~~~,,.,a,.,~
+~~A,,.,,,,,A,~~~~aA,f,,fA~
+~~~,W,,,,.f,A~~~,.,,,,,a~~
+~~~~,,,,,,,,~~~~,.,,,,,.~~
+~~~~~,,,,~~~~~~~~,f,,~~~~~
+~~~~~~~~~~~~~~~~~.a,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

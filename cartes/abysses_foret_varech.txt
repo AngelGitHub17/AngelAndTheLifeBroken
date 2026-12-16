@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 1 — Forêt de varech : 15. La Forêt de varech
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Forêt de varech ; 14 ; 17
+lieu: Abysses de Corail — Forêt de varech
+theme abysses
+exterieur
+ambiance poussiere
+entree courants 1 9 droite
+sortie 0 8 abysses_courants foret_varech
+sortie 0 9 abysses_courants foret_varech
+entree bassin_soins 14 1 bas
+sortie 13 0 abysses_bassin_soins foret_varech
+sortie 14 0 abysses_bassin_soins foret_varech
+entree ruines_englouties 26 9 gauche
+sortie 27 8 abysses_ruines_englouties foret_varech
+sortie 27 9 abysses_ruines_englouties foret_varech
+rencontre 8 6 ab_anguilles
+rencontre 20 12 ab_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,::,,G~~~~~~~~~~
+~~~~~~~,,,,,,::,,,,.~~~~~~~~
+~~~~~,,,,,,.,::,A,,,~~~~~~~~
+~~~~,,,,,,f,f::,,,,,,~~~~~~~
+~~~~,,,,,,,,,::,,,,,,,,,~~~~
+~~~~,,,,,,n,,::,n,,,,,,,,,,~
+,====::::::::::::::::::::::,
+,====::::::::::::::::::::::,
+~~~~,,,a,,,,,,,,,,,,,,a,,,,~
+~~~,,,G.W,,,,,,,,,W,,,A,,,A~
+~~~,,,,a,G,,,,G,,,a,,,,,,r~~
+~~~,,,,,,,,,,,,fA,,,,,.,~~~~
+~~~W,,,.,a,f,,,,,,,A..~~~~~~
+~~~~~,,nn.,a,,,,W,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

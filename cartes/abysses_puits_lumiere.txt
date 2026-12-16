@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 1 — Puits de lumière : 30. Le Puits de lumière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Puits de lumière ; 13 ; 19
+lieu: Abysses de Corail — Puits de lumière
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_puits_ev
+entree perle 13 14 haut
+examiner 13 5 ab_porte_suivante
+pnj calen P_HABITANT 17 9 gauche parler ab_calen_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~.A,,,nA,,,Gna~~~~~~~~
+~~~~,n,.,G,,,,,f.A.~~~~~~~
+~~~,,,,,,,,,,Y,,,,,,W~~~~~
+~~~,,,,,,,,n,,,,,,,,n,~~~~
+~~~~,,,,,,,,,,,,,,n.,,G,~~
+~~~~,,,,f.A,,a,,,,,,,,,,,~
+~~~~~,..,f,,.,f,,,,,,a.,,~
+~~~~~.,,,,,,,,,A,,,,.,,.n~
+~~~~,,,.,,a,,f,,..W,,,,,,~
+~~~~,,,f.AA,Wf,.,,,,,,.f,~
+~~~,,.,,,,,n,,,,,,,,n,,A~~
+~~~,,,,,,n,,,,,,,,,,,.~~~~
+~~~~,A.,,,,n,,,,,A,~~~~~~~
+~~~~~.,,,,,,,.,,aa~~~~~~~~
+~~~~~~~a,,,.,,,,.~~~~~~~~~
+~~~~~~~~~~,,.,,r~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 1 — Ruines englouties : 17. Les Ruines englouties
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Ruines englouties ; 15 ; 19
+lieu: Abysses de Corail — Ruines englouties
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_ruines_ev
+entree foret_varech 1 10 droite
+sortie 0 9 abysses_foret_varech ruines_englouties
+sortie 0 10 abysses_foret_varech ruines_englouties
+entree salle_echos 15 1 bas
+sortie 14 0 abysses_salle_echos ruines_englouties
+sortie 15 0 abysses_salle_echos ruines_englouties
+entree arche_nacre 28 10 gauche
+sortie 29 9 abysses_arche_nacre ruines_englouties
+sortie 29 10 abysses_arche_nacre ruines_englouties
+rencontre 20 6 ab_crabes
+rencontre 9 14 ab_meduses
+panneau 15 5 ab_fresque
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~.,,::,,,G,.~~~~~~~~
+~~~~~~~~~r,af,::,,,,,a,A~~~~~~
+~~~~~~~,,r,,A,::,,,,,,.,f~~~~~
+~~~~~~~,.,,.,W:Z,,,,,,,,f~~~~~
+~~~~~~n,,,.r,,::,Gn,,,,,,~~~~~
+~~~~~~GA.f,,,.::W,,,,,,,,~~~~~
+~~~~~W,,,a,,,a::,,a,.,n.,~~~~~
+,==:::::::::::::::::::::::===,
+,=::::::::::::::::::::::::::=,
+~,,,,,,,n,,f,f,a,,,.,,,,,,,,,~
+~G.,,,,A,,,,,,,,,W,,f,f...,,,~
+~.,,,f,,,,,,,,,,f,,,,,,,,,.,,~
+~~,,f,,,,,,,,,,,,,,.,,,,,,,,,~
+~~~~,,,,,,,,A,,,,,.,,,,,,,,,~~
+~~~~~~~~~,,,,,,,,,,,,,a,,,~~~~
+~~~~~~~~~~~~,,,A,r,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

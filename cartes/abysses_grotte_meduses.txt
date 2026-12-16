@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 1 — Grotte aux méduses : 12. La Grotte aux méduses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Grotte aux méduses ; 13 ; 17
+lieu: Abysses de Corail — Grotte aux méduses
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_grotte_ev
+entree jardins_corail 13 16 haut
+sortie 12 17 abysses_jardins_corail grotte_meduses
+sortie 13 17 abysses_jardins_corail grotte_meduses
+brasero abfeu 18 6 ab_feu
+coffre ab_c_grotte 8 6 ab_coffre Perle de soin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,f,,.~~~~~~~~~~
+~~~~~~~~~~,,,,,,.~~~~~~~~~
+~~~~~~~~~,A,,,,,a,~~~~~~~~
+~~~~~~~~,,A,W,r,n,,~~~~~~~
+~~~~~~~,,,,,,,,,.,,,,~~~~~
+~~~~,W,,c,...,,,,,l,,n,~~~
+~~~,G,,,,,,.,,,,,,,,,,,r~~
+~~~,,.,,,.,,,,.,G,,,,,,,~~
+~~.AA,,,,,.a::,,,,a,.r,G~~
+~~~,,.,,,,.,::,,,,,.,.r,~~
+~~~,f,,,,,f,::,,,,,,,,,a~~
+~~~,,A.,,,,,::,f,,,,,A,,~~
+~~~,,f,,,,,,::,,,,,,,.a,~~
+~~~~,r.a,,,,::,n,.,G,,,~~~
+~~~~~.,An,W~==~~W,.,,,~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

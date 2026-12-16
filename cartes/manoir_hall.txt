@@ -27,6 +27,7 @@ entree chapitre2 15 20 haut
 entree chapitre2_fin 15 20 haut
 si chapitre_2 si_pas ch2_chaos_fini au_chargement ch2_ouverture
 si chapitre_2 si_pas ch2_chaos_fini pnj chaos P_CHAOS 15 16 bas
+si chapitre_2_fini si_pas chapitre_3 au_chargement c3_debut
 entree escalier 15 5 bas
 entree ouest 1 11 droite
 entree est 30 11 gauche

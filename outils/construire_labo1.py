@@ -234,8 +234,9 @@ for (x, y) in ((4, 4), (21, 4), (4, 14), (21, 14)):
 for (x, y) in ((7, 9), (18, 9)):
     c[x, y] = ";"
 c.l("si_pas labo1_gardien rencontre 12 9 gardien_labo l1_apres_gardien")
-c.l("si labo1_fini pnj chaos P_CHAOS 14 11 gauche parler l1_chaos_apres")
-c.l("examiner 12 5 l1_machine_ev")
+c.l("si labo1_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l1_chaos_apres")
+c.l("si_pas chapitre_3 examiner 12 5 l1_machine_ev")
+c.l("si chapitre_3 examiner 12 5 c3_machine_ev")   # v0.36 : chapitre 3, la machine ouvre la route des six mondes
 c.voir(12, 5, "machine")
 c.piece("Cœur du laboratoire", 12, 10)
 arrivee(c, "l1_coeur")

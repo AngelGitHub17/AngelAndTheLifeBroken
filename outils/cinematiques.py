@@ -2460,6 +2460,78 @@ def fin_chapitre_2():
     return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
 
 
+def abysses_vue():
+    """Chapitre 3, monde 1 : Nacrelle, la cité sous la Grande Bulle (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((10, 30, 70), (40, 110, 160), 0, H), plein)
+    dome = ellipse_pts(128, 200, 150, 170, 48)                 # la Grande Bulle
+    t.forme(dome, (30, 92, 140), contour=(200, 240, 255), ep=1.2)
+    t.lueur(dome, (150, 220, 255), 8, 0.35)
+    t.forme([(0, 186), (W, 186), (W, H), (0, H)], (220, 200, 170), contour=None)   # le sable
+    rnd = random.Random(36)
+    for _ in range(9):                                    # maisons-coquillages
+        x, h = rnd.randint(30, 226), rnd.randint(28, 60)
+        t.forme(ellipse_pts(x, 188 - h / 2, 14, h / 2, 14), (235, 220, 205), contour=(220, 120, 130), ep=1.0)
+    for _ in range(10):                                   # coraux
+        x = rnd.randint(0, W)
+        t.forme([(x, 192), (x + 3, 150 + rnd.randint(0, 20)), (x + 6, 192)], (230, 100, 110), contour=None)
+    for _ in range(14):                                   # méduses lumineuses
+        x, y = rnd.randint(20, 236), rnd.randint(30, 140)
+        m = t.forme(ellipse_pts(x, y, 3, 2, 8), (190, 240, 255), contour=None)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    for k in range(4):                                    # poissons, au-dessus de la Bulle
+        x, y = 30 + k * 60, 14 + (k % 2) * 10
+        t.forme([(x, y), (x + 10, y - 3), (x + 14, y), (x + 10, y + 3)], (20, 50, 90), contour=None)
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def lien_mental():
+    """Chapitre 3 : Chaos ferme les yeux et appelle son frère Léo par le lien mental (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((8, 8, 16), (30, 30, 48), 0, H), plein)
+    rnd = random.Random(12)
+    for k in range(7):                                    # des fils de lumière argentée
+        y0 = rnd.randint(20, 120)
+        pts = [(x, y0 + 8 * math.sin(x / 22 + k)) for x in range(0, W + 1, 16)]
+        t.trait(pts, (200, 205, 225), 1.0)
+    buste(t, "Chaos", "neutre", W / 2, 140)
+    vignette(t, 0.5)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def cle_obsidienne():
+    """Chapitre 3 : la première clé de la Geôle d'Obsidienne, retirée de la Perle (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((20, 30, 50), (60, 80, 110), 0, H), plein)
+    perle = ellipse_pts(128, 100, 58, 58, 40)
+    t.forme(perle, (225, 225, 230), contour=(180, 180, 190), ep=1.2)
+    t.lueur(perle, (255, 255, 255), 12, 0.6)
+    sc.marquer_lueur(t.forme(ellipse_pts(110, 80, 10, 8, 12), (255, 255, 255), contour=None))
+    cle = [(122, 40), (134, 40), (134, 120), (146, 120), (146, 130), (134, 130), (134, 140), (146, 140),
+           (146, 150), (122, 150)]
+    t.forme(cle, (14, 10, 20), contour=(80, 60, 110), ep=1.2)
+    t.forme(ellipse_pts(128, 34, 16, 16, 20), (14, 10, 20), contour=(80, 60, 110), ep=1.2)
+    t.forme(ellipse_pts(128, 34, 6, 6, 12), (60, 80, 110), contour=None)
+    vignette(t, 0.4)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("abysses_vue", abysses_vue, "Chapitre 3, monde 1 : Nacrelle, sous la Grande Bulle (PROPOSITION)"),
+    ("lien_mental", lien_mental, "Chapitre 3 : Chaos appelle Léo par le lien mental (fiche de Léo)"),
+    ("cle_obsidienne", cle_obsidienne, "Chapitre 3 : une clé de la Geôle d'Obsidienne (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("seuil_vue", seuil_vue, "Dimension 5 : le Seuil Blanc (PROPOSITION)"),
     ("chaos_libere", chaos_libere, "Fin du chapitre 2 : Chaos libéré (DidiKaria : on récupère Chaos)"),

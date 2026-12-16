@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 1 — Temple de la Perle, l'antichambre : 28. Le Temple de la Perle — l'antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Temple de la Perle, l'antichambre ; 13 ; 17
+lieu: Abysses de Corail — Temple de la Perle, l'antichambre
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_anti_ev
+entree temple_bassins 13 16 haut
+sortie 12 17 abysses_temple_bassins temple_antichambre
+sortie 13 17 abysses_temple_bassins temple_antichambre
+entree temple_coeur 13 1 bas
+sortie 12 0 abysses_temple_coeur temple_antichambre
+sortie 13 0 abysses_temple_coeur temple_antichambre
+si ab_crabe_vaincu tuile 12 1 =
+si ab_crabe_vaincu tuile 12 2 =
+si ab_crabe_vaincu tuile 13 1 =
+si ab_crabe_vaincu tuile 13 2 =
+si_pas ab_crabe_vaincu rencontre 13 8 ab_crabe_noir ab_apres_crabe
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~mm~~~~~~~~~~~~~~~
+~~~~~~~mmmmm~~m~~~~~~~~~~~
+~~~~~~mmmmmm::mmm~~~~~~~~~
+~~~~~~mmmmmm::mmmmmm~~~~~~
+~~~~~~mmmmmm::mmmmmmmm~~~~
+~~~~~~mmmmmm::mmmmmmmmm~~~
+~~~~~mmmmmmm::mmmmmmmmmm~~
+~~~~mmmmmmmm::mmmmmmmmmm~~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~mmmmmmmmmm::mmmmmmmmmmm~
+~~mmmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~~mmmmmmm::mmmmmmmm~~~~
+~~~~~~mmmmmm::m~~~~~~~~~~~
+~~~~~~~~mmmm==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

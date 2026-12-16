@@ -150,6 +150,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "souvenir_ombre", "Souvenir d'ombre", 104, 37, 12, 20, 66, 1, COUL(90, 60, 130), COUL(240, 230, 255), M_PIQUE | M_RUEE, false },
     { "gardien_blanc", "Gardien corrompu", 150, 38, 17, 14, 72, 2, COUL(210, 210, 225), COUL(170, 80, 245), M_ONDE | M_RUEE, true },
     { "emprise", "L'Emprise de Nox", 1300, 42, 19, 15, 1000, 14, COUL(50, 20, 80), COUL(180, 80, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 1, les Abysses de Corail (v0.36) : formes d'ombre nées de la magie de Nox
+    { "meduse_ombre", "Méduse d'ombre", 112, 40, 12, 20, 70, 4, COUL(70, 40, 120), COUL(150, 220, 255), M_ORBE | M_PIQUE, false },
+    { "anguille_ombre", "Anguille d'ombre", 120, 41, 12, 22, 74, 1, COUL(40, 30, 80), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
+    { "crabe_ombre", "Crabe d'ombre", 160, 40, 18, 12, 78, 2, COUL(60, 30, 70), COUL(255, 140, 150), M_RUEE | M_ONDE, true },
+    { "crabe_noir", "Le Crabe noir", 650, 42, 19, 12, 400, 14, COUL(30, 16, 40), COUL(255, 120, 140), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "murene", "La Murène d'ombre", 1400, 44, 20, 16, 1100, 14, COUL(30, 20, 70), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -287,6 +293,13 @@ static const Groupe GROUPES[] = {
     { "d5_mix", { "gardien_blanc", "souvenir_ombre", "araignee_ombre" }, false },
     { "chaos_d5", { "chaos_ennemi", NULL, NULL }, true },
     { "d5_emprise", { "souvenir_ombre", "emprise", "souvenir_ombre" }, true },
+    // v0.36 : chapitre 3, monde 1
+    { "ab_meduses", { "meduse_ombre", "meduse_ombre", "meduse_ombre" }, false },
+    { "ab_crabes", { "crabe_ombre", "crabe_ombre", NULL }, false },
+    { "ab_mix", { "crabe_ombre", "anguille_ombre", "meduse_ombre" }, false },
+    { "ab_anguilles", { "anguille_ombre", "anguille_ombre", "anguille_ombre" }, false },
+    { "ab_crabe_noir", { "crabe_ombre", "crabe_noir", "crabe_ombre" }, true },
+    { "ab_murene", { "anguille_ombre", "murene", "anguille_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -315,6 +328,7 @@ static const ObjetCombat OBJETS[] = {
     { "Poussière d'étoile", 70, 16, false, false },  // v0.33 : Désert des Étoiles
     { "Miette de gâteau", 80, 18, false, false },   // v0.34 : Pays Géant
     { "Larme de lumière", 90, 20, false, false },   // v0.35 : Seuil Blanc
+    { "Perle de soin", 100, 22, false, false },     // v0.36 : Abysses de Corail
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

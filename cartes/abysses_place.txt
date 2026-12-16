@@ -1,0 +1,48 @@
+# Chapitre 3 — Monde 1 — Place de Nacrelle : 4. La Place de Nacrelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Place de Nacrelle ; 15 ; 21
+lieu: Abysses de Corail — Place de Nacrelle
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_place_ev
+entree portes_bulle 15 20 haut
+sortie 14 21 abysses_portes_bulle place
+sortie 15 21 abysses_portes_bulle place
+entree quartier_coquilles 1 11 droite
+sortie 0 10 abysses_quartier_coquilles place
+sortie 0 11 abysses_quartier_coquilles place
+entree marche_perles 15 1 bas
+sortie 14 0 abysses_marche_perles place
+sortie 15 0 abysses_marche_perles place
+entree port_epaves 28 11 gauche
+sortie 29 10 abysses_port_epaves place
+sortie 29 11 abysses_port_epaves place
+panneau 15 10 ab_fontaine_bulles
+pnj tidi P_HABITANT 11 13 droite parler ab_tidi
+pnj vieux P_HABITANT 19 9 bas parler ab_vieux
+pnj mere P_HABITANT 9 8 droite parler ab_mere
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~m,mm,::,mm~~~~~~~~~~~
+~~~~~~~~m,mm,m::mmAmm,~~~~~~~~
+~~~~~~~m,mm,mm::m,mm,mm,~~~~~~
+~~~~~~h,mm,mm,::,mm,mm,hm~~~~~
+~~~~~~~mm.mm,m::mm,mm,mm,~~~~~
+~~~~~~mm,mm,mm::m,mm,mm,m~~~~~
+~~~~~~m,mm,mm,::,mm,mm,mm~~~~~
+~~~~~m,mm,mm<m::mm,mm,mm,m~~~~
+,===:::::::::::Z:::::::::::==,
+,=::::::::::::::::::::::::::=,
+~mm,mm,mm.mm,m::mm,mm,mm,mm,m~
+~m,mmfmmlmm,mm::m,mm,mm,mm,mm~
+~fmm,mm,mm,mm,::,mm,mm,mm,mm,~
+~mm,mmlmm.mm,m::mm,mm,mm,mm,m~
+~~,mm,mm,mm,mm::m,mm,mh,mm,mm~
+~~~~Ammhmm,mm,::,mm,mm,mmnmm~~
+~~~~~~~~mfmm,m::mm,mm,~~~~~~~~
+~~~~~~~~~~~,mm::m,~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

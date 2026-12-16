@@ -1,0 +1,295 @@
+# Chapitre 3 — « Le sort interdit » : ouverture et monde 1, les Abysses de Corail (30 cartes)
+# De DidiKaria (16/12/2026) : Léo, le frère d'Angel et de Chaos (personnages/12-leo.md), a été enlevé
+# par Nox et enfermé dans une prison que Nox contrôle (pas la prison des âmes) ; 6 nouveaux mondes
+# pour le retrouver ; la Geôle d'Obsidienne et ses 6 clés (validé). Fiche de Léo : calme, observateur,
+# sarcastique, protecteur ; il peut parler en silence à ses frères et à leurs alliés (lien mental) ;
+# sous un gros stress, il peut avoir un peu peur. Ne rien inventer sur la séparation des frères.
+# Le reste (la scène du lien, Nacrelle, ses habitants, la Bulle, la Perle) : PROPOSITION.
+
+== titre_chapitre_3
+Le sort interdit
+
+# --- L'ouverture, dans le hall de la maison d'Angel ---------------------------------------------
+== c3_retour
+[] La porte blanche les a ramenés dans le grand hall. La maison d'Angel est silencieuse, comme toujours.
+[Chaos] Bon. On a un frère à trouver.
+[Xavier] Tu sais où il vit ?
+[Chaos] Non. Mais je n'ai pas besoin de savoir où il est pour lui parler.
+[Kaël] Comment ça ?
+[Chaos] Léo peut parler dans la tête de ses frères. Il suffit de penser très fort à lui… et qu'il veuille bien répondre.
+[] Chaos ferme les yeux. Le hall devient très calme.
+
+== c3_voix_leo
+[Voix de Léo] …Chaos ? C'est toi ?
+[Chaos] Qui d'autre ? Tu croyais que c'était le facteur ?
+[Voix de Léo] Toujours aussi drôle. Tant mieux, ça veut dire que tu vas bien.
+[Voix de Léo] Écoute-moi bien, je ne peux pas tenir longtemps. Nox m'a enlevé. Il m'a enfermé dans une prison qu'il contrôle. Ce n'est pas la prison des âmes. C'est autre chose. Tout est noir, ici.
+[Chaos] Où ?
+[Voix de Léo] La Geôle d'Obsidienne. Elle n'est dans aucun monde. Pour l'ouvrir, il faut six clés. Nox les a cachées dans six mondes différents.
+[Voix de Léo] Je sens des présences autour de toi. Beaucoup. Tu n'es pas seul ?
+[Chaos] Non. Je suis avec… des amis d'Angel.
+[Voix de Léo] …Alors dis à tes amis d'Angel de faire attention. Nox sait que vous venez.
+[Voix de Léo] Je… je n'aime pas cet endroit, Chaos. Dépêchez-vous.
+[] La voix s'éteint d'un coup.
+
+== c3_apres_lien
+[] Chaos rouvre les yeux. Pour une fois, il ne sourit pas.
+[Elior] Il va bien ?
+[Chaos] Il fait semblant. C'est son grand talent.
+[Seth] Six clés, six mondes. Et une prison hors du monde. Nox a pensé à tout.
+[Chaos] Pas à tout. La machine d'Angel, au fond du laboratoire de cette maison, peut ouvrir la route. Je l'ai entendu dire que les cinq machines étaient reliées.
+[Xavier] Alors on descend au laboratoire.
+[Léo] Euh… juste pour être sûr. On parle bien de l'autre Léo, là ?
+[Chaos] Oui, le petit. Toi, personne ne t'a enlevé. Malheureusement.
+[Léo] Hé !
+
+== c3_objectif
+[] (Nouvel objectif : descendre au cœur du laboratoire de la maison d'Angel et utiliser la machine.)
+
+== c3_machine
+[] La machine s'allume dès que Chaos pose la main dessus. Une carte d'étoiles apparaît : six points brillent, très loin les uns des autres.
+[Chaos] Six mondes. Six clés. On commence par le plus proche.
+[] Le premier point a la couleur de la mer profonde.
+
+== c3_machine_apres
+[] La machine ronronne doucement. Le premier point de la carte s'est éteint : sa clé est trouvée.
+[] Les autres points attendent encore.
+
+# --- Monde 1 : les Abysses de Corail ---------------------------------------------------------------
+== ab_arrivee
+[] Une lumière bleue, partout. Au-dessus, très haut, une immense paroi transparente ondule comme une bulle de savon.
+[] Derrière elle, la mer. Des poissons passent au-dessus de leurs têtes.
+[Élina] On… on est sous l'eau ?!
+[Kaël] Sous une bulle. Une bulle géante, qui garde l'air dedans.
+
+== ab_arrivee_2
+[Noam] Elle a l'air plus petite d'un côté. Comme si elle se dégonflait.
+[Chaos] La première clé est quelque part ici. Et quelque chose me dit que la bulle n'aime pas ça.
+[Soren] Ne dis pas des choses comme ça quand on est sous l'eau.
+
+== ab_portes
+[] Deux grandes statues de nacre gardent l'entrée d'une ville faite de coquillages.
+[Garde] Halte ! Des étrangers ? Par la Grande Bulle… Vous êtes arrivés comment ?
+[Xavier] C'est une longue histoire. Nous cherchons quelque chose qu'un certain Nox a caché ici.
+[Garde] Je ne connais pas de Nox. Mais depuis quelque temps, des ombres rôdent dans les jardins. Et la Bulle rétrécit. Allez voir Calen, le Souffleur. Il saura.
+
+== ab_garde
+[Garde] Bienvenue à Nacrelle, la cité sous la Grande Bulle. Calen le Souffleur habite au bout du Quartier des Coquilles.
+
+== ab_statue_portes
+[] Une statue de nacre tient une bulle entre ses mains. Gravé dessous : « Tant que la Perle brille, Nacrelle respire. »
+
+== ab_place
+[] La Place de Nacrelle. Des maisons-coquillages, des méduses lumineuses en guise de lanternes, et une fontaine qui crache des bulles au lieu d'eau.
+[Léo] C'est le plus bel endroit qu'on ait vu depuis longtemps.
+[Elior] Et le plus inquiet. Regardez les gens : ils regardent tous en l'air.
+
+== ab_fontaine_bulles
+[] La fontaine souffle de petites bulles d'air. Elles montent lentement vers la Grande Bulle et s'y fondent.
+
+== ab_tidi
+[Tidi] Vous venez d'en haut ? C'est vrai qu'en haut, l'air est partout et gratuit ?
+[Soren] …Oui. C'est vrai.
+[Tidi] Wouah. Ici, il faut le souffler.
+
+== ab_vieux
+[Vieil homme] Avant, la Bulle arrivait jusqu'aux Ruines. Maintenant, elle s'arrête au Bord de la Fosse. Chaque jour, un peu moins.
+
+== ab_mere
+[Mère de famille] On dit que la Perle du Temple est malade. Personne n'ose aller voir. Le temple est fermé depuis des années.
+
+== ab_peintre
+[Peintre] Je peins la Bulle tous les matins. Mes tableaux rétrécissent avec elle. Celui d'aujourd'hui est tout petit.
+
+== ab_pecheur
+[Pêcheur] Je pêchais au Port des épaves. Plus maintenant. Il y a des ombres dans l'eau. Des crabes qui ne sont pas des crabes.
+
+== ab_myrtha
+[Myrtha] Perles de soin, toutes fraîches ! Enfin… je n'en ai presque plus. Les plongeurs ne vont plus au Jardin des perles.
+[Myrtha] Si vous en trouvez dans des coffres, gardez-les. Elles soignent bien.
+
+== ab_etal
+[] Un étal de perles. La plupart des petits paniers sont vides.
+
+== ab_enfant_perle
+[Enfant] Ma grande sœur dit que la Perle du Temple, c'est le cœur de la Bulle. Si elle s'arrête, la Bulle s'arrête.
+
+== ab_calen
+[] Une petite maison pleine de soufflets, de tuyaux et de bocaux de bulles. Un vieil homme travaille, les mains bleues de froid.
+[Calen] Des visiteurs ? Entrez, entrez. Mais ne touchez pas aux bocaux, c'est de l'air de réserve.
+[Calen] Je suis Calen, le Souffleur. Je garde la Bulle depuis cinquante ans.
+[Xavier] La Bulle rétrécit. Vous savez pourquoi ?
+[Calen] Je le sais. Il y a peu, une silhouette noire est entrée dans le Temple de la Perle. Elle a planté quelque chose dans la Perle. Depuis, la Perle s'éteint, et la Bulle avec.
+[Chaos] Une clé noire, je parie. Et c'est exactement ce qu'on cherche.
+[Calen] Alors vous devrez entrer dans le temple. Sa porte ne s'ouvre qu'à ceux qui connaissent la mer : remettre les perles des nacelles, et faire chanter les conques des échos.
+
+== ab_calen_parle
+[Calen] La porte du temple demande trois choses : les perles de la cale de la Grande Épave, celles du Jardin des perles, et le chant de la Salle des échos.
+[Calen] Le chemin passe par le port, les jardins de corail et la Fosse. Prenez garde aux ombres.
+
+== ab_soufflets
+[] Des soufflets de cuir et des tuyaux de verre. Calen y garde des bulles d'air pour les jours difficiles.
+
+== ab_coffre
+[] Une Perle de soin : une perle tiède, qui redonne des forces.
+
+== ab_port
+[] Le Port des épaves. Des bateaux tombés d'en haut, il y a très longtemps, reposent sur le sable.
+[Kaël] Tous ces bateaux ont coulé ?
+[Seth] Et la ville les a gardés. C'est plutôt joli, comme façon de se souvenir.
+
+== ab_ancre
+[] Une ancre immense, plantée dans le sable. Quelqu'un y a accroché des coquillages, comme une décoration.
+
+== ab_note_cale
+[] Un écriteau des plongeurs : « Remettez chaque perle dans sa nacelle. La porte du temple s'en souviendra. »
+
+== ab_note_jardin
+[] Une stèle de corail : « Les perles du jardin dorment hors de leurs nacelles. Rendez-leur leur lit. »
+
+== ab_perles_ok
+[] Les perles brillent dans leurs nacelles. Très loin, du côté du temple, quelque chose répond par un tintement.
+
+== ab_jardins
+[] Les Jardins de corail. Des branches roses, rouges, orangées, aussi hautes que des arbres.
+[Élina] Celles-là sont grises. Comme si elles étaient malades.
+[Chaos] La magie de Nox. Elle vide tout ce qu'elle touche.
+
+== ab_grotte
+[] Une grotte noire. Des méduses lumineuses y dormaient autrefois. Maintenant, tout est éteint, et le fond de la grotte se perd dans le noir.
+[Léo] Il me faut juste une petite flamme…
+
+== ab_feu_ok
+[] La flamme de Léo réveille la méduse. Elle s'illumine, puis toutes les autres s'allument les unes après les autres. Le fond de la grotte apparaît enfin.
+[Léo] Du feu sous l'eau. Je suis vraiment très fort.
+[Chaos] Tu es surtout très bruyant.
+
+== ab_fosse
+[] Au bord de la Fosse, la paroi de la Bulle passe juste au-dessus des têtes. On pourrait presque la toucher.
+[Noam] Avant, elle était beaucoup plus loin. Le vieil homme l'a dit.
+[Elior] Alors on n'a pas le temps de traîner.
+
+== ab_courants
+[] Ici, l'eau entre dans la Bulle par des tourbillons. On ne peut pas traverser à pied.
+[Kaël] Mais on peut traverser autrement.
+
+== ab_soigneuse
+[Soigneuse] Ce bassin soignait tout le monde. Il s'est troublé quand la Perle a commencé à s'éteindre.
+
+== ab_source_ok
+[] Élina pose les mains dans l'eau. Le bassin redevient clair, et une douce chaleur s'en échappe.
+[Élina] Voilà. Il va mieux. Moi aussi, d'ailleurs.
+
+== ab_ruines
+[] Les Ruines englouties. Une ville plus ancienne que Nacrelle, que la Bulle ne couvre plus depuis longtemps. On marche sur des rues de pierre, entre des colonnes couvertes d'algues.
+[Seth] Une ville sous une ville. Il y a toujours quelque chose en dessous.
+
+== ab_fresque
+[] Une fresque à moitié effacée : des gens tiennent une perle immense au-dessus de leurs têtes, et une bulle naît de la perle.
+
+== ab_regle_echos
+[] Une inscription : « Faites chanter les conques de la plus grave à la plus aiguë. La plus grande a la voix la plus grave. »
+
+== ab_conque_moyenne
+[] Une conque de taille moyenne.
+
+== ab_conque_enorme
+[] Une conque énorme, plus grande qu'un homme.
+
+== ab_conque_minuscule
+[] Une conque minuscule, pas plus grande qu'une main.
+
+== ab_conque_grande
+[] Une grande conque, un peu plus petite que l'énorme.
+
+== ab_echos_ok
+[] Les conques chantent l'une après l'autre, du plus grave au plus aigu. Le chant traverse toute la ville jusqu'au temple.
+[Noam] C'était… beau.
+
+== ab_echos_erreur
+[] Les conques sonnent faux, puis se taisent. Il faut recommencer.
+
+== ab_roc_ok
+[] Soren frappe le corail violet. Il se brise d'un coup, et l'arche de nacre est libre.
+[Soren] Le bon forgeron frappe juste. Même sous l'eau.
+
+== ab_ombre_ok
+[] Noam s'approche de l'ombre perdue entre les rochers. Elle avait peur de l'eau. Il la calme, et elle disparaît.
+[Noam] Elle n'avait jamais vu la mer. Moi non plus, d'ailleurs.
+
+== ab_egide_ok
+[] Un tourbillon violet s'abat sur le groupe. Le bouclier d'Elior tient bon, et le courant passe autour d'eux sans les toucher.
+[Elior] Restez derrière moi.
+
+== ab_provoc_ok
+[] Seth attire la sentinelle de corail loin du passage. Elle le poursuit dans les rochers, et s'y coince.
+[Seth] Même les sentinelles se laissent avoir. C'est presque vexant pour elles.
+
+== ab_parvis
+[] Le Parvis du Temple de la Perle. Une porte de nacre immense, fermée depuis des années.
+[Calen] (sa voix, de loin) Les perles, le chant… La porte doit les sentir !
+
+== ab_porte_temple
+[] La porte du Temple de la Perle. Trois cercles y sont gravés : deux perles et une conque.
+[] Quand les perles sont dans leurs nacelles et que les conques ont chanté, les trois cercles brillent.
+
+== ab_temple_ouvert
+[] Les trois cercles s'illuminent. La porte du temple glisse sur le côté, dans un nuage de bulles.
+[Xavier] Allons-y. Et restez groupés.
+
+== ab_temple
+[] Le hall du Temple de la Perle. Tout est blanc et nacré, mais une lueur violette court sur les murs.
+[Chaos] Elle est là. Je la sens. Une magie que je connais trop bien.
+
+== ab_anti
+[] Une ombre immense, avec des pinces, garde l'antichambre.
+[Seth] Un crabe. Un très gros crabe.
+[Léo] Pourquoi c'est toujours des très gros trucs ?
+
+== ab_crabe_vaincu
+[] Le Crabe noir se défait en fumée violette. Le passage vers le cœur du temple est libre.
+
+== ab_coeur
+[] Le Cœur de la Perle. Au centre, sur un socle, une perle immense, grise et terne. Une clé noire est plantée dedans.
+[] Autour, l'eau se met à tourner. Une forme longue et sombre se déroule.
+[Chaos] Évidemment, il a laissé un gardien.
+
+== ab_murene_vaincue
+[] La Murène d'ombre se tord, puis se défait en une pluie de fumée violette.
+
+== ab_cle
+[] Chaos s'approche de la Perle et retire la clé noire. Elle est froide, lisse, sans aucun reflet.
+[Chaos] La première clé de la Geôle d'Obsidienne.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== ab_lien_leo
+[Voix de Léo] …Chaos. J'ai senti quelque chose. Une des serrures vient de lâcher.
+[Chaos] Une sur six. Ne t'habitue pas, ça va être long.
+[Voix de Léo] J'ai le temps. Enfin… je crois. Merci. Et dites merci à tes amis de ma part.
+[Elior] Tiens bon, Léo.
+[Voix de Léo] …Elior ? C'est toi ? Tant mieux. S'il y a quelqu'un pour empêcher Chaos de faire des bêtises, c'est toi.
+[Chaos] Je vous entends, tous les deux.
+
+== ab_bulle_sauvee
+[] La Perle se remet à briller, de plus en plus fort. Partout dans Nacrelle, la Grande Bulle se gonfle d'un coup, jusqu'aux Ruines englouties.
+[] Les habitants crient de joie.
+
+== ab_perle
+[] La Perle du temple. Elle est grise, et une clé noire est plantée en son centre.
+
+== ab_perle_apres
+[] La Perle du temple brille de nouveau. Toute la Bulle respire avec elle.
+
+== ab_puits
+[] Un puits de lumière, au-dessus du temple. Calen attend là, les yeux pleins de larmes.
+[Calen] Elle grandit. Elle grandit ! Cinquante ans que je souffle, et je n'avais jamais vu ça.
+[Calen] Nacrelle ne vous oubliera pas.
+[] Au milieu du puits, une porte de lumière s'est ouverte : la machine d'Angel montre déjà le chemin du monde suivant.
+
+== ab_calen_fin
+[Calen] Allez retrouver votre frère, jeune homme. Et si vous repassez un jour, venez souffler une bulle avec moi.
+[Chaos] …Peut-être.
+
+== ab_porte_suivante
+[] La porte de lumière mène au deuxième monde, Glacebrume.
+[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)

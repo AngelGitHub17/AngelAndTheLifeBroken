@@ -254,3 +254,18 @@ Les miroirs se tournent en les touchant (coordonnées : colonne, ligne).
   - Tempête violette : Elior lève le bouclier.
   - Gardiens corrompus : Seth attire le gardien.
 - **Cercle** : le combat contre Chaos s'arrête tout seul après quelques tours. **Cœur de l'Emprise** : le boss (1300 PV).
+
+## Chapitre 3 — Monde 1, les Abysses de Corail (v0.36)
+- **Cale de la Grande Épave** : pousser la perle (8,6) vers le haut, (14,9) vers la droite, (11,12) vers le bas.
+- **Jardin des perles** : pousser la perle (15,6) vers le haut, (9,9) vers la gauche, (12,12) vers le bas.
+- **Salle des échos** : conques moyenne (1), énorme (2), minuscule (3), grande (4) ; de la plus grave (la plus grande) à la plus aiguë → leviers **2, 4, 1, 3**.
+- **Porte du temple** : elle s'ouvre (examiner la porte) quand les deux jeux de perles sont rangés et que les conques ont chanté.
+- **Épreuves.**
+  - Grotte aux méduses : Léo rallume la méduse (facultatif).
+  - Bassin des soins : Élina soigne le bassin (facultatif).
+  - Courants : Kaël relie les portails.
+  - Arche de nacre : Soren brise le corail.
+  - Ombres du récif : Noam apaise l'ombre.
+  - Tourbillon : Elior lève le bouclier.
+  - Sentinelles de corail : Seth attire la sentinelle.
+- **Antichambre** : mini-boss le Crabe noir. **Cœur de la Perle** : boss la Murène d'ombre (1400 PV).

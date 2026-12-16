@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 1 — Grande Épave, la cale : 10. La Grande Épave — la cale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Grande Épave, la cale ; 12 ; 17
+lieu: Abysses de Corail — Grande Épave, la cale
+theme abysses
+exterieur
+ambiance poussiere
+entree epave_pont 1 9 droite
+sortie 0 8 abysses_epave_pont epave_cale
+sortie 0 9 abysses_epave_pont epave_cale
+plaques p1 ab_p1_ev
+sol_rocher ,
+si plaques_p1 remplacer 9 !
+si plaques_p1 remplacer 0 ,
+panneau 2 2 ab_note_cale
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,~~~~~~~~~~
+~~<,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,9,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,0,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+,=,,,,,,,,,,,,,,,,,,,,,~
+,=,,,,,,,,,,,,0,,,9,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,0,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,9,,,,,,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

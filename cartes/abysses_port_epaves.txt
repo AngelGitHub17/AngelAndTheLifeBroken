@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 1 — Port des épaves : 8. Le Port des épaves
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Port des épaves ; 14 ; 17
+lieu: Abysses de Corail — Port des épaves
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_port_ev
+entree place 1 9 droite
+sortie 0 8 abysses_place port_epaves
+sortie 0 9 abysses_place port_epaves
+entree epave_pont 14 1 bas
+sortie 13 0 abysses_epave_pont port_epaves
+sortie 14 0 abysses_epave_pont port_epaves
+entree jardins_corail 26 9 gauche
+sortie 27 8 abysses_jardins_corail port_epaves
+sortie 27 9 abysses_jardins_corail port_epaves
+panneau 20 12 ab_ancre
+rencontre 18 6 ab_crabes
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~,,aa~~~==~,,,.fG,~~~~~
+~~~GW,,,,,,,,::,,,,,,,,,~~~~
+~~~.,,,,pa,,,::,,,,,f,,G,~~~
+~~r,,a,,,,,,,::,,,,,.,,,a,~~
+~~~,,,,,,,,,,::,,,,,A,.,,,~~
+,==::::::::::::::::::::::::,
+,==::::::::::::::::::::::::,
+~~~,,,f,,,,,,,A,,,,,,a,,,,~~
+~~~,,,,,.,W,,n,,,,,,,,r,W~~~
+~~~~,.,,,,,,,ff,,,,,G,,~~~~~
+~~~~~~,.,,,,,,,,.,,,,,~~~~~~
+~~~~~~~~.,,,,n.,,,,,,~~~~~~~
+~~~~~~~~~~.,,f,,W,,,~~~~~~~~
+~~~~~~~~~~~A,,r,,,,n~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

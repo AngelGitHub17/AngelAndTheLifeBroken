@@ -1,0 +1,43 @@
+# Chapitre 3 — Monde 1 — Ombres du récif : 20. Les Ombres du récif
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Ombres du récif ; 13 ; 19
+lieu: Abysses de Corail — Ombres du récif
+theme abysses
+exterieur
+ambiance poussiere
+entree arche_nacre 13 1 bas
+sortie 12 0 abysses_arche_nacre ombres_recif
+sortie 13 0 abysses_arche_nacre ombres_recif
+entree jardin_perles 1 10 droite
+sortie 0 9 abysses_jardin_perles ombres_recif
+sortie 0 10 abysses_jardin_perles ombres_recif
+entree tourbillon 24 10 gauche
+sortie 25 9 abysses_tourbillon ombres_recif
+sortie 25 10 abysses_tourbillon ombres_recif
+si ombre_abom tuile 24 9 =
+si ombre_abom tuile 23 9 =
+si ombre_abom tuile 24 10 =
+si ombre_abom tuile 23 10 =
+ombre abom 9 9 ab_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~=:,,rA,,~~~~~~
+~~~~~~~~~,,,::,,,rr,,~~~~~
+~~~~~~~,,,,,::,.,,,A,~~~~~
+~~~~~~,.,,,,::,,,,,,,,~~~~
+~~~~~.W,,.,,::,,,,f,f,~~~~
+~~~~~r,,,,a,::,,,,A,,,~~~~
+~~~~,,,,,,,,::G,,,,,,,~~~~
+,==::::::::::::::::::::~~,
+,=:::::::::::::::::::::~~,
+~,,,,,,,,,,,,,.,,,,,,,,,,~
+~,,,,.,,,,,,,,,,,,,,,,,,,~
+~W,,,.,.,,.W.,G,,,W,,,,,,~
+~~,fn,,,a,,W,.,,,,.,,,,,,~
+~~~.,,.,,,,,,,,,a,,,,,,,~~
+~~~~~~~~~,,,f,,,,,.,,n~~~~
+~~~~~~~~~~~,,a,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 1 — Parvis du Temple : 24. Le Parvis du Temple
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Parvis du Temple ; 14 ; 19
+lieu: Abysses de Corail — Parvis du Temple
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_parvis_ev
+entree sentinelles 14 18 haut
+sortie 13 19 abysses_sentinelles parvis_temple
+sortie 14 19 abysses_sentinelles parvis_temple
+entree temple_hall 14 1 bas
+sortie 13 0 abysses_temple_hall parvis_temple
+sortie 14 0 abysses_temple_hall parvis_temple
+si temple_ouvert tuile 13 1 =
+si temple_ouvert tuile 13 2 =
+si temple_ouvert tuile 14 1 =
+si temple_ouvert tuile 14 2 =
+examiner 13 4 ab_porte_temple_ev
+rencontre 20 12 ab_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,A,,,,~~~~~~~~~~~~~~~
+~~~~~,,,,,,,,::~~~~~~~~~~~~~
+~~~~~,,,,,.,,Z:,,,.,,.~~~~~~
+~~~~~,,,.,a,,::,,A,,.,,,~~~~
+~~~~~,,,,,f,,::,AaA,.,,,,~~~
+~~~~~,,f,,,,,::,,,,aa,,Gra~~
+~~~~~,,,.f,,,::f,,,,,,,,,,~~
+~~~~,,,,,,,,.::,,W,,A,,,,,,~
+~~~~a,,a,,,,,::a,,,,,.,,,,,~
+~~~,.,,,,,,,,::,,,,,,,,,.,,~
+~~~n,,,.,,,,,::,,a.,,,,,,,n~
+~~~,,,f,,,,,,::,,,,,,,,..,,~
+~~~~,,,,,,,,,::,,,,.W,,,,,~~
+~~~~~,,.,,,,,::,,,,r,~~~~~~~
+~~~~~~,,,,.,,::,r,~~~~~~~~~~
+~~~~~~~,,AA,,::,,~~~~~~~~~~~
+~~~~~~~~~f,A,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

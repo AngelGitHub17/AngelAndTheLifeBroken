@@ -3440,165 +3440,6 @@ drapeau vu_chateau
 dialogue nx_echo
 # === fin du monde 9 (généré) ===
 
-# === Monde 10 : Laboratoire 1 (généré par outils/construire_labo1.py) ===
-== l1_arr_sas
-si_pas vu_labo1_sas
-attendre 10
-dialogue l1_sas
-drapeau vu_labo1_sas
-
-== l1_arr_couloir
-si_pas vu_labo1_couloir
-attendre 10
-dialogue l1_couloir
-drapeau vu_labo1_couloir
-
-== l1_arr_serre
-si_pas vu_labo1_serre
-attendre 10
-dialogue l1_serre
-drapeau vu_labo1_serre
-
-== l1_arr_fioles
-si_pas vu_labo1_fioles
-attendre 10
-dialogue l1_fioles
-drapeau vu_labo1_fioles
-
-== l1_arr_carnets
-si_pas vu_labo1_carnets
-attendre 10
-dialogue l1_carnets
-drapeau vu_labo1_carnets
-
-== l1_arr_lasers_1
-si_pas vu_labo1_lasers_1
-attendre 10
-dialogue l1_lasers
-drapeau vu_labo1_lasers_1
-
-== l1_arr_cuves
-si_pas vu_labo1_cuves
-attendre 10
-dialogue l1_cuves
-drapeau vu_labo1_cuves
-
-== l1_arr_atelier
-si_pas vu_labo1_atelier
-attendre 10
-dialogue l1_atelier
-drapeau vu_labo1_atelier
-
-== l1_arr_cristaux
-si_pas vu_labo1_cristaux
-attendre 10
-dialogue l1_cristaux
-drapeau vu_labo1_cristaux
-
-== l1_arr_lasers_3
-si_pas vu_labo1_lasers_3
-attendre 10
-dialogue l1_lasers3
-drapeau vu_labo1_lasers_3
-
-== l1_arr_generateur
-si_pas vu_labo1_generateur
-attendre 10
-dialogue l1_generateur_salle
-drapeau vu_labo1_generateur
-
-== l1_arr_antichambre
-si_pas vu_labo1_antichambre
-attendre 10
-dialogue l1_antichambre
-drapeau vu_labo1_antichambre
-
-== l1_arr_coeur
-si_pas vu_labo1_coeur
-attendre 10
-dialogue l1_coeur
-drapeau vu_labo1_coeur
-
-== ch2_ouverture
-attendre 30
-dialogue ch2_retour
-cinematique chaos_apparition
-dialogue ch2_chaos_cine
-fin_cinematique
-dialogue ch2_chaos_1
-dialogue ch2_chaos_2
-dialogue ch2_chaos_3
-dialogue ch2_chaos_4
-drapeau ch2_chaos_fini
-drapeau labo_ouvert
-sauvegarder
-dialogue ch2_objectif
-
-== l1_arrivee
-si_pas vu_labo1
-attendre 20
-dialogue l1_arrivee
-drapeau vu_labo1
-
-== l1_laser_sas
-tuile 18 7 O
-tuile 18 8 O
-flash
-dialogue l1_porte_ouverte
-
-== l1_laser_l1
-tuile 20 6 O
-tuile 20 7 O
-flash
-dialogue l1_porte_ouverte
-
-== l1_laser_l2
-tuile 11 2 O
-tuile 12 2 O
-flash
-dialogue l1_porte_ouverte
-
-== l1_laser_l3
-tuile 12 2 O
-tuile 13 2 O
-flash
-dialogue l1_porte_ouverte
-
-== l1_enregistrement_ev
-dialogue_selon l1_enregistrement l1_enregistrement_revu l1_enregistrement
-drapeau l1_enregistrement
-
-== l1_enigme_ev
-dialogue l1_enigme_salut
-arreter_si choix_l1
-dialogue l1_enigme_question
-choix l1 1 Un trou|Une ombre|Un secret|Une dette
-dialogue_selon choix_l1 l1_enigme_bravo bv_enigme_rate
-arreter_si_pas choix_l1
-tuile 20 6 O
-tuile 20 7 O
-flash
-
-== l1_generateur_ev
-dialogue_selon labo1_courant l1_generateur_marche l1_generateur
-arreter_si labo1_courant
-secousse 12
-flash
-drapeau labo1_courant
-dialogue l1_courant
-
-== l1_apres_gardien
-drapeau labo1_gardien
-dialogue l1_gardien_vaincu
-dialogue l1_indice
-drapeau labo1_fini
-sauvegarder
-dialogue l1_fin_version
-
-== l1_machine_ev
-dialogue_selon labo1_fini l1_machine_apres l1_machine
-# === fin du monde 10 (généré) ===
-
 # === Monde 11 : Laboratoire 2 (généré par outils/construire_labo2.py) ===
 == l2_vanne_sas
 dialogue_selon vanne_sas l2_vanne_deja l2_vanne_sas
@@ -5114,3 +4955,375 @@ tuile 26 9 =
 tuile 25 9 =
 dialogue d5_provoc_ok
 # === fin du monde 24 (généré) ===
+
+# === Monde 10 : Laboratoire 1 (généré par outils/construire_labo1.py) ===
+== l1_arr_sas
+si_pas vu_labo1_sas
+attendre 10
+dialogue l1_sas
+drapeau vu_labo1_sas
+
+== l1_arr_couloir
+si_pas vu_labo1_couloir
+attendre 10
+dialogue l1_couloir
+drapeau vu_labo1_couloir
+
+== l1_arr_serre
+si_pas vu_labo1_serre
+attendre 10
+dialogue l1_serre
+drapeau vu_labo1_serre
+
+== l1_arr_fioles
+si_pas vu_labo1_fioles
+attendre 10
+dialogue l1_fioles
+drapeau vu_labo1_fioles
+
+== l1_arr_carnets
+si_pas vu_labo1_carnets
+attendre 10
+dialogue l1_carnets
+drapeau vu_labo1_carnets
+
+== l1_arr_lasers_1
+si_pas vu_labo1_lasers_1
+attendre 10
+dialogue l1_lasers
+drapeau vu_labo1_lasers_1
+
+== l1_arr_cuves
+si_pas vu_labo1_cuves
+attendre 10
+dialogue l1_cuves
+drapeau vu_labo1_cuves
+
+== l1_arr_atelier
+si_pas vu_labo1_atelier
+attendre 10
+dialogue l1_atelier
+drapeau vu_labo1_atelier
+
+== l1_arr_cristaux
+si_pas vu_labo1_cristaux
+attendre 10
+dialogue l1_cristaux
+drapeau vu_labo1_cristaux
+
+== l1_arr_lasers_3
+si_pas vu_labo1_lasers_3
+attendre 10
+dialogue l1_lasers3
+drapeau vu_labo1_lasers_3
+
+== l1_arr_generateur
+si_pas vu_labo1_generateur
+attendre 10
+dialogue l1_generateur_salle
+drapeau vu_labo1_generateur
+
+== l1_arr_antichambre
+si_pas vu_labo1_antichambre
+attendre 10
+dialogue l1_antichambre
+drapeau vu_labo1_antichambre
+
+== l1_arr_coeur
+si_pas vu_labo1_coeur
+attendre 10
+dialogue l1_coeur
+drapeau vu_labo1_coeur
+
+== ch2_ouverture
+attendre 30
+dialogue ch2_retour
+cinematique chaos_apparition
+dialogue ch2_chaos_cine
+fin_cinematique
+dialogue ch2_chaos_1
+dialogue ch2_chaos_2
+dialogue ch2_chaos_3
+dialogue ch2_chaos_4
+drapeau ch2_chaos_fini
+drapeau labo_ouvert
+sauvegarder
+dialogue ch2_objectif
+
+== l1_arrivee
+si_pas vu_labo1
+attendre 20
+dialogue l1_arrivee
+drapeau vu_labo1
+
+== l1_laser_sas
+tuile 18 7 O
+tuile 18 8 O
+flash
+dialogue l1_porte_ouverte
+
+== l1_laser_l1
+tuile 20 6 O
+tuile 20 7 O
+flash
+dialogue l1_porte_ouverte
+
+== l1_laser_l2
+tuile 11 2 O
+tuile 12 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l1_laser_l3
+tuile 12 2 O
+tuile 13 2 O
+flash
+dialogue l1_porte_ouverte
+
+== l1_enregistrement_ev
+dialogue_selon l1_enregistrement l1_enregistrement_revu l1_enregistrement
+drapeau l1_enregistrement
+
+== l1_enigme_ev
+dialogue l1_enigme_salut
+arreter_si choix_l1
+dialogue l1_enigme_question
+choix l1 1 Un trou|Une ombre|Un secret|Une dette
+dialogue_selon choix_l1 l1_enigme_bravo bv_enigme_rate
+arreter_si_pas choix_l1
+tuile 20 6 O
+tuile 20 7 O
+flash
+
+== l1_generateur_ev
+dialogue_selon labo1_courant l1_generateur_marche l1_generateur
+arreter_si labo1_courant
+secousse 12
+flash
+drapeau labo1_courant
+dialogue l1_courant
+
+== l1_apres_gardien
+drapeau labo1_gardien
+dialogue l1_gardien_vaincu
+dialogue l1_indice
+drapeau labo1_fini
+sauvegarder
+dialogue l1_fin_version
+
+== l1_machine_ev
+dialogue_selon labo1_fini l1_machine_apres l1_machine
+# === fin du monde 10 (généré) ===
+
+# === Monde 25 : Chapitre 3, Abysses de Corail (généré par outils/construire_abysses.py) ===
+== ab_p1_ev
+flash
+secousse 10
+dialogue ab_perles_ok
+
+== ab_p2_ev
+flash
+secousse 10
+dialogue ab_perles_ok
+
+== c3_debut
+drapeau chapitre_3
+chapitre 3
+attendre 160
+fin_cinematique
+attendre 20
+dialogue c3_retour
+cinematique lien_mental
+dialogue c3_voix_leo
+fin_cinematique
+dialogue c3_apres_lien
+drapeau c3_ouverture_vue
+sauvegarder
+dialogue c3_objectif
+
+== c3_machine_ev
+dialogue_selon ab_fini c3_machine_apres c3_machine
+choix c3go 1 Partir pour les Abysses|Pas encore
+arreter_si_pas choix_c3go
+flash
+aller abysses_recif machine
+
+== ab_arrivee
+si_pas ab_arrivee_vue
+attendre 20
+cinematique abysses_vue
+dialogue ab_arrivee
+fin_cinematique
+dialogue ab_arrivee_2
+drapeau ab_arrivee_vue
+sauvegarder
+
+== ab_portes_ev
+si_pas vu_ab_portes_ev
+attendre 10
+dialogue ab_portes
+drapeau vu_ab_portes_ev
+
+== ab_place_ev
+si_pas vu_ab_place_ev
+attendre 10
+dialogue ab_place
+drapeau vu_ab_place_ev
+
+== ab_calen_ev
+si_pas vu_ab_calen_ev
+attendre 10
+dialogue ab_calen
+drapeau vu_ab_calen_ev
+
+== ab_port_ev
+si_pas vu_ab_port_ev
+attendre 10
+dialogue ab_port
+drapeau vu_ab_port_ev
+
+== ab_jardins_ev
+si_pas vu_ab_jardins_ev
+attendre 10
+dialogue ab_jardins
+drapeau vu_ab_jardins_ev
+
+== ab_grotte_ev
+si_pas vu_ab_grotte_ev
+attendre 10
+dialogue ab_grotte
+drapeau vu_ab_grotte_ev
+
+== ab_fosse_ev
+si_pas vu_ab_fosse_ev
+attendre 10
+dialogue ab_fosse
+drapeau vu_ab_fosse_ev
+
+== ab_courants_ev
+si_pas vu_ab_courants_ev
+attendre 10
+dialogue ab_courants
+drapeau vu_ab_courants_ev
+
+== ab_ruines_ev
+si_pas vu_ab_ruines_ev
+attendre 10
+dialogue ab_ruines
+drapeau vu_ab_ruines_ev
+
+== ab_parvis_ev
+si_pas vu_ab_parvis_ev
+attendre 10
+dialogue ab_parvis
+drapeau vu_ab_parvis_ev
+
+== ab_temple_ev
+si_pas vu_ab_temple_ev
+attendre 10
+dialogue ab_temple
+drapeau vu_ab_temple_ev
+
+== ab_anti_ev
+si_pas vu_ab_anti_ev
+attendre 10
+dialogue ab_anti
+drapeau vu_ab_anti_ev
+
+== ab_coeur_ev
+si_pas vu_ab_coeur_ev
+attendre 10
+dialogue ab_coeur
+drapeau vu_ab_coeur_ev
+
+== ab_porte_temple_ev
+dialogue ab_porte_temple
+arreter_si_pas plaques_p1
+arreter_si_pas plaques_p2
+arreter_si_pas enigme_abysses_salle_echos
+arreter_si temple_ouvert
+drapeau temple_ouvert
+dialogue ab_temple_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== ab_apres_crabe
+drapeau ab_crabe_vaincu
+dialogue ab_crabe_vaincu
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== ab_apres_murene
+drapeau ab_murene_vaincue
+dialogue ab_murene_vaincue
+cinematique cle_obsidienne
+dialogue ab_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_1
+dialogue ab_lien_leo
+flash
+secousse 20
+dialogue ab_bulle_sauvee
+drapeau ab_fini
+sauvegarder
+aller abysses_puits_lumiere perle
+
+== ab_perle_ev
+dialogue_selon ab_fini ab_perle_apres ab_perle
+
+== ab_puits_ev
+si_pas vu_ab_puits
+attendre 20
+dialogue ab_puits
+drapeau vu_ab_puits
+sauvegarder
+
+== ab_porte_suivante
+dialogue ab_porte_suivante
+
+== ab_feu
+flash
+dialogue ab_feu_ok
+
+== ab_source
+flash
+dialogue ab_source_ok
+
+== ab_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue ab_roc_ok
+
+== ab_ombre
+flash
+tuile 24 9 =
+tuile 23 9 =
+tuile 24 10 =
+tuile 23 10 =
+dialogue ab_ombre_ok
+
+== ab_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue ab_egide_ok
+
+== ab_provoc
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ab_provoc_ok
+# === fin du monde 25 (généré) ===

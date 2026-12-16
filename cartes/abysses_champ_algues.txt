@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 1 — Champ d'algues : 2. Le Champ d'algues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Champ d'algues ; 14 ; 15
+lieu: Abysses de Corail — Champ d'algues
+theme abysses
+exterieur
+ambiance poussiere
+entree recif 1 8 droite
+sortie 0 7 abysses_recif champ_algues
+sortie 0 8 abysses_recif champ_algues
+entree portes_bulle 26 8 gauche
+sortie 27 7 abysses_portes_bulle champ_algues
+sortie 27 8 abysses_portes_bulle champ_algues
+rencontre 20 6 ab_meduses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,A,,~~~~~~~~~~~~~~~~~~
+~~~~~,,f,,~~~~~~~,,A,,n~~~~~
+~~~~,,,,,a,~~~~.,,f,,,.,,A~~
+~~~,,f,,,,f~~~,,,,,,,,,,,,,~
+,==:::::f,,,~~,,,,,,:::::::,
+,==::::::::::==::::::::::::,
+~~,,,a.,,,,,G~~~,.,,,,,,,,~~
+~~,,,,,,,,,,r~~~,,,,,,,,f~~~
+~~,,,,,,,,,,~~~~,,.,,,,,,~~~
+~~~,,fA,,,a~~~~~~,,,,,,,~~~~
+~~~~~~~~~~~~~~~~~~,,A,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

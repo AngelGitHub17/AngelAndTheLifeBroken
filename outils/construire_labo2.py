@@ -211,7 +211,7 @@ c = coeur
 c.rect(1, 3, 6, 18, "%"); c.rect(19, 3, 24, 18, "%")
 c.rect(10, 3, 15, 4, "{")
 c.l("si_pas labo2_gardien rencontre 12 9 scaphandrier l2_apres_gardien")
-c.l("si labo2_fini pnj chaos P_CHAOS 14 11 gauche parler l2_chaos_apres")
+c.l("si labo2_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l2_chaos_apres")
 c.piece("Cœur du laboratoire", 12, 10)
 arrivee(c, "l2_coeur")
 

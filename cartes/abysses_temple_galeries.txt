@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 1 — Temple de la Perle, les galeries : 26. Le Temple de la Perle — les galeries
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Temple de la Perle, les galeries ; 15 ; 15
+lieu: Abysses de Corail — Temple de la Perle, les galeries
+theme abysses
+exterieur
+ambiance poussiere
+entree temple_hall 1 8 droite
+sortie 0 7 abysses_temple_hall temple_galeries
+sortie 0 8 abysses_temple_hall temple_galeries
+entree temple_bassins 28 8 gauche
+sortie 29 7 abysses_temple_bassins temple_galeries
+sortie 29 8 abysses_temple_bassins temple_galeries
+rencontre 22 8 ab_mix
+coffre ab_c_galerie 8 6 ab_coffre Perle de soin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~mmmmmmmmmmm~mmmmmmmm~~~~~
+~~~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmcmmmmmmmmmmmmmmmmmmm~~
+,==::::::::::::::::::::::::::,
+,==::::::::::::::::::::::::::,
+~~~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~~~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~~~~~~mmmmmmmmmmmmmmmm~~~~~~~
+~~~~~~~~~mmmmmmmmmmmm~~~~~~~~~
+~~~~~~~~~~mmmmmmmmm~~~~~~~~~~~
+~~~~~~~~~~~~~~m~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

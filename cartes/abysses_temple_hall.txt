@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 1 — Temple de la Perle, le hall : 25. Le Temple de la Perle — le hall
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Temple de la Perle, le hall ; 13 ; 19
+lieu: Abysses de Corail — Temple de la Perle, le hall
+theme abysses
+exterieur
+ambiance poussiere
+au_chargement ab_temple_ev
+entree parvis_temple 13 18 haut
+sortie 12 19 abysses_parvis_temple temple_hall
+sortie 13 19 abysses_parvis_temple temple_hall
+entree temple_galeries 24 10 gauche
+sortie 25 9 abysses_temple_galeries temple_hall
+sortie 25 10 abysses_temple_galeries temple_hall
+rencontre 13 6 ab_anguilles
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmmm~~~~~~~
+~~~~~~~~~~~mmmmmmmmm~~~~~~
+~~~~~~~~~~mmmmmmmmmmm~~~~~
+~~~~~~~mmmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmmmmmmmmmmmmm~~
+~mmmmmmmmmmmmmmmmmmmmmmm~~
+~mmmmmmmmmmmm:::::::::::=,
+~mmmmmmmmmmm:::::::::::==,
+~~mmmmmmmmmm::mmmmmmmmm~~~
+~~~mmmmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmmmm~~~~
+~~~~~mmmmmmm::mmmmmmmm~~~~
+~~~~~~~mmmmm::mmmmmmmm~~~~
+~~~~~~~~~~~~::mmmmmmmm~~~~
+~~~~~~~~~~~~==~mmmmmm~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

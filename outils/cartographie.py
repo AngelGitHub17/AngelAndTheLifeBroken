@@ -62,6 +62,18 @@ def bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "abysses":                        # v0.36 : chapitre 3, monde 1
+        Q = {".": "Q_SABLE_COQUILLES", "f": "Q_SABLE_COQUILLES", ":": "Q_CHEMIN", "=": "Q_PONT", "m": "Q_DALLE",
+             "A": "Q_CORAIL", "a": "Q_ALGUE", "r": "Q_ROCHER", "h": "Q_MAISON", "l": "Q_MEDUSE", "{": "Q_SOCLE",
+             "}": "Q_ETAL", "p": "Q_EPAVE", "n": "Q_BULLES", "G": "Q_ANCRE", "W": "Q_OURSIN", "Z": "Q_STATUE",
+             "v": "Q_VIOLET", "<": "Q_CONQUE", "0": "Q_PERLE", "9": "Q_MARQUE", "!": "Q_MARQUE_PLEINE"}
+        if c in Q: return Q[c]
+        if c == "~":
+            return "Q_BORD" if (y > 0 and dessus not in "~=") else ("Q_EAU_1" if variante(x, y, 3) else "Q_EAU_2")
+        if c == ",":
+            return "Q_SABLE_1" if variante(x, y, 4) else "Q_SABLE_2"
+        if c == "#":
+            return "Q_MUR_DESSUS" if dessous == "#" else "Q_MUR_FACE"
     if theme == "seuil":                          # v0.35 : dimension 5
         U = {".": "U_SOL_FISSURE", "f": "U_SOL_FISSURE", ":": "U_CHEMIN", "=": "U_PONT", "m": "U_DALLE",
              "A": "U_COLONNE", "a": "U_FRAGMENT", "r": "U_ROCHER", "p": "U_STELE", "l": "U_LAMPE", "{": "U_SOCLE",
@@ -361,7 +373,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -479,7 +491,8 @@ def main():
                   "dim2": "Chapitre 2 — Dimension 2 : la Forêt de Verre (30 cartes)",
                   "dim3": "Chapitre 2 — Dimension 3 : le Désert des Étoiles (30 cartes)",
                   "dim4": "Chapitre 2 — Dimension 4 : le Pays Géant (30 cartes)",
-                  "dim5": "Chapitre 2 — Dimension 5 : le Seuil Blanc (30 cartes)"}.get(prefixe, prefixe)
+                  "dim5": "Chapitre 2 — Dimension 5 : le Seuil Blanc (30 cartes)",
+                  "abysses": "Chapitre 3 — Monde 1 : les Abysses de Corail (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

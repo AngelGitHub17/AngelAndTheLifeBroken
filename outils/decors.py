@@ -89,6 +89,8 @@ R = {
     # v0.22 : Plateau des Orages
     "gres": [(96, 50, 40), (136, 74, 54), (172, 104, 72), (204, 140, 98), (230, 180, 136)],
     "cuivre": [(70, 40, 24), (130, 74, 40), (186, 112, 60), (222, 156, 96), (120, 190, 160)],
+    # v0.36 : chapitre 3, les Abysses de Corail
+    "corail": [(90, 30, 50), (150, 50, 70), (210, 90, 100), (240, 140, 130), (255, 200, 180)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -193,6 +195,11 @@ NOMS = [
     "U_SOL_1", "U_SOL_2", "U_SOL_FISSURE", "U_CHEMIN", "U_PONT", "U_VIDE_1", "U_VIDE_2", "U_BORD",
     "U_COLONNE", "U_FRAGMENT", "U_ROCHER", "U_STELE", "U_LAMPE", "U_SOCLE", "U_MIROIR", "U_ARBRE",
     "U_PORTE", "U_VIOLET", "U_MUR_FACE", "U_MUR_DESSUS", "U_DALLE", "U_POUSSE", "U_MARQUE", "U_MARQUE_PLEINE",
+    # v0.36 : chapitre 3, monde 1, les Abysses de Corail (thème « abysses »)
+    "Q_SABLE_1", "Q_SABLE_2", "Q_SABLE_COQUILLES", "Q_CHEMIN", "Q_PONT", "Q_EAU_1", "Q_EAU_2", "Q_BORD",
+    "Q_CORAIL", "Q_ALGUE", "Q_ROCHER", "Q_MAISON", "Q_MEDUSE", "Q_SOCLE", "Q_ETAL", "Q_EPAVE", "Q_BULLES",
+    "Q_ANCRE", "Q_OURSIN", "Q_STATUE", "Q_VIOLET", "Q_MUR_FACE", "Q_MUR_DESSUS", "Q_DALLE", "Q_PERLE",
+    "Q_MARQUE", "Q_MARQUE_PLEINE", "Q_CONQUE",
 ]
 
 
@@ -2168,7 +2175,8 @@ def f_minerai(fond):
 BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE": "F_",
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
-                    "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_"}
+                    "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
+                    "THEME_ABYSSES": "Q_"}
 
 
 # ---------------------------------------------------------------------------
@@ -4035,6 +4043,234 @@ def b_marque(pleine, fond):
     return t
 
 
+# --- v0.36 : les Abysses de Corail (chapitre 3, monde 1) --------------------------------------
+def q_sable(graine, coquilles=False):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 3 if (x * 5 + y * 7 + graine) % 11 else 2)
+    if coquilles:
+        for (x, y) in ((3, 4), (11, 9), (6, 12)):
+            t.met(x, y, "corail", 4); t.met(x + 1, y, "corail", 3); t.met(x, y + 1, "creme", 5)
+    return t
+
+
+def q_chemin():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 8 == 7 or (x + (4 if (y // 8) % 2 else 0)) % 8 == 7
+            t.met(x, y, "cristal", 2 if joint else 3)
+    return t
+
+
+def q_pont():
+    t = q_eau(0)
+    t.rect(0, 3, 15, 12, "corail", 2)
+    for x in range(0, 16, 4):
+        t.rect(x, 3, x, 12, "corail", 1)
+    t.rect(0, 3, 15, 3, "corail", 3)
+    return t
+
+
+def q_eau(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "eau", 1 if (x + y * 2 + graine * 5) % 9 else 2)
+    for (x, y) in ((4 + graine * 5, 3), (10 - graine * 3, 11)):
+        t.met(x % 16, y, "eau", 4)
+    return t
+
+
+def q_bord():
+    t = q_eau(0)
+    t.rect(0, 0, 15, 2, "creme", 2)
+    for x in range(16):
+        t.rect(x, 3, x, 3 + (x * 7) % 3, "creme", 1)
+    return t
+
+
+def q_corail(fond):
+    t = fond.copie()
+    for (x0, h, n) in ((4, 9, 3), (8, 13, 2), (11, 7, 3)):
+        t.rect(x0, 15 - h, x0, 14, "corail", n)
+        for y in range(15 - h, 14, 3):
+            t.met(x0 - 1, y, "corail", n + 1); t.met(x0 + 1, y + 1, "corail", n + 1)
+    return t
+
+
+def q_algue(fond):
+    t = fond.copie()
+    for x0 in (4, 8, 12):
+        for y in range(2, 15):
+            dx = (1 if (y // 3) % 2 else 0) if x0 != 8 else (0 if (y // 3) % 2 else 1)
+            t.met(x0 + dx, y, "herbe", 3 if y > 8 else 4)
+    return t
+
+
+def q_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "bleu", 1 if y > 10 else 2)
+    t.met(6, 7, "corail", 3); t.met(10, 9, "herbe", 4)
+    return t
+
+
+def q_maison(fond):
+    """Maison-coquillage de Nacrelle."""
+    t = fond.copie()
+    for y in range(2, 15):
+        w = min(7, (y - 1) // 1 + 1) if y < 8 else 7
+        t.rect(8 - w, y, 7 + w, y, "creme", 4 if (y % 3) else 5)
+    for y in range(4, 15, 3):
+        t.rect(2, y, 13, y, "corail", 3)
+    t.rect(6, 10, 9, 14, "bleu", 0)
+    return t
+
+
+def q_meduse(fond):
+    t = fond.copie()
+    for y in range(2, 7):
+        w = 5 - abs(y - 4)
+        t.rect(8 - w - 1, y, 7 + w + 1, y, "cristal", 3 if y < 5 else 4)
+    for x in (5, 7, 9, 11):
+        for y in range(7, 13 + (x % 3)):
+            t.met(x + (y % 2), y, "cristal", 2)
+    return t
+
+
+def q_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "cristal", 2); t.rect(3, 9, 12, 10, "cristal", 3)
+    t.rect(6, 4, 9, 8, "creme", 5)
+    return t
+
+
+def q_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 14, "corail", 1); t.rect(1, 6, 14, 8, "corail", 3)
+    for (x, r) in ((3, "cristal"), (7, "creme"), (11, "corail")):
+        t.rect(x, 4, x + 2, 6, r, 4)
+    return t
+
+
+def q_epave(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        t.rect(1 + (14 - y) // 3, y, 14 - (14 - y) // 3, y, "bois", 1 if y % 3 else 2)
+    t.rect(7, 0, 8, 6, "bois", 2)
+    t.rect(9, 1, 13, 4, "toile", 1)
+    return t
+
+
+def q_bulles(fond):
+    t = fond.copie()
+    t.rect(5, 11, 10, 15, "roche", 2)
+    for (cx, cy, r) in ((8, 7, 2), (6, 3, 1), (10, 2, 1)):
+        for y in range(16):
+            for x in range(16):
+                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if r - 0.5 < d < r + 0.6:
+                    t.met(x, y, "cristal", 4)
+    return t
+
+
+def q_ancre(fond):
+    t = fond.copie()
+    t.rect(7, 2, 8, 13, "fer", 2)
+    t.rect(4, 4, 11, 4, "fer", 3)
+    t.rect(3, 11, 12, 12, "fer", 2); t.rect(3, 9, 3, 11, "fer", 2); t.rect(12, 9, 12, 11, "fer", 2)
+    t.met(7, 1, "fer", 4); t.met(8, 1, "fer", 4)
+    return t
+
+
+def q_oursin(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 9.5
+            d = (dx * dx + dy * dy) ** 0.5
+            if d < 3.5:
+                t.met(x, y, "violet", 1)
+            elif d < 6 and (x == 7 or x == 8 or y == 9 or y == 10 or abs(dx) == abs(dy)):
+                t.met(x, y, "violet", 2)
+    return t
+
+
+def q_statue(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "cristal", 1)
+    t.rect(6, 4, 9, 12, "cristal", 2); t.rect(5, 1, 10, 4, "cristal", 3)
+    t.met(6, 2, "creme", 5); t.met(9, 2, "creme", 5)
+    return t
+
+
+def q_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    return t
+
+
+def q_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 6 == 5 or (x + (y // 6) * 5) % 7 == 0
+            t.met(x, y, "bleu", 1 if joint else 2)
+    t.rect(0, 14, 15, 14, "corail", 2)
+    return t
+
+
+def q_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "bleu", 1 if (x * 3 + y) % 5 else 0)
+    return t
+
+
+def q_dalle():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "creme", 4 if (x // 8 + y // 8) % 2 else 5)
+    return t
+
+
+def q_perle(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8.5) ** 2) ** 0.5
+            if d < 6:
+                t.met(x, y, "creme", 5 if d < 2.5 else 4)
+    t.met(5, 6, "cristal", 4)
+    return t
+
+
+def q_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "corail", 3)
+    return q_perle(t) if pleine else t
+
+
+def q_conque(fond):
+    t = fond.copie()
+    for y in range(4, 14):
+        w = 6 - abs(y - 9) // 2 - (1 if y < 6 else 0)
+        t.rect(8 - w, y, 7 + w - (y % 2), y, "corail", 3 if y < 9 else 4)
+    t.rect(4, 9, 6, 11, "creme", 5)
+    return t
+
+
 def o_sol(graine):
     """Terre sèche et craquelée du plateau."""
     t = Tuile()
@@ -4499,6 +4735,19 @@ def main():
     tuiles["U_VIOLET"], tuiles["U_MUR_FACE"], tuiles["U_MUR_DESSUS"] = b_violet(BS), b_mur_face(), b_mur_dessus()
     tuiles["U_DALLE"], tuiles["U_POUSSE"] = k_dalle(0), b_pousse(BS)
     tuiles["U_MARQUE"], tuiles["U_MARQUE_PLEINE"] = b_marque(False, BS), b_marque(True, BS)
+    # Abysses de Corail (chapitre 3, monde 1)
+    QS = q_sable(0)
+    tuiles["Q_SABLE_1"], tuiles["Q_SABLE_2"], tuiles["Q_SABLE_COQUILLES"] = QS, q_sable(4), q_sable(2, True)
+    tuiles["Q_CHEMIN"], tuiles["Q_PONT"] = q_chemin(), q_pont()
+    tuiles["Q_EAU_1"], tuiles["Q_EAU_2"], tuiles["Q_BORD"] = q_eau(0), q_eau(1), q_bord()
+    tuiles["Q_CORAIL"], tuiles["Q_ALGUE"], tuiles["Q_ROCHER"] = q_corail(QS), q_algue(QS), q_rocher(QS)
+    tuiles["Q_MAISON"], tuiles["Q_MEDUSE"], tuiles["Q_SOCLE"] = q_maison(QS), q_meduse(QS), q_socle(QS)
+    tuiles["Q_ETAL"], tuiles["Q_EPAVE"], tuiles["Q_BULLES"] = q_etal(QS), q_epave(QS), q_bulles(QS)
+    tuiles["Q_ANCRE"], tuiles["Q_OURSIN"], tuiles["Q_STATUE"] = q_ancre(QS), q_oursin(QS), q_statue(QS)
+    tuiles["Q_VIOLET"], tuiles["Q_MUR_FACE"], tuiles["Q_MUR_DESSUS"] = q_violet(QS), q_mur_face(), q_mur_dessus()
+    tuiles["Q_DALLE"], tuiles["Q_PERLE"] = q_dalle(), q_perle(QS)
+    tuiles["Q_MARQUE"], tuiles["Q_MARQUE_PLEINE"] = q_marque(False, QS), q_marque(True, QS)
+    tuiles["Q_CONQUE"] = q_conque(QS)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 

@@ -209,7 +209,7 @@ c.rect(10, 3, 15, 4, "{")
 for (x, y) in ((4, 4), (21, 4), (4, 15), (21, 15)):
     c[x, y] = ">"
 c.l("si_pas labo3_gardien rencontre 12 9 forgeuse l3_apres_gardien")
-c.l("si labo3_fini pnj chaos P_CHAOS 14 11 gauche parler l3_chaos_apres")
+c.l("si labo3_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l3_chaos_apres")
 c.piece("Cœur du laboratoire", 12, 10)
 arrivee(c, "l3_coeur")
 

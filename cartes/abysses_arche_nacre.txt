@@ -1,0 +1,41 @@
+# Chapitre 3 — Monde 1 — Arche de nacre : 19. L'Arche de nacre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Arche de nacre ; 13 ; 19
+lieu: Abysses de Corail — Arche de nacre
+theme abysses
+exterieur
+ambiance poussiere
+entree ruines_englouties 1 14 droite
+sortie 0 13 abysses_ruines_englouties arche_nacre
+sortie 0 14 abysses_ruines_englouties arche_nacre
+entree ombres_recif 13 18 haut
+sortie 12 19 abysses_ombres_recif arche_nacre
+sortie 13 19 abysses_ombres_recif arche_nacre
+si roc_abroc tuile 12 18 =
+si roc_abroc tuile 12 17 =
+si roc_abroc tuile 13 18 =
+si roc_abroc tuile 13 17 =
+roc abroc 13 8 ab_roc
+si roc_abroc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,A~~~~~~~
+~~~~~~~,f,,,,,f,,,,,~~~~~~
+~~~~~A,a,,,,,,,,,,.,~~~~~~
+~~~~,.,,f,,.,:,,f.,,,G~~~~
+~~~,n,,GAf,,,:,,,,,fr.~~~~
+~~~~~~~,n,,,,:,,,,,,,~~~~~
+~~~~~~~~~~~~~v,n,,~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~~~~~~~=~~,.,~~~~~~~
+~~~~~~,,,,,,f:,,G,,,,~~~~~
+~~~~~a,,,,,,,:,,,,,,fa~~~~
+,===::::::::::,,,.,,,,~~~~
+,===::::::::::nf,,,A,,~~~~
+~~~~,,A,,,,,::,a,r,,,,~~~~
+~~~~~~,,A,,,::,r,,a,~~~~~~
+~~~~~~~~~~.,~~,,f,,~~~~~~~
+~~~~~~~~~~~~~~,n,G~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

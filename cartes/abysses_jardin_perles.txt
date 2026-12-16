@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 1 — Jardin des perles : 21. Le Jardin des perles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
+# piece: Jardin des perles ; 12 ; 17
+lieu: Abysses de Corail — Jardin des perles
+theme abysses
+exterieur
+ambiance poussiere
+entree ombres_recif 22 9 gauche
+sortie 23 8 abysses_ombres_recif jardin_perles
+sortie 23 9 abysses_ombres_recif jardin_perles
+plaques p2 ab_p2_ev
+sol_rocher ,
+si plaques_p2 remplacer 9 !
+si plaques_p2 remplacer 0 ,
+panneau 2 2 ab_note_jardin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~<,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,9,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,0,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,:,
+~~,,,9,,,0,,,,,,,,,,,,:,
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,0,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,~~
+~~,,,,,,,,,,9,,,,,,,,,~~
+~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
