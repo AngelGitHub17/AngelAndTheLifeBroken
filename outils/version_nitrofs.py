@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""v0.38 : écrit nitrofs/version.txt avec la version du jeu (source/jeu.h).
+
+Quand le lanceur ne donne pas le chemin du jeu (argv), le jeu cherche lui-même son fichier .nds
+sur la carte SD ; il vérifie avec ce fichier qu'il a bien ouvert la même version que celle qui
+tourne, et pas une ancienne version restée sur la carte.
+"""
+import os
+import re
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(ICI)
+v = re.search(r'#define VERSION_JEU "([^"]*)"', open(os.path.join(RACINE, "source", "jeu.h"), encoding="utf-8").read()).group(1)
+chemin = os.path.join(RACINE, "nitrofs", "version.txt")
+os.makedirs(os.path.dirname(chemin), exist_ok=True)
+if not os.path.exists(chemin) or open(chemin, encoding="utf-8").read() != v:
+    open(chemin, "w", encoding="utf-8").write(v)

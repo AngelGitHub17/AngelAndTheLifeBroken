@@ -230,6 +230,7 @@ int main(int argc, char **argv)
         texte_centre(&ecran_bas, 128, 94, "se trouve le fichier du jeu (argv).", UI_TEXTE, UI_FOND_HAUT, 1);
         texte_centre(&ecran_bas, 128, 122, "Essaie TWiLight Menu++, ou le", UI_TEXTE, UI_FOND_HAUT, 1);
         texte_centre(&ecran_bas, 128, 136, "dernier noyau de ton linker R4.", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 166, fichiers_diagnostic(), COUL(170, 170, 190), UI_FOND_HAUT, 1);   // v0.38
         while (1)
             swiWaitForVBlank();
     }
