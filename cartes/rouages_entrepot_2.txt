@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 3 — Entrepôt II : 20. L'Entrepôt II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Entrepôt II ; 12 ; 17
+lieu: Rouages — Entrepôt II
+theme rouages
+exterieur
+ambiance poussiere
+entree ombres_rouages 22 9 gauche
+sortie 23 8 rouages_ombres_rouages entrepot_2
+sortie 23 9 rouages_ombres_rouages entrepot_2
+plaques e2 rg_e2_ev
+sol_rocher m
+si plaques_e2 remplacer 9 !
+si plaques_e2 remplacer 0 m
+panneau 2 2 rg_note_entrepot_2
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~<mmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmm9mmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmm0mmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm=,
+~,mmm9mmm0mmmmmmmmmmmm=,
+~,mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmm0mmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmm9mmmmmmmmm~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

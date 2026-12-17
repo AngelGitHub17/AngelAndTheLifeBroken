@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 3 — Sentinelles de cuivre : 22. Les Sentinelles de cuivre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Sentinelles de cuivre ; 14 ; 17
+lieu: Rouages — Sentinelles de cuivre
+theme rouages
+exterieur
+ambiance poussiere
+entree tempete_vapeur 1 9 droite
+sortie 0 8 rouages_tempete_vapeur sentinelles
+sortie 0 9 rouages_tempete_vapeur sentinelles
+entree pied_horloge 14 1 bas
+sortie 13 0 rouages_pied_horloge sentinelles
+sortie 14 0 rouages_pied_horloge sentinelles
+si provoc_rgpv tuile 13 1 =
+si provoc_rgpv tuile 13 2 =
+si provoc_rgpv tuile 14 1 =
+si provoc_rgpv tuile 14 2 =
+provoc rgpv 20 9 rg_provoc
+si provoc_rgpv tuile 20 9 ,
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,f,::,~~~~~~~~~~~~
+~~~~~~,,,,,,,::,,A,G,,,a.~~~
+~~~,,,,,.,,,,::.,,,A,,,,,A,~
+~~G,,,n,,,,,.::,G,,,,.,.,G,~
+~,,,,,,.,,,f,::p,,.,,,,f,,,~
+,::::::::::::::,rn,,,,W,,,,~
+,=:::::::::::::,,,,,W,,.,,~~
+~~~,,,,.,,,,,,,,,.,,,,.,,~~~
+~~~~~,p,,,,,,,.p,,,,,,.,~~~~
+~~~~~~,.,,,,,,,,,,,,,,,,~~~~
+~~~~~~~,,,,,,,,,,,,,,,,~~~~~
+~~~~~~~A,,,,,,,,,,.a,,,~~~~~
+~~~~~~~,,,,,,A,,,,,,,~~~~~~~
+~~~~~~~~~,,,r,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

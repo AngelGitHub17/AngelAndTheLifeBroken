@@ -241,7 +241,8 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_GEANT        // v0.34 : et les morceaux de sucre
            || carte.theme == THEME_SEUIL        // v0.35 : et les fragments de mémoire
            || carte.theme == THEME_ABYSSES      // v0.36 : et les perles
-           || carte.theme == THEME_GLACE;       // v0.37 : et les blocs de glace (qui glissent)
+           || carte.theme == THEME_GLACE        // v0.37 : et les blocs de glace (qui glissent)
+           || carte.theme == THEME_ROUAGES;     // v0.38 : et les caisses
 }
 
 static int interrupteur_indice(char c)
@@ -274,6 +275,41 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_ROUAGES) {       // v0.38 : Rouages (chapitre 3, monde 3)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_H_BORD;
+            return variante(x, y, 3) ? T_H_FOSSE_1 : T_H_FOSSE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_H_TOLE_1 : T_H_TOLE_2;
+        case '.': case 'f': return T_H_GRILLE;
+        case ':': return T_H_RAIL;
+        case '=': return pont_tuile(x, y, T_H_PASSERELLE, T_H_PASSERELLE_V, T_H_PASSERELLE_LH, T_H_PASSERELLE_LV);
+        case 'm': return T_H_PARQUET;
+        case 'A': return T_H_ENGRENAGE;
+        case 'a': return T_H_TUYAUX;
+        case 'r': return T_H_CAISSE_DECOR;
+        case 'h': return T_H_ATELIER;
+        case 'l': return T_H_LAMPADAIRE;
+        case '{': return T_H_CHAUDIERE;
+        case '}': return T_H_ETABLI;
+        case 'p': return T_H_AUTOMATE;
+        case 'n': return T_H_EVENT;
+        case 'G': return T_H_PENDULE;
+        case 'W': return T_H_RESSORT;
+        case 'Z': return T_H_STATUE;
+        case 'v': return T_H_VIOLET;
+        case '<': return T_H_CADRAN;
+        case '0': return T_H_CAISSE;
+        case '9': return T_H_MARQUE;
+        case '!': return T_H_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_H_MUR_DESSUS : T_H_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_GLACE) {         // v0.37 : Glacebrume (chapitre 3, monde 2)
         switch (c) {
         case '~': {
@@ -1031,7 +1067,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_GLACE && ch == '~') c = COUL(30, 50, 100);                        // v0.37 : l'eau glacée
+    if (carte.theme == THEME_ROUAGES && ch == '~') c = COUL(30, 26, 30);                       // v0.38 : la fosse
+    else if (carte.theme == THEME_ROUAGES && (ch == '0' || ch == '!')) c = COUL(200, 140, 70);
+    else if (carte.theme == THEME_GLACE && ch == '~') c = COUL(30, 50, 100);                        // v0.37 : l'eau glacée
     else if (carte.theme == THEME_GLACE && ch == 'm') c = COUL(170, 215, 245);
     else if (carte.theme == THEME_GLACE && (ch == '0' || ch == '!')) c = COUL(80, 150, 220);
     else if (carte.theme == THEME_ABYSSES && ch == '~') c = COUL(40, 80, 150);                      // v0.36 : la mer

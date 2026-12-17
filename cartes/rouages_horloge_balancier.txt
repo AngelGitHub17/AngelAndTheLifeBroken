@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 3 — Grande Horloge, le balancier : 26. La Grande Horloge — le balancier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Grande Horloge, le balancier ; 14 ; 17
+lieu: Rouages — Grande Horloge, le balancier
+theme rouages
+exterieur
+ambiance poussiere
+entree horloge_engrenages 1 9 droite
+sortie 0 8 rouages_horloge_engrenages horloge_balancier
+sortie 0 9 rouages_horloge_engrenages horloge_balancier
+entree horloge_antichambre 14 1 bas
+sortie 13 0 rouages_horloge_antichambre horloge_balancier
+sortie 14 0 rouages_horloge_antichambre horloge_balancier
+rencontre 8 12 rg_coucous
+rencontre 19 7 rg_rouages
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~::mm~~~~~~~~~~~
+~~~~~~~~~~~mm::mmmm~~~~~~~~~
+~~~~~~~~~~mmm::mmmmm~~~~~~~~
+~~~~~~~~~mmmm::mmmmmm~~~~~~~
+~~~~~~~mmmmmm::mmmmmmmm~~~~~
+~~~~mmmmmmmmm::mmmmmmmmm~~~~
+~~~mmmmmmmmmm::mmmmmmmmmm~~~
+,=:::::::::::::mmmmmmmmmmm~~
+,=:::::::::::::mmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~~~
+~~~~~~~mmmm~~~~~mmmmmmmm~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

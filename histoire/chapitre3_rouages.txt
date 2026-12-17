@@ -1,0 +1,242 @@
+# Chapitre 3 — Monde 3 : Rouages (30 cartes)
+# De DidiKaria : thème validé (ville d'horlogers et de machines) ; une clé de la Geôle d'Obsidienne
+# par monde ; Léo parle par le lien mental (sa fiche). Le reste : PROPOSITION.
+
+== rg_arrivee
+[] Un quai de métal, au milieu d'une fosse pleine d'engrenages immobiles. Des rails partent dans toutes les directions.
+[] Au loin, une tour immense porte un cadran géant. Ses aiguilles indiquent midi moins une.
+[Kaël] Tout est arrêté. Les engrenages, les trains, la vapeur… rien ne bouge.
+[Noam] Même le vent ne bouge pas.
+
+== rg_arrivee_2
+[Chaos] Une ville entière arrêtée. Je reconnais la signature.
+[Seth] La troisième clé.
+[Léo] Il y a quelqu'un, là-bas. Un… robot ?
+
+== rg_porte
+[] Une grande porte de cuivre, ouverte. Au-dessus : « Engrenville — Chaque seconde compte ».
+[Garde] Halte ! Ah… vous bougez. Vous bougez vraiment. Ça fait longtemps que je n'ai vu personne bouger aussi vite.
+[Xavier] Qu'est-ce qui se passe ici ?
+[Garde] La Grande Horloge s'est arrêtée à midi moins une. Depuis, tout ralentit. Les machines, les gens… Allez voir maîtresse Opaline, aux ateliers. Elle seule travaille encore.
+
+== rg_garde
+[Garde] Midi moins une. Toujours midi moins une. Je n'en peux plus d'attendre midi.
+
+== rg_statue_porte
+[] Une statue de cuivre : un horloger qui tient une clé de remontage. Gravé dessous : « Le temps d'Engrenville bat dans la Grande Horloge. »
+
+== rg_place
+[] La Place du Grand Ressort. Des ateliers, des lampadaires à vapeur, une pendule au milieu. Les habitants bougent très lentement, comme dans un rêve.
+[Élina] Ils… ils sont tout lents.
+[Elior] Le temps s'est arrêté pour la ville. Et pour eux, presque aussi.
+
+== rg_pendule_place
+[] La pendule de la place. Son balancier est immobile. Elle indique midi moins une.
+
+== rg_lisette
+[Lisette] Bon… jour… Oh, pardon. Je parle lentement depuis que l'horloge s'est arrêtée. Encore une minute, et c'est midi. Ça fait des semaines qu'il est presque midi.
+
+== rg_vieux
+[Vieil homme] Encore… une… minute… et c'est midi.
+[Soren] Il le dit à chaque fois qu'on passe.
+
+== rg_mere
+[Mère de famille] Mon fils attend son goûter. Mais il est toujours midi moins une. Il n'a jamais faim, du coup.
+
+== rg_horloger
+[Horloger] Toutes mes pendules indiquent la même heure. Je les ai démontées, remontées, huilées… Rien. C'est la Grande Horloge qui commande tout.
+
+== rg_apprenti
+[Apprenti] Maîtresse Opaline dit que c'est quelque chose qui bloque le Cœur de l'Horloge. Personne n'ose monter voir.
+
+== rg_marchand
+[Marchand] Pièces détachées, ressorts, huile de soin ! L'huile, je n'en ai presque plus. Elle vient de la Fontaine d'huile, et plus personne n'y va.
+[Marchand] Si vous trouvez de l'huile de soin dans des coffres, gardez-la. Elle soigne les gens aussi bien que les machines.
+
+== rg_etal
+[] Un étal plein de ressorts, de vis et d'engrenages. Une bouteille vide porte l'étiquette « Huile de soin ».
+
+== rg_enfant
+[Enfant] Bouton, l'automate de maîtresse Opaline, il bouge normalement, lui. Il dit qu'il a son propre ressort.
+
+== rg_opaline
+[] Un atelier encombré de pendules ouvertes, d'outils et de plans. Une femme aux lunettes de cuivre travaille vite, très vite. Un petit automate rond lui tend des outils.
+[Opaline] Enfin ! Des gens qui bougent normalement ! Bouton, regarde !
+[Bouton] Bip. Visiteurs détectés. Vitesse : normale. Bienvenue.
+[Opaline] Je suis Opaline, maîtresse horlogère d'Engrenville. Bouton et moi, on travaille avec nos propres ressorts : c'est pour ça qu'on bouge encore.
+[Xavier] La Grande Horloge s'est arrêtée. Vous savez pourquoi ?
+[Opaline] Une silhouette noire est montée dans la tour, une nuit. Le lendemain, l'horloge était arrêtée. Quelque chose de noir bloque le Cœur. Je le sens dans toutes mes pendules.
+[Chaos] Une clé noire. On la cherche.
+[Opaline] Alors il faudra entrer dans l'horloge. Sa porte ne s'ouvre qu'avec trois choses : les caisses des deux entrepôts rangées sur leurs marques, et les cadrans de la Salle des cadrans remis dans l'ordre de la journée.
+
+== rg_opaline_parle
+[Opaline] Les entrepôts sont près de la gare à vapeur et derrière les Ombres des rouages. La Salle des cadrans, au-dessus de l'usine.
+[Opaline] Bouton vous aurait bien accompagnés, mais il a peur du noir.
+[Bouton] Bip. Confirmé.
+
+== rg_bouton
+[Bouton] Bip. Je suis Bouton. Je remonte mon ressort tous les matins. Enfin… tous les midi moins une.
+
+== rg_pendule_opaline
+[] La pendule d'Opaline. Elle est ouverte. Dedans, tous les engrenages sont bloqués au même endroit.
+
+== rg_automate_casse
+[] Un vieil automate, couché sur le côté. Il a cessé de bouger quand l'horloge s'est arrêtée.
+
+== rg_gardienne
+[Gardienne] Le dépôt des automates. Ils dorment tous, maintenant. Prenez ce qu'il y a dans le coffre, il ne leur sert plus à rien.
+
+== rg_coffre
+[] Une Huile de soin : quelques gouttes, et on se sent comme neuf.
+
+== rg_gare
+[] La Gare à vapeur. Un train est arrêté à quai, la vapeur figée au-dessus de la cheminée comme du coton.
+[Léo] La vapeur ne bouge plus. Elle est juste… là.
+[Kaël] Le temps est arrêté pour les machines. Pas pour nous, heureusement.
+
+== rg_note_entrepot_1
+[] Un panneau : « Entrepôt I. Ranger chaque caisse sur sa marque. La porte de l'horloge compte les caisses. »
+
+== rg_note_entrepot_2
+[] Un panneau : « Entrepôt II. Trois caisses, trois marques. Ne bloquez pas les caisses contre les murs. »
+
+== rg_caisses_ok
+[] Les caisses sont sur leurs marques. Un déclic résonne dans les tuyaux, jusqu'à la Grande Horloge.
+
+== rg_fourneaux
+[] Les Fourneaux éteints. Des chaudières froides, alignées contre les murs. Le fond de la salle reste dans le noir.
+[Léo] Un fourneau éteint ? C'est mon métier, ça.
+
+== rg_feu_ok
+[] La flamme de Léo rallume le fourneau. La chaleur se répand, et le fond de la salle s'éclaire.
+[Léo] Du feu, de la vapeur, des machines. Je pourrais vivre ici.
+[Chaos] Tu ne vivrais pas une semaine sans mettre le feu à l'usine.
+
+== rg_passerelles
+[] Des passerelles de métal au-dessus de la fosse aux engrenages. Tout en bas, des roues dentées géantes, immobiles.
+[Noam] Si elles se remettent à tourner pendant qu'on traverse…
+[Seth] Alors on traverse vite.
+
+== rg_ascenseurs
+[] Deux plates-formes d'ascenseur, de chaque côté de la fosse. Les câbles ne bougent plus.
+[Kaël] Pas besoin d'ascenseur. J'ai mieux.
+
+== rg_source_ok
+[] Élina pose les mains sur la fontaine. L'huile se remet à couler, claire et dorée.
+[Élina] Elle était juste fatiguée. Comme tout le monde ici.
+
+== rg_jardinier
+[Jardinier] Mon jardin mécanique ! Les fleurs de cuivre ne s'ouvrent plus depuis que l'horloge est arrêtée. Elles attendent midi, elles aussi.
+
+== rg_usine
+[] L'Usine silencieuse. Des chaînes de montage arrêtées, des pièces à moitié assemblées, des bras mécaniques figés en plein mouvement.
+[Xavier] On dirait une photo.
+
+== rg_affiche
+[] Une affiche : « Engrenville, la ville où chaque seconde compte. » Quelqu'un a griffonné dessous : « Sauf en ce moment. »
+
+== rg_regle_cadrans
+[] Une plaque : « Remettez la journée dans l'ordre : de l'aube jusqu'au soir. »
+
+== rg_cadran_18h
+[] Un cadran qui indique 18 h.
+
+== rg_cadran_6h
+[] Un cadran qui indique 6 h.
+
+== rg_cadran_12h
+[] Un cadran qui indique 12 h.
+
+== rg_cadran_9h
+[] Un cadran qui indique 9 h.
+
+== rg_cadrans_ok
+[] Les cadrans s'illuminent l'un après l'autre : 6 h, 9 h, 12 h, 18 h. Pendant une seconde, toutes les aiguilles de la salle tremblent.
+[Kaël] Elles ont bougé ! Juste un peu, mais elles ont bougé !
+
+== rg_cadrans_erreur
+[] Les cadrans s'éteignent. Ce n'était pas l'ordre de la journée.
+
+== rg_roc_ok
+[] Soren frappe la plaque de métal violet. Elle se plie, puis se brise net.
+[Soren] Le métal, c'est mon domaine.
+
+== rg_ombre_ok
+[] Noam s'approche de l'ombre perdue entre les rouages. Elle tremblait au milieu des machines. Il la calme, et elle disparaît.
+[Noam] Elle avait peur du bruit. Pourtant, ici, plus rien ne fait de bruit.
+
+== rg_egide_ok
+[] Une chaudière explose dans un nuage de vapeur violette. Le bouclier d'Elior tient bon, et la vapeur passe autour du groupe.
+[Elior] Restez derrière moi. Encore un peu.
+
+== rg_provoc_ok
+[] Seth attire la sentinelle de cuivre loin du passage. Elle le poursuit, se prend les pieds dans un rail, et tombe.
+[Seth] Les sentinelles ne regardent jamais où elles marchent.
+
+== rg_pied
+[] Le pied de la Grande Horloge. La tour monte si haut qu'on n'en voit pas le sommet. Une porte de cuivre ronde, fermée, est taillée dans sa base.
+[Chaos] La clé est là-haut. Je la sens d'ici.
+
+== rg_porte_horloge
+[] La porte de la Grande Horloge. Trois cercles y sont gravés : deux caisses et un cadran.
+[] Quand les caisses des deux entrepôts sont sur leurs marques et que les cadrans ont été remis dans l'ordre, les trois cercles brillent.
+
+== rg_horloge_ouverte
+[] Les trois cercles s'illuminent. La porte ronde tourne sur elle-même, comme une serrure de coffre-fort, et s'ouvre.
+[Xavier] On monte. Restez groupés.
+
+== rg_horloge
+[] L'intérieur de la Grande Horloge. Des engrenages immenses, des chaînes, des balanciers. Tout est figé. Une lueur violette court entre les dents des roues.
+[Chaos] C'est lui qui bloque tout. Sa magie est coincée dans les engrenages.
+
+== rg_anti
+[] Dans l'antichambre, un automate immense se redresse. Ses yeux s'allument : violets.
+[Léo] Bon. Celui-là, il bouge.
+[Seth] Et pas pour nous dire bonjour.
+
+== rg_automate_vaincu
+[] L'Automate noir s'effondre dans un fracas de métal, puis se défait en fumée violette. La voie vers le Cœur est libre.
+
+== rg_coeur
+[] Le Cœur de l'Horloge. Au centre, le grand ressort de la ville. Une clé noire est plantée dedans et bloque tout.
+[] Autour, les engrenages se mettent à grincer. Ils s'assemblent, se soudent, se dressent : un mécanisme géant aux yeux violets.
+[Chaos] Encore un gardien. Il devrait vraiment changer de méthode.
+
+== rg_mecanisme_vaincu
+[] Le Mécanisme d'ombre se démonte pièce par pièce, puis disparaît dans un nuage de fumée violette.
+
+== rg_cle
+[] Chaos retire la clé noire du grand ressort. Elle résiste un peu, puis vient d'un coup.
+[Chaos] La troisième.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== rg_lien_leo
+[Voix de Léo] …Trois. La moitié.
+[Chaos] La moitié. Tu vois, on avance.
+[Voix de Léo] Je vois. Enfin, je sens. Ici, il n'y a rien à voir.
+[Voix de Léo] Quand tout ça sera fini, tu m'emmèneras manger quelque chose de chaud. Ici, il fait froid, et c'est d'un ennui…
+[Chaos] Promis. Tiens bon jusque-là.
+
+== rg_temps_repart
+[] Un grand « tic » résonne dans toute la tour. Puis un « tac ». Les engrenages se remettent à tourner, d'abord lentement, puis de plus en plus vite.
+[] Dehors, toutes les horloges d'Engrenville sonnent midi en même temps.
+
+== rg_coeur_horloge
+[] Le grand ressort d'Engrenville. Une clé noire est plantée dedans.
+
+== rg_coeur_horloge_apres
+[] Le grand ressort tourne de nouveau. Toute la ville bat avec lui.
+
+== rg_cadran
+[] En haut de la tour, derrière le cadran géant, la ville entière s'étend à vos pieds. Les trains roulent, la vapeur s'envole, les gens courent.
+[Opaline] Midi ! Il est enfin midi ! Bouton, tu entends ?
+[Bouton] Bip. Il est midi et une, maintenant.
+[Opaline] Engrenville vous doit son temps. Et ce n'est pas rien, dans une ville d'horlogers.
+[] Derrière le cadran, une porte de lumière s'est ouverte vers le monde suivant.
+
+== rg_opaline_fin
+[Opaline] Allez retrouver votre frère. Et ne perdez pas une seconde : ici, on sait ce que ça vaut.
+
+== rg_porte_suivante
+[] La porte de lumière mène au quatrième monde, le Marais des Lucioles.
+[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)

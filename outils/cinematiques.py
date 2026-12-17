@@ -2574,6 +2574,35 @@ def aurore():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+def rouages_vue():
+    """Chapitre 3, monde 3 : Engrenville et la Grande Horloge arrêtée à midi moins une (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((70, 50, 40), (190, 140, 90), 0, H), plein)
+    rnd = random.Random(9)
+    for k in range(9):                                    # toits et cheminées
+        x, h = k * 30 - 6 + rnd.randint(-4, 4), rnd.randint(40, 80)
+        t.forme([(x, 192), (x, 192 - h), (x + 26, 192 - h), (x + 26, 192)], (60, 44, 38), contour=(30, 22, 20), ep=1)
+        t.forme([(x + 18, 192 - h), (x + 18, 180 - h - 14), (x + 23, 180 - h - 14), (x + 23, 192 - h)], (40, 30, 26), contour=None)
+        t.forme(ellipse_pts(x + 20, 180 - h - 22, 7, 5, 10), (220, 210, 200), contour=None)
+    t.forme([(108, 192), (108, 40), (148, 40), (148, 192)], (110, 80, 50), contour=(60, 40, 26), ep=1.5)   # la tour
+    t.forme([(104, 40), (128, 14), (152, 40)], (90, 60, 40), contour=(60, 40, 26), ep=1.5)
+    t.forme(ellipse_pts(128, 70, 17, 17, 32), (240, 230, 200), contour=(200, 150, 60), ep=2)
+    t.trait([(128, 70), (128, 56)], (30, 20, 16), 2.2)      # midi moins une
+    t.trait([(128, 70), (126, 57)], (30, 20, 16), 1.4)
+    for a in range(12):
+        x = 128 + 14 * math.cos(a * math.pi / 6); y = 70 + 14 * math.sin(a * math.pi / 6)
+        t.forme(ellipse_pts(x, y, 1, 1, 6), (60, 40, 26), contour=None)
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("rouages_vue", rouages_vue, "Chapitre 3, monde 3 : Engrenville à midi moins une (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("glacebrume_vue", glacebrume_vue, "Chapitre 3, monde 2 : Glacebrume dans la brume (PROPOSITION)"),
     ("aurore", aurore, "Chapitre 3, monde 2 : le retour de l'aurore (PROPOSITION)"),

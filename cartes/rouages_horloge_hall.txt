@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 3 — Grande Horloge, le hall : 24. La Grande Horloge — le hall
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Grande Horloge, le hall ; 13 ; 19
+lieu: Rouages — Grande Horloge, le hall
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_horloge_ev
+entree pied_horloge 13 18 haut
+sortie 12 19 rouages_pied_horloge horloge_hall
+sortie 13 19 rouages_pied_horloge horloge_hall
+entree horloge_engrenages 24 10 gauche
+sortie 25 9 rouages_horloge_engrenages horloge_hall
+sortie 25 10 rouages_horloge_engrenages horloge_hall
+rencontre 13 6 rg_ressorts
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~m~~~~~~~~~~~~~
+~~~~~~~~~mmmmmmm~~~~~~~~~~
+~~~~~~~mmmmmmmmmm~~~~~~~~~
+~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~mmmmmmmmmmmmmm~~~~~~~
+~~~~mmmmmmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmmmmmmmmmmmmmmm~
+~~~~mmmmmmmmm::::::::::::,
+~~~~mmmmmmmm:::::::::::::,
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmm~~
+~~~~mmmmmmmm::mmmmmmmmm~~~
+~~~~mmmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmm~~~~~~
+~~~~mmmmmmmm::~~~~~~~~~~~~
+~~~~~~mmmm~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

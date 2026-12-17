@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 3 — Passerelles : 12. Les Passerelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Passerelles ; 14 ; 15
+lieu: Rouages — Passerelles
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_passerelles_ev
+entree chaufferie 1 8 droite
+sortie 0 7 rouages_chaufferie passerelles
+sortie 0 8 rouages_chaufferie passerelles
+entree ascenseurs 26 8 gauche
+sortie 27 7 rouages_ascenseurs passerelles
+sortie 27 8 rouages_ascenseurs passerelles
+rencontre 18 8 rg_ressorts
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~G,,~~~~~~~~~~~~~~
+~~~~~~,WfGn,,,,,,,~~~~~~~~~~
+~~~,,a,,,,,,A,,,,,p,f,a,,,~~
+~~,,,,,,a,,,,,,,,,.,.a,,,,,~
+,=:::::::::::::::::::::::::,
+,==::::::::::::::::::::::::,
+~~~~~,.,,,,,,.,..,,,,A,,,~~~
+~~~~~~,f,,.,,.A,,,,A,,,,~~~~
+~~~~~~f,W,,.,,,n,,,,fr,~~~~~
+~~~~~~,,,,a,,,,,,,.,,~~~~~~~
+~~~~~~~.f,,.,W,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

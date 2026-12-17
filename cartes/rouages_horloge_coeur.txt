@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 3 — Cœur de l'Horloge : 28. Le Cœur de l'Horloge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Cœur de l'Horloge ; 14 ; 21
+lieu: Rouages — Cœur de l'Horloge
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_coeur_ev
+entree horloge_antichambre 14 20 haut
+sortie 13 21 rouages_horloge_antichambre horloge_coeur
+sortie 14 21 rouages_horloge_antichambre horloge_coeur
+si_pas rg_mecanisme_vaincu rencontre 14 10 rg_mecanisme rg_apres_mecanisme
+examiner 14 4 rg_coeur_horloge_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~mmmmmmm~~~~~~~~~~~
+~~~~~~~~mmmmmmGmmmmmmm~~~~~~
+~~~~~mmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~~mmmmmmmmmmm::mmmmmmmmmmm~~
+~~~mmmmmmmmmm::mmmmmmmmmm~~~
+~~~~~mmmmmmmm::mmmmmmmmm~~~~
+~~~~~~mmmmmmm::mmmmmmmmm~~~~
+~~~~~~mmmmmmm::mmmmmmmm~~~~~
+~~~~~~mmmmmmm::mmmmmmmm~~~~~
+~~~~~~~mmmmmm::mmmmmmmm~~~~~
+~~~~~~~mmmmmm::mmmmmmm~~~~~~
+~~~~~~~~mmmmm::mmmmmm~~~~~~~
+~~~~~~~~~mmmm::mmm~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

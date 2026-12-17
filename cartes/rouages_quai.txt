@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 3 — Quai d'arrivée : 1. Le Quai d'arrivée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Quai d'arrivée ; 13 ; 19
+lieu: Rouages — Quai d'arrivée
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_arrivee
+entree voies 24 10 gauche
+sortie 25 9 rouages_voies quai
+sortie 25 10 rouages_voies quai
+entree porte 13 10 haut
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,.,.f~~~~~~~~~~~
+~~~~~~~,.,n.,,,fa~~~~~~~~~
+~~~~~,,,,,,,.,,,W.~~~~~~~~
+~~~~,,,,,W.,,.,,,,W~~~~~~~
+~~~,A,,,r.,,,,a,,,,,,,,~~~
+~~~.,,,,,,,,,,,,,,,,GA,WA~
+~~~.,,,,,,Gfr,,,,,,,.,,,,~
+~~~~af,,,,,,,::::::::::::,
+~~~~,p,.,,,f,::::::::::::,
+~~~~~,,,,,,,,,,,.,,a,,,,,~
+~~~~~,,,,,,,,,,a,.,,,,fr,~
+~~~~,fW,,.,,,,,,,,,.,,,~~~
+~~~~,,,,,,,,,,,,,f,,W,~~~~
+~~~~,,,,,,,,,,W,.,p,,~~~~~
+~~~~,,,,,,,,,,.,,p.,~~~~~~
+~~~~~,,,,n,,pG.,,~~~~~~~~~
+~~~~~~~,A,~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

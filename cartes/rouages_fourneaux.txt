@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 3 — Fourneaux éteints : 11. Les Fourneaux éteints
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Fourneaux éteints ; 13 ; 17
+lieu: Rouages — Fourneaux éteints
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_fourneaux_ev
+entree chaufferie 13 16 haut
+sortie 12 17 rouages_chaufferie fourneaux
+sortie 13 17 rouages_chaufferie fourneaux
+brasero rgfeu 18 6 rg_feu
+coffre rg_c_fourneaux 8 6 rg_coffre Huile de soin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,,,,,~~~~~~~~~~~~~
+~~~~~~Af,,,,,.Gf,~~~~~~~~~
+~~~~~,G,,,,,,fnA.A,p~~~~~~
+~~~~~,.,,,,,,,,,,,,,,,~~~~
+~~~~~,,,c,,G,A,,,,{,,,,~~~
+~~~~~,,,,,,,,f,,,,,,,f,~~~
+~~~~,W,f,,.,,,,,,,,,,,,,~~
+~~~,,,,.A.,,::,,,,,,,,,,,~
+~~~n,,.,,,,,::,,a,.,,,,,,~
+~~,.,,,,A,,.::,,,,,,G,,.,~
+~~~,.,,,,,,,::,,,,pfan,,,~
+~~~~,n,,,,,,::,.rG,,r,,,~~
+~~~~~,,,,,,,::,,,~~~~~~~~~
+~~~~~~~.,.,,::,W~~~~~~~~~~
+~~~~~~~~~,,,::~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

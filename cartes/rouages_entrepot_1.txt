@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 3 — Entrepôt I : 9. L'Entrepôt I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Entrepôt I ; 12 ; 17
+lieu: Rouages — Entrepôt I
+theme rouages
+exterieur
+ambiance poussiere
+entree gare_vapeur 13 16 haut
+sortie 12 17 rouages_gare_vapeur entrepot_1
+sortie 13 17 rouages_gare_vapeur entrepot_1
+plaques e1 rg_e1_ev
+sol_rocher m
+si plaques_e1 remplacer 9 !
+si plaques_e1 remplacer 0 m
+panneau 2 2 rg_note_entrepot_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~<mmmmmmmmmmmmmmmmmmm~~
+~~mmmmmm9mmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmm0mmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmmmmmm0mmm9mmm,~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmm0mmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmm9mmmmmmmmmm~~
+~~~~~~~~~~,,::,,,~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~

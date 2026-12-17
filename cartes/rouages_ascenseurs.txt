@@ -1,0 +1,43 @@
+# Chapitre 3 — Monde 3 — Ascenseurs : 13. Les Ascenseurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Ascenseurs ; 13 ; 19
+lieu: Rouages — Ascenseurs
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_ascenseurs_ev
+entree passerelles 1 10 droite
+sortie 0 9 rouages_passerelles ascenseurs
+sortie 0 10 rouages_passerelles ascenseurs
+entree jardin_mecanique 24 10 gauche
+sortie 25 9 rouages_jardin_mecanique ascenseurs
+sortie 25 10 rouages_jardin_mecanique ascenseurs
+si jamais_rg tuile 12 10 =
+si jamais_rg tuile 13 10 =
+si jamais_rg tuile 14 10 =
+portail rgp 10 10
+portail rgp 17 10
+si portail_rgp tuile 10 10 &
+si portail_rgp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,~~p,,,~~~~~,,,A~~~~~
+~~~,.,AaA,,n~~~~~a,G,,,,A~
+~~~,,,,,,,,,~~~~,,,,,,,,,~
+~~~r,,,,,ff,~~~~f,,,f.,,,~
+~~,,,,.,,,.,~~~,,,,,,,,,,~
+,=::::::,,,,~~~,,,,f:::::,
+,=::::::,,@,~~~,,@,,:::::,
+~~,,,,,,f,,,~~~~,,,,,,,,,~
+~~A,,,.,,,,,~~~~~,,,,,,,,~
+~~~,A,,,,a,W~~~~~,,,,,,,,~
+~~~~~GA,,,,~~~~~~p,,,,,.~~
+~~~~~,,,,WA~~~~~~,.,,,,,~~
+~~~~~~,,,,~~~~~~~,,,,,~~~~
+~~~~~~,,a~~~~~~~~~,,,~~~~~
+~~~~~~~,,~~~~~~~~~~.~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

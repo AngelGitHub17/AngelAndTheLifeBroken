@@ -208,6 +208,12 @@ NOMS = [
     "W_EAU_1", "W_EAU_2", "W_BORD", "W_SAPIN", "W_SAPIN_PETIT", "W_ROCHER", "W_CHALET", "W_LANTERNE",
     "W_SOCLE", "W_ETAL", "W_TRAINEAU", "W_CAIRN", "W_GLACON", "W_BUISSON", "W_STATUE", "W_VIOLET",
     "W_TOTEM", "W_MUR_FACE", "W_MUR_DESSUS", "W_GLACE", "W_BLOC", "W_MARQUE", "W_MARQUE_PLEINE",
+    # v0.38 : chapitre 3, monde 3, Rouages (thème « rouages »)
+    "H_TOLE_1", "H_TOLE_2", "H_GRILLE", "H_RAIL", "H_PASSERELLE", "H_PASSERELLE_V", "H_PASSERELLE_LH",
+    "H_PASSERELLE_LV", "H_FOSSE_1", "H_FOSSE_2", "H_BORD", "H_ENGRENAGE", "H_TUYAUX", "H_CAISSE_DECOR",
+    "H_ATELIER", "H_LAMPADAIRE", "H_CHAUDIERE", "H_ETABLI", "H_AUTOMATE", "H_EVENT", "H_PENDULE",
+    "H_RESSORT", "H_STATUE", "H_VIOLET", "H_CADRAN", "H_MUR_FACE", "H_MUR_DESSUS", "H_PARQUET",
+    "H_CAISSE", "H_MARQUE", "H_MARQUE_PLEINE",
 ]
 
 
@@ -2184,7 +2190,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_"}
 
 
 # ---------------------------------------------------------------------------
@@ -4632,6 +4638,230 @@ def w_marque(pleine, fond):
     return w_bloc(t) if pleine else t
 
 
+
+# --- v0.38 : Rouages (chapitre 3, monde 3) -------------------------------------------------------
+def h_tole(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 2 if (x * 3 + y * 5 + graine) % 17 else 3)
+    t.rect(0, 15, 15, 15, "fer", 1); t.rect(15, 0, 15, 15, "fer", 1)
+    for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        t.met(x, y, "or", 3)
+    return t
+
+
+def h_grille():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 3 if (x % 4 == 0 or y % 4 == 0) else 2)
+    return t
+
+
+def h_rail():
+    t = h_tole(3)
+    t.rect(4, 0, 4, 15, "cuivre", 2); t.rect(11, 0, 11, 15, "cuivre", 2)
+    for y in range(1, 16, 4):
+        t.rect(3, y, 12, y + 1, "bois", 1)
+    t.rect(4, 0, 4, 15, "cuivre", 3); t.rect(11, 0, 11, 15, "cuivre", 3)
+    return t
+
+
+def h_fosse(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 0)
+    cx, cy = (5, 6) if graine == 0 else (11, 10)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if 3 < d < 5 or (d < 6.5 and ((x - cx) * 3 + (y - cy) * 2) % 5 == 0 and d > 4.5):
+                t.met(x, y, "cuivre", 0)
+    return t
+
+
+def h_passerelle():
+    t = h_fosse(0)
+    t.rect(0, 3, 15, 12, "fer", 3)
+    for x in range(0, 16, 3):
+        t.rect(x, 4, x, 11, "fer", 2)
+    t.rect(0, 3, 15, 3, "or", 2); t.rect(0, 12, 15, 12, "or", 2)
+    return t
+
+
+def h_bord():
+    t = h_fosse(0)
+    t.rect(0, 0, 15, 2, "fer", 2)
+    t.rect(0, 3, 15, 3, "or", 1)
+    return t
+
+
+def h_engrenage(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 7.5
+            d = (dx * dx + dy * dy) ** 0.5
+            import math as _m
+            a = _m.atan2(dy, dx)
+            dent = 6.8 if (int((a + _m.pi) / (_m.pi / 4)) % 2) else 5.6
+            if d < dent:
+                t.met(x, y, "cuivre", 2 if d > 4 else 3)
+            if d < 1.8:
+                t.met(x, y, "fer", 0)
+    return t
+
+
+def h_tuyaux(fond):
+    t = fond.copie()
+    t.rect(3, 0, 5, 15, "cuivre", 2); t.rect(3, 0, 3, 15, "cuivre", 3)
+    t.rect(10, 4, 12, 15, "cuivre", 1); t.rect(5, 6, 10, 8, "cuivre", 2)
+    for y in (2, 10):
+        t.rect(2, y, 6, y + 1, "or", 2)
+    return t
+
+
+def h_caisse(fond, decor=False):
+    t = fond.copie()
+    t.rect(2, 3, 13, 14, "bois", 2); t.rect(2, 3, 13, 3, "bois", 3)
+    t.rect(2, 3, 2, 14, "bois", 1); t.rect(13, 3, 13, 14, "bois", 1); t.rect(2, 14, 13, 14, "bois", 1)
+    for k in range(10):
+        t.met(3 + k, 4 + k, "bois", 1)
+    if not decor:              # caisse à pousser : cerclée de métal, bien visible sur le parquet
+        t.rect(2, 3, 13, 3, "fer", 3); t.rect(2, 14, 13, 14, "fer", 1)
+        t.rect(2, 3, 2, 14, "fer", 2); t.rect(13, 3, 13, 14, "fer", 2)
+        t.rect(2, 8, 13, 9, "fer", 3)
+        t.rect(6, 7, 9, 10, "or", 3)
+    return t
+
+
+def h_atelier(fond):
+    t = fond.copie()
+    t.rect(1, 6, 14, 15, "brique", 2)
+    t.rect(0, 3, 15, 6, "fer", 1); t.rect(2, 1, 4, 3, "fer", 2)
+    t.rect(6, 10, 9, 15, "bois", 1)
+    t.rect(10, 8, 13, 11, "or", 3); t.rect(2, 8, 4, 10, "or", 3)
+    return t
+
+
+def h_lampadaire(fond):
+    t = fond.copie()
+    t.rect(7, 5, 8, 15, "fer", 1); t.rect(5, 14, 10, 15, "fer", 1)
+    t.rect(5, 1, 10, 5, "cuivre", 2); t.rect(6, 2, 9, 4, "flamme", 3)
+    return t
+
+
+def h_chaudiere(fond):
+    t = fond.copie()
+    t.rect(3, 4, 12, 15, "cuivre", 2); t.rect(3, 4, 12, 5, "cuivre", 3)
+    t.rect(6, 9, 9, 12, "flamme", 2); t.rect(10, 0, 11, 4, "fer", 1)
+    return t
+
+
+def h_etabli(fond):
+    t = fond.copie()
+    t.rect(1, 7, 14, 9, "bois", 3); t.rect(2, 10, 3, 15, "bois", 1); t.rect(12, 10, 13, 15, "bois", 1)
+    t.rect(4, 4, 6, 6, "fer", 3); t.rect(9, 5, 12, 6, "or", 3)
+    return t
+
+
+def h_automate(fond):
+    t = fond.copie()
+    t.rect(5, 2, 10, 6, "cuivre", 3); t.met(6, 4, "flamme", 3); t.met(9, 4, "flamme", 3)
+    t.rect(4, 7, 11, 12, "cuivre", 2); t.rect(5, 13, 6, 15, "fer", 1); t.rect(9, 13, 10, 15, "fer", 1)
+    t.rect(7, 8, 8, 10, "or", 3)
+    return t
+
+
+def h_event(fond):
+    t = fond.copie()
+    t.rect(5, 8, 10, 15, "fer", 1); t.rect(4, 7, 11, 8, "fer", 2)
+    for (x, y) in ((7, 5), (9, 3), (6, 2), (8, 0)):
+        t.rect(x, y, x + 1, y + 1, "neige" if "neige" in R else "cristal", 3)
+    return t
+
+
+def h_pendule(fond):
+    t = fond.copie()
+    t.rect(4, 1, 11, 15, "bois", 1); t.rect(5, 2, 10, 7, "creme", 5)
+    t.met(7, 4, "fer", 0); t.met(8, 4, "fer", 0); t.met(7, 3, "fer", 0)
+    t.rect(7, 8, 8, 12, "or", 3); t.rect(6, 12, 9, 13, "or", 3)
+    return t
+
+
+def h_ressort(fond):
+    t = fond.copie()
+    for y in range(3, 15):
+        x = 5 + (y % 4) * 2 if (y // 4) % 2 == 0 else 11 - (y % 4) * 2
+        t.rect(x, y, x + 1, y, "fer", 3)
+    t.rect(4, 14, 11, 15, "fer", 1)
+    return t
+
+
+def h_statue(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "roche", 2)
+    t.rect(6, 5, 9, 12, "cuivre", 2); t.rect(5, 1, 10, 5, "cuivre", 3)
+    t.met(6, 3, "or", 4); t.met(9, 3, "or", 4)
+    return t
+
+
+def h_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    return t
+
+
+def h_cadran(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d < 7:
+                t.met(x, y, "creme", 5 if d < 6 else 1)
+    t.rect(7, 3, 8, 8, "fer", 0); t.rect(8, 7, 11, 8, "fer", 0)
+    return t
+
+
+def h_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "brique", 1 if (y % 4 == 3 or (x + (y // 4) * 4) % 8 == 0) else 2)
+    t.rect(0, 0, 15, 1, "cuivre", 2)
+    return t
+
+
+def h_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "fer", 1 if (x + y) % 6 else 2)
+    return t
+
+
+def h_parquet():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "bois", 2 if (y // 4 + (x // 8)) % 2 else 3)
+            if y % 4 == 3: t.met(x, y, "bois", 1)
+    return t
+
+
+def h_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x in (1, 14) or y in (1, 14)) and 1 <= x <= 14 and 1 <= y <= 14:
+                t.met(x, y, "or", 3 if (x + y) % 2 else 2)
+    return h_caisse(t) if pleine else t
+
+
 # --- v0.37 : ponts dans les deux sens, et ponts larges -----------------------------------------
 # Les tuiles de pont étaient toutes dessinées « horizontales » (un tablier entre deux bandes d'eau) :
 # un pont vertical, ou deux rangées de pont l'une sur l'autre, faisaient des rayures bizarres.
@@ -5012,13 +5242,26 @@ def main():
     tuiles["W_VIOLET"], tuiles["W_TOTEM"] = w_violet(WN), w_totem(WN)
     tuiles["W_MUR_FACE"], tuiles["W_MUR_DESSUS"], tuiles["W_GLACE"] = w_mur_face(), w_mur_dessus(), WG
     tuiles["W_BLOC"], tuiles["W_MARQUE"], tuiles["W_MARQUE_PLEINE"] = w_bloc(WG), w_marque(False, WG), w_marque(True, WG)
+    # Rouages (chapitre 3, monde 3)
+    HT = h_tole(0)
+    tuiles["H_TOLE_1"], tuiles["H_TOLE_2"], tuiles["H_GRILLE"], tuiles["H_RAIL"] = HT, h_tole(7), h_grille(), h_rail()
+    tuiles["H_PASSERELLE"] = h_passerelle()
+    tuiles["H_FOSSE_1"], tuiles["H_FOSSE_2"], tuiles["H_BORD"] = h_fosse(0), h_fosse(1), h_bord()
+    tuiles["H_ENGRENAGE"], tuiles["H_TUYAUX"], tuiles["H_CAISSE_DECOR"] = h_engrenage(HT), h_tuyaux(HT), h_caisse(HT, True)
+    tuiles["H_ATELIER"], tuiles["H_LAMPADAIRE"], tuiles["H_CHAUDIERE"] = h_atelier(HT), h_lampadaire(HT), h_chaudiere(HT)
+    tuiles["H_ETABLI"], tuiles["H_AUTOMATE"], tuiles["H_EVENT"] = h_etabli(HT), h_automate(HT), h_event(HT)
+    tuiles["H_PENDULE"], tuiles["H_RESSORT"], tuiles["H_STATUE"] = h_pendule(HT), h_ressort(HT), h_statue(HT)
+    tuiles["H_VIOLET"], tuiles["H_CADRAN"] = h_violet(HT), h_cadran(HT)
+    tuiles["H_MUR_FACE"], tuiles["H_MUR_DESSUS"], tuiles["H_PARQUET"] = h_mur_face(), h_mur_dessus(), h_parquet()
+    HP = tuiles["H_PARQUET"]
+    tuiles["H_CAISSE"], tuiles["H_MARQUE"], tuiles["H_MARQUE_PLEINE"] = h_caisse(HP), h_marque(False, HP), h_marque(True, HP)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 
     # v0.37 : ponts verticaux et ponts larges (dérivés des tuiles de pont horizontales)
     tuiles["PONT_LH"] = pont_large(tuiles["PONT_H"])
     tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
-    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT"):
+    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE"):
         ponts_derives(tuiles, base)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent

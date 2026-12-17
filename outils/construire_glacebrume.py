@@ -387,7 +387,7 @@ dialogue gl_sommet
 fin_cinematique
 drapeau vu_gl_sommet
 sauvegarder""")
-ev("== gl_porte_suivante\ndialogue gl_porte_suivante")
+ev("== gl_porte_suivante\ndialogue gl_porte_suivante\nchoix glgo 1 Partir pour Rouages|Pas encore\narreter_si_pas choix_glgo\nflash\naller rouages_quai porte")
 
 if __name__ == "__main__":
     import monde

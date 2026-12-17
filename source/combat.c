@@ -162,6 +162,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "givrelin", "Givrelin d'ombre", 175, 42, 20, 12, 86, 2, COUL(50, 70, 110), COUL(170, 210, 255), M_RUEE | M_ONDE, true },
     { "loup_noir", "Le Loup noir", 720, 45, 20, 18, 440, 14, COUL(20, 20, 40), COUL(180, 200, 255), M_RUEE | M_ONDE | M_PIQUE, true },
     { "colosse", "Le Colosse de givre", 1550, 46, 22, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 3, Rouages (v0.38) : formes d'ombre nées de la magie de Nox
+    { "rouage_ombre", "Rouage d'ombre", 150, 45, 18, 16, 90, 2, COUL(60, 40, 30), COUL(220, 150, 80), M_RUEE | M_ONDE, true },
+    { "ressort_ombre", "Ressort d'ombre", 130, 47, 14, 26, 88, 1, COUL(50, 50, 60), COUL(200, 200, 220), M_PIQUE | M_RUEE, true },
+    { "coucou_ombre", "Coucou d'ombre", 125, 46, 13, 24, 86, 4, COUL(60, 30, 40), COUL(255, 200, 120), M_ORBE | M_PIQUE, false },
+    { "automate_noir", "L'Automate noir", 780, 47, 22, 16, 470, 14, COUL(30, 24, 20), COUL(230, 160, 80), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "mecanisme", "Le Mécanisme d'ombre", 1650, 48, 23, 15, 1300, 14, COUL(50, 36, 24), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -313,6 +319,13 @@ static const Groupe GROUPES[] = {
     { "gl_mix", { "loup_ombre", "givrelin", "harfang_ombre" }, false },
     { "gl_loup_noir", { "loup_ombre", "loup_noir", "loup_ombre" }, true },
     { "gl_colosse", { "givrelin", "colosse", "givrelin" }, true },
+    // v0.38 : chapitre 3, Rouages
+    { "rg_rouages", { "rouage_ombre", "rouage_ombre", NULL }, false },
+    { "rg_ressorts", { "ressort_ombre", "ressort_ombre", "ressort_ombre" }, false },
+    { "rg_coucous", { "coucou_ombre", "coucou_ombre", NULL }, false },
+    { "rg_mix", { "rouage_ombre", "ressort_ombre", "coucou_ombre" }, false },
+    { "rg_automate_noir", { "ressort_ombre", "automate_noir", "ressort_ombre" }, true },
+    { "rg_mecanisme", { "rouage_ombre", "mecanisme", "rouage_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -343,6 +356,7 @@ static const ObjetCombat OBJETS[] = {
     { "Larme de lumière", 90, 20, false, false },   // v0.35 : Seuil Blanc
     { "Perle de soin", 100, 22, false, false },     // v0.36 : Abysses de Corail
     { "Infusion chaude", 110, 24, false, false },   // v0.37 : Glacebrume
+    { "Huile de soin", 120, 26, false, false },     // v0.38 : Rouages
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

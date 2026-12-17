@@ -5477,6 +5477,10 @@ sauvegarder
 
 == gl_porte_suivante
 dialogue gl_porte_suivante
+choix glgo 1 Partir pour Rouages|Pas encore
+arreter_si_pas choix_glgo
+flash
+aller rouages_quai porte
 
 == gl_feu
 flash
@@ -5518,3 +5522,188 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue gl_provoc_ok
 # === fin du monde 26 (généré) ===
+
+# === Monde 27 : Chapitre 3, Rouages (généré par outils/construire_rouages.py) ===
+== rg_e1_ev
+flash
+secousse 10
+dialogue rg_caisses_ok
+
+== rg_e2_ev
+flash
+secousse 10
+dialogue rg_caisses_ok
+
+== rg_arrivee
+si_pas rg_arrivee_vue
+attendre 20
+cinematique rouages_vue
+dialogue rg_arrivee
+fin_cinematique
+dialogue rg_arrivee_2
+drapeau rg_arrivee_vue
+sauvegarder
+
+== rg_porte_ev
+si_pas vu_rg_porte_ev
+attendre 10
+dialogue rg_porte
+drapeau vu_rg_porte_ev
+
+== rg_place_ev
+si_pas vu_rg_place_ev
+attendre 10
+dialogue rg_place
+drapeau vu_rg_place_ev
+
+== rg_opaline_ev
+si_pas vu_rg_opaline_ev
+attendre 10
+dialogue rg_opaline
+drapeau vu_rg_opaline_ev
+
+== rg_gare_ev
+si_pas vu_rg_gare_ev
+attendre 10
+dialogue rg_gare
+drapeau vu_rg_gare_ev
+
+== rg_fourneaux_ev
+si_pas vu_rg_fourneaux_ev
+attendre 10
+dialogue rg_fourneaux
+drapeau vu_rg_fourneaux_ev
+
+== rg_passerelles_ev
+si_pas vu_rg_passerelles_ev
+attendre 10
+dialogue rg_passerelles
+drapeau vu_rg_passerelles_ev
+
+== rg_ascenseurs_ev
+si_pas vu_rg_ascenseurs_ev
+attendre 10
+dialogue rg_ascenseurs
+drapeau vu_rg_ascenseurs_ev
+
+== rg_usine_ev
+si_pas vu_rg_usine_ev
+attendre 10
+dialogue rg_usine
+drapeau vu_rg_usine_ev
+
+== rg_pied_ev
+si_pas vu_rg_pied_ev
+attendre 10
+dialogue rg_pied
+drapeau vu_rg_pied_ev
+
+== rg_horloge_ev
+si_pas vu_rg_horloge_ev
+attendre 10
+dialogue rg_horloge
+drapeau vu_rg_horloge_ev
+
+== rg_anti_ev
+si_pas vu_rg_anti_ev
+attendre 10
+dialogue rg_anti
+drapeau vu_rg_anti_ev
+
+== rg_coeur_ev
+si_pas vu_rg_coeur_ev
+attendre 10
+dialogue rg_coeur
+drapeau vu_rg_coeur_ev
+
+== rg_porte_horloge_ev
+dialogue rg_porte_horloge
+arreter_si_pas plaques_e1
+arreter_si_pas plaques_e2
+arreter_si_pas enigme_rouages_salle_cadrans
+arreter_si horloge_ouverte
+drapeau horloge_ouverte
+dialogue rg_horloge_ouverte
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== rg_apres_automate
+drapeau rg_automate_vaincu
+dialogue rg_automate_vaincu
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== rg_apres_mecanisme
+drapeau rg_mecanisme_vaincu
+dialogue rg_mecanisme_vaincu
+cinematique cle_obsidienne
+dialogue rg_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_3
+dialogue rg_lien_leo
+flash
+secousse 20
+dialogue rg_temps_repart
+drapeau rg_fini
+sauvegarder
+aller rouages_cadran_sommet horloge
+
+== rg_coeur_horloge_ev
+dialogue_selon rg_fini rg_coeur_horloge_apres rg_coeur_horloge
+
+== rg_cadran_ev
+si_pas vu_rg_cadran
+attendre 20
+dialogue rg_cadran
+drapeau vu_rg_cadran
+sauvegarder
+
+== rg_porte_suivante
+dialogue rg_porte_suivante
+
+== rg_feu
+flash
+dialogue rg_feu_ok
+
+== rg_source
+flash
+dialogue rg_source_ok
+
+== rg_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue rg_roc_ok
+
+== rg_ombre
+flash
+tuile 24 9 =
+tuile 23 9 =
+tuile 24 10 =
+tuile 23 10 =
+dialogue rg_ombre_ok
+
+== rg_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue rg_egide_ok
+
+== rg_provoc
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue rg_provoc_ok
+# === fin du monde 27 (généré) ===

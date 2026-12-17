@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 3 — Grande Horloge, les engrenages : 25. La Grande Horloge — les engrenages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Grande Horloge, les engrenages ; 15 ; 15
+lieu: Rouages — Grande Horloge, les engrenages
+theme rouages
+exterieur
+ambiance poussiere
+entree horloge_hall 1 8 droite
+sortie 0 7 rouages_horloge_hall horloge_engrenages
+sortie 0 8 rouages_horloge_hall horloge_engrenages
+entree horloge_balancier 28 8 gauche
+sortie 29 7 rouages_horloge_balancier horloge_engrenages
+sortie 29 8 rouages_horloge_balancier horloge_engrenages
+rencontre 22 8 rg_mix
+coffre rg_c_engrenages 8 6 rg_coffre Huile de soin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmmmmm~~~~~~~~~
+~~~~~~~~~~mmmmmmmmmmmmm~~~~~~~
+~~~~~~~~mmmmmmmmmmmmmmmm~~~~~~
+~~~~mmmmcmmmmmmmmmmmmmmmmm~~~~
+,=::::::::::::::::::::::::::=,
+,=::::::::::::::::::::::::::=,
+~~mmmmmmmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~~~~mmmmmmm~~mmmmmmmmmmm~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

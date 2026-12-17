@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 3 — Fontaine d'huile : 14. La Fontaine d'huile
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Fontaine d'huile ; 13 ; 17
+lieu: Rouages — Fontaine d'huile
+theme rouages
+exterieur
+ambiance poussiere
+entree jardin_mecanique 13 16 haut
+sortie 12 17 rouages_jardin_mecanique fontaine_huile
+sortie 13 17 rouages_jardin_mecanique fontaine_huile
+source rgsrc 11 7 rg_source
+pnj jardinier P_HABITANT 16 9 gauche parler rg_jardinier
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,~~~~~~,W,,,,,,~~~
+~~~~,,,,,,,,,,,,G,,,,r,~~~
+~~~,,A,,.,,,,,,,f,,WGA,f~~
+~~~,,,,,.,,,,.,,,,,,,,,,~~
+~~,,,rf,,.,{,,,,.,,,G,rA~~
+~~,,,,,A,,,,,,,,,,,A,,,.~~
+~~,,,,,,,,,,::,,,,,,,,,a~~
+~~G.,r,.,.,,::,,,,,,,.,f~~
+~~..,,,,,,.,::,,,,,,,,,~~~
+~~~~,,,,f,,.::,,,,a,,,,~~~
+~~~~~~~,a,,,::,,A,,A,~~~~~
+~~~~~~~~~a,,::,f,,,,~~~~~~
+~~~~~~~~~,,,::,f,,,~~~~~~~
+~~~~~~~~~~~,::,,A,~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 3 — Jardin mécanique : 15. Le Jardin mécanique
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Jardin mécanique ; 14 ; 17
+lieu: Rouages — Jardin mécanique
+theme rouages
+exterieur
+ambiance poussiere
+entree ascenseurs 1 9 droite
+sortie 0 8 rouages_ascenseurs jardin_mecanique
+sortie 0 9 rouages_ascenseurs jardin_mecanique
+entree fontaine_huile 14 1 bas
+sortie 13 0 rouages_fontaine_huile jardin_mecanique
+sortie 14 0 rouages_fontaine_huile jardin_mecanique
+entree usine 26 9 gauche
+sortie 27 8 rouages_usine jardin_mecanique
+sortie 27 9 rouages_usine jardin_mecanique
+rencontre 8 6 rg_coucous
+rencontre 20 12 rg_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~A,,,,~==~~~~~~~~~~~~~
+~~~~~,,G,,Ar,::,,,~~~~~~~~~~
+~~~~,,,,..G,,::,,,p,,,~~~~~~
+~~~~,,,,,,,,,::,,,,,,,,,~~~~
+~~~~~,,,,,r,,::.,,,ffA,,r~~~
+~~~~~,,,,,,.,::,,,,.,,,,,,~~
+,====::::::::::::::::::::::,
+,===:::::::::::::::::::::::,
+~~~,,,,,,,,AG,,,,,,,,.,,,,,~
+~~~,,W,,,W,r.,.,,,,,,,,,,,,~
+~~~,,,a.n,,,,,,,,A.,,,,.,,,~
+~~~~,,,,,,,,,,,.,,,,,,p~~~~~
+~~~~~,.,,,,,,,,,,,,~~~~~~~~~
+~~~~~~~,,f,,,,,AW.~~~~~~~~~~
+~~~~~~~~~~.,,.,.~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 3 — Cadran du sommet : 30. Le Cadran du sommet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Cadran du sommet ; 13 ; 19
+lieu: Rouages — Cadran du sommet
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_cadran_ev
+entree horloge 13 14 haut
+examiner 13 5 rg_porte_suivante
+pnj opaline P_HABITANT 17 9 gauche parler rg_opaline_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,n~~~~~~~~~~~~~
+~~~~~~~~,,,,,a,~~~~~~~~~~~
+~~~~~~~,W,,,.,,,,~~~~~~~~~
+~~~~~~~,,,,,,,,,.,,~~~~~~~
+~~~~~~,,,,,,,Y,,,,Wf,~~~~~
+~~~~~~,W,f,,,,,,,,,,,.~~~~
+~~~~~~,f,f,f,,,,,,.,,f,~~~
+~~~~,A,a,,,...r,,,,,,,,~~~
+~~~,,,fW,pn,,A,.,,,,,W,,~~
+~~,,,,,,,,,,,,,.,,,f,,,,~~
+~~,,,,,,,,,,.,,,,.,,p,,,,~
+~~,,,,,,,,,,f,,,,,,,,,,,,~
+~~~,,,,,r,,A,,,,,,,,,WA,,~
+~~~,,,,.,r,,,,,,A,,,,,,,G~
+~~~~,WG,,,,,,,,.W,,,.,,,,~
+~~~~~,,,,,,p,,,,G.,,,,,~~~
+~~~~~~,,,,,,,,~~~~~~~~~~~~
+~~~~~~~~~,n~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

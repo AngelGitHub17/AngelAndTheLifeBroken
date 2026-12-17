@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 3 — Chaufferie : 10. La Chaufferie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Chaufferie ; 14 ; 17
+lieu: Rouages — Chaufferie
+theme rouages
+exterieur
+ambiance poussiere
+entree gare_vapeur 1 9 droite
+sortie 0 8 rouages_gare_vapeur chaufferie
+sortie 0 9 rouages_gare_vapeur chaufferie
+entree fourneaux 14 1 bas
+sortie 13 0 rouages_fourneaux chaufferie
+sortie 14 0 rouages_fourneaux chaufferie
+entree passerelles 26 9 gauche
+sortie 27 8 rouages_passerelles chaufferie
+sortie 27 9 rouages_passerelles chaufferie
+rencontre 9 12 rg_rouages
+rencontre 21 6 rg_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~=:,,,~~~~~~~~~~
+~~~~~~~~~~~~,::,,,r,~~~~~~~~
+~~~~~~~~~~,a,::,,,.,,~~~~~~~
+~~~~~~~~~,,,,::,,r,,A,~~~~~~
+~~~~~~~r,,,,,::,,,,f,,,~~~~~
+~~~~,,,,,,,,,::.f,,,,,,aW~~~
+~~,,,,ff.,,,,::,r,,f,,,,,~~~
+,=::::::::::::::::::::::::=,
+,=::::::::::::::::::::::::=,
+~~,,,nW,,W,,,,,,,,.,,,,,,~~~
+~~,A,,,,,,,,f,,,,pf,r,,,,~~~
+~~~,,,,,,,,,,f.,,,,,,,,n,~~~
+~~~~,,,,,,,.,,,,,,,.,.W,,~~~
+~~~~~r,,,,,,A,,,,,,,G,,,.~~~
+~~~~~~~~~~~~~~~,aa,,,A,.~~~~
+~~~~~~~~~~~~~~~~~~~,f.~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

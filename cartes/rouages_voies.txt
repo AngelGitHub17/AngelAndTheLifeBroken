@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 3 — Voies de fret : 2. Les Voies de fret
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Voies de fret ; 14 ; 15
+lieu: Rouages — Voies de fret
+theme rouages
+exterieur
+ambiance poussiere
+entree quai 1 8 droite
+sortie 0 7 rouages_quai voies
+sortie 0 8 rouages_quai voies
+entree porte_ville 26 8 gauche
+sortie 27 7 rouages_porte_ville voies
+sortie 27 8 rouages_porte_ville voies
+rencontre 20 6 rg_rouages
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~G,,r~~~~
+~~~.,,,,,,~~~~~~~~~,,,,,G~~~
+~~~,,,,,,,n~~~~~,,.,,,,,p~~~
+~~~,,,,,,,,,~~aWW,,,,,,,,,~~
+,==:::::,,.n,~,.,,,,::::::=,
+,==::::::::::=::::::::::::=,
+~~~,,,,,,a.,f~,,,,,.,f.,,~~~
+~~~,,,,,,,.,~~~.,,,,f,,,,~~~
+~~~,,,,,,,~~~~~~A,,,W,,,,~~~
+~~~~G,,r,r~~~~~~~~~,,,,,,~~~
+~~~~~~,.,~~~~~~~~~~~~,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

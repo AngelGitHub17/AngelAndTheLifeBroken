@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 3 — Grande Horloge, l'antichambre : 27. La Grande Horloge — l'antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Grande Horloge, l'antichambre ; 13 ; 17
+lieu: Rouages — Grande Horloge, l'antichambre
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_anti_ev
+entree horloge_balancier 13 16 haut
+sortie 12 17 rouages_horloge_balancier horloge_antichambre
+sortie 13 17 rouages_horloge_balancier horloge_antichambre
+entree horloge_coeur 13 1 bas
+sortie 12 0 rouages_horloge_coeur horloge_antichambre
+sortie 13 0 rouages_horloge_coeur horloge_antichambre
+si rg_automate_vaincu tuile 12 1 =
+si rg_automate_vaincu tuile 12 2 =
+si rg_automate_vaincu tuile 13 1 =
+si rg_automate_vaincu tuile 13 2 =
+si_pas rg_automate_vaincu rencontre 13 8 rg_automate_noir rg_apres_automate
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmmm~~mm~~~~~~~~~~
+~~~~~~~mmmmm::mmmmmm~~~~~~
+~~~~~~mmmmmm::mmmmmmm~~~~~
+~~~~~~mmmmmm::mmmmmmmm~~~~
+~~~~~~mmmmmm::mmmmmmmm~~~~
+~~~~~mmmmmmm::mmmmmmmm~~~~
+~~~~mmmmmmmm::mmmmmmmmm~~~
+~~mmmmmmmmmm::mmmmmmmmmm~~
+~mmmmmmmmmmm::mmmmmmmmmmm~
+~mmmmmmmmmmm::mmmmmmmmmmm~
+~~mmmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~~~mmmmmmm::mmmmmmmmm~~~
+~~~~~~~~mmmm::mm~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 3 — Dépôt des automates : 29. Le Dépôt des automates
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Dépôt des automates ; 12 ; 17
+lieu: Rouages — Dépôt des automates
+theme rouages
+exterieur
+ambiance poussiere
+entree quartier_ateliers 22 9 gauche
+sortie 23 8 rouages_quartier_ateliers depot_automates
+sortie 23 9 rouages_quartier_ateliers depot_automates
+panneau 11 9 rg_automate_casse
+pnj gardienne P_HABITANT 15 11 gauche parler rg_gardienne
+coffre rg_c_depot 18 12 rg_coffre Huile de soin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~mmmmm~~~~~~~~~~~~~
+~~~~~mmmmmmmmmmmm~~~~~~~
+~~~~mmmmmmmmmmmmmmm~~~~~
+~~~~mmhmmmmmmmmmmhmm~~~~
+~~~~~mmmmmmmmmmmmmmm~~~~
+~~~~~mmmmmmmmmmmmmmmmm~~
+~~~~~mmmmmmm:::::::::::,
+~~~~mmmmmmmp:::::::::::,
+~~~mmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmmmmmmmmcmmmm~
+~~~mmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~mmmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmm~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

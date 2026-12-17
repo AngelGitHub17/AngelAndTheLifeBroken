@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 3 — Salle des cadrans : 16. La Salle des cadrans
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Salle des cadrans ; 13 ; 17
+lieu: Rouages — Salle des cadrans
+theme rouages
+exterieur
+ambiance poussiere
+entree usine 13 16 haut
+sortie 12 17 rouages_usine salle_cadrans
+sortie 13 17 rouages_usine salle_cadrans
+panneau 6 4 rg_cadran_18h
+panneau 10 4 rg_cadran_6h
+panneau 14 4 rg_cadran_12h
+panneau 18 4 rg_cadran_9h
+enigme 2431 porte 13 1 ok rg_cadrans_ok erreur rg_cadrans_erreur
+si enigme_rouages_salle_cadrans tuile 13 1 O
+panneau 3 6 rg_regle_cadrans
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,D,~~~~~~~~~~~
+~~~~~~~~~,,,,,,,r~~~~~~~~~
+~~~~~~~~A,,,,,,,,,~~~~~~~~
+~~~~~~<,,,<,,,<,,,<~~~~~~~
+~~~~~~,,,,,,,,,,.,,,~~~~~~
+~~~Z,,,,,,,,,,,,.,,,A,,~~~
+~~~~,a,,,,,f,,,,,,,,,,,.~~
+~~~,,,.,,,,,A,,,,,,,,,.,,~
+~~~W,,,,,,,,::a,,.,aaA,,,~
+~~~,,,,,A,,,::,,,,,.,r,,,~
+~~~,,,,,,,,,::,,,,,,,,,W,~
+~~~,,,,,,,,,::,,,,,,,,,f~~
+~~~W,~1~,~2~:~3~a~4~,,,~~~
+~~~,,~~~f~~~:~~~f~~~,,,~~~
+~~~~,,,,,,.,==~~A,,,,~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -291,3 +291,18 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Blizzard : Elior lève le bouclier.
   - Sentinelles de glace : Seth attire la sentinelle.
 - **Antichambre** : mini-boss le Loup noir. **Cœur du Glacier** : boss le Colosse de givre (1550 PV).
+
+## Chapitre 3 — Monde 3, Rouages (v0.38)
+- **Entrepôt I** : pousser la caisse (8,6) vers le haut, (14,9) vers la droite, (11,12) vers le bas.
+- **Entrepôt II** : pousser la caisse (15,6) vers le haut, (9,9) vers la gauche, (12,12) vers le bas.
+- **Salle des cadrans** : cadrans 18 h (1), 6 h (2), 12 h (3), 9 h (4) ; de l'aube au soir → leviers **2, 4, 3, 1**.
+- **Porte de la Grande Horloge** : l'examiner quand les deux entrepôts et les cadrans sont faits.
+- **Épreuves.**
+  - Fourneaux éteints : Léo rallume le fourneau (facultatif).
+  - Fontaine d'huile : Élina ranime la fontaine (facultatif).
+  - Ascenseurs : Kaël relie les portails.
+  - Presse : Soren brise le métal violet.
+  - Ombres des rouages : Noam apaise l'ombre.
+  - Tempête de vapeur : Elior lève le bouclier.
+  - Sentinelles de cuivre : Seth attire la sentinelle.
+- **Antichambre** : mini-boss l'Automate noir. **Cœur de l'Horloge** : boss le Mécanisme d'ombre (1650 PV).

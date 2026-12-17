@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 3 — Usine silencieuse : 17. L'Usine silencieuse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Usine silencieuse ; 15 ; 19
+lieu: Rouages — Usine silencieuse
+theme rouages
+exterieur
+ambiance poussiere
+au_chargement rg_usine_ev
+entree jardin_mecanique 1 10 droite
+sortie 0 9 rouages_jardin_mecanique usine
+sortie 0 10 rouages_jardin_mecanique usine
+entree salle_cadrans 15 1 bas
+sortie 14 0 rouages_salle_cadrans usine
+sortie 15 0 rouages_salle_cadrans usine
+entree presse 28 10 gauche
+sortie 29 9 rouages_presse usine
+sortie 29 10 rouages_presse usine
+rencontre 20 6 rg_ressorts
+rencontre 9 14 rg_rouages
+panneau 15 5 rg_affiche
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~::,,p,,,~~~~~~~~
+~~~~~~~~~~~~~,::,,,,,f,~~~~~~~
+~~~~~~~~~~~G,,::,,,,,,,,,~~~~~
+~~~~~~~,G,,,,,:n,,,,,,,aG,~~~~
+~~~,,,a,,,,.,,::,,,,,,,,,,,~~~
+~,,.,,,,r,G,.,::,,,,,,,..,,a~~
+~,,,,,p,AWA,,,::,a,A,,,,,,,,~~
+,:::::::::::::::::::::::::::=,
+,::::::::::::::::::::::::::==,
+~~,,,,,,,,,,,.,,,,,,,f,,,,~~~~
+~~~,,,,,A,f,,,,,,a,,..,,,,~~~~
+~~~~,,,,,,,,,,,,,.,.,..,,.~~~~
+~~~~~.f,,,,A,,,,,,,,,,,,,f~~~~
+~~~~~~,,,,,,,,,.f,,,,,,,,,~~~~
+~~~~~~~~W,,,,,a,,,fr,.W.,,~~~~
+~~~~~~~~~~~~~~,,,,,,,,,,,~~~~~
+~~~~~~~~~~~~~~~~~,,,,,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

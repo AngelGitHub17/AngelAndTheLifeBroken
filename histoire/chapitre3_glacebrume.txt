@@ -234,5 +234,5 @@
 [Ysolde] Hautegivre vous doit son ciel. Allez retrouver ce garçon prisonnier. Et revenez voir l'aurore, un jour.
 
 == gl_porte_suivante
-[] La porte de lumière mène au troisième monde, Rouages.
-[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La porte de lumière mène au troisième monde. De l'autre côté, on entend comme un tic-tac… qui s'arrête.
+[Chaos] Rouages. Au moins, il fera plus chaud.

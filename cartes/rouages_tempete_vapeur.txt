@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 3 — Tempête de vapeur : 21. La Tempête de vapeur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Tempête de vapeur ; 14 ; 17
+lieu: Rouages — Tempête de vapeur
+theme rouages
+exterieur
+ambiance poussiere
+entree ombres_rouages 1 9 droite
+sortie 0 8 rouages_ombres_rouages tempete_vapeur
+sortie 0 9 rouages_ombres_rouages tempete_vapeur
+entree sentinelles 26 9 gauche
+sortie 27 8 rouages_sentinelles tempete_vapeur
+sortie 27 9 rouages_sentinelles tempete_vapeur
+si egide_rgeg tuile 26 8 =
+si egide_rgeg tuile 25 8 =
+si egide_rgeg tuile 26 9 =
+si egide_rgeg tuile 25 9 =
+egide rgeg 18 9 rg_egide
+rencontre 8 6 rg_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,,,,,~~~~~~
+~~~,,f,,,,,,.,,,,,,,A,,,~~~~
+~~,a,f,,,,,,,W.,,r,,,r,n,~~~
+~~,,,,,,,,,A,,,,n.,,,,,,p,~~
+~~,,,,,,,,,G.,,,f,,,,,.,,,,~
+,==::::::::::::::::::::::~~,
+,==:::::::::::::::{::::::~~,
+~~~~,,,,p,,,A,,,,,,,,,,,,,~~
+~~~~,,,..,,,,r,,,Gp,,,,,.~~~
+~~~~fn,,,,,,,,,,,,,,pa,~~~~~
+~~~~~,W,f,,,,G,,,,,,,,~~~~~~
+~~~~~~~,a,,n,,,A,,,,,,~~~~~~
+~~~~~~~~~~,,,G,,,nf,,~~~~~~~
+~~~~~~~~~~~~,,.,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

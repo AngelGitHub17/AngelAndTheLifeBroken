@@ -1,0 +1,41 @@
+# Chapitre 3 — Monde 3 — Presse : 18. La Presse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
+# piece: Presse ; 13 ; 19
+lieu: Rouages — Presse
+theme rouages
+exterieur
+ambiance poussiere
+entree usine 1 14 droite
+sortie 0 13 rouages_usine presse
+sortie 0 14 rouages_usine presse
+entree ombres_rouages 13 18 haut
+sortie 12 19 rouages_ombres_rouages presse
+sortie 13 19 rouages_ombres_rouages presse
+si roc_rgroc tuile 12 18 =
+si roc_rgroc tuile 12 17 =
+si roc_rgroc tuile 13 18 =
+si roc_rgroc tuile 13 17 =
+roc rgroc 13 8 rg_roc
+si roc_rgroc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,n.~~~~~~~~~~
+~~~~~~,,,,A,,,,,,,~~~~~~~~
+~~~~~,,,,,,G,,.r,A,,,.,~~~
+~~~~~~,,G,,,,:,a,,,f,f,,~~
+~~~~~~,,,,,,,:,,A,f,,.~~~~
+~~~~~,,p,W,,,:,,,,,,~~~~~~
+~~~~~~~~~~~~~v~~~~~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~~~~~,,:.f,,~~~~~~~~
+~~~~~~~~.W.,A:,,f,,r~~~~~~
+~~~~~~~,A,,,,:,a,f,,~~~~~~
+,=====::::::::,,,,.a~~~~~~
+,===::::::::::,,,,G,,,~~~~
+~~~,,,,,,,.,::,,,,,,,,,~~~
+~~~~n.,,.,,,::,.,,,,,,,~~~
+~~~~~~~~~,,,~~,,,,,A~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~
