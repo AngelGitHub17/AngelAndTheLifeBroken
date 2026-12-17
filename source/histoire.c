@@ -1,22 +1,36 @@
 #include <stdlib.h>
+#include <stdbool.h>
 #include <string.h>
 #include "histoire.h"
 #include "fichiers.h"
 #include <stdio.h>
 #include "gen/textes.h"
 
-#define MAX_SCENES 2048   // v0.19 : 512 ne suffisait plus (des scènes étaient perdues)
-#define MAX_REPLIQUES 4096
+// v0.40.1 : les tableaux grandissent selon les besoins. Avec 2048 scènes et 4096 répliques
+// au maximum (taille fixe), le chapitre 3 a fait dépasser les limites : les derniers fichiers
+// chargés (dont le prologue) étaient perdus, d'où « Scène introuvable » puis un plantage.
 
 typedef struct {
     const char *id;
     int debut, nb;
 } Scene;
 
-static Scene scenes[MAX_SCENES];
-static int nb_scenes;
-static Replique repliques[MAX_REPLIQUES];
-static int nb_repliques;
+static Scene *scenes;
+static int nb_scenes, cap_scenes;
+static Replique *repliques;
+static int nb_repliques, cap_repliques;
+
+static bool grandir(void **tab, int *cap, int voulu, size_t taille)
+{
+    if (voulu <= *cap) return true;
+    int n = *cap ? *cap * 2 : 1024;
+    while (n < voulu) n *= 2;
+    void *t = realloc(*tab, (size_t)n * taille);
+    if (!t) return false;
+    *tab = t;
+    *cap = n;
+    return true;
+}
 static const Replique replique_manquante = {
     "ERREUR", "Scène introuvable dans le fichier d'histoire.", ""
 };
@@ -44,7 +58,7 @@ static void analyser(char *p)
         && (unsigned char)p[2] == 0xBF)
         p += 3;
 
-    Scene *courante = NULL;
+    int courante = -1;           // indice (le tableau peut être déplacé par realloc)
     while (*p) {
         char *ligne = p;
         char *fin = strchr(p, '\n');
@@ -60,16 +74,17 @@ static void analyser(char *p)
             while (*id == ' ') id++;
             char *f = id + strlen(id);
             while (f > id && (f[-1] == ' ' || f[-1] == '\t')) *--f = 0;
-            if (nb_scenes < MAX_SCENES) {
-                courante = &scenes[nb_scenes++];
-                courante->id = id;
-                courante->debut = nb_repliques;
-                courante->nb = 0;
+            if (grandir((void **)&scenes, &cap_scenes, nb_scenes + 1, sizeof(Scene))) {
+                courante = nb_scenes++;
+                scenes[courante].id = id;
+                scenes[courante].debut = nb_repliques;
+                scenes[courante].nb = 0;
             }
             continue;
         }
 
-        if (ligne[0] == '[' && courante && nb_repliques < MAX_REPLIQUES) {
+        if (ligne[0] == '[' && courante >= 0
+            && grandir((void **)&repliques, &cap_repliques, nb_repliques + 1, sizeof(Replique))) {
             char *ferme = strchr(ligne, ']');
             if (!ferme) continue;
             *ferme = 0;
@@ -85,7 +100,7 @@ static void analyser(char *p)
             }
             repliques[nb_repliques].texte = texte;
             nb_repliques++;
-            courante->nb++;
+            scenes[courante].nb++;
         }
     }
 }

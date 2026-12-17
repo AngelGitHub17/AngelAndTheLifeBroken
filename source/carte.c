@@ -13,10 +13,12 @@
 static char drapeaux[MAX_DRAPEAUX][NOM_MAX];
 static int nb_drapeaux;
 
+// v0.40.1 : les noms sont gardés sur NOM_MAX - 1 lettres ; on compare donc sur cette longueur,
+// sinon un nom long (« enigme_lucioles_cercle_lanternes ») n'était jamais retrouvé.
 bool drapeau(const char *nom)
 {
     for (int i = 0; i < nb_drapeaux; i++)
-        if (strcmp(drapeaux[i], nom) == 0)
+        if (strncmp(drapeaux[i], nom, NOM_MAX - 1) == 0)
             return true;
     return false;
 }
@@ -31,7 +33,7 @@ void drapeau_lever(const char *nom)
 void drapeau_baisser(const char *nom)
 {
     for (int i = 0; i < nb_drapeaux; i++)
-        if (strcmp(drapeaux[i], nom) == 0) {
+        if (strncmp(drapeaux[i], nom, NOM_MAX - 1) == 0) {
             snprintf(drapeaux[i], NOM_MAX, "%s", drapeaux[--nb_drapeaux]);
             return;
         }
