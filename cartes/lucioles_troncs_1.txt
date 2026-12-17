@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 4 — Troncs flottants I : 9. Les Troncs flottants I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Troncs flottants I ; 12 ; 17
+lieu: Marais des Lucioles — Troncs flottants I
+theme lucioles
+exterieur
+ambiance lucioles
+entree embarcadere 13 16 haut
+sortie 12 17 lucioles_embarcadere troncs_1
+sortie 13 17 lucioles_embarcadere troncs_1
+plaques e1 lc_e1_ev
+sol_rocher m
+si plaques_e1 remplacer 9 !
+si plaques_e1 remplacer 0 m
+panneau 2 2 lc_note_troncs_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,~~~~~~~~
+~~<mmmmmmmmmmmmmmmmmmm~~
+~~mmmmmm9mmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmm0mmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmm0mmm9mmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmm0mmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmm9mmmmmmmmmm~~
+~~~~~~~~~~~~==,,,,,~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~

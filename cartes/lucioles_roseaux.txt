@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 4 — Roseaux : 2. Les Roseaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Roseaux ; 14 ; 15
+lieu: Marais des Lucioles — Roseaux
+theme lucioles
+exterieur
+ambiance lucioles
+entree ponton 1 8 droite
+sortie 0 7 lucioles_ponton roseaux
+sortie 0 8 lucioles_ponton roseaux
+entree entree_village 26 8 gauche
+sortie 27 7 lucioles_entree_village roseaux
+sortie 27 8 lucioles_entree_village roseaux
+rencontre 20 6 lc_crapauds
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,,~~~~~~~~~~,~~~~~~~~
+~~~~,,,,,,~~~~~~,,,,,,~~~~~~
+~~~.A,,a,,~~~~~,G,,,,,r,,,,~
+~~~,,,,,,,.,~~,W,,,,,,W,,,,~
+,==:::::f,,,,~,.,,,,:::::::,
+,==::::::::::==::::::::::::,
+~~~,,,,,,,,,,~~~A,.,,,,,,,~~
+~~~,,,,,.,,,~~~~,nG,f,.,,~~~
+~~~,,,,A.,,~~~~~,,,,,,,a,~~~
+~~~,,,a,A,~~~~~~,,,,,,,,~~~~
+~~~~~~~~~~~~~~~~~,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 4 — Cabane de la passeuse : 29. La Cabane de la passeuse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Cabane de la passeuse ; 12 ; 17
+lieu: Marais des Lucioles — Cabane de la passeuse
+theme lucioles
+exterieur
+ambiance lucioles
+entree quartier_pecheurs 22 9 gauche
+sortie 23 8 lucioles_quartier_pecheurs cabane_passeuse
+sortie 23 9 lucioles_quartier_pecheurs cabane_passeuse
+panneau 11 9 lc_barque
+pnj maeva P_HABITANT 15 11 gauche parler lc_maeva
+coffre lc_c_cabane 18 12 lc_coffre Tisane des marais
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmmmm~~~~~~~~~~~
+~~~~~~mmmmmmmmm~~~~~~~~~
+~~~~~mmmmmmmmmmm~~~~~~~~
+~~~~mmhmmmmmmmmmmhmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmm:::::::::::,
+~~~mmmmmmmmp:::::::::::,
+~~~~mmmmmmmmmmmmmmmmmmm~
+~~~~mmmmmmmmmmmmmmmmmm~~
+~~~~~mmmmmmmmmmmmmcmm~~~
+~~~~~mmmmmmmmmmmmmmmm~~~
+~~~~~mmmmmmmmmmmmmm~~~~~
+~~~~~mmmmmmmmm~~~~~~~~~~
+~~~~~~mmmmmm~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 4 — Brume épaisse : 21. La Brume épaisse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Brume épaisse ; 14 ; 17
+lieu: Marais des Lucioles — Brume épaisse
+theme lucioles
+exterieur
+ambiance lucioles
+entree ombres_marais 1 9 droite
+sortie 0 8 lucioles_ombres_marais brume
+sortie 0 9 lucioles_ombres_marais brume
+entree sentinelles 26 9 gauche
+sortie 27 8 lucioles_sentinelles brume
+sortie 27 9 lucioles_sentinelles brume
+si egide_lceg tuile 26 8 =
+si egide_lceg tuile 25 8 =
+si egide_lceg tuile 26 9 =
+si egide_lceg tuile 25 9 =
+egide lceg 18 9 lc_egide
+rencontre 8 6 lc_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,a,,,A,~~~~~~~~~~~
+~~~~~~a,,,,,W,,.r,,f~~~~~~~~
+~~~~~,,,,G,a,,,.,,,,,~~~~~~~
+~~~~~r,,,,,,,,,,,,,,,,~~~~~~
+~~~~~,,,,,W,,,,,,,,,,,,~~~~~
+~~~~~,,,,,,,,,n,,W,G,,,,,~~~
+,====::::::::::::::::::::~~,
+,===::::::::::::::{::::::~~,
+~~~,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~,,,,A,,,,,,,,,,,,,,,,r,,~
+~~,,,f,f,W,f,,,,,.,G,f,,.,,~
+~~~,,fr,a,f,,,,,n,,,,,,,~~~~
+~~~~.AA,,,,,,,,,a,,W~~~~~~~~
+~~~~~~~,,,,.,,,,,.~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

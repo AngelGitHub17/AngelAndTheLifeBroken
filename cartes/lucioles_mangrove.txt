@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 4 — Mangrove : 10. La Mangrove
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Mangrove ; 14 ; 17
+lieu: Marais des Lucioles — Mangrove
+theme lucioles
+exterieur
+ambiance lucioles
+entree embarcadere 1 9 droite
+sortie 0 8 lucioles_embarcadere mangrove
+sortie 0 9 lucioles_embarcadere mangrove
+entree grotte_lanternes 14 1 bas
+sortie 13 0 lucioles_grotte_lanternes mangrove
+sortie 14 0 lucioles_grotte_lanternes mangrove
+entree passerelles 26 9 gauche
+sortie 27 8 lucioles_passerelles mangrove
+sortie 27 9 lucioles_passerelles mangrove
+rencontre 9 12 lc_crapauds
+rencontre 21 6 lc_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~,,~~~~~~~~~~
+~~~~~~~~~~~~~::,,,,G,~~~~~~~
+~~~~~~~~~~~~,::,,,,n,f~~~~~~
+~~~~~~~~~~.,,::,,,,,,WA~~~~~
+~~~~~,,,a,,,n::,,.,,,,,A~~~~
+~~A,,,,ff,..f::,,,,,,,,,,~~~
+~~,,,,,,,,,,,::,,A,,,,,,,~~~
+,=::::::::::::::::::::::::=,
+,=::::::::::::::::::::::::=,
+~~,,,,,,,,,,,,,,,G,,,,,,,~~~
+~~W,,,,f,,,,,,,,,.,,a,,,,~~~
+~~~.,,.,,,,,f,,W,..,,.,,~~~~
+~~~~,,,,,,,,,,,,,,,W,,,,~~~~
+~~~~~~f,,,,,,,.,,fA,,,,f~~~~
+~~~~~~~~~~~~~~G,,,,f,.,,~~~~
+~~~~~~~~~~~~~~~~f,,,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

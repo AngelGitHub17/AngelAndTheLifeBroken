@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 4 — Saules pleureurs : 17. Les Saules pleureurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Saules pleureurs ; 15 ; 19
+lieu: Marais des Lucioles — Saules pleureurs
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_saules_ev
+entree jardin_nenuphars 1 10 droite
+sortie 0 9 lucioles_jardin_nenuphars saules
+sortie 0 10 lucioles_jardin_nenuphars saules
+entree cercle_lanternes 15 1 bas
+sortie 14 0 lucioles_cercle_lanternes saules
+sortie 15 0 lucioles_cercle_lanternes saules
+entree racines 28 10 gauche
+sortie 29 9 lucioles_racines saules
+sortie 29 10 lucioles_racines saules
+rencontre 20 6 lc_moustiques
+rencontre 9 14 lc_crapauds
+panneau 15 5 lc_saule_ancien
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~,aA,==~~~~~~~~~~~~~~
+~~~~~~~~GA,W.,::~~~~~~~~~~~~~~
+~~~~~~~.,,,n,,::,a~~~~~~~~~~~~
+~~~~~~~W,,,,,,::,,,a,,~~~~~~~~
+~~~~~~,,,,,,,,:n,,,,,,AaG~~~~~
+~~~~~~W..G,,f,::,,.,,,,,A,~~~~
+~~~~~~,.,,,.,,::,,,,,,,,,f.~~~
+~~~~~A,.,,..,,::,,,,,a,G,,,,~~
+,===::::::::::::::::::::::::=,
+,==::::::::::::::::::::::::::,
+~~~,,nf,,,f,,,,,,,,,,,.,G,,,,~
+~~~G,,G,,,.,.,W,,,,,,,,,,,.,f~
+~~~G,a,,,,,,,f.,,r,.,,,,,,,,,~
+~~~~,,.,,,,,.G,,a,,,.G,WA,,,,~
+~~~~~n,.,,,,,,,f,,,G,,a,G,.,~~
+~~~~~~,A,,.,,,,,,a,~~~~~~~~~~~
+~~~~~~~,,,,,,,.,n~~~~~~~~~~~~~
+~~~~~~~~~,,,G,.~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

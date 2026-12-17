@@ -2599,6 +2599,35 @@ def rouages_vue():
     return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
 
 
+def lucioles_vue():
+    """Chapitre 3, monde 4 : le marais éteint, cabanes sur pilotis et cages vides (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((8, 16, 20), (24, 44, 46), 0, H), plein)
+    t.forme([(0, 140), (W, 140), (W, H), (0, H)], (10, 26, 28), contour=None)            # l'eau noire
+    t.forme([(150, 140), (160, 30), (175, 10), (190, 30), (200, 140)], (30, 40, 30), contour=(16, 22, 16), ep=1.5)  # l'Arbre
+    t.forme(ellipse_pts(175, 40, 60, 34, 30), (24, 44, 30), contour=None)
+    rnd = random.Random(14)
+    for k in range(4):                                    # cabanes sur pilotis
+        x = 10 + k * 34
+        for px in (x + 4, x + 22):
+            t.forme([(px, 150), (px, 124), (px + 2, 124), (px + 2, 150)], (40, 30, 20), contour=None)
+        t.forme([(x, 124), (x, 108), (x + 13, 96), (x + 26, 108), (x + 26, 124)], (70, 50, 30), contour=(30, 20, 12), ep=1)
+    for _ in range(18):                                   # cages vides, éteintes
+        x, y = rnd.randint(130, 230), rnd.randint(20, 90)
+        t.forme([(x, y), (x + 3, y), (x + 3, y + 4), (x, y + 4)], (60, 70, 60), contour=None)
+    m = t.forme(ellipse_pts(172, 60, 1.2, 1.2, 6), (220, 255, 150), contour=None)     # une seule luciole
+    sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(5)))
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+CINEMATIQUES += [
+    ("lucioles_vue", lucioles_vue, "Chapitre 3, monde 4 : le marais éteint (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("rouages_vue", rouages_vue, "Chapitre 3, monde 3 : Engrenville à midi moins une (PROPOSITION)"),
 ]

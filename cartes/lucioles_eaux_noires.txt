@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 4 — Eaux noires : 13. Les Eaux noires
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Eaux noires ; 13 ; 19
+lieu: Marais des Lucioles — Eaux noires
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_eaux_ev
+entree passerelles 1 10 droite
+sortie 0 9 lucioles_passerelles eaux_noires
+sortie 0 10 lucioles_passerelles eaux_noires
+entree jardin_nenuphars 24 10 gauche
+sortie 25 9 lucioles_jardin_nenuphars eaux_noires
+sortie 25 10 lucioles_jardin_nenuphars eaux_noires
+si jamais_lc tuile 13 10 =
+si jamais_lc tuile 14 10 =
+portail lcp 10 10
+portail lcp 17 10
+si portail_lcp tuile 10 10 &
+si portail_lcp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,f~~~~~~~~~~~~~~~~~~~
+~~~~,,,,~~~~~~~~~~fG,~~~~~
+~~~~,,af,,.,~~~~~,,,,,,,,~
+~~~,.,,,,,,,,~~~ff,,,,,,,~
+~~~,,,,,,,,,,~~,,,,,,,,,,~
+~~,,,A,,,,.,,~~,,,,,W,,,,~
+,=::::::,,,,,~~,,,,,:::::,
+,==:::::,,@,,~~,,@,,:::::,
+~~~,,f,,,,,,~~~,,,,..,,,,~
+~~~~,,,,,,.,~~~~,W,f,,,.,~
+~~~~,,,,,,,,~~~~~,,r,,,,,~
+~~~~,,,,,a,~~~~~~a,,,,n,~~
+~~~~W,,,,,~~~~~~~~,,,,f,~~
+~~~~a,nAf~~~~~~~~~,,,,a~~~
+~~~~~,,,~~~~~~~~~~,,r,~~~~
+~~~~~~,~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -7,6 +7,7 @@
 
 #include "console.h"
 #include "fichiers.h"
+#include "logos.h"
 #include "ecran.h"
 #include "entrees.h"
 #include "graphismes.h"
@@ -240,6 +241,7 @@ int main(int argc, char **argv)
     console_tester_fichiers();
     srand(time(NULL));
 
+    logos_afficher();          // v0.39 : NounoursCorp, et où trouver le jeu
     prologue_demarrer();
 
     while (1) {

@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 4 — Cœur de l'Arbre : 28. Le Cœur de l'Arbre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Cœur de l'Arbre ; 14 ; 21
+lieu: Marais des Lucioles — Cœur de l'Arbre
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_coeur_ev
+entree arbre_creux 14 20 haut
+sortie 13 21 lucioles_arbre_creux arbre_coeur
+sortie 14 21 lucioles_arbre_creux arbre_coeur
+si_pas lc_feufollet_vaincu rencontre 14 10 lc_feufollet lc_apres_feufollet
+examiner 14 4 lc_coeur_arbre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~mmmmmmmmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmmmm~~~~~~
+~~~~~~~mmmmmmmGmmmmmmmm~~~~~
+~~~~~~~mmmmmmmmmmmmmmmm~~~~~
+~~~~~~mmmmmmmmmmmmmmmmm~~~~~
+~~~~~~mmmmmmmmmmmmmmmmm~~~~~
+~~~~~mmmmmmmmmmmmmmmmmm~~~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmmm~~
+~mmmmmmmmmmmm::mmmmmmmmmmmm~
+~mmmmmmmmmmmm::mmmmmmmmmmmm~
+~mmmmmmmmmmmm::mmmmmmmmmmmm~
+~mmmmmmmmmmmm::mmmmmmmmmmmm~
+~~mmmmmmmmmmm::mmmmmmmmmmmm~
+~~~~mmmmmmmmm::mmmmmmmmmmm~~
+~~~~~~~~~mmmm::mmmmmmmm~~~~~
+~~~~~~~~~~~~m::mmmm~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

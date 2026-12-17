@@ -242,7 +242,8 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_SEUIL        // v0.35 : et les fragments de mémoire
            || carte.theme == THEME_ABYSSES      // v0.36 : et les perles
            || carte.theme == THEME_GLACE        // v0.37 : et les blocs de glace (qui glissent)
-           || carte.theme == THEME_ROUAGES;     // v0.38 : et les caisses
+           || carte.theme == THEME_ROUAGES      // v0.38 : et les caisses
+           || carte.theme == THEME_LUCIOLES;    // v0.39 : et les troncs flottants
 }
 
 static int interrupteur_indice(char c)
@@ -275,6 +276,41 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_LUCIOLES) {      // v0.39 : le Marais des Lucioles (chapitre 3, monde 4)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_L_BORD;
+            return variante(x, y, 3) ? T_L_EAU_1 : T_L_EAU_2;
+        }
+        case ',': return variante(x, y, 4) ? T_L_MOUSSE_1 : T_L_MOUSSE_2;
+        case '.': case 'f': return T_L_VASE;
+        case ':': return T_L_PLANCHES;
+        case '=': return pont_tuile(x, y, T_L_PONT, T_L_PONT_V, T_L_PONT_LH, T_L_PONT_LV);
+        case 'm': return T_L_PLANCHER;
+        case 'A': return T_L_SAULE;
+        case 'a': return T_L_ROSEAUX;
+        case 'r': return T_L_SOUCHE;
+        case 'h': return T_L_CABANE;
+        case 'l': return T_L_LANTERNE;
+        case '{': return T_L_SOCLE;
+        case '}': return T_L_ETAL;
+        case 'p': return T_L_BARQUE;
+        case 'n': return T_L_NENUPHAR;
+        case 'G': return T_L_CHAMPI;
+        case 'W': return T_L_LUCIOLES;
+        case 'Z': return T_L_TOTEM;
+        case 'v': return T_L_VIOLET;
+        case '<': return T_L_LANTERNE_PIERRE;
+        case '0': return T_L_TRONC;
+        case '9': return T_L_MARQUE;
+        case '!': return T_L_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_L_MUR_DESSUS : T_L_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_ROUAGES) {       // v0.38 : Rouages (chapitre 3, monde 3)
         switch (c) {
         case '~': {
@@ -1067,7 +1103,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_ROUAGES && ch == '~') c = COUL(30, 26, 30);                       // v0.38 : la fosse
+    if (carte.theme == THEME_LUCIOLES && ch == '~') c = COUL(20, 50, 50);                      // v0.39 : le marais
+    else if (carte.theme == THEME_LUCIOLES && (ch == '0' || ch == '!')) c = COUL(200, 150, 90);
+    else if (carte.theme == THEME_ROUAGES && ch == '~') c = COUL(30, 26, 30);                       // v0.38 : la fosse
     else if (carte.theme == THEME_ROUAGES && (ch == '0' || ch == '!')) c = COUL(200, 140, 70);
     else if (carte.theme == THEME_GLACE && ch == '~') c = COUL(30, 50, 100);                        // v0.37 : l'eau glacée
     else if (carte.theme == THEME_GLACE && ch == 'm') c = COUL(170, 215, 245);
@@ -1617,6 +1655,8 @@ static void ambiance_choisir(void)
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (carte.theme == THEME_ETOILES) {
         lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
+    } else if (carte.theme == THEME_LUCIOLES && carte.exterieur && !drapeau("lc_fini")) {
+        lumiere_lieu(150, 170, 180);                                // v0.39 : le marais sans ses lucioles
     } else if (carte.theme == THEME_GLACE && carte.exterieur && !drapeau("gl_fini")) {
         lumiere_lieu(206, 218, 240);                                // v0.37 : la brume de glace
     } else if (carte.theme == THEME_LABO) {

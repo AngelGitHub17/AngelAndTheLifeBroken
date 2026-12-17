@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 4 — Pied de l'Arbre-Lanterne : 23. Le Pied de l'Arbre-Lanterne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Pied de l'Arbre-Lanterne ; 14 ; 19
+lieu: Marais des Lucioles — Pied de l'Arbre-Lanterne
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_pied_ev
+entree sentinelles 14 18 haut
+sortie 13 19 lucioles_sentinelles pied_arbre
+sortie 14 19 lucioles_sentinelles pied_arbre
+entree arbre_tronc 14 1 bas
+sortie 13 0 lucioles_arbre_tronc pied_arbre
+sortie 14 0 lucioles_arbre_tronc pied_arbre
+si arbre_ouvert tuile 13 1 =
+si arbre_ouvert tuile 13 2 =
+si arbre_ouvert tuile 14 1 =
+si arbre_ouvert tuile 14 2 =
+examiner 13 4 lc_porte_arbre_ev
+rencontre 20 12 lc_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,::,,,,~~~~~~~~~
+~~~~~~~~~,,A,Z:,,,G,,,.,~~~~
+~~~~,,G.,,,.,::,,,,,,,,,,,~~
+~~,..,G,,,,,,::,,,,,,,,W,,,~
+~,,f,,,,,,,,r::.,f,,,a..,,,~
+~,.,,,,,,,G,,::,,,,,f,a,,,.~
+~,,,.,,r,A,,,::,,,,,,,GG,,,~
+~,n,,,,,,,.,,::,,,,,,,,.,~~~
+~~~,,,W,,n,,,::,,,,,,,G,~~~~
+~~~~,,f,,,,,,::,,,,,,,,,~~~~
+~~~~~~,,,,,,,::,r,n,,,,,~~~~
+~~~~~~,.,,,,.::,W,.,,,,,~~~~
+~~~~~~~,.,,,,::,,,,,,,,,~~~~
+~~~~~~~.,,,,,::,,,,,,,W~~~~~
+~~~~~~~~,,,,,::,,,,,.,~~~~~~
+~~~~~~~~~~~r,::,,,,,~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

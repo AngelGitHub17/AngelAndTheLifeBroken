@@ -214,6 +214,11 @@ NOMS = [
     "H_ATELIER", "H_LAMPADAIRE", "H_CHAUDIERE", "H_ETABLI", "H_AUTOMATE", "H_EVENT", "H_PENDULE",
     "H_RESSORT", "H_STATUE", "H_VIOLET", "H_CADRAN", "H_MUR_FACE", "H_MUR_DESSUS", "H_PARQUET",
     "H_CAISSE", "H_MARQUE", "H_MARQUE_PLEINE",
+    # v0.39 : chapitre 3, monde 4, le Marais des Lucioles (thème « lucioles »)
+    "L_MOUSSE_1", "L_MOUSSE_2", "L_VASE", "L_PLANCHES", "L_PONT", "L_PONT_V", "L_PONT_LH", "L_PONT_LV",
+    "L_EAU_1", "L_EAU_2", "L_BORD", "L_SAULE", "L_ROSEAUX", "L_SOUCHE", "L_CABANE", "L_LANTERNE",
+    "L_SOCLE", "L_ETAL", "L_BARQUE", "L_NENUPHAR", "L_CHAMPI", "L_LUCIOLES", "L_TOTEM", "L_VIOLET",
+    "L_LANTERNE_PIERRE", "L_MUR_FACE", "L_MUR_DESSUS", "L_PLANCHER", "L_TRONC", "L_MARQUE", "L_MARQUE_PLEINE",
 ]
 
 
@@ -2190,7 +2195,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_"}
 
 
 # ---------------------------------------------------------------------------
@@ -4862,6 +4867,222 @@ def h_marque(pleine, fond):
     return h_caisse(t) if pleine else t
 
 
+
+# --- v0.39 : le Marais des Lucioles (chapitre 3, monde 4) ------------------------------------------
+def l_mousse(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 31 + y * 17 + graine * 7 + x * y) % 13
+            t.met(x, y, "herbe", 1 if h == 0 else (3 if h == 4 else 2))
+    return t
+
+
+def l_vase():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 13 + y * 29 + x * y * 3) % 11
+            t.met(x, y, "terre" if "terre" in R else "bois", 1 if h else 0)
+    t.met(4, 5, "marais", 3); t.met(11, 10, "marais", 3)
+    return t
+
+
+def l_planches():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "bois", 1 if x % 5 == 4 else 2)
+    for x in range(16):
+        t.met(x, 3, "bois", 1); t.met(x, 12, "bois", 1)
+    return t
+
+
+def l_eau(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "marais", 1 if (x * 3 + y + graine * 5) % 9 else 2)
+    t.met((5 + graine * 6) % 16, 4, "marais", 4); t.met((12 - graine * 5) % 16, 11, "marais", 3)
+    return t
+
+
+def l_pont():
+    t = l_eau(0)
+    t.rect(0, 3, 15, 12, "bois", 2)
+    for x in range(0, 16, 3):
+        t.rect(x, 3, x, 12, "bois", 1)
+    t.rect(0, 3, 15, 3, "herbe", 3); t.rect(0, 12, 15, 12, "herbe", 3)
+    return t
+
+
+def l_bord():
+    t = l_eau(0)
+    t.rect(0, 0, 15, 2, "herbe", 2)
+    for x in range(16):
+        t.rect(x, 3, x, 3 + (x * 5) % 3, "herbe", 1)
+    return t
+
+
+def l_saule(fond):
+    t = fond.copie()
+    t.rect(7, 8, 8, 15, "bois", 1)
+    for y in range(1, 15):
+        for x in range(1, 15):
+            d = ((x - 7.5) ** 2 + ((y - 5) * 1.3) ** 2) ** 0.5
+            if d < 6.5 and (x + y * 3) % 4 != 0:
+                t.met(x, y, "feuille", 2 if y < 6 else 1)
+    for x in (2, 4, 11, 13):
+        t.rect(x, 7, x, 13, "feuille", 2)
+    return t
+
+
+def l_roseaux(fond):
+    t = fond.copie()
+    for x0 in (3, 6, 9, 12):
+        h = 9 + (x0 * 7) % 5
+        t.rect(x0, 15 - h, x0, 15, "herbe", 4)
+        t.rect(x0, 15 - h, x0, 15 - h + 2, "bois", 1)
+    return t
+
+
+def l_souche(fond):
+    t = fond.copie()
+    t.rect(3, 7, 12, 14, "bois", 1); t.rect(3, 6, 12, 8, "bois", 2)
+    t.rect(5, 6, 10, 7, "bois", 3); t.met(9, 10, "herbe", 3); t.met(4, 12, "herbe", 3)
+    return t
+
+
+def l_cabane(fond):
+    t = fond.copie()
+    for x in (3, 12):
+        t.rect(x, 11, x, 15, "bois", 1)
+    t.rect(2, 5, 13, 11, "bois", 2)
+    for y in range(0, 6):
+        t.rect(7 - y - 1, y, 8 + y + 1, y, "herbe", 1 if y % 2 else 2)
+    t.rect(6, 7, 9, 11, "bois", 0); t.rect(10, 7, 12, 9, "flamme", 3)
+    return t
+
+
+def l_lanterne(fond):
+    t = fond.copie()
+    t.rect(7, 4, 8, 15, "bois", 1); t.rect(4, 3, 11, 4, "bois", 1)
+    t.rect(9, 5, 11, 9, "luciole", 3)
+    return t
+
+
+def l_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "roche", 2); t.rect(3, 9, 12, 10, "roche", 3)
+    t.rect(6, 5, 9, 8, "marais", 4)
+    return t
+
+
+def l_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 13, "bois", 2); t.rect(1, 6, 14, 8, "bois", 3)
+    for (x, r) in ((3, "herbe"), (7, "rouge"), (11, "luciole")):
+        t.rect(x, 4, x + 2, 6, r, 3)
+    return t
+
+
+def l_barque(fond):
+    t = fond.copie()
+    for y in range(6, 12):
+        w = 7 - abs(y - 8)
+        t.rect(8 - w, y, 7 + w, y, "bois", 2 if y < 9 else 1)
+    t.rect(2, 6, 13, 6, "bois", 3)
+    return t
+
+
+def l_nenuphar(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8.5) ** 2) ** 0.5
+            if d < 6 and not (x > 7 and abs(y - 8.5) < 1):
+                t.met(x, y, "herbe", 3 if d < 4 else 2)
+    t.rect(5, 6, 6, 7, "rose" if "rose" in R else "rouge", 3)
+    return t
+
+
+def l_champi(fond):
+    t = fond.copie()
+    for (cx, cy) in ((5, 10), (11, 7)):
+        t.rect(cx - 3, cy - 2, cx + 3, cy, "luciole", 2); t.rect(cx - 1, cy + 1, cx, cy + 5, "creme", 4)
+    return t
+
+
+def l_lucioles(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        w = 6 - abs(y - 10)
+        if w > 0:
+            t.rect(8 - w, y, 7 + w, y, "feuille", 1)
+    for (x, y) in ((4, 3), (10, 2), (13, 6), (2, 8), (8, 5)):
+        t.met(x, y, "luciole", 4)
+    return t
+
+
+def l_totem(fond):
+    t = fond.copie()
+    t.rect(6, 1, 9, 15, "bois", 2)
+    for y in (3, 8, 12):
+        t.rect(5, y, 10, y + 1, "bois", 3); t.met(6, y, "luciole", 4); t.met(9, y, "luciole", 4)
+    return t
+
+
+def l_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    return t
+
+
+def l_lanterne_pierre(fond):
+    t = fond.copie()
+    t.rect(5, 11, 10, 15, "roche", 2); t.rect(6, 4, 9, 11, "roche", 3); t.rect(4, 2, 11, 4, "roche", 2)
+    t.rect(7, 6, 8, 8, "luciole", 3)
+    return t
+
+
+def l_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "bois", 1 if (x % 4 == 0 or y % 7 == 6) else 2)
+    t.rect(0, 0, 15, 1, "herbe", 2)
+    return t
+
+
+def l_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "herbe", 1 if (x * 3 + y) % 5 else 2)
+    return t
+
+
+def l_tronc(fond):
+    t = fond.copie()
+    t.rect(1, 5, 14, 11, "bois", 2); t.rect(1, 5, 14, 5, "bois", 3); t.rect(1, 11, 14, 11, "bois", 1)
+    for y in range(6, 11):
+        t.met(1, y, "creme", 4); t.met(14, y, "creme", 4)
+    t.met(7, 7, "bois", 1); t.met(9, 9, "bois", 1)
+    return t
+
+
+def l_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "luciole", 3)
+    return l_tronc(t) if pleine else t
+
+
 # --- v0.37 : ponts dans les deux sens, et ponts larges -----------------------------------------
 # Les tuiles de pont étaient toutes dessinées « horizontales » (un tablier entre deux bandes d'eau) :
 # un pont vertical, ou deux rangées de pont l'une sur l'autre, faisaient des rayures bizarres.
@@ -5255,13 +5476,26 @@ def main():
     tuiles["H_MUR_FACE"], tuiles["H_MUR_DESSUS"], tuiles["H_PARQUET"] = h_mur_face(), h_mur_dessus(), h_parquet()
     HP = tuiles["H_PARQUET"]
     tuiles["H_CAISSE"], tuiles["H_MARQUE"], tuiles["H_MARQUE_PLEINE"] = h_caisse(HP), h_marque(False, HP), h_marque(True, HP)
+    # Marais des Lucioles (chapitre 3, monde 4)
+    LM = l_mousse(0)
+    tuiles["L_MOUSSE_1"], tuiles["L_MOUSSE_2"], tuiles["L_VASE"], tuiles["L_PLANCHES"] = LM, l_mousse(5), l_vase(), l_planches()
+    tuiles["L_PONT"] = l_pont()
+    tuiles["L_EAU_1"], tuiles["L_EAU_2"], tuiles["L_BORD"] = l_eau(0), l_eau(1), l_bord()
+    tuiles["L_SAULE"], tuiles["L_ROSEAUX"], tuiles["L_SOUCHE"] = l_saule(LM), l_roseaux(LM), l_souche(LM)
+    tuiles["L_CABANE"], tuiles["L_LANTERNE"], tuiles["L_SOCLE"] = l_cabane(LM), l_lanterne(LM), l_socle(LM)
+    tuiles["L_ETAL"], tuiles["L_BARQUE"], tuiles["L_NENUPHAR"] = l_etal(LM), l_barque(l_eau(0)), l_nenuphar(l_eau(1))
+    tuiles["L_CHAMPI"], tuiles["L_LUCIOLES"], tuiles["L_TOTEM"] = l_champi(LM), l_lucioles(LM), l_totem(LM)
+    tuiles["L_VIOLET"], tuiles["L_LANTERNE_PIERRE"] = l_violet(LM), l_lanterne_pierre(LM)
+    tuiles["L_MUR_FACE"], tuiles["L_MUR_DESSUS"], tuiles["L_PLANCHER"] = l_mur_face(), l_mur_dessus(), l_planches()
+    LP = tuiles["L_PLANCHER"]
+    tuiles["L_TRONC"], tuiles["L_MARQUE"], tuiles["L_MARQUE_PLEINE"] = l_tronc(LP), l_marque(False, LP), l_marque(True, LP)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 
     # v0.37 : ponts verticaux et ponts larges (dérivés des tuiles de pont horizontales)
     tuiles["PONT_LH"] = pont_large(tuiles["PONT_H"])
     tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
-    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE"):
+    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT"):
         ponts_derives(tuiles, base)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent

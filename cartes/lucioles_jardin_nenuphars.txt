@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 4 — Jardin de nénuphars : 15. Le Jardin de nénuphars
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Jardin de nénuphars ; 14 ; 17
+lieu: Marais des Lucioles — Jardin de nénuphars
+theme lucioles
+exterieur
+ambiance lucioles
+entree eaux_noires 1 9 droite
+sortie 0 8 lucioles_eaux_noires jardin_nenuphars
+sortie 0 9 lucioles_eaux_noires jardin_nenuphars
+entree source_claire 14 1 bas
+sortie 13 0 lucioles_source_claire jardin_nenuphars
+sortie 14 0 lucioles_source_claire jardin_nenuphars
+entree saules 26 9 gauche
+sortie 27 8 lucioles_saules jardin_nenuphars
+sortie 27 9 lucioles_saules jardin_nenuphars
+rencontre 8 6 lc_herons
+rencontre 20 12 lc_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~,::,n,,~~~~~~~~~
+~~~~~~~~~~~,,::,,,,r,~~~~~~~
+~~~~~~~~~~rA,::,,.,,.,,~~~~~
+~~~~~~~~,,,.,::,.,,,,,,f,~~~
+~~~,,,,,,,r,,::,,,,.,n,,,~~~
+~,,,,,,,,,W,,::,,,,,W,,,,,~~
+,::::::::::::::::::::::::==,
+,::::::::::::::::::::::::==,
+~,,,,,,,,,,n,,,.,,,.,,f,,~~~
+~~A,,,,,.,,,A,r,,.,,,,,,,~~~
+~~~~,,a,,a,,,,,,,,,,,,G,W~~~
+~~~~~,,,,r.,.f,n,f.,,,,.,~~~
+~~~~~~,,,r,ffW,,,,,G,,,,,~~~
+~~~~~~~~~~~~~~,,A,,r.,,,,~~~
+~~~~~~~~~~~~~~~~~~~.,.~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

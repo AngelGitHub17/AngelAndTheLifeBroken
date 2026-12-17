@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 4 — Troncs flottants II : 20. Les Troncs flottants II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Troncs flottants II ; 12 ; 17
+lieu: Marais des Lucioles — Troncs flottants II
+theme lucioles
+exterieur
+ambiance lucioles
+entree ombres_marais 22 9 gauche
+sortie 23 8 lucioles_ombres_marais troncs_2
+sortie 23 9 lucioles_ombres_marais troncs_2
+plaques e2 lc_e2_ev
+sol_rocher m
+si plaques_e2 remplacer 9 !
+si plaques_e2 remplacer 0 m
+panneau 2 2 lc_note_troncs_2
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,~~~~~~~~~~
+~~<mmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmm9mmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmm0mmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm:,
+~~mmm9mmm0mmmmmmmmmmmm:,
+~~mmmmmmmmmmmmmmmmmmmm,~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmm0mmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmm9mmmmmmmmm~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

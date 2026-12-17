@@ -238,5 +238,5 @@
 [Opaline] Allez retrouver votre frère. Et ne perdez pas une seconde : ici, on sait ce que ça vaut.
 
 == rg_porte_suivante
-[] La porte de lumière mène au quatrième monde, le Marais des Lucioles.
-[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La porte de lumière mène au quatrième monde. De l'autre côté, il fait noir, et ça sent la vase.
+[Chaos] Le Marais des Lucioles. Avec un nom pareil, il devrait y avoir de la lumière… on verra bien.

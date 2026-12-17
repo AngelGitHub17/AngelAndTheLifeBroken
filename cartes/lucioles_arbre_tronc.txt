@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 4 — Arbre-Lanterne, le tronc : 24. L'Arbre-Lanterne — le tronc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Arbre-Lanterne, le tronc ; 13 ; 19
+lieu: Marais des Lucioles — Arbre-Lanterne, le tronc
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_arbre_ev
+entree pied_arbre 13 18 haut
+sortie 12 19 lucioles_pied_arbre arbre_tronc
+sortie 13 19 lucioles_pied_arbre arbre_tronc
+entree arbre_branches 24 10 gauche
+sortie 25 9 lucioles_arbre_branches arbre_tronc
+sortie 25 10 lucioles_arbre_branches arbre_tronc
+rencontre 13 6 lc_moustiques
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~mmm~~~~~~~~~~~
+~~~~~~~~~~mmmmmmm~~~~~~~~~
+~~~~~~~~mmmmmmmmmm~~~~~~~~
+~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~mmmmmmmmmmmmmm~~~~~~~
+~~~~mmmmmmmmmmmmmmmmm~~~~~
+~~~~mmmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~
+~~~~mmmmmmmmm::::::::::::,
+~~~~mmmmmmmm:::::::::::::,
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmm~~
+~~~mmmmmmmmm::mmmmmmmmm~~~
+~~~mmmmmmmmm::mmmmmmmm~~~~
+~~~mmmmmmmmm::mmmmmmm~~~~~
+~~~~mmmmmmmm==~~mm~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

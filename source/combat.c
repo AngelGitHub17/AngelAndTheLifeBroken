@@ -168,6 +168,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "coucou_ombre", "Coucou d'ombre", 125, 46, 13, 24, 86, 4, COUL(60, 30, 40), COUL(255, 200, 120), M_ORBE | M_PIQUE, false },
     { "automate_noir", "L'Automate noir", 780, 47, 22, 16, 470, 14, COUL(30, 24, 20), COUL(230, 160, 80), M_RUEE | M_ONDE | M_PIQUE, true },
     { "mecanisme", "Le Mécanisme d'ombre", 1650, 48, 23, 15, 1300, 14, COUL(50, 36, 24), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 4, le Marais des Lucioles (v0.39) : formes d'ombre nées de la magie de Nox
+    { "crapaud_ombre", "Crapaud d'ombre", 170, 47, 19, 14, 96, 2, COUL(30, 50, 30), COUL(160, 220, 120), M_RUEE | M_ONDE, true },
+    { "moustique_ombre", "Moustique d'ombre", 130, 49, 13, 28, 92, 4, COUL(40, 40, 30), COUL(220, 230, 150), M_PIQUE | M_ORBE, false },
+    { "heron_ombre", "Héron d'ombre", 150, 48, 16, 22, 94, 1, COUL(50, 60, 70), COUL(200, 220, 240), M_PIQUE | M_RUEE, true },
+    { "crapaud_noir", "Le Crapaud noir", 840, 49, 23, 14, 500, 14, COUL(20, 30, 20), COUL(170, 230, 120), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "feufollet", "Le Feu-follet d'ombre", 1750, 50, 22, 20, 1400, 14, COUL(30, 40, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -326,6 +332,13 @@ static const Groupe GROUPES[] = {
     { "rg_mix", { "rouage_ombre", "ressort_ombre", "coucou_ombre" }, false },
     { "rg_automate_noir", { "ressort_ombre", "automate_noir", "ressort_ombre" }, true },
     { "rg_mecanisme", { "rouage_ombre", "mecanisme", "rouage_ombre" }, true },
+    // v0.39 : chapitre 3, le Marais des Lucioles
+    { "lc_crapauds", { "crapaud_ombre", "crapaud_ombre", NULL }, false },
+    { "lc_moustiques", { "moustique_ombre", "moustique_ombre", "moustique_ombre" }, false },
+    { "lc_herons", { "heron_ombre", "heron_ombre", NULL }, false },
+    { "lc_mix", { "crapaud_ombre", "heron_ombre", "moustique_ombre" }, false },
+    { "lc_crapaud_noir", { "moustique_ombre", "crapaud_noir", "moustique_ombre" }, true },
+    { "lc_feufollet", { "heron_ombre", "feufollet", "heron_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -357,6 +370,7 @@ static const ObjetCombat OBJETS[] = {
     { "Perle de soin", 100, 22, false, false },     // v0.36 : Abysses de Corail
     { "Infusion chaude", 110, 24, false, false },   // v0.37 : Glacebrume
     { "Huile de soin", 120, 26, false, false },     // v0.38 : Rouages
+    { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

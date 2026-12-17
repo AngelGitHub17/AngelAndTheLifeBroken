@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 4 — Arbre-Lanterne, les branches : 25. L'Arbre-Lanterne — les branches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Arbre-Lanterne, les branches ; 15 ; 15
+lieu: Marais des Lucioles — Arbre-Lanterne, les branches
+theme lucioles
+exterieur
+ambiance lucioles
+entree arbre_tronc 1 8 droite
+sortie 0 7 lucioles_arbre_tronc arbre_branches
+sortie 0 8 lucioles_arbre_tronc arbre_branches
+entree arbre_nids 28 8 gauche
+sortie 29 7 lucioles_arbre_nids arbre_branches
+sortie 29 8 lucioles_arbre_nids arbre_branches
+rencontre 22 8 lc_mix
+coffre lc_c_branches 8 6 lc_coffre Tisane des marais
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~mmmmmmmmm~~~~~~~
+~~~~~~~~~~~~mmmmmmmmmmmm~~~~~~
+~~~~~~mmmmmmmmmmmmmmmmmmm~~~~~
+~~~mmmmmcmmmmmmmmmmmmmmmmm~~~~
+,=:::::::::::::::::::::::::==,
+,=::::::::::::::::::::::::::=,
+~~mmmmmmmmmmmmmmmmmmmmmmmmmm~~
+~~mmmmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmmm~~~~
+~~~~~~~~~~~~~~mmmmmmmmmmm~~~~~
+~~~~~~~~~~~~~~~~~mmmmmmm~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

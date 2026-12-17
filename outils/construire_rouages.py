@@ -324,7 +324,7 @@ attendre 20
 dialogue rg_cadran
 drapeau vu_rg_cadran
 sauvegarder""")
-ev("== rg_porte_suivante\ndialogue rg_porte_suivante")
+ev("== rg_porte_suivante\ndialogue rg_porte_suivante\nchoix rggo 1 Partir pour le Marais|Pas encore\narreter_si_pas choix_rggo\nflash\naller lucioles_ponton porte")
 
 if __name__ == "__main__":
     import monde

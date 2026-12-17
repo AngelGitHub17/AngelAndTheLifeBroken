@@ -1,0 +1,242 @@
+# Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)
+# De DidiKaria : thème validé (marais brumeux, pilotis, barques, lanternes) ; une clé de la Geôle
+# d'Obsidienne par monde ; Léo parle par le lien mental (sa fiche). Le reste : PROPOSITION.
+
+== lc_arrivee
+[] Un ponton de bois au milieu d'un marais sombre. L'eau est noire, la brume monte jusqu'aux genoux.
+[] Partout, accrochées aux branches, des centaines de petites cages de verre. Toutes vides. Toutes éteintes.
+[Élina] On dirait des lanternes… mais il n'y a rien dedans.
+[Kaël] Des cages à lucioles. Il devait y en avoir des milliers, ici.
+
+== lc_arrivee_2
+[Chaos] Plus une seule lumière. Et je sens la quatrième clé, quelque part dans ce noir.
+[Noam] Il fait sombre, mais ce n'est pas une ombre normale. Elle est… vide.
+[Xavier] Il y a des maisons sur pilotis, là-bas. Allons voir.
+
+== lc_entree
+[] Un totem de bois marque l'entrée d'un village de cabanes sur pilotis, reliées par des passerelles de jonc.
+[Garde] Qui êtes-vous ? Pas des ombres, j'espère… Non. Vous avez des visages.
+[Xavier] Des voyageurs. Que s'est-il passé ici ?
+[Garde] Les lucioles se sont éteintes, toutes en une nuit. Sans elles, le marais est noir, et les ombres sortent de l'eau. Allez voir Mère Saule. Elle sait parler aux lucioles.
+
+== lc_garde
+[Garde] Bienvenue à Hautjonc. Mère Saule habite la cabane au bout du Quartier des pêcheurs.
+
+== lc_totem_entree
+[] Un totem de bois sculpté. Des petites lucioles y sont peintes. Gravé dessous : « Tant que l'Arbre brille, Hautjonc voit clair. »
+
+== lc_place
+[] La Place des Pilotis. Des cabanes, des passerelles, des barques amarrées. Au centre, une grande lanterne vide.
+[Léo] C'est triste, un village sans lumière.
+[Elior] Les gens se serrent autour des feux. Ils ont peur du noir.
+
+== lc_lanterne_place
+[] La grande lanterne de la place. Avant, des centaines de lucioles y dormaient le jour. Elle est vide.
+
+== lc_enfant_place
+[Enfant] Avant, la nuit, le marais brillait comme un ciel plein d'étoiles. Maintenant, maman ne veut plus que je sorte.
+
+== lc_vieux
+[Vieil homme] Les lucioles viennent de l'Arbre-Lanterne, au cœur du marais. Une nuit, une silhouette noire y est entrée. Le lendemain, plus une seule lumière.
+
+== lc_mere
+[Mère de famille] Les ombres sortent de l'eau, maintenant. Des crapauds noirs, des hérons noirs… On ne pêche plus.
+
+== lc_pecheur
+[Pêcheur] Je pêche à la lumière des lucioles depuis que je suis petit. Sans elles, je ne vois même plus mon bouchon.
+
+== lc_apprenti
+[Apprenti] Je voulais devenir passeur, comme Maëva. Mais même elle n'ose plus naviguer.
+
+== lc_marchande
+[Marchande] Tisanes, filets, cordes ! Les tisanes des marais, je n'en ai presque plus : les herbes poussent près de la Source claire, et plus personne n'y va.
+[Marchande] Si vous en trouvez dans des coffres, gardez-les. Une tisane des marais remet n'importe qui sur pied.
+
+== lc_etal
+[] Un étal sur pilotis : des filets, des cordes, et un pot vide marqué « Tisane des marais ».
+
+== lc_enfant
+[Enfant] Tipo dit qu'il a vu une luciole hier. Une seule. Personne ne le croit.
+
+== lc_saule
+[] Une cabane pleine d'herbes séchées, de bocaux et de petites cages de verre. Une vieille femme au dos courbé caresse une cage vide.
+[Mère Saule] Des visiteurs. Et ils ne tremblent pas devant le noir. C'est rare, en ce moment.
+[Mère Saule] On m'appelle Mère Saule. Je parle aux lucioles depuis toujours. Et depuis cette nuit-là, elles ne répondent plus.
+[Xavier] Une silhouette noire est entrée dans l'Arbre-Lanterne. C'est ça ?
+[Mère Saule] Oui. Elle a planté quelque chose dans le cœur de l'Arbre. Une chose noire qui boit la lumière. Les lucioles se sont éteintes une à une.
+[Chaos] La quatrième clé. On la cherche.
+[Mère Saule] Alors il faudra entrer dans l'Arbre. Ses racines ne s'ouvrent que pour ceux qui savent trois choses : faire flotter les troncs, deux fois, et rallumer le Cercle des lanternes dans le bon ordre.
+
+== lc_saule_parle
+[Mère Saule] Les troncs flottants sont près de l'Embarcadère, et derrière les Ombres du marais. Le Cercle des lanternes, au-dessus des Saules pleureurs.
+[Mère Saule] Et si vous croisez une luciole, une seule… dites-lui que Mère Saule l'attend.
+
+== lc_herbes
+[] Des bouquets d'herbes séchées pendent du plafond. Ça sent la menthe et la vase.
+
+== lc_tipo
+[Tipo] Je l'ai vue ! Une luciole ! Elle était toute petite et toute pâle, mais elle brillait ! Elle allait vers l'Arbre !
+[Noam] Je te crois.
+
+== lc_barque
+[] Une barque à fond plat, retournée sur la berge. Personne ne s'en sert depuis que le marais est noir.
+
+== lc_maeva
+[Maëva] Je suis Maëva, la passeuse. Je connais chaque canal du marais… quand j'y vois quelque chose.
+[Maëva] Prenez ce qu'il y a dans le coffre. Et ramenez-nous la lumière.
+
+== lc_coffre
+[] Une Tisane des marais : elle sent bon les herbes et redonne beaucoup de forces.
+
+== lc_embarcadere
+[] L'Embarcadère. Des dizaines de barques amarrées, immobiles dans l'eau noire.
+[Soren] Il y a plus de barques que de gens, ici.
+[Seth] Parce que personne n'ose partir sans lumière.
+
+== lc_note_troncs_1
+[] Un panneau de pêcheur : « Poussez les troncs sur leurs marques. Ils serviront de chemin. La racine s'en souviendra. »
+
+== lc_note_troncs_2
+[] Un panneau : « Trois troncs, trois marques. Ne les coincez pas contre les berges. »
+
+== lc_troncs_ok
+[] Les troncs se calent sur leurs marques. Très loin, du côté de l'Arbre-Lanterne, une racine craque.
+
+== lc_grotte
+[] La Grotte aux lanternes. Des lanternes de pierre, toutes éteintes. Le fond de la grotte se perd dans le noir.
+[Léo] Une grotte pleine de lanternes éteintes. Franchement, c'est un cadeau.
+
+== lc_feu_ok
+[] La flamme de Léo rallume la lanterne de pierre. Les autres s'allument une à une, et le fond de la grotte apparaît.
+[Léo] Voilà. Ce n'est pas des lucioles, mais c'est mieux que rien.
+[Chaos] Pour une fois, ton feu sert à quelque chose.
+
+== lc_passerelles
+[] Des passerelles de jonc au-dessus de l'eau noire. Elles grincent et ondulent à chaque pas.
+[Kaël] Si on tombe, on ne voit même pas où.
+[Elior] Alors on ne tombe pas.
+
+== lc_eaux
+[] Les Eaux noires. Un canal si sombre qu'on ne voit pas l'autre rive. Aucune barque ne passerait.
+[Kaël] Pas besoin de barque.
+
+== lc_source_ok
+[] Élina pose les mains dans la source. L'eau se met à scintiller, claire et douce.
+[Élina] Elle était troublée. Maintenant, elle respire.
+
+== lc_jardinier
+[Jardinier] Mes nénuphars ne s'ouvrent plus la nuit. Ils attendaient la lumière des lucioles pour fleurir.
+
+== lc_saules
+[] Les Saules pleureurs. Leurs longues branches tombent jusque dans l'eau, comme des rideaux.
+[Xavier] On n'y voit rien. Restez près les uns des autres.
+
+== lc_saule_ancien
+[] Un vieux saule, plus grand que les autres. Des dizaines de cages vides sont accrochées à ses branches.
+
+== lc_regle_lanternes
+[] Une plaque : « Allumez les lanternes de la plus petite lumière à la plus grande : la luciole, puis l'étoile, puis la lune, et enfin le soleil. »
+
+== lc_lanterne_lune
+[] Une lanterne gravée d'une lune.
+
+== lc_lanterne_soleil
+[] Une lanterne gravée d'un soleil.
+
+== lc_lanterne_luciole
+[] Une lanterne gravée d'une luciole.
+
+== lc_lanterne_etoile
+[] Une lanterne gravée d'une étoile.
+
+== lc_lanternes_ok
+[] Les lanternes s'allument l'une après l'autre : la luciole, l'étoile, la lune, le soleil. Pendant un instant, le cercle brille comme en plein jour.
+[Tipo] (de loin) Je vous l'avais dit ! Ça brille !
+
+== lc_lanternes_erreur
+[] Les lanternes s'éteignent. Ce n'était pas le bon ordre.
+
+== lc_roc_ok
+[] Soren frappe la racine violette. Elle éclate en copeaux, et le passage est libre.
+[Soren] Même le bois tordu finit par céder.
+
+== lc_ombre_ok
+[] Noam s'approche de l'ombre perdue dans le marais. Elle avait peur de l'eau noire. Il la calme, et elle disparaît.
+[Noam] Ici, tout le monde a peur du noir. Même les ombres.
+
+== lc_egide_ok
+[] La brume se transforme en une vague violette. Le bouclier d'Elior tient bon, et la vague se brise autour du groupe.
+[Elior] Encore un peu. On y est presque.
+
+== lc_provoc_ok
+[] Seth attire la sentinelle de jonc loin du passage. Elle le poursuit, s'enfonce dans la vase, et reste coincée.
+[Seth] La vase, c'est l'amie de ceux qui ne regardent pas où ils marchent.
+
+== lc_pied
+[] Le pied de l'Arbre-Lanterne. Un arbre immense, plus haut que tous les autres, couvert de milliers de cages vides. Ses racines forment une porte fermée.
+[Chaos] La clé est là-haut. Elle boit toute la lumière du marais.
+
+== lc_porte_arbre
+[] Les racines de l'Arbre-Lanterne forment une porte. Trois cercles y sont gravés : deux troncs et une lanterne.
+[] Quand les troncs des deux bassins sont sur leurs marques et que le Cercle des lanternes brille, les trois cercles s'allument.
+
+== lc_arbre_ouvert
+[] Les trois cercles s'illuminent. Les racines s'écartent lentement, comme une main qui s'ouvre.
+[Xavier] On entre. Restez groupés.
+
+== lc_arbre
+[] L'intérieur de l'Arbre-Lanterne. Le tronc est creux, immense, plein de petites alcôves où dormaient les lucioles. Une lueur violette coule le long de l'écorce.
+[Chaos] Toujours la même magie. Elle a tout éteint.
+
+== lc_anti
+[] Dans le creux de l'Arbre, un crapaud énorme, noir comme l'eau du marais, ouvre ses yeux violets.
+[Léo] Il est gros. Il est très, très gros.
+[Seth] Et il n'a pas l'air d'aimer les visiteurs.
+
+== lc_crapaud_vaincu
+[] Le Crapaud noir se dégonfle, puis disparaît en fumée violette. Le passage vers le Cœur de l'Arbre est libre.
+
+== lc_coeur
+[] Le Cœur de l'Arbre. Au centre, une clé noire est plantée dans le bois. Autour d'elle, une seule luciole, toute pâle, tourne lentement.
+[] La lumière violette se rassemble et prend forme : une flamme immense, froide, sans chaleur.
+[Chaos] Un feu-follet. Il a même rendu la lumière triste.
+
+== lc_feufollet_vaincu
+[] Le Feu-follet d'ombre vacille, se tord, puis s'éteint d'un coup.
+
+== lc_cle
+[] Chaos retire la clé noire du bois. La petite luciole pâle se pose sur sa main.
+[Chaos] La quatrième. Et toi, tu peux rentrer chez toi, maintenant.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== lc_lien_leo
+[Voix de Léo] …Quatre. Plus que deux.
+[Chaos] Plus que deux. Tu tiens le coup ?
+[Voix de Léo] Je tiens. Il fait noir, ici, mais je sens que vous vous rapprochez. Ça aide.
+[Voix de Léo] Chaos… tu as une luciole sur la main, non ? Je sens quelque chose de doux près de toi.
+[Chaos] …Comment tu sais ça ?
+[Voix de Léo] Je suis ton frère. Je sens ce genre de choses.
+
+== lc_lucioles_reviennent
+[] La luciole s'envole de la main de Chaos. Elle brille de plus en plus fort. Une deuxième apparaît, puis dix, puis cent, puis des milliers.
+[] Tout le marais s'illumine. Partout, les cages se remplissent de lumière.
+
+== lc_coeur_arbre
+[] Le cœur de l'Arbre. Une clé noire est plantée dans le bois, et la lumière s'y perd.
+
+== lc_coeur_arbre_apres
+[] Le cœur de l'Arbre brille de nouveau. Des milliers de lucioles y dorment, bien au chaud.
+
+== lc_cime
+[] Au sommet de l'Arbre-Lanterne, tout le marais brille sous vos pieds, comme un ciel posé sur l'eau.
+[Mère Saule] Elles sont revenues. Elles sont toutes revenues…
+[Tipo] Je vous l'avais dit ! Je vous l'avais dit !
+[Mère Saule] Hautjonc vous doit sa lumière. Allez retrouver votre frère. Les lucioles vous accompagnent.
+[] Au milieu de la cime, une porte de lumière s'est ouverte vers le monde suivant.
+
+== lc_saule_fin
+[Mère Saule] Les lucioles se souviendront de vous. Et moi aussi.
+
+== lc_porte_suivante
+[] La porte de lumière mène au cinquième monde, la Jungle des Titans.
+[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)

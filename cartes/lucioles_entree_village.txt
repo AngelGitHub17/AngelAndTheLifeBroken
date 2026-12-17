@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 4 — Entrée de Hautjonc : 3. L'Entrée de Hautjonc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Entrée de Hautjonc ; 13 ; 19
+lieu: Marais des Lucioles — Entrée de Hautjonc
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_entree_ev
+entree roseaux 1 10 droite
+sortie 0 9 lucioles_roseaux entree_village
+sortie 0 10 lucioles_roseaux entree_village
+entree place 13 1 bas
+sortie 12 0 lucioles_place entree_village
+sortie 13 0 lucioles_place entree_village
+panneau 13 4 lc_totem_entree
+pnj garde P_HABITANT 15 6 bas parler lc_garde
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~,a,,,:=~~~~~~~~~~~~
+~~~~~~,,,.,,:Z,,,,,,,,,r~~
+~~~~,,,.,,,,::,,,.,,,A,,G~
+~~~n,,,.,.,,::,,,,,,,,,,f~
+~~,,,,,,,,,,::,,,,f.,,,,,~
+~~,,,,,.,,,,::,,,,,,,,.f,~
+,:::::::::::::,,,,,,r,,,~~
+,=::::::::::::.,,,,,,,,A~~
+~~,,,,,,,,,,,,,,,f,,,,A~~~
+~~~~,,G,,,,,,.,,,G,,,,,~~~
+~~~~~.,,,,,,..,,,,,f,,,~~~
+~~~~~~~G,,.,,,,,,,,,,,~~~~
+~~~~~~~a,f,,,,,,,.,aa~~~~~
+~~~~~~~a,,,,,,,,,a,,~~~~~~
+~~~~~~~~.,G,,.,,,n~~~~~~~~
+~~~~~~~~~,,,Gf,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,48 @@
+# Chapitre 3 — Monde 4 — Place des Pilotis : 4. La Place des Pilotis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Place des Pilotis ; 15 ; 21
+lieu: Marais des Lucioles — Place des Pilotis
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_place_ev
+entree entree_village 15 20 haut
+sortie 14 21 lucioles_entree_village place
+sortie 15 21 lucioles_entree_village place
+entree quartier_pecheurs 1 11 droite
+sortie 0 10 lucioles_quartier_pecheurs place
+sortie 0 11 lucioles_quartier_pecheurs place
+entree marche_flottant 15 1 bas
+sortie 14 0 lucioles_marche_flottant place
+sortie 15 0 lucioles_marche_flottant place
+entree embarcadere 28 11 gauche
+sortie 29 10 lucioles_embarcadere place
+sortie 29 11 lucioles_embarcadere place
+panneau 15 10 lc_lanterne_place
+pnj tipo2 P_HABITANT 11 13 droite parler lc_enfant_place
+pnj vieux P_HABITANT 19 9 bas parler lc_vieux
+pnj mere P_HABITANT 9 8 droite parler lc_mere
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==,,,,a,f.~~~~~~
+~~~~~,,,,A,f~,::,,,,,,,,,~~~~~
+~~~,,,h,,,,,,,::,,,,,,,h,,~~~~
+~~,,<,,,,,,,.,::,a,,<n,,,A,~~~
+~~.n<,,,,,,,,,::,,,.,.,,,,nl~~
+~~,,,,,.,,,,A,::,,,,,,,,,,,,~~
+~~,,,la,,,,,,<::,,,,,.,.n,,,,~
+,==::::::::::::G:::::::::::::,
+,==::::::::::::::::::::::::::,
+~~~,,,,,,,,,,,::,.,,,,,,,,,,~~
+~~~l,,.,,,,,,,::,,,,,,a,.,,~~~
+~~~~,l,,,,,,,.::,,.,,,,,,,~~~~
+~~~~,,,,,,,,,,::n,,,,.,,,~~~~~
+~~~~~~,,,h,,,,::.,,,,,h,~~~~~~
+~~~~~~~~,,,,,,::,,,,.,,~~~~~~~
+~~~~~~~~~~,,,,::,.,,,,,~~~~~~~
+~~~~~~~~~~~A,,::,,,,f,.~~~~~~~
+~~~~~~~~~~~~~,::,,,,,A~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

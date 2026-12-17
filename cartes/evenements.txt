@@ -5666,6 +5666,10 @@ sauvegarder
 
 == rg_porte_suivante
 dialogue rg_porte_suivante
+choix rggo 1 Partir pour le Marais|Pas encore
+arreter_si_pas choix_rggo
+flash
+aller lucioles_ponton porte
 
 == rg_feu
 flash
@@ -5707,3 +5711,188 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue rg_provoc_ok
 # === fin du monde 27 (généré) ===
+
+# === Monde 28 : Chapitre 3, Marais des Lucioles (généré par outils/construire_lucioles.py) ===
+== lc_e1_ev
+flash
+secousse 10
+dialogue lc_troncs_ok
+
+== lc_e2_ev
+flash
+secousse 10
+dialogue lc_troncs_ok
+
+== lc_arrivee
+si_pas lc_arrivee_vue
+attendre 20
+cinematique lucioles_vue
+dialogue lc_arrivee
+fin_cinematique
+dialogue lc_arrivee_2
+drapeau lc_arrivee_vue
+sauvegarder
+
+== lc_entree_ev
+si_pas vu_lc_entree_ev
+attendre 10
+dialogue lc_entree
+drapeau vu_lc_entree_ev
+
+== lc_place_ev
+si_pas vu_lc_place_ev
+attendre 10
+dialogue lc_place
+drapeau vu_lc_place_ev
+
+== lc_saule_ev
+si_pas vu_lc_saule_ev
+attendre 10
+dialogue lc_saule
+drapeau vu_lc_saule_ev
+
+== lc_embarcadere_ev
+si_pas vu_lc_embarcadere_ev
+attendre 10
+dialogue lc_embarcadere
+drapeau vu_lc_embarcadere_ev
+
+== lc_grotte_ev
+si_pas vu_lc_grotte_ev
+attendre 10
+dialogue lc_grotte
+drapeau vu_lc_grotte_ev
+
+== lc_passerelles_ev
+si_pas vu_lc_passerelles_ev
+attendre 10
+dialogue lc_passerelles
+drapeau vu_lc_passerelles_ev
+
+== lc_eaux_ev
+si_pas vu_lc_eaux_ev
+attendre 10
+dialogue lc_eaux
+drapeau vu_lc_eaux_ev
+
+== lc_saules_ev
+si_pas vu_lc_saules_ev
+attendre 10
+dialogue lc_saules
+drapeau vu_lc_saules_ev
+
+== lc_pied_ev
+si_pas vu_lc_pied_ev
+attendre 10
+dialogue lc_pied
+drapeau vu_lc_pied_ev
+
+== lc_arbre_ev
+si_pas vu_lc_arbre_ev
+attendre 10
+dialogue lc_arbre
+drapeau vu_lc_arbre_ev
+
+== lc_anti_ev
+si_pas vu_lc_anti_ev
+attendre 10
+dialogue lc_anti
+drapeau vu_lc_anti_ev
+
+== lc_coeur_ev
+si_pas vu_lc_coeur_ev
+attendre 10
+dialogue lc_coeur
+drapeau vu_lc_coeur_ev
+
+== lc_porte_arbre_ev
+dialogue lc_porte_arbre
+arreter_si_pas plaques_e1
+arreter_si_pas plaques_e2
+arreter_si_pas enigme_lucioles_cercle_lanternes
+arreter_si arbre_ouvert
+drapeau arbre_ouvert
+dialogue lc_arbre_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== lc_apres_crapaud
+drapeau lc_crapaud_vaincu
+dialogue lc_crapaud_vaincu
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== lc_apres_feufollet
+drapeau lc_feufollet_vaincu
+dialogue lc_feufollet_vaincu
+cinematique cle_obsidienne
+dialogue lc_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_4
+dialogue lc_lien_leo
+flash
+secousse 20
+dialogue lc_lucioles_reviennent
+drapeau lc_fini
+sauvegarder
+aller lucioles_cime arbre
+
+== lc_coeur_arbre_ev
+dialogue_selon lc_fini lc_coeur_arbre_apres lc_coeur_arbre
+
+== lc_cime_ev
+si_pas vu_lc_cime
+attendre 20
+dialogue lc_cime
+drapeau vu_lc_cime
+sauvegarder
+
+== lc_porte_suivante
+dialogue lc_porte_suivante
+
+== lc_feu
+flash
+dialogue lc_feu_ok
+
+== lc_source
+flash
+dialogue lc_source_ok
+
+== lc_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue lc_roc_ok
+
+== lc_ombre
+flash
+tuile 24 9 =
+tuile 23 9 =
+tuile 24 10 =
+tuile 23 10 =
+dialogue lc_ombre_ok
+
+== lc_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue lc_egide_ok
+
+== lc_provoc
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue lc_provoc_ok
+# === fin du monde 28 (généré) ===

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 4 — Cime lumineuse : 30. La Cime lumineuse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Cime lumineuse ; 13 ; 19
+lieu: Marais des Lucioles — Cime lumineuse
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_cime_ev
+entree arbre 13 14 haut
+examiner 13 5 lc_porte_suivante
+pnj saule P_HABITANT 17 9 gauche parler lc_saule_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,f,,,,,~~~~~~~~
+~~~~~~~~,nG,,,,,,,,~~~~~~~
+~~~~~~,,.,.,,,,,a,Ar~~~~~~
+~~~~~,.,f,,,,Y,a,,,,~~~~~~
+~~~~~,a,,,,,,,,n,.,,~~~~~~
+~~~~~ar.,,,,,,,.f,,,,~~~~~
+~~~~~,,,,r,,,,,,,,,W,,,~~~
+~~~~W,,,,,,,.,,.,,,,,,,,,~
+~~~~,,,,,,Wa,,,,,,,,,,,,,~
+~~~,G,,.,A,,,,.,,,,,.,,,f~
+~~,,,.,,,.,,,,.,,,f,,.,,,~
+~~,,,,,,,,,,,,,,.,,,,,,,,~
+~~,,,,.f,.,,,,,,,,.,,,,,~~
+~~,,,.f,,,,,,,,,,,r,,,~~~~
+~~~,,.,,,,,,,,n,,,f,~~~~~~
+~~~~~~~~~~~~,,,,W,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

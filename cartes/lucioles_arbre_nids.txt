@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 4 — Arbre-Lanterne, les nids : 26. L'Arbre-Lanterne — les nids
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Arbre-Lanterne, les nids ; 14 ; 17
+lieu: Marais des Lucioles — Arbre-Lanterne, les nids
+theme lucioles
+exterieur
+ambiance lucioles
+entree arbre_branches 1 9 droite
+sortie 0 8 lucioles_arbre_branches arbre_nids
+sortie 0 9 lucioles_arbre_branches arbre_nids
+entree arbre_creux 14 1 bas
+sortie 13 0 lucioles_arbre_creux arbre_nids
+sortie 14 0 lucioles_arbre_creux arbre_nids
+rencontre 8 12 lc_herons
+rencontre 19 7 lc_crapauds
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~::mm~~~~~~~~~~~
+~~~~~~~~~~~mm::mmmm~~~~~~~~~
+~~~~~~~~~~mmm::mmmmmm~~~~~~~
+~~~~~~~~~mmmm::mmmmmmm~~~~~~
+~~~~~~~~mmmmm::mmmmmmmmm~~~~
+~~~~mmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+,::::::::::::::mmmmmmmmmm~~~
+,::::::::::::::mmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmmm~~
+~~~~mmmmmmmmmmmmmmmmmmmmmm~~
+~~~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~~~~~~mmm~~~~~mmmmmmmmm~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

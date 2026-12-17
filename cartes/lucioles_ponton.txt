@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 4 — Ponton d'arrivée : 1. Le Ponton d'arrivée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Ponton d'arrivée ; 13 ; 19
+lieu: Marais des Lucioles — Ponton d'arrivée
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_arrivee
+entree roseaux 24 10 gauche
+sortie 25 9 lucioles_roseaux ponton
+sortie 25 10 lucioles_roseaux ponton
+entree porte 13 10 haut
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,,,.,A~~~~~~~
+~~~~~~~~,,,,,,,f,,,W,,.~~~
+~~~~~,,,,,Af,W,,,,f,,,Ar~~
+~~A,,f,G.,.,,.G,,,,Af,a,,~
+~,,,,,,,,,,,,,,,.a,,n,,r,~
+~f,,,,,.,,,,,,A,.,,,,,,,,~
+~,,,,,,,,,,,,:::::::::::=,
+~,,,,,,f,,..,::::::::::==,
+~~,,,,,,a,,,,,,,,,,.,,~~~~
+~~~,,,.,f.,A,n,,,,,,a,~~~~
+~~~~~,A,,,,G,,,,W,,,a,~~~~
+~~~~~~,,..f,,.,,,,,,,.~~~~
+~~~~~~~,,,,,,,,,,,,.,A~~~~
+~~~~~~~,,f,,,,,,,a,,,,~~~~
+~~~~~~~~,W,,,,,.,rG,,~~~~~
+~~~~~~~~~~,,,,,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

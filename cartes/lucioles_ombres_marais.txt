@@ -1,0 +1,43 @@
+# Chapitre 3 — Monde 4 — Ombres du marais : 19. Les Ombres du marais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Ombres du marais ; 13 ; 19
+lieu: Marais des Lucioles — Ombres du marais
+theme lucioles
+exterieur
+ambiance lucioles
+entree racines 13 1 bas
+sortie 12 0 lucioles_racines ombres_marais
+sortie 13 0 lucioles_racines ombres_marais
+entree troncs_2 1 10 droite
+sortie 0 9 lucioles_troncs_2 ombres_marais
+sortie 0 10 lucioles_troncs_2 ombres_marais
+entree brume 24 10 gauche
+sortie 25 9 lucioles_brume ombres_marais
+sortie 25 10 lucioles_brume ombres_marais
+si ombre_lcom tuile 24 9 =
+si ombre_lcom tuile 23 9 =
+si ombre_lcom tuile 24 10 =
+si ombre_lcom tuile 23 10 =
+ombre lcom 9 9 lc_ombre
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~::,,,r~~~~~~~~
+~~~~~~~~~~,,::,,,,W,~~~~~~
+~~~~~~~~~,,,::,,,,,afW~~~~
+~~~~~~~~,W,,::,,,,,,,,,~~~
+~~~,,,,,,,,,::,,,.,.,,G,~~
+~,,,,,,,,,,,::,,,G,,W,,,~~
+~,,,,,,,,,,,::,a,.,,,,,,~~
+,::::::::::::::::::::::~~,
+,::::::::::::::::::::::~~,
+~~,,,,,,,,,,G,,,,f,,.,~~~~
+~~~,,,,,,,a,,,,,.,,,.,~~~~
+~~~~,,,,,,,a,,G,,G,,r,,~~~
+~~~~~.,,,,,,,.,,r,,,,Af~~~
+~~~~~~,,,W.,,n,,A,,,,aA~~~
+~~~~~~~fWa.,,,,,,f,.,,,~~~
+~~~~~~~~~~,,aaWG,,..,,~~~~
+~~~~~~~~~~~~~~~~,,.,.~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

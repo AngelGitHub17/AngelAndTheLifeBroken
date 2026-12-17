@@ -306,3 +306,18 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Tempête de vapeur : Elior lève le bouclier.
   - Sentinelles de cuivre : Seth attire la sentinelle.
 - **Antichambre** : mini-boss l'Automate noir. **Cœur de l'Horloge** : boss le Mécanisme d'ombre (1650 PV).
+
+## Chapitre 3 — Monde 4, le Marais des Lucioles (v0.39)
+- **Troncs flottants I** : pousser le tronc (8,6) vers le haut, (14,9) vers la droite, (11,12) vers le bas.
+- **Troncs flottants II** : pousser le tronc (15,6) vers le haut, (9,9) vers la gauche, (12,12) vers le bas.
+- **Cercle des lanternes** : lanternes lune (1), soleil (2), luciole (3), étoile (4) ; de la plus petite lumière à la plus grande → leviers **3, 4, 1, 2**.
+- **Racines de l'Arbre-Lanterne** : les examiner quand les deux bassins de troncs et le Cercle des lanternes sont faits.
+- **Épreuves.**
+  - Grotte aux lanternes : Léo rallume la lanterne (facultatif).
+  - Source claire : Élina ranime la source (facultatif).
+  - Eaux noires : Kaël relie les portails.
+  - Racines tordues : Soren brise la racine violette.
+  - Ombres du marais : Noam apaise l'ombre.
+  - Brume épaisse : Elior lève le bouclier.
+  - Sentinelles de jonc : Seth attire la sentinelle.
+- **Creux de l'Arbre** : mini-boss le Crapaud noir. **Cœur de l'Arbre** : boss le Feu-follet d'ombre (1750 PV).

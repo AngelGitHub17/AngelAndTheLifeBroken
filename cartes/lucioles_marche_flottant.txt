@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 4 — Marché flottant : 6. Le Marché flottant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Marché flottant ; 13 ; 17
+lieu: Marais des Lucioles — Marché flottant
+theme lucioles
+exterieur
+ambiance lucioles
+entree place 13 16 haut
+sortie 12 17 lucioles_place marche_flottant
+sortie 13 17 lucioles_place marche_flottant
+pnj marchande P_HABITANT 12 11 haut parler lc_marchande
+panneau 12 9 lc_etal
+pnj enfant P_HABITANT 17 13 gauche parler lc_enfant
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,ln,.~~~~~~~~~~~~~
+~~~~~~,n,,,,,,,~~~~~~~~~~~
+~~~~~,,,,,f,,,<<,~~~~~~~~~
+~~~~,h,,,,,,a,,,,,,,h,,.~~
+~~~,,,,,,,,,,.,,,,,,,,,,n~
+~~~<,,,,,,,,,,A,,l,,,,,f,~
+~~~l,,,a,,l,,,,f,,,,,,,,,~
+~~~,a,,,},,,}:n,},A,,,,,,~
+~~~~,,,,,,,,::,,,,,.,...~~
+~~~~~,,,,,,,::,,,,,.A,la~~
+~~~~~a,,..,,::.,,,,,,,,~~~
+~~~~~,,,,<,,::,,,,,,n,~~~~
+~~~~~,,,,,,,::,,,,,,~~~~~~
+~~~~~~,,,,,,::,n~~~~~~~~~~
+~~~~~~~,A.,,::~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

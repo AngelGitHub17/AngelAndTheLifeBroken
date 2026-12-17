@@ -1,0 +1,41 @@
+# Chapitre 3 — Monde 4 — Racines tordues : 18. Les Racines tordues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Racines tordues ; 13 ; 19
+lieu: Marais des Lucioles — Racines tordues
+theme lucioles
+exterieur
+ambiance lucioles
+entree saules 1 14 droite
+sortie 0 13 lucioles_saules racines
+sortie 0 14 lucioles_saules racines
+entree ombres_marais 13 18 haut
+sortie 12 19 lucioles_ombres_marais racines
+sortie 13 19 lucioles_ombres_marais racines
+si roc_lcroc tuile 12 18 =
+si roc_lcroc tuile 12 17 =
+si roc_lcroc tuile 13 18 =
+si roc_lcroc tuile 13 17 =
+roc lcroc 13 8 lc_roc
+si roc_lcroc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,a,,,.a,,,,,W,,,~~~~~
+~~~~f,,,,,,.,.,,,,,,,n.G~~
+~~~~~,,,,,,,G:,,,A,,,W,~~~
+~~~~~~~f.,,,,:,,A,,,~~~~~~
+~~~~~~~,fGW,,:,,,,,~~~~~~~
+~~~~~~~~~,,,,v,,~~~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~~~~~~~=~~,,,,~~~~~~
+~~~~~~~,AA,A,:,,,A,,r~~~~~
+~~~~~,A,,,,,,:,,,ar,,~~~~~
+,===::::::::::,,.,,,,~~~~~
+,===::::::::::,,,f,,a,~~~~
+~~~~,f,,,,,,::,,,,a,f,~~~~
+~~~~~~,W,a,,::,,W,,,,~~~~~
+~~~~~~~~~~,,~~,,,,,~~~~~~~
+~~~~~~~~~~~~~~,,,,~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

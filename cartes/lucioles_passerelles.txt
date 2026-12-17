@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 4 — Passerelles de jonc : 12. Les Passerelles de jonc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
+# piece: Passerelles de jonc ; 14 ; 15
+lieu: Marais des Lucioles — Passerelles de jonc
+theme lucioles
+exterieur
+ambiance lucioles
+au_chargement lc_passerelles_ev
+entree mangrove 1 8 droite
+sortie 0 7 lucioles_mangrove passerelles
+sortie 0 8 lucioles_mangrove passerelles
+entree eaux_noires 26 8 gauche
+sortie 27 7 lucioles_eaux_noires passerelles
+sortie 27 8 lucioles_eaux_noires passerelles
+rencontre 18 8 lc_moustiques
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,G,,,,~~~~~~~
+~~~~~~~~~~,,,,,,,,,,,,~~~~~~
+~~~~~~,W,.,,,G,,,,a,,,,~~~~~
+~~~~,n,,,n,,a,W.n,,,,,,~~~~~
+,==::::::::::::::::::::::==,
+,=::::::::::::::::::::::::=,
+~,,,,.,,,,,,,,,,,,,,,,,,,,,~
+~,,,G,,,fG,,,AA,,,,,,,,.,,~~
+~~,,,,G,,,,fa,G,,,,,,,,f,~~~
+~~~~~~~~~~~~,,,..,,,a,.~~~~~
+~~~~~~~~~~~~~~~~,,,r~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
