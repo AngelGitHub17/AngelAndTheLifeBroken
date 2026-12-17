@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 5 — Sentier des lianes : 2. Le Sentier des lianes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Sentier des lianes ; 14 ; 15
+lieu: Jungle des Titans — Sentier des lianes
+theme jungle
+exterieur
+ambiance petales
+entree lisiere 1 8 droite
+sortie 0 7 jungle_lisiere sentier_lianes
+sortie 0 8 jungle_lisiere sentier_lianes
+entree entree_village 26 8 gauche
+sortie 27 7 jungle_entree_village sentier_lianes
+sortie 27 8 jungle_entree_village sentier_lianes
+rencontre 20 6 jg_serpents
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~,,,,~~~~~~
+~~~,a,r,,,p~~~~~~,,,fp,~~~~~
+~~~,,.,,,,,,~~~.,,,,,,a,~~~~
+~~~,,,,,a,,.~~~W.,A,,,,,,,,~
+,==:::::,,,.,~~,,.,,:::::::,
+,==::::::::::==::::::::::::,
+~~~,,,af,,,A~~~~.,,W.,,,,,,~
+~~~aa,,,,a,,~~~,,,Ga.A,,,,~~
+~~~~p.,,,.~~~~~,..,,,,,.,~~~
+~~~~~,,,f,~~~~~,n,Gf.,.,~~~~
+~~~~~~,,.~~~~~~~~,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

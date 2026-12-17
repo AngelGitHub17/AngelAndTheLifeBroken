@@ -1,0 +1,48 @@
+# Chapitre 3 — Monde 5 — Place des Racines : 4. La Place des Racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Place des Racines ; 15 ; 21
+lieu: Jungle des Titans — Place des Racines
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_place_ev
+entree entree_village 15 20 haut
+sortie 14 21 jungle_entree_village place
+sortie 15 21 jungle_entree_village place
+entree quartier_huttes 1 11 droite
+sortie 0 10 jungle_quartier_huttes place
+sortie 0 11 jungle_quartier_huttes place
+entree marche_fruits 15 1 bas
+sortie 14 0 jungle_marche_fruits place
+sortie 15 0 jungle_marche_fruits place
+entree riviere 28 11 gauche
+sortie 29 10 jungle_riviere place
+sortie 29 11 jungle_riviere place
+panneau 15 10 jg_racine_place
+pnj tipo2 P_HABITANT 11 13 droite parler jg_enfant_place
+pnj vieux P_HABITANT 19 9 bas parler jg_vieux
+pnj mere P_HABITANT 9 8 droite parler jg_mere
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~,,,,.a~~~~~~~
+~~~~,,A,,.a,,,::,,,,,,<n.~~~~~
+~~~,,,h,a,,,,,::,a,,fa,h,<~~~~
+~~,,,,,,,,,,,,::,,f,.,,,,l<~~~
+~~,n,,,,,,,,,,::,,,,,,,,,An,~~
+~~,,f.,,,,,,<,::,,,,,f,,,,,,,~
+~~,,,,,,,,,.,,::,,,,,,,,l,,,,~
+,==::::::::::::G:::::::::::::,
+,==::::::::::::::::::::::::::,
+~~~~,,,,,,,,,.::,,,,,,,,n,,,,~
+~~~~,,,,,,,,,.::,,,,,,f,.,A,~~
+~~~~,,,,l,,,,,::f,,,,,.,,,~~~~
+~~~~~,,,,,a,,,::,,,,,,,.~~~~~~
+~~~~~,,,,h,,,,::f,,,,,h~~~~~~~
+~~~~~~~,,,,,,,::,,,.,,,~~~~~~~
+~~~~~~~~~,,,,,::,.,,,,,~~~~~~~
+~~~~~~~~~~~,,,::,A,,<,~~~~~~~~
+~~~~~~~~~~~~,,::,.,,A~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

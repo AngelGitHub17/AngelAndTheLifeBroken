@@ -219,6 +219,11 @@ NOMS = [
     "L_EAU_1", "L_EAU_2", "L_BORD", "L_SAULE", "L_ROSEAUX", "L_SOUCHE", "L_CABANE", "L_LANTERNE",
     "L_SOCLE", "L_ETAL", "L_BARQUE", "L_NENUPHAR", "L_CHAMPI", "L_LUCIOLES", "L_TOTEM", "L_VIOLET",
     "L_LANTERNE_PIERRE", "L_MUR_FACE", "L_MUR_DESSUS", "L_PLANCHER", "L_TRONC", "L_MARQUE", "L_MARQUE_PLEINE",
+    # v0.40 : chapitre 3, monde 5, la Jungle des Titans (thème « jungle »)
+    "I_HERBE_1", "I_HERBE_2", "I_FEUILLES", "I_DALLES", "I_PONT", "I_PONT_V", "I_PONT_LH", "I_PONT_LV",
+    "I_EAU_1", "I_EAU_2", "I_BORD", "I_ARBRE", "I_FOUGERE", "I_ROCHER", "I_HUTTE", "I_TORCHE",
+    "I_SOCLE", "I_ETAL", "I_TETE", "I_FLEUR", "I_COLONNE", "I_BUISSON", "I_STATUE", "I_VIOLET",
+    "I_FRESQUE", "I_MUR_FACE", "I_MUR_DESSUS", "I_TEMPLE", "I_BLOC", "I_MARQUE", "I_MARQUE_PLEINE",
 ]
 
 
@@ -2195,7 +2200,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_"}
 
 
 # ---------------------------------------------------------------------------
@@ -5083,6 +5088,231 @@ def l_marque(pleine, fond):
     return l_tronc(t) if pleine else t
 
 
+
+# --- v0.40 : la Jungle des Titans (chapitre 3, monde 5) --------------------------------------------
+def i_herbe(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 19 + y * 41 + graine * 11 + x * y * 5) % 17
+            t.met(x, y, "herbe", 4 if h == 0 else (2 if h == 7 else 3))
+    return t
+
+
+def i_feuilles():
+    t = i_herbe(2)
+    for (x, y, c) in ((3, 3, "feuille"), (10, 5, "or"), (6, 11, "feuille"), (12, 12, "rouge"), (1, 8, "or")):
+        t.rect(x, y, x + 2, y + 1, c, 3)
+    return t
+
+
+def i_dalles():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 8 == 7 or (x + (4 if (y // 8) % 2 else 0)) % 8 == 7
+            t.met(x, y, "roche", 1 if joint else 3)
+    t.met(2, 2, "herbe", 3); t.met(12, 10, "herbe", 3); t.met(13, 10, "herbe", 4)
+    return t
+
+
+def i_eau(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "eau", 2 if (x * 2 + y + graine * 7) % 10 else 3)
+    t.met((4 + graine * 6) % 16, 5, "eau", 4)
+    return t
+
+
+def i_pont():
+    t = i_eau(0)
+    t.rect(0, 4, 15, 11, "bois", 2)
+    for x in range(0, 16, 2):
+        t.rect(x, 4, x, 11, "bois", 1 if x % 4 else 3)
+    t.rect(0, 3, 15, 3, "toile", 1); t.rect(0, 12, 15, 12, "toile", 1)
+    return t
+
+
+def i_bord():
+    t = i_eau(0)
+    t.rect(0, 0, 15, 2, "herbe", 3)
+    for x in range(16):
+        t.rect(x, 3, x, 3 + (x * 7) % 3, "herbe", 2)
+    return t
+
+
+def i_arbre(fond):
+    t = fond.copie()
+    t.rect(6, 8, 9, 15, "bois", 1); t.rect(5, 14, 10, 15, "bois", 1)
+    for y in range(0, 10):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + ((y - 4) * 1.4) ** 2) ** 0.5
+            if d < 7.5:
+                t.met(x, y, "feuille", 3 if (x + y) % 5 else 4)
+    t.rect(3, 5, 3, 12, "feuille", 2); t.rect(12, 6, 12, 13, "feuille", 2)
+    return t
+
+
+def i_fougere(fond):
+    t = fond.copie()
+    for k, (x0, d) in enumerate(((7, -1), (8, 1), (5, -1), (10, 1))):
+        for i in range(9):
+            t.met(x0 + d * i // 2, 14 - i, "feuille", 4 if i % 2 else 3)
+            t.met(x0 + d * i // 2 + d, 14 - i, "feuille", 2)
+    return t
+
+
+def i_rocher(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 6 - abs(y - 10) // 2
+        t.rect(8 - w, y, 7 + w, y, "roche", 2 if y > 9 else 3)
+    t.rect(4, 5, 9, 7, "herbe", 3)
+    return t
+
+
+def i_hutte(fond):
+    t = fond.copie()
+    t.rect(3, 8, 12, 15, "bois", 2)
+    for y in range(1, 9):
+        w = y
+        t.rect(8 - w, y, 7 + w, y, "or", 2 if y % 2 else 1)
+    t.rect(6, 10, 9, 15, "bois", 0)
+    return t
+
+
+def i_torche(fond):
+    t = fond.copie()
+    t.rect(7, 6, 8, 15, "bois", 1)
+    t.rect(6, 4, 9, 6, "bois", 2); t.rect(6, 1, 9, 4, "flamme", 3)
+    return t
+
+
+def i_socle(fond):
+    t = fond.copie()
+    t.rect(3, 9, 12, 15, "roche", 2); t.rect(3, 9, 12, 10, "roche", 3)
+    t.rect(6, 4, 9, 8, "eau", 3)
+    return t
+
+
+def i_etal(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 13, "bois", 2); t.rect(1, 6, 14, 8, "or", 2)
+    for (x, r) in ((3, "rouge"), (7, "or"), (11, "feuille")):
+        t.rect(x, 4, x + 2, 6, r, 3)
+    return t
+
+
+def i_tete(fond):
+    """Tête de titan tombée, couverte de mousse."""
+    t = fond.copie()
+    t.rect(2, 2, 13, 14, "roche", 2); t.rect(2, 2, 13, 3, "roche", 3)
+    t.rect(4, 6, 6, 7, "roche", 0); t.rect(9, 6, 11, 7, "roche", 0)
+    t.rect(6, 11, 9, 11, "roche", 1)
+    t.rect(2, 2, 7, 4, "herbe", 3); t.met(12, 12, "herbe", 3)
+    return t
+
+
+def i_fleur(fond):
+    t = fond.copie()
+    for (dx, dy) in ((0, -4), (4, 0), (0, 4), (-4, 0), (3, -3), (3, 3), (-3, 3), (-3, -3)):
+        t.rect(7 + dx - 1, 8 + dy - 1, 7 + dx + 1, 8 + dy + 1, "rouge", 3)
+    t.rect(6, 7, 8, 9, "or", 3)
+    return t
+
+
+def i_colonne(fond):
+    t = fond.copie()
+    t.rect(5, 3, 10, 15, "roche", 3); t.rect(4, 13, 11, 15, "roche", 2)
+    t.rect(5, 3, 7, 4, "roche", 1); t.rect(9, 6, 9, 12, "roche", 2)
+    t.rect(4, 7, 5, 12, "feuille", 3)
+    return t
+
+
+def i_buisson(fond):
+    t = fond.copie()
+    for y in range(5, 15):
+        w = 7 - abs(y - 10)
+        if w > 0:
+            t.rect(8 - w, y, 7 + w, y, "feuille", 2 if y % 2 else 3)
+    t.met(5, 8, "rouge", 3); t.met(10, 10, "rouge", 3)
+    return t
+
+
+def i_statue(fond):
+    t = fond.copie()
+    t.rect(4, 12, 11, 15, "roche", 2)
+    t.rect(5, 4, 10, 12, "roche", 3); t.rect(6, 1, 9, 4, "roche", 3)
+    t.met(6, 2, "or", 3); t.met(9, 2, "or", 3)
+    t.rect(4, 5, 4, 9, "feuille", 3)
+    return t
+
+
+def i_violet(fond):
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    return t
+
+
+def i_fresque(fond):
+    t = fond.copie()
+    t.rect(2, 2, 13, 14, "roche", 3); t.rect(2, 2, 13, 2, "roche", 2)
+    for (x, y) in ((4, 5), (7, 5), (10, 5), (4, 9), (10, 9)):
+        t.rect(x, y, x + 1, y + 1, "roche", 1)
+    t.rect(6, 9, 9, 11, "or", 2)
+    return t
+
+
+def i_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = y % 8 == 7 or (x + (y // 8) * 4) % 8 == 0
+            t.met(x, y, "roche", 1 if joint else 2)
+    t.rect(0, 0, 15, 1, "herbe", 3)
+    for y in (3, 9):
+        t.met((y * 5) % 16, y, "feuille", 3)
+    return t
+
+
+def i_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "herbe", 2 if (x * 3 + y) % 5 else 3)
+    return t
+
+
+def i_temple():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "roche", 2 if (x // 8 + y // 8) % 2 else 3)
+            if x % 8 == 7 or y % 8 == 7: t.met(x, y, "roche", 1)
+    return t
+
+
+def i_bloc(fond):
+    t = fond.copie()
+    t.rect(2, 3, 13, 14, "roche", 3); t.rect(2, 3, 13, 4, "roche", 4 if len(R["roche"]) > 4 else 3)
+    t.rect(2, 14, 13, 14, "roche", 1); t.rect(13, 3, 13, 14, "roche", 1)
+    t.rect(6, 7, 9, 10, "or", 2)
+    return t
+
+
+def i_marque(pleine, fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.5 < d < 7:
+                t.met(x, y, "or", 3)
+    return i_bloc(t) if pleine else t
+
+
 # --- v0.37 : ponts dans les deux sens, et ponts larges -----------------------------------------
 # Les tuiles de pont étaient toutes dessinées « horizontales » (un tablier entre deux bandes d'eau) :
 # un pont vertical, ou deux rangées de pont l'une sur l'autre, faisaient des rayures bizarres.
@@ -5489,13 +5719,26 @@ def main():
     tuiles["L_MUR_FACE"], tuiles["L_MUR_DESSUS"], tuiles["L_PLANCHER"] = l_mur_face(), l_mur_dessus(), l_planches()
     LP = tuiles["L_PLANCHER"]
     tuiles["L_TRONC"], tuiles["L_MARQUE"], tuiles["L_MARQUE_PLEINE"] = l_tronc(LP), l_marque(False, LP), l_marque(True, LP)
+    # Jungle des Titans (chapitre 3, monde 5)
+    IH = i_herbe(0)
+    tuiles["I_HERBE_1"], tuiles["I_HERBE_2"], tuiles["I_FEUILLES"], tuiles["I_DALLES"] = IH, i_herbe(6), i_feuilles(), i_dalles()
+    tuiles["I_PONT"] = i_pont()
+    tuiles["I_EAU_1"], tuiles["I_EAU_2"], tuiles["I_BORD"] = i_eau(0), i_eau(1), i_bord()
+    tuiles["I_ARBRE"], tuiles["I_FOUGERE"], tuiles["I_ROCHER"] = i_arbre(IH), i_fougere(IH), i_rocher(IH)
+    tuiles["I_HUTTE"], tuiles["I_TORCHE"], tuiles["I_SOCLE"] = i_hutte(IH), i_torche(IH), i_socle(IH)
+    tuiles["I_ETAL"], tuiles["I_TETE"], tuiles["I_FLEUR"] = i_etal(IH), i_tete(IH), i_fleur(IH)
+    tuiles["I_COLONNE"], tuiles["I_BUISSON"], tuiles["I_STATUE"] = i_colonne(IH), i_buisson(IH), i_statue(IH)
+    tuiles["I_VIOLET"], tuiles["I_FRESQUE"] = i_violet(IH), i_fresque(IH)
+    tuiles["I_MUR_FACE"], tuiles["I_MUR_DESSUS"], tuiles["I_TEMPLE"] = i_mur_face(), i_mur_dessus(), i_temple()
+    IT = tuiles["I_TEMPLE"]
+    tuiles["I_BLOC"], tuiles["I_MARQUE"], tuiles["I_MARQUE_PLEINE"] = i_bloc(IT), i_marque(False, IT), i_marque(True, IT)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 
     # v0.37 : ponts verticaux et ponts larges (dérivés des tuiles de pont horizontales)
     tuiles["PONT_LH"] = pont_large(tuiles["PONT_H"])
     tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
-    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT"):
+    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT"):
         ponts_derives(tuiles, base)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent

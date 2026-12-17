@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 5 — Quartier des huttes : 5. Le Quartier des huttes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Quartier des huttes ; 14 ; 17
+lieu: Jungle des Titans — Quartier des huttes
+theme jungle
+exterieur
+ambiance petales
+entree place 26 9 gauche
+sortie 27 8 jungle_place quartier_huttes
+sortie 27 9 jungle_place quartier_huttes
+entree hutte_kalo 13 1 bas
+sortie 12 0 jungle_hutte_kalo quartier_huttes
+sortie 13 0 jungle_hutte_kalo quartier_huttes
+entree hutte_amaya 1 9 droite
+sortie 0 8 jungle_hutte_amaya quartier_huttes
+sortie 0 9 jungle_hutte_amaya quartier_huttes
+pnj pecheur P_HABITANT 15 9 bas parler jg_pecheur
+pnj apprenti P_HABITANT 9 10 droite parler jg_apprenti
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~.,f,,::~~~~~~~~~~~~~~
+~~~~~~f<.,,,::,,,~~~~~~~~~~~
+~~~~~~,,.,,,h:,,,,,,,.~~~~~~
+~~~~~h,,,,,,::,A,,,,h,,,~~~~
+~~~~~,,,,,,,::.,,,.,,,,..,~~
+~~~~~,,.,<f,::,,,,,,,,,,,,~~
+,===:::::::::::::::::::::::,
+,==::::::::::::::::::::::::,
+~~~,,,,,,,,,,,,,,,,,,,,,,,,~
+~~~<,,,,,,,,,,a..<,l.,,,,,.~
+~~~~,,,l,,<,,,,,,n,,,,,,,,,~
+~~~~~,a,h,,,,,,,<,,h,a,,,.~~
+~~~~~~,,,,af,,A,l,,~~~~~~~~~
+~~~~~~~,,,,,,.,f~~~~~~~~~~~~
+~~~~~~~~A,n,n<l~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

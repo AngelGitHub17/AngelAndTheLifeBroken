@@ -238,5 +238,5 @@
 [Mère Saule] Les lucioles se souviendront de vous. Et moi aussi.
 
 == lc_porte_suivante
-[] La porte de lumière mène au cinquième monde, la Jungle des Titans.
-[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La porte de lumière mène au cinquième monde. De l'autre côté, on entend des oiseaux… et des feuilles qui tombent.
+[Chaos] La Jungle des Titans. Plus que deux.

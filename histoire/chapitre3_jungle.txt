@@ -1,0 +1,244 @@
+# Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)
+# De DidiKaria : thème validé (jungle immense sur les ruines de statues géantes, lianes, cascades,
+# temples) ; une clé de la Geôle d'Obsidienne par monde ; Léo parle par le lien mental (sa fiche).
+# Le reste : PROPOSITION.
+
+== jg_arrivee
+[] Une jungle immense. Des arbres hauts comme des tours, des lianes épaisses comme des bras… et partout, à moitié enfouies sous la mousse, des statues de pierre gigantesques.
+[] Mais les feuilles sont jaunes. Elles tombent, une à une, comme en automne.
+[Soren] Ces statues… elles sont plus grandes que la maison d'Angel.
+[Kaël] Des Titans. Des gardiens de pierre, très anciens.
+
+== jg_arrivee_2
+[Élina] La jungle est malade. Je le sens. Elle se fane.
+[Chaos] La cinquième clé. Elle boit la vie de tout ce qui pousse.
+[Xavier] Il y a de la fumée entre les arbres. Un village.
+
+== jg_entree
+[] Une statue de Titan, couverte de lianes, garde l'entrée d'un village de huttes construites entre les racines géantes.
+[Garde] Halte ! Vous venez de la Lisière ? Personne ne vient de la Lisière, d'habitude.
+[Xavier] Nous cherchons une chose noire qu'un certain Nox a cachée ici.
+[Garde] Une chose noire… Depuis quelque temps, la jungle se fane et les ombres rôdent. Allez voir Kalo, notre chef. Il saura vous dire.
+
+== jg_garde
+[Garde] Bienvenue à Canopée. La hutte de Kalo est au bout du Quartier des huttes.
+
+== jg_statue_entree
+[] Une statue de Titan, couverte de mousse. Gravé sur son socle : « Tant que le Grand Titan veille, la jungle pousse. »
+
+== jg_place
+[] La Place des Racines. Des huttes, des ponts de corde, des racines si grosses qu'on marche dessus comme sur des chemins.
+[Léo] Les feuilles tombent partout. Même ici.
+[Elior] Regardez les gens. Ils ramassent les feuilles comme s'ils pouvaient les recoller.
+
+== jg_racine_place
+[] Une racine géante traverse la place. Elle est sèche et grise, comme une vieille branche morte.
+
+== jg_enfant_place
+[Enfant] Avant, la jungle était tellement verte qu'on ne voyait pas le ciel. Maintenant, on voit le ciel partout. C'est joli, mais c'est triste.
+
+== jg_vieux
+[Vieil homme] La jungle pousse grâce au Grand Titan. Son cœur bat dans la pierre depuis toujours. Une nuit, une silhouette noire est montée jusqu'à lui. Depuis, tout se fane.
+
+== jg_mere
+[Mère de famille] Les fruits ne mûrissent plus. On mange nos réserves. Si ça continue, il ne restera rien.
+
+== jg_pecheur
+[Pêcheur] Je pêche dans la rivière depuis toujours. Maintenant, il y a des serpents noirs dans l'eau. Des serpents qui ne mordent pas comme des serpents.
+
+== jg_apprenti
+[Apprenti] Je voulais grimper jusqu'à la tête du Grand Titan, comme les anciens. Mais Kalo dit que c'est trop dangereux maintenant.
+
+== jg_marchande
+[Marchande] Fruits, graines, cordes ! Enfin… les fruits de vie, je n'en ai presque plus : ils poussent près de la Source de vie, et plus rien ne pousse.
+[Marchande] Si vous en trouvez dans des coffres, gardez-les. Un fruit de vie, ça soigne tout.
+
+== jg_etal
+[] Un étal de fruits. La plupart sont flétris. Un panier vide porte l'étiquette « Fruits de vie ».
+
+== jg_enfant
+[Enfant] Pépin dit qu'il a vu une fleur pousser hier. Une toute petite. Personne ne le croit.
+
+== jg_kalo
+[] Une grande hutte, pleine de masques de bois et de cartes dessinées sur des feuilles. Un jeune homme se lève dès que vous entrez.
+[Kalo] Des étrangers ? Entrez. Je suis Kalo, le chef de Canopée. Je sais, je suis jeune pour un chef. Mais personne d'autre ne voulait le rôle.
+[Xavier] La jungle se fane. Vous savez pourquoi ?
+[Kalo] Une silhouette noire est entrée dans le Grand Titan. Elle a planté quelque chose dans son cœur de pierre. Depuis, la vie de la jungle coule vers lui, et elle se perd.
+[Chaos] La cinquième clé. On la cherche.
+[Kalo] Alors vous devrez entrer dans le Titan. Il ne s'ouvre qu'à ceux qui savent trois choses : remettre les blocs du Titan à leur place, deux fois, et lire la Fresque des saisons.
+
+== jg_kalo_parle
+[Kalo] Les blocs du Titan sont près de la Rivière, et derrière les Ombres de la jungle. La Fresque des saisons, au-dessus des Ruines.
+[Kalo] Amaya, notre guérisseuse, vous aidera si vous êtes blessés.
+
+== jg_masques
+[] Des masques de bois sculptés. Chacun représente un Titan différent.
+
+== jg_pepin
+[Pépin] J'ai vu une fleur ! Une vraie, avec des pétales rouges ! Elle a poussé au pied du Grand Titan ! Personne ne me croit !
+[Noam] Moi, je te crois.
+
+== jg_statue_brisee
+[] Une petite statue de Titan, brisée en deux. Quelqu'un a posé des fleurs fanées à ses pieds.
+
+== jg_amaya
+[Amaya] Je suis Amaya, la guérisseuse. Mes plantes meurent les unes après les autres. Je ne peux plus soigner grand monde.
+[Amaya] Prenez ce qu'il y a dans le coffre. Et rendez sa vie à la jungle.
+
+== jg_coffre
+[] Un Fruit de vie : sucré, juteux, et il redonne beaucoup de forces.
+
+== jg_riviere
+[] La Rivière. Une eau claire qui coule entre des racines géantes. Les poissons ont disparu.
+[Soren] Au moins, l'eau est belle.
+[Seth] Pour l'instant.
+
+== jg_note_blocs_1
+[] Une pierre gravée : « Rendez au Titan ses pierres. Chaque bloc a sa place. »
+
+== jg_note_blocs_2
+[] Une pierre gravée : « Trois blocs, trois places. Ne les coincez pas contre les murs. »
+
+== jg_blocs_ok
+[] Les blocs de pierre retrouvent leur place. Très loin, le Grand Titan gronde doucement.
+
+== jg_grotte
+[] La Grotte aux torches. Des torches éteintes, plantées dans la pierre. Le fond de la grotte reste dans le noir.
+[Léo] Des torches ! Enfin quelque chose de normal.
+
+== jg_feu_ok
+[] La flamme de Léo rallume la torche. Les autres s'allument une à une, et le fond de la grotte apparaît.
+[Léo] Une torche, c'est simple. C'est honnête. J'aime bien les torches.
+[Chaos] Tu aimes surtout tout ce qui brûle.
+
+== jg_passerelles
+[] Des ponts de corde tendus entre les arbres géants, très haut au-dessus de la rivière.
+[Kaël] Ne regardez pas en bas.
+[Noam] Tu dis ça à chaque fois.
+[Kaël] Parce qu'à chaque fois, c'est vrai.
+
+== jg_cascade
+[] La Grande Cascade. Un mur d'eau qui tombe dans un bruit de tonnerre. Impossible de passer à travers.
+[Kaël] À travers, non. Par-dessus, oui.
+
+== jg_source_ok
+[] Élina pose les mains dans la Source de vie. L'eau se met à briller, et une petite pousse verte sort de la terre juste à côté.
+[Élina] Elle était épuisée. Maintenant, elle respire.
+
+== jg_jardinier
+[Jardinier] Mes fleurs géantes se referment une à une. Elles ne s'ouvrent plus le matin. On dirait qu'elles dorment.
+
+== jg_ruines
+[] Les Ruines des Titans. Des colonnes brisées, des têtes de pierre tombées dans la mousse, des escaliers qui ne mènent nulle part.
+[Xavier] Toute une ville de géants. Ou de gardiens.
+
+== jg_tete_tombee
+[] Une tête de Titan, tombée là il y a très longtemps. Ses yeux de pierre regardent vers le ciel.
+
+== jg_regle_saisons
+[] Une fresque : « Racontez l'année du Titan : il s'éveille au printemps, grandit en été, se repose en automne, et dort en hiver. »
+
+== jg_saison_automne
+[] Une fresque de feuilles qui tombent : l'automne.
+
+== jg_saison_ete
+[] Une fresque d'un grand soleil : l'été.
+
+== jg_saison_hiver
+[] Une fresque de neige : l'hiver.
+
+== jg_saison_printemps
+[] Une fresque de bourgeons : le printemps.
+
+== jg_saisons_ok
+[] Les fresques s'illuminent une à une : printemps, été, automne, hiver. Une petite liane verte pousse le long du mur.
+[Élina] Elle pousse ! Elle repousse !
+
+== jg_saisons_erreur
+[] Les fresques s'éteignent. Ce n'était pas l'année du Titan.
+
+== jg_roc_ok
+[] Soren frappe la racine violette. Elle éclate, et le passage est libre.
+[Soren] Même les racines géantes ont un point faible.
+
+== jg_ombre_ok
+[] Noam s'approche de l'ombre perdue entre les arbres. Elle tremblait sous les feuilles qui tombaient. Il la calme, et elle disparaît.
+[Noam] Elle croyait que la jungle mourait à cause d'elle.
+
+== jg_egide_ok
+[] Un orage violet éclate au-dessus de la jungle. Le bouclier d'Elior tient bon, et la pluie violette glisse autour du groupe.
+[Elior] Encore un peu. On y est presque.
+
+== jg_provoc_ok
+[] Seth attire la sentinelle de pierre loin du passage. Elle le poursuit, se prend dans les lianes, et reste coincée.
+[Seth] Les lianes, c'est le meilleur piège de la jungle.
+
+== jg_pied
+[] Le pied du Grand Titan. Une statue si haute que sa tête disparaît dans les nuages. Entre ses pieds de pierre, une porte gravée, fermée.
+[] Au pied de la statue, une petite fleur rouge pousse toute seule.
+[Noam] Pépin avait raison.
+[Chaos] La clé est là-haut. Dans son cœur.
+
+== jg_porte_titan
+[] La porte du Grand Titan. Trois cercles y sont gravés : deux blocs de pierre et une fresque.
+[] Quand les blocs des deux salles sont à leur place et que la Fresque des saisons a parlé, les trois cercles brillent.
+
+== jg_titan_ouvert
+[] Les trois cercles s'illuminent. La porte de pierre glisse vers le haut dans un grondement.
+[Xavier] On monte à l'intérieur. Restez groupés.
+
+== jg_titan_interieur
+[] L'intérieur du Grand Titan. Des couloirs de pierre, des escaliers taillés dans la statue elle-même. Une lueur violette court dans les fissures.
+[Chaos] Toujours la même magie. Il l'a mise jusque dans la pierre.
+
+== jg_anti
+[] Dans la gorge du Titan, une ombre féline se lève sans un bruit : une panthère noire aux yeux violets.
+[Léo] Bon. Celle-là, elle est rapide.
+[Seth] Alors on est plus rapides.
+
+== jg_panthere_vaincue
+[] La Panthère noire bondit une dernière fois, puis se dissout en fumée violette. Le passage vers le cœur est libre.
+
+== jg_coeur
+[] Le Cœur du Titan. Une salle de pierre immense, avec au centre un cœur de pierre verte, gris et fêlé. Une clé noire est plantée dedans.
+[] La lumière violette se rassemble et prend forme : un titan d'ombre, presque aussi grand que la salle.
+[Chaos] Un titan dans un titan. Il ne se fatigue pas.
+
+== jg_titan_vaincu
+[] Le Titan d'ombre vacille, tombe à genoux, puis s'effondre en une pluie de fumée violette.
+
+== jg_cle
+[] Chaos retire la clé noire du cœur de pierre. Le cœur se remet à battre, lentement, d'une lumière verte.
+[Chaos] La cinquième.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== jg_lien_leo
+[Voix de Léo] …Cinq. Il n'en reste qu'une.
+[Chaos] Une seule. Tu entends, Léo ? Une seule.
+[Voix de Léo] J'entends. Et je sens Nox, aussi. Il est en colère. Il sait que vous arrivez.
+[Elior] Qu'il soit en colère. On arrive quand même.
+[Voix de Léo] …Toujours aussi têtu, Elior. Tant mieux.
+
+== jg_jungle_refleurit
+[] Le cœur de pierre bat de plus en plus fort. Une vague de vert traverse la statue, puis la jungle tout entière.
+[] Dehors, les feuilles reverdissent, les fleurs s'ouvrent, et les fruits mûrissent d'un coup.
+
+== jg_coeur_titan
+[] Le cœur de pierre du Titan. Une clé noire y est plantée, et le cœur ne bat presque plus.
+
+== jg_coeur_titan_apres
+[] Le cœur de pierre du Titan bat de nouveau, d'une lumière verte et douce.
+
+== jg_tete
+[] Sur la tête du Grand Titan, au-dessus des nuages, la jungle s'étend à perte de vue. Elle est verte. Partout.
+[Kalo] Elle revit… Toute la jungle revit !
+[Pépin] Je vous l'avais dit ! La fleur, c'était le début !
+[Kalo] Canopée ne vous oubliera pas. Allez retrouver votre frère.
+[] Sur la tête du Titan, une porte de lumière s'est ouverte vers le dernier monde.
+
+== jg_kalo_fin
+[Kalo] Revenez quand vous voulez. Il y aura toujours un fruit de vie pour vous à Canopée.
+
+== jg_porte_suivante
+[] La porte de lumière mène au sixième et dernier monde, les Canyons Rouges.
+[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)

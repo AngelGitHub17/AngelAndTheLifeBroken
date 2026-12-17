@@ -63,10 +63,11 @@ void logos_afficher(void)
         texte_centre(h, 128, 104, "Angel and The Life Broken", TEXTE, FOND, 1);
         texte_centre(h, 128, 124, "Un jeu homebrew pour Nintendo DS", DOUX, FOND, 1);
         texte_centre(h, 128, 150, "NounoursCorp · DidiKaria", OR, FOND, 1);
-        texte_centre(b, 128, 40, "Le jeu et ses mises à jour :", TEXTE, FOND, 1);
-        texte_centre(b, 128, 70, "github.com/AngelGitHub17/", OR, FOND, 1);
-        texte_centre(b, 128, 86, "AngelAndTheLifeBroken", OR, FOND, 1);
-        texte_centre(b, 128, 124, "Fait avec BlocksDS", DOUX, FOND, 1);
+        texte_centre(b, 128, 26, "Le jeu et ses mises à jour :", TEXTE, FOND, 1);
+        texte_centre(b, 128, 54, "didikaria.fr/logiciel", OR, FOND, 1);
+        texte_centre(b, 128, 80, "github.com/AngelGitHub17/", OR, FOND, 1);
+        texte_centre(b, 128, 96, "AngelAndTheLifeBroken", OR, FOND, 1);
+        texte_centre(b, 128, 140, "Fait avec BlocksDS", DOUX, FOND, 1);
         carton(210);
     }
     surf_effacer(h, TRANSPARENT);

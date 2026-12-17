@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 5 — Grand Titan, les jambes : 24. Le Grand Titan — les jambes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Grand Titan, les jambes ; 13 ; 19
+lieu: Jungle des Titans — Grand Titan, les jambes
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_titan_ev
+entree pied_titan 13 18 haut
+sortie 12 19 jungle_pied_titan titan_jambes
+sortie 13 19 jungle_pied_titan titan_jambes
+entree titan_bras 24 10 gauche
+sortie 25 9 jungle_titan_bras titan_jambes
+sortie 25 10 jungle_titan_bras titan_jambes
+rencontre 13 6 jg_scarabees
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~mmmmm~~~~~~mmmm~~~~~~
+~~~mmmmmmmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~
+~~~mmmmmmmmmm::::::::::::,
+~~~mmmmmmmmm:::::::::::::,
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmm~~
+~~~~mmmmmmmm::mmmmmmmmm~~~
+~~~~~mmmmmmm::mmmmmmm~~~~~
+~~~~~~mmmmmm::mmmmm~~~~~~~
+~~~~~~~mmmmm::mmmmm~~~~~~~
+~~~~~~~~~mmm::mmmm~~~~~~~~
+~~~~~~~~~~mm::mmm~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

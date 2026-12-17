@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 5 — Grand Titan, les épaules : 26. Le Grand Titan — les épaules
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Grand Titan, les épaules ; 14 ; 17
+lieu: Jungle des Titans — Grand Titan, les épaules
+theme jungle
+exterieur
+ambiance petales
+entree titan_bras 1 9 droite
+sortie 0 8 jungle_titan_bras titan_epaules
+sortie 0 9 jungle_titan_bras titan_epaules
+entree titan_gorge 14 1 bas
+sortie 13 0 jungle_titan_gorge titan_epaules
+sortie 14 0 jungle_titan_gorge titan_epaules
+rencontre 8 12 jg_perroquets
+rencontre 19 7 jg_serpents
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~mm::mm~~~~~~~~~~~
+~~~~~~mmmmmmm::mmmm~~~~~~~~~
+~~~~mmmmmmmmm::mmmmm~~~~~~~~
+~~~~mmmmmmmmm::mmmmmmm~~~~~~
+~~~mmmmmmmmmm::mmmmmmmmmm~~~
+~~~~mmmmmmmmm::mmmmmmmmmmmm~
+,====::::::::::mmmmmmmmmmmm~
+,====::::::::::mmmmmmmmmmmm~
+~~~~~mmmmmmmmmmmmmmmmmmmmmm~
+~~~~mmmmmmmmmmmmmmmmmmmmmmm~
+~~~~mmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~~~
+~~~~mmmmmmmmmmmmmmmmm~~~~~~~
+~~~~~mmmmmmmmmmmmmm~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

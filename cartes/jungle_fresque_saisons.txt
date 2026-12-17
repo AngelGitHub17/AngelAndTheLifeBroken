@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 5 — Fresque des saisons : 16. La Fresque des saisons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Fresque des saisons ; 13 ; 17
+lieu: Jungle des Titans — Fresque des saisons
+theme jungle
+exterieur
+ambiance petales
+entree ruines 13 16 haut
+sortie 12 17 jungle_ruines fresque_saisons
+sortie 13 17 jungle_ruines fresque_saisons
+panneau 6 4 jg_saison_automne
+panneau 10 4 jg_saison_ete
+panneau 14 4 jg_saison_hiver
+panneau 18 4 jg_saison_printemps
+enigme 4213 porte 13 1 ok jg_saisons_ok erreur jg_saisons_erreur
+si enigme_jungle_fresque_saisons tuile 13 1 O
+panneau 3 6 jg_regle_saisons
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~D,a,~~~~~~~~~
+~~~~~~~~~~~,,,,,aa,~~~~~~~
+~~~~~~~~~~,,,,,,a,,,~~~~~~
+~~~~~~<~~,<,,,<,,,<,~~~~~~
+~~~~~~,,,,,,,,,,,,,,,~~~~~
+~~~Z,,,,,,,,W,,,,,,,.,~~~~
+~~,,,,r,,,,,,,,,,A,,,,,~~~
+~~,,A,,,,,,,,,,,,,,,,,,r~~
+~~,,,,,,a.,,::,,.,a.,,,,~~
+~~,,,,,,A,,f::,,,a,,,,af~~
+~~,,.,,,,,,,::,,,,,,,W,~~~
+~~~p,,,,A,,,::,,,,,,,,,~~~
+~~~,f~1~,~2~:~3~p~4~,,,~~~
+~~~~,~~~,~~~:~~~,~~~,,,~~~
+~~~~~~~~~~~~==,,r.fA,a~~~~
+~~~~~~~~~~~~==~~~,,a~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

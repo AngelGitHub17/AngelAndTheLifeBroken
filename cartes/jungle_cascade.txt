@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 5 — Grande Cascade : 13. La Grande Cascade
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Grande Cascade ; 13 ; 19
+lieu: Jungle des Titans — Grande Cascade
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_cascade_ev
+entree ponts_corde 1 10 droite
+sortie 0 9 jungle_ponts_corde cascade
+sortie 0 10 jungle_ponts_corde cascade
+entree jardin_fleurs 24 10 gauche
+sortie 25 9 jungle_jardin_fleurs cascade
+sortie 25 10 jungle_jardin_fleurs cascade
+si jamais_jg tuile 13 10 =
+si jamais_jg tuile 14 10 =
+portail jgp 10 10
+portail jgp 17 10
+si portail_jgp tuile 10 10 &
+si portail_jgp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~,,,~~,,~~~~~~~~,,~,A,,~
+~~~,a,,,.,,~~~~~~,,,,,.,.~
+~~..,,,,,,A,~~~~f,W,,a,,,~
+~~,,,,,r,,,W~~~~G,,f...,,~
+~~~,,,,,,,,,A~~,,,a,a,,,,~
+,==:::::,,,,,~~,,,,,:::::,
+,==:::::,,@,,~~,,@,,:::::,
+~~~,,,,.,,,,,~~,,,,,.,,,,~
+~~~r,,,A,,,,~~~~n,,,,,,f,~
+~~~,,,aG,,A~~~~~~,A,,,,,,~
+~~~~A,,,,,~~~~~~~~,f,.,,,~
+~~~~.p,,,,~~~~~~~~,A,G,.~~
+~~~~~,.,,,~~~~~~~~W.,,,~~~
+~~~~~~,,,~~~~~~~~~~,,,~~~~
+~~~~~~~,~~~~~~~~~~~~,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

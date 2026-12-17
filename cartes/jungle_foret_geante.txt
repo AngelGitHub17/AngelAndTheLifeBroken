@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 5 — Forêt géante : 10. La Forêt géante
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Forêt géante ; 14 ; 17
+lieu: Jungle des Titans — Forêt géante
+theme jungle
+exterieur
+ambiance petales
+entree riviere 1 9 droite
+sortie 0 8 jungle_riviere foret_geante
+sortie 0 9 jungle_riviere foret_geante
+entree grotte_torches 14 1 bas
+sortie 13 0 jungle_grotte_torches foret_geante
+sortie 14 0 jungle_grotte_torches foret_geante
+entree ponts_corde 26 9 gauche
+sortie 27 8 jungle_ponts_corde foret_geante
+sortie 27 9 jungle_ponts_corde foret_geante
+rencontre 9 12 jg_serpents
+rencontre 21 6 jg_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~,,,==~~~~~~~~~~~~~
+~~~~~~~~,,f,,::,~~~~~~~~~~~~
+~~~~~~~,,,,a,::,,~~~~~~~~~~~
+~~~~~~,,,,,A,::,,,,~~~~~~~~~
+~~~~~~,,.,,,,::p,.,,,,,r~~~~
+~~~~~.,f,,,,,::,A,r,,,,,,,~~
+~~~~,f,,,..,n::.,,,,,,,,,,,~
+,==::::::::::::::::::::::::,
+,==::::::::::::::::::::::::,
+~~~~,,,..p,,,,,,,,A,G,,,,,,~
+~~~~,,,,,,,pf,W,,,n,,,,,,,,~
+~~~~,,,,,,,.,,,,,,,,,GAf,,~~
+~~~~~.A,,,,,,,,,f,,,,,p,a~~~
+~~~~~,,,.,,,,,,,,WA,,,,~~~~~
+~~~~~~,,,,,,,,,~~~~~~~~~~~~~
+~~~~~~~.,,,,.~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

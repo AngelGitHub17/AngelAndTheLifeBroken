@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 5 — Grand Titan, la gorge : 27. Le Grand Titan — la gorge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Grand Titan, la gorge ; 13 ; 17
+lieu: Jungle des Titans — Grand Titan, la gorge
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_anti_ev
+entree titan_epaules 13 16 haut
+sortie 12 17 jungle_titan_epaules titan_gorge
+sortie 13 17 jungle_titan_epaules titan_gorge
+entree titan_coeur 13 1 bas
+sortie 12 0 jungle_titan_coeur titan_gorge
+sortie 13 0 jungle_titan_coeur titan_gorge
+si jg_panthere_vaincue tuile 12 1 =
+si jg_panthere_vaincue tuile 12 2 =
+si jg_panthere_vaincue tuile 13 1 =
+si jg_panthere_vaincue tuile 13 2 =
+si_pas jg_panthere_vaincue rencontre 13 8 jg_panthere_noire jg_apres_panthere
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~mm~~~~~~~~~~~~~~
+~~~~~~~mmmmm::mm~~~~~~~~~~
+~~~~~mmmmmmm::mmmm~~~~~~~~
+~~~mmmmmmmmm::mmmmmmmmmm~~
+~~mmmmmmmmmm::mmmmmmmmmmm~
+~~mmmmmmmmmm::mmmmmmmmmmm~
+~~~mmmmmmmmm::mmmmmmmmmmm~
+~~~~mmmmmmmm::mmmmmmmmmmm~
+~~~~~mmmmmmm::mmmmmmmmmm~~
+~~~~~mmmmmmm::mmmmmmmmm~~~
+~~~~~mmmmmmm::mmmmmmmm~~~~
+~~~~~mmmmmmm::mmmmmmm~~~~~
+~~~~~mmmmmmm::mmmmmm~~~~~~
+~~~~~~mmmmmm::mmmm~~~~~~~~
+~~~~~~~mmmmm:=~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

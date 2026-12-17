@@ -321,3 +321,18 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Brume épaisse : Elior lève le bouclier.
   - Sentinelles de jonc : Seth attire la sentinelle.
 - **Creux de l'Arbre** : mini-boss le Crapaud noir. **Cœur de l'Arbre** : boss le Feu-follet d'ombre (1750 PV).
+
+## Chapitre 3 — Monde 5, la Jungle des Titans (v0.40)
+- **Blocs du Titan I** : pousser le bloc (8,6) vers le haut, (14,9) vers la droite, (11,12) vers le bas.
+- **Blocs du Titan II** : pousser le bloc (15,6) vers le haut, (9,9) vers la gauche, (12,12) vers le bas.
+- **Fresque des saisons** : fresques automne (1), été (2), hiver (3), printemps (4) ; l'année du Titan va printemps → été → automne → hiver → leviers **4, 2, 1, 3**.
+- **Porte du Grand Titan** : l'examiner quand les deux salles de blocs et la fresque sont faites.
+- **Épreuves.**
+  - Grotte aux torches : Léo rallume la torche (facultatif).
+  - Source de vie : Élina ranime la source (facultatif).
+  - Grande Cascade : Kaël relie les portails.
+  - Racines géantes : Soren brise la racine violette.
+  - Ombres de la jungle : Noam apaise l'ombre.
+  - Orage tropical : Elior lève le bouclier.
+  - Sentinelles de pierre : Seth attire la sentinelle.
+- **Gorge du Titan** : mini-boss la Panthère noire. **Cœur du Titan** : boss le Titan d'ombre (1850 PV).

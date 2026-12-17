@@ -54,7 +54,7 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
 
 
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -101,6 +101,19 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "jungle":                         # v0.40 : chapitre 3, monde 5
+        I_ = {".": "I_FEUILLES", "f": "I_FEUILLES", ":": "I_DALLES", "=": "I_PONT", "m": "I_TEMPLE",
+              "A": "I_ARBRE", "a": "I_FOUGERE", "r": "I_ROCHER", "h": "I_HUTTE", "l": "I_TORCHE",
+              "{": "I_SOCLE", "}": "I_ETAL", "p": "I_TETE", "n": "I_FLEUR", "G": "I_COLONNE",
+              "W": "I_BUISSON", "Z": "I_STATUE", "v": "I_VIOLET", "<": "I_FRESQUE", "0": "I_BLOC",
+              "9": "I_MARQUE", "!": "I_MARQUE_PLEINE"}
+        if c in I_: return I_[c]
+        if c == "~":
+            return "I_BORD" if (y > 0 and dessus not in "~=") else ("I_EAU_1" if variante(x, y, 3) else "I_EAU_2")
+        if c == ",":
+            return "I_HERBE_1" if variante(x, y, 4) else "I_HERBE_2"
+        if c == "#":
+            return "I_MUR_DESSUS" if dessous == "#" else "I_MUR_FACE"
     if theme == "lucioles":                       # v0.39 : chapitre 3, monde 4
         L_ = {".": "L_VASE", "f": "L_VASE", ":": "L_PLANCHES", "=": "L_PONT", "m": "L_PLANCHER",
               "A": "L_SAULE", "a": "L_ROSEAUX", "r": "L_SOUCHE", "h": "L_CABANE", "l": "L_LANTERNE",
@@ -450,7 +463,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -572,7 +585,8 @@ def main():
                   "abysses": "Chapitre 3 — Monde 1 : les Abysses de Corail (30 cartes)",
                   "glacebrume": "Chapitre 3 — Monde 2 : Glacebrume (30 cartes)",
                   "rouages": "Chapitre 3 — Monde 3 : Rouages (30 cartes)",
-                  "lucioles": "Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)"}.get(prefixe, prefixe)
+                  "lucioles": "Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)",
+                  "jungle": "Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)"}.get(prefixe, prefixe)
     texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
                   coul=(255, 220, 140))
     y = 90

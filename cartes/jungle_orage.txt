@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 5 — Orage tropical : 21. L'Orage tropical
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Orage tropical ; 14 ; 17
+lieu: Jungle des Titans — Orage tropical
+theme jungle
+exterieur
+ambiance petales
+entree ombres_jungle 1 9 droite
+sortie 0 8 jungle_ombres_jungle orage
+sortie 0 9 jungle_ombres_jungle orage
+entree sentinelles 26 9 gauche
+sortie 27 8 jungle_sentinelles orage
+sortie 27 9 jungle_sentinelles orage
+si egide_jgeg tuile 26 8 =
+si egide_jgeg tuile 25 8 =
+si egide_jgeg tuile 26 9 =
+si egide_jgeg tuile 25 9 =
+egide jgeg 18 9 jg_egide
+rencontre 8 6 jg_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~Gp~~~~~~~~~~
+~~~~~~~~~~~~GWA,,.,,~~~~~~~~
+~~~~~~~~~,,,,,,,,,A,,~~~~~~~
+~~~~~~~,,,,af,,,,,,,A,~~~~~~
+~~~~~r,,,,,,,.r,,,n,.,~~~~~~
+~~~~~,,,,,,,,p,,,W,,,,,~~~~~
+~~~~,,,,,,,,.,,,,n,,,,.,~~~~
+,===:::::::::::::::::::::~~,
+,==:::::::::::::::{::::::~~,
+~~,,,,,,,,,f,,,A,,,,,,,,,,,~
+~~,,,,,,,,,,p,f,pf,,,.,,f.,~
+~n,,,,,,,f,,,W,,,,,,,,,rfr,~
+~~,,,,,,,,,,,,.A,,.,,,,,A~~~
+~~~,,Ar,n,,,,W,,,,f,,.,,~~~~
+~~~~~~~~~~~~~~a,.,,fA,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

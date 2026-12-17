@@ -323,7 +323,7 @@ attendre 20
 dialogue lc_cime
 drapeau vu_lc_cime
 sauvegarder""")
-ev("== lc_porte_suivante\ndialogue lc_porte_suivante")
+ev("== lc_porte_suivante\ndialogue lc_porte_suivante\nchoix lcgo 1 Partir pour la Jungle|Pas encore\narreter_si_pas choix_lcgo\nflash\naller jungle_lisiere porte")
 
 if __name__ == "__main__":
     import monde

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 5 — Hutte d'Amaya : 29. La Hutte d'Amaya
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Hutte d'Amaya ; 12 ; 17
+lieu: Jungle des Titans — Hutte d'Amaya
+theme jungle
+exterieur
+ambiance petales
+entree quartier_huttes 22 9 gauche
+sortie 23 8 jungle_quartier_huttes hutte_amaya
+sortie 23 9 jungle_quartier_huttes hutte_amaya
+panneau 11 9 jg_statue_brisee
+pnj amaya P_HABITANT 15 11 gauche parler jg_amaya
+coffre jg_c_cabane 18 12 jg_coffre Fruit de vie
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~mmmmmmm~~~~~~~~~~
+~~~~~~mmmmmmmmmmm~~~~~~~
+~~~~~~mmmmmmmmmmmmm~~~~~
+~~~~~~hmmmmmmmmmmhmm~~~~
+~~~~~~mmmmmmmmmmmmmm~~~~
+~~~~~mmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmm::::::::::=,
+~~~mmmmmmmmp:::::::::::,
+~~mmmmmmmmmmmmmmmmmmmmm~
+~~mmmmmmmmmmmmmmmmmmmmm~
+~~mmmmmmmmmmmmmmmmcmmmm~
+~~~mmmmmmmmmmmmmmmmmmmm~
+~~~~~mmmmmmmmmmmmmmmm~~~
+~~~~~~~mmmmmmm~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

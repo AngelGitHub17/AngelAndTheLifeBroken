@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 5 — Ponts de corde : 12. Les Ponts de corde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Ponts de corde ; 14 ; 15
+lieu: Jungle des Titans — Ponts de corde
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_passerelles_ev
+entree foret_geante 1 8 droite
+sortie 0 7 jungle_foret_geante ponts_corde
+sortie 0 8 jungle_foret_geante ponts_corde
+entree cascade 26 8 gauche
+sortie 27 7 jungle_cascade ponts_corde
+sortie 27 8 jungle_cascade ponts_corde
+rencontre 18 8 jg_scarabees
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~A,,,,,,,~~~~~~~~~~
+~~~~~~~~~,,,f,.,,,,,,,~~~~~~
+~~~~~~~~,,,,,,,,,,,,,,,,~~~~
+~~~~~~,,AA.,,,,,,,f,,W,,,~~~
+,=::::::::::::::::::::::===,
+,::::::::::::::::::::::::==,
+~,,,,,,,G,,,W,,,,,,,,f,,,,~~
+~~p,rA,.,,,,,a,f,W,,,,.,,,A~
+~~~~~,,,,A,f,,,,,,,.,,,.,p,~
+~~~~~~~~,,,Ga,a,G,a,,,,,,~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

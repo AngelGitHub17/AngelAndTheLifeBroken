@@ -2624,6 +2624,46 @@ def lucioles_vue():
     return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
 
 
+def jungle_vue():
+    """Chapitre 3, monde 5 : la jungle qui se fane, et les statues des Titans (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((150, 190, 170), (230, 220, 170), 0, H), plein)
+    PIERRE, BORD = (128, 126, 108), (80, 80, 66)
+    t.forme([(104, 192), (108, 120), (100, 66), (90, 60), (166, 60), (156, 66), (148, 120), (152, 192)], PIERRE,
+            contour=BORD, ep=1.5)                                                         # le Grand Titan : corps
+    t.forme([(90, 60), (74, 70), (70, 130), (80, 132), (86, 78), (100, 72)], PIERRE, contour=BORD, ep=1.2)   # bras
+    t.forme([(166, 60), (182, 70), (186, 130), (176, 132), (170, 78), (156, 72)], PIERRE, contour=BORD, ep=1.2)
+    t.forme([(112, 60), (112, 30), (118, 20), (138, 20), (144, 30), (144, 60)], PIERRE, contour=BORD, ep=1.5)  # tête
+    t.forme([(116, 34), (124, 34), (124, 38), (116, 38)], (50, 50, 40), contour=None)    # yeux fermés
+    t.forme([(132, 34), (140, 34), (140, 38), (132, 38)], (50, 50, 40), contour=None)
+    t.trait([(120, 50), (136, 50)], (70, 70, 58), 1.2)
+    t.trait([(128, 80), (128, 120)], (95, 95, 80), 1.0)                                  # sillons gravés
+    t.trait([(112, 96), (144, 96)], (95, 95, 80), 1.0)
+    for (x, y, w, h) in ((100, 66, 14, 8), (150, 110, 10, 16), (118, 22, 10, 5), (72, 100, 8, 14)):   # mousse
+        t.forme(ellipse_pts(x, y, w / 2, h / 2, 10), (80, 120, 60), contour=None)
+    t.trait([(98, 70), (102, 100), (96, 130), (100, 160)], (60, 110, 50), 1.5)          # lianes
+    t.trait([(158, 70), (160, 110), (155, 150)], (60, 110, 50), 1.5)
+    rnd = random.Random(31)
+    for k in range(7):                                    # arbres, verts et jaunis
+        x = rnd.randint(0, W)
+        t.forme([(x - 4, 192), (x - 3, 100), (x + 3, 100), (x + 4, 192)], (70, 50, 30), contour=None)
+        coul = (60, 120, 50) if k % 2 else (190, 170, 60)
+        t.forme(ellipse_pts(x, 95, 26, 20, 20), coul, contour=None)
+    for _ in range(25):                                   # feuilles qui tombent
+        x, y = rnd.randint(0, W), rnd.randint(40, 180)
+        t.forme(ellipse_pts(x, y, 2, 1, 6), (220, 180, 60), contour=None)
+    t.forme([(0, 175), (W, 175), (W, H), (0, H)], (60, 90, 50), contour=None)
+    vignette(t, 0.3)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("jungle_vue", jungle_vue, "Chapitre 3, monde 5 : la jungle qui se fane (PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("lucioles_vue", lucioles_vue, "Chapitre 3, monde 4 : le marais éteint (PROPOSITION)"),
 ]

@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 5 — Cœur du Titan : 28. Le Cœur du Titan
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Cœur du Titan ; 14 ; 21
+lieu: Jungle des Titans — Cœur du Titan
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_coeur_ev
+entree titan_gorge 14 20 haut
+sortie 13 21 jungle_titan_gorge titan_coeur
+sortie 14 21 jungle_titan_gorge titan_coeur
+si_pas jg_titan_vaincu rencontre 14 10 jg_titan jg_apres_titan
+examiner 14 4 jg_coeur_titan_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~mmm~~~~~~
+~~~~~~~~~~~~~~~~mmmmmmmm~~~~
+~~~~~~mmmmmmmmGmmmmmmmmmm~~~
+~~~~~mmmmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmmmmmmmm~~~
+~mmmmmmmmmmmm::mmmmmmmmmm~~~
+~mmmmmmmmmmmm::mmmmmmmmmmm~~
+~~mmmmmmmmmmm::mmmmmmmmmmm~~
+~~mmmmmmmmmmm::mmmmmmmmmm~~~
+~~~~mmmmmmmmm::mmmmmmmmmm~~~
+~~~~~~~mmmmmm::mmmmmmmmm~~~~
+~~~~~~~~~mmmm::mmmmmmm~~~~~~
+~~~~~~~~~~mmm::mmmmmmm~~~~~~
+~~~~~~~~~~~mm::mmmmmm~~~~~~~
+~~~~~~~~~~~~m::mmmmm~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

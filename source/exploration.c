@@ -243,7 +243,8 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_ABYSSES      // v0.36 : et les perles
            || carte.theme == THEME_GLACE        // v0.37 : et les blocs de glace (qui glissent)
            || carte.theme == THEME_ROUAGES      // v0.38 : et les caisses
-           || carte.theme == THEME_LUCIOLES;    // v0.39 : et les troncs flottants
+           || carte.theme == THEME_LUCIOLES     // v0.39 : et les troncs flottants
+           || carte.theme == THEME_JUNGLE;      // v0.40 : et les blocs de pierre
 }
 
 static int interrupteur_indice(char c)
@@ -276,6 +277,41 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_JUNGLE) {        // v0.40 : la Jungle des Titans (chapitre 3, monde 5)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_I_BORD;
+            return variante(x, y, 3) ? T_I_EAU_1 : T_I_EAU_2;
+        }
+        case ',': return variante(x, y, 4) ? T_I_HERBE_1 : T_I_HERBE_2;
+        case '.': case 'f': return T_I_FEUILLES;
+        case ':': return T_I_DALLES;
+        case '=': return pont_tuile(x, y, T_I_PONT, T_I_PONT_V, T_I_PONT_LH, T_I_PONT_LV);
+        case 'm': return T_I_TEMPLE;
+        case 'A': return T_I_ARBRE;
+        case 'a': return T_I_FOUGERE;
+        case 'r': return T_I_ROCHER;
+        case 'h': return T_I_HUTTE;
+        case 'l': return T_I_TORCHE;
+        case '{': return T_I_SOCLE;
+        case '}': return T_I_ETAL;
+        case 'p': return T_I_TETE;
+        case 'n': return T_I_FLEUR;
+        case 'G': return T_I_COLONNE;
+        case 'W': return T_I_BUISSON;
+        case 'Z': return T_I_STATUE;
+        case 'v': return T_I_VIOLET;
+        case '<': return T_I_FRESQUE;
+        case '0': return T_I_BLOC;
+        case '9': return T_I_MARQUE;
+        case '!': return T_I_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_I_MUR_DESSUS : T_I_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_LUCIOLES) {      // v0.39 : le Marais des Lucioles (chapitre 3, monde 4)
         switch (c) {
         case '~': {
@@ -1103,7 +1139,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_LUCIOLES && ch == '~') c = COUL(20, 50, 50);                      // v0.39 : le marais
+    if (carte.theme == THEME_JUNGLE && ch == '~') c = COUL(50, 110, 170);                      // v0.40 : la rivière
+    else if (carte.theme == THEME_JUNGLE && (ch == '0' || ch == '!')) c = COUL(200, 190, 160);
+    else if (carte.theme == THEME_LUCIOLES && ch == '~') c = COUL(20, 50, 50);                      // v0.39 : le marais
     else if (carte.theme == THEME_LUCIOLES && (ch == '0' || ch == '!')) c = COUL(200, 150, 90);
     else if (carte.theme == THEME_ROUAGES && ch == '~') c = COUL(30, 26, 30);                       // v0.38 : la fosse
     else if (carte.theme == THEME_ROUAGES && (ch == '0' || ch == '!')) c = COUL(200, 140, 70);
@@ -1655,6 +1693,8 @@ static void ambiance_choisir(void)
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (carte.theme == THEME_ETOILES) {
         lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
+    } else if (carte.theme == THEME_JUNGLE && carte.exterieur && !drapeau("jg_fini")) {
+        lumiere_lieu(200, 190, 170);                                // v0.40 : la jungle qui se fane
     } else if (carte.theme == THEME_LUCIOLES && carte.exterieur && !drapeau("lc_fini")) {
         lumiere_lieu(150, 170, 180);                                // v0.39 : le marais sans ses lucioles
     } else if (carte.theme == THEME_GLACE && carte.exterieur && !drapeau("gl_fini")) {

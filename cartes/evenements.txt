@@ -5855,6 +5855,10 @@ sauvegarder
 
 == lc_porte_suivante
 dialogue lc_porte_suivante
+choix lcgo 1 Partir pour la Jungle|Pas encore
+arreter_si_pas choix_lcgo
+flash
+aller jungle_lisiere porte
 
 == lc_feu
 flash
@@ -5896,3 +5900,188 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue lc_provoc_ok
 # === fin du monde 28 (généré) ===
+
+# === Monde 29 : Chapitre 3, Jungle des Titans (généré par outils/construire_jungle.py) ===
+== jg_e1_ev
+flash
+secousse 10
+dialogue jg_blocs_ok
+
+== jg_e2_ev
+flash
+secousse 10
+dialogue jg_blocs_ok
+
+== jg_arrivee
+si_pas jg_arrivee_vue
+attendre 20
+cinematique jungle_vue
+dialogue jg_arrivee
+fin_cinematique
+dialogue jg_arrivee_2
+drapeau jg_arrivee_vue
+sauvegarder
+
+== jg_entree_ev
+si_pas vu_jg_entree_ev
+attendre 10
+dialogue jg_entree
+drapeau vu_jg_entree_ev
+
+== jg_place_ev
+si_pas vu_jg_place_ev
+attendre 10
+dialogue jg_place
+drapeau vu_jg_place_ev
+
+== jg_kalo_ev
+si_pas vu_jg_kalo_ev
+attendre 10
+dialogue jg_kalo
+drapeau vu_jg_kalo_ev
+
+== jg_riviere_ev
+si_pas vu_jg_riviere_ev
+attendre 10
+dialogue jg_riviere
+drapeau vu_jg_riviere_ev
+
+== jg_grotte_ev
+si_pas vu_jg_grotte_ev
+attendre 10
+dialogue jg_grotte
+drapeau vu_jg_grotte_ev
+
+== jg_passerelles_ev
+si_pas vu_jg_passerelles_ev
+attendre 10
+dialogue jg_passerelles
+drapeau vu_jg_passerelles_ev
+
+== jg_cascade_ev
+si_pas vu_jg_cascade_ev
+attendre 10
+dialogue jg_cascade
+drapeau vu_jg_cascade_ev
+
+== jg_ruines_ev
+si_pas vu_jg_ruines_ev
+attendre 10
+dialogue jg_ruines
+drapeau vu_jg_ruines_ev
+
+== jg_pied_ev
+si_pas vu_jg_pied_ev
+attendre 10
+dialogue jg_pied
+drapeau vu_jg_pied_ev
+
+== jg_titan_ev
+si_pas vu_jg_titan_ev
+attendre 10
+dialogue jg_titan_interieur
+drapeau vu_jg_titan_ev
+
+== jg_anti_ev
+si_pas vu_jg_anti_ev
+attendre 10
+dialogue jg_anti
+drapeau vu_jg_anti_ev
+
+== jg_coeur_ev
+si_pas vu_jg_coeur_ev
+attendre 10
+dialogue jg_coeur
+drapeau vu_jg_coeur_ev
+
+== jg_porte_titan_ev
+dialogue jg_porte_titan
+arreter_si_pas plaques_e1
+arreter_si_pas plaques_e2
+arreter_si_pas enigme_jungle_fresque_saisons
+arreter_si titan_ouvert
+drapeau titan_ouvert
+dialogue jg_titan_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== jg_apres_panthere
+drapeau jg_panthere_vaincue
+dialogue jg_panthere_vaincue
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== jg_apres_titan
+drapeau jg_titan_vaincu
+dialogue jg_titan_vaincu
+cinematique cle_obsidienne
+dialogue jg_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_5
+dialogue jg_lien_leo
+flash
+secousse 20
+dialogue jg_jungle_refleurit
+drapeau jg_fini
+sauvegarder
+aller jungle_tete_titan titan
+
+== jg_coeur_titan_ev
+dialogue_selon jg_fini jg_coeur_titan_apres jg_coeur_titan
+
+== jg_tete_ev
+si_pas vu_jg_tete
+attendre 20
+dialogue jg_tete
+drapeau vu_jg_tete
+sauvegarder
+
+== jg_porte_suivante
+dialogue jg_porte_suivante
+
+== jg_feu
+flash
+dialogue jg_feu_ok
+
+== jg_source
+flash
+dialogue jg_source_ok
+
+== jg_roc
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue jg_roc_ok
+
+== jg_ombre
+flash
+tuile 24 9 =
+tuile 23 9 =
+tuile 24 10 =
+tuile 23 10 =
+dialogue jg_ombre_ok
+
+== jg_egide
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue jg_egide_ok
+
+== jg_provoc
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue jg_provoc_ok
+# === fin du monde 29 (généré) ===

@@ -1,0 +1,41 @@
+# Chapitre 3 — Monde 5 — Racines géantes : 18. Les Racines géantes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Racines géantes ; 13 ; 19
+lieu: Jungle des Titans — Racines géantes
+theme jungle
+exterieur
+ambiance petales
+entree ruines 1 14 droite
+sortie 0 13 jungle_ruines racines
+sortie 0 14 jungle_ruines racines
+entree ombres_jungle 13 18 haut
+sortie 12 19 jungle_ombres_jungle racines
+sortie 13 19 jungle_ombres_jungle racines
+si roc_jgroc tuile 12 18 =
+si roc_jgroc tuile 12 17 =
+si roc_jgroc tuile 13 18 =
+si roc_jgroc tuile 13 17 =
+roc jgroc 13 8 jg_roc
+si roc_jgroc tuile 13 8 ,
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,n,~~~~~~~~~~
+~~~~~~~~,,f,,,,GG,,,~~~~~~
+~~~~~~~,,,.,.,,A,G,,~~~~~~
+~~~~,.,,,,,.,:,,W,,,,,~~~~
+~~~r,,,,,,..,:,,W,f,,,fn~~
+~~~~~~,,,,p,,:,WA,,,A,~~~~
+~~~~~~~~~~~~~v~~~~~~~~~~~~
+~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~~~~~~~rffr:,~~~~~~~~~~~
+~~~~~~~,,,,,,:,,G,,~~~~~~~
+~~~~~~,aa,,,,:,,,,,,~~~~~~
+,======:::::::,,,,,,A,~~~~
+,=====::::::::,,,,.,,,,,~~
+~~~~,p,,.,.,::,,,f,,,,,,~~
+~~~~a,,,,,,,::,,f,,,,.,~~~
+~~~~~~,,,,n,~~,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

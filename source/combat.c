@@ -174,6 +174,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "heron_ombre", "Héron d'ombre", 150, 48, 16, 22, 94, 1, COUL(50, 60, 70), COUL(200, 220, 240), M_PIQUE | M_RUEE, true },
     { "crapaud_noir", "Le Crapaud noir", 840, 49, 23, 14, 500, 14, COUL(20, 30, 20), COUL(170, 230, 120), M_RUEE | M_ONDE | M_PIQUE, true },
     { "feufollet", "Le Feu-follet d'ombre", 1750, 50, 22, 20, 1400, 14, COUL(30, 40, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 5, la Jungle des Titans (v0.40) : formes d'ombre nées de la magie de Nox
+    { "serpent_ombre", "Serpent d'ombre", 160, 50, 16, 24, 100, 1, COUL(30, 50, 30), COUL(180, 240, 120), M_PIQUE | M_RUEE, true },
+    { "scarabee_ombre", "Scarabée d'ombre", 190, 49, 24, 12, 104, 2, COUL(40, 30, 50), COUL(120, 220, 200), M_RUEE | M_ONDE, true },
+    { "perroquet_ombre", "Perroquet d'ombre", 145, 51, 14, 28, 102, 4, COUL(60, 30, 40), COUL(255, 160, 90), M_ORBE | M_PIQUE, false },
+    { "panthere_noire", "La Panthère noire", 900, 52, 23, 22, 540, 14, COUL(20, 16, 26), COUL(255, 200, 90), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "titan_ombre", "Le Titan d'ombre", 1850, 52, 25, 14, 1500, 14, COUL(50, 50, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -339,6 +345,13 @@ static const Groupe GROUPES[] = {
     { "lc_mix", { "crapaud_ombre", "heron_ombre", "moustique_ombre" }, false },
     { "lc_crapaud_noir", { "moustique_ombre", "crapaud_noir", "moustique_ombre" }, true },
     { "lc_feufollet", { "heron_ombre", "feufollet", "heron_ombre" }, true },
+    // v0.40 : chapitre 3, la Jungle des Titans
+    { "jg_serpents", { "serpent_ombre", "serpent_ombre", "serpent_ombre" }, false },
+    { "jg_scarabees", { "scarabee_ombre", "scarabee_ombre", NULL }, false },
+    { "jg_perroquets", { "perroquet_ombre", "perroquet_ombre", NULL }, false },
+    { "jg_mix", { "scarabee_ombre", "serpent_ombre", "perroquet_ombre" }, false },
+    { "jg_panthere_noire", { "serpent_ombre", "panthere_noire", "serpent_ombre" }, true },
+    { "jg_titan", { "scarabee_ombre", "titan_ombre", "scarabee_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -371,6 +384,7 @@ static const ObjetCombat OBJETS[] = {
     { "Infusion chaude", 110, 24, false, false },   // v0.37 : Glacebrume
     { "Huile de soin", 120, 26, false, false },     // v0.38 : Rouages
     { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
+    { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 

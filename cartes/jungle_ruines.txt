@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 5 — Ruines des Titans : 17. Les Ruines des Titans
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
+# piece: Ruines des Titans ; 15 ; 19
+lieu: Jungle des Titans — Ruines des Titans
+theme jungle
+exterieur
+ambiance petales
+au_chargement jg_ruines_ev
+entree jardin_fleurs 1 10 droite
+sortie 0 9 jungle_jardin_fleurs ruines
+sortie 0 10 jungle_jardin_fleurs ruines
+entree fresque_saisons 15 1 bas
+sortie 14 0 jungle_fresque_saisons ruines
+sortie 15 0 jungle_fresque_saisons ruines
+entree racines 28 10 gauche
+sortie 29 9 jungle_racines ruines
+sortie 29 10 jungle_racines ruines
+rencontre 20 6 jg_scarabees
+rencontre 9 14 jg_serpents
+panneau 15 5 jg_tete_tombee
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~,,~~~~~~~
+~~~~~~~~~~~~~~==~,,.,,r,,,~~~~
+~~~~~~.,,,,n,,::,,,W,a.,,,,~~~
+~~~~,,,,,f,a,.:n,a,,,,.fa,,~~~
+~~~,,,,,.,,,,.::,,,,,,,,,,,~~~
+~~~,,,,,,,,,,,::,,W,,,,.,,.~~~
+~~,,,,Ar,,.,,,::,,,f,,,,a,,~~~
+,=:::::::::::::::::::::::::==,
+,::::::::::::::::::::::::::==,
+~,,,,,,,,A,,,,,,,,,,,,,,,,,,~~
+~~f,.,,.,f,,,,,,n,,,,f,fG,.~~~
+~~~,,,.,,,,,f,,,,,,,,,,,,,,~~~
+~~~~~f,,,,,,a,,,G,,.,,.,an~~~~
+~~~~~~~~~,,,,,,,,,.,,,A,~~~~~~
+~~~~~~~~~~,,,,,,,a,.fa,~~~~~~~
+~~~~~~~~~~~f,,,,,,a,,,~~~~~~~~
+~~~~~~~~~~~~,,,,.,,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

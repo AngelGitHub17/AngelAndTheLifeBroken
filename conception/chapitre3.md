@@ -20,4 +20,5 @@
 - **v0.37** : le **monde 2, Glacebrume** (30 cartes, `conception/glacebrume.md`) ; et les ponts redessinés dans tout le jeu.
 - **v0.38** : le **monde 3, Rouages** (30 cartes, `conception/rouages.md`) ; icône du jeu (cœur brisé entre une aile blanche et une aile noire), nom de fichier `AngelAndTheLifeBroken.nds`, plus de mention « Démo technique ».
 - **v0.39** : le **monde 4, le Marais des Lucioles** (30 cartes, `conception/lucioles.md`) ; logos de démarrage (NounoursCorp, et l'adresse GitHub du jeu).
+- **v0.40** : le **monde 5, la Jungle des Titans** (30 cartes, `conception/jungle.md`) ; l'adresse didikaria.fr/logiciel ajoutée aux logos de démarrage.
 - À venir : v0.39 Marais des Lucioles, v0.40 Jungle des Titans, v0.41 Canyons Rouges, v0.42–v0.43 la Geôle d'Obsidienne (70 cartes), le sort interdit et le retour d'Angel.
