@@ -24,9 +24,12 @@ const char *fichiers_diagnostic(void) { return diag; }
 // « HOMEBREW #### », comme beaucoup d'autres homebrews, et la recherche s'arrêtait
 // sur le premier trouvé). On continue de chercher si l'ouverture échoue, on monte
 // la carte SD nous-mêmes, et on gère les dossiers dont le type est inconnu.
-// v0.38 : sur un linker R4, l'en-tête en mémoire (__NDSHeader) n'est pas forcément celui du
-// jeu : on reconnaît donc le fichier à son en-tête propre (titre « ANGELLIFEBRK », code « ALBF »,
-// voir le Makefile), puis on vérifie la version écrite dans nitro:/version.txt.
+// v0.37.1 : sur un linker R4, l'en-tête en mémoire (__NDSHeader) n'est pas forcément celui du
+// jeu : on reconnaît donc le fichier à son titre propre (« ANGELLIFEBRK », voir le Makefile),
+// puis on vérifie la version écrite dans nitro:/version.txt.
+// v0.37.2 : le code reste « #### » : c'est ce qui dit aux menus des linkers (YSMenu…) que c'est
+// un homebrew ; avec un vrai code (« ALBF »), YSMenu le prenait pour un jeu du commerce et
+// refusait de le lancer (« rom loading failed errorcode=-4 »).
 static int anciennes;        // fichiers du jeu trouvés, mais d'une autre version
 
 static bool meme_jeu(const char *chemin)
@@ -36,7 +39,7 @@ static bool meme_jeu(const char *chemin)
     char h[16];
     bool ok = fread(h, 1, 16, f) == 16;
     fclose(f);
-    return ok && !memcmp(h, "ANGELLIFEBRKALBF", 16);
+    return ok && !memcmp(h, "ANGELLIFEBRK####", 16);
 }
 
 static bool bonne_version(void)

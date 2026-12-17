@@ -14,7 +14,7 @@ ARM_NONE_EABI_PATH	?= $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/
 NAME		:= angel_life_broken
 
 GAME_TITLE	:= Angel and The Life Broken
-GAME_SUBTITLE	:= Demo technique v0.37.1
+GAME_SUBTITLE	:= Demo technique v0.37.2
 GAME_AUTHOR	:= NounoursCorp - DidiKaria
 GAME_ICON	:= icon.gif
 
@@ -223,7 +223,7 @@ $(ROM): $(ELF)
 	$(V)$(BLOCKSDS)/tools/ndstool/ndstool -c $@ \
 		-7 $(ARM7ELF) -9 $(ELF) \
 		-b $(GAME_ICON) "$(GAME_FULL_TITLE)" \
-		-g ALBF 00 "ANGELLIFEBRK" \
+		-g "####" 00 "ANGELLIFEBRK" \
 		$(NDSTOOL_ARGS)
 
 $(ELF): $(OBJS)
