@@ -25,7 +25,7 @@ des 6 chapitres, soit au moins 432 h**, plus le prologue et l'épilogue.
 | Chapitre 1 | Prison des âmes, évasion de Nox, Seth, **maison d'Angel** (très grande, plan proposé le 6/12), **8 mondes**, château de Nox, combat de fin (Angel meurt en sauvant Elior) | **ton déroulé** (conception/chapitre1.md) | 72 h |
 | Chapitre 2 | Après la mort d'Angel, on découvre **Chaos** (frère d'Angel, fiche 11-chaos.md) ; il révèle **5 laboratoires** (5 « mondes »), dont un avec une **machine à voyager à travers les dimensions** (pour trouver un ancien royaume, ou s'entraîner pour battre Nox) ; puis **5 nouvelles dimensions** à sauver ; dès l'arrivée dans la première, **Nox prend le contrôle de Chaos**, qui devient le grand ennemi du chapitre ; à la fin, on **libère Chaos**, qui rejoint l'équipe et révèle qu'un autre de ses frères, **Léo**, connaîtrait un **sort de résurrection** qui pourrait ramener Angel | **ton déroulé** (15/12/2026) ; v0.26 : l'ouverture (découverte de Chaos, PROPOSITION) et le laboratoire n° 1 (`conception/labo1.md`) ; v0.27–v0.30 : laboratoires 2 à 5 ; v0.31–v0.35 : les 5 dimensions ; **chapitre complet en v0.35** | 72 h |
 | Chapitre 3 « Le sort interdit » | 6 nouveaux mondes pour retrouver **Léo** (frère d'Angel et de Chaos), enlevé par Nox et enfermé dans une prison qu'il contrôle (pas la prison des âmes) ; fin : Elior utilise le **sort interdit** donné par Léo et perd un œil ; **Angel revient**, lui donne son œil électronique et prend une nouvelle version plus puissante | **ton déroulé** (16/12/2026) ; `conception/chapitre3.md` ; **chapitre complet en v0.43** | 72 h |
-| Chapitre 4 | **à me donner** | — | 72 h |
+| Chapitre 4 | Le groupe cherche un **artefact** pour créer une **épée de légende** destinée à **Angel** ; **8 mondes de 30 cartes**, dont une ville dans une mine, puis un lieu final de 70 cartes ; **Xavier meurt au milieu**, **Seth meurt à la fin**, puis quelqu’un arrive (fiche à venir) | **ton déroulé** (22/12/2026) ; `conception/chapitre4.md` (plan à valider) | 72 h |
 | Chapitre 5 | **à me donner** | — | 72 h |
 | Chapitre 6 | **à me donner** | — | 72 h |
 | Épilogue | **à me donner** | — | à définir |
@@ -38,7 +38,7 @@ quêtes annexes), pas une seule carte.
 
 ## Ce que je ne fais PAS sans toi
 
-Je ne peux pas inventer l'histoire des chapitres 2 à 6 ni celle de l'épilogue : ton
+Je ne peux pas inventer l'histoire des chapitres 5 et 6 ni celle de l'épilogue : ton
 histoire ne doit pas être modifiée. Pour chacun, il me faudra au minimum :
 1. le titre du chapitre (facultatif) ;
 2. le déroulé, même en quelques lignes, comme pour le chapitre 1 ;
