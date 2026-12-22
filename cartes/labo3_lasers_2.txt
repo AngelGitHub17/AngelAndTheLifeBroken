@@ -15,7 +15,7 @@ si cible_a2 tuile 12 16 O
 prisme 22 16 haut
 cible a2 4 5 l3_laser_a2
 si cible_a2 tuile 4 5 9
-rencontre 9 7 braises
+rencontre 9 7 l3_braises
 
 == grille
 ########################

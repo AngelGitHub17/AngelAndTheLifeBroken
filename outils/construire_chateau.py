@@ -231,7 +231,7 @@ c.entree("arrivee", 11, 10, "haut")
 for (x, y) in ((10, 7), (11, 7), (10, 8), (11, 8)):
     c.l("sortie %d %d sablier_cercle arrivee" % (x, y))
 c.debut.append("au_chargement nx_arrivee")
-coffre(c, "cercle", 19, 13, "Datte dorée")
+coffre(c, "ch_cercle", 19, 13, "Datte dorée")
 c.garnir(";|", 6)
 
 c = lande
@@ -254,7 +254,7 @@ c = jardins
 for (x, y) in ((5, 5), (9, 5), (18, 5), (22, 5), (5, 15), (9, 15), (18, 15), (22, 15), (13, 9)):
     c[x, y] = ";"
 c.l("panneau 13 9 nx_statue_jardin")
-coffre(c, "jardins1", 1, 20, "Plume de vent")
+coffre(c, "ch_jardins1", 1, 20, "Plume de vent")
 coffre(c, "jardins2", 26, 1, "Datte dorée")
 c.l("rencontre 7 11 griffes", "rencontre 20 11 lames")
 arrivee(c, "nx_jardins")
@@ -271,7 +271,7 @@ ev("== nx_sceau_parvis\ntuile 12 6 ,\ntuile 13 6 ,\nflash\ndialogue nx_parvis_ou
 for x in (4, 8, 17, 21):
     c[x, 9] = "|"
 c[2, 17] = "S"; c.voir(2, 17, "cristal")
-c.l("rencontre 6 14 ombres", "rencontre 19 14 lames")
+c.l("rencontre 6 14 ch_ombres", "rencontre 19 14 lames")
 arrivee(c, "nx_parvis")
 
 c = vestibule
@@ -288,7 +288,7 @@ for (x, y) in ((6, 5), (23, 5), (6, 18), (23, 18)):
     c[x, y] = "*"
 c.rect(13, 9, 16, 12, "~"); c[14, 10] = ";"
 c.l("panneau 14 10 nx_fontaine_seche")
-coffre(c, "cour1", 28, 22, "Ration du rempart")
+coffre(c, "ch_cour1", 28, 22, "Ration du rempart")
 c.l("rencontre 8 12 lames", "rencontre 21 12 griffes", "rencontre 14 4 ailes")
 arrivee(c, "nx_cour")
 c.garnir(";", 10)
@@ -336,7 +336,7 @@ c[12, 12] = ","
 c[12, 9] = "?"
 c.l("panneau 12 9 nx_orbe_cour")
 c.voir(12, 10, "orbe")
-c.l("rencontre 5 15 ombres", "rencontre 20 15 cauchemar")
+c.l("rencontre 5 15 ch_ombres", "rencontre 20 15 cauchemar")
 c[23, 3] = "S"; c.voir(23, 3, "cristal")
 arrivee(c, "nx_cour_int")
 
@@ -352,14 +352,14 @@ salle(c, [(5, 5), (14, 5), (5, 10), (14, 10)])
 c[9, 7] = "R"
 c.l("examiner 9 7 nx_echo_ev")
 ev("== nx_echo_ev\ndialogue nx_echo")
-coffre(c, "echos1", 18, 13, "Datte dorée")
+coffre(c, "ch_echos1", 18, 13, "Datte dorée")
 arrivee(c, "nx_echos")
 
 c = biblio
 for y in (4, 8, 12):
     c.rect(2, y, 9, y, "e"); c.rect(14, y, 21, y, "e")
 c.l("panneau 2 4 nx_livre_regles", "panneau 14 8 nx_livre_liberte", "panneau 2 12 nx_livre_dechire")
-coffre(c, "biblio1", 22, 15, "Plume de vent")
+coffre(c, "ch_biblio1", 22, 15, "Plume de vent")
 arrivee(c, "nx_biblio")
 
 c = cartes
@@ -545,7 +545,7 @@ trappes(s3, [(x, y) for x in range(3, 19) for y in range(4, 14) if (x * 3 + y) %
 s3.rect(11, 2, 11, 15, ","); coffre(s3, "s3", 20, 2, "Champignon doré"); arrivee(s3, "nx_oubliettes")
 s4.rect(5, 4, 20, 13, "~"); s4.rect(5, 8, 20, 8, "="); arrivee(s4, "nx_citerne")
 coffre(s4, "s4", 24, 15, "Bouillon de pluie")
-pointes(s5, 8, 2, 8, 17); pointes(s5, 17, 2, 17, 17); s5.l("rencontre 12 9 ombres"); arrivee(s5, "nx_catacombes")
+pointes(s5, 8, 2, 8, 17); pointes(s5, 17, 2, 17, 17); s5.l("rencontre 12 9 ch_ombres"); arrivee(s5, "nx_catacombes")
 for x in range(4, 23, 4):
     s5[x, 3] = ";"
 s6.rect(1, 9, 24, 9, "#"); s6[12, 9] = "D"; s6.ouvrir.append((12, 9, "O"))

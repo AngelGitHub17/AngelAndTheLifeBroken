@@ -19,7 +19,7 @@ entree cour_interieure 15 1 bas
 sortie 14 0 chateau_cour_interieure grande_cour
 sortie 15 0 chateau_cour_interieure grande_cour
 panneau 14 10 nx_fontaine_seche
-coffre cour1 28 22 nx_coffre_ration Ration du rempart
+coffre ch_cour1 28 22 nx_coffre_ration Ration du rempart
 rencontre 8 12 lames
 rencontre 21 12 griffes
 rencontre 14 4 ailes

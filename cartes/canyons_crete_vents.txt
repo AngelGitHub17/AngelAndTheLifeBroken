@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 6 — Crête des vents : 30. La Crête des vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Crête des vents ; 13 ; 19
+lieu: Canyons Rouges — Crête des vents
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_crete_ev
+entree flute 13 14 haut
+examiner 13 5 cy_porte_suivante
+pnj nahia P_HABITANT 17 9 gauche parler cy_nahia_fin
+pnj milo P_HABITANT 9 10 droite parler cy_milo_fin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,~~~~~~~~~~~~~
+~~~~~~~~~a..,a,,,~~~~~~~~~
+~~~~~~~~.,,,,,,,,,n~~~~~~~
+~~~~~~~~,,,n,,,,,,n,.~~~~~
+~~~~~~~,,,,,,Y,,,,.,,,~~~~
+~~~~~~~,,,,,,,,,,,,,,,f~~~
+~~~~~,a,,,.,,,,..,,n,,a~~~
+~~~.n,,,,.,,,,.,,,,,,,,~~~
+~~,,,,.,,,,,,,.,,,,,.,,~~~
+~,,,,,.,,,,,n,,,,,,,,a,~~~
+~,f,,af,,,,,,,.,,,n,,.a,~~
+~,,,f,a,,,,,a,,,,.,,,,,,~~
+~~n,,f,,,,,,,,,,,,,,,n,,,~
+~~~,,n,,,,a,,,,.,,,,,,,a,~
+~~~~~,,,,,,,,,,n,,n,,,,,,~
+~~~~~~,n,,,,,,,aa,,,,,,,~~
+~~~~~~~~,,,,,,~~~~,,aa~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

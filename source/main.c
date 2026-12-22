@@ -202,6 +202,7 @@ static void fin_dialogue(int etq)
     case ETQ_DEFAITE:
         equipe_soigner_tout();                 // v0.16 : on recommence, soignés
         combat_demarrer();
+        exploration_fond_combat();
         break;
     case ETQ_FIN:
         ecran_titre();
@@ -305,6 +306,7 @@ int main(int argc, char **argv)
                 etat = E_COMBAT;
                 exploration_regler_combat();
                 combat_demarrer();
+                exploration_fond_combat();   // v0.41 : l'arène ressemble au lieu où l'on se trouve
                 dialogue_lancer("combat_debut", ETQ_COMBAT_DEBUT);
                 break;
             case EXPLO_RETOUR_TITRE:

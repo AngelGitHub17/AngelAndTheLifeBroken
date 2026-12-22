@@ -14,7 +14,7 @@ sortie 10 7 sablier_cercle arrivee
 sortie 11 7 sablier_cercle arrivee
 sortie 10 8 sablier_cercle arrivee
 sortie 11 8 sablier_cercle arrivee
-coffre cercle 19 13 nx_coffre_datte Datte dorée
+coffre ch_cercle 19 13 nx_coffre_datte Datte dorée
 
 == grille
 ~~~~~~~~~~,,~~~~~~~~~~

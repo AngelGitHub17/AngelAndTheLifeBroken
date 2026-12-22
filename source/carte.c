@@ -225,11 +225,12 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "glace") ? THEME_GLACE
                  : !strcmp(m[1], "rouages") ? THEME_ROUAGES
                  : !strcmp(m[1], "lucioles") ? THEME_LUCIOLES
-                 : !strcmp(m[1], "jungle") ? THEME_JUNGLE : THEME_PRISON;
+                 : !strcmp(m[1], "jungle") ? THEME_JUNGLE
+                 : !strcmp(m[1], "canyon") ? THEME_CANYON : THEME_PRISON;
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
-        static const char *A[] = { "auto", "aucune", "poussiere", "lucioles", "petales", "ames", "neige" };
+        static const char *A[] = { "auto", "aucune", "poussiere", "lucioles", "petales", "ames", "neige", "vent" };
         for (int i = 0; i < 6; i++)
             if (!strcmp(m[1], A[i])) c->ambiance = i;
     } else if (!strcmp(m[0], "au_chargement") && n >= 2) {

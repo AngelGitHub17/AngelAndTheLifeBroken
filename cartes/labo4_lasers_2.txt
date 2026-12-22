@@ -15,7 +15,7 @@ si cible_b2 tuile 12 16 O
 prisme 2 3 droite
 cible b2 15 6 l4_laser_b2
 si cible_b2 tuile 15 6 9
-rencontre 14 10 etincelles
+rencontre 14 10 l4_etincelles
 
 == grille
 ########################

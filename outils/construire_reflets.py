@@ -259,8 +259,8 @@ sortie 31 13 reflets_canaux place
 sortie 31 14 reflets_canaux place
 sortie 15 0 reflets_jardins place
 sortie 16 0 reflets_jardins place
-sortie 4 3 reflets_atelier place
-sortie 27 3 reflets_auberge place
+sortie 4 3 reflets_atelier dehors
+sortie 27 3 reflets_auberge dehors
 si_pas ombres_rendues examiner 15 3 rf_voile_avenue_ferme
 si ombres_rendues %s
 %s
@@ -314,8 +314,8 @@ entree bibliotheque 15 5 bas
 entree lac 3 21 haut
 sortie 29 12 reflets_grand_place lanternes
 sortie 29 13 reflets_grand_place lanternes
-sortie 5 4 reflets_maison_lison lanternes
-sortie 15 4 reflets_bibliotheque lanternes
+sortie 5 4 reflets_maison_lison dehors
+sortie 15 4 reflets_bibliotheque dehors
 sortie 2 23 reflets_lac lanternes
 sortie 3 23 reflets_lac lanternes
 sortie 4 23 reflets_lac lanternes

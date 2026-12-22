@@ -14,7 +14,7 @@ sortie 11 8 remparts_cercle arrivee
 sortie 12 8 remparts_cercle arrivee
 sortie 11 9 remparts_cercle arrivee
 sortie 12 9 remparts_cercle arrivee
-coffre cercle 20 15 sb_coffre_datte Datte dorée
+coffre sb_cercle 20 15 sb_coffre_datte Datte dorée
 rencontre 6 9 tourbillons
 
 == grille

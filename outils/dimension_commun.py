@@ -97,19 +97,20 @@ def orner(c):
             c.cibles.append((int(m.group(1)), int(m.group(2)), "rencontre/pnj"))
     assert c._accessible(), c.nom
     interdit = _proteges(c)
-    terre = [(x, y) for y in range(1, c.h - 1) for x in range(1, c.w - 1) if gr[x, y] == ","]
+    sol = getattr(c, "sol_orne", ",")            # v0.41 : "m" pour l'intérieur des donjons
+    terre = [(x, y) for y in range(1, c.h - 1) for x in range(1, c.w - 1) if gr[x, y] == sol]
     rnd.shuffle(terre)
     choix = getattr(c, "choix_decor", None) or ("AAaaarl" if not c.village else "Aalp")
     for (x, y) in terre:
-        if (x, y) in interdit or gr[x, y] != ",":
+        if (x, y) in interdit or gr[x, y] != sol:
             continue
         voisins = [gr[x + dx, y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
-        bord = any(v == "~" for v in voisins)
+        bord = any(v == "~" or (sol == "m" and v == "#") for v in voisins)
         if rnd.random() < (0.16 if bord else 0.09):
             gr[x, y] = rnd.choice(choix)
             if not c._accessible():
-                gr[x, y] = ","
-        elif rnd.random() < 0.12:
+                gr[x, y] = sol
+        elif sol == "," and rnd.random() < 0.12:
             gr[x, y] = rnd.choice(".f.")
 
 

@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 6 — Ravin de l'Écho : 10. Le Ravin de l'Écho
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Ravin de l'Écho ; 15 ; 15
+lieu: Canyons Rouges — Ravin de l'Écho
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_ravin_ev
+entree os_geants 28 8 gauche
+sortie 29 7 canyons_os_geants ravin_echo
+sortie 29 8 canyons_os_geants ravin_echo
+entree mesa_basse 1 8 droite
+sortie 0 7 canyons_mesa_basse ravin_echo
+sortie 0 8 canyons_mesa_basse ravin_echo
+rencontre 9 6 cy_buses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~.~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,A,~~~~~~~~~~~~~.,~~~~
+~~~~~~,.,,,,~~~~~~~aa~,,.,,~~~
+~~~~~f,,,,,,,,~~~,,r,,,,,,,,~~
+~~~~,W,,,,,,,.,,~,f,,,,.,,,,~~
+,==:::::::,,W,,,fa,,,,::::::=,
+,==:::::::::::::::::::::::::=,
+~~~,,,,Aa,,,A,,,,,,,,,,,,,,,~~
+~~~,,.A,,,,,,W,.~,..,,,,,f.A~~
+~~~A,,,,,,rr,.,,~~~,W,,,,,,~~~
+~~~~,,a,,,~,,,,~~~~~,,,f,,~~~~
+~~~~~~~~~~~~~~~~~~~~~,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

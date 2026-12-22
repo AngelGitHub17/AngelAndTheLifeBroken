@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 6 — Pied de la Flûte : 23. Le Pied de la Flûte de pierre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Pied de la Flûte ; 14 ; 19
+lieu: Canyons Rouges — Pied de la Flûte
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_pied_ev
+entree sentinelles 1 10 droite
+sortie 0 9 canyons_sentinelles pied_flute
+sortie 0 10 canyons_sentinelles pied_flute
+entree flute_hall 14 1 bas
+sortie 13 0 canyons_flute_hall pied_flute
+sortie 14 0 canyons_flute_hall pied_flute
+si cy_flute_ouverte tuile 13 1 =
+si cy_flute_ouverte tuile 13 2 =
+si cy_flute_ouverte tuile 14 1 =
+si cy_flute_ouverte tuile 14 2 =
+examiner 11 5 cy_porte_flute_ev
+rencontre 20 13 cy_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~=:,,,,,,~~~~~~~
+~~~~,,,,.,,,,::,,,,,,r,~~~~~
+~~,,,,,,,,,Z,::,,,,,,,,a,~~~
+~.,,,,,.,,,,,::,,,,,r,,,,f~~
+~,.,,.,,,,,,,::,,,,,,,rf,f,~
+~~,,,,,,,,,,,::,,,a,,,r,.,r~
+,=:::::::::::::,,,,,,.,r,,,~
+,==::::::::::::,,a,,,,,rf,,~
+~~~~,rf,r,.,,,r,,.,,,r,ra,~~
+~~~~~,,,,,f,,r,,,,.,,,f,~~~~
+~~~~~r,,,,,,,,,,a,f,,,a~~~~~
+~~~~~,,,,,r,,,,,,,,,,,~~~~~~
+~~~~~~,,,,,,,,,fr,,,,,~~~~~~
+~~~~~~~,rr,.,,,,,,,,,,~~~~~~
+~~~~~~~~~,,,,,,,,,,,,~~~~~~~
+~~~~~~~~~~~~,,a,,r,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -161,7 +161,7 @@ for (x, y) in ((11, 8), (12, 8), (11, 9), (12, 9)):
     c.l("sortie %d %d remparts_cercle arrivee" % (x, y))
 for (x, y) in ((5, 5), (18, 4), (4, 13), (19, 13)):
     c[x, y] = ";"
-coffre(c, "cercle", 20, 15, "Datte dorée")
+coffre(c, "sb_cercle", 20, 15, "Datte dorée")
 c.debut.append("au_chargement sb_arrivee")
 c.l("rencontre 6 9 tourbillons")
 
@@ -246,7 +246,7 @@ flash
 dialogue sb_porte_ouverte""")
 for (x, y) in ((5, 10), (20, 10), (5, 15), (20, 15)):
     c[x, y] = ";"
-coffre(c, "porte1", 2, 17, "Datte dorée")
+coffre(c, "sb_porte1", 2, 17, "Datte dorée")
 c.l("rencontre 7 13 scarabees", "rencontre 18 13 faucons")
 arrivee(c, "sb_porte_ev", "vu_porte_heures", "sb_porte_arrivee")
 
@@ -285,7 +285,7 @@ sablier_quartier(c, 1, 13, 9, "du marché")
 c.rect(11, 9, 16, 9, ";"); c[13, 9] = "["
 maison(c, 2, 19, 6, porte=5); relier_porte(c, 5, 21, potier)
 maison(c, 19, 19, 6, porte=22); relier_porte(c, 22, 21, bains)
-coffre(c, "marche1", 26, 2, "Champignon doré")
+coffre(c, "sb_marche1", 26, 2, "Champignon doré")
 c.l("rencontre 7 14 scarabees", "rencontre 21 12 heures")
 c.cibles.append((13, 8, "sablier"))
 arrivee(c, "sb_marche_ev", "vu_marche", "sb_marche_arrivee")

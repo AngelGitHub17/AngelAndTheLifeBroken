@@ -1,0 +1,44 @@
+# Chapitre 3 — Monde 6 — Os géants : 20. Les Os géants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Os géants ; 15 ; 19
+lieu: Canyons Rouges — Os géants
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_geants_ev
+entree carrefour 15 1 bas
+sortie 14 0 canyons_carrefour os_geants
+sortie 15 0 canyons_carrefour os_geants
+entree nid 28 10 gauche
+sortie 29 9 canyons_nid os_geants
+sortie 29 10 canyons_nid os_geants
+entree ravin_echo 1 10 droite
+sortie 0 9 canyons_ravin_echo os_geants
+sortie 0 10 canyons_ravin_echo os_geants
+entree tempete_sable 15 18 haut
+sortie 14 19 canyons_tempete_sable os_geants
+sortie 15 19 canyons_tempete_sable os_geants
+rencontre 21 6 cy_scorpions
+rencontre 8 13 cy_coyotes
+
+== grille
+##############,,##############
+##############::##############
+###########,,,::##############
+########r,,,,,::,,############
+######,,,,f,W,::,,,W##########
+####,,,,,,r,,,::,,,,,,,,W,,###
+###,,,,,f.,,.W::,,,,,,,,,,,Wf#
+##.,W,,,,,W,,,::,,W,,,,,,,,,,#
+##,,,W,..,,,,,::,,,,.,,,,,,,,#
+,::::::::::::::::::::::::::::,
+,::::::::::::::::::::::::::::,
+#####,,,,f,r,,::,,,,a,,,,,,,,#
+######.,,,,,,,::,,,,,,,,rW,###
+######,,,,,,,,::f,,,,,,ff,####
+######,,,,,W,,::,a,,,,,,,#####
+######,,f,r,,,::,,f,,,,,######
+######,,,,a,,,::,,,,,r,#######
+######,,,.,,,,::,,,,##########
+#######,,,,,.,::##############
+##############,,##############

@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 6 — Ponts de corde : 3. Les Ponts de corde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Ponts de corde ; 15 ; 17
+lieu: Canyons Rouges — Ponts de corde
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_ponts_ev
+entree sentier_rouge 1 9 droite
+sortie 0 8 canyons_sentier_rouge ponts_corde
+sortie 0 9 canyons_sentier_rouge ponts_corde
+entree carrefour 28 9 gauche
+sortie 29 8 canyons_carrefour ponts_corde
+sortie 29 9 canyons_carrefour ponts_corde
+rencontre 24 6 cy_buses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~Wr,~~~~~
+~~~f,,,,~~~~~~~.,~~~~~,,,,,~~~
+~~~W,,A,,~~~~~,,,,,~~~,,,,,~~~
+~~~,,,,,,a~~a,,,,,,~~~,,,,,,~~
+,==::::,,A,,f,,,,,r~~,,,::::=,
+,==::::::::::::::::==::::::::,
+~~~,,,,,,r,,,,,,.,.~,,,,.,,,,~
+~~~,,,,,,,A~,r,,,,,~W,,.,aa,,~
+~~~,,,,,,~~~~,,,,,,~~,,r,a.,~~
+~~~W,.A,~~~~~~~~~,~~~~f.,.~~~~
+~~~~~,f~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

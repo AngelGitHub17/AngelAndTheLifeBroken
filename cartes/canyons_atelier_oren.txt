@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 6 — Atelier d'Oren : 9. L'Atelier d'Oren
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Atelier d'Oren ; 12 ; 17
+lieu: Canyons Rouges — Atelier d'Oren
+theme canyon
+exterieur
+ambiance vent
+entree tentes 12 16 haut
+sortie 11 17 canyons_tentes atelier_oren
+sortie 12 17 canyons_tentes atelier_oren
+pnj oren P_HABITANT 11 7 bas parler cy_oren
+panneau 16 6 cy_grand_cerf
+coffre cy_c_oren 7 11 cy_coffre Figue des canyons
+
+== grille
+########################
+########################
+########################
+#########mmnlmmmmmmm####
+#######lmnmmmmmmmmmmmm##
+#####mmmmmmnmmmmmmmmmmm#
+##mlmmm}mmmmmnmmnmmmmmm#
+#mmmmmmmmmmmmnmmmmmnmm##
+#mmmnmmmmmmmmmnmmmmmmm##
+#mmmmmmmmmm::mmmmmmmm###
+##mmmmmmmmm::nmlmmmm####
+###mmmmcmnm::mmmmmmmm###
+#####mmmmmm::mmmmmmmm###
+#######mnmm::mmmmmmmm###
+#######mmnm::mmmmmlm####
+########mmm::mmmmmm#####
+#########mm::mmm########
+###########,,###########

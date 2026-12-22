@@ -184,7 +184,7 @@ for c in (g_hall, g_galeries, g_cascades, g_anti, g_coeur):
         for x in range(c.w):
             if c[x, y] == ",":
                 c[x, y] = "m"
-    c.choix_decor = "GZl"
+    c.choix_decor, c.sol_orne = "GZl", "m"
     c.ambiance = "poussiere"
 for c in (place, marche):
     c.choix_decor = "Aal<n"

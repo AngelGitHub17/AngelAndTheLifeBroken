@@ -43,7 +43,7 @@ entree maison_potier 5 22 bas
 sortie 5 21 sablier_maison_potier dehors
 entree bains 22 22 bas
 sortie 22 21 sablier_bains dehors
-coffre marche1 26 2 sb_coffre_champignon Champignon doré
+coffre sb_marche1 26 2 sb_coffre_champignon Champignon doré
 rencontre 7 14 scarabees
 rencontre 21 12 heures
 

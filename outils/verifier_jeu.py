@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""v0.41 : vérifications de tout le jeu, à lancer avant chaque version.
+
+1. Repères en double (coffres, plaques, épreuves) : deux objets différents partageaient le même
+   drapeau, donc le second était déjà « fait » en arrivant.
+2. Liens : chaque sortie et chaque « aller » mène à une carte et une entrée qui existent.
+3. Placements : personnages et combats sur une case libre.
+4. Progression : on parcourt le jeu comme un joueur (cases atteignables, portes, drapeaux,
+   épreuves réussies, combats gagnés) et on vérifie que la fin est atteinte.
+   Les rochers et les salles de vent ont leur propre solveur dans les constructeurs.
+
+Usage : verifier_jeu.py [carte entree but [drapeau...]]
+"""
+import collections
+import glob
+import os
+import re
+import sys
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+os.chdir(os.path.dirname(ICI))
+sys.path.insert(0, ICI)
+from monde import BLOQUANT  # noqa: E402
+
+EPREUVES = ("brasero", "roc", "source", "ombre", "provoc", "egide", "moulin", "sceau")
+D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+VENT = {"N": (0, -1), "R": (0, 1), "C": (1, 0), "P": (-1, 0)}
+
+
+def lire():
+    cartes = {}
+    for f in sorted(glob.glob("cartes/*.txt")):
+        s = open(f, encoding="utf-8").read()
+        if "== grille\n" not in s:
+            continue
+        tete, g = s.split("== grille\n")
+        lignes = [l.split() for l in tete.split("\n") if l and l[0] != "#" and ":" not in l.split()[0]]
+        cartes[os.path.basename(f)[:-4]] = (lignes, [list(l) for l in g.split("\n") if l])
+    evs, cour = {}, None
+    for l in open("cartes/evenements.txt", encoding="utf-8").read().split("\n"):
+        if l.startswith("=="):
+            cour = evs.setdefault(l[2:].strip(), [])
+        elif l.strip() and l[0] != "#" and cour is not None:
+            cour.append(l.split())
+    return cartes, evs
+
+
+CARTES, EVS = lire()
+nom31 = lambda f: f[:31]          # les drapeaux sont gardés sur 31 lettres  # noqa: E731
+
+
+def conditions(m, F):
+    """Retire les « si F » / « si_pas F » d'une ligne ; None si une condition est fausse."""
+    while m and m[0] in ("si", "si_pas") and len(m) > 2:
+        if (nom31(m[1]) in F) != (m[0] == "si"):
+            return None
+        m = m[2:]
+    return m
+
+
+def lignes_nues(nom):
+    for m in CARTES[nom][0]:
+        while m and m[0] in ("si", "si_pas") and len(m) > 2:
+            m = m[2:]
+        yield m
+
+
+# ---------------------------------------------------------------------------
+def controles():
+    err = []
+    ids = collections.defaultdict(set)
+    entrees = {n: {m[1][:15] for m in lignes_nues(n) if m[0] == "entree"} for n in CARTES}
+    for n in CARTES:
+        g = CARTES[n][1]
+        for m in lignes_nues(n):
+            if m[0] in ("coffre", "plaques", "portail") + EPREUVES and len(m) > 2:
+                ids[m[0], m[1]].add(n)
+            if m[0] == "sortie" and (m[3] not in CARTES or (len(m) > 4 and m[4][:15] not in entrees[m[3]])):
+                err.append("%s : sortie cassée vers %s" % (n, m[3:]))
+            pos = (m[1], m[2]) if m[0] == "rencontre" else (m[3], m[4]) if m[0] == "pnj" else None
+            if pos and g[int(pos[1])][int(pos[0])] in BLOQUANT - set("|;Xob"):   # (gens figés, cage… : voulu)
+                err.append("%s : %s sur une case occupée %s" % (n, m[0], pos))
+        n_type = collections.Counter(m[0] for m in lignes_nues(n))
+        for k, maxi in (("pnj", 12), ("sortie", 32), ("entree", 16), ("rencontre", 6)):      # source/carte.h
+            if n_type[k] > maxi: err.append("%s : trop de lignes « %s » (%d)" % (n, k, n_type[k]))
+        if len(g) > 32 or max(map(len, g)) > 32: err.append(n + " : carte trop grande")
+    # Tables du programme : pas d'identifiant en double, et chaque combat demandé existe
+    tables = {}
+    for f in sorted(glob.glob("source/*.c")):
+        for nom, corps in re.findall(r"^static const \w+ (\w+)\[\w*\] = \{\n(.*?)\n\};", open(f, encoding="utf-8").read(), re.M | re.S):
+            tables[nom] = re.findall(r'^\s*\{\s*"(\w+)",(.*)', corps, re.M)
+            if nom in ("ENNEMIS", "GROUPES", "OBJETS"):
+                err += ["%s : « %s » en double" % (nom, k) for k, v in collections.Counter(x[0] for x in tables[nom]).items() if v > 1]
+    connus = {x[0] for x in tables["ENNEMIS"]}
+    groupes = {x[0] for x in tables["GROUPES"]}
+    for g, reste in tables["GROUPES"]:
+        err += ["groupe %s : ennemi inconnu %s" % (g, e) for e in re.findall(r'"(\w+)"', reste) if e not in connus]
+    for n, (lignes, _) in CARTES.items():
+        for m in lignes_nues(n):
+            if m[0] == "rencontre" and len(m) > 3 and m[3] not in groupes: err.append("%s : combat inconnu %s" % (n, m[3]))
+    for e, ls in EVS.items():
+        for m in ls:
+            if "combat" in m and m.index("combat") + 1 < len(m) and m[m.index("combat") + 1] not in groupes:
+                err.append("événement %s : combat inconnu %s" % (e, " ".join(m)))
+    err += ["%s %s en double : %s" % (k + (sorted(v),)) for k, v in ids.items() if len(v) > 1]
+    for e, ls in EVS.items():
+        if len(ls) > 96:
+            err.append("événement %s trop long" % e)
+        for m in ls:
+            if m[0] == "aller" and (m[1] not in CARTES or m[2][:15] not in entrees[m[1]]):
+                err.append("événement %s : aller cassé %s" % (e, m[1:]))
+    return err
+
+
+# ---------------------------------------------------------------------------
+def jouer(depart, but, drapeaux=()):
+    F, places, faits = set(map(nom31, drapeaux)), {depart}, set()
+
+    def lancer(e):
+        n0 = len(F), len(places)
+        for m in EVS.get(e, []):
+            c = m[0]
+            if c in ("si_pas", "arreter_si") and nom31(m[1]) in F: break
+            if c in ("si", "arreter_si_pas") and nom31(m[1]) not in F: break
+            if c == "arreter_si_moins" and sum(f.startswith(m[1]) for f in F) < int(m[2]): break
+            if c == "drapeau": F.add(nom31(m[1]))
+            elif c == "choix": F.add(nom31("choix_" + m[1]))
+            elif c == "aller": places.add((m[1], m[2][:15]))
+        return (len(F), len(places)) != n0
+
+    def explorer(nom, entree):
+        g = [l[:] for l in CARTES[nom][1]]
+        L = [m for m in (conditions(m, F) for m in CARTES[nom][0]) if m]
+        W, H = len(g[0]), len(g)
+        for m in L:
+            if m[0] == "tuile": g[int(m[2])][int(m[1])] = m[3]
+            elif m[0] == "remplacer": g = [[m[2] if c == m[1] else c for c in l] for l in g]
+            elif m[0] == "au_chargement": lancer(m[1])
+        pnj = {(int(m[3]), int(m[4])) for m in L if m[0] == "pnj"}
+        combats = {(int(m[1]), int(m[2])): m[4] if len(m) > 4 else "" for m in L if m[0] == "rencontre"}
+        deux_sens = any(m[0] == "remplacer" for m0 in L if m0[0] == "examiner" for m in EVS.get(m0[3], []))
+        canyon = ["theme", "canyon"] in L
+        portails = collections.defaultdict(list)
+        for m in L:
+            if m[0] == "portail": portails[m[1]].append((int(m[2]), int(m[3])))
+        sorties = {(int(m[1]), int(m[2])): (m[3], m[4][:15]) for m in L if m[0] == "sortie"}
+        libre = lambda x, y: 0 <= x < W and 0 <= y < H and (x, y) not in pnj and g[y][x] not in BLOQUANT   # noqa: E731
+        p0 = [(int(m[2]), int(m[3])) for m in L if m[0] == "entree" and m[1][:15] == entree]
+        vus, f = set(p0), list(p0)
+        while f:
+            x, y = f.pop()
+            if (x, y) in sorties and (x, y) not in p0:
+                places.add(sorties[x, y]); continue
+            v = VENT.get(g[y][x]) if canyon else None
+            if v and deux_sens and v[0]: pas = [v, (-v[0], 0)]
+            elif v and libre(x + v[0], y + v[1]): pas = [v]
+            else: pas = D4
+            suite = [(x + dx, y + dy) for dx, dy in pas]
+            for ps in portails.values():
+                if len(ps) == 2:
+                    for a, b in (ps, ps[::-1]):
+                        if abs(a[0] - x) + abs(a[1] - y) == 1: suite += [(b[0] + dx, b[1] + dy) for dx, dy in D4]
+            for q in suite:
+                if q not in vus and libre(*q): vus.add(q); f.append(q)
+        pres = lambda x, y: any((x + dx, y + dy) in vus for dx, dy in D4)    # noqa: E731
+        for (x, y), e in combats.items():
+            if e and ((x, y) in vus or pres(x, y)): lancer(e)
+        for m in L:
+            c = m[0]
+            if c in EPREUVES and len(m) >= 5 and pres(int(m[2]), int(m[3])):
+                F.add(nom31("%s_%s" % (c, m[1]))); lancer(m[4])
+            elif c == "portail" and pres(int(m[2]), int(m[3])): F.add(nom31("portail_" + m[1]))
+            elif c == "examiner" and pres(int(m[1]), int(m[2])): lancer(m[3])
+            elif c == "coffre" and pres(int(m[2]), int(m[3])): F.add(nom31("coffre_" + m[1]))
+            elif c == "pnj" and len(m) > 7 and m[6] != "parler" and pres(int(m[3]), int(m[4])): lancer(m[7])
+            elif c == "plaques" and vus: F.add(nom31("plaques_" + m[1])); lancer(m[2])
+            elif c == "enigme":
+                cases = [(x, y) for y in range(H) for x in range(W) if g[y][x] in set(m[1])]
+                if len(cases) >= len(set(m[1])) and all(q in vus for q in cases): F.add(nom31("enigme_" + nom[:24]))
+            elif c in ("declencheur", "decl") and (int(m[1]), int(m[2])) in vus: lancer(m[3])
+        faits.add((nom, entree))
+
+    while True:
+        avant = len(F), len(places)
+        for p in sorted(places): explorer(*p)
+        if (len(F), len(places)) == avant: break
+    return {n for n, _ in places}, F
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 3:
+        c, F = jouer((sys.argv[1], sys.argv[2]), None, sys.argv[4:])
+        print(len(c), "cartes atteintes ;", sys.argv[3], "atteint" if sys.argv[3] in c or sys.argv[3] in F else "NON ATTEINT")
+        sys.exit()
+    err = controles()
+    print("contrôles :", len(err), "problème(s)")
+    for e in err: print("  -", e)
+    ok = not err
+    # chapitre 3, en une seule partie : de la machine du laboratoire à la porte de la Geôle
+    c, F = jouer(("abysses_recif", "machine"), None, ["chapitre_3"])
+    for k, w in enumerate(("abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons"), 1):
+        tot = {n for n in CARTES if n.startswith(w + "_")}
+        manque = sorted(tot - c)
+        cle = "cle_geole_%d" % k in F
+        ok = ok and cle and not manque
+        print("  %-11s %d/%d cartes, clé %s%s" % (w, len(tot) - len(manque), len(tot), "obtenue" if cle else "MANQUANTE",
+                                                  " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    print("TOUT EST BON" if ok else "À CORRIGER")
+    sys.exit(not ok)

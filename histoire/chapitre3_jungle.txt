@@ -240,5 +240,5 @@
 [Kalo] Revenez quand vous voulez. Il y aura toujours un fruit de vie pour vous à Canopée.
 
 == jg_porte_suivante
-[] La porte de lumière mène au sixième et dernier monde, les Canyons Rouges.
-[] (Le monde suivant arrivera dans une prochaine version. La partie a été sauvegardée.)
+[] La porte de lumière mène au sixième et dernier monde. De l'autre côté, le vent souffle… puis souffle dans l'autre sens.
+[Chaos] Les Canyons Rouges. La dernière.

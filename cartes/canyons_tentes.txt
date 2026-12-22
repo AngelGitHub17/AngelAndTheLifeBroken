@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 6 — Haltevent, les tentes : 6. Haltevent, les tentes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Haltevent, les tentes ; 14 ; 17
+lieu: Canyons Rouges — Haltevent, les tentes
+theme canyon
+exterieur
+ambiance vent
+entree camp 26 9 gauche
+sortie 27 8 canyons_camp tentes
+sortie 27 9 canyons_camp tentes
+entree atelier_oren 13 1 bas
+sortie 12 0 canyons_atelier_oren tentes
+sortie 13 0 canyons_atelier_oren tentes
+pnj tisseuse P_HABITANT 13 8 bas parler cy_tisseuse
+pnj pere P_HABITANT 14 12 gauche parler cy_pere
+
+== grille
+############,,##############
+############::##############
+############::##############
+#####,,,f,,,::#####.,#######
+####,,,,,,,,::,,f,,,,a,,####
+###,,f,.,,,,::,,.,h,a,,,,###
+###,n,h,,,,,::,,.,,,,,a.,,##
+####f,,,,,.a::,,,,,,,,,,,,,#
+####,,,,,,,,:::::::::::::::,
+####,,l,l,,,:::::::::h:::::,
+###,,.,,,,.,.,,,,,.,,,,,,,,#
+####n,,,,,,,,,,,,,la,,,.,a,#
+####,l,,h,,,,,,,.,,,,a,,.###
+######,,,,,,,,,,,,h,,#######
+#######,,,,.,,a,l,,,########
+########f,,l,.,.,,,#########
+##########,,,,,,.,##########
+############################

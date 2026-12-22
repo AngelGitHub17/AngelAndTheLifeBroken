@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 6 — Haltevent, le marché : 7. Haltevent, le marché
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Haltevent, le marché ; 13 ; 17
+lieu: Canyons Rouges — Haltevent, le marché
+theme canyon
+exterieur
+ambiance vent
+entree camp 1 9 droite
+sortie 0 8 canyons_camp marche
+sortie 0 9 canyons_camp marche
+pnj marchand P_HABITANT 12 11 haut parler cy_marchand
+panneau 12 9 cy_etal
+pnj fille P_HABITANT 17 12 gauche parler cy_fille
+
+== grille
+##########################
+############n,,###########
+##########,,,,.,,#########
+########,,,,,,,,,,########
+######,,,,,,,,,l,.,#######
+#####l,h,,.,.f,,,,,h######
+####,f,,,.,,,l,al,,,,,####
+####,,,,,,,,,,,al,,,,,,a##
+,:::::::::::::,,,,,,,.l,f#
+,:::::::}:::}:,,}a,,,,,,.#
+####,an.,,,,,,,,,,,,,,,,,#
+###,,,,,a,,,,,,,,,,l,,,,,#
+###,,,a,,,,,,,..,,,,,,,,##
+###,,,.f,,,,,l,,,,,,,,f###
+###,,,.,,,n,,,,,,.,,,.####
+####,l,,,,,####,,,,,######
+##########################
+##########################

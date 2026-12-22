@@ -15,7 +15,7 @@ sortie 13 0 chateau_vestibule parvis
 sceau parvis 12 6 nx_sceau_parvis
 si sceau_parvis tuile 12 6 ,
 si sceau_parvis tuile 13 6 ,
-rencontre 6 14 ombres
+rencontre 6 14 ch_ombres
 rencontre 19 14 lames
 
 == grille

@@ -11,7 +11,7 @@ sortie 0 10 chateau_sous_4 sous_5
 entree sous_6 24 10 gauche
 sortie 25 9 chateau_sous_6 sous_5
 sortie 25 10 chateau_sous_6 sous_5
-rencontre 12 9 ombres
+rencontre 12 9 ch_ombres
 
 == grille
 ##########################

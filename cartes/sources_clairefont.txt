@@ -29,9 +29,9 @@ sortie 31 13 sources_pres village
 sortie 31 14 sources_pres village
 sortie 15 0 sources_bois village
 sortie 16 0 sources_bois village
-sortie 5 5 sources_maison_ondine village
-sortie 25 5 sources_infirmerie village
-sortie 5 20 sources_auberge village
+sortie 5 5 sources_maison_ondine dehors
+sortie 25 5 sources_infirmerie dehors
+sortie 5 20 sources_auberge dehors
 brasero ronces_nord 15 2 sr_ronces_nord cl_ronces_deja
 si brasero_ronces_nord tuile 15 2 ,
 si brasero_ronces_nord tuile 16 2 ,

@@ -1,0 +1,283 @@
+# Chapitre 3 — Monde 6 : les Canyons Rouges (30 cartes)
+# De DidiKaria : thème validé (falaises rouges, ponts de corde, un peuple de nomades qui suit le
+# vent) ; une clé de la Geôle d'Obsidienne par monde ; Léo parle par le lien mental (sa fiche).
+# Le reste : PROPOSITION.
+
+== cy_arrivee
+[] De la roche rouge à perte de vue. Des falaises, des ravins sans fond, et des ponts de corde si fins qu'on dirait des fils.
+[] Le vent souffle fort. Puis il s'arrête, fait demi-tour, et souffle dans l'autre sens.
+[Kaël] Vous avez vu ? Le sable vient de repasser devant nous. Le même sable.
+[Noam] Le vent tourne en rond.
+
+== cy_arrivee_2
+[Léo] Et après, on va chercher ton frère.
+[Chaos] Et après, on va chercher mon frère.
+[Xavier] Il y a un cerf-volant dans le ciel, là-bas. S'il y a un cerf-volant, il y a quelqu'un au bout de la ficelle.
+
+== cy_ponts
+[] Trois plateaux de roche, reliés par des ponts de corde. En dessous, on ne voit pas le fond.
+[Kaël] Je n'ai rien dit.
+[Noam] Tu allais le dire.
+[Kaël] …Ne regardez pas en bas.
+
+== cy_carrefour
+[] Le Carrefour des vents. Quatre chemins partent d'un vieux poteau. Au nord, on aperçoit des tentes.
+[Seth] Quatre directions, et pas un panneau lisible. J'adore cet endroit.
+[Elior] Commençons par les tentes. Quelqu'un pourra nous aider.
+
+== cy_poteau
+[] Des flèches gravées dans le bois : « Nord : Haltevent. Est : la Grande Arche. Sud : les Os géants, puis la Flûte de pierre. »
+[] Une dernière ligne, plus petite : « Pour la Mesa basse, prendre à l'ouest des Os géants. »
+
+== cy_camp
+[] Haltevent. Des tentes rayées, des chariots, des fanions partout. Tout est prêt pour partir : les sacs sont faits, les chariots sont chargés.
+[Élina] Ils s'en vont ?
+[Soren] Regarde les roues. Le sable est monté jusqu'aux essieux. Ça fait longtemps qu'ils devraient être partis.
+
+== cy_mat
+[] Un cerf-volant attaché à un mât. Il pointe vers le nord. Puis vers l'est. Puis vers le sud. Puis il recommence.
+
+== cy_chariot
+[] Un chariot chargé jusqu'en haut. Quelqu'un a accroché une étiquette : « Départ demain ». Le mot « demain » a été réécrit plusieurs fois.
+
+== cy_milo
+[Milo] Mon cerf-volant s'est envolé, l'autre jour. J'ai pleuré. Et puis il est revenu tout seul, par l'autre côté !
+[Milo] Il repasse tous les matins. Je lui fais coucou.
+
+== cy_doyenne
+[Doyenne] Nous suivons le vent, mon petit. C'est lui qui choisit la route. Quand il tourne, nous tournons. Quand il part, nous partons.
+[Doyenne] Mais que veux-tu suivre, quand il tourne en rond ?
+
+== cy_eclaireur
+[Éclaireur] Au-dessus des ravins, le vent est devenu si fort qu'il porte un homme. J'ai mis le pied dedans : il m'a déposé de l'autre côté !
+[Éclaireur] Le seul ennui, c'est qu'on ne choisit pas où il va. Une fois dedans, on se laisse porter.
+
+== cy_tisseuse
+[Tisseuse] Je tisse des fanions. Rouge pour l'est, jaune pour l'ouest. En ce moment, je ne sais plus lesquels accrocher.
+
+== cy_pere
+[Père de famille] Nous n'avons jamais dormi aussi longtemps au même endroit. Ma fille a planté des graines, pour voir. Elles ont poussé. Elle ne veut plus partir !
+
+== cy_marchand
+[Marchand] Cordes, toiles, figues séchées ! Enfin, les figues… On les cueille en route, et de route, il n'y en a plus.
+[Marchand] Si vous trouvez des figues des canyons dans un coffre, gardez-les bien. Ça remet debout le plus fatigué.
+
+== cy_etal
+[] Un étal de cordes, de poulies et de toiles. Un petit sac vide sent encore la figue.
+
+== cy_fille
+[Fillette] J'ai un jardin ! Personne ne m'avait dit que les graines, ça devenait des plantes si on restait à côté.
+
+== cy_nahia
+[] Une grande tente, avec des coussins et des cartes suspendues à des fils. Une femme au manteau couvert de sable lève les yeux.
+[Nahia] Vous êtes arrivés à pied, et le vent ne vous a pas repoussés. C'est déjà beaucoup.
+[Nahia] Je suis Nahia. Je guide la caravane. Enfin, je la guidais. Un guide qui ne sait plus où aller, c'est juste quelqu'un debout devant.
+[Xavier] Depuis quand le vent tourne-t-il en rond ?
+[Nahia] Depuis la nuit où une silhouette noire est montée dans la Flûte de pierre. C'est là que naît le vent. Il entre dans la montagne, il chante, et il repart sur le monde.
+[Nahia] Il ne chante plus. Quelque chose est coincé dedans.
+[Chaos] Une clé noire. C'est toujours une clé noire.
+[Nahia] La Flûte est fermée, au bout du chemin du sud. Pour l'ouvrir, il faut lui rendre ses trois voix : sonner les deux cloches des couloirs de vent, et faire s'envoler les cerfs-volants dans l'ordre.
+
+== cy_nahia_parle
+[Nahia] La première cloche est au nord de la Mesa basse. La seconde, après la Grande Arche et les Ombres du ravin. Les cerfs-volants sont juste à côté.
+[Nahia] La Flûte est au sud, après les Os géants et la tempête de sable. Et pour les couloirs de vent : n'essayez pas de lutter. Laissez-vous porter.
+
+== cy_carte_vents
+[] Une carte du ciel, avec les routes du vent dessinées à l'encre bleue. La dernière route est un cercle, repassé tant de fois que le papier est troué.
+
+== cy_oren
+[Oren] Doucement avec les ailes ! Je suis Oren. Tous les cerfs-volants que vous voyez dehors, c'est moi.
+[Oren] Il y en a quatre que je n'ai pas faits : ceux du Champ. Ils sont plus vieux que la caravane. Ils s'envolent toujours dans le même ordre, et la pierre gravée dit lequel. Il faut réfléchir un peu.
+[Oren] Servez-vous dans le coffre. J'ai trop de figues et plus assez de route.
+
+== cy_grand_cerf
+[] Un cerf-volant immense, encore sans toile. Sur le bois, Oren a écrit : « Pour le jour du départ ».
+
+== cy_coffre
+[] Une Figue des canyons : sucrée, un peu poussiéreuse, et étonnamment revigorante.
+
+== cy_ravin
+[] Le Ravin de l'Écho. Le moindre bruit revient trois fois.
+[Léo] OHÉ !
+[] « Ohé… ohé… ohé… »
+[Chaos] Il y en a déjà un de trop, et maintenant il y en a quatre.
+
+== cy_note_vent_1
+[] Une pierre gravée : « Le vent ne fait pas de détour pour toi. Regarde où va chaque souffle avant d'y poser le pied. »
+
+== cy_note_vent_2
+[] Une pierre gravée : « Deux girouettes commandent les vents couchés. Celle-ci les envoie vers l'est. L'autre les envoie vers l'ouest. »
+
+== cy_gir_est
+[] La girouette grince et se tourne vers l'est. Les vents suivent.
+
+== cy_gir_ouest
+[] La girouette grince et se tourne vers l'ouest. Les vents suivent.
+
+== cy_cloche_ok
+[] La cloche sonne, une note grave et longue. Le vent l'attrape et l'emporte vers le sud.
+[] Très loin, dans la montagne, quelque chose répond.
+
+== cy_grotte
+[] Une grotte tiède. Au fond, un foyer de pierre, avec des braises presque mortes.
+[Léo] Elles tiennent encore ! Tenez bon, les filles, j'arrive.
+[Élina] Il parle aux braises.
+[Soren] Laisse. Ça marche.
+
+== cy_feu_ok
+[] Les braises rougissent, puis une grande flamme claire monte. Toute la grotte se réchauffe.
+[Léo] Voilà. Personne ne devrait s'éteindre tout seul dans un coin.
+
+== cy_source_ok
+[] Élina soigne la source. L'eau remonte entre les pierres, claire et fraîche, et les herbes se redressent.
+[Élina] Elle n'était pas à sec. Elle avait juste du sable dans la gorge.
+
+== cy_berger
+[Berger] Mes chèvres connaissaient cette oasis avant moi. Elles me suivent, mais c'est moi qui les suis, si vous voyez ce que je veux dire.
+[Seth] Pas du tout, mais j'aime beaucoup.
+
+== cy_roc_ok
+[] Soren frappe la roche violette. Elle se fend de haut en bas, et le pont vers l'est se déplie tout seul.
+[Soren] Elle n'était pas d'ici, celle-là. La roche d'ici, elle est honnête.
+
+== cy_falaises
+[] Deux falaises qui se font face, exactement pareilles. Entre elles, le vide.
+[Kaël] Même forme, même hauteur. Pour un portail, c'est l'idéal.
+
+== cy_ombre_ok
+[] Une ombre est restée coincée entre deux rochers. Noam s'assoit à côté d'elle et attend. Au bout d'un moment, elle s'en va, plus légère.
+[Noam] Le vent l'avait séparée de quelqu'un. Je lui ai dit que ça pouvait se retrouver.
+[Chaos] …Oui. Ça peut.
+
+== cy_regle_cerfs
+[] Une pierre gravée : « Quatre cerfs-volants s'envolent, un par un. »
+[] « Le rouge part avant tous les autres. Le jaune attend qu'il ne reste que lui. Le vert suit le rouge de près. »
+
+== cy_cerf_bleu
+[] Un vieux cerf-volant bleu, posé sur la roche.
+
+== cy_cerf_rouge
+[] Un vieux cerf-volant rouge, posé sur la roche.
+
+== cy_cerf_jaune
+[] Un vieux cerf-volant jaune, posé sur la roche.
+
+== cy_cerf_vert
+[] Un vieux cerf-volant vert, posé sur la roche.
+
+== cy_cerfs_ok
+[] Le rouge, le vert, le bleu, le jaune. Un par un, les cerfs-volants montent dans le ciel et se mettent à chanter dans le vent.
+[Léo] J'en veux un.
+[] Dans la falaise, une petite porte s'est ouverte.
+
+== cy_cerfs_erreur
+[] Le cerf-volant retombe mollement. Ce n'était pas son tour.
+
+== cy_geants
+[] Des côtes de pierre blanche sortent du sable, plus hautes que des maisons.
+[Soren] C'était quoi, ça ?
+[Seth] Quelque chose de très grand, qui n'a jamais fait de mal à personne. Regarde : les oiseaux y font leur nid.
+
+== cy_nid
+[] Un nid grand comme un lit, tapissé de bouts de toile et de ficelle. C'est donc là que finissaient les cerfs-volants perdus.
+
+== cy_coffre_nid
+[] Au milieu du nid, un coffre. L'oiseau devait trouver qu'il brillait. À l'intérieur : une Figue des canyons.
+
+== cy_egide_ok
+[] Le mur de sable s'abat sur le groupe. Elior lève son bouclier et ne bouge plus. Le sable hurle, passe, et s'éloigne.
+[Elior] Tout le monde est là ?
+[Xavier] Tout le monde est là.
+[Elior] Alors on continue.
+
+== cy_provoc_ok
+[] Seth se met à danser devant la sentinelle de pierre. Elle le regarde. Elle le suit. Elle tombe dans le ravin.
+[Seth] Elle n'avait pas le sens du rythme.
+
+== cy_pied
+[] Une montagne percée de centaines de trous, comme une flûte posée debout. Aucun son n'en sort.
+[Élina] C'est triste, une flûte qui se tait.
+[Chaos] La clé est dedans. Je la sens d'ici.
+
+== cy_porte_flute
+[] Une borne gravée de trois signes : deux cloches et un cerf-volant.
+[] Quand les deux cloches ont sonné et que les cerfs-volants se sont envolés, les trois signes s'allument.
+
+== cy_flute_ouverte
+[] Les trois signes s'allument. Un pont se déroule jusqu'à la montagne, planche après planche.
+[Xavier] C'est la dernière montée. Restez groupés.
+
+== cy_flute
+[] L'intérieur de la Flûte de pierre. Chaque pas résonne, chaque souffle devient une note.
+[Kaël] Si quelqu'un éternue, on aura un concert.
+
+== cy_tuyaux
+[] Le vent traverse la salle d'un bord à l'autre. Un souffle à l'aller, un souffle au retour.
+[Noam] On se laisse porter, elle a dit.
+
+== cy_anti
+[] En haut d'un pilier, une forme noire ouvre deux ailes immenses. Ses yeux sont violets.
+[Seth] Un vautour. Ce n'est pas très encourageant, comme accueil.
+
+== cy_vautour_vaincu
+[] Le Vautour noir retombe en plumes de fumée violette. Le vent les emporte. Le passage est libre.
+
+== cy_coeur
+[] Le Cœur de la Flûte. Tous les vents du canyon arrivent ici, et aucun ne repart. Au centre, une clé noire est enfoncée dans la pierre.
+[] L'air se met à tourner, de plus en plus vite, de plus en plus sombre.
+[Chaos] Le dernier. Après lui, il n'aura plus rien à mettre entre nous et Léo.
+[Elior] Alors on y va.
+
+== cy_cyclone_vaincu
+[] Le Cyclone d'ombre ralentit, vacille, et se défait en longs rubans violets. Pour la première fois, l'air est immobile.
+
+== cy_cle
+[] Chaos pose la main sur la clé. Il s'arrête une seconde. Puis il la retire d'un coup sec.
+[Chaos] Six.
+[] (Vous obtenez une Clé d'obsidienne.)
+
+== cy_lien_leo
+[Voix de Léo] …La dernière serrure vient de lâcher. Je l'ai entendue d'ici.
+[Chaos] On a les six, Léo. On arrive.
+[Voix de Léo] Je sais. Et lui aussi, il le sait. Il y a du monde dans les couloirs, tout à coup. Beaucoup de monde.
+[Chaos] Tu as peur ?
+[Voix de Léo] Moi ? Je suis parfaitement calme. …Dépêchez-vous quand même.
+
+== cy_vent_libre
+[] Un souffle passe. Puis un autre. La montagne prend une grande respiration, et la Flûte de pierre se remet à chanter.
+[] Dehors, le vent s'échappe des canyons et file droit vers l'horizon.
+
+== cy_coeur_flute
+[] La clé noire est enfoncée dans la pierre. Autour d'elle, le vent se cogne et revient.
+
+== cy_coeur_flute_apres
+[] Il ne reste qu'une petite entaille dans la pierre. Le vent y passe en sifflant, comme s'il se moquait.
+
+== cy_crete
+[] La Crête des vents. D'ici, on voit la caravane se mettre en route : les chariots, les fanions, et des dizaines de cerfs-volants.
+[Nahia] Il part vers l'est. Nous partons vers l'est. C'est aussi simple que ça, et ça m'avait tellement manqué.
+[Milo] Mon cerf-volant ne reviendra plus, alors ?
+[Nahia] Non. Mais nous allons le suivre.
+[Chaos] Les clés… Elles bougent.
+
+== cy_geole
+[] Les six clés quittent leurs mains et se mettent à tourner. La porte de lumière noircit. De l'autre côté, il n'y a plus de monde : juste le vide, et une forteresse noire aux fenêtres violettes.
+[Chaos] La Geôle d'Obsidienne.
+[Élina] C'est immense…
+
+== cy_geole_2
+[Xavier] Il est là-dedans. On va le sortir de là.
+[Chaos] Merci. À tous. Je ne le dirai pas deux fois.
+[Léo] Tu peux le redire ? Je n'ai pas bien entendu.
+[Chaos] Je retire ce que j'ai dit.
+
+== cy_nahia_fin
+[Nahia] Nous avons laissé des vivres pour vous au pied de la crête. Un voyageur ne part jamais les mains vides.
+[Nahia] Bon vent. Chez nous, ce n'est pas une façon de parler.
+
+== cy_milo_fin
+[Milo] Tenez, je vous prête mon nouveau cerf-volant ! …Ah non, il n'y a pas de vent, là où vous allez. Alors je vous le garde.
+
+== cy_porte_suivante
+[] La porte noire mène à la Geôle d'Obsidienne. Les six clés tournent lentement devant elle.
+[] (La Geôle arrivera dans une prochaine version. La partie a été sauvegardée.)

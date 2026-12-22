@@ -1,0 +1,40 @@
+# Chapitre 3 — Monde 6 — Grande Arche : 15. La Grande Arche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Grande Arche ; 14 ; 17
+lieu: Canyons Rouges — Grande Arche
+theme canyon
+exterieur
+ambiance vent
+entree carrefour 1 9 droite
+sortie 0 8 canyons_carrefour grande_arche
+sortie 0 9 canyons_carrefour grande_arche
+entree falaises_jumelles 26 9 gauche
+sortie 27 8 canyons_falaises_jumelles grande_arche
+sortie 27 9 canyons_falaises_jumelles grande_arche
+si roc_cyroc tuile 26 8 =
+si roc_cyroc tuile 25 8 =
+si roc_cyroc tuile 26 9 =
+si roc_cyroc tuile 25 9 =
+roc cyroc 21 7 cy_roc
+si roc_cyroc tuile 21 7 ,
+rencontre 8 6 cy_coyotes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~,A.,~~~~
+~~~~~,,W,.~~~~~~~~~,W.f,~~~~
+~~~,,,f,,,,,a,~~~~f.,,,.,~~~
+~~Ar,,.,,,,,a.,~~~,,,,,,A~~~
+~~,,,A,,,,,,.r,~~~,,,v,,,~~~
+,=:::::::,W,,,,~~,,,,::::~~,
+,==::::::::::::==::::::::~~,
+~~~~,,,A.,,,,a~~,,.,.,f,,,,~
+~~~~,,.,,,,,f~~~W,.,,,,,f,,~
+~~~~,,f,,,,,,~~~,,,,,,,,,,,~
+~~~~,,,,,,,,,~~~,f,a,,,,,~~~
+~~~~~A,,,,a,~~~~~~~~.,W,~~~~
+~~~~~AW,,~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

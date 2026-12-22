@@ -143,7 +143,7 @@ for (x, y) in ((11, 9), (12, 9), (11, 10), (12, 10)):
         "si ancre_7 sortie %d %d sablier_cercle arrivee" % (x, y))
 c[4, 4] = "s"; c[19, 5] = "s"
 c.rect(2, 13, 6, 15, "b"); c.rect(17, 12, 21, 15, "b")
-coffre(c, "cercle", 20, 2, "Ration du rempart")
+coffre(c, "rp_cercle", 20, 2, "Ration du rempart")
 c[7, 10] = ","; c.l("panneau 7 10 vr_borne_lande")
 c.debut.append("au_chargement vr_arrivee")
 c.rect(8, 6, 15, 6, ","); c.rect(11, 2, 12, 8, ",")

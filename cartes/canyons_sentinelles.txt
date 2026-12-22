@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 6 — Sentinelles du vent : 22. Les Sentinelles du vent
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Sentinelles du vent ; 14 ; 17
+lieu: Canyons Rouges — Sentinelles du vent
+theme canyon
+exterieur
+ambiance vent
+entree tempete_sable 14 1 bas
+sortie 13 0 canyons_tempete_sable sentinelles
+sortie 14 0 canyons_tempete_sable sentinelles
+entree pied_flute 26 9 gauche
+sortie 27 8 canyons_pied_flute sentinelles
+sortie 27 9 canyons_pied_flute sentinelles
+si provoc_cypv tuile 26 8 =
+si provoc_cypv tuile 25 8 =
+si provoc_cypv tuile 26 9 =
+si provoc_cypv tuile 25 9 =
+provoc cypv 19 6 cy_provoc
+si provoc_cypv tuile 19 6 ,
+
+== grille
+#############,,#############
+#############::#############
+##########,f,::,############
+#######,A.,,,::,,###########
+#####,,,,,,,,::,,,,#########
+####,.,,,,,,,::,,,,,,a,,,###
+###,,,,.,,,,,::,,,,Z,.,f,,,#
+###,,,,,,,,,,::,,,,,,,,,,,,#
+###,,,.W,,,,,::::::::::::~~,
+####,,.,,,,,,::::::::::::~~,
+#####A,,A.,,,,,,,W,,,,f,,,,#
+#####,,,,,,,.,,.,,,,,,,,,,##
+#####,.,f,,,ra,,,,,,r,,,,###
+#####.,.,,,,,,,,.r,a,,,#####
+#####,,,W,,,a.,f,.,,.,######
+#####,,,,,,,.A,,,,##########
+#######,f,A,,###############
+############################

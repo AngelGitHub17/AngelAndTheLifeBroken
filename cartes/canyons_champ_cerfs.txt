@@ -1,0 +1,38 @@
+# Chapitre 3 — Monde 6 — Champ des cerfs-volants : 18. Le Champ des cerfs-volants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Champ des cerfs-volants ; 13 ; 17
+lieu: Canyons Rouges — Champ des cerfs-volants
+theme canyon
+exterieur
+ambiance vent
+entree ombres_ravin 13 16 haut
+sortie 12 17 canyons_ombres_ravin champ_cerfs
+sortie 13 17 canyons_ombres_ravin champ_cerfs
+panneau 5 6 cy_cerf_bleu
+panneau 10 6 cy_cerf_rouge
+panneau 15 6 cy_cerf_jaune
+panneau 20 6 cy_cerf_vert
+enigme 2413 porte 13 3 ok cy_cerfs_ok erreur cy_cerfs_erreur
+si enigme_canyons_champ_cerfs tuile 13 3 O
+coffre cy_c_cerfs 13 2 cy_coffre Figue des canyons
+panneau 13 8 cy_regle_cerfs
+
+== grille
+##########################
+##########################
+#############c############
+####,,,,,,,##D##,,,,,#####
+###,,,,,.,,,,,,,.,,,,,####
+###,,,,,,,,,,,,,,,,,,,,###
+###f,n,,f,n,f,,n,,,,n,,,##
+###,,,,,,,,,,,,,,.,,,,,,,#
+###.,,,,,,,,,Z,,,a,,,,,a,#
+###,,,,,,,aa::,.,,,f,,,,,#
+###,,,,,,.a,::,,,,a,,,a,,#
+####,,,,,,,,::,,,,,,,,,f##
+####,,,,,,,,::,,,,,,,,####
+#####1#,,#2#::#3#a.#4#####
+#######,,###::###.,#######
+########,,,,::,,,,########
+##########a,::,,.#########
+############,,############

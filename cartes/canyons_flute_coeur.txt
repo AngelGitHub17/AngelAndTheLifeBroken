@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 6 — Cœur de la Flûte : 28. Le Cœur de la Flûte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Cœur de la Flûte ; 14 ; 21
+lieu: Canyons Rouges — Cœur de la Flûte
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_coeur_ev
+entree flute_antichambre 14 20 haut
+sortie 13 21 canyons_flute_antichambre flute_coeur
+sortie 14 21 canyons_flute_antichambre flute_coeur
+si_pas cy_cyclone_vaincu rencontre 14 10 cy_cyclone cy_apres_cyclone
+examiner 14 4 cy_coeur_flute_ev
+
+== grille
+############################
+###########mmmmm############
+##########mlmmmmrm##########
+#########mmmmmmmmmmm########
+########mmmmmm{mmmmml#######
+########mmmrmmmmmmmmmmm#####
+########mmmmmmmmmmmmmmlm####
+######mmmmmmmmmmmmmmmmmmm###
+####mmlmmmmmmmmmrlmmmmrmm###
+###mmmmmmmmmmmmmmmmlmmrmm###
+##rlmrmmmmmmmmmmrmmmmlmmm###
+#mmmrmmlmmmmm::mmmmmmmmmm###
+#mmmrmmmlmmmm::mmmmmmmmmmm##
+#mmmmmmmmmmmm::rmmmmmmlmmm##
+##mmmlmmmmrmm::lmmmmmmmmmm##
+###mmlmmmmmmm::mlmmmmmmmmmm#
+####mmmmmmmmm::mlmmlmmlmmmm#
+#####lmmrmmmm::mmmmmmmmmll##
+######mmrmmlm::mmlmmmmmmmm##
+########mmmmm::######mm#####
+#############::#############
+#############,,#############

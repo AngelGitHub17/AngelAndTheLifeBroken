@@ -1,0 +1,37 @@
+# Chapitre 3 — Monde 6 — Flûte, la spirale : 26. La Flûte de pierre, la spirale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Flûte, la spirale ; 14 ; 19
+lieu: Canyons Rouges — Flûte, la spirale
+theme canyon
+exterieur
+ambiance vent
+entree flute_tuyaux 1 10 droite
+sortie 0 9 canyons_flute_tuyaux flute_spirale
+sortie 0 10 canyons_flute_tuyaux flute_spirale
+entree flute_antichambre 14 1 bas
+sortie 13 0 canyons_flute_antichambre flute_spirale
+sortie 14 0 canyons_flute_antichambre flute_spirale
+rencontre 20 13 cy_mix
+coffre cy_c_spirale 7 5 cy_coffre Figue des canyons
+
+== grille
+#############,,#############
+#############::#############
+########rmmZm::#############
+#######mmmmmm::m############
+######mmmmmmm::mmm##########
+#####Zmcmmmmm::mmrZmmmmrm###
+####mmmmmmmrm::mmmmmmmmmrZm#
+###mmmmmmmmmm::mmrmmmmmmmmm#
+###mmmmmmmmmm::mmmmmmmmmmZm#
+,::::::::::::::mmZmmmmmmmmm#
+,::::::::::::::mmmmmmmmmrmm#
+####mmmmmmrmmmmmmmmZlmmmmmm#
+#####mmmmmmmmmmmmmlmmmmmmm##
+#####mmmmmmmmmmmmmmmmmlmmm##
+######mmmmmmmmmlmmmmmmrmm###
+######mmmmmmmmrmmmmmmmZm####
+######mmmmmmmmmmmmmm########
+######mmmmmmmmmmm###########
+#######mmZmmmmm#############
+############################

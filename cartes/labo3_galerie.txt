@@ -13,7 +13,7 @@ sortie 25 6 labo3_lasers_1 galerie
 sortie 25 7 labo3_lasers_1 galerie
 coffre l3_c_galerie 2 11 l1_coffre_fiole Fiole d'Angel
 rencontre 8 8 enclumes
-rencontre 18 10 braises
+rencontre 18 10 l3_braises
 
 == grille
 ###########,,#############

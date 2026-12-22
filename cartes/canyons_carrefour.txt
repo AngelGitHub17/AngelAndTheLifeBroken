@@ -1,0 +1,46 @@
+# Chapitre 3 — Monde 6 — Carrefour des vents : 4. Le Carrefour des vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Carrefour des vents ; 15 ; 21
+lieu: Canyons Rouges — Carrefour des vents
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_carrefour_ev
+entree ponts_corde 1 11 droite
+sortie 0 10 canyons_ponts_corde carrefour
+sortie 0 11 canyons_ponts_corde carrefour
+entree camp 15 1 bas
+sortie 14 0 canyons_camp carrefour
+sortie 15 0 canyons_camp carrefour
+entree grande_arche 28 11 gauche
+sortie 29 10 canyons_grande_arche carrefour
+sortie 29 11 canyons_grande_arche carrefour
+entree os_geants 15 20 haut
+sortie 14 21 canyons_os_geants carrefour
+sortie 15 21 canyons_os_geants carrefour
+panneau 15 9 cy_poteau
+rencontre 22 15 cy_scorpions
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,::,~~~~~~~~~~~~~
+~~~~~~~~,,,,,,::,,~~~~~~~~~~~~
+~~~~~~~a,,,,.,::,,,~~~~~~~~~~~
+~~~~~,,,,,,,a,::,,W,,~~~~~~~~~
+~~~~Aa,,,,,,,,::,,,,,,,,,a,~~~
+~~~,,,.,r,,,,,::,,r,.,,,,a,,,~
+~~~r,,,,,.,,,,::,,,.,f.,,,,,,~
+~~~,,,,,,,,,,.:G,,,,,,,,,,,,,~
+,==::::::::::::::::::::::::::,
+,===:::::::::::::::::::::::::,
+~~~~~,,,,,,,.,::,,,,,.,,r,,,,~
+~~~~~,,A,,fr,,::,,a,,,,,,,.,~~
+~~~~~,,af,,,.,::,,,,,,,,,,A~~~
+~~~~~r,,,r,,W,::,,,,,,,,,,,~~~
+~~~~~,,,,,,,,.::,,W,,,,,,.~~~~
+~~~~~,,,,,,,,,::,,,,A,r,,~~~~~
+~~~~~,r,,,,,,,::,r,,.,~~~~~~~~
+~~~~~~,,,,,,,,::,~~~~~~~~~~~~~
+~~~~~~~,,A,,,,==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

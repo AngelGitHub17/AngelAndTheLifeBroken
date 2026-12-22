@@ -8,10 +8,10 @@ ambiance lucioles
 entree ombres_marais 22 9 gauche
 sortie 23 8 lucioles_ombres_marais troncs_2
 sortie 23 9 lucioles_ombres_marais troncs_2
-plaques e2 lc_e2_ev
+plaques l2 lc_l2_ev
 sol_rocher m
-si plaques_e2 remplacer 9 !
-si plaques_e2 remplacer 0 m
+si plaques_l2 remplacer 9 !
+si plaques_l2 remplacer 0 m
 panneau 2 2 lc_note_troncs_2
 
 == grille

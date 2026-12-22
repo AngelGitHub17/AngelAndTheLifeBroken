@@ -1,0 +1,33 @@
+# Chapitre 3 — Monde 6 — Flûte, les tuyaux : 25. La Flûte de pierre, les tuyaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Flûte, les tuyaux ; 15 ; 15
+lieu: Canyons Rouges — Flûte, les tuyaux
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_tuyaux_ev
+entree flute_hall 1 8 droite
+sortie 0 7 canyons_flute_hall flute_tuyaux
+sortie 0 8 canyons_flute_hall flute_tuyaux
+entree flute_spirale 28 8 gauche
+sortie 29 7 canyons_flute_spirale flute_tuyaux
+sortie 29 8 canyons_flute_spirale flute_tuyaux
+rencontre 23 10 cy_buses
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~lmmm~~~~~~~~~~~~~~~~~~~~~
+~~~~~mmmmmZ~~~~~~~~~mrmmmmm~~~
+~~~~~mmmmmm~~~~~~~~mmmmmmmr~~~
+~~~~mmrmmmmCCCCCCCmmmmmmmmm~~~
+~~~~mmmmmmm~~~~~~mmmmmmmmmm~~~
+,==:::::mmmm~~~~~mmmmm:::::==,
+,=::::::mmmr~~~~~mmmmm:::::==,
+~~mmmmmmmmmm~~~~~mmmmmmmmmm~~~
+~~mmrrmmmmmmmPPPPPmmmmmmmmm~~~
+~~~rmlZmmmmmm~~~~~~mmmmmmmm~~~
+~~~~mmmmmmmmm~~~~~~~mmmmmm~~~~
+~~~~~mmrmmm~~~~~~~~~Zmmmmm~~~~
+~~~~~~~~~~~~~~~~~~~~~mmm~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

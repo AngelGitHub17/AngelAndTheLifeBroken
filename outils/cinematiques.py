@@ -2660,6 +2660,131 @@ def jungle_vue():
     return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
 
 
+def canyons_vue():
+    """Chapitre 3, monde 6 : les Canyons Rouges, les ponts de corde et la Flûte de pierre (PROPOSITION)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((96, 150, 196), (252, 206, 150), 0, 130), plein)
+    rnd = random.Random(66)
+    t.forme(ellipse_pts(196, 38, 13, 13, 28), (255, 244, 206), contour=None)
+
+    def falaise(pts, haut, strates, pas):
+        """Une falaise en strates : on dessine la silhouette, puis des bandes plus sombres."""
+        t.forme(pts, haut, contour=strates, ep=1.0)
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        def bords(y):
+            c = []
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+                if (y0 <= y < y1) or (y1 <= y < y0):
+                    c.append(x0 + (x1 - x0) * (y - y0) / (y1 - y0))
+            return (min(c), max(c)) if len(c) >= 2 else None
+        y = min(ys) + pas
+        while y < min(max(ys), 192):
+            b = bords(y)
+            if b and b[1] - b[0] > 6:
+                n = max(3, int((b[1] - b[0]) // 12))
+                t.trait([(b[0] + 1 + (b[1] - b[0] - 2) * k / n, y + rnd.uniform(-0.8, 0.8)) for k in range(n + 1)], strates, 1.1)
+            y += pas * rnd.uniform(0.7, 1.3)
+
+    # au loin : des mesas pâles, puis la Flûte de pierre, percée de trous
+    for (x, w, h) in ((-6, 50, 84), (58, 30, 96), (222, 44, 80)):
+        falaise([(x, 140), (x + 5, h), (x + w - 5, h), (x + w, 140)], (226, 156, 122), (208, 132, 102), 9)
+    falaise([(108, 150), (114, 96), (112, 60), (120, 34), (134, 26), (146, 36), (152, 62), (150, 98), (158, 150)],
+            (206, 112, 80), (172, 84, 62), 10)
+    for (x, y, r) in ((130, 44, 4), (122, 60, 3.5), (139, 62, 4.5), (128, 80, 4), (143, 84, 3), (120, 98, 3), (136, 104, 4.5)):
+        t.forme(ellipse_pts(x, y, r, r * 1.2, 16), (74, 28, 30), contour=(240, 150, 104), ep=0.8)
+    # le ravin, puis les deux falaises du premier plan
+    t.forme([(0, 140), (W, 140), (W, H), (0, H)], (112, 44, 38), contour=None)
+    t.poser(t.couche_degrade((150, 66, 50), (48, 16, 20), 140, H), t.masque([(0, 140), (W, 140), (W, H), (0, H)])
+            if hasattr(t, "masque") else Image.new("L", t.img.size, 0))
+    falaise([(0, 192), (0, 112), (40, 108), (74, 116), (82, 132), (76, 160), (84, 192)], (196, 84, 56), (150, 54, 42), 8)
+    falaise([(W, 192), (W, 104), (214, 106), (184, 118), (176, 136), (184, 164), (174, 192)], (196, 84, 56), (150, 54, 42), 8)
+    t.trait([(0, 112), (40, 108), (74, 116)], (250, 172, 118), 1.6)
+    t.trait([(W, 104), (214, 106), (184, 118)], (250, 172, 118), 1.6)
+    # le pont de corde
+    def corde(y0, creux):
+        return [(74 + 110 * k / 22, y0 + 2 * k / 22 + creux * 4 * (k / 22) * (1 - k / 22)) for k in range(23)]
+    bas, haut = corde(117, 13), corde(108, 13)
+    for a, b in zip(bas, haut):
+        t.trait([a, b], (120, 90, 60), 0.6)
+    for (x, y) in bas:
+        t.trait([(x - 2.2, y), (x + 2.2, y + 0.2)], (150, 104, 62), 2.4)
+    t.trait(haut, (226, 200, 160), 0.9)
+    # tentes et cerfs-volants
+    for (x, y, k) in ((14, 111, 1.0), (40, 109, 1.2)):
+        t.forme([(x - 9 * k, y), (x, y - 15 * k), (x + 9 * k, y)], (240, 226, 200), contour=(110, 50, 40), ep=0.9)
+        t.forme([(x - 4.5 * k, y), (x, y - 15 * k), (x + 1 * k, y)], (200, 60, 56), contour=None)
+    for (x, y, c1, c2, px) in ((60, 34, (214, 60, 60), (246, 200, 84), 40), (90, 20, (70, 130, 210), (240, 240, 250), 42),
+                               (30, 52, (90, 170, 90), (246, 200, 84), 14)):
+        t.trait([(px, 94), ((x + px) / 2 + 5, (y + 94) / 2 + 8), (x, y + 8)], (250, 240, 220), 0.4)
+        t.forme([(x, y - 9), (x + 6, y), (x, y + 9), (x - 6, y)], c1, contour=(90, 40, 40), ep=0.6)
+        t.forme([(x, y - 9), (x + 6, y), (x, y)], c2, contour=None)
+        t.forme([(x, y + 9), (x - 6, y), (x, y)], c2, contour=None)
+        t.trait([(x, y + 9), (x + 3, y + 13), (x - 1, y + 17), (x + 3, y + 21)], c1, 0.9)
+    # le vent qui tourne en rond
+    for (cx, cy, r) in ((178, 74, 17), (178, 74, 11), (74, 74, 9)):
+        t.trait([(cx + r * math.cos(a / 10), cy + 0.42 * r * math.sin(a / 10)) for a in range(4, 56)], (255, 250, 240), 0.9)
+    vignette(t, 0.22)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def geole_vue():
+    """Chapitre 3 : les six clés tournent devant la Geôle d'Obsidienne, dans le vide (nom validé ;
+    aspect de la forteresse : PROPOSITION, noire et violette)."""
+    W = 256
+    sc = Scene(W, 4)
+    t = sc.t
+    plein = Image.new("L", t.img.size, 255)
+    t.poser(t.couche_degrade((6, 4, 14), (44, 20, 70), 0, H), plein)
+    rnd = random.Random(6)
+    for _ in range(46):
+        x, y = rnd.randint(0, W), rnd.randint(0, H)
+        t.forme(ellipse_pts(x, y, 0.6, 0.6, 6), (150, 130, 190), contour=None)
+    NOIR, ARETE = (18, 14, 28), (108, 78, 156)
+    # le rocher d'obsidienne qui flotte
+    t.forme([(40, 128), (216, 128), (196, 146), (170, 154), (150, 176), (130, 190), (112, 172), (84, 156), (58, 146)],
+            (26, 20, 40), contour=ARETE, ep=1.0)
+    for a, b in (((84, 130), (112, 170)), ((150, 130), (132, 186)), ((186, 130), (152, 172))):
+        t.trait([a, b], (60, 44, 92), 0.8)
+    # tours, du fond vers l'avant
+    def tour(x, w, h, base=130):
+        t.forme([(x, base), (x, h + 8), (x + w / 2, h - 12), (x + w, h + 8), (x + w, base)], NOIR, contour=ARETE, ep=1.0)
+        t.forme([(x + w * 0.62, base), (x + w * 0.62, h + 2), (x + w, h + 8), (x + w, base)], (30, 24, 46), contour=None)
+        for y in range(int(h + 16), base - 8, 15):
+            f = t.forme([(x + w / 2 - 1.6, y + 6), (x + w / 2 - 1.6, y + 1), (x + w / 2, y - 1.5), (x + w / 2 + 1.6, y + 1),
+                         (x + w / 2 + 1.6, y + 6)], (196, 110, 255), contour=None)
+            sc.marquer_lueur(f.filter(ImageFilter.MaxFilter(3)))
+    for a in ((66, 20, 74), (170, 20, 70), (92, 22, 48), (142, 22, 52), (114, 28, 22)):
+        tour(*a)
+    for x in (48, 188):
+        tour(x, 16, 96)
+    t.forme([(52, 130), (52, 112), (204, 112), (204, 130)], NOIR, contour=ARETE, ep=1.0)
+    for x in range(54, 202, 10):
+        t.forme([(x, 112), (x, 107), (x + 5, 107), (x + 5, 112)], NOIR, contour=ARETE, ep=0.6)
+    porte = t.forme([(118, 130), (118, 118), (128, 110), (138, 118), (138, 130)], (120, 50, 180), contour=(214, 150, 255), ep=1.0)
+    sc.marquer_lueur(porte)
+    # les six clés, en cercle
+    for k in range(6):
+        a = -math.pi / 2 + k * math.pi / 3
+        x, y = 128 + 104 * math.cos(a), 92 + 76 * math.sin(a)
+        m = t.forme(ellipse_pts(x, y - 6, 4, 4, 14), (12, 8, 20), contour=(206, 160, 255), ep=1.2)
+        t.forme(ellipse_pts(x, y - 6, 1.6, 1.6, 8), (70, 40, 110), contour=None)
+        t.trait([(x, y - 2), (x, y + 9)], (206, 160, 255), 2.6)
+        t.trait([(x, y - 2), (x, y + 9)], (12, 8, 20), 1.2)
+        t.trait([(x, y + 5), (x + 3.5, y + 5)], (206, 160, 255), 1.2)
+        t.trait([(x, y + 8.5), (x + 3.5, y + 8.5)], (206, 160, 255), 1.2)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(5)))
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("canyons_vue", canyons_vue, "Chapitre 3, monde 6 : les Canyons Rouges (PROPOSITION)"),
+    ("geole_vue", geole_vue, "Chapitre 3 : la Geôle d'Obsidienne et ses six clés (aspect : PROPOSITION)"),
+]
+
 CINEMATIQUES += [
     ("jungle_vue", jungle_vue, "Chapitre 3, monde 5 : la jungle qui se fane (PROPOSITION)"),
 ]

@@ -11,7 +11,7 @@ sortie 12 17 chateau_salle_echos bibliotheque
 panneau 2 4 nx_livre_regles
 panneau 14 8 nx_livre_liberte
 panneau 2 12 nx_livre_dechire
-coffre biblio1 22 15 nx_coffre_plume Plume de vent
+coffre ch_biblio1 22 15 nx_coffre_plume Plume de vent
 
 == grille
 ########################

@@ -18,6 +18,7 @@ void exploration_fin_dialogue(int etiquette);
 bool exploration_ennemi_vaincu(void);   // true : un événement de la carte prend la suite
 void exploration_apres_victoire(void);
 void exploration_regler_combat(void);
+void exploration_fond_combat(void);   // v0.41 : décor du combat, selon le lieu
 void exploration_apres_fuite(void);
 int exploration_groupe_complet(Personnage *out, int max);   // chef + groupe   // nom et points de vie de l'adversaire de la carte
 bool exploration_charger_sauvegarde(void);   // « Continuer » au menu principal

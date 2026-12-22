@@ -15,7 +15,7 @@ brasero l3f2 19 5 l3_feu
 si brasero_l3f2 tuile 19 5 >
 brasero l3f3 11 11 l3_feu
 si brasero_l3f3 tuile 11 11 >
-rencontre 18 11 braises
+rencontre 18 11 l3_braises
 
 == grille
 ########################

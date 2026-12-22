@@ -213,6 +213,12 @@ static int pont_tuile(int x, int y, int t_h, int t_v, int t_lh, int t_lv)
 #undef EQ
 }
 
+// v0.41 : un objet entouré de sol dallé (« m ») se dessine posé sur ce sol
+static bool sur_dalle(int x, int y)
+{
+    return case_de(x - 1, y) == 'm' || case_de(x + 1, y) == 'm' || case_de(x, y - 1) == 'm' || case_de(x, y + 1) == 'm';
+}
+
 static bool est_mur(char c)
 {
     // w : faux mur ; j : fenêtre ; J : tableau noir
@@ -277,6 +283,42 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_CANYON) {        // v0.41 : les Canyons Rouges (chapitre 3, monde 6)
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=' && !strchr("NRCP", h)) return T_D_BORD;
+            return variante(x, y, 3) ? T_D_RAVIN_1 : T_D_RAVIN_2;
+        }
+        case ',': return variante(x, y, 4) ? T_D_SOL_1 : T_D_SOL_2;
+        case '.': case 'f': return T_D_CAILLOUX;
+        case ':': return T_D_PISTE;
+        case '=': return pont_tuile(x, y, T_D_PONT, T_D_PONT_V, T_D_PONT_LH, T_D_PONT_LV);
+        case 'm': return T_D_DALLE;
+        case 'N': return T_D_VENT_N;      // couloirs de vent (voir vent_en)
+        case 'R': return T_D_VENT_S;
+        case 'C': return T_D_VENT_E;
+        case 'P': return T_D_VENT_O;
+        case 'A': return T_D_CACTUS;
+        case 'a': return T_D_HERBES;
+        case 'r': return sur_dalle(x, y) ? T_D_ROCHER_M : T_D_ROCHER;
+        case 'h': return T_D_TENTE;
+        case 'l': return sur_dalle(x, y) ? T_D_FANION_M : T_D_FANION;
+        case '{': return sur_dalle(x, y) ? T_D_SOCLE_M : T_D_SOCLE;
+        case '}': return sur_dalle(x, y) ? T_D_ETAL_M : T_D_ETAL;
+        case 'p': return sur_dalle(x, y) ? T_D_CHARIOT_M : T_D_CHARIOT;
+        case 'n': return sur_dalle(x, y) ? T_D_CERF_VOLANT_M : T_D_CERF_VOLANT;
+        case 'G': return sur_dalle(x, y) ? T_D_GIROUETTE_M : T_D_GIROUETTE;
+        case 'W': return sur_dalle(x, y) ? T_D_OS_M : T_D_OS;
+        case 'Z': return sur_dalle(x, y) ? T_D_TOTEM_M : T_D_TOTEM;
+        case 'v': return T_D_VIOLET;
+        case '<': return T_D_CLOCHE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_D_MUR_DESSUS : T_D_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_JUNGLE) {        // v0.40 : la Jungle des Titans (chapitre 3, monde 5)
         switch (c) {
         case '~': {
@@ -293,14 +335,14 @@ static int bloc_a(int x, int y)
         case 'a': return T_I_FOUGERE;
         case 'r': return T_I_ROCHER;
         case 'h': return T_I_HUTTE;
-        case 'l': return T_I_TORCHE;
+        case 'l': return sur_dalle(x, y) ? T_I_TORCHE_M : T_I_TORCHE;
         case '{': return T_I_SOCLE;
         case '}': return T_I_ETAL;
         case 'p': return T_I_TETE;
         case 'n': return T_I_FLEUR;
-        case 'G': return T_I_COLONNE;
+        case 'G': return sur_dalle(x, y) ? T_I_COLONNE_M : T_I_COLONNE;
         case 'W': return T_I_BUISSON;
-        case 'Z': return T_I_STATUE;
+        case 'Z': return sur_dalle(x, y) ? T_I_STATUE_M : T_I_STATUE;
         case 'v': return T_I_VIOLET;
         case '<': return T_I_FRESQUE;
         case '0': return T_I_BLOC;
@@ -328,14 +370,14 @@ static int bloc_a(int x, int y)
         case 'a': return T_L_ROSEAUX;
         case 'r': return T_L_SOUCHE;
         case 'h': return T_L_CABANE;
-        case 'l': return T_L_LANTERNE;
+        case 'l': return sur_dalle(x, y) ? T_L_LANTERNE_M : T_L_LANTERNE;
         case '{': return T_L_SOCLE;
         case '}': return T_L_ETAL;
         case 'p': return T_L_BARQUE;
         case 'n': return T_L_NENUPHAR;
-        case 'G': return T_L_CHAMPI;
+        case 'G': return sur_dalle(x, y) ? T_L_CHAMPI_M : T_L_CHAMPI;
         case 'W': return T_L_LUCIOLES;
-        case 'Z': return T_L_TOTEM;
+        case 'Z': return sur_dalle(x, y) ? T_L_TOTEM_M : T_L_TOTEM;
         case 'v': return T_L_VIOLET;
         case '<': return T_L_LANTERNE_PIERRE;
         case '0': return T_L_TRONC;
@@ -359,18 +401,18 @@ static int bloc_a(int x, int y)
         case ':': return T_H_RAIL;
         case '=': return pont_tuile(x, y, T_H_PASSERELLE, T_H_PASSERELLE_V, T_H_PASSERELLE_LH, T_H_PASSERELLE_LV);
         case 'm': return T_H_PARQUET;
-        case 'A': return T_H_ENGRENAGE;
+        case 'A': return sur_dalle(x, y) ? T_H_ENGRENAGE_M : T_H_ENGRENAGE;
         case 'a': return T_H_TUYAUX;
         case 'r': return T_H_CAISSE_DECOR;
         case 'h': return T_H_ATELIER;
-        case 'l': return T_H_LAMPADAIRE;
+        case 'l': return sur_dalle(x, y) ? T_H_LAMPADAIRE_M : T_H_LAMPADAIRE;
         case '{': return T_H_CHAUDIERE;
         case '}': return T_H_ETABLI;
         case 'p': return T_H_AUTOMATE;
         case 'n': return T_H_EVENT;
-        case 'G': return T_H_PENDULE;
+        case 'G': return sur_dalle(x, y) ? T_H_PENDULE_M : T_H_PENDULE;
         case 'W': return T_H_RESSORT;
-        case 'Z': return T_H_STATUE;
+        case 'Z': return sur_dalle(x, y) ? T_H_STATUE_M : T_H_STATUE;
         case 'v': return T_H_VIOLET;
         case '<': return T_H_CADRAN;
         case '0': return T_H_CAISSE;
@@ -398,14 +440,14 @@ static int bloc_a(int x, int y)
         case 'a': return T_W_SAPIN_PETIT;
         case 'r': return T_W_ROCHER;
         case 'h': return T_W_CHALET;
-        case 'l': return T_W_LANTERNE;
+        case 'l': return sur_dalle(x, y) ? T_W_LANTERNE_M : T_W_LANTERNE;
         case '{': return T_W_SOCLE;
         case '}': return T_W_ETAL;
         case 'p': return T_W_TRAINEAU;
         case 'n': return T_W_CAIRN;
-        case 'G': return T_W_GLACON;
+        case 'G': return sur_dalle(x, y) ? T_W_GLACON_M : T_W_GLACON;
         case 'W': return T_W_BUISSON;
-        case 'Z': return T_W_STATUE;
+        case 'Z': return sur_dalle(x, y) ? T_W_STATUE_M : T_W_STATUE;
         case 'v': return T_W_VIOLET;
         case '<': return T_W_TOTEM;
         case '0': return T_W_BLOC;
@@ -429,18 +471,18 @@ static int bloc_a(int x, int y)
         case ':': return T_Q_CHEMIN;
         case '=': return pont_tuile(x, y, T_Q_PONT, T_Q_PONT_V, T_Q_PONT_LH, T_Q_PONT_LV);
         case 'm': return T_Q_DALLE;
-        case 'A': return T_Q_CORAIL;
+        case 'A': return sur_dalle(x, y) ? T_Q_CORAIL_M : T_Q_CORAIL;
         case 'a': return T_Q_ALGUE;
         case 'r': return T_Q_ROCHER;
         case 'h': return T_Q_MAISON;
-        case 'l': return T_Q_MEDUSE;
+        case 'l': return sur_dalle(x, y) ? T_Q_MEDUSE_M : T_Q_MEDUSE;
         case '{': return T_Q_SOCLE;
         case '}': return T_Q_ETAL;
         case 'p': return T_Q_EPAVE;
         case 'n': return T_Q_BULLES;
         case 'G': return T_Q_ANCRE;
         case 'W': return T_Q_OURSIN;
-        case 'Z': return T_Q_STATUE;
+        case 'Z': return sur_dalle(x, y) ? T_Q_STATUE_M : T_Q_STATUE;
         case 'v': return T_Q_VIOLET;
         case '<': return T_Q_CONQUE;
         case '0': return T_Q_PERLE;
@@ -1139,7 +1181,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_JUNGLE && ch == '~') c = COUL(50, 110, 170);                      // v0.40 : la rivière
+    if (carte.theme == THEME_CANYON && ch == '~') c = COUL(60, 24, 24);                        // v0.41 : le ravin
+    else if (carte.theme == THEME_CANYON && strchr("NRCP", ch)) c = COUL(150, 210, 245);       // v0.41 : le vent
+    else if (carte.theme == THEME_JUNGLE && ch == '~') c = COUL(50, 110, 170);                      // v0.40 : la rivière
     else if (carte.theme == THEME_JUNGLE && (ch == '0' || ch == '!')) c = COUL(200, 190, 160);
     else if (carte.theme == THEME_LUCIOLES && ch == '~') c = COUL(20, 50, 50);                      // v0.39 : le marais
     else if (carte.theme == THEME_LUCIOLES && (ch == '0' || ch == '!')) c = COUL(200, 150, 90);
@@ -1693,6 +1737,8 @@ static void ambiance_choisir(void)
         lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (carte.theme == THEME_ETOILES) {
         lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
+    } else if (carte.theme == THEME_CANYON && carte.exterieur && !drapeau("cy_fini")) {
+        lumiere_lieu(225, 200, 180);                                // v0.41 : la poussière que le vent fait tourner
     } else if (carte.theme == THEME_JUNGLE && carte.exterieur && !drapeau("jg_fini")) {
         lumiere_lieu(200, 190, 170);                                // v0.40 : la jungle qui se fane
     } else if (carte.theme == THEME_LUCIOLES && carte.exterieur && !drapeau("lc_fini")) {
@@ -1763,6 +1809,10 @@ static void ambiance_maj(void)
                 p->y = (cam_y - 8) << 8;
                 p->vx = amb_hasard(40) - 20; p->vy = 60 + amb_hasard(50); p->vie = 400;
                 break;
+            case AMB_VENT:                                     // v0.41 : poussière emportée par le vent
+                p->x = (cam_x - 8) << 8;
+                p->vx = 420 + amb_hasard(300); p->vy = amb_hasard(60) - 30; p->vie = 300;
+                break;
             }
             continue;
         }
@@ -1789,7 +1839,7 @@ static void ambiance_maj(void)
             continue;
         }
         static const int IMG[] = { 0, 0, PART_IMG_POUSSIERE, PART_IMG_LUCIOLE, PART_IMG_PETALE,
-                                   PART_IMG_AME, PART_IMG_POUSSIERE };
+                                   PART_IMG_AME, PART_IMG_POUSSIERE, PART_IMG_POUSSIERE };
         bulle(PART_ID + i, sx, sy, IMG[amb_type]);
     }
 }
@@ -2322,6 +2372,36 @@ int exploration_groupe_complet(Personnage *out, int max)
     return n;
 }
 
+// v0.41 : le combat se joue dans une petite arène faite avec les tuiles du lieu (avant, c'était
+// toujours le mur de la prison). On remplace un instant la grille pour profiter de bloc_a.
+void exploration_fond_combat(void)
+{
+    static char vraie[CARTE_MAX][CARTE_MAX + 1];
+    _Static_assert(sizeof(vraie) == sizeof(carte.grille), "taille de la grille");
+    char sol = case_de(joueur.gx, joueur.gy);
+    if (!strchr(",.mM", sol)) sol = ',';
+    int w = carte.w, h = carte.h;
+    memcpy(vraie, carte.grille, sizeof(vraie));
+    carte.w = 16; carte.h = 12;
+    for (int y = 0; y < 12; y++)
+        for (int x = 0; x < 16; x++)
+            carte.grille[y][x] = y < 3 ? '#' : sol;
+    if (carte.theme >= THEME_ARCHIPEL) {          // un peu de décor au fond et sur les bords
+        char a = sol == 'm' ? 'l' : 'A', r = sol == 'm' ? 'l' : 'r';
+        carte.grille[3][0] = carte.grille[3][15] = a;
+        carte.grille[3][5] = r;
+        carte.grille[3][10] = sol == 'm' ? 'l' : 'a';
+        if (sol != 'm') { carte.grille[4][15] = r; carte.grille[11][0] = 'a'; }
+    }
+    decors_banque(carte.theme);
+    camera(0, 0);
+    for (int y = 0; y < 12; y++)
+        for (int x = 0; x < 16; x++)
+            bloc_poser(x, y, bloc_a(x, y));
+    memcpy(carte.grille, vraie, sizeof(vraie));
+    carte.w = w; carte.h = h;
+}
+
 void exploration_regler_combat(void)
 {
     combat_regler(carte.ennemi_nom, carte.ennemi_pv);
@@ -2416,6 +2496,35 @@ static bool essayer_pas(Direction d)
     return false;
 }
 
+// v0.41 : Canyons Rouges — couloirs de vent. Sur une case N, R, C ou P (haut, bas, droite,
+// gauche), le vent porte le joueur dans cette direction, même au-dessus du vide, jusqu'à ce
+// qu'il se repose sur une case sans vent (ou qu'un obstacle l'arrête).
+static int vent_en(int x, int y)
+{
+    if (carte.theme != THEME_CANYON) return -1;
+    switch (case_de(x, y)) {
+    case 'N': return HAUT;
+    case 'R': return BAS;
+    case 'C': return DROITE;
+    case 'P': return GAUCHE;
+    }
+    return -1;
+}
+
+static bool vent_porte(void)
+{
+    int d = vent_en(joueur.gx, joueur.gy), x, y;
+    if (d < 0) return false;
+    voisin(joueur.gx, joueur.gy, (Direction)d, &x, &y);
+    if (bloquant(x, y)) return false;
+    if (chemin.actif) {
+        chemin.actif = false;
+        if (chemin.nb > 0) mini_case(chemin.x[chemin.nb - 1], chemin.y[chemin.nb - 1]);
+    }
+    essayer_pas((Direction)d);
+    return true;
+}
+
 static Direction direction_vers(int x, int y, int nx, int ny)
 {
     if (ny < y) return HAUT;
@@ -2454,6 +2563,8 @@ static bool calculer_chemin(int cx, int cy, bool adjacent)
             if (nx < 0 || ny < 0 || nx >= W || ny >= carte.h) continue;
             int n = ny * W + nx;
             if (precedent[n] != -2 || bloquant(nx, ny)) continue;
+            if (!(nx == cx && ny == cy) && vent_en(nx, ny) >= 0)
+                continue;   // v0.41 : on n'entre dans le vent que si on le touche
             if (!(nx == cx && ny == cy) && sortie_en(nx, ny))
                 continue;   // v0.20 : le chemin automatique ne passe jamais par une sortie (cercles !)
             precedent[n] = c;
@@ -2522,6 +2633,8 @@ static void toucher_mini_carte(int tx, int ty)
         chemin.indice = 0;
         chemin.actif = true;
     } else if (!calculer_chemin(chemin.cible_x, chemin.cible_y, adjacent)) {
+        if (carte.theme == THEME_CANYON && chemin.but == BUT_ALLER && !bloquant(cx, cy))
+            toast("Touche le vent pour te laisser porter");
         return;
     }
     if (chemin.nb > 0)
@@ -3082,7 +3195,8 @@ ResultatExplo exploration_maj(void)
         script_maj();
     } else if (!dialogue_actif() && !panneau_infos) {
         u32 k = entrees.maintenues;
-        if (entrees.appuis & KEY_A) agir();
+        if (vent_porte()) ;                    // v0.41 : le vent décide
+        else if (entrees.appuis & KEY_A) agir();
         else if (k & KEY_UP) combat = essayer_pas(HAUT);
         else if (k & KEY_DOWN) combat = essayer_pas(BAS);
         else if (k & KEY_LEFT) combat = essayer_pas(GAUCHE);

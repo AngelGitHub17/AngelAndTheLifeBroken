@@ -1,0 +1,49 @@
+# Chapitre 3 — Monde 6 — Haltevent : 5. Haltevent, le camp
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Haltevent ; 15 ; 21
+lieu: Canyons Rouges — Haltevent
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_camp_ev
+entree carrefour 15 20 haut
+sortie 14 21 canyons_carrefour camp
+sortie 15 21 canyons_carrefour camp
+entree tentes 1 11 droite
+sortie 0 10 canyons_tentes camp
+sortie 0 11 canyons_tentes camp
+entree marche 28 11 gauche
+sortie 29 10 canyons_marche camp
+sortie 29 11 canyons_marche camp
+entree tente_nahia 15 1 bas
+sortie 14 0 canyons_tente_nahia camp
+sortie 15 0 canyons_tente_nahia camp
+panneau 15 10 cy_mat
+panneau 11 7 cy_chariot
+pnj milo P_HABITANT 12 12 droite parler cy_milo
+pnj doyenne P_HABITANT 19 9 bas parler cy_doyenne
+pnj eclaireur P_HABITANT 9 11 droite parler cy_eclaireur
+
+== grille
+##############,,##############
+##############::##############
+##############::######,#######
+##############::#,,,,a,,,a####
+#######,,,,,,,::,,,,,,,,..,###
+######,,,,,f,,::f,,,,,,,,,,###
+#####,,,.,,,,,::,,,,.,h,,l,###
+####,,h,,,,p,,::,,,,,,,,,l,###
+###,f,,,,.,,,.::,,,,,,,,,,,###
+##,,,,,,,.,,,,::,,,,,a,,,,,###
+,::::::::::::::n:::::::::::::,
+,::::::::::::::::::::::::::::,
+#,,,,,,,,,,,,,::n,,,.f,,,,,###
+#a.,,,.,,,,,,,::,,f,,,,.,,,###
+##,,,,,,,,,,,,::,,,,,,,,,.,###
+####.,,h,,,,,,::,,,,.,h,,,,###
+########,,a,,,::,,p,,,,,,,####
+##########,,,,::,,,n,,,,,#####
+##########,,,,::,,,,,,,,######
+###########,,,::,,,f,n########
+############.,::,,,,,#########
+##############,,##############

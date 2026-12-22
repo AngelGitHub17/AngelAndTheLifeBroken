@@ -299,9 +299,9 @@ sortie 31 13 sources_pres village
 sortie 31 14 sources_pres village
 sortie 15 0 sources_bois village
 sortie 16 0 sources_bois village
-sortie 5 5 sources_maison_ondine village
-sortie 25 5 sources_infirmerie village
-sortie 5 20 sources_auberge village
+sortie 5 5 sources_maison_ondine dehors
+sortie 25 5 sources_infirmerie dehors
+sortie 5 20 sources_auberge dehors
 %s
 si sources_rendues remplacer ; ~
 si sources_rendues tuile 9 13 ?
@@ -513,8 +513,8 @@ sortie 0 14 sources_pres lac
 si sources_rendues remplacer ; ~
 pnj ernest P_HABITANT 5 11 bas evenement sr_ernest_ev
 examiner 3 7 sr_stele_lac_ev
-coffre lac_ile 16 13 sr_coffre_lac_ile Champignon doré
-coffre lac_rive 2 18 sr_coffre_lac_rive Eau de source
+coffre sr_lac_ile 16 13 sr_coffre_lac_ile Champignon doré
+coffre sr_lac_rive 2 18 sr_coffre_lac_rive Eau de source
 rencontre 12 13 libellules
 rencontre 22 19 crapauds
 """

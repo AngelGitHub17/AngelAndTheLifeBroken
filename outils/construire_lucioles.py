@@ -130,7 +130,7 @@ for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur, opaline, depot):
             if c[x, y] == ",":
                 c[x, y] = "m"
 for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur):
-    c.choix_decor = "AGZl"
+    c.choix_decor, c.sol_orne = "GZl", "m"
 
 
 # --- les troncs flottants : on les pousse pour faire un chemin ------------------------------------------
@@ -149,8 +149,8 @@ def troncs(c, paires, nom, note):
     ev("== lc_%s_ev\nflash\nsecousse 10\ndialogue lc_troncs_ok" % nom)
 
 
-troncs(entrepot_1, [(8, 6, 8, 3), (14, 9, 18, 9), (11, 12, 11, 15)], "e1", "lc_note_troncs_1")
-troncs(entrepot_2, [(15, 6, 15, 3), (9, 9, 5, 9), (12, 12, 12, 15)], "e2", "lc_note_troncs_2")
+troncs(entrepot_1, [(8, 6, 8, 3), (14, 9, 18, 9), (11, 12, 11, 15)], "l1", "lc_note_troncs_1")
+troncs(entrepot_2, [(15, 6, 15, 3), (9, 9, 5, 9), (12, 12, 12, 15)], "l2", "lc_note_troncs_2")
 
 # --- le Cercle des lanternes : de la plus petite lumière à la plus grande --------------------------------------------------------
 y = cadrans.h - 5
@@ -290,8 +290,8 @@ for (nom, scene) in (("lc_entree_ev", "lc_entree"), ("lc_place_ev", "lc_place"),
     une_fois(nom, scene)
 ev("""== lc_porte_arbre_ev
 dialogue lc_porte_arbre
-arreter_si_pas plaques_e1
-arreter_si_pas plaques_e2
+arreter_si_pas plaques_l1
+arreter_si_pas plaques_l2
 arreter_si_pas enigme_lucioles_cercle_lanternes
 arreter_si arbre_ouvert
 drapeau arbre_ouvert

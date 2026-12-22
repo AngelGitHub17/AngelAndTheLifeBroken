@@ -18,7 +18,7 @@ si_pas ancre_7 sortie 11 10 orages_cercle arrivee
 si ancre_7 sortie 11 10 sablier_cercle arrivee
 si_pas ancre_7 sortie 12 10 orages_cercle arrivee
 si ancre_7 sortie 12 10 sablier_cercle arrivee
-coffre cercle 20 2 vr_coffre_ration Ration du rempart
+coffre rp_cercle 20 2 vr_coffre_ration Ration du rempart
 panneau 7 10 vr_borne_lande
 rencontre 6 7 corbeaux_guet
 

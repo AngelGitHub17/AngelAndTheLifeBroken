@@ -1,0 +1,35 @@
+# Chapitre 3 — Monde 6 — Flûte, l'embouchure : 24. La Flûte de pierre, l'embouchure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Flûte, l'embouchure ; 13 ; 17
+lieu: Canyons Rouges — Flûte, l'embouchure
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_flute_ev
+entree pied_flute 13 16 haut
+sortie 12 17 canyons_pied_flute flute_hall
+sortie 13 17 canyons_pied_flute flute_hall
+entree flute_tuyaux 24 9 gauche
+sortie 25 8 canyons_flute_tuyaux flute_hall
+sortie 25 9 canyons_flute_tuyaux flute_hall
+rencontre 13 6 cy_scorpions
+
+== grille
+##########################
+##############mZ##########
+###########mmmmrmmm#######
+#########mmmmmmmmmm#######
+######mmmmmmmmmmmmmm######
+#####mmmmmmrmmmmmmmm######
+####mmmmmmmZmmmmmmmmm#####
+####mmmmmmmlmmmmmmmmlmm###
+####mmmmmmmmm::::::::::::,
+###mmmmlmmmm:::::::::::::,
+###mmmmmrmmm::mmlmmmmmmmm#
+##mmmmmlmmmm::mmmmmmrrmmm#
+##mmmmmrrmmm::mlmmmmrZZZm#
+##mmmlmmmmmm::mmmmmmmmm###
+###mmmmmmmmm::mmmmlmmZ####
+############::mmmmmm######
+############::############
+############,,############

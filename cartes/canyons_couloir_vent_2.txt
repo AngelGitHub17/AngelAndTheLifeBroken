@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 6 — Couloirs de vent II : 19. Les Couloirs de vent II
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Couloirs de vent II ; 12 ; 17
+lieu: Canyons Rouges — Couloirs de vent II
+theme canyon
+exterieur
+ambiance vent
+entree ombres_ravin 1 9 droite
+sortie 0 8 canyons_ombres_ravin couloir_vent_2
+sortie 0 9 canyons_ombres_ravin couloir_vent_2
+examiner 12 2 cy_cloche2_ev
+examiner 2 7 cy_gir_est_ev
+examiner 20 15 cy_gir_ouest_ev
+panneau 4 7 cy_note_vent_2
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,<,~~~~,,,,~~
+~~~~~~~~~~,,,,CCCC,,,,~~
+~~~~~~~~~~,,,,~~~~,,,,~~
+~~~~~~~~~~~R~~~~~~~N~R~~
+~~~~~~~~~~~R~~~~~~~N~R~~
+~,G,Z,~~~~~R~~~~~~~N~R~~
+,,,,,,~~~~,,,,~~~~,,,,~~
+,,,,,,CCCC,,,,CCCC,,,,~~
+~,,,,,~~~~,,,,~~~~,,,,~~
+~~~~~~~~~~R~~N~~~~R~~N~~
+~~~~~~~~~~R~~N~~~~R~~N~~
+~~~~~~~~~~,,,,~~~~,,,,~~
+~~~~~~~~~~,,,,CCCC,,,,~~
+~~~~~~~~~~,,,,~~~~,,G,~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

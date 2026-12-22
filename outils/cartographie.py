@@ -53,8 +53,9 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
          "c": "COFFRE"}
 
 
+SUR_DALLE = {'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -89,6 +90,9 @@ def bloc_a(g, theme, x, y):
     n = _bloc_a(g, theme, x, y)
     if g[y][x] == "=" and n in PONTS_BASES:
         return PONTS_BASES[n][pont_forme(g, x, y)]
+    if n in SUR_DALLE and any(0 <= yy < len(g) and 0 <= xx < len(g[yy]) and g[yy][xx] == "m"
+                              for (xx, yy) in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
+        return n + "_M"
     return n
 
 
@@ -101,6 +105,18 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "canyon":                         # v0.41 : chapitre 3, monde 6
+        D_ = {".": "CAILLOUX", "f": "CAILLOUX", ":": "PISTE", "=": "PONT", "m": "DALLE", "N": "VENT_N", "R": "VENT_S",
+              "C": "VENT_E", "P": "VENT_O", "A": "CACTUS", "a": "HERBES", "r": "ROCHER", "h": "TENTE", "l": "FANION",
+              "{": "SOCLE", "}": "ETAL", "p": "CHARIOT", "n": "CERF_VOLANT", "G": "GIROUETTE", "W": "OS",
+              "Z": "TOTEM", "v": "VIOLET", "<": "CLOCHE"}
+        if c in D_: return "D_" + D_[c]
+        if c == "~":
+            return "D_BORD" if (y > 0 and dessus not in "~=NRCP") else ("D_RAVIN_1" if variante(x, y, 3) else "D_RAVIN_2")
+        if c == ",":
+            return "D_SOL_1" if variante(x, y, 4) else "D_SOL_2"
+        if c == "#":
+            return "D_MUR_DESSUS" if dessous == "#" else "D_MUR_FACE"
     if theme == "jungle":                         # v0.40 : chapitre 3, monde 5
         I_ = {".": "I_FEUILLES", "f": "I_FEUILLES", ":": "I_DALLES", "=": "I_PONT", "m": "I_TEMPLE",
               "A": "I_ARBRE", "a": "I_FOUGERE", "r": "I_ROCHER", "h": "I_HUTTE", "l": "I_TORCHE",
@@ -403,9 +419,9 @@ def lire(chemin):
     info = {"nom": os.path.basename(chemin)[:-4], "grille": g, "theme": None, "pieces": [],
             "cachettes": [], "sorties": [], "lieu": "", "titre": ""}
     for l in tete.split("\n"):
-        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2")) and not info["titre"]:
+        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2") or l.startswith("# Chapitre 3")) and not info["titre"]:
             t = l[2:].replace("Maison d'Angel — ", "")
-            t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre 2) — [^:]+: ", "", t)
+            t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre [23]) — [^:]+: ", "", t)
             if mn := re.match(r"^(\d+)\. ", t):
                 info["num"] = int(mn[1])
             info["titre"] = re.sub(r"^\d+\. ", "", t.split(" : ")[0] if "Maison" in l else t)
@@ -463,7 +479,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -586,8 +602,14 @@ def main():
                   "glacebrume": "Chapitre 3 — Monde 2 : Glacebrume (30 cartes)",
                   "rouages": "Chapitre 3 — Monde 3 : Rouages (30 cartes)",
                   "lucioles": "Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)",
-                  "jungle": "Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)"}.get(prefixe, prefixe)
-    texte_contour(d, (W // 2, 40), titre_plan + " — cartographie (PROPOSITION à valider)", p_grand,
+                  "jungle": "Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)",
+                  "canyons": "Chapitre 3 — Monde 6 : les Canyons Rouges (30 cartes)"}.get(prefixe, prefixe)
+    titre_long = titre_plan + " — cartographie (PROPOSITION à valider)"
+    taille = getattr(p_grand, "size", 0)
+    while taille > 18 and d.textlength(titre_long, font=p_grand) > W - 60:      # v0.41 : le titre tient en largeur
+        taille -= 2
+        p_grand = p_grand.font_variant(size=taille)
+    texte_contour(d, (W // 2, 40), titre_long, p_grand,
                   coul=(255, 220, 140))
     y = 90
     for li, l in enumerate(lignes):

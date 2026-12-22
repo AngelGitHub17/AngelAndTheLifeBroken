@@ -20,7 +20,7 @@ sortie 14 17 labo4_archives hall
 si source_l4soin si ombre_l4ombre tuile 13 16 O
 si source_l4soin si ombre_l4ombre tuile 14 16 O
 panneau 11 15 l4_hall_porte
-rencontre 20 6 etincelles
+rencontre 20 6 l4_etincelles
 
 == grille
 #############,,#############

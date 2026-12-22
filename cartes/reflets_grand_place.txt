@@ -31,8 +31,8 @@ sortie 31 13 reflets_canaux place
 sortie 31 14 reflets_canaux place
 sortie 15 0 reflets_jardins place
 sortie 16 0 reflets_jardins place
-sortie 4 3 reflets_atelier place
-sortie 27 3 reflets_auberge place
+sortie 4 3 reflets_atelier dehors
+sortie 27 3 reflets_auberge dehors
 si_pas ombres_rendues examiner 15 3 rf_voile_avenue_ferme
 si ombres_rendues ombre voile_avenue 15 3 rf_voile_avenue rf_voile_deja
 si ombre_voile_avenue tuile 15 3 ,

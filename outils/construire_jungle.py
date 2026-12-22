@@ -131,7 +131,7 @@ for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur, opaline, depot):
             if c[x, y] == ",":
                 c[x, y] = "m"
 for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur):
-    c.choix_decor = "AGZl"
+    c.choix_decor, c.sol_orne = "GZl", "m"
 
 
 # --- les blocs du Titan : on pousse les pierres sur leurs marques ------------------------------------------
@@ -150,8 +150,8 @@ def blocs(c, paires, nom, note):
     ev("== jg_%s_ev\nflash\nsecousse 10\ndialogue jg_blocs_ok" % nom)
 
 
-blocs(entrepot_1, [(8, 6, 8, 3), (14, 9, 18, 9), (11, 12, 11, 15)], "e1", "jg_note_blocs_1")
-blocs(entrepot_2, [(15, 6, 15, 3), (9, 9, 5, 9), (12, 12, 12, 15)], "e2", "jg_note_blocs_2")
+blocs(entrepot_1, [(8, 6, 8, 3), (14, 9, 18, 9), (11, 12, 11, 15)], "j1", "jg_note_blocs_1")
+blocs(entrepot_2, [(15, 6, 15, 3), (9, 9, 5, 9), (12, 12, 12, 15)], "j2", "jg_note_blocs_2")
 
 # --- la Fresque des saisons : du printemps à l'hiver --------------------------------------------------------
 y = cadrans.h - 5
@@ -291,8 +291,8 @@ for (nom, scene) in (("jg_entree_ev", "jg_entree"), ("jg_place_ev", "jg_place"),
     une_fois(nom, scene)
 ev("""== jg_porte_titan_ev
 dialogue jg_porte_titan
-arreter_si_pas plaques_e1
-arreter_si_pas plaques_e2
+arreter_si_pas plaques_j1
+arreter_si_pas plaques_j2
 arreter_si_pas enigme_jungle_fresque_saisons
 arreter_si titan_ouvert
 drapeau titan_ouvert
@@ -324,7 +324,7 @@ attendre 20
 dialogue jg_tete
 drapeau vu_jg_tete
 sauvegarder""")
-ev("== jg_porte_suivante\ndialogue jg_porte_suivante")
+ev("== jg_porte_suivante\ndialogue jg_porte_suivante\nchoix jggo 1 Partir pour les Canyons|Pas encore\narreter_si_pas choix_jggo\nflash\naller canyons_corniche porte")
 
 if __name__ == "__main__":
     import monde

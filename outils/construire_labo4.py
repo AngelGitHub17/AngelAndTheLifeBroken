@@ -89,7 +89,7 @@ c[11, 15] = "{"
 panneau(c, 11, 15, "l4_hall_porte")
 for (x, y) in ((4, 4), (23, 4), (4, 13), (23, 13)):
     c[x, y] = ";"
-c.l("rencontre 20 6 etincelles")
+c.l("rencontre 20 6 l4_etincelles")
 c.piece("Hall des bobines", 13, 8)
 arrivee(c, "l4_hall")
 
@@ -154,7 +154,7 @@ c = laser2
 relier(laser2, "S", 11, bobines, "N", 10)
 porte(c, [(11, 16), (12, 16)], "cible_b2")
 circuit(c, "b2", (2, 3, "droite"), [(20, 3), (20, 13), (8, 13), (8, 6)], (15, 6), faux=[(4, 15, "/")])
-c.l("rencontre 14 10 etincelles")
+c.l("rencontre 14 10 l4_etincelles")
 c.piece("Arcs II", 4, 9)
 
 # --- 10. La salle des bobines ----------------------------------------------------------------

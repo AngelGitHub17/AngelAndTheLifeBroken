@@ -13,7 +13,7 @@ entree parvis 14 1 bas
 sortie 13 0 chateau_parvis jardins
 sortie 14 0 chateau_parvis jardins
 panneau 13 9 nx_statue_jardin
-coffre jardins1 1 20 nx_coffre_plume Plume de vent
+coffre ch_jardins1 1 20 nx_coffre_plume Plume de vent
 coffre jardins2 26 1 nx_coffre_datte Datte dorée
 rencontre 7 11 griffes
 rencontre 20 11 lames

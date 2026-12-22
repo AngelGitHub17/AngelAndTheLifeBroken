@@ -76,7 +76,7 @@ relier(hall, "S", 13, cristaux, "N", 10)
 for (x, y) in ((4, 4), (22, 4), (4, 14), (22, 14)):
     c[x, y] = "<"
 panneau(c, 4, 4, "l3_hall_foyer")
-c.l("rencontre 20 10 braises")
+c.l("rencontre 20 10 l3_braises")
 c.piece("Hall des forges", 13, 9)
 arrivee(c, "l3_hall")
 
@@ -88,7 +88,7 @@ for k, (x, y) in enumerate(((4, 5), (19, 5), (11, 11))):
     c[x, y] = "<"
     c.l("brasero l3f%d %d %d l3_feu" % (k + 1, x, y), "si brasero_l3f%d tuile %d %d >" % (k + 1, x, y))
     c.voir(x, y, "foyer")
-c.l("rencontre 18 11 braises")
+c.l("rencontre 18 11 l3_braises")
 c.piece("Fonderie", 11, 8)
 arrivee(c, "l3_fonderie")
 
@@ -137,7 +137,7 @@ relier(galerie, "E", 6, laser1, "O", 8)
 for x in range(3, 23, 4):
     c[x, 3] = "<"
 coffre(c, "l3_c_galerie", 2, 11, "Fiole d'Angel", "l1_coffre_fiole")
-c.l("rencontre 8 8 enclumes", "rencontre 18 10 braises")
+c.l("rencontre 8 8 enclumes", "rencontre 18 10 l3_braises")
 c.piece("Galerie chaude", 13, 7)
 arrivee(c, "l3_galerie")
 
@@ -154,7 +154,7 @@ c = laser2
 relier(laser2, "S", 11, atelier, "N", 10)
 porte(c, [(11, 16), (12, 16)], "cible_a2")
 circuit(c, "a2", (22, 16, "haut"), [(22, 4), (14, 4), (14, 12), (4, 12)], (4, 5), faux=[(19, 10, "\\")])
-c.l("rencontre 9 7 braises")
+c.l("rencontre 9 7 l3_braises")
 c.piece("Rayons ardents II", 9, 9)
 
 # --- 11. L'atelier des enclumes : Seth provoque l'automate -------------------------------------

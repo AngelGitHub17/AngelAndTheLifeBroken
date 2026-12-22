@@ -122,7 +122,7 @@ static const TypeEnnemi ENNEMIS[] = {
     { "enclume", "Automate-enclume", 76, 20, 11, 5, 33, 2, COUL(90, 90, 100), COUL(255, 150, 60), M_RUEE | M_ONDE, true },
     { "forgeuse", "La Grande Forgeuse", 460, 22, 11, 8, 380, 14, COUL(130, 80, 60), COUL(255, 170, 60), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 4 (v0.29)
-    { "etincelle", "Étincelle errante", 52, 22, 4, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
+    { "etincelle_errante", "Étincelle errante", 52, 22, 4, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
     { "bobine", "Bobine vivante", 82, 21, 12, 6, 36, 2, COUL(170, 110, 60), COUL(160, 220, 255), M_ONDE | M_ORBE, true },
     { "conducteur", "Le Grand Conducteur", 520, 24, 12, 9, 420, 14, COUL(150, 100, 60), COUL(170, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 5 (v0.30)
@@ -161,7 +161,7 @@ static const TypeEnnemi ENNEMIS[] = {
     { "harfang_ombre", "Harfang d'ombre", 118, 44, 13, 24, 80, 4, COUL(60, 60, 90), COUL(230, 240, 255), M_ORBE | M_PIQUE, false },
     { "givrelin", "Givrelin d'ombre", 175, 42, 20, 12, 86, 2, COUL(50, 70, 110), COUL(170, 210, 255), M_RUEE | M_ONDE, true },
     { "loup_noir", "Le Loup noir", 720, 45, 20, 18, 440, 14, COUL(20, 20, 40), COUL(180, 200, 255), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "colosse", "Le Colosse de givre", 1550, 46, 22, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "colosse_givre", "Le Colosse de givre", 1550, 46, 22, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 3, Rouages (v0.38) : formes d'ombre nées de la magie de Nox
     { "rouage_ombre", "Rouage d'ombre", 150, 45, 18, 16, 90, 2, COUL(60, 40, 30), COUL(220, 150, 80), M_RUEE | M_ONDE, true },
     { "ressort_ombre", "Ressort d'ombre", 130, 47, 14, 26, 88, 1, COUL(50, 50, 60), COUL(200, 200, 220), M_PIQUE | M_RUEE, true },
@@ -180,6 +180,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "perroquet_ombre", "Perroquet d'ombre", 145, 51, 14, 28, 102, 4, COUL(60, 30, 40), COUL(255, 160, 90), M_ORBE | M_PIQUE, false },
     { "panthere_noire", "La Panthère noire", 900, 52, 23, 22, 540, 14, COUL(20, 16, 26), COUL(255, 200, 90), M_RUEE | M_ONDE | M_PIQUE, true },
     { "titan_ombre", "Le Titan d'ombre", 1850, 52, 25, 14, 1500, 14, COUL(50, 50, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — Monde 6, les Canyons Rouges (v0.41) : formes d'ombre nées de la magie de Nox
+    { "scorpion_ombre", "Scorpion d'ombre", 205, 52, 23, 16, 110, 2, COUL(60, 24, 40), COUL(255, 150, 90), M_PIQUE | M_ONDE, true },
+    { "coyote_ombre", "Coyote d'ombre", 170, 53, 17, 28, 108, 1, COUL(50, 34, 34), COUL(255, 210, 130), M_RUEE | M_PIQUE, true },
+    { "buse_ombre", "Buse d'ombre", 155, 54, 15, 30, 108, 4, COUL(60, 40, 50), COUL(255, 190, 110), M_ORBE | M_PIQUE, false },
+    { "vautour_noir", "Le Vautour noir", 960, 55, 24, 24, 580, 14, COUL(26, 18, 28), COUL(255, 170, 90), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "cyclone", "Le Cyclone d'ombre", 1950, 55, 25, 20, 1600, 14, COUL(70, 30, 50), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -259,7 +265,7 @@ static const Groupe GROUPES[] = {
     { "ailes", { "aile_ombre", "aile_ombre", "aile_ombre" }, false },
     { "orbes", { "orbe_ombre", "orbe_ombre", NULL }, false },
     { "reflets_o", { "reflet_ombre", "lame_ombre", NULL }, false },
-    { "ombres", { "lame_ombre", "griffe_ombre", "orbe_ombre" }, false },
+    { "ch_ombres", { "lame_ombre", "griffe_ombre", "orbe_ombre" }, false },
     { "cauchemar", { "reflet_ombre", "aile_ombre", "griffe_ombre" }, false },
     { "grande_forme", { "orbe_ombre", "grande_forme", "orbe_ombre" }, true },
     { "echo_nox", { "echo_nox", NULL, NULL }, true },
@@ -276,14 +282,14 @@ static const Groupe GROUPES[] = {
     { "labo2_mix", { "crabe", "bulle", "automate" }, false },
     { "scaphandrier", { "crabe", "scaphandrier", "crabe" }, true },
     // v0.28 : laboratoire 3
-    { "braises", { "braise", "braise", "braise" }, false },
+    { "l3_braises", { "braise", "braise", "braise" }, false },
     { "enclumes", { "enclume", "enclume", NULL }, false },
     { "labo3_mix", { "enclume", "braise", "bulle" }, false },
     { "forgeuse", { "enclume", "forgeuse", "enclume" }, true },
     // v0.29 : laboratoire 4
-    { "etincelles", { "etincelle", "etincelle", "etincelle" }, false },
+    { "l4_etincelles", { "etincelle_errante", "etincelle_errante", "etincelle_errante" }, false },
     { "bobines", { "bobine", "bobine", NULL }, false },
-    { "labo4_mix", { "bobine", "etincelle", "enclume" }, false },
+    { "labo4_mix", { "bobine", "etincelle_errante", "enclume" }, false },
     { "conducteur", { "bobine", "conducteur", "bobine" }, true },
     // v0.30 : laboratoire 5
     { "rouages", { "rouage", "rouage", NULL }, false },
@@ -330,7 +336,7 @@ static const Groupe GROUPES[] = {
     { "gl_givrelins", { "givrelin", "givrelin", NULL }, false },
     { "gl_mix", { "loup_ombre", "givrelin", "harfang_ombre" }, false },
     { "gl_loup_noir", { "loup_ombre", "loup_noir", "loup_ombre" }, true },
-    { "gl_colosse", { "givrelin", "colosse", "givrelin" }, true },
+    { "gl_colosse", { "givrelin", "colosse_givre", "givrelin" }, true },
     // v0.38 : chapitre 3, Rouages
     { "rg_rouages", { "rouage_ombre", "rouage_ombre", NULL }, false },
     { "rg_ressorts", { "ressort_ombre", "ressort_ombre", "ressort_ombre" }, false },
@@ -352,6 +358,13 @@ static const Groupe GROUPES[] = {
     { "jg_mix", { "scarabee_ombre", "serpent_ombre", "perroquet_ombre" }, false },
     { "jg_panthere_noire", { "serpent_ombre", "panthere_noire", "serpent_ombre" }, true },
     { "jg_titan", { "scarabee_ombre", "titan_ombre", "scarabee_ombre" }, true },
+    // v0.41 : chapitre 3, les Canyons Rouges
+    { "cy_scorpions", { "scorpion_ombre", "scorpion_ombre", NULL }, false },
+    { "cy_coyotes", { "coyote_ombre", "coyote_ombre", "coyote_ombre" }, false },
+    { "cy_buses", { "buse_ombre", "buse_ombre", NULL }, false },
+    { "cy_mix", { "coyote_ombre", "scorpion_ombre", "buse_ombre" }, false },
+    { "cy_vautour", { "buse_ombre", "vautour_noir", "buse_ombre" }, true },
+    { "cy_cyclone", { "coyote_ombre", "cyclone", "coyote_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -385,6 +398,7 @@ static const ObjetCombat OBJETS[] = {
     { "Huile de soin", 120, 26, false, false },     // v0.38 : Rouages
     { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
     { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
+    { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
 
@@ -1560,7 +1574,7 @@ void combat_demarrer(void)
     fuite_possible = true;
     const Groupe *g = NULL;
     for (int i = 0; i < NB_GROUPES; i++)
-        if (groupe_demande[0] && !strcmp(GROUPES[i].id, groupe_demande)) g = &GROUPES[i];
+        if (groupe_demande[0] && !strcmp(GROUPES[i].id, groupe_demande)) { g = &GROUPES[i]; break; }
     if (g) {
         for (int k = 0; k < 3 && g->membres[k]; k++) {
             Ennemi *e = &E[nb_enn++];

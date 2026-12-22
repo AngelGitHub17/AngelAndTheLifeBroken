@@ -5713,12 +5713,12 @@ dialogue rg_provoc_ok
 # === fin du monde 27 (généré) ===
 
 # === Monde 28 : Chapitre 3, Marais des Lucioles (généré par outils/construire_lucioles.py) ===
-== lc_e1_ev
+== lc_l1_ev
 flash
 secousse 10
 dialogue lc_troncs_ok
 
-== lc_e2_ev
+== lc_l2_ev
 flash
 secousse 10
 dialogue lc_troncs_ok
@@ -5807,8 +5807,8 @@ drapeau vu_lc_coeur_ev
 
 == lc_porte_arbre_ev
 dialogue lc_porte_arbre
-arreter_si_pas plaques_e1
-arreter_si_pas plaques_e2
+arreter_si_pas plaques_l1
+arreter_si_pas plaques_l2
 arreter_si_pas enigme_lucioles_cercle_lanternes
 arreter_si arbre_ouvert
 drapeau arbre_ouvert
@@ -5902,12 +5902,12 @@ dialogue lc_provoc_ok
 # === fin du monde 28 (généré) ===
 
 # === Monde 29 : Chapitre 3, Jungle des Titans (généré par outils/construire_jungle.py) ===
-== jg_e1_ev
+== jg_j1_ev
 flash
 secousse 10
 dialogue jg_blocs_ok
 
-== jg_e2_ev
+== jg_j2_ev
 flash
 secousse 10
 dialogue jg_blocs_ok
@@ -5996,8 +5996,8 @@ drapeau vu_jg_coeur_ev
 
 == jg_porte_titan_ev
 dialogue jg_porte_titan
-arreter_si_pas plaques_e1
-arreter_si_pas plaques_e2
+arreter_si_pas plaques_j1
+arreter_si_pas plaques_j2
 arreter_si_pas enigme_jungle_fresque_saisons
 arreter_si titan_ouvert
 drapeau titan_ouvert
@@ -6044,6 +6044,10 @@ sauvegarder
 
 == jg_porte_suivante
 dialogue jg_porte_suivante
+choix jggo 1 Partir pour les Canyons|Pas encore
+arreter_si_pas choix_jggo
+flash
+aller canyons_corniche porte
 
 == jg_feu
 flash
@@ -6085,3 +6089,212 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue jg_provoc_ok
 # === fin du monde 29 (généré) ===
+
+# === Monde 30 : Chapitre 3, Canyons Rouges (généré par outils/construire_canyons.py) ===
+== cy_gir_est_ev
+remplacer P C
+secousse 6
+dialogue cy_gir_est
+
+== cy_gir_ouest_ev
+remplacer C P
+secousse 6
+dialogue cy_gir_ouest
+
+== cy_cloche1_ev
+arreter_si cy_cloche1
+drapeau cy_cloche1
+flash
+secousse 10
+dialogue cy_cloche_ok
+
+== cy_cloche2_ev
+arreter_si cy_cloche2
+drapeau cy_cloche2
+flash
+secousse 10
+dialogue cy_cloche_ok
+
+== cy_arrivee
+si_pas cy_arrivee_vue
+attendre 20
+cinematique canyons_vue
+dialogue cy_arrivee
+fin_cinematique
+dialogue cy_arrivee_2
+drapeau cy_arrivee_vue
+sauvegarder
+
+== cy_ponts_ev
+si_pas vu_cy_ponts_ev
+attendre 10
+dialogue cy_ponts
+drapeau vu_cy_ponts_ev
+
+== cy_carrefour_ev
+si_pas vu_cy_carrefour_ev
+attendre 10
+dialogue cy_carrefour
+drapeau vu_cy_carrefour_ev
+
+== cy_camp_ev
+si_pas vu_cy_camp_ev
+attendre 10
+dialogue cy_camp
+drapeau vu_cy_camp_ev
+
+== cy_nahia_ev
+si_pas vu_cy_nahia_ev
+attendre 10
+dialogue cy_nahia
+drapeau vu_cy_nahia_ev
+
+== cy_ravin_ev
+si_pas vu_cy_ravin_ev
+attendre 10
+dialogue cy_ravin
+drapeau vu_cy_ravin_ev
+
+== cy_grotte_ev
+si_pas vu_cy_grotte_ev
+attendre 10
+dialogue cy_grotte
+drapeau vu_cy_grotte_ev
+
+== cy_falaises_ev
+si_pas vu_cy_falaises_ev
+attendre 10
+dialogue cy_falaises
+drapeau vu_cy_falaises_ev
+
+== cy_geants_ev
+si_pas vu_cy_geants_ev
+attendre 10
+dialogue cy_geants
+drapeau vu_cy_geants_ev
+
+== cy_pied_ev
+si_pas vu_cy_pied_ev
+attendre 10
+dialogue cy_pied
+drapeau vu_cy_pied_ev
+
+== cy_flute_ev
+si_pas vu_cy_flute_ev
+attendre 10
+dialogue cy_flute
+drapeau vu_cy_flute_ev
+
+== cy_tuyaux_ev
+si_pas vu_cy_tuyaux_ev
+attendre 10
+dialogue cy_tuyaux
+drapeau vu_cy_tuyaux_ev
+
+== cy_anti_ev
+si_pas vu_cy_anti_ev
+attendre 10
+dialogue cy_anti
+drapeau vu_cy_anti_ev
+
+== cy_coeur_ev
+si_pas vu_cy_coeur_ev
+attendre 10
+dialogue cy_coeur
+drapeau vu_cy_coeur_ev
+
+== cy_porte_flute_ev
+dialogue cy_porte_flute
+arreter_si_pas cy_cloche1
+arreter_si_pas cy_cloche2
+arreter_si_pas enigme_canyons_champ_cerfs
+arreter_si cy_flute_ouverte
+drapeau cy_flute_ouverte
+dialogue cy_flute_ouverte
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+
+== cy_apres_vautour
+drapeau cy_vautour_vaincu
+dialogue cy_vautour_vaincu
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+sauvegarder
+
+== cy_apres_cyclone
+drapeau cy_cyclone_vaincu
+dialogue cy_cyclone_vaincu
+cinematique cle_obsidienne
+dialogue cy_cle
+fin_cinematique
+objet Clé d'obsidienne
+drapeau cle_geole_6
+dialogue cy_lien_leo
+flash
+secousse 20
+dialogue cy_vent_libre
+drapeau cy_fini
+sauvegarder
+aller canyons_crete_vents flute
+
+== cy_coeur_flute_ev
+dialogue_selon cy_fini cy_coeur_flute_apres cy_coeur_flute
+
+== cy_crete_ev
+si_pas vu_cy_crete
+attendre 20
+dialogue cy_crete
+cinematique geole_vue
+dialogue cy_geole
+fin_cinematique
+dialogue cy_geole_2
+drapeau vu_cy_crete
+sauvegarder
+
+== cy_porte_suivante
+dialogue cy_porte_suivante
+
+== cy_feu
+flash
+dialogue cy_feu_ok
+
+== cy_source
+flash
+dialogue cy_source_ok
+
+== cy_roc
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue cy_roc_ok
+
+== cy_ombre
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue cy_ombre_ok
+
+== cy_egide
+flash
+tuile 13 16 =
+tuile 13 15 =
+tuile 14 16 =
+tuile 14 15 =
+dialogue cy_egide_ok
+
+== cy_provoc
+flash
+tuile 26 8 =
+tuile 25 8 =
+tuile 26 9 =
+tuile 25 9 =
+dialogue cy_provoc_ok
+# === fin du monde 30 (généré) ===

@@ -131,7 +131,7 @@ for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur, opaline, depot):
             if c[x, y] == ",":
                 c[x, y] = "m"
 for c in (h_hall, h_engrenages, h_balancier, h_anti, h_coeur):
-    c.choix_decor = "AGZl"
+    c.choix_decor, c.sol_orne = "AGZl", "m"
 
 
 # --- les entrepôts : caisses à pousser sur leurs marques ------------------------------------------

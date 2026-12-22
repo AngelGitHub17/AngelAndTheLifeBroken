@@ -1,0 +1,42 @@
+# Chapitre 3 — Monde 6 — Falaises jumelles : 16. Les Falaises jumelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Falaises jumelles ; 13 ; 19
+lieu: Canyons Rouges — Falaises jumelles
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_falaises_ev
+entree grande_arche 1 10 droite
+sortie 0 9 canyons_grande_arche falaises_jumelles
+sortie 0 10 canyons_grande_arche falaises_jumelles
+entree ombres_ravin 24 10 gauche
+sortie 25 9 canyons_ombres_ravin falaises_jumelles
+sortie 25 10 canyons_ombres_ravin falaises_jumelles
+si jamais_cy tuile 13 10 =
+si jamais_cy tuile 14 10 =
+portail cyp 10 10
+portail cyp 17 10
+si portail_cyp tuile 10 10 &
+si portail_cyp tuile 17 10 &
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~a,~~~~~~~~~~~~~~~~~~
+~~~~~~,A,~~~~~~~~~~~,,,~~~
+~~~~~,..,.~~~~~~~~r,,,r,~~
+~~~~~,,A,,~~~~~~~,,.,,,,~~
+~~~~,,,,.,,~~~~~~A,r,f,,~~
+~~~rr,,,,,,,~~~~~,.a,,r,~~
+~~~,,.,,,,,,~~~~,,,,,,,,~~
+,==:::::,,,,,~~,,,,.::::=,
+,==:::::,,@,,~~,,@,,:::::,
+~~~,,A,,,,,,,~~,,,,.,,,,,~
+~~~,,,,,,,,,~~~,f,.,,,,,,~
+~~~,,,,,,r,,~~~,,,,a,,,r,~
+~~~,,r,,,,f,~~~~r,,,r,,,A~
+~~~,,,,rA,,,~~~~~~..,.,,A~
+~~~~,,,~~A,~~~~~~~~,,,,~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

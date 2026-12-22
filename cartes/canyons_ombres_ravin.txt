@@ -1,0 +1,44 @@
+# Chapitre 3 — Monde 6 — Ombres du ravin : 17. Les Ombres du ravin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Ombres du ravin ; 14 ; 19
+lieu: Canyons Rouges — Ombres du ravin
+theme canyon
+exterieur
+ambiance vent
+entree falaises_jumelles 1 10 droite
+sortie 0 9 canyons_falaises_jumelles ombres_ravin
+sortie 0 10 canyons_falaises_jumelles ombres_ravin
+entree champ_cerfs 14 1 bas
+sortie 13 0 canyons_champ_cerfs ombres_ravin
+sortie 14 0 canyons_champ_cerfs ombres_ravin
+entree couloir_vent_2 26 10 gauche
+sortie 27 9 canyons_couloir_vent_2 ombres_ravin
+sortie 27 10 canyons_couloir_vent_2 ombres_ravin
+si ombre_cyom tuile 13 1 =
+si ombre_cyom tuile 13 2 =
+si ombre_cyom tuile 14 1 =
+si ombre_cyom tuile 14 2 =
+ombre cyom 9 9 cy_ombre
+rencontre 20 14 cy_mix
+
+== grille
+#############,,#############
+#############~~#############
+#########,,,,~~#############
+#######,,,f,,::#############
+######,,,,,,,::,,,##########
+#####,.f,,,,,::f,A,,,,,r,,##
+####a,,,,,.,,::,,,A,,,,,,,f#
+###,,,,,,,,,,::,r,.,,,,,,,,#
+##,,,,,,,,,,,::,,,,f,,,,,,,#
+,::::::::::::::::::::::::::,
+,::::::::::::::::::::::::::,
+###,,,,,,,,W,,,,a,,,,,,,,,##
+#####,,,,,,,,,.,,,,,,,,W,,##
+######,,,.,,,r,,,,A,,,,,,###
+######,a,a,,,,,,.,,,,,,,####
+######,aW,,,,Wf,,,,,,,,#####
+######,,r,,,,,,,Wa,r########
+#######r.,,,,,,,,,##########
+########,,,,W,,,############
+############################

@@ -1,0 +1,39 @@
+# Chapitre 3 — Monde 6 — Tempête de sable : 21. La Tempête de sable
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Tempête de sable ; 14 ; 17
+lieu: Canyons Rouges — Tempête de sable
+theme canyon
+exterieur
+ambiance vent
+entree os_geants 14 1 bas
+sortie 13 0 canyons_os_geants tempete_sable
+sortie 14 0 canyons_os_geants tempete_sable
+entree sentinelles 14 16 haut
+sortie 13 17 canyons_sentinelles tempete_sable
+sortie 14 17 canyons_sentinelles tempete_sable
+si egide_cyeg tuile 13 16 =
+si egide_cyeg tuile 13 15 =
+si egide_cyeg tuile 14 16 =
+si egide_cyeg tuile 14 15 =
+egide cyeg 18 7 cy_egide
+rencontre 8 11 cy_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~,r,,,.,::,,,,~~~~~~~~~
+~~~~,,rW,f,,,::,,,,r~~~~~~~~
+~~~,,,r,,,,.,::,,rr,,,~~~~~~
+~~~,,.,f,,.W.::,,,,,.,,,,r~~
+~~~,,,WW,,,.,::Wr,{,,,fr,,,~
+~~~~,,,,,,r,,::,,,,,r,,,,,,~
+~~~~~W,.,,,,,::,,,,,.,,.,,.~
+~~~~~,,,,,,,f::,,,,,,,,,,,,~
+~~~~,,,,,,f,,::,..,,,.,W.,,~
+~~~~,f,,,,,,,::,,.,r,,,,~~~~
+~~~~,,r,,,,,,::,rr,,r,~~~~~~
+~~~~,,,,,,.,,::,,,,,,~~~~~~~
+~~~~~,.,r,,,,~~,,rr,~~~~~~~~
+~~~~~~~~~~~~~~~,~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

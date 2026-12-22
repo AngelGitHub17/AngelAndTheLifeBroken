@@ -1,0 +1,34 @@
+# Chapitre 3 — Monde 6 — Corniche : 1. La Corniche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Corniche ; 13 ; 19
+lieu: Canyons Rouges — Corniche
+theme canyon
+exterieur
+ambiance vent
+au_chargement cy_arrivee
+entree sentier_rouge 24 10 gauche
+sortie 25 9 canyons_sentier_rouge corniche
+sortie 25 10 canyons_sentier_rouge corniche
+entree porte 13 10 haut
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,aaf~~~~~~~~~
+~~~~~~,,,,A,,,A,,,,W~~~~~~
+~~~r,a,,,,,f,.,,,,,.,.,,~~
+~~,,,,,,,,.,f,A,,,,,,,,,,~
+~,,,.,,,,,,,,,,,,,,.,,,,,~
+~,,,,,,,,,f,,,,f,f,,,,,,,~
+~~.,,a,,.,,W,::::::::::::,
+~~~,.,,,,,,,,::::::::::::,
+~~~~,,,a,,,,,,,,,,,,,,,~~~
+~~~~~W,,,,,,,,,,,,,Ar,~~~~
+~~~~~a,f,,,,,,,,.,,,,~~~~~
+~~~~~~.,,,,W,,,.,,,.a~~~~~
+~~~~~~r,,,,,.,,,,,,,r~~~~~
+~~~~~~.,.,,,,,,.,,,,,~~~~~
+~~~~~~~,,,,,,,,,,,,,~~~~~~
+~~~~~~~~~,,,,a,A,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -14,7 +14,7 @@ sortie 12 0 chateau_epreuve_soren est_couloir_5
 entree est_couloir_6 22 6 gauche
 sortie 23 5 chateau_est_couloir_6 est_couloir_5
 sortie 23 6 chateau_est_couloir_6 est_couloir_5
-rencontre 6 6 ombres
+rencontre 6 6 ch_ombres
 coffre est_c5 21 9 nx_coffre_datte Datte dorée
 
 == grille

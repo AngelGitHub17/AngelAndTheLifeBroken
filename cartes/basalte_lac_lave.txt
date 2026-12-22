@@ -15,7 +15,7 @@ si roc_lac tuile 20 11 ,
 pnj lou P_HABITANT 23 14 haut evenement fb_lou_ev
 examiner 2 4 fb_stele_lac_ev
 coffre lac_bout 9 11 fb_coffre_lac Plume de vent
-coffre lac_rive 3 18 fb_coffre_lac_2 Pain de forgeron
+coffre fb_lac_rive 3 18 fb_coffre_lac_2 Pain de forgeron
 rencontre 8 17 salamandres
 rencontre 22 4 braises
 

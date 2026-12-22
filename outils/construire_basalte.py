@@ -199,9 +199,9 @@ sortie 31 13 basalte_ponts ville
 sortie 31 14 basalte_ponts ville
 sortie 15 2 basalte_bouche ville
 sortie 16 2 basalte_bouche ville
-sortie 6 5 basalte_halle ville
-sortie 25 5 basalte_forge_tobias ville
-sortie 5 21 basalte_auberge ville
+sortie 6 5 basalte_halle dehors
+sortie 25 5 basalte_forge_tobias dehors
+sortie 5 21 basalte_auberge dehors
 si_pas foyers_rallumes examiner 15 2 fb_porte_bouche_fermee
 si foyers_rallumes tuile 15 2 O
 si foyers_rallumes tuile 16 2 O
@@ -450,7 +450,7 @@ sortie 27 11 basalte_col lac
 pnj lou P_HABITANT 23 14 haut evenement fb_lou_ev
 examiner 2 4 fb_stele_lac_ev
 coffre lac_bout 9 11 fb_coffre_lac Plume de vent
-coffre lac_rive 3 18 fb_coffre_lac_2 Pain de forgeron
+coffre fb_lac_rive 3 18 fb_coffre_lac_2 Pain de forgeron
 rencontre 8 17 salamandres
 rencontre 22 4 braises
 """ % r

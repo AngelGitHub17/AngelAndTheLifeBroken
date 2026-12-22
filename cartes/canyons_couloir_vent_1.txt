@@ -1,0 +1,32 @@
+# Chapitre 3 — Monde 6 — Couloirs de vent I : 12. Les Couloirs de vent I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
+# piece: Couloirs de vent I ; 12 ; 17
+lieu: Canyons Rouges — Couloirs de vent I
+theme canyon
+exterieur
+ambiance vent
+entree mesa_basse 13 16 haut
+sortie 12 17 canyons_mesa_basse couloir_vent_1
+sortie 13 17 canyons_mesa_basse couloir_vent_1
+examiner 11 7 cy_cloche1_ev
+panneau 10 15 cy_note_vent_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~,,,,,~~~~~~~~,,,,,~~~
+~~~,,,,,CCCCCCCC,,,,,~~~
+~~~,,,,,~~~~~~~~,,,,,~~~
+~~~,,,,,~~~~RPPP,,,,,~~~
+~~~~N~~~~~~~R~~~~~R~~~~~
+~~~~N~~~~~,<,,~~~~R~~~~~
+~~~~N~~~~~,,,,~~~~R~~~~~
+~~~~N~~~~~,,,,~~~~R~~~~~
+~~~,,,,~~~~R~~~~~,,,,~~~
+~~~,,,,~~~~R~~RPP,,,,~~~
+~~~,,,,~~~~R~~R~~,,,,~~~
+~~~,,,,PPP,,,,,CC,,,,~~~
+~~~~~~~~~~,,,,,~~~~~~~~~
+~~~~~~~~~~Z,,,,~~~~~~~~~
+~~~~~~~~~~,,,,,~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~

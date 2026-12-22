@@ -8,10 +8,10 @@ ambiance lucioles
 entree embarcadere 13 16 haut
 sortie 12 17 lucioles_embarcadere troncs_1
 sortie 13 17 lucioles_embarcadere troncs_1
-plaques e1 lc_e1_ev
+plaques l1 lc_l1_ev
 sol_rocher m
-si plaques_e1 remplacer 9 !
-si plaques_e1 remplacer 0 m
+si plaques_l1 remplacer 9 !
+si plaques_l1 remplacer 0 m
 panneau 2 2 lc_note_troncs_1
 
 == grille

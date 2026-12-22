@@ -8,10 +8,10 @@ ambiance petales
 entree ombres_jungle 22 9 gauche
 sortie 23 8 jungle_ombres_jungle blocs_2
 sortie 23 9 jungle_ombres_jungle blocs_2
-plaques e2 jg_e2_ev
+plaques j2 jg_j2_ev
 sol_rocher m
-si plaques_e2 remplacer 9 !
-si plaques_e2 remplacer 0 m
+si plaques_j2 remplacer 9 !
+si plaques_j2 remplacer 0 m
 panneau 2 2 jg_note_blocs_2
 
 == grille

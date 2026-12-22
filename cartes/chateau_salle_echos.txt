@@ -12,7 +12,7 @@ entree bibliotheque 10 1 bas
 sortie 9 0 chateau_bibliotheque salle_echos
 sortie 10 0 chateau_bibliotheque salle_echos
 examiner 9 7 nx_echo_ev
-coffre echos1 18 13 nx_coffre_datte Datte dorée
+coffre ch_echos1 18 13 nx_coffre_datte Datte dorée
 
 == grille
 #########,,#########

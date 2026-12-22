@@ -131,7 +131,7 @@ for c in (place, marche, t_hall, t_galeries, t_bassins, t_anti, t_coeur):
             if c[x, y] == "," and (c in (place, marche) and (x + y) % 3 or c not in (place, marche)):
                 c[x, y] = "m"
 for c in (t_hall, t_galeries, t_bassins, t_anti, t_coeur):
-    c.choix_decor = "AZl"
+    c.choix_decor, c.sol_orne = "AZl", "m"
 
 
 # --- les perles : on les pousse dans leurs nacelles ----------------------------------------------

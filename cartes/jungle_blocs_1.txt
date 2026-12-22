@@ -8,10 +8,10 @@ ambiance petales
 entree riviere 13 16 haut
 sortie 12 17 jungle_riviere blocs_1
 sortie 13 17 jungle_riviere blocs_1
-plaques e1 jg_e1_ev
+plaques j1 jg_j1_ev
 sol_rocher m
-si plaques_e1 remplacer 9 !
-si plaques_e1 remplacer 0 m
+si plaques_j1 remplacer 9 !
+si plaques_j1 remplacer 0 m
 panneau 2 2 jg_note_blocs_1
 
 == grille

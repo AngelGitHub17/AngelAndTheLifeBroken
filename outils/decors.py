@@ -94,6 +94,8 @@ R = {
     # v0.37 : chapitre 3, Glacebrume
     "neige": [(120, 140, 170), (170, 188, 214), (208, 222, 240), (234, 242, 250), (255, 255, 255)],
     "glace": [(40, 80, 130), (80, 140, 200), (140, 196, 232), (196, 228, 248), (228, 246, 255)],
+    # v0.41 : chapitre 3, les Canyons Rouges
+    "canyon": [(74, 24, 24), (122, 42, 34), (168, 66, 46), (204, 98, 62), (232, 140, 92), (248, 184, 136)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
            "eau": "eau", "ciel": "nuage", "pales": "pales", "vent": "vent", "ombre": "ombre",
@@ -224,6 +226,37 @@ NOMS = [
     "I_EAU_1", "I_EAU_2", "I_BORD", "I_ARBRE", "I_FOUGERE", "I_ROCHER", "I_HUTTE", "I_TORCHE",
     "I_SOCLE", "I_ETAL", "I_TETE", "I_FLEUR", "I_COLONNE", "I_BUISSON", "I_STATUE", "I_VIOLET",
     "I_FRESQUE", "I_MUR_FACE", "I_MUR_DESSUS", "I_TEMPLE", "I_BLOC", "I_MARQUE", "I_MARQUE_PLEINE",
+    # v0.41 : chapitre 3, monde 6, les Canyons Rouges (thème « canyon »)
+    "D_SOL_1", "D_SOL_2", "D_CAILLOUX", "D_PISTE", "D_PONT", "D_PONT_V", "D_PONT_LH", "D_PONT_LV",
+    "D_RAVIN_1", "D_RAVIN_2", "D_BORD", "D_CACTUS", "D_HERBES", "D_ROCHER", "D_TENTE", "D_FANION",
+    "D_SOCLE", "D_ETAL", "D_CHARIOT", "D_CERF_VOLANT", "D_GIROUETTE", "D_OS", "D_TOTEM", "D_VIOLET",
+    "D_CLOCHE", "D_MUR_FACE", "D_MUR_DESSUS", "D_DALLE", "D_VENT_N", "D_VENT_S", "D_VENT_E", "D_VENT_O",
+    # v0.41 : le même décor, posé sur le sol des donjons du chapitre 3
+    "Q_CORAIL_M",
+    "Q_STATUE_M",
+    "Q_MEDUSE_M",
+    "W_GLACON_M",
+    "W_STATUE_M",
+    "W_LANTERNE_M",
+    "H_ENGRENAGE_M",
+    "H_PENDULE_M",
+    "H_STATUE_M",
+    "H_LAMPADAIRE_M",
+    "L_CHAMPI_M",
+    "L_TOTEM_M",
+    "L_LANTERNE_M",
+    "I_COLONNE_M",
+    "I_STATUE_M",
+    "I_TORCHE_M",
+    "D_ROCHER_M",
+    "D_FANION_M",
+    "D_TOTEM_M",
+    "D_CERF_VOLANT_M",
+    "D_GIROUETTE_M",
+    "D_SOCLE_M",
+    "D_ETAL_M",
+    "D_CHARIOT_M",
+    "D_OS_M",
 ]
 
 
@@ -2200,7 +2233,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_"}
 
 
 # ---------------------------------------------------------------------------
@@ -5313,6 +5346,273 @@ def i_marque(pleine, fond):
     return i_bloc(t) if pleine else t
 
 
+
+# --- v0.41 : les Canyons Rouges (chapitre 3, monde 6) ----------------------------------------------
+def d_sol(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 23 + y * 47 + graine * 13 + x * y * 3) % 29
+            t.met(x, y, "canyon", 4 if h == 0 else (2 if h == 9 else 3))
+    return t
+
+
+def d_cailloux():
+    t = d_sol(3)
+    for (x, y, w) in ((3, 4, 2), (10, 3, 1), (7, 9, 2), (12, 12, 2), (2, 13, 1)):
+        t.rect(x, y, x + w, y + 1, "canyon", 1); t.rect(x, y, x + w, y, "canyon", 5)
+    return t
+
+
+def d_piste():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 13 + y * 31 + x * y) % 19
+            t.met(x, y, "canyon", 5 if h in (0, 7) else 4)
+    return t
+
+
+def d_ravin(graine):
+    """Le vide : des strates de roche de plus en plus sombres."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            onde = (x + graine * 5) // 5 % 2
+            t.met(x, y, "canyon", 1 if (y + onde + graine * 3) % 8 == 0 else 0)
+    return t
+
+
+def d_bord():
+    t = d_ravin(0)
+    t.rect(0, 0, 15, 1, "canyon", 3)
+    for x in range(16):
+        bas = 6 + (x * 5) % 4
+        t.rect(x, 2, x, bas, "canyon", 2)
+        t.rect(x, 5, x, 5, "canyon", 1)
+        t.met(x, bas, "canyon", 1)
+    return t
+
+
+def d_pont():
+    t = d_ravin(0)
+    t.rect(0, 4, 15, 11, "bois", 4)
+    for x in range(0, 16, 4):
+        t.rect(x, 4, x, 11, "bois", 1); t.rect(x + 1, 4, x + 1, 11, "bois", 5)
+    t.rect(0, 2, 15, 2, "toile", 1); t.rect(0, 13, 15, 13, "toile", 1)
+    for x in (2, 10):
+        t.rect(x, 2, x, 4, "toile", 0); t.rect(x, 11, x, 13, "toile", 0)
+    return t
+
+
+def d_ombre(t, x0, x1, y):
+    t.rect(x0, y, x1, y, "canyon", 2)
+
+
+def d_cactus(fond):
+    t = fond.copie()
+    d_ombre(t, 4, 12, 15)
+    t.rect(6, 1, 9, 15, "feuille", 2); t.rect(7, 1, 7, 15, "feuille", 4); t.rect(9, 2, 9, 15, "feuille", 1)
+    t.rect(2, 5, 4, 9, "feuille", 2); t.rect(3, 5, 3, 8, "feuille", 4); t.rect(4, 8, 6, 10, "feuille", 2)
+    t.rect(11, 3, 13, 7, "feuille", 2); t.rect(12, 3, 12, 6, "feuille", 4); t.rect(9, 6, 11, 8, "feuille", 2)
+    t.rect(7, 0, 8, 1, "rouge", 4)
+    return t
+
+
+def d_herbes(fond):
+    t = fond.copie()
+    for (x0, h, d) in ((4, 7, -1), (6, 10, 0), (8, 11, 1), (10, 9, 0), (12, 6, 1)):
+        for i in range(h):
+            t.met(min(15, max(0, x0 + d * (i // 3))), 14 - i, "or", 2 if i < h - 3 else 3)
+    d_ombre(t, 3, 13, 15)
+    return t
+
+
+def d_rocher(fond):
+    """Un pilier de roche en strates."""
+    t = fond.copie()
+    for y in range(2, 15):
+        w = 4 + (1 if y in (5, 6, 10, 11) else 0) + (1 if y > 11 else 0)
+        t.rect(8 - w, y, 7 + w, y, "canyon", 2 if (y // 2) % 2 else 3)
+        t.met(7 + w, y, "canyon", 1); t.met(8 - w, y, "canyon", 4)
+    t.rect(4, 2, 11, 2, "canyon", 5)
+    d_ombre(t, 2, 13, 15)
+    return t
+
+
+def d_tente(fond):
+    t = fond.copie()
+    for y in range(1, 15):
+        w = 1 + y // 2
+        for x in range(8 - w, 8 + w):
+            bande = (abs(x - 7) + y // 6) // 2 % 2
+            t.met(x, y, "toile" if bande else "rouge", 2 if bande else 3)
+        t.met(8 - w, y, "bois", 1); t.met(7 + w, y, "bois", 1)
+    for y in range(8, 15):
+        w = (y - 7) // 2
+        t.rect(7 - w, y, 8 + w, y, "bois", 0)
+    t.rect(7, 0, 8, 1, "bois", 3)
+    d_ombre(t, 1, 14, 15)
+    return t
+
+
+def d_fanion(fond):
+    t = fond.copie()
+    t.rect(4, 1, 5, 15, "bois", 3); t.rect(5, 1, 5, 15, "bois", 1)
+    for x in range(6, 15):
+        h = 5 - (x - 6) // 3
+        y0 = 2 + (1 if (x // 3) % 2 else 0)
+        t.rect(x, y0, x, y0 + h, "or" if x % 6 < 3 else "rouge", 3)
+    return t
+
+
+def d_socle(fond):
+    t = fond.copie()
+    t.rect(2, 10, 13, 15, "canyon", 2); t.rect(2, 10, 13, 10, "canyon", 5); t.rect(2, 15, 13, 15, "canyon", 1)
+    t.rect(4, 6, 11, 9, "canyon", 3); t.rect(4, 6, 11, 6, "canyon", 5)
+    t.rect(6, 7, 9, 8, "eau", 3)
+    return t
+
+
+def d_etal(fond):
+    t = fond.copie()
+    t.rect(1, 9, 14, 14, "bois", 3); t.rect(1, 14, 14, 14, "bois", 1)
+    for x in range(1, 15):
+        t.rect(x, 1, x, 4, "toile" if (x // 2) % 2 else "rouge", 2)
+    t.rect(1, 5, 1, 9, "bois", 1); t.rect(14, 5, 14, 9, "bois", 1)
+    for (x, r) in ((3, "violet"), (7, "or"), (11, "rouge")):
+        t.rect(x, 7, x + 1, 8, r, 3)
+    return t
+
+
+def d_chariot(fond):
+    t = fond.copie()
+    t.rect(1, 2, 14, 8, "toile", 2); t.rect(2, 1, 13, 1, "toile", 3); t.rect(1, 8, 14, 11, "bois", 3)
+    for x in (4, 8, 12):
+        t.rect(x, 1, x, 8, "toile", 1)
+    for cx in (4, 11):
+        for y in range(9, 16):
+            for x in range(cx - 3, cx + 4):
+                d = ((x - cx) ** 2 + (y - 12) ** 2) ** 0.5
+                if d < 3.4:
+                    t.met(x, y, "bois", 1 if d > 2.2 or d < 0.8 else 5)
+    return t
+
+
+def d_cerf_volant(fond):
+    t = fond.copie()
+    for y in range(0, 11):
+        w = y if y < 5 else 10 - y
+        w = min(w, 5)
+        for x in range(8 - w, 8 + w):
+            t.met(x, y, "rouge" if (x < 8) == (y < 5) else "or", 4 if x < 8 else 3)
+    for (x, y) in ((8, 11), (9, 12), (9, 13), (8, 14), (7, 15)):
+        t.met(x, y, "bois", 1)
+    t.rect(10, 12, 11, 12, "rouge", 4); t.rect(6, 14, 7, 14, "or", 3)
+    return t
+
+
+def d_girouette(fond):
+    t = fond.copie()
+    t.rect(7, 5, 8, 15, "fer", 1); t.rect(5, 14, 10, 15, "canyon", 1)
+    t.rect(1, 4, 13, 5, "or", 3); t.rect(1, 5, 13, 5, "or", 2)
+    for k in range(4):
+        t.rect(12 + k // 2, 2 + k, 12 + k // 2, 7 - k, "or", 4)
+    t.rect(1, 2, 3, 7, "or", 2)
+    t.rect(7, 1, 8, 3, "or", 4)
+    return t
+
+
+def d_os(fond):
+    """Des côtes géantes, blanchies par le soleil."""
+    t = fond.copie()
+    t.rect(1, 13, 14, 14, "creme", 3)
+    for x in (2, 6, 10, 13):
+        for y in range(3, 14):
+            dx = (y - 8) ** 2 // 14
+            t.met(min(15, x + dx // 2), y, "creme", 5); t.met(min(15, x + dx // 2 + 1), y, "creme", 2)
+    return t
+
+
+def d_totem(fond):
+    t = fond.copie()
+    t.rect(4, 13, 11, 15, "canyon", 1)
+    t.rect(5, 1, 10, 13, "canyon", 4); t.rect(10, 1, 10, 13, "canyon", 2); t.rect(5, 1, 5, 13, "canyon", 5)
+    for y in (3, 8):
+        t.rect(6, y, 6, y + 1, "canyon", 0); t.rect(9, y, 9, y + 1, "canyon", 0)
+        t.rect(6, y + 3, 9, y + 3, "canyon", 0)
+    t.rect(2, 5, 4, 6, "or", 3); t.rect(11, 5, 13, 6, "or", 2)
+    return t
+
+
+def d_violet(fond):
+    t = fond.copie()
+    for y in range(1, 15):
+        w = 5 - abs(y - 8) // 2
+        t.rect(8 - w, y, 7 + w, y, "violet", 3 if (y % 3) else 4)
+    t.rect(6, 4, 7, 9, "violet", 5)
+    return t
+
+
+def d_cloche(fond):
+    t = fond.copie()
+    t.rect(1, 1, 2, 15, "bois", 3); t.rect(13, 1, 14, 15, "bois", 1); t.rect(1, 1, 14, 2, "bois", 4)
+    for y in range(4, 12):
+        w = 2 + (y - 4) // 2
+        t.rect(8 - w, y, 7 + w, y, "or", 3); t.met(7 + w, y, "or", 1); t.met(8 - w + 1, y, "or", 4)
+    t.rect(3, 11, 12, 12, "or", 2); t.rect(7, 13, 8, 14, "or", 1); t.rect(7, 2, 8, 4, "fer", 1)
+    return t
+
+
+def d_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            onde = 1 if (x // 4) % 2 else 0
+            t.met(x, y, "canyon", (3, 3, 2, 2, 1, 2, 2, 3)[(y + onde) % 8])
+    t.rect(0, 0, 15, 0, "canyon", 5)
+    return t
+
+
+def d_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "canyon", 1 if (x * 7 + y * 11 + x * y) % 13 else 2)
+    return t
+
+
+def d_dalle():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x % 16 == 15 or y % 16 == 15
+            t.met(x, y, "gres", 2 if joint else (4 if (x * 5 + y * 3 + x * y) % 23 == 0 else 3))
+    t.rect(6, 6, 9, 9, "gres", 2); t.rect(7, 7, 8, 8, "gres", 4)
+    return t
+
+
+def d_vent(sens):
+    """Couloir de vent au-dessus du vide : des chevrons qui défilent (couleurs animées)."""
+    t = d_ravin(0)
+    for y in range(16):
+        for x in range(16):
+            a, b = {"E": (x, y), "O": (15 - x, y), "S": (y, x), "N": (15 - y, x)}[sens]
+            k = (a + abs(2 * b - 15) // 2) % 16
+            if 1 <= b <= 14 and k % 5 < 2 and k < 15:
+                t.met(x, y, "vent", (k // 5) % 3)
+    return t
+
+
+def sur_sol(t, fond, sol):
+    """La même tuile de décor, posée sur un autre sol (les pixels du fond d'origine sont remplacés)."""
+    v = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v.p[y][x] = sol.p[y][x] if t.p[y][x] == fond.p[y][x] else t.p[y][x]
+    return v
+
+
 # --- v0.37 : ponts dans les deux sens, et ponts larges -----------------------------------------
 # Les tuiles de pont étaient toutes dessinées « horizontales » (un tablier entre deux bandes d'eau) :
 # un pont vertical, ou deux rangées de pont l'une sur l'autre, faisaient des rayures bizarres.
@@ -5732,13 +6032,39 @@ def main():
     tuiles["I_MUR_FACE"], tuiles["I_MUR_DESSUS"], tuiles["I_TEMPLE"] = i_mur_face(), i_mur_dessus(), i_temple()
     IT = tuiles["I_TEMPLE"]
     tuiles["I_BLOC"], tuiles["I_MARQUE"], tuiles["I_MARQUE_PLEINE"] = i_bloc(IT), i_marque(False, IT), i_marque(True, IT)
+    # Canyons Rouges (chapitre 3, monde 6)
+    DS = d_sol(0)
+    tuiles["D_SOL_1"], tuiles["D_SOL_2"], tuiles["D_CAILLOUX"], tuiles["D_PISTE"] = DS, d_sol(6), d_cailloux(), d_piste()
+    tuiles["D_PONT"] = d_pont()
+    tuiles["D_RAVIN_1"], tuiles["D_RAVIN_2"], tuiles["D_BORD"] = d_ravin(0), d_ravin(1), d_bord()
+    for (nom, f) in (("CACTUS", d_cactus), ("HERBES", d_herbes), ("ROCHER", d_rocher), ("TENTE", d_tente),
+                     ("FANION", d_fanion), ("SOCLE", d_socle), ("ETAL", d_etal), ("CHARIOT", d_chariot),
+                     ("CERF_VOLANT", d_cerf_volant), ("GIROUETTE", d_girouette), ("OS", d_os),
+                     ("TOTEM", d_totem), ("VIOLET", d_violet), ("CLOCHE", d_cloche)):
+        tuiles["D_" + nom] = f(DS)
+    tuiles["D_MUR_FACE"], tuiles["D_MUR_DESSUS"], tuiles["D_DALLE"] = d_mur_face(), d_mur_dessus(), d_dalle()
+    for sens in "NSEO":
+        tuiles["D_VENT_" + sens] = d_vent(sens)
     tuiles["B_SOL_1"] = chemin_terre(83)
     tuiles["B_SOL_2"] = chemin_terre(84)
 
+    # v0.41 : décor des donjons du chapitre 3, sur le sol dallé
+    for n in ('Q_CORAIL', 'Q_STATUE', 'Q_MEDUSE'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["Q_SABLE_1"], tuiles["Q_DALLE"])
+    for n in ('W_GLACON', 'W_STATUE', 'W_LANTERNE'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["W_NEIGE_1"], tuiles["W_GLACE"])
+    for n in ('H_ENGRENAGE', 'H_PENDULE', 'H_STATUE', 'H_LAMPADAIRE'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["H_TOLE_1"], tuiles["H_PARQUET"])
+    for n in ('L_CHAMPI', 'L_TOTEM', 'L_LANTERNE'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["L_MOUSSE_1"], tuiles["L_PLANCHER"])
+    for n in ('I_COLONNE', 'I_STATUE', 'I_TORCHE'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["I_HERBE_1"], tuiles["I_TEMPLE"])
+    for n in ('D_ROCHER', 'D_FANION', 'D_TOTEM', 'D_CERF_VOLANT', 'D_GIROUETTE', 'D_SOCLE', 'D_ETAL', 'D_CHARIOT', 'D_OS'):
+        tuiles[n + "_M"] = sur_sol(tuiles[n], tuiles["D_SOL_1"], tuiles["D_DALLE"])
     # v0.37 : ponts verticaux et ponts larges (dérivés des tuiles de pont horizontales)
     tuiles["PONT_LH"] = pont_large(tuiles["PONT_H"])
     tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
-    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT"):
+    for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT"):
         ponts_derives(tuiles, base)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent

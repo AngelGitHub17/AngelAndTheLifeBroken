@@ -15,7 +15,7 @@ sortie 13 0 sablier_avenue porte_heures
 sceau porte 12 5 sb_sceau_porte
 si sceau_porte tuile 12 5 ,
 si sceau_porte tuile 13 5 ,
-coffre porte1 2 17 sb_coffre_datte Datte dorée
+coffre sb_porte1 2 17 sb_coffre_datte Datte dorée
 rencontre 7 13 scarabees
 rencontre 18 13 faucons
 

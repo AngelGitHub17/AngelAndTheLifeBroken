@@ -33,9 +33,9 @@ sortie 31 13 orages_canyon village
 sortie 31 14 orages_canyon village
 sortie 15 2 orages_route village
 sortie 16 2 orages_route village
-sortie 6 5 orages_guetteurs village
-sortie 25 5 orages_atelier village
-sortie 5 21 orages_auberge village
+sortie 6 5 orages_guetteurs dehors
+sortie 25 5 orages_atelier dehors
+sortie 5 21 orages_auberge dehors
 si_pas tours_allumees examiner 15 2 or_porte_route_fermee
 si tours_allumees tuile 15 2 O
 si tours_allumees tuile 16 2 O

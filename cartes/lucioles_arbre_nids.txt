@@ -16,20 +16,20 @@ rencontre 19 7 lc_crapauds
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~::mm~~~~~~~~~~~
+~~~~~~~~~~~~~::mZ~~~~~~~~~~~
 ~~~~~~~~~~~mm::mmmm~~~~~~~~~
 ~~~~~~~~~~mmm::mmmmmm~~~~~~~
 ~~~~~~~~~mmmm::mmmmmmm~~~~~~
-~~~~~~~~mmmmm::mmmmmmmmm~~~~
+~~~~~~~~mZmmm::mmmmmZmmm~~~~
 ~~~~mmmmmmmmm::mmmmmmmmmm~~~
-~~mmmmmmmmmmm::mmmmmmmmmm~~~
+~~mmmmmmmmGmm::mmmmmmmmmm~~~
 ,::::::::::::::mmmmmmmmmm~~~
 ,::::::::::::::mmmmmmmmmm~~~
-~~mmmmmmmmmmmmmmmmmmmmmmm~~~
-~~mmmmmmmmmmmmmmmmmmmmmmm~~~
-~~~mmmmmmmmmmmmmmmmmmmmmmm~~
-~~~~mmmmmmmmmmmmmmmmmmmmmm~~
-~~~~~mmmmmmmmmmmmmmmmmmmm~~~
-~~~~~~~~mmm~~~~~mmmmmmmmm~~~
+~~mmmmmmmmmmmGmlmmmmmmmmm~~~
+~~mmmGmmmmZmmmmmlmmmmmmmm~~~
+~~~mmmmmmmmGmmmmmmmmmmmmGm~~
+~~~~mmmmmmmmmmmmZmmmmmmmmm~~
+~~~~~mmmmmmmmmlmmmmmmmmmm~~~
+~~~~~~~~Zmm~~~~~mZmmmmZmm~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

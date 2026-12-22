@@ -336,3 +336,18 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Orage tropical : Elior lève le bouclier.
   - Sentinelles de pierre : Seth attire la sentinelle.
 - **Gorge du Titan** : mini-boss la Panthère noire. **Cœur du Titan** : boss le Titan d'ombre (1850 PV).
+
+## Chapitre 3 — Monde 6, les Canyons Rouges (v0.41)
+- **Couloirs de vent I** : prendre le vent vers l'ouest, le nord, l'est, puis le couloir qui va vers la cloche.
+- **Couloirs de vent II** : aller deux fois vers l'est, descendre au sud jusqu'à la girouette « ouest », remonter au nord, puis aller vers l'ouest jusqu'à la cloche. L'autre girouette remet le vent vers l'est.
+- **Champ des cerfs-volants** : bleu (1), rouge (2), jaune (3), vert (4) → rouge, vert, bleu, jaune = leviers **2, 4, 1, 3**.
+- **Porte de la Flûte** : l'examiner quand les deux cloches ont sonné et que les cerfs-volants volent.
+- **Épreuves.**
+  - Grotte aux braises : Léo (facultatif).
+  - Oasis cachée : Élina (facultatif).
+  - Grande Arche : Soren.
+  - Falaises jumelles : Kaël (portails).
+  - Ombres du ravin : Noam.
+  - Tempête de sable : Elior.
+  - Sentinelles du vent : Seth.
+- **Antichambre de la Flûte** : mini-boss le Vautour noir (960 PV). **Cœur de la Flûte** : boss le Cyclone d'ombre (1950 PV).
