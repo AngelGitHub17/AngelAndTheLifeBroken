@@ -460,7 +460,7 @@ def lire(chemin):
     for l in tete.split("\n"):
         if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2") or l.startswith("# Chapitre 3") or l.startswith("# Chapitre 4")) and not info["titre"]:
             t = l[2:].replace("Maison d'Angel — ", "")
-            t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre [23]) — [^:]+: ", "", t)
+            t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre [234]) — [^:]+: ", "", t)
             if mn := re.match(r"^(\d+)\. ", t):
                 info["num"] = int(mn[1])
             info["titre"] = re.sub(r"^\d+\. ", "", t.split(" : ")[0] if "Maison" in l else t)
