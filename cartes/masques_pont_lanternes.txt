@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 2 — Le Pont des lanternes : 6. Le Pont des lanternes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Pont des lanternes ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; quinconce
+lieu: Cité des Masques — Le Pont des lanternes
+theme masques
+teinte 95 100 100
+exterieur
+ambiance petales
+au_chargement mq_pont_ev
+entree quai_gondoles 1 9 droite
+sortie 0 8 masques_quai_gondoles pont_lanternes
+sortie 0 9 masques_quai_gondoles pont_lanternes
+entree vestiaire 22 1 bas
+sortie 21 0 masques_vestiaire_quais pont
+sortie 22 0 masques_vestiaire_quais pont
+rencontre 7 6 mq_danseurs
+si_pas sv_karia_dossiers souvenir karia_dossiers 23 3
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~:,,~~~~~~
+~~~~~~~~~~~~~~~~~~,,~:,,,~~~~~
+~~~~~~,,,~~~~,,r,a,r,:,r,,,~~~
+~~~~~~,,,~~,,,,,,,,,,:,,,,,~~~
+~~~~~~::::::::,a,r,a::,a,,,~~~
+,=,,,A:,,,,,,::::::::,,,,,~~~~
+,=:::::~~~,,,,,r,a,r,~~~~~~~~~
+~~,~~~~~~~~,,,,,~~~~~~~~~~~~~~
+~~,~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

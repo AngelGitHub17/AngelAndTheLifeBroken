@@ -1,5 +1,6 @@
 // Mini-jeux tactiles (v0.14) : voir epreuves.h
 #include "epreuves.h"
+#include "son.h"
 #include "ecran.h"
 #include "entrees.h"
 #include "ui.h"
@@ -633,6 +634,7 @@ void epreuve_lancer(TypeEpreuve type, int graine)
     } else {
         E.micro = soundMicRecord(tampon_micro, sizeof(tampon_micro), MicFormat_8Bit, 8000,
                                  micro_rappel) != 0;
+        son_doucement(E.micro);              // v0.45 : le micro ne doit pas entendre la musique
         volume_micro = 0;
         dessiner_souffle_cadre();
     }
@@ -648,6 +650,8 @@ static int distance2(int x0, int y0, int x1, int y1)
 static int fin(int r)
 {
     if (E.type == EPREUVE_SOUFFLE && E.micro) soundMicOff();
+    son_doucement(false);
+    if (r > 0) SON(REUSSI);
     E.actif = false;
     return r;
 }

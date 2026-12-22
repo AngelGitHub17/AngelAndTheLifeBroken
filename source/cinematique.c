@@ -1,6 +1,7 @@
 #include <nds.h>
 #include <string.h>
 #include "cinematique.h"
+#include "son.h"
 #include "ecran.h"
 #include "graphismes.h"
 #include "gen/cinematiques.h"
@@ -48,6 +49,8 @@ void cinematique_secousse(int images) { secousse = images; }
 
 bool cinematique_lancer(const char *nom)
 {
+    int mus = musique_cinematique(nom);              // v0.45
+    if (mus >= 0) musique(mus);
     for (int i = 0; i < cinematiques_nb; i++) {
         if (strcmp(cinematiques[i].nom, nom))
             continue;
@@ -112,6 +115,7 @@ void cinematique_finir(void (*restaurer)(void))
     if (phase == C_INACTIF)
         return;
     a_restaurer = restaurer;
+    musique_retour_lieu();
     phase = C_SORTIE_NOIR;
     compteur = 0;
 }

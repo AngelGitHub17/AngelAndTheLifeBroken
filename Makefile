@@ -36,6 +36,7 @@ $(shell python3 outils/placeholders.py >&2)
 $(shell python3 outils/decors.py >&2)
 $(shell python3 outils/personnages.py >&2)
 $(shell python3 outils/sons.py >&2)
+$(shell python3 outils/musiques.py >&2)
 $(shell python3 outils/bulles.py >&2)
 $(shell python3 outils/portraits.py >&2)
 $(shell python3 outils/cinematiques.py >&2)
@@ -49,7 +50,7 @@ SOURCEDIRS	:= source
 INCLUDEDIRS	:= source
 GFXDIRS		:=
 BINDIRS		:=
-AUDIODIRS	:=
+AUDIODIRS	:= sons
 # List of folders to combine into the root of NitroFS:
 NITROFSDIR	:= nitrofs
 

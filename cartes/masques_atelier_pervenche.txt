@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 2 — L'Atelier de Pervenche : 4. L'Atelier de Pervenche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: L'Atelier de Pervenche ; 11 ; 15
+# sculptée (outils/sculpter.py) : peigne ; amphithéâtre
+lieu: Cité des Masques — L'Atelier de Pervenche
+theme masques
+teinte 100 100 95
+ambiance poussiere
+au_chargement mq_masques_ev
+entree porte_masquee 11 14 haut
+sortie 10 15 masques_porte_masquee atelier_pervenche
+sortie 11 15 masques_porte_masquee atelier_pervenche
+pnj pervenche P_HABITANTE 11 6 bas evenement mq_pervenche_ev
+panneau 15 5 mq_mannequin
+panneau 7 5 mq_miroir_atelier
+
+== grille
+######################
+#mmm###mmm##mmm###mmm#
+#mmm###mmm##mmm###mmm#
+#mmm###mmm##mmm###mmm#
+#mmm##mmml##mmmmm#mmm#
+#mmm##mWmmmmmmmZm#mmm#
+#mmm##mmmmmmmmmmm#mmm#
+#mmm###mmmmmmmm###mmm#
+#mmm###mmmmmrmr###rmm#
+#mmm###mmm##mmm###mrm#
+#mmm###mmr##lll###lmm#
+#mmmlmmmmmmlmllmllmlm#
+#mmmmmmmmmmmmmmmmlmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmmmmm#mmmmmmmmlmrr#
+##########mm##########

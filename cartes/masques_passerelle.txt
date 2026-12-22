@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 2 — La Passerelle du palais : 24. La Passerelle du palais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Passerelle du palais ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; place ronde, bassin
+lieu: Cité des Masques — La Passerelle du palais
+theme masques
+teinte 100 98 97
+exterieur
+ambiance petales
+entree quai_brume 26 9 gauche
+sortie 27 8 masques_quai_brume passerelle
+sortie 27 9 masques_quai_brume passerelle
+entree grille_palais 1 9 droite
+sortie 0 8 masques_grille_palais passerelle
+sortie 0 9 masques_grille_palais passerelle
+si roc_mqroc tuile 1 8 =
+si roc_mqroc tuile 2 8 =
+si roc_mqroc tuile 1 9 =
+si roc_mqroc tuile 2 9 =
+roc mqroc 7 6 mq_mqroc_ev mq_mqroc_fini
+si roc_mqroc tuile 7 6 ,
+rencontre 21 6 mq_danseurs
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~mmm~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmm,~~~~~~~~~
+~~~~~,,,~~~~mmrmmmm~~~~~~~~~
+~~~~~,,,,,,mmmmmmm,,,,,~~~~~
+~~~,,,,v,,,,mmmm:::::,,~~~~~
+~~~,,,,,,,,,:::::~~:::,~~,~~
+,~~:::::,,,,:~~~~~~~::::::,,
+,~~::,,,,,:::~~~~~~~~~~,::::
+~~~,,,,a,,::~~~~~~~~~~~~,,,~
+~~~,,,~~~~~~~~~~~~~~~~~,,,,~
+~~~~~~~~~~~~~~~~~~~~~~,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

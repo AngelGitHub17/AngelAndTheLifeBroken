@@ -377,3 +377,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - **Réserve du Grand Moulin** : bloc (9,9) droite ×4, puis bloc (8,6) bas ×2, puis bloc (11,7) droite ×1, puis bloc (12,7) haut ×1.
 - **Épreuves** : Soren (pont), Noam (ruches), Léo (vignes), Kaël (potager), Elior (corneilles), Angel (les meules) ; facultatives : Élina (abreuvoir), Seth (clairière). Les trois moulins : souffler dans le micro ou frotter au stylet.
 - **Porte du Grand Moulin** : examiner la stèle quand les trois champs sont fauchés et que les trois moulins tournent.
+
+## Chapitre 4 — Monde 2 : la Cité des Masques (v0.45)
+- **Les trois invitations** : l'auberge (l'intrus est **le Cerf**), la scène du théâtre (battre le Souffleur), le clocher.
+- **Vestiaires** (chaque mot = passer dans la pièce voisine, ou prendre un masque) :
+  - **Le Vestiaire des quais** : haut, droite, masque lune, gauche, bas, gauche, haut ×2, droite.
+  - **Le Théâtre, les loges** : masque lune, haut ×2, droite, masque soleil, bas, droite, bas, masque renard, haut ×2, droite.
+  - **Le Palais, le grand vestiaire** : haut, masque renard, haut, gauche, bas ×2, masque soleil, droite, haut, droite ×2, haut ×2, gauche.
+- **Cloches** : moyenne, fêlée, grande, petite = dalles **2, 4, 3, 1**.
+- **Portraits** : **le Soleil**.
+- **Salle des pas** : Vent, Rose, Flamme, Cygne = dalles **4, 1, 3, 2**.
+- **Épreuves** : Kaël (toits), Noam (jardin), Seth (ruelles sombres), Elior (quai de la brume), Soren (passerelle) ; facultative : Élina (fontaine).

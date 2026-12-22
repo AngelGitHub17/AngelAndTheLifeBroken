@@ -90,13 +90,34 @@ def souvenir(f):
     return contour(im)
 
 
-bande = Image.new("RGB", (16 * 12, 16), F)
+U = (96, 134, 240)
+
+
+def masque(n, cote):
+    """v0.45 : un petit masque de carnaval (renard, lune, soleil), de face ou de profil."""
+    im = image(); c, d = ((R, L), (U, B), (O, L))[n]
+    x0, x1 = (4, 11) if not cote else (6, 11)
+    for x in range(x0, x1 + 1):
+        for y in range(6, 9): im.putpixel((x, y), c)
+        im.putpixel((x, 6), d if n else c)
+    if n == 0:
+        for x in ((x0, x1) if not cote else (x0 + 1,)): im.putpixel((x, 5), c); im.putpixel((x, 4), c)
+        im.putpixel((7 if not cote else x1, 9), d); im.putpixel((8 if not cote else x1, 9), d)
+    if n == 1: im.putpixel((x1, 5), d); im.putpixel((x1 - 1, 5), c); im.putpixel((x0, 9), c)
+    if n == 2:
+        for x in range(x0, x1 + 1, 2): im.putpixel((x, 5), O); im.putpixel((x, 4), L)
+    for x in ((5, 6, 9, 10) if not cote else (9, 10)): im.putpixel((x, 7), N)
+    return contour(im)
+
+
+bande = Image.new("RGB", (16 * 18, 16), F)
+for k in range(6): bande.paste(masque(k // 2, k % 2), ((12 + k) * 16, 0))
 for k, fn in enumerate((ombre, aile, bete, armure, boss, souvenir)):
     for f in (0, 1): bande.paste(fn(f), ((2 * k + f) * 16, 0))
 # image indexée, 16 couleurs au plus ; la couleur 0 (magenta) est transparente (voir outils/assets.py)
-couleurs = [F, N, S, M, C, Y, B, R, O, L, G, H]
+couleurs = [F, N, S, M, C, Y, B, R, O, L, G, H, U]
 p = Image.new("P", bande.size, 0)
 p.putpalette([v for c in couleurs for v in c] + [0] * (768 - 3 * len(couleurs)))
 p.putdata([couleurs.index(bande.getpixel((x, y))) for y in range(16) for x in range(bande.width)])
 p.save(os.path.join(RACINE, "graphismes", "sprites16.png"))
-print("petits sprites : 12")
+print("petits sprites : 18")

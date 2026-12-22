@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 2 — Le Palais, le hall : 26. Le Palais, le hall
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Palais, le hall ; 14 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; ruines, cercle de pierres
+lieu: Cité des Masques — Le Palais, le hall
+theme masques
+teinte 100 100 99
+ambiance poussiere
+au_chargement mq_hall_ev
+entree grille_palais 14 18 haut
+sortie 13 19 masques_grille_palais palais_hall
+sortie 14 19 masques_grille_palais palais_hall
+entree vestiaire 14 1 bas
+sortie 13 0 masques_palais_vestiaire hall
+sortie 14 0 masques_palais_vestiaire hall
+si choix_mqportrait tuile 13 1 m
+si choix_mqportrait tuile 14 1 m
+si choix_mqportrait tuile 13 2 m
+si choix_mqportrait tuile 14 2 m
+panneau 8 6 mq_portrait_lune
+panneau 14 6 mq_portrait_soleil
+panneau 20 6 mq_portrait_etoile
+examiner 14 11 mq_portrait_ev
+rencontre 7 13 mq_pages
+
+== grille
+#############mm#############
+#############~~mm###########
+###########mm~~mm###########
+###########mmmmmm###########
+########mmmmmmmmmmrm########
+########mmmmmmmmmmmmmm######
+#####mmmWmmmmmWmmmmmWmm#####
+#####mmmmmmmmmmmmmmmmmm#####
+#mmmmmmmmmmmlmmmrrrmrrrrmmm#
+#mmrrrrrmmmmmmmmrmmmmmmmrmm#
+#mrrmmmrrmmmmmmmrmmmGmmmrmm#
+#mrmmmmmrmmmmm{mrmmmmmmmrmm#
+#####Gmmmrmmmmmmmrrrmmr#####
+#####mmmmmmmmmmmmmmmmmm#####
+######mmmmmmmmmmmmmml#######
+#######mmmmmmmmmmmmm########
+########lmmmmmmmm###########
+########mlm##mm#m###########
+#############mm#############
+#############mm#############

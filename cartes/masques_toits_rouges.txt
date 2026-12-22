@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 2 — Les Toits, côté ruelles : 19. Les Toits, côté ruelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Les Toits, côté ruelles ; 14 ; 19
+# sculptée (outils/sculpter.py) : trefle ; champ, bassin
+lieu: Cité des Masques — Les Toits, côté ruelles
+theme masques
+teinte 100 99 96
+exterieur
+ambiance petales
+au_chargement mq_toits_ev
+entree toits_lune 26 10 gauche
+sortie 27 9 masques_toits_lune toits_rouges
+sortie 27 10 masques_toits_lune toits_rouges
+si jamais_mq tuile 13 10 =
+si jamais_mq tuile 14 10 =
+si jamais_mq tuile 15 10 =
+entree vestiaire 7 18 haut
+sortie 6 19 masques_vestiaire_quais toits
+sortie 7 19 masques_vestiaire_quais toits
+portail mqp 9 9
+portail mqp 19 9
+si portail_mqp tuile 9 9 &
+si portail_mqp tuile 19 9 &
+rencontre 22 13 mq_masques
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,~~~~~~~~~~~~~~~
+~~~~~~.ff.f....~~~~~~~~~~~~~
+~~~~~,ff....f.f~~~~~~~~~~~~~
+~~~~~,..ff.f...f~~~~~~~~~~~~
+~~~~~,..ff......~~,,,,,r~~~~
+~~~~~,f,f,,,ff.~~,,,,,,,A,~~
+~~~~~~,f,,,,,~~~,,,,,,,,,,~~
+~~~~~~~,,@,,,~~~,,,@,:,,,,=,
+~~~~~~~.,,,,,~~~,,,,,:.,,,=,
+~~~~~~~.,,,,,~~~,,,,,,f,,,~~
+~~~~~~~~~~,,.~~~~,,..,,,,,~~
+~~~~~~~~~~~,a:r,~~,,.,,,~~~~
+~~~~,~~~~~,,::,,~~~~~,,,~~~~
+~~~~~,~~~,,::,,~~~~~~~~~~~~~
+~~~~~~,:::::,,~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~==~~~~~~~~~~~~~~~~~~~~
+~~~~~~,,~~~~~~~~~~~~~~~~~~~~

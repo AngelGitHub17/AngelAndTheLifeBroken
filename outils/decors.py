@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_"}
 
 
 # ---------------------------------------------------------------------------
@@ -6250,7 +6250,272 @@ NOMS += ["Z_" + n for n in ("PRE_1 PRE_2 FEUILLES CHEMIN PONT PONT_V PONT_LH PON
 NOMS += ["Z_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER')}
+# ---------------------------------------------------------------------------
+# v0.45 : la Cité des Masques (chapitre 4, monde 2) : pavés de nuit, canaux, tentures, lampions
+# ---------------------------------------------------------------------------
+def mq_pave(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            dec = 4 if (y // 4) % 2 else 0
+            joint = y % 4 == 3 or (x + dec) % 8 == 7
+            t.met(x, y, "brique", 2 if joint else 3 + (((x + dec) // 8 * 5 + y // 4 * 3 + graine) % 5 == 0))
+    return t
+
+
+def mq_confettis():
+    t = mq_pave(0); g = rnd(4510)
+    for k in range(16):
+        r, n = (("rouge", 4), ("or", 3), ("bleu", 4), ("creme", 4), ("fleur_rose", 1), ("feuille", 5))[k % 6]
+        x, y = g.randrange(16), g.randrange(16); t.met(x, y, r, n)
+        if k % 3 == 0: t.met(x + 1, y, r, n - 1)
+    return t
+
+
+def mq_tapis():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            los = (abs(x % 8 - 4) + abs(y % 8 - 4)) == 3
+            t.met(x, y, "or" if los and (x + y) % 2 else "rouge", 2 if los and (x + y) % 2 else 3 if (x + y * 3) % 7 else 2)
+    return t
+
+
+def mq_canal(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            onde = (x + 3 * math.sin((y + graine * 6) * .8)) % 9
+            t.met(x, y, "eau", 1 if onde < 1.4 and (y + graine * 3) % 5 < 2 else 0)
+    if graine:
+        for (x, y) in ((4, 5), (5, 8), (4, 11)): t.met(x, y, "or", 3); t.met(x + 1, y, "or", 1)
+    return t
+
+
+def mq_bord():
+    t = mq_canal(0)
+    t.rect(0, 0, 15, 1, "creme", 1); t.rect(0, 0, 15, 0, "creme", 3)
+    for y in range(2, 8):
+        for x in range(16): t.met(x, y, "brique", 0 if y % 3 == 1 or (x + (y // 3) * 4) % 8 == 7 else 1)
+    t.rect(0, 8, 15, 8, "eau", 2)
+    return t
+
+
+def mq_pont():
+    t = mq_canal(0)
+    t.rect(0, 3, 15, 12, "creme", 2)
+    for x in range(0, 16, 4): t.rect(x, 4, x, 11, "creme", 1)
+    t.rect(0, 2, 15, 3, "creme", 4); t.rect(0, 12, 15, 13, "creme", 0)
+    for x in (1, 5, 9, 13): t.rect(x, 1, x + 1, 1, "creme", 5)
+    return t
+
+
+def mq_ombre(t, x0, x1): t.rect(x0, 15, x1, 15, "brique", 1)
+
+
+def mq_arbre(fond):
+    """Un buis taillé en boule, avec des petites lumières."""
+    t = fond.copie(); mq_ombre(t, 3, 12)
+    t.rect(5, 12, 10, 15, "canyon", 1); t.rect(5, 12, 10, 12, "canyon", 3); t.rect(7, 9, 8, 12, "bois", 1)
+    for (cy, r) in ((8, 4.2), (3, 3)):
+        for y in range(16):
+            for x in range(16):
+                if ((x - 7.5) / r) ** 2 + ((y - cy) / r) ** 2 < 1: t.met(x, y, "feuille", 4 if x + y < 7 + cy else 2)
+    for (x, y) in ((6, 2), (9, 4), (5, 7), (9, 9), (7, 10)): t.met(x, y, "flamme", 3)
+    return t
+
+
+def mq_bac(fond):
+    t = fond.copie(); mq_ombre(t, 2, 13)
+    t.rect(2, 10, 13, 15, "creme", 2); t.rect(2, 10, 13, 10, "creme", 4); t.rect(2, 15, 13, 15, "creme", 0); t.rect(4, 12, 11, 13, "creme", 1)
+    for k, x in enumerate((3, 6, 9, 11)):
+        t.rect(x, 7, x + 1, 9, "feuille", 3); t.rect(x, 5 - k % 2, x + 1, 6 - k % 2, ("fleur_rose", "rouge", "violet", "fleur_rose")[k], (1, 4, 4, 2)[k])
+    return t
+
+
+def mq_malle(fond):
+    t = fond.copie(); mq_ombre(t, 1, 14)
+    t.rect(1, 5, 14, 14, "bois", 2); t.rect(1, 5, 14, 8, "bois", 3); t.rect(1, 5, 14, 5, "bois", 5); t.rect(1, 9, 14, 9, "bois", 0)
+    for x in (3, 12): t.rect(x, 5, x, 14, "or", 2)
+    t.rect(7, 8, 8, 10, "or", 3); t.rect(4, 3, 8, 5, "rouge", 3); t.rect(8, 4, 11, 5, "bleu", 3); t.met(5, 3, "rouge", 5)
+    return t
+
+
+def mq_lampion(fond):
+    t = fond.copie(); mq_ombre(t, 5, 10)
+    t.rect(7, 9, 8, 15, "fer", 1); t.rect(7, 9, 7, 15, "fer", 3)
+    for y in range(1, 10):
+        w = 4 if 3 <= y <= 7 else 3 if y in (2, 8) else 2
+        for x in range(8 - w, 8 + w): t.met(x, y, "flamme" if (x + 8) % 4 else "rouge", 3 if (x + 8) % 4 and x < 9 else 2)
+    t.rect(6, 0, 9, 1, "fer", 2); t.rect(6, 9, 9, 9, "or", 2)
+    return t
+
+
+def mq_maison(fond):
+    t = fond.copie()
+    t.rect(1, 6, 14, 15, "gres", 2); t.rect(1, 6, 1, 15, "gres", 4); t.rect(14, 6, 14, 15, "gres", 0)
+    for y in range(0, 6): t.rect(2 - y // 3, y, 13 + y // 3, y, "violet", 2 if y % 2 else 3)
+    t.rect(1, 5, 14, 5, "violet", 1)
+    for x in (3, 10): t.rect(x, 8, x + 2, 10, "flamme", 3); t.rect(x, 11, x + 2, 11, "creme", 3)
+    t.rect(6, 10, 9, 15, "bois", 1); t.rect(6, 10, 9, 10, "or", 3); t.rect(6, 11, 6, 15, "bois", 3); t.met(8, 13, "or", 4)
+    return t
+
+
+def mq_socle(fond):
+    t = fond.copie(); mq_ombre(t, 2, 13)
+    t.rect(3, 9, 12, 14, "marbre", 2); t.rect(3, 9, 12, 9, "marbre", 4); t.rect(12, 9, 12, 14, "marbre", 0)
+    t.rect(4, 6, 11, 8, "marbre", 3); t.rect(6, 7, 9, 8, "or", 3)
+    return t
+
+
+def mq_etal(fond):
+    t = fond.copie(); mq_ombre(t, 0, 15)
+    t.rect(1, 9, 14, 14, "bois", 3); t.rect(1, 9, 14, 9, "bois", 5); t.rect(1, 14, 14, 14, "bois", 1)
+    for x in range(1, 15): t.rect(x, 1, x, 4, "violet" if (x // 2) % 2 else "or", 3)
+    t.rect(1, 5, 1, 9, "bois", 1); t.rect(14, 5, 14, 9, "bois", 1)
+    for (x, r, n) in ((3, "rouge", 4), (7, "creme", 4), (11, "bleu", 4)): t.rect(x, 6, x + 2, 8, r, n); t.met(x, 7, "noir", 0); t.met(x + 2, 7, "noir", 0)
+    return t
+
+
+def mq_gondole(fond):
+    t = mq_canal(0)
+    for y in range(6, 13):
+        d = abs(y - 7) // 2
+        t.rect(1 + d, y, 14 - d, y, "noir" if y > 7 else "bois", 1 if y > 7 else 3)
+    t.rect(4, 7, 11, 8, "rouge", 3); t.rect(0, 2, 1, 7, "noir", 1); t.rect(14, 3, 15, 7, "noir", 1); t.rect(0, 2, 1, 2, "or", 3); t.rect(14, 3, 15, 3, "or", 3)
+    t.rect(3, 12, 12, 12, "eau", 2)
+    return t
+
+
+def mq_statue(fond):
+    t = fond.copie(); mq_ombre(t, 3, 12)
+    t.rect(3, 12, 12, 15, "marbre", 1); t.rect(3, 12, 12, 12, "marbre", 3)
+    t.rect(5, 5, 10, 11, "marbre", 2); t.rect(5, 5, 6, 11, "marbre", 4); t.rect(3, 6, 4, 9, "marbre", 2); t.rect(11, 6, 12, 9, "marbre", 1)
+    t.rect(6, 0, 9, 4, "marbre", 3); t.rect(5, 1, 10, 2, "or", 3); t.met(6, 2, "noir", 0); t.met(9, 2, "noir", 0)
+    return t
+
+
+def mq_colonne(fond):
+    t = fond.copie(); mq_ombre(t, 3, 12)
+    t.rect(5, 2, 10, 13, "marbre", 2); t.rect(5, 2, 6, 13, "marbre", 4); t.rect(10, 2, 10, 13, "marbre", 0); t.rect(3, 0, 12, 2, "marbre", 3); t.rect(3, 13, 12, 15, "marbre", 1)
+    for y in range(3, 13):
+        x = 5 + (y * 2 + 1) % 6; t.met(x, y, "rouge", 3); t.met(min(10, x + 1), y, "rouge", 4)
+    return t
+
+
+def mq_miroir(fond):
+    t = fond.copie(); mq_ombre(t, 3, 12)
+    for y in range(0, 14):
+        w = 5 if 2 < y < 12 else 4 if y in (1, 2, 12) else 3
+        t.rect(8 - w, y, 7 + w, y, "or", 2)
+    for y in range(2, 12): t.rect(5, y, 10, y, "marbre", 3 if (y + 2) % 5 else 4)
+    for k in range(5): t.met(5 + k, 9 - k, "marbre", 4); t.met(6 + k, 10 - k, "glace", 2)
+    t.rect(6, 14, 9, 15, "or", 1); t.met(7, 0, "or", 4); t.met(8, 0, "or", 4)
+    return t
+
+
+def mq_mannequin(fond):
+    t = fond.copie(); mq_ombre(t, 4, 11)
+    t.rect(7, 11, 8, 14, "bois", 2); t.rect(4, 14, 11, 15, "bois", 1)
+    t.rect(5, 4, 10, 11, "violet", 3); t.rect(5, 4, 6, 11, "violet", 4); t.rect(4, 9, 11, 11, "violet", 2); t.rect(6, 6, 9, 6, "or", 3)
+    t.rect(6, 0, 9, 3, "creme", 4); t.rect(5, 1, 10, 2, "rouge", 3); t.met(6, 1, "noir", 0); t.met(9, 1, "noir", 0)
+    return t
+
+
+def mq_affiche(fond):
+    t = fond.copie(); mq_ombre(t, 2, 13)
+    t.rect(3, 13, 4, 15, "bois", 2); t.rect(11, 13, 12, 15, "bois", 1)
+    t.rect(2, 1, 13, 13, "bois", 3); t.rect(3, 2, 12, 12, "creme", 4)
+    t.rect(5, 4, 10, 6, "rouge", 3); t.met(6, 5, "creme", 5); t.met(9, 5, "creme", 5)
+    for y in (8, 10): t.rect(4, y, 11, y, "bois", 2)
+    return t
+
+
+def mq_masque_(t, n, x, y):
+    c = ("rouge", "bleu", "or")[n]
+    t.rect(x, y, x + 7, y + 3, c, 3); t.rect(x, y, x + 7, y, c, 4)
+    t.rect(x + 1, y + 1, x + 2, y + 2, "noir", 0); t.rect(x + 5, y + 1, x + 6, y + 2, "noir", 0)
+    if n == 0: t.rect(x, y - 2, x + 1, y - 1, c, 4); t.rect(x + 6, y - 2, x + 7, y - 1, c, 4); t.rect(x + 3, y + 4, x + 4, y + 4, "creme", 5)
+    if n == 1: t.rect(x + 6, y - 2, x + 8, y - 1, "creme", 5); t.met(x + 5, y - 1, "creme", 4); t.met(x + 8, y, "creme", 5)
+    if n == 2:
+        for k in range(0, 8, 2): t.rect(x + k, y - 2, x + k, y - 1, "or", 4)
+
+
+def mq_portant(n, fond):
+    """Un présentoir avec un masque à prendre."""
+    t = fond.copie(); mq_ombre(t, 3, 12)
+    t.rect(7, 9, 8, 13, "bois", 3); t.rect(4, 13, 11, 14, "bois", 2); t.rect(3, 9, 12, 9, "bois", 5)
+    mq_masque_(t, n, 4, 4)
+    return t
+
+
+def mq_tenture(n, ouverte, fond):
+    t = fond.copie(); c = ("rouge", "bleu", "or")[n]
+    if ouverte:
+        for x in (0, 1, 14, 15): t.rect(x, 0, x, 14, c, 3 if x % 2 else 2)
+        t.rect(0, 0, 15, 1, "bois", 3); t.rect(0, 7, 1, 8, "or", 4); t.rect(14, 7, 15, 8, "or", 4)
+        return t
+    for x in range(16):
+        for y in range(1, 16): t.met(x, y, c, (3, 4, 3, 2)[x % 4] if y < 14 else 1)
+    t.rect(0, 0, 15, 1, "bois", 3); t.rect(0, 13, 15, 13, "or", 3 if n != 2 else 1)
+    mq_masque_(t, n, 4, 6)
+    if n == 2: t.rect(4, 5, 11, 5, "bois", 2); t.rect(4, 10, 11, 10, "bois", 2)
+    return t
+
+
+def mq_mur_face(fenetre):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "gres", 1 if (x * 3 + y * 7) % 11 else 2)
+    t.rect(0, 0, 15, 1, "creme", 2); t.rect(0, 2, 15, 2, "creme", 0); t.rect(0, 14, 15, 15, "gres", 0)
+    if fenetre:
+        t.rect(4, 4, 11, 12, "creme", 1); t.rect(5, 5, 10, 11, "flamme", 3); t.rect(7, 5, 8, 11, "creme", 1); t.rect(5, 8, 10, 8, "creme", 1); t.rect(3, 12, 12, 13, "creme", 3)
+    else:
+        for x in (2, 13): t.rect(x, 3, x, 13, "creme", 1)
+        for k in range(16): t.met(k, 4 + round(2.2 * math.sin(k / 15 * math.pi)), ("rouge", "or", "bleu")[k // 2 % 3], 3)
+    return t
+
+
+def mq_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "violet", 0 if y % 4 == 3 or (x + (y // 4) * 3) % 6 == 5 else 1)
+    return t
+
+
+def mq_parquet():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            a = (x // 8 + y // 8) % 2; k = (x if a else y) % 4
+            t.met(x, y, "bois", 2 if k == 3 else 4 if (x + y * 3) % 7 else 3)
+    return t
+
+
+MQ_DALLE = ("MALLE", "LAMPION", "STATUE", "COLONNE", "MIROIR", "MANNEQUIN", "SOCLE", "ETAL", "AFFICHE")
+
+
+def tuiles_masques(tuiles):
+    S, P = mq_pave(0), mq_parquet()
+    tuiles.update({"MQ_PAVE_1": S, "MQ_PAVE_2": mq_pave(3), "MQ_CONFETTIS": mq_confettis(), "MQ_TAPIS": mq_tapis(), "MQ_CANAL_1": mq_canal(0), "MQ_CANAL_2": mq_canal(1),
+                   "MQ_BORD": mq_bord(), "MQ_PONT": mq_pont(), "MQ_MUR_FACE": mq_mur_face(False), "MQ_MUR_FENETRE": mq_mur_face(True), "MQ_MUR_DESSUS": mq_mur_dessus(), "MQ_PARQUET": P})
+    for n, f in (("ARBRE", mq_arbre), ("BAC", mq_bac), ("MALLE", mq_malle), ("LAMPION", mq_lampion), ("MAISON", mq_maison), ("SOCLE", mq_socle), ("ETAL", mq_etal), ("GONDOLE", mq_gondole),
+                 ("STATUE", mq_statue), ("COLONNE", mq_colonne), ("MIROIR", mq_miroir), ("MANNEQUIN", mq_mannequin), ("AFFICHE", mq_affiche)):
+        tuiles["MQ_" + n] = f(S)
+    for k in range(3):
+        tuiles["MQ_PORTANT_%d" % (k + 1)] = mq_portant(k, P); tuiles["MQ_TENTURE_%d" % (k + 1)] = mq_tenture(k, False, P); tuiles["MQ_TENTURE_%d_O" % (k + 1)] = mq_tenture(k, True, P)
+    tuiles["MQ_VIOLET"] = sur_sol(tuiles["D_VIOLET"], d_sol(0), S)
+    for n in MQ_DALLE: tuiles["MQ_%s_M" % n] = sur_sol(tuiles["MQ_" + n], S, P)
+    ponts_derives(tuiles, "MQ_PONT")
+
+
+NOMS += ["MQ_" + n for n in ("PAVE_1 PAVE_2 CONFETTIS TAPIS PONT PONT_V PONT_LH PONT_LV CANAL_1 CANAL_2 BORD ARBRE BAC MALLE LAMPION MAISON SOCLE ETAL GONDOLE STATUE "
+                             "COLONNE MIROIR MANNEQUIN AFFICHE VIOLET PORTANT_1 PORTANT_2 PORTANT_3 TENTURE_1 TENTURE_2 TENTURE_3 TENTURE_1_O TENTURE_2_O TENTURE_3_O "
+                             "MUR_FACE MUR_FENETRE MUR_DESSUS PARQUET").split()] + ["MQ_%s_M" % n for n in MQ_DALLE]
+NOMS += ["MQ_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET')}
 
 
 def main():
@@ -6693,6 +6958,7 @@ def main():
     for sens in "NSEO":
         v = d_vent(sens); r = d_ravin(0); f = p_vide(0)
         tuiles["P_VENT_" + sens] = sur_sol(v, r, f)
+    tuiles_masques(tuiles)                       # v0.45 : la Cité des Masques
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

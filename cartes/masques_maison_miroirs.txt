@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 2 — La Maison des miroirs : 16. La Maison des miroirs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Maison des miroirs ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; éboulis, ruines
+lieu: Cité des Masques — La Maison des miroirs
+theme masques
+teinte 91 98 100
+ambiance poussiere
+au_chargement mq_miroirs_ev
+entree quartier_sans_nom 13 16 haut
+sortie 12 17 masques_quartier_sans_nom maison_miroirs
+sortie 13 17 masques_quartier_sans_nom maison_miroirs
+panneau 13 5 mq_grand_miroir
+coffre mq_c_miroirs 19 11 mq_coffre Chocolat du carnaval
+
+== grille
+##########################
+#mmmmmm###################
+#mrmmmm###################
+#mmrrmmmmlm###############
+#mmmmmmrmrmmmmm###########
+###rrmmmmmmmmWm###########
+###mmmmmmmmmmmm###########
+###mmmmmmmmmmmm###########
+#######mmmmmrmmmmmm#######
+#######mmmmrmmrmmmm#######
+###########mmmmmmmmmmmm###
+###########mmmrrrmmcmrm###
+###########mmmrmmmmmmmr###
+#############mrmmmGmmmrmm#
+##############mmmmmmmmrmm#
+##########mmmmmmr##mrrrmm#
+###########mmmmm###mmmmmm#
+############mm############

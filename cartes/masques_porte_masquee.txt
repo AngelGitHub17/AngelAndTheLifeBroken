@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 2 — La Porte masquée : 2. La Porte masquée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Porte masquée ; 13 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; portique, verger
+lieu: Cité des Masques — La Porte masquée
+theme masques
+teinte 90 100 100
+exterieur
+ambiance petales
+au_chargement mq_porte_ev
+entree ruelle_lampions 1 9 droite
+sortie 0 8 masques_ruelle_lampions porte_masquee
+sortie 0 9 masques_ruelle_lampions porte_masquee
+entree atelier_pervenche 13 1 bas
+sortie 12 0 masques_atelier_pervenche porte_masquee
+sortie 13 0 masques_atelier_pervenche porte_masquee
+entree grande_place 24 9 gauche
+sortie 25 8 masques_grande_place porte_masquee
+sortie 25 9 masques_grande_place porte_masquee
+pnj portier P_HOMME 20 7 gauche parler mq_portier
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~.,,,,,,,,,,,:~~,,,,,r,a,~
+~r,,,l,.,l,::::,,.,,,,,a.~
+~~~,,,,.,,,:~~~~~~~~~~~~~~
+~r,,,,,,,,,::.,,.,,,f..f,~
+~,,,,Z,,,Z,::.,,,,,.ff,,,~
+~~~,,,,,,,,::.,,,,,,,,,~~~
+~~~~~~,,,,,::,,,,,a,,,,~~~
+,=,,,l,.,l,::,,r,a,,,,,==,
+,=::::::::::::::::::::::=:
+~~,,,,,,,,,,,::,,,,,,,,,~~
+~~,,,,A,,A,,A::A,,,,,,,,,~
+~,,,,,,,,,,,,,,,,,.,,,,,,~
+~,,,.,A,,A,,A,,A,,,,,,..,~
+~~~~~~~~~~~~~~~~~,,,f,,,,~
+~,.,,,A,,A,,A,,A,,,,,..,,~
+~,,,.,,,,,,,,,,,,Aa,.,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

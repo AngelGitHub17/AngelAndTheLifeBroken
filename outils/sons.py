@@ -3,7 +3,7 @@
 
 cloche : cloche d'église (partiels d'une vraie cloche : bourdon, fondamentale,
 tierce mineure, quinte, nominal...), 8 bits signés, 11 025 Hz.
-Produit sons/cloche.wav (pour écouter sur PC) et source/gen/sons.c/.h.
+Produit sons/cloche.wav. Les musiques et les bruitages : outils/musiques.py.
 """
 import math
 import os
@@ -48,26 +48,9 @@ def ecrire(nom, ech):
 
 def main():
     os.makedirs(os.path.join(RACINE, "sons"), exist_ok=True)
-    gen = os.path.join(RACINE, "source", "gen")
-    os.makedirs(gen, exist_ok=True)
-    c = ["// Généré automatiquement par outils/sons.py — ne pas modifier",
-         '#include "sons.h"', ""]
-    h = ["// Généré automatiquement — ne pas modifier", "#pragma once",
-         "#define SONS_FREQUENCE %d" % FREQ]
-    for nom, ech in (("cloche", cloche()),):
-        ecrire(nom, ech)
-        n = len(ech) & ~3
-        c.append("const signed char son_%s[%d] __attribute__((aligned(4))) = {" % (nom, n))
-        for i in range(0, n, 24):
-            c.append("    " + ", ".join(str(x) for x in ech[i:min(i + 24, n)]) + ",")
-        c.append("};")
-        h.append("extern const signed char son_%s[%d];" % (nom, n))
-    chemin_c = os.path.join(gen, "sons.c")
-    contenu = "\n".join(c) + "\n"
-    if not os.path.exists(chemin_c) or open(chemin_c).read() != contenu:
-        open(chemin_c, "w").write(contenu)
-        open(os.path.join(gen, "sons.h"), "w").write("\n".join(h) + "\n")
-        print("  sons générés")
+    if not os.path.exists(os.path.join(RACINE, "sons", "cloche.wav")):    # v0.45 : jouée par Maxmod
+        ecrire("cloche", cloche())
+        print("  cloche générée")
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ static u16 *carte;
 #define TUILE_OMBRE 60                 // ombre 16x8 (2 tuiles)
 // bulles d'émotion : après les 16 emplacements de personnages (2 Ko + 16 x 2 Ko)
 #define OCTET_BULLES (34 * 1024)
+#define OCTET_MASQUES (36 * 1024)
 
 typedef struct {
     int emplacement, perso, image, x, y, ombre_x, ombre_y;
@@ -75,7 +76,9 @@ void graphismes_init(void)
     for (int p = 0; p < 16; p++)
         dmaCopy(gfx_personnages_pal[pal_source(p)], VRAM_F_EXT_SPR_PALETTE[p], 512);
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
-    dmaCopy(gfx_sprites16_tiles, SPRITE_GFX, sizeof(gfx_sprites16_tiles));
+    // v0.45 : douze petits sprites au début ; les suivants (masques) vont après les bulles
+    dmaCopy(gfx_sprites16_tiles, SPRITE_GFX, 12 * 128);
+    dmaCopy((const u8 *)gfx_sprites16_tiles + 12 * 128, (u8 *)SPRITE_GFX + OCTET_MASQUES, sizeof(gfx_sprites16_tiles) - 12 * 128);
     dmaCopy(gfx_sprites16_pal, SPRITE_PALETTE, sizeof(gfx_sprites16_pal));
     dmaCopy(gfx_bulles16_tiles, (u8 *)SPRITE_GFX + OCTET_BULLES, sizeof(gfx_bulles16_tiles));
     dmaCopy(gfx_bulles16_pal, SPRITE_PALETTE + 16, sizeof(gfx_bulles16_pal));   // palette 1
@@ -149,7 +152,13 @@ void carte_remplir_damier(int bloc_a, int bloc_b)
 void sprite16(int id, int x, int y, int image, bool miroir)
 {
     oamSet(&oamMain, id + OAM_PETITS, x, y, 1, 0, SpriteSize_16x16, SpriteColorFormat_16Color,
-           SPRITE_GFX + image * 4 * 16, -1, false, false, miroir, false, false);
+           image < 12 ? SPRITE_GFX + image * 4 * 16 : (u16 *)((u8 *)SPRITE_GFX + OCTET_MASQUES + (image - 12) * 128), -1, false, false, miroir, false, false);
+}
+// Devant les personnages (v0.45 : le masque)
+void sprite16_devant(int id, int x, int y, int image, bool miroir)
+{
+    oamSet(&oamMain, id + OAM_PETITS, x, y, 0, 0, SpriteSize_16x16, SpriteColorFormat_16Color,
+           image < 12 ? SPRITE_GFX + image * 4 * 16 : (u16 *)((u8 *)SPRITE_GFX + OCTET_MASQUES + (image - 12) * 128), -1, false, false, miroir, false, false);
 }
 
 

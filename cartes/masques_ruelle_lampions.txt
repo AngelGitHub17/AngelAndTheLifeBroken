@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 2 — La Ruelle des lampions : 1. La Ruelle des lampions
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Ruelle des lampions ; 13 ; 17
+# sculptée (outils/sculpter.py) : sablier ; spirale, couronne
+lieu: Cité des Masques — La Ruelle des lampions
+theme masques
+teinte 95 91 100
+exterieur
+ambiance petales
+au_chargement mq_arrivee_ev
+entree porte_masquee 24 9 gauche
+sortie 25 8 masques_porte_masquee ruelle_lampions
+sortie 25 9 masques_porte_masquee ruelle_lampions
+entree porte 13 9 haut
+panneau 17 7 mq_affiche
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,~~~~~~~~~~~~~~~~~~~,,~~
+~~,,,~~~~~~~~~~~~~~~,,,,~~
+~~,,,,,~~~~~~~~~~,AAA,,,~~
+~~,,a,.,a,,~~~~,AA,,,AA,~~
+~~,,,,,,,,,,l,,A,,,,,,,,,~
+~~,,,,la,a,,,,,,,<,,,,,,,~
+~~,a,,,,,,:::::::::n,,,,,,
+~~,,,a,,,,a,,:,,,,:::::::,
+~~,,,,a,,,,,,,,,,,,a,a,,,~
+~~,,a,,,,a,,~~,,AA,,,,,,~~
+~~,,,,l,,,~~~~~~,,AA,,,r~~
+~~,,,,,,~~~~~~~~~~,,,,,a~~
+~~,a,a~~~~~~~~~~~~~~a,,,~~
+~~A~~~~~~~~~~~~~~~~~~~~,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

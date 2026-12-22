@@ -1,0 +1,373 @@
+# Chapitre 4 — monde 2 : la Cité des Masques (30 cartes)
+# De DidiKaria (22/12/2026) : le monde, sa place, le deuxième éclat ; les frères de Karia parlent un peu de lui.
+# De ses fiches : Karia est l'aîné, avocat, il travaille trop, cuisine très bien, ses frères et lui se taquinent,
+#   Xavier est son ami, les étudiants ne le connaissent pas ; Elior a été couturier ; Seth et son étiquette de
+#   « méchant » ; Angel est une seule personne avec deux formes.
+# PROPOSITION : Mirevelle, ses habitants, les énigmes, et la raison pour laquelle Karia n'est pas là.
+# Jamais dit ici : la séparation des frères, leurs retrouvailles, et le retour de Karia à la fin du chapitre.
+
+== mq_arrivee
+[] La nuit. Des milliers de lampions, des canaux noirs où tremblent des lumières, et de la musique à chaque fenêtre.
+[] Partout, des gens dansent. Tous portent un masque.
+[Élina] C'est une ville entière qui fait la fête !
+== mq_arrivee_2
+[Léo] On peut rester ? Dites, on peut rester ?
+[Soren] On est là depuis douze secondes.
+[Elior] Regardez ces coutures… Le velours, les perles, le tombé de cette cape. Je vais avoir besoin d'une minute.
+[Angel] Il lui faut toujours une minute, devant une cape.
+== mq_affiche
+[] « Mirevelle, la nuit du Grand Carnaval. Entrée libre. Visage couvert obligatoire. » En dessous, en tout petit : « Fin de la fête : à l'aube. »
+[Noam] Quelqu'un a barré « à l'aube ».
+
+== mq_porte
+[] Un portier au masque de fer barre le passage. Il ne crie pas. Il a l'air de dire ça depuis très longtemps.
+[Portier] Visage couvert obligatoire. L'atelier de Pervenche est juste au nord. Elle vous trouvera quelque chose.
+== mq_portier
+[Portier] Visage couvert obligatoire. Je ne sais plus pourquoi. Mais c'est obligatoire.
+
+== mq_pervenche
+[] Des masques du sol au plafond. Au milieu, une femme coud sans lever les yeux. Son propre masque est bleu pâle.
+[Pervenche] Dix visages d'un coup ! Asseyez-vous. Ne bougez pas. Ne respirez pas trop.
+[] Un par un, elle les regarde, et elle choisit. Elle ne se trompe jamais de taille.
+[Pervenche] À Mirevelle, un masque, ce n'est pas pour se cacher. C'est pour essayer. Une nuit par an, on est quelqu'un d'autre. Et à l'aube, on l'enlève.
+[Xavier] Et cette année ?
+[Pervenche] Cette année, l'aube n'est pas venue. À minuit, le bal commence. Et puis… il est minuit, et le bal commence.
+[] Elle pose son aiguille.
+[Pervenche] Les masques ne s'enlèvent plus. Au début, nous avons ri. Ensuite, nous avons oublié. Nos métiers. Nos maisons. Et puis nos prénoms.
+[Élina] Mais vous, vous vous appelez Pervenche.
+[Pervenche] C'est écrit sur la porte.
+== mq_pervenche_2
+[] Elle attache le dernier masque : celui d'Angel. Elle hésite, recule d'un pas, et sourit.
+[Pervenche] Curieux. Vous, vous avez déjà deux visages, et pourtant je ne vois qu'une seule personne.
+[Angel|surpris] …C'est la chose la plus gentille qu'on m'ait dite de la semaine.
+[Elior] Eh.
+[Angel|sourire] De la part d'une inconnue.
+[Pervenche] La lumière du palais tournait au plafond du Grand Bal. Elle faisait commencer la fête. Depuis qu'elle est devenue violette, elle ne sait plus faire que ça.
+[Chaos] Un éclat. Encore un matin qui n'arrive pas.
+[Pervenche] Il faut trois invitations dorées pour entrer au palais. L'aubergiste, le théâtre et le clocher en gardaient une chacun.
+== mq_pervenche_rappel
+[Pervenche] Trois invitations : à l'auberge, après le marché ; au théâtre, au nord de la place ; et au clocher, au-dessus des toits, en passant par les quais.
+[Pervenche] Dans les vestiaires de la ville, chaque tenture ne laisse passer que son masque. Prenez-les sur les présentoirs. On les rend en sortant.
+== mq_pervenche_fin
+[Pervenche] Je couds toujours des masques. Pour l'année prochaine. Une nuit, pas une de plus.
+== mq_mannequin
+[] Un mannequin sans masque. C'est le seul visage découvert de toute la ville, et il n'en a pas.
+== mq_miroir_atelier
+[] Un miroir, retourné contre le mur.
+
+# --- La place, le marché, les musiciens -------------------------------------------------------------------
+== mq_place
+[] La Place du Carnaval. Une ronde immense tourne autour d'une statue. Personne ne la commence, personne ne la termine.
+[Kaël] Trois chemins. Le théâtre au nord, le marché à l'est, les quais au sud.
+[Léo] Et la danse au milieu !
+[Xavier] Léo. Trois chemins.
+== mq_statue_place
+[] La statue du premier danseur de Mirevelle. Son masque de pierre s'est fendu. Derrière, on devine un sourire.
+== mq_passant
+[Passant] Il est quelle heure ? Minuit ? Ah, parfait, j'arrive juste à temps !
+[Passant] Il est quelle heure ? Minuit ? Ah, parfait…
+== mq_danseuse
+[Danseuse] J'ai mal aux pieds depuis environ toujours.
+== mq_dame
+[Dame au loup] Mon mari est ici, quelque part. Il porte un masque. Vous l'avez vu ?
+== mq_homme
+[Homme au loup] Ma femme danse sur la place, je crois. Je ne sais plus à quoi elle ressemble. Elle non plus, remarquez. On finira bien par se croiser.
+== mq_etal
+[] Un étal de masques. Une pancarte : « Ni repris, ni échangés, ni enlevés. »
+== mq_chanteuse
+[Chanteuse] Je chante toujours la même chanson. Le début. Il est très bien, ce début. Je donnerais n'importe quoi pour la fin.
+== mq_etui
+[] Un étui de violon ouvert. À l'intérieur : trois pièces, un bouton, et un mot : « Continuez ». Quelqu'un a ajouté : « On n'a pas le choix ».
+
+# --- L'auberge, et Karia ------------------------------------------------------------------------------------
+== mq_auberge
+[] L'Auberge du Demi-Masque. Une odeur de ragoût, de cire et de cannelle. Quatre clients masqués ne se parlent pas.
+[Crispin] Installez-vous ! C'est la spécialité de la maison. J'ai oublié laquelle, mais c'est très bon.
+== mq_karia
+[] Tout le monde goûte. Angel, Chaos et Elior s'arrêtent en même temps.
+[Chaos] C'est presque aussi bon que chez Karia.
+[Angel] Presque.
+[Elior] Il manque du thym. Il dirait qu'il manque du thym.
+[Kaël] C'est qui, Karia ?
+[Angel] Notre grand frère.
+[Léo|surpris] Vous en avez ENCORE un ?!
+[Chaos] C'est lui, le premier. Nous, on est venus après, pour l'embêter.
+[Soren] Et il est comment ?
+[Angel] Grand. Très grand. Avocat. Il ne perd presque jamais, et il est insupportable quand il gagne.
+[Chaos] Il est insupportable tout court. Il travaille toute la nuit, et le matin il te demande si TOI, tu as dormi.
+[Xavier] C'est un excellent ami. Il prétend que je triche aux échecs.
+[Angel] Tu triches aux échecs ?
+[Xavier] Je suis professeur. Je n'ai pas à répondre à cette question.
+[Élina] Et il n'est pas venu vous aider ? Quand Nox… quand tu es…
+[] Angel regarde son assiette. Chaos regarde le plafond.
+[Elior] Angel. Tu lui as écrit, n'est-ce pas ?
+[Angel] Il est en plein procès ! Un énorme. Il ne lit rien, il ne dort pas, il ne faut surtout pas le déranger.
+[Chaos] Donc il ne sait pas que Nox s'est évadé.
+[Angel] Non.
+[Chaos] Et il ne sait pas que tu es mort.
+[Angel] …J'attends le bon moment.
+[Seth] Il n'y a pas de bon moment pour cette phrase, Angie.
+[Elior] Il va être furieux.
+[Angel] Il va être tellement furieux.
+== mq_crispin
+[Crispin] Il y a une ombre parmi mes clients. Je le sens : le ragoût a tourné. Quatre masques, quatre phrases, et un seul menteur : c'est lui.
+[Crispin] Parlez-leur, puis donnez votre réponse à la petite table, au milieu. Si vous chassez l'intrus, l'invitation est à vous.
+== mq_renard
+[Renard] La Chouette dit la vérité. Elle est ennuyeuse, mais elle dit la vérité.
+== mq_chouette
+[Chouette] Le Chat n'est pas l'intrus. Je l'observe depuis minuit.
+== mq_chat
+[Chat] L'intrus, c'est le Cerf. Miaou. Pardon. L'habitude.
+== mq_cerf
+[Cerf] Le Chat ment.
+== mq_table
+[] La petite table des accusations. « Un seul ment. Celui qui ment est l'intrus. » Qui accuser ?
+== mq_table_ok
+[] Le Cerf ne bouge pas. Puis son masque tombe. Derrière, il n'y a rien, juste un peu de fumée violette qui file sous la porte.
+[Kaël] Si c'était le Chat, il aurait menti, et la Chouette aussi. Deux menteurs. Un de trop.
+[Crispin] Ah ! Le ragoût est redevenu bon ! C'était du BŒUF ! La spécialité, c'est du BŒUF !
+[] (Vous obtenez une invitation dorée.)
+== mq_table_non
+[] Le client soupire et lève son verre. Ce n'est pas lui.
+[Noam] Un seul menteur. Essayons d'imaginer, pour chacun : si c'est lui, est-ce que les autres disent vrai ?
+
+# --- Le jardin, le quartier sans nom ------------------------------------------------------------------------
+== mq_statues
+[] Un jardin de statues masquées. Certaines sont si bien faites qu'on leur dirait bonsoir.
+[Léo] Bonsoir.
+[] L'une d'elles répond. Tout le monde fait un bond.
+[Seth] C'était moi. Pardon. J'attendais ça depuis l'arrivée.
+== mq_statue_vide
+[] Un socle, une statue, et une plaque : « Inconnu ». Toutes les plaques du jardin disent la même chose.
+== mq_mqom_ok
+[] Une forme violette pleure contre la grille. Noam s'assoit par terre, à côté d'elle, et enlève un gant.
+[Noam] Toi non plus, tu ne sais plus à qui tu es.
+[] L'ombre se défait lentement. Le chemin de l'est s'ouvre.
+== mq_mqom_fini
+[] La grille est tiède, là où l'ombre s'appuyait.
+== mq_mqsrc_ok
+[] L'eau de la fontaine était noire. Élina la touche, et elle redevient si claire qu'on se voit dedans.
+[Élina] Une ville sans miroirs… Ils avaient sali l'eau exprès, je crois. Pour ne pas se voir.
+== mq_mqsrc_fini
+[] Quelques passants se penchent, regardent leur reflet, et touchent leur masque du bout des doigts.
+== mq_sans_nom
+[] Plus de musique, ici. Les maisons ont des numéros grattés. Des gens masqués sont assis devant leur porte et regardent passer la nuit.
+[Elior] Ceux-là ont arrêté de danser.
+[Xavier] Ils ont arrêté de croire que ça finirait.
+== mq_petite
+[] Une petite fille est assise toute seule. Son masque a des cornes, des sourcils froncés et de grandes dents.
+[Petite au masque] Vous pouvez partir. Je suis la méchante. C'est écrit sur mon masque.
+[] Seth s'arrête net. Il s'accroupit devant elle.
+[Seth] Ah oui ? Tu as fait quoi, de méchant ?
+[Petite au masque] …Rien. Mais les autres ont dit que c'était mon rôle. Alors ils ne jouent plus avec moi.
+[Seth] On m'a donné le même, un jour. À l'école. Il me serrait un peu, là, derrière les oreilles.
+[Petite au masque] Et tu l'as enlevé comment ?
+[Seth] Longtemps, je ne l'ai pas enlevé. Je me suis dit : puisque c'est écrit dessus… Ça, c'était bête. Ne fais pas ça.
+[Seth] Et puis quelqu'un m'a parlé comme si je ne le portais pas.
+[] Il lui tend la main.
+[Seth] Bonsoir, mademoiselle. Moi, c'est Seth. On danse ?
+[] Ils font trois tours sur les pavés, sans musique. C'est la plus jolie danse de la ville.
+== mq_petite_encore
+[Petite au masque] Le monsieur drôle a dit que mon prénom allait revenir. Il a promis. Il avait l'air de s'y connaître.
+== mq_plaques
+[] Un tableau couvert de petits papiers : « Boulanger ? », « J'avais un chat », « Quelqu'un m'attendait », « Je crois que je m'appelle Paul ».
+== mq_miroirs
+[] Des dizaines de miroirs, tous voilés. Un courant d'air fait tomber un drap.
+[] Dans le grand miroir, Chaos se voit. Une seconde, ses yeux sont violets.
+[Chaos] …
+[Kaël] Chaos ?
+[Chaos] Quand Nox me tenait, vous voyiez mon visage. Mais c'était un masque, et c'était lui qui le portait.
+[Chaos] Il paraît que je souriais beaucoup.
+[Angel] Trop. C'est comme ça que je l'aurais su.
+[] Chaos ricane. Dans le miroir, ses yeux sont redevenus les siens.
+== mq_grand_miroir
+[] Un grand miroir. On y voit dix masques, et pourtant on reconnaît tout le monde.
+
+# --- Les quais, les toits, le clocher -----------------------------------------------------------------------
+== mq_odilon
+[Odilon] Je promène les amoureux. Enfin, je les promenais. Maintenant, ils me demandent de les emmener chez eux, et ils ne savent plus où c'est.
+[Odilon] Alors on tourne. L'eau, au moins, elle sait où elle va.
+== mq_filet
+[] Un filet plein de masques tombés à l'eau. Il y en a un tout neuf. Il y en a un très, très vieux.
+== mq_pont
+[] Un pont couvert de lanternes. À chacune pend un petit papier : des vœux. Presque tous disent la même chose.
+[Élina] « Que le jour se lève. »
+== mq_vestiaire
+[] Un vestiaire, grand comme une maison. Des tentures rouges, bleues et dorées ferment les pièces.
+[Soren] Ça se déchire.
+[Pervenche] ÇA NE SE DÉCHIRE PAS !
+[Soren|surpris] Elle nous a suivis ?
+[Elior] Elle a senti qu'on parlait mal d'un rideau. Je la comprends.
+[] (Prends un masque sur un présentoir : il ouvre les tentures de sa couleur, et ferme les autres.)
+== mq_toits
+[] Les toits de Mirevelle. D'ici, on voit toute la ville briller, et le palais, au loin, qui ne s'éteint jamais. Un vide sépare les deux côtés.
+[Kaël] Ne regardez pas en bas.
+[Noam] C'est toi qui regardes en bas.
+[Kaël] Je vérifie pour vous.
+== mq_gargouille
+[] Une gargouille porte un masque, elle aussi. Quelqu'un a grimpé jusqu'ici rien que pour ça.
+== mq_clocher
+[] Quatre cloches, et quatre dalles. La corde de la grande horloge pend, immobile : il est minuit.
+== mq_cloche_petite
+[] La petite cloche. Elle a une voix de souris.
+== mq_cloche_moyenne
+[] La moyenne cloche. Elle dit l'heure à ceux qui la demandent.
+== mq_cloche_grande
+[] La grande cloche. On la sent dans les pieds avant de l'entendre.
+== mq_cloche_felee
+[] La cloche fêlée. Personne n'a jamais eu le cœur de la remplacer.
+== mq_cloche_regle
+[] « Pour réveiller l'horloge, quatre cloches, une fois chacune. »
+[] « La moyenne sonne avant toutes les autres. La grande sonne juste avant la petite. La fêlée ne finit jamais. »
+== mq_cloches_ok
+[] La moyenne, la fêlée, la grande, la petite. L'horloge frissonne, et sa grande aiguille avance d'une minute. Une seule.
+[] En bas, la musique s'arrête. Le temps d'une respiration, toute la ville lève la tête.
+[Odilon] Minuit une… Vous avez entendu ? MINUIT UNE !
+[] Dans la niche du mur : une invitation dorée, et un coffre.
+== mq_cloches_erreur
+[] Les cloches se mélangent et se taisent. Ce n'était pas le bon ordre.
+
+# --- Le théâtre ---------------------------------------------------------------------------------------------
+== mq_parvis
+[] Le Grand Théâtre. Sur les marches, une file d'attente. Personne n'avance. Personne ne s'en plaint.
+== mq_regisseur
+[Régisseur] La troisième invitation ? Sur la scène, dans la trappe du souffleur. Mais nous avons un souci avec le souffleur.
+[Régisseur] Il souffle toujours la même réplique : « Recommencez. » Et les acteurs recommencent.
+== mq_programme
+[] « Ce soir : LA PIÈCE. En un acte, toujours le premier. »
+== mq_salle
+[] Tous les fauteuils sont occupés. Le rideau s'ouvre, on applaudit, le rideau se ferme. Le rideau s'ouvre.
+== mq_spectatrice
+[Spectatrice] Chut ! Ça commence. Ça commence toujours. C'est très bien joué. Je crois que j'aimerais connaître la fin, avant de mourir.
+== mq_scene
+[] La scène. Dans la trappe, deux yeux violets, et une voix qui chuchote.
+[] « Recommencez. Recommencez. Recommencez. »
+[Seth] Je connais bien ce genre de public. Il faut lui couper le sifflet.
+[Angel] Entrée en scène !
+== mq_souffleur_vaincu
+[] La voix s'éteint au milieu d'un mot. Sur la scène, un acteur reste la bouche ouverte. Il cherche. Puis, tout doucement, il invente la suite.
+[] La salle se lève. Certains pleurent. C'est une fin très moyenne, et c'est la plus belle qu'ils aient jamais entendue.
+[] (Vous obtenez une invitation dorée.)
+
+# --- Vers le palais -----------------------------------------------------------------------------------------
+== mq_sombres
+[] Les lampions s'arrêtent là. Un mannequin noir est planté au milieu de la ruelle. Quand on bouge, il bouge.
+== mq_mqpv_ok
+[] Seth lève un bras, le mannequin lève un bras. Seth fait une roue. Le mannequin essaie de faire une roue.
+[Seth] Voilà. Il faut toujours connaître ses limites.
+[] Le mannequin gît en morceaux, et la ruelle est libre.
+== mq_mqpv_fini
+[] Des morceaux de mannequin. L'un des bras lève encore le pouce.
+== mq_brume
+[] La brume du canal monte d'un coup. Dedans, des rires, et des masques qui volent sans personne dessous.
+[Elior] Serrez-vous.
+== mq_mqeg_ok
+[] Des dizaines de masques vides se brisent sur le bouclier. Elior ne recule pas d'un pas.
+[Elior] Il y en avait de très beaux. C'est dommage.
+== mq_mqeg_fini
+[] Des éclats de porcelaine flottent sur le canal.
+== mq_mqroc_ok
+[] Soren regarde la pierre violette. La pierre violette regarde sans doute Soren. Elle tombe en poussière avant même le coup.
+[Soren] …Elle a bien fait.
+== mq_mqroc_fini
+[] Un peu de poussière violette sur la passerelle.
+== mq_grille
+[] La grille du palais. Derrière, des fenêtres immenses, des ombres qui tournent, et une valse qui ne respire jamais.
+== mq_grille_lire
+[] Le registre des invités. Il attend trois invitations dorées : celle de l'auberge, celle du théâtre, celle du clocher.
+== mq_grille_ouverte
+[] Trois cartes dorées glissent dans la fente. Le registre écrit tout seul : « Dix invités. Enfin. »
+[Xavier] Tenez-vous droit. On entre chez des gens.
+== mq_hall
+[] Trois grands portraits masqués dans un hall de marbre. Entre eux, un pupitre. L'un des trois cache une porte.
+== mq_portrait_lune
+[] La Dame à la Lune. Sous le cadre : « La porte est derrière moi. »
+== mq_portrait_soleil
+[] Le Seigneur au Soleil. Sous le cadre : « La porte n'est pas derrière moi. »
+== mq_portrait_etoile
+[] L'Enfant à l'Étoile. Sous le cadre : « La porte n'est pas derrière la Lune. »
+== mq_portrait
+[] Sur le pupitre : « Trois phrases. Une seule est vraie. » Derrière quel portrait est la porte ?
+== mq_portrait_ok
+[] Le Seigneur au Soleil s'incline, et le mur s'ouvre derrière lui. Un vestiaire immense apparaît.
+[Kaël] Si c'était la Lune, elle dirait vrai, et le Soleil aussi. Si c'était l'Étoile, il y aurait encore deux phrases vraies. Il ne restait que lui.
+== mq_portrait_non
+[] Le portrait fait non de la tête, très poliment.
+[Xavier] Essayez chaque réponse, et comptez les phrases vraies. Il n'en faut qu'une.
+== mq_danse
+[] Une salle vide, quatre dalles, quatre statues qui tendent la main. La porte du bal attend qu'on connaisse les pas.
+== mq_pas_rose
+[] La Rose : un pas léger, sur la pointe.
+== mq_pas_cygne
+[] Le Cygne : un long pas glissé, les bras ouverts.
+== mq_pas_flamme
+[] La Flamme : un tour sur soi-même, très vite.
+== mq_pas_vent
+[] Le Vent : deux pas de côté, comme si on vous poussait.
+== mq_pas_regle
+[] « La danse de Mirevelle a quatre pas. »
+[] « La Rose suit toujours le Vent. Le Cygne salue en dernier. La Flamme n'ouvre jamais le bal. »
+== mq_danse_ok
+[] Le Vent, la Rose, la Flamme, le Cygne. Les quatre statues s'inclinent, et la porte du Grand Bal s'ouvre.
+[Elior] Tu te souviens encore de tous les pas ?
+[Angel] C'est toi qui m'as appris. Je ne regarde que mes pieds, mais je me souviens.
+== mq_danse_erreur
+[] Les statues lèvent les yeux au ciel. Ce n'était pas le bon pas.
+== mq_bal
+[] Le Grand Bal. Des centaines de danseurs, un lustre violet, et pas un bruit de pas.
+[] La valse s'arrête. Tous les danseurs se tournent en même temps. Sous leurs masques, il n'y a personne.
+[] Ils s'effondrent les uns sur les autres, et un seul visage se relève, immense, blanc, avec un sourire peint.
+[Élina] C'est la fête elle-même…
+[Chaos] C'est lui. C'est toujours lui. Il ne sait même pas danser.
+== mq_bal_vaincu
+[] Le grand masque se fend, du front au menton. Derrière le sourire peint, il n'y avait rien du tout. Il tombe, et il ne se relève pas.
+== mq_eclat
+[] Le lustre redevient doré. Dans toute la ville, un petit bruit, mille fois répété : celui d'un masque qui tombe sur les pavés.
+[] Angel tend la main. L'éclat s'y pose comme un oiseau.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+== mq_matin
+[Xavier] Deux sur huit.
+[Voix de l'œil] Analyse : le propriétaire de cette ville a dansé onze mille quatre cents valses. Conseil : s'asseoir.
+[Noam] Écoutez. La musique…
+[] Elle s'est arrêtée. Dehors, le ciel devient gris, puis rose.
+== mq_lustre
+[] Un lustre immense, pris dans des fils violets. Au milieu, une lumière bat trop vite.
+== mq_lustre_apres
+[] Le lustre brille doucement. On pourrait presque l'éteindre.
+
+# --- Le matin -----------------------------------------------------------------------------------------------
+== mq_aube
+[] La Terrasse du matin. Le soleil se lève sur les canaux. En bas, des gens se regardent, touchent leur visage, et rient en pleurant.
+[] Une femme et un homme se tiennent par les mains, au milieu de la place. Ils n'arrêtent pas de dire leurs prénoms.
+[Margot] Margot ! Je m'appelle Margot ! MONSIEUR SETH ! JE M'APPELLE MARGOT !
+[] Seth fait un grand signe. Puis il se retourne très vite, et regarde les toits avec beaucoup d'attention.
+[Kaël] Tu pleures ?
+[Seth] C'est le soleil. Je n'ai plus l'habitude.
+[Angel] …Je vais écrire à Karia.
+[Chaos] Maintenant ?
+[Angel] Bientôt.
+[Elior] Angel.
+[Angel] Très bientôt.
+== mq_pervenche_aube
+[Pervenche] Je m'appelais bien Pervenche. J'ai eu un doute, vous savez.
+[Pervenche] Gardez les masques. Une nuit, vous aurez envie d'être quelqu'un d'autre. C'est permis. Il faut juste rentrer avant le matin.
+== mq_margot_aube
+[Margot] J'ai donné mon masque à la rivière. Demain, je serai la gentille. Ou la pirate. Je n'ai pas encore décidé.
+== mq_margot
+[Margot] Les autres sont venus me demander si je voulais jouer. J'ai dit oui. Mais c'est moi qui choisis les rôles.
+== mq_passant_fin
+[Passant] Il est quelle heure ? Neuf heures du matin ! NEUF HEURES DU MATIN ! C'est la plus belle heure que j'aie jamais vue !
+== mq_dame_fin
+[Dame au loup] C'était lui, l'homme du marché. On s'est croisés cent fois. Il a les yeux verts. J'avais oublié qu'il avait les yeux verts.
+== mq_retour
+[] Une borne : « Place du Carnaval. »
+== mq_borne
+[] Une borne : « Terrasse du matin. »
+== mq_borne_avant
+[] Une borne : « Terrasse du matin. » On a accroché dessus : « Fermée jusqu'au matin. »
+== mq_porte_suivante
+[] Derrière la porte de lumière, le silence, et une odeur de vieux papier. Des étagères montent si haut qu'on ne voit pas la dernière.
+[] « Grande Bibliothèque. Merci de parler tout bas. »
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== mq_coffre
+[] Un Chocolat du carnaval. L'emballage porte un petit masque.

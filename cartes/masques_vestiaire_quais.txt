@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 2 — Le Vestiaire des quais : 10. Le Vestiaire des quais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Vestiaire des quais ; 9 ; 12
+# sculptée (outils/sculpter.py)
+lieu: Cité des Masques — Le Vestiaire des quais
+theme masques
+teinte 99 100 94
+ambiance poussiere
+au_chargement mq_vestiaire_ev
+examiner 13 1 mq_prendre_1
+examiner 13 5 mq_prendre_2
+examiner 7 5 mq_prendre_3
+entree pont 9 11 haut
+sortie 9 12 masques_pont_lanternes vestiaire
+entree toits 9 1 bas
+sortie 9 0 masques_toits_rouges vestiaire
+
+== grille
+#########m#########
+#mmmmm#mmmmm#1mmmm#
+#mmmmmmmmmmmTmmmmm#
+#mmmml#mmmmm#mmmml#
+###o#####u#########
+#mmmml#3mmmm#2mmml#
+#mmmmmummmmmmmmmmm#
+#mmmmm#mmmml#mmmmm#
+###o#####m#####o###
+#mmmmm#mmmml#mmmmm#
+#mmmmmommmmm#mmmmm#
+#mmmml#mmmmm#mmmml#
+#########m#########

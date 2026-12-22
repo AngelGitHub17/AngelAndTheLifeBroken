@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 2 — La Terrasse du matin : 30. La Terrasse du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Terrasse du matin ; 13 ; 19
+# sculptée (outils/sculpter.py) : trefle ; éboulis, étang
+lieu: Cité des Masques — La Terrasse du matin
+theme masques
+teinte 99 97 100
+exterieur
+ambiance petales
+au_chargement mq_aube_ev
+entree bal 13 13 haut
+examiner 13 5 mq_porte_suivante_ev
+examiner 7 12 mq_retour_ev
+pnj pervenche P_HABITANTE 17 9 gauche parler mq_pervenche_aube
+pnj margot P_ENFANT 9 9 droite parler mq_margot_aube
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,a,~~~~~~~~~
+~~~~~~~~~~~,,aa,,,~~~~~~~~
+~~~~~~~~~~,,,,,~~~,~~~~~~~
+~~~~~~~~~~,a,Y,~~~~~~~~~~~
+~~~~~~~~~~,a,,,~~~~~~~~~~~
+~~~~,,,,A,,aa,~~~~~~~~~~~~
+~~~,,r,,,,,,a,,~,,,~~~~~~~
+~~r,,,,,,,,,,a::,,,a~~~~~~
+~~,,.,r,,,,.,,::,,,,,~~~~~
+~~,,,,,,,,,,,,::,,,,.,~~~~
+~~A,,,,<,r,,,,::,r,,a,~~~~
+~~,Aa,,,,r,,,:::,,,,.,~~~~
+~~~~,,a,,,r,,,,,.,,,,,~~~~
+~~~~~~~~~~~~~,,,,,.,,~~~~~
+~~~~~~~~~~~~~~r,.,a~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,49 @@
+# Chapitre 4 — Monde 2 — Le Jardin des statues : 17. Le Jardin des statues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Jardin des statues ; 14 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; champ, double cercle
+lieu: Cité des Masques — Le Jardin des statues
+theme masques
+teinte 96 100 98
+exterieur
+ambiance petales
+au_chargement mq_statues_ev
+entree rue_musiciens 1 10 droite
+sortie 0 9 masques_rue_musiciens jardin_statues
+sortie 0 10 masques_rue_musiciens jardin_statues
+entree fontaine_masquee 14 1 bas
+sortie 13 0 masques_fontaine_masquee jardin_statues
+sortie 14 0 masques_fontaine_masquee jardin_statues
+entree quartier_sans_nom 26 10 gauche
+sortie 27 9 masques_quartier_sans_nom jardin_statues
+sortie 27 10 masques_quartier_sans_nom jardin_statues
+si ombre_mqom tuile 26 9 =
+si ombre_mqom tuile 25 9 =
+si ombre_mqom tuile 26 10 =
+si ombre_mqom tuile 25 10 =
+ombre mqom 19 7 mq_mqom_ev mq_mqom_fini
+si ombre_mqom tuile 19 7 ,
+panneau 9 7 mq_statue_vide
+rencontre 9 13 mq_pages
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~=:,,~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,,A,,,,~~~~~
+~~~A,aaa~~~~~,::,,.,,,,,~~~~
+~~A,,a,,,~~~~~,:,,,,,,.,,~~~
+~,A,a,,l,,~~~~,:,,,,,,,,,~~~
+~,A,,a,,,,,~~~,:,,,,,,,,,~~~
+~~~A,aaa,n,,,,,:,,,v,,,,,~~~
+~~,,A,,,,,,A,,,:.,,,,,,,,~~~
+,=,,,AAAAA,,,,,:,:::::~::~~,
+,=::~~~~~,,,f.f:..f.ff~::~~,
+~~,:::,f..,,f..:...f.f.,,,~~
+~~,,a:::,,,,f..:.f..ff.,,~~~
+~~,,,,,:::::::::f.f....,,~~~
+~~,,,,,,,,,,~~~~....ff.,a~~~
+~~~,,.,,,,~~~~~~,,,,,,,,~~~~
+~~~~,,,,,~~~~~~~~,,,,,,.~~~~
+~~~~~~~~~~~~~~~~~~,,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

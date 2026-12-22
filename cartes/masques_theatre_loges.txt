@@ -1,0 +1,32 @@
+# Chapitre 4 — Monde 2 — Le Théâtre, les loges : 13. Le Théâtre, les loges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Théâtre, les loges ; 12 ; 12
+# sculptée (outils/sculpter.py)
+lieu: Cité des Masques — Le Théâtre, les loges
+theme masques
+teinte 100 97 100
+ambiance poussiere
+examiner 13 9 mq_prendre_1
+examiner 1 9 mq_prendre_2
+examiner 7 1 mq_prendre_3
+examiner 1 1 mq_prendre_3
+examiner 19 5 mq_prendre_3
+entree salle 1 10 droite
+sortie 0 10 masques_theatre_salle loges
+entree scene 23 2 gauche
+sortie 24 2 masques_theatre_scene loges
+
+== grille
+#########################
+#3mmmm#3mmml#mmmmm#mmmmm#
+#mmmmmmmmmmm#mmmmmummmmmm
+#mmmml#mmmmm#mmmml#mmmmm#
+###o#####T#####u#####u###
+#mmmml#mmmmm#mmmml#3mmmm#
+#mmmmmommmmmTmmmmmTmmmmm#
+#mmmmm#mmmml#mmmmm#mmmml#
+###o#####u#####m#########
+#2mmmm#mmmml#1mmmm#mmmml#
+mmmmmmmmmmmmummmmmTmmmmm#
+#mmmml#mmmmm#mmmml#mmmmm#
+#########################

@@ -1,4 +1,6 @@
 #include "ecran.h"
+#include "son.h"
+#include <string.h>
 #include "gen/police.h"
 #include "ui.h"
 
@@ -197,5 +199,8 @@ void bouton_dessiner(Surface *s, const Bouton *b, bool actif)
 
 bool bouton_touche(const Bouton *b, int tx, int ty)
 {
-    return tx >= b->x && tx < b->x + b->w && ty >= b->y && ty < b->y + b->h;
+    bool oui = tx >= b->x && tx < b->x + b->w && ty >= b->y && ty < b->y + b->h;
+    if (oui && b->libelle && b->libelle[0])          // v0.45 : un petit son par bouton
+        son_jouer(strstr("|Retour|Effacer|Annuler|Fuir|Passer »|", b->libelle) ? SFX_SFX_RETOUR : SFX_SFX_VALIDER);
+    return oui;
 }

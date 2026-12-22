@@ -18,6 +18,7 @@
 #include "ui.h"
 #include "gen/textes.h"
 #include "cloches.h"
+#include "son.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -278,6 +279,14 @@ static bool interrupteur_allume(char c)
 // d'herbe, lumière des torches) et le thème du lieu (prison, école)
 static int bloc_a_brut(int x, int y);
 
+// v0.45 : Cité des Masques. Le masque porté (0 : aucun, 1 renard, 2 lune, 3 soleil) ouvre les tentures
+// de sa couleur (u, o, T) ; on le rend en quittant la salle. Drapeaux masque_1 à masque_3.
+static int masque_porte;
+
+static void masque_mettre(int n);
+static void mini_case(int x, int y);
+static void changer_case(int x, int y, char c);
+
 // v0.42 : les coins du terrain et des chemins s'arrondissent (plus d'effet escalier)
 static int bloc_a(int x, int y)
 {
@@ -285,7 +294,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -329,6 +338,45 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_MASQUES) {       // v0.45 : la Cité des Masques (chapitre 4, monde 2)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_MQ_BORD;
+            return variante(x, y, 3) ? T_MQ_CANAL_1 : T_MQ_CANAL_2;
+        }
+        case ',': return variante(x, y, 4) ? T_MQ_PAVE_1 : T_MQ_PAVE_2;
+        case '.': case 'f': return T_MQ_CONFETTIS;
+        case ':': return T_MQ_TAPIS;
+        case '=': return pont_tuile(x, y, T_MQ_PONT, T_MQ_PONT_V, T_MQ_PONT_LH, T_MQ_PONT_LV);
+        case 'm': return T_MQ_PARQUET;
+        case 'A': return T_MQ_ARBRE;
+        case 'a': return T_MQ_BAC;
+        case 'r': return dalle ? T_MQ_MALLE_M : T_MQ_MALLE;
+        case 'l': return dalle ? T_MQ_LAMPION_M : T_MQ_LAMPION;
+        case 'h': return T_MQ_MAISON;
+        case '{': return dalle ? T_MQ_SOCLE_M : T_MQ_SOCLE;
+        case '}': return dalle ? T_MQ_ETAL_M : T_MQ_ETAL;
+        case 'p': return T_MQ_GONDOLE;
+        case 'n': return dalle ? T_MQ_STATUE_M : T_MQ_STATUE;
+        case 'G': return dalle ? T_MQ_COLONNE_M : T_MQ_COLONNE;
+        case 'W': return dalle ? T_MQ_MIROIR_M : T_MQ_MIROIR;
+        case 'Z': return dalle ? T_MQ_MANNEQUIN_M : T_MQ_MANNEQUIN;
+        case 'v': return T_MQ_VIOLET;
+        case '<': return dalle ? T_MQ_AFFICHE_M : T_MQ_AFFICHE;
+        case '1': if (carte.enigme_ordre[0]) break; return T_MQ_PORTANT_1;       // les masques à prendre
+        case '2': if (carte.enigme_ordre[0]) break; return T_MQ_PORTANT_2;
+        case '3': if (carte.enigme_ordre[0]) break; return T_MQ_PORTANT_3;
+        case 'u': return masque_porte == 1 ? T_MQ_TENTURE_1_O : T_MQ_TENTURE_1;
+        case 'o': return masque_porte == 2 ? T_MQ_TENTURE_2_O : T_MQ_TENTURE_2;
+        case 'T': return masque_porte == 3 ? T_MQ_TENTURE_3_O : T_MQ_TENTURE_3;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_MQ_MUR_DESSUS : variante(x, y, 3) ? T_MQ_MUR_FACE : T_MQ_MUR_FENETRE;
+        }
+        }
+    }
     if (carte.theme == THEME_MOISSON) {       // v0.44 : les Moissons d'Or (chapitre 4, monde 1)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1275,9 +1323,25 @@ static bool champ_actif(void)
     return !drapeau(f);
 }
 
+static void masque_mettre(int n)
+{
+    static const char *const M[4] = { "", "masque_1", "masque_2", "masque_3" };
+    for (int k = 1; k <= 3; k++) drapeau_baisser(M[k]);
+    masque_porte = n;
+    if (n) drapeau_lever(M[n]);
+    if (carte.theme != THEME_MASQUES) return;
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            if (strchr("uoT", case_de(x, y))) { bloc_poser(x, y, bloc_a(x, y)); mini_case(x, y); }
+}
+
 static bool bloquant(int x, int y)
 {
     char c = case_de(x, y);
+    if (carte.theme == THEME_MASQUES) {
+        if (c == 'u' || c == 'o' || c == 'T') return masque_porte != (c == 'u' ? 1 : c == 'o' ? 2 : 3);
+        if (c >= '1' && c <= '3' && !carte.enigme_ordre[0]) return true;
+    }
     if (c == 'w') return false;   // faux mur : on passe à travers (secret)
     if (c == 'k' && champ_actif()) return true;   // v0.44 : on ne repasse pas sur le blé coupé
     if (est_mur(c) || c == 'b' || c == 'B' || c == 'p' || c == '~' || c == 'D')
@@ -1317,7 +1381,11 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_MOISSON && ch == '~') c = COUL(150, 108, 34);                    // v0.44 : la mer de blé
+    if (carte.theme == THEME_MASQUES && ch == '~') c = COUL(24, 40, 90);                       // v0.45 : les canaux
+    else if (carte.theme == THEME_MASQUES && (ch == 'u' || (ch == '1' && !carte.enigme_ordre[0]))) c = COUL(236, 70, 70);
+    else if (carte.theme == THEME_MASQUES && (ch == 'o' || (ch == '2' && !carte.enigme_ordre[0]))) c = COUL(110, 150, 255);
+    else if (carte.theme == THEME_MASQUES && (ch == 'T' || (ch == '3' && !carte.enigme_ordre[0]))) c = COUL(255, 210, 80);
+    else if (carte.theme == THEME_MOISSON && ch == '~') c = COUL(150, 108, 34);                    // v0.44 : la mer de blé
     else if (carte.theme == THEME_MOISSON && (ch == 'B' || ch == 'x')) c = COUL(250, 214, 96);
     else if (carte.theme == THEME_MOISSON && ch == 'k') c = COUL(196, 160, 100);
     else if (carte.theme == THEME_MOISSON && (ch == '0' || ch == '!')) c = COUL(220, 80, 60);
@@ -1486,12 +1554,15 @@ static void toast(const char *msg)
     toast_duree = 150;
 }
 
-static const Bouton b_menu_console = { 4, 166, 80, 24, "Console", ICONE_AUCUNE };
+static const Bouton b_menu_console = { 4, 166, 80, 24, "Options", ICONE_AUCUNE };
 static const Bouton b_menu_equipe = { 4, 140, 80, 24, "Équipe", ICONE_AUCUNE };
 static const Bouton b_menu_journal = { 88, 140, 80, 24, "Journal", ICONE_AUCUNE };   // v0.42 : les souvenirs
 static const Bouton b_menu_mondes = { 172, 140, 80, 24, "Mondes", ICONE_AUCUNE };   // v0.24
 static const Bouton b_menu_titre = { 88, 166, 80, 24, "Titre", ICONE_AUCUNE };
 static const Bouton b_menu_retour = { 172, 166, 80, 24, "Retour", ICONE_AUCUNE };
+static const Bouton b_opt_musique = { 190, 42, 52, 26, "Régler", ICONE_AUCUNE }, b_opt_bruits = { 190, 88, 52, 26, "Régler", ICONE_AUCUNE };
+static const Bouton b_opt_infos = { 4, 166, 120, 24, "Infos console", ICONE_AUCUNE };
+static bool page_infos;             // v0.45 : le menu Options, puis les infos de la console
 static bool menu_journal;
 static int page_journal;
 static bool menu_mondes;            // v0.24 : la carte des mondes est affichée
@@ -1690,7 +1761,21 @@ static void dessiner_menu(void)
         return;
     }
     if (menu_console) {
-        infos_dessiner(s, "Touche l'écran pour revenir");
+        if (page_infos) { infos_dessiner(s, "Touche l'écran pour revenir"); return; }
+        static const char *const N[4] = { "coupé", "doux", "moyen", "fort" };
+        ui_fond(s);
+        ui_entete(s, "Options", COUL(70, 130, 120), COUL(30, 66, 62), true);
+        ui_panneau(s, 6, 30, 244, 104, PANNEAU_SOMBRE);
+        u16 fo = ui_couleur_panneau(PANNEAU_SOMBRE);
+        for (int k = 0; k < 2; k++) {
+            int v = k ? volume_bruits : volume_musique, y = 40 + k * 46;
+            ui_texte_contour(s, 18, y + 8, k ? "Bruitages" : "Musique", UI_OR, COUL(10, 8, 18), 1);
+            for (int j = 1; j <= 3; j++) surf_rect(s, 96 + j * 12, y + 22 - j * 5, 9, j * 5, j <= v ? COUL(250, 210, 90) : COUL(60, 66, 100));
+            texte(s, 146, y + 8, N[v & 3], -1, UI_TEXTE, fo, 1);
+            bouton_dessiner(s, k ? &b_opt_bruits : &b_opt_musique, false);
+        }
+        bouton_dessiner(s, &b_opt_infos, false);
+        bouton_dessiner(s, &b_menu_retour, false);
         return;
     }
     if (menu_equipe) {
@@ -1964,6 +2049,9 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_MASQUES && carte.exterieur) {
+        if (drapeau("mq_fini")) lumiere_carte(256, 226, 206);        // le jour se lève enfin
+        else lumiere_carte(196, 190, 246);                          // v0.45 : une nuit de carnaval
     } else if (carte.theme == THEME_MOISSON && carte.exterieur) {
         if (drapeau("mo_fini")) lumiere_carte(256, 250, 240);        // le lendemain, enfin
         else lumiere_carte(256, 226, 178);                          // v0.44 : un soir d'automne qui dure
@@ -2130,6 +2218,11 @@ static void dessiner_sprites(void)
     for (; emp < PERSO_EMPLACEMENTS; emp++)
         sprite_cacher(10 + emp);
     persos_fin();
+    // v0.45 : le masque du chef (sprite 8, devant lui)
+    if (masque_porte && !chef_cache && joueur.dir != HAUT) {
+        int dx = joueur.dir == GAUCHE ? -1 : joueur.dir == DROITE ? 1 : 0, haut = chef == P_XAVIER ? 46 : 39;
+        sprite16_devant(8, joueur.px + dx - cam_x, joueur.py + 15 - haut - cam_y, S16_MASQUE + (masque_porte - 1) * 2 + (joueur.dir != BAS), joueur.dir == GAUCHE);
+    } else sprite_cacher(8);
 
     // v0.42 : les souvenirs, une étoile qui flotte (sprites 0 et 1)
     for (int k = 0; k < 2; k++) {
@@ -2170,6 +2263,7 @@ static char prochaine_carte[NOM_MAX], prochaine_entree[NOM_MAX];
 
 static void changer_carte(const char *nom, const char *entree)
 {
+    if (masque_porte) masque_mettre(0);                 // v0.45 : on rend son masque en sortant
     snprintf(prochaine_carte, sizeof(prochaine_carte), "%s", nom);
     snprintf(prochaine_entree, sizeof(prochaine_entree), "%s", entree);
     fondu_sortie = FONDU_LIEU;
@@ -2214,6 +2308,7 @@ static void charger_carte(const char *nom, const char *entree)
         return;
     }
     snprintf(derniere_entree_carte, sizeof(derniere_entree_carte), "%s", entree);
+    if (!cinematique_active()) musique_lieu(carte.theme, nom);
     memset(faisceau, 0, sizeof(faisceau));
     emotions_effacer();
     magie_tout_finir();
@@ -2289,6 +2384,7 @@ void exploration_nouvelle_partie(const char *nom, const char *entree)
         groupe[i] = CLASSE[i];
     script.actif = false;
     demande_titre = false;
+    masque_porte = 0;
     charger_carte(nom, entree);
 }
 
@@ -2437,6 +2533,7 @@ static bool utiliser_objet(int x, int y)
         equipe_soigner_tout();             // v0.16 : le cristal soigne toute l'équipe
         sauvegarder();
         toast("Équipe soignée et partie sauvegardée");
+        SON(CRISTAL);
         return true;
     }
     if (!o) return false;
@@ -2451,6 +2548,7 @@ static bool utiliser_objet(int x, int y)
         drapeau_lever(f);
         sac_ajouter(o->objet);
         bloc_poser(x, y, T_COFFRE_OUVERT);
+        SON(COFFRE);
         {
             char msg[80];
             snprintf(msg, sizeof(msg), "Objet obtenu : %s", o->objet);
@@ -2470,6 +2568,7 @@ static bool utiliser_objet(int x, int y)
     case OBJ_PORTAIL:
         snprintf(f, sizeof(f), "portail_%s", o->id);
         if (drapeau(f)) {
+            SON(PORTAIL);
             traverser_portail(o);
         } else if (!kael_present()) {
             dialogue_lancer("portail_sans_kael", ETQ_PNJ);
@@ -2553,10 +2652,12 @@ static void verifier_enigme(void)
         return;
     sequence[nb_sequence++] = c;
     bloc_poser(joueur.gx, joueur.gy, T_INTER_ON);
+    SON(CLIC);
     mini_case(joueur.gx, joueur.gy);
     int total = strlen(carte.enigme_ordre);
     if (sequence[nb_sequence - 1] != carte.enigme_ordre[nb_sequence - 1]) {
         chemin.actif = false;
+        SON(ERREUR);
         dialogue_lancer(carte.scene_erreur, ETQ_ERREUR);
     } else if (nb_sequence == total) {
         chemin.actif = false;
@@ -2565,6 +2666,7 @@ static void verifier_enigme(void)
         char f[NOM_MAX];
         snprintf(f, sizeof(f), "enigme_%.24s", carte.nom);
         drapeau_lever(f);
+        SON(REUSSI);
         dialogue_lancer(carte.scene_ok, ETQ_REUSSITE);
     }
 }
@@ -2636,6 +2738,7 @@ static void arrivee_sur_case(void)
         if (!drapeau(f)) {
             drapeau_lever(f);
             toast("Passage secret découvert !");
+            SON(REUSSI);
         }
     }
     for (int i = 0; i < carte.nb_sorties; i++)
@@ -2644,6 +2747,7 @@ static void arrivee_sur_case(void)
             snprintf(c, sizeof(c), "%s", carte.sorties[i].carte);
             snprintf(e, sizeof(e), "%s", carte.sorties[i].entree);
             chemin.actif = false;
+            SON(PORTE);
             changer_carte(c, e);
             return;
         }
@@ -2657,6 +2761,7 @@ static void arrivee_sur_case(void)
             char m[48];
             snprintf(m, sizeof(m), "Souvenir trouvé : %d / %d", souvenirs_trouves(), NB_SOUVENIRS);
             toast(m);
+            SON(SOUVENIR);
             dialogue_lancer(f, ETQ_PNJ);
             return;
         }
@@ -2749,6 +2854,7 @@ void exploration_regler_combat(void)
 
 void exploration_apres_victoire(void)
 {
+    musique_lieu(carte.theme, carte.nom);
     exploration_reprendre();
     const char *ev = evenement_victoire();
     if (ev[0]) script_lancer(ev);
@@ -2756,6 +2862,7 @@ void exploration_apres_victoire(void)
 
 void exploration_apres_fuite(void)
 {
+    musique_lieu(carte.theme, carte.nom);
     exploration_reprendre();
 }
 
@@ -2787,6 +2894,7 @@ static bool pousser_rocher(int x, int y, Direction d)
         }
     }
     changer_case(x, y, carte.sol_rocher ? carte.sol_rocher : ',');
+    SON(POUSSER);
     changer_case(bx, by, b == '9' ? '!' : '0');
     mini_case(x, y);                   // v0.37 : la mini-carte suit le rocher (ou le bloc qui glisse)
     mini_case(bx, by);
@@ -2820,7 +2928,7 @@ static bool essayer_pas(Direction d)
         joueur.gx = x;
         joueur.gy = y;
         joueur.pas = 16;
-        if (carte.theme == THEME_MOISSON && case_de(x, y) == 'x') changer_case(x, y, 'k');   // v0.44 : la faucille
+        if (carte.theme == THEME_MOISSON && case_de(x, y) == 'x') { changer_case(x, y, 'k'); SON(BLE); }   // v0.44 : la faucille
         mini_case(ax, ay);
         mini_case(x, y);
     }
@@ -3137,6 +3245,7 @@ static void script_maj(void)
             drapeau_baisser(m[1]);
         } else if (!strcmp(c, "secousse")) {
             secousse = atoi(m[1]);
+            if (secousse > 5) SON(GRONDEMENT);
             if (cinematique_active())
                 cinematique_secousse(secousse);
         } else if (!strcmp(c, "emotion")) {           // emotion ID ! | ? | ... | note | colere | sueur
@@ -3163,7 +3272,14 @@ static void script_maj(void)
         } else if (!strcmp(c, "fin_cinematique")) {
             cinematique_finir(redessiner_haut);
             return;
+        } else if (!strcmp(c, "masque")) {            // masque N (v0.45)
+            SON(MASQUE);
+            masque_mettre(atoi(m[1]));
+            dessiner_sprites();
+        } else if (!strcmp(c, "musique")) {           // musique NOM | musique lieu (v0.45)
+            if (!strcmp(m[1], "lieu")) musique_retour_lieu(); else musique(musique_par_nom(m[1]));
         } else if (!strcmp(c, "flash")) {
+            SON(ECLAIR);
             script.flash = 30;
             return;
         } else if (!strcmp(c, "dialogue_selon")) {    // dialogue_selon DRAPEAU SI_LEVE SINON
@@ -3219,6 +3335,7 @@ static void script_maj(void)
             char msg[80];
             snprintf(msg, sizeof(msg), "Objet obtenu : %s", nom);
             toast(msg);
+            SON(OBJET);
         } else if (!strcmp(c, "sauvegarder")) {
             sauvegarder();
         } else if (!strcmp(c, "retour_titre")) {
@@ -3416,7 +3533,7 @@ ResultatExplo exploration_maj(void)
     yeux_maj();
     static bool repere;                        // le message attend la fin du fondu
     if (yeux_reperer()) repere = true;
-    else if (repere && fondu_sortie == 0 && fondu_entree == 0) { repere = false; toast("Repéré ! Retour à l'entrée."); }
+    else if (repere && fondu_sortie == 0 && fondu_entree == 0) { repere = false; toast("Repéré ! Retour à l'entrée."); SON(ALERTE); }
     emotion_avancer(&emo_joueur);
     for (int k = 0; k < MAX_GROUPE; k++) emotion_avancer(&emo_groupe[k]);
     for (int i = 0; i < CARTE_MAX_PNJ; i++) emotion_avancer(&emo_pnj[i]);
@@ -3486,6 +3603,7 @@ ResultatExplo exploration_maj(void)
                 changer_case(o->x, o->y, '&');
                 if (j) changer_case(j->x, j->y, '&');
                 traverser_portail(o);
+                SON(PORTAIL);
                 dialogue_lancer("portail_relie", ETQ_PNJ);
             } else if (r > 0 && o && o->type == OBJ_MOULIN) {
                 snprintf(f, sizeof(f), "%s_%s", prefixe_epreuve(o->code[0]), o->id);
@@ -3555,8 +3673,14 @@ ResultatExplo exploration_maj(void)
                 }
             } else if (bouton_touche(&b_menu_journal, entrees.tx, entrees.ty)) {
                 menu_journal = true;
+            } else if (menu_console && page_infos) {
+                page_infos = false;
             } else if (menu_console) {
-                menu_console = false;
+                int x = entrees.tx, y = entrees.ty;
+                if (bouton_touche(&b_opt_musique, x, y)) { volume_musique = (volume_musique + 1) % 4; son_volumes(); }
+                else if (bouton_touche(&b_opt_bruits, x, y)) { volume_bruits = (volume_bruits + 1) % 4; son_volumes(); SON(VALIDER); }
+                else if (bouton_touche(&b_opt_infos, x, y)) page_infos = true;
+                else if (bouton_touche(&b_menu_retour, x, y)) menu_console = false;
             } else if (menu_equipe) {
                 toucher_menu_equipe(entrees.tx, entrees.ty);
             } else if (bouton_touche(&b_menu_equipe, entrees.tx, entrees.ty)) {
@@ -3577,7 +3701,7 @@ ResultatExplo exploration_maj(void)
             dessiner_panneau();
         } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {
             panneau_infos = true;
-            menu_console = false; menu_equipe = false; menu_journal = false;
+            menu_console = page_infos = false; menu_equipe = false; menu_journal = false;
             chemin.actif = false;
             dessiner_panneau();
         } else if (bouton_touche(&b_agir, entrees.tx, entrees.ty)) {
@@ -3595,7 +3719,7 @@ ResultatExplo exploration_maj(void)
         dessiner_panneau();
     } else if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
         panneau_infos = !panneau_infos;
-        menu_console = false; menu_equipe = false; menu_journal = false;
+        menu_console = page_infos = false; menu_equipe = false; menu_journal = false;
         chemin.actif = false;
         dessiner_panneau();
     } else if (panneau_infos && (entrees.appuis & KEY_B)) {
@@ -3664,6 +3788,7 @@ static void sauvegarder(void)
     for (int i = 0; i < sac_nb(); i++)
         fprintf(f, "objet %s\n", sac_objet(i));
     equipe_ecrire(f);
+    fprintf(f, "son %d %d\n", volume_musique, volume_bruits);
     for (int i = 0; i < nb_equipe_combat; i++)
         fprintf(f, "combat_equipe %d\n", (int)equipe_combat[i]);
     bool ok = fclose(f) == 0;
@@ -3696,13 +3821,17 @@ bool exploration_charger_sauvegarde(void)
         else if (!strncmp(ligne, "objet ", 6)) sac_ajouter(ligne + 6);
         else if (!strncmp(ligne, "combat_equipe ", 14) && nb_equipe_combat < 3)
             equipe_combat[nb_equipe_combat++] = atoi(ligne + 14);
-        else equipe_lire_ligne(ligne);
+        else if (!strncmp(ligne, "son ", 4)) {
+            sscanf(ligne + 4, "%d %d", &volume_musique, &volume_bruits);
+            volume_musique &= 3; volume_bruits &= 3;
+        } else equipe_lire_ligne(ligne);
     }
     fclose(f);
     if (!nom_carte[0]) return false;
     groupe_niveler();
     script.actif = false;
     demande_titre = false;
+    masque_porte = drapeau("masque_1") ? 1 : drapeau("masque_2") ? 2 : drapeau("masque_3") ? 3 : 0;
     charger_carte(nom_carte, "");
     if (x >= 0) {
         joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;

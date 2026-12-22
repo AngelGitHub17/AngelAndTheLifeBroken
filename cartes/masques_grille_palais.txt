@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 2 — La Grille du palais : 25. La Grille du palais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Grille du palais ; 14 ; 19
+# sculptée (outils/sculpter.py) : spirale ; cercle de pierres, haies
+lieu: Cité des Masques — La Grille du palais
+theme masques
+teinte 99 100 90
+exterieur
+ambiance petales
+au_chargement mq_grille_ev
+entree passerelle 26 10 gauche
+sortie 27 9 masques_passerelle grille_palais
+sortie 27 10 masques_passerelle grille_palais
+entree palais_hall 14 1 bas
+sortie 13 0 masques_palais_hall grille_palais
+sortie 14 0 masques_palais_hall grille_palais
+si mq_palais_ouvert tuile 13 1 =
+si mq_palais_ouvert tuile 13 2 =
+si mq_palais_ouvert tuile 14 1 =
+si mq_palais_ouvert tuile 14 2 =
+examiner 17 7 mq_grille_ev
+rencontre 8 13 mq_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~.,,,,~~,,,,f~~~~~~~~
+~~~~~~,..,,,,::,,,,,,.~~~~~~
+~~~~,,,,~~,,,::,.~.,f.,,~~~~
+~~~,,a~~~~aaa,,,~~~~,,,,,~~~
+~~,,,~~~,,,,,,,,,,,~~,,,,~~~
+~~aa~~aaa,,,~~a,,<,~~~f,.,~~
+~,,~~~,,,,~~~~~::,,,~~f.,,,~
+~,a~~aaa,~~aa,,:::,,~~..,,,,
+~,,~~,,,,~~,,,,,::::::::::::
+~,a~~aaa,~~,,,rrrrr,,,,,,,,~
+~~,~~,,,,,~~,rr,,,~~,,,,,,,~
+~~,,~~,,,,,~~~~~~~~r,,,a~~~~
+~~~,~~~,,,,,r,~~Z,,,r,,~~~~~
+~~~~~~~~,f,,,r,,,,,r,,~~~~~~
+~~~~~~~~f,..,r,,a,,~~~~~~~~~
+~~~~~~~~,~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

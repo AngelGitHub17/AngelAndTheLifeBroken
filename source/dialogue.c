@@ -1,6 +1,7 @@
 #include <nds.h>
 #include <string.h>
 #include "dialogue.h"
+#include "son.h"
 #include "ecran.h"
 #include "histoire.h"
 #include "entrees.h"
@@ -285,6 +286,7 @@ int dialogue_maj(void)
             reveles = total_page;
         else if (minuterie % 2 == 0)
             reveles += vitesse;
+        if (minuterie % 6 == 0 && reveles < total_page) son_voix(perso);      // v0.45
         if (reveles > total_page)
             reveles = total_page;
         rafraichir();
@@ -296,6 +298,7 @@ int dialogue_maj(void)
 
     if (!valider)
         return -1;
+    SON(CURSEUR);
 
     if (page + LIGNES_PAR_PAGE < nb_lignes) {
         page += LIGNES_PAR_PAGE;

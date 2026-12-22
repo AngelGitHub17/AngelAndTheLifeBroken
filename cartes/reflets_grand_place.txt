@@ -40,7 +40,7 @@ si ombre_voile_avenue tuile 16 3 ,
 pnj opaline P_HABITANTE 17 21 bas evenement rf_opaline_ev
 pnj hector P_HOMME 9 14 droite parler rf_hector
 pnj rosalie P_HABITANTE 28 13 gauche evenement rf_rosalie_ev
-pnj passant P_HABITANT 22 20 haut parler rf_passant
+pnj passant P_HOMME 22 20 haut parler rf_passant
 pnj enfant P_ENFANT 6 18 droite parler rf_enfant_place
 examiner 20 5 rf_statue_place_ev
 panneau 11 9 rf_reverbere

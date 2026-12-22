@@ -1,7 +1,7 @@
 #include <nds.h>
 #include <time.h>
 #include "cloches.h"
-#include "gen/sons.h"
+#include "son.h"
 
 #define ECART_COUPS 140   // images entre deux coups (environ 2,3 s)
 
@@ -11,14 +11,11 @@ static int verif;
 
 void cloches_init(void)
 {
-    soundEnable();
-    DC_FlushRange(son_cloche, sizeof(son_cloche));
 }
 
 static void un_coup(void)
 {
-    soundPlaySample(son_cloche, SoundFormat_8Bit, sizeof(son_cloche), SONS_FREQUENCE,
-                    127, 64, false, 0);
+    son_jouer(SFX_CLOCHE);
 }
 
 void cloches_sonner(int coups)

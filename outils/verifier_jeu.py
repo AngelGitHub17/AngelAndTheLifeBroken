@@ -147,6 +147,20 @@ def jouer(depart, but, drapeaux=()):
         libre = lambda x, y: 0 <= x < W and 0 <= y < H and (x, y) not in pnj and g[y][x] not in BLOQUANT   # noqa: E731
         p0 = [(int(m[2]), int(m[3])) for m in L if m[0] == "entree" and m[1][:15] == entree]
         vus, f = set(p0), list(p0)
+        if ["theme", "masques"] in L and any(c in "uoT" for l in g for c in l):      # v0.45 : le masque porté fait partie de l'état
+            etats, fe = {(q, 0) for q in p0}, [(q, 0) for q in p0]
+            while fe:
+                (x, y), m0 = fe.pop()
+                if (x, y) in sorties and (x, y) not in p0: places.add(sorties[x, y]); continue
+                for dx, dy in D4:
+                    a, b = x + dx, y + dy
+                    if not (0 <= a < W and 0 <= b < H): continue
+                    c = g[b][a]
+                    if c in "123": s = ((x, y), int(c))
+                    elif libre(a, b) or c in "uoT" and "uoT".index(c) + 1 == m0: s = ((a, b), m0)
+                    else: continue
+                    if s not in etats: etats.add(s); fe.append(s)
+            vus, f = {q for q, _ in etats}, []
         while f:
             x, y = f.pop()
             if (x, y) in sorties and (x, y) not in p0:
@@ -214,7 +228,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1),):
+    for w, n in (("moisson", 1), ("masques", 2)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

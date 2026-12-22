@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 2 — La Rue des musiciens : 8. La Rue des musiciens
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Rue des musiciens ; 14 ; 17
+# sculptée (outils/sculpter.py) : croissant ; bosquet, damier
+lieu: Cité des Masques — La Rue des musiciens
+theme masques
+teinte 96 96 100
+exterieur
+ambiance petales
+entree marche_nuit 1 9 droite
+sortie 0 8 masques_marche_nuit rue_musiciens
+sortie 0 9 masques_marche_nuit rue_musiciens
+entree jardin_statues 26 9 gauche
+sortie 27 8 masques_jardin_statues rue_musiciens
+sortie 27 9 masques_jardin_statues rue_musiciens
+pnj chanteuse P_HABITANTE 14 7 bas parler mq_chanteuse
+panneau 17 7 mq_etui
+rencontre 21 12 mq_danseurs
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~a,a,~~~~~~
+~~~~~~~~,.,,a,A,A,,,,,,~~~~~
+~~~~~~,,,,.,,a,A,A,,,.,~~~~~
+~~~~,,,.f,,,A,A,,,A,ff,,~~~~
+~~~a.,,.,,,A,A,A,a,,.,.f.~~~
+~~~.,,::::::::::::::::::,~~~
+~~~,,,::,,,,,,,,,r,,,,:::~~~
+,==,,,::,,,,,,,,,,,,,,,,::::
+,==:::::,,,,,m,m,m,m,,,,,,::
+~~~,,,a,,a,,m,m,m,m,m,,,,,,~
+~~~~~~~~~~~~~~,m,m,m,,,,,,,~
+~~~~~~~~~~~~~~m,m,m,,,,,,,~~
+~~~~~~~~~~~~~m,m,m,m,,,,,~~~
+~~~~~~,,,,,,m,m,m,m,m,,~~~~~
+~~~~~~~~,,,,,m,m,m,m~~~~~~~~
+~~~~~~~~~~~,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -26,6 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "combat.h"
+#include "son.h"
 #include "equipe.h"
 #include "magie.h"
 #include "graphismes.h"
@@ -47,7 +48,7 @@ typedef struct {
                           // 14 golem de basalte, 15 givrenoir, 16 œil de l'orage,
                           // v0.42 : 17 crabe / scorpion, 18 serpent, 19 méduse, 20 spectre, 21 fauve,
                           // 22 tornade, 23 rouage, 24 insecte, 26 geôlier, 27 grand rapace,
-                          // v0.44 : 28 gerbe / épouvantail, 29 moulin
+                          // v0.44 : 28 gerbe / épouvantail, 29 moulin ; v0.45 : 30 masque, 31 danseur, 32 grand masque
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -202,6 +203,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "mulot_ombre", "Mulot d'ombre", 146, 47, 8, 28, 126, 21, COUL(76, 50, 60), COUL(255, 210, 140), M_RUEE | M_PIQUE, true },
     { "epouvantail_noir", "L'Épouvantail noir", 1340, 55, 15, 20, 760, 28, COUL(34, 26, 44), COUL(190, 120, 255), M_RUEE | M_ORBE | M_PIQUE, true },
     { "moulin_ombre", "Le Moulin d'ombre", 2330, 60, 13, 18, 2400, 29, COUL(44, 32, 58), COUL(180, 100, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 4 — Monde 2, la Cité des Masques (v0.45) : formes d'ombre nées de la magie de Nox
+    { "masque_vide", "Masque vide", 138, 49, 8, 32, 138, 30, COUL(210, 200, 226), COUL(180, 90, 240), M_PIQUE | M_ORBE, true },
+    { "danseur_ombre", "Danseur d'ombre", 151, 49, 8, 24, 142, 31, COUL(60, 34, 92), COUL(220, 110, 190), M_RUEE | M_ONDE, true },
+    { "page_ombre", "Page d'ombre", 159, 49, 20, 16, 144, 2, COUL(40, 34, 70), COUL(240, 200, 90), M_RUEE | M_ORBE, true },
+    { "souffleur", "Le Souffleur d'ombre", 1387, 57, 15, 22, 820, 20, COUL(48, 28, 76), COUL(236, 210, 130), M_RUEE | M_ORBE | M_PIQUE, true },
+    { "bal_ombre", "Le Bal d'ombre", 2413, 63, 14, 20, 2700, 32, COUL(232, 226, 240), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -401,6 +408,13 @@ static const Groupe GROUPES[] = {
     { "mo_mix", { "gerbe_ombre", "mulot_ombre", "corneille_ombre" }, false },
     { "mo_epouvantail", { "corneille_ombre", "epouvantail_noir", "corneille_ombre" }, true },
     { "mo_moulin", { "gerbe_ombre", "moulin_ombre", "gerbe_ombre" }, true },
+    // v0.45 : chapitre 4, la Cité des Masques
+    { "mq_masques", { "masque_vide", "masque_vide", "masque_vide" }, false },
+    { "mq_danseurs", { "danseur_ombre", "danseur_ombre", NULL }, false },
+    { "mq_pages", { "page_ombre", "page_ombre", NULL }, false },
+    { "mq_mix", { "page_ombre", "masque_vide", "danseur_ombre" }, false },
+    { "mq_souffleur", { "masque_vide", "souffleur", "masque_vide" }, true },
+    { "mq_bal", { "danseur_ombre", "bal_ombre", "danseur_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -435,6 +449,7 @@ static const ObjetCombat OBJETS[] = {
     { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
     { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
     { "Vivres des nomades", 160, 34, false, false }, // v0.43 : Geôle d'Obsidienne
+    { "Chocolat du carnaval", 190, 40, false, false },    // v0.45 : Cité des Masques
     { "Tarte aux pommes", 170, 36, false, false },    // v0.44 : Moissons d'Or
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
@@ -828,9 +843,9 @@ static u16 eclaircir_c(u16 c)
 static int hauteur_vol(const Ennemi *e)
 {
     int f = e->t->forme;
-    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 ? 18 : 0;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32; }
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
@@ -1117,6 +1132,36 @@ static void dessiner_un_ennemi(Surface *s, int i)
         e_disque(s, x, y - 12, 4, 4, COUL(230, 200, 255));
         break;
     }
+    case 30:   // v0.45 : un masque sans personne dessous
+        e_disque(s, x, y, 13, 14, c1);
+        e_rect(s, x - 14, y - 9, 28, 5, c1);
+        for (int k = 0; k < 4; k++) { e_rect(s, x - 14 + k, y - 13 - k * 2, 3, 5, c2); e_rect(s, x + 11 - k, y - 13 - k * 2, 3, 5, c2); }
+        e_disque(s, x - 5, y - 1, 4, 3, COUL(10, 4, 18)); e_disque(s, x + 5, y - 1, 4, 3, COUL(10, 4, 18));
+        for (int k = -4; k <= 4; k++) e_rect(s, x + k - 1, y + 7 - (k * k) / 6, 2, 2, COUL(70, 20, 60));
+        for (int k = 0; k < 3; k++) e_rect(s, x + 13 + k * 3, y + 2 + ((horloge / 8 + k) % 3) * 2, 3, 2, c2);   // le ruban
+        break;
+    case 31: { // danseur : une robe qui tourne
+        int b = (horloge / 6) % 4, l = b == 0 ? 17 : b == 2 ? 11 : 14;
+        for (int k = 0; k < 18; k++) { int w2 = 4 + (l - 4) * k / 17; e_rect(s, x - w2 + (b - 1) * k / 14, y + k - 2, w2 * 2, 1, k % 6 == 5 ? c2 : c1); }
+        e_disque(s, x, y - 6, 5, 7, c1);
+        e_rect(s, x - 14, y - 9 + b % 2 * 3, 10, 3, c1); e_rect(s, x + 5, y - 12 - b % 2 * 3, 10, 3, c1);
+        e_disque(s, x, y - 17, 6, 6, COUL(230, 220, 236));
+        e_rect(s, x - 6, y - 19, 12, 4, c2);
+        break;
+    }
+    case 32: { // le Bal d'ombre : un masque immense et deux gants blancs
+        int b = (horloge / 10) % 4, bal = b == 1 ? 3 : b == 3 ? -3 : 0;
+        for (int k = -5; k <= 5; k++) e_disque(s, x + k * 7, y + 16 + ((k + 10 + horloge / 9) % 3) * 3, 7, 13, COUL(40, 20, 62));   // l'ombre
+        e_disque(s, x, y - 4, 23, 26, c1);
+        e_disque(s, x + 6, y - 4, 17, 24, COUL(196, 186, 214));
+        for (int k = 0; k < 7; k++) e_disque(s, x - 24 + k * 8, y - 28 - (k % 2 ? 7 : 2), 3, 7, k % 2 ? c2 : COUL(246, 200, 80));    // les plumes
+        e_disque(s, x - 9, y - 7, 7, 5, COUL(12, 4, 22)); e_disque(s, x + 10, y - 7, 7, 5, COUL(12, 4, 22));
+        for (int k = -9; k <= 9; k++) e_rect(s, x + k - 1, y + 12 - (k * k) / 18, 2, 2, COUL(120, 30, 80));
+        e_disque(s, x - 10, y + 3, 2, 3, c2);
+        e_disque(s, x - 34, y + 2 + bal, 7, 6, COUL(250, 248, 255)); e_disque(s, x + 34, y + 2 - bal, 7, 6, COUL(250, 248, 255));
+        for (int k = 0; k < 3; k++) { e_rect(s, x - 39 + k * 4, y - 6 + bal, 3, 6, COUL(250, 248, 255)); e_rect(s, x + 29 + k * 4, y - 6 - bal, 3, 6, COUL(250, 248, 255)); }
+        break;
+    }
     default:
         e_disque(s, x, y + 6, 28, 28, c1);
         e_disque(s, x, y - 16, 15, 13, c1);
@@ -1131,7 +1176,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
                   : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
                   : f == 17 ? -5 : f == 18 ? -8 : f == 20 ? 11 : f == 21 ? 6 : f == 22 ? 14 : f == 23 ? -1
-                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : 2);
+                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : f == 30 ? 2 : f == 31 ? 18 : f == 32 ? 8 : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : f == 18 ? x - 12 : f == 20 ? x - 2 : f == 21 ? x - 18
              : f == 24 ? x - 13 : f == 26 ? x - 3 : f == 27 ? x - 4 : x;
     u16 oeil = e->rage ? COUL(255, 70, 70) : COUL(255, 230, 120);
@@ -1338,6 +1383,10 @@ static void blesser_ennemi(int i, int base, bool excellent)
     e->pv -= d;
     if (e->pv < 0) e->pv = 0;
     e->touche_t = e->pv <= 0 ? 24 : 12;
+    if (e->pv <= 0) SON(ENNEMI_KO);
+    else if (excellent) SON(PARFAIT);
+    else if (genre_coup == 1) SON(BOND);
+    else SON(FRAPPE);
     effet_lancer(e->x - 6, e->y - 54 - hauteur_vol(e), -d,
                  excellent ? COUL(255, 230, 90) : COUL(255, 255, 255));
     if (excellent) etoile(e->x + 8, e->y - 20 - hauteur_vol(e));
@@ -1357,6 +1406,7 @@ static void blesser_heros(int i, int base)
     h->pv -= d;
     if (h->pv < 0) h->pv = 0;
     h->touche_t = 20;
+    SON(AIE);
     effet_lancer(h->x - 4, h->y - 60, -d, COUL(255, 110, 100));
 }
 
@@ -1380,6 +1430,7 @@ static void sauter(int i)
     Heros *h = &H[i];
     if (h->pv <= 0 || h->saut_t > 0) return;
     h->saut_t = DUREE_SAUT;
+    SON(SAUT);
 }
 
 static void mettre_a_jour_sauts(void)
@@ -1419,6 +1470,7 @@ static void lancer_tour_ennemi(int i)
     if (e->boss && !e->rage && e->pv * 10 < e->pv_max * 4) {
         e->rage = true;
         attaque_enn = M_PLUIE;
+        SON(GRONDEMENT);
         annoncer("Il entre en rage !", COUL(255, 90, 80), 70);
     } else if (e->rage && alea(3) == 0) {
         attaque_enn = M_PLUIE;
@@ -1499,6 +1551,7 @@ static void maj_ennemi(void)
                     blesser_ennemi(actif, 2 + h->s.att / 2, false);
                     etoile(h->x, h->y - 6);
                     gagner_elan(12);
+                    SON(PARE);
                     annoncer("Contre !", COUL(140, 230, 255), 40);
                 }
             } else {
@@ -1521,6 +1574,7 @@ static void maj_ennemi(void)
                 blesser_ennemi(actif, 2 + h->s.att / 2, true);
                 etoile(e->x, e->y - 40);
                 gagner_elan(12);
+                SON(PARE);
                 annoncer("Riposte !", COUL(140, 230, 255), 40);
             } else if (t == duree + 4 + courage) {
                 blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100);
@@ -1573,6 +1627,7 @@ static void maj_ennemi(void)
             orbe_renvoye = true;
             t = 0;
             gagner_elan(12);
+            SON(PARE);
             annoncer("Renvoyé !", COUL(140, 230, 255), 40);
             break;
         }
@@ -1650,6 +1705,7 @@ static void maj_bond(void)
         if (t > duree + 2) {
             if (!rebonds) {
                 blesser_ennemi(cible, degats_base(h, 55), false);
+                SON(RATE);
                 annoncer("Raté…", COUL(220, 220, 220), 30);
             }
             sous_t = 2; t = 0;
@@ -1717,6 +1773,7 @@ static void maj_frappe(void)
 // Attaque d'équipe : la boule d'énergie passe d'un héros à l'autre
 static void lancer_passe(void)
 {
+    SON(SORT);
     int l[MAX_HEROS], n = 0;
     for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0 && i != porteur) l[n++] = i;
     receveur = n ? l[alea(n)] : porteur;
@@ -1752,6 +1809,7 @@ static void finir_equipe(void)
             int v = i == cible ? soin : soin / 2;
             H[i].pv += v;
             if (H[i].pv > H[i].s.pv_max) H[i].pv = H[i].s.pv_max;
+            if (i == cible) SON(SOIN);
             effet_lancer(H[i].x - 4, H[i].y - 60, v, COUL(120, 255, 140));
         }
         break;
@@ -1874,6 +1932,7 @@ static void utiliser_objet_combat(void)
             if (a->pm > a->s.pm_max) a->pm = a->s.pm_max;
         }
     }
+    SON(SOIN);
     annoncer(o->nom, COUL(200, 255, 200), 40);
 }
 
@@ -1924,6 +1983,7 @@ static void tour_suivant(void)
         distribuer_recompenses();
         phase = P_FIN_VICTOIRE;
         t = 0;
+        musique(MOD_MUS_VICTOIRE);
         annoncer("Victoire !", COUL(250, 220, 90), 30000);
         Surface *s = &ecran_bas;
         dessiner_bas(NULL);
@@ -1936,6 +1996,7 @@ static void tour_suivant(void)
         int n = exploration_groupe_complet(tous, 12);
         for (int k = 0; k < n; k++) {
             int g = equipe_gagner_xp(tous[k], xp_gagne);
+            if (g && !k) SON(NIVEAU);
             if (g && y < 164) {
                 snprintf(l, sizeof(l), "%s passe au niveau %d !", perso_nom(tous[k]), equipe_niveau(tous[k]));
                 ui_texte_contour_centre(s, 128, y, l, COUL(140, 255, 160), COUL(10, 8, 18), 1);
@@ -2040,6 +2101,7 @@ void combat_demarrer(void)
     carte_remplir_damier(T_ARENE_1, T_ARENE_2);
     calculer_ordre();
     tour_suivant();
+    musique_combat(E[0].boss || (nb_enn > 1 && E[1].boss));
     if (courage) annoncer("L'équipe reprend courage !", COUL(255, 220, 140), 80);
     dessiner_scene();
 }
@@ -2076,6 +2138,7 @@ static void commencer_action(void)
         elan_n = elan_ok = 0;
         elan_qui = actif;
         elan_suivant();
+        SON(ELAN);
         annoncer("L'Élan ! Suis les lettres !", COUL(255, 220, 120), 40);
     } else if (action == ACT_EQUIPE) {
         phase = P_EQUIPE;
@@ -2240,7 +2303,7 @@ int combat_apparence(const char *groupe)
         if (strcmp(GROUPES[i].id, groupe)) continue;
         if (GROUPES[i].boss) return S16_BOSS;
         int f = type_ennemi(GROUPES[i].membres[0])->forme;
-        if (f == 1 || f == 8 || f == 19 || f == 27) return S16_AILE;
+        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30) return S16_AILE;
         if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
         if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23 || f == 28) return S16_ARMURE;
         return S16_OMBRE;

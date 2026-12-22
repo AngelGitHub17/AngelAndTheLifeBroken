@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 2 — Le Théâtre, la scène : 14. Le Théâtre, la scène
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Théâtre, la scène ; 14 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; double cercle, haies
+lieu: Cité des Masques — Le Théâtre, la scène
+theme masques
+teinte 99 96 100
+ambiance poussiere
+au_chargement mq_scene_ev
+entree loges 1 10 droite
+sortie 0 9 masques_theatre_loges scene
+sortie 0 10 masques_theatre_loges scene
+si_pas mq_souffleur_vaincu rencontre 15 9 mq_souffleur mq_apres_souffleur
+coffre mq_c_scene 21 13 mq_coffre Chocolat du carnaval
+
+== grille
+############################
+#mmmmmmmmmmlmmmmmmmmmmmlmlm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+######mmZZZZZmmmmmmmmr######
+######ZZmmmmmZmmmmmmmm######
+######ZmmmmmZmmmmmmmmm######
+###rmZmmZmmmZmmmZZZZZZZZmmm#
+###mmZmZmmlmmZmmmmmmmmmmmmm#
+mmmmmZmmZmmmZmmmmZZZZmmZmmm#
+mmmmmmZmZZZZZmmmmmmmmmmmmml#
+#mmmmmZZmmmmmZZmZZZZZZZZmmr#
+#mmmlmmmZZZZZmmmmmmmmmmmmmm#
+#rmmmmmmmmmmmmZZZZZZmcmZmmm#
+#lmmmmmmmrmmmmmmmmmmmmmmmmm#
+#mrmmmmlmmmmmmmmmmmmmmmmmmm#
+#lmmmmmmmmmmmmmmmmmmmlmmmmm#
+#mmmmmllmmmmmmmmmmmmmmmmmmm#
+#mmmllmmmmmmmmmmmmmmmmmmlmm#
+############################

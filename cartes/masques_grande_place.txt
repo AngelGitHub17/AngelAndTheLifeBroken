@@ -1,0 +1,68 @@
+# Chapitre 4 — Monde 2 — La Place du Carnaval : 3. La Place du Carnaval
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Place du Carnaval ; 16 ; 23
+# sculptée (outils/sculpter.py) : lac ; damier, trois bassins
+lieu: Cité des Masques — La Place du Carnaval
+theme masques
+teinte 97 96 100
+exterieur
+ambiance petales
+au_chargement mq_place_ev
+entree porte_masquee 1 12 droite
+sortie 0 11 masques_porte_masquee grande_place
+sortie 0 12 masques_porte_masquee grande_place
+entree parvis_theatre 16 1 bas
+sortie 15 0 masques_parvis_theatre grande_place
+sortie 16 0 masques_parvis_theatre grande_place
+entree marche_nuit 30 12 gauche
+sortie 31 11 masques_marche_nuit grande_place
+sortie 31 12 masques_marche_nuit grande_place
+entree quai_gondoles 16 22 haut
+sortie 15 23 masques_quai_gondoles grande_place
+sortie 16 23 masques_quai_gondoles grande_place
+si mq_masques_mis tuile 30 11 =
+si mq_masques_mis tuile 29 11 =
+si mq_masques_mis tuile 30 12 =
+si mq_masques_mis tuile 29 12 =
+si mq_masques_mis tuile 15 1 =
+si mq_masques_mis tuile 15 2 =
+si mq_masques_mis tuile 16 1 =
+si mq_masques_mis tuile 16 2 =
+si mq_masques_mis tuile 15 22 =
+si mq_masques_mis tuile 15 21 =
+si mq_masques_mis tuile 16 22 =
+si mq_masques_mis tuile 16 21 =
+panneau 16 11 mq_statue_place
+si_pas mq_fini pnj passant P_HOMME 12 13 droite parler mq_passant
+si_pas mq_fini pnj danseuse P_HABITANTE 20 9 bas parler mq_danseuse
+si_pas mq_fini pnj dame P_HABITANTE 11 9 droite parler mq_dame
+si mq_fini pnj passant2 P_HOMME 18 13 gauche parler mq_passant_fin
+si mq_fini pnj dame2 P_HABITANTE 13 9 bas parler mq_dame_fin
+examiner 26 14 mq_borne_ev
+entree borne 25 14 gauche
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~.,~~~~~~~~~~~
+~~~~~~~~~,.,,,,~~,,,,,~~~~~~~~~~
+~~~~~~~,,,,,.,,::,,,,,,~~~~~~~~~
+~~~~~,,,,~,.,.,::,,,,,,,~~~~~~~~
+~~~,,~~~,~h,f,,,,,,,a,h,~~~~~~~~
+~~,f,~h~,,,,,,~~~,,,,,,,,,,,~~~~
+~,.,,~~~,,,,,~~~~~,,.,,,,,h,.f~~
+~,,,,~~~,,,,,,,~~,,,,,,,r,,,,.~~
+~~~,~~~~~,,,,,,,,,,,,,Aa,r,,,~~~
+~,,,,~~~,,,,,,,,,,A,,,r,,,,,~~~~
+,,,,,,,,,,,,~~~,n,~~~,,,,,,:=~~,
+,:::::::::::::::::,,r,,,,,,:=~~,
+~,,,,.,,,,,,,,,,,:,,.r.,,,,,~~~~
+~,.,,.,,,.,,,,m,m:::::::::<,,~~~
+~a,,,,..ff,m,~~m,m,m,,,,,,,,A~~~
+~.,,,,,,,f,,m~~~m,m,,,,,,,,,~~~~
+~,,,,,h,,.,m,m,m,m,m,,A,,h,,~~~~
+~~~~,~,,.,,,m,m,m,m,,,.,,,,~~~~~
+~~~~~~~,,,,m,,,::,,m,,a,~~~~~~~~
+~~~~~~~~~,,,m,,::,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~f,~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 2 — L'Auberge du Demi-Masque : 9. L'Auberge du Demi-Masque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: L'Auberge du Demi-Masque ; 12 ; 17
+# sculptée (outils/sculpter.py) : croix ; verger, couronne
+lieu: Cité des Masques — L'Auberge du Demi-Masque
+theme masques
+teinte 99 100 99
+ambiance poussiere
+au_chargement mq_auberge_ev
+entree marche_nuit 12 16 haut
+sortie 11 17 masques_marche_nuit auberge_demi_masque
+sortie 12 17 masques_marche_nuit auberge_demi_masque
+pnj crispin P_HOMME 12 5 bas parler mq_crispin
+si_pas mq_inv_1 pnj renard P_HOMME 7 8 bas parler mq_renard
+si_pas mq_inv_1 pnj chouette P_HABITANTE 10 9 bas parler mq_chouette
+si_pas mq_inv_1 pnj chat P_HOMME 14 9 bas parler mq_chat
+si_pas mq_inv_1 pnj cerf P_HOMME 17 8 bas parler mq_cerf
+examiner 12 12 mq_table_ev
+
+== grille
+########################
+########mmmmmmmm########
+########mmmmmmmm########
+########mmmmmmmr########
+########mmmmmmmm########
+########mmmmmmmm########
+#mmmmmlllmmmmmmmmmmmmmm#
+#mmmllmmmllmlmmlmmmmmlm#
+#mmlmmmmmmmmmmmmmmmmmmm#
+#lmlmmmmmmmmlmmmmmmmmlm#
+#mmlmmmGmmmmmmmmmmmmmmm#
+#mmlmmmmmmmmmmmlmmlmmlm#
+#######mmmmm{mmm########
+########mmmmmmmm########
+########mmmmmmmm########
+########mmmmmmmm########
+########m##mm##m########
+###########mm###########

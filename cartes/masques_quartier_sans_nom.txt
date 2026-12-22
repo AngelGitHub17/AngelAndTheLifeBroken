@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 2 — Le Quartier sans nom : 15. Le Quartier sans nom
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Quartier sans nom ; 14 ; 19
+# sculptée (outils/sculpter.py) : fer ; trois bassins, étoile
+lieu: Cité des Masques — Le Quartier sans nom
+theme masques
+teinte 100 93 99
+exterieur
+ambiance petales
+au_chargement mq_sans_nom_ev
+entree jardin_statues 1 10 droite
+sortie 0 9 masques_jardin_statues quartier_sans_nom
+sortie 0 10 masques_jardin_statues quartier_sans_nom
+entree maison_miroirs 14 1 bas
+sortie 13 0 masques_maison_miroirs quartier_sans_nom
+sortie 14 0 masques_maison_miroirs quartier_sans_nom
+si_pas mq_fini pnj petite P_ENFANT 14 9 bas evenement mq_petite_ev
+si mq_fini pnj margot P_ENFANT 14 9 bas parler mq_margot
+panneau 17 12 mq_plaques
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~,a,.,,,,,~~,=~~Ar,,,,,,,~~
+~~,,a,,f.,.,,,::,,,,~~~,,,~~
+~~,,,,,,.,,,,,::,,,~~~~~,,~~
+~~,a,~~~f,,,h,::,,,,,,~,,,~~
+~~,aA~h~f,~,,,::,,,,h,,,,,~~
+~~,,,~~,,,,~~~::,,,,,,,.,,~~
+~~~:::::::::::::,,~~~,,,.,~~
+~~~::.,,,~~~~::,~~~~~~,ff,,~
+,=:::,,.l~~~~::,~~~~~,,,.,,~
+,:::.,,.,~~~~:::::::,,,,,,,~
+~,,,.,.,~~~~~,,,,,::,,,,,a,~
+~,,,,n,.~~~~~~~~,<::a,,,,,,~
+~,,,.,..,,~~~~~~,,,~.,,,,,~~
+~~,.,,.,h,~~~~~~~~~~,h,,,,~~
+~~l.,,,,,,~~~~~~~~~~,,,.,,~~
+~~,,,,,,~~~~~~~~~~~~...,.f~~
+~,,,,,,,~~~~~~~~~~~~,f...,~~
+~,,a,,,,~~~~~~~~~~~~.,.f,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -16,6 +16,7 @@ import hashlib
 import math
 import os
 import random
+import numpy as np
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
 
@@ -3191,6 +3192,100 @@ CINEMATIQUES += [
     ("epee_livre", epee_livre, "Chapitre 4 : l'Épée de l'Aube dans le livre de Xavier (PROPOSITION)"),
     ("moisson_vue", moisson_vue, "Chapitre 4, monde 1 : les Moissons d'Or (PROPOSITION)"),
     ("eclat_aube", eclat_aube, "Chapitre 4 : un éclat du Cœur d'Aube (PROPOSITION)"),
+]
+
+
+def petit_masque(t, x, y, k, c, plumes=None, rot=0.0):
+    """Un masque de carnaval ; k : taille."""
+    co, si = math.cos(rot), math.sin(rot)
+    P = lambda l: [(x + (a * co - b * si) * k, y + (a * si + b * co) * k) for a, b in l]      # noqa: E731
+    if plumes:
+        for j in range(5): t.forme(P([(-6 + j * 3, -4), (-9 + j * 4.6, -14 - (j % 2) * 3), (-4 + j * 3, -4)]), plumes[j % len(plumes)], contour=(40, 24, 50), ep=.5)
+    m = t.forme(P([(-11, -5), (-5, -6.5), (0, -4.5), (5, -6.5), (11, -5), (10.5, 1), (6, 5), (2, 3), (0, 1.5), (-2, 3), (-6, 5), (-10.5, 1)]), c, contour=(40, 24, 50), ep=.7)
+    for s in (-1, 1): t.forme(P([(s * 2.6, -1.2), (s * 5.4, -3.2), (s * 8.4, -1.6), (s * 5.4, 1.2)]), (24, 12, 34), contour=None)
+    return m
+
+
+def masques_vue():
+    """Chapitre 4, monde 2 : Mirevelle, une nuit de carnaval qui ne finit pas (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (22, 16, 52), (92, 52, 112))
+    rnd = random.Random(451)
+    for _ in range(60): t.forme(ellipse_pts(rnd.uniform(0, W), rnd.uniform(0, 80), .5, .5, 6), (220, 214, 250), contour=None)
+    lune = ellipse_pts(206, 28, 13, 13, 30); t.lueur(lune, (70, 60, 90), 9, 1); t.forme(lune, (246, 238, 214), contour=None)
+    # le palais, au fond du canal
+    t.forme([(96, 124), (96, 62), (160, 62), (160, 124)], (92, 70, 128), contour=(40, 26, 66), ep=1)
+    for (x, h) in ((96, 40), (128, 24), (160, 40)):
+        t.forme([(x - 8, 124), (x - 8, h + 14), (x + 8, h + 14), (x + 8, 124)], (108, 84, 146), contour=(40, 26, 66), ep=1)
+        t.forme([(x - 10, h + 15)] + [(x + 10 * math.cos(a), h + 15 - 15 * math.sin(a)) for a in np.linspace(math.pi, 0, 14)] + [(x, h + 15)], (150, 60, 96), contour=(60, 24, 50), ep=1)
+        t.trait([(x, h), (x, h - 8)], (246, 206, 110), 1.2)
+    for y in (76, 94, 110):
+        for x in range(104, 156, 9):
+            f = [(x, y), (x, y - 7), (x + 2.5, y - 10), (x + 5, y - 7), (x + 5, y)]
+            m = t.forme(f, (214, 130, 255) if (x + y) % 2 else (255, 214, 130), contour=None); sc.marquer_lueur(m)
+    # les maisons des deux rives
+    cs = ((168, 84, 74), (196, 126, 78), (118, 84, 140), (92, 110, 150), (180, 100, 110))
+    for cote in (0, 1):
+        for k in range(4):
+            x0 = k * 25 - 6; h = 60 + (k * 17 + cote * 23) % 26 - (3 - k) * 5
+            q = lambda x: x if not cote else W - x                                           # noqa: E731
+            t.forme([(q(x0), 150), (q(x0), h), (q(x0 + 25), h + 2), (q(x0 + 25), 146)], cs[(k + cote * 2) % 5], contour=(40, 24, 50), ep=.9)
+            t.forme([(q(x0 - 2), h + 1), (q(x0 + 12), h - 11), (q(x0 + 27), h + 3)], (70, 40, 84), contour=(40, 24, 50), ep=.9)
+            for j in range(3):
+                for i in range(2):
+                    x, y = x0 + 5 + i * 11, h + 14 + j * 19
+                    if y < 138: sc.marquer_lueur(t.forme([(q(x), y + 8), (q(x), y), (q(x + 6), y), (q(x + 6), y + 8)], (255, 210, 120), contour=(60, 30, 40), ep=.6))
+    # le canal et ses reflets
+    t.forme([(0, 150), (96, 124), (160, 124), (W, 150), (W, H), (0, H)], (18, 22, 60), contour=None)
+    for _ in range(150):
+        y = rnd.uniform(126, 191); l = (y - 118) * .16 + 1; x = rnd.uniform(128 - (y - 110) * 2.2, 128 + (y - 110) * 2.2)
+        t.trait([(x - l, y), (x + l, y)], rnd.choice(((255, 200, 110), (190, 110, 220), (90, 110, 190), (230, 100, 100))), .8, opacite=.6)
+    # les guirlandes de lampions
+    for (x0, y0, x1, y1, cr) in ((-4, 40, 130, 58, 16), (126, 58, 262, 36, 16), (-4, 84, 100, 92, 10), (156, 92, 260, 80, 10)):
+        pts = [(x0 + (x1 - x0) * k / 16, y0 + (y1 - y0) * k / 16 + cr * 4 * (k / 16) * (1 - k / 16)) for k in range(17)]
+        t.trait(pts, (30, 18, 40), .7)
+        for k in range(1, 16, 2):
+            x, y = pts[k]; b = ellipse_pts(x, y + 4, 3, 3.6, 14); c = ((255, 120, 90), (255, 214, 110), (140, 190, 255))[k // 2 % 3]
+            t.lueur(b, tuple(v // 3 for v in c), 4, 1); sc.marquer_lueur(t.forme(b, c, contour=None))
+    # deux gondoles, et un masque au premier plan
+    for (x, y, k) in ((104, 146, .8), (168, 160, 1.15)):
+        t.forme([(x - 24 * k, y - 7 * k), (x - 20 * k, y), (x - 10 * k, y + 5 * k), (x + 12 * k, y + 5 * k), (x + 21 * k, y), (x + 25 * k, y - 9 * k), (x + 18 * k, y - 1 * k), (x - 17 * k, y - 1 * k)], (16, 10, 24), contour=(120, 80, 130), ep=.8)
+        for d in (-5, 4):
+            t.forme([(x + (d - 4) * k, y), (x + (d - 2.4) * k, y - 9 * k), (x + (d + 2.4) * k, y - 9 * k), (x + (d + 4) * k, y)], (150, 50, 80) if d < 0 else (60, 70, 140), contour=(20, 10, 30), ep=.6)
+            t.forme(ellipse_pts(x + d * k, y - 12 * k, 3 * k, 3.4 * k, 14), (236, 206, 180), contour=(20, 10, 30), ep=.6); t.forme([(x + (d - 3) * k, y - 13.6 * k), (x + (d + 3) * k, y - 13.6 * k), (x + (d + 3) * k, y - 11.4 * k), (x + (d - 3) * k, y - 11.4 * k)], (250, 210, 100) if d < 0 else (240, 240, 250), contour=None)
+    petit_masque(t, 34, 170, 2.0, (214, 56, 74), ((250, 206, 96), (120, 70, 170), (236, 236, 250)), -.12)
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def masques_tombent():
+    """Chapitre 4, monde 2 : les masques tombent, et le deuxième éclat (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (92, 74, 140), (255, 196, 150))
+    for k in range(18):
+        a = k * math.pi / 9 + .06
+        t.forme([(128, 74), (128 + 200 * math.cos(a - .06), 74 + 200 * math.sin(a - .06)), (128 + 200 * math.cos(a + .06), 74 + 200 * math.sin(a + .06))], (255, 224, 170), contour=None, opacite=.3)
+    # les toits de la ville, à contre-jour
+    pts = [(0, H)]; rnd = random.Random(77); x = 0
+    while x < W:
+        w = rnd.uniform(14, 26); h = rnd.uniform(140, 160); pts += [(x, h), (x + w / 2, h - 9), (x + w, h)]; x += w
+    t.forme(pts + [(W, 150), (W, H)], (96, 58, 104), contour=None)
+    t.forme([(0, 172), (W, 168), (W, H), (0, H)], (68, 40, 84), contour=None)
+    t.lueur(ellipse_pts(128, 74, 26, 26, 30), (140, 90, 40), 16, 1.1)
+    e = [(128, 38), (141, 62), (137, 95), (126, 110), (116, 90), (114, 60)]
+    t.forme(e, (255, 236, 176), contour=(180, 110, 50), ep=1.2); t.forme([(128, 38), (141, 62), (137, 95), (126, 110), (129, 70)], (248, 192, 98), contour=None)
+    t.forme([(128, 38), (129, 70), (114, 60)], (255, 252, 228), contour=None); t.trait([(114, 60), (129, 70), (141, 62)], (206, 136, 60), .8); t.trait([(129, 70), (126, 110)], (206, 136, 60), .8)
+    sc.marquer_lueur(t.masque(e).filter(ImageFilter.MaxFilter(3)))
+    G = ((214, 56, 74), (72, 110, 220), (246, 200, 84), (240, 236, 246), (120, 70, 170), (90, 170, 130))
+    for k, (x, y, s, r) in enumerate(((36, 40, 1.5, -.5), (214, 34, 1.4, .6), (66, 92, 1.8, .3), (196, 98, 1.9, -.35), (28, 134, 1.5, .8), (232, 140, 1.5, -.8), (96, 150, 1.3, -1.1), (164, 156, 1.35, 1.0))):
+        petit_masque(t, x, y, s, G[k % 6], (G[(k + 2) % 6], G[(k + 3) % 6]) if k % 2 == 0 else None, r)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("masques_vue", masques_vue, "Chapitre 4, monde 2 : Mirevelle, la Cité des Masques (PROPOSITION)"),
+    ("masques_tombent", masques_tombent, "Chapitre 4, monde 2 : les masques tombent (PROPOSITION)"),
 ]
 
 

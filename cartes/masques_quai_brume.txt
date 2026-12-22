@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 2 — Le Quai de la brume : 23. Le Quai de la brume
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Quai de la brume ; 14 ; 17
+# sculptée (outils/sculpter.py) : etoile ; double cercle, place ronde
+lieu: Cité des Masques — Le Quai de la brume
+theme masques
+teinte 97 99 100
+exterieur
+ambiance petales
+au_chargement mq_brume_ev
+entree ruelles_sombres 14 1 bas
+sortie 13 0 masques_ruelles_sombres quai_brume
+sortie 14 0 masques_ruelles_sombres quai_brume
+entree passerelle 1 9 droite
+sortie 0 8 masques_passerelle quai_brume
+sortie 0 9 masques_passerelle quai_brume
+si egide_mqeg tuile 1 8 =
+si egide_mqeg tuile 2 8 =
+si egide_mqeg tuile 1 9 =
+si egide_mqeg tuile 2 9 =
+egide mqeg 13 7 mq_mqeg_ev mq_mqeg_fini
+rencontre 20 12 mq_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~,,,,:~~~~~~~~~~~~~
+~~~~~~~~~,,,,,::~~~~~~~~~~~~
+~~~~~~~~~,,,,,::~~~~~~~~~~~~
+~~~~~~~~~~,,,,::~~~~~~~~~~~~
+~~~~~~~~~~,,,,,:~~~mmmmm~~~~
+~~~~~~~~~~AA,{,:::mmmmmmm,~~
+,~~==,,,,,,,,,,A::mmmnmmmm~~
+,~~::,,,A,aaaaa,::mmmmmm~~~~
+~~,,,,,A,,a,,,a,::~~~~~~~~~~
+~~,,.,,A,~~~l,,a::~,,,~~~~~~
+~~~~~~~~~~~~,,a,,::,,,~~~~~~
+~~~~~~~~~~~~aaa,,,,,,,~~~~~~
+~~~~~~~~~~~~~,,AA,,,~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

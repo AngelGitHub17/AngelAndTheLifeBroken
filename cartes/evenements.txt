@@ -6927,6 +6927,11 @@ aller moisson_butte_aube moulin
 
 == mo_porte_suivante_ev
 dialogue mo_porte_suivante
+choix mosu 1 Entrer dans la Cité des Masques|Pas encore
+arreter_si_pas choix_mosu
+flash
+secousse 12
+aller masques_ruelle_lampions porte
 
 == mo_moom_ev
 flash
@@ -6976,3 +6981,281 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue mo_mosc_ok
 # === fin du monde 40 (généré) ===
+
+# === Monde 41 : Chapitre 4, Cité des Masques (généré par outils/construire_masques.py) ===
+== mq_porte_ev
+si_pas vu_mq_porte
+attendre 10
+dialogue mq_porte
+drapeau vu_mq_porte
+
+== mq_place_ev
+si_pas vu_mq_place
+attendre 10
+dialogue mq_place
+drapeau vu_mq_place
+
+== mq_statues_ev
+si_pas vu_mq_statues
+attendre 10
+dialogue mq_statues
+drapeau vu_mq_statues
+
+== mq_sans_nom_ev
+si_pas vu_mq_sans_nom
+attendre 10
+dialogue mq_sans_nom
+drapeau vu_mq_sans_nom
+
+== mq_miroirs_ev
+si_pas vu_mq_miroirs
+attendre 10
+dialogue mq_miroirs
+drapeau vu_mq_miroirs
+
+== mq_pont_ev
+si_pas vu_mq_pont
+attendre 10
+dialogue mq_pont
+drapeau vu_mq_pont
+
+== mq_vestiaire_ev
+si_pas vu_mq_vestiaire
+attendre 10
+dialogue mq_vestiaire
+drapeau vu_mq_vestiaire
+
+== mq_toits_ev
+si_pas vu_mq_toits
+attendre 10
+dialogue mq_toits
+drapeau vu_mq_toits
+
+== mq_clocher_ev
+si_pas vu_mq_clocher
+attendre 10
+dialogue mq_clocher
+drapeau vu_mq_clocher
+
+== mq_sombres_ev
+si_pas vu_mq_sombres
+attendre 10
+dialogue mq_sombres
+drapeau vu_mq_sombres
+
+== mq_brume_ev
+si_pas vu_mq_brume
+attendre 10
+dialogue mq_brume
+drapeau vu_mq_brume
+
+== mq_grille_ev
+si_pas vu_mq_grille
+attendre 10
+dialogue mq_grille
+drapeau vu_mq_grille
+
+== mq_parvis_ev
+si_pas vu_mq_parvis
+attendre 10
+dialogue mq_parvis
+drapeau vu_mq_parvis
+
+== mq_salle_ev
+si_pas vu_mq_salle
+attendre 10
+dialogue mq_salle
+drapeau vu_mq_salle
+
+== mq_scene_ev
+si_pas vu_mq_scene
+attendre 10
+dialogue mq_scene
+drapeau vu_mq_scene
+
+== mq_hall_ev
+si_pas vu_mq_hall
+attendre 10
+dialogue mq_hall
+drapeau vu_mq_hall
+
+== mq_danse_ev
+si_pas vu_mq_danse
+attendre 10
+dialogue mq_danse
+drapeau vu_mq_danse
+
+== mq_bal_ev
+si_pas vu_mq_bal
+attendre 10
+dialogue mq_bal
+drapeau vu_mq_bal
+
+== mq_prendre_1
+masque 1
+
+== mq_prendre_2
+masque 2
+
+== mq_prendre_3
+masque 3
+
+== mq_arrivee_ev
+si_pas mq_arrivee_vue
+attendre 20
+cinematique masques_vue
+dialogue mq_arrivee
+fin_cinematique
+dialogue mq_arrivee_2
+drapeau mq_arrivee_vue
+sauvegarder
+
+== mq_masques_ev
+si_pas mq_masques_mis
+attendre 10
+dialogue mq_pervenche
+drapeau mq_masques_mis
+flash
+dialogue mq_pervenche_2
+sauvegarder
+
+== mq_pervenche_ev
+dialogue_selon mq_fini mq_pervenche_fin mq_pervenche_rappel
+
+== mq_auberge_ev
+si_pas vu_mq_auberge
+attendre 10
+dialogue mq_auberge
+drapeau vu_mq_auberge
+dialogue mq_karia
+sauvegarder
+
+== mq_table_ev
+arreter_si mq_inv_1
+dialogue mq_table
+choix mqcerf 4 Le Renard|La Chouette|Le Chat|Le Cerf
+dialogue_selon choix_mqcerf mq_table_ok mq_table_non
+arreter_si_pas choix_mqcerf
+cacher cerf
+flash
+drapeau mq_inv_1
+objet Invitation dorée
+sauvegarder
+
+== mq_apres_souffleur
+drapeau mq_souffleur_vaincu
+dialogue mq_souffleur_vaincu
+drapeau mq_inv_2
+objet Invitation dorée
+sauvegarder
+
+== mq_petite_ev
+dialogue_selon vu_mq_petite mq_petite_encore mq_petite
+arreter_si vu_mq_petite
+drapeau vu_mq_petite
+
+== mq_grille_ev
+dialogue mq_grille_lire
+arreter_si mq_palais_ouvert
+arreter_si_pas mq_inv_1
+arreter_si_pas mq_inv_2
+arreter_si_pas enigme_masques_clocher
+drapeau mq_palais_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+secousse 10
+dialogue mq_grille_ouverte
+sauvegarder
+
+== mq_portrait_ev
+arreter_si choix_mqportrait
+dialogue mq_portrait
+choix mqportrait 2 La Lune|Le Soleil|L'Étoile
+dialogue_selon choix_mqportrait mq_portrait_ok mq_portrait_non
+arreter_si_pas choix_mqportrait
+tuile 13 1 m
+tuile 14 1 m
+tuile 13 2 m
+tuile 14 2 m
+flash
+
+== mq_apres_bal
+drapeau mq_bal_vaincu
+dialogue mq_bal_vaincu
+cinematique masques_tombent
+dialogue mq_eclat
+fin_cinematique
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_2
+drapeau mq_fini
+dialogue mq_matin
+flash
+sauvegarder
+aller masques_terrasse_aube bal
+
+== mq_lustre_ev
+dialogue_selon mq_fini mq_lustre_apres mq_lustre
+
+== mq_aube_ev
+si_pas vu_mq_aube
+attendre 20
+dialogue mq_aube
+drapeau vu_mq_aube
+sauvegarder
+
+== mq_retour_ev
+dialogue mq_retour
+choix mqre 1 Redescendre en ville|Rester ici
+arreter_si_pas choix_mqre
+flash
+aller masques_grande_place borne
+
+== mq_borne_ev
+dialogue_selon mq_fini mq_borne mq_borne_avant
+arreter_si_pas mq_fini
+choix mqbo 1 Monter à la terrasse|Rester ici
+arreter_si_pas choix_mqbo
+flash
+aller masques_terrasse_aube bal
+
+== mq_porte_suivante_ev
+dialogue mq_porte_suivante
+
+== mq_mqom_ev
+flash
+tuile 26 9 =
+tuile 25 9 =
+tuile 26 10 =
+tuile 25 10 =
+dialogue mq_mqom_ok
+
+== mq_mqsrc_ev
+flash
+dialogue mq_mqsrc_ok
+
+== mq_mqpv_ev
+flash
+tuile 13 18 =
+tuile 13 17 =
+tuile 14 18 =
+tuile 14 17 =
+dialogue mq_mqpv_ok
+
+== mq_mqeg_ev
+flash
+tuile 1 8 =
+tuile 2 8 =
+tuile 1 9 =
+tuile 2 9 =
+dialogue mq_mqeg_ok
+
+== mq_mqroc_ev
+flash
+tuile 1 8 =
+tuile 2 8 =
+tuile 1 9 =
+tuile 2 9 =
+dialogue mq_mqroc_ok
+# === fin du monde 41 (généré) ===

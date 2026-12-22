@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 2 — Le Clocher : 21. Le Clocher
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Clocher ; 12 ; 17
+# sculptée (outils/sculpter.py) : ailes ; bassin, bosquet
+lieu: Cité des Masques — Le Clocher
+theme masques
+teinte 95 100 100
+ambiance poussiere
+au_chargement mq_clocher_ev
+entree toits_lune 12 16 haut
+sortie 11 17 masques_toits_lune clocher
+sortie 12 17 masques_toits_lune clocher
+panneau 4 10 mq_cloche_petite
+panneau 9 10 mq_cloche_moyenne
+panneau 14 10 mq_cloche_grande
+panneau 19 10 mq_cloche_felee
+enigme 2431 porte 12 2 ok mq_cloches_ok erreur mq_cloches_erreur
+si enigme_masques_clocher tuile 12 2 O
+panneau 12 7 mq_cloche_regle
+coffre mq_c_clocher 12 1 mq_coffre Chocolat du carnaval
+
+== grille
+########################
+#mmmmm######c#m###rmmmm#
+#rmmmm####m#D#m###mmmml#
+#mmmmm####m#m#m###mmmmr#
+#mmmmm####mmmmm#####mml#
+#mmmmG####mmmmm######mm#
+#mmmnmmmmmGmmmm#######m#
+#mmnmGmGmGmm<mmm#####mm#
+#mmmGmGmmmGmmmmmm###mmm#
+#mmmmmmnmmmmmmmmmmmmmml#
+#mmmnmGmmnmmmmnmmmmnmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmrmmmmmmmmmmmmmmmr#
+#mm#1#mm#2#mm#3####4#mm#
+#mm########mm########mm#
+#mmmrm#####mm#####mmmml#
+#mmmml#####mm#####mmlml#
+###########mm###########

@@ -23,6 +23,7 @@ static int temps_global;
 #include "jeu.h"
 #include "ui.h"
 #include "cloches.h"
+#include "son.h"
 #include "sauvegarde.h"
 
 typedef enum { E_INTRO, E_INTRO_FIN, E_TITRE, E_EXPLORATION, E_COMBAT, E_FIN } Etat;
@@ -87,6 +88,7 @@ static void titre_animer(void)
 static void ecran_titre(void)
 {
     etat = E_TITRE;
+    musique(MOD_MUS_TITRE);
     sprites_tout_cacher();
     lumiere_lieu(256, 256, 256);
     carte_remplir_damier(T_HERBE_1, T_HERBE_FLEURS);
@@ -237,6 +239,7 @@ int main(int argc, char **argv)
             swiWaitForVBlank();
     }
     histoire_charger();
+    son_init();
     cloches_init();
     sauvegarde_init();
     console_tester_fichiers();
@@ -250,6 +253,7 @@ int main(int argc, char **argv)
         sprites_envoyer();
         entrees_lire();
         cloches_maj();
+        son_maj();
         cinematique_maj();
         magie_maj(temps_global++);
         if (etat == E_EXPLORATION || etat == E_COMBAT)
@@ -329,6 +333,7 @@ int main(int argc, char **argv)
                 exploration_apres_fuite();
                 break;
             case COMBAT_DEFAITE:
+                musique(MOD_MUS_DEFAITE);
                 dialogue_lancer("combat_defaite", ETQ_DEFAITE);
                 break;
             default:

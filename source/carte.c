@@ -230,7 +230,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "jungle") ? THEME_JUNGLE
                  : !strcmp(m[1], "canyon") ? THEME_CANYON
                  : !strcmp(m[1], "geole") ? THEME_GEOLE
-                 : !strcmp(m[1], "moisson") ? THEME_MOISSON : THEME_PRISON;
+                 : !strcmp(m[1], "moisson") ? THEME_MOISSON
+                 : !strcmp(m[1], "masques") ? THEME_MASQUES : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {

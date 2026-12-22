@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 2 — Le Palais, le Grand Bal : 29. Le Palais, le Grand Bal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Palais, le Grand Bal ; 15 ; 21
+# sculptée (outils/sculpter.py) : zigzag ; spirale, lampions
+lieu: Cité des Masques — Le Palais, le Grand Bal
+theme masques
+teinte 90 97 100
+ambiance poussiere
+au_chargement mq_bal_ev
+entree danse 15 20 haut
+sortie 14 21 masques_palais_danse bal
+sortie 15 21 masques_palais_danse bal
+si_pas mq_bal_vaincu rencontre 15 10 mq_bal mq_apres_bal
+examiner 15 4 mq_lustre_ev
+
+== grille
+##############################
+#mmmmmmmmrrmmmlmmmmmlmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmlmmmmmmmmmmmmmmmmmmlmmlm#
+#mmlllmmmmmmmmm{mmmmmmmmmmmmm#
+##############mmm######mmmmmm#
+##############mm#######mlmmlm#
+##############mm#######mmmmmm#
+#mmmmmmmmmmmmmmmmlrrrrmmmmmmm#
+#mmGmmmGmmmmmmmmmmmmmlmmlmmlm#
+#mmmmmmmmmmlmmmmmmmrmrlmmmmmm#
+#mmmmlG#######mmm#############
+#mGmmmm#######rml#############
+#mmmGmm#######mrl#############
+#mmmmGmmmmmmGmmmmrlrmmlmmmmmm#
+#mmGmmmmGmmmmmmmmmmmmmmlmrmmm#
+#mmmmlmmmmmmmmmmmmmmmmmmrlmmm#
+#mmmmmm#######mmm#############
+#mmmGmm#######mmm#############
+#mmmmmm#######mm##############
+#mmmmmm#######mm##############
+##############mm##############

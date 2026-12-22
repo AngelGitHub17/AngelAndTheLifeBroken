@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 2 — Le Palais, la salle des pas : 28. Le Palais, la salle des pas
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Palais, la salle des pas ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; lampions, alignements
+lieu: Cité des Masques — Le Palais, la salle des pas
+theme masques
+teinte 96 100 100
+ambiance poussiere
+au_chargement mq_danse_ev
+entree vestiaire 14 16 haut
+sortie 13 17 masques_palais_vestiaire danse
+sortie 14 17 masques_palais_vestiaire danse
+panneau 5 7 mq_pas_rose
+panneau 11 7 mq_pas_cygne
+panneau 17 7 mq_pas_flamme
+panneau 23 7 mq_pas_vent
+enigme 4132 porte 13 1 ok mq_danse_ok erreur mq_danse_erreur
+si enigme_masques_palais_danse tuile 13 1 O
+panneau 14 4 mq_pas_regle
+entree bal 13 2 bas
+sortie 13 0 masques_palais_bal danse
+
+== grille
+#############m##############
+########mmm##D##mmmm########
+########WmW##m#mWmmm########
+########mmmmmmmmmmrm########
+########mmmmmm<mmmmm########
+########WmWmWmmmWmmm########
+#####mm#mmmmmmmmmmmm########
+####mnmmmmmnmmmmmnml##mn####
+#mmmmmmmmmmmmmmmmmmmmlmmmmm#
+#mmrmmmmmmmmmlmmmmmlmmmmmrm#
+#####1#mmm#2#mmm#3#mmm#4####
+#######mmm###mmm###m########
+########mmmmmlmmlmml########
+########mmmmmmmmmmmm########
+########mmmmmmmmmmmm########
+########mmm##mmmmmml########
+########mmm##mm##mmm########
+#############mm#############

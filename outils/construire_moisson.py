@@ -457,7 +457,7 @@ ev("== mo_socle_ev\ndialogue_selon mo_fini mo_socle_apres mo_socle")
 ev("== mo_aube_ev\nsi_pas vu_mo_aube\nattendre 20\ndialogue mo_aube\ndrapeau vu_mo_aube\nsauvegarder")
 ev("== mo_retour_ev\ndialogue mo_retour\nchoix more 1 Descendre à Gerbeval|Rester ici\narreter_si_pas choix_more\nflash\naller moisson_gerbeval borne")
 ev("== mo_borne_ev\ndialogue_selon mo_fini mo_borne mo_borne_avant\narreter_si_pas mo_fini\nchoix mobo 1 Monter à la butte|Rester ici\narreter_si_pas choix_mobo\nflash\naller moisson_butte_aube moulin")
-ev("== mo_porte_suivante_ev\ndialogue mo_porte_suivante")
+ev("== mo_porte_suivante_ev\ndialogue mo_porte_suivante\nchoix mosu 1 Entrer dans la Cité des Masques|Pas encore\narreter_si_pas choix_mosu\nflash\nsecousse 12\naller masques_ruelle_lampions porte")
 
 
 def preparer_labo():

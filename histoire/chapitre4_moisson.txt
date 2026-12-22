@@ -4,7 +4,7 @@
 # De ses fiches : Nox annule toute magie AU CONTACT, tant qu'il reste concentré ; Xavier enseigne l'histoire
 #   de la magie et l'appelait un élève curieux ; Angel aime les petits sorts et a deux formes.
 # PROPOSITION : le sous-titre, le Cœur d'Aube, l'Épée de l'Aube, Gerbeval, ses habitants, et tout le reste.
-# Jamais annoncé ici : ce qui arrivera à Xavier et à Seth, et celui qui viendra à la fin du chapitre.
+# Jamais annoncé ici : ce qui arrivera à Xavier et à Seth, et le retour de Karia à la fin du chapitre.
 
 == titre_chapitre_4
 L'Épée de l'Aube
@@ -49,6 +49,9 @@ L'Épée de l'Aube
 [Xavier] Tu disais déjà ça à l'école. Tu courais dans la minute.
 == c4_depart
 [Léo (frère)] Moi, je garde la maison. Si vous avez besoin de moi, pensez fort.
+[Léo (frère)] Et quelqu'un devrait vraiment prévenir Karia.
+[Angel] Plus tard.
+[Chaos] Beaucoup plus tard.
 [Angel] La machine peut nous envoyer près du premier éclat. J'ai réglé la destination moi-même.
 [Elior] Tu l'as vérifiée ?
 [Angel] J'ai réglé la destination moi-même.
@@ -379,6 +382,5 @@ L'Épée de l'Aube
 [Firmin] Le Grand Moulin tourne de nouveau. Un tour, un jour. Comme il faut.
 == mo_porte_suivante
 [] La lumière dessine une porte. De l'autre côté, il fait nuit, et l'on entend de la musique. Une affiche : « Cité des Masques. Entrée libre. Visage couvert obligatoire. »
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == mo_coffre
 [] Une Tarte aux pommes, encore tiède. On ne sait pas depuis combien de matins.

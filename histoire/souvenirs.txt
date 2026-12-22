@@ -341,3 +341,21 @@ L'élève irréprochable
 [Xavier] Quand un camarade pleurait, il regardait les autres pour savoir quelle tête il fallait faire.
 [Noam] Vous avez essayé de l'aider ?
 [Xavier] Oui. Je n'y suis pas arrivé.
+
+# --- Chapitre 4 (v0.45) : la fiche de Karia, vue par ses frères
+== svt_karia_dossiers
+Trois heures du matin
+== sv_karia_dossiers
+[Angel] Karia a son propre cabinet. J'y travaille aussi, tu sais. Comme avocat.
+[Élina|surpris] Toi, avocat ?!
+[Angel] Tout le monde fait cette tête. Et non, il ne me fait aucune faveur. Il relit mes dossiers à trois heures du matin, et il corrige mes virgules.
+[Chaos] Il dit qu'il n'est jamais fatigué. Il s'est endormi debout, une fois. En plaidant.
+[Angel] Il a gagné.
+== svt_karia_cuisine
+La table de Karia
+== sv_karia_cuisine
+[Noam] Vous parlez souvent de sa cuisine, à votre frère.
+[Chaos] C'est comme ça qu'il dit les choses. Il ne va jamais te dire qu'il s'est inquiété. Il va te resservir.
+[Elior] La première fois, il m'a fait un gâteau. Il m'a regardé manger sans un mot. Puis il a dit : « Bon. Toi, tu restes. »
+[Angel] Il t'aime plus que moi.
+[Elior] Il prend moins de risques avec moi.

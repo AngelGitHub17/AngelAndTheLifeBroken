@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 2 — Les Toits, côté lune : 20. Les Toits, côté lune
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Les Toits, côté lune ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; ruines, portique
+lieu: Cité des Masques — Les Toits, côté lune
+theme masques
+teinte 100 99 98
+exterieur
+ambiance petales
+entree toits_rouges 1 9 droite
+sortie 0 8 masques_toits_rouges toits_lune
+sortie 0 9 masques_toits_rouges toits_lune
+entree clocher 14 1 bas
+sortie 13 0 masques_clocher toits_lune
+sortie 14 0 masques_clocher toits_lune
+rencontre 9 6 mq_mix
+panneau 18 7 mq_gargouille
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~,,~~~~~~~,,,::~~~~~~~~~,,,~
+~,.,f~~~~~,:::~~~~~~~~~,l,,~
+~,,,f.,,,,::~~~~~~~~~~,,,,,~
+~~~,,,,,,,:~~~~~~,,,,,,,,,,~
+~~,,,,,::::~~~~~~,n,n,,,n,,~
+,,:::::::.~~~~~~~,,,,,,,~~~~
+,::~~a,,,,~~~~~~~,,,,,~~~~~~
+~,,~~~r,,rrr~~rrr,,,l~~~~~~~
+~,,~~~~,,,,,,,,,,r,,~~~~~~~~
+~~~~~~~~~r,,,n,,,,,~~~~~~~~~
+~~~~~~~~~~~,,,,,,r~~~~~~~~~~
+~~~~~~~~~~~~~,,rr~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

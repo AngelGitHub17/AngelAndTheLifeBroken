@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 2 — La Fontaine masquée : 18. La Fontaine masquée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: La Fontaine masquée ; 13 ; 17
+# sculptée (outils/sculpter.py) : plaine ; portique, quinconce
+lieu: Cité des Masques — La Fontaine masquée
+theme masques
+teinte 99 98 100
+exterieur
+ambiance petales
+entree jardin_statues 13 16 haut
+sortie 12 17 masques_jardin_statues fontaine_masquee
+sortie 13 17 masques_jardin_statues fontaine_masquee
+source mqsrc 13 7 mq_mqsrc_ev mq_mqsrc_fini
+coffre mq_c_fontaine 6 11 mq_coffre Chocolat du carnaval
+si_pas sv_karia_cuisine souvenir karia_cuisine 7 1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~aa,,,,,,,,,,,,,,,,,,ra~
+~~,,,,,,,,,,,,,,,,,,,,,,,~
+~~,r,a,r,a,r,,,,,f,,,,,a~~
+~~,,,,,,,,,,,,,,.,,,,,,~~~
+~~,a,r,a,r,a,r,.f,l,,,l~~~
+~~,,,,,,,,,,,,,,,,,,a,,~~~
+~~,r,a,r,a,r,{,.,,,,,,,~~~
+~~,,,,,,,,,,,,,,,,Z,,,Z~~~
+~,,.f,,..::::,,,,,,,,,,,~~
+~A,,,,,,,,,::,.,,,,,,,,,~~
+~,ara,c,,,.:::,,,,l,,,l,~~
+~~Ar,,,,,,,,::,.,,,,,,,,~~
+~~a,,,,r.A,,::,,,,.,,,,,~~
+~~,,ra,,,,,,::,,,,..,,,,~~
+~~,,,,,,.,,,::,,,,,~~~,,~~
+~~~~~~,,,,,,==~~.~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

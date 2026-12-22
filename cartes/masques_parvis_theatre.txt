@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 2 — Le Parvis du théâtre : 11. Le Parvis du théâtre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Parvis du théâtre ; 14 ; 19
+# sculptée (outils/sculpter.py) : delta ; jardin, étang
+lieu: Cité des Masques — Le Parvis du théâtre
+theme masques
+teinte 100 97 99
+exterieur
+ambiance petales
+au_chargement mq_parvis_ev
+entree grande_place 14 18 haut
+sortie 13 19 masques_grande_place parvis_theatre
+sortie 14 19 masques_grande_place parvis_theatre
+entree theatre_salle 14 1 bas
+sortie 13 0 masques_theatre_salle parvis_theatre
+sortie 14 0 masques_theatre_salle parvis_theatre
+pnj regisseur P_HOMME 17 9 gauche parler mq_regisseur
+panneau 9 7 mq_programme
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,,=~~~~~~~~~~~~~
+~~~~~~~~~~~~~,:,,,,,,,,,,~~~
+~~~~~~~~~~~~~~:afa,,,afa,,,~
+~~~~~~~~~~~~~~:faf,,,faf,A,~
+~~~~~~~~,,,,,,:,,,,,,,~~~~~~
+~~~~~~~~,<,,,,:,,,,Z,,~~~~~~
+~,,,,..,,,,,a,:,,,,,,,,,~~~~
+~,,,,.,,~~~,,a:f,,,,,faf,,r~
+~~,,,,,~~~~~,a:a,,,,,afa,,,~
+~~~~,,~~~~~~~,:,,,,A,,~~,a,~
+~~~~~a,~~~~~,a::,,,,,a~~~~,~
+~~~~~~~,~~~,,a:,.,,,,,,r~~~~
+~~~~~~~~~,,aa,:,,,,,,r,,a~~~
+~~~~~~~~~~a,,,:,~~~~~~,,,,,~
+~~~~~~~~~~~~~~:,~~~~~~~~A,.~
+~~~~~~~~~~~,,,:,,~~~~~~~~.,~
+~~~~~~~~~~~,,,:~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 2 — Le Théâtre, la salle : 12. Le Théâtre, la salle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_masques.py.
+# piece: Le Théâtre, la salle ; 14 ; 19
+# sculptée (outils/sculpter.py) : losange ; trois bassins, bosquet
+lieu: Cité des Masques — Le Théâtre, la salle
+theme masques
+teinte 100 97 98
+ambiance poussiere
+au_chargement mq_salle_ev
+entree parvis_theatre 14 18 haut
+sortie 13 19 masques_parvis_theatre theatre_salle
+sortie 14 19 masques_parvis_theatre theatre_salle
+entree loges 26 10 gauche
+sortie 27 9 masques_theatre_loges salle
+sortie 27 10 masques_theatre_loges salle
+pnj spectatrice P_HABITANTE 14 8 haut parler mq_spectatrice
+
+== grille
+############################
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmGmlmmmmmrmlrmmm#
+#mmm######mGmGmlmmm#####lmm#
+#mml#####mlmlmmmGmm#####rmm#
+#mmm####mGmGmmmlmlmm####mmm#
+#mmm##mmmmlmlmlmGmmmmm##mmm#
+#mmmmmmmmmmlmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmlmmmm###mmmmmmm#
+#rmmmmmmmmmmmmmm#####mmmmmmm
+#mmmmmmm###mmmmmm###mmmrmmmm
+#mmlmrm#####mmmmmmmmmmmmmmm#
+#mmmmmmm###mmmmmmmmmmmmmmmm#
+#lmm##mmmmmmmmm###mmmm##rmm#
+#rmm####mmmmmm#####m####mmm#
+#mmm#####mmmmmm###m#####mmm#
+#mmr######mmmmmmmmm#####mmm#
+#mmmmmmmmmmmmmmm#mmmmmmmmmm#
+#mmlrmmmmmmmmmm##mmmmmmmmmm#
+#############mm#############
