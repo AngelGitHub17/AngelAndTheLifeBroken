@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 5 — Tête du Titan : 30. La Tête du Titan
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Tête du Titan ; 13 ; 19
+# sculptée (outils/sculpter.py) : spirale ; cercle de pierres, spirale
 lieu: Jungle des Titans — Tête du Titan
 theme jungle
+teinte 100 96 96
 exterieur
 ambiance petales
 au_chargement jg_tete_ev
 entree titan 13 14 haut
 examiner 13 5 jg_porte_suivante
-pnj kalo P_HABITANT 17 9 gauche parler jg_kalo_fin
+pnj kalo P_HOMME 17 9 gauche parler jg_kalo_fin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~,,,,,,n~~~~~~~~
-~~~~n,n,f,.,,,,,,,A,~~~~~~
-~~,,,,,a,,,r,Y,,,,,aAa,~~~
-~~,,,,,,,,,,,,,,,,,,G,pG,~
-~.,,af,,,,,,,,,,,,,,,.,,,~
-~~a,,,,,,,,,,,,,,,,,,,.,,~
-~~,,,,,,,,,,,,,,,,,,,A,,,~
-~~~,,,A,,p,,,,,,,,,,.f,a.~
-~~~~,,,,,,.,,,,f,,,,,,,,~~
-~~~~~,,f,,,,,,,,,.,.,,~~~~
-~~~~~,,,,,,.,,,,,,,,,~~~~~
-~~~~~,,,,,,,,,,,,,,,,~~~~~
-~~~~~,,.,,.,,,,,,,.,G~~~~~
-~~~~~~,,,.,,,,,,,,.,~~~~~~
-~~~~~~~,,r,,.,,,,,,,~~~~~~
-~~~~~~~~~~r,.,.,,,~~~~~~~~
+~~~~~~~~~~,,,,,,,~~~~~~~~~
+~~~~~~~~,,..,,,a,,,a~~~~~~
+~~~,~~~,.,.,,Y,,,,,,,~~~~~
+~~,,~~,,,,~~,,,,~~a,a,~~~~
+~~,~~a,.,~~~r,a,~~,,,,,~~~
+~,,~~,,,~~~A,,,,,,,.,a,~~~
+~,,~~,,,~~,:::,,,,,,,,,,~~
+~,,~~,,,,~~.::,a,,,,a,,,~~
+~,a~~,,rr~~~::,,,l~~,,,,~~
+~~,A~~rr,,a,::,,,,~~,,,,~~
+~~a,,~~,,,,,::,,a~~,,a,~~~
+~~~,,r~~~G,,:::~~~,,,,,~~~
+~~~~,,r~~~~,,,,~~,,,,A~~~~
+~~~~~,rr,,,,,,,,,.,,~~~~~~
+~~~~~~~rrrrr,,,,aa.~~~~~~~
+~~~~~~~~~~~,,,a~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

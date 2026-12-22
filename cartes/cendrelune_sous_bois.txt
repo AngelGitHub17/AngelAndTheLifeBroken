@@ -41,6 +41,7 @@ si champi_4 tuile 9 25 .
 rencontre 10 24 loups
 rencontre 22 8 foret
 rencontre 6 18 sous_bois
+si_pas sv_leo_flammes souvenir leo_flammes 24 14
 
 == grille
 aaaaaaa.aa.a.aaaa.aaaaa,,a.aa.a.

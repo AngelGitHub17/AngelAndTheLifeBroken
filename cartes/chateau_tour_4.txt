@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Chemin de ronde : 62. Tours — Le Chemin de ronde
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Chemin de ronde ; 15 ; 11
+# sculptée (outils/sculpter.py) : nef ; ruines
 lieu: Château — Tours — Chemin de ronde
 theme chateau
+teinte 98 100 92
 exterieur
 ambiance poussiere
 au_chargement nx_arr_tour_4
@@ -19,11 +21,11 @@ rencontre 14 6 ailes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~,,,,,,,,+,,,,,,,,,+,,,,,,,,,~
-,,,,,,,,,+,|,,,,,;,+,,,,,,,,,,
-,,,,,;,,,+,,,,,,,,,+,,,,,,,,,,
-~,,,,,,,,+,,,,;,,,,+,,,,,,,,,~
-~,,,,,,,,+,,,,,,,,,+,,,,,,,,,~
+~,,,,,~~,+,,,;},,,,+,,~~,,,,,~
+,,,,,,,,,+,|,,,,,;,+,;;;;,,,,,
+,,,,,,,,,+,,,,,,,;,+,,,,,;,,,,
+~,,,,,,,,+,,,,,,,;,+,;,,,;,,,~
+~,,,,,,,,+,,,,,.,;,+,,~~,,,,,~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

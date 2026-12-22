@@ -18,6 +18,7 @@ sortie 13 17 labo5_serrures hall
 sortie 14 17 labo5_serrures hall
 panneau 13 10 l5_grand_sablier
 rencontre 21 13 rouages
+si_pas sv_temps souvenir temps 23 15
 
 == grille
 #############,##############

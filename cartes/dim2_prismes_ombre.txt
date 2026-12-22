@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Bosquet sombre : 20. Le Bosquet sombre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Bosquet sombre ; 13 ; 19
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Bosquet sombre
 theme verre
+teinte 92 100 100
 exterieur
 ambiance poussiere
 entree prismes_fourre 1 10 droite

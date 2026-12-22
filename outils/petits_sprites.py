@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""v0.42 : petits sprites 16x16 (graphismes/sprites16.png) : les ennemis sur la carte et les souvenirs.
+Ordre : OMBRE, AILE, BETE, ARMURE, BOSS, SOUVENIR (2 images chacun)."""
+import math, os
+from PIL import Image
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F, N, S, M, C, Y, B, R, O, L, G, H = ((255, 0, 255), (14, 10, 26), (50, 30, 82), (92, 58, 144), (156, 110, 216), (255, 232, 120),
+                                      (255, 255, 255), (214, 60, 72), (246, 196, 70), (255, 242, 180), (96, 100, 124), (170, 176, 200))
+
+
+def image():
+    return Image.new("RGB", (16, 16), F)
+
+
+def disque(im, cx, cy, rx, ry, c):
+    for y in range(16):
+        for x in range(16):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1: im.putpixel((x, y), c)
+
+
+def contour(im):
+    s = im.copy()
+    for y in range(16):
+        for x in range(16):
+            if s.getpixel((x, y)) == F and any(0 <= x + a < 16 and 0 <= y + b < 16 and s.getpixel((x + a, y + b)) not in (F,) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                im.putpixel((x, y), N)
+    return im
+
+
+def yeux(im, x, y, c=Y, e=4):
+    for k in (0, e):
+        im.putpixel((x + k, y), c); im.putpixel((x + k, y + 1), c)
+
+
+def ombre(f):
+    im = image(); disque(im, 7.5, 8, 5.4, 5.2, M); disque(im, 6.5, 6.5, 3, 2.6, C)
+    for k, x in enumerate((3, 6, 9, 12)):
+        h = 3 - ((k + f) % 2)
+        for y in range(11, 11 + h): im.putpixel((x, y), M); im.putpixel((x - 1, y), S)
+    yeux(im, 5, 7); return contour(im)
+
+
+def aile(f):
+    im = image()
+    for k in range(6):
+        y = 6 + (k // 2 if f else -(k // 2))
+        for d in range(3 - k // 3):
+            for x in (5 - k, 10 + k):
+                if 0 <= x < 16: im.putpixel((x, y + d), M if d else C)
+    disque(im, 7.5, 8, 3, 3.6, S); disque(im, 7, 7, 1.6, 1.6, M); yeux(im, 6, 7, e=3)
+    return contour(im)
+
+
+def bete(f):
+    im = image(); disque(im, 9, 9, 5, 3, M); disque(im, 4.5, 6.5, 3.2, 2.8, M); disque(im, 9, 8, 3.5, 1.4, C)
+    for (x, y) in ((3, 3), (6, 3), (3, 4), (6, 4)): im.putpixel((x, y), M)
+    for x in (6 + f, 9 - f, 11 + f, 13 - f):
+        for y in (12, 13): im.putpixel((x, y), S)
+    for k in range(3): im.putpixel((13 + k // 2, 6 - k + f), M)
+    im.putpixel((3, 6), Y); im.putpixel((5, 6), Y); im.putpixel((1, 8), B)
+    return contour(im)
+
+
+def armure(f):
+    im = image(); disque(im, 7.5, 9, 5, 5, G); disque(im, 7.5, 5, 3.4, 3.4, H); disque(im, 6.5, 8.5, 2.5, 2.5, H)
+    for x in range(5, 11): im.putpixel((x, 5), N)
+    im.putpixel((6, 5), Y); im.putpixel((9, 5), Y)
+    for y in range(2 + f, 14): im.putpixel((14, y), H)
+    im.putpixel((14, 1 + f), B); return contour(im)
+
+
+def boss(f):
+    im = image(); disque(im, 7.5, 9, 6.6, 5.8, S); disque(im, 6.5, 7.5, 4, 3.4, M)
+    for (x, h) in ((3, 3), (7, 5), (8, 5), (12, 3)):
+        for y in range(5 - h, 5): im.putpixel((x, y + (0 if h > 3 else 1)), O)
+    for x in range(3, 13): im.putpixel((x, 5), O)
+    im.putpixel((7, 5), R); im.putpixel((8, 5), R)
+    yeux(im, 5, 8, R if f else Y, 5)
+    for x in range(6, 10): im.putpixel((x, 12), B if x % 2 else N)
+    return contour(im)
+
+
+def souvenir(f):
+    im = image(); r = 6.4 if f else 5.4
+    for y in range(16):
+        for x in range(16):
+            a, b = abs(x - 7.5), abs(y - 7.5)
+            if a ** .62 + b ** .62 <= r ** .62: im.putpixel((x, y), L if a + b < 3.4 else O)
+    im.putpixel((7, 7), B); im.putpixel((8, 7), B); im.putpixel((7, 8), B); im.putpixel((8, 8), B)
+    return contour(im)
+
+
+bande = Image.new("RGB", (16 * 12, 16), F)
+for k, fn in enumerate((ombre, aile, bete, armure, boss, souvenir)):
+    for f in (0, 1): bande.paste(fn(f), ((2 * k + f) * 16, 0))
+# image indexée, 16 couleurs au plus ; la couleur 0 (magenta) est transparente (voir outils/assets.py)
+couleurs = [F, N, S, M, C, Y, B, R, O, L, G, H]
+p = Image.new("P", bande.size, 0)
+p.putpalette([v for c in couleurs for v in c] + [0] * (768 - 3 * len(couleurs)))
+p.putdata([couleurs.index(bande.getpixel((x, y))) for y in range(16) for x in range(bande.width)])
+p.save(os.path.join(RACINE, "graphismes", "sprites16.png"))
+print("petits sprites : 12")

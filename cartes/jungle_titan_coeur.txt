@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Cœur du Titan : 28. Le Cœur du Titan
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Cœur du Titan ; 14 ; 21
+# sculptée (outils/sculpter.py) : croix ; quinconce, amphithéâtre
 lieu: Jungle des Titans — Cœur du Titan
 theme jungle
+teinte 97 100 100
 exterieur
 ambiance petales
 au_chargement jg_coeur_ev
@@ -14,24 +16,24 @@ examiner 14 4 jg_coeur_titan_ev
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~mmm~~~~~~
-~~~~~~~~~~~~~~~~mZmlmmmm~~~~
-~~~~~~mmmmmmmmGmmmmGmmmmm~~~
-~~~~~mmmmmmmmmmmmmmmmmmmm~~~
-~~~~mmmmmmmmmmmmmmmmmmmmm~~~
-~~~ZmmmmmmZmmmmmmmmmmmmZm~~~
-~~~lmmmmmmmmmlmmmmmGmmmmm~~~
-~~mmmmmmmmmmmmmmmmmmmmmmm~~~
-~~mZmmmmZmmmmmmmmmmlmmmmm~~~
-~Zmmmmmmmmmmm::mmmmmmmmmm~~~
-~mmmmmmmmmmmm::mZmmmmmmmmm~~
-~~ZmmmmmmlZmm::mmmmmmmmmml~~
-~~mmGmmmmmmmm::mmmmmmmmmm~~~
-~~~~mlmmmmmmm::mmmmmmmmmm~~~
-~~~~~~~mmmmmm::lmmmmmmmm~~~~
-~~~~~~~~~mmmm::mGmmmmm~~~~~~
-~~~~~~~~~~mmm::mmmmmmm~~~~~~
-~~~~~~~~~~~mm::mmmmml~~~~~~~
-~~~~~~~~~~~~m::mmGmm~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmm~~~mm~~~~~~~~~~
+~~~~~~~~~~mmmmGmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~mmmmmmmmmmmmmmmmmZmZmZmZmm~
+~mmZmZmZmZmZmmmmmZmmmmmmmZm~
+~mmmmmmmmmmmmmmmZmZZZmZZZmm~
+~mmZmZmZmZmZmmmmmZmZZmZZmZm~
+~mmmmmmmmmmmmmmmmmmZmmmZmmm~
+~mmZmZmZmZmZmmmmmmmmmmmmmmm~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~lmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~mmm::mmm~~~~~~~~~~
+~~~~~~~~~~m~m::mmm~~~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "carte.h"
+#include "gen/totaux.h"
 #include "gen/textes.h"
 #include "fichiers.h"
 #include "gen/gfx_personnages.h"
@@ -95,7 +96,8 @@ int carte_perso_par_nom(const char *nom)
     static const char *const NOMS[] = {
         "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
-        "P_DETENU", "P_ELEVE", "P_HABITANT", "P_CHAOS",
+        "P_DETENU", "P_ELEVE", "P_HABITANT", "P_CHAOS", "P_LEO_FRERE", "P_ELIOR_OEIL", "P_HABITANTE", "P_HOMME",
+        "P_ANCIEN", "P_ANCIENNE", "P_ENFANT", "P_ELIOR_BLESSE",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -226,12 +228,23 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "rouages") ? THEME_ROUAGES
                  : !strcmp(m[1], "lucioles") ? THEME_LUCIOLES
                  : !strcmp(m[1], "jungle") ? THEME_JUNGLE
-                 : !strcmp(m[1], "canyon") ? THEME_CANYON : THEME_PRISON;
+                 : !strcmp(m[1], "canyon") ? THEME_CANYON
+                 : !strcmp(m[1], "geole") ? THEME_GEOLE : THEME_PRISON;
+    } else if (!strcmp(m[0], "teinte") && n >= 4) {
+        for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
+    } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
+        int k = c->nb_souvenirs++;
+        copier(c->souvenirs[k].id, m[1], sizeof(c->souvenirs[k].id));
+        c->souvenirs[k].x = atoi(m[2]); c->souvenirs[k].y = atoi(m[3]);
+    } else if (!strcmp(m[0], "oeil") && n >= 5 && c->nb_yeux < 8) {
+        int k = c->nb_yeux++;
+        c->yeux[k].x = atoi(m[1]); c->yeux[k].y = atoi(m[2]); c->yeux[k].periode = atoi(m[3]);
+        copier(c->yeux[k].dirs, m[4], sizeof(c->yeux[k].dirs));
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {
         static const char *A[] = { "auto", "aucune", "poussiere", "lucioles", "petales", "ames", "neige", "vent" };
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 8; i++)          // v0.42 : la neige et le vent étaient oubliés (6)
             if (!strcmp(m[1], A[i])) c->ambiance = i;
     } else if (!strcmp(m[0], "au_chargement") && n >= 2) {
         copier(c->au_chargement, m[1], sizeof(c->au_chargement));
@@ -490,18 +503,6 @@ bool carte_charger(Carte *c, const char *nom)
 
 void carte_compter_secrets(int *passages, int *coffres)
 {
-    static Carte tmp;
-    *passages = 0;
-    *coffres = 0;
-    for (int i = 0; i < textes_cartes_nb; i++) {
-        if (!carte_charger(&tmp, textes_cartes[i].nom) || tmp.h == 0)
-            continue;
-        if (!strncmp(tmp.nom, "demo", 4))
-            continue; // la zone de test ne compte pas
-        for (int y = 0; y < tmp.h; y++)
-            for (int x = 0; x < tmp.w; x++)
-                if (tmp.grille[y][x] == 'w') (*passages)++;
-        for (int k = 0; k < tmp.nb_objets; k++)
-            if (tmp.objets[k].type == OBJ_COFFRE) (*coffres)++;
-    }
+    *passages = TOTAL_PASSAGES;      // comptés à la compilation (outils/version_nitrofs.py)
+    *coffres = TOTAL_COFFRES;
 }

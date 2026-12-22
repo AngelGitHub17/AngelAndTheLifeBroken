@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glacier, l'antichambre : 27. Le Glacier — l'antichambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glacier, l'antichambre ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; lampions, trois bassins
 lieu: Glacebrume — Glacier, l'antichambre
 theme glace
+teinte 99 99 100
 exterieur
 ambiance poussiere
 au_chargement gl_anti_ev
@@ -20,20 +22,20 @@ si_pas gl_loup_vaincu rencontre 13 8 gl_loup_noir gl_apres_loup
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~mmmm~~m~~~~~~~~~~~
-~~~~~~~mmmmm::mm~~~~~~~~~~
-~~~~~~mGmmmm::mmm~~~~~~~~~
-~~~~mmmmmmmm::mmmZmmZm~~~~
-~~~~mmmmmmmm::mmmmmGmmmmm~
-~~~mmmmmmGmm::mmmmmmmmmmm~
-~~~mmmlmmmmm::mmmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmGmmm~
-~~~~~mmmmmmm::mmmmmZmmmm~~
-~~~~~mmmmmmm::mmmmmmlmm~~~
-~~~~mmmmmmmm::mmGGmGmm~~~~
-~~~~mmmmmGmm::mmlmmGm~~~~~
-~~~~~Gmmmmmm::m~~~~~~~~~~~
-~~~~~~Zmmmlm==~~~~~~~~~~~~
+~mmmmmmmmm~~~~~~mlmmmmmmm~
+~mmmmmmmmmmm~~m~mmmmmmmmm~
+~mmm~~~~~mmm::mmmm~~~~m~m~
+~mml~~~~mlmm::mmmm~~~~~~m~
+~mmm~~~mmmmmmm~~~mm~~~m~m~
+~mmmmmmmmmmmm~~~~~mmlmmmm~
+~mmlmmlmmlmmmmm~~mmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmm~~~m~
+~mmmmmmmmmmmmmmmmmmm~~~~m~
+~mmlmmlmmlmmmmmmmmmmm~~~m~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmm~~~mmmmmmmmmmmm~~~mmm~
+~mmm~~~~mmmmmmmmmm~~~~mmm~
+~mmm~~~~~mmmmmmmmm~~~~mmm~
+~mmmmmmmmmmm::m~mmmmmmmmm~
+~mmmmmmmmmmm==~~mmmmmmmmm~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

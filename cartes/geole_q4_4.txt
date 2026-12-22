@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — La Petite Ombre : 35. Quartier des Lueurs — La Petite Ombre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — La Petite Ombre ; 11 ; 15
+# sculptée (outils/sculpter.py) : peigne ; haies
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — La Petite Ombre
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+entree q4_3 20 8 gauche
+sortie 21 7 geole_q4_3 q4_4
+sortie 21 8 geole_q4_3 q4_4
+entree q4_5 1 8 droite
+sortie 0 7 geole_q4_5 q4_4
+sortie 0 8 geole_q4_5 q4_4
+si ombre_geomq44 tuile 1 7 ,
+si ombre_geomq44 tuile 1 8 ,
+ombre geomq44 5 6 ev_geomq44
+si ombre_geomq44 tuile 5 6 ,
+rencontre 15 5 ge_guetteurs
+
+== grille
+######################
+#,,,,,,,,,,,,,,,,,,,,#
+#,,.,,,a,,aaaaaaaa,,,#
+#,.aAA,,,,,,,,,,,,,,a#
+#,,,,,,,aaaaaa,,,a,,,#
+##,,,,,,,,,,,,,,,,,,##
+##,,,a,,,,aaaa,,,a,,##
+,h,,,,,,,::::::::::::,
+,h,,,,,,::##aaa,,a,,:,
+##,,###,,,##,,,###,,##
+##,,###..a##,,,###,,##
+#,,,###,,,##,,,###,,,#
+#,,f###,,,##,,,###,,,#
+#,,,###,,,##,,,###,,,#
+#,,,###a,,##,,,###,,,#
+######################

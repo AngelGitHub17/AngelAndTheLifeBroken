@@ -1,0 +1,39 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — Le Couloir blanc : 19. Quartier du Givre — Le Couloir blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — Le Couloir blanc ; 14 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; bassin, trois bassins
+lieu: Geôle d'Obsidienne — Quartier du Givre — Le Couloir blanc
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+entree q2_5 14 1 bas
+sortie 13 0 geole_q2_5 q2_6
+sortie 14 0 geole_q2_5 q2_6
+entree q2_7 14 18 haut
+sortie 13 19 geole_q2_7 q2_6
+sortie 14 19 geole_q2_7 q2_6
+rencontre 19 4 ge_mix2
+rencontre 3 11 ge_mix3
+
+== grille
+#############,,#############
+#,,,,,,,,,,##,:##a,,f,,,,,,#
+#,,,,,.,,,,,,,::,,,.,f...,,#
+#,,,,,.,a,,,,,,:,.,,,...####
+#a,,,,a,,,,,,.,::,,,,,,,####
+#,,,,,,,,,,.,,,.:,,,,,###,,#
+#,,,,,,###,,,,,,:f,,,#####,#
+#,,,,,#####,,###:,,,,,###,,#
+#,,.,#######,###:,,,,,,,,,,#
+#,..,,##########:###,,,,####
+#,,,,,,###,##,,,:######,####
+#,,,,.,,,,,,,,,,::,#####,,,#
+#,,,,.,,,,,,,,,,,:,,###,,,,#
+#,.f.,,,,,,,,,,,A:,,,,,,.,,#
+#,,.,f.,,,,,,,,,::,,f.,.,,,#
+#a,f##,.,,,##,,::###..,f####
+#,,,##.,f.,##,,:,###.f,,####
+#,,,,,,,,,,,,,::,,,,,f.,,,,#
+#,,,,,,,,,,##,:##,,,,,,,,,,#
+#############,,#############

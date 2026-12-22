@@ -40,11 +40,11 @@ si sources_rendues tuile 9 13 ?
 examiner 9 13 sr_fontaine_place
 coffre clairefont_1 29 22 sr_coffre_clairefont Eau de source
 coffre clairefont_2 1 10 sr_coffre_clairefont_2 Champignon doré
-pnj maud P_HABITANT 12 13 droite parler sr_maud
-pnj anatole P_HABITANT 19 22 gauche evenement sr_anatole_ev
-pnj nina P_HABITANT 8 22 droite evenement sr_nina_ev
-pnj ferdinand P_HABITANT 20 23 haut evenement sr_ferdinand_ev
-pnj sourcier P_HABITANT 26 13 gauche parler sr_sourcier
+pnj maud P_HABITANTE 12 13 droite parler sr_maud
+pnj anatole P_ANCIEN 19 22 gauche evenement sr_anatole_ev
+pnj nina P_ENFANT 8 22 droite evenement sr_nina_ev
+pnj ferdinand P_HOMME 20 23 haut evenement sr_ferdinand_ev
+pnj sourcier P_HOMME 26 13 gauche parler sr_sourcier
 rencontre 27 24 vallee
 
 == grille

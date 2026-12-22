@@ -17,7 +17,7 @@ si milieu_ouverte tuile 11 4 ,
 si milieu_ouverte tuile 12 4 ,
 si milieu_ouverte tuile 13 4 ,
 si_pas milieu_ouverte panneau 11 4 vr_herse_milieu
-pnj garde_m P_HABITANT 15 9 gauche parler vr_garde_milieu
+pnj garde_m P_HOMME 15 9 gauche parler vr_garde_milieu
 coffre milieu1 21 15 vr_coffre_bouillon Bouillon de pluie
 
 == grille

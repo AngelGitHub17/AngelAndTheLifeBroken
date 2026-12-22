@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — Le Sceau des Lueurs : 39. Quartier des Lueurs — Le Sceau des Lueurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — Le Sceau des Lueurs ; 12 ; 19
+# sculptée (outils/sculpter.py) : octogone ; place ronde, jardin
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — Le Sceau des Lueurs
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+entree q4_7 12 18 haut
+sortie 11 19 geole_q4_7 q4_8
+sortie 12 19 geole_q4_7 q4_8
+si_pas geo_sceau_4 rencontre 12 8 ge_garde1 ge_sceau_4_ev
+panneau 12 5 ge_sceau
+
+== grille
+########################
+########,,,,,,,,########
+#######,,.,,,,,.,#######
+######,.,,,,,,,,a,######
+#####,f,f,.,,,,,,,,#####
+###,,,.f,,,,},,,,,,,r###
+##,,,,,,,,,,,,,,,,,,,,##
+#,,,,,,,,,,,,,fa,.,afa,#
+#,,,,,mmm,,,,,af,,,faf,#
+#,,,,mmmmm,,,,,,,,,,,,,#
+#,,,mmmmmmm,,,,,,Z,,,,,#
+#,,mmmmlmmmm,,,,,,,,,,,#
+#,,,mmmmmmm,:faf,,,faf,#
+##,,,mmmmm,,:afa,,,afa##
+###a,,mmm,,f:,,,,,,,,###
+#####,,,,,,,:.,,,,,#####
+######,,f,,,:,,,,,######
+#######,,,,,:,,,,#######
+########,##,:##,########
+###########,,###########

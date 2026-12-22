@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Le Nœud : 43. Quartier des Racines — Le Nœud
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Le Nœud ; 10 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier des Racines — Le Nœud
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_2 1 8 droite
+sortie 0 7 geole_q5_2 q5_3
+sortie 0 8 geole_q5_2 q5_3
+entree q5_4 18 8 gauche
+sortie 19 7 geole_q5_4 q5_3
+sortie 19 8 geole_q5_4 q5_3
+si plaques_ge3 tuile 18 7 ,
+si plaques_ge3 tuile 18 8 ,
+plaques ge3 ge_plq_ge3
+panneau 2 7 ge_blocs_note
+
+== grille
+####################
+####################
+##,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,r,,,##
+##,,,r,A#,,,,,#,,,##
+##,,,rAr,90#,,,,,,##
+##,AA,A,,,0,,9A,,,##
+,,<r,,,,,,,,,,,,,,h,
+,,,,,,,9,,,,,,,,,,h,
+##,,,,,,,,,,,,,,,,##
+##,rr,,,,,,,Ar,,,,##
+##,,,,,,0,,,AA#,r,##
+##,,A,,,,,,,,,,,r,##
+##,,,,,,,,,,,,,,,,##
+####################
+####################

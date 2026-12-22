@@ -1,0 +1,43 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — le Sommet : 69. La Tour — le Sommet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — le Sommet ; 13 ; 21
+# sculptée (outils/sculpter.py) : rotonde ; quinconce, jardin
+lieu: Geôle d'Obsidienne — La Tour — le Sommet
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+au_chargement ev_ge_geolier
+entree tour_10 13 20 haut
+sortie 12 21 geole_tour_10 tour_11
+sortie 13 21 geole_tour_10 tour_11
+entree tour_12 13 1 bas
+sortie 12 0 geole_tour_12 tour_11
+sortie 13 0 geole_tour_12 tour_11
+si geo_geolier tuile 12 1 ,
+si geo_geolier tuile 13 1 ,
+si_pas geo_geolier rencontre 13 9 ge_geolier ev_ge_geolier_ok
+
+== grille
+############,,############
+############hh############
+##########,,,,,,##########
+##########,,,,,,##########
+########,,,,,::,,,########
+#######,f.,,.::afa,#######
+######,,,f,,,::faf,,######
+#####,,.f,,,,::,,,,,,#####
+####,,,.f,,a,::,,,,n,,####
+#,,,,,,,,,,,:::,,,,,,,,,,#
+#A,r,a,r,a,r::,faf,,,faf,#
+#,,,,,,,,,,:::,afa,.,afa,#
+#,,a,r,a,r,a::,,,,,,,,,,,#
+####,,,,,,,,::,.,,,,,,####
+#####a,r,a,r::,.,,,,,#####
+######,,,,,,::,,..rr######
+#######,,,,,:::,,,,#######
+########.,,,,::,,,########
+##########,,,::,##########
+##########,,,::,##########
+############,:############
+############,,############

@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 2 — Sommet de l'aurore : 30. Le Sommet de l'aurore
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Sommet de l'aurore ; 13 ; 19
+# sculptée (outils/sculpter.py) : etoile ; amphithéâtre, bosquet
 lieu: Glacebrume — Sommet de l'aurore
 theme glace
+teinte 96 100 95
 exterieur
 ambiance neige
 au_chargement gl_sommet_ev
 entree glacier 13 14 haut
 examiner 13 5 gl_porte_suivante
-pnj ysolde P_HABITANT 17 9 gauche parler gl_ysolde_fin
+pnj ysolde P_ANCIENNE 17 9 gauche parler gl_ysolde_fin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~,G,,,~~~~~~~~~~~
-~~~~~~~~~,,,,,,,~~~~~~~~~~
-~~~~~~~~,AA,r,,,,~~~~~~~~~
-~~~~~~~,,,,a,,,,.,~~~~~~~~
-~~~~~~~,,A,,,Y,.,A,,~~~~~~
-~~~~~~,,,.,,,,,,,.,,,a~~~~
-~~~~~,,A,,,,,,,,,,,,,,,~~~
-~~~,,WfA,,,,.,G,,,,,.,,,~~
-~~~,f,.,,,.r.,,,,,,,.,,,~~
-~~,,,,,.aW,,.,,.,,,,,A,,~~
-~~.,,,,,.A,,,W,,,,.,,,,,~~
-~~~,,,.f,,,,,,,,,,.,,,,,,~
-~~~A,,,,,,,,,,,,,,,,,,,,,~
-~~~.,,,,,,.,,,,.,a,,A,rr~~
-~~~~f.f,,a,,,,,,.,,,,,,,~~
-~~~~,,,,,f,A,,,AfG,,A,,~~~
-~~~~~r.,a,,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,,~~~~~~~~
+~~~~~~~~~~~~~~,,,,~~~~~~~~
+~~~~~~~~~~~~,,,,,,~~~~~~~~
+~~~~~~~~~~~~,Y,a,,~~~~~~~~
+~~~,a,,,~~~~,,,,,r~~~~~~~~
+~~,,,,r,r,r,r,,,,a~~~~~~~~
+~~,,,r,,,,,,,r,,,,,~~~~~~~
+~~~rr,aaa,aaa,rr,,,A~~~~~~
+~~~~~a,aa,aa,a,::,,,A,~~~~
+~~~~~~~~~,,a,,,::A,a,a,~~~
+~~~~~~~~~,,,,,:::,a,A,a~~~
+~~~~~~~~,Z,,,,:~~a,A,A~~~~
+~~~~~~~~,,,,,::~~~~~~~~~~~
+~~~~~~~~,,,,,,,~~~~~~~~~~~
+~~~~~~~~,,,,,~~~~~~~~~~~~~
+~~~~~~~~,,,,~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

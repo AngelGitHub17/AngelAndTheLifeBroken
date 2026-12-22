@@ -1,8 +1,10 @@
 # Château de Nox — Salle des Gardes : 11. La Salle des Gardes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Salle des Gardes ; 11 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; alignements
 lieu: Château — Salle des Gardes
 theme chateau
+teinte 100 100 97
 ambiance poussiere
 au_chargement nx_arr_salle_gardes
 entree cour_interieure 20 8 gauche
@@ -14,17 +16,17 @@ rencontre 13 8 lames
 == grille
 ######################
 ######################
-#,,|,,+,|,,+,|,,+,|,,#
+#,,|,,+,|,,+,|,,+,|,.#
 #,c,,,+,,,,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,,,#
+###;,,+,##,+,##,+,,,,#
 #,,,,,+,,,,+,},,+,,,,#
-#,,,,,+,,,,+,,,,+,,,,#
-#,,,,,+,,,,+,,,,+,,,,#
+#,;,;,+,;,,+,,,,+,,,,,
 #,,,,,+,,,,+,,,,+,,,,,
-#,,,,,+,,,,+,,,,+,,,,,
-#,,,,,+,},,+,,,,+,,,,#
-#,,;,,+,,,,+,,,,+,,,,#
-#,,,,,+,,p,+,,,,+,,,,#
 #,,,,,+,,,,+,,,,+,,,,#
-#,,,,,+,,,,+,,,,+,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
+#,;,;,+,;,,+,,,,+,,,,#
+#,,,,,+,,,,+,,,,+,,},#
+#,,,,,+,##,+,##,+,####
+#,,,,,+,##,+,##,+,####
+#,p,,,,,##,,,##,,,####
 ######################

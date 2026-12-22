@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Puits d'ombre : 57. Souterrains — Le Puits d'ombre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Puits d'ombre ; 10 ; 17
+# sculptée (outils/sculpter.py) : ailes ; quinconce
 lieu: Château — Souterrains — Puits d'ombre
 theme chateau
+teinte 90 100 100
 ambiance poussiere
 au_chargement nx_arr_sous_11
 entree sous_10 1 9 droite
@@ -17,19 +19,19 @@ coffre s11 18 2 nx_coffre_plume Plume de vent
 == grille
 ####################
 ####################
-#,,,,,,,,,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,p,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
+#,,,,##########,,,c#
+#,,,,##########,,,,#
+#p.,,##########..,,#
+#,.,,#,,,,,,,,,,.,,#
 #,,,,,,~~~~~~,,,,,,#
 #,,,,,,~~~~~~,,,,,,#
-,,,,,,,~~~~~~,,,,,,,
-,,,,,,,~~~~~~,,,,,,,
+,,,,,,,~~~~~~;,},,,,
+,,,,,.,~~~~~~,,,,,,,
+#,,,,,.~~~~~~},;,,,#
 #,,,,,,~~~~~~,,,,,,#
-#,,,,},~~~~~~,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,p,,,,,,,,#
-#,,},,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
+#.,,,,,,,;,},;,},;,#
+#..,,,,},,,,,,#,,,,#
+#,,,,,#########,,,,#
+#,,,}##########,,,,#
+#,p,,##########,;;,#
 ####################

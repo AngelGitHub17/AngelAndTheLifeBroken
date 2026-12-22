@@ -1,33 +1,35 @@
 # Chapitre 2 — Dimension 5 — Chemin du retour : 30. Le Chemin du retour
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Chemin du retour ; 13 ; 19
+# sculptée (outils/sculpter.py) : sablier ; champ, bassin
 lieu: Seuil Blanc — Chemin du retour
 theme seuil
+teinte 90 100 95
 exterieur
 ambiance poussiere
 au_chargement d5_retour_ev
 entree liberation 13 14 haut
 sortie 13 5 manoir_hall chapitre2_fin
-pnj lumen P_HABITANT 17 9 gauche parler d5_lumen_fin
+pnj lumen P_HABITANTE 17 9 gauche parler d5_lumen_fin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,~~~~~~~~~~~~~~~~~~~,~~
+~~r,,A~~~~~~~~.,~~~~~,,,~~
+~~,,,,,,~~~,,,,,~~,,,,.,~~
+~~.f.......,,Y,.,,,,,,.,~~
+~~ff....ff.,,,,,h,,..,,,~~
+~~.f......f,,,,,,,,,,f,,~~
+~~.f...f.f.,,,A,,,,,.f,,~~
+~~..ff.f.f.,,,A,,,,,f,,,~~
+~~,,,,,,,,,,a,,,,,,,,,,,~~
+~~,,h,,,,h,,,::,,,,,,,,r~~
+~~A,,,,,f,.,fh:,,,,~~~,,~~
+~~,,,,,,,,,,,,:,,,~~~~~,~~
+~~,,,,.aa,,,,::,,~~~~~~~~~
+~~,,,,~~~~~~,,,~~~~~~~~,~~
+~~,,~~~~~~~~~~~~~~~~~~,,~~
+~~r~~~~~~~~~~~~~~~~~~~,,~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~.,fp,,,~~~~~
-~~~~,p,,..,,,,,,a,,,,,~~~~
-~~~,,,,,,,p,,Y,.,,,,.,,~~~
-~~,..,,,,,,,,,,Ah,,,a,,.~~
-~~,,,,,,,,,,A,,,,,p,,.af~~
-~~,,,,,,,.,,,f,,,,,,rl,,.~
-~~~,,.,,,p,,,,,l,,,,r,,,r~
-~~~,a,,,,,,,,,a.,,,,,f,,,~
-~~~,h,,,,h,,,,,,,,,,A,,r~~
-~~~,,,,,fp.,fh.,,,,.,a,,~~
-~~~~,.a,,,,A,,,,,,,,,,~~~~
-~~~~~l,,f.,,,,,,,,,,,~~~~~
-~~~~~~,..a,,,,,,,,,,~~~~~~
-~~~~~~~~,f,,,f,,,,,a~~~~~~
-~~~~~~~~~~,,,.,,,,,~~~~~~~
-~~~~~~~~~~~.A,,l,,,~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

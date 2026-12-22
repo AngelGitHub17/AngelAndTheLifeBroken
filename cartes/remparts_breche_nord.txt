@@ -14,7 +14,7 @@ si roc_breche tuile 12 8 ,
 si roc_breche tuile 13 8 ,
 egide b2 12 11 vr_borne_b2
 si egide_b2 tuile 12 11 ?
-pnj macon P_HABITANT 6 9 droite parler vr_macon
+pnj macon P_HOMME 6 9 droite parler vr_macon
 coffre breche1 13 9 vr_coffre_ration Ration du rempart
 coffre breche2 23 17 vr_coffre_plume Plume de vent
 rencontre 18 16 breche

@@ -1,8 +1,10 @@
 # Château de Nox — Galerie des Adieux : 68. Le Donjon — La Galerie des Adieux
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Galerie des Adieux ; 13 ; 13
+# sculptée (outils/sculpter.py) : octogone ; double cercle
 lieu: Château — Galerie des Adieux
 theme chateau
+teinte 91 100 93
 ambiance poussiere
 au_chargement nx_arr_galerie_finale
 entree porte_tenebres 13 12 haut
@@ -16,15 +18,15 @@ panneau 3 11 nx_banc
 == grille
 ############,,############
 ############,,############
-#,,|,,,,|,,,,,,,,,|,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,#
-#,S,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,|,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,#
-#,,,},,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,;,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,#
-#,,g,;,g,,,g,,,g,,,g,,,g,#
-#,,,,,,,,,,,,,,,,,,,,,,,,#
+##,|,##,|,,,,,,,,,|,######
+#,,,,,,,,,p,,,,,,,,,.#####
+#,S,}}}}},p,,},,,,,,,,,###
+#,,,},,,,,,p,,,,,|,,,,,.,#
+#,,},,},..,p,p,,,,,,,,,,,#
+#,,,},,,,,,p,,,.,,,,,,,.,#
+#,,,}}}}},p,,;,,;,,,..ff,#
+##,p,,,,,pp,,,,,,,,,,,,,##
+##,,,p,,,,,,,,,,,,,,,,,,,#
+##,g,,,g,,,g,,,g,,,g,#,g,#
+##,,,},,,,,,,,,,,,,,,#,,,#
 ############,,############

@@ -1,32 +1,34 @@
 # Chapitre 3 — Monde 4 — Source claire : 14. La Source claire
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Source claire ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; éboulis, bosquet
 lieu: Marais des Lucioles — Source claire
 theme lucioles
+teinte 100 91 92
 exterieur
 ambiance lucioles
 entree jardin_nenuphars 13 16 haut
 sortie 12 17 lucioles_jardin_nenuphars source_claire
 sortie 13 17 lucioles_jardin_nenuphars source_claire
 source lcsrc 11 7 lc_source
-pnj jardinier P_HABITANT 16 9 gauche parler lc_jardinier
+pnj jardinier P_HOMME 16 9 gauche parler lc_jardinier
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~,~~~~~~,r,,,,,,~~~
-~~~~,,,,,,,,,,,,W,,,,a,~~~
-~~~,,A,,.,,,,,,,f,,rWA,f~~
-~~~,,,,,.,,,,.,,,,,,,,,,~~
-~~,,,af,,.,{,,,,.,,,W,aA~~
-~~,,,,,A,,,,,,,,,,,A,,,.~~
-~~,,,,,,,,,,::,,,,,,,,,a~~
-~~W.,a,.,.,,::,,,,,,,.,f~~
-~~..,,,,,,.,::,,,,,,,,,~~~
-~~~~,,,,f,,.::,,,,a,,,,~~~
-~~~~~~~,a,,,::,,A,,A,~~~~~
-~~~~~~~~~a,,::,f,,,,~~~~~~
-~~~~~~~~~,,,::,f,,,~~~~~~~
-~~~~~~~~~~~,::,,A,~~~~~~~~
+~~~~~~~~~,,,,,.,,,,,~~~~~~
+~~~~~,,,ff,.r,f,,,,.,~~~~~
+~~~~,,f.,,,,r,,,,,.,,.~~~~
+~~~,f,,..~~,,,r,f..,f.~~~~
+~~~,,,,~~~,,,,r,,,,,,f,~~~
+~~,,,,,~~~,{,,,,.,r,,,,~~~
+~~,,,,,~~~,,,~~,,,,,,,,,~~
+~~,,,.,~~~~~~~~:,,,,r,.,~~
+~~,,,,,,~~~~~~~:,,,r,,,~~~
+~~~,,A,,,~~~~~~:,,,,,r,~~~
+~~~,A,A,,,A,a:::,,,,,,,~~~
+~~~~,A,A,,,a,:,,,,,,,,~~~~
+~~~~,,A,,,a,,:,,,,,,~~~~~~
+~~~~~,,,,,,,,:,f~~~~~~~~~~
+~~~~~~~~~~~,,:,,~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

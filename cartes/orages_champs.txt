@@ -20,12 +20,13 @@ cible champs 20 11 or_tour_champs
 si cible_champs tuile 20 11 9
 provoc champs 14 21 or_provoc_champs
 si provoc_champs tuile 14 21 ,
-pnj anouk_c P_HABITANT 18 16 bas parler or_fermiere_champs
+pnj anouk_c P_HABITANTE 18 16 bas parler or_fermiere_champs
 panneau 3 12 or_pylone
 coffre champs_1 25 18 or_coffre_champs Bouillon de pluie
 coffre champs_2 4 2 or_coffre_champs_2 Plume de vent
 rencontre 7 8 vautours
 rencontre 23 13 plateau
+si_pas sv_seth_foudre souvenir seth_foudre 2 14
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

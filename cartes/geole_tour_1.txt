@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — le premier palier : 59. La Tour — le premier palier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — le premier palier ; 12 ; 17
+# sculptée (outils/sculpter.py) : ailes ; haies, lampions
+lieu: Geôle d'Obsidienne — La Tour — le premier palier
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+au_chargement ev_ge_tour
+entree hall 12 16 haut
+sortie 11 17 geole_hall tour_1
+sortie 12 17 geole_hall tour_1
+entree tour_2 22 9 gauche
+sortie 23 8 geole_tour_2 tour_1
+sortie 23 9 geole_tour_2 tour_1
+rencontre 13 6 ge_mix1
+rencontre 8 13 ge_mix2
+
+== grille
+########################
+#,,,,,############,,,,,#
+#,,,,,############l,,l,#
+#,,,,,############,,,,,#
+#,,,,,############,,,,,#
+#,,,,,######,,,###l,,l,#
+#,,,aaaaaaaa,,,,,,,,,,##
+#,,,,,,,,,,,,,:,,,,,,,##
+#,aaaaaaa,,a,,:l,,l,,,,,
+#,,,,,,,,,,,,a:::::::::,
+#,,,aaaaaaaa,.:,,,,,,,##
+#,,,,,,,,,,,,::,,,,,,,##
+#,aaaaa,,,,a::####.,,,A#
+#,,,,,,,,,,,:,####,,,.,#
+#,,..,,,,,,,:,####,,,,,#
+#,,,,,##.,,,:,,###,,,,.#
+#,,,,,#####,:#####,,,,,#
+###########,,###########

@@ -139,7 +139,7 @@ def jouer(depart, but, drapeaux=()):
         pnj = {(int(m[3]), int(m[4])) for m in L if m[0] == "pnj"}
         combats = {(int(m[1]), int(m[2])): m[4] if len(m) > 4 else "" for m in L if m[0] == "rencontre"}
         deux_sens = any(m[0] == "remplacer" for m0 in L if m0[0] == "examiner" for m in EVS.get(m0[3], []))
-        canyon = ["theme", "canyon"] in L
+        canyon = ["theme", "canyon"] in L or ["theme", "geole"] in L
         portails = collections.defaultdict(list)
         for m in L:
             if m[0] == "portail": portails[m[1]].append((int(m[2]), int(m[3])))
@@ -205,5 +205,12 @@ if __name__ == "__main__":
         ok = ok and cle and not manque
         print("  %-11s %d/%d cartes, clé %s%s" % (w, len(tot) - len(manque), len(tot), "obtenue" if cle else "MANQUANTE",
                                                   " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    # la Geôle et la fin du chapitre 3
+    tot = {n for n in CARTES if n.startswith("geole_")}
+    manque = sorted(tot - c)
+    fin = "c3_fini" in F
+    ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
+                                                         " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

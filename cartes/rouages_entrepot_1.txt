@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Entrepôt I : 9. L'Entrepôt I
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Entrepôt I ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Rouages — Entrepôt I
 theme rouages
+teinte 100 100 100
 exterieur
 ambiance poussiere
 entree gare_vapeur 13 16 haut

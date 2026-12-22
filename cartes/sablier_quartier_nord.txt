@@ -15,10 +15,10 @@ sortie 27 11 sablier_puits quartier_nord
 entree maison_cadran 6 5 bas
 sortie 6 4 sablier_maison_cadran dehors
 si ancre_8 tuile 14 6 ,
-si ancre_8 pnj veilleur P_HABITANT 14 6 bas parler sb_veilleur
+si ancre_8 pnj veilleur P_HOMME 14 6 bas parler sb_veilleur
 si_pas ancre_8 panneau 14 6 sb_fige
 si ancre_8 tuile 20 11 ,
-si ancre_8 pnj vieille_n P_HABITANT 20 11 gauche parler sb_vieille_nord
+si ancre_8 pnj vieille_n P_ANCIENNE 20 11 gauche parler sb_vieille_nord
 si_pas ancre_8 panneau 20 11 sb_fige
 coffre nord1 26 20 sb_coffre_champignon Champignon doré
 rencontre 7 10 ruines

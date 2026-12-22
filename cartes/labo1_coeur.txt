@@ -11,7 +11,13 @@ sortie 13 19 labo1_antichambre coeur
 si_pas labo1_gardien rencontre 12 9 gardien_labo l1_apres_gardien
 si labo1_fini si_pas chaos_rejoint pnj chaos P_CHAOS 14 11 gauche parler l1_chaos_apres
 si_pas chapitre_3 examiner 12 5 l1_machine_ev
-si chapitre_3 examiner 12 5 c3_machine_ev
+si chapitre_3 si_pas c3_fini examiner 12 5 c3_machine_ev
+si geo_leo au_chargement ge_rituel_ev # c3
+entree rituel 12 12 haut # c3
+si c3_fini examiner 12 5 ge_apres_machine_ev # c3
+si geo_leo pnj leofrere P_LEO_FRERE 15 10 gauche parler ge_apres_leo # c3
+si geo_leo pnj angel P_ANGEL_ANGE 9 10 droite parler ge_apres_angel # c3
+si geo_leo si_pas c3_fini cacher angel # c3
 
 == grille
 ##########################

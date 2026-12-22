@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 1 — Maison du Souffleur : 7. La Maison du Souffleur
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Maison du Souffleur ; 12 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; quinconce, couronne
 lieu: Abysses de Corail — Maison du Souffleur
 theme abysses
+teinte 99 100 100
 exterieur
 ambiance poussiere
 au_chargement ab_calen_ev
 entree quartier_coquilles 12 16 haut
 sortie 11 17 abysses_quartier_coquilles maison_souffleur
 sortie 12 17 abysses_quartier_coquilles maison_souffleur
-pnj calen P_HABITANT 12 8 bas parler ab_calen_parle
+pnj calen P_HOMME 12 8 bas parler ab_calen_parle
 panneau 9 7 ab_soufflets
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~.f<,,,a,,<,,,~~~~~~~
-~~~,,.,,<,,,h,,,,.~~~~~~
-~~~.,,,,,,,,,,,,,,a,~~~~
-~~~,,a,,,,,,,,.,,,,,,~~~
-~~~~,A,,,n,,,,,n,,,,,,.~
-~~~~...,,,,,,,,,,,,,l,,~
-~~~~,,,,,,,::,,.,,,f,,a~
-~~~~,<,,,.,::,l,n,,,,,,~
-~~~~,<,A,,,::,,,,,.l,,A~
-~~~<,.,.,,.::,,A,,,,l~~~
-~~~~,,,,,,,::,,,l,~~~~~~
-~~~~A.A,,,,::,.,,~~~~~~~
-~~~~~~,,,,,::,,a~~~~~~~~
-~~~~~~~~~f,::,,~~~~~~~~~
+~...,,,ar,aA,,,,r,r,,,.~
+~,.f,~~~,ra,~~~.,,,,,,,~
+~~~,,f<,,,,,,<,,,,,,,,,~
+~,,,,.,,<,,,h,,,r,a,r,,~
+~,..f.,,,,,,,,,,,,,,,,,~
+~,,,,,,,,,,,a,r,a,r,a,,~
+~~~~~,,,,n,,,,,,,,,,,,A~
+~,,,,,,a,,,,,,a,r,a,r,a~
+~,,a,,,,.,,,,,,,,,,,,,,~
+~~~~,<,,,,,,,::A,a,,,,,~
+~~~~,<,,,,,,,::A,r,Z,.,~
+~~~<,.,,,,,,,::A,,,,,,.~
+~~~~,,,.,,,,,::A,,,.,,,~
+~~~~,f,.,.,,,::,AA,,,A,~
+~,..,.,ff,,,:::,,,AAA,,~
+~,,,,,..,f,,::,,,,,,,,r~
 ~~~~~~~~~~~,,~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Arbre-Lanterne, les branches : 25. L'Arbre-Lanterne — les branches
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Arbre-Lanterne, les branches ; 15 ; 15
+# sculptée (outils/sculpter.py) : peigne ; double cercle, bosquet
 lieu: Marais des Lucioles — Arbre-Lanterne, les branches
 theme lucioles
+teinte 97 94 100
 exterieur
 ambiance lucioles
 entree arbre_tronc 1 8 droite
@@ -16,18 +18,18 @@ coffre lc_c_branches 8 6 lc_coffre Tisane des marais
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~mmGmmmmmm~~~~~~~
-~~~~~~~~~~~~mmmmmmmmmmmm~~~~~~
-~~~~~~lmmmGZmmmmmmmmmmmmm~~~~~
-~~~mmmmmcmmmmmmmmmmmmmmmZm~~~~
-,=:::::::::::::::::::::::::==,
-,=::::::::::::::::::::::::::=,
-~~mmmmlmmmmmmmmmmmmmmmmmZmmm~~
-~~GmmmmmmZmmZmmmlmmmlmmmmmm~~~
-~~~mmmmmmmmmmmZmlmmmmmmmmm~~~~
-~~~~~~~~~~~~~~mmmmmmmZmmZ~~~~~
-~~~~~~~~~~~~~~~~~mmmmmmm~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmmmmmmmlmmmmmmmmmmmmmll~
+~mmmmmmlmlmmmmmmmZZZZZmmmmmml~
+~mmmmmmmZmZmmmmZZmmmmmZZmmmlm~
+~mmmmlmlmlmZmmmZmmmmmlmZmmmml~
+~~~mmmZmmmZmZmZmmlmmmlmmZmm~~~
+~~~mmmmmcmmZmmZmlmmlmmlmZmm~~~
+,=:ml~~:::lmmmZmmlmmmmmmZmm==,
+,=:mm~~~~mmmm~~~~llllmmmmmm:=,
+~~mmm~~~~lmml~~~~mmmmmmmmmmm~~
+~~mml~~~~mmml~~~~mmmm~~~~mm~~~
+~mmmm~~~~mmml~~~~mmmm~~~~mmlm~
+~mmmm~~~~mmmm~~~~mmmm~~~~mmml~
+~mmmm~~~~mmmm~~~~mmmm~~~~mmmm~
+~mmmm~~~~mmmm~~~~mmmm~~~~mmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

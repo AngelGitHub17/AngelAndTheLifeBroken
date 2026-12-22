@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Grand Titan, les bras : 25. Le Grand Titan — les bras
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Grand Titan, les bras ; 15 ; 15
+# sculptée (outils/sculpter.py) : escalier ; verger, éboulis
 lieu: Jungle des Titans — Grand Titan, les bras
 theme jungle
+teinte 100 93 94
 exterieur
 ambiance petales
 entree titan_jambes 1 8 droite
@@ -16,18 +18,18 @@ coffre jg_c_branches 8 6 jg_coffre Fruit de vie
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~mmmm~~~mmlmmmmmmmG~~~~~~
-~~mmmmmmmmmmmmmmmmmmmmlmmlm~~~
-~mmmmmmmcmmmlmmmmGmGmmmmmmmmm~
-,=:::::::::::::::::::::::::::,
-,==::::::::::::::::::::::::::,
-~~~~mmmmmlmmmmmmmmmmmmmmlmm~~~
-~~~~~mmmmGmmmmlmmmmmmmml~~~~~~
-~~~~~~mmlmmmmmmmmmmlmmmm~~~~~~
-~~~~~~~~ZmmZmmmmmmmmlmm~~~~~~~
-~~~~~~~~~~~~~Zmmmmmmmm~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmm~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmm~~~~~~~~~~~~~~~~~~~~~~
+~mZmmmmmmmmmm~~~~~~~~~~~~~~~~~
+~mmmmmmmmmmmm~~~~~~~~~~~~~~~~~
+~~mmZmZmmmmmmmmmm~~~~~~~~~~~~~
+~mmmmmmmcmmmmmmml~~~~~~~~~~mm~
+,=:mmmm:::mmmmmmmmmmmmmm~~~::,
+,==mmmmmZZmZmmZmmZmmZmmm~~m::,
+~~~mmmmmZmmmmmmmmmmmmmmmmmm~~~
+~~~mmmmmmmmZmmZmmZmmZmmmmmm~~~
+~~~~~~~~~~~~~~~~~mmmmmmmmmmmm~
+~~~~~~~~~~~~~~~~~ZmmZmmmmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~mmmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~mmmmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

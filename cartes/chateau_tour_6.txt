@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Pied de la tour sud : 64. Tours — Le Pied de la tour sud
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Pied de la tour sud ; 9 ; 13
+# sculptée (outils/sculpter.py) : escalier ; couronne
 lieu: Château — Tours — Pied de la tour sud
 theme chateau
+teinte 100 96 100
 ambiance poussiere
 au_chargement nx_arr_tour_6
 entree tour_5 1 7 droite
@@ -16,15 +18,15 @@ rencontre 9 7 orbes
 == grille
 ########,,########
 ########,,########
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,;,,,,#
-#,,,,,,,,,,,,,,,,#
-,,,,,,,,,,,,,,,,,#
-,,,,,,,,,,,,;,,,,#
-#,,,,,,,,,,,,,;,,#
-#,,,,,,,,,},,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+######,,,,,,,,,,,#
+########,,,,,.,,,#
+#,,#####,,,,,,.###
+#,,#####ppp,,,,###
+,,,##,pp,,,p,#####
+,,,##p,,,,,,,#####
+#,,,,,,;,,,#######
+#,,,,p,,,;########
+#,,,,p,,##########
+#},,,p,,##########
+#,,,,#############
 ##################

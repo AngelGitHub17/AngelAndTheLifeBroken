@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — Le Sceau du Vent : 57. Quartier du Vent — Le Sceau du Vent
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — Le Sceau du Vent ; 12 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; damier, ruines
+lieu: Geôle d'Obsidienne — Quartier du Vent — Le Sceau du Vent
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+entree q6_7 12 18 haut
+sortie 11 19 geole_q6_7 q6_8
+sortie 12 19 geole_q6_7 q6_8
+si_pas geo_sceau_6 rencontre 12 8 ge_garde3 ge_sceau_6_ev
+panneau 12 5 ge_sceau
+
+== grille
+########################
+#,,a,,,,,,,,,,,,,,,,.,,#
+#,,,,,,,,,,,,,,,,,,.,.,#
+###,,,,##,,,,,,,,,,##,,#
+###,,,,##,,,,,,,,.,##,,#
+#,,,,,.,,,,,},,,,,,..,,#
+#,,,,,,.,,,,,,,,,,,,,,,#
+#,,,.,..,..,,,m,m,m,m,,#
+#a,.,,,.,.:,,,,m,m,m,m,#
+###,,,,##,:::,m,m,m##,,#
+###,,rr##rrr:m,m,m,##m,#
+#a.,,,,,,,,r:,m,m,m,m,,#
+#a,,,r,,n,,r:m,m,m,m,m,#
+#,,,,r,,,,,,:,m,m,m,m,,#
+#,,,,rrr,,rr:,,,,,,,,,,#
+###,,,,##,,,:,,,,,A##,,#
+###,,,,##,,,:,,A,,,##,,#
+#,,,.,.,,,,,:,,,,,,,,.,#
+#,,,,,,,,##,:##aa,,,,a,#
+###########,,###########

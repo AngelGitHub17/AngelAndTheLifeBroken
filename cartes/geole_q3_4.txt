@@ -1,0 +1,42 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — Le Garde de fer : 26. Quartier des Rouages — Le Garde de fer
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — Le Garde de fer ; 12 ; 19
+# sculptée (outils/sculpter.py) : escalier ; damier, étoile
+lieu: Geôle d'Obsidienne — Quartier des Rouages — Le Garde de fer
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_3 1 10 droite
+sortie 0 9 geole_q3_3 q3_4
+sortie 0 10 geole_q3_3 q3_4
+entree q3_5 12 18 haut
+sortie 11 19 geole_q3_5 q3_4
+sortie 12 19 geole_q3_5 q3_4
+si provoc_geprq34 tuile 11 18 ,
+si provoc_geprq34 tuile 12 18 ,
+provoc geprq34 14 4 ev_geprq34
+si provoc_geprq34 tuile 14 4 ,
+rencontre 10 15 ge_verrous
+
+== grille
+########################
+#################,r,,,,#
+############,,,,,,,,.l,#
+############,,,,,.,,.,,#
+############,,Z,,.,.,,,#
+############,,,,,,Z,..,#
+##########a,,,,,,.,.,###
+##,#######,,a,,,.,,.,###
+##,#######:::.,l.,,,l###
+,,,####,,,:,,,,,,#######
+,:::###,,,:A,,,,,#######
+##,::::::::,,,##########
+##,,,m,m,m:,A.##########
+##m,m,m,m,:,,,##########
+#,,m,m,m,,:,############
+#,m,m,m,m,:,############
+#,,m,m,m,,,,,,,#########
+#,m,m,m,m,,,,,,#########
+#,,,,,,,,##hh###########
+###########,,###########

@@ -1,0 +1,39 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — Les Cellules sombres : 34. Quartier des Lueurs — Les Cellules sombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — Les Cellules sombres ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; champ, damier
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — Les Cellules sombres
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+entree q4_2 13 1 bas
+sortie 12 0 geole_q4_2 q4_3
+sortie 13 0 geole_q4_2 q4_3
+entree q4_4 1 9 droite
+sortie 0 8 geole_q4_4 q4_3
+sortie 0 9 geole_q4_4 q4_3
+entree q4_9 13 16 haut
+sortie 12 17 geole_q4_9 q4_3
+sortie 13 17 geole_q4_9 q4_3
+rencontre 19 3 ge_verrous
+
+== grille
+############,,############
+############,:#####,,,,,,#
+##########,,,:,,,,,,,.,,,#
+#############:,,,,,,,,,.,#
+#############:,,,,,,,,,.,#
+###########.f:.ff....,,###
+##,########..:.f.f...,,###
+##,########..:..f..f.,,###
+,,,####,,,ff.:ff..f#######
+,:::###,,,..::.ff..#######
+##,:::::::::::,###########
+##,,m,m,m,m,f:,###########
+##,m,m,m,m,,f:,###########
+#,m,m,m,m,m,.:############
+#,,m,m,m,m,,,:############
+#,m,m,m###,,,:,,##########
+#,,,,,,#####,:############
+############,,############

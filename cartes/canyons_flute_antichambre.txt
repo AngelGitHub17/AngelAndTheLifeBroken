@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 6 — Flûte, l'antichambre : 27. La Flûte de pierre, l'antichambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Flûte, l'antichambre ; 13 ; 17
+# sculptée (outils/sculpter.py) : nef ; amphithéâtre, bassin
 lieu: Canyons Rouges — Flûte, l'antichambre
 theme canyon
+teinte 100 91 97
 exterieur
 ambiance vent
 au_chargement cy_anti_ev
@@ -20,20 +22,20 @@ si_pas cy_vautour_vaincu rencontre 13 7 cy_vautour cy_apres_vautour
 
 == grille
 ############,,############
-############~~############
-########mmmm~~############
-######mrmmmm::m###########
-#####mmmmmmm::mmmmmmmm####
-####mmmmmmmm::mmmmmmmmmmm#
-###mmmmmrmmm::mmmmmrmmmmm#
-###lmmmmZmmm::mmrmmZmrmrm#
-##Zmmmmmmmmm::mmmmmmmmmmm#
-###mmmmmmmmm::mmmmmmmmmmm#
-####ZmmZmmmm::mmmZmmmmmm##
-#####mrmmmmm::mmmmmmmmrm##
-######mmmmmm::rmmmmmmmm###
-######mmmmmm::mmmmmmmr####
-######mmmmmm::mmmmlm######
-######mmmmmm::mZ##########
-#######mmmmm::############
+#######mmm##~~##mmm#######
+#######mmmmm~~############
+#######mmmmm::m###########
+#######mmmmm::mm##########
+#######mmmmmmmm###########
+#######mmmmmmmmmm#########
+#######mmrmrmmmrmmm#######
+#mmmmmmmrmmmmmmmrmmmmmmmm#
+#mmmmmrrmnnnmnnnmrrmmmrmm#
+#######mnmnnmnnmnmm#######
+#######mmmnmmmnmmmm#######
+#######mmmmmmmmmmmm#######
+#######mmmmmnmmmmmm#######
+#######mmmmmmmmmmmm#######
+#######mlmmm::mmmmm#######
+#######mmmmm::##mmm#######
 ############,,############

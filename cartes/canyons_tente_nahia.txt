@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 6 — Tente de Nahia : 8. La Tente de Nahia
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Tente de Nahia ; 12 ; 17
+# sculptée (outils/sculpter.py) : galerie ; étoile, haies
 lieu: Canyons Rouges — Tente de Nahia
 theme canyon
+teinte 100 94 97
 exterieur
 ambiance vent
 au_chargement cy_nahia_ev
 entree camp 12 16 haut
 sortie 11 17 canyons_camp tente_nahia
 sortie 12 17 canyons_camp tente_nahia
-pnj nahia P_HABITANT 12 7 bas parler cy_nahia_parle
+pnj nahia P_HABITANTE 12 7 bas parler cy_nahia_parle
 panneau 15 6 cy_carte_vents
 
 == grille
 ########################
-##########mmm###########
-########mmmmmmm#########
-#######mmmmmmmmm########
-######mmmmmmmlmmm#######
-#####mllmmmlmmmmmm######
-####mmmmpmmmmmmGmlmmmm##
-###mmmmmmmmmmmmmmmmmmlm#
-###mmmmmmmmmmmmmmlmmmmm#
-####mmlmllm::mmlmmmmmmm#
-####mlmmmmm::mmlmmmmmmm#
-####mmnmmmm::mmmmmmmmmm#
-###mmmmmmlm::mmmmmmllm##
-###nmmmmmmm::mmmmlmmm###
-####mmmmmnm::mmnmnmm####
-####lmmnmmm::###########
-######mm###::###########
+#mmmrmmmmmmmmmmmmmmmrmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmnnnnnnnnmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mnnnnnmmm###mmmmmmmmmm#
+#mmmmmmmpmmmmmmGmlmmmmm#
+#mmmnnnmmmnmmmmmmmmmmmm#
+#mmmmm##mmmmmmm###mmmmm#
+#mnnnn###lmnmmW###mlmmm#
+#mmmmm###mmmmmm###mmmmm#
+#mmmmm###mmmmm####mmmmm#
+#mmmmm#####lmm####mmmmm#
+#mmmmmmrmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm::##mmmmmmmm#
+#mmmmmmmm##::##lmmmmmmm#
 ###########,,###########

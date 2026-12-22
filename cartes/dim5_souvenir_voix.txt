@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 5 — Souvenir de la voix : 9. Le Souvenir de la voix
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Souvenir de la voix ; 12 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; haies, double cercle
 lieu: Seuil Blanc — Souvenir de la voix
 theme seuil
+teinte 96 100 95
 exterieur
 ambiance poussiere
 entree souvenir_bague 1 9 droite
@@ -13,20 +15,20 @@ coffre d5_c_voix 20 10 d5_coffre Larme de lumière
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~A,,,~~~~~~~~~~
-~~~~~~~~~,,,,,,,~~~~~~~~
-~~~~~~~~,p,.,,.,,~~~~~~~
-~~~~~~~,h,A,,,,.,~~~~~~~
-~~~~~~,,,,,,n,h,,f,~~~~~
-~~~~,,,,,,,,,,,,,,,,A~~~
-~~~,,,,,,Af,,,,f,lf,,,~~
-,==::::::::::af,,.,,,,,~
-,==::::::::::,f,,.,,,,,~
-~~~,,,,,,,,,l,,,,,,,c,.~
-~~~,,,.,,,,a,f,,,,,,,,~~
-~~~f,.p,,,,,.p,,f,,,.l~~
-~~~,,,,,,.,,,,,,,h,,,A~~
-~~~~,lh,r,,a,,,,,.,,r~~~
-~~~~~a,.,,,~~~~,,a,,~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,..,,,,,,,,,,,,,,,,~
+~,,f,f,,,A,,a,,,a,,A,,.~
+~~~~~~~~,,,a,,l~,a,A,,,~
+~,,,,.,,h,,,,,,.a,,A,..~
+~a,,.,,,,,A,n,h,a,A,,,,~
+~~~...,,,,A,:,,,,AA,,,,~
+~~~,.,,,,,,::AAAA,,,,,,~
+,==:::::::::,,,,,,,,,,,~
+,==,,.,,a,,aaaaaaaa,,,,~
+~~~,,f,,,,,,,,,,,,,,c,,~
+~~~,.,,,aaaaaaaa,,a,,,a~
+~,..,.,,,,,,,,,,f,,,,,,~
+~,,,f,,,a,,aaaaa,h,,,,.~
+~~,,,,h,,,,,,,,,,.,,,,,~
+~,,,,,,.aaaaaaaa,,a,r,r~
+~,a,,,a,,,,,,,,,,,,,,rr~
 ~~~~~~~~~~~~~~~~~~~~~~~~

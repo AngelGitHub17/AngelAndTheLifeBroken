@@ -1,32 +1,34 @@
 # Chapitre 3 — Monde 1 — Bassin des soins : 16. Le Bassin des soins
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Bassin des soins ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; alignements, cercle de pierres
 lieu: Abysses de Corail — Bassin des soins
 theme abysses
+teinte 99 94 100
 exterieur
 ambiance poussiere
 entree foret_varech 13 16 haut
 sortie 12 17 abysses_foret_varech bassin_soins
 sortie 13 17 abysses_foret_varech bassin_soins
 source absrc 11 7 ab_source
-pnj soigneuse P_HABITANT 16 9 gauche parler ab_soigneuse
+pnj soigneuse P_HABITANTE 16 9 gauche parler ab_soigneuse
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~,,,,,,,~~~~~~~~~
-~~~~~~~~,,G,,,f,,,a,~~~~~~
-~~~~~~~~W,,,,,,,,,,,,.~~~~
-~~~~~~~,Wr,A,,,,,,f,,,,~~~
-~~~~~~,,,,,,,W,,,,,,,,A~~~
-~~~.,,,.,,,{,,,,,.,a,,,~~~
-~,,..,,,,,,,,,,,,,,,,.,~~~
-~W,,,,,A,,,,::,,,,,,fr,~~~
-~,f,.W,,,,,,::,,,,,.,,,~~~
-~.,,,,,.,,,f::,,,,,,,,,,~~
-~~~,a,.,f,,,::,,,,,r,,,A,~
-~~~~f,,,,,,,::,,,,,,,,,.,~
-~~~~~~,,A,,,::,,,,,,,,,,~~
-~~~~~~~~~,,,::,,,,.r,,~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,,,~~~~~~~
+~~~~~~,,f,A,aa,,,,.,,,~~~~
+~~~~,,f,..,,,,,,,f.,,,,~~~
+~~~,,,..,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,~~~~~~,rrr,~~
+~~,,,,,,,,,{,~~~~~~~,,rr~~
+~~,W,W,W,W,,,~~,,,~~,,,r~~
+~~,,,,,,,,,,~~~,,,~~W,,~~~
+~~,,,,,,,,,,~~~,,,~~,,,~~~
+~~,W,W,W,W,W,~~::rr,,,r~~~
+~~~,,,,,,,,,,,,:,,rrrr~~~~
+~~~~~,a,,.,,,,::,,,,,,~~~~
+~~~~~~~,,,f,,::,,,,,~~~~~~
+~~~~~~~~,.,,,:,,,,~~~~~~~~
+~~~~~~~~~,~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

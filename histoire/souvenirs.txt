@@ -1,0 +1,325 @@
+# Les souvenirs (v0.42) : l'histoire de DidiKaria, au compte-gouttes.
+# Chaque souvenir vient d'une fiche de personnages/ (les faits) ; les répliques sont une PROPOSITION.
+# Jamais ici : ce que les fiches demandent de garder secret (voir conception/souvenirs.md).
+# Titres : scènes « svt_ID ». Les cartes sont choisies par outils/souvenirs.py.
+
+== svt_regles
+Les règles de Xavier
+== sv_regles
+[Xavier] Cinq matières. Magie générale, maîtrise des pouvoirs, histoire de la magie, magie avancée et sorts interdits, défense et combat.
+[Léo] Et laquelle on a le droit de rater ?
+[Xavier] Aucune.
+[Kaël] Pourquoi enseigner les sorts interdits, s'ils sont interdits ?
+[Xavier] Pour que vous sachiez reconnaître le jour où il ne faut pas en lancer un.
+
+== svt_prison_nox
+Celui qui a enfermé Nox
+== sv_prison_nox
+[Élina] Professeur… Qui a réussi à enfermer quelqu'un comme Nox ?
+[Xavier] Angel. Cette prison a été construite pour des êtres surnaturels que rien d'autre ne pouvait retenir.
+[Soren] Et Nox en faisait partie.
+[Xavier] Bien avant d'y entrer, on le considérait déjà comme dangereux.
+
+== svt_grimoire
+Le grimoire blanc et or
+== sv_grimoire
+[Léo] Je peux essayer votre grimoire ? Juste une page.
+[Xavier] Tu peux toujours essayer. Il est lié à moi. Entre d'autres mains, il ne montre pas grand-chose.
+[Léo] …Il est tout blanc !
+[Xavier] Il a très bon goût.
+
+== svt_xavier_age
+Quatre-vingt-dix ans
+== sv_xavier_age
+[Kaël] Professeur, dans les archives, une photo de classe vous montre exactement comme aujourd'hui. Elle a l'air très ancienne.
+[Xavier] J'ai quatre-vingt-dix ans, Kaël.
+[Léo|surpris] QUATRE-VINGT-DIX ?
+[Xavier] On m'en donne trente-cinq. C'est l'œuvre d'Angel. Une variante de l'un de ses pactes : je ne vieillis presque plus, et je ne meurs pas.
+[Angel|sourire] Il fallait bien que quelqu'un continue de corriger mes copies.
+
+== svt_ange_ne
+Né ainsi
+== sv_ange_ne
+[Élina] Vous avez toujours été un ange, professeur ?
+[Xavier] Toujours. Je suis né ainsi. Certains le deviennent. Pas moi.
+[Seth] Et ses ailes, il les range pour ne pas renverser les encriers.
+[Xavier] …C'est arrivé une fois.
+
+== svt_kael_famille
+Une famille de savants
+== sv_kael_famille
+[Kaël] Chez moi, il y avait plus de livres que de chaises. Ma famille est connue pour ce qu'elle sait de la magie.
+[Léo] C'est pour ça que tu réfléchis avant de manger ?
+[Kaël] C'est pour ça que je réfléchis avant de TE suivre.
+
+== svt_leo_flammes
+Des flammes trop pressées
+== sv_leo_flammes
+[Léo] J'ai du talent, tout le monde le dit. Le problème, c'est que mes flammes partent avant moi.
+[Élina] Tu as brûlé combien de rideaux, à l'école ?
+[Léo] On compte ceux qui ont été éteints à temps ?
+[Xavier] On compte tout, Léo.
+
+== svt_noam_silence
+Il sait déjà
+== sv_noam_silence
+[Léo] Noam. Dis-moi un secret. Un tout petit.
+[Noam] Tu vas trébucher.
+[Léo] Ce n'est pas un sec…
+[] Léo trébuche.
+[Élina] Comment tu fais ?
+[Noam] …
+
+== svt_elina_choix
+Pourquoi soigner
+== sv_elina_choix
+[Seth] Et toi, Élina ? Personne ne t'a obligée à venir à l'École de Magie.
+[Élina] Personne. J'ai choisi. Je voulais pouvoir aider. Protéger, quand il le faut.
+[Angel] C'est la meilleure des raisons. La mienne était beaucoup moins bonne.
+
+== svt_soren_famille
+Être le meilleur
+== sv_soren_famille
+[Soren] Chez moi, deuxième, ça n'existe pas. Il y a premier, et il y a « nous en reparlerons ».
+[Kaël] …Je ne savais pas.
+[Soren] Je ne te l'ai pas dit pour que tu me laisses gagner.
+[Kaël] Je n'en avais pas l'intention.
+[Soren|sourire] Bien.
+
+== svt_seth_foudre
+Le Démon de la Foudre
+== sv_seth_foudre
+[Léo] C'est vrai qu'on t'appelait le Démon de la Foudre ?
+[Seth|sourire] Ça avait de l'allure, non ? Des éclairs dans les mains, et je courais plus vite que le tonnerre.
+[Soren] Et maintenant ?
+[Seth] Maintenant, je marche. On voit mieux le paysage.
+[Seth] Et ce n'est pas parce que je ne savais pas m'en servir. C'était la condition pour sortir. J'ai dit oui.
+
+== svt_seth_etiquette
+Une étiquette qui colle
+== sv_seth_etiquette
+[Seth] À force d'entendre « le méchant », on finit par se dire que c'est écrit quelque part.
+[Élina] Ce n'était pas juste.
+[Seth] Non. Mais ce que j'ai fait après, c'était moi. Pas l'étiquette.
+[Xavier] Je n'ai jamais complètement abandonné l'idée que tu changerais.
+[Seth] …Merci, professeur.
+
+== svt_elior_protecteur
+Le Démon Protecteur
+== sv_elior_protecteur
+[Kaël] Dans certains livres, on parle d'un « Démon Protecteur ». C'est vous, Elior ?
+[Elior] On m'a donné ce surnom. Des boucliers, des barrières, des enchantements. Et d'habitude, on ne les voit même pas. On les sent.
+[Léo] C'est quand même moins impressionnant que des explosions.
+[Elior] Demande à celui qui est derrière le bouclier.
+
+== svt_elior_absorber
+Prendre à la place
+== sv_elior_absorber
+[Élina] Quand vous protégez quelqu'un… le coup, il va où ?
+[Elior] Ça dépend. Je peux l'arrêter. Ou je peux le prendre à sa place.
+[Élina] À sa place ? Vraiment ?
+[Elior] Vraiment. Il faut juste ne pas en prendre trop d'un coup.
+[Angel] Il en prend toujours trop d'un coup.
+
+== svt_angel_elior_veste
+Cousu main
+== sv_angel_elior_veste
+[Élina] Votre veste est magnifique, Elior.
+[Elior] Je l'ai faite moi-même. Quand on est costumier, on ne supporte plus les coutures des autres.
+[Angel] Il a refait tous mes vêtements. Tous. Je n'avais rien demandé.
+[Elior] Tes ourlets demandaient à l'aide, Angie.
+
+== svt_nox_titre
+Le Dévoreur des Ombres
+== sv_nox_titre
+[Soren] Il a un titre, Nox ?
+[Xavier] Le Dévoreur des Ombres. Il n'attaque pas seulement avec les ténèbres : il y fait disparaître ce qu'il touche. Des objets. Des sorts. Des gens.
+[Noam] Trop à la fois, et elles lui échappent.
+[Kaël] Comment tu sais ça ?
+[Noam] Les ombres, ça déborde.
+
+== svt_nox_ecole
+Un élève irréprochable
+== sv_nox_ecole
+[Élina] Il était comment, à l'école ?
+[Xavier] Brillant. Poli. Irréprochable. C'est ce qui m'inquiétait. Il regardait les autres souffrir comme on regarde tomber la pluie.
+[Xavier] J'ai essayé de le remettre sur le droit chemin. Je n'ai pas réussi.
+[Angel] Personne n'aurait réussi.
+[Xavier] Un professeur se pose toujours la question.
+
+== svt_nox_liberte
+Ce que veut Nox
+== sv_nox_liberte
+[Léo] Mais il veut quoi, à la fin ? Régner sur le monde ?
+[Seth] Même pas. Il veut que personne ne puisse jamais lui dire non.
+[Seth] Si tu ne le gênes pas, il ne te regarde même pas. Le problème, c'est que tout finit par le gêner.
+
+== svt_angel_petits_sorts
+De petits sorts
+== sv_angel_petits_sorts
+[Soren] Vous pourriez faire n'importe quoi. Pourquoi des sorts aussi faibles ?
+[Angel] Parce qu'on se fatigue vite de réparer ce qu'on a cassé.
+[Angel] Un petit sort bien placé, ça suffit presque toujours. Et quand ça ne suffit pas, je cours.
+[Elior] Il ne court jamais. Il fonce.
+
+== svt_angel_deux
+Une seule personne
+== sv_angel_deux
+[Léo] Angel, je peux poser une question bizarre ? Quand vous changez de forme… l'autre, il va où ?
+[Angel] Nulle part. Il n'y a pas d'autre. C'est moi, dans les deux cas.
+[Angel] Il y en a une que j'ai mis du temps à accepter. Quelqu'un m'a aidé.
+[Elior] Je n'ai pas fait grand-chose.
+[Angel|sourire] Si.
+
+# --- Chapitre 2 (sans Angel) --------------------------------------------------------------------------
+== svt_angel_ecrivain
+L'écrivain
+== sv_angel_ecrivain
+[Elior] Il écrivait, avant. Des livres. De vrais livres, avec une couverture et tout.
+[Léo] Des histoires ?
+[Elior] Des histoires. Il savait toujours exactement ce que chacun avait dit, et de quelle couleur était le ciel.
+[Kaël] Il avait de l'imagination.
+[Elior] Oui. Sûrement.
+
+== svt_elior_defi
+Le défi
+== sv_elior_defi
+[Seth] Ce défi, dans le bar, le soir où vous vous êtes rencontrés… Qui a gagné, au juste ?
+[Elior] Moi.
+[Seth|sourire] Angel disait que c'était lui.
+[Elior] Et nous ne sommes toujours pas d'accord sur le résultat.
+
+== svt_elior_cicatrices
+Sous la veste
+== sv_elior_cicatrices
+[Élina] Vous avez une cicatrice, là, au col. Je peux regarder ?
+[Elior] Elles sont vieilles. J'ai été très malade, autrefois. Angel a voulu me soigner. Moi, je ne voulais pas qu'on m'approche.
+[Elior] On s'est battus. Il a gagné. C'est pour ça que je suis là.
+
+== svt_elior_controle
+Quelqu'un d'autre aux commandes
+== sv_elior_controle
+[Kaël] Ce qui arrive à Chaos… vous en parlez comme si vous connaissiez.
+[Elior] Je connais. Un démon bien plus puissant que moi m'a contrôlé, il y a longtemps. Angel aussi.
+[Elior] On voit tout. On se souvient de tout. Et on ne peut rien arrêter.
+[Elior] Il a été éliminé. Les souvenirs, non.
+[Élina] C'est pour ça que vous ne faites pas confiance facilement.
+[Elior] C'est pour ça que je veux qu'on le libère vite.
+
+== svt_elior_mere
+Une chambre d'hôpital
+== sv_elior_mere
+[Elior] Ma mère ne pouvait plus bouger. J'allais la voir à l'hôpital avec des chutes de tissu, et je lui racontais les costumes que j'allais en faire.
+[Élina] Elle vous répondait ?
+[Elior] Avec les yeux. Elle détestait le orange.
+[Elior] Angel savait. Il venait avec moi, parfois.
+
+== svt_xavier_angel
+Presque un égal
+== sv_xavier_angel
+[Xavier] Angel a été l'un de mes élèves les plus doués. Et l'un des plus fatigants.
+[Soren] Il ne respectait pas les règles ?
+[Xavier] Il voulait savoir ce qu'il y avait derrière. Un jour, il a quitté l'école, et il n'est jamais revenu. Je n'ai pas compris.
+[Xavier] Bien plus tard, il est devenu un ami. Je crois que je ne sais pas la moitié de sa vie.
+
+== svt_xavier_jugement
+Le Jugement céleste
+== sv_xavier_jugement
+[Kaël] Votre grimoire parle d'un « Jugement céleste ».
+[Xavier] Toute ma lumière, d'un seul coup. De quoi arrêter une magie très dangereuse.
+[Léo] Mais c'est génial ! Pourquoi vous ne vous en servez jamais ?
+[Xavier] Parce qu'il n'y en a qu'un seul coup. Et qu'après, il faut encore ramener cinq élèves à la maison.
+
+== svt_elior_ange_surnom
+Angie
+== sv_elior_ange_surnom
+[Léo] Elior… pourquoi « Angie » ?
+[Elior] Parce qu'il fait semblant de détester ça.
+[] Il regarde ailleurs un moment.
+[Elior] Il ne déteste pas du tout.
+
+== svt_nox_concentration
+La faille
+== sv_nox_concentration
+[Kaël] J'y pense depuis le château. Nox annule la magie de ceux qu'il touche. Mais seulement tant qu'il reste concentré.
+[Seth] Et il s'est figé quand je lui ai parlé.
+[Kaël] Une surprise, une blessure, une phrase… et la magie revient. Il n'est pas invincible.
+[Xavier] Note tout ça, Kaël. Nous en aurons besoin.
+
+== svt_temps
+Ceux qui voyagent
+== sv_temps
+[Kaël] Angel savait voyager dans le temps. Il aurait pu…
+[Xavier] Je sais ce que tu vas dire. Je me le suis dit aussi.
+[Elior] Il n'est pas le seul à pouvoir le faire. Et il disait toujours que le temps n'aime pas qu'on lui reprenne quelque chose.
+
+# --- Chapitre 3 (avec Chaos) ---------------------------------------------------------------------------
+== svt_chaos_regen
+Ça repousse
+== sv_chaos_regen
+[Élina|surpris] Chaos ! Ta main !
+[Chaos] Quoi ? Ah, ça. Attends.
+[] La coupure se referme toute seule, sous leurs yeux.
+[Chaos] Une égratignure, c'est rapide. Le reste prend plus de temps. Et ça fatigue.
+[Léo] Le reste ? Quel reste ?
+[Chaos] Tu ne veux pas savoir, le petit.
+
+== svt_chaos_xavier
+Un passe-temps
+== sv_chaos_xavier
+[Chaos] Professeur, vous avez une veine qui bat quand je siffle. Juste là.
+[Xavier] Je n'ai pas de veine qui bat.
+[Chaos] Elle bat.
+[Seth] Elle bat, professeur.
+
+== svt_chaos_nox
+Ce que Chaos déteste
+== sv_chaos_nox
+[Élina] Tu détestes vraiment Nox.
+[Chaos] Moi, quand je me moque de quelqu'un, il le sait. Nox te sourit, et tu ne découvres qu'après ce qu'il t'a pris.
+[Chaos] Ça, c'était déjà vrai avant qu'il entre dans ma tête.
+
+== svt_freres
+Les trois frères
+== sv_freres
+[Léo] Et avec Angel, vous vous disputiez souvent ?
+[Chaos] Tout le temps. C'est comme ça qu'on sait que tout va bien.
+[Chaos] On a passé une grande partie de notre vie séparés. C'est Léo qui nous a réunis. Ne me demandez pas comment. Il adore qu'on lui demande.
+
+== svt_leo_esprit
+La Magie de l'Esprit
+== sv_leo_esprit
+[Kaël] La Magie de l'Esprit, ça fait quoi, exactement ?
+[Chaos] Il sait ce que tu ressens avant toi. Il sait qui est derrière la porte. Et il peut te faire voir un mur là où il n'y en a pas.
+[Chaos] Il est moins fort que moi. Il est surtout beaucoup plus énervant.
+
+== svt_leo_sourire
+Derrière le sourire
+== sv_leo_sourire
+[Chaos] Quand Léo sourit, c'est normal. Quand il sourit beaucoup, c'est qu'il a peur.
+[Élina] Et là-bas, dans la prison… tu crois qu'il sourit ?
+[Chaos] …Marchons plus vite.
+
+== svt_elior_leo
+De la famille
+== sv_elior_leo
+[Elior] Léo m'a toujours bien aimé. Je n'ai jamais su pourquoi.
+[Chaos] Parce que tu empêches Angel de faire n'importe quoi.
+[Elior] Je n'y arrive pas.
+[Chaos] Tu es le seul qui essaie.
+
+== svt_noam_seth
+Un sceau, un accord
+== sv_noam_seth
+[Seth] Tu sais, Noam, je ne t'en ai jamais voulu. Pour le sceau.
+[Noam] Tu avais dit oui.
+[Seth] J'avais dit oui.
+[Noam] Sans ça, je ne l'aurais pas fait. On ne peut pas. Et on ne doit pas.
+
+== svt_interdit
+La couleur noire
+== sv_interdit
+[Élina] Quand on lance un sort, les yeux prennent sa couleur. Rouge, orange, vert…
+[Xavier] Et noir, pour la magie interdite.
+[Léo] Vous l'avez déjà vu ? Des yeux noirs ?
+[Xavier] Une fois. Je préfère vos copies.

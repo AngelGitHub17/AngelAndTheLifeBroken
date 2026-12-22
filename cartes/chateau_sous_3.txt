@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Oubliettes : 49. Souterrains — Les Oubliettes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Oubliettes ; 11 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; -
 lieu: Château — Souterrains — Oubliettes
 theme chateau
+teinte 100 99 99
 ambiance poussiere
 au_chargement nx_arr_sous_3
 entree sous_2 1 9 droite
@@ -39,19 +41,19 @@ coffre s3 20 2 nx_coffre_champignon Champignon doré
 == grille
 ######################
 ######################
-#,,,,,,,,,,,,,,,,,,,c#
-#,,,,,,;,,,,,,,,,,,,,#
+#################,,,c#
+#################,,,,#
+#,,};,,,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,,,,,,,#
-#,},,,,,,,,,,,,,,,,,,#
-#,,,.,.,.,.,.,.,.,.,,#
 #,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,#,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,
-,,,.,.,.,.,,,.,.,.,,,,
 #,,,,,,,,,,,,,,,,,,,,#
 #,,,,,,,,,,,,,,,,,,,,#
-#,,,.,.,.,.,.,.,.,.,,#
+#;,,,,,,,,,,,,,,,,,,##
+#,,,,,,,,,,,,,,,,,,,##
 #,,,,,,,,,,,,,,,,,,,,#
-#,,,,,},,,,,,,,},,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
+#f,,,,,,,,,.f.,.,,,,,#
+#,,,,,,,p,,.,..,.,,},#
 ######################

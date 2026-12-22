@@ -1,8 +1,10 @@
 # Château de Nox — Aile ouest — Couloir des Pointes : 20. Aile ouest — Le Couloir des Pointes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile ouest — Couloir des Pointes ; 14 ; 11
+# sculptée (outils/sculpter.py) : peigne ; alignements
 lieu: Château — Aile ouest — Couloir des Pointes
 theme chateau
+teinte 99 100 98
 ambiance poussiere
 au_chargement nx_arr_ouest_2
 entree ouest_1 14 10 haut
@@ -16,13 +18,13 @@ coffre o2 26 2 nx_coffre_champignon Champignon doré
 == grille
 #############,,#############
 #############,,#############
-#,,,,,++,,,,,++,,,,,++,,,,c#
-#,,,},++,,,,,++,,,,,++,,,,,#
-#,,,,,++,,,,,++,,,,,++,},,,#
+#,,,},++,,,,,++,,,,,++,,,,c#
 #,,,,,++,,,,,++,,,,,++,,,,,#
+#,,,,,++,f,},++,,,,,++,,,,,#
+#,,,,,++,.,,,++,,,,,++,,,,,#
+#},,,,++,,,.,++,,;,,++,;,;,#
+#,,,|,++,,,,,++,,,,,++,,,,,#
 #,,,,,++,,,,,++,,,,,++,,,,,#
-#,},|,++,,,,,++,,,,,++,,,,,#
-#,,,,,++,,,,,++,,,,,++,,,,,#
-#,,,,,++,,,,,++,,,,,++,,,,,#
+#},,,,++,.,,,++,,;,,++,;,;,#
 #,,,,,++,,,,,++,,,,,++,,,,,#
 #############,,#############

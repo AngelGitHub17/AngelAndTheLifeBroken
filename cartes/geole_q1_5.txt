@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — Les Cellules basses : 9. Quartier des Marées — Les Cellules basses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — Les Cellules basses ; 14 ; 17
+# sculptée (outils/sculpter.py) : croix ; ruines, damier
+lieu: Geôle d'Obsidienne — Quartier des Marées — Les Cellules basses
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+au_chargement ev_ge_cellules_vides
+entree q1_4 1 9 droite
+sortie 0 8 geole_q1_4 q1_5
+sortie 0 9 geole_q1_4 q1_5
+entree q1_6 14 16 haut
+sortie 13 17 geole_q1_6 q1_5
+sortie 14 17 geole_q1_6 q1_5
+rencontre 15 5 ge_mix2
+
+== grille
+############################
+##########,,,,,,rA##########
+##########,,,,,,a,##########
+##########,,,,,,,,##########
+##########,,,,,,,,##########
+##########,,,,,,,,##########
+##,,,,,,,.,,,,,,,,,m,m,m,m,#
+##,,,,f,,,,,:,,,,,,,m,m,m,,#
+,,,,,.,.,rrr:rrrr,,m,m,m,m,#
+,::::::::::::::,,r,,m,m,m,,#
+##,,,.,,,r,,,n:,,r,m,m,m,m,#
+##,,,,,,,r,,,,:,,r,,m,m,m,,#
+##,,,,,,,,rrr,:rrr##########
+##,,,,,,,,,,,,:,,,##########
+#,,,,,,,,,,,,,:,,,##########
+#,,,f#####,,,,:,,,##########
+#,,f.#####,##,:##,##########
+#############,,#############

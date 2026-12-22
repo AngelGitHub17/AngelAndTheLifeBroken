@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — Le Sceau des Marées : 12. Quartier des Marées — Le Sceau des Marées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — Le Sceau des Marées ; 12 ; 19
+# sculptée (outils/sculpter.py) : zigzag ; haies, lampions
+lieu: Geôle d'Obsidienne — Quartier des Marées — Le Sceau des Marées
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_7 12 1 bas
+sortie 11 0 geole_q1_7 q1_8
+sortie 12 0 geole_q1_7 q1_8
+si_pas geo_sceau_1 rencontre 12 8 ge_garde1 ge_sceau_1_ev
+panneau 12 5 ge_sceau
+
+== grille
+###########,,###########
+###########::#####a,,A,#
+#########,,::,,###,,,,A#
+###########::,,###,,,,,#
+#,,,,,,..f,::,,l,,l,,l,#
+#,,,,,.,,.,:},,,,,,,,,,#
+#,,,,,...,,::,,,,,,,,,,#
+###########::,####l,,l,#
+###########::,####,,,,,#
+###########::,####,,,,,#
+#,,aaaaaaa:::,,l,,l,,l,#
+#,,,,,,,,,::,,,,,,,,,,,#
+#,aaaaaa,,::,,,.,,,,,,,#
+#,,,,,##################
+#,,aaa##################
+#,,,,,##################
+#,aaaaaa,,a,Aa.a,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,...,,,,,,#
+########################

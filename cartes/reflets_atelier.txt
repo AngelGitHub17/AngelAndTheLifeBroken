@@ -7,7 +7,7 @@ theme reflets
 ambiance poussiere
 entree dehors 8 9 haut
 sortie 8 10 reflets_grand_place atelier
-pnj jules P_HABITANT 8 4 bas evenement rf_jules_ev
+pnj jules P_ENFANT 8 4 bas evenement rf_jules_ev
 panneau 5 5 rf_etabli
 panneau 10 5 rf_cadres
 panneau 1 5 rf_outils_miroitier

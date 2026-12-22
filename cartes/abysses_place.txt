@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Place de Nacrelle : 4. La Place de Nacrelle
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Place de Nacrelle ; 15 ; 21
+# sculptée (outils/sculpter.py) : colonnade ; quinconce, double cercle
 lieu: Abysses de Corail — Place de Nacrelle
 theme abysses
+teinte 93 98 100
 exterieur
 ambiance poussiere
 au_chargement ab_place_ev
@@ -19,30 +21,30 @@ entree port_epaves 28 11 gauche
 sortie 29 10 abysses_port_epaves place
 sortie 29 11 abysses_port_epaves place
 panneau 15 10 ab_fontaine_bulles
-pnj tidi P_HABITANT 11 13 droite parler ab_tidi
-pnj vieux P_HABITANT 19 9 bas parler ab_vieux
-pnj mere P_HABITANT 9 8 droite parler ab_mere
+pnj tidi P_ENFANT 11 13 droite parler ab_tidi
+pnj vieux P_ANCIEN 19 9 bas parler ab_vieux
+pnj mere P_HABITANTE 9 8 droite parler ab_mere
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~m,mm,::,mm~~~~~~~~~~~
-~~~~~~~~m,mm,m::mmAmm,~~~~~~~~
-~~~~~~~m,mm,mm::m,mm,mm,~~~~~~
-~~~~~~h,mm,mm,::,mm,mm,hm~~~~~
-~~~~~~~mm.mm,m::mm,mm,mm,~~~~~
-~~~~~~mm,mm,mm::m,mm,mm,m~~~~~
-~~~~~~m,mm,mm,::,mm,mm,mm~~~~~
-~~~~~m,mm,mm<m::mm,mm,mm,m~~~~
-,===:::::::::::Z:::::::::::==,
-,=::::::::::::::::::::::::::=,
-~mm,mm,mm.mm,m::mm,mm,mm,mm,m~
-~m,mmfmmlmm,mm::m,mm,mm,mm,mm~
-~fmm,mm,mm,mm,::,mm,mm,mm,mm,~
-~mm,mmlmm.mm,m::mm,mm,mm,mm,m~
-~~,mm,mm,mm,mm::m,mm,mh,mm,mm~
-~~~~Ammhmm,mm,::,mm,mm,mmnmm~~
-~~~~~~~~mfmm,m::mm,mm,~~~~~~~~
-~~~~~~~~~~~,mm::m,~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~mmmmmmmmmmm~~==~~mmmmmmmmmmm~
+~mmmmmmmmmmmm,::,mmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmmAA~
+~mmm~~~mmmm~~~mmmmm~~mm,~A~~~~
+~mmm~~h,mmm~~~mmmmm~~m,hml~~~~
+~mmmm~~mmmmmmmmmmmmmmmmm,mmmm~
+~lmAmmmmmmmmmmmmmmmmmmmmmmmAA~
+~~~lAmmmmmmmm,mmmmmmmmmmmmm~~~
+~~~mmlmmmmmm<m::mmmmmmmmmmm~~~
+,==m~~mmmmm::::Z:lmmmlmZml~==,
+,=:m~~mmmmmmmm:::mmmmmmmmm~:=,
+~mmmmmmmmmmmmAmmmZmlmZmlmZm,m~
+~m,mmAmZZZmmmAmmmmmmmmmmmmmmm~
+~mmmAmmZmmmmmmAmmlmZmlmZmlmmm~
+~mmmAmZmmlmmZmAmmmmmm,mmmmmmm~
+~mmm~~mm,mmZmmAmmmm~~mh,mm~~~~
+~mmm~~mhmZZZmAmmmmm~~m,mmm~~~~
+~mmmmA~~mmmmAmmmmmmllAmmmmmmm~
+~lmmmmmAAAAAmm::m,mmmmmmmmmmm~
+~mmlmmmmmmmm~~==~~mmmmmAmAmlm~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

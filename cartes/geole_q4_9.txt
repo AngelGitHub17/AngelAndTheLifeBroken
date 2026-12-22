@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — La Cellule éclairée : 40. Quartier des Lueurs — La Cellule éclairée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — La Cellule éclairée ; 8 ; 13
+# sculptée (outils/sculpter.py) : ailes ; éboulis
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — La Cellule éclairée
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+entree q4_3 8 1 bas
+sortie 7 0 geole_q4_3 q4_9
+sortie 8 0 geole_q4_3 q4_9
+coffre ge_q4 9 6 ge_coffre Vivres des nomades
+panneau 4 7 ge_cellule
+
+== grille
+#######,,#######
+#,,,###,:###,,.#
+#,.,#,,,:,,#,,,#
+#,,,####:,##,a,#
+#,,,####:,##r,,#
+#A,r,,,.:,,,,,a#
+#,,,,,r,:c,,,,,#
+#,,,G,,::,,.,,,#
+#,.,,,,.,,r,,r,#
+#,,,########,,,#
+#,,,########,,,#
+#,,,########,,,#
+#A,.########,,,#
+################

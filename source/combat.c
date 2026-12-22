@@ -36,7 +36,7 @@
 #include "exploration.h"
 
 // --- Ennemis (PROPOSITION) -------------------------------------------------
-enum { M_RUEE = 1, M_PIQUE = 2, M_ONDE = 4, M_ORBE = 8 };
+enum { M_RUEE = 1, M_PIQUE = 2, M_ONDE = 4, M_ORBE = 8, M_PLUIE = 16 };   // v0.42 : pluie (boss en rage)
 
 typedef struct {
     const char *id, *nom;
@@ -44,149 +44,158 @@ typedef struct {
     int forme;            // 0 brume, 1 ailé, 2 sentinelle, 3 gardien, 4 feu follet, 5 loup, 6 écorce,
                           // 7 reflet, 8 éclat de miroir, 9 double, 10 psyché,
                           // 11 crapaud, 12 vasière, 13 buveur de sources,
-                          // 14 golem de basalte, 15 givrenoir, 16 œil de l'orage
+                          // 14 golem de basalte, 15 givrenoir, 16 œil de l'orage,
+                          // v0.42 : 17 crabe / scorpion, 18 serpent, 19 méduse, 20 spectre, 21 fauve,
+                          // 22 tornade, 23 rouage, 24 insecte, 26 geôlier, 27 grand rapace
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
 } TypeEnnemi;
 
 static const TypeEnnemi ENNEMIS[] = {
-    { "brume", "Brume d'ombre", 14, 4, 1, 4, 5, 0, COUL(70, 40, 110), COUL(160, 110, 220), M_RUEE, false },
-    { "corbeau", "Corbeau d'ombre", 12, 5, 1, 8, 6, 1, COUL(40, 30, 60), COUL(120, 90, 180), M_PIQUE, false },
-    { "chauve", "Chauve-souris d'ombre", 10, 4, 1, 9, 5, 1, COUL(60, 30, 70), COUL(200, 90, 160), M_PIQUE, false },
-    { "sentinelle", "Sentinelle de brume", 50, 7, 3, 5, 25, 2, COUL(60, 70, 120), COUL(150, 190, 240), M_RUEE | M_ONDE, true },
-    { "gardien", "Gardien d'ombre", 95, 8, 4, 6, 60, 3, COUL(30, 12, 50), COUL(170, 90, 230), M_RUEE | M_ONDE | M_ORBE, true },
+    { "brume", "Brume d'ombre", 25, 7, 1, 4, 5, 0, COUL(70, 40, 110), COUL(160, 110, 220), M_RUEE, false },
+    { "corbeau", "Corbeau d'ombre", 22, 7, 0, 8, 6, 1, COUL(40, 30, 60), COUL(120, 90, 180), M_PIQUE, false },
+    { "chauve", "Chauve-souris d'ombre", 19, 7, 0, 9, 5, 1, COUL(60, 30, 70), COUL(200, 90, 160), M_PIQUE, false },
+    { "sentinelle", "Sentinelle de brume", 34, 7, 3, 5, 25, 2, COUL(60, 70, 120), COUL(150, 190, 240), M_RUEE | M_ONDE, true },
+    { "gardien", "Gardien d'ombre", 168, 9, 2, 6, 60, 3, COUL(30, 12, 50), COUL(170, 90, 230), M_RUEE | M_ONDE | M_ORBE, true },
     // Monde 2 : Forêt de Cendrelune
-    { "follet", "Feu follet d'ombre", 14, 6, 1, 7, 8, 4, COUL(60, 20, 80), COUL(255, 150, 60), M_ORBE | M_PIQUE, false },
-    { "loup", "Loup de cendre", 22, 7, 2, 7, 10, 5, COUL(70, 64, 70), COUL(200, 120, 80), M_RUEE, true },
-    { "ecorce", "Bête d'écorce", 30, 7, 4, 3, 12, 6, COUL(70, 50, 36), COUL(150, 110, 60), M_RUEE | M_ONDE, false },
-    { "gardien_ecorce", "Gardien d'écorce", 80, 9, 4, 4, 45, 6, COUL(56, 40, 30), COUL(230, 120, 60), M_RUEE | M_ONDE, true },
-    { "devoreuse", "Dévoreuse de lumière", 150, 11, 5, 7, 110, 3, COUL(20, 10, 16), COUL(255, 120, 40), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "follet", "Feu follet d'ombre", 23, 9, 1, 7, 8, 4, COUL(60, 20, 80), COUL(255, 150, 60), M_ORBE | M_PIQUE, false },
+    { "loup", "Loup de cendre", 31, 9, 2, 7, 10, 21, COUL(70, 64, 70), COUL(200, 120, 80), M_RUEE, true },
+    { "ecorce", "Bête d'écorce", 39, 9, 4, 3, 12, 6, COUL(70, 50, 36), COUL(150, 110, 60), M_RUEE | M_ONDE, false },
+    { "gardien_ecorce", "Gardien d'écorce", 145, 11, 3, 4, 45, 6, COUL(56, 40, 30), COUL(230, 120, 60), M_RUEE | M_ONDE, true },
+    { "devoreuse", "Dévoreuse de lumière", 240, 12, 3, 7, 110, 3, COUL(20, 10, 16), COUL(255, 120, 40), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 3 : Cité des Reflets (v0.19)
-    { "reflet", "Reflet errant", 26, 8, 3, 8, 12, 7, COUL(150, 170, 210), COUL(230, 240, 255), M_RUEE | M_PIQUE, true },
-    { "eclat", "Éclat de miroir", 16, 7, 2, 10, 9, 8, COUL(170, 190, 220), COUL(250, 250, 255), M_PIQUE | M_ORBE, false },
-    { "ombre_errante", "Ombre volée", 30, 8, 3, 5, 13, 0, COUL(16, 20, 48), COUL(70, 96, 180), M_ONDE | M_RUEE, false },
-    { "double", "Le Double", 110, 10, 5, 7, 60, 9, COUL(120, 140, 190), COUL(235, 245, 255), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "psyche", "Psyché noire", 190, 12, 6, 7, 140, 10, COUL(18, 14, 30), COUL(190, 200, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "reflet", "Reflet errant", 39, 12, 2, 8, 12, 7, COUL(150, 170, 210), COUL(230, 240, 255), M_RUEE | M_PIQUE, true },
+    { "eclat", "Éclat de miroir", 28, 12, 1, 10, 9, 8, COUL(170, 190, 220), COUL(250, 250, 255), M_PIQUE | M_ORBE, false },
+    { "ombre_errante", "Ombre volée", 43, 12, 2, 5, 13, 0, COUL(16, 20, 48), COUL(70, 96, 180), M_ONDE | M_RUEE, false },
+    { "double", "Le Double", 192, 14, 4, 7, 60, 9, COUL(120, 140, 190), COUL(235, 245, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "psyche", "Psyché noire", 318, 16, 4, 7, 140, 10, COUL(18, 14, 30), COUL(190, 200, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 4 : Vallée des Sources (v0.20)
-    { "goutte", "Goutte grise", 28, 9, 3, 6, 13, 0, COUL(110, 120, 116), COUL(200, 220, 210), M_RUEE | M_ONDE, false },
-    { "crapaud", "Crapaud de vase", 34, 10, 4, 6, 15, 11, COUL(80, 96, 70), COUL(230, 200, 90), M_RUEE | M_PIQUE, true },
-    { "libellule", "Libellule fanée", 20, 9, 2, 11, 11, 1, COUL(120, 130, 140), COUL(220, 240, 255), M_PIQUE | M_ORBE, false },
-    { "vasiere", "La Vasière", 130, 11, 5, 6, 75, 12, COUL(70, 76, 66), COUL(230, 220, 120), M_RUEE | M_ONDE | M_ORBE, true },
-    { "buveur", "Buveur de sources", 220, 13, 6, 7, 170, 13, COUL(50, 60, 70), COUL(160, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "goutte", "Goutte grise", 44, 14, 2, 6, 13, 0, COUL(110, 120, 116), COUL(200, 220, 210), M_RUEE | M_ONDE, false },
+    { "crapaud", "Crapaud de vase", 51, 14, 2, 6, 15, 11, COUL(80, 96, 70), COUL(230, 200, 90), M_RUEE | M_PIQUE, true },
+    { "libellule", "Libellule fanée", 35, 14, 1, 11, 11, 1, COUL(120, 130, 140), COUL(220, 240, 255), M_PIQUE | M_ORBE, false },
+    { "vasiere", "La Vasière", 229, 16, 4, 6, 75, 12, COUL(70, 76, 66), COUL(230, 220, 120), M_RUEE | M_ONDE | M_ORBE, true },
+    { "buveur", "Buveur de sources", 382, 18, 4, 7, 170, 13, COUL(50, 60, 70), COUL(160, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 5 : Forges de Basalte (v0.21)
-    { "braise_morte", "Braise éteinte", 30, 10, 3, 9, 15, 4, COUL(80, 70, 70), COUL(200, 210, 230), M_PIQUE | M_ORBE, false },
-    { "salamandre", "Salamandre gelée", 40, 11, 4, 8, 17, 5, COUL(110, 140, 170), COUL(255, 240, 200), M_RUEE | M_PIQUE, true },
-    { "chauve_cendre", "Chauve-souris de cendre", 24, 10, 2, 12, 13, 1, COUL(70, 66, 70), COUL(255, 150, 80), M_PIQUE | M_RUEE, false },
-    { "golem", "Golem fêlé", 150, 12, 7, 5, 85, 14, COUL(56, 56, 66), COUL(255, 160, 60), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "givrenoir", "Le Givrenoir", 250, 14, 7, 7, 200, 15, COUL(30, 34, 48), COUL(170, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "braise_morte", "Braise éteinte", 49, 16, 1, 9, 15, 4, COUL(80, 70, 70), COUL(200, 210, 230), M_PIQUE | M_ORBE, false },
+    { "salamandre", "Salamandre gelée", 60, 16, 3, 8, 17, 5, COUL(110, 140, 170), COUL(255, 240, 200), M_RUEE | M_PIQUE, true },
+    { "chauve_cendre", "Chauve-souris de cendre", 42, 16, 1, 12, 13, 1, COUL(70, 66, 70), COUL(255, 150, 80), M_PIQUE | M_RUEE, false },
+    { "golem", "Golem fêlé", 269, 18, 5, 5, 85, 14, COUL(56, 56, 66), COUL(255, 160, 60), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "givrenoir", "Le Givrenoir", 451, 20, 5, 7, 200, 15, COUL(30, 34, 48), COUL(170, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 6 : Plateau des Orages (v0.22)
-    { "etincelle", "Étincelle folle", 30, 11, 3, 13, 16, 4, COUL(240, 230, 120), COUL(255, 255, 255), M_PIQUE | M_ORBE, false },
-    { "vautour", "Vautour d'orage", 38, 12, 3, 11, 18, 1, COUL(70, 64, 90), COUL(255, 230, 90), M_PIQUE | M_RUEE, true },
-    { "sentinelle_orage", "Sentinelle d'orage", 50, 12, 6, 6, 21, 2, COUL(90, 110, 150), COUL(255, 240, 140), M_ONDE | M_RUEE, true },
-    { "colosse", "Colosse de cuivre", 170, 13, 7, 6, 95, 14, COUL(170, 100, 60), COUL(140, 230, 200), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "oeil_orage", "L'Œil de l'Orage", 270, 15, 7, 8, 230, 16, COUL(50, 50, 80), COUL(255, 240, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "etincelle", "Étincelle folle", 46, 17, 1, 13, 16, 4, COUL(240, 230, 120), COUL(255, 255, 255), M_PIQUE | M_ORBE, false },
+    { "vautour", "Vautour d'orage", 55, 17, 1, 11, 18, 1, COUL(70, 64, 90), COUL(255, 230, 90), M_PIQUE | M_RUEE, true },
+    { "sentinelle_orage", "Sentinelle d'orage", 66, 17, 7, 6, 21, 2, COUL(90, 110, 150), COUL(255, 240, 140), M_ONDE | M_RUEE, true },
+    { "colosse", "Colosse de cuivre", 311, 20, 5, 6, 95, 14, COUL(170, 100, 60), COUL(140, 230, 200), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "oeil_orage", "L'Œil de l'Orage", 524, 22, 5, 8, 230, 16, COUL(50, 50, 80), COUL(255, 240, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 7 : Bastion des Remparts (v0.23)
-    { "soldat_ombre", "Soldat d'ombre", 46, 13, 5, 7, 20, 2, COUL(40, 30, 60), COUL(170, 120, 230), M_RUEE | M_ONDE, true },
-    { "rodeur", "Rôdeur de brèche", 40, 13, 3, 11, 19, 5, COUL(50, 44, 60), COUL(200, 120, 220), M_RUEE, true },
-    { "corbeau_guet", "Corbeau de guet", 30, 12, 2, 13, 17, 1, COUL(30, 26, 40), COUL(240, 90, 90), M_PIQUE | M_RUEE, false },
-    { "boulet", "Boulet d'ombre", 34, 14, 3, 9, 18, 4, COUL(30, 20, 40), COUL(160, 90, 240), M_ORBE | M_PIQUE, false },
-    { "belier", "Le Bélier noir", 200, 14, 8, 5, 110, 14, COUL(36, 30, 46), COUL(190, 120, 255), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "briseur", "Le Briseur d'égides", 310, 16, 8, 8, 260, 15, COUL(26, 20, 36), COUL(140, 230, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "soldat_ombre", "Soldat d'ombre", 73, 20, 8, 7, 20, 2, COUL(40, 30, 60), COUL(170, 120, 230), M_RUEE | M_ONDE, true },
+    { "rodeur", "Rôdeur de brèche", 66, 20, 3, 11, 19, 21, COUL(50, 44, 60), COUL(200, 120, 220), M_RUEE, true },
+    { "corbeau_guet", "Corbeau de guet", 54, 20, 1, 13, 17, 1, COUL(30, 26, 40), COUL(240, 90, 90), M_PIQUE | M_RUEE, false },
+    { "boulet", "Boulet d'ombre", 59, 20, 1, 9, 18, 4, COUL(30, 20, 40), COUL(160, 90, 240), M_ORBE | M_PIQUE, false },
+    { "belier", "Le Bélier noir", 372, 23, 6, 5, 110, 14, COUL(36, 30, 46), COUL(190, 120, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "briseur", "Le Briseur d'égides", 629, 25, 6, 8, 260, 15, COUL(26, 20, 36), COUL(140, 230, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Monde 8 : Ruines du Sablier (v0.23)
-    { "scarabee", "Scarabée de sable", 48, 14, 6, 6, 21, 11, COUL(150, 110, 50), COUL(250, 220, 120), M_RUEE | M_PIQUE, true },
-    { "tourbillon", "Tourbillon de sable", 36, 14, 3, 12, 19, 0, COUL(200, 170, 110), COUL(255, 240, 190), M_RUEE | M_ONDE, false },
-    { "faucon", "Faucon des heures", 34, 15, 2, 14, 20, 1, COUL(120, 90, 50), COUL(255, 210, 90), M_PIQUE | M_RUEE, false },
-    { "echo", "Écho figé", 44, 15, 4, 9, 22, 7, COUL(200, 180, 120), COUL(255, 245, 210), M_RUEE | M_PIQUE, true },
-    { "colosse_heures", "Le Colosse des Heures", 220, 15, 8, 5, 120, 14, COUL(190, 160, 110), COUL(255, 220, 110), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "horloge_noire", "L'Horloge noire", 340, 17, 8, 8, 300, 10, COUL(20, 16, 20), COUL(255, 210, 90), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "scarabee", "Scarabée de sable", 80, 22, 4, 6, 21, 24, COUL(150, 110, 50), COUL(250, 220, 120), M_RUEE | M_PIQUE, true },
+    { "tourbillon", "Tourbillon de sable", 65, 22, 4, 12, 19, 22, COUL(200, 170, 110), COUL(255, 240, 190), M_RUEE | M_ONDE, false },
+    { "faucon", "Faucon des heures", 63, 22, 1, 14, 20, 1, COUL(120, 90, 50), COUL(255, 210, 90), M_PIQUE | M_RUEE, false },
+    { "echo", "Écho figé", 75, 22, 4, 9, 22, 7, COUL(200, 180, 120), COUL(255, 245, 210), M_RUEE | M_PIQUE, true },
+    { "colosse_heures", "Le Colosse des Heures", 437, 26, 7, 5, 120, 14, COUL(190, 160, 110), COUL(255, 220, 110), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "horloge_noire", "L'Horloge noire", 741, 29, 6, 8, 300, 10, COUL(20, 16, 20), COUL(255, 210, 90), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Le château de Nox (v0.25) : des formes d'ombre créées par sa magie (pas des serviteurs)
-    { "lame_ombre", "Lame d'ombre", 56, 16, 6, 8, 24, 2, COUL(20, 10, 30), COUL(190, 140, 255), M_RUEE | M_ONDE, true },
-    { "griffe_ombre", "Griffe d'ombre", 50, 16, 4, 12, 23, 5, COUL(24, 12, 34), COUL(220, 120, 255), M_RUEE, true },
-    { "aile_ombre", "Aile d'ombre", 40, 15, 3, 14, 22, 1, COUL(16, 8, 24), COUL(200, 160, 255), M_PIQUE | M_RUEE, false },
-    { "orbe_ombre", "Orbe d'ombre", 44, 17, 3, 10, 23, 4, COUL(30, 14, 44), COUL(230, 190, 255), M_ORBE | M_PIQUE, false },
-    { "reflet_ombre", "Reflet d'ombre", 54, 16, 5, 10, 25, 7, COUL(40, 30, 60), COUL(240, 230, 255), M_RUEE | M_PIQUE, true },
-    { "grande_forme", "La Grande Forme", 260, 17, 9, 6, 150, 14, COUL(14, 6, 22), COUL(170, 110, 255), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "echo_nox", "L'Écho de Nox", 290, 18, 8, 10, 180, 9, COUL(20, 16, 26), COUL(220, 220, 235), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "lame_ombre", "Lame d'ombre", 82, 24, 10, 8, 24, 2, COUL(20, 10, 30), COUL(190, 140, 255), M_RUEE | M_ONDE, true },
+    { "griffe_ombre", "Griffe d'ombre", 75, 24, 4, 12, 23, 21, COUL(24, 12, 34), COUL(220, 120, 255), M_RUEE, true },
+    { "aile_ombre", "Aile d'ombre", 64, 24, 1, 14, 22, 1, COUL(16, 8, 24), COUL(200, 160, 255), M_PIQUE | M_RUEE, false },
+    { "orbe_ombre", "Orbe d'ombre", 69, 24, 1, 10, 23, 4, COUL(30, 14, 44), COUL(230, 190, 255), M_ORBE | M_PIQUE, false },
+    { "reflet_ombre", "Reflet d'ombre", 80, 24, 4, 10, 25, 7, COUL(40, 30, 60), COUL(240, 230, 255), M_RUEE | M_PIQUE, true },
+    { "grande_forme", "La Grande Forme", 489, 28, 8, 6, 150, 14, COUL(14, 6, 22), COUL(170, 110, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "echo_nox", "L'Écho de Nox", 832, 31, 7, 10, 180, 9, COUL(20, 16, 26), COUL(220, 220, 235), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 1 (v0.26) : expériences et automates d'Angel laissés seuls
-    { "automate", "Automate d'entretien", 60, 17, 7, 7, 26, 2, COUL(120, 124, 136), COUL(120, 240, 170), M_RUEE | M_ONDE, true },
-    { "fiole_agitee", "Fiole agitée", 42, 17, 3, 12, 24, 4, COUL(90, 200, 140), COUL(240, 255, 200), M_ORBE | M_PIQUE, false },
-    { "spore", "Spore lumineuse", 36, 16, 2, 14, 23, 1, COUL(140, 220, 120), COUL(255, 255, 180), M_PIQUE | M_RUEE, false },
-    { "gardien_labo", "Le Gardien du laboratoire", 340, 18, 9, 8, 300, 14, COUL(110, 116, 130), COUL(110, 255, 180), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "automate", "Automate d'entretien", 100, 25, 10, 7, 26, 2, COUL(120, 124, 136), COUL(120, 240, 170), M_RUEE | M_ONDE, true },
+    { "fiole_agitee", "Fiole agitée", 78, 25, 2, 12, 24, 4, COUL(90, 200, 140), COUL(240, 255, 200), M_ORBE | M_PIQUE, false },
+    { "spore", "Spore lumineuse", 70, 25, 2, 14, 23, 1, COUL(140, 220, 120), COUL(255, 255, 180), M_PIQUE | M_RUEE, false },
+    { "gardien_labo", "Le Gardien du laboratoire", 899, 32, 7, 8, 300, 14, COUL(110, 116, 130), COUL(110, 255, 180), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 2 (v0.27)
-    { "bulle", "Bulle vivante", 44, 18, 3, 13, 27, 4, COUL(120, 200, 255), COUL(230, 250, 255), M_ORBE | M_PIQUE, false },
-    { "crabe", "Crabe mécanique", 66, 19, 9, 6, 30, 2, COUL(170, 90, 60), COUL(255, 200, 120), M_RUEE | M_ONDE, true },
-    { "scaphandrier", "Le Scaphandrier", 400, 20, 10, 8, 340, 14, COUL(150, 120, 70), COUL(120, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "bulle", "Bulle vivante", 69, 26, 2, 13, 27, 19, COUL(120, 200, 255), COUL(230, 250, 255), M_ORBE | M_PIQUE, false },
+    { "crabe", "Crabe mécanique", 92, 26, 11, 6, 30, 17, COUL(170, 90, 60), COUL(255, 200, 120), M_RUEE | M_ONDE, true },
+    { "scaphandrier", "Le Scaphandrier", 967, 33, 7, 8, 340, 14, COUL(150, 120, 70), COUL(120, 220, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 3 (v0.28)
-    { "braise", "Braise vagabonde", 48, 20, 4, 14, 30, 1, COUL(240, 110, 40), COUL(255, 230, 120), M_PIQUE | M_RUEE, false },
-    { "enclume", "Automate-enclume", 76, 20, 11, 5, 33, 2, COUL(90, 90, 100), COUL(255, 150, 60), M_RUEE | M_ONDE, true },
-    { "forgeuse", "La Grande Forgeuse", 460, 22, 11, 8, 380, 14, COUL(130, 80, 60), COUL(255, 170, 60), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "braise", "Braise vagabonde", 70, 26, 2, 14, 30, 1, COUL(240, 110, 40), COUL(255, 230, 120), M_PIQUE | M_RUEE, false },
+    { "enclume", "Automate-enclume", 96, 26, 11, 5, 33, 2, COUL(90, 90, 100), COUL(255, 150, 60), M_RUEE | M_ONDE, true },
+    { "forgeuse", "La Grande Forgeuse", 1038, 34, 8, 8, 380, 14, COUL(130, 80, 60), COUL(255, 170, 60), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 4 (v0.29)
-    { "etincelle_errante", "Étincelle errante", 52, 22, 4, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
-    { "bobine", "Bobine vivante", 82, 21, 12, 6, 36, 2, COUL(170, 110, 60), COUL(160, 220, 255), M_ONDE | M_ORBE, true },
-    { "conducteur", "Le Grand Conducteur", 520, 24, 12, 9, 420, 14, COUL(150, 100, 60), COUL(170, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "etincelle_errante", "Étincelle errante", 72, 27, 2, 16, 33, 1, COUL(250, 240, 120), COUL(255, 255, 255), M_PIQUE | M_RUEE, false },
+    { "bobine", "Bobine vivante", 99, 27, 11, 6, 36, 2, COUL(170, 110, 60), COUL(160, 220, 255), M_ONDE | M_ORBE, true },
+    { "conducteur", "Le Grand Conducteur", 1112, 35, 8, 9, 420, 14, COUL(150, 100, 60), COUL(170, 230, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Laboratoire 5 (v0.30)
-    { "rouage", "Rouage fou", 88, 23, 13, 9, 38, 2, COUL(190, 150, 70), COUL(255, 230, 150), M_RUEE | M_ONDE, true },
-    { "petit_sablier", "Petit sablier", 58, 23, 5, 15, 36, 4, COUL(230, 200, 130), COUL(255, 250, 210), M_ORBE | M_PIQUE, false },
-    { "gardien_temps", "Le Gardien du Temps", 600, 26, 13, 10, 480, 14, COUL(170, 140, 80), COUL(255, 240, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "rouage", "Rouage fou", 101, 28, 12, 9, 38, 23, COUL(190, 150, 70), COUL(255, 230, 150), M_RUEE | M_ONDE, true },
+    { "petit_sablier", "Petit sablier", 75, 28, 2, 15, 36, 4, COUL(230, 200, 130), COUL(255, 250, 210), M_ORBE | M_PIQUE, false },
+    { "gardien_temps", "Le Gardien du Temps", 1188, 36, 8, 10, 480, 14, COUL(170, 140, 80), COUL(255, 240, 170), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Dimension 1, l'Archipel Suspendu (v0.31) : formes d'ombre nées de la magie de Nox
-    { "plume_ombre", "Plume d'ombre", 70, 25, 8, 16, 42, 1, COUL(70, 40, 110), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
-    { "rafale_ombre", "Rafale d'ombre", 96, 26, 12, 12, 46, 4, COUL(90, 60, 140), COUL(220, 180, 255), M_ONDE | M_ORBE, true },
-    { "heraut", "Le Héraut d'ombre", 720, 29, 14, 11, 560, 14, COUL(60, 30, 100), COUL(190, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "plume_ombre", "Plume d'ombre", 81, 29, 2, 16, 42, 1, COUL(70, 40, 110), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
+    { "rafale_ombre", "Rafale d'ombre", 101, 29, 2, 12, 46, 22, COUL(90, 60, 140), COUL(220, 180, 255), M_ONDE | M_ORBE, true },
+    { "heraut", "Le Héraut d'ombre", 1267, 37, 8, 11, 560, 14, COUL(60, 30, 100), COUL(190, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Dimension 2, la Forêt de Verre (v0.32) : formes d'ombre nées de la magie de Nox
-    { "eclat_ombre", "Éclat d'ombre", 78, 28, 9, 17, 48, 1, COUL(80, 40, 120), COUL(210, 160, 255), M_PIQUE | M_RUEE, false },
-    { "echo_ombre", "Écho d'ombre", 108, 29, 13, 12, 52, 4, COUL(70, 50, 120), COUL(180, 200, 255), M_ONDE | M_ORBE, true },
-    { "brisure", "La Brisure", 820, 32, 15, 12, 640, 14, COUL(70, 30, 110), COUL(220, 170, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "eclat_ombre", "Éclat d'ombre", 85, 31, 2, 17, 48, 1, COUL(80, 40, 120), COUL(210, 160, 255), M_PIQUE | M_RUEE, false },
+    { "echo_ombre", "Écho d'ombre", 107, 31, 2, 12, 52, 20, COUL(70, 50, 120), COUL(180, 200, 255), M_ONDE | M_ORBE, true },
+    { "brisure", "La Brisure", 1385, 40, 9, 12, 640, 14, COUL(70, 30, 110), COUL(220, 170, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Dimension 3, le Désert des Étoiles (v0.33) : formes d'ombre nées de la magie de Nox
-    { "poussiere_ombre", "Poussière d'ombre", 88, 31, 10, 18, 54, 1, COUL(60, 40, 100), COUL(200, 180, 255), M_PIQUE | M_RUEE, false },
-    { "eclipse_ombre", "Petite éclipse", 122, 32, 14, 12, 58, 4, COUL(30, 20, 60), COUL(255, 220, 140), M_ONDE | M_ORBE, true },
-    { "eclipse", "L'Éclipse", 920, 35, 16, 13, 720, 14, COUL(30, 15, 60), COUL(255, 210, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "poussiere_ombre", "Poussière d'ombre", 87, 32, 2, 18, 54, 1, COUL(60, 40, 100), COUL(200, 180, 255), M_PIQUE | M_RUEE, false },
+    { "eclipse_ombre", "Petite éclipse", 110, 32, 2, 12, 58, 4, COUL(30, 20, 60), COUL(255, 220, 140), M_ONDE | M_ORBE, true },
+    { "eclipse", "L'Éclipse", 1470, 40, 9, 13, 720, 14, COUL(30, 15, 60), COUL(255, 210, 120), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Dimension 4, le Pays Géant (v0.34)
-    { "miette_ombre", "Miette d'ombre", 96, 34, 11, 19, 60, 1, COUL(70, 50, 90), COUL(220, 190, 255), M_PIQUE | M_RUEE, false },
-    { "araignee_ombre", "Araignée d'ombre", 134, 35, 15, 13, 64, 4, COUL(40, 25, 70), COUL(200, 120, 255), M_ONDE | M_RUEE, true },
-    { "cauchemar", "Le Cauchemar", 1020, 38, 17, 14, 800, 14, COUL(40, 20, 70), COUL(230, 150, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
-    { "chaos_ennemi", "Chaos", 900, 30, 14, 16, 0, 9, COUL(20, 14, 26), COUL(170, 80, 245), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "miette_ombre", "Miette d'ombre", 89, 33, 2, 19, 60, 1, COUL(70, 50, 90), COUL(220, 190, 255), M_PIQUE | M_RUEE, false },
+    { "araignee_ombre", "Araignée d'ombre", 113, 33, 2, 13, 64, 24, COUL(40, 25, 70), COUL(200, 120, 255), M_ONDE | M_RUEE, true },
+    { "cauchemar", "Le Cauchemar", 1558, 42, 9, 14, 800, 14, COUL(40, 20, 70), COUL(230, 150, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "chaos_ennemi", "Chaos", 1558, 42, 9, 16, 0, 9, COUL(20, 14, 26), COUL(170, 80, 245), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 2 — Dimension 5, le Seuil Blanc (v0.35)
-    { "souvenir_ombre", "Souvenir d'ombre", 104, 37, 12, 20, 66, 1, COUL(90, 60, 130), COUL(240, 230, 255), M_PIQUE | M_RUEE, false },
-    { "gardien_blanc", "Gardien corrompu", 150, 38, 17, 14, 72, 2, COUL(210, 210, 225), COUL(170, 80, 245), M_ONDE | M_RUEE, true },
-    { "emprise", "L'Emprise de Nox", 1300, 42, 19, 15, 1000, 14, COUL(50, 20, 80), COUL(180, 80, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "souvenir_ombre", "Souvenir d'ombre", 93, 34, 2, 20, 66, 20, COUL(90, 60, 130), COUL(240, 230, 255), M_PIQUE | M_RUEE, false },
+    { "gardien_blanc", "Gardien corrompu", 120, 34, 14, 14, 72, 2, COUL(210, 210, 225), COUL(170, 80, 245), M_ONDE | M_RUEE, true },
+    { "emprise", "L'Emprise de Nox", 1689, 44, 10, 15, 1000, 14, COUL(50, 20, 80), COUL(180, 80, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 1, les Abysses de Corail (v0.36) : formes d'ombre nées de la magie de Nox
-    { "meduse_ombre", "Méduse d'ombre", 112, 40, 12, 20, 70, 4, COUL(70, 40, 120), COUL(150, 220, 255), M_ORBE | M_PIQUE, false },
-    { "anguille_ombre", "Anguille d'ombre", 120, 41, 12, 22, 74, 1, COUL(40, 30, 80), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
-    { "crabe_ombre", "Crabe d'ombre", 160, 40, 18, 12, 78, 2, COUL(60, 30, 70), COUL(255, 140, 150), M_RUEE | M_ONDE, true },
-    { "crabe_noir", "Le Crabe noir", 650, 42, 19, 12, 400, 14, COUL(30, 16, 40), COUL(255, 120, 140), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "murene", "La Murène d'ombre", 1400, 44, 20, 16, 1100, 14, COUL(30, 20, 70), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "meduse_ombre", "Méduse d'ombre", 107, 36, 2, 20, 70, 19, COUL(70, 40, 120), COUL(150, 220, 255), M_ORBE | M_PIQUE, false },
+    { "anguille_ombre", "Anguille d'ombre", 112, 36, 2, 22, 74, 18, COUL(40, 30, 80), COUL(200, 140, 255), M_PIQUE | M_RUEE, false },
+    { "crabe_ombre", "Crabe d'ombre", 137, 36, 15, 12, 78, 17, COUL(60, 30, 70), COUL(255, 140, 150), M_RUEE | M_ONDE, true },
+    { "crabe_noir", "Le Crabe noir", 1029, 42, 11, 12, 400, 17, COUL(30, 16, 40), COUL(255, 120, 140), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "murene", "La Murène d'ombre", 1789, 46, 10, 16, 1100, 18, COUL(30, 20, 70), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 2, Glacebrume (v0.37) : formes d'ombre nées de la magie de Nox
-    { "loup_ombre", "Loup d'ombre", 130, 43, 14, 22, 82, 1, COUL(40, 40, 70), COUL(200, 220, 255), M_RUEE | M_PIQUE, true },
-    { "harfang_ombre", "Harfang d'ombre", 118, 44, 13, 24, 80, 4, COUL(60, 60, 90), COUL(230, 240, 255), M_ORBE | M_PIQUE, false },
-    { "givrelin", "Givrelin d'ombre", 175, 42, 20, 12, 86, 2, COUL(50, 70, 110), COUL(170, 210, 255), M_RUEE | M_ONDE, true },
-    { "loup_noir", "Le Loup noir", 720, 45, 20, 18, 440, 14, COUL(20, 20, 40), COUL(180, 200, 255), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "colosse_givre", "Le Colosse de givre", 1550, 46, 22, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "loup_ombre", "Loup d'ombre", 117, 38, 2, 22, 82, 21, COUL(40, 40, 70), COUL(200, 220, 255), M_RUEE | M_PIQUE, true },
+    { "harfang_ombre", "Harfang d'ombre", 109, 38, 2, 24, 80, 1, COUL(60, 60, 90), COUL(230, 240, 255), M_ORBE | M_PIQUE, false },
+    { "givrelin", "Givrelin d'ombre", 144, 38, 15, 12, 86, 2, COUL(50, 70, 110), COUL(170, 210, 255), M_RUEE | M_ONDE, true },
+    { "loup_noir", "Le Loup noir", 1076, 44, 12, 18, 440, 21, COUL(20, 20, 40), COUL(180, 200, 255), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "colosse_givre", "Le Colosse de givre", 1872, 48, 11, 14, 1200, 14, COUL(40, 60, 100), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 3, Rouages (v0.38) : formes d'ombre nées de la magie de Nox
-    { "rouage_ombre", "Rouage d'ombre", 150, 45, 18, 16, 90, 2, COUL(60, 40, 30), COUL(220, 150, 80), M_RUEE | M_ONDE, true },
-    { "ressort_ombre", "Ressort d'ombre", 130, 47, 14, 26, 88, 1, COUL(50, 50, 60), COUL(200, 200, 220), M_PIQUE | M_RUEE, true },
-    { "coucou_ombre", "Coucou d'ombre", 125, 46, 13, 24, 86, 4, COUL(60, 30, 40), COUL(255, 200, 120), M_ORBE | M_PIQUE, false },
-    { "automate_noir", "L'Automate noir", 780, 47, 22, 16, 470, 14, COUL(30, 24, 20), COUL(230, 160, 80), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "mecanisme", "Le Mécanisme d'ombre", 1650, 48, 23, 15, 1300, 14, COUL(50, 36, 24), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "rouage_ombre", "Rouage d'ombre", 135, 39, 16, 16, 90, 23, COUL(60, 40, 30), COUL(220, 150, 80), M_RUEE | M_ONDE, true },
+    { "ressort_ombre", "Ressort d'ombre", 122, 39, 2, 26, 88, 1, COUL(50, 50, 60), COUL(200, 200, 220), M_PIQUE | M_RUEE, true },
+    { "coucou_ombre", "Coucou d'ombre", 119, 39, 2, 24, 86, 1, COUL(60, 30, 40), COUL(255, 200, 120), M_ORBE | M_PIQUE, false },
+    { "automate_noir", "L'Automate noir", 1124, 46, 12, 16, 470, 14, COUL(30, 24, 20), COUL(230, 160, 80), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "mecanisme", "Le Mécanisme d'ombre", 1955, 50, 11, 15, 1300, 14, COUL(50, 36, 24), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 4, le Marais des Lucioles (v0.39) : formes d'ombre nées de la magie de Nox
-    { "crapaud_ombre", "Crapaud d'ombre", 170, 47, 19, 14, 96, 2, COUL(30, 50, 30), COUL(160, 220, 120), M_RUEE | M_ONDE, true },
-    { "moustique_ombre", "Moustique d'ombre", 130, 49, 13, 28, 92, 4, COUL(40, 40, 30), COUL(220, 230, 150), M_PIQUE | M_ORBE, false },
-    { "heron_ombre", "Héron d'ombre", 150, 48, 16, 22, 94, 1, COUL(50, 60, 70), COUL(200, 220, 240), M_PIQUE | M_RUEE, true },
-    { "crapaud_noir", "Le Crapaud noir", 840, 49, 23, 14, 500, 14, COUL(20, 30, 20), COUL(170, 230, 120), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "feufollet", "Le Feu-follet d'ombre", 1750, 50, 22, 20, 1400, 14, COUL(30, 40, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "crapaud_ombre", "Crapaud d'ombre", 139, 41, 17, 14, 96, 11, COUL(30, 50, 30), COUL(160, 220, 120), M_RUEE | M_ONDE, true },
+    { "moustique_ombre", "Moustique d'ombre", 115, 41, 2, 28, 92, 1, COUL(40, 40, 30), COUL(220, 230, 150), M_PIQUE | M_ORBE, false },
+    { "heron_ombre", "Héron d'ombre", 127, 41, 2, 22, 94, 1, COUL(50, 60, 70), COUL(200, 220, 240), M_PIQUE | M_RUEE, true },
+    { "crapaud_noir", "Le Crapaud noir", 1172, 48, 13, 14, 500, 11, COUL(20, 30, 20), COUL(170, 230, 120), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "feufollet", "Le Feu-follet d'ombre", 2038, 53, 12, 20, 1400, 4, COUL(30, 40, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 5, la Jungle des Titans (v0.40) : formes d'ombre nées de la magie de Nox
-    { "serpent_ombre", "Serpent d'ombre", 160, 50, 16, 24, 100, 1, COUL(30, 50, 30), COUL(180, 240, 120), M_PIQUE | M_RUEE, true },
-    { "scarabee_ombre", "Scarabée d'ombre", 190, 49, 24, 12, 104, 2, COUL(40, 30, 50), COUL(120, 220, 200), M_RUEE | M_ONDE, true },
-    { "perroquet_ombre", "Perroquet d'ombre", 145, 51, 14, 28, 102, 4, COUL(60, 30, 40), COUL(255, 160, 90), M_ORBE | M_PIQUE, false },
-    { "panthere_noire", "La Panthère noire", 900, 52, 23, 22, 540, 14, COUL(20, 16, 26), COUL(255, 200, 90), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "titan_ombre", "Le Titan d'ombre", 1850, 52, 25, 14, 1500, 14, COUL(50, 50, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "serpent_ombre", "Serpent d'ombre", 133, 43, 3, 24, 100, 18, COUL(30, 50, 30), COUL(180, 240, 120), M_PIQUE | M_RUEE, true },
+    { "scarabee_ombre", "Scarabée d'ombre", 150, 43, 17, 12, 104, 24, COUL(40, 30, 50), COUL(120, 220, 200), M_RUEE | M_ONDE, true },
+    { "perroquet_ombre", "Perroquet d'ombre", 124, 43, 3, 28, 102, 1, COUL(60, 30, 40), COUL(255, 160, 90), M_ORBE | M_PIQUE, false },
+    { "panthere_noire", "La Panthère noire", 1220, 50, 13, 22, 540, 21, COUL(20, 16, 26), COUL(255, 200, 90), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "titan_ombre", "Le Titan d'ombre", 2122, 55, 12, 14, 1500, 14, COUL(50, 50, 40), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     // Chapitre 3 — Monde 6, les Canyons Rouges (v0.41) : formes d'ombre nées de la magie de Nox
-    { "scorpion_ombre", "Scorpion d'ombre", 205, 52, 23, 16, 110, 2, COUL(60, 24, 40), COUL(255, 150, 90), M_PIQUE | M_ONDE, true },
-    { "coyote_ombre", "Coyote d'ombre", 170, 53, 17, 28, 108, 1, COUL(50, 34, 34), COUL(255, 210, 130), M_RUEE | M_PIQUE, true },
-    { "buse_ombre", "Buse d'ombre", 155, 54, 15, 30, 108, 4, COUL(60, 40, 50), COUL(255, 190, 110), M_ORBE | M_PIQUE, false },
-    { "vautour_noir", "Le Vautour noir", 960, 55, 24, 24, 580, 14, COUL(26, 18, 28), COUL(255, 170, 90), M_RUEE | M_ONDE | M_PIQUE, true },
-    { "cyclone", "Le Cyclone d'ombre", 1950, 55, 25, 20, 1600, 14, COUL(70, 30, 50), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
-    { "nox", "Nox", 999, 22, 12, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "scorpion_ombre", "Scorpion d'ombre", 154, 44, 18, 16, 110, 17, COUL(60, 24, 40), COUL(255, 150, 90), M_PIQUE | M_ONDE, true },
+    { "coyote_ombre", "Coyote d'ombre", 135, 44, 3, 28, 108, 21, COUL(50, 34, 34), COUL(255, 210, 130), M_RUEE | M_PIQUE, true },
+    { "buse_ombre", "Buse d'ombre", 127, 44, 3, 30, 108, 1, COUL(60, 40, 50), COUL(255, 190, 110), M_ORBE | M_PIQUE, false },
+    { "vautour_noir", "Le Vautour noir", 1244, 51, 14, 24, 580, 27, COUL(26, 18, 28), COUL(255, 170, 90), M_RUEE | M_ONDE | M_PIQUE, true },
+    { "cyclone", "Le Cyclone d'ombre", 2163, 56, 12, 20, 1600, 22, COUL(70, 30, 50), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 3 — la Geôle d'Obsidienne (v0.43) : formes d'ombre nées de la magie de Nox
+    { "spectre", "Spectre de cellule", 136, 45, 8, 24, 118, 20, COUL(60, 50, 96), COUL(190, 150, 255), M_ORBE | M_RUEE, true },
+    { "chaine_ombre", "Chaîne d'ombre", 145, 45, 8, 20, 116, 18, COUL(70, 68, 92), COUL(180, 180, 220), M_RUEE | M_PIQUE, true },
+    { "verrou_ombre", "Verrou d'obsidienne", 154, 45, 18, 12, 124, 2, COUL(34, 28, 54), COUL(170, 110, 255), M_ONDE | M_RUEE, true },
+    { "guetteur", "Œil errant", 126, 45, 8, 28, 114, 19, COUL(110, 70, 170), COUL(240, 230, 255), M_ORBE | M_PIQUE, false },
+    { "porte_cles", "Le Porte-clés", 1292, 53, 14, 18, 700, 20, COUL(40, 34, 66), COUL(230, 200, 110), M_RUEE | M_ORBE | M_PIQUE, true },
+    { "geolier", "Le Geôlier d'ombre", 2246, 58, 13, 18, 2200, 26, COUL(26, 20, 44), COUL(190, 120, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
 
@@ -365,6 +374,19 @@ static const Groupe GROUPES[] = {
     { "cy_mix", { "coyote_ombre", "scorpion_ombre", "buse_ombre" }, false },
     { "cy_vautour", { "buse_ombre", "vautour_noir", "buse_ombre" }, true },
     { "cy_cyclone", { "coyote_ombre", "cyclone", "coyote_ombre" }, true },
+    // v0.43 : la Geôle d'Obsidienne
+    { "ge_spectres", { "spectre", "spectre", "spectre" }, false },
+    { "ge_chaines", { "chaine_ombre", "chaine_ombre", NULL }, false },
+    { "ge_verrous", { "verrou_ombre", "spectre", NULL }, false },
+    { "ge_guetteurs", { "guetteur", "guetteur", "guetteur" }, false },
+    { "ge_mix1", { "guetteur", "verrou_ombre", "spectre" }, false },
+    { "ge_mix2", { "chaine_ombre", "spectre", "chaine_ombre" }, false },
+    { "ge_mix3", { "verrou_ombre", "guetteur", "verrou_ombre" }, false },
+    { "ge_garde1", { "verrou_ombre", "verrou_ombre", "verrou_ombre" }, false },
+    { "ge_garde2", { "spectre", "chaine_ombre", "spectre" }, false },
+    { "ge_garde3", { "guetteur", "verrou_ombre", "guetteur" }, false },
+    { "ge_porte_cles", { "spectre", "porte_cles", "spectre" }, true },
+    { "ge_geolier", { "verrou_ombre", "geolier", "guetteur" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -398,6 +420,7 @@ static const ObjetCombat OBJETS[] = {
     { "Huile de soin", 120, 26, false, false },     // v0.38 : Rouages
     { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
     { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
+    { "Vivres des nomades", 160, 34, false, false }, // v0.43 : Geôle d'Obsidienne
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
@@ -424,16 +447,17 @@ typedef struct {
     int pv, pv_max, att;
     int x0, y0, x, y;
     int touche_t, affaibli;
+    bool boss, rage;      // v0.42 : un boss entre en rage sous 40 % de ses PV
 } Ennemi;
 
 typedef enum {
     P_MENU, P_CIBLE, P_ALLIE, P_OBJET, P_OBJET_CIBLE,
-    P_BOND, P_FRAPPE, P_EQUIPE, P_OBJET_ANIM,
-    P_ENN_PREPARE, P_ENN_RUEE, P_ENN_PIQUE, P_ENN_ONDE, P_ENN_ORBE, P_ENN_RETOUR,
+    P_BOND, P_FRAPPE, P_EQUIPE, P_ELAN, P_OBJET_ANIM,
+    P_ENN_PREPARE, P_ENN_RUEE, P_ENN_PIQUE, P_ENN_ONDE, P_ENN_ORBE, P_ENN_PLUIE, P_ENN_RETOUR,
     P_FIN_VICTOIRE, P_FIN
 } Phase;
 
-typedef enum { ACT_BOND, ACT_FRAPPE, ACT_EQUIPE, ACT_OBJET } Action;
+typedef enum { ACT_BOND, ACT_FRAPPE, ACT_EQUIPE, ACT_OBJET, ACT_ELAN } Action;
 
 static Heros H[MAX_HEROS];
 static int nb_heros;
@@ -491,6 +515,22 @@ void combat_regler_equipe(const Personnage *equipe, int nb)
     for (int i = 0; i < nb_equipe_demandee; i++) equipe_demandee[i] = equipe[i];
 }
 
+// v0.42 : l'Élan. Chaque geste réussi le remplit ; plein, il permet un assaut de toute l'équipe.
+static int elan;
+#define ELAN_MAX 100
+#define ELAN_COUPS 6
+static int elan_qui, elan_n, elan_ok;
+// v0.42 : après une défaite contre le même groupe, l'équipe reprend courage (0 à 3)
+static int courage;
+static char courage_groupe[24];
+// v0.42 : la pluie d'ombre des boss en rage
+#define PLUIE_MAX 5
+static struct { int cible, t; bool fini; } pluie[PLUIE_MAX];
+static int nb_pluie;
+static int genre_coup;       // 0 : neutre, 1 : bond, 2 : frappe
+
+static void gagner_elan(int n) { elan += n; if (elan > ELAN_MAX) elan = ELAN_MAX; }
+
 static int alea(int n) { return n > 0 ? rand() % n : 0; }
 
 // --- Entrées : le bouton de chaque héros ------------------------------------
@@ -524,12 +564,13 @@ static bool appui_actif(void)
 
 // --- Dessin : écran du bas ---------------------------------------------------
 static const u16 C_FOND = COUL(20, 24, 40);
-static const Bouton B_ACT[5] = {
+static const Bouton B_ACT[6] = {
     { 6, 102, 120, 26, "Bond", ICONE_EPEE },
     { 130, 102, 120, 26, "Frappe", ICONE_EPEE },
-    { 6, 132, 244, 26, "Équipe", ICONE_ETOILE },
+    { 6, 132, 172, 26, "Équipe", ICONE_ETOILE },
     { 6, 162, 120, 26, "Objet", ICONE_BULLE },
     { 130, 162, 120, 26, "Fuir", ICONE_ESQUIVE },
+    { 182, 132, 68, 26, "Élan", 0 },
 };
 static const Bouton B_RETOUR = { 176, 166, 72, 22, "Retour", 0 };
 static const Bouton B_SUITE = { 176, 138, 72, 22, "Suite", 0 };   // v0.19 : objets, page suivante
@@ -584,15 +625,21 @@ static void dessiner_bas(const char *consigne)
     char buf[48];
     switch (phase) {
     case P_MENU:
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 6; i++) {
             Bouton b = B_ACT[i];
+            if (i == 5 && elan < ELAN_MAX) {     // la jauge, tant qu'elle n'est pas pleine
+                ui_texte_contour_centre(s, 216, 134, "Élan", UI_TEXTE_DOUX, COUL(10, 8, 18), 1);
+                surf_rect(s, 184, 148, 64, 8, COUL(10, 8, 18));
+                surf_rect(s, 185, 149, 62 * elan / ELAN_MAX, 6, COUL(250, 190, 60));
+                continue;
+            }
             if (i == 2) {
                 const Sort *so = equipe_sort(H[actif].p);
-                if (so) snprintf(buf, sizeof(buf), "Équipe : %s (%d PE)", so->nom, so->cout);
+                if (so) snprintf(buf, sizeof(buf), "%s (%d PE)", so->nom, so->cout);
                 else snprintf(buf, sizeof(buf), "Équipe (aucune)");
                 b.libelle = buf;
             }
-            bouton_dessiner(s, &b, false);
+            bouton_dessiner(s, &b, i == 5);
         }
         break;
     case P_CIBLE: {
@@ -603,6 +650,7 @@ static void dessiner_bas(const char *consigne)
             snprintf(l, sizeof(l), "%.20s %d", E[i].nom, E[i].pv);
             Bouton b = bouton_liste(k++, l);
             bouton_dessiner(s, &b, false);
+            ui_jauge(s, 178, b.y + 9, 70, 6, E[i].pv, E[i].pv_max);
         }
         bouton_dessiner(s, &B_RETOUR, false);
         break;
@@ -675,11 +723,57 @@ static void point(Surface *s, int x, int y, u16 c)
 static void disque(Surface *s, int cx, int cy, int rx, int ry, u16 c)
 {
     if (rx <= 0 || ry <= 0) return;
-    for (int y = -ry; y <= ry; y++) {
+    int x = 0, r2 = rx * rx * ry * ry;
+    for (int y = -ry; y <= ry; y++) {          // v0.42 : par lignes entières (bien plus rapide)
+        while (x < rx && (x + 1) * (x + 1) * ry * ry + y * y * rx * rx <= r2) x++;
+        while (x > 0 && x * x * ry * ry + y * y * rx * rx > r2) x--;
         int yy = cy + y;
         if (yy < 0 || yy >= ECRAN_H) continue;
-        for (int x = -rx; x <= rx; x++)
-            if (x * x * ry * ry + y * y * rx * rx <= rx * rx * ry * ry) point(s, cx + x, yy, c);
+        int g = cx - x < 0 ? 0 : cx - x, d = cx + x >= ECRAN_L ? ECRAN_L - 1 : cx + x;
+        u16 *p = &s->pixels[yy * ECRAN_L];
+        for (int k = g; k <= d; k++) p[k] = c;
+    }
+}
+
+static u16 nuance(u16 c, int n)                // n > 0 : plus clair ; n < 0 : plus sombre
+{
+    int r = (c & 31) + n, g = ((c >> 5) & 31) + n, b = ((c >> 10) & 31) + n;
+    r = r < 0 ? 0 : r > 31 ? 31 : r; g = g < 0 ? 0 : g > 31 ? 31 : g; b = b < 0 ? 0 : b > 31 ? 31 : b;
+    return r | (g << 5) | (b << 10) | 0x8000;
+}
+
+// v0.42 : les ennemis se dessinent en deux passes (le contour, puis le corps en relief) et à
+// l'échelle voulue autour de (e_ox, e_oy)
+static int e_passe, e_ox, e_oy, e_ech;
+static bool e_plat;                            // rage : liseré rouge
+static int ech(int v) { return v * e_ech / 100; }
+#define C_CONTOUR (e_plat ? COUL(210, 40, 60) : COUL(8, 4, 14))
+
+static void e_disque(Surface *s, int cx, int cy, int rx, int ry, u16 c)
+{
+    cx = e_ox + ech(cx - e_ox); cy = e_oy + ech(cy - e_oy);
+    rx = ech(rx); ry = ech(ry);
+    if (rx < 1) rx = 1;
+    if (ry < 1) ry = 1;
+    if (!e_passe) { disque(s, cx, cy, rx + 1, ry + 1, C_CONTOUR); return; }
+    disque(s, cx, cy, rx, ry, nuance(c, -3));
+    if (rx > 3 && ry > 3) {
+        disque(s, cx - rx / 10, cy - ry / 8, rx - 2, ry - 2, c);
+        disque(s, cx - rx / 3, cy - ry * 2 / 5, rx / 3, ry / 4, nuance(c, 4));
+    }
+}
+
+static void e_rect(Surface *s, int x, int y, int w, int h, u16 c)
+{
+    int x1 = e_ox + ech(x - e_ox), y1 = e_oy + ech(y - e_oy);
+    int x2 = e_ox + ech(x + w - e_ox), y2 = e_oy + ech(y + h - e_oy);
+    w = x2 > x1 ? x2 - x1 : 1; h = y2 > y1 ? y2 - y1 : 1;
+    if (!e_passe) { surf_rect(s, x1 - 1, y1 - 1, w + 2, h + 2, C_CONTOUR); return; }
+    surf_rect(s, x1, y1, w, h, c);
+    if (w > 4 && h > 4) {
+        surf_rect(s, x1, y1, w, 1, nuance(c, 5));
+        surf_rect(s, x1, y1 + h - 2, w, 2, nuance(c, -3));
+        surf_rect(s, x1 + w - 2, y1, 2, h, nuance(c, -3));
     }
 }
 
@@ -718,9 +812,11 @@ static u16 eclaircir_c(u16 c)
 
 static int hauteur_vol(const Ennemi *e)
 {
-    return e->t->forme == 1 || e->t->forme == 4 || e->t->forme == 8 ? 18 : 0;
+    int f = e->t->forme;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27; }
+static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -729,159 +825,274 @@ static void dessiner_un_ennemi(Surface *s, int i)
     if (e->touche_t > 0 && (e->touche_t & 2)) return;
     int f = e->t->forme;
     int x = e->x, w = grand(f) ? 30 : 18;
+    e_ech = e->boss ? (grand(f) ? 125 : 165) : 100;
+    w = w * e_ech / 100;
     int fl = (horloge / 8 + i * 3) % 4 == 1 ? -1 : (horloge / 8 + i * 3) % 4 == 3 ? 1 : 0;
     int y = e->y - w + fl - hauteur_vol(e);
     u16 c1 = e->t->c1, c2 = e->t->c2;
     disque(s, e->x, e->y + 2, w * 2 / 3, 3, COUL(20, 16, 28));     // ombre au sol
+    e_ox = x; e_oy = y;
+    e_plat = e->rage && (horloge & 16);
+    for (e_passe = 0; e_passe < 2; e_passe++)
     switch (f) {
     case 0:
-        disque(s, x, y, 16, 12, c1);
-        disque(s, x - 9, y + 6, 9, 7, c1);
-        disque(s, x + 9, y + 6, 9, 7, c1);
-        disque(s, x - 4, y - 5, 7, 5, c2);
+        e_disque(s, x, y, 16, 12, c1);
+        e_disque(s, x - 9, y + 6, 9, 7, c1);
+        e_disque(s, x + 9, y + 6, 9, 7, c1);
+        e_disque(s, x - 4, y - 5, 7, 5, c2);
         break;
     case 1: {
         int b = (horloge / 5) % 2 ? 6 : -3;
         for (int k = 0; k < 16; k++) {
-            surf_rect(s, x - 8 - k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
-            surf_rect(s, x + 7 + k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
+            e_rect(s, x - 8 - k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
+            e_rect(s, x + 7 + k, y - 2 + b * k / 16, 2, 6 - k / 4, c1);
         }
-        disque(s, x, y, 9, 10, c1);
-        disque(s, x - 3, y - 4, 3, 2, c2);
+        e_disque(s, x, y, 9, 10, c1);
+        e_disque(s, x - 3, y - 4, 3, 2, c2);
         break;
     }
     case 2:
-        disque(s, x, y, 24, 28, c1);
-        disque(s, x, y - 10, 16, 12, c2);
-        disque(s, x, y - 10, 12, 8, c1);
-        surf_rect(s, x - 26, y - 30, 4, 50, COUL(200, 210, 230));
+        e_disque(s, x, y, 24, 28, c1);
+        e_disque(s, x, y - 10, 16, 12, c2);
+        e_disque(s, x, y - 10, 12, 8, c1);
+        e_rect(s, x - 26, y - 30, 4, 50, COUL(200, 210, 230));
         break;
     case 4:   // feu follet : flamme sombre au cœur orange
-        disque(s, x, y, 11, 13, c1);
-        disque(s, x + ((horloge / 6) % 2 ? 1 : -1), y - 12, 6, 8, c1);
-        disque(s, x, y + 2, 6, 7, c2);
-        disque(s, x, y + 4, 3, 3, COUL(255, 240, 180));
+        e_disque(s, x, y, 11, 13, c1);
+        e_disque(s, x + ((horloge / 6) % 2 ? 1 : -1), y - 12, 6, 8, c1);
+        e_disque(s, x, y + 2, 6, 7, c2);
+        e_disque(s, x, y + 4, 3, 3, COUL(255, 240, 180));
         break;
     case 5:   // loup de cendre
-        disque(s, x + 2, y + 8, 20, 11, c1);
-        disque(s, x - 16, y, 10, 9, c1);
-        surf_rect(s, x - 24, y - 12, 4, 8, c1); surf_rect(s, x - 16, y - 13, 4, 8, c1);
-        for (int k = 0; k < 4; k++) surf_rect(s, x - 12 + k * 8, y + 16, 4, 10, c1);
-        disque(s, x + 20, y + 2, 8, 3, c2);
+        e_disque(s, x + 2, y + 8, 20, 11, c1);
+        e_disque(s, x - 16, y, 10, 9, c1);
+        e_rect(s, x - 24, y - 12, 4, 8, c1); e_rect(s, x - 16, y - 13, 4, 8, c1);
+        for (int k = 0; k < 4; k++) e_rect(s, x - 12 + k * 8, y + 16, 4, 10, c1);
+        e_disque(s, x + 20, y + 2, 8, 3, c2);
         break;
     case 6:   // écorce : souche vivante
-        disque(s, x, y + 4, 22, 26, c1);
-        for (int k = -2; k <= 2; k++) surf_rect(s, x + k * 8, y - 20, 4, 44, c2);
-        disque(s, x, y + 4, 16, 20, c1);
-        surf_rect(s, x - 28, y - 4, 8, 4, c1); surf_rect(s, x + 20, y - 8, 8, 4, c1);
+        e_disque(s, x, y + 4, 22, 26, c1);
+        for (int k = -2; k <= 2; k++) e_rect(s, x + k * 8, y - 20, 4, 44, c2);
+        e_disque(s, x, y + 4, 16, 20, c1);
+        e_rect(s, x - 28, y - 4, 8, 4, c1); e_rect(s, x + 20, y - 8, 8, 4, c1);
         break;
     case 7:   // reflet errant : silhouette de verre qui ondule
         for (int k = 0; k < 6; k++) {
             int o = ((horloge / 4 + k) % 4) - 2;
-            surf_rect(s, x - 7 + o, y - 16 + k * 6, 14, 6, k & 1 ? c1 : c2);
+            e_rect(s, x - 7 + o, y - 16 + k * 6, 14, 6, k & 1 ? c1 : c2);
         }
-        disque(s, x, y - 20, 7, 7, c2);
-        surf_rect(s, x - 12, y - 8, 4, 14, c1); surf_rect(s, x + 8, y - 8, 4, 14, c1);
-        surf_rect(s, x - 5, y + 20, 3, 8, c1); surf_rect(s, x + 2, y + 20, 3, 8, c1);
+        e_disque(s, x, y - 20, 7, 7, c2);
+        e_rect(s, x - 12, y - 8, 4, 14, c1); e_rect(s, x + 8, y - 8, 4, 14, c1);
+        e_rect(s, x - 5, y + 20, 3, 8, c1); e_rect(s, x + 2, y + 20, 3, 8, c1);
         break;
     case 8: { // éclat de miroir : losange qui tournoie
         int lg = (horloge / 5) % 4 == 0 ? 3 : (horloge / 5) % 2 ? 7 : 11;
         for (int k = -12; k <= 12; k++) {
             int l = (12 - (k < 0 ? -k : k)) * lg / 12;
-            surf_rect(s, x - l, y + k, 2 * l + 1, 1, k < -4 ? c2 : c1);
+            e_rect(s, x - l, y + k, 2 * l + 1, 1, k < -4 ? c2 : c1);
         }
-        surf_rect(s, x - 1, y - 10, 2, 8, COUL(255, 255, 255));
+        e_rect(s, x - 1, y - 10, 2, 8, COUL(255, 255, 255));
         break;
     }
     case 9:   // le Double : grande silhouette au visage de miroir
-        disque(s, x, y + 6, 20, 30, c1);
-        disque(s, x, y - 26, 13, 14, c1);
-        disque(s, x, y - 26, 10, 11, c2);
-        surf_rect(s, x - 6, y - 32, 3, 12, COUL(255, 255, 255));
-        surf_rect(s, x - 30, y - 6, 10, 5, c1); surf_rect(s, x + 20, y - 6, 10, 5, c1);
+        e_disque(s, x, y + 6, 20, 30, c1);
+        e_disque(s, x, y - 26, 13, 14, c1);
+        e_disque(s, x, y - 26, 10, 11, c2);
+        e_rect(s, x - 6, y - 32, 3, 12, COUL(255, 255, 255));
+        e_rect(s, x - 30, y - 6, 10, 5, c1); e_rect(s, x + 20, y - 6, 10, 5, c1);
         break;
     case 10:  // psyché noire : immense miroir ovale cerclé d'ombre
-        disque(s, x, y - 6, 30, 38, c1);
-        disque(s, x, y - 6, 22, 30, COUL(40, 44, 70));
-        disque(s, x - 4, y - 12, 15, 22, c2);
-        disque(s, x, y - 6, 9, 12, COUL(40, 44, 70));
+        e_disque(s, x, y - 6, 30, 38, c1);
+        e_disque(s, x, y - 6, 22, 30, COUL(40, 44, 70));
+        e_disque(s, x - 4, y - 12, 15, 22, c2);
+        e_disque(s, x, y - 6, 9, 12, COUL(40, 44, 70));
         for (int k = 0; k < 6; k++)
-            disque(s, x - 26 + ((horloge / 6 + k * 9) % 52), y + 30 - (k * 7) % 14, 5, 4, c1);
-        surf_rect(s, x - 14, y + 32, 28, 6, c1);
+            e_disque(s, x - 26 + ((horloge / 6 + k * 9) % 52), y + 30 - (k * 7) % 14, 5, 4, c1);
+        e_rect(s, x - 14, y + 32, 28, 6, c1);
         break;
     case 11: { // crapaud de vase : gros corps, yeux sur le dessus, il gonfle sa gorge
         int g = (horloge / 10) % 2 ? 2 : 0;
-        disque(s, x, y + 14, 16, 11, c1);
-        disque(s, x, y + 19, 10 + g, 6 + g, eclaircir_c(c1));
-        disque(s, x - 7, y + 3, 4, 4, c1); disque(s, x + 7, y + 3, 4, 4, c1);
-        surf_rect(s, x - 16, y + 22, 6, 4, c1); surf_rect(s, x + 10, y + 22, 6, 4, c1);
+        e_disque(s, x, y + 14, 16, 11, c1);
+        e_disque(s, x, y + 19, 10 + g, 6 + g, eclaircir_c(c1));
+        e_disque(s, x - 7, y + 3, 4, 4, c1); e_disque(s, x + 7, y + 3, 4, 4, c1);
+        e_rect(s, x - 16, y + 22, 6, 4, c1); e_rect(s, x + 10, y + 22, 6, 4, c1);
         break;
     }
     case 16: { // l'Œil de l'Orage : un nuage noir, un œil immense, des éclairs
         for (int k = 0; k < 7; k++)
-            disque(s, x - 30 + k * 10, y - 4 + (k % 2) * 6, 14, 11, c1);
-        disque(s, x, y - 2, 16, 11, COUL(230, 230, 240));
-        disque(s, x + ((horloge / 20) % 3 - 1) * 4, y - 2, 7, 7, c2);
+            e_disque(s, x - 30 + k * 10, y - 4 + (k % 2) * 6, 14, 11, c1);
+        e_disque(s, x, y - 2, 16, 11, COUL(230, 230, 240));
+        e_disque(s, x + ((horloge / 20) % 3 - 1) * 4, y - 2, 7, 7, c2);
         if ((horloge / 6) % 4 == 0)
             for (int k = 0; k < 5; k++)
-                surf_rect(s, x - 20 + k * 3 + (k % 2) * 4, y + 14 + k * 4, 4, 5, c2);
+                e_rect(s, x - 20 + k * 3 + (k % 2) * 4, y + 14 + k * 4, 4, 5, c2);
         break;
     }
     case 14:  // golem de basalte : blocs empilés, fissures rougeoyantes
-        surf_rect(s, x - 16, y - 14, 32, 30, c1);
-        surf_rect(s, x - 11, y - 32, 22, 18, c1);
-        surf_rect(s, x - 28, y - 10, 10, 26, c1); surf_rect(s, x + 18, y - 10, 10, 26, c1);
-        surf_rect(s, x - 14, y + 16, 10, 14, c1); surf_rect(s, x + 4, y + 16, 10, 14, c1);
-        surf_rect(s, x - 2, y - 12, 3, 24, (horloge / 8) % 2 ? c2 : eclaircir_c(c1));
-        surf_rect(s, x - 12, y + 2, 10, 2, c2);
+        e_rect(s, x - 16, y - 14, 32, 30, c1);
+        e_rect(s, x - 11, y - 32, 22, 18, c1);
+        e_rect(s, x - 28, y - 10, 10, 26, c1); e_rect(s, x + 18, y - 10, 10, 26, c1);
+        e_rect(s, x - 14, y + 16, 10, 14, c1); e_rect(s, x + 4, y + 16, 10, 14, c1);
+        e_rect(s, x - 2, y - 12, 3, 24, (horloge / 8) % 2 ? c2 : eclaircir_c(c1));
+        e_rect(s, x - 12, y + 2, 10, 2, c2);
         break;
     case 15:  // le Givrenoir : colosse de pierre noire couvert de givre
-        disque(s, x, y + 4, 30, 32, c1);
-        disque(s, x, y - 30, 16, 14, c1);
+        e_disque(s, x, y + 4, 30, 32, c1);
+        e_disque(s, x, y - 30, 16, 14, c1);
         for (int k = 0; k < 6; k++) {          // pointes de givre
             int px = x - 26 + k * 10;
-            surf_rect(s, px, y - 30 - (k % 3) * 6 - ((horloge / 6 + k) % 3), 3, 12, c2);
+            e_rect(s, px, y - 30 - (k % 3) * 6 - ((horloge / 6 + k) % 3), 3, 12, c2);
         }
-        surf_rect(s, x - 40, y - 4, 12, 30, c1); surf_rect(s, x + 28, y - 4, 12, 30, c1);
-        disque(s, x - 10, y + 6, 6, 5, eclaircir_c(c1));
+        e_rect(s, x - 40, y - 4, 12, 30, c1); e_rect(s, x + 28, y - 4, 12, 30, c1);
+        e_disque(s, x - 10, y + 6, 6, 5, eclaircir_c(c1));
         break;
     case 12:  // la Vasière : monticule de vase qui ondule, avec des bulles
-        disque(s, x, y + 12, 30, 18 + ((horloge / 8) % 2), c1);
-        disque(s, x - 6, y - 2, 18, 14, c1);
+        e_disque(s, x, y + 12, 30, 18 + ((horloge / 8) % 2), c1);
+        e_disque(s, x - 6, y - 2, 18, 14, c1);
         for (int k = 0; k < 4; k++)
-            disque(s, x - 20 + k * 13, y + 4 - ((horloge / 3 + k * 7) % 20), 3, 3, eclaircir_c(c1));
-        surf_rect(s, x - 30, y + 26, 60, 4, c1);
+            e_disque(s, x - 20 + k * 13, y + 4 - ((horloge / 3 + k * 7) % 20), 3, 3, eclaircir_c(c1));
+        e_rect(s, x - 30, y + 26, 60, 4, c1);
         break;
     case 13:  // buveur de sources : grand serpent d'eau grise, enroulé
         for (int k = 0; k < 5; k++)
-            disque(s, x - 18 + k * 9, y + 24 - (k % 2) * 4, 9, 7, k & 1 ? c1 : eclaircir_c(c1));
+            e_disque(s, x - 18 + k * 9, y + 24 - (k % 2) * 4, 9, 7, k & 1 ? c1 : eclaircir_c(c1));
         for (int k = 0; k < 6; k++) {
             int o = ((horloge / 5 + k) % 4) - 2;
-            disque(s, x + 10 + o, y + 16 - k * 7, 8 - k / 2, 6, c1);
+            e_disque(s, x + 10 + o, y + 16 - k * 7, 8 - k / 2, 6, c1);
         }
-        disque(s, x + 12, y - 28, 13, 10, c1);
-        surf_rect(s, x + 18, y - 22, 12, 3, eclaircir_c(c1));
+        e_disque(s, x + 12, y - 28, 13, 10, c1);
+        e_rect(s, x + 18, y - 22, 12, 3, eclaircir_c(c1));
         break;
-    default:
-        disque(s, x, y + 6, 28, 28, c1);
-        disque(s, x, y - 16, 15, 13, c1);
-        for (int k = 0; k < 12; k++) {
-            surf_rect(s, x - 12 - k / 2, y - 28 - k, 3, 3, c1);
-            surf_rect(s, x + 10 + k / 2, y - 28 - k, 3, 3, c1);
+    case 17: { // crabe, scorpion : pinces et dard qui bougent
+        int p = (horloge / 10) % 2 ? 2 : 0;
+        for (int k = 0; k < 3; k++) {
+            e_rect(s, x - 20 + k * 3, y + 8 + k * 4, 8, 2, c1); e_rect(s, x + 12 - k * 3, y + 8 + k * 4, 8, 2, c1);
         }
-        disque(s, x, y + 6, 18, 16, c2);
-        disque(s, x, y + 6, 14, 12, c1);
+        for (int k = 0; k < 5; k++) e_disque(s, x + 14 + (k < 3 ? k * 3 : 12 - k * 2), y - 2 - k * 6, 4, 4, c1);
+        e_disque(s, x + 16, y - 32, 3, 4, c2);
+        e_disque(s, x, y + 7, 16, 9, c1);
+        e_disque(s, x - 20, y - 2 - p, 7, 5, c1); e_disque(s, x - 24, y - 5 - p, 3, 3, c2);
+        e_disque(s, x - 8, y + 16 - p, 6, 4, c1);
+        break;
+    }
+    case 18:   // serpent, anguille, murène : un corps qui ondule
+        for (int k = 7; k >= 0; k--) {
+            int o = ((horloge / 6 + k) % 8), dy = o < 4 ? o : 8 - o;
+            e_disque(s, x - 12 + k * 6, y + 8 + dy * 2 - (k == 0 ? 4 : 0), k == 0 ? 10 : 8 - k / 2, k == 0 ? 8 : 7 - k / 2, k & 1 ? c1 : nuance(c1, 2));
+        }
+        e_rect(s, x - 22, y + 10, 8, 2, c2);
+        e_disque(s, x - 6, y - 6, 3, 5, c2);
+        break;
+    case 19: { // méduse, bulle : une cloche et des filaments
+        for (int k = -2; k <= 2; k++) {
+            int o = ((horloge / 7 + k + 8) % 4) - 1;
+            e_rect(s, x + k * 5 + o, y + 6, 2, 14 + (k & 1) * 4, c2);
+        }
+        e_disque(s, x, y, 15, 11, c1);
+        e_disque(s, x, y + 6, 13, 3, c2);
+        break;
+    }
+    case 20:   // spectre : un capuchon et une cape déchirée
+        for (int k = -3; k <= 3; k++)
+            e_rect(s, x + k * 5 - 3, y + 6, 6, 14 + ((horloge / 8 + k * 3 + 9) % 3) * 3, c1);
+        e_disque(s, x, y + 4, 16, 14, c1);
+        e_disque(s, x, y - 11, 11, 12, c1);
+        e_disque(s, x - 2, y - 9, 7, 8, COUL(10, 6, 16));
+        e_rect(s, x - 24, y + (horloge / 12) % 2, 9, 4, c1);
+        break;
+    case 21: { // fauve : loup, panthère, coyote
+        int p = (horloge / 8) % 2 ? 2 : 0;
+        for (int k = 0; k < 5; k++) e_disque(s, x + 22 + k * 2, y + 2 - k * 4 + p, 4 - k / 2, 4, c1);
+        for (int k = 0; k < 4; k++) e_rect(s, x - 14 + k * 9 + (k & 1 ? p : 0), y + 14, 5, 12, c1);
+        e_disque(s, x + 4, y + 8, 21, 10, c1);
+        e_disque(s, x - 10, y + 2, 11, 10, c1);
+        e_disque(s, x - 18, y - 4, 10, 8, c1);
+        e_disque(s, x - 27, y, 5, 4, c1);
+        e_rect(s, x - 20, y - 16, 4, 7, c1); e_rect(s, x - 13, y - 16, 4, 7, c1);
+        e_rect(s, x - 30, y + 3, 6, 2, c2);
+        for (int k = 0; k < 4; k++) e_rect(s, x - 6 + k * 7, y - 3, 3, 3, c2);
+        break;
+    }
+    case 22:   // tornade
+        for (int k = 0; k < 8; k++) {
+            int o = (horloge / 4 + k * 2) % 8, dx = o < 4 ? o - 2 : 6 - o;
+            e_disque(s, x + dx * 2, y + 20 - k * 6, 5 + k * 2, 4, k & 1 ? c1 : c2);
+        }
+        break;
+    case 23: { // rouage : des dents qui tournent
+        static const s8 R[8][2] = { { 16, 0 }, { 11, 11 }, { 0, 16 }, { -11, 11 }, { -16, 0 }, { -11, -11 }, { 0, -16 }, { 11, -11 } };
+        static const s8 Q[8][2] = { { 15, 6 }, { 6, 15 }, { -6, 15 }, { -15, 6 }, { -15, -6 }, { -6, -15 }, { 6, -15 }, { 15, -6 } };
+        const s8 (*d)[2] = (horloge / 6) % 2 ? R : Q;
+        for (int k = 0; k < 8; k++) e_rect(s, x + d[k][0] - 3, y + 2 + d[k][1] - 3, 7, 7, c1);
+        e_disque(s, x, y + 2, 14, 14, c1);
+        e_disque(s, x, y + 2, 7, 7, c2);
+        break;
+    }
+    case 24:   // insecte : carapace et pattes
+        for (int k = 0; k < 3; k++) {
+            int p = ((horloge / 6 + k) % 2) * 2;
+            e_rect(s, x - 24, y + k * 7 + p, 12, 2, c1); e_rect(s, x + 13, y + k * 7 + 2 - p, 12, 2, c1);
+        }
+        e_disque(s, x + 3, y + 6, 16, 13, c1);
+        e_disque(s, x - 13, y + 6, 8, 8, c1);
+        e_rect(s, x + 2, y - 6, 2, 24, c2);
+        e_disque(s, x + 10, y + 2, 3, 3, c2); e_disque(s, x + 9, y + 12, 3, 3, c2);
+        break;
+    case 26: { // le Geôlier d'ombre : cape immense, chaînes, lanterne
+        int b = (horloge / 14) % 4, bal = b < 2 ? b : 4 - b;
+        for (int k = -4; k <= 4; k++)
+            e_rect(s, x + k * 7 - 4, y + 12, 8, 22 + ((horloge / 9 + k * 5 + 20) % 3) * 2, c1);
+        e_disque(s, x, y + 8, 30, 24, c1);
+        e_disque(s, x, y - 18, 15, 16, c1);
+        e_disque(s, x - 3, y - 15, 10, 11, COUL(6, 4, 12));
+        for (int k = 0; k < 7; k++) e_disque(s, x + 20 - k * 6, y + (k % 2) * 3 + 2, 3, 2, COUL(120, 120, 140));
+        for (int k = 0; k < 5; k++) e_rect(s, x - 34 - bal, y - 6 + k * 5, 2, 3, COUL(120, 120, 140));
+        e_disque(s, x - 33 - bal, y + 24, 7, 8, c2);
+        e_disque(s, x - 33 - bal, y + 24, 3, 4, COUL(250, 240, 255));
+        break;
+    }
+    case 27: { // grand rapace
+        int b = (horloge / 7) % 2 ? 7 : -5;
+        for (int k = 0; k < 7; k++) {
+            e_rect(s, x - 14 - k * 5, y - 4 + b * k / 7, 6, 14 - k, c1);
+            e_rect(s, x + 9 + k * 5, y - 4 + b * k / 7, 6, 14 - k, c1);
+        }
+        e_disque(s, x, y + 2, 13, 17, c1);
+        e_disque(s, x - 4, y - 16, 8, 8, c1);
+        e_rect(s, x - 17, y - 16, 7, 3, c2);
+        e_rect(s, x - 6, y + 18, 3, 6, c2); e_rect(s, x + 4, y + 18, 3, 6, c2);
+        break;
+    }
+    default:
+        e_disque(s, x, y + 6, 28, 28, c1);
+        e_disque(s, x, y - 16, 15, 13, c1);
+        for (int k = 0; k < 12; k++) {
+            e_rect(s, x - 12 - k / 2, y - 28 - k, 3, 3, c1);
+            e_rect(s, x + 10 + k / 2, y - 28 - k, 3, 3, c1);
+        }
+        e_disque(s, x, y + 6, 18, 16, c2);
+        e_disque(s, x, y + 6, 14, 12, c1);
         break;
     }
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
                   : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
-                  : 2);
-    int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : x;
+                  : f == 17 ? -5 : f == 18 ? -8 : f == 20 ? 11 : f == 21 ? 6 : f == 22 ? 14 : f == 23 ? -1
+                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : 2);
+    int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : f == 18 ? x - 12 : f == 20 ? x - 2 : f == 21 ? x - 18
+             : f == 24 ? x - 13 : f == 26 ? x - 3 : f == 27 ? x - 4 : x;
+    u16 oeil = e->rage ? COUL(255, 70, 70) : COUL(255, 230, 120);
+    e_passe = 1;
     if (f != 16) {                          // (l'Œil de l'Orage a déjà son œil)
-        surf_rect(s, ex - 6, ey, 3, 3, COUL(255, 230, 120));
-        surf_rect(s, ex + 3, ey, 3, 3, COUL(255, 230, 120));
+        e_rect(s, ex - 6, ey, 3, 3, oeil);
+        e_rect(s, ex + 3, ey, 3, 3, oeil);
     }
-    if (e->affaibli > 0) surf_rect(s, x - 10, e->y + 6, 20, 2, COUL(120, 120, 255));
+    if (e->pv > 0) {                         // v0.42 : la barre de vie
+        int l = e->boss ? 52 : 28;
+        surf_rect(s, x - l / 2 - 1, e->y + 6, l + 2, 5, COUL(8, 4, 14));
+        u16 c = e->pv * 10 > e->pv_max * 5 ? COUL(110, 220, 110) : e->pv * 10 > e->pv_max * 2 ? COUL(250, 200, 70) : COUL(250, 80, 70);
+        surf_rect(s, x - l / 2, e->y + 7, 1 + (l - 1) * e->pv / e->pv_max, 3, c);
+    }
+    if (e->affaibli > 0) surf_rect(s, x - 10, e->y + 12, 20, 2, COUL(120, 120, 255));
 }
 
 static u16 couleur_orbe(Personnage p)
@@ -911,6 +1122,21 @@ static void dessiner_scene(void)
     dessiner_scene_tampon(&tmp);
     DC_FlushRange(tampon_haut, sizeof(tampon_haut));
     dmaCopyWords(3, tampon_haut, ecran_haut.pixels, sizeof(tampon_haut));
+}
+
+// v0.42 : un cercle se referme sur l'endroit où il faut réagir ; il devient doré au bon moment
+static void anneau(Surface *s, int x, int y, int reste, u16 c)
+{
+    static const s8 C[20][2] = { { 20, 0 }, { 19, 6 }, { 16, 12 }, { 12, 16 }, { 6, 19 }, { 0, 20 }, { -6, 19 },
+        { -12, 16 }, { -16, 12 }, { -19, 6 }, { -20, 0 }, { -19, -6 }, { -16, -12 }, { -12, -16 }, { -6, -19 },
+        { 0, -20 }, { 6, -19 }, { 12, -16 }, { 16, -12 }, { 19, -6 } };
+    if (reste > 30 || reste < -5) return;
+    int r = 10 + (reste > 0 ? reste : 0);
+    if (reste <= 4) c = COUL(255, 235, 90);
+    for (int k = 0; k < 20; k++) {
+        int px = x + C[k][0] * r / 20, py = y + C[k][1] * r / 20;
+        if (px > 0 && py > 0 && px < ECRAN_L - 2 && py < ECRAN_H - 2) surf_rect(s, px, py, 2, 2, c);
+    }
 }
 
 static void dessiner_scene_tampon(Surface *s)
@@ -945,6 +1171,29 @@ static void dessiner_scene_tampon(Surface *s)
         disque(s, orbe_x, orbe_y, 7, 7, c);
         disque(s, orbe_x - 2, orbe_y - 2, 3, 3, COUL(255, 255, 255));
     }
+    // v0.42 : les repères de rythme
+    if (phase == P_BOND && sous_t == 1) {
+        Ennemi *e = &E[cible];
+        anneau(s, e->x, e->y - (grand(e->t->forme) ? 46 : 26) - hauteur_vol(e), (rebonds ? 16 : 22) - t, COUL(200, 230, 255));
+    }
+    if (phase == P_ENN_PIQUE) anneau(s, H[cible_h].x + 2, H[cible_h].y - 26, 34 - vitesse * 2 - t, COUL(255, 160, 140));
+    if (phase == P_ENN_ORBE && !orbe_renvoye) anneau(s, H[cible_h].x + 2, H[cible_h].y - 26, orbe_duree - t, COUL(255, 160, 140));
+    if (phase == P_EQUIPE && sous_t == 0) anneau(s, H[receveur].x + 2, H[receveur].y - 28, orbe_duree - t, COUL(200, 230, 255));
+    if (phase == P_ELAN && sous_t == 0 && elan_n < ELAN_COUPS) {
+        anneau(s, H[elan_qui].x + 2, H[elan_qui].y - 28, 26 - t, COUL(255, 200, 120));
+        ui_texte_contour(s, H[elan_qui].x - 2, H[elan_qui].y - 68, LETTRE_HEROS[elan_qui], COUL(255, 240, 160), COUL(20, 10, 20), 2);
+    }
+    if (phase == P_ENN_PLUIE)
+        for (int k = 0; k < nb_pluie; k++) {
+            int reste = pluie[k].t - t;
+            Heros *h = &H[pluie[k].cible];
+            if (pluie[k].fini || reste > 30) continue;
+            anneau(s, h->x + 2, h->y - 26, reste, COUL(210, 150, 255));
+            if (reste >= 0) {
+                disque(s, h->x + 2, h->y - 30 - reste * 5, 6, 9, COUL(60, 20, 90));
+                disque(s, h->x + 1, h->y - 32 - reste * 5, 3, 5, COUL(190, 110, 255));
+            }
+        }
     // aura de charge (Frappe)
     if (phase == P_FRAPPE && sous_t == 1) {
         Heros *h = &H[actif];
@@ -1023,13 +1272,22 @@ static void blesser_ennemi(int i, int base, bool excellent)
 {
     Ennemi *e = &E[i];
     if (e->pv <= 0) return;
-    int d = base - e->t->def + (excellent ? 2 : 0);
+    int def = e->t->def;
+    const char *mot = NULL;
+    // v0.42 : le bond atteint mieux ce qui vole, la frappe brise les cuirasses
+    if (genre_coup == 1 && hauteur_vol(e)) { base = base * 130 / 100; mot = "Bien visé !"; }
+    if (genre_coup == 2 && hauteur_vol(e)) base = base * 75 / 100;
+    if (genre_coup == 2 && cuirasse(e->t->forme)) { base = base * 115 / 100; def = 0; mot = "Cuirasse brisée !"; }
+    int d = base - def + (excellent ? 2 : 0);
+    if (d < base / 6) d = base / 6;
     if (d < 1) d = 1;
     e->pv -= d;
     if (e->pv < 0) e->pv = 0;
     e->touche_t = e->pv <= 0 ? 24 : 12;
     effet_lancer(e->x - 6, e->y - 54 - hauteur_vol(e), -d,
                  excellent ? COUL(255, 230, 90) : COUL(255, 255, 255));
+    if (excellent) etoile(e->x + 8, e->y - 20 - hauteur_vol(e));
+    if (mot && excellent) annoncer(mot, COUL(255, 210, 120), 34);
 }
 
 static void blesser_heros(int i, int base)
@@ -1040,6 +1298,8 @@ static void blesser_heros(int i, int base)
     int d = base - h->s.def / 2 - (h->provoque > 0 ? 2 : 0);
     if (d < 1) d = 1;
     if (bouclier > 0) d = (d + 1) / 2;
+    d = d * (100 - courage * 15) / 100;
+    if (d < 1) d = 1;
     h->pv -= d;
     if (h->pv < 0) h->pv = 0;
     h->touche_t = 20;
@@ -1071,6 +1331,7 @@ static void sauter(int i)
 static void mettre_a_jour_sauts(void)
 {
     bool action_heros = phase == P_BOND || phase == P_FRAPPE || phase == P_OBJET_ANIM;
+    genre_coup = 0;
     for (int i = 0; i < nb_heros; i++) {
         Heros *h = &H[i];
         if (h->saut_t > 0) {
@@ -1101,15 +1362,25 @@ static void lancer_tour_ennemi(int i)
     int choix[4], n = 0;
     for (int k = 0; k < 4; k++) if (e->t->attaques & (1 << k)) choix[n++] = 1 << k;
     attaque_enn = n ? choix[alea(n)] : M_RUEE;
-    cible_h = attaque_enn == M_ONDE ? -1 : cible_ennemie();
+    if (e->boss && !e->rage && e->pv * 10 < e->pv_max * 4) {
+        e->rage = true;
+        attaque_enn = M_PLUIE;
+        annoncer("Il entre en rage !", COUL(255, 90, 80), 70);
+    } else if (e->rage && alea(3) == 0) {
+        attaque_enn = M_PLUIE;
+    }
+    cible_h = attaque_enn == M_ONDE || attaque_enn == M_PLUIE ? -1 : cible_ennemie();
+    nb_pluie = 0;
     for (int k = 0; k < MAX_HEROS; k++) touche_deja[k] = false;
     phase = P_ENN_PREPARE;
     t = 0;
     sous_t = 30 + alea(30) + (e->t->feinte && alea(3) == 0 ? 40 : 0);   // durée de l'élan
-    vitesse = 3 + alea(3) + (e->t->vit > 7 ? 1 : 0);
+    vitesse = 3 + alea(3) + (e->t->vit > 7 ? 1 : 0) + (e->rage ? 1 : 0);
+    if (vitesse > 7) vitesse = 7;
     orbe_x = -40;
     const char *conseil = attaque_enn == M_RUEE ? "Il fonce : saute au bon moment !"
         : attaque_enn == M_PIQUE ? "Il pique : riposte au contact !"
+        : attaque_enn == M_PLUIE ? "Pluie d'ombre : riposte quand le cercle se ferme !"
         : attaque_enn == M_ONDE ? "Une onde : chacun saute quand elle passe !"
         : "Un projectile : renvoie-le à l'arrivée !";
     dessiner_bas(conseil);
@@ -1127,7 +1398,7 @@ static void maj_ennemi(void)
     // chaque héros réagit avec SON bouton : saut (ruée, onde) ou riposte (piqué, projectile)
     for (int i = 0; i < nb_heros; i++)
         if (appui_heros(i) && phase != P_ENN_RETOUR) {
-            if (attaque_enn == M_PIQUE || attaque_enn == M_ORBE) {
+            if (attaque_enn == M_PIQUE || attaque_enn == M_ORBE || attaque_enn == M_PLUIE) {
                 if (H[i].riposte_t == 0 && H[i].pv > 0) H[i].riposte_t = 12;
             } else {
                 sauter(i);
@@ -1145,6 +1416,15 @@ static void maj_ennemi(void)
             if (attaque_enn == M_RUEE) phase = P_ENN_RUEE;
             else if (attaque_enn == M_PIQUE) phase = P_ENN_PIQUE;
             else if (attaque_enn == M_ONDE) { phase = P_ENN_ONDE; onde_x = e->x - 24; }
+            else if (attaque_enn == M_PLUIE) {
+                phase = P_ENN_PLUIE;
+                nb_pluie = 3 + alea(PLUIE_MAX - 2);
+                for (int k = 0; k < nb_pluie; k++) {
+                    pluie[k].cible = cible_ennemie();
+                    pluie[k].t = 36 + k * 30;
+                    pluie[k].fini = false;
+                }
+            }
             else {
                 phase = P_ENN_ORBE;
                 orbe_x0 = e->x - 16; orbe_y0 = e->y - 30 - hauteur_vol(e);
@@ -1164,12 +1444,14 @@ static void maj_ennemi(void)
                     touche_deja[cible_h] = true;
                     blesser_ennemi(actif, 2 + h->s.att / 2, false);
                     etoile(h->x, h->y - 6);
+                    gagner_elan(12);
                     annoncer("Contre !", COUL(140, 230, 255), 40);
                 }
             } else {
                 blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100);
             }
         }
+        genre_coup = 0;
         if (e->x < -30 || e->pv <= 0) { fin_tour_ennemi(); e->x = 290; }
         break;
     }
@@ -1179,17 +1461,18 @@ static void maj_ennemi(void)
         int tx = h->x + 8;
         e->x = e->x0 + (tx - e->x0) * (t < duree ? t : duree) / duree;
         e->y = e->y0 + (h->y - e->y0) * (t < duree ? t : duree) / duree;
-        if (t >= duree - 4 && t <= duree + 4 && !touche_deja[cible_h] && h->pv > 0) {
+        if (t >= duree - 5 && t <= duree + 4 + courage && !touche_deja[cible_h] && h->pv > 0) {
             if (h->riposte_t >= 3) {
                 touche_deja[cible_h] = true;
                 blesser_ennemi(actif, 2 + h->s.att / 2, true);
                 etoile(e->x, e->y - 40);
+                gagner_elan(12);
                 annoncer("Riposte !", COUL(140, 230, 255), 40);
-            } else if (t == duree + 4) {
+            } else if (t == duree + 4 + courage) {
                 blesser_heros(cible_h, e->att * (e->affaibli ? 70 : 100) / 100);
             }
         }
-        if (t > duree + 8) fin_tour_ennemi();
+        if (t > duree + 10) fin_tour_ennemi();
         break;
     }
     case P_ENN_ONDE:
@@ -1201,6 +1484,29 @@ static void maj_ennemi(void)
         }
         if (onde_x < -10) fin_tour_ennemi();
         break;
+    case P_ENN_PLUIE: {
+        bool reste = false;
+        for (int k = 0; k < nb_pluie; k++) {
+            if (pluie[k].fini) continue;
+            reste = true;
+            Heros *h = &H[pluie[k].cible];
+            int d = t - pluie[k].t;
+            if (h->pv <= 0) { pluie[k].fini = true; continue; }
+            if (d >= -5 && d <= 3 && h->riposte_t >= 3) {
+                pluie[k].fini = true;
+                h->riposte_t = 0;
+                blesser_ennemi(actif, 2 + h->s.att / 3, false);
+                etoile(h->x, h->y - 30);
+                gagner_elan(8);
+            } else if (d > 3) {
+                pluie[k].fini = true;
+                touche_deja[pluie[k].cible] = false;
+                blesser_heros(pluie[k].cible, e->att * (e->affaibli ? 50 : 75) / 100);
+            }
+        }
+        if (!reste || e->pv <= 0) fin_tour_ennemi();
+        break;
+    }
     case P_ENN_ORBE: {
         int k = orbe_renvoye ? orbe_duree - t : t;
         if (k < 0) k = 0;
@@ -1212,6 +1518,7 @@ static void maj_ennemi(void)
             && h->pv > 0) {
             orbe_renvoye = true;
             t = 0;
+            gagner_elan(12);
             annoncer("Renvoyé !", COUL(140, 230, 255), 40);
             break;
         }
@@ -1275,9 +1582,13 @@ static void maj_bond(void)
         if (contact && appui_actif()) {
             bool parfait = t >= duree - 2 && t <= duree;
             rebonds++;
-            blesser_ennemi(cible, degats_base(h, 70), parfait);
+            genre_coup = 1;
+            blesser_ennemi(cible, degats_base(h, 72), parfait);
+            genre_coup = 0;
+            gagner_elan(parfait ? 7 : 4);
             etoile(h->x, e->y - 30 - hauteur_vol(e));
-            annoncer(parfait ? "Excellent !" : "Bien !", parfait ? COUL(255, 230, 90) : COUL(255, 255, 255), 30);
+            if (!(parfait && hauteur_vol(e)))
+                annoncer(parfait ? "Excellent !" : "Bien !", parfait ? COUL(255, 230, 90) : COUL(255, 255, 255), 30);
             if (rebonds >= 3 || e->pv <= 0) { sous_t = 2; t = 0; }
             else t = 0;
             break;
@@ -1328,9 +1639,12 @@ static void maj_frappe(void)
             else if (charge > 56) { pct = 60; msg = "Trop chargé…"; c = COUL(255, 140, 120); }
             else if (charge >= 28) { pct = 130; msg = "Bien !"; }
             else { pct = 70; msg = "Trop tôt…"; c = COUL(220, 220, 220); }
+            genre_coup = 2;
             blesser_ennemi(cible, degats_base(h, pct), pct > 200);
+            genre_coup = 0;
+            if (pct > 100) gagner_elan(pct > 200 ? 16 : 8);
             etoile(e->x - 10, e->y - 30);
-            annoncer(msg, c, 30);
+            if (!(pct > 200 && cuirasse(e->t->forme))) annoncer(msg, c, 30);
             sous_t = 2; t = 0;
         }
         break;
@@ -1415,6 +1729,7 @@ static void maj_equipe(void)
         bool reussi = fenetre && appui_heros(receveur);
         if (reussi) {
             passes_ok++;
+            gagner_elan(3);
             passes++;
             sauter(receveur);
             etoile(H[receveur].x, H[receveur].y - 44);
@@ -1437,6 +1752,50 @@ static void maj_equipe(void)
         if (t >= 16) { finir_equipe(); sous_t = 2; t = 0; orbe_x = -40; }
     } else if (t > 40) {
         magie_finir(H[actif].p);
+        dessiner_bas(NULL);
+        tour_suivant();
+    }
+}
+
+// v0.42 : l'assaut de l'Élan : les lettres défilent, chaque héros frappe à son tour
+static void elan_suivant(void)
+{
+    int l[MAX_HEROS], n = 0;
+    for (int i = 0; i < nb_heros; i++) if (H[i].pv > 0 && (i != elan_qui || nb_heros == 1)) l[n++] = i;
+    if (n) elan_qui = l[alea(n)];
+    t = 0;
+}
+
+static void maj_elan(void)
+{
+    Heros *h = &H[elan_qui];
+    if (sous_t == 0) {
+        bool appui = false;
+        for (int i = 0; i < nb_heros; i++) if (i == elan_qui && appui_heros(i)) appui = true;
+        if (appui && t >= 26 - 7) {
+            int att = 0;
+            for (int i = 0; i < nb_heros; i++) att += H[i].s.att;
+            elan_ok++;
+            for (int i = 0; i < nb_enn; i++) blesser_ennemi(i, att * 55 / 100 / nb_heros * 2, elan_ok >= 4);
+            etoile(h->x + 20, h->y - 30);
+            sous_t = 1; t = 0;
+        } else if (t > 32) {
+            sous_t = 1; t = 20;                 // raté : au suivant
+        }
+    } else if (sous_t == 1) {
+        if (t < 8) h->x += 12;
+        else h->x += (h->x0 - h->x) / 3;
+        if (t > 20) {
+            h->x = h->x0;
+            elan_n++;
+            if (elan_n >= ELAN_COUPS || tous_ennemis_ko()) {
+                char m[40];
+                snprintf(m, sizeof(m), "Élan : %d sur %d !", elan_ok, ELAN_COUPS);
+                annoncer(m, COUL(255, 220, 120), 50);
+                sous_t = 2; t = 0;
+            } else { sous_t = 0; elan_suivant(); }
+        }
+    } else if (t > 40) {
         dessiner_bas(NULL);
         tour_suivant();
     }
@@ -1477,8 +1836,12 @@ static void distribuer_recompenses(void)
     }
     for (int i = 0; i < nb_heros; i++) {
         if (H[i].pv <= 0) H[i].pv = 1;
+        H[i].pv += H[i].s.pv_max * 15 / 100;      // v0.42 : on reprend son souffle après une victoire
+        H[i].pm += (H[i].s.pm_max + 6) / 7;
         equipe_regler(H[i].p, H[i].pv, H[i].pm);
     }
+    courage = 0;
+    courage_groupe[0] = 0;
 }
 
 // v0.25 : le combat scripté de fin de chapitre (Nox) : son issue est fixée par l'histoire.
@@ -1532,7 +1895,11 @@ static void tour_suivant(void)
         ui_texte_contour_centre(s, 128, 180, "(touche l'écran)", UI_TEXTE_DOUX, COUL(10, 8, 18), 1);
         return;
     }
-    if (tous_heros_ko()) { phase = P_FIN; resultat = COMBAT_DEFAITE; return; }
+    if (tous_heros_ko()) {
+        if (courage < 3) courage++;             // v0.42 : la prochaine tentative sera plus douce
+        snprintf(courage_groupe, sizeof(courage_groupe), "%s", groupe_demande);
+        phase = P_FIN; resultat = COMBAT_DEFAITE; return;
+    }
     for (int essai = 0; essai < nb_ordre * 2; essai++) {
         tour++;
         if (tour >= nb_ordre) {
@@ -1571,6 +1938,8 @@ void combat_demarrer(void)
         nb_heros = 1;
     }
     nb_enn = 0;
+    elan = 0;
+    if (strcmp(courage_groupe, groupe_demande)) courage = 0;
     fuite_possible = true;
     const Groupe *g = NULL;
     for (int i = 0; i < NB_GROUPES; i++)
@@ -1585,6 +1954,11 @@ void combat_demarrer(void)
             e->att = e->t->att;
         }
         fuite_possible = !g->boss;
+        if (g->boss) {
+            int gros = 0;
+            for (int k = 1; k < nb_enn; k++) if (E[k].pv > E[gros].pv) gros = k;
+            E[gros].boss = true;
+        }
         combat_scripte = !strcmp(g->id, "nox_final") || !strcmp(g->id, "chaos_d4")   // v0.34 : Chaos contrôlé
                          || !strcmp(g->id, "chaos_d5");
         tours_scriptes = 0;
@@ -1612,6 +1986,7 @@ void combat_demarrer(void)
     carte_remplir_damier(T_ARENE_1, T_ARENE_2);
     calculer_ordre();
     tour_suivant();
+    if (courage) annoncer("L'équipe reprend courage !", COUL(255, 220, 140), 80);
     dessiner_scene();
 }
 
@@ -1641,6 +2016,13 @@ static void commencer_action(void)
         annoncer("Appuie quand il retombe sur l'ennemi !", COUL(255, 240, 200), 50);
     } else if (action == ACT_FRAPPE) {
         phase = P_FRAPPE;
+    } else if (action == ACT_ELAN) {
+        phase = P_ELAN;
+        elan = 0;
+        elan_n = elan_ok = 0;
+        elan_qui = actif;
+        elan_suivant();
+        annoncer("L'Élan ! Suis les lettres !", COUL(255, 220, 120), 40);
     } else if (action == ACT_EQUIPE) {
         phase = P_EQUIPE;
         passes = passes_ok = 0;
@@ -1652,6 +2034,13 @@ static void commencer_action(void)
     dessiner_bas(NULL);
 }
 
+static int seul_ennemi(void)
+{
+    int n = 0, qui = -1;
+    for (int i = 0; i < nb_enn; i++) if (E[i].pv > 0) { n++; qui = i; }
+    return n == 1 ? qui : -1;
+}
+
 ResultatCombat combat_maj(void)
 {
     t++;
@@ -1660,20 +2049,27 @@ ResultatCombat combat_maj(void)
     case P_MENU: {
         int c = -1;
         if (entrees.touche)
-            for (int i = 0; i < 5; i++) if (bouton_touche(&B_ACT[i], entrees.tx, entrees.ty)) c = i;
+            for (int i = 0; i < 6; i++) if (bouton_touche(&B_ACT[i], entrees.tx, entrees.ty)) c = i;
         if (entrees.appuis & KEY_A) c = 0;
         if (entrees.appuis & KEY_Y) c = 1;
+        if (entrees.appuis & KEY_X) c = 2;
+        if (entrees.appuis & (KEY_L | KEY_R)) c = 5;
+        if (c == 5) {
+            if (elan < ELAN_MAX) { if (entrees.touche) annoncer("L'Élan n'est pas plein", COUL(220, 220, 220), 50); c = -1; }
+            else { action = ACT_ELAN; cible = 0; commencer_action(); break; }
+        }
         if (c == 0 || c == 1) {
             action = c == 0 ? ACT_BOND : ACT_FRAPPE;
-            phase = P_CIBLE;
-            dessiner_bas("Quel ennemi ?");
+            if (seul_ennemi() >= 0) { cible = seul_ennemi(); commencer_action(); }   // v0.42 : pas de question inutile
+            else { phase = P_CIBLE; dessiner_bas("Quel ennemi ?"); }
         } else if (c == 2) {
             const Sort *so = equipe_sort(H[actif].p);
             if (!so) annoncer("Pas d'attaque d'équipe", COUL(220, 220, 220), 60);
             else if (H[actif].pm < so->cout) annoncer("Pas assez de PE", COUL(220, 220, 220), 60);
             else {
                 action = ACT_EQUIPE;
-                if (so->effet == SORT_DEGATS) { phase = P_CIBLE; dessiner_bas("Quel ennemi ?"); }
+                if (so->effet == SORT_DEGATS && seul_ennemi() >= 0) { H[actif].pm -= so->cout; cible = seul_ennemi(); commencer_action(); }
+                else if (so->effet == SORT_DEGATS) { phase = P_CIBLE; dessiner_bas("Quel ennemi ?"); }
                 else if (so->effet == SORT_SOIN_ALLIE) { phase = P_ALLIE; dessiner_bas("Qui soigner en priorité ?"); }
                 else { H[actif].pm -= so->cout; cible = 0; commencer_action(); }
             }
@@ -1740,12 +2136,14 @@ ResultatCombat combat_maj(void)
     case P_BOND: maj_bond(); break;
     case P_FRAPPE: maj_frappe(); break;
     case P_EQUIPE: maj_equipe(); break;
+    case P_ELAN: maj_elan(); break;
     case P_OBJET_ANIM:
         H[actif].saut_h = t < 10 ? t * 2 : t < 20 ? (20 - t) * 2 : 0;
         if (t == 12) utiliser_objet_combat();
         if (t > 40) { H[actif].saut_h = 0; dessiner_bas(NULL); tour_suivant(); }
         break;
     case P_ENN_PREPARE: case P_ENN_RUEE: case P_ENN_PIQUE: case P_ENN_ONDE: case P_ENN_ORBE:
+    case P_ENN_PLUIE:
     case P_ENN_RETOUR:
         maj_ennemi();
         break;
@@ -1780,4 +2178,18 @@ void combat_redessiner(void)
 {
     if (phase == P_MENU) aller_menu_heros(actif);
     else dessiner_bas(NULL);
+}
+
+int combat_apparence(const char *groupe)
+{
+    for (int i = 0; i < NB_GROUPES; i++) {
+        if (strcmp(GROUPES[i].id, groupe)) continue;
+        if (GROUPES[i].boss) return S16_BOSS;
+        int f = type_ennemi(GROUPES[i].membres[0])->forme;
+        if (f == 1 || f == 8 || f == 19 || f == 27) return S16_AILE;
+        if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
+        if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23) return S16_ARMURE;
+        return S16_OMBRE;
+    }
+    return S16_OMBRE;
 }

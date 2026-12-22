@@ -22,7 +22,7 @@ si cible_canaux tuile 22 17 =
 si cible_canaux tuile 20 18 =
 si cible_canaux tuile 21 18 =
 si cible_canaux tuile 22 18 =
-pnj ilian P_HABITANT 12 15 haut parler rf_passeur
+pnj ilian P_HOMME 12 15 haut parler rf_passeur
 examiner 1 15 rf_plaque_canaux
 panneau 2 16 rf_prisme
 coffre canaux_ile 28 2 rf_coffre_canaux Plume de vent
@@ -30,6 +30,7 @@ coffre canaux_sud 3 19 rf_coffre_canaux_2 Thé d'argent
 examiner 27 15 rf_eclat_4
 rencontre 8 17 eclats
 rencontre 16 4 ville
+si_pas sv_noam_silence souvenir noam_silence 17 19
 
 == grille
 ,,,,,,,,,,,,,,,,,,,,~~~,,,,,,,

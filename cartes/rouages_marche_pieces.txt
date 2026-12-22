@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 3 — Marché aux pièces : 6. Le Marché aux pièces
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Marché aux pièces ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; trois bassins
 lieu: Rouages — Marché aux pièces
 theme rouages
+teinte 93 92 100
 exterieur
 ambiance poussiere
 entree place 13 16 haut
 sortie 12 17 rouages_place marche_pieces
 sortie 13 17 rouages_place marche_pieces
-pnj marchand P_HABITANT 12 11 haut parler rg_marchand
+pnj marchand P_HOMME 12 11 haut parler rg_marchand
 panneau 12 9 rg_etal
-pnj enfant P_HABITANT 17 13 gauche parler rg_enfant
+pnj enfant P_ENFANT 17 13 gauche parler rg_enfant
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~,Aa,,.f,~~~~
-~~~~.,,,f,<,fl,n,,,,,,<~~~
-~~~l,h,.,,,,,,,nA<,,h,,~~~
-~~,,,,,,.n,l,,,.,<,,,,,n~~
-~~,<,,,,,,,,a,.,,,f,,,a,~~
-~~n,.,,,,,,,,,,.,,,f,,,l~~
-~~~,,,,.},,,}:,,}fA,,<,,<~
-~~~,,,,,,,,,::,l,.,.,,,,~~
-~~~l<,,,,,f,::,,a,,n,,,~~~
-~~~~f,,.,A,,::,,,,,,,<~~~~
-~~~~~~.,,,.,::,,,,,,,~~~~~
-~~~~~~~~,,,,::,,,,,,~~~~~~
-~~~~~~~~~~,,::,n,,,~~~~~~~
-~~~~~~~~~~~,::,,,,l~~~~~~~
+~~~~~,~~~~~~~~~,,,~~~~~~~~
+~~~~,,,,a~~~a,,,,,,,f,~~~~
+~~aa.,,a,,<,,,,,,,,,,,<~~~
+~~,,,h,,,,,,,,,,,<,,h,,~~~
+~~,,,,,,,,~~~,,,,<,,,,,.~~
+~~,<,.f,,~~~~~,,,,fa,a,,~~
+~~,,.,,,,,~::,,.,,,A,,,,~~
+~~~~~,,.},,:},,,}f,,,<,,<~
+~~~,,,,,,,,::,,,,.,,,,,,~~
+~~,,<,,,~~~::,,,,,,,,,,~~~
+~~~~f,,~~~~:::,,,,,,,<~~~~
+~~~,A,,,~~~,::,,,,,,,~~~~~
+~~~~A,,,,,,,::,,,,,,,.~~~~
+~~~~.,,,.,,,::,,~~,,,~~~~~
+~~~~~,,,,,~,:::,~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

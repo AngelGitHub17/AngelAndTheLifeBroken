@@ -19,6 +19,7 @@ sortie 13 17 labo3_cristaux hall
 sortie 14 17 labo3_cristaux hall
 panneau 4 4 l3_hall_foyer
 rencontre 20 10 l3_braises
+si_pas sv_elior_defi souvenir elior_defi 24 10
 
 == grille
 #############,,#############

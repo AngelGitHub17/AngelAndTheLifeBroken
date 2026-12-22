@@ -7,7 +7,7 @@ ambiance poussiere
 au_chargement vr_archives_ev
 entree dehors 10 12 haut
 sortie 10 13 remparts_ruelles archives
-pnj archiviste P_HABITANT 10 4 bas parler vr_archiviste
+pnj archiviste P_ANCIEN 10 4 bas parler vr_archiviste
 panneau 9 4 vr_livre_egide
 panneau 3 5 vr_livre_gardiens
 panneau 12 8 vr_livre_siege

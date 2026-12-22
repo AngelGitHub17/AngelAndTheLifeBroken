@@ -1,8 +1,10 @@
 # Château de Nox — Bibliothèque noire : 16. La Bibliothèque noire
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Bibliothèque noire ; 12 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; verger
 lieu: Château — Bibliothèque noire
 theme chateau
+teinte 100 92 100
 ambiance poussiere
 au_chargement nx_arr_bibliotheque
 entree salle_echos 12 16 haut
@@ -16,19 +18,19 @@ coffre ch_biblio1 22 15 nx_coffre_plume Plume de vent
 == grille
 ########################
 ########################
+#,,pp,;.,;};,,,,,,,.,.,#
+#,,,,,,,,,,;,,,,,,,,,,,#
+#,eeeeeeee,,,,eeeeeeee,#
 #,,,,,,,,,,,,,,,,,,,,,,#
+##,,,,p,,p,,p,,p,,,.,,##
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,eeeeeeee,,p,eeeeeeee,#
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,p,,p,,p,,p,,,..,,#
 #,,,,,,,,,,,,,,,,,,,,,,#
 #,eeeeeeee,,,,eeeeeeee,#
 #,,,,,,,,,,,,,,,,,,,,,,#
-#,,;,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,#
-#,eeeeeeee,,,,eeeeeeee,#
-#,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,p,,,;,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,#
-#,eeeeeeee,,,,eeeeeeee,#
-#,,,,,,,,,,,,,,,,,,,,,,#
-#,;,,,,,,,,,,,|,,,,,,,,#
-#,,,,,,,;,,,,,,,,p,,,,c#
-#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,|,,,,,,,,#
+#,,,,,,,,,,,,,,,.f,,,,c#
+#,p,,p,,,,,,,,,,,,,,,,,#
 ###########,,###########

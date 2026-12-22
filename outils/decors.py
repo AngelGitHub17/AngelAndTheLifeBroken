@@ -95,6 +95,8 @@ R = {
     "neige": [(120, 140, 170), (170, 188, 214), (208, 222, 240), (234, 242, 250), (255, 255, 255)],
     "glace": [(40, 80, 130), (80, 140, 200), (140, 196, 232), (196, 228, 248), (228, 246, 255)],
     # v0.41 : chapitre 3, les Canyons Rouges
+    # v0.43 : chapitre 3, la Geôle d'Obsidienne
+    "obsidienne": [(18, 14, 32), (40, 34, 66), (66, 57, 102), (96, 85, 138), (138, 126, 180), (194, 184, 228)],
     "canyon": [(74, 24, 24), (122, 42, 34), (168, 66, 46), (204, 98, 62), (232, 140, 92), (248, 184, 136)],
 }
 ANIMEES = {"flamme": "flamme", "barriere": "barriere", "rune": "rune", "cristal": "cristal",
@@ -257,6 +259,43 @@ NOMS = [
     "D_ETAL_M",
     "D_CHARIOT_M",
     "D_OS_M",
+    # v0.43 : la Geôle d'Obsidienne (thème « geole »)
+    "P_SOL_1", "P_SOL_2", "P_FISSURE", "P_ALLEE", "P_PONT", "P_PONT_V", "P_PONT_LH", "P_PONT_LV", "P_VIDE_1", "P_VIDE_2", "P_BORD", "P_COLONNE", "P_ECLATS", "P_BLOC_BRISE", "P_LANTERNE", "P_SOCLE", "P_SERRURE", "P_CHAINES", "P_CAGE", "P_FERS", "P_STATUE", "P_VIOLET", "P_STELE", "P_CELLULE", "P_OEIL", "P_REGARD", "P_MUR_FACE", "P_MUR_DESSUS", "P_DAMIER", "P_BLOC", "P_MARQUE", "P_MARQUE_PLEINE", "P_VENT_N", "P_VENT_S", "P_VENT_E", "P_VENT_O",
+    # v0.42 : bords arrondis (RV : terre / vide, RC : chemin, RM : sol dallé / vide)
+    "K_RV_HG", "K_RV_HD", "K_RV_BG", "K_RV_BD",
+    "K_RC_HG", "K_RC_HD", "K_RC_BG", "K_RC_BD",
+    "J_RV_HG", "J_RV_HD", "J_RV_BG", "J_RV_BD",
+    "J_RC_HG", "J_RC_HD", "J_RC_BG", "J_RC_BD",
+    "X_RV_HG", "X_RV_HD", "X_RV_BG", "X_RV_BD",
+    "X_RC_HG", "X_RC_HD", "X_RC_BG", "X_RC_BD",
+    "X_RM_HG", "X_RM_HD", "X_RM_BG", "X_RM_BD",
+    "G_RV_HG", "G_RV_HD", "G_RV_BG", "G_RV_BD",
+    "G_RC_HG", "G_RC_HD", "G_RC_BG", "G_RC_BD",
+    "G_RM_HG", "G_RM_HD", "G_RM_BG", "G_RM_BD",
+    "U_RV_HG", "U_RV_HD", "U_RV_BG", "U_RV_BD",
+    "U_RC_HG", "U_RC_HD", "U_RC_BG", "U_RC_BD",
+    "U_RM_HG", "U_RM_HD", "U_RM_BG", "U_RM_BD",
+    "Q_RV_HG", "Q_RV_HD", "Q_RV_BG", "Q_RV_BD",
+    "Q_RC_HG", "Q_RC_HD", "Q_RC_BG", "Q_RC_BD",
+    "Q_RM_HG", "Q_RM_HD", "Q_RM_BG", "Q_RM_BD",
+    "W_RV_HG", "W_RV_HD", "W_RV_BG", "W_RV_BD",
+    "W_RC_HG", "W_RC_HD", "W_RC_BG", "W_RC_BD",
+    "W_RM_HG", "W_RM_HD", "W_RM_BG", "W_RM_BD",
+    "H_RV_HG", "H_RV_HD", "H_RV_BG", "H_RV_BD",
+    "H_RC_HG", "H_RC_HD", "H_RC_BG", "H_RC_BD",
+    "H_RM_HG", "H_RM_HD", "H_RM_BG", "H_RM_BD",
+    "L_RV_HG", "L_RV_HD", "L_RV_BG", "L_RV_BD",
+    "L_RC_HG", "L_RC_HD", "L_RC_BG", "L_RC_BD",
+    "L_RM_HG", "L_RM_HD", "L_RM_BG", "L_RM_BD",
+    "I_RV_HG", "I_RV_HD", "I_RV_BG", "I_RV_BD",
+    "I_RC_HG", "I_RC_HD", "I_RC_BG", "I_RC_BD",
+    "I_RM_HG", "I_RM_HD", "I_RM_BG", "I_RM_BD",
+    "D_RV_HG", "D_RV_HD", "D_RV_BG", "D_RV_BD",
+    "D_RC_HG", "D_RC_HD", "D_RC_BG", "D_RC_BD",
+    "D_RM_HG", "D_RM_HD", "D_RM_BG", "D_RM_BD",
+    "P_RV_HG", "P_RV_HD", "P_RV_BG", "P_RV_BD",
+    "P_RC_HG", "P_RC_HD", "P_RC_BG", "P_RC_BD",
+    "P_RM_HG", "P_RM_HD", "P_RM_BG", "P_RM_BD",
 ]
 
 
@@ -2233,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_"}
 
 
 # ---------------------------------------------------------------------------
@@ -5641,6 +5680,248 @@ def ponts_derives(tuiles, base, nom_v=None):
     tuiles[base + "_LV"] = pont_tourne(pont_large(h))
 
 
+# ---------------------------------------------------------------------------
+# v0.43 : la Geôle d'Obsidienne (verre noir poli, lueurs violettes, chaînes)
+# ---------------------------------------------------------------------------
+def p_sol(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            joint = x in (0,) or y in (0,)
+            reflet = (x + y + graine * 5) % 16 in (5, 6)
+            t.met(x, y, "obsidienne", 1 if joint else 3 if reflet and 2 < x < 13 and 2 < y < 13 else 2)
+    if graine:
+        for (x, y) in ((4, 11), (5, 10), (6, 10), (11, 4)): t.met(x, y, "obsidienne", 4)
+    return t
+
+
+def p_fissure():
+    t = p_sol(0)
+    for (x, y) in ((2, 3), (3, 4), (4, 4), (5, 5), (6, 6), (6, 7), (7, 8), (8, 8), (9, 9), (10, 11), (11, 12), (8, 6), (9, 5), (10, 4)):
+        t.met(x, y, "obsidienne", 0); t.met(x + 1, y, "obsidienne", 4)
+    return t
+
+
+def p_allee():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "obsidienne", 2 if x % 8 == 0 or y % 8 == 0 else 3 if (x // 8 + y // 8) % 2 else 4)
+    return t
+
+
+def p_vide(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (x * 7 + y * 13 + graine * 29 + x * y) % 37
+            t.met(x, y, "ombre" if v < 2 + graine * 3 else "obsidienne", 1 if v < 2 + graine * 3 else 0)
+    return t
+
+
+def p_bord():
+    t = p_vide(0)
+    for x in range(16):
+        bas = 7 + (x * 7 + x // 3) % 5
+        t.rect(x, 0, x, bas, "obsidienne", 1)
+        if x % 4 == 1: t.rect(x, 2, x, bas - 2, "obsidienne", 3)
+    t.rect(0, 0, 15, 0, "obsidienne", 5); t.rect(0, 1, 15, 1, "obsidienne", 3)
+    return t
+
+
+def p_pont():
+    t = p_vide(0)
+    t.rect(0, 4, 15, 11, "fer", 2)
+    for x in range(0, 16, 4):
+        t.rect(x, 4, x, 11, "fer", 0); t.rect(x + 2, 6, x + 2, 9, "fer", 1)
+    t.rect(0, 3, 15, 3, "fer", 4); t.rect(0, 12, 15, 12, "fer", 3)
+    return t
+
+
+def p_socle_bas(t):
+    t.rect(3, 14, 12, 15, "obsidienne", 0)
+
+
+def p_colonne(fond):
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(4, 1, 11, 14, "obsidienne", 3); t.rect(5, 1, 6, 14, "obsidienne", 5); t.rect(10, 1, 11, 14, "obsidienne", 1)
+    t.rect(3, 0, 12, 2, "obsidienne", 4); t.rect(3, 12, 12, 14, "obsidienne", 4); t.rect(3, 0, 12, 0, "obsidienne", 5)
+    t.rect(8, 5, 8, 9, "ombre", 4)
+    return t
+
+
+def p_eclats(fond):
+    t = fond.copie()
+    for (x, h, c) in ((4, 5, 4), (7, 9, 5), (10, 6, 4), (12, 3, 3)):
+        for k in range(h):
+            t.rect(x - (0 if k > h - 3 else 1), 14 - k, x, 14 - k, "obsidienne", c)
+            t.met(x + 1, 14 - k, "obsidienne", 1)
+    return t
+
+
+def p_bloc_brise(fond):
+    t = fond.copie()
+    for y in range(6, 15):
+        w = 5 if y > 9 else 3
+        t.rect(8 - w, y, 7 + w, y, "obsidienne", 3)
+        t.met(7 + w, y, "obsidienne", 1); t.met(8 - w, y, "obsidienne", 5)
+    t.rect(5, 6, 10, 6, "obsidienne", 5); t.rect(3, 10, 12, 10, "obsidienne", 4); p_socle_bas(t)
+    return t
+
+
+def p_lanterne(fond):
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(7, 8, 8, 14, "fer", 2); t.rect(5, 1, 10, 8, "fer", 1); t.rect(6, 2, 9, 7, "barriere", 3); t.rect(7, 3, 8, 6, "barriere", 5)
+    t.rect(5, 0, 10, 0, "fer", 3)
+    return t
+
+
+def p_socle(fond):
+    t = fond.copie()
+    t.rect(2, 10, 13, 15, "obsidienne", 3); t.rect(2, 10, 13, 10, "obsidienne", 5); t.rect(2, 15, 13, 15, "obsidienne", 0)
+    t.rect(4, 6, 11, 9, "obsidienne", 4); t.rect(4, 6, 11, 6, "obsidienne", 5); t.rect(6, 7, 9, 8, "barriere", 4)
+    return t
+
+
+def p_serrure(fond):
+    t = fond.copie()
+    t.rect(2, 1, 13, 14, "fer", 1); t.rect(3, 2, 12, 13, "fer", 3); t.rect(3, 2, 12, 2, "fer", 4)
+    t.rect(6, 5, 9, 8, "barriere", 4); t.rect(7, 8, 8, 11, "barriere", 5)
+    return t
+
+
+def p_chaines(fond):
+    t = fond.copie()
+    for x in (3, 8, 12):
+        for y in range(0, 14 if x == 8 else 10):
+            t.met(x, y, "fer", 4 if y % 3 else 1); t.met(x + 1, y, "fer", 2 if y % 3 else 0)
+    t.rect(6, 12, 11, 14, "fer", 3); t.rect(7, 13, 10, 13, "fer", 0)
+    return t
+
+
+def p_cage(fond):
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(2, 2, 13, 14, "obsidienne", 0)
+    for x in (2, 5, 8, 11, 13): t.rect(x, 2, x, 14, "fer", 3)
+    t.rect(2, 1, 13, 2, "fer", 4); t.rect(2, 13, 13, 14, "fer", 2)
+    return t
+
+
+def p_fers(fond):
+    t = fond.copie()
+    for (cx, cy) in ((5, 7), (10, 10)):
+        for k in range(12):
+            import math as M
+            t.met(round(cx + 2.6 * M.cos(k * .52)), round(cy + 2.2 * M.sin(k * .52)), "fer", 4 if k > 6 else 2)
+    t.met(7, 9, "fer", 3); t.met(8, 9, "fer", 3)
+    return t
+
+
+def p_statue(fond):
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(4, 11, 11, 14, "obsidienne", 3); t.rect(4, 11, 11, 11, "obsidienne", 5)
+    t.rect(5, 5, 10, 10, "obsidienne", 4); t.rect(10, 5, 10, 10, "obsidienne", 1); t.rect(6, 1, 9, 5, "obsidienne", 4)
+    t.rect(7, 3, 8, 3, "barriere", 4)
+    t.rect(3, 4, 4, 9, "obsidienne", 3); t.rect(11, 4, 12, 9, "obsidienne", 2)
+    return t
+
+
+def p_stele(fond):
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(3, 2, 12, 14, "obsidienne", 3); t.rect(3, 2, 12, 2, "obsidienne", 5); t.rect(12, 3, 12, 14, "obsidienne", 1)
+    for (y, a, b) in ((5, 5, 10), (7, 5, 8), (9, 5, 10), (11, 6, 9)): t.rect(a, y, b, y, "rune", 1)
+    return t
+
+
+def p_cellule():
+    t = Tuile(); t.rect(0, 0, 15, 15, "obsidienne", 0)
+    for x in (1, 4, 7, 10, 13): t.rect(x, 0, x + 1, 15, "fer", 2); t.rect(x, 0, x, 15, "fer", 4)
+    t.rect(0, 0, 15, 1, "obsidienne", 3); t.rect(0, 7, 15, 8, "fer", 1); t.rect(6, 6, 9, 10, "fer", 3); t.met(7, 8, "obsidienne", 0)
+    return t
+
+
+def p_oeil(fond):
+    """Un œil de surveillance : un globe posé sur un pied."""
+    t = fond.copie(); p_socle_bas(t)
+    t.rect(6, 11, 9, 14, "fer", 2)
+    for y in range(1, 12):
+        for x in range(2, 14):
+            d = ((x - 7.5) ** 2 + (y - 6) ** 2) ** .5
+            if d < 5.6: t.met(x, y, "draps" if d > 3 else "barriere" if d > 1.4 else "noir", 3 if d > 3 else 3 if d > 1.4 else 0)
+            elif d < 6.2: t.met(x, y, "obsidienne", 0)
+    return t
+
+
+def p_regard(fond):
+    """Une dalle balayée par un œil : lueur violette bien visible."""
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 2 == 0 or (x // 4 + y // 4) % 2 == 0: t.met(x, y, "barriere", 1 if (x + y) % 4 else 2)
+    return t
+
+
+def p_mur_face():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            dec = 8 if (y // 8) % 2 else 0
+            j = y % 8 == 7 or (x + dec) % 16 == 15
+            t.met(x, y, "obsidienne", 0 if j else 4 if y % 8 == 0 else 3 if (x + dec) % 16 < 3 else 2)
+    t.rect(0, 14, 15, 15, "obsidienne", 0)
+    return t
+
+
+def p_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "obsidienne", 1 if (x * 5 + y * 3) % 23 else 2)
+    return t
+
+
+def p_damier():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "obsidienne", (4 if (x // 8 + y // 8) % 2 else 1) - (1 if x % 8 == 7 and (x // 8 + y // 8) % 2 else 0))
+    return t
+
+
+def p_bloc(fond):
+    t = fond.copie()
+    t.rect(1, 2, 14, 14, "obsidienne", 4); t.rect(1, 2, 14, 3, "obsidienne", 5); t.rect(13, 3, 14, 14, "obsidienne", 2); t.rect(1, 13, 14, 14, "obsidienne", 1)
+    t.rect(5, 6, 10, 10, "ombre", 3); t.rect(6, 7, 9, 9, "ombre", 4)
+    return t
+
+
+def p_marque(fond, plein):
+    t = fond.copie()
+    for (a, b, c, d) in ((2, 2, 13, 3), (2, 12, 13, 13), (2, 2, 3, 13), (12, 2, 13, 13)): t.rect(a, b, c, d, "barriere", 4 if plein else 1)
+    if plein:
+        b = p_bloc(fond)
+        for y in range(4, 12):
+            for x in range(4, 12): t.p[y][x] = b.p[y][x]
+    return t
+
+
+def coin_rond(t, vide, coin, r=6):
+    """v0.42 : la même tuile avec un coin arrondi qui laisse voir `vide`."""
+    v = t.copie()
+    for y in range(16):
+        for x in range(16):
+            a = x if "G" in coin else 15 - x
+            b = y if "H" in coin else 15 - y
+            if a < r and b < r:
+                d = ((r - .5 - a) ** 2 + (r - .5 - b) ** 2) ** .5
+                if d > r - .2: v.p[y][x] = vide.p[y][x]
+                elif d > r - 1.3: v.decaler(x, y, -1)
+    return v
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER')}
+
+
 def main():
     H = [herbe(1), herbe(2), herbe(3), herbe(4)]
     S = [paves(11), paves(12), paves(13)]
@@ -6066,6 +6347,27 @@ def main():
     tuiles["PONT_LV"] = pont_tourne(pont_large(tuiles["PONT_H"]))
     for base in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT"):
         ponts_derives(tuiles, base)
+    # v0.43 : la Geôle d'Obsidienne
+    PS = p_sol(0)
+    tuiles["P_SOL_1"], tuiles["P_SOL_2"], tuiles["P_FISSURE"], tuiles["P_ALLEE"] = PS, p_sol(1), p_fissure(), p_allee()
+    tuiles["P_VIDE_1"], tuiles["P_VIDE_2"], tuiles["P_BORD"], tuiles["P_PONT"] = p_vide(0), p_vide(1), p_bord(), p_pont()
+    ponts_derives(tuiles, "P_PONT")
+    for nom, f in (("COLONNE", p_colonne), ("ECLATS", p_eclats), ("BLOC_BRISE", p_bloc_brise), ("LANTERNE", p_lanterne),
+                   ("SOCLE", p_socle), ("SERRURE", p_serrure), ("CHAINES", p_chaines), ("CAGE", p_cage), ("FERS", p_fers),
+                   ("STATUE", p_statue), ("STELE", p_stele), ("OEIL", p_oeil), ("REGARD", p_regard), ("BLOC", p_bloc)):
+        tuiles["P_" + nom] = f(PS)
+    tuiles["P_VIOLET"] = sur_sol(tuiles["D_VIOLET"], DS, PS)
+    tuiles["P_CELLULE"], tuiles["P_MUR_FACE"], tuiles["P_MUR_DESSUS"], tuiles["P_DAMIER"] = p_cellule(), p_mur_face(), p_mur_dessus(), p_damier()
+    tuiles["P_MARQUE"], tuiles["P_MARQUE_PLEINE"] = p_marque(PS, False), p_marque(PS, True)
+    for sens in "NSEO":
+        v = d_vent(sens); r = d_ravin(0); f = p_vide(0)
+        tuiles["P_VENT_" + sens] = sur_sol(v, r, f)
+    # v0.42 : coins arrondis
+    for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():
+        for c in ("HG", "HD", "BG", "BD"):
+            tuiles["%s_RV_%s" % (pre, c)] = coin_rond(tuiles[pre + "_" + sol_], tuiles[pre + "_" + vide_], c, 7 if "H" in c else 5)
+            tuiles["%s_RC_%s" % (pre, c)] = coin_rond(tuiles[pre + "_" + chemin_], tuiles[pre + "_" + sol_], c, 7)
+            if dalle_: tuiles["%s_RM_%s" % (pre, c)] = coin_rond(tuiles[pre + "_" + dalle_], tuiles[pre + "_" + vide_], c, 7 if "H" in c else 5)
 
     # v0.23 : banques de tuiles par thème. Les tuiles propres à un thème partagent
     # les mêmes cases de la mémoire vidéo ; le jeu charge la banque du lieu.

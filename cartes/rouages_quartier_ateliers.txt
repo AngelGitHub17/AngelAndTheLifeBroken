@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Quartier des ateliers : 5. Le Quartier des ateliers
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Quartier des ateliers ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; bosquet, portique
 lieu: Rouages — Quartier des ateliers
 theme rouages
+teinte 100 94 100
 exterieur
 ambiance poussiere
 entree place 26 9 gauche
@@ -14,25 +16,26 @@ sortie 13 0 rouages_atelier_opaline quartier_ateliers
 entree depot_automates 1 9 droite
 sortie 0 8 rouages_depot_automates quartier_ateliers
 sortie 0 9 rouages_depot_automates quartier_ateliers
-pnj horloger P_HABITANT 15 9 bas parler rg_horloger
-pnj apprenti P_HABITANT 9 10 droite parler rg_apprenti
+pnj horloger P_HOMME 15 9 bas parler rg_horloger
+pnj apprenti P_ENFANT 9 10 droite parler rg_apprenti
+si_pas sv_chaos_nox souvenir chaos_nox 11 2
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~~~
-~~~~~~~~~~~~::,.,~~~~~~~~~~~
-~~~~~~~~~~.,::,.,,~~~~~~~~~~
-~~~~~~~~~,,,::,,,n,~~~~~~~~~
-~~~~~~~~,,,,h:,,,,a,~~~~~~~~
-~~~~~h,,f,<,::,<,f,,h,~~~~~~
-~~~~~,,,,,,,::,,,f,,,,,,.~~~
-~~~~,,,,,,,,::,,.f,,,,,,,,~~
-,==::::::::::::::::::::::::,
-,==::::::::::::::::::::::::,
-~~~,,,,,,,,,,,,,,,,,,,,,,,,~
-~~~,.f,l,,,a,,,,,,<,,,,,,<,~
-~~~,,,,,,,,,.,,,,,,f,,,,n,~~
-~~~,f,,,h,,f,,,,,,,h,,,,a,~~
-~~~~,n,,,,,,,,,,f.,,,,,<f~~~
-~~~~~,,,,,f,~~~~~~,,,a,~~~~~
+~~~~~~~~~~~~,:::,~~~~~~~~~~~
+~~~~~~~,,,.,,,::~~~~~~~~~~~~
+~~~~~,,,,A,,,,:~~~~~~~~~~~~~
+~~~~~~~~,,,,h,::,,.,~~~~~~~~
+~~~,~h,a,,<,,,:<,,,,h,~~~~~~
+~~~,~,,,,,,,A,::,f,,,,,~~~~~
+~~~,~,,a,A,a,,::,,~~,,,,~,~~
+,==,~~~,a,,,,,::,l~~,l,a~,,,
+,==::~~A:::::::::,~~,,,r~,::
+~~~,:~~:::,,,,,::,,,,,,,:::~
+~~~,:::::,,r,,,:::<,,p,,:<,~
+~~~,,,,,,,~~,a~~::::::::::~~
+~~~,,,,,h,~~~~~~,,,h,,,,,,~~
+~~~~~,,,,,,,,,,,,l,,,l,<f~~~
+~~~~~~~~a,,,.,,,,,~~~~,~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

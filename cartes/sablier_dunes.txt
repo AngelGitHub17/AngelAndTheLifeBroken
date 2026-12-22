@@ -21,6 +21,7 @@ rencontre 10 13 scarabees
 rencontre 18 10 tourbillons
 rencontre 23 21 desert
 panneau 6 16 sb_borne_dunes
+si_pas sv_nox_titre souvenir nox_titre 1 4
 
 == grille
 ~~~~~~~~~~~~~~..~~~~~~~~~~~~~~

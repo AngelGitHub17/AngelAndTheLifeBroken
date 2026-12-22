@@ -23,6 +23,7 @@ coffre mesa_3 27 21 or_coffre_mesa_3 Champignon doré
 rencontre 8 6 vautours
 rencontre 20 8 sentinelles
 rencontre 9 19 etincelles
+si_pas sv_seth_etiquette souvenir seth_etiquette 2 14
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

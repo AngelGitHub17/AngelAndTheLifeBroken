@@ -11,7 +11,7 @@ sortie 0 6 remparts_marche ronde_est
 sortie 0 7 remparts_marche ronde_est
 egide b3 24 6 vr_borne_b3
 si egide_b3 tuile 24 6 ?
-pnj guetteuse_e P_HABITANT 14 6 bas parler vr_guetteuse_est
+pnj guetteuse_e P_HABITANTE 14 6 bas parler vr_guetteuse_est
 coffre ronde2 2 11 vr_coffre_champignon Champignon doré
 rencontre 9 9 corbeaux_guet
 rencontre 18 7 siege

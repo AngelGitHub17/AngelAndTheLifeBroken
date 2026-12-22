@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Jardin des perles : 21. Le Jardin des perles
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Jardin des perles ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Abysses de Corail — Jardin des perles
 theme abysses
+teinte 99 100 94
 exterieur
 ambiance poussiere
 entree ombres_recif 22 9 gauche

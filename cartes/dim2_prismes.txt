@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Entrée des Prismes : 16. L'Entrée des Prismes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Entrée des Prismes ; 13 ; 19
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Entrée des Prismes
 theme verre
+teinte 100 100 92
 exterieur
 ambiance poussiere
 au_chargement d2_prismes_ev

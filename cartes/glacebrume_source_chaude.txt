@@ -1,32 +1,34 @@
 # Chapitre 3 — Monde 2 — Source chaude : 14. La Source chaude
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Source chaude ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; éboulis, damier
 lieu: Glacebrume — Source chaude
 theme glace
+teinte 95 93 100
 exterieur
 ambiance neige
 entree foret_blanche 13 16 haut
 sortie 12 17 glacebrume_foret_blanche source_chaude
 sortie 13 17 glacebrume_foret_blanche source_chaude
 source glsrc 11 7 gl_source
-pnj baigneur P_HABITANT 16 9 gauche parler gl_baigneur
+pnj baigneur P_HOMME 16 9 gauche parler gl_baigneur
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~,A,f,,~~~~~
-~~~~~~~~~~~~~,,r,,A,A,~~~~
-~~~~~~.,AAW,,,,,,,.,,,~~~~
-~~~~,,f,,W,.,fA,,,,,,,~~~~
-~~~,,,,,G,,,,,,,,,,,G,.~~~
-~~~,,,,,,f,{,,,,,Ar,,,,~~~
-~~r,,,f,,,,,,,,,,,,r,,.~~~
-~~,,,,,f,A,,::,,,,,,,,,,~~
-~,..,a,,,,,,::,,,,,,,,f,~~
-~~f,,f,,,,,.::,A,,,,,,A,~~
-~~,r,,,,,,,G::A,,,,f,,,~~~
-~~~~,,,,,,,,::,,,,,,,W~~~~
-~~~~~~~~~~,,::,,,,,,,~~~~~
-~~~~~~~~~~~,::,,,,,,~~~~~~
-~~~~~~~~~~~~::,,,,,~~~~~~~
+~,.,,,,~~~~~~~~~~~~.,..,~~
+~,.,,,,~~~~~~~~~~~~,,,,,~~
+~~,,,,,~~~~~~~~~~~~,.f,A~~
+~~,,,,,~~~~~~~~~~~~,.,,,~~
+~~a,,,a~~~~~~~~~~~~,,.,.~~
+~~,,,,,~~~,,,~~~~~~f..,,~~
+~~,,,,a~~~,{:~~~~~~,,,,,,~
+~~,,,,,r,~,,::~,,,m,m,m,,~
+~~,,,.,,,~~,::,,,,,m,m,m,~
+~~.,r,,,,~~~::,,,,m,m,m,,~
+~~,,,,,r,~~~::,m~~,m,m,m,~
+~~,,.,,.,,,,::,,~~m,m,m,,~
+~~,,,,,,,.,r::,m,m,m,m,m~~
+~~,,,,,,r,r,::,,m,m,m,m,~~
+~~a,f.,,,,~,::,,,,,,,,,,~~
+~~,,,,,,a,~~:::,.,,,,,ar~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

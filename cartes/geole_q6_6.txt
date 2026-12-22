@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — La Passerelle : 55. Quartier du Vent — La Passerelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — La Passerelle ; 12 ; 15
+# sculptée (outils/sculpter.py) : croix ; trois bassins
+lieu: Geôle d'Obsidienne — Quartier du Vent — La Passerelle
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+entree q6_5 22 8 gauche
+sortie 23 7 geole_q6_5 q6_6
+sortie 23 8 geole_q6_5 q6_6
+entree q6_7 1 8 droite
+sortie 0 7 geole_q6_7 q6_6
+sortie 0 8 geole_q6_7 q6_6
+entree q6_9 12 1 bas
+sortie 11 0 geole_q6_9 q6_6
+sortie 12 0 geole_q6_9 q6_6
+rencontre 11 6 ge_verrous
+rencontre 7 12 ge_guetteurs
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~,~~,:~~,~~~~~~~~
+~~~~~~~~,,,,:,,,~~~~~~~~
+~~~~~~~~,,,,:,,,~~~~~~~~
+~~~~~~~~,,,,:~~~~~~~~~~~
+~~,~~~~~,,,,:~~~~~~~~,~~
+~~,,~~~,,,,,:~~~,,,,,,~~
+,,:::::::::::::::::::,,,
+,::,~~~,,,,,,,,,,,,,:::,
+~~,,,,,,,,,~~~,,,,,,,,~~
+~~,~~~~,,,~~~~~,~~~~~,~~
+~~~~~~,,,,,~~~,,~~~~~~~~
+~~~~~~,,,.,,,,,,~~~~~~~~
+~~~~~~,,,,,,,,,,~~~~~~~~
+~~~~~~~~,,,,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Château de Nox — Aile est — Couloir 8 : 45. Aile est — Couloir 8
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile est — Couloir 8 ; 12 ; 11
+# sculptée (outils/sculpter.py) : colonnade ; alignements
 lieu: Château — Aile est — Couloir 8
 theme chateau
+teinte 97 100 95
 ambiance poussiere
 au_chargement nx_arr_est_couloir_8
 entree est_couloir_7 1 6 droite
@@ -16,13 +18,13 @@ coffre est_c8 21 9 nx_coffre_ration Ration du rempart
 == grille
 ###########,,###########
 ###########,,###########
-#,,|,,,+|,,,,|,,+,|,,,,#
-#,,,,,,+,,},,,,,+,,,,,,#
+#,,|,,,+|,,,,|,,+,|,,###
 #,,,,,,+,,,,,,,,+,,,,,,#
-,,,,,,,+,,,,,,;,+,,,,,,#
-,,,,,,,+,,,,,,,,+,,,,,,#
-#,,,p,,+,,,,,,,,+,,,,,,#
-#,,,,,,+,,,,,,,,+,,,,,,#
-#,p,,,,+,,,,,,,,+,,,,c,#
-#,,,,,,+,,,,,,,,+,,,,,,#
+#,,,,.,+,.,,;,;,+,;,;,,#
+,,,,,,,+,.,,,,,,+,,,,###
+,,,,,,,+,.,,,,,,+,,,,,,#
+#,,,,,,+,.f,;,;,+,;,;,;#
+#,,,,,,+,f,,,,,,+,,,,,,#
+#,,,,,,+,,f,,,,,+,.,,c,#
+#,,,,,,+,.,,,,,,+,,,,,,#
 ########################

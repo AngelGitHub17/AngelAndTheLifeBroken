@@ -1,0 +1,41 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Les Cellules tordues : 45. Quartier des Racines — Les Cellules tordues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Les Cellules tordues ; 14 ; 19
+# sculptée (outils/sculpter.py) : zigzag ; verger, champ
+lieu: Geôle d'Obsidienne — Quartier des Racines — Les Cellules tordues
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_4 14 18 haut
+sortie 13 19 geole_q5_4 q5_5
+sortie 14 19 geole_q5_4 q5_5
+entree q5_6 26 10 gauche
+sortie 27 9 geole_q5_6 q5_5
+sortie 27 10 geole_q5_6 q5_5
+entree q5_9 14 1 bas
+sortie 13 0 geole_q5_9 q5_5
+sortie 14 0 geole_q5_9 q5_5
+rencontre 4 7 ge_verrous
+
+== grille
+#############,,#############
+#############,:#######,,,.,#
+###########,,,:::#####,,,,A#
+############,,,,:#####,,,,,#
+#,,.,,ff...f.f..:::::aa,,,,#
+#...,,fff........,,,:::,a,,#
+#,,,,,ff.......f.,,.,,:,,,,#
+###,,,...#############:,,,##
+###,,,,,,#############:,,,##
+###A,,A,,#############:,,,,,
+#,,,,,,,,,,,,,f,:::::::::::,
+#,,A,,A,,A,,A,,::,,,A,,,,,##
+#,,,,,,,::::::::,,,aaa,,,,##
+#,,A,,A,:###############,,##
+#,,,,,,,:###############,,##
+#,,,,,,,:###############,,##
+#,,,,,,A:::::::,,,aa,,,,.,a#
+#,,,,,,A,,,,,,:,,,,,.,,,,,a#
+#.,,,,,,,,,##,:##,a,,,,,,,,#
+#############,,#############

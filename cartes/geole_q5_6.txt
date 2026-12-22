@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Le Regard des racines : 46. Quartier des Racines — Le Regard des racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Le Regard des racines ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier des Racines — Le Regard des racines
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_5 1 9 droite
+sortie 0 8 geole_q5_5 q5_6
+sortie 0 9 geole_q5_5 q5_6
+entree q5_7 12 1 bas
+sortie 11 0 geole_q5_7 q5_6
+sortie 12 0 geole_q5_7 q5_6
+oeil 15 4 72 GBDH
+oeil 9 9 72 DHB
+oeil 15 12 72 DB
+
+== grille
+###########,,###########
+###########,,###########
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,r,,,,,,,,,,,?,,,,,,##
+##,r,,r,,,,,,,,,,,,,,,##
+##,,,,A,,,,,,,,,,,,,,,##
+##,,,,,#,,,,###,,,,,,,##
+,,,,,AA#,,,,,,,,,,,,,,##
+,,,,,,,#,?,,,,,,,,,,,,##
+##,,rA,,rr,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,?,,,,,,##
+##,,,,,,,rr,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+########################
+########################

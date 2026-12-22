@@ -1,33 +1,35 @@
 # Chapitre 2 — Dimension 4 — Maison de Grand-Mère Bobine : 6. La Maison de Grand-Mère Bobine
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Maison de Grand-Mère Bobine ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; couronne, damier
 lieu: Pays Géant — Maison de Grand-Mère Bobine
 theme geant
+teinte 94 100 100
 exterieur
 ambiance poussiere
 au_chargement d4_bobine_ev
 entree bourg 13 16 haut
 sortie 12 17 dim4_bourg grand_mere
 sortie 13 17 dim4_bourg grand_mere
-pnj bobine P_HABITANT 13 8 bas parler d4_bobine_parle
+pnj bobine P_ANCIENNE 13 8 bas parler d4_bobine_parle
 panneau 10 6 d4_bobine_fil
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~,,,f,,,,~~~~~~~~~~
-~~~~~~,,,,,,,,,,,,A~~~~~~~
-~~~~~,A,,,,,,h,,,,,,~~~~~~
-~~~~~,n,,,,,,,,,,,,,,~~~~~
-~~~~~,p,,,A,,,,,a,f,,~~~~~
-~~~~~,,fp,,,,,,,,,a,,,A~~~
-~~~~~,,,,,.,,,,.,,,,n,,,,~
-~~~~,,,,,,pa::,,,l,,,,,,,~
-~~~p,,,,,,,,::,,,,,l,,,,,~
-~~,,,,,.,,,,::,,,,,a,,,,,~
-~~,,,,,,,,,,::,,.,,,,,ll,~
-~~,,,.,,,,,,::,,,,,,,,,~~~
-~~~~A,,,.,,,::,,,,,~~~~~~~
-~~~~~~~,,,,,::,AA~~~~~~~~~
+~,~~~~~~~~~~~~~~~~~~~~~~~~
+~,r~~~~~~~~~~~~~~~~~~~~~~~
+~a,,A~~~~~~~,,,~~~~~~~~~~~
+~~,A,,,,~~~~,h,,~~~~~~~~~~
+~~~A,,,,,,,,,,,m,m,~~~~~~~
+~~~~~,,v,,A,,,m,m,m,m~~~~~
+~,,A~~~~,,,,,,,m,m,m,m~~~~
+~,,A,,,,,,,,,,,,m,m,m,m~~~
+~~,,AA,,,AA,,,,m,m,m,m,,.~
+~~~~,,AAA,,,,::,m,~~~~m,,~
+~~~~~~~~~,,.,::~~~~~~~~~~~
+~,,,,~~~~,,,,::~~~~~~~~~~~
+~,,,,,,,,,,,,::~~~~~~~~~~~
+~aA,a,,,,,,,,::~~~~~~~~~~~
+~~~~~~~~~~,,,::,~~~~~~~~~~
 ~~~~~~~~~~~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

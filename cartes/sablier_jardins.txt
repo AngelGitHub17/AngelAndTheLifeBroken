@@ -36,14 +36,15 @@ si sceau_s3 tuile 13 10 ?
 entree bibliotheque 13 2 bas
 sortie 13 1 sablier_bibliotheque dehors
 si sceau_s3 tuile 6 12 ,
-si sceau_s3 pnj jardiniere P_HABITANT 6 12 droite parler sb_jardiniere
+si sceau_s3 pnj jardiniere P_HABITANTE 6 12 droite parler sb_jardiniere
 si_pas sceau_s3 panneau 6 12 sb_fige
 si sceau_s3 tuile 21 12 ,
-si sceau_s3 pnj poete P_HABITANT 21 12 gauche parler sb_poete
+si sceau_s3 pnj poete P_HOMME 21 12 gauche parler sb_poete
 si_pas sceau_s3 panneau 21 12 sb_fige
 coffre jardins1 26 22 sb_coffre_datte Datte dorée
 rencontre 6 20 desert
 rencontre 21 20 tourbillons
+si_pas sv_angel_deux souvenir angel_deux 1 20
 
 == grille
 ############################

@@ -1,8 +1,10 @@
 # Château de Nox — Aile ouest — Couloir des Trappes : 27. Aile ouest — Le Couloir des Trappes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile ouest — Couloir des Trappes ; 14 ; 13
+# sculptée (outils/sculpter.py) : nef ; -
 lieu: Château — Aile ouest — Couloir des Trappes
 theme chateau
+teinte 100 100 98
 ambiance poussiere
 au_chargement nx_arr_ouest_9
 entree ouest_8 14 12 haut
@@ -35,15 +37,15 @@ coffre o9 26 2 nx_coffre_champignon Champignon doré
 == grille
 #############,,#############
 #############,,#############
-#,,,,,,,,,,,,+,,,,,,,,,,,,c#
-#,,,,,,,.,,,,+,.,,,,,,.,,,,#
-#,,,,,.,,,,,,+,,,,,,.,,,,;,#
-#,,,.,,,,,,.,+,,p,.,,,,,,,,#
-#,,,,,,,,,,,,+,,,,,,|,,,,,,#
+#,,,,##,,,,,,+,,,,,,#,,,,,c#
 #,,,,,,,,,,,,+,,,,,,,,,,,,,#
-#,,,,.,,,,,,.+,,,,,.,,,,,,,#
-#,,.,,,,,,.,,+,,,.,,,,,,.,,#
-#,,,,,,,.,,,,+,.,,,,,,.,,,,#
-#,,,,,,,,,,,,+,,,,,,,,,,,|,#
-#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+###,,,,,,,,,,+,,,,,,,,,,####
+#,,,,,,,,.,,,+,ff,,,,,#,,,,#
+#,,,,,,,,,,,,+,,,,,,|,,,,,,#
+#,,,,,,,,,,,,+,,,,,,,,..f.,#
+##,,,,,,,,,,.+,,,,,,,##,,,##
+#,,,,,,,,,,,,+,,,,,,,,,,,,,#
+##,,,,,,,,,,,+,,,,,,f,,,,,,#
+#,,,,,,,,,,,,+,,,.,,,,,,,|,#
+#p,,,,,,,,,,,,,,,f,,#,,,,,,#
 #############,,#############

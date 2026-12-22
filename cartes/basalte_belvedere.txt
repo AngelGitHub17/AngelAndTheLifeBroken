@@ -13,9 +13,10 @@ sortie 12 19 basalte_mines belvedere
 roc belvedere 23 16 fb_roc_belvedere
 si roc_belvedere tuile 23 16 ,
 examiner 13 3 fb_statue_fondeur
-pnj ermite_f P_HABITANT 9 8 bas parler fb_ermite
+pnj ermite_f P_ANCIEN 9 8 bas parler fb_ermite
 coffre belvedere 23 17 fb_coffre_belvedere Champignon doré
 rencontre 18 10 cendres
+si_pas sv_ange_ne souvenir ange_ne 4 3
 
 == grille
 ##########################

@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Catacombes profondes : 52. Souterrains — Les Catacombes profondes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Catacombes profondes ; 13 ; 19
+# sculptée (outils/sculpter.py)
 lieu: Château — Souterrains — Catacombes profondes
 theme chateau
+teinte 100 100 100
 ambiance poussiere
 au_chargement nx_arr_sous_6
 entree sous_5 1 10 droite

@@ -7,8 +7,8 @@ theme reflets
 ambiance poussiere
 entree dehors 10 12 haut
 sortie 10 13 reflets_lanternes bibliotheque
-si_pas rendue_corentin pnj corentin P_HABITANT 10 7 haut evenement rf_corentin_ombre_ev
-si rendue_corentin pnj corentin P_HABITANT 10 7 haut evenement rf_corentin_ev
+si_pas rendue_corentin pnj corentin P_ANCIEN 10 7 haut evenement rf_corentin_ombre_ev
+si rendue_corentin pnj corentin P_ANCIEN 10 7 haut evenement rf_corentin_ev
 panneau 1 2 rf_livre_fondation
 panneau 16 2 rf_livre_grand_miroir
 panneau 4 5 rf_livre_ombres

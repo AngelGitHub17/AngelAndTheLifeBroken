@@ -7,9 +7,9 @@ ambiance poussiere
 au_chargement vr_taverne_ev
 entree dehors 9 10 haut
 sortie 9 11 remparts_ville_haute taverne
-pnj tavernier P_HABITANT 5 2 bas evenement vr_tavernier_ev
-pnj soldat_a P_HABITANT 11 5 droite parler vr_buveur_a
-pnj soldat_b P_HABITANT 14 5 gauche parler vr_buveur_b
+pnj tavernier P_HOMME 5 2 bas evenement vr_tavernier_ev
+pnj soldat_a P_HOMME 11 5 droite parler vr_buveur_a
+pnj soldat_b P_HABITANTE 14 5 gauche parler vr_buveur_b
 panneau 12 8 vr_table_taverne
 coffre taverne1 16 9 vr_coffre_ration Ration du rempart
 

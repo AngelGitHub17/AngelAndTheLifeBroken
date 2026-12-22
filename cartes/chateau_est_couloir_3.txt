@@ -1,8 +1,10 @@
 # Château de Nox — Aile est — Couloir 3 : 35. Aile est — Couloir 3
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile est — Couloir 3 ; 12 ; 11
+# sculptée (outils/sculpter.py) : chapelles ; haies
 lieu: Château — Aile est — Couloir 3
 theme chateau
+teinte 96 100 99
 ambiance poussiere
 au_chargement nx_arr_est_couloir_3
 entree est_couloir_2 1 6 droite
@@ -20,13 +22,13 @@ coffre est_c3 21 9 nx_coffre_plume Plume de vent
 == grille
 ###########,,###########
 ###########,,###########
-#,,|,,,,|,,,,|,,,,|,,,,#
-#,,,,,,,,,,,,,,;,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,},#
+#},|,,,,|,,,,|,}},|,},,#
+#,,,,,,,,,,,,,,,,,,,#,,#
+#,,,,.,,,,}}}}}}}},##},#
 ,,,,,,,|,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,|,,,,,,,
+,,,,,,,,,,},,}},|,}},,,,
 #,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,.,,,,}}}}}}}},,,,,#
 #,S,,,,,,,,,,,,,,,,,,c,#
-#,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,.,.,,,,,#
 ########################

@@ -6,8 +6,8 @@ theme remparts
 ambiance poussiere
 entree dehors 10 10 haut
 sortie 10 11 remparts_ville_haute caserne
-pnj ysolde P_HABITANT 9 3 bas evenement vr_ysolde_ev
-pnj sergent P_HABITANT 15 7 gauche evenement vr_sergent_ev
+pnj ysolde P_HABITANTE 9 3 bas evenement vr_ysolde_ev
+pnj sergent P_HOMME 15 7 gauche evenement vr_sergent_ev
 panneau 8 5 vr_carte_ville
 coffre caserne1 18 10 vr_coffre_pain Pain de forgeron
 

@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Place de l'Oasis : 6. La Place de l'Oasis
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Place de l'Oasis ; 15 ; 21
+# sculptée (outils/sculpter.py) : lac ; double cercle, cercle de pierres
 lieu: Désert des Étoiles — Place de l'Oasis
 theme etoiles
+teinte 100 100 100
 exterieur
 ambiance poussiere
 au_chargement d3_place_ev
@@ -20,28 +22,29 @@ sortie 14 21 dim3_bassin oasis_place
 sortie 15 21 dim3_bassin oasis_place
 panneau 15 11 d3_carte_place
 pnj enfant P_HABITANT 11 13 droite parler d3_enfant
-pnj conteuse P_HABITANT 19 9 bas parler d3_conteuse
+pnj conteuse P_HABITANTE 19 9 bas parler d3_conteuse
+si_pas sv_elior_cicatrices souvenir elior_cicatrices 21 18
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~,,,,l,==~~~~~~~~~~~~~~
-~~~~~~~,A,,,,,::~~~~~~~~~~~~~~
-~~~~~~,,,,,,.,::,,~~~~~~~~~~~~
-~~~~~,h,,,,,n,::,,,,,,,h,,,~~~
-~~~~l,,,,,,,,,::.,.,,,,,,,,.,~
-~~~~,,,,,,f.,,::,,,,,,,,,,,,,~
-~~~,,.,,,.,.,a::,,,,,f,,,.,.,~
-~~~,,,,,,,,,,,::,.,,,.,,,,,,,~
-,==::::::::::::::::::::::::::,
-,==::::::::::::Z:::::::::::::,
-~~~,,.,,,p,,,,::,,a,.,,,,,,,~~
-~~~~,a,,,,,,,,::,,,,.,,,f,,,~~
-~~~~~,,,,,,,,A::,,l,,,,,,,,,~~
-~~~~~~,,,,,.,,::,,,,,,,.f,,~~~
-~~~~~~fa,,f,,l::,f,,h,,,,A~~~~
-~~~~~~~h,A,,,,::,,,,,,.,~~~~~~
-~~~~~~~,,,.,,,::,,n,~~~~~~~~~~
-~~~~~~~,,,,,,,::,,~~~~~~~~~~~~
-~~~~~~~~,,,,f,::,~~~~~~~~~~~~~
+~~~~~~~~Aa,,,,==~~,,,~~~~~~~~~
+~~~~~~~r,r,,::::,,,.f~~~~~~~~~
+~~~~~~,,r,,,:,r,,,,,.,~~~a~~~~
+~~~~~,h,,A,,:,,,,,,,..,h,,,~~~
+~~~~,,,,,,,,:,.,,,,,,,,,,,,~~~
+~~~,,,,,a,,::,,~~..,,rrrrr,~~~
+~~~,,,,,,,,:,~~~~~,,,r,,,r,.,~
+~~~,,,,A,.,:a~~~~~,,,,,,,,,,,~
+,==:::::::::,~,,,,,,,,,v,,,,,,
+,==,,AA,.,::,,,Z:::::::::::::,
+~~~,A,,,,,,::::::~~~~r,,,r,,~~
+~~~,,aaaaa,:,A,~~~~~~rrrrr,,~~
+~~A,,a,,,a,::::,,.,,,,,,,,,~~~
+~~A,a,,l,,a,A,:f.,,,,,,,,,a~~~
+~~~,,af,,,,,A,:f,..,h,,,,r~~~~
+~~~A,a~h,,,A,,::f,,,,,,,,,~~~~
+~~~~~~~,,,AA,,,:,,,,.,,,~~~~~~
+~~~~~~~~AA,,,,,:,,,,r,~~~~~~~~
+~~~~~~~~,,,.f,,:,~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

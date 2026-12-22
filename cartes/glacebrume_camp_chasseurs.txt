@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 2 — Camp des chasseurs : 29. Le Camp des chasseurs
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Camp des chasseurs ; 12 ; 17
+# sculptée (outils/sculpter.py) : place ; bassin, damier
 lieu: Glacebrume — Camp des chasseurs
 theme glace
+teinte 96 100 100
 exterieur
 ambiance neige
 entree quartier_chasseurs 22 9 gauche
 sortie 23 8 glacebrume_quartier_chasseurs camp_chasseurs
 sortie 23 9 glacebrume_quartier_chasseurs camp_chasseurs
 panneau 11 9 gl_traineau
-pnj chasseuse P_HABITANT 15 11 gauche parler gl_chasseuse
+pnj chasseuse P_HABITANTE 15 11 gauche parler gl_chasseuse
 coffre gl_c_camp 18 12 gl_coffre Infusion chaude
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~,r,~~~~~~~~
-~~~~~~~~~~~,,f.,a,,~~~~~
-~~~~~~~~~f,.,,A,,,,.~~~~
-~~~,,,h,,,,,a,,,,h,,G,~~
-~G,W,,,,,,,W,,,,,,,,,,,~
-~n,,.,,,,,,,W,G,,,,,,,,~
-~fa,,Wa.,,,,:::::::::::,
-~~,,,,,,,,,p::::::::::=,
-~~~aA,,,Af,,,,,,,,,,,~~~
-~~~~,,.,,,,,,,,,,,,,~~~~
-~~~~~,,,,,,,,,,,,,c,~~~~
-~~~~~,,,,W,,,,,,G,,,~~~~
-~~~~~~,,,,,,,,,r,,,,~~~~
-~~~~~~~~~,f,,,,fG,,,~~~~
-~~~~~~~~~~~~,,,,,,n~~~~~
+~~~~~,~~~,,,~~~a,a~~~~~~
+~~~,,,,..,,~~~,,,,,,r~~~
+~~,f,~~~,,~~~~~,,,,,.~~~
+~~.,,,h,,~~~~~~~,h,,,~~~
+~~~.,,,,,,~~~~~,,,,,,,,~
+~~~,,,,,,,,~~~,,,,,.,,,~
+~~~m,m,m,m,,,,,,,,.,,,,,
+~~m,m,m,m,,p,.,:::::::=:
+~~,m,m,m,m,,,,,::f.,,~~~
+~~m,m,m,m,m,,,,,,,,,,~~~
+~~~m,m,m,m,,.,,,,,c,,,~~
+~~~,m,m,m,m,,.,,f,,,,,~~
+~~~m,m,m,m,,,,,,,,,,,~~~
+~~~~~~,,,~~~r,,~~~a~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~

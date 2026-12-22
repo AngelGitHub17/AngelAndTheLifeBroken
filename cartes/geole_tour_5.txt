@@ -1,0 +1,35 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — la Fenêtre : 63. La Tour — la Fenêtre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — la Fenêtre ; 11 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; éboulis
+lieu: Geôle d'Obsidienne — La Tour — la Fenêtre
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+au_chargement ev_ge_tour_milieu
+entree tour_4 20 8 gauche
+sortie 21 7 geole_tour_4 tour_5
+sortie 21 8 geole_tour_4 tour_5
+entree tour_6 11 1 bas
+sortie 10 0 geole_tour_6 tour_5
+sortie 11 0 geole_tour_6 tour_5
+rencontre 13 9 ge_chaines
+
+== grille
+##########,,##########
+#,,,,,a,##,:##,,,,,A,#
+#,,,,,,,,,,:::::,,,,,#
+#,,,rr,,.,,<,,::,,,rA#
+#####,,,A,,,,,::,#####
+#####,,,,,,.,,::,##,##
+#Aaa,r,,,,,,,,::,,,,##
+#Aa,,,,,,,,::::::f,,,,
+#,,,r,.,,,,,,,,:::::::
+#a,,,,,,,,,,,,,.ff,,##
+#,,,a,a,r,.r,,,.f.,,##
+#,,,,,,,,,,r,,,,,.,,a#
+#,,,,aa,,,,,,,.,,,,,,#
+#,,,,Ar,a,,,.,,rr,,,,#
+#,,AA,aa,a,,,,,,,,,,,#
+######################

@@ -1,0 +1,68 @@
+# Chapitre 3 — Geôle d'Obsidienne — Le Hall des Six Couloirs : 4. Le Hall des Six Couloirs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Le Hall des Six Couloirs ; 15 ; 27
+# sculptée (outils/sculpter.py) : ailes ; jardin, double cercle
+lieu: Geôle d'Obsidienne — Le Hall des Six Couloirs
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 100 100 100
+si_pas vu_ge_hall au_chargement ge_hall1_ev
+si vu_ge_hall au_chargement ge_hall2_ev
+entree porte 15 26 haut
+sortie 14 27 geole_porte hall
+sortie 15 27 geole_porte hall
+entree q1_1 1 5 droite
+sortie 0 4 geole_q1_1 hall
+sortie 0 5 geole_q1_1 hall
+entree q2_1 28 5 gauche
+sortie 29 4 geole_q2_1 hall
+sortie 29 5 geole_q2_1 hall
+entree q3_1 1 13 droite
+sortie 0 12 geole_q3_1 hall
+sortie 0 13 geole_q3_1 hall
+entree q4_1 28 13 gauche
+sortie 29 12 geole_q4_1 hall
+sortie 29 13 geole_q4_1 hall
+entree q5_1 1 21 droite
+sortie 0 20 geole_q5_1 hall
+sortie 0 21 geole_q5_1 hall
+entree q6_1 28 21 gauche
+sortie 29 20 geole_q6_1 hall
+sortie 29 21 geole_q6_1 hall
+entree tour_1 15 1 bas
+sortie 14 0 geole_tour_1 hall
+sortie 15 0 geole_tour_1 hall
+si geo_tour tuile 14 1 ,
+si geo_tour tuile 15 1 ,
+examiner 12 4 ge_grille_ev
+
+== grille
+##############,,##############
+#,,,,,,.######hh######a.,r,,,#
+##,,,,,,####,,,,,,####a,,,,,##
+##,,,.,,###,,,,,,,####,,,,,,##
+,,,,f,f.###,},:#######,,,.,,,,
+,::,f.,,###,,::#######,,,::::,
+##:,.,,,####::########,,::,,##
+##:,,,,,####:,########,,:.,,##
+#,:,,,,,####:,########,.:f,,,#
+#,:,,,,,####:,########,f:,,,,#
+##:.,,,a,,,A:,a,,,,,,,,,:,,,##
+##:,,,.,,,r,:,,,,,,,,,,,:,,,##
+,::::::::::::,,,ff:::::::,,,,,
+,::,,,,a,,,:,,S,,::.,,,,:::::,
+##:,f,,A,,,:::::::,.,afa,,,:##
+##:,,,,,,,,:,,,faf,,,faf,,,:##
+#,:.,,,,,r,::.,,,,,,,,,,,,,:,#
+#,:,,,AA,,,,:,,,,,,G,,,,,,,:a#
+##:,AA,,,,,,:,,,,,,,,,,,,,.:##
+##:,A,aaaaa,::,faf,,,faf,,,:##
+,::,,,,,,,a,,::afa,,,afa,,,::,
+,:,,,,,,l,,a,A::,#####,,,,,,:,
+##,,,,,,,,a,,A,:,#####,,,,,,##
+##,,A,aaaaa,A,,:,#####,,,,,,##
+#a,,AA,,,,,AA,,:,#####,,,,,,a#
+#,,,,,AAAAA,,,,:,,####,,.,,,,#
+#,,.,,,,,,,,##,:######,,,,,,,#
+##############,,##############

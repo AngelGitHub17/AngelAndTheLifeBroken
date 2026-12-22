@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Place de Carillon : 6. La Place de Carillon
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Place de Carillon ; 15 ; 21
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Place de Carillon
 theme verre
+teinte 98 100 97
 exterieur
 ambiance poussiere
 au_chargement d2_place_ev
@@ -20,7 +22,7 @@ sortie 14 21 dim2_fontaine carillon_place
 sortie 15 21 dim2_fontaine carillon_place
 panneau 15 11 d2_grande_place
 pnj enfant P_HABITANT 11 13 droite parler d2_enfant
-pnj sonneuse P_HABITANT 19 9 bas parler d2_sonneuse
+pnj sonneuse P_HABITANTE 19 9 bas parler d2_sonneuse
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

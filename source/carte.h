@@ -26,7 +26,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_ROUAGES,                    // v0.38 : chapitre 3, monde 3, Rouages
        THEME_LUCIOLES,                   // v0.39 : chapitre 3, monde 4, le Marais des Lucioles
        THEME_JUNGLE,                     // v0.40 : chapitre 3, monde 5, la Jungle des Titans
-       THEME_CANYON };                   // v0.41 : chapitre 3, monde 6, les Canyons Rouges
+       THEME_CANYON,                     // v0.41 : chapitre 3, monde 6, les Canyons Rouges
+       THEME_GEOLE };                    // v0.43 : chapitre 3, la Geôle d'Obsidienne
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -101,6 +102,13 @@ typedef struct {
     int theme;                // THEME_PRISON, THEME_ECOLE
     bool exterieur;           // lumière qui suit l'heure réelle
     int ambiance;             // AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, ...
+    int teinte[3];            // v0.42 : lumière propre à la carte, en centièmes (100 100 100 : neutre)
+    // v0.42 : souvenirs à trouver (« souvenir ID X Y »)
+    int nb_souvenirs;
+    struct { int x, y; char id[24]; } souvenirs[2];
+    // v0.43 : yeux de surveillance de la Geôle (« oeil X Y PERIODE DIRECTIONS », ex. oeil 8 5 70 BDHG)
+    int nb_yeux;
+    struct { int x, y, periode; char dirs[9]; } yeux[8];
     // ennemi (zone de test)
     bool a_ennemi;
     int ennemi_x, ennemi_y;

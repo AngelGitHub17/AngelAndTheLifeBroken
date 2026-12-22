@@ -15,9 +15,9 @@ sortie 14 0 remparts_breche_nord marche
 entree ronde_est 26 11 gauche
 sortie 27 10 remparts_ronde_est marche
 sortie 27 11 remparts_ronde_est marche
-pnj marchande P_HABITANT 6 7 bas evenement vr_marchande_ev
-pnj vieil_homme P_HABITANT 19 13 haut parler vr_vieil_homme
-pnj garcon P_HABITANT 11 19 droite parler vr_garcon_marche
+pnj marchande P_HABITANTE 6 7 bas evenement vr_marchande_ev
+pnj vieil_homme P_ANCIEN 19 13 haut parler vr_vieil_homme
+pnj garcon P_ENFANT 11 19 droite parler vr_garcon_marche
 coffre marche1 26 2 vr_coffre_champignon Champignon doré
 rencontre 21 10 rodeurs
 

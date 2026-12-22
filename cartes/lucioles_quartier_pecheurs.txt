@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Quartier des pêcheurs : 5. Le Quartier des pêcheurs
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Quartier des pêcheurs ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; double cercle, couronne
 lieu: Marais des Lucioles — Quartier des pêcheurs
 theme lucioles
+teinte 100 90 91
 exterieur
 ambiance lucioles
 entree place 26 9 gauche
@@ -14,25 +16,25 @@ sortie 13 0 lucioles_cabane_saule quartier_pecheurs
 entree cabane_passeuse 1 9 droite
 sortie 0 8 lucioles_cabane_passeuse quartier_pecheurs
 sortie 0 9 lucioles_cabane_passeuse quartier_pecheurs
-pnj pecheur P_HABITANT 15 9 bas parler lc_pecheur
-pnj apprenti P_HABITANT 9 10 droite parler lc_apprenti
+pnj pecheur P_HOMME 15 9 bas parler lc_pecheur
+pnj apprenti P_ENFANT 9 10 droite parler lc_apprenti
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~~~,::,lA,,,~~~~~~~~
-~~~~~~~,,.l,::,,,,.,,~~~~~~~
-~~~~~~,,.,,,h:,,,,,.,,~~~~~~
-~~~~~h,,,,,,::,,,,<,h,~~~~~~
-~~~~~,,,.,,,::,fa,,,,,l~~~~~
-~~~~~,,,,,,.::,,,,,,,,f,~~~~
-,====:::::::::::::::::::::=,
-,===:::::::::::::::::::::::,
-~~,,,,.,,,,,,,,,,,,,,,,,,,,~
-~~,.,,,<,,,,,.,l,,,a,f,,,,,~
-~.,.,,,,.,fa,,,,,,f,,a,,,l,~
-~~,,,,,,h,,,,,,f,,,h,,,<f,~~
-~~~,fA,,,,a,,,,,,,,,,,~~~~~~
-~~~~~~~~~~~~Aa,f,,,~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~.,,,,,,~~~~==~~~,,,.,,,,,r~
+~,,,,,,A,,~,,::,,,,,,,,,,,,~
+~,,,,A,,,,a,,::,,,,AAA,,,A,~
+~,,A~~,,.,,,h::.,,,.,,AA,,,~
+~,,,~h,,,,,,,::,,,<,h,,,A,a~
+~~~,~,,,:::::::,,,,,,,,,A~~~
+~~~,,,,:::,,,:::::::W,.,,~~~
+,==::::::,,,,,,,,A::,,.,,,=,
+,==,,,,,,,,aaa,,,A::::::::::
+~~,,,..,,,,a,,,,,,A,,,AA,,,~
+~~,,,,,<,,,,,l,,,,A,,A,,,,,~
+~,,,,.,,.,,a,,,,,,f,,,,,,,~~
+~~,f...,h,,aaaaa,A,h,,,<f~~~
+~~,,,,,,,,A,,,,,AA,,,,~~~~~~
+~~,,,,.,,,,AAAAA,,,,~~~~~~~~
+~~~a,,,,..,,,,,,~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

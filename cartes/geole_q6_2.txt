@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — Les Plateformes I : 51. Quartier du Vent — Les Plateformes I
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — Les Plateformes I ; 13 ; 18
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier du Vent — Les Plateformes I
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+entree q6_1 13 1 bas
+sortie 12 0 geole_q6_1 q6_2
+sortie 13 0 geole_q6_1 q6_2
+entree q6_3 13 17 haut
+sortie 12 18 geole_q6_3 q6_2
+sortie 13 18 geole_q6_3 q6_2
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~,,W,,CCCC,,,,,CCCC,,,,,~~
+~~,,,,,~~~~,,,,,~~~~,,W,,~~
+~~,,,,,~~~~,,,,,~~~~,,,,,~~
+~~~~~~N~~~~~~~~~~~~~R~~~~~~
+~~~~~~N~~~~~~~~~~~~~R~~~~~~
+~~~~~~N~~~~~~~~~~~~~R~~~~~~
+~~,,l,,~~~~~~~~~~~~~,,,,,~~
+~~,,,,,~~~~~~~~~~~~~,,,,,~~
+~~,,,,,~~~~~~~~~~~~~,,n,,~~
+~~~~~~N~~~~~~~~~~~~~R~~~N~~
+~~~~~~N~~~~~~~~~~~~~R~~~N~~
+~~~~~~N~~~~~~~~~~~~~R~~~N~~
+~~,,,,,CCCC,,,,,~~~~,,W,,~~
+~~,,,,,~~~~,,,,,~~~~,,,,,~~
+~~,,A,,PPPP,,,,,PPPP,,,,,~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~~

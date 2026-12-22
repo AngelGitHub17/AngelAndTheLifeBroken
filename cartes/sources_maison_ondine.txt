@@ -7,7 +7,7 @@ theme sources
 ambiance poussiere
 entree dehors 7 8 haut
 sortie 7 9 sources_clairefont ondine
-pnj ondine P_HABITANT 9 4 gauche evenement sr_ondine_ev
+pnj ondine P_ANCIENNE 9 4 gauche evenement sr_ondine_ev
 panneau 1 2 sr_livres_ondine
 panneau 6 4 sr_carte_vallee
 coffre ondine 2 7 sr_coffre_ondine Eau de source

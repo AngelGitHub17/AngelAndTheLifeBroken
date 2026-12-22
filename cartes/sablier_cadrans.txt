@@ -26,10 +26,10 @@ panneau 23 5 sb_cadran_e
 panneau 6 19 sb_cadran_o
 panneau 23 19 sb_cadran_s
 si ancre_8 tuile 10 12 ,
-si ancre_8 pnj astronome P_HABITANT 10 12 droite parler sb_astronome
+si ancre_8 pnj astronome P_ANCIEN 10 12 droite parler sb_astronome
 si_pas ancre_8 panneau 10 12 sb_fige
 si ancre_8 tuile 19 13 ,
-si ancre_8 pnj crieur P_HABITANT 19 13 gauche parler sb_crieur
+si ancre_8 pnj crieur P_HOMME 19 13 gauche parler sb_crieur
 si_pas ancre_8 panneau 19 13 sb_fige
 si sabliers_trois tuile 13 1 ,
 si sabliers_trois tuile 13 2 ,

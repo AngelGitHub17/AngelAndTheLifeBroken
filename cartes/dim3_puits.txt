@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Puits d'étoiles : 3. Le Puits d'étoiles
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Puits d'étoiles ; 13 ; 19
+# sculptée (outils/sculpter.py) : diagonale ; éboulis, portique
 lieu: Désert des Étoiles — Puits d'étoiles
 theme etoiles
+teinte 98 100 98
 exterieur
 ambiance poussiere
 au_chargement d3_puits_ev
@@ -12,27 +14,27 @@ sortie 0 10 dim3_piste puits
 entree arche 13 18 haut
 sortie 12 19 dim3_arche puits
 sortie 13 19 dim3_arche puits
-pnj lyse P_HABITANT 16 9 bas parler d3_lyse_parle
+pnj lyse P_HABITANTE 16 9 bas parler d3_lyse_parle
 panneau 13 7 d3_puits
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~,,,.,,~~~~~~~~~~~~~~
-~~~~~,a,,,,,,,,va~~~~~~~~~
-~~~~,,,,,,af,,,,,,,,~~~~~~
-~~~~.,,,,,,.,,,,,a,,,~~~~~
-~~~~f,,,,,,,,,,,,,r,v,~~~~
-~~~~~A,,,,,,,{,vf,.,,,,~~~
-~~~~~r,,,A,,,,,,,,rf.,a,~~
-,====:::::::::a,,,,.,,,,,~
-,===::::::::::,,,,,r,v,,,~
-~~~,,,,a,,,,::,,v,A,,,,,,~
-~~~,a,,,,,f,::rr,,f,,,,,,~
-~~~Aa,,,,,,,::,A,v,a,,.,,~
-~~~,,r,,.,,,::v,,,,,,,r,~~
-~~~~A.,,,f,,::,A,,,,~~~~~~
-~~~~~,,A,,,,::,,,,~~~~~~~~
-~~~~~~~,,,,,::,,~~~~~~~~~~
-~~~~~~~~~~f,::,~~~~~~~~~~~
+~rr,~~~~~~~~~~~~~~,,,,,,,~
+~,,,A~~~~~~~~~~~~,,,,,,.,~
+~~,,,,r~~~~~~~~~,,,,,,,,A~
+~~~,,,,,~~~~~~~l,a,l,,A,,~
+~~~~,,,,,~~~~~,,,,,,,,,,~~
+~~~~~~rr,.,.,,,,,,,,,,,~~~
+~~~~~~~,,,,,,{,n,,,n,,,~~~
+~~~~~~~~,,r,,,,,,,,,,,~~~~
+,==~~~~~r,,.,,,,,,,,,~~~~~
+,==:,~~,,,,,,.,,,,,l~~~~~~
+~~~::::::::::,r,r,,~~~~~~~
+~~~,,,,,,:,,,,,,r,,~~~~~~~
+~~,,a,r,,:,,.,,r,,,,~~~~~~
+~,,,,,,,,:,~~~~~~,,,,,~~~~
+~,,,a,,,,:~~~~~~~~,,,,,~~~
+~,,,,,,,,:~~~~~~~~~,,,,,~~
+~,,,,,,,,::::,,,~~~~~,,,.~
+~,r,,a,,.,f,::,~~~~~~~,,,~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

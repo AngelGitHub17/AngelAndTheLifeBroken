@@ -7,7 +7,8 @@
 #include "gen/gfx_decors.h"
 
 // Sprites 16x16 de graphismes/sprites16.png
-enum { S16_HEROS_FACE, S16_HEROS_DOS, S16_HEROS_PROFIL, S16_PNJ, S16_ENNEMI };
+// v0.42 (outils/petits_sprites.py) : ennemis sur la carte (2 images chacun) et souvenirs
+enum { S16_OMBRE = 0, S16_AILE = 2, S16_BETE = 4, S16_ARMURE = 6, S16_BOSS = 8, S16_SOUVENIR = 10 };
 // Sprites 32x32 de graphismes/sprites32.png
 enum { S32_HEROS, S32_ENNEMI };
 
@@ -23,7 +24,6 @@ void carte_remplir_damier(int bloc_a, int bloc_b);
 
 // Petits sprites (id = 0..63 ; ils passent toujours derrière les personnages)
 void sprite16(int id, int x, int y, int image, bool miroir);
-void sprite32(int id, int x, int y, int image, bool miroir);
 void sprite_cacher(int id);
 void sprites_tout_cacher(void);
 void sprites_envoyer(void); // à appeler juste après swiWaitForVBlank()

@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Clairière de l'écho : 3. La Clairière de l'écho
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Clairière de l'écho ; 13 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; éboulis, jardin
 lieu: Forêt de Verre — Clairière de l'écho
 theme verre
+teinte 96 96 100
 exterieur
 ambiance poussiere
 au_chargement d2_clairiere_ev
@@ -12,26 +14,26 @@ sortie 0 10 dim2_sentier clairiere
 entree pont_racines 13 18 haut
 sortie 12 19 dim2_pont_racines clairiere
 sortie 13 19 dim2_pont_racines clairiere
-pnj cristelle P_HABITANT 15 8 bas parler d2_cristelle_parle
+pnj cristelle P_HABITANTE 15 8 bas parler d2_cristelle_parle
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~,,,,,,,f,,l,a~~~~~~~~~
-~~~~,.,,,,,,,,,,,,,,~~~~~~
-~~~,,,,,,,,a,,,,,,,Ar~~~~~
-~~~,A,A,.,,,,,a,.,ff,,,~~~
-~~~~,,,.,,,,a,,,,,A,,,,,~~
-~~~~,,,,ff,,,,,,,,,r,,,,,~
-,===::::::::::,,,,,.,,,,A~
-,===::::::::::,,,,,,,,,,,~
-~~~~,.f,,.,f::,A,,af,,l,,~
-~~~~,,,..,,,::,,,..l,,,,l~
-~~~~f.,f,,,A::a,,,,,,,a,~~
-~~~~,,,,r,,.::f,,,,.,~~~~~
-~~~~.,a,,,.,::,,,,,~~~~~~~
-~~~~~,,,,,,,::,,..~~~~~~~~
-~~~~~~~,,,,,::,f,A~~~~~~~~
-~~~~~~~~~~,,::,l~~~~~~~~~~
+~~~~~,,,~~~~~~~~~~,a,,~~~~
+~~~~~,,,,,~~~~~~~,,,,,,~~~
+~~~~,.,,,,,~~~~~~A,,,r,~~~
+~~~~,,,,,,,~~~~~,,r,,,,,~~
+~~~~,,,,,,,~~~~~,,,aA.,,~~
+~~~~A,,,r,,r,,,,,,,,,,,,~~
+~~~~,:::::r,,.,,,.,,,,,~~~
+,==~::~~~::::::,,~~~~~~~~~
+,==::a~~~~f,,,:,~~~~~~~~~~
+~~~,af,,~~a,.,:,~~a,~~~~~~
+~~~,,,,,,~~~,r:,,,,f,,~~~~
+~,,,a,,n,~~~~~:,r,,,,,,~~~
+~,,,,,,,,~~~~~:,r,r.,,,~~~
+~,,faf,.,faf~~:,,r,,,,~~~~
+~,,afa,f,af,~~:,,,,,r~~~~~
+~~~,,,,.,,,,,,:fA,,~~~~~~~
+~~~r,r,,,,,,,::,~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

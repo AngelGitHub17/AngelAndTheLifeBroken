@@ -2780,6 +2780,158 @@ def geole_vue():
     return sc, dict(pan=0, particules=PART_RUNES, pulse=1)
 
 
+# ---------------------------------------------------------------------------
+# v0.43 : la fin du chapitre 3 (événements : DidiKaria ; mise en scène : PROPOSITION)
+# ---------------------------------------------------------------------------
+def buste_p(t, p, expr, cx, larg, couleur_sort=None, dy=2):
+    b = PO.portrait(p, expr, 0, 0, k=8, cadrage=(6, 6, 94, 100), taille="rgba", fond_fn=lambda tt: None, couleur_sort=couleur_sort)
+    haut_b = larg * 94 / 88
+    y0 = H - haut_b + dy
+    b = b.resize((int(larg * t.k), int(haut_b * t.k)), Image.LANCZOS)
+    t.img.paste(b, (int((cx - larg / 2) * t.k), int(y0 * t.k)), b)
+    return lambda u, v: (cx - larg / 2 + (u - 6) / 88 * larg, y0 + (v - 6) / 94 * haut_b)     # unités du portrait -> écran
+
+
+def degrade(sc, haut, bas):
+    t = sc.t
+    t.poser(t.couche_degrade(haut, bas, 0, H), Image.new("L", t.img.size, 255))
+
+
+def craie(t, sc, cx, cy, rx, ry, c=(225, 220, 240)):
+    """Le cercle du rituel, à la craie."""
+    for k, e in ((1.0, 1.6), (0.86, 0.9), (0.52, 0.9)):
+        pts = ellipse_pts(cx, cy, rx * k, ry * k, 60)
+        t.trait(pts, c, e)
+    for k in range(12):
+        a = k * math.pi / 6
+        t.trait([(cx + rx * .86 * math.cos(a), cy + ry * .86 * math.sin(a)), (cx + rx * .52 * math.cos(a + .5), cy + ry * .52 * math.sin(a + .5))], c, 0.7)
+
+
+def leo_cellule():
+    """Léo, assis au bord de son lit, dans la chambre ronde de la Geôle."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (16, 12, 28), (44, 34, 70))
+    for x in range(-10, 270, 26):                         # blocs d'obsidienne
+        for k, y in enumerate(range(0, 150, 22)):
+            dx = 13 if k % 2 else 0
+            t.forme([(x + dx, y), (x + dx + 25, y), (x + dx + 25, y + 21), (x + dx, y + 21)], (30, 24, 48), contour=(14, 10, 24), ep=0.7)
+            t.trait([(x + dx + 2, y + 2), (x + dx + 20, y + 2)], (58, 46, 88), 0.6)
+    fen = [(184, 78), (184, 42), (200, 24), (216, 42), (216, 78)]
+    m = t.forme(fen, (120, 70, 190), contour=(12, 8, 20), ep=2.0)
+    t.lueur(fen, (150, 90, 230), 14, 0.8); sc.marquer_lueur(m)
+    for x in (192, 200, 208): t.trait([(x, 26), (x, 78)], (12, 8, 20), 2.0)
+    t.forme([(20, 118), (112, 118), (112, 140), (20, 140)], (70, 64, 96), contour=(16, 12, 26), ep=1.0)       # le lit, au carré
+    t.forme([(20, 112), (112, 112), (112, 124), (20, 124)], (190, 186, 210), contour=(60, 54, 84), ep=0.8)
+    t.forme([(24, 104), (50, 104), (50, 114), (24, 114)], (226, 224, 238), contour=(90, 84, 116), ep=0.8)
+    buste_p(t, PERSO["Léo frère"], "sourire", 142, 132)
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def sort_interdit():
+    """Elior lance le sort interdit : ses yeux deviennent noirs (règle des yeux des fiches)."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (6, 4, 12), (30, 22, 46))
+    craie(t, sc, 128, 150, 118, 40)
+    rnd = random.Random(33)
+    for _ in range(26):                                   # des éclats qui montent
+        x, y = rnd.uniform(10, 246), rnd.uniform(10, 150)
+        m = t.forme([(x, y - 4), (x + 1.4, y), (x, y + 4), (x - 1.4, y)], (214, 200, 245), contour=None)
+        sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    buste_p(t, PERSO["Elior"], "neutre", 128, 138, couleur_sort=(20, 14, 26))
+    vignette(t, 0.6)
+    return sc, dict(pan=0, particules=PART_AMES, pulse=2)
+
+
+def angel_retour():
+    """Angel, de retour, dans la lumière du cercle."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (255, 246, 226), (246, 206, 160))
+    for k in range(18):
+        a = k * math.pi / 9
+        r = [(128, 104), (128 + 200 * math.cos(a), 104 + 200 * math.sin(a)), (128 + 200 * math.cos(a + .14), 104 + 200 * math.sin(a + .14))]
+        t.forme(r, (255, 255, 246), contour=None, opacite=0.55)
+    craie(t, sc, 128, 164, 116, 34, (255, 255, 255))
+    rnd = random.Random(7)
+    for _ in range(22):
+        x, y = rnd.uniform(8, 248), rnd.uniform(8, 170)
+        m = t.forme(ellipse_pts(x, y, 1.6, 1.6, 8), (255, 255, 240), contour=None); sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3)))
+    buste_p(t, PERSO["Angel (ange)"], "surpris", 128, 140)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def labo_fond(sc):
+    t = sc.t
+    degrade(sc, (40, 44, 58), (92, 88, 96))
+    for y in (26, 62):                                    # étagères et fioles
+        t.forme([(0, y), (256, y), (256, y + 4), (0, y + 4)], (60, 44, 40), contour=None)
+    rnd = random.Random(5)
+    for y in (26, 62):
+        x = 6
+        while x < 250:
+            c = rnd.choice(((120, 200, 170), (200, 150, 90), (150, 120, 210), (110, 160, 220)))
+            h = rnd.uniform(9, 17)
+            t.forme([(x, y), (x + 7, y), (x + 7, y - h + 4), (x + 5, y - h), (x + 2, y - h), (x, y - h + 4)], c, contour=(30, 28, 40), ep=0.5, opacite=0.85)
+            x += rnd.uniform(11, 20)
+
+
+def oeil_don():
+    """Angel tend à Elior son œil électronique (une petite lumière bleue dans sa main)."""
+    sc = Scene(256, 4); t = sc.t
+    labo_fond(sc)
+    buste_p(t, dict(PERSO["Elior"], oeil_ferme=True), "triste", 70, 128)
+    buste_p(t, dict(PERSO["Angel (ange)"], oeil_ferme=True, lunettes=False), "sourire", 192, 122)
+    main = lisse([(112, 184), (118, 172), (130, 168), (144, 170), (152, 178), (150, 192), (112, 192)], 8)
+    t.forme(main, (246, 214, 190), contour=(90, 50, 50), ep=0.9)
+    for x in (122, 130, 138): t.trait([(x, 171), (x - 1, 180)], (206, 160, 140), 0.7)
+    o = ellipse_pts(131, 160, 9, 9, 28)
+    m = t.forme(o, (232, 246, 255), contour=(60, 90, 120), ep=1.0)
+    t.lueur(o, (90, 200, 255), 16, 1.0)
+    m2 = t.forme(ellipse_pts(131, 160, 5, 5, 20), (70, 190, 240), contour=(30, 80, 120), ep=0.8)
+    t.forme(ellipse_pts(131, 160, 1.8, 1.8, 10), (240, 255, 255), contour=None)
+    sc.marquer_lueur(m.filter(ImageFilter.MaxFilter(3))); sc.marquer_lueur(m2)
+    vignette(t, 0.35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def nouvel_oeil():
+    """La nouvelle version de l'œil d'Angel : il prend la couleur du sort, comme l'autre œil (validé)."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (24, 20, 34), (90, 56, 40))
+    p = dict(PERSO["Angel (ange)"], oeil_electronique=True, couleur_oeil=(246, 140, 30))
+    ou = buste_p(t, p, "sourire", 128, 216, dy=62)
+    for u in (40.4, 59.6):
+        x, y = ou(u, 51)
+        m = t.masque(ellipse_pts(x, y, 7, 8, 24)); t.lueur(ellipse_pts(x, y, 6, 6, 20), (255, 170, 60), 10, 0.9); sc.marquer_lueur(m)
+    x, y = ou(59.9, 51)
+    for r, e in ((15, 1.0), (20, 0.7)):                   # l'affichage de l'œil : des arcs de lumière
+        for a0 in (0.2, 2.3, 4.4):
+            pts = [(x + r * math.cos(a0 + k * .12), y + r * math.sin(a0 + k * .12)) for k in range(12)]
+            t.trait(pts, (255, 214, 140), e); sc.marquer_lueur(t.masque(ellipse_pts(*pts[5], 1.4, 1.4, 8)))
+    vignette(t, 0.45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
+
+
+def fin_chapitre_3():
+    sc = Scene(256, 4); t = sc.t
+    t.poser(t.couche_unie((4, 2, 6)), Image.new("L", t.img.size, 255))
+    d = ImageDraw.Draw(t.img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", int(16 * t.k))
+    d.text((128 * t.k, 84 * t.k), "Fin du chapitre 3", fill=(200, 190, 215), font=f, anchor="mm")
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", int(10 * t.k))
+    d.text((128 * t.k, 108 * t.k), "Le sort interdit", fill=(150, 130, 180), font=f, anchor="mm")
+    return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("leo_cellule", leo_cellule, "Chapitre 3 : Léo dans la Geôle (PROPOSITION)"),
+    ("sort_interdit", sort_interdit, "Chapitre 3 : Elior lance le sort interdit, yeux noirs (DidiKaria)"),
+    ("angel_retour", angel_retour, "Chapitre 3 : Angel revient (DidiKaria)"),
+    ("oeil_don", oeil_don, "Chapitre 3 : Angel donne son œil électronique à Elior (DidiKaria)"),
+    ("nouvel_oeil", nouvel_oeil, "Chapitre 3 : la nouvelle version de l'œil d'Angel (DidiKaria)"),
+    ("fin_chapitre_3", fin_chapitre_3, "Fin du chapitre 3"),
+]
+
 CINEMATIQUES += [
     ("canyons_vue", canyons_vue, "Chapitre 3, monde 6 : les Canyons Rouges (PROPOSITION)"),
     ("geole_vue", geole_vue, "Chapitre 3 : la Geôle d'Obsidienne et ses six clés (aspect : PROPOSITION)"),

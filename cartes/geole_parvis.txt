@@ -1,0 +1,35 @@
+# Chapitre 3 — Geôle d'Obsidienne — Le Seuil d'obsidienne : 1. Le Seuil d'obsidienne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Le Seuil d'obsidienne ; 12 ; 17
+# sculptée (outils/sculpter.py) : peigne ; quinconce, éboulis
+lieu: Geôle d'Obsidienne — Le Seuil d'obsidienne
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 100 100 100
+au_chargement ev_ge_arrivee
+entree pont 12 1 bas
+sortie 11 0 geole_pont parvis
+sortie 12 0 geole_pont parvis
+entree machine 12 13 haut
+examiner 12 15 ge_retour_ev
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~,,,,,,,.~~,:~~,,a,,.aa~
+~,,,,,r,,,,,:::.A,.,,,,~
+~,,,,,,.,r,,,,:A,,,,,.A~
+~,,,..,,r.,,a,:,,,,,,,,~
+~,.,,,,,,,,,,,:.,a,,,,,~
+~,.,r~~~r,a,r,:a,~~~,,,~
+~.,,,~~~,,,,,,:,,~~~,,,~
+~.,,a~~~a,r,a,:,.~~~,.,~
+~,.,,~~~,,,,,,:,r~~~,,,~
+~,,,r~~~r,a,r,:,,~~~,,,~
+~,,,,~~~,,,,,,:,r~~~,,,~
+~,,,,~~~,,,,:::,,~~~,,,~
+~,,,,~~~,,,,:,,,,~~~,,,~
+~,,,,~~~,.,,,,,,,~~~,,,~
+~,,,,~~~f,,,Y,,,,~~~,,,~
+~,,,,~~~..,~~~,,,~~~,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~

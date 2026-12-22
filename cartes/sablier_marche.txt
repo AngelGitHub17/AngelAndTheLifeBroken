@@ -10,16 +10,16 @@ entree avenue 26 12 gauche
 sortie 27 11 sablier_avenue marche
 sortie 27 12 sablier_avenue marche
 si sceau_s1 tuile 6 5 ,
-si sceau_s1 pnj marchand P_HABITANT 6 5 bas parler sb_marchand
+si sceau_s1 pnj marchand P_HOMME 6 5 bas parler sb_marchand
 si_pas sceau_s1 panneau 6 5 sb_fige
 si sceau_s1 tuile 11 6 ,
-si sceau_s1 pnj cliente P_HABITANT 11 6 haut parler sb_cliente
+si sceau_s1 pnj cliente P_HABITANTE 11 6 haut parler sb_cliente
 si_pas sceau_s1 panneau 11 6 sb_fige
 si sceau_s1 tuile 18 7 ,
 si sceau_s1 pnj chien P_HABITANT 18 7 gauche parler sb_chien
 si_pas sceau_s1 panneau 18 7 sb_fige
 si sceau_s1 tuile 22 17 ,
-si sceau_s1 pnj enfant P_HABITANT 22 17 haut parler sb_enfant_marche
+si sceau_s1 pnj enfant P_ENFANT 22 17 haut parler sb_enfant_marche
 si_pas sceau_s1 panneau 22 17 sb_fige
 si sceau_s1 tuile 12 10 ,
 si sceau_s1 tuile 12 11 ,

@@ -12,7 +12,7 @@ entree lanternes 3 1 bas
 sortie 2 0 reflets_lanternes lac
 sortie 3 0 reflets_lanternes lac
 sortie 4 0 reflets_lanternes lac
-pnj coralie P_HABITANT 7 4 bas evenement rf_coralie_ev
+pnj coralie P_HABITANTE 7 4 bas evenement rf_coralie_ev
 ombre ombre_coralie 23 16 rf_ombre_coralie rf_ombre_deja
 si ombre_ombre_coralie tuile 23 16 .
 examiner 11 4 rf_stele_lac_ev

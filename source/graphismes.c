@@ -1,11 +1,9 @@
 #include "graphismes.h"
 #include "gen/gfx_sprites16.h"
-#include "gen/gfx_sprites32.h"
 #include "gen/gfx_bulles16.h"
 
 static int bg0;
 static u16 *carte;
-#define TUILE_S32_DEBUT (GFX_SPRITES16_COUNT * 4)
 #define TUILE_PERSOS_DEBUT 64          // 2 Ko : après les petits sprites
 #define TUILES_PAR_PERSO 64            // 32x64 en 256 couleurs = 2 Ko (unités de 32 octets)
 #define OAM_PETITS 32                  // les petits sprites utilisent 32..95
@@ -26,13 +24,16 @@ static bool vram_a_copier[PERSO_EMPLACEMENTS];
 
 // v0.23 : charge dans la mémoire vidéo les tuiles propres au thème du lieu (elles
 // partagent toutes les mêmes cases, juste après les tuiles communes)
-// v0.26 : la DS n'a que 16 palettes étendues de sprites. Le 17e personnage (Chaos)
-// partage celle du détenu (P_DETENU, qu'on ne voit qu'au prologue) : la palette
-// chargée dans cet emplacement change selon celui des deux qui est dessiné.
-static Personnage partage = P_DETENU;
-static int pal_emplacement(Personnage p) { return p < 16 ? (int)p : (int)P_DETENU; }
-static Personnage pal_source(int s) { return s == (int)P_DETENU ? partage : (Personnage)s; }
-static void partager_palette(Personnage p);
+// La DS n'a que 16 palettes étendues de sprites, et le jeu a plus de personnages que ça.
+// v0.42 : les 16 emplacements sont attribués à la demande ; quand il n'y en a plus de libre, on
+// reprend celui qui n'a pas servi depuis le plus longtemps (rechargé au retour vertical).
+static s8 pal_de[PERSO_NB];                    // emplacement d'un personnage, ou -1
+static Personnage pal_qui[16];
+static unsigned pal_age[16], pal_horloge;
+static bool pal_a_charger[16];
+static int pal_emplacement(Personnage p) { return pal_de[p] < 0 ? 0 : pal_de[p]; }
+static Personnage pal_source(int s) { return pal_qui[s]; }
+static void reserver_palette(Personnage p);
 
 void decors_banque(int theme)
 {
@@ -68,13 +69,13 @@ void graphismes_init(void)
     // adressage par blocs de 64 octets : 64 Ko de sprites adressables (les 16
     // personnages en 256 couleurs occupent à eux seuls 32 Ko)
     oamInit(&oamMain, SpriteMapping_1D_64, true);
+    for (int p = 0; p < PERSO_NB; p++) pal_de[p] = p < 16 ? p : -1;
+    for (int e = 0; e < 16; e++) pal_qui[e] = (Personnage)e;
     vramSetBankF(VRAM_F_LCD);
-    for (int p = 0; p < PERSO_NB && p < 16; p++)
+    for (int p = 0; p < 16; p++)
         dmaCopy(gfx_personnages_pal[pal_source(p)], VRAM_F_EXT_SPR_PALETTE[p], 512);
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
     dmaCopy(gfx_sprites16_tiles, SPRITE_GFX, sizeof(gfx_sprites16_tiles));
-    dmaCopy(gfx_sprites32_tiles, SPRITE_GFX + TUILE_S32_DEBUT * 16,
-            sizeof(gfx_sprites32_tiles));
     dmaCopy(gfx_sprites16_pal, SPRITE_PALETTE, sizeof(gfx_sprites16_pal));
     dmaCopy(gfx_bulles16_tiles, (u8 *)SPRITE_GFX + OCTET_BULLES, sizeof(gfx_bulles16_tiles));
     dmaCopy(gfx_bulles16_pal, SPRITE_PALETTE + 16, sizeof(gfx_bulles16_pal));   // palette 1
@@ -151,12 +152,6 @@ void sprite16(int id, int x, int y, int image, bool miroir)
            SPRITE_GFX + image * 4 * 16, -1, false, false, miroir, false, false);
 }
 
-void sprite32(int id, int x, int y, int image, bool miroir)
-{
-    oamSet(&oamMain, id + OAM_PETITS, x, y, 1, 0, SpriteSize_32x32, SpriteColorFormat_16Color,
-           SPRITE_GFX + (TUILE_S32_DEBUT + image * 16) * 16, -1, false, false,
-           miroir, false, false);
-}
 
 void sprite_cacher(int id)
 {
@@ -189,19 +184,17 @@ void perso_yeux(Personnage p, u16 couleur)
 static void appliquer_yeux(void)
 {
     bool change = false;
-    for (int p = 0; p < PERSO_NB && p < 16; p++)
-        if (yeux_voulus[p] != yeux_actuels[p])
-            change = true;
+    for (int e = 0; e < 16; e++)
+        if (yeux_voulus[pal_qui[e]] != yeux_actuels[pal_qui[e]]) change = true;
     if (!change)
         return;
     vramSetBankF(VRAM_F_LCD);
-    for (int p = 0; p < PERSO_NB && p < 16; p++) {
-        if (yeux_voulus[p] == yeux_actuels[p])
-            continue;
-        int i = gfx_personnages_yeux[pal_source(p)];
+    for (int e = 0; e < 16; e++) {
+        Personnage p = pal_qui[e];
+        if (yeux_voulus[p] == yeux_actuels[p]) continue;
+        int i = gfx_personnages_yeux[p];
         if (i)
-            VRAM_F_EXT_SPR_PALETTE[p][i] = yeux_voulus[p] ? yeux_voulus[p]
-                                                          : teinter(gfx_personnages_pal[pal_source(p)][i]);
+            VRAM_F_EXT_SPR_PALETTE[e][i] = yeux_voulus[p] ? yeux_voulus[p] : teinter(gfx_personnages_pal[p][i]);
         yeux_actuels[p] = yeux_voulus[p];
     }
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
@@ -260,7 +253,7 @@ static void teinter_persos(void)
         return;
     teinte_persos_a_faire = false;
     vramSetBankF(VRAM_F_LCD);
-    for (int p = 0; p < PERSO_NB && p < 16; p++)
+    for (int p = 0; p < 16; p++)
         for (int i = 1; i < 256; i++)
             VRAM_F_EXT_SPR_PALETTE[p][i] = teinter(gfx_personnages_pal[pal_source(p)][i]);
     vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
@@ -268,12 +261,32 @@ static void teinter_persos(void)
         yeux_actuels[p] = 0xFFFF;
 }
 
-static void partager_palette(Personnage p)
+static void reserver_palette(Personnage p)
 {
-    if (partage == p)
-        return;
-    partage = p;
-    teinte_persos_a_faire = true;          // rechargée au prochain retour vertical
+    pal_horloge++;
+    if (pal_de[p] >= 0) { pal_age[pal_de[p]] = pal_horloge; return; }
+    int vieux = 0;
+    for (int e = 1; e < 16; e++) if (pal_age[e] < pal_age[vieux]) vieux = e;
+    pal_de[pal_qui[vieux]] = -1;
+    pal_qui[vieux] = p;
+    pal_de[p] = vieux;
+    pal_age[vieux] = pal_horloge;
+    pal_a_charger[vieux] = true;
+}
+
+static void charger_palettes(void)             // pendant le retour vertical
+{
+    bool rien = true;
+    for (int e = 0; e < 16; e++) rien &= !pal_a_charger[e];
+    if (rien) return;
+    vramSetBankF(VRAM_F_LCD);
+    for (int e = 0; e < 16; e++) {
+        if (!pal_a_charger[e]) continue;
+        pal_a_charger[e] = false;
+        for (int i = 1; i < 256; i++) VRAM_F_EXT_SPR_PALETTE[e][i] = teinter(gfx_personnages_pal[pal_qui[e]][i]);
+        yeux_actuels[pal_qui[e]] = 0xFFFF;
+    }
+    vramSetBankF(VRAM_F_SPRITE_EXT_PALETTE);
 }
 
 // Torches qui vacillent, barrières qui ondulent, runes et cristaux qui pulsent
@@ -343,6 +356,7 @@ void decors_animer(int temps)
 void sprites_envoyer(void)
 {
     teinter_persos();
+    charger_palettes();
     appliquer_yeux();
     // Copie des images de personnages qui ont changé (pendant le retour vertical)
     for (int e = 0; e < PERSO_EMPLACEMENTS; e++) {
@@ -369,7 +383,7 @@ void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pi
     Dessin *d = &dessins[nb_dessins++];
     d->emplacement = emplacement;
     d->perso = p;
-    if (p == P_CHAOS || p == P_DETENU) partager_palette(p);
+    reserver_palette(p);
     d->image = image;
     d->x = pieds_x - 16; // le personnage est centré dans le sprite 32x64
     d->y = pieds_y - 63; // ses pieds sont sur la dernière ligne

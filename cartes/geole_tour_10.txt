@@ -1,0 +1,41 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — l'Escalier aux clés : 68. La Tour — l'Escalier aux clés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — l'Escalier aux clés ; 12 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; verger, double cercle
+lieu: Geôle d'Obsidienne — La Tour — l'Escalier aux clés
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+au_chargement ev_ge_porte_cles
+entree tour_9 12 18 haut
+sortie 11 19 geole_tour_9 tour_10
+sortie 12 19 geole_tour_9 tour_10
+entree tour_11 12 1 bas
+sortie 11 0 geole_tour_11 tour_10
+sortie 12 0 geole_tour_11 tour_10
+si geo_porte_cles tuile 11 1 ,
+si geo_porte_cles tuile 12 1 ,
+si_pas geo_porte_cles rencontre 12 8 ge_porte_cles ev_ge_porte_cles_ok
+
+== grille
+###########,,###########
+#,A,,,,,,##hh##,,,,,,,,#
+#,,,,,,,,,,,,,,A,,,f,f.#
+#,,.,,ff,,,,,,,,,,,f,f,#
+#####.,..,.,::,,,,,#####
+#####.,,.f.,::,,,,,#####
+#####,,,,,,,::,,,,,#####
+#,,AAAAA,,,,::,f,.,A,,,#
+#,A,,,,,AA,,::,.,,,,r,a#
+#,,aaaaa,,,,:::,,,,,,,,#
+#,,a,,,a,A,,A::A,,A,,A,#
+#,a,,l,,,,,,,::,,,,,,a,#
+#,,a,,,,,A,,A::A,,A,,,,#
+#,,aaa,,,,,,,::,,,,,,,,#
+#,A,,,,,,A,,A::A,,A,,,,#
+#,,AAAAA,,,,:::,,,,,,,,#
+#,,,,,,,,,,,::,,,,,,,,,#
+#.,,,,,,.,,,::,,,.,,,,a#
+#f,,A,.,,##,:##,,,,,,,,#
+###########,,###########

@@ -18,11 +18,12 @@ source pres 14 7 sr_source_pres sr_source_vive
 si source_pres remplacer ; ~
 si source_pres tuile 14 7 ?
 examiner 11 16 sr_grenouille_ev
-pnj capucine P_HABITANT 5 15 droite parler sr_capucine
+pnj capucine P_HABITANTE 5 15 droite parler sr_capucine
 coffre pres_1 18 20 sr_coffre_pres Eau de source
 coffre pres_2 27 7 sr_coffre_pres_2 Graine de nuage
 rencontre 24 16 libellules
 rencontre 6 8 vallee
+si_pas sv_elina_choix souvenir elina_choix 27 2
 
 == grille
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

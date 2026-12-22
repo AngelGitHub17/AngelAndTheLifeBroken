@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — Les Quatre Dalles : 24. Quartier des Rouages — Les Quatre Dalles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — Les Quatre Dalles ; 13 ; 15
+# sculptée (outils/sculpter.py) : galerie ; jardin, spirale
+lieu: Geôle d'Obsidienne — Quartier des Rouages — Les Quatre Dalles
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_1 13 1 bas
+sortie 12 0 geole_q3_1 q3_2
+sortie 13 0 geole_q3_1 q3_2
+entree q3_3 24 8 gauche
+sortie 25 7 geole_q3_3 q3_2
+sortie 25 8 geole_q3_3 q3_2
+panneau 13 4 ge_leviers_1
+enigme 2413 porte 24 7 ok ge_leviers_ok erreur ge_leviers_erreur
+si enigme_geole_q3_2 tuile 24 7 O
+
+== grille
+############,,############
+#,,,,,,,,,##::##,,,,,,,,,#
+#,afa,,,af,,:,,,la,a,,,,,#
+#,faf,,,faf,:,,,,,,,,,.,,#
+#,,,,,,,####:<,a,,,,a,,,,#
+#,,,,,G,####:,,,a,,,,,,,##
+#,,,,,,,##,,:,a,,,,a,,,,##
+#,faf,,,##f,:,,,l,,,,,,,D,
+#,afa,,,##a:::::::::::,,,,
+#,,,,,,,##,,..,a##,,a,,,##
+#,,,,,,,#,,,f,,,#,,,,,,,##
+#,,,,#1###2###3###4#,.,.,#
+#,,.,###,###f###a###.,.,f#
+#,,,aa,,,,,,f,,,,,,f,f.,,#
+#,,,,,,.,,,,.,,ra,,,..,,,#
+##########################

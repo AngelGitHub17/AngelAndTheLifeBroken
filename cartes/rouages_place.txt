@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Place du Grand Ressort : 4. La Place du Grand Ressort
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Place du Grand Ressort ; 15 ; 21
+# sculptée (outils/sculpter.py) : lac ; couronne, cercle de pierres
 lieu: Rouages — Place du Grand Ressort
 theme rouages
+teinte 100 96 100
 exterieur
 ambiance poussiere
 au_chargement rg_place_ev
@@ -19,30 +21,30 @@ entree gare_vapeur 28 11 gauche
 sortie 29 10 rouages_gare_vapeur place
 sortie 29 11 rouages_gare_vapeur place
 panneau 15 10 rg_pendule_place
-pnj lisette P_HABITANT 11 13 droite parler rg_lisette
-pnj vieux P_HABITANT 19 9 bas parler rg_vieux
-pnj mere P_HABITANT 9 8 droite parler rg_mere
+pnj lisette P_ENFANT 11 13 droite parler rg_lisette
+pnj vieux P_ANCIEN 19 9 bas parler rg_vieux
+pnj mere P_HABITANTE 9 8 droite parler rg_mere
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~,,.,,,~~~~~~~
-~~~~~~~~~~~~~~=:,,,,,,n,~~~~~~
-~~~~~~~~~~~~~,::,<,,,,,,<~~~~~
-~~~~l,h,n,,,,,::,,,,,,,h,,~~~~
-~~,A,,,,,f,,,.::,,,,,,,,,,,~~~
-~~n,,,,,,,,,,,::<,,,,,,,,,,~~~
-~~,,.,,.,,,,,,::<A,,,a,,,,,,~~
-~~,,,a,,,,,,,,::,,,,,a,,,,,,~~
-,=:::::::::::::G::::::::::::=,
-,=::::::::::::::::::::::::::=,
-~~~,,,,,,,,,,,::,,,,,,.,f,,,~~
-~~~,,,,,,l,,,,::,f,,f,,,,,,~~~
-~~~,l,,,,,,,,,::f,,,<.,,a,~~~~
-~~~~,.,,,aA,f,::,f,,,,,.,~~~~~
-~~~~~,l,,h,,,,::,l,,,,h,,~~~~~
-~~~~~~~<,,,,,,::,,,,,,,,~~~~~~
-~~~~~~~~~~~.,,::,,,,,,,,~~~~~~
-~~~~~~~~~~~~~,::,,<<,,,,~~~~~~
-~~~~~~~~~~~~~~::,a,,a,,~~~~~~~
+~~~~~~~~~~~,~~==~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~==~,,~~~~~~~~~~~
+~~~~~~~~,,AAA,:,,,,,,,,,~~~~~~
+~~~~~~~~AA,,,A:,,<,.,,,,<~~~~~
+~~~~~,h,,,,,,,:,,,,,,,,h,,,~~~
+~~~~,,,,,,,,,,:,,,,,f,,,,,r~~~
+~~~,,,,A,,,G,,:,<,f.,f,,,,,,~~
+~~,,,,,A,,,,,.:,<,,,,,,,,,,,~~
+~~,,,,,A,,,,,.:,,,,,,.,,,,,,~~
+,=,,,A,,AA,,,~:G,,,,,.,,,,,,=,
+,=:::::,,,AA,~:,,,~~~:::::::=,
+~~~,,,:::::::::::~~~~:,,,,,,~~
+~~~,,,,,,,,,,:,,::::::,,,,~~~~
+~~~,,a,,,,,,,:rrr,,,<.,,,,~~~~
+~~~A.a,,,,,rr:,,rr,,,,,.,~~~~~
+~~~~,,,,,h,r,:,,,r,,.,h,~~~~~~
+~~~~~,~<,,,,,:G,,,r,,,,,~~~~~~
+~~~~~~~~~,,r,:,,,,,,,,,~~~~~~~
+~~~~~~~~~,,r~:::,,<<,~~~~~~~~~
+~~~~~~~~~~~~~~,:,,,,,~~~~~~~~~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

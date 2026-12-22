@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — La Salle des mots : 28. Quartier des Rouages — La Salle des mots
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — La Salle des mots ; 13 ; 17
+# sculptée (outils/sculpter.py) : ailes ; haies, double cercle
+lieu: Geôle d'Obsidienne — Quartier des Rouages — La Salle des mots
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_5 13 1 bas
+sortie 12 0 geole_q3_5 q3_6
+sortie 13 0 geole_q3_5 q3_6
+entree q3_7 1 9 droite
+sortie 0 8 geole_q3_7 q3_6
+sortie 0 9 geole_q3_7 q3_6
+panneau 13 4 ge_leviers_2
+enigme 2143 porte 1 8 ok ge_leviers_ok erreur ge_leviers_erreur
+si enigme_geole_q3_6 tuile 1 8 O
+
+== grille
+############,,############
+#,,,,,,#####,:#####.f,,,,#
+#,,,,,,###,,,::,###.,,,,,#
+#.,,,,,#####,:::###,,,,,,#
+#,,,,,,#####,<,:###,..f,.#
+#,,,,,,#####,,,:###,,,,,,#
+##,,,,,,,,,,,,,::AAAAA,,,#
+##,,a,,aaaaaaaa::,,,,,AA,#
+,D,,,,,,,,,,,,,::aaaaa,A,#
+,,,,aaaaaaaa,,a::,,,,a,,,#
+##,,,,,,,,,,,,,::.,l,,a,,#
+##:::,,aaaaaaaa::,,,,a,,,#
+#f,::::::::::::::,,aaa,A,#
+#.,,#1###2###3###4#,,,AA,#
+#,,,###############,AA,,,#
+#,,,,,,############,,,,,r#
+#,,,,.,############,,,,ra#
+##########################

@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 5 — Halte de Lumen : 4. La Halte de Lumen
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Halte de Lumen ; 13 ; 19
+# sculptée (outils/sculpter.py) : lac ; quinconce, alignements
 lieu: Seuil Blanc — Halte de Lumen
 theme seuil
+teinte 100 96 95
 exterieur
 ambiance poussiere
 au_chargement d5_lumen_ev
@@ -12,26 +14,26 @@ sortie 13 0 dim5_souvenir_hall halte_lumen
 entree sentinelles 24 10 gauche
 sortie 25 9 dim5_sentinelles halte_lumen
 sortie 25 10 dim5_sentinelles halte_lumen
-pnj lumen P_HABITANT 15 8 bas parler d5_lumen_parle
+pnj lumen P_HABITANTE 15 8 bas parler d5_lumen_parle
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~,,,==~~~~~~~~~~~~
-~~~~~~~,,,a,::,~~~~~~~~~~~
-~~~~~~~,,,,,::,a,~~~~~~~~~
-~~~~~~a,,,,,::,,,,,~~~~~~~
-~~~~~~h,,,l,::,,,,a,,~~~~~
-~~~~~~,,,,,,::,,,,,a.,~~~~
-~~~~~~,,,,,,::,,,,,,,,l~~~
-~~~~~,l,,,,,::,,,,,,,,,~~~
-~~~,,f,,,a,.::::::::::::=,
-~~~,,.,,,,,,:::::::::::::,
-~~f,,,.,,,,l,,,,,,,,,,,,,~
-~~,,,.,,,,,,,,,h,,,,,,,la~
-~~~l.,,,,,h,,.,,,f,l,,,,,~
-~~~,,,,,,,,,,,,,,,,,,,,,,~
-~~~~,,,,,,,,,,,,,,,l,fA,~~
-~~~~~,,,.,,a,,,,,~~,l~~~~~
-~~~~~~~,,,,A,f~~~~~~~~~~~~
-~~~~~~~~~,,,~~~~~~~~~~~~~~
+~~~~~~~~~~,,==~~,~~~~~~~~~
+~~~~~~,,,,,,,::~r,a~~~~~~~
+~~~~,,,,,,,,,,::,,,,,~~~~~
+~~~,,~,,,,,,a,r:a,r,a,~~~~
+~~~,,~h,,,,,,,,:,,,,,,,~~~
+~~,,,~,,A,,,r,a:r,a,r,,,~~
+~~.,,,,~~~~~~,,:::,,,,,~~~
+~~,,..~~~~~~~,,,,:f,,,,~~~
+~~..,,~~~~~~~,,,,:::::::=,
+~~,,,,~~~~~~~,,,,,,,,,,,:,
+~~,,,,,~~~~~~p,,,p,p,p,,,~
+~~,,ra,~~,,,~~,h,,,,,,,,,~
+~~~,,,,,,,h,~~,,,,,,,,~~~~
+~~~,,,,,,,,,,p,p,p,p~~~~~~
+~~~~..,,a,,.,,,,,,,~~~~~~~
+~~~~~.,A,a,,.,,,,,,~~~~~~~
+~~~~~~,,,,,,.f,,,,~~~~~~~~
+~~~~~~~~,,,,,,~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

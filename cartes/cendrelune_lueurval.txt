@@ -29,13 +29,13 @@ si brasero_grand_feu si_pas ancre_2 si_pas veillee_cendrelune au_chargement cl_v
 si ancre_2 si_pas cendrelune_fete_vue au_chargement cl_fete
 brasero grand_feu 17 12 cl_grand_feu
 si brasero_grand_feu tuile 17 12 >
-pnj ambroise P_HABITANT 9 10 bas evenement cl_ambroise_ev
-pnj brune P_HABITANT 25 10 gauche evenement cl_brune_ev
-pnj iris P_HABITANT 8 17 droite evenement cl_iris_ev
-pnj tim P_HABITANT 24 17 gauche evenement cl_tim_ev
-pnj gaspard P_HABITANT 13 16 droite evenement cl_gaspard_ev
-pnj veilleur_a P_HABITANT 19 20 haut evenement cl_veilleur_a_ev
-pnj veilleur_b P_HABITANT 3 14 droite parler cl_veilleur_b
+pnj ambroise P_ANCIEN 9 10 bas evenement cl_ambroise_ev
+pnj brune P_HABITANTE 25 10 gauche evenement cl_brune_ev
+pnj iris P_HABITANTE 8 17 droite evenement cl_iris_ev
+pnj tim P_ENFANT 24 17 gauche evenement cl_tim_ev
+pnj gaspard P_ANCIEN 13 16 droite evenement cl_gaspard_ev
+pnj veilleur_a P_HOMME 19 20 haut evenement cl_veilleur_a_ev
+pnj veilleur_b P_HOMME 3 14 droite parler cl_veilleur_b
 examiner 3 16 cl_champi_2
 si champi_2 tuile 3 16 .
 examiner 28 9 cl_champi_3

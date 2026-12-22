@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — La Courroie : 29. Quartier des Rouages — La Courroie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — La Courroie ; 11 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; ruines, portique
+lieu: Geôle d'Obsidienne — Quartier des Rouages — La Courroie
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_6 20 9 gauche
+sortie 21 8 geole_q3_6 q3_7
+sortie 21 9 geole_q3_6 q3_7
+entree q3_8 1 9 droite
+sortie 0 8 geole_q3_8 q3_7
+sortie 0 9 geole_q3_8 q3_7
+rencontre 17 6 ge_mix1
+rencontre 6 9 ge_mix2
+
+== grille
+######################
+#########,,,,#########
+#########,,,,#########
+########r,rrrr########
+######r,,,,,,,r,######
+#####,r,,,W,,,r,,,,###
+##,#r,r,,,,,,,r,,,,,##
+##,,,,,rrr,,rrr,,,,,##
+,,,,,,,,,,,,,,,,,A,,,,
+,::::::,,,,,:::::::::,
+##,,,,:,.,,l:,,l,,,,##
+##,,,,:,,,,,:.,,,,,,##
+#####,:::::::,,,,#####
+######,,,,,W,,,W######
+########,,,,,A########
+#########,,,,#########
+#########,,,,#########
+######################

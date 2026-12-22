@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Salle des Cages : 53. Souterrains — La Salle des Cages
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Salle des Cages ; 11 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; couronne
 lieu: Château — Souterrains — Salle des Cages
 theme chateau
+teinte 94 100 92
 ambiance poussiere
 au_chargement nx_arr_sous_7
 entree sous_6 1 8 droite
@@ -22,12 +24,12 @@ coffre s7 20 13 nx_coffre_datte Datte dorée
 #,,bbb,bbb,bbb,bbb,bbb
 #,,bbb,bbb,bbb,bbb,bbb
 #,,,,,,,,,,,,,,,,,,,,#
-,,,,,,,,},,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,,
-#,,,,,,,,,,p,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,p,,,,,,,,,,#
-#,,,,,,,,,,,,,,p,,,,c#
-#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,p,,.,ff,,,,,,,
+,,,,,.,,p,,,,,.,,,,,,,
+#,,,,.,,p,.,;,,,p,,,,#
+#,,,,,.,p,,,,,,,p##,,#
+#####,,,p,,,,,,,p#####
+#,,,,f,,,pp,,,pp,,,,,#
+#,,,f.,,,,,ppp,,,,,,c#
+#,,,,,,,,,,,,,,,p,,,,#
 ######################

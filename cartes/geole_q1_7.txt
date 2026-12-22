@@ -1,0 +1,39 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — Le Couloir des algues : 11. Quartier des Marées — Le Couloir des algues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — Le Couloir des algues ; 13 ; 19
+# sculptée (outils/sculpter.py) : galerie ; étoile, amphithéâtre
+lieu: Geôle d'Obsidienne — Quartier des Marées — Le Couloir des algues
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_6 13 1 bas
+sortie 12 0 geole_q1_6 q1_7
+sortie 13 0 geole_q1_6 q1_7
+entree q1_8 13 18 haut
+sortie 12 19 geole_q1_8 q1_7
+sortie 13 19 geole_q1_8 q1_7
+rencontre 9 9 ge_mix3
+rencontre 9 16 ge_spectres
+
+== grille
+############,,############
+#f,,,,,,,,##::##,,,,,,,,,#
+#,,,,,,,,,,,::,,,,r,r,r,,#
+#,,,,,,,,,,:::,,,r,,,,,,,#
+#,,,,a,,,,:::,,rr,aaa,aa,#
+#,,,,,,,,,:########aa,aa,#
+#,,,,,,,,,:########a,,,a,#
+#,,,,,,,,,:########,,,,,,#
+#,,l,,,.,,:::::,###a,G,,,#
+#,,,.,,.,,::,,,,###,,,,,.#
+#,,,.,.,,,::,,,,###,,,,,A#
+#,..,G,...::,,,,###,,,,,,#
+#,,,.,.,,,:########,,,,,a#
+#,,.,,.,,,:########,,,,,,#
+#,l.,,,l,,:########,..,,,#
+#,,,,,,,,,::::,,.,,,,,,,,#
+#,,ff..f,,,,::,,,,,,r,,..#
+#,,..,.f,,,,::,,f.,,,,,f,#
+#,,,,,,..,##::##,.,,,,,,,#
+############,,############

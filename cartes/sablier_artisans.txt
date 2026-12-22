@@ -18,13 +18,13 @@ si porte_cour_artisans tuile 20 15 O
 sceau s2 21 19 sb_sablier_2
 si sceau_s2 tuile 21 19 ?
 si sceau_s2 tuile 8 11 ,
-si sceau_s2 pnj forgeron P_HABITANT 8 11 droite parler sb_forgeron_a
+si sceau_s2 pnj forgeron P_HOMME 8 11 droite parler sb_forgeron_a
 si_pas sceau_s2 panneau 8 11 sb_fige
 si sceau_s2 tuile 4 16 ,
-si sceau_s2 pnj tisserande P_HABITANT 4 16 haut parler sb_tisserande
+si sceau_s2 pnj tisserande P_HABITANTE 4 16 haut parler sb_tisserande
 si_pas sceau_s2 panneau 4 16 sb_fige
 si sceau_s2 tuile 13 18 ,
-si sceau_s2 pnj apprenti P_HABITANT 13 18 gauche parler sb_apprenti
+si sceau_s2 pnj apprenti P_ENFANT 13 18 gauche parler sb_apprenti
 si_pas sceau_s2 panneau 13 18 sb_fige
 coffre artisans1 26 2 sb_coffre_datte Datte dorée
 rencontre 9 17 heures

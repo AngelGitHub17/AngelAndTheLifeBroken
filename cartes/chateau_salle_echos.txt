@@ -1,8 +1,10 @@
 # Château de Nox — Salle des Échos : 15. La Salle des Échos
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Salle des Échos ; 10 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; haies
 lieu: Château — Salle des Échos
 theme chateau
+teinte 100 96 97
 ambiance poussiere
 au_chargement nx_arr_salle_echos
 entree galerie_portraits 1 8 droite
@@ -17,17 +19,17 @@ coffre ch_echos1 18 13 nx_coffre_datte Datte dorée
 == grille
 #########,,#########
 #########,,#########
-#,,|,,,,|,,,,|,,,,,#
-#,,,,,,,,,;,,,,,,,,#
+#,,|,},,|,,,,|,},,,#
+##,,,,.,,,,,,,,##},#
+#,,,,,,,,,,,,,,,p,,#
+#,,},,}}}}}}}},,,,,#
 #,,,,,,,,,,,,,,,,,,#
-#,,,,p,,,;,,,,p,,,,#
-#,,,,,,,,,,,,,,,,,,#
-,,,,,,,,,R,,,,,,,,,#
-,,,,,,,,,,,,,|,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,p,,,,,,,,p,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,},,#
-#,,,,,,,,,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,,,#
+,,,,}}}},R,#,,,##,,#
+,,,,,,##,,,#,|,##,,#
+#,,,,,}}}}}},,,,,,,#
+#,,,,,,,,,,,,,,,,.,#
+#.,}}}}}}}},,},,,.,#
+#,,,,,##,,,#,,,##,,#
+#p,,,,,,,,,,,,,,,,c#
+#,.,,,,,,,,,,,,,,,,#
 ####################

@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — La Cale : 10. Quartier des Marées — La Cale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — La Cale ; 10 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier des Marées — La Cale
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_5 10 1 bas
+sortie 9 0 geole_q1_5 q1_6
+sortie 10 0 geole_q1_5 q1_6
+entree q1_7 10 14 haut
+sortie 9 15 geole_q1_7 q1_6
+sortie 10 15 geole_q1_7 q1_6
+si plaques_ge2 tuile 9 14 ,
+si plaques_ge2 tuile 10 14 ,
+plaques ge2 ge_plq_ge2
+panneau 9 2 ge_blocs_note
+
+== grille
+#########,,#########
+#########,,#########
+##,,,,,,,<,,,,,,,,##
+##,,,,,,##,,,,,,,,##
+##,,,,,,r,,,,,,,,,##
+##,,,,,##,,,,,,,,,##
+##,A,,,#,,,,,,AA,,##
+##,,,A,,,9,,,0,,,,##
+##,,Ar,,,,,,,,,,,,##
+##,,09,,,,,,#,,,,,##
+##,,,,,,,,,9ArA#A,##
+##,,,0,,,,,,,r,,,,##
+##,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,##
+#########hh#########
+#########,,#########

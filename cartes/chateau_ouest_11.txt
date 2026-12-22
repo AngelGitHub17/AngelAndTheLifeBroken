@@ -1,8 +1,10 @@
 # Château de Nox — Aile ouest — Antichambre ouest : 29. Aile ouest — L'Antichambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile ouest — Antichambre ouest ; 10 ; 13
+# sculptée (outils/sculpter.py) : chapelles ; cercle de pierres
 lieu: Château — Aile ouest — Antichambre ouest
 theme chateau
+teinte 95 95 100
 ambiance poussiere
 au_chargement nx_arr_ouest_11
 entree ouest_10 10 12 haut
@@ -16,14 +18,14 @@ sortie 10 0 chateau_ouest_12 ouest_11
 #########,,#########
 #########,,#########
 #,,|,,,,|,,,,|,,,,,#
-#,,,,;,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,p,;,,,,,,p,,,,#
-#,,;,,,,,,,;,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,S,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
+##,,,,,,,,,,,,,#####
+###,p},,,,;;;;;#####
+#,,,,,,,,;;,,,;;,,p#
+#,,,,,,,,;,,,,,;,,,#
+#,,,,,,,;,,,;,,,;,,#
+#,,,,,.,,;,,,,,;,,,#
+#.,,,,,f,;,,,.,;,,,#
+#,,,,,f,,,,,,,,,,S,#
+#,f,,,,,,,,,,,..,,,#
+#,,,,,,,,,,,,,.ff.,#
 #########,,#########

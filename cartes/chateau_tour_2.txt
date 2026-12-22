@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Escalier nord : 60. Tours — L'Escalier de la tour nord
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Escalier nord ; 8 ; 17
+# sculptée (outils/sculpter.py) : escalier ; bosquet
 lieu: Château — Tours — Escalier nord
 theme chateau
+teinte 99 100 96
 ambiance poussiere
 au_chargement nx_arr_tour_2
 entree tour_1 8 16 haut
@@ -15,19 +17,19 @@ sortie 8 0 chateau_tour_3 tour_2
 == grille
 #######,,#######
 #######,,#######
-#,,,,,,,,,,,,,,#
-#,,,,,,,,,,},,,#
-#,,,,,,,,,,,,,,#
-#,++++++++++++,#
-#,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,#
-#,,,;,,,,,,,,,,#
+#####,,,,,,,,,,#
+#######,,,,.,.,#
 #,,,,,,,,,,,,,,#
 #,++++++++++++,#
 #,,,,,,,,,,,,,,#
-#,,,,,,,,,,,p,,#
-#,,,,,},,,,,,,,#
+##,},,,,,p,p,###
+###,},p,p,p#####
+####,},,,},#####
 #,,,,,,,,,,,,,,#
+#,++++++++++++,#
 #,,,,,,,,,,,,,,#
+#,,,,,,,,;######
+#,.,,,,,,,######
+#,,,,,,,,,,#####
+#,,,,,,,,,,#####
 #######,,#######

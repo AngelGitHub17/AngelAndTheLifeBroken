@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Zénith : 30. Le Zénith
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Zénith ; 14 ; 21
+# sculptée (outils/sculpter.py) : terrasses ; place ronde, couronne
 lieu: Désert des Étoiles — Zénith
 theme etoiles
+teinte 98 91 100
 exterieur
 ambiance poussiere
 entree obs_escalier 14 20 haut
@@ -10,30 +12,30 @@ sortie 13 21 dim3_obs_escalier zenith
 sortie 14 21 dim3_obs_escalier zenith
 si_pas d3_eclipse rencontre 14 10 d3_eclipse d3_apres_eclipse
 examiner 14 4 d3_astrolabe_ev
-si d3_fini pnj lyse P_HABITANT 17 12 gauche parler d3_lyse_fin
+si d3_fini pnj lyse P_HABITANTE 17 12 gauche parler d3_lyse_fin
 si d3_fini tuile 17 14 Y
 si d3_fini sortie 17 14 dim4_carrelage zenith
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~,,,a~~~~~~~~~~~~~~~
-~~~~~~~~,,,,,r,~~~~~~~~~~~~~
-~~~~~~~,f,,,,,,,~~~~~~~~~~~~
-~~~~~~,,,,,,,,n,,,~~~~~~~~~~
-~~~~~~.,,a,,r,,,r,,ar,~~~~~~
-~~~~~A.,a.,,,,,,,,,f,,,,,~~~
-~~~~~,,,.,,,,,,,,,,f,,,v,,~~
-~~~~r,A,.,,,,,,,v,,.,,,,,,,~
-~~~~,,,,,v,,,,,,,,,,,,a,,,r~
-~~~,,.,r,,,,A,,,,f,,,,,,,,,~
-~~~,.,r,,,,,,::,,,,,,,,,.,,~
-~~~,r,,.,,,,,::,,,,.,,,r,,a~
-~~~~.r,,f,,f,::,,,,.,,,,,,,~
-~~~~,,f,,,f,,::,,,,,,,.,,,,~
-~~~~~,r,A,,,,::,,,,,.,A,,f~~
-~~~~~r,,,,,,,::,,.r,r,,,A~~~
-~~~~~.,.a,,,,::,,,,f,,.,~~~~
-~~~~~~,,,a,,,::,A~~~~~~~~~~~
-~~~~~~r,,,f,,::,~~~~~~~~~~~~
-~~~~~~~,,,a,,:=~~~~~~~~~~~~~
+~,,ff,.f.,,,,,,,.,,,,,,,,,,~
+~,,,f.,,,,,,,,,,,,,,mmm,,,.~
+~,.,,,,,,,,,,,,,,,,mmmmm,,,~
+~~~~,,,,,,,,,,n,,,mmmmmmm,,~
+~,a,,,,,,,,,,,,,,mmmmmmmmm,~
+~A,,,,,,,,,,,,,f,,mmmmmmm,,~
+~r,,,,,,,.,,A,,,.,,mmmmm,,,~
+~~~~~~~~~~~~~,,f,.,,mmm,,,,~
+~,,,,,,,,,,,,,,,..,,,,,,a,,~
+~A,,.,,,,,,,,,,,.,,,A,,,,.a~
+~,,,,,,,,,.::,,,,,,,,,,,,a,~
+~a,,,AAA,,,::,,,,,,.,,,,,,,~
+~~~~A,,,AA,::::,,,,.,,,,,,a~
+~,A,,,,,,,A,r::,,,,,,,,,.,,~
+~,A,,,,,,,A,a::,,,,,,,,,,,,~
+~,A,,,v,f,A,,::,,.,,,,.,,,,~
+~~~~~~~~~~~~~::,,~,.,.f,,,,~
+~.,,,,,,,,A,,::,,,,,,.ff,.,~
+~,,,,,,,,,,,,::,~,..f.,.,.,~
+~.,,,,,,Aa,,,:=~~,,.f.ff,.,~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Voies de fret : 2. Les Voies de fret
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Voies de fret ; 14 ; 15
+# sculptée (outils/sculpter.py) : place ; place ronde, amphithéâtre
 lieu: Rouages — Voies de fret
 theme rouages
+teinte 100 100 97
 exterieur
 ambiance poussiere
 entree quai 1 8 droite
@@ -16,17 +18,17 @@ rencontre 20 6 rg_rouages
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~G,,r~~~~
-~~~.,,,,,,~~~~~~~~~,,,,,G~~~
-~~~,,,,,,,n~~~~~,,.,,,,,p~~~
-~~~,,,,,,,,,~~aWW,,,,,,,,,~~
-,==:::::,,.n,~,.,,,,::::::=,
-,==::::::::::=::::::::::::=,
-~~~,,,,,,a.,f~,,,,,.,f.,,~~~
-~~~,,,,,,,.,~~~.,,,,f,,,,~~~
-~~~,,,,,,,~~~~~~A,,,W,,,,~~~
-~~~~G,,r,r~~~~~~~~~,,,,,,~~~
-~~~~~~,.,~~~~~~~~~~~~,,,~~~~
+~~~~~a~~~mmm~~~A,a~~~,.~~~~~
+~~~~,,,mmmmmmm,,,A,,,,,,,~~~
+~~~~,,mmmmlmmmm,a,,,.,,,,.~~
+~~~~a,,mmmmmmm,,,,,,,,,,.~~~
+~~~,,,,,mmmmm,,,,,,,,,,,,,~~
+,==,.,,,,mmm,,,r,r,,,,,,,,=,
+,==:::::::::::::::::::::::=:
+~~~,.f,,.,rr,aaa,aaa,rr,,~~~
+~~~~,,,,,,,,a,aa,aa,a,,,,~~~
+~~~~,,,,.,,,,,a,,,a,,,,,,,~~
+~~~,,,,r,,,,,,,,,,,,,,,,~~~~
+~~~~~.~~~,aa~~~,p,~~~,,~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

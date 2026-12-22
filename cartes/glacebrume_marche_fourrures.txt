@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 2 — Marché aux fourrures : 6. Le Marché aux fourrures
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Marché aux fourrures ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; trois bassins, étoile
 lieu: Glacebrume — Marché aux fourrures
 theme glace
+teinte 90 100 97
 exterieur
 ambiance neige
 entree place 13 16 haut
 sortie 12 17 glacebrume_place marche_fourrures
 sortie 13 17 glacebrume_place marche_fourrures
-pnj mira P_HABITANT 12 11 haut parler gl_mira
+pnj mira P_HABITANTE 12 11 haut parler gl_mira
 panneau 12 9 gl_etal
-pnj enfant P_HABITANT 17 13 gauche parler gl_enfant
+pnj enfant P_ENFANT 17 13 gauche parler gl_enfant
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~,a,,,,,,~~~~~~~
-~~~,,A,,A,,,f,,,,,,,,~~~~~
-~~,<,h,,,,,,.f,..,,,h,,,~~
-~,,,,,,,,,,,,,AA,a,,,,,,,~
-~~a,,,,,,,,,,,,,,,,,,,,,,~
-~~,,,,,,,,,,,,,n,,,,,,,,,~
-~~~,<..,},,,}:,,}l,,..l,,~
-~~~~,a,,,,,,::,,f,,,,l,n~~
-~~~~~.,,,l<,::,,,,.,,,~~~~
-~~~~~,,,,,,,::,,,,,f,~~~~~
-~~~~~,a,,,f,::,,,,,,,~~~~~
-~~~~~~,,.,,,::,.,,,<~~~~~~
-~~~~~~~l,,<,::,,..,,~~~~~~
-~~~~~~~~~~~,::,,a,,~~~~~~~
+~~~~~,~~~,a,~~~,,~~~~~~~~~
+~~~~,,r,,,,,aaa,~~~~~,~~~~
+~~~,,,,,~~~,,,,,,~~,,~.~~~
+~~,<,h,~~~~~,,,,,,,,h,,~~~
+~~,,,,,,~~~,,,,,,,,,,,,,~~
+~~~,,,,,,,,,,,,~~~,,,,,,~~
+~~~,,,,,,,,,,::,,,~,,,.l~~
+~~,,<.,,},,,},:,},,,,,.~~~
+~~,~,,,,,,,,,,:,f,,.,.,~~~
+~~,,,,,,.,<,,,:l...,W,.~~~
+~~~,,,,.,,,,,,:,,,,.,.,,~~
+~~~,,,,,,,,,,,:,,,,,,.,,~~
+~~~~,,,,,,,,,,:,,,,<~,~~~~
+~~~~r,,,,,<,,,:,,,,,~~~~~~
+~~~~~~~~~~~,,::,~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

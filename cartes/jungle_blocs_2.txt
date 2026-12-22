@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Blocs du Titan II : 20. Les Blocs du Titan II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Blocs du Titan II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Jungle des Titans — Blocs du Titan II
 theme jungle
+teinte 92 100 100
 exterieur
 ambiance petales
 entree ombres_jungle 22 9 gauche

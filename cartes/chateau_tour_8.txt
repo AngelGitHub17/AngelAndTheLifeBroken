@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Chambre du Ciel : 66. Tours — La Chambre du Ciel
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Chambre du Ciel ; 9 ; 13
+# sculptée (outils/sculpter.py) : peigne ; jardin
 lieu: Château — Tours — Chambre du Ciel
 theme chateau
+teinte 92 94 100
 ambiance poussiere
 au_chargement nx_arr_tour_8
 entree tour_7 9 12 haut
@@ -13,15 +15,15 @@ si_pas cle_ciel examiner 8 4 nx_cle_ciel_ev
 == grille
 ##################
 ##################
+#,,,##,,##,.##,,,#
+#.,,##,,,,,,##f},#
+#,,,##,,?,,}##}f,#
+#,,,##,,,,,,##,,,#
+#,,,##,,,#,;##,,,#
+#.,,##,,,#,,,#,,,#
+#,,,##,f}#,|,#}f,#
+#,,,,,,}f},,,}f},#
 #,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,?,,,,,,,,#
-#,,,;,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,;,,|,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,},,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#,,,.,,,,,,,,,,,,#
+#,,,,,,,,,,,,.};,#
 ########,,########

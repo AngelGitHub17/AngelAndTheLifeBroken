@@ -1,8 +1,10 @@
 # Château de Nox — Épreuve de Kaël : 32. Aile est — L'Épreuve de Kaël
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Épreuve de Kaël ; 11 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; alignements
 lieu: Château — Épreuve de Kaël
 theme chateau
+teinte 96 96 100
 ambiance poussiere
 au_chargement nx_arr_epreuve_kael
 entree est_couloir_1 11 14 haut
@@ -15,17 +17,17 @@ si_pas eclat_kael examiner 10 3 nx_eclat_kael
 == grille
 ######################
 ######################
-#,,|,,,,|,,,,|,,,,|,,#
-#,,,,,,,,,?,,,,,,,,,,#
-#,,,,,,,,,,,|,,,,@,,,#
-#,,,,,,,,,,,,,,,,,,,,#
+#.,|,,,,|,,,,|,,,,|,.#
+#.,,,,,,,,?,,,,,,,,,##
+#.f,,,,,,,,,|,,,,@,,,#
+#,.,,,.,.,;,,,,,,,,,,#
 #~~~~~~~~~~~~~~~~~~~~#
 #~~~~~~~~~~~~~~~~~~~~#
 #~~~~~~~~~~~~~~~~~~~~#
 #~~~~~~~~~~~~~~~~~~~~#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,@,,,,,,,},,,,;,,,#
-#,,,,,,,,p,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,;,;,;,;,;,,#
+#,,,@,.,,,,,,,,,,,,,,#
+#,,,,,,,##,,,,#,,,,###
+#,,,,,,,,,,,,,;,;,;,,#
 #,,,,,,,,,,,,,,,,,,,,#
 ##########,,##########

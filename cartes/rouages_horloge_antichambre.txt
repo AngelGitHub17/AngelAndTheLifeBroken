@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Grande Horloge, l'antichambre : 27. La Grande Horloge — l'antichambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Grande Horloge, l'antichambre ; 13 ; 17
+# sculptée (outils/sculpter.py) : croix ; quinconce, couronne
 lieu: Rouages — Grande Horloge, l'antichambre
 theme rouages
+teinte 100 92 98
 exterieur
 ambiance poussiere
 au_chargement rg_anti_ev
@@ -20,20 +22,20 @@ si_pas rg_automate_vaincu rencontre 13 8 rg_automate_noir rg_apres_automate
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~mZmm~~mm~~~~~~~~~~
-~~~~~~~mmmmm::mmmmmm~~~~~~
-~~~~~~mZmmmm::mmmmmmm~~~~~
-~~~~~~mmmmmm::mmmmmmmZ~~~~
-~~~~~~mmmmmm::mmmmmmmm~~~~
-~~~~~mmmmmmm::mGmmmmml~~~~
-~~~~mmmmmmmm::mmmmmmmmm~~~
-~~mmmmmmmAmm::mmmGmmmmmm~~
-~mmlmZmAmmmm::mmGmmmmmmmm~
-~mZmmmmAZmml::mmmmmmmmmmm~
-~~mmmmmmlmmZ::mAmmmmmmmmm~
-~~~mmmmmmmmm::mmmmmmmmmAm~
-~~~~~mmmmAmm::mmZmGmmmm~~~
-~~~~~~~~lllm::mm~~~~~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~m~~~~~~m~~~~~~~~~
+~~~~~~~~~mmm~~mmm~~~~~~~~~
+~~~~~~~~~mmm::mmm~~~~~~~~~
+~~~~~~~~~mmm::mmm~~~~~~~~~
+~~~~~~~~~mmllmmmm~~~~~~~~~
+~mmmmAAAmmmmmmGmAmGmAmGmm~
+~mmAAmmmAAmmmmmmmmmmmmmmm~
+~mAmmmmmmmAmmmmmGmAmGmAmm~
+~mAmmmmmlmAmmmmmmmmmmmmmm~
+~mAmmmlmmmmmmmGmAmGmAmGmm~
+~mAmmmmmmAmmlmmmmmmmmmmmm~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mAmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmm::mmm~~~~~~~~~
+~~~~~~~~~m~~==~~m~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glissades I : 9. Les Glissades I
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glissades I ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Glacebrume — Glissades I
 theme glace
+teinte 95 100 98
 exterieur
 ambiance neige
 entree lac_gele 13 16 haut

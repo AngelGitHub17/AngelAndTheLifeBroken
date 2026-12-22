@@ -1,8 +1,10 @@
 # Château de Nox — Lavoir : 12. Le Lavoir
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Lavoir ; 9 ; 13
+# sculptée (outils/sculpter.py) : losange ; quinconce
 lieu: Château — Lavoir
 theme chateau
+teinte 91 100 95
 ambiance poussiere
 au_chargement nx_arr_lavoir
 entree cour_interieure 1 7 droite
@@ -14,15 +16,15 @@ coffre lavoir1 16 11 nx_coffre_bouillon Bouillon de pluie
 == grille
 ##################
 ##################
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,p,,,,,#
+#,.,,,,,,,,;,,p,,#
 #,,,~~~~~~~~~~,,,#
 #,,,~~~~~~~~~~,|,#
 ,,,,~~~~~~~~~~,,,#
 ,,,,~~~~~~~~~~,,,#
 #,,,~~~~~~~~~~,|,#
+#,,,,,;,},;,},,,,#
 #,,,,,,,,,,,,,,,,#
-#,,},,,,,,,,;,,,,#
-#,,,,,,,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,#
+#f,,,,},;,},;,},c#
+#,.,;,,,,,,,,,,,,#
 ##################

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Blocs du Titan I : 9. Les Blocs du Titan I
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Blocs du Titan I ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Jungle des Titans — Blocs du Titan I
 theme jungle
+teinte 94 94 100
 exterieur
 ambiance petales
 entree riviere 13 16 haut

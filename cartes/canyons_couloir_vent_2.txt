@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 6 — Couloirs de vent II : 19. Les Couloirs de vent II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Couloirs de vent II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Canyons Rouges — Couloirs de vent II
 theme canyon
+teinte 100 95 91
 exterieur
 ambiance vent
 entree ombres_ravin 1 9 droite

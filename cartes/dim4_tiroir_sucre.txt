@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Tiroir à sucre : 8. Le Tiroir à sucre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Tiroir à sucre ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Pays Géant — Tiroir à sucre
 theme geant
+teinte 94 100 100
 exterieur
 ambiance poussiere
 entree buffet 12 16 haut

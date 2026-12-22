@@ -22,6 +22,7 @@ panneau 22 3 ecole_statue_sage
 panneau 1 7 ecole_vitrine_trophees
 panneau 24 7 ecole_vitrine_objets
 panneau 2 1 ecole_fenetre_couloir
+si_pas sv_regles souvenir regles 20 7
 
 == grille
 ##########################

@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Sommet sud : 65. Tours — Le Sommet de la tour sud
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Sommet sud ; 9 ; 15
+# sculptée (outils/sculpter.py) : losange ; lampions
 lieu: Château — Tours — Sommet sud
 theme chateau
+teinte 97 100 96
 ambiance poussiere
 au_chargement nx_arr_tour_7
 entree tour_6 9 14 haut
@@ -18,17 +20,17 @@ panneau 2 12 nx_tour_indice
 == grille
 ########,,########
 ########,,########
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,|,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#,},,},,,,,,,,,,,#
+#,,####,|,,####,,#
+#,,##,,,,,,,,##,,#
+#,}#,},,,,,,,,#,,#
 ########D#########
+#,,,,,,,,,,,.,,,;#
+#,},,},,,,,,.f,,,#
+#,,,,,,,,,,,,f,,,#
+#.,1,,,2,,,3,,,4,#
+#,,,,p,,,,,,,,,,,#
+#,;,,##,,,,####,,#
 #,,,,,,,,,,,,,,,,#
-#,,,,,,,,p,,,,,p,#
-#,,,,,,,,,,,,,,,,#
-#,,1,,,2,,,3,,,4,#
-#,,,,,,,,,,,,,,,,#
-#,;,,,,,,,p,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#,},.,,,,,,,,,,,,#
 ########,,########

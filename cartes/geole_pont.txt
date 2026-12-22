@@ -1,0 +1,48 @@
+# Chapitre 3 — Geôle d'Obsidienne — Le Pont des Chaînes : 2. Le Pont des Chaînes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Le Pont des Chaînes ; 8 ; 27
+# sculptée (outils/sculpter.py) : escalier ; couronne, bassin
+lieu: Geôle d'Obsidienne — Le Pont des Chaînes
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 100 100 100
+au_chargement ev_ge_pont
+entree parvis 8 26 haut
+sortie 7 27 geole_parvis pont
+sortie 8 27 geole_parvis pont
+entree porte 8 1 bas
+sortie 7 0 geole_porte pont
+sortie 8 0 geole_porte pont
+rencontre 5 9 ge_chaines
+rencontre 10 18 ge_chaines
+
+== grille
+~~~~~~~,,~~~~~~~
+~,,a,~~,:~~~~~~~
+~,,,,~~,:~~~~~~~
+~,,,,,,,::~~~~~~
+~,,,,,,,::~~~~~~
+~,,,,,A,::~~~~~~
+~,,,AA,,::~~~~~~
+~.,A,,,,::~~~~~~
+~~~A,,,,::~~~~~~
+~~~A,,,n::~~~~~~
+~~~A,,,,::~~~~~~
+~~~A,,,,::~~~~~~
+~~~~~A,,::A~~~~~
+~~~~~,AA::,~~~~~
+~~~~~,,,:::~~~~~
+~~~~~,,.,::~~~~~
+~~~~~,,,.::.,~~~
+~~~~~~,,f::,,~~~
+~~~~~~~,,::,,~~~
+~~~~~~~A,::,,~~~
+~~~~~~~,,::~~~,~
+~~~~~~~,:::~~~,~
+~~~~~~~,::~~~~,~
+~~~~~~~~::~~~~,~
+~~~~~~~~::,~~~,~
+~~~~~~~==~~,,,,~
+~~~~~~~,:~~,.,,~
+~~~~~~~,,~~~~~~~

@@ -9,8 +9,8 @@ sortie 10 12 remparts_ville_haute hospice
 source vrsoin1 3 4 vr_soin_ev vr_soin_fini
 source vrsoin2 7 4 vr_soin_ev vr_soin_fini
 source vrsoin3 12 4 vr_soin_ev vr_soin_fini
-pnj guerisseuse P_HABITANT 10 6 bas evenement vr_guerisseuse_ev
-pnj agathe P_HABITANT 16 5 haut evenement vr_agathe_ev
+pnj guerisseuse P_HABITANTE 10 6 bas evenement vr_guerisseuse_ev
+pnj agathe P_HABITANTE 16 5 haut evenement vr_agathe_ev
 panneau 1 8 vr_herbes_hospice
 coffre hospice1 18 10 vr_coffre_bouillon Bouillon de pluie
 

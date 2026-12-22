@@ -7,7 +7,7 @@ theme basalte
 ambiance poussiere
 entree dehors 9 10 haut
 sortie 9 11 basalte_hautefonte halle
-pnj garance P_HABITANT 9 4 bas evenement fb_garance_ev
+pnj garance P_HABITANTE 9 4 bas evenement fb_garance_ev
 panneau 9 2 fb_blason_fondeurs
 panneau 6 7 fb_table_halle
 panneau 2 3 fb_enclume_halle

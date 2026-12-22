@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Grand Titan, les épaules : 26. Le Grand Titan — les épaules
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Grand Titan, les épaules ; 14 ; 17
+# sculptée (outils/sculpter.py) : octogone ; alignements, ruines
 lieu: Jungle des Titans — Grand Titan, les épaules
 theme jungle
+teinte 100 97 96
 exterieur
 ambiance petales
 entree titan_bras 1 9 droite
@@ -16,20 +18,20 @@ rencontre 19 7 jg_serpents
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~~~~~~Zm::mm~~~~~~~~~~~
-~~~~~~mmmmmmm::mlmm~~~~~~~~~
-~~~~lGmmmmmmm::mmmZm~~~~~~~~
-~~~~mmZmmZmmm::mmmmmZm~~~~~~
-~~~mmlmmmmmmm::mmmmmmmmmm~~~
-~~~~mmmZmmGmG::mmmmmmmmlmmm~
-,====::::::::::mmmmmmmmmmZm~
-,====::::::::::mmmZmmZmmmmm~
-~~~~~mmmmmmmmmmmmmmmGmmmmmm~
-~~~~Gmmmmmmmmmmmmmmmmmmmmmm~
-~~~~GGGmmmmmmmmmmmmmmmmmm~~~
-~~~mmmGmmmmmmmZmmmZmZmm~~~~~
-~~~~mmmmmmmmZmmmmmmmm~~~~~~~
-~~~~~mmlmmZmmmmGmmm~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~l~~==~~m~~~~~~~~~~
+~~~~~~~~mmmmm::mmmmm~~~~~~~~
+~~~~~~mmmmmmmmmmmmmmll~~~~~~
+~~~~~lmmmmmmmmmmmmmmmmm~~~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~~mGGGGmGGmmmmmmmmmmmmmmmm~
+~~~mGmmmmmGmmmmmmmmmmmmmmmm~
+,==mmmmmmmGmmmmmmmmmmmmmmmm~
+,==mGmmlmmGmlmlmlmlmlmmmmmm~
+~~~mGmmmmmmmmmmmmmmmmmmmmmm~
+~~~mGmmmmmGmmmmmmmmmmmmmmmm~
+~~~mGGmmmmGmlmlmlmlmlmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmm~~~~~
+~~~~~~mlmlmmmmmmmmmmmm~~~~~~
+~~~~~~~~llmmmmmmmmmm~~~~~~~~
+~~~~~~~~~~lmmmmmmm~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -24,6 +24,7 @@ panneau 8 4 archives_rapports
 panneau 9 4 archives_rapports
 panneau 14 4 archives_dossiers
 panneau 17 4 archives_rapports
+si_pas sv_prison_nox souvenir prison_nox 22 10
 
 == grille
 ########################

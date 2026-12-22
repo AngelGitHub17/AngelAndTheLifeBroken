@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Long de la plinthe : 2. Le Long de la plinthe
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Long de la plinthe ; 14 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; trois bassins, bassin
 lieu: Pays Géant — Long de la plinthe
 theme geant
+teinte 99 100 96
 exterieur
 ambiance poussiere
 entree carrelage 1 8 droite
@@ -15,18 +17,18 @@ rencontre 20 6 d4_miettes
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~mmmm~~~~~~~~~mmmm~~~~~
-~~~~mmmmmmm~~~~~~mmmmmmmm~~~
-~~~~mmmmmmm~~~~~~mmmmmmmm~~~
-~~~~mmmmmmm~~~~~mmmmmmmmm~~~
-,==:::::mmmm~~mmmmmm:::::==,
-,=::::::::::==::::::::::::=,
-~~mmmmmmmmmmmmmmmmmmmmmmmm~~
-~~mmmmmmmmmmm~mmmmmmmmmmmmm~
-~~mmmmmmmmmm~~~~mmmmmmmmmmm~
-~~~~~~mmmm~~~~~~~~mmmmmmm~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmm~~~mmmmmmmmmmmmmm~
+~mmmmmmmm~~~~~mmmmmmmmmmmmm~
+~mmmmmmm~~~~~~mmmmmmmmmmmmm~
+~~~mmmmmm~~~~mm~~~mmmmmmm~~~
+~~~mmmmmmm~~~m~~~~~mmmmmm~~~
+,==mmm~~~mmmmmm~~~mmmmmmm==,
+,=:mm~~~~~mmmmmmmmmmmmmmm:=,
+~~mmmm~~~mmmmmmmmmmmmmmmmm~~
+~~m~~~mmmmmmm~~~mmmmmm~~~mm~
+~~~~~~mmmmmm~~~~~mmmmm~~~~~~
+~mmmmmmmmmmmm~~~mmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

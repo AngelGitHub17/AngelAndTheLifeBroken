@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — La Grêle noire : 17. Quartier du Givre — La Grêle noire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — La Grêle noire ; 14 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; couronne, lampions
+lieu: Geôle d'Obsidienne — Quartier du Givre — La Grêle noire
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+entree q2_3 14 1 bas
+sortie 13 0 geole_q2_3 q2_4
+sortie 14 0 geole_q2_3 q2_4
+entree q2_5 1 8 droite
+sortie 0 7 geole_q2_5 q2_4
+sortie 0 8 geole_q2_5 q2_4
+si egide_geegq24 tuile 1 7 ,
+si egide_geegq24 tuile 1 8 ,
+egide geegq24 16 12 ev_geegq24
+rencontre 20 6 ge_mix1
+
+== grille
+#############,,#############
+#############,:#######,,,,,#
+###########,,,:,,#####,,,,,#
+###########,,,:,,#####,,,,,#
+#,,a,,,,,,,,,,:,,,,AAA,,,,,#
+##,,,l,,l,,l,,:,,AA,,,AA,,,#
+##,,#########,:,A,,,,,,,A,,#
+,h,,#########.:,A,,,,,,,A,,#
+,h,,:::,l,,l,,:,A,,,n,,,,,,#
+##,,,,:::::::::,A,,,,,,,,,,#
+##,,,,##########A,,#########
+#,,,,l#########,,,,#########
+#,,,,,,,,,,,,.,,{,,,,,,,r,,#
+#,,,,,,Aa,,,f,f,,,,,,,r,,,,#
+#,,,,,,.a,,.,,,,,,,,,,,,,,,#
+############################

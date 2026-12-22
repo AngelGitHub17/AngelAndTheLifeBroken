@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — La Cellule ouverte : 58. Quartier du Vent — La Cellule ouverte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — La Cellule ouverte ; 8 ; 13
+# sculptée (outils/sculpter.py) : escalier ; portique
+lieu: Geôle d'Obsidienne — Quartier du Vent — La Cellule ouverte
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+entree q6_6 8 12 haut
+sortie 7 13 geole_q6_6 q6_9
+sortie 8 13 geole_q6_6 q6_9
+coffre ge_q6 6 5 ge_coffre Vivres des nomades
+panneau 10 6 ge_cellule
+
+== grille
+~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,~
+~~~~~~~~~,,,l,,~
+~~~~~~~~~,,,,,,~
+~~~~~,,,,,,,,~~~
+~~~~~,c,Z,,,Z~~~
+~~~~~,,,,,G,~~~~
+~~~~~,,,,,,,~~~~
+~~~,.f,,l~~~~~~~
+~~~,.,,:,~~~~~~~
+~,,,,,,:,~~~~~~~
+~,.,,,,::,,~~~~~
+~,,,a~~,:~~~~~~~
+~~~~~~~,,~~~~~~~

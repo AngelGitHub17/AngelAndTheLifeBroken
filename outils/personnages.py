@@ -786,6 +786,40 @@ PERSOS = [
          boucles=ARGENT, bagues=ARGENT, haut=(24, 20, 30), chemise=(30, 26, 36),
          manteau=(20, 18, 26), manteau_bord=(140, 70, 210), pantalon=(20, 18, 26),
          chaussures=(30, 28, 36), sourire=True),
+    # v0.43 : Léo, frère d'Angel et de Chaos (fiche personnages/12-leo.md) — distinct de l'élève Léo.
+    # Sa tenue n'est pas dans la fiche : PROPOSITION (chemise claire, long gilet bleu nuit).
+    dict(nom="Léo frère", info="1,87 m · tenue*", taille_px=taille_px(1.87), boutons=ARGENT,
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(222, 222, 232), reflet=(255, 255, 255),
+         longueur="epaules", ondule=True, yeux=(88, 44, 140), haut=(46, 44, 76), chemise=(206, 202, 216),
+         manteau=(38, 36, 64), manteau_bord=(110, 92, 160), pantalon=(34, 32, 46), chaussures=(28, 26, 36), sourire=True),
+    # v0.43 : Elior après le sort interdit, avec l'œil électronique d'Angel
+    dict(nom="Elior oeil", info="1,88 m · œil électronique", taille_px=taille_px(1.88),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(152, 162, 152),
+         reflet=(126, 182, 126), longueur="epaules", yeux=(242, 212, 40), oeil_electronique=True,
+         boucles=ARGENT, pendentif=(60, 192, 92), bagues=ARGENT, haut=(112, 112, 124),
+         veste_ouverte=(48, 48, 60), pantalon=(82, 82, 94), sourire=True),
+    # v0.42 : habitants variés (PROPOSITION) ; avant, ils avaient tous le même visage
+    dict(nom="Habitante", info="1,68 m · générique*", taille_px=taille_px(1.68), cils=True, joues=(236, 170, 150),
+         peau=PEAU_HALEE, peau_ombre=PEAU_HALEE_OMBRE, cheveux=(112, 62, 40), reflet=(176, 108, 70), longueur="long",
+         yeux=(70, 120, 80), haut=(170, 84, 74), ceinture=(236, 206, 140), pantalon=(120, 60, 64), chaussures=(80, 50, 40), sourire=True),
+    dict(nom="Homme", info="1,80 m · générique*", taille_px=taille_px(1.80), boucle=(200, 180, 120),
+         peau=PEAU_HALEE, peau_ombre=PEAU_HALEE_OMBRE, cheveux=(58, 42, 34), reflet=(110, 82, 62), style="soigne", barbe=True,
+         yeux=(96, 70, 44), haut=(76, 104, 70), ceinture=(96, 62, 38), pantalon=(84, 74, 66), chaussures=(56, 42, 34)),
+    dict(nom="Ancien", info="1,70 m · générique*", taille_px=taille_px(1.70),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(214, 212, 210), reflet=(246, 246, 246), style="soigne", barbe=True,
+         yeux=(90, 110, 140), haut=(104, 86, 120), ceinture=(200, 170, 110), pantalon=(80, 72, 90), chaussures=(60, 50, 50)),
+    dict(nom="Ancienne", info="1,60 m · générique*", taille_px=taille_px(1.60), cils=True,
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(200, 198, 206), reflet=(240, 240, 246), longueur="epaules",
+         yeux=(110, 90, 130), haut=(70, 110, 130), ceinture=(220, 200, 160), pantalon=(64, 80, 104), chaussures=(60, 50, 60), sourire=True),
+    dict(nom="Enfant", info="1,30 m · générique*", taille_px=taille_px(1.30), joues=(240, 170, 150),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(196, 120, 56), reflet=(240, 176, 100), style="decoiffe",
+         yeux=(80, 130, 180), haut=(224, 176, 70), ceinture=(130, 80, 50), pantalon=(90, 110, 150), chaussures=(90, 60, 44), sourire=True),
+    # v0.43 : Elior juste après le sort interdit (portrait seulement)
+    dict(nom="Elior blessé", info="1,88 m · œil gauche fermé", taille_px=taille_px(1.88),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(152, 162, 152),
+         reflet=(126, 182, 126), longueur="epaules", yeux=(242, 212, 40), oeil_ferme=True,
+         boucles=ARGENT, pendentif=(60, 192, 92), bagues=ARGENT, haut=(112, 112, 124),
+         veste_ouverte=(48, 48, 60), pantalon=(82, 82, 94)),
 ]
 
 

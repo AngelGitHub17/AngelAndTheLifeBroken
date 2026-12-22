@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 6 — Couloirs de vent I : 12. Les Couloirs de vent I
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Couloirs de vent I ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Canyons Rouges — Couloirs de vent I
 theme canyon
+teinte 100 100 99
 exterieur
 ambiance vent
 entree mesa_basse 13 16 haut

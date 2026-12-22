@@ -10,7 +10,7 @@ ambiance lucioles
 entree lisiere 8 1 bas
 sortie 8 0 cendrelune_lisiere clairiere
 sortie 9 0 cendrelune_lisiere clairiere
-pnj selene P_HABITANT 17 12 gauche evenement cl_selene_ev
+pnj selene P_ANCIENNE 17 12 gauche evenement cl_selene_ev
 examiner 10 8 cl_pierre_levee
 examiner 20 8 cl_pierre_levee
 examiner 10 14 cl_pierre_levee

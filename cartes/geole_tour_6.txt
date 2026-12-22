@@ -1,0 +1,40 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — la Pluie noire : 64. La Tour — la Pluie noire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — la Pluie noire ; 12 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; étang, place ronde
+lieu: Geôle d'Obsidienne — La Tour — la Pluie noire
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+entree tour_5 12 16 haut
+sortie 11 17 geole_tour_5 tour_6
+sortie 12 17 geole_tour_5 tour_6
+entree tour_7 22 9 gauche
+sortie 23 8 geole_tour_7 tour_6
+sortie 23 9 geole_tour_7 tour_6
+si egide_geegtour6 tuile 22 8 ,
+si egide_geegtour6 tuile 22 9 ,
+egide geegtour6 19 11 ev_geegtour6
+rencontre 4 10 ge_mix3
+rencontre 12 4 ge_spectres
+
+== grille
+########################
+#,,,,,,,,,,,,,,,,,,,,,,#
+#,,A,,,aaa,,,,,mmm,,,,,#
+#,a##aa,,##,,,m##mm,,###
+#,,##,,####,,,m##mmm,###
+#,,aa,#####,,,mmammmm,,#
+#,,a,#######,mmmmmmm,,##
+#,,aa,#####,,,mmmmm,,,##
+#.,,a,,####,,,,##m,,,,h,
+#,,,,,a,,##A,a:##,::,,h,
+#,,,,,,aa,,,,,:::::,,,##
+#,.,,,,,,,,,,::,,f,{,,##
+#,,,.,,,,,,,::,,,,,,,,,#
+#,,f,,,,,##,:,,##,,,.###
+#A,,..,f,##,:,,##,,.f###
+#,,,,f.,.,,,:,,,,.,,.,,#
+#,,,,,,.,##,:##,a,,f.,,#
+###########,,###########

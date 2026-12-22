@@ -18,6 +18,7 @@ panneau 6 6 l1_carnet_7
 panneau 15 6 l1_carnet_8
 examiner 10 4 l1_enregistrement_ev
 si_pas labo1_fini pnj chaos P_CHAOS 10 10 haut parler l1_chaos_carnets
+si_pas sv_angel_ecrivain souvenir angel_ecrivain 3 6
 
 == grille
 ######################

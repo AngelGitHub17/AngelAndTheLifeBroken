@@ -1,32 +1,34 @@
 # Chapitre 2 — Dimension 2 — Maison du Vieux Bourdon : 8. La Maison du Vieux Bourdon
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Maison du Vieux Bourdon ; 13 ; 17
+# sculptée (outils/sculpter.py) : spirale ; champ, spirale
 lieu: Forêt de Verre — Maison du Vieux Bourdon
 theme verre
+teinte 100 99 98
 exterieur
 ambiance poussiere
 au_chargement d2_bourdon_ev
 entree carillon_entree 13 16 haut
 sortie 12 17 dim2_carillon_entree bourdon
 sortie 13 17 dim2_carillon_entree bourdon
-pnj bourdon P_HABITANT 13 7 bas parler d2_bourdon_parle
+pnj bourdon P_ANCIEN 13 7 bas parler d2_bourdon_parle
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~,.fn,,~~~~~~~~~~~~
-~~~~~~,,,,,,n,,A~~~~~~~~~~
-~~~~~A,,,,,,,h,,,~~~~~~~~~
-~~~~~,,,,,,,,,,,,,.,,,,,~~
-~~~~,f,,,,,n,,,,,,,,,,,na~
-~~~,,l,f,,,,,,,,,a,,,f,,,~
-~~~,,,,,l,f,,,,n,,,,,,,,,~
-~~~,,,,,,,,,::,n.n,,n,,,,~
-~~~~,,,,,.,,::,,,,,,,,f.,~
-~~~~~,,,lA,,::,fn,f,,,,,~~
-~~~~~,A,,,,,::,,,,,f,,a.~~
-~~~~~,,,a,,,::,,,,l,..,~~~
-~~~~~,,,a,f,::,,f,,,,~~~~~
-~~~~~,,.f,,,::,~~~~~~~~~~~
-~~~~~~,.,,,,:=~~~~~~~~~~~~
+~~~~~~~,,,l,,,,a,~~~~~~~~~
+~~~~~a,a,,,,,,,,A,,,~~~~~~
+~~~~,,,,~~~.,h,,A,,,.~~~~~
+~~~a,,~~~~,,,,,,~~,,,,~~~~
+~~,,a~~~,,,a,,,,~~~,,,~~~~
+~,a,~~~a,,,,,,,,a~~,,,,~~~
+~,,,~~,,,,,,,,,,,~~,,,,~~~
+~r,,~~.,,~~..ff.f~~..,,~~~
+~r,a~~.,a~~~.f:f~~~f.,~~~~
+~~,,~~,,,,.~ff:..f.f.,~~~~
+~~~,,~~f,,..f.:......~~~~~
+~~~~,,~~~,.f..:....~~~~~~~
+~~~~~,,~~~~,,,:~~~~~~~~~~~
+~~~~~~~,,,,,,::~~~~~~~~~~~
+~~~~~~~~~~,,,=~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

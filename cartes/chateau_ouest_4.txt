@@ -1,8 +1,10 @@
 # Château de Nox — Aile ouest — Salle des Rochers : 22. Aile ouest — La Salle des Rochers
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile ouest — Salle des Rochers ; 11 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Château — Aile ouest — Salle des Rochers
 theme chateau
+teinte 98 100 100
 ambiance poussiere
 au_chargement nx_arr_ouest_4
 entree ouest_3 11 16 haut

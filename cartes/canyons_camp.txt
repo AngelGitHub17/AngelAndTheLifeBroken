@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 6 — Haltevent : 5. Haltevent, le camp
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Haltevent ; 15 ; 21
+# sculptée (outils/sculpter.py) : place ; alignements, couronne
 lieu: Canyons Rouges — Haltevent
 theme canyon
+teinte 91 95 100
 exterieur
 ambiance vent
 au_chargement cy_camp_ev
@@ -20,30 +22,30 @@ sortie 14 0 canyons_tente_nahia camp
 sortie 15 0 canyons_tente_nahia camp
 panneau 15 10 cy_mat
 panneau 11 7 cy_chariot
-pnj milo P_HABITANT 12 12 droite parler cy_milo
-pnj doyenne P_HABITANT 19 9 bas parler cy_doyenne
-pnj eclaireur P_HABITANT 9 11 droite parler cy_eclaireur
+pnj milo P_ENFANT 12 12 droite parler cy_milo
+pnj doyenne P_ANCIENNE 19 9 bas parler cy_doyenne
+pnj eclaireur P_HOMME 9 11 droite parler cy_eclaireur
 
 == grille
 ##############,,##############
 ##############::##############
-##############::######,#######
-##############::#,,,,a,,,a####
-#######,,,,,,,::,,,,,,,,..,###
-######,,,,,f,,::f,,,,,,,,,,###
-#####,,,.,,,,,::,,,,.,h,,l,###
-####,,h,,,,p,,::,,,,,,,,,l,###
-###,f,,,,.,,,.::,,,,,,,,,,,###
-##,,,,,,,.,,,,::,,,,,a,,,,,###
-,::::::::::::::n:::::::::::::,
-,::::::::::::::::::::::::::::,
-#,,,,,,,,,,,,,::n,,,.f,,,,,###
-#a.,,,.,,,,,,,::,,f,,,,.,,,###
-##,,,,,,,,,,,,::,,,,,,,,,.,###
-####.,,h,,,,,,::,,,,.,h,,,,###
-########,,a,,,::,,p,,,,,,,####
-##########,,,,::,,,n,,,,,#####
-##########,,,,::,,,,,,,,######
-###########,,,::,,,f,n########
-############.,::,,,,,#########
+#########,,,##::#####,,,######
+#####,,,,,,r::::,,,,,,,,,#####
+####AA,,,,,:::,,Z,Z,Z,Z,Z,,###
+####,,AA,,:::,,,,,,,,,,,,,,###
+###,f,,,A,::,,,,,,,,,,h,,,####
+###,,,h,A,:p,,,,Z,Z,Z,,,Z,####
+###,Z,,,A,::,,,,,,,,,,,,,,####
+##:::::::::::,,,,,,,,,,,,,,###
+,::#a,,,,,,::,,n,,,,,,,,,.,,,,
+,::#,,AA,,,::,,,,,,,,,,.,.::::
+#,,,,A,,,,,::,,,,::::::::::###
+#,.,,,,,,a,::,,,:::,,,f.,,####
+#,,.,a,,,,,::,,:::,,,,,,,,####
+#,,,,,,h,..::::::,,,,,h,a,a###
+#,,.,.##,f,.f.,::,p,,,,,,,,###
+##,,,,,,,.,.,.,::,,,,,,,,,r###
+####,,,,,,,.,,,::,,,,,,.,#####
+####.,,,,,,,,,,::,###,,,######
+####,,,r,,,,.,,::,############
 ##############,,##############

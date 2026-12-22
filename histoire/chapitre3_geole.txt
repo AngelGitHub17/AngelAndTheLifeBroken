@@ -1,0 +1,377 @@
+# Chapitre 3 — la Geôle d'Obsidienne (70 cartes) et la fin du chapitre.
+# De DidiKaria : Léo (frère d'Angel et de Chaos) est retenu dans une prison que Nox contrôle, différente de
+#   la prison des âmes ; Léo donne le sort interdit ; il faut répéter 3 phrases en les inversant ; Elior le
+#   lance et y perd un œil ; Angel revient, lui donne son œil électronique, puis prend une nouvelle version
+#   plus puissante et fonctionnelle ; les yeux sont noirs pour la magie interdite (fiches).
+# PROPOSITION : tout le reste (quartiers, Geôlier d'ombre, les trois phrases, la mise en scène).
+# Jamais dit ici : comment Angel a perdu son œil, la séparation des trois frères, ce qu'Elior est pour Angel.
+
+== ge_arrivee
+[] De l'autre côté de la porte, il n'y a pas de vent. Pas de bruit. Même leurs pas ne résonnent pas.
+[] Tout est en obsidienne : le sol, les murs, les chaînes. On se voit dedans, un peu déformé.
+[Élina] On dirait que l'air attend quelque chose.
+[Voix de Léo] C'est moi. C'est moi qu'il attend. Bonjour à tous. Ne touchez pas les murs, ils sont froids.
+[Chaos] Léo ! Tu es où ?
+[Voix de Léo] Tout en haut de la grande tour. La seule, au milieu. J'ai une vue superbe sur rien du tout.
+
+== ge_pont
+[] Un pont de fer au-dessus du vide. Des chaînes énormes disparaissent dans le noir, en bas.
+[Kaël] Elles ne tiennent rien. Elles descendent, c'est tout.
+[Seth] C'est ça, le style Nox. Même le vide a l'air d'être de sa faute.
+
+== ge_porte
+[] La Grande Porte. Six serrures. Les six clés d'obsidienne s'envolent et entrent chacune dans la sienne.
+[] Six déclics. La porte s'ouvre sans un bruit.
+[Xavier] Il a caché chaque clé dans un monde différent pour que personne ne les réunisse jamais.
+[Chaos] Il a oublié que je suis têtu.
+
+== ge_hall
+[] Un hall immense. Six couloirs, trois de chaque côté. Au fond, une grille violette ferme la tour.
+[Voix de Nox] Vous êtes venus jusqu'ici. Vraiment, je suis touché.
+[Voix de Nox] Voyez-vous, chaque clé a gardé un peu du monde où elle dormait. J'en ai fait un quartier. Il aurait été dommage de gaspiller.
+[Chaos] Sors de là, Nox. Viens le dire en face.
+[Voix de Nox] Pourquoi ferais-je l'effort de venir ? Vous me regardez déjà.
+[] Le silence revient.
+[Voix de Léo] Il est parti. Il parle, et il s'en va. Écoutez-moi : la tour est fermée par six sceaux, un au bout de chaque quartier. Brisez-les.
+[Kaël] Dans quel ordre ?
+[Voix de Léo] Celui que vous voulez. Je ne vais nulle part.
+
+== ge_grille
+[] La grille de la tour. Six cercles violets y tournent lentement. Il faut briser les six sceaux, au bout des six quartiers.
+== ge_grille_ouverte
+[] Le sixième cercle s'éteint. La grille violette se relève dans un long gémissement.
+[Voix de Léo] …Vous l'avez fait. Vous l'avez vraiment fait. Montez. Et faites attention, il y a quelqu'un devant ma porte. Quelqu'un de très grand.
+
+== ge_oeil_aide
+[] Au milieu de la salle, une sphère sur un pied. Elle tourne. Une lueur violette balaie le sol devant elle.
+[Voix de Léo] Ça, c'est un œil. Ne marchez pas dans son regard, sinon la salle vous ramène à l'entrée.
+[Kaël] Il regarde toujours les mêmes directions, dans le même ordre. Et il clignote juste avant de tourner.
+[Voix de Léo] Je l'aime bien, celui-là. Il est moins bruyant que les autres.
+
+== ge_cellules_vides
+[] Une rangée de cellules. Des dizaines. Toutes ouvertes, toutes vides.
+[Élina] Il n'y a personne d'autre ?
+[Xavier] Il n'a pas construit une prison. Il a construit un endroit pour une seule personne.
+[Elior] Parce qu'elle connaît un sort.
+[Chaos] Parce que c'est notre frère.
+
+# --- Les six quartiers -----------------------------------------------------------------------------------
+== ge_q1
+[] Le Quartier des Marées. Le sol est mouillé, et quelque part, on entend la mer. Il n'y a pas de mer.
+[Élina] C'est le bruit de Nacrelle…
+[Noam] Son écho, seulement.
+== ge_q2
+[] Le Quartier du Givre. Une fine couche de glace couvre l'obsidienne.
+[Seth] Mes pouvoirs me manquent. Surtout le chauffage.
+== ge_q3
+[] Le Quartier des Rouages. Des engrenages d'obsidienne tournent dans les murs, sans rien entraîner.
+[Soren] Une machine qui ne sert à rien. C'est presque triste.
+== ge_q4
+[] Le Quartier des Lueurs. De petites lumières violettes flottent, là où il y avait eu des lucioles.
+[Léo] Les vraies étaient plus jolies.
+== ge_q5
+[] Le Quartier des Racines. Des racines de pierre noire traversent le plafond et redescendent dans le sol.
+[Kaël] Elles poussent vers le bas. Des deux côtés.
+== ge_q6
+[] Le Quartier du Vent. Un souffle noir court d'une plateforme à l'autre, au-dessus du vide.
+[Chaos] Comme aux canyons : on le touche, et il nous porte.
+[Léo] J'avais juré de ne plus jamais refaire ça.
+
+== ge_blocs_note
+[] Gravé dans la pierre : « Chaque chose à sa place. » La place est marquée au sol.
+== ge_blocs_ok
+[] Les blocs s'enfoncent dans leurs marques. Une grille s'ouvre.
+== ge_vent_note
+[] Un trait dans la pierre montre une flèche, puis une autre, puis une autre. Quelqu'un a cherché la sortie, une fois.
+== ge_cellule
+[] Une cellule vide. Le lit n'a jamais servi.
+== ge_coffre
+[] Des vivres soigneusement emballés, avec un petit fanion rouge. Un cadeau de la caravane de Nahia.
+
+== ge_source
+[] Une vasque où l'eau ne bouge plus. Élina pose les mains au bord.
+== ge_source_ok
+[] L'eau frémit, puis se met à couler. La grille s'ouvre.
+[Élina] Même ici, elle avait envie de couler.
+== ge_egide
+[] Une pluie d'éclats noirs tombe sans arrêt devant la grille.
+== ge_egide_ok
+[] Le bouclier d'Elior tient. La pluie s'arrête d'un coup.
+[Elior] Ça ne se voit pas, mais c'était lourd.
+[Voix de Léo] Je l'ai senti d'ici. Tu protèges toujours tout le monde en même temps, toi.
+[Elior] …Bonjour, Léo.
+== ge_provoc
+[] Une armure d'obsidienne garde la grille. Elle ne bouge pas. Seth s'éclaircit la voix.
+== ge_provoc_ok
+[] L'armure court après Seth, tourne au coin… et on entend un grand bruit de vaisselle.
+[Seth|sourire] Elles tombent toujours dans le panneau.
+== ge_feu
+[] Un brasero éteint. Le noir autour est si épais qu'on n'en voit pas le pied.
+== ge_feu_ok
+[] La flamme prend. Le noir recule, et la grille avec lui.
+[Léo] Une seule flammèche. Et je n'ai rien brûlé d'autre. Professeur, vous avez vu ?
+[Xavier] J'ai vu, Léo.
+== ge_ombre
+[] Une petite ombre est coincée contre la grille. Elle tremble.
+== ge_ombre_ok
+[] L'ombre s'apaise et glisse sous la grille, qui s'ouvre derrière elle.
+[Noam] Elle ne savait pas qu'elle avait le droit de partir.
+== ge_roc
+[] Un cristal violet a poussé en travers du passage. Soren fait craquer ses doigts.
+== ge_roc_ok
+[] Le cristal éclate en poussière.
+[Soren] Suivant.
+== ge_portail
+[] La salle est coupée en deux par le vide.
+[Kaël] Je peux relier les deux côtés.
+
+== ge_leviers_1
+[] Quatre dalles, quatre gravures : une lune (1), un poisson (2), une étoile (3), un soleil (4).
+[] En dessous : « D'abord celui qui nage. Puis le jour. Puis la nuit, et enfin ce qui l'accompagne. »
+== ge_leviers_2
+[] Quatre dalles, quatre gravures : un arbre (1), une graine (2), une feuille morte (3), une fleur (4).
+[] En dessous : « Du début à la fin. L'arbre donne la fleur, et la fleur s'en va la dernière avant la feuille. »
+== ge_leviers_3
+[] Quatre dalles, quatre gravures : une chaîne (1), une clé (2), une porte (3), une fenêtre (4).
+[] En dessous : « Pour sortir : trouve ce qui ouvre, brise ce qui retient, pousse ce qui ferme. Il restera de quoi regarder dehors. »
+== ge_leviers_4
+[] Quatre dalles, quatre gravures : une bouche (1), une oreille (2), un œil (3), une main (4).
+[] En dessous : « Le prisonnier voit. Il entend. Il se tait… non : il tend la main, puis il parle. »
+== ge_leviers_ok
+[] Un déclic. La porte s'ouvre.
+== ge_leviers_erreur
+[] Les dalles s'éteignent. Ce n'était pas le bon ordre.
+
+# --- Les sceaux (chacun apporte un petit moment) ---------------------------------------------------------
+== ge_sceau
+[] Un sceau violet tourne au-dessus de son socle. Quelque chose le garde.
+== ge_s1
+[] Le sceau des Marées se brise. Le bruit de la mer s'arrête.
+[Voix de Léo] Un. Je l'ai entendu craquer. J'adore ce bruit.
+[Élina] Léo ? Est-ce que ça va, là-haut ?
+[Voix de Léo] Très bien. Je souris.
+[Chaos] …Il sourit beaucoup ?
+[Voix de Léo] Beaucoup.
+== ge_s2
+[] Le sceau du Givre se brise. La glace fond en un instant.
+[Voix de Léo] Je sens quelqu'un qui s'inquiète, en bas. Très fort. Pas pour moi.
+[Elior] …
+[Voix de Léo] Je sais pourquoi vous êtes là. Je l'ai su dès le premier jour. On en parlera en face.
+== ge_s3
+[] Le sceau des Rouages se brise. Dans les murs, les engrenages s'arrêtent l'un après l'autre.
+[Voix de Léo] Merci. Ils tournaient jour et nuit. J'avais fini par leur donner des prénoms.
+[Léo] C'est quoi, leurs prénoms ?
+[Voix de Léo] Qui est-ce ?
+[Léo] Moi, c'est Léo !
+[Voix de Léo] …Non, moi, c'est Léo.
+[Chaos] On en reparlera.
+== ge_s4
+[] Le sceau des Lueurs se brise. Les petites lumières violettes s'éteignent, soulagées.
+[Voix de Léo] Nox est venu me voir, au début. Très poli. Il voulait savoir ce que je sais.
+[Xavier] Vous lui avez dit ?
+[Voix de Léo] J'ai un très bon bouclier, là-dedans. Il a cherché. Il a trouvé un mur. Il n'a pas aimé.
+[Voix de Léo] C'est là qu'il a construit tout ça.
+== ge_s5
+[] Le sceau des Racines se brise. Les racines de pierre se fendent et tombent en poussière.
+[Voix de Léo] Chaos ?
+[Chaos] Quoi ?
+[Voix de Léo] Quand tu étais sous son contrôle, je t'appelais. Tous les jours. Tu m'entendais ?
+[Chaos] …Non.
+[Voix de Léo] Ah. Je me disais aussi que tu ne répondais jamais. Enfin, encore moins que d'habitude.
+== ge_s6
+[] Le sceau du Vent se brise. Le souffle noir tombe d'un coup.
+[Voix de Léo] J'ai une question. Il y a combien de personnes, avec vous ? J'en sens neuf. Neuf personnes sont venues pour moi ?
+[Élina|sourire] Neuf.
+[Voix de Léo] C'est… Bon. Très bien. Je vais ranger un peu.
+
+# --- La tour ----------------------------------------------------------------------------------------------
+== ge_tour
+[] La tour. Un escalier sans fin, des salles empilées les unes sur les autres.
+[Xavier] Restez groupés. On ne laisse personne derrière.
+== ge_tour_milieu
+[] À mi-hauteur, une fenêtre. Derrière, le vide, et tout en bas, la porte par laquelle ils sont entrés, minuscule.
+[Seth] Quand j'étais en prison, j'avais une fenêtre, moi aussi. On finit par connaître chaque nuage.
+[Seth] Ici, il n'y a même pas de nuages.
+[Noam] On monte.
+== ge_repos
+[] Une petite salle calme, avec un cristal. Pour une fois, personne ne parle tout de suite.
+[Léo] Vous croyez que ça va marcher ? Le sort ?
+[Kaël] Je n'ai aucun calcul pour ça.
+[Soren] Ça va marcher.
+[Kaël] Tu n'en sais rien.
+[Soren] Non. Mais il faut bien que quelqu'un le dise.
+[] Elior regarde sa main. Il porte toujours ses deux bagues d'argent.
+[Elior] Merci, Soren.
+== ge_porte_cles
+[] Une forme d'ombre barre l'escalier. Des dizaines de clés pendent à sa ceinture. Aucune n'ouvre rien.
+== ge_porte_cles_ok
+[] Le Porte-clés se défait. Ses clés tombent en cascade dans l'escalier, longtemps.
+[Voix de Léo] Il venait vérifier ma serrure toutes les heures. Il va me manquer. Non, en fait, non.
+== ge_geolier
+[] Le sommet. Une cape immense, une lanterne, une chaîne qui s'enroule toute seule autour d'une porte minuscule.
+[Voix de Léo] C'est lui. Le Geôlier. Nox l'a fait avec tout ce qui restait d'ombre dans les murs.
+[Voix de Nox] Vous avez brisé mes sceaux. Il me reste une dernière question.
+[Voix de Nox] S'il vous donne ce sort… lequel d'entre vous acceptera d'en payer le prix ?
+[] Personne ne répond.
+[Voix de Nox] C'est bien ce que je pensais.
+[Chaos] Tu parles trop. Seth te l'a déjà dit.
+== ge_geolier_ok
+[] La lanterne tombe. La cape s'effondre sur elle-même, et la chaîne glisse de la petite porte, maillon après maillon.
+[] Le silence change. Ce n'est plus le même.
+
+# --- Léo ---------------------------------------------------------------------------------------------------
+== ge_leo_cine
+[] Une chambre ronde, presque vide. Sur le lit, bien au carré, un jeune homme aux cheveux d'argent est assis, les mains sur les genoux.
+[] Il sourit. Beaucoup.
+[Léo (frère)] Vous avez mis le temps.
+== ge_leo
+[] Chaos ne dit rien. Il traverse la pièce et le serre dans ses bras. Très fort.
+[Léo (frère)] …D'accord. D'accord. Ça va, maintenant.
+[Chaos] Tu trembles.
+[Léo (frère)] C'est toi qui trembles.
+[] Personne ne fait remarquer qu'ils tremblent tous les deux.
+[Chaos] Si tu racontes ça à quelqu'un…
+[Léo (frère)|sourire] À qui ? Ils sont tous là.
+== ge_leo_2
+[Léo (frère)] Alors c'est vous. Je vous connais un peu, je vous ai écoutés monter.
+[Léo] Et moi, c'est Léo !
+[Léo (frère)] Celui qui met le feu ?
+[Léo|surpris] Qui t'a dit ça ?
+[Léo (frère)] Tu y penses très fort.
+[] Puis il s'arrête devant Elior. Son sourire change. Il devient vrai.
+[Léo (frère)] Elior.
+[Elior] Léo.
+[Léo (frère)] Je suis désolé. Pour Angel.
+[Elior] Ne le sois pas. Dis-moi que tu connais ce sort.
+[] Un long silence.
+[Léo (frère)] Je le connais.
+== ge_leo_sort
+[Léo (frère)] C'est un sort interdit. Trois phrases. On les dit à celui qui va le lancer, et lui les répète à l'envers. Du dernier mot au premier.
+[Kaël] À l'envers ? C'est tout ?
+[Léo (frère)] La mort va dans un sens. Il faut parler dans l'autre.
+[Xavier] Léo. Les sorts interdits prennent toujours quelque chose.
+[Léo (frère)] Toujours. Et ils ne disent pas quoi avant.
+[] Tout le monde regarde le sol noir.
+[Chaos] C'est moi qui le lance.
+[Elior] Non.
+[Elior] Prendre à la place de quelqu'un d'autre, c'est ce que je sais faire. C'est même la seule chose que j'ai toujours su faire.
+[Léo (frère)] Je savais que tu dirais ça. J'aurais voulu me tromper.
+== ge_sortie
+[Kaël] Rien ne bloque plus ma magie, ici. Je peux ouvrir un passage jusqu'à la maison d'Angel.
+[Léo (frère)] Attendez.
+[] Léo se retourne, et refait son lit une dernière fois. Bien au carré.
+[Léo (frère)] Voilà. Je déteste laisser du désordre.
+== ge_leo_parle
+[Léo (frère)] Je vous suis. De près. De très près.
+
+# --- Le sort interdit --------------------------------------------------------------------------------------
+== ge_rituel_avant
+[] Le laboratoire, sous la maison d'Angel. La machine est éteinte. Quelqu'un a poussé les tables contre les murs.
+[] Au milieu, un grand cercle tracé à la craie. Et rien d'autre.
+[Seth] Il aurait détesté qu'on range son laboratoire.
+[Élina] Je reste juste à côté. Si quelque chose arrive…
+[Elior] Tu ne pourras pas l'empêcher, Élina. Mais reste. J'aimerais bien que tu restes.
+== ge_rituel_1
+[Léo (frère)] Je dis la phrase. Tu la répètes à l'envers, du dernier mot au premier. Si tu te trompes, on recommence, ce n'est pas grave.
+[Léo (frère)] Une fois la troisième commencée, par contre, on ne s'arrête plus.
+[Elior] Je suis prêt.
+== ge_rituel_cine
+[] Elior entre dans le cercle. Les lampes baissent toutes seules.
+[Léo (frère)] « Ce qui dort peut encore entendre. »
+
+# Les trois phrases (PROPOSITION : DidiKaria n'avait pas de phrases définies)
+== inv_1
+[] Ce qui dort peut encore entendre.
+== inv_2
+[] La porte fermée garde une lumière.
+== inv_3
+[] Je t'appelle et tu reviens près de moi.
+
+== ge_rituel_2
+[] Les mots, à l'envers, n'ont plus de sens. Et pourtant, quelque chose écoute.
+[] Dans le cercle, les yeux d'Elior ne sont plus jaunes. Ils sont noirs.
+[Léo (frère)] « La porte fermée garde une lumière. »
+== ge_rituel_3
+[] La craie se met à briller. Dans toute la maison, les horloges s'arrêtent.
+[Léo (frère)] La dernière. Tu es sûr ?
+[Elior] Dis-la.
+[Léo (frère)] « Je t'appelle et tu reviens près de moi. »
+== ge_rituel_fin
+[] Le dernier mot tombe. Ou le premier. On ne sait plus.
+[] La lumière prend toute la pièce.
+[] Et avant de donner, elle prend. Elior porte la main à son visage. Il ne crie pas.
+[Élina] ELIOR !
+[Elior] Ça va. …Ça va. Il m'en reste un.
+[] Du côté gauche, sa paupière est fermée. Elle ne se rouvrira pas.
+
+== ge_retour_cine
+[] Dans le cercle, il y a quelqu'un.
+[] De longs cheveux rouges et violets. Des lunettes de travers.
+[Angel] …
+[Angel] Pourquoi est-ce que mon laboratoire est rangé ?
+== ge_retour
+[] Personne ne bouge. Puis tout le monde bouge en même temps.
+[Léo] ANGEL !
+[Seth] Tu as une tête affreuse. Ne change rien.
+[Xavier] Bienvenue à la maison.
+[] Angel cherche quelqu'un des yeux. Il le trouve.
+[Angel] Elior…
+[Elior] Tu avais dit que tu resterais près de moi, Angie.
+[Angel] Je suis là.
+[Elior] Oui. Tu es là.
+[] Elior n'ajoute rien. Il pleure, d'un seul œil.
+== ge_oeil
+[] Le sourire d'Angel s'efface.
+[Angel] Elior. Ton œil.
+[Elior] Ce n'est rien.
+[Angel] Qu'est-ce que tu as fait ?
+[Elior] J'ai répété trois phrases.
+[] Angel regarde Léo. Léo ne sourit plus du tout.
+[Léo (frère)] Il savait. Je lui ai dit. Il a dit oui avant la fin de la phrase.
+[Angel] …Évidemment.
+== ge_don_cine
+[] Angel enlève ses lunettes. Il porte la main à son propre visage. Un petit clic.
+[] Dans sa paume, une lumière bleue cligne une fois, comme si elle se réveillait.
+[Léo|surpris] Attends. ATTENDS. Tu avais un œil ÉLECTRONIQUE ?!
+[Angel] Longue histoire.
+[Élina] Depuis quand ?
+[Angel] Très longue histoire.
+== ge_don
+[Angel] Ne bouge pas. Ça chatouille.
+[] Un clic. L'œil s'allume, bleu, juste à côté de l'autre, jaune.
+[Voix de l'œil] Bonjour, Elior. Rythme cardiaque élevé. Deux bagues détectées. Une veste cousue main. Impressionnant.
+[Elior|surpris] …Il parle ?
+[Angel] Tout le temps. Tu t'y feras.
+[Elior] Et toi ? Tu vas voir avec quoi ?
+== ge_nouvel_oeil_cine
+[] Angel ouvre un tiroir, tout au fond. Derrière trois fioles et un gâteau très ancien, une petite boîte.
+[Angel] Je n'avais jamais eu le courage de l'essayer. Il est beaucoup plus puissant.
+[] Un clic. La lumière est bleue, puis verte, puis elle devient orange, exactement comme l'autre œil.
+[Angel|sourire] Oh. Je vois les sorts avant même qu'ils partent.
+== ge_nouvel_oeil
+[Chaos] Et là, tu vois quoi ?
+[Angel] Toi. Tu as une mine épouvantable.
+[Chaos|sourire] Toi aussi, petit malin.
+[] Il y a un silence. Puis Angel les prend tous les deux par le cou, Chaos d'un côté, Léo de l'autre.
+[Léo (frère)] Tu ne refais jamais ça.
+[Angel] Quoi ? Mourir ?
+[Léo (frère)] Foncer.
+[Angel] Ça, je ne peux pas te le promettre.
+[Kaël] Nox va comprendre qu'on a réussi.
+[Xavier] Oui. Et cette fois, il saura que nous pouvons le surprendre.
+[Seth] Laissons-lui ça pour demain. Quelqu'un a faim ?
+[Angel] Il y a un gâteau dans le tiroir.
+[Elior] NON.
+== ge_fin_chapitre
+[] Fin du chapitre 3.
+[] (La partie a été sauvegardée.)
+
+# --- Après --------------------------------------------------------------------------------------------------
+== ge_apres_angel
+[Angel] Mon laboratoire est rangé. Je ne retrouve plus rien. C'est une catastrophe.
+[Angel|sourire] Merci. Pour tout. Je ne sais pas encore comment vous le dire mieux que ça.
+== ge_apres_leo
+[Léo (frère)] Une vraie fenêtre. Avec de vrais nuages. Je crois que je vais rester là un moment.
+[Léo (frère)] Je ne suis pas très loin, si vous avez besoin de moi. Pensez fort.
+== ge_apres_machine
+[] La machine ronronne doucement. L'aventure continuera au chapitre 4.

@@ -43,10 +43,10 @@ panneau 9 10 or_paratonnerre_village
 examiner 15 14 or_statue_village
 coffre village_1 29 25 or_coffre_village Bouillon de pluie
 coffre village_2 1 9 or_coffre_village_2 Pain de forgeron
-pnj zelie P_HABITANT 18 24 haut evenement or_zelie_ev
-pnj anouk P_HABITANT 11 13 droite parler or_anouk
-pnj guetteur P_HABITANT 20 13 gauche parler or_guetteur
-si_pas tomas_sauve pnj tomas P_HABITANT 13 17 droite parler or_tomas
+pnj zelie P_HABITANTE 18 24 haut evenement or_zelie_ev
+pnj anouk P_HABITANTE 11 13 droite parler or_anouk
+pnj guetteur P_HOMME 20 13 gauche parler or_guetteur
+si_pas tomas_sauve pnj tomas P_ENFANT 13 17 droite parler or_tomas
 rencontre 27 15 plateau
 
 == grille

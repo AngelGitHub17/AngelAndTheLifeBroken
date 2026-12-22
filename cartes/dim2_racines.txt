@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Descente des racines : 22. La Descente des racines
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Descente des racines ; 13 ; 19
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Descente des racines
 theme verre
+teinte 95 95 100
 exterieur
 ambiance poussiere
 au_chargement d2_racines_ev

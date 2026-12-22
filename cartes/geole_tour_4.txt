@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — le Vide intérieur : 62. La Tour — le Vide intérieur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — le Vide intérieur ; 13 ; 18
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — La Tour — le Vide intérieur
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+entree tour_3 25 9 gauche
+sortie 26 8 geole_tour_3 tour_4
+sortie 26 9 geole_tour_3 tour_4
+entree tour_5 1 9 droite
+sortie 0 8 geole_tour_5 tour_4
+sortie 0 9 geole_tour_5 tour_4
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,A,,CCCC,,l,,CCCC,,,,,~~
+~~,,,,,~~~~,,,,,~~~~,,l,,~~
+~~,,,,,~~~~,,,,,~~~~,,,,,~~
+~~~~~~N~~~~~~~~N~~~~R~~~N~~
+~~~~~~N~~~~~~~~N~~~~R~~~N~~
+~~~~~~N~~~~~~~~N~~~~R~~~N~~
+,,,,,,,CCCC,,,,,CCCC,,W,,,,
+,,,,n,,~~~~,,W,,~~~~,,,,,,,
+~~,,,,,~~~~,,,,,PPPP,,,,,~~
+~~R~~~N~~~~R~~~~~~~~~~~~~~~
+~~R~~~N~~~~R~~~~~~~~~~~~~~~
+~~R~~~N~~~~R~~~~~~~~~~~~~~~
+~~,,l,,~~~~,,,,,~~~~~~~~~~~
+~~,,,,,~~~~,,,,,~~~~~~~~~~~
+~~,,,,,PPPP,,n,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~

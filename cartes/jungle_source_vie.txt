@@ -1,32 +1,34 @@
 # Chapitre 3 — Monde 5 — Source de vie : 14. La Source de vie
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Source de vie ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; couronne, double cercle
 lieu: Jungle des Titans — Source de vie
 theme jungle
+teinte 100 100 92
 exterieur
 ambiance petales
 entree jardin_fleurs 13 16 haut
 sortie 12 17 jungle_jardin_fleurs source_vie
 sortie 13 17 jungle_jardin_fleurs source_vie
 source jgsrc 11 7 jg_source
-pnj jardinier P_HABITANT 16 9 gauche parler jg_jardinier
+pnj jardinier P_HOMME 16 9 gauche parler jg_jardinier
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~A,,.a,~~~~~~~~~~~~~~
-~~~~~,Gr,,,,,,~~~~~~~~~~~~
-~~~~~,,,,,,f,f,A,,rff~~~~~
-~~~~~A.,f,,,,,,,,,,,,.,~~~
-~~~~A,,,,,,,,.,f,,,,,,,.~~
-~~~~,,p,,,,{,a,,r,.,,,,W,~
-~~~~.,,,,,,,,,,,,,,,,,,,,~
-~~~,f..,,,,,::,,,,,.,,,,n~
-~~~.,,.n,,,,::,,,,,,,,,f,~
-~~~~,,,,,,,,::,,.,,fa,,,,~
-~~~~,f,,,,,,::,,.r,,G,AG~~
-~~~~~,,,,fG,::,,,,.,,,n~~~
-~~~~~~,.,,,,::,,,,~~~~~~~~
-~~~~~~~,,a.,::,G~~~~~~~~~~
-~~~~~~~~,,,,::,~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~,.,,,,,AAA~~~~~~~~~~~
+~~~~,,,,,,AA,,,AA,,~~~~~~~
+~~~~,A,f,A,,,,,,,A,,~~~~~~
+~~~,,,,,,A,,,,,,,A,,,,,,,~
+~~~,,,AA,A,,,W,,,A,,,,,,,~
+~~,,AA,,,,,{,~~~,A,,a,,,,~
+~r,,A,aaaa,,,~~,,,,,,,,,~~
+~,,A,,a,,,~~~~~,,,,a,,a~~~
+~,,A,a,,l,~~~~~,,,,,,,.~~~
+~~,A,,,,,,a~~~,,,a,,,,~~~~
+~~~,A,,,aaa,,,:::,,,,a~~~~
+~~~~~A,,,,,AA::,,,,,,,~~~~
+~~~~~~~AAAA,,:,,,,,,,~~~~~
+~~~~~~~~,,.,,:,,,,Ar~~~~~~
+~~~~~~~~~,,,,:,~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

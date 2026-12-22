@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Cœur de l'Horloge : 28. Le Cœur de l'Horloge
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Cœur de l'Horloge ; 14 ; 21
+# sculptée (outils/sculpter.py) : octogone ; haies, étoile
 lieu: Rouages — Cœur de l'Horloge
 theme rouages
+teinte 98 100 100
 exterieur
 ambiance poussiere
 au_chargement rg_coeur_ev
@@ -14,24 +16,24 @@ examiner 14 4 rg_coeur_horloge_ev
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~mmmmmmm~~~~~~~~~~~
-~~~~~~~~mmmmmmGmmmmmmm~~~~~~
-~~~~~mmmmmAmmmmmmmmmmmmZGm~~
-~~~mmlGmGmmmmmmmmmlmmZmmmmm~
-~mmmmmmmGmmAmmmmmmmmmmmmmmm~
-~mmmmmmmmmZmmmmmmmmmmmmmmmm~
-~mGmmmmAmmmmmmmmmmlmmmmmmmm~
-~Ammlmmmmmmmmmmmmmmmmmmmmmm~
-~~Zmmmmmmmmmm::mmmmmmmmmmm~~
-~~~mmlmmmmmmm::mmmmmmmmmm~~~
-~~~~~mmmmlmmm::mmmmmmmmm~~~~
-~~~~~~mmAmmmm::mmmGmmmmm~~~~
-~~~~~~mmmmmmm::mmmmmmmm~~~~~
-~~~~~~mGmmmmm::mmmmmmZm~~~~~
-~~~~~~~mmmmmm::mmmmmmmm~~~~~
-~~~~~~~mmmmmm::mmmmmAA~~~~~~
-~~~~~~~~Gmmmm::mmmmlm~~~~~~~
-~~~~~~~~~mmmm::mmm~~~~~~~~~~
+~~~~~~~~~~AAlllmmm~~~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~mmmmmmmmmmmmmm~~~~~~~
+~~~~~~mmmmmmmmGmmmmmmm~~~~~~
+~~~~mmmmmmmmmmmmmlmmmmlm~~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~lmmllllllllmmmmmmmmmmmmm~~
+~mmmmmmmmmmmmmlmmmmGmmmmlmA~
+~mllllllllmmlmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mlmmllllllllmmmlmmmmlmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmAmmm~
+~mllllllllmmlmmmmmmmAmmAmmm~
+~~mmmmmmmmmmmmmmmmmlAmmmmm~~
+~~~lmmmmmmmmmmmmmmmmmAmmm~~~
+~~~~mmmmmmmmmmmmmmlmmmmm~~~~
+~~~~~~AmAmmmmmmmmmmlmm~~~~~~
+~~~~~~~mAmmmmmmmmmmmm~~~~~~~
+~~~~~~~~Ammmm::mmmmm~~~~~~~~
+~~~~~~~~~~mmm::mmm~~~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

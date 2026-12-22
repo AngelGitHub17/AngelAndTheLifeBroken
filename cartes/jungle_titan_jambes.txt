@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Grand Titan, les jambes : 24. Le Grand Titan — les jambes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Grand Titan, les jambes ; 13 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; cercle de pierres, couronne
 lieu: Jungle des Titans — Grand Titan, les jambes
 theme jungle
+teinte 93 98 100
 exterieur
 ambiance petales
 au_chargement jg_titan_ev
@@ -16,22 +18,22 @@ rencontre 13 6 jg_scarabees
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~lmGmm~~~~~~lmmm~~~~~~
-~~~mmmmmmmmmlmmmmmmlmm~~~~
-~~~mmmmmmmGmmmmmmmmmmmm~~~
-~~~mmmmmmmmmmmmZmmmmmmmm~~
-~~~mmmmmmmmZmmmmmmmZmmmm~~
-~~~Zmmmmmmmmmmmmmmmmmmmmm~
-~~~mmmlmmmmmm::::::::::::,
-~~~mmmmmZmmm:::::::::::::,
-~~~mmGmmmmmm::mmmmmmmmmmm~
-~~~mmmmmmmmm::mmmmmmmmZm~~
-~~~~mmmmmmmm::lmmmmmGmm~~~
-~~~~~Gmmmmmm::mmmmmGm~~~~~
-~~~~~~lmmmmm::mmmmm~~~~~~~
-~~~~~~~Gmmmm::mZmmm~~~~~~~
-~~~~~~~~~mmm::mmmm~~~~~~~~
-~~~~~~~~~~mm::mmm~~~~~~~~~
+~mlmmmmmmmmmmmmmmmmmmmmmm~
+~mmmlmmmGGGmmmmmmmmmmmmmm~
+~~~~mmGG~~mGGm~~mmmm~~mmm~
+~~~~mGmm~~mmmG~~mmmm~~mmm~
+~mlmmGmmmmmmmmmmmmmmmmmmm~
+~lmmmGmmmZmmmmmmlmmmmmmmm~
+~mmmmGmmmmmmmmmmmmmmmmmm~~
+~mmmmGmmlmmmmmmmmmmmmmmmm~
+~~~~mmGm~~mmmZZZZZmm~~m::,
+~~~~mmmm~~mmZZmmmZZm~~m::,
+~mmmmmmmmmmmmmmmmmZmmmmmm~
+~mmmmmmmmmmmmmmZmmmZmmmm~~
+~mmmmmmmmmmmmmmmmmZmmmmmm~
+~mmmmmmmmmmmmZmmmZZmmmmmm~
+~~~~mmmm~~mmmZZZZZmm~~mmm~
+~~~~mmmm~~mmmmmmmmmm~~mmm~
+~lmmmmmmmmmm::mmmmmmmmmml~
+~mmmmmmlmlmm::mmmmmmmmmmm~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

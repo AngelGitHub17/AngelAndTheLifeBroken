@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Socle de la Lyre : 11. Le Socle de la Lyre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Socle de la Lyre ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Désert des Étoiles — Socle de la Lyre
 theme etoiles
+teinte 99 100 100
 exterieur
 ambiance poussiere
 entree champ 1 9 droite

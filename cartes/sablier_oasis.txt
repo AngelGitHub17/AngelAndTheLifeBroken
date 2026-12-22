@@ -13,10 +13,11 @@ entree tente 24 5 bas
 sortie 24 4 sablier_tente dehors
 entree ermitage 5 5 bas
 sortie 5 4 sablier_ermitage dehors
-pnj nour P_HABITANT 20 16 gauche parler sb_nour
-pnj chamelier P_HABITANT 6 17 droite parler sb_chamelier
+pnj nour P_HABITANTE 20 16 gauche parler sb_nour
+pnj chamelier P_HOMME 6 17 droite parler sb_chamelier
 panneau 13 6 sb_palmier_oasis
 coffre oasis1 28 20 sb_coffre_datte Datte dorée
+si_pas sv_angel_petits_sorts souvenir angel_petits_sorts 25 8
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — Le Couloir des lampes : 38. Quartier des Lueurs — Le Couloir des lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — Le Couloir des lampes ; 11 ; 17
+# sculptée (outils/sculpter.py) : losange ; lampions, étang
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — Le Couloir des lampes
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+entree q4_6 11 16 haut
+sortie 10 17 geole_q4_6 q4_7
+sortie 11 17 geole_q4_6 q4_7
+entree q4_8 11 1 bas
+sortie 10 0 geole_q4_8 q4_7
+sortie 11 0 geole_q4_8 q4_7
+rencontre 5 11 ge_mix1
+rencontre 3 4 ge_mix2
+
+== grille
+##########,,##########
+#,,.,,,,##,:##,,a,,,,#
+#,,,,,aa,,,:,,,,,aa,,#
+#,,,,##,a,,:,,,####,,#
+#,,,,###,,a:,,,####,.#
+#,,,,####,a:l,,l###,.#
+#,,#######,:,,,,,,,,,#
+#,,,#####,a:,,,,,,,,f#
+#,,,,###,,a:l,,l,,l,.#
+#,,aa,,,aa,:,,,,,,,,.#
+#,,,,,,a,,::,,,,,,,,.#
+#,,,,,,,,,:,l,,l,,l,.#
+#,,,,,,,,,::,,,,###,,#
+#,,,,,,,,,,:a,,####,f#
+#,,,.,,,,,,:,,,####,,#
+#,,,,,,a,,,:,,,,A,,,,#
+#f,,,,,,##,:##,,,,A,,#
+##########,,##########

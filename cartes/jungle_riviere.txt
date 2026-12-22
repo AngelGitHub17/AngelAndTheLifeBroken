@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Rivière : 8. La Rivière
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Rivière ; 14 ; 17
+# sculptée (outils/sculpter.py) : fer ; bosquet, place ronde
 lieu: Jungle des Titans — Rivière
 theme jungle
+teinte 98 100 100
 exterieur
 ambiance petales
 au_chargement jg_riviere_ev
@@ -16,23 +18,24 @@ entree foret_geante 26 9 gauche
 sortie 27 8 jungle_foret_geante riviere
 sortie 27 9 jungle_foret_geante riviere
 rencontre 18 6 jg_perroquets
+si_pas sv_elior_leo souvenir elior_leo 24 4
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~~~,,,,,::,,~~~~~~~~~~~
-~~~~~~A,,,,,,::,,,,,~~~~~~~~
-~~~~~,,,,,,,,::,,,,p,~~~~~~~
-~~~~~G,,,,,,n::p,,,,a,~~~~~~
-~~~~~,,,,A.,,::.,,,,,,,~~~~~
-~~~~~,,,,,,,a::,,,,,.,f,,~~~
-,====::::::::::::::::::::::,
-,===:::::::::::::::::::::::,
-~~~,,,,,,,,,,,,.f,r,,,,,,,,~
-~~~,a,,,.,,,.,,,,,,,,.,,,,,~
-~~,a,,,,,,,,,,,,r,,.,p,,,,,~
-~~~,,,,,,,f,A.,,f,,,,,a,~~~~
-~~~~af.,,,a,,,G,,p,.~~~~~~~~
-~~~~~~~,,,fp,,G,.W~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,a,f,,,~~~~~==~~~~~,,,,,,,~
+~a,,,,,,,::::::,,~~~mmmmmm~~
+~,,,,A,::::.,,~~~~~~mmlmmm~~
+~,,,,,,:~~~~~~~~~~~~mmmmmm~~
+~A,,,,,:~~~~~~~~~,,,mmmmm,~~
+~~~a,,,:~~~~~~~~~,,,,mmm,~~~
+~~~,,,,:~~~~~~~~~,,,,,,,,~~~
+,==,,,,::~~~~~~~~~,f..,,,,,,
+,==::.,::~~~~~~~~~~,,,,,,,::
+~~~:::,::~~~~~~~~~~,A,A,,,:~
+~~~,:::::~~~~~~~~~~,,A,,,,:~
+~~,,,::::::::::::::::::::::~
+~~,,,,,,A,,f,,,f,a,A,a,A,a,~
+~~,f.,,.,,,,,,,,,,a,,,a,a,,~
+~~,,.f,,,,,,,,,,.,,A,A,A,,,~
+~~,f,.,,,r,,,a,,A,,,,,,,,,,~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Au pied de la Veilleuse : 29. Au pied de la Veilleuse
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Au pied de la Veilleuse ; 12 ; 17
+# sculptée (outils/sculpter.py) : delta ; place ronde, alignements
 lieu: Pays Géant — Au pied de la Veilleuse
 theme geant
+teinte 100 100 92
 exterieur
 ambiance poussiere
 entree table_nuit 12 16 haut
@@ -15,19 +17,19 @@ sortie 12 0 dim4_veilleuse veilleuse_anti
 == grille
 ~~~~~~~~~~~,,~~~~~~~~~~~
 ~~~~~~~~~~~==~~~~~~~~~~~
-~~~~~~~~~~~==~.,,,~~~~~~
-~~~~~~~~~~~=:,,,,,,,~~~~
-~~~~~,af,,,::,,,,,,,~~~~
-~~~r,,,f,.,::r,,,f,,,~~~
-~~frf,,,,,,::,,,,,,W,~~~
-~~,,,,,,,,f::,,,,...,,~~
-~~,,,,,,,,.::f,,,,,,r,~~
-~~,,,,,f,,,::,,,.,A,,,~~
-~~~,,,pf,,.::,.,,,ffnA~~
-~~~,,n,,,,,::.,,,,,,,~~~
-~~~p,..,,,,::,,,,,,,~~~~
-~~~~~,,fvA,::,,,G,,,~~~~
-~~~~~~~~,,,::,,,,,,~~~~~
-~~~~~~~~~~,::,p,,,,~~~~~
-~~~~~~~~~~~=:,,f,r~~~~~~
+~~~~~~~~~~~==~.~~~~~~~~~
+~,,,a,,,,~~,::~~~~~~~~~~
+~,,,,,,,mmm,,:~~~~~~~~~~
+~,,a,,,mmmmm,:~~~~~~~~~~
+~~~~~~~~~mmmm::~~~~~~~~~
+~~~~,mmmmmmmm::,G,G,G,,~
+~,,,,,mmmmmmm::,,,,,,,,~
+~,,,,,,mmmmm,::,,,,,,,,~
+~.,~~~~~~~m,,:::G,G,G~~~
+~~~~~,,,,,,,,,::,,,~~~~~
+~~~,,,,,,,,a,,::a~~~~~~~
+~~,,aaa~~~~~,,:~~~~~~~~~
+~,,,~~~~~~~~,,:~~~~~~~~~
+~,,~~~~~~~,,,,:~~~~~~~~~
+~~~~~~~~~~~=:::~~~~~~~~~
 ~~~~~~~~~~~,,~~~~~~~~~~~

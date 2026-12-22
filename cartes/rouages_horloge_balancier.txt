@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Grande Horloge, le balancier : 26. La Grande Horloge — le balancier
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Grande Horloge, le balancier ; 14 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; cercle de pierres, alignements
 lieu: Rouages — Grande Horloge, le balancier
 theme rouages
+teinte 96 92 100
 exterieur
 ambiance poussiere
 entree horloge_engrenages 1 9 droite
@@ -16,20 +18,20 @@ rencontre 19 7 rg_rouages
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~::mm~~~~~~~~~~~
-~~~~~~~~~~~mm::mAGA~~~~~~~~~
-~~~~~~~~~~mmm::mmmGm~~~~~~~~
-~~~~~~~~~mmmm::mmmmmm~~~~~~~
-~~~~~~~mmmmmA::Gmmmmmmm~~~~~
-~~~~mmmmZmmmm::mmmmmmmmm~~~~
-~~~mmmmmmmmmm::mmmmmmmmlm~~~
-,=:::::::::::::ZmmmmmmmZmm~~
-,=:::::::::::::mmmmmmmmmmm~~
-~~mmmZmmmmmmmmmmmmmmmmmmZm~~
-~~lmmmmmmmmmZmmmmmmZmmmmmm~~
-~~~GmmmmmmmmmmZmmmmmmmmmmm~~
-~~~~mlmmmmmmmmmmmmmmmAmmmm~~
-~~~~ZmmmmmmmmAmmmmmmmmmAm~~~
-~~~~~~~mmAm~~~~~mlmmAmml~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmmmmm~~::mmmmmmmmmmmm~
+~mmlllllmmmmm::mmmmmmmmmmmm~
+~mllmmmllmmmmmmmmmmmmmmmmmm~
+~mlmmm~~~~~~~~~~~~~~~~~~~~~~
+~mmmmZ~~~~~~~~~~~~~~~~~~~~~~
+~~~mmm~~~~~~~~~~~~mmm~~~~~~~
+~~~mmmmmmmmmmmmmlmmmmmmmmmm~
+,=:mllmmmmmmmmmmmmmmmmmmmmm~
+,=:m~~~~~~~~~~~~~~~~~~mmmmm~
+~~mm~~~~~~~~~~~~~~~~~~mmmmm~
+~~mm~~~mmm~~~~~~~~~~~~mmmmm~
+~mmmlmAmmmmmmmmlmZmZmZmZmZm~
+~mAmmmmmmmmmmmlmmmmmmmmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~mmmmm~
+~~~~~~~~~~~~~~~~~~~~~~mZmZm~
+~~~~~~~~~~~~~~~~~~~~~~mmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

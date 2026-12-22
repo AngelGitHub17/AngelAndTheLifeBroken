@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Passage secret : 55. Souterrains — Le Passage secret
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Passage secret ; 14 ; 9
+# sculptée (outils/sculpter.py) : colonnade ; quinconce
 lieu: Château — Souterrains — Passage secret
 theme chateau
+teinte 100 96 98
 ambiance poussiere
 au_chargement nx_arr_sous_9
 entree sous_8 1 5 droite
@@ -15,11 +17,11 @@ sortie 27 5 chateau_sous_10 sous_9
 == grille
 ############################
 ############################
-#,,,,,+,,,,,++,,,,,,+,,,,,S#
-#,,,,,+,,,},++,,,,,,+,,,,,,#
-,,,,,,+,,,,,++,,,,,,+,,,,,,,
-,,,,,,+,,,,,++,,,,;,+,,,,,,,
-#,,,,,+,,,,,++,p,,,,+,,,,,,#
-#,,,},+,,,,,++,,,,,,+,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,#,+,,,,,++,,,##,+,,,#,S#
+#,,,},+,f,,,++,,},;,+,;,,,,#
+,,,,,,+,,.,,++,,,,,,+,,,,,,,
+,,,,,,+,,,,,++,,;,},+,},,,,,
+#,,,,,+,,,,,++,,,,,,+,,,,,,#
+#,,,f,+,,,,,++,,},;,+,;,#,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,p,#
 ############################

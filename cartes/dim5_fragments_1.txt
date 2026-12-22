@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 5 — Pont des fragments I : 11. Le Pont des fragments I
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Pont des fragments I ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Seuil Blanc — Pont des fragments I
 theme seuil
+teinte 100 100 100
 exterieur
 ambiance poussiere
 entree jardin_blanc 1 9 droite

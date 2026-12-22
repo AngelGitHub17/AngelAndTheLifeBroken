@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glacier, les galeries : 25. Le Glacier — les galeries
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glacier, les galeries ; 15 ; 15
+# sculptée (outils/sculpter.py) : galerie ; bassin, éboulis
 lieu: Glacebrume — Glacier, les galeries
 theme glace
+teinte 100 100 100
 exterieur
 ambiance poussiere
 entree glacier_hall 1 8 droite
@@ -16,18 +18,18 @@ coffre gl_c_galerie 8 6 gl_coffre Infusion chaude
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~mmmmmmmG~~~~~~~~~~~~~~
-~~~~~mmlmmmmmmmmmmmmmm~~~~~~~~
-~~~~~mmmmmmmmmZmmmmmmmml~~~~~~
-~~~~~mmmcmmmmmmmmmmmmlmmG~~~~~
-,=====::::::::::::::::::::::=,
-,===:::::::::::::::::::::::::,
-~~~mmmmmmmmmmmmmmmmmmmmmmmmmm~
-~~mmmmmmmmmmmmmmmmmmmmmmmmmml~
-~~~mmmmmmmmmmmmmmmmmlmmmm~~~~~
-~~~~~~mmlmmmmmmmmZmm~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mmmmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmm~~~mmmmGmmmmmmmmm~
+~mmmlmmmmmm~~~~~mmGmmGmmmmmmm~
+~mlmmmmmmm~~~~~~~mmmmGmmGmmmm~
+~~~mllmmmmm~~~~~mmmmmmmmGGm~~~
+~~~mmmmmcmmm~~~mmmm~~mmmmmm~~~
+,==mmmm:::~mmmmmmmm~~mmmmmm:=,
+,==mmmmm~~~mmmmmmmm~~mmmmmm::,
+~~~mmmmm~~~mmmmmmmm~~mmmmmmmm~
+~~mmmmmm~~~~~~~~~~~~~~mmmmmmm~
+~mmmlmmm~~~~~~~~~~~~~~mmmmmmm~
+~mmmmmmmmmmmmmlmmmmmmmmmmmmml~
+~mmmmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmlmmmmmmmmmmmmmmlllmmmmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

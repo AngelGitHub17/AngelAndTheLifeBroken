@@ -12,6 +12,7 @@ examiner 5 1 bv_plaque_phare_ev
 panneau 9 9 bv_escalier_phare
 panneau 10 4 bv_livres_phare
 panneau 1 9 bv_huile_phare
+si_pas sv_xavier_age souvenir xavier_age 3 2
 
 == grille
 ############

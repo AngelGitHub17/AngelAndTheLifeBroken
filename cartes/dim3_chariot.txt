@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Socle du Chariot : 13. Le Socle du Chariot
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Socle du Chariot ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Désert des Étoiles — Socle du Chariot
 theme etoiles
+teinte 100 92 91
 exterieur
 ambiance poussiere
 entree cratere 12 1 bas

@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Descente : 47. Souterrains — La Descente
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Descente ; 9 ; 15
+# sculptée (outils/sculpter.py) : croix ; verger
 lieu: Château — Souterrains — Descente
 theme chateau
+teinte 100 98 98
 ambiance poussiere
 au_chargement nx_arr_sous_1
 entree grand_escalier 8 14 bas
@@ -15,17 +17,17 @@ coffre s1 16 2 nx_coffre_datte Datte dorée
 == grille
 ##################
 ##################
-#,,,,,,,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,;,p,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+######,,,,,,##,,c#
+######,,,,,,##,,,#
+######,p,,p,###,.#
+######,,,,,,###,,#
+#,,,p,,p,,p,,p,,,#
 #,,,,,,,,,,,,,,,,,
-#,,,,,,,,,,,,,,,,,
-#,,,,,,,,,;,,,,,,#
-#,,,,,,,,,,,;,,,,#
+#,,,p,,p,,p,,p,,,,
 #,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,Y,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+######,,,,,,###,,#
+######,,,,,,######
+######,,,,,,######
+######,,Y,,,######
+######,,,,,,######
 ##################

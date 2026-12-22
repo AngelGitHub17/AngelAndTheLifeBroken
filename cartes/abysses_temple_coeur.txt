@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Cœur de la Perle : 29. Le Cœur de la Perle
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Cœur de la Perle ; 14 ; 21
+# sculptée (outils/sculpter.py) : octogone ; lampions, haies
 lieu: Abysses de Corail — Cœur de la Perle
 theme abysses
+teinte 100 99 100
 exterieur
 ambiance poussiere
 au_chargement ab_coeur_ev
@@ -14,24 +16,24 @@ examiner 14 4 ab_perle_ev
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~mmmmmm~~~~~~~~~~
-~~~~~~~~~~~mmmmmmmm~~~~~~~~~
-~~~~~~~~~~mAmmmmmmmm~~~~~~~~
-~~~~~~~~~Zmlmm{mmmmlm~~~~~~~
-~~~~~~~~~mmmmmmmmmmmmm~~~~~~
-~~~~~~~mmlmmmmmmmmmmmmmm~~~~
-~~~~~mmmmmmmmmmmmmlmmmlmm~~~
-~~~mmlmmmmmmmmmmmmZmmmmmm~~~
-~~mmmmmmmmmlmmmmmAmmmmmmm~~~
-~mmmmmmmmmmmmmmmmmmmmmmmm~~~
-~mmmmmmmmmmmm::mmmmlmmmmm~~~
-~~mmmmmmmmmAm::mmmmmZmmlm~~~
-~~mmlmmmmmmmm::mmmmmmmmmm~~~
-~~~mmmmmmmmmm::mmmmmmmmmmm~~
-~~~mmmZmmmmmm::mmmmmmmmmmA~~
-~~~~mmmmmmmmm::mAmmmmZmZmm~~
-~~~~~mmmmmmmm::mmmmmmmmmmm~~
-~~~~~~mmZmmmm::mZmmmmmmmm~~~
-~~~~~~~~~~~~~==~~mlmmmmm~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~mmmmmmmmmmmmmm~~~~~~~
+~~~~~~mmmmlmmm{mmmmlml~~~~~~
+~~~~mmmmmmAmmmmmmmmmmmmm~~~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~mmmmmmmmmmmmmmmmlmmlmmlm~~
+~mmmmAmmAAAAAAAAmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmA~
+~mmmmAAAAAAAAmmmmmlmmlmmlmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmAmmAAAAAAAAmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmlmmlmmlmm~
+~~mmmAAAAAAAAmmAmmmmmmmmmm~~
+~~~mmmmmmmmmmmmmmmmmmmmmm~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~~~~~mmlmmmmmmmmmmmmm~~~~~~
+~~~~~~~Ammmmmmmmmmmmm~~~~~~~
+~~~~~~~~mml~~==~~mmm~~~~~~~~
+~~~~~~~~~~m~~==~~m~~~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

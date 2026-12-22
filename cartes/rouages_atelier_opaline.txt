@@ -1,34 +1,36 @@
 # Chapitre 3 — Monde 3 — Atelier d'Opaline : 7. L'Atelier d'Opaline
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Atelier d'Opaline ; 12 ; 17
+# sculptée (outils/sculpter.py) : peigne ; amphithéâtre, bassin
 lieu: Rouages — Atelier d'Opaline
 theme rouages
+teinte 91 95 100
 exterieur
 ambiance poussiere
 au_chargement rg_opaline_ev
 entree quartier_ateliers 12 16 haut
 sortie 11 17 rouages_quartier_ateliers atelier_opaline
 sortie 12 17 rouages_quartier_ateliers atelier_opaline
-pnj opaline P_HABITANT 12 8 bas parler rg_opaline_parle
-pnj bouton P_HABITANT 14 10 gauche parler rg_bouton
+pnj opaline P_HABITANTE 12 8 bas parler rg_opaline_parle
+pnj bouton P_ENFANT 14 10 gauche parler rg_bouton
 panneau 15 7 rg_pendule_opaline
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~mm~~~~~~~~~~~~~~~
-~~~~~mmmmmmm~~~~~~~~~~~~
-~~~~mmmmmmmmhmmmmmmmm~~~
-~~~~mmmmmmmmmmmmmmmmmm~~
-~~~mmmmmmmmmmmmmmmmmmmm~
-~~~mmmmmm}mmmmmGmmmmmmm~
-~~~mmmmmmmmmmmmmmmmmmmm~
-~~~mmmmmmmm::mmmmmmmmmm~
-~~~mmmmmmmm::mmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmmmm~~
-~~~~~mmmmmm::mmmmmmmmm~~
-~~~~~~mmmmm::mmmmmmm~~~~
-~~~~~~mmmmm::mmmm~~~~~~~
-~~~~~~~mmmm::mmm~~~~~~~~
-~~~~~~~~mmm::mm~~~~~~~~~
+~mmAmmmmmmmmmmmmmmmlmmm~
+~mmmmmmmGmGmGmGmmmAlmml~
+~mmmmmmGmmmm~~mGmmmmmmm~
+~mmmmGGmAAAmhmAmGGmmAmm~
+~mmmmmmAmAAmmmmAmmmmmmm~
+~mmm~~~mmmmmmAmmm~~mmmm~
+~mmm~~~Am}mmmmmGm~~mmml~
+~mmm~~~lmmmmmmmmm~~AAlA~
+~mmm~~~mmmmmmmmm~~~mmAA~
+~mmm~~~m~~~mmmmm~~~mmml~
+~mmm~~~~~~~~~mmm~~~mmll~
+~mmm~~~~~~~~~mmm~~~mmlm~
+~mmm~~~~~~~~~mmm~~~mmmm~
+~mmm~~~m~~m~~mmm~~~lmmA~
+~mmm~~~mmmm::mmm~~~mmml~
+~mmm~~~mmmm::mmm~~~mmlm~
 ~~~~~~~~~~~,,~~~~~~~~~~~

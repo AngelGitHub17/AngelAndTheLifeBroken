@@ -28,7 +28,7 @@ si source_riviere tuile 16 14 =
 panneau 6 10 sr_moulin_riviere
 coffre riviere_1 24 18 sr_coffre_riviere Eau de source
 coffre riviere_2 2 8 sr_coffre_riviere_2 Plume de vent
-pnj meunier P_HABITANT 24 12 gauche parler sr_meunier
+pnj meunier P_HOMME 24 12 gauche parler sr_meunier
 rencontre 5 6 gouttes
 rencontre 22 16 crapauds
 

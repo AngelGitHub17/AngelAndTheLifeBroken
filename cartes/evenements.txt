@@ -6257,6 +6257,11 @@ sauvegarder
 
 == cy_porte_suivante
 dialogue cy_porte_suivante
+choix cy_geo 1 Entrer dans la Geôle|Pas encore
+arreter_si_pas choix_cy_geo
+flash
+secousse 12
+aller geole_parvis machine
 
 == cy_feu
 flash
@@ -6298,3 +6303,342 @@ tuile 26 9 =
 tuile 25 9 =
 dialogue cy_provoc_ok
 # === fin du monde 30 (généré) ===
+
+# === Monde 31 : Chapitre 3, Geôle d'Obsidienne (généré par outils/construire_geole.py) ===
+== ge_retour_ev
+choix ge_ret 1 Retourner aux Canyons|Rester ici
+arreter_si_pas choix_ge_ret
+flash
+aller canyons_crete_vents flute
+
+== ev_ge_arrivee
+si_pas vu_ge_arrivee
+attendre 12
+dialogue ge_arrivee
+sauvegarder
+drapeau vu_ge_arrivee
+
+== ev_ge_pont
+si_pas vu_ge_pont
+attendre 12
+dialogue ge_pont
+drapeau vu_ge_pont
+
+== ev_ge_porte
+si_pas vu_ge_porte
+attendre 12
+secousse 10
+dialogue ge_porte
+flash
+drapeau vu_ge_porte
+
+== ge_grille_ev
+arreter_si geo_tour
+dialogue ge_grille
+
+== ge_hall1_ev
+attendre 12
+dialogue ge_hall
+drapeau vu_ge_hall
+sauvegarder
+
+== ge_hall2_ev
+arreter_si geo_tour
+arreter_si_moins geo_sceau_ 6
+attendre 12
+secousse 24
+flash
+tuile 14 1 ,
+tuile 15 1 ,
+drapeau geo_tour
+dialogue ge_grille_ouverte
+sauvegarder
+
+== ge_plq_ge1
+flash
+secousse 10
+tuile 18 7 ,
+tuile 18 8 ,
+dialogue ge_blocs_ok
+
+== ev_gesoq14
+flash
+tuile 26 9 ,
+tuile 26 10 ,
+dialogue ge_source_ok
+
+== ge_plq_ge2
+flash
+secousse 10
+tuile 9 14 ,
+tuile 10 14 ,
+dialogue ge_blocs_ok
+
+== ge_sceau_1_ev
+drapeau geo_sceau_1
+flash
+secousse 16
+dialogue ge_s1
+sauvegarder
+
+== ev_ge_q1
+si_pas vu_ge_q1
+attendre 12
+dialogue ge_q1
+drapeau vu_ge_q1
+
+== ev_geegq24
+flash
+tuile 1 7 ,
+tuile 1 8 ,
+dialogue ge_egide_ok
+
+== ge_sceau_2_ev
+drapeau geo_sceau_2
+flash
+secousse 16
+dialogue ge_s2
+sauvegarder
+
+== ev_ge_q2
+si_pas vu_ge_q2
+attendre 12
+dialogue ge_q2
+drapeau vu_ge_q2
+
+== ev_geprq34
+flash
+tuile 11 18 ,
+tuile 12 18 ,
+tuile 14 4 ,
+dialogue ge_provoc_ok
+
+== ge_sceau_3_ev
+drapeau geo_sceau_3
+flash
+secousse 16
+dialogue ge_s3
+sauvegarder
+
+== ev_ge_q3
+si_pas vu_ge_q3
+attendre 12
+dialogue ge_q3
+drapeau vu_ge_q3
+
+== ev_gebrq42
+flash
+tuile 12 14 ,
+tuile 13 14 ,
+dialogue ge_feu_ok
+
+== ev_geomq44
+flash
+tuile 1 7 ,
+tuile 1 8 ,
+tuile 5 6 ,
+dialogue ge_ombre_ok
+
+== ge_sceau_4_ev
+drapeau geo_sceau_4
+flash
+secousse 16
+dialogue ge_s4
+sauvegarder
+
+== ev_ge_q4
+si_pas vu_ge_q4
+attendre 12
+dialogue ge_q4
+drapeau vu_ge_q4
+
+== ev_geroq52
+flash
+tuile 24 9 ,
+tuile 24 10 ,
+tuile 18 3 ,
+dialogue ge_roc_ok
+
+== ge_plq_ge3
+flash
+secousse 10
+tuile 18 7 ,
+tuile 18 8 ,
+dialogue ge_blocs_ok
+
+== ge_sceau_5_ev
+drapeau geo_sceau_5
+flash
+secousse 16
+dialogue ge_s5
+sauvegarder
+
+== ev_ge_q5
+si_pas vu_ge_q5
+attendre 12
+dialogue ge_q5
+drapeau vu_ge_q5
+
+== ev_geomq65
+flash
+tuile 1 9 ,
+tuile 1 10 ,
+tuile 20 15 ,
+dialogue ge_ombre_ok
+
+== ge_sceau_6_ev
+drapeau geo_sceau_6
+flash
+secousse 16
+dialogue ge_s6
+sauvegarder
+
+== ev_ge_q6
+si_pas vu_ge_q6
+attendre 12
+dialogue ge_q6
+drapeau vu_ge_q6
+
+== ev_ge_oeil_aide
+si_pas vu_ge_oeil_aide
+attendre 12
+dialogue ge_oeil_aide
+drapeau vu_ge_oeil_aide
+
+== ev_ge_cellules_vides
+si_pas vu_ge_cellules_vides
+attendre 12
+dialogue ge_cellules_vides
+drapeau vu_ge_cellules_vides
+
+== ev_ge_portail
+si_pas vu_ge_portail
+attendre 12
+dialogue ge_portail
+drapeau vu_ge_portail
+
+== ge_plq_ge4
+flash
+secousse 10
+tuile 1 7 ,
+tuile 1 8 ,
+dialogue ge_blocs_ok
+
+== ev_geegtour6
+flash
+tuile 22 8 ,
+tuile 22 9 ,
+dialogue ge_egide_ok
+
+== ev_ge_tour
+si_pas vu_ge_tour
+attendre 12
+dialogue ge_tour
+drapeau vu_ge_tour
+
+== ev_ge_tour_milieu
+si_pas vu_ge_tour_milieu
+attendre 12
+dialogue ge_tour_milieu
+drapeau vu_ge_tour_milieu
+
+== ev_ge_repos
+si_pas vu_ge_repos
+attendre 12
+dialogue ge_repos
+sauvegarder
+drapeau vu_ge_repos
+
+== ev_ge_porte_cles
+si_pas vu_ge_porte_cles
+attendre 12
+dialogue ge_porte_cles
+drapeau vu_ge_porte_cles
+
+== ev_ge_porte_cles_ok
+drapeau geo_porte_cles
+flash
+secousse 24
+tuile 11 1 ,
+tuile 12 1 ,
+dialogue ge_porte_cles_ok
+sauvegarder
+
+== ev_ge_geolier
+si_pas vu_ge_geolier
+attendre 12
+dialogue ge_geolier
+drapeau vu_ge_geolier
+
+== ev_ge_geolier_ok
+drapeau geo_geolier
+flash
+secousse 24
+tuile 12 1 ,
+tuile 13 1 ,
+dialogue ge_geolier_ok
+sauvegarder
+
+== ge_leo_ev
+si_pas geo_leo
+attendre 20
+cinematique leo_cellule
+dialogue ge_leo_cine
+fin_cinematique
+dialogue ge_leo
+emotion leo note
+dialogue ge_leo_2
+dialogue ge_leo_sort
+dialogue ge_sortie
+drapeau geo_leo
+drapeau yeux_fermes
+sauvegarder
+flash
+aller labo1_coeur rituel
+
+== ge_rituel_ev
+si geo_leo
+si_pas c3_fini
+attendre 20
+dialogue ge_rituel_avant
+dialogue ge_rituel_1
+cinematique sort_interdit
+dialogue ge_rituel_cine
+inversion inv_1 1 3
+sort elior noir
+secousse 12
+dialogue ge_rituel_2
+inversion inv_2 2 3
+secousse 24
+dialogue ge_rituel_3
+inversion inv_3 3 3
+secousse 40
+flash
+drapeau elior_blesse
+dialogue ge_rituel_fin
+fin_sort elior
+cinematique angel_retour
+dialogue ge_retour_cine
+fin_cinematique
+apparaitre angel
+dialogue ge_retour
+dialogue ge_oeil
+cinematique oeil_don
+dialogue ge_don_cine
+fin_cinematique
+drapeau elior_oeil
+dialogue ge_don
+cinematique nouvel_oeil
+dialogue ge_nouvel_oeil_cine
+fin_cinematique
+dialogue ge_nouvel_oeil
+drapeau c3_fini
+cinematique fin_chapitre_3
+dialogue ge_fin_chapitre
+fin_cinematique
+sauvegarder
+aller labo1_coeur rituel
+
+== ge_apres_machine_ev
+dialogue ge_apres_machine
+# === fin du monde 31 (généré) ===

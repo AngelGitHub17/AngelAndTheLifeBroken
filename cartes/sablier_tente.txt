@@ -6,7 +6,7 @@ theme sablier
 ambiance poussiere
 entree dehors 8 9 haut
 sortie 8 10 sablier_oasis tente
-pnj zahra P_HABITANT 8 4 bas evenement sb_zahra_ev
+pnj zahra P_HABITANTE 8 4 bas evenement sb_zahra_ev
 panneau 2 7 sb_marchandises
 coffre tente1 14 8 sb_coffre_datte Datte dorée
 

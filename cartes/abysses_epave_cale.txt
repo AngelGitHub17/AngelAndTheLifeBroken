@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Grande Épave, la cale : 10. La Grande Épave — la cale
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Grande Épave, la cale ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Abysses de Corail — Grande Épave, la cale
 theme abysses
+teinte 100 99 95
 exterieur
 ambiance poussiere
 entree epave_pont 1 9 droite

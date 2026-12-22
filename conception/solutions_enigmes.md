@@ -351,3 +351,17 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Tempête de sable : Elior.
   - Sentinelles du vent : Seth.
 - **Antichambre de la Flûte** : mini-boss le Vautour noir (960 PV). **Cœur de la Flûte** : boss le Cyclone d'ombre (1950 PV).
+
+> v0.42 : beaucoup de cartes ont changé de forme (`outils/sculpter.py`), mais les énigmes, les objets et leurs places n'ont pas bougé : les solutions ci-dessus restent valables.
+
+## Chapitre 3 — la Geôle d'Obsidienne (v0.43)
+- **Salles à yeux** : regarder un tour complet avant de partir ; chaque œil clignote juste avant de tourner. L'entrée est toujours sûre.
+- **Blocs** (coordonnées depuis le coin en haut à gauche, en partant de 0) :
+  - **Quartier des Marées — L'Écluse** : bloc (10,9) haut ×5, puis bloc (10,4) gauche ×1, puis bloc (12,9) bas ×1, puis bloc (12,10) gauche ×7, puis bloc (9,4) gauche ×3.
+  - **Quartier des Marées — La Cale** : bloc (4,9) droite ×1, puis bloc (5,11) haut ×1, puis bloc (5,10) droite ×6, puis bloc (13,7) gauche ×4.
+  - **Quartier des Racines — Le Nœud** : bloc (10,6) gauche ×1, puis bloc (10,5) bas ×1, puis bloc (9,6) haut ×1, puis bloc (10,6) droite ×1, puis bloc (8,11) haut ×3, puis bloc (8,8) gauche ×1, puis bloc (11,6) droite ×2.
+  - **La Tour — les Blocs du guet** : bloc (8,8) bas ×1, puis bloc (17,11) haut ×1, puis bloc (8,9) bas ×1, puis bloc (15,6) haut ×2, puis bloc (15,4) gauche ×2, puis bloc (17,10) gauche ×3.
+- **Dalles** : Rouages — Les Quatre Dalles **2, 4, 1, 3** (poisson, soleil, lune, étoile) ; Rouages — La Salle des mots **2, 1, 4, 3** (graine, arbre, fleur, feuille morte) ; Lueurs — La Salle des signes **2, 1, 3, 4** (clé, chaîne, porte, fenêtre) ; Tour — l'Énigme du prisonnier **3, 2, 4, 1** (œil, oreille, main, bouche).
+- **Épreuves** : Élina (Marées), Elior (Givre et tour), Seth (Rouages), Léo et Noam (Lueurs), Soren et Kaël (Racines), Noam (Vent).
+- **Sceaux** : battre le gardien suffit. Au sixième, revenir dans le hall : la grille de la tour s'ouvre.
+- **Le sort interdit** : toucher les mots du dernier au premier. Une erreur fait seulement recommencer la phrase.

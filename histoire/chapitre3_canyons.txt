@@ -280,4 +280,3 @@
 
 == cy_porte_suivante
 [] La porte noire mène à la Geôle d'Obsidienne. Les six clés tournent lentement devant elle.
-[] (La Geôle arrivera dans une prochaine version. La partie a été sauvegardée.)

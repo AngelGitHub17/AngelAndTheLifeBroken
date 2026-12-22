@@ -1,34 +1,36 @@
 # Chapitre 3 — Monde 5 — Hutte de Kalo : 7. La Hutte de Kalo
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Hutte de Kalo ; 12 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; cercle de pierres, portique
 lieu: Jungle des Titans — Hutte de Kalo
 theme jungle
+teinte 99 100 100
 exterieur
 ambiance petales
 au_chargement jg_kalo_ev
 entree quartier_huttes 12 16 haut
 sortie 11 17 jungle_quartier_huttes hutte_kalo
 sortie 12 17 jungle_quartier_huttes hutte_kalo
-pnj kalo P_HABITANT 12 8 bas parler jg_kalo_parle
-pnj grenouille P_HABITANT 14 10 gauche parler jg_pepin
+pnj kalo P_HOMME 12 8 bas parler jg_kalo_parle
+pnj grenouille P_ENFANT 14 10 gauche parler jg_pepin
 panneau 15 7 jg_masques
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~mmmmmmm~~~~~~
-~~~~mmmmmmmmhmmmmmmm~~~~
-~~mmmmmmmmmmmmmmmmmmmm~~
-~mmmmmmmmmmmmmmmmmmmmmm~
-~mmmmmmmm}mmmmmGmmmmmmm~
-~~mmmmmmmmmmmmmmmmmmmmm~
-~~~mmmmmmmm::mmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmmmm~~
-~~~~mmmmmmm::mmmmmmm~~~~
-~~~~~mmmmmm::mmmmmm~~~~~
-~~~~~mmmmmm::mmmmmm~~~~~
-~~~~~~mmmmm::mmmmmm~~~~~
-~~~~~~~~mmm::mmmmmm~~~~~
-~~~~~~~~~~~::mmmmm~~~~~~
+~~~~~~~~~~mmmm~~~~~~~~~~
+~~~~~~~~~~mmmm~~~~~~~~~~
+~~~~~~~~~mmmmmm~~~~~~~~~
+~~~~~~mmmmmmhmmmmm~~~~~~
+~~~~~mmmmmmmmmmmmmm~~~~~
+~~~~mmmmmmmmmlmmmlmm~~~~
+~~~~mmmmm}mmmmmGmmmm~~~~
+~mmmmZmmmmmmmmmmmmmmmmm~
+~mmmmZmmmmmmmmmmmGmmmmm~
+~~~~ZmmmGmmmZmmmmmmm~~~~
+~~~~mZmmmmmZmmmmmmmm~~~~
+~~~~~ZZmmmZZmlmlmlm~~~~~
+~~~~~~ZZZZZmmmmlmm~~~~~~
+~~~~~~~~~mmmmmm~~~~~~~~~
+~~~~~~~~~mm::mm~~~~~~~~~
+~~~~~~~~~~~::mm~~~~~~~~~
 ~~~~~~~~~~~,,~~~~~~~~~~~

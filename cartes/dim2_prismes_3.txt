@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Chemin des prismes III : 21. Le Chemin des prismes III
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Chemin des prismes III ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Chemin des prismes III
 theme verre
+teinte 100 94 96
 exterieur
 ambiance poussiere
 au_chargement d2_prismes3_ev

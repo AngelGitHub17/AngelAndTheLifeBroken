@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Arbre-Lanterne, le tronc : 24. L'Arbre-Lanterne — le tronc
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Arbre-Lanterne, le tronc ; 13 ; 19
+# sculptée (outils/sculpter.py) : croix ; amphithéâtre, lampions
 lieu: Marais des Lucioles — Arbre-Lanterne, le tronc
 theme lucioles
+teinte 100 98 97
 exterieur
 ambiance lucioles
 au_chargement lc_arbre_ev
@@ -16,22 +18,22 @@ rencontre 13 6 lc_moustiques
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~mmm~~~~~~~~~~~
-~~~~~~~~~~lmmGmmm~~~~~~~~~
-~~~~~~~~mmmGmmmmmm~~~~~~~~
-~~~~~~mmmmmmmmmmmm~~~~~~~~
-~~~~~mmlmmmmmmmmmmm~~~~~~~
-~~~~lmmmmmlmmmmmmmZmZ~~~~~
-~~~~mmmmmmmmmmmmZmmmmlm~~~
-~~~~mmGmmmmmmlmmmlmlmmmmm~
-~~~~mmmmmmmmm::::::::::::,
-~~~~Zmllmmmm:::::::::::::,
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~~mmmlmmmm::mmmmmmmmmlm~
-~~~mlmmmmZmZ::mmmmmmmmZm~~
-~~~mmmmmmmmZ::mmmmmmmZm~~~
-~~~mllmmmmmm::mmGmmmmm~~~~
-~~~mmZmZmmmm::mGmmmmm~~~~~
-~~~~mmmmmZmm==~~mZ~~~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~lmmmmmlm~~~~~~~~~
+~~~~~~~~~mmmmmmml~~~~~~~~~
+~mmmmmmmmmmmmmmmmmmmmmm~~~
+~mmlmmlmmlmmGmGmGmGmmmmmm~
+~mmmmmmmmmmGmmmmmmmGmmm::,
+~mmmmmmmmGGmZZZmZZZmGGm::,
+~mmlmmlmmmmZmZZmZZmZmmmmm~
+~mmmmmmmmmmmmZmmmZmmmlmmm~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~lmmmmmZm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmm==~~m~~~~~~~~~
+~~~~~~~~~m~~==~~m~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

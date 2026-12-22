@@ -53,12 +53,20 @@ RETOUCHES = {
     "Detenu": dict(tenue="detenu", visage="mature", coiffure="decoiffe_court"),
     "Eleve": dict(tenue="uniforme", visage="jeune", coiffure="soigne"),
     "Habitant": dict(tenue="detenu", visage="doux", coiffure="decoiffe_court"),
+    "Leo_frere": dict(tenue="nox", visage="fin", coiffure="epaules", regard="calme", sourire_neutre=True),
+    "Elior_oeil": dict(tenue="elior", visage="fin", coiffure="epaules"),
+    "Elior_blesse": dict(tenue="elior", visage="fin", coiffure="epaules"),
+    "Habitante": dict(tenue="detenu", visage="doux", coiffure="long", epaules=19),
+    "Homme": dict(tenue="detenu", visage="mature", coiffure="soigne_court"),
+    "Ancien": dict(tenue="detenu", visage="mature", coiffure="soigne_court"),
+    "Ancienne": dict(tenue="detenu", visage="doux", coiffure="attache", epaules=20),
+    "Enfant": dict(tenue="detenu", visage="doux", coiffure="decoiffe", epaules=24),
     "Chaos": dict(tenue="nox", visage="mature", coiffure="epaules", regard="froid", sourire_neutre=True),
 }
 
 
 def retouches(p):
-    nom = {"Détenu": "Detenu", "Élève": "Eleve"}.get(p["nom"], p["nom"])
+    nom = {"Détenu": "Detenu", "Élève": "Eleve", "Léo frère": "Leo_frere", "Elior oeil": "Elior_oeil", "Elior blessé": "Elior_blesse"}.get(p["nom"], p["nom"])
     return RETOUCHES[nom]
 
 
@@ -437,8 +445,28 @@ def sourcils(t, p, r, q):
 def yeux(t, p, r, expr, etat, couleur_sort=None):
     q = parametres_yeux(p, r, expr)
     for s in (-1, 1):
-        oeil(t, p, r, q, 50 + s * 9.6, s, etat, couleur_sort)
+        if s == 1 and p.get("oeil_electronique"):
+            oeil(t, dict(p, yeux=p.get("couleur_oeil", (70, 200, 240))), r, q, 50 + s * 9.6, s, etat, couleur_sort)
+            if etat < 2:                       # l'œil électronique d'Angel : un anneau et un point de lumière
+                cx, cy = 50 + 9.9, (q["haut"] + q["bas"]) / 2 + 0.6
+                t.trait(ellipse_pts(cx, cy, 2.5, 2.9, 20), (200, 250, 255), 0.45)
+                t.ellipse(cx, cy, 0.9, 0.9, (240, 255, 255), contour=None)
+            t.trait([(67.5, 49), (70, 47.6)], (150, 170, 190), 0.6)
+            t.trait([(67.5, 52.4), (70.4, 53.4)], (150, 170, 190), 0.6)
+        else:
+            oeil(t, p, r, q, 50 + s * 9.6, s, 2 if s == 1 and p.get("oeil_ferme") else etat, couleur_sort)
     return q
+
+
+def barbe(t, p):
+    """v0.42 : barbe courte (habitants adultes et anciens)."""
+    c = p["cheveux"]
+    pts = lisse([(33.5, 53), (36, 62), (42, 70), (50, 73.5), (58, 70), (64, 62), (66.5, 53), (62.5, 57.5), (57, 59.3), (50, 58.6), (43, 59.3), (37.5, 57.5)], 6)
+    m = t.forme(pts, assombrir(c, 0.9), contour=assombrir(c, 0.55), ep=0.6)
+    for k in range(9):
+        x = 37 + k * 3.2
+        t.trait([(x, 61), (50 + (x - 50) * 0.8, 69)], eclaircir(c, 0.25) if k % 2 else assombrir(c, 0.7), 0.4, clip=m, opacite=0.6)
+    t.forme(lisse([(45, 60.6), (55, 60.6), (54, 65.4), (46, 65.4)], 6), p["peau"], contour=None, opacite=0.9)
 
 
 def lunettes(t, p):
@@ -553,7 +581,8 @@ def reflet_anneau(t, m, p, cy=30, rx=16, ry=7):
 
 def volume_dessus():
     """Contour doucement ondulé pour les cheveux longs et lisses (peu de lobes, larges)."""
-    return touffes(long=1.4, angles=range(-158, -20, 27), largeur=15)
+    # v0.42 : l'ellipse bouche le petit trou qui restait au sommet, entre les deux mèches du milieu
+    return touffes(long=1.4, angles=range(-158, -20, 27), largeur=15) + [ellipse_pts(50, 17.4, 8, 3.8, 24)[:-1]]
 
 
 def touffes(t_y=37, r=23.5, angles=range(-168, -10, 14), long=4.5, largeur=9, graine=0):
@@ -852,6 +881,8 @@ def portrait(p, expr="neutre", oeil_etat=0, bouche_etat=0, k=K, couleur_sort=Non
     joues(t, p, m, (0.45 if p.get("joues") else 0.22) + (0.15 if expr == "sourire" else 0))
     finitions_peau(t, p, m, expr)
     nez(t, p, r)
+    if p.get("barbe"):
+        barbe(t, p)
     bouche(t, p, r, expr, bouche_etat)
     q = yeux(t, p, r, expr, oeil_etat, couleur_sort)
     ombre_frange(t, p, r, m)

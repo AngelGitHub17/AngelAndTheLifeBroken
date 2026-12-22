@@ -55,7 +55,7 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
 
 SUR_DALLE = {'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -86,7 +86,25 @@ def pont_forme(g, x, y):
                  or (E(x + 1, y) and (E(x + 1, y - 1) or E(x + 1, y + 1)))) else 0
 
 
+# v0.42 : coins arrondis (mêmes règles que bloc_a() dans source/exploration.c)
+ARRONDIS = {"archipel": ("K", 0), "verre": ("J", 0), "etoiles": ("X", 1), "geant": ("G", 1), "seuil": ("U", 1), "abysses": ("Q", 1),
+            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1)}
+
+
+def arrondi(g, theme, x, y):
+    if theme not in ARRONDIS or not (0 < y < len(g) - 1 and 0 < x < min(len(g[y]), len(g[y - 1]), len(g[y + 1])) - 1): return None
+    c, h, b, gg, d = g[y][x], g[y - 1][x], g[y + 1][x], g[y][x - 1], g[y][x + 1]
+    pre, dalle = ARRONDIS[theme]
+    if c == ":": t, genre = (lambda q: q in ",.faAr"), "RC"
+    elif c == "," or c == "m" and dalle: t, genre = (lambda q: q == "~"), "RV" if c == "," else "RM"
+    else: return None
+    for coin, a, e, k, l in (("HG", h, gg, b, d), ("HD", h, d, b, gg), ("BG", b, gg, h, d), ("BD", b, d, h, gg)):
+        if t(a) and t(e) and not t(k) and not t(l): return "%s_%s_%s" % (pre, genre, coin)
+
+
 def bloc_a(g, theme, x, y):
+    r = arrondi(g, theme, x, y)
+    if r: return r
     n = _bloc_a(g, theme, x, y)
     if g[y][x] == "=" and n in PONTS_BASES:
         return PONTS_BASES[n][pont_forme(g, x, y)]
@@ -105,6 +123,18 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "geole":                          # v0.43 : la Geôle d'Obsidienne
+        P_ = {".": "P_FISSURE", "f": "P_FISSURE", ":": "P_ALLEE", "=": "P_PONT", "m": "P_DAMIER", "A": "P_COLONNE",
+              "a": "P_ECLATS", "r": "P_BLOC_BRISE", "l": "P_LANTERNE", "{": "P_SOCLE", "}": "P_SERRURE", "n": "P_CHAINES",
+              "G": "P_CAGE", "W": "P_FERS", "Z": "P_STATUE", "v": "P_VIOLET", "<": "P_STELE", "h": "P_CELLULE", "?": "P_OEIL",
+              "0": "P_BLOC", "9": "P_MARQUE", "!": "P_MARQUE_PLEINE", "N": "P_VENT_N", "R": "P_VENT_S", "C": "P_VENT_E", "P": "P_VENT_O"}
+        if c in P_: return P_[c]
+        if c == "~":
+            return "P_BORD" if (y > 0 and dessus not in "~=NRCP") else ("P_VIDE_1" if variante(x, y, 3) else "P_VIDE_2")
+        if c == ",":
+            return "P_SOL_1" if variante(x, y, 5) else "P_SOL_2"
+        if c == "#":
+            return "P_MUR_DESSUS" if dessous == "#" else "P_MUR_FACE"
     if theme == "canyon":                         # v0.41 : chapitre 3, monde 6
         D_ = {".": "CAILLOUX", "f": "CAILLOUX", ":": "PISTE", "=": "PONT", "m": "DALLE", "N": "VENT_N", "R": "VENT_S",
               "C": "VENT_E", "P": "VENT_O", "A": "CACTUS", "a": "HERBES", "r": "ROCHER", "h": "TENTE", "l": "FANION",
@@ -479,7 +509,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -603,7 +633,8 @@ def main():
                   "rouages": "Chapitre 3 — Monde 3 : Rouages (30 cartes)",
                   "lucioles": "Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)",
                   "jungle": "Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)",
-                  "canyons": "Chapitre 3 — Monde 6 : les Canyons Rouges (30 cartes)"}.get(prefixe, prefixe)
+                  "canyons": "Chapitre 3 — Monde 6 : les Canyons Rouges (30 cartes)",
+                  "geole": "Chapitre 3 — la Geôle d'Obsidienne (70 cartes)"}.get(prefixe, prefixe)
     titre_long = titre_plan + " — cartographie (PROPOSITION à valider)"
     taille = getattr(p_grand, "size", 0)
     while taille > 18 and d.textlength(titre_long, font=p_grand) > W - 60:      # v0.41 : le titre tient en largeur

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Grande Horloge, le hall : 24. La Grande Horloge — le hall
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Grande Horloge, le hall ; 13 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; bassin, haies
 lieu: Rouages — Grande Horloge, le hall
 theme rouages
+teinte 100 100 97
 exterieur
 ambiance poussiere
 au_chargement rg_horloge_ev
@@ -16,22 +18,22 @@ rencontre 13 6 rg_ressorts
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~m~~~~~~~~~~~~~
-~~~~~~~~~mmmmmGm~~~~~~~~~~
-~~~~~~~mAmmmmGmmm~~~~~~~~~
-~~~~~~mmmmmmmmmmmm~~~~~~~~
-~~~~~Ammmmmmmmmmmmm~~~~~~~
-~~~~Ammmmmmmmmmmmmmmmm~~~~
-~~~mmmmmmmmmmmmmmmmmmmmmm~
-~~~mmmmmmmmmmGAmmmmmmmmmm~
-~~~~mmmmmmmZm::::::::::::,
-~~~~mmmmmmmm:::::::::::::,
-~~~~mmmmmmAm::lmmmmmAmmmm~
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~~Ammmmmlm::mmmmmZmmmA~~
-~~~~mmmmmmmm::mmlmmmmmm~~~
-~~~~mmmmGmmm::mmmmmGmm~~~~
-~~~~mmmmmmmm::mmmmmm~~~~~~
-~~~~mmmmmGmm::~~~~~~~~~~~~
-~~~~~~GmmA~~==~~~~~~~~~~~~
+~~~~~~~~~~~mmmm~~~~~~~~~~~
+~~~~~~~~~~~mmmm~~~~~~~~~~~
+~~~~~~~~~~mmmmmm~~~~~~~~~~
+~~~~~~~~mmmmmmmmmm~~~~~~~~
+~~~~~~mmmmmmmmmmmmmm~~~~~~
+~~~~~mmmmmmmmmmmmmmmm~~~~~
+~~~~mmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmm~~~mmmllllllmmm~
+~mmmmmmmm~~~~~mmmmmmmmm::,
+~mmmmmmm~~~~~~~mlllllmm::,
+~mmmmmmmm~~~~~mmmmmmmmmmm~
+~~~~mmmmmm~~~mmmllllllmmm~
+~~~~~mmmmmmmmmmmmmmmm~~~~~
+~~~~~~mmmmmmmlllllll~~~~~~
+~~~~~~~~mmlmmmmmmm~~~~~~~~
+~~~~~~~~~~mmmmmm~~~~~~~~~~
+~~~~~~~~~~mm::~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

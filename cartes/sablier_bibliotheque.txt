@@ -7,7 +7,7 @@ ambiance poussiere
 entree dehors 11 12 haut
 sortie 11 13 sablier_jardins bibliotheque
 si sceau_s3 tuile 11 4 ,
-si sceau_s3 pnj bibliothecaire P_HABITANT 11 4 bas evenement sb_bibliothecaire_ev
+si sceau_s3 pnj bibliothecaire P_HABITANTE 11 4 bas evenement sb_bibliothecaire_ev
 si_pas sceau_s3 panneau 11 4 sb_fige
 panneau 10 4 sb_livre_ammare
 panneau 3 5 sb_livre_sablier

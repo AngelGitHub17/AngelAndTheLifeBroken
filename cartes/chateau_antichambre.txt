@@ -1,8 +1,10 @@
 # Château de Nox — Antichambre du Trône : 69. Le Donjon — L'Antichambre du Trône
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Antichambre du Trône ; 11 ; 15
+# sculptée (outils/sculpter.py) : peigne ; haies
 lieu: Château — Antichambre du Trône
 theme chateau
+teinte 91 100 97
 ambiance poussiere
 au_chargement nx_arr_antichambre
 entree galerie_finale 11 14 haut
@@ -15,17 +17,17 @@ sortie 11 0 chateau_salle_trone antichambre
 == grille
 ##########,,##########
 ##########,,##########
+#,)),,#,,,,,,,;##,)),#
+#,)),,#,,,,,,,,##,)),#
+#,)),,#,,,,,,,,##,)),#
+#,)),}#,}}}}}}}##,)),#
+#,)),,#,,,,,,,,##,)),#
+#,)),}#}}}}}},,,,,)),#
+#,)),,#,,,,,,,,|,,)),#
+#,)),}#,}}}}}},,,,)),#
+#,)),,#,,,,,,,,,,,)),#
+#,)),}}}}}}}},,},,)),#
 #,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),;,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,p,,;,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,|,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,)),,,,,,,,,,,,,,)),#
-#,,,,,,,,,,,,,,,,,,,,#
+#,)),,,,,,,,,,.,.,)),#
+#,,,,,,.,,,,,,,,,,,,,#
 ##########,,##########

@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — La Salle du Guet : 25. Quartier des Rouages — La Salle du Guet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — La Salle du Guet ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier des Rouages — La Salle du Guet
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_2 1 9 droite
+sortie 0 8 geole_q3_2 q3_3
+sortie 0 9 geole_q3_2 q3_3
+entree q3_4 22 9 gauche
+sortie 23 8 geole_q3_4 q3_3
+sortie 23 9 geole_q3_4 q3_3
+oeil 9 5 72 GBDH
+oeil 8 11 72 HD-B
+oeil 14 12 72 GD
+
+== grille
+########################
+########################
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,A,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,?,,,,,,,,AA,,##
+##,,,A,,,,,,,,,,,,,,,,##
+##,,A,r,,,,,,,,,,,,,,,##
+,,,,r,A,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+##,,,,,,,,,,,,,,,,,,#,##
+##,,,,,,?,,,A,,,,,,,#,##
+##,,,,,,,,,,,,?###,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,Ar,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+########################
+########################

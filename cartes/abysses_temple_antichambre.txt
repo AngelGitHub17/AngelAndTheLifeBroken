@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Temple de la Perle, l'antichambre : 28. Le Temple de la Perle — l'antichambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Temple de la Perle, l'antichambre ; 13 ; 17
+# sculptée (outils/sculpter.py) : nef ; cercle de pierres, alignements
 lieu: Abysses de Corail — Temple de la Perle, l'antichambre
 theme abysses
+teinte 100 100 93
 exterieur
 ambiance poussiere
 au_chargement ab_anti_ev
@@ -20,20 +22,20 @@ si_pas ab_crabe_vaincu rencontre 13 8 ab_crabe_noir ab_apres_crabe
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~mm~~~~~~~~~~~~~~~
-~~~~~~~Ammmm~~m~~~~~~~~~~~
-~~~~~~mmmmmm::mmm~~~~~~~~~
-~~~~~~mmmmmm::mmmmmm~~~~~~
-~~~~~~mmmmmm::mmmmmmZm~~~~
-~~~~~~mmmmmm::mmmmmmmmA~~~
-~~~~~mmmmmmm::mmmmmmmmmm~~
-~~~~mmmmmmlm::mmmZmmmlmm~~
-~~~mmmmmZmmm::mmmmmmlmmmm~
-~~lmmmmmlmmm::mmmmmmmmmmm~
-~~mmmlmmmmmm::ZAmmmmmmmmm~
-~~~mmmZmmAmm::mmmmmmmmmmm~
-~~~~Ammmmmmm::mmmlmmmmmmm~
-~~~~~mmmmZmm::mmmmmmmm~~~~
-~~~~~~lmmmmm::m~~~~~~~~~~~
-~~~~~~~~mmmm==~~~~~~~~~~~~
+~~~~~~~mmmm~~~~~mmm~~~~~~~
+~~~~~~~mmmmm~~m~mll~~~~~~~
+~~~~~~~mmmmm::mmlmm~~~~~~~
+~~~~~~~mmmmm::mmmmm~~~~~~~
+~~~~~~~lmmmmmAmAmAm~~~~~~~
+~~~~~~~lmmmmmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmmmmmm~~~~~~~
+~mAmmmlmmmmmmmmAmAmAmAmmm~
+~mmlAmmmmAAAmmmmmmmmmmmmm~
+~~~~~~~mAAmmmAAmmmm~~~~~~~
+~~~~~~~mAmmmmmAmmmm~~~~~~~
+~~~~~~~AmmmAmmmAmmm~~~~~~~
+~~~~~~~mAmmmmmAmmmm~~~~~~~
+~~~~~~~mAmAmmmmmmmm~~~~~~~
+~~~~~~~mmmmm::m~mmm~~~~~~~
+~~~~~~~Ammmm==~~mmm~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

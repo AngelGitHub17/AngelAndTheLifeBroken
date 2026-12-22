@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — Le Sceau du Givre : 21. Quartier du Givre — Le Sceau du Givre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — Le Sceau du Givre ; 12 ; 19
+# sculptée (outils/sculpter.py) : octogone ; bosquet, champ
+lieu: Geôle d'Obsidienne — Quartier du Givre — Le Sceau du Givre
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+entree q2_7 12 1 bas
+sortie 11 0 geole_q2_7 q2_8
+sortie 12 0 geole_q2_7 q2_8
+si_pas geo_sceau_2 rencontre 12 8 ge_garde2 ge_sceau_2_ev
+panneau 12 5 ge_sceau
+
+== grille
+###########,,###########
+########,##,:##,########
+#######.,,,,::::,#######
+######,,,f,,,,::f,######
+#####,,...,,,,::.,.#####
+###,,,,f,.,,},::.f.,,###
+##,,,,,.f,,,,,::,,,,,,##
+#ff.,,,,,,,,,,::,,,,,,,#
+#,.,,,,,,,,,,,::,,,,,,,#
+#,f,,a,A,,,,,,::,,,,,,,#
+#,,,A,A,a,,,..::......,#
+#,,,,a,,,A,,f......f..,#
+#,a,,,a,a,a,.f..f..ff.,#
+##,,,A,,,A,,f......fff##
+###,a,,,A,,,..f.f..f.###
+#####,,A,,,,,,,,,,,#####
+######,,,,,,,,,,,,######
+#######,,,,,,,,,,#######
+########.,,,,,,,########
+########################

@@ -1,0 +1,40 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Sous les racines : 41. Quartier des Racines — Sous les racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Sous les racines ; 13 ; 19
+# sculptée (outils/sculpter.py) : galerie ; couronne, ruines
+lieu: Geôle d'Obsidienne — Quartier des Racines — Sous les racines
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+au_chargement ev_ge_q5
+entree hall 24 10 gauche
+sortie 25 9 geole_hall q5_1
+sortie 25 10 geole_hall q5_1
+entree q5_2 13 18 haut
+sortie 12 19 geole_q5_2 q5_1
+sortie 13 19 geole_q5_2 q5_1
+rencontre 3 3 ge_mix3
+rencontre 22 4 ge_spectres
+
+== grille
+##########################
+#,,,,a,,,,,,,,,,f,,,,a,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,f,rrr,rrrr,,,,#
+#,,,,,,,,,.f,r,,,,,,,,,,a#
+#,,,,,,,,,,,,r,,,G,a,,,,,#
+#,,,,a,############,,r,A,#
+#,,,,Aa############rrr,,##
+#,AA,,,############,,,,,##
+#,,,AA,############A.a,,,,
+#,,,,,A############,,,,::,
+#,,,,,A############,r,,:##
+#,G,,,A############,,,,:##
+#,,,,,A############,,,,:,#
+#,,,,,A############:::::,#
+#,,,AA,,,,,,::::::::,a,,,#
+#,,A,,,,,,,,:,,,a,,A,,,,,#
+#,,,,,,,,,,,:,,,,,,,,,,.,#
+#,a,,,,A,,##::##,,a,,,,,,#
+############,,############

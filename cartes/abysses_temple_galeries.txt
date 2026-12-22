@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Temple de la Perle, les galeries : 26. Le Temple de la Perle — les galeries
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Temple de la Perle, les galeries ; 15 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; double cercle, portique
 lieu: Abysses de Corail — Temple de la Perle, les galeries
 theme abysses
+teinte 100 92 92
 exterieur
 ambiance poussiere
 entree temple_hall 1 8 droite
@@ -16,18 +18,18 @@ coffre ab_c_galerie 8 6 ab_coffre Perle de soin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~mZAmmAmmmmm~mmmmmlmm~~~~~
-~~~~ZmmmmmmmmmmmmmmmZmmmlmm~~~
-~~~mmmmmcmmmmmmmmAmmmmmmZmmm~~
-,==::::::::::::::::::::::::::,
-,==::::::::::::::::::::::::::,
-~~~mmmmmmZmmmmmmlmmmmmmmmmmmm~
-~~~~~mmmmmmmmmmmmmmmmmmAmml~~~
-~~~~~~~AmmmmmmmmmmmmAmm~~~~~~~
-~~~~~~~~~mmmmmmmmmmmm~~~~~~~~~
-~~~~~~~~~~mmmmmmmlm~~~~~~~~~~~
-~~~~~~~~~~~~~~A~~~~~~~~~~~~~~~
+~mlmAmAmmmAmmlmmmmmmmmmmmmmmm~
+~mmmmAmmmmmmmmmmmAmmmmmmmmmmm~
+~AmmAAmlmmmAAmmmmmmmmmmmmmmmm~
+~mAAmmmmmA~~~~~~~~~~~~~~~~~~~~
+~~~mmmmmmm~~~~~~~~~~~~~~~~~~~~
+~~~mmmmmcmmmmmmZmmmmmmmmmmmm~~
+,==mmmm:::ZmmlmmZmAmAmmmAmm::,
+,==mmmmmAmmZmmmmmmAmmmmmmmm::,
+~~~mmmmmmAmZZZmmmAmmmmmmmmmmm~
+~~~mmmmmmAAmmmmmAAmmlmmmlmm~~~
+~mmmmmmmmmmAAAAAmmmmmmmmmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~~mmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~~mmmmmm~
+~~~~~~~~~~~~~~~~~~~~~~~mmmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

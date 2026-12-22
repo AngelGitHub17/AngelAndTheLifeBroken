@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — les Blocs du guet : 61. La Tour — les Blocs du guet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — les Blocs du guet ; 11 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — La Tour — les Blocs du guet
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+entree tour_2 11 14 haut
+sortie 10 15 geole_tour_2 tour_3
+sortie 11 15 geole_tour_2 tour_3
+entree tour_4 1 8 droite
+sortie 0 7 geole_tour_4 tour_3
+sortie 0 8 geole_tour_4 tour_3
+si plaques_ge4 tuile 1 7 ,
+si plaques_ge4 tuile 1 8 ,
+plaques ge4 ge_plq_ge4
+panneau 2 7 ge_blocs_note
+
+== grille
+######################
+######################
+##,,,,,,,,,,,,,,,,,,##
+##,,,,,,,rr,,,,,,,,,##
+##,,,,,,,A,,,9,,,,,,##
+##,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,0,,,,##
+,h<,,A#,,,,,,,,,,,,,##
+,h,,,r,,0,,,,,,,,,,,##
+##,A,,,,,,rrrA,,AA,,##
+##,A,,,,9,A#r,9,,,,,##
+##,A,r,,,,,r,,,,,0,,##
+##,,,#,,,rA,#,,,,,,,##
+##,,,,,,,,,,,,,,,,,,##
+##########,,##########
+##########,,##########

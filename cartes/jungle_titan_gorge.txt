@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Grand Titan, la gorge : 27. Le Grand Titan — la gorge
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Grand Titan, la gorge ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; portique, étoile
 lieu: Jungle des Titans — Grand Titan, la gorge
 theme jungle
+teinte 91 100 100
 exterieur
 ambiance petales
 au_chargement jg_anti_ev
@@ -20,20 +22,20 @@ si_pas jg_panthere_vaincue rencontre 13 8 jg_panthere_noire jg_apres_panthere
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~mm~~~~~~~~~~~~~~
-~~~~~~~lmmmm::mm~~~~~~~~~~
-~~~~~GGlmmmm::mlml~~~~~~~~
-~~~mmmmmmmmZ::mmmmmmmmmm~~
-~~mmmmmmmmGm::mmmmmmmmmmm~
-~~mmmmmmmmmm::mZmmZlmmmmm~
-~~~mmmmmmmmm::mmmmmmmlmmm~
-~~~~Gmmmmmmm::mmmmmmmmmmZ~
-~~~~~mmmmmmm::mmmmmGmmGm~~
-~~~~~mmmmGmm::mmmmmmmmm~~~
-~~~~~mmmmmmm::mmmmmmmm~~~~
-~~~~~mmmmmmm::mmmmmmm~~~~~
-~~~~~mmmmmmm::mmmmlm~~~~~~
-~~~~~~mmmmmm::mmmm~~~~~~~~
-~~~~~~~mmmmm:=~~~~~~~~~~~~
+~mmmmmmllm~~~~~~llmmmmmmm~
+~mmmmmmmlmmm~~~~mmmmmmmmm~
+~mmm~~~~~lmm::mmmm~~~~mmm~
+~mmm~~~~mmmm::mmmm~~~~mmm~
+~mml~~~mlmmlmmmlmmm~~~mmm~
+~mmmmmmmmmmmmmmmmmmmmmmml~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmGmmmmmGmmmGmmmmmmmlm~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mlmmmmlmmmlmmmlmmmmlmmmm~
+~mmm~~~mmmmmmmmmmmm~~~mml~
+~mmm~~~~mlmmmmmmmm~~~~mmm~
+~mmm~~~~~mmmmmmmmm~~~~mmm~
+~mmmmmmmmmmm::mmmmmlmmmmm~
+~mmmmmmmmlmm:=~~mmmmmmmll~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

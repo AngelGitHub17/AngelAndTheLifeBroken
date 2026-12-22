@@ -22,4 +22,5 @@
 - **v0.39** : le **monde 4, le Marais des Lucioles** (30 cartes, `conception/lucioles.md`) ; logos de démarrage (NounoursCorp, et l'adresse GitHub du jeu).
 - **v0.40** : le **monde 5, la Jungle des Titans** (30 cartes, `conception/jungle.md`) ; l'adresse didikaria.fr/logiciel ajoutée aux logos de démarrage.
 - **v0.41** : le **monde 6, les Canyons Rouges** (30 cartes, `conception/canyons.md`) ; les 6 clés sont réunies ; les donjons du chapitre 3 sont meublés ; corrections dans tout le jeu.
-- À venir : v0.42–v0.43 la Geôle d'Obsidienne (70 cartes), le sort interdit et le retour d'Angel.
+- **v0.42** : améliorations de tout le jeu (combat, cartes, graphismes, souvenirs).
+- **v0.43** : la **Geôle d'Obsidienne** (70 cartes, `conception/geole.md`), le sort interdit et le retour d'Angel. **Chapitre complet.**

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Temple de la Perle, le hall : 25. Le Temple de la Perle — le hall
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Temple de la Perle, le hall ; 13 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; bosquet, couronne
 lieu: Abysses de Corail — Temple de la Perle, le hall
 theme abysses
+teinte 99 100 100
 exterieur
 ambiance poussiere
 au_chargement ab_temple_ev
@@ -16,22 +18,22 @@ rencontre 13 6 ab_anguilles
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~ZmmAmmm~~~~~~~
-~~~~~~~~~~~mZmmmmmmm~~~~~~
-~~~~~~~~~~mmmmmmmmmmm~~~~~
-~~~~~~~mmmmAmmmAmmmmmm~~~~
-~~~mmmmmmmlmmmmmmmmmmZm~~~
-~ZmmmmmmmmmmmmmmZmmmmmmm~~
-~mmmmmmZmmmmmmlmmmmmZmmm~~
-~lmmmmmmmAmmm:::::::::::=,
-~mmmmmmmmmmm:::::::::::==,
-~~mmmAmZmlml::mmmmmmmmm~~~
-~~~mmAmmmZmm::mmAmmmmm~~~~
-~~~~mmAZmmmA::mmmmmmmm~~~~
-~~~~mmmmmmmm::mmmmmZmm~~~~
-~~~~~mmmmmmm::mmmmmmml~~~~
-~~~~~~~mmmmm::mmmmmmml~~~~
-~~~~~~~~~~~~::mmmmmmmm~~~~
-~~~~~~~~~~~~==~mlmmmm~~~~~
+~lmmmmmmmmmmmmmlAmlmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmAmm~
+~mmmmmmmmAmmmmmmmlmmmlmml~
+~~~~~~mmmmAmmmmmmmmm~~~~~~
+~~~~~~mmmmAmmmmmmmmm~~~~~~
+~~~~~~lmmmAmmmmmmmmm~~~~~~
+~mAmmmmmmmAmmmmmmmmmmmmm~~
+~mAmmmmmmmAmmmAmAmmmmmmm~~
+~mmAAmmmAAmmmmmmmAmmmmm:=,
+~mmmmAAAmmmmmmlmmmmmmmm==,
+~AmmmmmmmmmAmAmlmmmAmmm~~~
+~lmmmmmmmmmmAmlmmmlmmAm~~~
+~mmmmmmmmmmmmAmmmAmmmlmmm~
+~AmmmmmmmmmmmmmmAmmmAmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmm~
+~lmmmmmmmm~~::mmmmmmmmmmm~
+~mmmmmmmmm~~==~mmmmmmmmmm~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

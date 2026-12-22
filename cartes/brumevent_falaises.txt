@@ -48,6 +48,7 @@ si moulin_fo tuile 15 2 :
 si moulin_fo tuile 16 2 :
 panneau 12 11 bv_stele_falaises
 # piece: Grotte des Échos ; 24 ; 22
+si_pas sv_grimoire souvenir grimoire 19 18
 
 == grille
 ~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~

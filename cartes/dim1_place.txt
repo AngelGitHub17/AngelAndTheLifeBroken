@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 1 — Place des Vents : 6. La Place des Vents
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
 # piece: Place des Vents ; 15 ; 14
+# sculptée (outils/sculpter.py) : (forme gardée) ; cercle de pierres, amphithéâtre
 lieu: Archipel Suspendu — Place des Vents
 theme archipel
+teinte 100 100 97
 exterieur
 ambiance poussiere
 au_chargement d1_place_ev
@@ -19,7 +21,7 @@ entree port 15 20 haut
 sortie 14 21 dim1_port place
 sortie 15 21 dim1_port place
 panneau 15 11 d1_girouette_place
-pnj plume_enfant P_HABITANT 11 13 droite parler d1_enfant
+pnj plume_enfant P_ENFANT 11 13 droite parler d1_enfant
 pnj ancien P_HABITANT 19 9 bas parler d1_ancien
 
 == grille
@@ -27,21 +29,21 @@ pnj ancien P_HABITANT 19 9 bas parler d1_ancien
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~A,,,,::~~~~~~~~~~~~~~
-~~~~~~~,,,,,,,::,a,,,,,,,,~~~~
-~~~~~,,h,.,.,,::,,,,,,h,,,,l~~
-~~~~,,,,,a,f,,::,,,,,,,,,,,,~~
-~~~,,f,,,,,,,,::.,,,,,,.,,,a~~
-~~,,,,a,,,,,,,::,,,,,,,,,,,,~~
-,=:::::::::::::::::::::::::==,
-,==::::::::::::G:::::::::::==,
-~~~~,,.,,,,,,,::,,,,a,...,~~~~
-~~~~~,,,.,,,,,::a,,,,,,.,~~~~~
-~~~~~~~l,a,,,,::,,f,,,,,,~~~~~
-~~~~~~~~h,,a,,::,A,,f,,,A~~~~~
-~~~~~~~~,f,,f,::,f,,,,lh~~~~~~
-~~~~~~~~,,f,,,::,,,,Alp~~~~~~~
-~~~~~~~~~,,,,,::,.p.,~~~~~~~~~
-~~~~~~~~~~p,,,::,,~~~~~~~~~~~~
-~~~~~~~~~~~~,,:=~~~~~~~~~~~~~~
+~~~~~~~~~Arrrrr:~~~~~~~~~~~~~~
+~~~~~~~,,rr,,,r:,a,.a,,,a,~~~~
+~~~~~a,h,.,.,,,:,,,,,,h,,,,l~~
+~~~~,,,,,a,fW,,:r,,r,,,,,.,,~~
+~~~A,f,,,r,,,,,:.,,,,,,.,,,a~~
+~~,,,,a::::::::::::::::::.,,~~
+,=,,,:::,,rrr:,,,,,,,,,,:,,==,
+,==:::,.,,,,,:,G,,,,,,,,:::==,
+~~~~,,.,,,,,,:,,,r,rar...a~~~~
+~~~~~,,,.,,,,:r,a,,,,,r.,~~~~~
+~~~~~~~l,a,,,:,aaafaaa,,r~~~~~
+~~~~~~~~h,,a,:a,aA,af,,,A~~~~~
+~~~~~~~~,f,.f:,,af,,a,lh~~~~~~
+~~~~~~~~,ff,,:,,,,,,Alp~~~~~~~
+~~~~~~~~~,,,,:,,,.p.,~~~~~~~~~
+~~~~~~~~~~p,,:,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~,::=~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

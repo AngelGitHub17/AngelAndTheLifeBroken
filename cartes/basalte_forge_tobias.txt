@@ -8,8 +8,8 @@ ambiance poussiere
 entree dehors 8 9 haut
 sortie 8 10 basalte_hautefonte forge
 au_chargement fb_forge_ev
-pnj tobias P_HABITANT 8 5 gauche evenement fb_tobias_ev
-si pia_sauvee pnj pia P_HABITANT 5 7 droite parler fb_pia_forge
+pnj tobias P_HOMME 8 5 gauche evenement fb_tobias_ev
+si pia_sauvee pnj pia P_ENFANT 5 7 droite parler fb_pia_forge
 si foyers_rallumes tuile 2 3 >
 panneau 2 3 fb_foyer_forge
 panneau 7 4 fb_enclume_tobias

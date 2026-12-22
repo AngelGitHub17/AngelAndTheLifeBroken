@@ -22,18 +22,18 @@ si ancre_8 tuile 15 6 ,
 si ancre_8 pnj passant_a P_HABITANT 15 6 bas parler sb_passant_a
 si_pas ancre_8 panneau 15 6 sb_fige
 si ancre_8 tuile 16 17 ,
-si ancre_8 pnj passant_b P_HABITANT 16 17 haut parler sb_passant_b
+si ancre_8 pnj passant_b P_HABITANTE 16 17 haut parler sb_passant_b
 si_pas ancre_8 panneau 16 17 sb_fige
 si ancre_8 tuile 7 11 ,
-si ancre_8 pnj porteur P_HABITANT 7 11 droite parler sb_porteur
+si ancre_8 pnj porteur P_HOMME 7 11 droite parler sb_porteur
 si_pas ancre_8 panneau 7 11 sb_fige
 si ancre_8 tuile 24 12 ,
-si ancre_8 pnj fillette P_HABITANT 24 12 gauche parler sb_fillette
+si ancre_8 pnj fillette P_ENFANT 24 12 gauche parler sb_fillette
 si_pas ancre_8 panneau 24 12 sb_fige
 panneau 15 11 sb_avenue_sol
 coffre avenue1 30 22 sb_coffre_datte Datte dorée
 rencontre 15 19 heures
-si ancre_8 pnj zahra_v P_HABITANT 14 12 bas evenement sb_fete_ev
+si ancre_8 pnj zahra_v P_HABITANTE 14 12 bas evenement sb_fete_ev
 
 == grille
 ###############,,###############

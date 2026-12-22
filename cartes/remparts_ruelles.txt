@@ -16,10 +16,11 @@ entree maison_lise 21 5 bas
 sortie 21 4 remparts_maison_lise dehors
 entree archives 13 2 bas
 sortie 13 1 remparts_archives dehors
-pnj couple_a P_HABITANT 9 11 droite parler vr_ruelle_a
-pnj chat P_HABITANT 24 13 gauche parler vr_ruelle_chat
+pnj couple_a P_HOMME 9 11 droite parler vr_ruelle_a
+pnj chat P_ENFANT 24 13 gauche parler vr_ruelle_chat
 coffre ruelle1 1 20 vr_coffre_champignon Champignon doré
 rencontre 7 10 rodeurs
+si_pas sv_elior_protecteur souvenir elior_protecteur 10 4
 
 == grille
 ############################

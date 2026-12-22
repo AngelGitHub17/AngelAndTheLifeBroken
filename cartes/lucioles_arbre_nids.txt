@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Arbre-Lanterne, les nids : 26. L'Arbre-Lanterne — les nids
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Arbre-Lanterne, les nids ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; quinconce, haies
 lieu: Marais des Lucioles — Arbre-Lanterne, les nids
 theme lucioles
+teinte 97 99 100
 exterieur
 ambiance lucioles
 entree arbre_branches 1 9 droite
@@ -16,20 +18,20 @@ rencontre 19 7 lc_crapauds
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~::mZ~~~~~~~~~~~
-~~~~~~~~~~~mm::mmmm~~~~~~~~~
-~~~~~~~~~~mmm::mmmmmm~~~~~~~
-~~~~~~~~~mmmm::mmmmmmm~~~~~~
-~~~~~~~~mZmmm::mmmmmZmmm~~~~
-~~~~mmmmmmmmm::mmmmmmmmmm~~~
-~~mmmmmmmmGmm::mmmmmmmmmm~~~
-,::::::::::::::mmmmmmmmmm~~~
-,::::::::::::::mmmmmmmmmm~~~
-~~mmmmmmmmmmmGmlmmmmmmmmm~~~
-~~mmmGmmmmZmmmmmlmmmmmmmm~~~
-~~~mmmmmmmmGmmmmmmmmmmmmGm~~
-~~~~mmmmmmmmmmmmZmmmmmmmmm~~
-~~~~~mmmmmmmmmlmmmmmmmmmm~~~
-~~~~~~~~Zmm~~~~~mZmmmmZmm~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmm~~::mmmml~~~~~~~~
+~~~~~~~~mmmmm::mmmmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~GmZmGmZmGmmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~ZmGmZmGmZmmmm~~~~~~~
+~~m~~~~~mmmmmmmmmmmmm~~~~~~~
+,::mmmmmGmZmGmZmGmmmmmmmmmm~
+,::mmmmmmmmmmmmmmmmmmlmmmmm~
+~~mmmmmlmmmmmmmmmmmm~~~~~~~~
+~~mmm~~mmmmmZZZZZZZZ~~~~~~~~
+~~~~~~~mmmmmmmmmmmmm~~~~~~~~
+~~~~~~~mmmZZZZZZZmmZ~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~mZmmZZZZZZZZ~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

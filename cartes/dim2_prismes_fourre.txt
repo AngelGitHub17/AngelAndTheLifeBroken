@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Fourré coupé : 19. Le Fourré coupé
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Fourré coupé ; 13 ; 19
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Fourré coupé
 theme verre
+teinte 100 92 100
 exterieur
 ambiance poussiere
 entree prismes_2 1 10 droite

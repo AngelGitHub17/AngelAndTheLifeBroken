@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glissades II : 20. Les Glissades II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glissades II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Glacebrume — Glissades II
 theme glace
+teinte 94 100 100
 exterieur
 ambiance neige
 entree ombres_neige 22 9 gauche

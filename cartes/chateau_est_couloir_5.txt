@@ -1,8 +1,10 @@
 # Château de Nox — Aile est — Couloir 5 : 39. Aile est — Couloir 5
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile est — Couloir 5 ; 12 ; 11
+# sculptée (outils/sculpter.py) : nef ; couronne
 lieu: Château — Aile est — Couloir 5
 theme chateau
+teinte 93 94 100
 ambiance poussiere
 au_chargement nx_arr_est_couloir_5
 entree est_couloir_4 1 6 droite
@@ -20,13 +22,13 @@ coffre est_c5 21 9 nx_coffre_datte Datte dorée
 == grille
 ###########,,###########
 ###########,,###########
-#,,|,,,,|,,,,|,,,,|,,,,#
-#,,,,,,,,,,,,,,,,,,,p,,#
-#,,,,,,,,,,,,,,,,,,,,,,#
-,,,,,,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,,,,
-#,,,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,},,,,,,,,,,#
-#,,,,,,,,,,,,,},,,,|,c,#
-#,,,,,,,,,,,,,,,,,,,,,,#
+##,|,##,|,,,,|,p,,|,####
+#,,,,##,,,,,,,,,p,,,,,,#
+#,,####,,,,,,,.,p####,,#
+,,,,,,,,,,,,;,f,p,,,,,,,
+,,,,,,,,,,,,,,,,p,,f,,,,
+#,,,,,,,,,,,,,,,p,,,,,,#
+#,,,,,.,,pp,,,pp,,,,,,,#
+#,,,,##;,,,ppp,,,#,|,c,#
+#######;,,,,,,,,,#,,,,,#
 ########################

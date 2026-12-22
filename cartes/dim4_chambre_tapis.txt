@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Tapis de la chambre : 25. Le Tapis de la chambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Tapis de la chambre ; 14 ; 19
+# sculptée (outils/sculpter.py) : trefle ; double cercle, place ronde
 lieu: Pays Géant — Tapis de la chambre
 theme geant
+teinte 100 92 92
 exterieur
 ambiance poussiere
 au_chargement d4_chambre_ev
@@ -14,25 +16,26 @@ sortie 13 0 dim4_pied_lit chambre_tapis
 sortie 14 0 dim4_pied_lit chambre_tapis
 rencontre 9 8 d4_mix
 rencontre 21 14 d4_araignees
+si_pas sv_elior_ange_surnom souvenir elior_ange_surnom 21 6
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
 ~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~..,...~==~~~~~~~~~~~~~
-~~~~~..,....,::~~~~~~~~~~~~~
-~~~~..,....,.::.,....,~~~~~~
-~~~~.,....,..::,........~~~~
-~~~~,....,...::....,....,~~~
-~~~~....,....::...,....,..~~
-~~~~~..,....,::..,....,....~
-~~~~~......,.::.,....,....,~
-~~~~.,....,..::,....,....,.~
-~~~~,....,...::....,.......~
-~~~,....,....::........,...~
-~~~....r....,::..,....,....~
-~~~~..,....,.::.,....,...~~~
-~~~~~,....,..::,....~~~~~~~~
-~~~~~~...a...::....~~~~~~~~~
-~~~~~~~~,....::...~~~~~~~~~~
-~~~~~~~~~...,::..~~~~~~~~~~~
+~~~~~~~~~~~.~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,:,,,,,~~~~~~~~
+~~~~~~~~~~~~~,:,,,,,,,~~~~~~
+~~~~~~~~,,,,.f:.,,,,,,,~~~~~
+~~~~~mm,,.,,..::f,,,,,,~~~~~
+~~~mmmmm,,,.f,,:,,,,,,A~~~~~
+~~~mmmmm,,,,,,A:AAA,,,,~~~~~
+~~mmmmmm,,,,AA,:,,,AA,r~~~~~
+~~~mmmmmm,,,A,a:aaa,A,~~~~~~
+~~~mmmmm,,,A,,a:,,a,,A~~~~~~
+~~~~mmm,,a,A,a,:l,,a,A,~~~~~
+~~~~~~~~a,,A,,a:,,,,,,,~~~~~
+~~~~~~~~~.,,A,a:a,,,,,,~~~~~
+~~~~~~~~~~,,A,,:,,,,,,,~~~~~
+~~~~~~~~~~,,,,,:,,,,,,~~~~~~
+~~~~~~~~~~~..,,:.,,,~~~~~~~~
+~~~~~~~~~~~.,,::.~~~~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

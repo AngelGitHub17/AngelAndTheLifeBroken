@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — Le Vestibule gelé : 14. Quartier du Givre — Le Vestibule gelé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — Le Vestibule gelé ; 13 ; 17
+# sculptée (outils/sculpter.py) : nef ; portique, cercle de pierres
+lieu: Geôle d'Obsidienne — Quartier du Givre — Le Vestibule gelé
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+au_chargement ev_ge_q2
+entree hall 1 9 droite
+sortie 0 8 geole_hall q2_1
+sortie 0 9 geole_hall q2_1
+entree q2_2 24 9 gauche
+sortie 25 8 geole_q2_2 q2_1
+sortie 25 9 geole_q2_2 q2_1
+rencontre 10 14 ge_chaines
+rencontre 5 7 ge_verrous
+
+== grille
+##########################
+#######,,,,,,,,,,,,#######
+#######,,,,,,,,,,,,#######
+#######,,,,,,,,,,,,#######
+#######,,,,,l,,,l,,#######
+#######,,,,,,,,,,,a#######
+##,,,,,,,,,,,:::::,##,,,##
+##,,,,,,,,,,W:,,W:,###,,##
+,,,,,,,,,,,,::,,,::,,.,,,,
+,::::::::::::,r,,,:::::::,
+##,,.,.,,,,,l,,,l,,,,,,,##
+##,,,##,,,,,,,,,,,,###,,##
+#,,,,##,,a,r,,,W,,,##a,.,#
+#######,,,,,r,,,,,r#######
+#######a,,,,rr,,,rr#######
+#######,r,,,,rrrrr,#######
+#######a,,,,,,,,,,,#######
+##########################

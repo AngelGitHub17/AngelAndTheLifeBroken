@@ -6,8 +6,8 @@ theme brumevent
 entree village 8 10 haut
 sortie 8 11 brumevent_village auberge
 sortie 9 11 brumevent_village auberge
-pnj basile P_HABITANT 14 4 bas evenement bv_aubergiste_ev
-pnj client P_HABITANT 5 8 gauche evenement bv_client_ev
+pnj basile P_HOMME 14 4 bas evenement bv_aubergiste_ev
+pnj client P_HOMME 5 8 gauche evenement bv_client_ev
 panneau 3 4 bv_auberge_table
 panneau 2 2 bv_auberge_etagere
 panneau 16 5 bv_auberge_tonneaux

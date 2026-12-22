@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 5 — Grand Blanc : 2. Le Grand Blanc
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Grand Blanc ; 14 ; 15
+# sculptée (outils/sculpter.py) : clairieres ; place ronde, bosquet
 lieu: Seuil Blanc — Grand Blanc
 theme seuil
+teinte 100 100 95
 exterieur
 ambiance poussiere
 entree seuil 1 8 droite
@@ -16,17 +18,17 @@ rencontre 20 6 d5_souvenirs
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~h,,l,~~~~~~~~,p,,,,,~~~~
-~~~,.A.,a,,,.~~~~,,,,,,,,~~~
-~~,,,,,,,,,,,~~~~,,,,,f,,,~~
-,=::::::,,,.f~~~~a,,,::::::,
-,=::::::::::=====::::::::::,
-~~~,,,,,,,,,~~~~~p,,,,,,,,,~
-~~~~,la,r,,,~~~~~,,,,,,,ar~~
-~~~~,,lA.,.~~~~~~,,,,,,,~~~~
-~~~~,,,,,,~~~~~~~~,,,,,~~~~~
-~~~~~a,,~~~~~~~~~~~~A,A~~~~~
+~~~.,a.,,~~~~~~..,,,,~~~~~~~
+~~~~~~,f,,~~~~~,,,,,,,,,~~~~
+~~~~h,,.f,,~~~,,,A,A,a,,a,~~
+~~~,.,,f,f.~~,,,A,A,,,A,,~~~
+~~,,,,,,,,,,,:::::::::::::~~
+,=,,,:::::::::,,A,A,,,,,,::,
+,=::::mmmmm,,,,,,,,A,A,,,,:,
+~~~,,mmmmmmm,,r,,,A,a,,,,,,~
+~~~,mmmmmmmmm~~~~,,,,,,,,,~~
+~~~,,mmmmmmm~~~~~,,a,,,,,,~~
+~~~~,,mmmmm,~~~~~~,,,,,,,~~~
+~~~~~,,mmm,~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

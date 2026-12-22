@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glacier, les cascades figées : 26. Le Glacier — les cascades figées
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glacier, les cascades figées ; 14 ; 17
+# sculptée (outils/sculpter.py) : octogone ; étoile, quinconce
 lieu: Glacebrume — Glacier, les cascades figées
 theme glace
+teinte 100 100 100
 exterieur
 ambiance poussiere
 entree glacier_galeries 1 9 droite
@@ -16,20 +18,20 @@ rencontre 19 7 gl_loups
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~~~~~mmm::mmmmmmmmmm~~~
-~~~~~~~mGmmmm::mmmmmmmGmm~~~
-~~~~~mmmmmmmm::mmGmmmmmmmm~~
-~~~~mmmmmmmmm::mmmmmmmZmm~~~
-~~mmmmmmGmmmm::mmmmmmmmlm~~~
-,::::::::::::::mmlmmmmmm~~~~
-,::::::::::::::mmmmmlmmm~~~~
-~mmmmmlmmmmmmmmmmmmmmmmmm~~~
-~lmmmmmmmmZmmZmmmmmmmmmmm~~~
-~~~~mGmmmmmmmmmZmmmmmmmZZ~~~
-~~~~~~~~mmmmmmmmmmlmmmmZm~~~
-~~~~~~~~~mmmmmmmmmmlGlZm~~~~
-~~~~~~~~~~mmmmmmmmmmmm~~~~~~
-~~~~~~~~~~~~GmmmmGm~~~~~~~~~
+~~~~~~~~~~l~~==~~m~~~~~~~~~~
+~~~~~~~~mmm~~==~~mmm~~~~~~~~
+~~~~~~mmmmmmmmmmmmmmmm~~~~~~
+~~~~~mmmmmmmmmmmmmmmmml~~~~~
+~~~mmmmmmmmlmmmmmmmmlmmmm~~~
+~~~mmmmmmmmmmmmmmmmmmmmmmmm~
+~~mmmmmlmmmmlmmlmmmmmmmmmmm~
+,::mmmmmmmmmmmmmmmmmmmmmmmm~
+,::mmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmlmmmmGmmmmlmmlmGmlmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmGmlmGmlmGmmm~~~
+~~~mmmlmmmmlmmmmmmmmmmm~~~~~
+~~~~~~mmmmmmmlmGmlmGml~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~~~mmllllmm~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

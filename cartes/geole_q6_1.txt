@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — Le Premier Souffle : 50. Quartier du Vent — Le Premier Souffle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — Le Premier Souffle ; 14 ; 15
+# sculptée (outils/sculpter.py) : nef ; spirale, alignements
+lieu: Geôle d'Obsidienne — Quartier du Vent — Le Premier Souffle
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+au_chargement ev_ge_q6
+entree hall 1 8 droite
+sortie 0 7 geole_hall q6_1
+sortie 0 8 geole_hall q6_1
+entree q6_2 14 14 haut
+sortie 13 15 geole_q6_2 q6_1
+sortie 14 15 geole_q6_2 q6_1
+rencontre 5 9 ge_mix2
+rencontre 20 7 ge_mix3
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,.,,,,,a,,~~~~~~~~
+~~~~~~~~,a,.,a,,,,,,~~~~~~~~
+~~~~~~~~,,,,,,,,,l,,~~~~~~~~
+~~~~~~~~,,,la,a,,,,,~~~~~~~~
+~~,,,~~~a,,,,,,,,n,n~~~n,n,~
+~~,,,~~~,,a,,,,a,,,,,,,,,,,~
+,,,,.,,,,,,a,,,,,,a,,,,,,,,~
+,::::::::::::::::::,,,,n,n,~
+~~,,,,,.,,,l,,,::,,,~~~~~~~~
+~~,,,,,,,,,,,,,::,,,~~~~~~~~
+~.,,,,,,,,a,,,,::,,.~~~~~~~~
+~~~~~~~~,,,,,,,::,,,~~~~~~~~
+~~~~~~~~,,,,,,:::,,,~~~~~~~~
+~~~~~~~~,A,~~,:~~,,,~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

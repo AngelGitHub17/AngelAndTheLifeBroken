@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Cœur de la Cloche : 30. Le Cœur de la Cloche
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Cœur de la Cloche ; 14 ; 21
+# sculptée (outils/sculpter.py) : anneau ; lampions, amphithéâtre
 lieu: Forêt de Verre — Cœur de la Cloche
 theme verre
+teinte 91 100 91
 exterieur
 ambiance poussiere
 entree clocher 14 20 haut
@@ -10,30 +12,30 @@ sortie 13 21 dim2_clocher coeur_cloche
 sortie 14 21 dim2_clocher coeur_cloche
 si_pas d2_brisure rencontre 14 10 d2_brisure d2_apres_brisure
 examiner 14 4 d2_cloche_ev
-si d2_fini pnj cristelle P_HABITANT 17 12 gauche parler d2_cristelle_fin
+si d2_fini pnj cristelle P_HABITANTE 17 12 gauche parler d2_cristelle_fin
 si d2_fini tuile 17 15 Y
 si d2_fini sortie 17 15 dim3_dunes cloche
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~,,,,,,,~~~~~~~~~~~~
-~~~~~~f,,,,,,,Z,f,~~~~~~~~~~
-~~~~,rn,,,,a,,,,,,a,,,,,,~~~
-~~~,,,,,,,.,,,,,A,,,,,,,a,n~
-~~,.,,,,.,,,.,,,,,,,,,,,,,,~
-~~,,.,,r,,,,.,,,l,,,,,,,,,A~
-~~A,,,,,,,ff,,,,,,,,,,,,.,r~
-~~,,,,,,.,A,r,,,,,,,,,,,,.,~
-~~~.,,,,f,,,,::,,,,,,,,,,r,~
-~~~~a,,,,,,,A::.,,,A,,,.,,~~
-~~~~~,,,.,,,,::,,,,,,,,,,~~~
-~~~~~~.A,,,,,::.,,,,,,,,~~~~
-~~~~~~,,,,,,,::,,,,,,,,,~~~~
-~~~~~~,,,,,,,::,,,,,,,,~~~~~
-~~~~~~,,,.,,,::,,,a,,a,~~~~~
-~~~~~~AAf,,,,::,,,.,,.~~~~~~
-~~~~~~~,,,,,,::,,A,f~~~~~~~~
-~~~~~~~~,,,A,::,~~~~~~~~~~~~
+~~~~~~~~,,,,,a,,,,~~~~~~~~~~
+~~~~~~l,,l,,,,,,,,,,,~~~~~~~
+~~~~~,,,,,,a,,Z,,r,r,r~~~~~~
+~~~,,,,,,,,,,,,,r,,,,,,~~~~~
+~~,l,,l,,l,,~~rr,aaa,aaa~~~~
+~~,,,,,,,,~~~~~~a,aa,aa,a~~~
+~,,,,,,,~~~~~~~~~~a,,,a,,,~~
+~,,l,,l,~~~~,,,,~~~,,,,,,,,~
+~,,,,,,~~~~~A,,,~~~~n,,,,,,~
+~,,,,,a~~~~~a,,:,,,~,,,,,,,~
+~,,,rr.,~~~~,,,:,,,,,,.f..,~
+~~r,,,,aa~~~~~.,,,,,,,,.,,~~
+~~~,,,,A,~~~~~~.,,,,,.,.,~~~
+~~~~,,,,,,a~~~~,,,,,.,.,.~~~
+~~~~,,,,,,,,a,,,,,,,.f,,~~~~
+~~~~~,,,,,,,,,,,,,,,,,,~~~~~
+~~~~~~,,,,,,,,,:,,,,,~~~~~~~
+~~~~~~~~,,,,,,,:,,~~~~~~~~~~
+~~~~~~~~~~~,,,::~~~~~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

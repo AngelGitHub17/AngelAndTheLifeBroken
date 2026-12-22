@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — l'Énigme du prisonnier : 65. La Tour — l'Énigme du prisonnier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — l'Énigme du prisonnier ; 12 ; 17
+# sculptée (outils/sculpter.py) : galerie ; cercle de pierres, bassin
+lieu: Geôle d'Obsidienne — La Tour — l'Énigme du prisonnier
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+entree tour_6 1 9 droite
+sortie 0 8 geole_tour_6 tour_7
+sortie 0 9 geole_tour_6 tour_7
+entree tour_8 12 1 bas
+sortie 11 0 geole_tour_8 tour_7
+sortie 12 0 geole_tour_8 tour_7
+panneau 12 4 ge_leviers_4
+enigme 3241 porte 11 1 ok ge_leviers_ok erreur ge_leviers_erreur
+si enigme_geole_tour_7 tuile 11 1 O
+
+== grille
+###########,,###########
+#,,,,,.,,##D,##,,,,,,,,#
+#,.,,,:::,,,,,,######,,#
+#a,,,,::,,,,,,,#####,,,#
+#,,,,,::,,,,<,,,###,,,,#
+#,,,,:::,,,,,,####,,,,,#
+##,:::############,rr,,#
+##,::,############rr,,,#
+,,,::.############r,,,,#
+,::::,############,,,Z,#
+##::,,############r,,,,#
+##::,,############rr,,,#
+#,:::::::::::::::,,rrr,#
+#,,,#1#,#2#,#3#,#4#,,,,#
+#,,,###,###,###,###,..,#
+#,,,,,,,,.,,f,,,,,,,..,#
+#,aaaa.f..f,,,,,,.,,,,,#
+########################

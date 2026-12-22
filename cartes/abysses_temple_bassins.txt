@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 1 — Temple de la Perle, les bassins : 27. Le Temple de la Perle — les bassins
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_abysses.py.
 # piece: Temple de la Perle, les bassins ; 14 ; 17
+# sculptée (outils/sculpter.py) : escalier ; spirale, verger
 lieu: Abysses de Corail — Temple de la Perle, les bassins
 theme abysses
+teinte 96 95 100
 exterieur
 ambiance poussiere
 entree temple_galeries 1 9 droite
@@ -16,20 +18,20 @@ rencontre 19 7 ab_crabes
 
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
-~~~~~~~~mmmA~==~~~~~~~~~~~~~
-~~~~~~mZmmmmm::~~~~~~~~~~~~~
-~~~~~Ammmmmmm::mmmmZZmmmA~~~
-~~~~mmmmmmmmm::mmZmmmmmmmmm~
-~~~mmmmmZlmmm::mmmmmmmmmmmZ~
-~~~mmmmmmmmml::mmmmmmmmmmmm~
-,=:::::::::::::mmmmmmmmmmmm~
-,==::::::::::::mlmmmmmmmmmm~
-~~~mmAmmmmmmmmZmAmmmmmmmmm~~
-~~~~AmmmmmmmmmmmmmmAmmmmmm~~
-~~~~~~mmmmlmmmmmmmmmmmmmm~~~
-~~~~~~~mmmmAmmmmmmmmZmmm~~~~
-~~~~~~~mmmmmmmmmlmmm~~~~~~~~
-~~~~~~~mmmmmmmmmlm~~~~~~~~~~
-~~~~~~~~ZmmmmZmmm~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~mmmAmmA~
+~~~~~~~~~~~~~==~~~~~mmmmmmm~
+~~~~~~~~~~~~~mm~mmmmlmmmlmm~
+~~~~~~~~~~~~~mlZmZmmmmmmmmm~
+~~~~~~~~~~~~mmmmmmmmlmmm~~~~
+~~~~~~~~~~~~mZmmmmmmmmml~~~~
+~~~~~~~~~~~~mmZmmmmmmZmm~~~~
+,=:~~~~~mmmmZmmmmZmmm~~~~~~~
+,==mmm~~mmmmmmlmmmmm~~~~~~~~
+~~~mmAmmAmmAmmmm~~~~~~~~~~~~
+~~~mmmmmmmmmmZmm~~~~~~~~~~~~
+~~~mmAmmmmmAmmmm~~~~~~~~~~~~
+~mmmmmmmmmmm~~~~~~~~~~~~~~~~
+~mAmmAmmAmmA~~~~~~~~~~~~~~~~
+~mmmmmmm~~~~~~~~~~~~~~~~~~~~
+~mmlmmmm~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

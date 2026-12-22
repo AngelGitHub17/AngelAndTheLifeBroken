@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Pied de la tour nord : 59. Tours — Le Pied de la tour nord
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Pied de la tour nord ; 9 ; 13
+# sculptée (outils/sculpter.py) : peigne ; éboulis
 lieu: Château — Tours — Pied de la tour nord
 theme chateau
+teinte 99 100 91
 ambiance poussiere
 au_chargement nx_arr_tour_1
 entree grand_escalier 8 12 bas
@@ -15,15 +17,15 @@ coffre t1 16 2 nx_coffre_datte Datte dorée
 == grille
 ########,,########
 ########,,########
-#,,,,,,,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,;,p,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,;,,,,,,#
-#,,,,,,,,,,,;,,,,#
-#,,,,,,,Y,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#,,,##,,,,,,##,,c#
+#.,;##,,,,,,##,,,#
+#,,.##,;,,,,##,,,#
+#,,,##;,,;,,##,,,#
+#,,,##.,,,,,##,,,#
+#,,,##,;,,;.##,,,#
+#,.,##,,,,;,##,,,#
+#p,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,..,,,#
+#,,.,,,,Y,,,,,,,.#
+#,,,,,,,,,,,},,},#
 ##################

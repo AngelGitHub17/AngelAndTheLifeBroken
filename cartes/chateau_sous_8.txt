@@ -1,8 +1,10 @@
 # Château de Nox — Souterrains — Forge noire : 54. Souterrains — La Forge noire
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Souterrains — Forge noire ; 11 ; 15
+# sculptée (outils/sculpter.py) : croix ; cercle de pierres
 lieu: Château — Souterrains — Forge noire
 theme chateau
+teinte 100 97 100
 ambiance poussiere
 au_chargement nx_arr_sous_8
 entree sous_7 1 8 droite
@@ -18,17 +20,17 @@ coffre s8 20 13 nx_coffre_ration Ration du rempart
 == grille
 ######################
 ######################
+#,,,,,,,.p,},,,,,,,,,#
+#,,XXXX,,,,,,,,,,,,,;#
+##,XXXX,,,,,,,,<,,####
+#,,,,,,,,,,,,,,,,,#,,#
 #,,,,,,,,,,,,,,,,,,,,#
-#,,XXXX,,,,,,,,,,,,,,#
-#,,XXXX,,,,,,,,<,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-,,,,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,|,,,,,,,,,,
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,},,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,;,,,,#
-#,,,,,,,,,;,,,,,,,,,c#
-#,,,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,.,,,,,,
+,,,,,,,;,,,|,;,ff.,,,,
+#,,,,,,;,,,,,;,,,,,,,#
+#,,,,,;,,,;,,,;,,,,,,#
+########,,,,,;#####,,#
+########;,,,;;####,,,#
+########;;;;;,####,,c#
+########,,,,,,####,,,#
 ######################

@@ -12,6 +12,7 @@ sortie 8 13 labo2_sas ponton
 sortie 9 13 labo2_sas ponton
 panneau 2 3 l2_ponton_plaque
 si_pas labo2_fini pnj chaos P_CHAOS 11 4 gauche parler l2_chaos_ponton
+si_pas sv_xavier_angel souvenir xavier_angel 6 11
 
 == grille
 ##################

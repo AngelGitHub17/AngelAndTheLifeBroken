@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 5 — Premier Souvenir : 3. Le Premier Souvenir
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension5.py.
 # piece: Premier Souvenir ; 13 ; 19
+# sculptée (outils/sculpter.py) : croissant ; spirale, quinconce
 lieu: Seuil Blanc — Premier Souvenir
 theme seuil
+teinte 96 100 100
 exterieur
 ambiance poussiere
 au_chargement d5_hall_ev
@@ -13,25 +15,26 @@ entree halte_lumen 13 18 haut
 sortie 12 19 dim5_halte_lumen souvenir_hall
 sortie 13 19 dim5_halte_lumen souvenir_hall
 panneau 13 5 d5_miroir_hall
+si_pas sv_elior_mere souvenir elior_mere 18 3
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~a,,~~~~~~~~
-~~~~~~~~~~~~a,,,.,,~~~~~~~
-~~~~~~~~~~,,,p,,.,,,~~~~~~
-~~~~~~~,p,,,,,,a,,Ah,~~~~~
-~~~~~~,,,A.,,n,,,,,,r~~~~~
-~~~~~,.,,,,,,,,f,,.,,~~~~~
-~~~~,,,,,,,,,,,,,,,,,~~~~~
-~~~~,,,,,,,f,,,,,,.,,,~~~~
-,==:::::::::::,,,,,,A,al~~
-,==:::::::::::,.,Al,,,a,,~
-~~,,,,,,,,.,::,h,,l,.,,,a~
-~,,,,l,,,,,l::,.,,,.,,,,,~
-~,,,,f,,,,,,::,,,,p.,,f,,~
-~~,,,,,a,,,p::,,,,,,.,,f~~
-~~l,,,,,,,,,::,.pf,,,.,~~~
-~~~~~A,,r,,,::,A.,,,,~~~~~
-~~~~~~~~~~~~=:,,,,,p~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~,,,,~~~~~~~~~~~~~
+~~~~~~~~a,r,a,r,,,~~~~~~~~
+~~~~~~~,,,,,,,,,,,,,~~~~~~
+~~~~~~a,r,a,,,,,,,,h,~~~~~
+~~~~~,,,,,,,,n,~~~,,,~~~~~
+~~~,,,r,,,r,,,,~~~~~~~~~~~
+~~~,a,,,a,,~~~~~~~~~~~~~~~
+~~~,,,,,,,,~~~~~~~~~~~~~~~
+,==,,,la,a,,~~~~~~~~~~~~~~
+,==::,,,,,,,~~,.,~~~~~~~~~
+~~,::a,,f,a,,,,h,~~~~~~~~~
+~,,::::::::,,a,.,~~~~~~~~~
+~A,,a,,,,:::::::,~~~~,~~~~
+~,,,,,l,,,,,,::,,,,A,,~~~~
+~~,,,,,,,,,,,::f,,,,,~~~~~
+~~,.,a,,,,a,,::,f.,~~~~~~~
+~~,,,,,,,,~~=::,..~~~~~~~~
+~~~~~~~~~~~~==~~,~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

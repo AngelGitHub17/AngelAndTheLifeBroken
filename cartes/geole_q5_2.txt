@@ -1,0 +1,42 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Le Cristal : 42. Quartier des Racines — Le Cristal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Le Cristal ; 13 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; cercle de pierres, spirale
+lieu: Geôle d'Obsidienne — Quartier des Racines — Le Cristal
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_1 13 1 bas
+sortie 12 0 geole_q5_1 q5_2
+sortie 13 0 geole_q5_1 q5_2
+entree q5_3 24 10 gauche
+sortie 25 9 geole_q5_3 q5_2
+sortie 25 10 geole_q5_3 q5_2
+si roc_geroq52 tuile 24 9 ,
+si roc_geroq52 tuile 24 10 ,
+roc geroq52 18 3 ev_geroq52
+si roc_geroq52 tuile 18 3 ,
+rencontre 11 14 ge_chaines
+
+== grille
+############,,############
+#r,.,,,,,a##::#######,,,,#
+#a,,..,,,,,,::,,,,,,,,,,,#
+#,,.,f,,,,,,::,,,,v,,,a,,#
+#A,,ff.f.,,,::,,,,,,,,r,,#
+#,,,,,,,,,,,::,,,,,,,,,,,#
+#,,,,,,,,,,,::,,,,,,,,,,,#
+#,,,,,,,,,,:::,,,,,,,A,,##
+#,,,,,,,,,,::a,,.,,AA,,,##
+#,,,rrrrr,,::,,,,,,,,,,,h,
+#,,rr,,,rr,:::::::::::,,h,
+#,,r,,,,,r:::a,,,a,,,,,,##
+#,r,,,n,,,r,,,,,,,,,,l,,##
+######,,,r,,,,,la,a,######
+######,,rr,,,,,,,,,,######
+######,rr,,,,,a,,,,a######
+#A,,a,,,,,,,,,,a,,,,,,a,,#
+#,,,,,,,,,,,,a,,,,a,,,,,a#
+#,,,,,,,,,,,,,,,,,,,,AaAa#
+##########################

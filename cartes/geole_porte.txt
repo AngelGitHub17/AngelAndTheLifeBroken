@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Grande Porte : 3. La Grande Porte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Grande Porte ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; étang, alignements
+lieu: Geôle d'Obsidienne — La Grande Porte
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 100 100 100
+au_chargement ev_ge_porte
+entree pont 13 16 haut
+sortie 12 17 geole_pont porte
+sortie 13 17 geole_pont porte
+entree hall 13 1 bas
+sortie 12 0 geole_hall porte
+sortie 13 0 geole_hall porte
+
+== grille
+############,,############
+#,,,,a,,,,##,:##,,,,,.,,a#
+#,,,A,Aaa,,,,:,,,.,,,,,,,#
+#,,,####,,,,,::,,,####,,,#
+#,,,####,,},,.:},,####,.,#
+#,,r###,,,,,ff::,,,###,,,#
+#,,,,,,,},,,,,,:,},,,,,,,#
+#a,,,,,,,,,,###:,,,,,,.,,#
+#A,,,},,aa,####:,,,,},,A,#
+#Aar,,,,a,#####:#,a,,,,,A#
+#,,,,,,,aa,####:,aa,,,A,A#
+#,,,,,,,,a,,###:,a,,,A,,,#
+#,,W,W,W,,aa,,,:a,,###A,,#
+#,,,###,,,,,aaa:,,####A,,#
+#,,,###,,,,,,,,:,A####,,,#
+#,,W,W,W,,,,,:::,,,a,,,,,#
+#,,,,,,,,,##,:##,,,,,,,,A#
+############,,############

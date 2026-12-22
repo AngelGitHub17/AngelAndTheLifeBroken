@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Porte de la Grande Clairière : 27. La Porte de la Grande Clairière
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Porte de la Grande Clairière ; 13 ; 19
+# sculptée (outils/sculpter.py) : plaine ; cercle de pierres, haies
 lieu: Forêt de Verre — Porte de la Grande Clairière
 theme verre
+teinte 98 97 100
 exterieur
 ambiance poussiere
 entree racines_sortie 13 18 haut
@@ -20,22 +22,22 @@ si enigme_dim2_bois_echos si enigme_dim2_choeur si enigme_dim2_coeur_bois tuile 
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~~~~,,.~~~~~~~~~
-~~~~~~~~~~~,~~,,.,A~~~~~~~
-~~~~~~~~~~f,::,n,,A~~~~~~~
-~~~~~~~~,,,,::,,,,,f~~~~~~
-~~~~~~a,,,.,::,,,,,,~~~~~~
-~~~~~,,,,,,.::,,,AA,,~~~~~
-~~~~,,,ff,,,::,,,,,,f,~~~~
-~~~,.,,,,,,,::,,,,f,,,,~~~
-~~~AA,,a,,,l::,,,,,fa,,,~~
-~~~.,f,,,,,,::l,,,,,,,,,a~
-~~~..,,n,,,.::,,,.a,f,,,A~
-~~,,A,,,,,,,::,,,,,,,,,,f~
-~~,.,,,,,,{,::,,n,,,,,,a~~
-~~,,nln,,,,,::,,,,,,,,,,~~
-~~~,,,,l,,,,::,A,,l,,f,~~~
-~~~~,a.,f,,,::,A,,,n,,~~~~
-~~~~~~~~~~~~==,,,.,..~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~,~~~~,,,,~~~~~~~~
+~~~,,,,,,.~,~~,,,,,,,,,,~~
+~~,,,,,,,,f,::,,,,,,,,,,,~
+~,,,rrrrr,,,::,,aaaaaaaa,~
+~,,rr,,,rr,,,,::,,,,,,,,,~
+~,,r,,,,,r,,,a::aaaaa,,a,~
+~,r,,,n,,,r::,::,,,,,,,,~~
+~,,,,,,,,r,:::::aaaaaaaa~~
+~.,,,,,,rr,,::,,,,,,,,,~~~
+~,,,a,,rr,,,::aaaaaaa,,~~~
+~r,,,,,,,,,,::,,,,,,,,,~~~
+~..,,,a,a,,,::,,,,,,,.,~~~
+~,,,,,,,,,{,::,,n,,,,,,,~~
+~~.,,,,,,,,,::,,,,,,,,,r~~
+~~,,,,,a,r,,::..,..,,,,a~~
+~~,,,,r,,ra,::,,,,f.,.,,~~
+~~,.a,,,,,~~==,,,..,,,,,r~
+~~~~~~~~~~~~==~~~~~~~,,ra~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

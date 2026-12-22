@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — Les Engrenages vides : 23. Quartier des Rouages — Les Engrenages vides
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — Les Engrenages vides ; 13 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; étang, amphithéâtre
+lieu: Geôle d'Obsidienne — Quartier des Rouages — Les Engrenages vides
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+au_chargement ev_ge_q3
+entree hall 24 8 gauche
+sortie 25 7 geole_hall q3_1
+sortie 25 8 geole_hall q3_1
+entree q3_2 13 14 haut
+sortie 12 15 geole_q3_2 q3_1
+sortie 13 15 geole_q3_2 q3_1
+rencontre 10 4 ge_spectres
+rencontre 4 11 ge_chaines
+
+== grille
+##########################
+#,,.,,,,,,,,,.,,,,,,,,,,,#
+#,.f.,,,.,,,,,,aa,,,aa,,,#
+#,,,,,,,,,,,,,a,,###,,a,,#
+#,,,.,,..,,,,aa,#####,aa,#
+#,,,,,.f.,,,,a,#######,,##
+#,,,,,,,,,,,,aa,#####,,,##
+#,,,r,r,r,r,,,a,,###,,,,,,
+#,,r,,,,,,,r,,,a::::::::::
+#,r,aaa,aaa,rr::::,,A,,,##
+###,,,a,aa,a,:::,,,,###,##
+###,,,,,,a,,,::,rA..######
+#,,,,,,,,,,,,::,,,,...,,,#
+#,,,A,,Z,,,,,::,,,,,.,,,,#
+#,,,,,,,,,##,:##,,,,.,,,,#
+############,,############

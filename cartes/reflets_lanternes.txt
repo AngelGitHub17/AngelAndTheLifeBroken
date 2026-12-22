@@ -23,9 +23,9 @@ sortie 3 23 reflets_lac lanternes
 sortie 4 23 reflets_lac lanternes
 ombre ombre_lison 26 9 rf_ombre_lison rf_ombre_deja
 si ombre_ombre_lison tuile 26 9 ,
-pnj clemence P_HABITANT 7 7 bas evenement rf_clemence_ev
-pnj anselme P_HABITANT 17 18 gauche parler rf_anselme
-pnj veilleur P_HABITANT 22 8 bas parler rf_allumeur
+pnj clemence P_HABITANTE 7 7 bas evenement rf_clemence_ev
+pnj anselme P_ANCIEN 17 18 gauche parler rf_anselme
+pnj veilleur P_HOMME 22 8 bas parler rf_allumeur
 panneau 15 3 rf_porte_biblio_panneau
 panneau 9 7 rf_lanterne_rue
 coffre lanternes_1 27 20 rf_coffre_lanternes Thé d'argent

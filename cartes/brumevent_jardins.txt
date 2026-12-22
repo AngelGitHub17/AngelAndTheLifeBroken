@@ -11,7 +11,7 @@ ambiance petales
 entree ilots 29 11 gauche
 sortie 31 11 brumevent_ilots jardins
 sortie 31 12 brumevent_ilots jardins
-pnj nino P_HABITANT 12 10 bas evenement bv_nino_ev
+pnj nino P_ENFANT 12 10 bas evenement bv_nino_ev
 examiner 22 5 bv_cerf_volant_ev
 si cerf_volant_pris tuile 22 5 .
 examiner 6 15 bv_flocon_4

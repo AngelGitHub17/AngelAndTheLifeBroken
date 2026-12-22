@@ -6,6 +6,8 @@
 #include "carte.h"
 #include "fichiers.h"
 #include "epreuves.h"
+#include "inversion.h"
+#include "souvenirs.h"
 #include "combat.h"
 #include "equipe.h"
 #include "graphismes.h"
@@ -70,6 +72,7 @@ static bool porte_enigme_ouverte;
 // v0.16 : rencontres (ennemis visibles sur la carte, jusqu'à 6)
 static bool rencontre_vivante[6];
 static int rencontre_active = -1;
+static int rencontre_image[6];                // v0.42 : l'allure des ennemis dit à qui on a affaire
 
 static int rencontre_en(int x, int y)
 {
@@ -172,6 +175,7 @@ static int toast_duree;
 // v0.19 : rayons de lumière de la Cité des Reflets (1 : horizontal, 2 : vertical)
 static unsigned char faisceau[CARTE_MAX][CARTE_MAX];
 static bool rayons_en_calcul;
+static char derniere_entree_carte[16];       // v0.43 : pour y revenir quand un œil nous voit
 static void rayons_calculer(bool declencher);
 static bool pousser_rocher(int x, int y, Direction d);
 
@@ -250,7 +254,8 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_GLACE        // v0.37 : et les blocs de glace (qui glissent)
            || carte.theme == THEME_ROUAGES      // v0.38 : et les caisses
            || carte.theme == THEME_LUCIOLES     // v0.39 : et les troncs flottants
-           || carte.theme == THEME_JUNGLE;      // v0.40 : et les blocs de pierre
+           || carte.theme == THEME_JUNGLE       // v0.40 : et les blocs de pierre
+           || carte.theme == THEME_GEOLE;       // v0.43 : et les blocs d'obsidienne
 }
 
 static int interrupteur_indice(char c)
@@ -270,7 +275,47 @@ static bool interrupteur_allume(char c)
 
 // Choix de la tuile d'une case selon ses voisines (murs en relief, ombres, bords
 // d'herbe, lumière des torches) et le thème du lieu (prison, école)
+static int bloc_a_brut(int x, int y);
+
+// v0.42 : les coins du terrain et des chemins s'arrondissent (plus d'effet escalier)
 static int bloc_a(int x, int y)
+{
+    static const struct { u8 theme; s16 terre, chemin, dalle; } R[] = {
+#define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
+        { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
+        T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P)
+#undef T3
+    };
+    if (carte.theme >= THEME_ARCHIPEL) {
+        char c = case_de(x, y);
+        if ((c == ',' || c == ':' || c == 'm') && !faisceau[y][x] && x > 0 && y > 0 && x < carte.w - 1 && y < carte.h - 1) {
+            char h = case_de(x, y - 1), b = case_de(x, y + 1), g = case_de(x - 1, y), d = case_de(x + 1, y);
+            for (unsigned k = 0; k < sizeof(R) / sizeof(R[0]); k++) {
+                if (R[k].theme != carte.theme) continue;
+                if (c == ':') {                // un chemin qui tourne sur la terre
+#define TERRE(q) (strchr(",.faAr", q) != NULL)
+                    if (TERRE(h) && TERRE(g) && !TERRE(b) && !TERRE(d)) return R[k].chemin;
+                    if (TERRE(h) && TERRE(d) && !TERRE(b) && !TERRE(g)) return R[k].chemin + 1;
+                    if (TERRE(b) && TERRE(g) && !TERRE(h) && !TERRE(d)) return R[k].chemin + 2;
+                    if (TERRE(b) && TERRE(d) && !TERRE(h) && !TERRE(g)) return R[k].chemin + 3;
+#undef TERRE
+                    break;
+                }
+                int t = c == ',' ? R[k].terre : R[k].dalle;
+                if (t < 0) break;
+                if (h == '~' && g == '~' && b != '~' && d != '~') return t;
+                if (h == '~' && d == '~' && b != '~' && g != '~') return t + 1;
+                if (b == '~' && g == '~' && h != '~' && d != '~') return t + 2;
+                if (b == '~' && d == '~' && h != '~' && g != '~') return t + 3;
+                break;
+            }
+        }
+    }
+    return bloc_a_brut(x, y);
+}
+
+static int bloc_a_brut(int x, int y)
 {
     char c = case_de(x, y);
     char dessous = case_de(x, y + 1), dessus = (y > 0) ? case_de(x, y - 1) : '.';
@@ -283,6 +328,48 @@ static int bloc_a(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_GEOLE) {         // v0.43 : la Geôle d'Obsidienne (chapitre 3)
+        if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]
+            && (c == ',' || c == '.' || c == 'f' || c == ':' || c == 'm'))
+            return T_P_REGARD;
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=' && !strchr("NRCP", h)) return T_P_BORD;
+            return variante(x, y, 3) ? T_P_VIDE_1 : T_P_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_P_SOL_1 : T_P_SOL_2;
+        case '.': case 'f': return T_P_FISSURE;
+        case ':': return T_P_ALLEE;
+        case '=': return pont_tuile(x, y, T_P_PONT, T_P_PONT_V, T_P_PONT_LH, T_P_PONT_LV);
+        case 'm': return T_P_DAMIER;
+        case 'N': return T_P_VENT_N;
+        case 'R': return T_P_VENT_S;
+        case 'C': return T_P_VENT_E;
+        case 'P': return T_P_VENT_O;
+        case 'A': return T_P_COLONNE;
+        case 'a': return T_P_ECLATS;
+        case 'r': return T_P_BLOC_BRISE;
+        case 'l': return T_P_LANTERNE;
+        case '{': return T_P_SOCLE;
+        case '}': return T_P_SERRURE;
+        case 'n': return T_P_CHAINES;
+        case 'G': return T_P_CAGE;
+        case 'W': return T_P_FERS;
+        case 'Z': return T_P_STATUE;
+        case 'v': return T_P_VIOLET;
+        case '<': return T_P_STELE;
+        case 'h': return T_P_CELLULE;
+        case '?': return T_P_OEIL;
+        case '0': return T_P_BLOC;
+        case '9': return T_P_MARQUE;
+        case '!': return T_P_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_P_MUR_DESSUS : T_P_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_CANYON) {        // v0.41 : les Canyons Rouges (chapitre 3, monde 6)
         switch (c) {
         case '~': {
@@ -1252,6 +1339,7 @@ static void mini_case(int x, int y)
     else if (src && ch == '<') c = COUL(240, 240, 230);
     else if (ch == '~' && carte.theme == THEME_BRUMEVENT) c = COUL(150, 196, 240);
     else if (ch == '~' && carte.theme == THEME_REFLETS) c = COUL(90, 150, 210);
+    else if (carte.theme == THEME_GEOLE && faisceau[y][x]) c = COUL(200, 90, 255);   // un regard
     else if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]) c = COUL(255, 240, 150);
     else if (carte.theme == THEME_REFLETS && (ch == '/' || ch == '\\')) c = COUL(200, 230, 255);
     else if (carte.theme == THEME_REFLETS && (ch == '!' || ch == '0' || ch == '9')) c = COUL(250, 220, 90);
@@ -1327,16 +1415,12 @@ static void dessiner_groupe(void)
     int pas = 240 / n;
     if (pas > 40) pas = 40;
     int x0 = 4 + (248 - pas * n) / 2 + (pas - 24) / 2;
-    static const char *const NOMS[PERSO_NB] = {
-        "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior",
-        "Elior", "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant",
-    };
     for (int k = 0; k < n; k++) {
         Personnage p = k == 0 ? chef : groupe[k - 1];
         int x = x0 + k * pas;
         ui_portrait(s, x, 145, p, true);
         if (pas >= 36)
-            texte_centre(s, x + 12, 171, NOMS[p], k == 0 ? UI_OR : UI_TEXTE, fond, 1);
+            texte_centre(s, x + 12, 171, perso_nom(p), k == 0 ? UI_OR : UI_TEXTE, fond, 1);
     }
 }
 
@@ -1349,11 +1433,14 @@ static void toast(const char *msg)
     toast_duree = 150;
 }
 
-static const Bouton b_menu_console = { 4, 156, 50, 30, "Console", ICONE_AUCUNE };
-static const Bouton b_menu_equipe = { 56, 156, 50, 30, "Équipe", ICONE_AUCUNE };
-static const Bouton b_menu_mondes = { 108, 156, 50, 30, "Mondes", ICONE_AUCUNE };   // v0.24
-static const Bouton b_menu_titre = { 160, 156, 44, 30, "Titre", ICONE_AUCUNE };
-static const Bouton b_menu_retour = { 206, 156, 46, 30, "Retour", ICONE_AUCUNE };
+static const Bouton b_menu_console = { 4, 166, 80, 24, "Console", ICONE_AUCUNE };
+static const Bouton b_menu_equipe = { 4, 140, 80, 24, "Équipe", ICONE_AUCUNE };
+static const Bouton b_menu_journal = { 88, 140, 80, 24, "Journal", ICONE_AUCUNE };   // v0.42 : les souvenirs
+static const Bouton b_menu_mondes = { 172, 140, 80, 24, "Mondes", ICONE_AUCUNE };   // v0.24
+static const Bouton b_menu_titre = { 88, 166, 80, 24, "Titre", ICONE_AUCUNE };
+static const Bouton b_menu_retour = { 172, 166, 80, 24, "Retour", ICONE_AUCUNE };
+static bool menu_journal;
+static int page_journal;
 static bool menu_mondes;            // v0.24 : la carte des mondes est affichée
 static int page_sac, sac_pages;   // v0.19 : le sac a plusieurs pages
 
@@ -1462,9 +1549,52 @@ static void dessiner_menu_mondes(void)
     texte(s, 14, 168, "Touche l'écran pour revenir.", -1, UI_TEXTE_DOUX, fond, 1);
 }
 
+// v0.42 : le journal, où l'on relit les souvenirs trouvés
+#define JOURNAL_LIGNES 8
+static bool souvenir_trouve(int i)
+{
+    char f[40];
+    snprintf(f, sizeof(f), "sv_%s", SOUVENIRS[i].id);
+    return drapeau(f);
+}
+
+static int souvenirs_trouves(void)
+{
+    int n = 0;
+    for (int i = 0; i < NB_SOUVENIRS; i++) n += souvenir_trouve(i);
+    return n;
+}
+
+static void dessiner_menu_journal(void)
+{
+    Surface *s = &ecran_bas;
+    ui_fond(s);
+    ui_entete(s, "Souvenirs", COUL(150, 110, 40), COUL(80, 56, 20), true);
+    ui_panneau(s, 6, 26, 244, 138, PANNEAU_SOMBRE);
+    u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
+    for (int k = 0; k < JOURNAL_LIGNES; k++) {
+        int i = page_journal * JOURNAL_LIGNES + k;
+        if (i >= NB_SOUVENIRS) break;
+        char l[64];
+        bool vu = souvenir_trouve(i);
+        snprintf(l, sizeof(l), "%d. %s", i + 1, vu ? SOUVENIRS[i].titre : "…");
+        texte(s, 16, 31 + k * 16, l, -1, vu ? UI_TEXTE : COUL(90, 96, 130), fond, 1);
+    }
+    char b[48];
+    snprintf(b, sizeof(b), "Trouvés : %d / %d", souvenirs_trouves(), NB_SOUVENIRS);
+    ui_texte_contour(s, 10, 172, b, UI_OR, COUL(10, 8, 18), 1);
+    static const Bouton suite = { 134, 166, 56, 22, "Page", ICONE_AUCUNE }, retour = { 194, 166, 56, 22, "Retour", ICONE_AUCUNE };
+    bouton_dessiner(s, &suite, false);
+    bouton_dessiner(s, &retour, false);
+}
+
 static void dessiner_menu(void)
 {
     Surface *s = &ecran_bas;
+    if (menu_journal) {
+        dessiner_menu_journal();
+        return;
+    }
     if (menu_mondes) {
         dessiner_menu_mondes();
         return;
@@ -1479,14 +1609,14 @@ static void dessiner_menu(void)
     }
     ui_fond(s);
     ui_entete(s, "Menu", COUL(70, 88, 176), COUL(36, 44, 104), true);
-    ui_panneau(s, 6, 28, 244, 122, PANNEAU_SOMBRE);
+    ui_panneau(s, 6, 26, 244, 110, PANNEAU_SOMBRE);
     u16 fond = ui_couleur_panneau(PANNEAU_SOMBRE);
-    ui_texte_contour(s, 16, 34, "Sac", UI_OR, COUL(10, 8, 18), 1);
+    ui_texte_contour(s, 16, 31, "Sac", UI_OR, COUL(10, 8, 18), 1);
     // v0.19 : les objets identiques sont regroupés (« Thé d'argent x3 »), 10 par page ;
     // toucher la liste montre la page suivante
     int n = sac_nb(), nb_types = 0;
     if (n == 0)
-        texte(s, 16, 52, "(vide)", -1, UI_TEXTE_DOUX, fond, 1);
+        texte(s, 16, 47, "(vide)", -1, UI_TEXTE_DOUX, fond, 1);
     for (int i = 0; i < n; i++) {
         bool deja = false;
         for (int j = 0; j < i && !deja; j++) deja = !strcmp(sac_objet(j), sac_objet(i));
@@ -1498,13 +1628,13 @@ static void dessiner_menu(void)
         char l[56];
         if (nb > 1) snprintf(l, sizeof(l), "%s x%d", sac_objet(i), nb);
         else snprintf(l, sizeof(l), "%s", sac_objet(i));
-        texte(s, 16 + (k / 5) * 118, 52 + (k % 5) * 15, l, -1, UI_TEXTE, fond, 1);
+        texte(s, 16 + (k / 5) * 118, 47 + (k % 5) * 14, l, -1, UI_TEXTE, fond, 1);
     }
     sac_pages = (nb_types + 9) / 10;
     if (sac_pages > 1) {
         char p[32];
         snprintf(p, sizeof(p), "page %d/%d", page_sac + 1, sac_pages);
-        texte(s, 196, 34, p, -1, UI_TEXTE_DOUX, fond, 1);
+        texte(s, 190, 31, p, -1, UI_TEXTE_DOUX, fond, 1);
     }
     int passages, coffres;
     carte_compter_secrets(&passages, &coffres);
@@ -1514,12 +1644,13 @@ static void dessiner_menu(void)
         if (!strncmp(drapeau_n(i), "coffre_", 7)) vus_c++;
     }
     char buf[64];
-    snprintf(buf, sizeof(buf), "Passages secrets : %d / %d", vus_p, passages);
-    texte(s, 16, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
-    snprintf(buf, sizeof(buf), "Coffres : %d / %d", vus_c, coffres);
-    texte(s, 168, 128, buf, -1, UI_TEXTE_DOUX, fond, 1);
+    snprintf(buf, sizeof(buf), "Passages secrets : %d/%d", vus_p, passages);
+    texte(s, 14, 119, buf, -1, UI_TEXTE_DOUX, fond, 1);
+    snprintf(buf, sizeof(buf), "Coffres : %d/%d", vus_c, coffres);
+    texte(s, 158, 119, buf, -1, UI_TEXTE_DOUX, fond, 1);
     bouton_dessiner(s, &b_menu_console, false);
     bouton_dessiner(s, &b_menu_equipe, false);
+    bouton_dessiner(s, &b_menu_journal, false);
     bouton_dessiner(s, &b_menu_mondes, false);
     bouton_dessiner(s, &b_menu_titre, false);
     bouton_dessiner(s, &b_menu_retour, false);
@@ -1728,47 +1859,57 @@ static int heure_reelle(void)
     return tm ? tm->tm_hour : 12;
 }
 
+// v0.42 : la lumière du lieu, nuancée par la « teinte » de la carte
+static void lumiere_carte(int r, int g, int b)
+{
+    int *t = carte.teinte;
+    if (t[0] > 0) { r = r * t[0] / 100; g = g * t[1] / 100; b = b * t[2] / 100; }
+    lumiere_lieu(r > 256 ? 256 : r, g > 256 ? 256 : g, b > 256 ? 256 : b);
+}
+
 // Choix de l'ambiance et de la lumière du lieu (à l'arrivée, puis chaque minute)
 static void ambiance_choisir(void)
 {
     int h = heure_reelle();
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
-        lumiere_lieu(150, 150, 210);                                // la nuit qui ne finit pas
+        lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_GEOLE) {
+        lumiere_carte(236, 226, 256);                               // v0.43 : la lueur violette de la Geôle
     } else if (carte.theme == THEME_ETOILES) {
-        lumiere_lieu(170, 170, 235);                                // v0.33 : la nuit éternelle
+        lumiere_carte(170, 170, 235);                                // v0.33 : la nuit éternelle
     } else if (carte.theme == THEME_CANYON && carte.exterieur && !drapeau("cy_fini")) {
-        lumiere_lieu(225, 200, 180);                                // v0.41 : la poussière que le vent fait tourner
+        lumiere_carte(225, 200, 180);                                // v0.41 : la poussière que le vent fait tourner
     } else if (carte.theme == THEME_JUNGLE && carte.exterieur && !drapeau("jg_fini")) {
-        lumiere_lieu(200, 190, 170);                                // v0.40 : la jungle qui se fane
+        lumiere_carte(200, 190, 170);                                // v0.40 : la jungle qui se fane
     } else if (carte.theme == THEME_LUCIOLES && carte.exterieur && !drapeau("lc_fini")) {
-        lumiere_lieu(150, 170, 180);                                // v0.39 : le marais sans ses lucioles
+        lumiere_carte(150, 170, 180);                                // v0.39 : le marais sans ses lucioles
     } else if (carte.theme == THEME_GLACE && carte.exterieur && !drapeau("gl_fini")) {
-        lumiere_lieu(206, 218, 240);                                // v0.37 : la brume de glace
+        lumiere_carte(206, 218, 240);                                // v0.37 : la brume de glace
     } else if (carte.theme == THEME_LABO) {
-        lumiere_lieu(235, 250, 240);                                // la lumière des laboratoires
+        lumiere_carte(235, 250, 240);                                // la lumière des laboratoires
     } else if (carte.theme == THEME_CHATEAU) {
-        lumiere_lieu(220, 205, 240);                                // le château de Nox
+        lumiere_carte(220, 205, 240);                                // le château de Nox
     } else if (carte.theme == THEME_SABLIER && carte.exterieur && !drapeau("ancre_8")) {
-        lumiere_lieu(236, 214, 170);                                // un après-midi figé
+        lumiere_carte(236, 214, 170);                                // un après-midi figé
     } else if (carte.theme == THEME_REMPARTS && carte.exterieur && !drapeau("ancre_7")) {
-        lumiere_lieu(170, 164, 196);                                // le ciel du siège
+        lumiere_carte(170, 164, 196);                                // le ciel du siège
     } else if (carte.theme == THEME_ORAGES && carte.exterieur && !drapeau("ancre_6")) {
-        lumiere_lieu(176, 172, 206);                                // l'orage sans pluie
+        lumiere_carte(176, 172, 206);                                // l'orage sans pluie
     } else if (carte.theme == THEME_BASALTE && carte.exterieur && !drapeau("ancre_5")) {
-        lumiere_lieu(190, 198, 222);                                // une montagne qui a froid
+        lumiere_carte(190, 198, 222);                                // une montagne qui a froid
     } else if (carte.theme == THEME_SOURCES && carte.exterieur && !drapeau("ancre_4")) {
-        lumiere_lieu(206, 212, 204);                                // une vallée grise et fanée
+        lumiere_carte(206, 212, 204);                                // une vallée grise et fanée
     } else if (carte.theme == THEME_REFLETS && carte.exterieur && !drapeau("ancre_3")) {
-        lumiere_lieu(214, 218, 246);                                // une ville pâle, sans ombres
+        lumiere_carte(214, 218, 246);                                // une ville pâle, sans ombres
     } else if (carte.exterieur) {
-        if (h >= 21 || h < 5)       lumiere_lieu(120, 136, 200);   // nuit
-        else if (h < 7)             lumiere_lieu(220, 196, 214);   // aube
-        else if (h < 17)            lumiere_lieu(256, 256, 256);   // jour
-        else if (h < 19)            lumiere_lieu(256, 214, 176);   // fin d'après-midi
-        else                        lumiere_lieu(186, 156, 206);   // crépuscule
+        if (h >= 21 || h < 5)       lumiere_carte(120, 136, 200);   // nuit
+        else if (h < 7)             lumiere_carte(220, 196, 214);   // aube
+        else if (h < 17)            lumiere_carte(256, 256, 256);   // jour
+        else if (h < 19)            lumiere_carte(256, 214, 176);   // fin d'après-midi
+        else                        lumiere_carte(186, 156, 206);   // crépuscule
     } else {
-        lumiere_lieu(256, 256, 256);
+        lumiere_carte(256, 256, 256);
     }
     amb_type = carte.ambiance;
     if (amb_type == AMB_AUTO) {
@@ -1897,10 +2038,20 @@ static void dessiner_sprites(void)
         sprite_cacher(10 + emp);
     persos_fin();
 
+    // v0.42 : les souvenirs, une étoile qui flotte (sprites 0 et 1)
+    for (int k = 0; k < 2; k++) {
+        if (k < carte.nb_souvenirs && carte.souvenirs[k].x >= 0) {
+            static const s8 FLOTTE[8] = { 0, -1, -2, -3, -3, -2, -1, 0 };
+            sprite16(k, carte.souvenirs[k].x * 16 - cam_x, carte.souvenirs[k].y * 16 - cam_y - 2 + FLOTTE[(anim / 8) % 8],
+                     S16_SOUVENIR + (anim / 12) % 2, false);
+        } else {
+            sprite_cacher(k);
+        }
+    }
     for (int k = 0; k < 6; k++) {
         if (k < carte.nb_rencontres && rencontre_vivante[k])
             sprite16(2 + k, carte.rencontres[k].x * 16 - cam_x, carte.rencontres[k].y * 16 - cam_y,
-                     S16_ENNEMI, ((anim + k * 13) / 30) % 2);
+                     rencontre_image[k] + ((anim + k * 13) / 18) % 2, false);
         else
             sprite_cacher(2 + k);
     }
@@ -1969,6 +2120,8 @@ static void charger_carte(const char *nom, const char *entree)
         setBrightness(1, 0);
         return;
     }
+    snprintf(derniere_entree_carte, sizeof(derniere_entree_carte), "%s", entree);
+    memset(faisceau, 0, sizeof(faisceau));
     emotions_effacer();
     magie_tout_finir();
     ambiance_choisir();
@@ -2010,7 +2163,10 @@ static void charger_carte(const char *nom, const char *entree)
         carte.rencontres[k].evenement[0] = 0;
         carte.a_ennemi = false;
     }
-    for (int k = 0; k < 6; k++) rencontre_vivante[k] = k < carte.nb_rencontres;
+    for (int k = 0; k < 6; k++) {
+        rencontre_vivante[k] = k < carte.nb_rencontres;
+        if (rencontre_vivante[k]) rencontre_image[k] = combat_apparence(carte.rencontres[k].groupe);
+    }
     rencontre_active = -1;
     chemin.actif = false;
     panneau_infos = false;
@@ -2330,6 +2486,19 @@ static void arrivee_sur_case(void)
             changer_carte(c, e);
             return;
         }
+    for (int k = 0; k < carte.nb_souvenirs && !script.actif; k++)
+        if (carte.souvenirs[k].x == joueur.gx && carte.souvenirs[k].y == joueur.gy) {
+            char f[40];
+            snprintf(f, sizeof(f), "sv_%s", carte.souvenirs[k].id);
+            carte.souvenirs[k].x = -1;
+            chemin.actif = false;
+            drapeau_lever(f);
+            char m[48];
+            snprintf(m, sizeof(m), "Souvenir trouvé : %d / %d", souvenirs_trouves(), NB_SOUVENIRS);
+            toast(m);
+            dialogue_lancer(f, ETQ_PNJ);
+            return;
+        }
     if (!script.actif)
         for (int i = 0; i < carte.nb_decl; i++)
             if (carte.decl[i].x == joueur.gx && carte.decl[i].y == joueur.gy
@@ -2501,7 +2670,7 @@ static bool essayer_pas(Direction d)
 // qu'il se repose sur une case sans vent (ou qu'un obstacle l'arrête).
 static int vent_en(int x, int y)
 {
-    if (carte.theme != THEME_CANYON) return -1;
+    if (carte.theme != THEME_CANYON && carte.theme != THEME_GEOLE) return -1;
     switch (case_de(x, y)) {
     case 'N': return HAUT;
     case 'R': return BAS;
@@ -2895,6 +3064,9 @@ static void script_maj(void)
             script.actif = false;
             dessiner_panneau();
             return;
+        } else if (!strcmp(c, "inversion")) {         // v0.43 : inversion SCENE NUMERO TOTAL (sort interdit)
+            inversion_lancer(histoire_premiere_ligne(m[1]), atoi(m[2]), atoi(m[3]));
+            return;
         } else if (!strcmp(c, "choix")) {
             // choix ID BONNE Réponse 1|Réponse 2|Réponse 3 : lève choix_ID si c'est juste
             const char *r = script.lignes[script.pc - 1];
@@ -3017,11 +3189,69 @@ static void pieges_maj(void)
         }
 }
 
+// v0.43 : les yeux de la Geôle. Chacun regarde dans une direction, puis dans la suivante ; son
+// regard s'élargit après deux cases et s'arrête aux murs, colonnes et objets. Être vu ramène à
+// l'entrée de la salle. Le dernier quart de seconde, le regard clignote : il va tourner.
+static bool yeux_ouverts(void) { return carte.nb_yeux > 0 && !drapeau("yeux_fermes"); }
+
+static void yeux_maj(void)
+{
+    if (carte.theme != THEME_GEOLE || !carte.nb_yeux || anim % 5) return;
+    static unsigned char vu[CARTE_MAX][CARTE_MAX];
+    memset(vu, 0, sizeof(vu));
+    static const int DX[4] = { 0, 0, -1, 1 }, DY[4] = { -1, 1, 0, 0 };
+    if (yeux_ouverts())
+        for (int k = 0; k < carte.nb_yeux; k++) {
+            int n = strlen(carte.yeux[k].dirs), per = carte.yeux[k].periode;
+            if (!n || per < 20) continue;
+            char lettre = carte.yeux[k].dirs[(anim / per) % n];
+            int d = lettre == 'H' ? HAUT : lettre == 'B' ? BAS : lettre == 'G' ? GAUCHE : lettre == 'D' ? DROITE : -1;
+            if (d < 0 || (per - anim % per < 16 && (anim / 5) % 2)) continue;     // '-' : l'œil est fermé
+            for (int cote = -1; cote <= 1; cote++)
+                for (int pas = 1; pas <= 7; pas++) {
+                    int x = carte.yeux[k].x + DX[d] * pas, y = carte.yeux[k].y + DY[d] * pas;
+                    if (cote && pas < 3) continue;
+                    if (DX[d]) y += cote; else x += cote;
+                    char c = case_de(x, y);
+                    if (!strchr(",.f:m", c)) break;
+                    vu[y][x] = 1;
+                }
+        }
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            if (vu[y][x] != faisceau[y][x]) {
+                faisceau[y][x] = vu[y][x];
+                bloc_poser(x, y, bloc_a(x, y));
+                if (!dialogue_actif() && !script.actif) mini_case(x, y);   // on les suit aussi sur la mini-carte
+            }
+}
+
+// Vrai si le chef est pris dans un regard (et qu'on le ramène à l'entrée)
+static bool yeux_reperer(void)
+{
+    if (carte.theme != THEME_GEOLE || !yeux_ouverts() || script.actif || dialogue_actif() || epreuve_active()
+        || panneau_infos || choix.actif || fondu_entree > 0 || fondu_sortie > 0) return false;
+    if (!faisceau[joueur.gy][joueur.gx]) return false;
+    for (int i = 0; i < carte.nb_entrees; i++)
+        if (carte.entrees[i].x == joueur.gx && carte.entrees[i].y == joueur.gy) return false;
+    secousse = 12;
+    chemin.actif = false;
+    static char ici[NOM_MAX];
+    snprintf(ici, sizeof(ici), "%s", carte.nom);
+    changer_carte(ici, derniere_entree_carte);
+    drapeau_lever("vu_par_oeil");
+    return true;
+}
+
 ResultatExplo exploration_maj(void)
 {
     anim++;
     decors_animer(anim);
     pieges_maj();
+    yeux_maj();
+    static bool repere;                        // le message attend la fin du fondu
+    if (yeux_reperer()) repere = true;
+    else if (repere && fondu_sortie == 0 && fondu_entree == 0) { repere = false; toast("Repéré ! Retour à l'entrée."); }
     emotion_avancer(&emo_joueur);
     for (int k = 0; k < MAX_GROUPE; k++) emotion_avancer(&emo_groupe[k]);
     for (int i = 0; i < CARTE_MAX_PNJ; i++) emotion_avancer(&emo_pnj[i]);
@@ -3048,6 +3278,14 @@ ResultatExplo exploration_maj(void)
     if (demande_titre) {
         demande_titre = false;
         return EXPLO_RETOUR_TITRE;
+    }
+
+    // --- le sort interdit : une phrase à dire à l'envers (v0.43) ---
+    if (inversion_active()) {
+        if (inversion_maj()) { script.flash = 30; dessiner_panneau(); }
+        mettre_a_jour_camera();
+        if (!cinematique_active()) dessiner_sprites();
+        return EXPLO_RIEN;
     }
 
     // --- question à choix multiples (v0.15) ---
@@ -3135,6 +3373,23 @@ ResultatExplo exploration_maj(void)
             if (menu_mondes) {
                 menu_mondes = false;
                 cinematique_finir(redessiner_haut);
+            } else if (menu_journal) {
+                if (entrees.ty >= 166) {
+                    if (entrees.tx >= 194) menu_journal = false;
+                    else if (entrees.tx >= 134) page_journal = (page_journal + 1) * JOURNAL_LIGNES < NB_SOUVENIRS ? page_journal + 1 : 0;
+                } else if (entrees.ty >= 30 && entrees.ty < 30 + JOURNAL_LIGNES * 16) {
+                    int i = page_journal * JOURNAL_LIGNES + (entrees.ty - 30) / 16;
+                    if (i < NB_SOUVENIRS && souvenir_trouve(i)) {        // relire la scène
+                        char sc[40];
+                        snprintf(sc, sizeof(sc), "sv_%s", SOUVENIRS[i].id);
+                        panneau_infos = false;
+                        dessiner_panneau();
+                        dialogue_lancer(sc, ETQ_PNJ);
+                        return EXPLO_RIEN;
+                    }
+                }
+            } else if (bouton_touche(&b_menu_journal, entrees.tx, entrees.ty)) {
+                menu_journal = true;
             } else if (menu_console) {
                 menu_console = false;
             } else if (menu_equipe) {
@@ -3157,7 +3412,7 @@ ResultatExplo exploration_maj(void)
             dessiner_panneau();
         } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {
             panneau_infos = true;
-            menu_console = false; menu_equipe = false;
+            menu_console = false; menu_equipe = false; menu_journal = false;
             chemin.actif = false;
             dessiner_panneau();
         } else if (bouton_touche(&b_agir, entrees.tx, entrees.ty)) {
@@ -3175,7 +3430,7 @@ ResultatExplo exploration_maj(void)
         dessiner_panneau();
     } else if ((entrees.appuis & (KEY_START | KEY_X)) && !script.actif) {
         panneau_infos = !panneau_infos;
-        menu_console = false; menu_equipe = false;
+        menu_console = false; menu_equipe = false; menu_journal = false;
         chemin.actif = false;
         dessiner_panneau();
     } else if (panneau_infos && (entrees.appuis & KEY_B)) {

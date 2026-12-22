@@ -1,0 +1,42 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Vent — L'Ombre au vent : 54. Quartier du Vent — L'Ombre au vent
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Vent — L'Ombre au vent ; 12 ; 19
+# sculptée (outils/sculpter.py) : octogone ; étoile, bassin
+lieu: Geôle d'Obsidienne — Quartier du Vent — L'Ombre au vent
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 88 86
+entree q6_4 12 18 haut
+sortie 11 19 geole_q6_4 q6_5
+sortie 12 19 geole_q6_4 q6_5
+entree q6_6 1 10 droite
+sortie 0 9 geole_q6_6 q6_5
+sortie 0 10 geole_q6_6 q6_5
+si ombre_geomq65 tuile 1 9 ,
+si ombre_geomq65 tuile 1 10 ,
+ombre geomq65 20 15 ev_geomq65
+si ombre_geomq65 tuile 20 15 ,
+rencontre 11 10 ge_chaines
+
+== grille
+########################
+########.,,,,,,,########
+#######,.,l,,,.l,#######
+######,f,,,.,,.,,,######
+#####,,,,,,.,.,,,,,#####
+###,,,,l...,G,...l,,,###
+##,,,,,,,,,.,.,,,,,,,.##
+##,,,,,f,,.,,.,,,,,,,,,#
+##,,,,,.,l.,,,l,,,,,f,.#
+,h,,,,,.,,,,,,,,,,,.f,,#
+,h,,,,,,,,,,,###,,.ff,,#
+##,,::::::,,,####,,..,,#
+##,,f,,,,:,#######,,.f,#
+##,.,,.,,:,,#####,,,,,##
+##,,,,,,,:,,,###,,,,,,##
+##,,,.,,,:.,,,,,,,,,a,##
+###,,,,,,:,,,,,,,,,,,,##
+#####,,,,:::,,,.,,,,,,##
+######,,,##::##,########
+###########,,###########

@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — Le Sceau des Racines : 48. Quartier des Racines — Le Sceau des Racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — Le Sceau des Racines ; 12 ; 19
+# sculptée (outils/sculpter.py) : losange ; alignements, place ronde
+lieu: Geôle d'Obsidienne — Quartier des Racines — Le Sceau des Racines
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_7 1 10 droite
+sortie 0 9 geole_q5_7 q5_8
+sortie 0 10 geole_q5_7 q5_8
+si_pas geo_sceau_5 rencontre 12 8 ge_garde2 ge_sceau_5_ev
+panneau 12 5 ge_sceau
+
+== grille
+########################
+#,ar,,,.,,,ff,,,A,,,A,,#
+#,,,,,,,.,,,,,,,,aa,,,,#
+#a,,####.,,,,,,,####.,,#
+#,,.####,,,,,,,,####,,,#
+#,,.###,,,,,},,mm###,,,#
+#,,,##,,,,,,,,mmmm##m,,#
+##,,,,,,,,a,,,mmmnmmmm,#
+##,,,,,,,,A,,,mmmmmmm,,#
+,,,,,,,,,,,,::::mmmm,,,#
+,::::::::::::,,,,mm,,,,#
+##,,,,,Z,Z,Z,Z,Z,,,,,,,#
+##,,,,,,,,,,,,,,,,,,f,,#
+#a,,##,,,,,,,,,,,,##,,,#
+#,,,###Z,Z,Z,Z,Z,###,,,#
+#,.,####,,,,,,,,####,,,#
+#,,a####,.,,,,,,####,,,#
+#,,,,a,,.,,,,,,,,,,,,,,#
+#,,a,,a,,,,,,,.,,,,,,,,#
+########################

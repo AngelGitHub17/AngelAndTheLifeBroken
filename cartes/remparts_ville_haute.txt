@@ -30,10 +30,10 @@ entree armurerie_ville 9 11 bas
 sortie 9 10 remparts_armurerie_ville dehors
 examiner 20 10 vr_mat_ev
 si etendard_hisse tuile 20 10 '
-pnj crieur P_HABITANT 12 18 droite parler vr_crieur
-pnj vieille P_HABITANT 19 17 gauche parler vr_vieille_ville
-si_pas ancre_7 pnj soldat_v P_HABITANT 15 2 bas parler vr_soldat_pont
-si ancre_7 pnj ysolde_f P_HABITANT 17 13 bas evenement vr_ysolde_fete
+pnj crieur P_HOMME 12 18 droite parler vr_crieur
+pnj vieille P_ANCIENNE 19 17 gauche parler vr_vieille_ville
+si_pas ancre_7 pnj soldat_v P_HOMME 15 2 bas parler vr_soldat_pont
+si ancre_7 pnj ysolde_f P_HABITANTE 17 13 bas evenement vr_ysolde_fete
 panneau 10 26 vr_statue_gardiens
 coffre ville1 30 28 vr_coffre_ration Ration du rempart
 coffre ville2 1 1 vr_coffre_pain Pain de forgeron

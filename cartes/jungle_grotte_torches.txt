@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 5 — Grotte aux torches : 11. La Grotte aux torches
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Grotte aux torches ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; ruines, champ
 lieu: Jungle des Titans — Grotte aux torches
 theme jungle
+teinte 97 100 100
 exterieur
 ambiance petales
 au_chargement jg_grotte_ev
@@ -15,19 +17,19 @@ coffre jg_c_grotte 8 6 jg_coffre Fruit de vie
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~W,,,.,n,~~~~~~~
-~~~~~~~~.f,W,,,A,,,a~~~~~~
-~~~~~~,,,f,W,,,,,,,,,~~~~~
-~~~~~,,,,,,,,A,,,,,,,~~~~~
-~~~~~A,,c,r,,,,a,,{,,~~~~~
-~~~~~,A,,,.,,,.,,,,,,p~~~~
-~~~~,,,,,,,,,,,,,,,,,,,,~~
-~~~A,A,,,,.,::,,,,f,G,,,,~
-~~,aaf,,,r.,::,,,,,,,,,,.~
-~,,A,,,,,,,,::,,,,,,,a,p,~
-~,,,,,,,,r,,::,,,p,,,,,p,~
-~~,,r,,,,.,,::,,,,,,.,,,~~
-~~~~,,,,,.n,::,,,,,a,.~~~~
-~~~~~~~~~~~~::,p,f.~~~~~~~
+~~~~~~~~~~~~f.f.~~~~~~~~~~
+~~~~~~~~f......ff~~~~~~~~~
+~~~~~~~,...f.f....~~~~~~~~
+~~~~~~~,,,.ff.fff,,,~~~~~~
+~~~~~~~,c,..ff.f.,{,,~~~~~
+~~~~~~~,,:,,,,,,,,,,,,,,~~
+~~~~~~,.,:aa,rrr,rrrr,,.,~
+~~~~,,,,,:,A,r,,,,,,,r,ff~
+~~~~r,,,,:,,,r,,,W,,,r,,,~
+~~~~~,r,,:.,,r,,,,,,,r,,~~
+~~~~~~A,,::::,rrr,,rrr,~~~
+~~~~~~~,,,,,:,,,,,,,,~~~~~
+~~~~~~~~,,,,:,,,,,r~~~~~~~
+~~~~~~~~.,~~:,,,,,~~~~~~~~
 ~~~~~~~~~~~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

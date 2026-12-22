@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Observatoire des aurores : 16. L'Observatoire des aurores
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Observatoire des aurores ; 13 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; double cercle, damier
 lieu: Glacebrume — Observatoire des aurores
 theme glace
+teinte 100 100 96
 exterieur
 ambiance neige
 entree col_venteux 13 16 haut
@@ -14,25 +16,25 @@ panneau 14 4 gl_totem_violet
 panneau 18 4 gl_totem_vert
 enigme 4231 porte 13 1 ok gl_aurore_ok erreur gl_aurore_erreur
 si enigme_glacebrume_observatoire tuile 13 1 O
-pnj odo P_HABITANT 3 8 droite parler gl_odo
+pnj odo P_ANCIEN 3 8 droite parler gl_odo
 panneau 3 6 gl_regle_aurore
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~D~~~~~~~~~~~~
-~~~~~~~~~~~~~,~~~~~~~~~~~~
-~~~~~,,,,,,,~~~~~~,,,~~~~~
-~~~~,,<,,,<,.,<,,,<,,,.~~~
-~~~,,,,,,,,,A,,,,,,,,,,,~~
-~~~Z,,,,a,,,,,,,,,,,A,,.~~
-~~~,,.,,A,f,G,,,,,,,A,,,A~
-~~~,,,r,,.,,,,G.,a,Wf,,,,~
-~~~,,,,,,a,,::,f,,,,,,,,a~
-~~~,f.,,W.,,::,,,,,,,,,,,~
-~~~,,,,,,,,,::,,,,,,,,,,~~
-~~~~~,,,,,,,::,,,,,,,,,~~~
-~~~~~~1~,~2~:~3~,~4~~~~~~~
-~~~~~~~~.~~~:~~~a~~~~~~~~~
-~~~~~~~~a,,,::,,,,~~~~~~~~
-~~~~~~~~~a.,::,.,~~~~~~~~~
+~,,.,,,,,,A~~D~~,,,,,,,,,~
+~,.,.,,,.,,~~,~~,,,,,,,,,~
+~~~r,,,,.,,,~~~~~~,,,,a,,~
+~,,,,,<,,,<,,,<,A,<,A,,,a~
+~,~,,,,,,,,,,,,,,,,,,AA,,~
+~,~Z,,m,m,m,,,A,aaaaa,A,,~
+~~~,,m,m,m,m,A,,a,,,a,,A,~
+~,,,,,m,m,m,,A,a,,l,,a,,,~
+~,,,,m,m,m,m,A,,,,,,a,,,,~
+~~,,m,m,m,m,,,A,,,aaa,,,,~
+~a,,,m,m,m,m,:AA,,,,,,.,,~
+~A,,,,,,,,,,::,,A,,,,,,,r~
+~,,a,~1~,~2~:~3~,~4~,,,ra~
+~~~~~~~~,~~~:~~~~~~~,,,a,~
+~,,,,,,,,,,,:,,,a,,,.,,,A~
+~,,,,,ff,..,::,.,,,,.f,,a~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

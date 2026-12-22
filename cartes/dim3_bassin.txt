@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 3 — Bassin de minuit : 9. Le Bassin de minuit
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Bassin de minuit ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; haies, bosquet
 lieu: Désert des Étoiles — Bassin de minuit
 theme etoiles
+teinte 92 100 90
 exterieur
 ambiance poussiere
 entree oasis_place 13 1 bas
@@ -10,24 +12,24 @@ sortie 12 0 dim3_oasis_place bassin
 sortie 13 0 dim3_oasis_place bassin
 source d3src 13 8 d3_source
 coffre d3_c_bassin 20 10 d3_coffre Poussière d'étoile
-pnj porteuse P_HABITANT 9 10 droite parler d3_porteuse
+pnj porteuse P_HABITANTE 9 10 droite parler d3_porteuse
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~,::~~~~~~~~~~~~
-~~~~~~~~~.,,::,,~~~~~~~~~~
-~~~~~~~~,f,,::,,,,~~~~~~~~
-~~~~~~~.,,,,::,,,.n,,~~~~~
-~~~~~~h,,,,,::,.,p,,,,~~~~
-~~~~~~,,,,,,::,ff,,,,,,~~~
-~~~~,,,,,,n,::,,.ap,,n,~~~
-~~,,,,,n,,p,:{,.,,,,,,,~~~
-~a,,,p,,,,,,::,,,A,,,,l~~~
-~f,,,l,.,,,,,,f,,,,,c,lf~~
-~~,A.,f,,,,,,,l,,,A,,,,,,~
-~~~,,,.,,.,,f,,,,,fA,,,f,~
-~~~~,,,,,n,.,,,,,,,,h,,,,~
-~~~~~,,,,pA,,,.,l,,,,,..~~
-~~~~~~~.,,,n,~~~~~~,,,~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,:~~~~~~~~~~~~
+~~~~~,,,,,,,,::,a,,,~~~~~~
+~~~~,,,,,,,,,::,r,,,,~~~~~
+~~~,,~~..,,,,::,,,,,,,~~~~
+~~,,,~h,,,,,a::aaaaaaa~~~~
+~~,,,~,,~~~~~::,,,,,,,,~~~
+~,,,,~~~~~~~:::aaaaa,,a~~~
+~,,A,~~~~~~~:{,,,,,,,,,,~~
+~,,,a~~~,,,,::,aaaa,,,a,,~
+~,,A,a~~,,,:::,,,,,,c,,,,~
+~~A,,,A,,,,,aaaaaaa,,,a~~~
+~~,,,A,A,,,,,,,,,,,,,,~~~~
+~~~~a,,,,,,,Ar,,,,A,h,~~~~
+~~~~~~a,,,,,,,aa,A,,,,~~~~
+~~~~~~~~.r,,,,~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

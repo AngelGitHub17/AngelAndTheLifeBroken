@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Place des Pilotis : 4. La Place des Pilotis
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Place des Pilotis ; 15 ; 21
+# sculptée (outils/sculpter.py) : lac ; jardin, champ
 lieu: Marais des Lucioles — Place des Pilotis
 theme lucioles
+teinte 100 96 99
 exterieur
 ambiance lucioles
 au_chargement lc_place_ev
@@ -19,30 +21,30 @@ entree embarcadere 28 11 gauche
 sortie 29 10 lucioles_embarcadere place
 sortie 29 11 lucioles_embarcadere place
 panneau 15 10 lc_lanterne_place
-pnj tipo2 P_HABITANT 11 13 droite parler lc_enfant_place
-pnj vieux P_HABITANT 19 9 bas parler lc_vieux
-pnj mere P_HABITANT 9 8 droite parler lc_mere
+pnj tipo2 P_ENFANT 11 13 droite parler lc_enfant_place
+pnj vieux P_ANCIEN 19 9 bas parler lc_vieux
+pnj mere P_HABITANTE 9 8 droite parler lc_mere
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==,,,,a,f.~~~~~~
-~~~~~,,,,A,f~,::,,,,,,,,,~~~~~
-~~~,,,h,,,,,,,::,,,,,,,h,,~~~~
-~~,,<,,,,,,,.,::,a,,<n,,,A,~~~
-~~.n<,,,,,,,,,::,,,.,.,,,,nl~~
-~~,,,,,.,,,,A,::,,,,,,,,,,,,~~
-~~,,,la,,,,,,<::,,,,,.,.n,,,,~
-,==::::::::::::G:::::::::::::,
-,==::::::::::::::::::::::::::,
-~~~,,,,,,,,,,,::,.,,,,,,,,,,~~
-~~~l,,.,,,,,,,::,,,,,,a,.,,~~~
-~~~~,l,,,,,,,.::,,.,,,,,,,~~~~
-~~~~,,,,,,,,,,::n,,,,.,,,~~~~~
-~~~~~~,,,h,,,,::.,,,,,h,~~~~~~
-~~~~~~~~,,,,,,::,,,,.,,~~~~~~~
-~~~~~~~~~~,,,,::,.,,,,,~~~~~~~
-~~~~~~~~~~~A,,::,,,,f,.~~~~~~~
-~~~~~~~~~~~~~,::,,,,,A~~~~~~~~
+~~~~~~~~~~,,~~==~~,,~~~~~~~~~~
+~~~~~~~~~,.,.,,:::::...~~~~~~~
+~~~~~,,,,r,,.f...f.:.f,,,~~~~~
+~~~,,,h,,r,,.ff....:,,,h,f,~~~
+~~~,<,,,,,,,....ff.:<,,,,.,~~~
+~~~,<,.f,,,,.f.....:,..,,,,~~~
+~~,,,,..,,,,,,,,,,,:,,,,,,,,~~
+~~,,.,f,,,,,,<,,,,,:,,,,,,,,,~
+,==,.,,,,,~~,,,G,,,:,,,,,,~,,,
+,==:,,,,,,~~~f,,,,a:a,a,r,~::,
+~~~:::,,,,,,,af,,,f:::::::::~~
+~~~,,:,,,,,,,,,,,,,:,,,aA,,~~~
+~~~a,:,,,,,,,,.,n,,:,,,,,,,,,~
+~~~,,:,,,,,,,,,,,:::,.,,,,,,~~
+~~~a,:,,,h,,faf,::faf,h,r,,~~~
+~~~~A::f,,,,afa::,afa,,~~~~~~~
+~~~~~,::::::::::,,,,,,,~~~~~~~
+~~~~~,,,,,,,,,,:,,,,,a~~~~~~~~
+~~~~~~A,,,,,~,,:,,~~~~~~~~~~~~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

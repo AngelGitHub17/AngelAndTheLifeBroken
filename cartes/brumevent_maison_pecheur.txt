@@ -7,7 +7,7 @@ theme brumevent
 entree village 6 8 haut
 sortie 6 9 brumevent_village pecheur
 sortie 7 9 brumevent_village pecheur
-pnj ventoise P_HABITANT 9 5 gauche evenement bv_ventoise_ev
+pnj ventoise P_HABITANTE 9 5 gauche evenement bv_ventoise_ev
 coffre pecheur 11 6 bv_coffre_pecheur Hameçon des nuages
 panneau 1 2 bv_filets
 panneau 12 2 bv_filets

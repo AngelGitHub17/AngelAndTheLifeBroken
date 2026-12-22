@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — Le Sceau des Rouages : 30. Quartier des Rouages — Le Sceau des Rouages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — Le Sceau des Rouages ; 12 ; 19
+# sculptée (outils/sculpter.py) : croix ; quinconce, bassin
+lieu: Geôle d'Obsidienne — Quartier des Rouages — Le Sceau des Rouages
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_7 22 10 gauche
+sortie 23 9 geole_q3_7 q3_8
+sortie 23 10 geole_q3_7 q3_8
+si_pas geo_sceau_3 rencontre 12 8 ge_garde3 ge_sceau_3_ev
+panneau 12 5 ge_sceau
+
+== grille
+########################
+########,,,,,,,.########
+########,,,,,,,,########
+########,,a,,,,,########
+########,,,,,,,,########
+########,,,,},,,########
+########,,,,,,,,########
+#,r,a,r,a,r,,,,,,,a,,,##
+#,,,,,,,,,,,,,,,,,,,,,##
+#,a,r,a,r,a,,,,,,,,,,,,,
+#,,,,,,,,,,,f,,,,,,,,::,
+#,r,a,r,a,r,,,,,::::::##
+#,,,,,,,,,,,##,,.,,,,,##
+########,,#####,########
+########,###############
+########,,#####,########
+########,,,###,,########
+########,,,,,,,,########
+########,,,,r,,,########
+########################

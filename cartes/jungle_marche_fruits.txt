@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 5 — Marché aux fruits : 6. Le Marché aux fruits
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_jungle.py.
 # piece: Marché aux fruits ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; damier, haies
 lieu: Jungle des Titans — Marché aux fruits
 theme jungle
+teinte 100 100 92
 exterieur
 ambiance petales
 entree place 13 16 haut
 sortie 12 17 jungle_place marche_fruits
 sortie 13 17 jungle_place marche_fruits
-pnj marchande P_HABITANT 12 11 haut parler jg_marchande
+pnj marchande P_HABITANTE 12 11 haut parler jg_marchande
 panneau 12 9 jg_etal
-pnj enfant P_HABITANT 17 13 gauche parler jg_enfant
+pnj enfant P_ENFANT 17 13 gauche parler jg_enfant
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~Al,~~~~~~~~~~~
-~~~~~~~~~~<.,fn<,~~~~~~~~~
-~~~~~~~~,,<,.,,,,f~~~~~~~~
-~~~~~~..a,,,.f.,,,f~~~~~~~
-~~~~~h,,.a,A,,,,,,l,h~~~~~
-~~~~,,,,f,f,,,,,,,,,,,~~~~
-~~~~,,,,,,,,,,l,<,,,,,,<,~
-~~~~.la,,,,,,,,.,,,,,,f,<~
-~~~~,,,,}f,,}:,f}A,,,,,.,~
-~~~~,.,,,,,,::,,,,,,,,,,,~
-~~~,,,,<,,,,::,.,A.,,,,<,~
-~~~,f,,,,,a,::,,,,,,,,n,~~
-~~~A,,<,a,,,::,,,,,,,lf~~~
-~~~,,,,,,,,,::,<,,,n,~~~~~
-~~~~,,.,,,l,==~,l.,~~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~~~,~~~~~~~~~~~
+~~~~~,~~~~<.,,,<,,~~~~~~~~
+~~~~,,,,,,<,f,,,,,,r.,~~~~
+~~,,~~.,,,,,.,,,A,,~~~~~~~
+~~,m~h,m,m,,,,,Ar,,,h~~~~~
+~~~,,,,,m,m,,.,,,,,,,,~~~~
+~~~m,m,m,m,,..,,<,,r,,,<,~
+~~~,m,m,,,m,,,,.,,,,,,f,<~
+~~,m,m,,}f,,},,f},aaaaa.,~
+~~m,m,,,,,m,:,,,,,,,,,,,,~
+~~,m,m,<,m,,:,aaaaaaa,,<,~
+~~~,,,,,,,,,:,,,,,,,,,,,~~
+~~~,,,<,,,r,:a,,,,,aaaaa~~
+~~~~a,,,,,a,:,,<,,,,,,~~~~
+~~~~~,,.,a,,==~,,aaaa~~~~~
+~~~~~~a,,,~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

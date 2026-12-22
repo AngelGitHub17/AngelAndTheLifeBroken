@@ -7,8 +7,8 @@ theme sources
 ambiance poussiere
 entree dehors 8 9 haut
 sortie 8 10 sources_clairefont auberge
-pnj rosine P_HABITANT 8 3 bas evenement sr_rosine_ev
-pnj voyageur P_HABITANT 5 7 gauche parler sr_voyageur
+pnj rosine P_HABITANTE 8 3 bas evenement sr_rosine_ev
+pnj voyageur P_HOMME 5 7 gauche parler sr_voyageur
 panneau 3 4 sr_table_auberge
 coffre auberge_s 14 8 sr_coffre_auberge Eau de source
 

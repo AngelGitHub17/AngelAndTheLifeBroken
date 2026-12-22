@@ -1,8 +1,10 @@
 # Château de Nox — Cellier : 10. Le Cellier
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Cellier ; 10 ; 15
+# sculptée (outils/sculpter.py)
 lieu: Château — Cellier
 theme chateau
+teinte 100 90 96
 ambiance poussiere
 au_chargement nx_arr_cellier
 entree cuisines 10 14 haut

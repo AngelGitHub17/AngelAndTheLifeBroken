@@ -1,0 +1,41 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — La Vasque : 8. Quartier des Marées — La Vasque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — La Vasque ; 14 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; cercle de pierres, verger
+lieu: Geôle d'Obsidienne — Quartier des Marées — La Vasque
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_3 1 10 droite
+sortie 0 9 geole_q1_3 q1_4
+sortie 0 10 geole_q1_3 q1_4
+entree q1_5 26 10 gauche
+sortie 27 9 geole_q1_5 q1_4
+sortie 27 10 geole_q1_5 q1_4
+si source_gesoq14 tuile 26 9 ,
+si source_gesoq14 tuile 26 10 ,
+source gesoq14 16 3 ev_gesoq14
+rencontre 23 16 ge_mix1
+
+== grille
+############################
+############,,,,############
+############,,,,,,##########
+###########f,,f,{,##########
+########,,f,,.,,,,,,########
+#######,.,.,,,,,,,,,,#######
+#####,,,,,f,A,,A,,A,,A,#####
+##,##,,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,A,,A,,A,,A,,,,##
+,,,,,,::::::::::::::::::,,h,
+,::::::,rrrrr,,A,,A,,A,,,,h,
+##,,.,,rr,,,rr,,,,,,,,,.,,##
+##,,.,,r,,,,,r,,,,,,.f,.,,##
+#####,r,,,Z,,,r,,,,,,,,,####
+#####,,,,,,,,r,,,,,,,,,,####
+########,,,,rr,,,,,,##,,,###
+###########rr,,,,#####,,,###
+############,,,,######,,,###
+############a,,,############
+############################

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Entrepôt II : 20. L'Entrepôt II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Entrepôt II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Rouages — Entrepôt II
 theme rouages
+teinte 100 100 90
 exterieur
 ambiance poussiere
 entree ombres_rouages 22 9 gauche

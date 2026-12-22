@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 6 — Flûte, l'embouchure : 24. La Flûte de pierre, l'embouchure
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Flûte, l'embouchure ; 13 ; 17
+# sculptée (outils/sculpter.py) : peigne ; lampions, bassin
 lieu: Canyons Rouges — Flûte, l'embouchure
 theme canyon
+teinte 98 100 100
 exterieur
 ambiance vent
 au_chargement cy_flute_ev
@@ -16,20 +18,20 @@ rencontre 13 6 cy_scorpions
 
 == grille
 ##########################
-##############mZ##########
-###########mmmmrmmm#######
-#########mmmmmmmmmm#######
-######mmmmmmmmmmmmmm######
-#####mmmmmmrmmmmmmmm######
-####mmmmmmmZmmmmmmmmm#####
-####mmmmmmmlmmmmmmmmlmm###
-####mmmmmmmmm::::::::::::,
-###mmmmlmmmm:::::::::::::,
-###mmmmmrmmm::mmlmmmmmmmm#
-##mmmmmlmmmm::mmmmmmrrmmm#
-##mmmmmrrmmm::mlmmmmrZZZm#
-##mmmlmmmmmm::mmmmmmmmm###
-###mmmmmmmmm::mmmmlmmZ####
-############::mmmmmm######
-############::############
+#mmmmmmmmmmmmmmmmmmmmrmmm#
+#mmmm#####mmmlmmlmmlmmmmm#
+#mmm#######mmmmmmmmmmmmmm#
+#mmmm#####mmmmmmmmmmmmmmm#
+#mmmmm###mmmmmmmlmmlmrmmm#
+#mmmm###mmmmmmmmmm###mm###
+#mmmm###mmmmmmmmmm###mm###
+#mmmm###mrl##lmmlm###mm::,
+#lmmm###lmm####mmm###mm::,
+#lmmm###mmm####mmm###mmmm#
+#mmmm###mml####mmm###mmmm#
+#mmmm###mmm####mmmmmmmmmm#
+#mmmm###mmm####mmmmmmmmmm#
+#mmmm###mmm####mmm###mmmm#
+#mmmm###mm##::mmmr###rmmm#
+#mmmm###mm##::##mm###mmmm#
 ############,,############

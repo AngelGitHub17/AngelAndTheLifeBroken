@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Place de Hautegivre : 4. La Place de Hautegivre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Place de Hautegivre ; 15 ; 21
+# sculptée (outils/sculpter.py) : sablier ; champ, haies
 lieu: Glacebrume — Place de Hautegivre
 theme glace
+teinte 100 95 100
 exterieur
 ambiance neige
 au_chargement gl_place_ev
@@ -19,30 +21,30 @@ entree lac_gele 28 11 gauche
 sortie 29 10 glacebrume_lac_gele place
 sortie 29 11 glacebrume_lac_gele place
 panneau 15 10 gl_statue_place
-pnj pipa P_HABITANT 11 13 droite parler gl_pipa
-pnj vieux P_HABITANT 19 9 bas parler gl_vieux
-pnj mere P_HABITANT 9 8 droite parler gl_mere
+pnj pipa P_ENFANT 11 13 droite parler gl_pipa
+pnj vieux P_ANCIEN 19 9 bas parler gl_vieux
+pnj mere P_HABITANTE 9 8 droite parler gl_mere
 
 == grille
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
-~~~~~~~,,.,,,,:=~~~~~~~~~~~~~~
-~~~~~~A,,,<,,,::,,~,,f,,,,~~~~
-~~~~~,h,,,,,,,::,,,,,,,h,,,,~~
-~~~~,,,,,,,a,.::,,,,,,,,,,,,,~
-~~~.,,,,,,,,,,::,,,,,,,,,,,,.~
-~~,,,,,,,,,,,,::,,,,,,,..,,,,~
-~~,,,a,,,,,,f,::,,,,,,.,A,,,,~
-,=:::::::::::::Z::::::::::::=,
-,=::::::::::::::::::::::::::=,
-~~~,,,a,,.,,,,::n,,,,l,,,,,,~~
-~~~~,,<,,.,,,,::,,,,,.,,,,n~~~
-~~~~~,,,,,,,,,::,f,,,,,.,,,~~~
-~~~~~~~,,,f,,f::,,f,n,a,,,~~~~
-~~~~~~~,,,,,,,::,f,,,,h,,~~~~~
-~~~~~~~h,,,.a,::,l,,,,,,~~~~~~
-~~~~~~~~,.,..,::,,,,,~~~~~~~~~
-~~~~~~~~,,,,,,::,,,A~~~~~~~~~~
-~~~~~~~~~,,,a,::,,~~~~~~~~~~~~
+~~,~~~~~~~~~~~==~~~~~~~~~~~,~~
+~~,.~~~~~.,,,,::~~~~~~~~~,,,~~
+~~,,,~,,a,<,,.:~~~~~~~,,,,,A~~
+~~,,f,h,,,,,,a:~~~~~,,,h,,,,~~
+~~,.,,,,,,,::::~~~,,,,,,,,,a~~
+~~,,,,,,,,:::,,,,,,,,,,,,,,,~~
+~~,,,,,,,:::,,,,,.,,,,.,,,,,,~
+~~,,,,,,,::,,,,,,,,,,,,,,,,,,~
+,=,,,,,.,::,,,,Z,,,,,A,,,a,,=,
+,=:::::::::,,,,,,,::::::::::=:
+~~~,,,,,,:::,,,,,.::.f.f.f,,~~
+~~~,a,<,aa::::::::::.f.ff.,~~~
+~~,,,,,,,,,,,,,,::.......f..~~
+~~,,aaaaaaaa,,a:::..f,,,...f~~
+~~,,,,~,,,,,,,,::.ff.,h,.ff.~~
+~~.,a,~h,aaaaaa::~~~,,,,,,,,~~
+~~,,~~~~,,,,,,,::~~~~~~~,a,,~~
+~~~~~~~~aaaa,,,::,~~~~~~~~,,~~
+~~~~~~~~,,,,,,,::,~~~~~~~~~~~~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

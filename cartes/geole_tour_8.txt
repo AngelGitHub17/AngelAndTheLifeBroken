@@ -1,0 +1,39 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Tour — les Yeux jumeaux : 66. La Tour — les Yeux jumeaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Tour — les Yeux jumeaux ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — La Tour — les Yeux jumeaux
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+entree tour_7 14 16 haut
+sortie 13 17 geole_tour_7 tour_8
+sortie 14 17 geole_tour_7 tour_8
+entree tour_9 14 1 bas
+sortie 13 0 geole_tour_9 tour_8
+sortie 14 0 geole_tour_9 tour_8
+oeil 8 13 72 BD-
+oeil 20 9 72 G-D-
+oeil 16 6 72 DB
+oeil 8 6 72 HB
+
+== grille
+#############,,#############
+#############,,#############
+##,,,,,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,,,,,##
+##,###,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,?,,,,,,,?,,,,,rAA,##
+##,,,,,,,,,,,,,,,,,,,,,,A,##
+##,,,,,,,,r###,,,,,r,,,,,,##
+##,,,,,,,,,,,,,,,,,#?,,,,,##
+##,,,,,,,,,,,,,,,,,#,,,,,,##
+##,,,,,,,,,,,,,,,,,#,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,?,,,,,,,rA,###,,,,##
+##,,,,,,,,###,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,,,,,##
+#############,,#############
+#############,,#############

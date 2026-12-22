@@ -29,7 +29,7 @@ examiner 7 12 rf_stele_jardins_ev
 panneau 12 22 rf_reverbere
 coffre jardins_1 2 13 rf_coffre_jardins Champignon doré
 coffre jardins_2 27 2 rf_coffre_jardins_2 Thé d'argent
-pnj jardinier P_HABITANT 20 20 gauche parler rf_jardinier
+pnj jardinier P_HOMME 20 20 gauche parler rf_jardinier
 rencontre 6 18 jardin
 rencontre 22 11 jardin
 rencontre 9 5 ombres

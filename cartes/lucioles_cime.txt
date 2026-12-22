@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 4 — Cime lumineuse : 30. La Cime lumineuse
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Cime lumineuse ; 13 ; 19
+# sculptée (outils/sculpter.py) : archipel ; damier, cercle de pierres
 lieu: Marais des Lucioles — Cime lumineuse
 theme lucioles
+teinte 100 100 99
 exterieur
 ambiance lucioles
 au_chargement lc_cime_ev
 entree arbre 13 14 haut
 examiner 13 5 lc_porte_suivante
-pnj saule P_HABITANT 17 9 gauche parler lc_saule_fin
+pnj saule P_ANCIENNE 17 9 gauche parler lc_saule_fin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~,f,,,,,~~~~~~~~
-~~~~~~~~,nG,,,,,,,,~~~~~~~
-~~~~~~,,.,.,,,,,a,Ar~~~~~~
-~~~~~,.,f,,,,Y,a,,,,~~~~~~
-~~~~~,a,,,,,,,,n,.,,~~~~~~
-~~~~~ar.,,,,,,,.f,,,,~~~~~
-~~~~~,,,,r,,,,,,,,,W,,,~~~
-~~~~W,,,,,,,.,,.,,,,,,,,,~
-~~~~,,,,,,Wa,,,,,,,,,,,,,~
-~~~,G,,.,A,,,,.,,,,,.,,,f~
-~~,,,.,,,.,,,,.,,,f,,.,,,~
-~~,,,,,,,,,,,,,,.,,,,,,,,~
-~~,,,,.f,.,,,,,,,,.,,,,,~~
-~~,,,.f,,,,,,,,,,,r,,,~~~~
-~~~,,.,,,,,,,,n,,,f,~~~~~~
-~~~~~~~~~~~~,,,,W,~~~~~~~~
+~~~~~~~~~~~~~~,,,~~~~~~~~~
+~~~~~~~~~~~~~,..,,~~~~~~~~
+~~~~~~~~~~~~,,,ff,~~~~~~~~
+~~~~~~,m,m,m,Y,,,,~~~~~~~~
+~~~~~~m,m,m,,,,,,~~rrrr~~~
+~~~~~~,m,m,m,~~~~~r,,,rr~~
+~~~~~~m,m,m,~~~~,,,,,,,r~~
+~~~~~~,m,m,m~~~~,,,,Z,,~~~
+~~~~~~m,m,:::~~~,,,,,,~~~~
+~~~~~m,m,m,m:~~~,,r,,,~~~~
+~~~~~,,,,,,,:~~,,,rrrr~~~~
+~~~~~,,,,,,,:::,,,,~~~~~~~
+~~~~~,,,,,r,,::,~~~~~~~~~~
+~~~~~~,,.~~~,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -31,7 +31,8 @@ const char *perso_nom(Personnage p)
 {
     static const char *const N[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior", "Elior",
-        "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant", "Chaos" };
+        "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant", "Chaos", "Léo", "Elior", "Habitante",
+        "Habitant", "Ancien", "Ancienne", "Enfant", "Elior" };
     return (p >= 0 && p < PERSO_NB) ? N[p] : "?";
 }
 
@@ -93,7 +94,9 @@ void equipe_regler(Personnage p, int pv, int pm)
     heros[p].pm = pm < 0 ? 0 : pm > s.pm_max ? s.pm_max : pm;
 }
 
-static int xp_pour(int niveau) { return 8 + niveau * 7; }
+// v0.42 : courbe plus raide (l'ancienne menait au niveau 134 pour un jeu plafonné à 99) ;
+// les ennemis sont réglés sur elle par outils/equilibrer.py
+static int xp_pour(int niveau) { return 10 + niveau * 11 + niveau * niveau * 135 / 100; }
 
 int equipe_xp_suivant(Personnage p) { return xp_pour(heros[p].niveau) - heros[p].xp; }
 
@@ -117,19 +120,31 @@ int equipe_gagner_xp(Personnage p, int xp)
 void equipe_ecrire(FILE *f)
 {
     for (int p = 0; p < PERSO_NB; p++)
-        fprintf(f, "heros %d %d %d %d %d\n", p, heros[p].niveau, heros[p].xp, heros[p].pv,
+        fprintf(f, "heros2 %d %d %d %d %d\n", p, heros[p].niveau, heros[p].xp, heros[p].pv,
                 heros[p].pm);
 }
 
 bool equipe_lire_ligne(const char *ligne)
 {
-    if (strncmp(ligne, "heros ", 6)) return false;
+    if (strncmp(ligne, "heros", 5)) return false;
+    bool ancien = ligne[5] == ' ';
     int p, n, xp, pv, pm;
-    if (sscanf(ligne + 6, "%d %d %d %d %d", &p, &n, &xp, &pv, &pm) == 5 && p >= 0 && p < PERSO_NB) {
-        heros[p].niveau = n < 1 ? 1 : n;
+    if (sscanf(ligne + (ancien ? 6 : 7), "%d %d %d %d %d", &p, &n, &xp, &pv, &pm) == 5 && p >= 0 && p < PERSO_NB) {
+        if (n < 1) n = 1;
+        if (n > 99) n = 99;
+        heros[p].niveau = n;
         heros[p].xp = xp;
         heros[p].pv = pv;
         heros[p].pm = pm;
+        if (ancien) {                  // sauvegarde d'avant la v0.42 : même expérience, nouvelle courbe
+            int total = xp + 8 * (n - 1) + 7 * n * (n - 1) / 2;
+            heros[p].niveau = 1;
+            heros[p].xp = 0;
+            equipe_gagner_xp(p, total);
+            Stats s = equipe_stats(p);
+            heros[p].pv = s.pv_max;
+            heros[p].pm = s.pm_max;
+        }
     }
     return true;
 }

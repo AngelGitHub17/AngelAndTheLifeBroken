@@ -13,7 +13,7 @@ egide b5 7 7 vr_borne_b5
 si egide_b5 tuile 7 7 ?
 provoc sud 7 10 vr_provoc_sud
 si provoc_sud tuile 7 10 ,
-pnj archere P_HABITANT 20 6 bas parler vr_archere
+pnj archere P_HABITANTE 20 6 bas parler vr_archere
 coffre sud1 27 10 vr_coffre_champignon Champignon doré
 rencontre 16 8 assaut
 rencontre 24 9 soldats

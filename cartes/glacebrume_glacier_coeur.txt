@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Cœur du Glacier : 28. Le Cœur du Glacier
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Cœur du Glacier ; 14 ; 21
+# sculptée (outils/sculpter.py) : nef ; double cercle, amphithéâtre
 lieu: Glacebrume — Cœur du Glacier
 theme glace
+teinte 100 98 100
 exterieur
 ambiance poussiere
 au_chargement gl_coeur_ev
@@ -14,24 +16,24 @@ examiner 14 4 gl_coeur_glace_ev
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~mmm~~~~~~~~~~
-~~~~~~~~~~~~~mZmmmmm~~~~~~~~
-~~~~~~~~~~~~mmmmmmmmZ~~~~~~~
-~~~~~~~~~~~mmm{mmmmmZG~~~~~~
-~~~~~~~~~GmmmmmmmmmmmmZm~~~~
-~~~~mZmlmmmmmmmmmmmmmmmm~~~~
-~~mmGmmmmmZmmmmmmmmmmlmGm~~~
-~mmZmlmmmmmmmmmmmmmmlmmmml~~
-~mmmmmmmmmmmmmmmmmmmmmGmmm~~
-~mmmmmmmmmmmmmmmmmmmmmmZmm~~
-~mmmmmmmmmmmm::mmmmmmmmml~~~
-~~mmmGmmmmmlm::mmmmmmlmmm~~~
-~~mlmmmZmmmmm::mmmmmmmmm~~~~
-~~~Gmmmmmmmmm::mmmmGmmml~~~~
-~~~~mmmmmmmmm::mmmmmmmmm~~~~
-~~~~~mmmmmlmm::mmmmmmmmm~~~~
-~~~~~~Gmmmmmm::mmmmmmZmm~~~~
-~~~~~~~~lmmmm::mmmmmmmml~~~~
-~~~~~~~~~~~~~=:mmmmmmmmm~~~~
-~~~~~~~~~~~~~==~mmlmmmm~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~mmmmGmGmGmGm~~~~~~~~
+~~~~~~~~mmmGmmmmmmmG~~~~~~~~
+~~~~~~~~mGGmlm{mlllm~~~~~~~~
+~~~~~~~~mmmlmmmmllml~~~~~~~~
+~~~~~~~~mmmmmlmmmlmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~mmmmmGGGGGmm~~~~~~~~
+~lmlmmmmmmmGGmmmmmGGmmmmmmm~
+~mmmmmmmmmmGmmmmllmGmmmmmmm~
+~lmmmmmmmmGmmmmmmlmmGmmmmml~
+~lmmmmmlmmGmlmmlmmlmGmmmlml~
+~mmmm~~~lmmmmlmmmlmm~~~mmmm~
+~mmmm~~~mmmmmlllllmG~~~mmmm~
+~~~~~~~~mmmmmmmmmmGG~~~~~~~~
+~~~~~~~~mmmmmmmmGGmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~mmmmmmmmmmmm~~~~~~~~
+~~~~~~~~mmm~~=:mmmmm~~~~~~~~
+~~~~~~~~mmm~~==~mmmm~~~~~~~~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

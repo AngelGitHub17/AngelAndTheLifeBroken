@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Pont suspendu : 63. Tours — Le Pont suspendu
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Pont suspendu ; 15 ; 13
+# sculptée (outils/sculpter.py) : zigzag ; -
 lieu: Château — Tours — Pont suspendu
 theme chateau
+teinte 100 100 94
 exterieur
 ambiance poussiere
 au_chargement nx_arr_tour_5
@@ -26,8 +28,8 @@ declencheur 24 6 nx_trappe_tour_5
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-,,,,,,,,,,.,,,,,,.,,,,,,.,,,,,
-,,,,,,,.,,,,,,.,,,,,,.,,,,,,,,
+,,,,,,,,,,,,.,,,,,,,,,,,,,,,,,
+,,,,f,,,,,,,,,,,,,,,,,,,,,,,,,
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 1 — Serre des vents : 21. La Serre des vents
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension1.py.
 # piece: Serre des vents ; 13 ; 10
+# sculptée (outils/sculpter.py) : trefle ; champ, bassin
 lieu: Archipel Suspendu — Serre des vents
 theme archipel
+teinte 95 97 100
 exterieur
 ambiance poussiere
 entree ombres 13 16 haut
@@ -13,24 +15,24 @@ sortie 25 8 dim1_sommet serre
 sortie 25 9 dim1_sommet serre
 panneau 6 6 d1_serre_note
 coffre d1_c_serre 20 12 d1_coffre Plume de vent
-pnj jardiniere P_HABITANT 13 7 bas parler d1_jardiniere
+pnj jardiniere P_HABITANTE 13 7 bas parler d1_jardiniere
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~,,,,,Ap,~~~~~~~
-~~~~,,,,,A,,l,af,,ppA~~~~~
-~~~,,,h,,,,,,,,,,,,,,,a,~~
-~~~,,,,,,,af,,,,,,lf,,,,,~
-~~~l,,,,,,,a,::::::::::::,
-~~~~,,,,App,::::::::::::=,
-~~~~~,A,,p,,::l,,,,,f,,~~~
-~~~~~~,,,,,.::,,la,,,~~~~~
-~~~~~~,,,,,,::a,p,,,c~~~~~
-~~~~~~,pfa,,::,,,,.,~~~~~~
-~~~~~~~~,,.,::,,,,,~~~~~~~
-~~~~~~~~~~~,::,,,,~~~~~~~~
+~~~~~~~~~,,,,,,~~~~~~~~~~~
+~~~~~~~~..ff....~~~~~~~~~~
+~~~~~~~,f.f.f.f.,p,~~~~~~~
+~~~~~,,,f....f..,,pp,~~~~~
+~~~~~,h,f..::::::::::~~,~~
+~~~~~,,,.f.::,,....,:~~,,~
+~~~~~,,,,,,::,,,,,,,::~,,,
+~~~~~~~~,pp::,,,,,,,,:::=:
+~~~~~~~~,p,::,,,,,,,,,,~~~
+~~~~~~~~,,,::,,,,,,,,~,~~~
+~~~~~~,,,,,:::,,p,.,c~~~~~
+~~~~~~,pf,,,::,,,,,,~~~~~~
+~~~~~~~~,,r,::,,A,~~~~~~~~
+~~~~~~~~,,~,:::,~~~~~~~~~~
 ~~~~~~~~~~~~==~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

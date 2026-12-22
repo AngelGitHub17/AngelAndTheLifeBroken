@@ -1,8 +1,10 @@
 # Château de Nox — Cuisines : 9. Les Cuisines
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Cuisines ; 10 ; 13
+# sculptée (outils/sculpter.py) : rotonde ; lampions
 lieu: Château — Cuisines
 theme chateau
+teinte 100 92 96
 ambiance poussiere
 au_chargement nx_arr_cuisines
 entree grande_cour 1 7 droite
@@ -17,15 +19,15 @@ coffre cuisines1 17 11 nx_coffre_datte Datte dorée
 == grille
 #########,,#########
 #########,,#########
-#,,,,,,,,,,,,,,,,,,#
-#,,TTTTTT,,,TTTTT,,#
-#,,,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,,,#
+##,,,,,,,,,,,,,,,,##
+##,TTTTTT,,,TTTTT,##
+#,,,,,,,,,,,,,,,,,##
+#,,,},,},,},,.,,p###
 ,,,,,,,,,,,,,,,,,,,#
-,,,,},,,,,,,,,,,,,,#
-#,,,,,;,,,,,,,,,,,,#
-#,o,,,,,,,,,,,,,,o,#
-#,,,,,,,},,,,,,,,,,#
-#,;,,,,,,,,,,,,,,c,#
-#,,,,,,,,,,,,,,,,,,#
+,,,,,,,,,,,,.,,,,,}#
+#,,,},,},,},..,,,,,#
+#,o,,,,,,,,,,.,,,o,#
+#,,,,,,,,,,,,.,,,,,#
+#,,,},,},,},.,.f,c,#
+#########,,#####,,,#
 ####################

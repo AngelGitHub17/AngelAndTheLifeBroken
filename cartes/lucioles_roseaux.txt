@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Roseaux : 2. Les Roseaux
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Roseaux ; 14 ; 15
+# sculptée (outils/sculpter.py) : etoile ; ruines, portique
 lieu: Marais des Lucioles — Roseaux
 theme lucioles
+teinte 100 97 91
 exterieur
 ambiance lucioles
 entree ponton 1 8 droite
@@ -12,21 +14,22 @@ entree entree_village 26 8 gauche
 sortie 27 7 lucioles_entree_village roseaux
 sortie 27 8 lucioles_entree_village roseaux
 rencontre 20 6 lc_crapauds
+si_pas sv_leo_esprit souvenir leo_esprit 17 6
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,,~~~~~~~~~~~~~
+~~~~~~~~~,,,,,,,,~~~~~~~~~~~
+~~~~~~~~~,rrrr,rr~~~~~~~~~~~
+~~~~~~~~~,r,,,,,r,~,,,~~~,,~
+~~~~~~~~~,,,,,,,r,,,,,~~~,,~
+,==~~~~~~,r,,G,,r,G,,,G~~,,,
+,==::::::::::::::::::::::::,
+~~~,,,,,,,r:,,,,r,,,,,,,,,~~
+~~~~,,..,,rr,~~~r,l,,,l,,~~~
+~~~~~,,,.,,~~~~~~~~,,,,~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~,,,~~~~~~~~~~,~~~~~~~~
-~~~~,,,,,,~~~~~~,,,,,,~~~~~~
-~~~.A,,a,,~~~~~,G,,,,,r,,,,~
-~~~,,,,,,,.,~~,W,,,,,,W,,,,~
-,==:::::f,,,,~,.,,,,:::::::,
-,==::::::::::==::::::::::::,
-~~~,,,,,,,,,,~~~A,.,,,,,,,~~
-~~~,,,,,.,,,~~~~,nG,f,.,,~~~
-~~~,,,,A.,,~~~~~,,,,,,,a,~~~
-~~~,,,a,A,~~~~~~,,,,,,,,~~~~
-~~~~~~~~~~~~~~~~~,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

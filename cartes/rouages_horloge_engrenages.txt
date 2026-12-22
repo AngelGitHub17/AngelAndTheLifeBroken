@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 3 — Grande Horloge, les engrenages : 25. La Grande Horloge — les engrenages
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_rouages.py.
 # piece: Grande Horloge, les engrenages ; 15 ; 15
+# sculptée (outils/sculpter.py) : losange ; amphithéâtre, étoile
 lieu: Rouages — Grande Horloge, les engrenages
 theme rouages
+teinte 100 100 100
 exterieur
 ambiance poussiere
 entree horloge_hall 1 8 droite
@@ -16,18 +18,18 @@ coffre rg_c_engrenages 8 6 rg_coffre Huile de soin
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~mmmGmmmmm~~~~~~~~~
-~~~~~~~~~~lmmmmmmmmlmmA~~~~~~~
-~~~~~~~~mmmmmmGmmmmmmmmm~~~~~~
-~~~~mlmmcmmmmmmmmmmAmmmmlm~~~~
-,=::::::::::::::::::::::::::=,
-,=::::::::::::::::::::::::::=,
-~~mmmmmmmmmmmmmmmmmmmmmmmmmm~~
-~~~mmmmmmmlmmAmmmmAmmmmmmml~~~
-~~~~mmmmmmmmAmAmmmmmGmmmmmm~~~
-~~~~~~mmmmmmm~~AGmmmmmmmmm~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~mlmmmmmmmmmmmmmmmmAmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmmAl~
+~mmm~~~~~~mmmZmZmZmZmm~~~~mmA~
+~mmm~~~~mmmmZmmmmmmmZm~~~~mmA~
+~~~m~~m~mmZZmAAAmAAAmZZm~~m~~~
+~~~mmmmmcmmmAmAAmAAmAmmmmmm~~~
+,=:mmmm:::lmmmAmmmAmmmmmmmm:=,
+,=:mAmmmmmmmmmmmmmmmmmmmmmm:=,
+~~mmmmmmmmmmmmmmZmmmmmmmmmmm~~
+~~~m~~mlmmmmZmmmmmmmmmmm~~m~~~
+~mAm~~~~mmmmmmmmmmmmmm~~~~mmm~
+~mmm~~~~~~mmmmmmmmmmmm~~~~mmm~
+~mmmmmmAmlmmmmlmmmmmmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmmmmmmmm~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 2 — Glacier, la grande salle : 24. Le Glacier — la grande salle
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_glacebrume.py.
 # piece: Glacier, la grande salle ; 13 ; 19
+# sculptée (outils/sculpter.py) : croix ; cercle de pierres, quinconce
 lieu: Glacebrume — Glacier, la grande salle
 theme glace
+teinte 100 97 96
 exterieur
 ambiance poussiere
 au_chargement gl_glacier_ev
@@ -16,22 +18,22 @@ rencontre 13 6 gl_givrelins
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~mm~~~~~~~~~~~~~~~
-~~~~~~~mmZmmm~~~~~~~~~~~~~
-~~~~~~Zmmmmmmmm~~~~~~~~~~~
-~~~~~GmmmmmmGmmZmm~~~~~~~~
-~~~~~mZmmZmmmmmmmmmmmm~~~~
-~~~~~GmmmmlmmmmmZmmmmmm~~~
-~~~~~mmmmmmGmmmmGmmmmmmZ~~
-~~~~mmmmmmmmmmmmmmmmmmmm~~
-~~~~mmmZmZmmm::::::::::::,
-~~~mmmmmmmmm:::::::::::::,
-~~~mmmmmlmmm::mmmmmmmmmmm~
-~~~mmmmmmmmm::mmmmmmmmmGm~
-~~~lmmmmmlmm::mmmmmmmmmmm~
-~~~~mmmmmmmm::mGmmmmmmmmm~
-~~~~~mmmmmmm::mZmmmmmGm~~~
-~~~~~~mmmmmm::mmm~~~~~~~~~
-~~~~~~mmmmmm::m~~~~~~~~~~~
-~~~~~~~mmlmm::~~~~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~lmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~mmGmGmGmGmGmmmmmmmmmmmm~~
+~mmmmmmmmmmmmGGGmmmmmmmm~~
+~mmGmGmGmGmGmmmGGmmmmmm::,
+~mmmmmmmmmmmmmmmGmmmmmm::,
+~mmGmGmGmGmmmGmmmGmmmmmmm~
+~mmmmmmmmmGmmmmmGmmmmmmmm~
+~~~~~~~~~mGGmmmGG~~~~~~~~~
+~~~~~~~~~mmGGGGGm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmmmmmmm~~~~~~~~~
+~~~~~~~~~mmm::m~m~~~~~~~~~
+~~~~~~~~~lmm::~~m~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

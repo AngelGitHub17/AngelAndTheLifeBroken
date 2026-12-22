@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Sous la table : 3. Sous la table
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Sous la table ; 13 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; trois bassins, bassin
 lieu: Pays Géant — Sous la table
 theme geant
+teinte 92 100 96
 exterieur
 ambiance poussiere
 au_chargement d4_pepin_ev
@@ -12,26 +14,26 @@ sortie 0 10 dim4_plinthe sous_table
 entree placard 13 18 haut
 sortie 12 19 dim4_placard sous_table
 sortie 13 19 dim4_placard sous_table
-pnj pepin P_HABITANT 16 9 bas parler d4_pepin_parle
+pnj pepin P_ENFANT 16 9 bas parler d4_pepin_parle
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~mmmmmmmmmmmmmm~~~~~~~~
-~~~mmmmmmmmmmmmmmmmm~~~~~~
-~~~mmmmmmmmmmmmmmmmmmm~~~~
-~~~mmmmmmmmmmmmmmmmmmmm~~~
-~~~mmmmmmmmmmmmmmmmmmmmm~~
-~~~~mmmmmmmmmmmmmmmmmmmmm~
-,===::::::::::mmmmmmmmmmm~
-,===::::::::::mmmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmmmm~~
-~~~~mmmmmmmm::mmmmmmm~~~~~
-~~~~mmmmmmmm::mmmmm~~~~~~~
-~~~~~~mmmmmm::mmmm~~~~~~~~
-~~~~~~~mmmmm::mmmm~~~~~~~~
-~~~~~~~~~~mm::mmm~~~~~~~~~
+~~~~~~~~~~~mmmm~~~~~~~~~~~
+~~~~~~~~~~~mmmm~~~~~~~~~~~
+~~~~~~~~~~mmmmmm~~~~~~~~~~
+~~~~~~~~mmmmmmmmmm~~~~~~~~
+~~~~~~mmmmmmmm~~~mmm~~~~~~
+~~~~~mmmmmmmm~~~~~mmm~~~~~
+~~~~m~~~mmmmmm~~~mmmmm~~~~
+~~~m~~~~~mmmmmmmmmmmmmmmm~
+,==mm~~~mmmmmmmmmmmmmmmmm~
+,==mmmmmmmmm~~~mmmmmmmmmm~
+~~~mmmmmmmm~~~~~mmmmmmmmm~
+~~~mm~~~mmmm~~~mmmmmmm~~~~
+~~~m~~~~~mmmmmmmmmmmm~~~~~
+~~~~~~~~~~mmmmmmmmmm~~~~~~
+~~~~~~~~~mmmmmmmmm~~~~~~~~
+~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~mmmmmm::mm~~~~~~~~~~
+~~~~~~~~mmmm::mm~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

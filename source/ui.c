@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <time.h>
 #include "ui.h"
+#include "carte.h"
 
 #define VUE_FACE_PORTRAIT 0  // image de face, immobile
 
@@ -289,7 +290,43 @@ void ui_jauge(Surface *s, int x, int y, int w, int h, int val, int max)
 // ---------------------------------------------------------------------------
 // Noms des personnages (pour afficher le bon portrait dans les dialogues)
 // ---------------------------------------------------------------------------
+// v0.42 : le visage d'un habitant d'après son nom (outils/habitants.py lit ces listes pour les cartes)
+static const char *const H_ENFANT = "|Petit |Petite |Enfant|Lisette|Milo|Pépin|Garçon|Fillette|Tipo|Tidi|Pipa|Lise|Plume|Bouton|Apprenti|Chat des|";
+static const char *const H_ANCIEN = "|Vieil|Vieux|Bourdon|Odo|Ozias|Barnabé|Sélim|Veilleur Ambroise|Maître Corentin|Conteur|Astronome|Azur|Ermite de|";
+static const char *const H_ANCIENNE = "|Vieille|Doyenne|Mère Saule|Mère Ondine|Myrtha|Ysolde|Ermite Sélène|Mabel|Bobine|Meunière Aude|";
+static const char *const H_FEMME = "|Habitante|Ventoise|Nahia|Amaya|Maëva|Marchande|Opaline|Gardienne|Mira|Chasseuse|Soigneuse|Tisseuse|Cristelle|Lyse|Lumen|Aëlle|Agathe|Archère|Armurière|Bibliothécaire|Capitaine|Guetteuse|Guérisseuse|Jardinière|Mère de|Passante|Réfugiée|Soldate|Tisserande|Voyageuse|Zahra|Ombeline|Aubergiste Hortense|Aubergiste Rosine|Fermière|Zélie|Maîtresse|Lucie|Veilleuse|Prospectrice|Clémence|Pêcheuse|Miroitière|Cliente|Bergère|Sourcière|Forgeronne|Herboriste|Nour|";
+static const char *const H_HOMME = "|Marchand|Gardien du phare|Pêcheur|Aubergiste|Client|Garde|Meunier|Guérisseur|Sourcier|Voyageur|Kalo|Oren|Calen|Garen|Père|Berger|Veilleur|Horloger|Jardinier|Forgeron|Fondeur|Mineur|Maître|Gédéon|Guetteur|Instructeur|Porteur|Potier|Sergent|Soldat|Tavernier|Chamelier|Crieur|Maçon|Passeur|Allumeur|Musicien|Peintre|Baigneur|Éclaireur|Voisin|Réfugié|Poète|";
+
+static bool dans_liste(const char *liste, const char *nom)
+{
+    // vrai si l'un des mots de la liste est le début du nom
+    for (const char *p = liste + 1; *p; ) {
+        const char *f = strchr(p, '|');
+        int l = f - p;
+        if (l && !strncmp(p, nom, l)) return true;
+        p = f + 1;
+    }
+    return false;
+}
+
+static int perso_du_nom(const char *nom);
+
 int ui_perso_par_nom(const char *nom)
+{
+    if (!strcmp(nom, "Léo (frère)") || !strcmp(nom, "Voix de Léo")) return P_LEO_FRERE;
+    int p = perso_du_nom(nom);
+    if (p == P_ELIOR && drapeau("elior_oeil")) return P_ELIOR_OEIL;
+    if (p == P_ELIOR && drapeau("elior_blesse")) return P_ELIOR_BLESSE;       // v0.43 : fin du chapitre 3
+    if (p != P_HABITANT) return p;
+    if (dans_liste(H_ENFANT, nom)) return P_ENFANT;
+    if (dans_liste(H_ANCIENNE, nom)) return P_ANCIENNE;
+    if (dans_liste(H_ANCIEN, nom)) return P_ANCIEN;
+    if (dans_liste(H_FEMME, nom)) return P_HABITANTE;
+    if (dans_liste(H_HOMME, nom)) return P_HOMME;
+    return p;
+}
+
+static int perso_du_nom(const char *nom)
 {
     static const struct { const char *nom; Personnage p; } T[] = {
         { "Xavier", P_XAVIER }, { "Kaël", P_KAEL }, { "Léo", P_LEO },

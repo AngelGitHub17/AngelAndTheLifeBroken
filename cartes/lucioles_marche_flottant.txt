@@ -1,33 +1,35 @@
 # Chapitre 3 — Monde 4 — Marché flottant : 6. Le Marché flottant
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Marché flottant ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; damier, alignements
 lieu: Marais des Lucioles — Marché flottant
 theme lucioles
+teinte 97 100 99
 exterieur
 ambiance lucioles
 entree place 13 16 haut
 sortie 12 17 lucioles_place marche_flottant
 sortie 13 17 lucioles_place marche_flottant
-pnj marchande P_HABITANT 12 11 haut parler lc_marchande
+pnj marchande P_HABITANTE 12 11 haut parler lc_marchande
 panneau 12 9 lc_etal
-pnj enfant P_HABITANT 17 13 gauche parler lc_enfant
+pnj enfant P_ENFANT 17 13 gauche parler lc_enfant
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~,ln,.~~~~~~~~~~~~~
-~~~~~~,n,,,,,,,~~~~~~~~~~~
-~~~~~,,,,,f,,,<<,~~~~~~~~~
-~~~~,h,,,,,,a,,,,,,,h,,.~~
-~~~,,,,,,,,,,.,,,,,,,,,,n~
-~~~<,,,,,,,,,,A,,l,,,,,f,~
-~~~l,,,a,,l,,,,f,,,,,,,,,~
-~~~,a,,,},,,}:n,},A,,,,,,~
-~~~~,,,,,,,,::,,,,,.,...~~
-~~~~~,,,,,,,::,,,,,.A,la~~
-~~~~~a,,..,,::.,,,,,,,,~~~
-~~~~~,,,,<,,::,,,,,,n,~~~~
-~~~~~,,,,,,,::,,,,,,~~~~~~
-~~~~~~,,,,,,::,n~~~~~~~~~~
-~~~~~~~,A.,,::~~~~~~~~~~~~
+~~~~~,~~~,,,~~~,,,~~~~~~~~
+~~~~,,,,,,,,,,,~~,,,,,~~~~
+~~,,~,,,a.,a.,<<,,,~~~,~~~
+~~,,,h,.rra,a,,,,.,,h,,~~~
+~~~,,,,,,,,,,,,,,,,,,,,,~~
+~~~<,,W,W,W,,,,,m,m,m,m,~~
+~~~,,,,,,,,,:::f,,,m,m,m~~
+~~,,,,,,},,,}::,},m,m,m~~~
+~~W,W,W,,,W,,::,,,,m,m,~~~
+~~,,,,,,,,,,,::,m,m,m,m~~~
+~~~.,.,,..,,,::m,,,m,m,m~~
+~~~aa.,.,<,,.::,,,,,m,m,~~
+~~~,,,,,,,,,,::,,,,,,,~~~~
+~~~~,,a,,,,,,::,~~a,,~~~~~
+~~~~~A,,,,,,,:~~~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,32 @@
+# Chapitre 3 — Geôle d'Obsidienne — La Chambre de Léo : 70. La Chambre de Léo
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: La Chambre de Léo ; 9 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; amphithéâtre
+lieu: Geôle d'Obsidienne — La Chambre de Léo
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 104 88 112
+au_chargement ge_leo_ev
+entree tour_11 9 14 haut
+sortie 8 15 geole_tour_11 tour_12
+sortie 9 15 geole_tour_11 tour_12
+si_pas geo_leo pnj leo P_LEO_FRERE 9 6 bas evenement ge_leo_ev
+
+== grille
+##################
+##############,,,#
+##############,,,#
+##############,,.#
+#,rr,aaa,aaa,rr,,#
+#,,,a,aa,,,,a,,,,#
+########,:,###,,,#
+########,:,###,,,#
+#,,,,,,,n:,,,,,,,#
+#,,,,,,,,:,,,,,,,#
+#,,,#####:,#######
+#,,,#####:,#######
+#,,,ff.,,:,,.f,,,#
+#,,,.f,,,:,,.,,,.#
+#A,,,,##,:##,,,,,#
+########,,########

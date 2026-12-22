@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Racines — La Cellule envahie : 49. Quartier des Racines — La Cellule envahie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Racines — La Cellule envahie ; 8 ; 13
+# sculptée (outils/sculpter.py) : galerie ; portique
+lieu: Geôle d'Obsidienne — Quartier des Racines — La Cellule envahie
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 84 110 90
+entree q5_5 8 12 haut
+sortie 7 13 geole_q5_5 q5_9
+sortie 8 13 geole_q5_5 q5_9
+coffre ge_q5 11 9 ge_coffre Vivres des nomades
+panneau 5 7 ge_cellule
+
+== grille
+################
+#,,A,A,a,,,A,,,#
+#,,,,,,,,,,,,,,#
+#,,.,,,,,n,,,n,#
+#,,,########,,,#
+#A,,########,,,#
+#,.,,::,,l##,l,#
+#,f.,G:,,,##,,,#
+#.,.,,:###,,,,.#
+#,....:###,c,f,#
+#,,,..:::,,,,,,#
+#a,.,,,,:,,,,,,#
+#,,,.##,:##aa,,#
+#######,,#######

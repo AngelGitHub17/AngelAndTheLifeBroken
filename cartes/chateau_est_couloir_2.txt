@@ -1,8 +1,10 @@
 # Château de Nox — Aile est — Couloir 2 : 33. Aile est — Couloir 2
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Aile est — Couloir 2 ; 12 ; 11
+# sculptée (outils/sculpter.py) : croix ; éboulis
 lieu: Château — Aile est — Couloir 2
 theme chateau
+teinte 90 100 100
 ambiance poussiere
 au_chargement nx_arr_est_couloir_2
 entree est_couloir_1 1 6 droite
@@ -19,13 +21,13 @@ coffre est_c2 21 9 nx_coffre_champignon Champignon doré
 == grille
 ###########,,###########
 ###########,,###########
-#,,|,,,+|,,,,|,,+,|,,,,#
-#,,,,,,+,,,,,,,,+,,,,,,#
-#,,,,,,+,,,,,,,,+,,,,,,#
-,,,,,,,+,,,,,,,,+,,,,,,,
-,,,,,,,+,,,,,,,,+,,,,,,,
-#,,,,,,+,,,,},,,+,,,},,#
-#,,p,p,+,,,,,,,,+,,,,,,#
-#,,,,,,+,,,,,,,,+,,,,c,#
-#,,,,,,+,,,,,,,,+,,,,,,#
+#,,|,#,+|,,,,|,,+,|,,,,#
+#,,,,#,+,,,,,,,,+,,,#,,#
+#,,,;,,+,,,,,,,,+,,,,,,#
+,,,,,,,+,,;,,,,,+,,,,,,,
+,,,,,,,+,.;;,,,,+,.,,,,,
+#,,,f,,+,,,.,,,,+,,,,,,#
+#,,,ff,+,.,,.;,,+,,.,,,#
+#,.,,,,+,,,,,,,,+,##,c,#
+#,,,,,,+,,.,,.,,+,##,,,#
 ########################

@@ -1,33 +1,35 @@
 # Chapitre 2 — Dimension 3 — Tente de l'Astronome : 8. La Tente de l'Astronome
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension3.py.
 # piece: Tente de l'Astronome ; 13 ; 17
+# sculptée (outils/sculpter.py) : sablier ; double cercle, verger
 lieu: Désert des Étoiles — Tente de l'Astronome
 theme etoiles
+teinte 100 95 95
 exterieur
 ambiance poussiere
 au_chargement d3_azur_ev
 entree oasis_entree 13 16 haut
 sortie 12 17 dim3_oasis_entree astronome
 sortie 13 17 dim3_oasis_entree astronome
-pnj azur P_HABITANT 13 8 bas parler d3_azur_parle
+pnj azur P_ANCIEN 13 8 bas parler d3_azur_parle
 panneau 10 6 d3_telescope
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~.A,,,,.,,,n,n,~~~
-~~~~~~.,a,,,,h,,,,,,,,,~~~
-~~~~~l,,A,,,,,,,,,,,,,,,~~
-~~~~,,,,,,G,,,,.n,,,,.,~~~
-~~,.p,,,,,,,,,,.,f,,,.,~~~
-~.A,,,,f,p,,,,,,.,,,,,,~~~
-~,,,,,,,,a,f::,,,,,,,,,~~~
-~,,,,,,,,,,,::,,pf,,,,,~~~
-~~,,,,.,,,,,::.,,,,a,,.~~~
-~~~~,,,,,,,,::,,,,,n,,,~~~
-~~~~~~~f.A,,::,,,,n,,,,~~~
-~~~~~~~~~,,,::,,,,,,,,~~~~
-~~~~~~~~~~,,::,,,,f,~~~~~~
-~~~~~~~~~~~,::,,,,~~~~~~~~
+~~,,~~~~~~~~~~~~~~~~~~~A~~
+~~,,,,~~~~~~,,,~~~~~,,,a~~
+~~,,.,,a~~~~,h,~~~AAA,,,~~
+~~,,,.,,a,,,,,,,,,,,,AA,~~
+~~.,f,,,,,G,,,,,aaa,,,A,~~
+~~,,,,,,,,,,,,,,a,,,,,,A~~
+~~,,,A,,A,,A,,,a,,l,,a,A~~
+~~,,,,,,,,,,,::::,,,a,,A~~
+~~,,,A,,A,,A,:A,aaaaa,A,~~
+~~,,,,,,,,,,,:AA,,,,,AA,~~
+~~,,,A,,A,,A,:~~AAAAA,,,~~
+~~,,,,,,~~,,,:~~~~,,,,,,~~
+~~,,,~~~~~,,,:~~~~~~~,,,~~
+~~,~~~~~~~,,,:,,~~~~~~~,~~
+~~~~~~~~~~~,,:,,~~~~~~~~~~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

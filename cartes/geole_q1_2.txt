@@ -1,0 +1,37 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — L'Écluse : 6. Quartier des Marées — L'Écluse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — L'Écluse ; 10 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier des Marées — L'Écluse
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_1 10 14 haut
+sortie 9 15 geole_q1_1 q1_2
+sortie 10 15 geole_q1_1 q1_2
+entree q1_3 18 8 gauche
+sortie 19 7 geole_q1_3 q1_2
+sortie 19 8 geole_q1_3 q1_2
+si plaques_ge1 tuile 18 7 ,
+si plaques_ge1 tuile 18 8 ,
+plaques ge1 ge_plq_ge1
+panneau 17 7 ge_blocs_note
+
+== grille
+####################
+####################
+##,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,A#,,,,##
+##,,,,9,,,,,#,,,,,##
+##,,AA,,,,,,#,,,,,##
+##,,,,A,,,,,,,,,,,##
+##,,,,,,,,,,,A#,,<h,
+##,,,,,,AA,,,,,,,,h,
+##,,,,,,,,0,0,,,r,##
+##,,,9,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,Ar##
+##,,,##,,,,,,,,,,,##
+##,,,r,,,,,,,,,,,,##
+#########,,#########
+#########,,#########

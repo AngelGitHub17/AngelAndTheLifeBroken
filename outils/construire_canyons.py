@@ -433,7 +433,13 @@ fin_cinematique
 dialogue cy_geole_2
 drapeau vu_cy_crete
 sauvegarder""")
-ev("== cy_porte_suivante\ndialogue cy_porte_suivante")
+ev("""== cy_porte_suivante
+dialogue cy_porte_suivante
+choix cy_geo 1 Entrer dans la Geôle|Pas encore
+arreter_si_pas choix_cy_geo
+flash
+secousse 12
+aller geole_parvis machine""")
 
 if __name__ == "__main__":
     import monde

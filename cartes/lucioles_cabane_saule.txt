@@ -1,34 +1,36 @@
 # Chapitre 3 — Monde 4 — Cabane de Mère Saule : 7. La Cabane de Mère Saule
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Cabane de Mère Saule ; 12 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; éboulis, cercle de pierres
 lieu: Marais des Lucioles — Cabane de Mère Saule
 theme lucioles
+teinte 100 94 92
 exterieur
 ambiance lucioles
 au_chargement lc_saule_ev
 entree quartier_pecheurs 12 16 haut
 sortie 11 17 lucioles_quartier_pecheurs cabane_saule
 sortie 12 17 lucioles_quartier_pecheurs cabane_saule
-pnj saule P_HABITANT 12 8 bas parler lc_saule_parle
-pnj grenouille P_HABITANT 14 10 gauche parler lc_tipo
+pnj saule P_ANCIENNE 12 8 bas parler lc_saule_parle
+pnj grenouille P_ENFANT 14 10 gauche parler lc_tipo
 panneau 15 7 lc_herbes
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~mmmmmmm~~mmmm~~~~~~~
-~~~mmmmmmmmmhmmmmmmm~~~~
-~~~mmmmmmmmmmmmmmmmmm~~~
-~~~mmmmmmmmmmmmmmmmmmm~~
-~~~mmmmmm}mmmmmGmmmmmmm~
-~~~~mmmmmmmmmmmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmmmmm~
-~~~~mmmmmmm::mmmmmmm~~~~
-~~~~mmmmmmm::mmmmm~~~~~~
-~~~~~~mmmmm::mmmm~~~~~~~
-~~~~~~~mmmm::mmmm~~~~~~~
-~~~~~~~~~mm::mmm~~~~~~~~
+~mmmmmmmmlmlllmmmmmmmmm~
+~mmmmmmmmmmmmmmmmmmmmmm~
+~mmmlmmmmmm~~mmGGGGGmmm~
+~mmmmmmmmmmmhmGGmmmGGmm~
+~mmGmmmmmmmmmmmmmmmmGmm~
+~mmmmmmmmmmmmmmmmGmmmGm~
+~mGmmmmmm}mmmmmGmmmmGmm~
+~mmmmmmmmmmmmmmmmmmGGmm~
+~mmmmmGmmGmmmmmmGGGGmmm~
+~mmmmmmmmmmmmmmmmmmmmmm~
+~~~~~mmmmGGmmmmmmmm~~~~~
+~~~~~mmmmmmmmmmmmmm~~~~~
+~~~~~mmmmmmmGmmmmmm~~~~~
+~mmlmmmmmmmmmmmmmmmmmmm~
+~mmmmlmmmmm::mmmmmmmmmm~
+~mmmllmmmmm::mmmllmmmmm~
 ~~~~~~~~~~~,,~~~~~~~~~~~

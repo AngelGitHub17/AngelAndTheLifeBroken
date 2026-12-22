@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — La Cellule inondée : 13. Quartier des Marées — La Cellule inondée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — La Cellule inondée ; 8 ; 13
+# sculptée (outils/sculpter.py) : colonnade ; trois bassins
+lieu: Geôle d'Obsidienne — Quartier des Marées — La Cellule inondée
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_3 8 12 haut
+sortie 7 13 geole_q1_3 q1_9
+sortie 8 13 geole_q1_3 q1_9
+coffre ge_q1 5 9 ge_coffre Vivres des nomades
+panneau 12 4 ge_cellule
+
+== grille
+################
+#,,,,,aa,,,,,,,#
+#,,,,,,,,,,###,#
+#,,,,,,,.,#,,,,#
+#,###,,,,,,,G,,#
+#,####,,:,,,,,,#
+#,###,,,:,,,,###
+#,,,,,,,:###,###
+#,,,,,,,:####,.#
+#,,,,c,,:###,,,#
+#,,,,,,,:,,,,,,#
+#,,,,,,,:,,,,,,#
+#,.,,##,:##,,,,#
+#######,,#######

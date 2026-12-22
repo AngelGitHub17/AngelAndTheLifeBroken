@@ -13,9 +13,10 @@ entree tour_guet 22 5 bas
 sortie 22 4 remparts_tour_guet dehors
 brasero guet1 5 5 vr_feu_guet
 si brasero_guet1 tuile 5 5 >
-pnj guetteur_o P_HABITANT 12 6 bas parler vr_guetteur_ouest
+pnj guetteur_o P_HOMME 12 6 bas parler vr_guetteur_ouest
 coffre ronde1 27 11 vr_coffre_bouillon Bouillon de pluie
 rencontre 18 9 corbeaux_guet
+si_pas sv_elior_absorber souvenir elior_absorber 26 5
 
 == grille
 ##############################

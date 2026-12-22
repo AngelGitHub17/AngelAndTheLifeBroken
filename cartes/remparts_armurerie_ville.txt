@@ -6,7 +6,7 @@ theme remparts
 ambiance poussiere
 entree dehors 8 9 haut
 sortie 8 10 remparts_ville_haute armurerie_ville
-pnj armuriere P_HABITANT 8 4 bas parler vr_armuriere
+pnj armuriere P_HABITANTE 8 4 bas parler vr_armuriere
 panneau 3 3 vr_ratelier
 coffre armu1 14 8 vr_coffre_pain Pain de forgeron
 

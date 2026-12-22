@@ -36,6 +36,7 @@ coffre ponts_3 17 18 fb_coffre_ponts_3 Champignon doré
 rencontre 4 13 cendres
 rencontre 15 5 braises
 rencontre 26 13 salamandres
+si_pas sv_soren_famille souvenir soren_famille 6 14
 
 == grille
 ##############################

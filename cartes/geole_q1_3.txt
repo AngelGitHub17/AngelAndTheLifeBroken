@@ -1,0 +1,42 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Marées — La Galerie mouillée : 7. Quartier des Marées — La Galerie mouillée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Marées — La Galerie mouillée ; 13 ; 19
+# sculptée (outils/sculpter.py) : octogone ; spirale, place ronde
+lieu: Geôle d'Obsidienne — Quartier des Marées — La Galerie mouillée
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 80 96 112
+entree q1_2 1 10 droite
+sortie 0 9 geole_q1_2 q1_3
+sortie 0 10 geole_q1_2 q1_3
+entree q1_4 24 10 gauche
+sortie 25 9 geole_q1_4 q1_3
+sortie 25 10 geole_q1_4 q1_3
+entree q1_9 13 1 bas
+sortie 12 0 geole_q1_9 q1_3
+sortie 13 0 geole_q1_9 q1_3
+rencontre 19 14 ge_verrous
+rencontre 10 5 ge_guetteurs
+
+== grille
+############,,############
+#########,##,:##,#########
+########,,,,,::,A,########
+######,,,,,,,::,,,mm######
+#####,.,,,,,,::,,mmmm#####
+####,,f,,,,,,::,mmmmmm####
+##,,,,,,,,,,,::mmmmammmm##
+##,a,,,a,f,,,::,mmmmmmm,##
+##,,,,,,,,,l,::,,mmmmm,,##
+,,,,,la,a,,,,::.,,mmm,,,,,
+,:::::::::::::::::::::::::
+##,,a,,,,a,,,,,.,,,,,,,,##
+##,,,a,,,,,,a,r.,,,,,,,,##
+##,a,,,,a,,,,,,,,.,,,,,,##
+##,,,l,,,,,,,,,,,,,,,,####
+####,,,,,,,,r,,,,,,,,#####
+######,,,a,,.,,,,,,,######
+########,,,,,,,,,,########
+#########,,,,,,,,#########
+##########################

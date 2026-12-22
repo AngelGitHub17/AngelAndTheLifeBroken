@@ -1,0 +1,38 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — Le Deuxième Regard : 18. Quartier du Givre — Le Deuxième Regard
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — Le Deuxième Regard ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Geôle d'Obsidienne — Quartier du Givre — Le Deuxième Regard
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+entree q2_4 22 9 gauche
+sortie 23 8 geole_q2_4 q2_5
+sortie 23 9 geole_q2_4 q2_5
+entree q2_6 12 16 haut
+sortie 11 17 geole_q2_6 q2_5
+sortie 12 17 geole_q2_6 q2_5
+oeil 13 5 72 HB
+oeil 7 9 72 G-D-
+oeil 18 12 72 HBG
+
+== grille
+########################
+########################
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,rr,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,?,,,,,,,,##
+##,,,,,,,,,,,,,,,,,,,,##
+##,,,,,,,,,,,,,,,,,A,,##
+##,,,,,,###,,,,,,,,,,,,,
+##,r,,,?,,,,,#,,,,r,,,,,
+##,r,,,,,,,,,#,,,,r,,,##
+##,,,,A,,,,,,#,,,,,,,,##
+##,,,,A,#,,,,,,,,,?,,,##
+##,,,,,,#,,,,,,,,,,,,,##
+##,,,,r,#,AA,,,,,,,,,,##
+##,,,,A,,,,,,,,,,,,,,,##
+###########,,###########
+###########,,###########

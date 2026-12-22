@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 2 — Chemin des prismes II : 18. Le Chemin des prismes II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension2.py.
 # piece: Chemin des prismes II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Forêt de Verre — Chemin des prismes II
 theme verre
+teinte 95 96 100
 exterieur
 ambiance poussiere
 entree prismes_1 1 9 droite

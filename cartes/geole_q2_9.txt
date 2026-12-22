@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier du Givre — La Cellule au givre : 22. Quartier du Givre — La Cellule au givre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier du Givre — La Cellule au givre ; 8 ; 13
+# sculptée (outils/sculpter.py) : losange ; quinconce
+lieu: Geôle d'Obsidienne — Quartier du Givre — La Cellule au givre
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 94 106 114
+entree q2_3 8 12 haut
+sortie 7 13 geole_q2_3 q2_9
+sortie 8 13 geole_q2_3 q2_9
+coffre ge_q2 4 5 ge_coffre Vivres des nomades
+panneau 10 5 ge_cellule
+
+== grille
+################
+#,f..,.,a,,,,,,#
+#,,,,,,,,,,,,,,#
+#,r,a,r,a,r,,,,#
+#,,,,,,,,,,,,,,#
+#,a,c,a,r,G,,,,#
+#,,,,,,,,,,,,,,#
+#,r,a,r,a,r,,,,#
+#,,,,,,,,,,,,,,#
+#,,,,,:::,,,,,,#
+#,,,,,,,:,,,,,a#
+#f,.,,,,:,,a,,A#
+#,.,.##,:##,a,.#
+#######,,#######

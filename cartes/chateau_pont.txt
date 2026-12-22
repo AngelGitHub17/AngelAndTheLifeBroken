@@ -1,8 +1,10 @@
 # Château de Nox — Pont des Ombres : 3. Le Pont des Ombres
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Pont des Ombres ; 8 ; 27
+# sculptée (outils/sculpter.py) : galerie ; -
 lieu: Château — Pont des Ombres
 theme chateau
+teinte 99 92 100
 exterieur
 ambiance poussiere
 au_chargement nx_arr_pont
@@ -31,21 +33,21 @@ rencontre 7 4 ailes
 ~~~~~~,|,,~~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~|,,,,|~~~~~
-~~~~~~..,,~~~~~~
+~~~~~~.,,,~~~~~~
+~~~~~~,,,~~~~~~~
+~~~~~~,,,,~~~~~~
+~~~~~|,,,,|~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~~,,,,~~~~~~
-~~~~~|,,;,|~~~~~
-~~~~~~,,,,~~~~~~
-~~~~~~,,..~~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~|,,|,|~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~~,,,,~~~~~~
-~~~~~~..,,~~~~~~
+~~~~~~.,,,~~~~~~
 ~~~~~|,,,,|~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~~,,,,~~~~~~
-~~~~~~,,..~~~~~~
+~~~~~~,,,.~~~~~~
 ~~~~~|,,,,|~~~~~
 ~~~~~~,,,,~~~~~~
 ~~~~~~,,,,~~~~~~

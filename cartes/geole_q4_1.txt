@@ -1,0 +1,36 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Lueurs — L'Allée des lueurs : 32. Quartier des Lueurs — L'Allée des lueurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Lueurs — L'Allée des lueurs ; 12 ; 15
+# sculptée (outils/sculpter.py) : croix ; alignements, bosquet
+lieu: Geôle d'Obsidienne — Quartier des Lueurs — L'Allée des lueurs
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 92 112 82
+au_chargement ev_ge_q4
+entree hall 1 8 droite
+sortie 0 7 geole_hall q4_1
+sortie 0 8 geole_hall q4_1
+entree q4_2 12 14 haut
+sortie 11 15 geole_q4_2 q4_1
+sortie 12 15 geole_q4_2 q4_1
+rencontre 20 8 ge_mix3
+rencontre 3 12 ge_spectres
+
+== grille
+########################
+########,,,,,,,,########
+########,,,A,,,,########
+########A,a,A,A,########
+########,a,A,,,a########
+##,#####,,,,,,,,########
+##,,,,,Z,Z,Z,Z,Z,A,,,,.#
+,,,,,,,,:::::::,,,,,,,,#
+,:::::::::,,::,,,,,,,,,#
+##,,,,,Z,Z,Z::,Z,a,,,,,#
+##,,,,,,,,,,::,,########
+##,,,,,,,,,,::,,########
+#,,,,,,,,,,,::,A########
+#,,,,###,,,,::,,########
+#,,,####A##,:##,########
+###########,,###########

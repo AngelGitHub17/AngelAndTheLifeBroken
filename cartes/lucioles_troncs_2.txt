@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Troncs flottants II : 20. Les Troncs flottants II
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Troncs flottants II ; 12 ; 17
+# sculptée (outils/sculpter.py)
 lieu: Marais des Lucioles — Troncs flottants II
 theme lucioles
+teinte 92 100 97
 exterieur
 ambiance lucioles
 entree ombres_marais 22 9 gauche

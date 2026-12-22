@@ -1,8 +1,10 @@
 # Château de Nox — Tours — Sommet nord : 61. Tours — Le Sommet de la tour nord
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_chateau.py.
 # piece: Tours — Sommet nord ; 9 ; 15
+# sculptée (outils/sculpter.py) : ailes ; verger
 lieu: Château — Tours — Sommet nord
 theme chateau
+teinte 97 100 99
 ambiance poussiere
 au_chargement nx_arr_tour_3
 entree tour_2 9 14 haut
@@ -16,17 +18,17 @@ panneau 8 4 nx_vue_tour
 == grille
 ##################
 ##################
+#,,.,########,,,,#
+#,,,,##,,,###,,,S#
+#,,|,##,q,###,,,,#
 #,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,S#
-#,,|,,,,q,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,~~~~~~~~,p,,#
+#,,,,~~~~~~~~;,,,#
 #,,,,~~~~~~~~,,,,,
-#,,,,~~~~~~~~,,,,,
-#,;,,~~~~~~~~,,,,#
-#,,,,~~~~~~~~,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
-#,,,,;,,,,,,,,,,,#
-#,,,,,,,,,,,,,,,,#
+#.,,,~~~~~~~~,,,,,
+#,,,p~~~~~~~~p,,,#
+#.,,,~~~~~~~~,,,,#
+#,,,p,,p,,p,,p,,;#
+#,,,,,,,,,,,,,,,p#
+#,,,p,,,,,,,#p,,,#
+#,,,,#,,,,,,#,,;,#
 ########,,########

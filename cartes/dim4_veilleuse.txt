@@ -1,8 +1,10 @@
 # Chapitre 2 — Dimension 4 — Veilleuse : 30. La Veilleuse
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_dimension4.py.
 # piece: Veilleuse ; 14 ; 21
+# sculptée (outils/sculpter.py) : peigne ; étang, cercle de pierres
 lieu: Pays Géant — Veilleuse
 theme geant
+teinte 100 95 92
 exterieur
 ambiance poussiere
 entree veilleuse_anti 14 20 haut
@@ -10,30 +12,30 @@ sortie 13 21 dim4_veilleuse_anti veilleuse
 sortie 14 21 dim4_veilleuse_anti veilleuse
 si_pas d4_cauchemar rencontre 14 10 d4_cauchemar d4_apres_cauchemar
 examiner 14 4 d4_veilleuse_ev
-si d4_fini pnj pepin P_HABITANT 17 12 gauche parler d4_pepin_fin
+si d4_fini pnj pepin P_ENFANT 17 12 gauche parler d4_pepin_fin
 si d4_fini tuile 17 14 Y
 si d4_fini sortie 17 14 dim5_seuil veilleuse
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~,,,.n~~~~~~~~~~~~
-~~~~~~~~~,,G,,fA,G~~~~~~~~~~
-~~~~~~~~~A,,,,,,,,A~~~~~~~~~
-~~~~~~~~G,.,,,l,A,,A,~~~~~~~
-~~~~~~~~p,,,,,,,,,,,,,~~~~~~
-~~~~~~~G,,,,,,,,,,,,,,,,~~~~
-~~~~~~,,,,,a,,,,v,,,,,,,,~~~
-~~~~,,,,,,,,,,,,,,.,,,,,f~~~
-~~~,a,.,,,,,,,,,v,,,,,,,,~~~
-~~,,GG,,,,,,,,,,pf,,,,,,W~~~
-~~,.,.,,,,,,,::,,,,A,,.,,.~~
-~~,,,,,,,,,,,::,,,,.,,n,,,~~
-~~,.p,,A,,,,,::,,,,,,,.A.,~~
-~~,,,,.,,r,,,::,,,,,,a,,,,,~
-~~~af,,,,G,,,::,,,,f,,,,,v,~
-~~~~,,,,,,,,f::,,,,,,p,,,,,~
-~~~~~,G,.,,,,::,,,,,,,G,,r~~
-~~~~~~.,,A,,,::,,W,,,,n.,~~~
-~~~~~~~,a,r,,==~~~~~~~~~~~~~
-~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~,,,,~~~~A,a~~~~,,,~~~~..f.~
+~.,,,~~~~,,,~~~~a,,~~~~.,,,~
+~,,,r~~~~,,,~,,,,a,~~~~,f,,~
+~.,rr~~~~,.f~,l,,,r~~~~..ff~
+~,,,,~~~~,,,~,,,,A,~~~~,.,.~
+~,.r,~~~~,,,~~,,,,,~~~~,,,,~
+~,,,,~~~~,,,~~~~,,.~~~~,,,.~
+~,,,r~~~~,,,~~~~,,,~~~~r,,,~
+~,,,,~~~~,,,~,,,,,.~~~~a,,,~
+~,,,,~~~~,,,~,,,,,,~~~~.,r.~
+~,,,,~~~~,,a~,,,,,,~~~~,,,,~
+~,,,,~~~~,,,~~,,,,,.~~~,,.a~
+~,,,,~~~~aa,~~~,,,,,~~~,,,,~
+~,,,,~~~~,,a~~~,,,,,~~~,,,.~
+~,,,,a,,~~~,,a,,,,,f,,,,,,,~
+~r,,aa,~~~~~,a:,,,,,rrrrr,,~
+~,,,a,~~~~~~~,:,..,rr,,,rr,~
+~,r,aa,~~~~~,,:,,,,r,,,,,r,~
+~,,,,a,,~~~,,==~~,r,,,W,,,,~
+~,,r,,,,,,,~~==~~,,,,,,,,,,~
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~

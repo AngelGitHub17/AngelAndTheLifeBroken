@@ -1,32 +1,34 @@
 # Chapitre 3 — Monde 6 — Oasis cachée : 14. L'Oasis cachée
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_canyons.py.
 # piece: Oasis cachée ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; trois bassins, bosquet
 lieu: Canyons Rouges — Oasis cachée
 theme canyon
+teinte 98 100 90
 exterieur
 ambiance vent
 entree mesa_basse 24 9 gauche
 sortie 25 8 canyons_mesa_basse oasis
 sortie 25 9 canyons_mesa_basse oasis
 source cysrc 10 7 cy_source
-pnj berger P_HABITANT 15 10 gauche parler cy_berger
+pnj berger P_HOMME 15 10 gauche parler cy_berger
 
 == grille
 ##########################
-##########################
-############,.,,,,,#######
-###########,,,A,,.,,######
-##########,,,,,,a,,A,.####
-####,,,,,,,,,,,,,f,a.,,###
-##a,,,,.a,,,AfA,.,,,,,,,##
-#,a,,,,fA,{,,,,..a,,,,,,##
-#,,,,,,,A,,,,::::::::::::,
-#,,,,,,.a,,,,::::::::::::,
-##,,,,a,,,,,,,,,,,,,,,,###
-###..,,A,,,,,,,,,,,,,,####
-####,,,.,,,,,,,,a,A,,,####
-#####,,A,f,,,,A,,,,,,,####
-######,,,,,A,,,a,,,,,,####
-############,,,,,,,,.,####
-###############,,,,,,#####
+##########,,,,,,,,########
+########,,a,A,a,,,,#######
+#######,,a,A,,,,,a,,######
+######.,,,,,A,A,A,,,,,####
+####,,..,,,a,A,A,,,..f,,##
+####....,,,,A,A,,,,,,,,,##
+###,.,,,f,{,###,,,,,,,,,##
+###,..,##,,,###,,###,,,,,,
+###,,.,#######,,,####:::::
+###,,,,,######,,,###,::###
+####a,,######,,,,,,,::####
+####,.,,###,:::::::::#####
+####r,a,,,,,,,,###,,######
+####,,,,,,.,,,############
+#####,,r,,,,,,,###########
+###########,,,,,,#########
 ##########################

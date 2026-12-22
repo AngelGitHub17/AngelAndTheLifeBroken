@@ -1,8 +1,10 @@
 # Chapitre 3 — Monde 4 — Arbre-Lanterne, le creux : 27. L'Arbre-Lanterne — le creux
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_lucioles.py.
 # piece: Arbre-Lanterne, le creux ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; bassin, alignements
 lieu: Marais des Lucioles — Arbre-Lanterne, le creux
 theme lucioles
+teinte 100 92 90
 exterieur
 ambiance lucioles
 au_chargement lc_anti_ev
@@ -20,20 +22,20 @@ si_pas lc_crapaud_vaincu rencontre 13 8 lc_crapaud_noir lc_apres_crapaud
 
 == grille
 ~~~~~~~~~~~~,,~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~mm~~mGm~~~~~~~~~
-~~~~~~~mmmmm::mmZG~~~~~~~~
-~~~~~mmmmmmm::mmmlm~~~~~~~
-~~~~mmmmmlmm::mGmZmm~~~~~~
-~~~~mmZmmmmm::GmmGmmmm~~~~
-~~~~mmlmmmmm::mmmmmmmmmmm~
-~~~~mmmmGlmm::mmmmmmmmGmm~
-~~~~~mmmZmmm::mGmmmmmmmmm~
-~~~~mmmmmmmm::mmmmmmmmmmm~
-~~~mmmmmmmmm::mmmZmmmmmmm~
-~~~mmmmmmmZm::mmmmmmmmlm~~
-~~~Gmmmmmmmm::mmmmmmmm~~~~
-~~~ZZmmmmmmm::mmmmmm~~~~~~
-~~~~ZGmmGmmm::mmmm~~~~~~~~
-~~~~~~~~~~~~==~~~~~~~~~~~~
+~mmmmmm~~~~~~~~~~~~~~~~~~~
+~mmmmmm~~~mm~~mm~~~~~~~~~~
+~mmmmmmmmmmm::mm~~~~~~~~~~
+~mmmmmmmmmmm::mm~~~~~~~~~~
+~~~mmGmGmGmGmGm~~~~~~~~~~~
+~~~mmmmmmmmmmmm~~~~~~~~~~~
+~~~mmmmmmmmmmmm~~~~~~~~~~~
+~~~~~~~GmGmGmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmmm~~~~~~~~~~
+~~~~~~~~~~~mmmm~~~~~mml~~~
+~~~~~~~~~~~mmm~~~~~~~mm~~~
+~~~~~~~~~~~mmmm~~~~~mmm~~~
+~~~~~~~~~~~~~mmm~~~mmmlmm~
+~~~~~~~~~~~~~~mmmmmmmmmml~
+~~~~~~~~~~mm::mmm~~mmmmmm~
+~~~~~~~~~~~~==~~~~~mmmmmm~
 ~~~~~~~~~~~~,,~~~~~~~~~~~~

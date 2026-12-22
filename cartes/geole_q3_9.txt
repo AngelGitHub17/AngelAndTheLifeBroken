@@ -1,0 +1,30 @@
+# Chapitre 3 — Geôle d'Obsidienne — Quartier des Rouages — La Cellule du remonteur : 31. Quartier des Rouages — La Cellule du remonteur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_geole.py.
+# piece: Quartier des Rouages — La Cellule du remonteur ; 8 ; 13
+# sculptée (outils/sculpter.py) : rotonde ; bosquet
+lieu: Geôle d'Obsidienne — Quartier des Rouages — La Cellule du remonteur
+theme geole
+# (teinte du constructeur)
+ambiance ames
+teinte 114 98 82
+entree q3_5 1 7 droite
+sortie 0 6 geole_q3_5 q3_9
+sortie 0 7 geole_q3_5 q3_9
+coffre ge_q3 6 4 ge_coffre Vivres des nomades
+panneau 7 7 ge_cellule
+
+== grille
+################
+#######,,#######
+#######,,#######
+#####,,,A,A#####
+##,,,,c,,A,A####
+##,,,,,,a,A,a###
+,,,,.,,,,a,,,a,#
+,::::.,G,,A,A,,#
+##,,:,,,,,,,,###
+##,,::::,,,,####
+#####,,,,,,#####
+#######.,#######
+#######.f#######
+################
