@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 1 — L'Atelier de Firmin : 9. L'Atelier de Firmin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: L'Atelier de Firmin ; 11 ; 15
+# sculptée (outils/sculpter.py) : escalier ; haies
+lieu: Moissons d'Or — L'Atelier de Firmin
+theme moisson
+teinte 95 94 100
+exterieur
+ambiance poussiere
+au_chargement mo_firmin_ev
+entree granges 11 14 haut
+sortie 10 15 moisson_granges atelier_firmin
+sortie 11 15 moisson_granges atelier_firmin
+pnj firmin P_HOMME 11 6 bas parler mo_firmin
+panneau 15 6 mo_maquette
+
+== grille
+######################
+################mmmmm#
+################mmmmm#
+#############mmmmmmmm#
+#############mmmmmmmm#
+#########mmmmmmmmmm###
+#########mmmmmm{mrm###
+######ZZZZmmmmmmm#####
+######mmmmmmmmmm######
+###ZZZZZZZmmZ#########
+###mmmmmmmmmm#########
+#mZmmZZZZ##Zm#########
+#mmmmmmmm##mm#########
+#mZZZZ####mmmm########
+#mmmmm####mm##########
+##########mm##########

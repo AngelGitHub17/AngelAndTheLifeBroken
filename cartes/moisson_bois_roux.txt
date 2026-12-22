@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 1 — Le Bois roux : 19. Le Bois roux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Bois roux ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; spirale, étang
+lieu: Moissons d'Or — Le Bois roux
+theme moisson
+teinte 93 100 100
+exterieur
+ambiance petales
+au_chargement mo_bois_ev
+entree pont_couvert 15 1 bas
+sortie 14 0 moisson_pont_couvert bois_roux
+sortie 15 0 moisson_pont_couvert bois_roux
+entree clairiere 1 10 droite
+sortie 0 9 moisson_clairiere bois_roux
+sortie 0 10 moisson_clairiere bois_roux
+entree potager 28 10 gauche
+sortie 29 9 moisson_potager bois_roux
+sortie 29 10 moisson_potager bois_roux
+rencontre 9 6 mo_mulots
+rencontre 22 14 mo_mix
+si_pas sv_xavier_seth souvenir xavier_seth 25 13
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,~~~~~~~~~~~~~
+~~~~~~~,,a~~,,,:,,,~~~~~~~~~~~
+~~,~~~~~,aa,,,~:,,,a,,,a,~~~~~
+~,~~~~~~~,a,,~~:,,,,,,,,,,~~~~
+~,,~~~~~,,,,,~~:,,,,,la,a,~~~~
+~,,::::::::,,~~:,,a,,,,,,,~~~~
+~~~:,,,a,,::,A,:,,,,a,,,,a~~~~
+~~~:aaa,,~~::,,:,,,,,a,,,~~~~~
+,=::,~~~~~~a:::::,,a~~~~~~~==,
+,:,,~~~~~~~~:,,,:::,~~,,,,:==,
+~,,~~~~~~~~~,,,,,,:::::::::~~~
+~,,~~~~~~~~~~~~~.,,,a,.f,a,,~~
+~~~~~~~~~~~~~~~~~~,,,,,,,,,,~~
+~~~~~~~~~~~~~~~~~~,,,,,,,,,.~~
+~~~~~~~~~~~~~~~~~~,,,,,,,,,~~~
+~~~~~~~~~~~~~~~~~~~,.,,,r~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

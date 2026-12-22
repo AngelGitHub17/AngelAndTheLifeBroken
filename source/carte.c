@@ -229,7 +229,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "lucioles") ? THEME_LUCIOLES
                  : !strcmp(m[1], "jungle") ? THEME_JUNGLE
                  : !strcmp(m[1], "canyon") ? THEME_CANYON
-                 : !strcmp(m[1], "geole") ? THEME_GEOLE : THEME_PRISON;
+                 : !strcmp(m[1], "geole") ? THEME_GEOLE
+                 : !strcmp(m[1], "moisson") ? THEME_MOISSON : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -240,6 +241,11 @@ static void ligne_objet(Carte *c, char *ligne)
         int k = c->nb_yeux++;
         c->yeux[k].x = atoi(m[1]); c->yeux[k].y = atoi(m[2]); c->yeux[k].periode = atoi(m[3]);
         copier(c->yeux[k].dirs, m[4], sizeof(c->yeux[k].dirs));
+    } else if (!strcmp(m[0], "champ") && n >= 5) {          // champ ID X Y EVENEMENT [AIDE] (v0.44)
+        copier(c->champ, m[1], sizeof(c->champ));
+        c->champ_x = atoi(m[2]); c->champ_y = atoi(m[3]);
+        copier(c->champ_ev, m[4], sizeof(c->champ_ev));
+        copier(c->champ_aide, n >= 6 ? m[5] : "", sizeof(c->champ_aide));
     } else if (!strcmp(m[0], "exterieur")) {
         c->exterieur = true;
     } else if (!strcmp(m[0], "ambiance") && n >= 2) {

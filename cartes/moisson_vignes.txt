@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — Les Vignes hautes : 16. Les Vignes hautes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Les Vignes hautes ; 14 ; 19
+# sculptée (outils/sculpter.py) : spirale ; bassin, bosquet
+lieu: Moissons d'Or — Les Vignes hautes
+theme moisson
+teinte 91 100 100
+exterieur
+ambiance petales
+au_chargement mo_vignes_ev
+entree ruches 1 10 droite
+sortie 0 9 moisson_ruches vignes
+sortie 0 10 moisson_ruches vignes
+entree champ_rond 14 18 haut
+sortie 13 19 moisson_champ_rond vignes
+sortie 14 19 moisson_champ_rond vignes
+si brasero_mofeu tuile 13 18 =
+si brasero_mofeu tuile 13 17 =
+si brasero_mofeu tuile 14 18 =
+si brasero_mofeu tuile 14 17 =
+brasero mofeu 19 7 mo_mofeu_ev mo_mofeu_fini
+pnj vigneronne P_HABITANTE 10 7 bas parler mo_vigneronne
+rencontre 21 14 mo_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,.,,,,,,,,~~~~~~~~
+~~~~~~~.,,,,,,,,,,,,,,~~~~~~
+~~~~~~.,,,,,~~~~~~,,,,,a~~~~
+~~~~~,,,,,,,~~~~~~~~,,,.,~~~
+~~~~,,,,,,,,,a,,,,,,,,,,,r~~
+~~~:::::::::,,,,f,,{,~~r,a~~
+~~~:,,,,,,,:::::,.,,,~~~,,,~
+,==:,,,,,,,r,,,,~~,,,,~~a,,~
+,==:,,~~~,,,,,.,~~,A,,~~,.,~
+~~~,,~~~~~,,,,,.~~A,a,~~,,f~
+~~~~~~~~~~~~~~~~~A,a,a~~,,~~
+~~~~,~~~~~~~~~~~A,a,,,,,,,~~
+~~~~~,~~~,,,,,,,,A,,,,,A,~~~
+~~~~~~,,,,a,,::,,,,,,,,,~~~~
+~~~~~~~~~~~,,::,,~~~,,~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

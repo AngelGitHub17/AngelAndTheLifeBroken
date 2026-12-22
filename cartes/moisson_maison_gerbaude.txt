@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 1 — La Maison de Gerbaude : 7. La Maison de Gerbaude
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Maison de Gerbaude ; 11 ; 15
+# sculptée (outils/sculpter.py) : peigne ; quinconce
+lieu: Moissons d'Or — La Maison de Gerbaude
+theme moisson
+teinte 100 90 96
+exterieur
+ambiance poussiere
+au_chargement mo_gerbaude_ev
+entree gerbeval 11 14 haut
+sortie 10 15 moisson_gerbeval maison_gerbaude
+sortie 11 15 moisson_gerbeval maison_gerbaude
+pnj gerbaude P_ANCIENNE 11 6 bas evenement mo_gerbaude_parle_ev
+panneau 15 5 mo_faucilles
+panneau 7 5 mo_soupe
+
+== grille
+######################
+#mmm###lmm##mmm###mmm#
+#mmm###mmm##rmm###mmm#
+#mmm###mmm##mmm###mmm#
+#mmm##mmmm##lmmmm#mmm#
+#mmm##mnmmmmmmm<m#mmm#
+#mmm##mmmmmmmmmmm#mmm#
+#mmr###rmlmmmmm###mmm#
+#mmm###mmmmmmmm###mmm#
+#mml###lmr##mmm###mmm#
+#mmm###mmm##mmm###mmm#
+#mmrmlmrmlmrmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmm#mmmmmmr#
+##########mm##########

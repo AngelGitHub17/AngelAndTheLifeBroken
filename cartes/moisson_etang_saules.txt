@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 1 — L'Abreuvoir : 15. L'Abreuvoir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: L'Abreuvoir ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; éboulis, ruines
+lieu: Moissons d'Or — L'Abreuvoir
+theme moisson
+teinte 100 97 94
+exterieur
+ambiance petales
+entree verger 24 9 gauche
+sortie 25 8 moisson_verger etang_saules
+sortie 25 9 moisson_verger etang_saules
+source mosrc 12 7 mo_mosrc_ev mo_mosrc_fini
+coffre mo_c_etang 7 12 mo_coffre Tarte aux pommes
+rencontre 17 12 mo_gerbes
+si_pas sv_xavier_nox souvenir xavier_nox 4 11
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,~~~~~~~~~~~~~~
+~~~~~,,rrrr,rrr~~~~~~~~~~~
+~~~~,,r,,,,,,,,,,,~~~~~~~~
+~~~,,,r,,,,,,,r,f,,,~~~~~~
+~~,,,,r,,,n,,,r,,,,,,,~~~~
+~,.r,,r,,,,,,,r,,,,,r,r~~~
+~,,,,,,,,,,,{,r,,.,a,,,~~~
+~f,r,,.,r,,,,,~~~~,,,,,==,
+~.,,,,r,,,,,~~~~~~a,,:::=:
+~~,,,,,,,,r,~~~~~~:::::,,~
+~~,,,,,,,,,,,~~~,,,,,,,,,~
+~~~,,,,c,.,.,,~~,,,,,,~~~~
+~~~~,,,,,,,,,,.,,,,,,~~~~~
+~~~~~,,...,r,,,,,,,,~~~~~~
+~~~~~~,,,,,,,,r,,,,~~~~~~~
+~~~~~~~~~~~r,,,,f~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

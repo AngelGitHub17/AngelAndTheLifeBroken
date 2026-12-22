@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — Le Pont des charrettes : 18. Le Pont des charrettes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Pont des charrettes ; 13 ; 19
+# sculptée (outils/sculpter.py) : archipel ; verger, ruines
+lieu: Moissons d'Or — Le Pont des charrettes
+theme moisson
+teinte 96 100 100
+exterieur
+ambiance petales
+au_chargement mo_pont_ev
+entree croisee 13 1 bas
+sortie 12 0 moisson_croisee pont_couvert
+sortie 13 0 moisson_croisee pont_couvert
+entree bois_roux 13 18 haut
+sortie 12 19 moisson_bois_roux pont_couvert
+sortie 13 19 moisson_bois_roux pont_couvert
+si roc_moroc tuile 12 18 =
+si roc_moroc tuile 12 17 =
+si roc_moroc tuile 13 18 =
+si roc_moroc tuile 13 17 =
+roc moroc 16 5 mo_moroc_ev mo_moroc_fini
+si roc_moroc tuile 16 5 ,
+rencontre 9 6 mo_gerbes
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~,,,:,f~~~~~~~~~~
+~~~~~~r,rr,,,:,,~~~~~~~~~~
+~~~~~,,,,,,,,:,,,,,~~~~~~~
+~~~~~r,,n,,r,:,,,,,~~~~~~~
+~~~~~r,,,,,,,:,,v,,~~~~~~~
+~~~~~~rr,,,r,:,,,,,~~~~~~~
+~~~~~~~~,,,,,:,,,,,~~~~~~~
+~~~~~~~~~~~~r:,a,ar~~~~~~~
+~~~~~~~~~~~~~:::,,,~~~~~~~
+~~~~~~~~~~~~~,A:,A,,A~~~~~
+~~~~~~~~~~~~~~,:,,,,,,~~~~
+~~~~~~~~~~~~~~A:,A,,A,~~~~
+~~~~~~~~~~~~~~,:,,,,,,~~~~
+~~~~~~~~~~~~~~A:,A,,A,~~~~
+~~~~~~~~~~.,::,,,,,,,~~~~~
+~~~~~~~~~~f,::,,~~~~~~~~~~
+~~~~~~~~~~,,~~,,~~~~~~~~~~
+~~~~~~~~~~~,~~,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

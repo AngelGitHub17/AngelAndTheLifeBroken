@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 1 — La Cidrerie : 8. La Cidrerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Cidrerie ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; verger, alignements
+lieu: Moissons d'Or — La Cidrerie
+theme moisson
+teinte 100 94 92
+exterieur
+ambiance poussiere
+entree place_fete 12 14 haut
+sortie 11 15 moisson_place_fete cidrerie
+sortie 12 15 moisson_place_fete cidrerie
+pnj cidrier P_HOMME 12 7 bas parler mo_cidrier
+panneau 8 5 mo_pommes
+coffre mo_c_cidre 17 10 mo_coffre Tarte aux pommes
+
+== grille
+########################
+#######mmmmmmmmmm#######
+#######mmmmmmmmmm#######
+#######nmmnmmnmmn#######
+#######mmmmmmmmmm#######
+#######m}mnmmnmmn#######
+#######mmmmmmmmmm#######
+#mmmmmmnmmnmmmmmnmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmm##nmnmnmnmnmmmmmmm#
+#mmmm##mmmmmmmmmmcmmmmm#
+#######mmmmmmmmmmmm#####
+#######nmnmmmmmnm#######
+#######mmmmmmmmmm#######
+#######rm##mm##rm#######
+###########mm###########

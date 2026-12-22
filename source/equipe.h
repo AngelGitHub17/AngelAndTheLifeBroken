@@ -31,11 +31,13 @@ const char *perso_nom(Personnage p);
 void equipe_nouvelle_partie(void);
 Stats equipe_stats(Personnage p);         // valeurs maximales au niveau actuel
 const Sort *equipe_sort(Personnage p);    // NULL si aucun
+void equipe_devenir(Personnage de, Personnage a);  // v0.44 : les deux formes d'Angel partagent leur niveau
 int equipe_niveau(Personnage p);
 int equipe_pv(Personnage p);
 int equipe_pm(Personnage p);
 void equipe_regler(Personnage p, int pv, int pm);
 void equipe_soigner_tout(void);
+void equipe_rattraper(Personnage p, int niveau);   // v0.44 : un nouveau venu rejoint l'équipe à son niveau
 // Ajoute l'expérience ; renvoie le nombre de niveaux gagnés
 int equipe_gagner_xp(Personnage p, int xp);
 int equipe_xp_suivant(Personnage p);      // expérience qui manque avant le niveau suivant

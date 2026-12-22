@@ -291,11 +291,11 @@ void ui_jauge(Surface *s, int x, int y, int w, int h, int val, int max)
 // Noms des personnages (pour afficher le bon portrait dans les dialogues)
 // ---------------------------------------------------------------------------
 // v0.42 : le visage d'un habitant d'après son nom (outils/habitants.py lit ces listes pour les cartes)
-static const char *const H_ENFANT = "|Petit |Petite |Enfant|Lisette|Milo|Pépin|Garçon|Fillette|Tipo|Tidi|Pipa|Lise|Plume|Bouton|Apprenti|Chat des|";
+static const char *const H_ENFANT = "|Lison|Petit |Petite |Enfant|Lisette|Milo|Pépin|Garçon|Fillette|Tipo|Tidi|Pipa|Lise|Plume|Bouton|Apprenti|Chat des|";
 static const char *const H_ANCIEN = "|Vieil|Vieux|Bourdon|Odo|Ozias|Barnabé|Sélim|Veilleur Ambroise|Maître Corentin|Conteur|Astronome|Azur|Ermite de|";
-static const char *const H_ANCIENNE = "|Vieille|Doyenne|Mère Saule|Mère Ondine|Myrtha|Ysolde|Ermite Sélène|Mabel|Bobine|Meunière Aude|";
-static const char *const H_FEMME = "|Habitante|Ventoise|Nahia|Amaya|Maëva|Marchande|Opaline|Gardienne|Mira|Chasseuse|Soigneuse|Tisseuse|Cristelle|Lyse|Lumen|Aëlle|Agathe|Archère|Armurière|Bibliothécaire|Capitaine|Guetteuse|Guérisseuse|Jardinière|Mère de|Passante|Réfugiée|Soldate|Tisserande|Voyageuse|Zahra|Ombeline|Aubergiste Hortense|Aubergiste Rosine|Fermière|Zélie|Maîtresse|Lucie|Veilleuse|Prospectrice|Clémence|Pêcheuse|Miroitière|Cliente|Bergère|Sourcière|Forgeronne|Herboriste|Nour|";
-static const char *const H_HOMME = "|Marchand|Gardien du phare|Pêcheur|Aubergiste|Client|Garde|Meunier|Guérisseur|Sourcier|Voyageur|Kalo|Oren|Calen|Garen|Père|Berger|Veilleur|Horloger|Jardinier|Forgeron|Fondeur|Mineur|Maître|Gédéon|Guetteur|Instructeur|Porteur|Potier|Sergent|Soldat|Tavernier|Chamelier|Crieur|Maçon|Passeur|Allumeur|Musicien|Peintre|Baigneur|Éclaireur|Voisin|Réfugié|Poète|";
+static const char *const H_ANCIENNE = "|Mère Gerbaude|Vieille|Doyenne|Mère Saule|Mère Ondine|Myrtha|Ysolde|Ermite Sélène|Mabel|Bobine|Meunière Aude|";
+static const char *const H_FEMME = "|Moissonneuse|Vigneronne|Cueilleuse|Habitante|Ventoise|Nahia|Amaya|Maëva|Marchande|Opaline|Gardienne|Mira|Chasseuse|Soigneuse|Tisseuse|Cristelle|Lyse|Lumen|Aëlle|Agathe|Archère|Armurière|Bibliothécaire|Capitaine|Guetteuse|Guérisseuse|Jardinière|Mère de|Passante|Réfugiée|Soldate|Tisserande|Voyageuse|Zahra|Ombeline|Aubergiste Hortense|Aubergiste Rosine|Fermière|Zélie|Maîtresse|Lucie|Veilleuse|Prospectrice|Clémence|Pêcheuse|Miroitière|Cliente|Bergère|Sourcière|Forgeronne|Herboriste|Nour|";
+static const char *const H_HOMME = "|Firmin|Moissonneur|Batteur|Cidrier|Apiculteur|Violoneux|Marchand|Gardien du phare|Pêcheur|Aubergiste|Client|Garde|Meunier|Guérisseur|Sourcier|Voyageur|Kalo|Oren|Calen|Garen|Père|Berger|Veilleur|Horloger|Jardinier|Forgeron|Fondeur|Mineur|Maître|Gédéon|Guetteur|Instructeur|Porteur|Potier|Sergent|Soldat|Tavernier|Chamelier|Crieur|Maçon|Passeur|Allumeur|Musicien|Peintre|Baigneur|Éclaireur|Voisin|Réfugié|Poète|";
 
 static bool dans_liste(const char *liste, const char *nom)
 {
@@ -317,6 +317,7 @@ int ui_perso_par_nom(const char *nom)
     int p = perso_du_nom(nom);
     if (p == P_ELIOR && drapeau("elior_oeil")) return P_ELIOR_OEIL;
     if (p == P_ELIOR && drapeau("elior_blesse")) return P_ELIOR_BLESSE;       // v0.43 : fin du chapitre 3
+    if (p == P_ANGEL_ANGE && drapeau("angel_demon")) return P_ANGEL_DEMON;    // v0.44 : la forme choisie
     if (p != P_HABITANT) return p;
     if (dans_liste(H_ENFANT, nom)) return P_ENFANT;
     if (dans_liste(H_ANCIENNE, nom)) return P_ANCIENNE;
@@ -383,6 +384,18 @@ static int perso_du_nom(const char *nom)
         { "Soldate", P_HABITANT }, { "Sélim l'ermite", P_HABITANT }, { "Tavernier", P_HABITANT },
         { "Tisserande", P_HABITANT }, { "Vieil homme", P_HABITANT }, { "Vieille dame", P_HABITANT },
         { "Voisin", P_HABITANT }, { "Voix sur le rempart", P_HABITANT }, { "Zahra la caravanière", P_HABITANT },
+        // Moissons d'Or (chapitre 4, monde 1)
+        { "Mère Gerbaude", P_HABITANT },
+        { "Firmin", P_HABITANT },
+        { "Lison", P_HABITANT },
+        { "Moissonneur", P_HABITANT },
+        { "Moissonneuse", P_HABITANT },
+        { "Batteur", P_HABITANT },
+        { "Vigneronne", P_HABITANT },
+        { "Cueilleuse", P_HABITANT },
+        { "Cidrier", P_HABITANT },
+        { "Apiculteur", P_HABITANT },
+        { "Violoneux", P_HABITANT },
         // Plateau des Orages (monde 6)
         { "Ombeline la guetteuse", P_HABITANT }, { "Gédéon le chaudronnier", P_HABITANT },
         { "Petit Tomas", P_HABITANT }, { "Aubergiste Hortense", P_HABITANT },

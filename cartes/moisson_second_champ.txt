@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 1 — Le Second Champ : 22. Le Second Champ
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Second Champ ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Moissons d'Or — Le Second Champ
+theme moisson
+teinte 100 95 100
+exterieur
+ambiance petales
+entree potager 1 9 droite
+sortie 0 8 moisson_potager second_champ
+sortie 0 9 moisson_potager second_champ
+entree colline_moulins 22 9 gauche
+sortie 23 8 moisson_colline_moulins second_champ
+sortie 23 9 moisson_colline_moulins second_champ
+si mo_faucille remplacer B x
+champ c2 7 8 mo_champ_c2_ev DHHDDBGBBDBGGBDDDHHHHDHDDBBG
+si champ_c2 remplacer x k
+panneau 4 6 mo_regle_champ
+si champ_c2 tuile 15 8 :
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,p,f~~~
+~~~,<,~~BBB~BBB~,,,A,~~~
+~~~,n,~~BBBBB~B~lf,,,~~~
+,::,,,::BB~BBBB~,,,,,::,
+,::f,,~~~BBBB~~~,,,,,::,
+~~~,,,~~BBBBBBB~,,f,r~~~
+~~~A,,~~BBBB~BB~,A,,,~~~
+~~~,fr~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

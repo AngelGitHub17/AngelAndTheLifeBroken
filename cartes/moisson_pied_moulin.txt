@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 1 — Le Pied du Grand Moulin : 25. Le Pied du Grand Moulin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Pied du Grand Moulin ; 14 ; 19
+# sculptée (outils/sculpter.py) : croissant ; champ, jardin
+lieu: Moissons d'Or — Le Pied du Grand Moulin
+theme moisson
+teinte 98 100 100
+exterieur
+ambiance petales
+au_chargement mo_pied_ev
+entree champ_corneilles 14 18 haut
+sortie 13 19 moisson_champ_corneilles pied_moulin
+sortie 14 19 moisson_champ_corneilles pied_moulin
+entree moulin_bas 14 1 bas
+sortie 13 0 moisson_moulin_bas pied_moulin
+sortie 14 0 moisson_moulin_bas pied_moulin
+si mo_moulin_ouvert tuile 13 1 =
+si mo_moulin_ouvert tuile 13 2 =
+si mo_moulin_ouvert tuile 14 1 =
+si mo_moulin_ouvert tuile 14 2 =
+examiner 9 7 mo_porte_ev
+rencontre 20 13 mo_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~,~~~~a,,,~~~~~~~
+~~~~~~~~~a,f,~~,,,,,,,,~~~~~
+~~~~~~~,,,,,,::,,,,,,,,~~~~~
+~~~~~~,afa,,,::,,,,,,,,,~~~~
+~~~~~r,faf,,,,,,ar~~~~~,~~~~
+~~~~,,,,,,,,,,,r,~~~~~~~~~~~
+~~~,,n,,,<,,,,a~~~~~~~~~~~~~
+~~~,,,,,,,,,,~~~~~~~~~~~~~~~
+~~af,.,faf,,~~~~~~~~~~~~~~~~
+~~fa,,,afa,~~~~~~~~~~~~~~~~~
+~~,,,,,,,,,~~~~~~~~~~~~~~~~~
+~~,...ff.f.f~~~~~~~,,,~~~~~~
+~~,f.....f.f:~~~~~~,,,~~~~~~
+~~~.f.f.....::,~~~~,,,~~~~~~
+~~~~......ff::,,,ra,,~~~~~~~
+~~~~~~f.....::,,,,,,~~~~~~~~
+~~~~~~~~,,,,:::~~,,~~~~~~~~~
+~~~~~~~~~,,~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

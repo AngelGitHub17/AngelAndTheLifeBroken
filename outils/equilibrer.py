@@ -21,7 +21,7 @@ ZONES = [("brumevent", "brume", 3), ("cendrelune", "follet", 6), ("reflets", "re
          ("dim2", "eclat_ombre", 31), ("dim3", "poussiere_ombre", 32), ("dim4", "miette_ombre", 33),
          ("dim5", "souvenir_ombre", 35), ("abysses", "meduse_ombre", 37), ("glacebrume", "loup_ombre", 39),
          ("rouages", "rouage_ombre", 41), ("lucioles", "crapaud_ombre", 43), ("jungle", "serpent_ombre", 45),
-         ("canyons", "scorpion_ombre", 46), ("geole", "spectre", 48), ("fin", "nox", 23)]
+         ("canyons", "scorpion_ombre", 46), ("geole", "spectre", 48), ("moisson", "corneille_ombre", 50), ("fin", "nox", 23)]
 BOSS = ("nox", "chaos_ennemi", "echo_nox", "geolier")
 LIGNE = re.compile(r'^(    \{ "(\w+)", "[^"]+", )(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(.*)$')
 heros = lambda n: (26 + 4 * (n - 1), 7 + n - 1, 4 + (n - 1) * 2 // 3)      # PV, attaque, défense (moyenne)  # noqa: E731

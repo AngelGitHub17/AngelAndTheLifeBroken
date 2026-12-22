@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 1 — Le Comble du Grand Moulin : 29. Le Comble du Grand Moulin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Comble du Grand Moulin ; 14 ; 21
+# sculptée (outils/sculpter.py) : chapelles ; amphithéâtre, bosquet
+lieu: Moissons d'Or — Le Comble du Grand Moulin
+theme moisson
+teinte 100 91 100
+exterieur
+ambiance poussiere
+au_chargement mo_comble_ev
+entree moulin_engrenages 14 20 haut
+sortie 13 21 moisson_moulin_engrenages moulin_comble
+sortie 14 21 moisson_moulin_engrenages moulin_comble
+si_pas mo_moulin_vaincu rencontre 14 10 mo_moulin mo_apres_moulin
+examiner 14 4 mo_socle_ev
+
+== grille
+############################
+#rrmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmrmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmm{mmmmmmmmmmmm#
+#mmmmrmrmrmrmmmmmmmmmmmrmmm#
+#mmmrmmmmmmmrmmmmmmmmmrmrmm#
+#mrrmrrrmrrrmrrmmmmmmrmrmrm#
+#mmmrmrrmrrmrmmmmmrmrmrmrmm#
+#mmmmmrmmmrmmmmmmmmmmmmrmrm#
+#mmmmmmmmmmmmmmmmmmmrmmmrmm#
+#mmmmmmmnmmmmmmmmmmmmrmrmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+######mmmmmmmmmmmmmmmm######
+######rmmmmmmmmmmmmmmm######
+######mmmmmmmmrmmmmmmm######
+#mmrllmmmmmmmmmrmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmrmmmmm##mm##mmmmmmmmmm#
+#############mm#############

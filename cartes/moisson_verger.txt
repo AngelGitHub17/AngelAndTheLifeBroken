@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 1 — Le Verger rouge : 13. Le Verger rouge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Verger rouge ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; double cercle, damier
+lieu: Moissons d'Or — Le Verger rouge
+theme moisson
+teinte 100 98 100
+exterieur
+ambiance petales
+entree champ_pantins 15 18 haut
+sortie 14 19 moisson_champ_pantins verger
+sortie 15 19 moisson_champ_pantins verger
+entree etang_saules 1 10 droite
+sortie 0 9 moisson_etang_saules verger
+sortie 0 10 moisson_etang_saules verger
+entree ruches 28 10 gauche
+sortie 29 9 moisson_ruches verger
+sortie 29 10 moisson_ruches verger
+pnj cueilleuse P_HABITANTE 13 11 droite parler mo_cueilleuse
+rencontre 23 6 mo_mix
+panneau 17 7 mo_paniers
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,..~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,~~~~~~~~~~~~~~~~~
+~~~~~~~~,,a.,,~~~~~~~~~~~~~~~~
+~~~~~~~~aa,,,,,,m,m,m,m,,~~~~~
+~~~~~~~~,A,,,,,m,m,m,m,,,,~~~~
+~~~~~~~a,,,,,,,,,,,,m,,,,,.~~~
+~,,~~a,,,,,,,,,m,p,m,m,,,,,,,~
+~,,,,,,,,,,,,,,::,,,m,m,,a,,,~
+,,,,,AAAA~~~,,,::m,m,m,m,.,,=,
+,:::A,,,,~~~,,,::,m,m,m,,,:==:
+~~:::aaaa~~~,,,::::::::::::~~~
+~~~::::::::::::::r.,A,,,,~~~~~
+~~~,a,,l,,a,A,,::~~~~~~,~~~~~~
+~~~,,,,,,a,,A,,::~~~~~~~~~~~~~
+~~~,,,,aaa,A,,,::~~~~~~~~~~~~~
+~~~,A,,,,,AA,,,::~~~~~~~~~~~~~
+~~~~,AAAAA,,,,,::,~~~~~~~~~~~~
+~~~~~,,,,,,a,,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

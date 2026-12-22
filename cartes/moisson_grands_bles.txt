@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 1 — Les Grands Blés : 10. Les Grands Blés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Les Grands Blés ; 15 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Moissons d'Or — Les Grands Blés
+theme moisson
+teinte 100 96 96
+exterieur
+ambiance petales
+au_chargement mo_bles_ev
+entree croisee 1 9 droite
+sortie 0 8 moisson_croisee grands_bles
+sortie 0 9 moisson_croisee grands_bles
+entree premier_champ 28 9 gauche
+sortie 29 8 moisson_premier_champ grands_bles
+sortie 29 9 moisson_premier_champ grands_bles
+coffre mo_c_bles 15 4 mo_coffre Tarte aux pommes
+si mo_faucille remplacer B x
+rencontre 25 8 mo_corneilles
+panneau 7 6 mo_basile_3
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~
+~~~~~~~~~~,BBBBBBBB~~~~~~~~~~~
+~~~~~~~~~,,BBBBBBBBB~~~~~~~~~~
+~~~~~~~,,,,BBBBc,BBBB~~~~~~~~~
+~~~~~~,,,,,BBBB,,BBBB,,~~~~~~~
+~~~~,,,Z,,,BBBBBBBBBB,,,,,,~~~
+~~~~,,,,,,,BBBBBBBBBB,,,,,,,,~
+,===:::::::BBBBBBBBBB::::::::,
+,===:::::::BBBBBBBBBB::::::::,
+~~~~,.,,,,,BBBBBBBBBB,.,,,,,,~
+~~~~,,,,,f,BBBBBBBBBB,,,f.,,,~
+~~~,,,,,fr,BBBBBBBBBB,f,.,,,~~
+~~~,a,,,,,,BBBBBBBBBB,r,,,,~~~
+~~~~,r,,,,,BBBBBBBBBB,,,.,~~~~
+~~~~~,a.,,,BBB~~~~~~B,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — La Place de la fête : 6. La Place de la fête
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Place de la fête ; 14 ; 19
+# sculptée (outils/sculpter.py) : lac ; place ronde, haies
+lieu: Moissons d'Or — La Place de la fête
+theme moisson
+teinte 100 93 96
+exterieur
+ambiance petales
+au_chargement mo_fete_ev
+entree gerbeval 1 10 droite
+sortie 0 9 moisson_gerbeval place_fete
+sortie 0 10 moisson_gerbeval place_fete
+entree cidrerie 14 1 bas
+sortie 13 0 moisson_cidrerie place_fete
+sortie 14 0 moisson_cidrerie place_fete
+panneau 14 9 mo_grande_courge
+panneau 13 13 mo_table
+si_pas mo_fini pnj violoneux P_HOMME 10 10 droite parler mo_violoneux
+si mo_fini pnj violoneux P_HABITANT 14 11 bas parler mo_violoneux_fin
+si mo_fini pnj lison2 P_ENFANT 11 10 droite parler mo_lison_fin
+si mo_fini pnj gerbaude2 P_ANCIENNE 17 10 gauche parler mo_gerbaude_fin
+si mo_fini pnj firmin2 P_HOMME 18 14 gauche parler mo_firmin_fin
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~aaaa~~==~,,,,~~~~~~~~
+~~~~~~,,,,,,,,:,,,ar,,~~~~~~
+~~~~~aaaaaa,,a:,,,,ra,a,~~~~
+~~~~~,,,,,,,,,:,,,,,,,,,,~~~
+~~~~,,aaaaaaaa:::,a,,,,,,~~~
+~~,,,,,,,,~~~~,,::,,,mmm,,~~
+~~,,aaa~~~~~~,,,,:,,mmmmm,~~
+,=,,,,,~~,,,,,n,,:,mmmmmmm~~
+,=:::::~~,,,,,,,,:,mmmZmmm~~
+~~,,,,:~~,,,,:::::,mmmmmmm~~
+~~,,a,::::::::,,,.,,mmmmm,~~
+~~,,a,,,,},f,},,,},,,mmm,~~~
+~~,,,,,,,,,,,,,,,,,,,,,,~~~~
+~~~~,,rA,,,,,,,,,,,,a,,,~~~~
+~~~~~~~~a,,,,,,,,,,,a,,~~~~~
+~~~~~~~~~~,,r,,,,,a,,,~~~~~~
+~~~~~~~~~~~~~,,,,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

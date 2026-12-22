@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 1 — Le Premier Champ : 11. Le Premier Champ
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Premier Champ ; 11 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Moissons d'Or — Le Premier Champ
+theme moisson
+teinte 94 98 100
+exterieur
+ambiance petales
+au_chargement mo_champ_ev
+entree grands_bles 1 8 droite
+sortie 0 7 moisson_grands_bles premier_champ
+sortie 0 8 moisson_grands_bles premier_champ
+entree champ_pantins 11 1 bas
+sortie 10 0 moisson_champ_pantins premier_champ
+sortie 11 0 moisson_champ_pantins premier_champ
+si mo_faucille remplacer B x
+champ c1 8 7 mo_champ_c1_ev DHDBDHDDBBBGHGBGGH
+si champ_c1 remplacer x k
+panneau 5 5 mo_regle_champ
+si champ_c1 tuile 11 5 :
+
+== grille
+~~~~~~~~~~,,~~~~~~~~~~
+~~~~~~~~~~::~~~~~~~~~~
+~~~~~~~~~l,,,,~~~~~~~~
+~~~~~~~~~,,,fp~~~~~~~~
+~~~~~~~~~,,,,,~~~~~~~~
+~~~,,<,~~~~~~~~~~~~~~~
+~~~,,,,~~BBBBB~~~~~~~~
+,::,,,f::BBB~B~~~~~~~~
+,::,,,,~~B~BBB~~~~~~~~
+~~~A,,,~~BBBBB~~~~~~~~
+~~~,,,n~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~

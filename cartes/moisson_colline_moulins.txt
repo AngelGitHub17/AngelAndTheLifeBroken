@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — La Colline aux moulins : 23. La Colline aux moulins
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Colline aux moulins ; 15 ; 21
+# sculptée (outils/sculpter.py) : trefle ; quinconce, étoile
+lieu: Moissons d'Or — La Colline aux moulins
+theme moisson
+teinte 100 100 90
+exterieur
+ambiance petales
+au_chargement mo_colline_ev
+entree second_champ 1 11 droite
+sortie 0 10 moisson_second_champ colline_moulins
+sortie 0 11 moisson_second_champ colline_moulins
+entree champ_corneilles 15 1 bas
+sortie 14 0 moisson_champ_corneilles colline_moulins
+sortie 15 0 moisson_champ_corneilles colline_moulins
+moulin mov1 7 6 mo_vent_1_ev mo_moulin_tourne
+moulin mov2 15 5 mo_vent_2_ev mo_moulin_tourne
+moulin mov3 23 7 mo_vent_3_ev mo_moulin_tourne
+rencontre 10 15 mo_corneilles
+panneau 19 13 mo_basile_4
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~,~~~~~~~~~~~
+~~~~~~~~~~,,,,::,,,,~~~~~~~~~~
+~~~~~~~~~,,,.,::,,,a~~~~~~~~~~
+~~~~~~,,,r,,,::G,,,,,~~~~~~~~~
+~~~~~~,G,,,,,::,,,,,,~,,,~~~~~
+~~~~~~,,,a,,,::.,.,,~~,G,~~~~~
+~~~~~~,,a,,,,::,,,.,~~,,,~~~~~
+~~,~~,,,,:::::::::..,,,,,~~~~~
+,=,~l,,,.::,,,,.,,,,,,,,,,~~~~
+,=:::::::::,,,,f,r,a,r,a,r,~~~
+~~,,,.,.,,,,,,,,,,,,,,,,,,,~~~
+~~,,.,n,...l,.,,,a,Z,a,r,a,,~~
+~~,,,.,.,,,,,a~~,,,,,,,,,,,r~~
+~~~,.,,.,,,,,~~~~r,a,r,a,r,~~~
+~~~l.,,,l,,,~~~~~,,,,,,,,,~~~~
+~~~~~,,,,~~~~~~~~~~,,,a,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

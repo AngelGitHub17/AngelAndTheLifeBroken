@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — Le Champ aux corneilles : 24. Le Champ aux corneilles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Champ aux corneilles ; 14 ; 19
+# sculptée (outils/sculpter.py) : plaine ; lampions, double cercle
+lieu: Moissons d'Or — Le Champ aux corneilles
+theme moisson
+teinte 100 100 96
+exterieur
+ambiance petales
+au_chargement mo_corneilles_ev
+entree colline_moulins 14 18 haut
+sortie 13 19 moisson_colline_moulins champ_corneilles
+sortie 14 19 moisson_colline_moulins champ_corneilles
+entree pied_moulin 14 1 bas
+sortie 13 0 moisson_pied_moulin champ_corneilles
+sortie 14 0 moisson_pied_moulin champ_corneilles
+si egide_moeg tuile 13 1 =
+si egide_moeg tuile 13 2 =
+si egide_moeg tuile 14 1 =
+si egide_moeg tuile 14 2 =
+egide moeg 16 8 mo_moeg_ev mo_moeg_fini
+rencontre 8 13 mo_corneilles
+rencontre 21 6 mo_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~r,,~~~~ar,~~~~,,~~~~~~~,,,~
+~,,,,,,,,,.~,~~,,,a,,,,,,,,~
+~,.,,,,,,,,,,::,,,,,,,,,,,,~
+~A,,l,,l,,l,,::,,,,,,,,,,,,~
+~,,,,,,,,,,,,,:,,,,,,,,,,,a~
+~,,,,,,,,,,,,,:,,,,,,,,,..,~
+~f,,l,,l,,l,,.:,,,AA,,,,ff,~
+~..,,,,,,,,,..:,{,,,,,,,f,~~
+~ff,,,,,,,,,,,:,,,aaaaa,,.~~
+~,,,l,,l,,l,,,:A,,a,,,,,,,~~
+~,,,,,,,,,,,,,:A,a,,l,,,,A~~
+~.,,,,,,,,,,,a:A,,a,,,,,,~~~
+~,,Aar,,,,,,,,:,A,aaaaa,A~~~
+~,,,r,,,,,aaa,:,AA,,,,,AA~~~
+~,,,,,,,a,,,,.:,,,AAAAA,,~~~
+~,,,,,,,,,A,,,:,,,,,,,,,,~~~
+~,,,,,,,Aa,~~==,,,,,,,,,,~~~
+~~~aaa,~~~~~~==~~~,,,,~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

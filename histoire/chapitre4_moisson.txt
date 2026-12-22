@@ -1,0 +1,384 @@
+# Chapitre 4 — ouverture, et monde 1 : les Moissons d'Or (30 cartes)
+# De DidiKaria (22/12/2026) : le groupe cherche un artefact pour créer une épée de légende, à travers les
+#   mondes ; l'épée est pour Angel ; Angel voyage et combat ; les mondes, leur ordre et les 8 éclats.
+# De ses fiches : Nox annule toute magie AU CONTACT, tant qu'il reste concentré ; Xavier enseigne l'histoire
+#   de la magie et l'appelait un élève curieux ; Angel aime les petits sorts et a deux formes.
+# PROPOSITION : le sous-titre, le Cœur d'Aube, l'Épée de l'Aube, Gerbeval, ses habitants, et tout le reste.
+# Jamais annoncé ici : ce qui arrivera à Xavier et à Seth, et celui qui viendra à la fin du chapitre.
+
+== titre_chapitre_4
+L'Épée de l'Aube
+
+# --- L'ouverture, dans le laboratoire ---------------------------------------------------------------------
+== c4_avant
+[] Sur la table du laboratoire, Xavier a posé un vieux livre. Tout le monde l'attend.
+== c4_table
+[] Quelques jours ont passé. La maison d'Angel n'a jamais été aussi bruyante.
+[Kaël] Bon. Nox sait qu'Angel est revenu. Il va recommencer. On fait quoi ?
+[Angel] On y va. On le trouve. On lui…
+[Elior] Non.
+[Angel] Je n'avais pas fini ma phrase !
+[Elior] Je connais la fin.
+[Soren] Il annule la magie dès qu'il nous touche. On peut lancer ce qu'on veut, ça ne sert à rien.
+[Xavier] C'est une très bonne remarque, Soren. Et c'est exactement pour cela que je vous ai demandé de venir. Asseyez-vous.
+[Léo] Oh non. C'est un cours.
+[Xavier] Histoire de la magie. Prenez des notes.
+== c4_livre
+[] Le livre s'ouvre sur une image ancienne. Une épée, plantée dans une lumière qui n'est ni le jour, ni la nuit.
+[Xavier] L'Épée de l'Aube. Une légende, dit-on. Elle n'a été forgée qu'une fois, il y a très longtemps, et personne ne l'a revue.
+[Xavier] Ce qui compte, c'est sa matière : le Cœur d'Aube. Un métal tombé du ciel le tout premier matin du monde.
+[Élina] Et il est où, ce métal ?
+[Xavier] Brisé. En huit éclats, dispersés dans huit mondes, pour que personne ne puisse s'en servir seul.
+== c4_lame
+[Seth] C'est joli. Mais une épée contre Nox… Il annulera sa magie comme le reste.
+[Xavier] Quelle magie ?
+[] Personne ne répond.
+[Xavier] Une lame n'est pas un sort. Elle est là, elle est lourde, et elle coupe. Nox peut annuler toute la magie du monde. Il ne peut pas annuler une épée.
+[Noam] …Oh.
+[Kaël] C'est tellement simple que c'en est vexant.
+[Xavier] Les meilleures réponses le sont souvent.
+== c4_angel
+[Chaos] Et qui la portera, cette épée ?
+[] Un par un, ils se tournent vers Angel.
+[Angel] …Pourquoi tout le monde me regarde ?
+[Chaos] Parce que tu tapes toujours en premier, petit malin.
+[Angel] J'ai une bibliothèque entière de sorts, et vous voulez me confier un objet pointu ?
+[Elior] Moi, ça m'inquiète déjà.
+[Xavier] Tu seras prudent, tu écouteras, et tu ne courras pas devant.
+[Angel|sourire] Oui, professeur.
+[Xavier] Tu disais déjà ça à l'école. Tu courais dans la minute.
+== c4_depart
+[Léo (frère)] Moi, je garde la maison. Si vous avez besoin de moi, pensez fort.
+[Angel] La machine peut nous envoyer près du premier éclat. J'ai réglé la destination moi-même.
+[Elior] Tu l'as vérifiée ?
+[Angel] J'ai réglé la destination moi-même.
+[] (Angel rejoint le groupe ! Dans Menu → Équipe, tu peux le faire combattre et choisir sa forme.)
+== c4_machine
+[] La machine ronronne. Elle garde en mémoire la route des Moissons d'Or.
+
+# --- L'arrivée ----------------------------------------------------------------------------------------------
+== mo_arrivee
+[] Du blé. Du blé jusqu'au bout du monde, doré, plus haut que Xavier. Le soleil est bas, comme en fin d'après-midi.
+[] Au loin, un moulin immense dépasse de cette mer jaune. Ses ailes ne bougent pas.
+[Léo] C'est beau…
+[Soren] C'est surtout très grand.
+== mo_arrivee_2
+[Angel] Vous voyez ! Pile au bon endroit.
+[Elior] On est tombés dans une meule de foin, Angel.
+[Angel] Pile à côté du bon endroit.
+[Voix de l'œil] Constat : quarante-trois brins de paille dans les cheveux d'Angel.
+[Elior|surpris] Il m'a parlé sans que je demande rien.
+[Angel] Ah oui. Il fait ça.
+
+== mo_basile_1
+[] Un épouvantail, au bord du chemin. Il porte une pancarte autour du cou : « Je m'appelle Basile. Bonjour. »
+== mo_basile_2
+[] Le même épouvantail. Sa pancarte dit maintenant : « Au nord, Gerbeval. À l'est, les blés. Au sud, le pont. »
+[Noam] …Il était à l'entrée tout à l'heure.
+[Seth] Il y en a sûrement plusieurs.
+[Noam] Avec la même tache sur la manche ?
+== mo_basile_3
+[] Encore lui. Pancarte : « Trop haut pour vous. Demandez une faucille à Gerbaude. »
+[Kaël] Merci… Basile.
+== mo_basile_4
+[] Basile est là. Pancarte : « J'aime bien vous suivre. Vous faites du bruit. »
+[Léo] Moi, je l'adore.
+[Noam] Moi, je dors mal ce soir.
+
+== mo_creux
+[] Le chemin s'enfonce entre deux murs de blé. On n'entend que les épis qui se frottent.
+[] Quelque chose détale dans les tiges. Une forme sombre, aux yeux violets.
+[Chaos] La magie de Nox. Elle est déjà passée par ici.
+[Angel] Alors l'éclat est bien là. Nox ne se déplace pas pour du blé.
+
+== mo_croisee
+[] La Croisée des moissons. Des traces de charrettes partent dans tous les sens.
+[Xavier] Le bourg d'abord. On ne traverse pas les champs des gens sans dire bonjour.
+
+# --- Gerbeval ------------------------------------------------------------------------------------------------
+== mo_bourg
+[] Gerbeval. Des toits de paille, des courges devant chaque porte, et partout, partout, des sacs de grain.
+[] Les habitants courent d'une grange à l'autre. Ils ont le sourire, et de très grands cernes.
+[Élina] Ils ont l'air épuisés.
+[Moissonneur] Bienvenue ! Excusez-nous, c'est le dernier jour de la moisson !
+[Moissonneuse] C'était déjà le dernier jour hier.
+[Moissonneur] Et avant-hier, oui. Mais aujourd'hui, c'est vraiment le dernier !
+== mo_lison
+[Lison] Quand la moisson sera finie, il y aura la fête ! Avec des tartes et un violon !
+[Lison] J'ai demandé combien de dodos. Maman a pleuré un petit peu.
+== mo_moissonneur
+[Moissonneur] On coupe tout, du matin au soir. On rentre, on dort. Et le matin… tout a repoussé. Tout.
+[Moissonneur] Au début, on était contents, remarquez.
+== mo_moissonneuse
+[Moissonneuse] Du blé, on en a jusque dans les lits. Ma sœur dort sur un sac. Elle dit que c'est confortable. Elle ment.
+== mo_charrette
+[] Une charrette pleine à ras bord. À l'avant, quelqu'un a gravé des petits traits, un par jour de moisson. Il n'y a plus de place pour en graver d'autres.
+== mo_grange_pleine
+[] La porte de la grange ne ferme plus. Un filet de grain coule, doucement, comme un sablier.
+== mo_batteur
+[Batteur] On a rempli les granges. Puis l'école. Puis la mairie. Hier, le maire est venu me demander où était son bureau.
+[Batteur] Je lui ai dit : au fond à gauche, sous le blé.
+== mo_fete
+[] La place de la fête. Tout est prêt : les lampions, les tables, les bancs. Et une fine couche de poussière sur chaque assiette.
+[Léo] Ils préparent une fête… et ils ne la font jamais ?
+[Noam] On ne fête la moisson que quand elle est finie.
+== mo_table
+[] Trois assiettes, trois verres, et une petite carte : « Réservé à Basile ».
+== mo_grande_courge
+[] La courge du concours. Un ruban dit : « Premier prix ». Un autre : « Premier prix ». Il y en a trente-deux.
+== mo_violoneux
+[Violoneux] J'accorde mon violon tous les soirs. Je n'ai pas encore joué une note.
+[Violoneux] C'est très bien accordé, par contre.
+
+== mo_firmin
+[] L'atelier est plein d'épouvantails sans visage, rangés par taille. Aucun n'est Basile. Normalement.
+[Firmin] Le Grand Moulin ? Je suis son meunier. Enfin, je l'étais. La porte s'est fermée un soir, toute seule, et elle ne m'écoute plus.
+[Firmin] Mon grand-père disait : « Le Grand Moulin n'ouvre qu'à une moisson finie. » Trois champs fauchés, trois moulins qui tournent. C'est écrit sur la pierre.
+[Firmin] Pour les moulins, sur la colline, il faut du vent. Du souffle, quoi. Le mien ne suffit plus.
+== mo_maquette
+[] Une maquette du Grand Moulin. Tout en haut, sous le toit, Firmin a mis une petite perle jaune. « La lumière du comble », dit l'étiquette.
+[Angel] La lumière du comble… L'éclat est là-haut.
+== mo_cidrier
+[Cidrier] Les pommes aussi repoussent ! Moi, je ne me plains pas. Je n'ai juste plus de bouteilles. Ni de tonneaux. Ni de baignoire.
+[Cidrier] Prenez une tarte dans le coffre. Prenez-en deux. Je vous en supplie.
+== mo_pommes
+[] Une montagne de pommes rouges. Une petite pousse déjà un rameau, au milieu du tas.
+
+== mo_gerbaude
+[] Une grande cuisine, une grande soupe, et une petite dame très droite, assise au bout de la table.
+[Mère Gerbaude] Fermez la porte, le blé entre.
+[] Léo ferme la porte. Le blé était effectivement en train d'entrer.
+[Mère Gerbaude] Je suis Gerbaude. C'est moi qui donne le signal de la fin de la moisson, à Gerbeval. Depuis cinquante-deux ans.
+[Mère Gerbaude] Cette année, je ne l'ai pas encore donné.
+[Xavier] Depuis quand le blé repousse-t-il ?
+[Mère Gerbaude] Depuis que la lumière du Grand Moulin s'est assombrie. Avant, elle faisait lever le jour. Un matin par jour, pas plus. Une lumière raisonnable.
+[Mère Gerbaude] Maintenant, elle recommence. Toujours le même matin. Le blé repousse, les pommes repoussent, et nous, on se lève.
+[Angel] Un éclat du premier matin du monde… Il fait commencer les choses. Et si quelque chose l'empêche de s'arrêter, il ne sait faire que ça.
+[Chaos] Nox. Il l'a trouvé avant nous, et il n'a pas pu l'emporter.
+[Mère Gerbaude] Je ne connais pas votre monsieur. Mais s'il est responsable de ma cuisine, j'aurai deux mots à lui dire.
+== mo_gerbaude_2
+[] Elle décroche une vieille faucille du mur et la pose dans les mains de Kaël.
+[Mère Gerbaude] Les trois champs du Grand Moulin sont vieux et têtus. Chez eux, l'épi repousse derrière le pied. On les fauche d'un seul passage, sans repasser au même endroit.
+[Mère Gerbaude] Le premier est à l'est, après les Grands Blés. Le deuxième au sud, après le pont et le bois. Le troisième derrière les vignes.
+[Kaël] Et si on se trompe ?
+[Mère Gerbaude] On recommence. Vous verrez, ici, c'est une habitude.
+[] (Avec la faucille, marche dans le blé pour le couper.)
+== mo_gerbaude_rappel
+[Mère Gerbaude] Trois champs, d'un seul passage chacun. Et les trois moulins de la colline, au sud, bien loin après le bois.
+[Mère Gerbaude] Un conseil : regardez les coins. Un coin, on n'y entre qu'une fois.
+== mo_gerbaude_repos
+[Mère Gerbaude] Il paraît que je peux m'asseoir. C'est très étrange. Je crois que ça me plaît.
+== mo_faucilles
+[] Des faucilles accrochées par ordre de taille. Sous chacune, un prénom. La plus petite dit : « Lison, plus tard ».
+== mo_soupe
+[] De la soupe de courge. Il y en a pour quarante. Et pour quarante demain.
+
+# --- À l'est ------------------------------------------------------------------------------------------------
+== mo_bles
+[] Les Grands Blés barrent la route d'un bout à l'autre. Impossible de passer sans les couper.
+[Soren] Je peux tout casser.
+[Xavier] C'est leur récolte, Soren.
+[Soren] Leur quarantième.
+[Xavier] Quand même.
+== mo_champ
+[] Une pierre ancienne garde l'entrée du champ. Le blé y est plus clair, presque blanc.
+[Kaël] Dès qu'on avance, ça se referme derrière. On a droit à un seul trajet.
+[Angel] Un seul trait, sans lever le crayon. J'adore ce genre de problème.
+== mo_regle_champ
+[] Gravé dans la pierre : « Coupe chaque épi. Ne reviens jamais sur tes pas. Quand il ne reste rien, c'est fini. »
+[] (Si tu es coincé, le blé repousse et tu repars du bord. Après quelques essais, Angel montre le début.)
+== mo_champ_c1_ok
+[] Le dernier épi tombe. Le champ entier reste couché, et rien ne repousse.
+[Léo] On a fini un champ ! On a FINI un champ !
+[Soren] Il en reste deux.
+[] Au bout du champ, un passage s'est ouvert.
+== mo_champ_c2_ok
+[] Le deuxième champ se couche dans un grand soupir. Un passage s'ouvre vers la colline.
+[Élina] On dirait qu'il attendait ça depuis longtemps.
+== mo_champ_c3_ok
+[] Le troisième champ s'endort. Entre les tiges coupées, la terre est toute noire, toute neuve.
+[Elior] Il sent bon. On dirait la fin de quelque chose.
+[Angel] Ou le début. C'est un peu la même odeur.
+
+== mo_pantins
+[] Six rangs d'épouvantails sur roulettes. Trois ont quitté leur poste. Autour, les corneilles tournent en riant.
+[Seth] Ils sont montés sur roulettes. Des épouvantails. Sur roulettes. Ce monde est merveilleux.
+== mo_regle_pantins
+[] « Chacun à sa place, et les corneilles restent chez elles. » Des cercles rouges marquent les places.
+[] (Pousse les épouvantails sur les cercles rouges. Si l'un est coincé, sors et reviens.)
+== mo_pantins_mp1_ok
+[] Le dernier épouvantail trouve sa place. Les corneilles se taisent d'un coup, un peu vexées, et le passage du nord se dégage.
+[Noam] J'en compte un de plus que tout à l'heure.
+[] Au fond du champ, Basile lève peut-être la main. Peut-être.
+== mo_pantins_mp2_ok
+[] Les épouvantails de réserve ont retrouvé leurs places. Un vieux mécanisme se débloque, et l'échelle du haut descend.
+[Kaël] Qui range des épouvantails dans un moulin ?
+[Firmin] Mon grand-père. Ne cherchez pas.
+[Kaël|surpris] Vous étiez là ?
+[Firmin] C'est mon moulin.
+
+== mo_cueilleuse
+[Cueilleuse] Cueillez, cueillez ! Je n'ai pas vu une branche vide depuis des semaines. Ça me manque, une branche vide.
+== mo_paniers
+[] Des paniers, empilés plus haut qu'une maison. Celui du bas a renoncé.
+== mo_ruches
+[] Des ruches alignées sous les pommiers. Aucun bourdonnement.
+[Élina] Elles dorment ? En plein jour ?
+== mo_apiculteur
+[Apiculteur] Elles sont épuisées, mes petites. Des fleurs neuves tous les matins, elles n'arrivaient plus à suivre. Alors elles ont fermé boutique.
+[Apiculteur] Et depuis, cette chose violette s'est posée devant la barrière. Moi, je n'approche pas.
+== mo_moom_ok
+[] Noam s'accroupit devant la forme violette. Il ne dit rien, longtemps. Elle finit par se défaire, comme un nœud.
+[Noam] Elle avait juste trop chaud.
+[] Une abeille sort. Puis deux. Le chemin de l'est est libre.
+== mo_moom_fini
+[] Quelques abeilles vont et viennent, sans se presser.
+== mo_mosrc_ok
+[] Élina pose les mains sur la pierre. L'eau revient, d'abord brune, puis claire.
+[Élina] La terre donnait tout au blé. Elle avait oublié de boire.
+== mo_mosrc_fini
+[] L'eau coule doucement. Une corneille ordinaire vient y boire.
+== mo_vignes
+[] Des rangs de vigne, hauts comme des murs. Un brasier éteint attend au bout de l'allée.
+== mo_vigneronne
+[Vigneronne] On allume le grand feu quand la vendange est finie. Vendange finie, je ris. Mais si vous avez de quoi l'allumer, je dirai que c'est fini. Je suis la patronne.
+== mo_mofeu_ok
+[] Léo souffle sur le bois. Une flamme haute et droite monte dans le soir.
+[Léo] Vendange finie !
+[Vigneronne] Vendange finie ! …Oh, que ça fait du bien à dire.
+[] Au sud, la barrière des vignes s'ouvre.
+== mo_mofeu_fini
+[] Le grand feu de la vendange. La Vigneronne y fait griller des châtaignes.
+
+# --- Au sud -------------------------------------------------------------------------------------------------
+== mo_pont
+[] Un pont de planches passe au-dessus du blé, assez large pour deux charrettes. Une roche violette bloque l'accès.
+[Soren] Celle-là, au moins, ce n'est pas leur récolte.
+== mo_moroc_ok
+[] Un seul coup. La roche s'ouvre en deux et tombe en poussière violette.
+[Soren] Ça va mieux.
+== mo_moroc_fini
+[] Un peu de poussière violette, que le vent emporte.
+== mo_bois
+[] Un bois où tout est roux : les feuilles, la terre, la lumière. Les feuilles tombent sans arrêt, et les branches restent pleines.
+[Angel] Je pourrais rester ici tout un livre.
+[Elior] Tu en as déjà quatre à finir.
+== mo_clairiere
+[] Des courges poussent en cercle autour d'un épouvantail noir, immobile. Ses yeux suivent le groupe.
+[Noam] Lui, ce n'est pas Basile.
+== mo_moprov_ok
+[] Seth lui fait la révérence, puis une grimace, puis la révérence avec la grimace. L'épouvantail noir bondit, s'emmêle dans sa propre paille, et se défait.
+[Seth] Personne ne résiste à la grimace.
+== mo_moprov_fini
+[] Un petit tas de paille ordinaire.
+== mo_potager
+[] Des choux gros comme des chariots, des carottes comme des troncs. Une haie de blé coupe le jardin en deux, sans passage.
+[Kaël] Deux pierres, une de chaque côté. Je m'en occupe.
+== mo_plus_grosse
+[] Une courge si grosse qu'on y a percé une porte. À l'intérieur, une chaise, une bougie, et une pancarte : « Basile. Frapper avant d'entrer. »
+== mo_colline
+[] Trois petits moulins sur une colline. Pas un souffle d'air. En contrebas, on voit enfin le Grand Moulin tout entier.
+[Xavier] Il faut leur donner un peu de vent.
+== mo_moulin_ok
+[] Les ailes grincent, hésitent, puis se mettent à tourner. Très loin, dans le Grand Moulin, quelque chose fait « clac ».
+== mo_moulin_tourne
+[] Le petit moulin tourne à bonne allure.
+== mo_corneilles
+[] Le ciel est noir de corneilles. Elles tournent au-dessus du champ, de plus en plus bas.
+[Elior] Restez derrière moi.
+[Angel] Je peux…
+[Elior] Derrière moi, Angel.
+== mo_moeg_ok
+[] Les corneilles s'abattent toutes ensemble. Le bouclier d'Elior tient, sans trembler. Une par une, elles renoncent.
+[Angel] Tu as vu ? Je n'ai pas bougé. Je suis resté derrière.
+[Elior|sourire] J'ai vu. Je suis très fier.
+== mo_moeg_fini
+[] Quelques plumes noires sur le sol.
+
+# --- Le Grand Moulin ----------------------------------------------------------------------------------------
+== mo_pied
+[] Le Grand Moulin. De près, on ne voit plus le ciel. Ses ailes immobiles font de l'ombre à tout le champ.
+[Chaos] Tout en haut. Je sens sa magie d'ici.
+== mo_porte
+[] Une pierre gravée de trois gerbes et de trois petites ailes : « Trois champs fauchés, trois moulins qui tournent. »
+== mo_porte_ouverte
+[] Les six signes s'allument, l'un après l'autre. La grande porte recule dans un nuage de farine.
+[Xavier] Restons ensemble. Et on ne court pas.
+[Angel] Pourquoi tu me regardes ?
+== mo_gmoulin
+[] Des sacs empilés jusqu'au plafond. La farine flotte dans l'air comme de la neige.
+[Léo] Atchoum !
+[] Tout le monde devient blanc.
+[Seth] Voilà. Maintenant, on est assortis.
+== mo_meules
+[] Deux meules géantes, arrêtées. Entre elles, un épouvantail immense, vêtu de noir. À côté, un sceau : deux anneaux, l'un rouge, l'autre orange.
+[Kaël] Deux magies à la fois, la démoniaque et l'angélique. Il faudrait…
+[] Angel remonte ses lunettes.
+[Angel] Ah. Enfin quelque chose pour moi.
+== mo_mosc_ok
+[] Un œil rouge, un œil orange. Les deux anneaux tournent, se croisent, et s'ouvrent comme une fleur.
+[Angel] Et je n'ai rien fait exploser.
+[Chaos] Attends deux minutes.
+[] L'échelle du comble est libre.
+== mo_mosc_fini
+[] Les deux anneaux restent ouverts.
+== mo_epouv_vaincu
+[] L'Épouvantail noir perd sa paille, puis sa forme. Il ne reste qu'un chapeau.
+[Noam] Basile le voudra peut-être.
+== mo_comble
+[] Le comble. Au bout de la charpente, sur un socle, un éclat de lumière cligne comme un cœur fatigué. Des fils violets l'entourent.
+[] Les fils se tendent. Les poutres craquent. Le moulin tout entier ouvre les yeux.
+[Léo] …Le moulin nous regarde.
+[Elior] Angel. Cette fois, tu peux y aller.
+[Angel|sourire] Enfin !
+== mo_moulin_vaincu
+[] Les ailes d'ombre ralentissent, s'arrêtent, et tombent en longs fils violets. Le vrai moulin, lui, se remet à respirer.
+== mo_eclat
+[] L'éclat flotte entre les doigts d'Angel. Il est tiède. Dedans, on voit un tout petit lever de soleil.
+[Angel] Le premier matin du monde…
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+== mo_matin
+[Xavier] Un sur huit.
+[Voix de l'œil] Analyse : métal inconnu. Température : celle d'une tasse de thé. Conseil : ne pas le boire.
+[Elior] …Merci.
+[] Dehors, pour la première fois depuis très longtemps, le soleil se couche.
+== mo_socle
+[] Un éclat de lumière, pris dans des fils violets. Impossible de l'atteindre.
+== mo_socle_apres
+[] Le socle est vide, et encore un peu tiède.
+
+# --- Le matin suivant ---------------------------------------------------------------------------------------
+== mo_aube
+[] La Butte de l'aube. Le soleil se lève sur les champs coupés. Rien n'a repoussé.
+[] En bas, Gerbeval se réveille. Quelqu'un crie. Puis tout le monde crie. Puis on entend un violon.
+[Lison] C'est fini ! C'EST FINI ! Il n'y a plus de blé !
+[Mère Gerbaude] La moisson est finie. Je le déclare. Cinquante-trois ans, et je n'ai jamais été aussi contente de le dire.
+[Kaël] Il y a une fête en bas, non ?
+[Angel] On a sept éclats à trouver, un monde à sauver et une épée à forger…
+[Elior] Et ?
+[Angel|sourire] Et j'ai très envie de tarte.
+== mo_gerbaude_aube
+[Mère Gerbaude] La borne, là-bas, redescend au bourg. Allez-y donc, la fête ne va pas se manger toute seule.
+[Mère Gerbaude] Et toi, là, avec les lunettes. Mange. Une rafale, et tu t'envoles.
+[Angel] Pourquoi c'est toujours moi ?
+== mo_lison_aube
+[Lison] Basile est parti ce matin ! Il a laissé une pancarte : « Je vais voir ailleurs. Merci pour le bruit. »
+== mo_retour
+[] Une borne de pierre : « Gerbeval, par le raccourci. »
+== mo_borne
+[] Une borne de pierre : « La Butte de l'aube. »
+== mo_borne_avant
+[] Une borne de pierre : « La Butte de l'aube. » En dessous, à la craie : « Fermé tant que l'aube recommence. »
+== mo_violoneux_fin
+[] Le violoneux joue. Il ne s'arrête pas. Personne ne le lui demande.
+== mo_lison_fin
+[Lison] J'ai mangé onze parts de tarte ! Je vais être malade ! C'est la plus belle fête du monde !
+== mo_gerbaude_fin
+[Mère Gerbaude] Regarde-les danser. Demain, ils dormiront jusqu'à midi. Je leur ai interdit de se lever.
+== mo_firmin_fin
+[Firmin] Le Grand Moulin tourne de nouveau. Un tour, un jour. Comme il faut.
+== mo_porte_suivante
+[] La lumière dessine une porte. De l'autre côté, il fait nuit, et l'on entend de la musique. Une affiche : « Cité des Masques. Entrée libre. Visage couvert obligatoire. »
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== mo_coffre
+[] Une Tarte aux pommes, encore tiède. On ne sait pas depuis combien de matins.

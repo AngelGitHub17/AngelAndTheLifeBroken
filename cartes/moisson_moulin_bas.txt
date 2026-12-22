@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 1 — Le Grand Moulin, les sacs : 26. Le Grand Moulin, les sacs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Grand Moulin, les sacs ; 13 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; spirale, cercle de pierres
+lieu: Moissons d'Or — Le Grand Moulin, les sacs
+theme moisson
+teinte 100 100 100
+exterieur
+ambiance poussiere
+au_chargement mo_gmoulin_ev
+entree pied_moulin 13 16 haut
+sortie 12 17 moisson_pied_moulin moulin_bas
+sortie 13 17 moisson_pied_moulin moulin_bas
+entree moulin_reserve 24 9 gauche
+sortie 25 8 moisson_moulin_reserve moulin_bas
+sortie 25 9 moisson_moulin_reserve moulin_bas
+rencontre 17 6 mo_gerbes
+coffre mo_c_sacs 6 5 mo_coffre Tarte aux pommes
+
+== grille
+##########################
+###########mmmm###########
+###########mmmm###########
+#########mmmmmmmm#########
+#####mmmrmnmmmmmmmm#######
+#####mcmmmmmmmlmmmmm######
+#####mmmlnmnmmmmmmmrm##mm#
+####mnmmmmmmmmrrmmmrrmmmm#
+#rmmmmmnmmmmnmmmmmmmmmmmmm
+#mmmmmmmnmmmmmmnmnmmmrmmmm
+####mmnmmmmnmmmmmmmmrmmm##
+#####mmmlmmmmmmrmmmrr#####
+######mmmmmmmmmrrrrr######
+######mnmmmmnmmmmmm#######
+#######mmmmmmmmmm#########
+#########mmmmmmm##########
+##########mmmm############
+############mm############

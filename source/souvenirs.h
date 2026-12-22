@@ -1,6 +1,6 @@
 // Généré par outils/souvenirs.py : les souvenirs, dans l'ordre du jeu
 #pragma once
-#define NB_SOUVENIRS 39
+#define NB_SOUVENIRS 41
 static const struct { const char *id, *titre; } SOUVENIRS[NB_SOUVENIRS] = {
     { "regles", "Les règles de Xavier" },
     { "prison_nox", "Celui qui a enfermé Nox" },
@@ -34,11 +34,13 @@ static const struct { const char *id, *titre; } SOUVENIRS[NB_SOUVENIRS] = {
     { "elior_mere", "Une chambre d'hôpital" },
     { "chaos_regen", "Ça repousse" },
     { "chaos_xavier", "Un passe-temps" },
-    { "freres", "Les trois frères" },
+    { "freres", "Se chamailler" },
     { "chaos_nox", "Ce que Chaos déteste" },
     { "leo_esprit", "La Magie de l'Esprit" },
     { "noam_seth", "Un sceau, un accord" },
     { "elior_leo", "De la famille" },
     { "leo_sourire", "Derrière le sourire" },
     { "interdit", "La couleur noire" },
+    { "xavier_nox", "L'élève irréprochable" },
+    { "xavier_seth", "Le fond de la classe" },
 };

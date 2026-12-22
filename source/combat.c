@@ -46,7 +46,8 @@ typedef struct {
                           // 11 crapaud, 12 vasière, 13 buveur de sources,
                           // 14 golem de basalte, 15 givrenoir, 16 œil de l'orage,
                           // v0.42 : 17 crabe / scorpion, 18 serpent, 19 méduse, 20 spectre, 21 fauve,
-                          // 22 tornade, 23 rouage, 24 insecte, 26 geôlier, 27 grand rapace
+                          // 22 tornade, 23 rouage, 24 insecte, 26 geôlier, 27 grand rapace,
+                          // v0.44 : 28 gerbe / épouvantail, 29 moulin
     u16 c1, c2;
     int attaques;         // M_*
     bool feinte;          // peut faire semblant de foncer
@@ -195,6 +196,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "guetteur", "Œil errant", 126, 45, 8, 28, 114, 19, COUL(110, 70, 170), COUL(240, 230, 255), M_ORBE | M_PIQUE, false },
     { "porte_cles", "Le Porte-clés", 1292, 53, 14, 18, 700, 20, COUL(40, 34, 66), COUL(230, 200, 110), M_RUEE | M_ORBE | M_PIQUE, true },
     { "geolier", "Le Geôlier d'ombre", 2246, 58, 13, 18, 2200, 26, COUL(26, 20, 44), COUL(190, 120, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 4 — Monde 1, les Moissons d'Or (v0.44) : formes d'ombre nées de la magie de Nox
+    { "corneille_ombre", "Corneille d'ombre", 138, 47, 3, 30, 128, 1, COUL(36, 28, 48), COUL(250, 190, 80), M_PIQUE | M_RUEE, true },
+    { "gerbe_ombre", "Gerbe d'ombre", 158, 47, 8, 14, 132, 28, COUL(110, 76, 34), COUL(236, 190, 90), M_RUEE | M_ONDE, true },
+    { "mulot_ombre", "Mulot d'ombre", 146, 47, 8, 28, 126, 21, COUL(76, 50, 60), COUL(255, 210, 140), M_RUEE | M_PIQUE, true },
+    { "epouvantail_noir", "L'Épouvantail noir", 1340, 55, 15, 20, 760, 28, COUL(34, 26, 44), COUL(190, 120, 255), M_RUEE | M_ORBE | M_PIQUE, true },
+    { "moulin_ombre", "Le Moulin d'ombre", 2330, 60, 13, 18, 2400, 29, COUL(44, 32, 58), COUL(180, 100, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -387,6 +394,13 @@ static const Groupe GROUPES[] = {
     { "ge_garde3", { "guetteur", "verrou_ombre", "guetteur" }, false },
     { "ge_porte_cles", { "spectre", "porte_cles", "spectre" }, true },
     { "ge_geolier", { "verrou_ombre", "geolier", "guetteur" }, true },
+    // v0.44 : chapitre 4, les Moissons d'Or
+    { "mo_corneilles", { "corneille_ombre", "corneille_ombre", "corneille_ombre" }, false },
+    { "mo_gerbes", { "gerbe_ombre", "gerbe_ombre", NULL }, false },
+    { "mo_mulots", { "mulot_ombre", "mulot_ombre", "mulot_ombre" }, false },
+    { "mo_mix", { "gerbe_ombre", "mulot_ombre", "corneille_ombre" }, false },
+    { "mo_epouvantail", { "corneille_ombre", "epouvantail_noir", "corneille_ombre" }, true },
+    { "mo_moulin", { "gerbe_ombre", "moulin_ombre", "gerbe_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -421,6 +435,7 @@ static const ObjetCombat OBJETS[] = {
     { "Tisane des marais", 130, 28, false, false }, // v0.39 : Marais des Lucioles
     { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
     { "Vivres des nomades", 160, 34, false, false }, // v0.43 : Geôle d'Obsidienne
+    { "Tarte aux pommes", 170, 36, false, false },    // v0.44 : Moissons d'Or
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
 #define NB_OBJETS (int)(sizeof(OBJETS) / sizeof(OBJETS[0]))
@@ -815,8 +830,8 @@ static int hauteur_vol(const Ennemi *e)
     int f = e->t->forme;
     return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27; }
-static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29; }
+static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
 {
@@ -1063,6 +1078,45 @@ static void dessiner_un_ennemi(Surface *s, int i)
         e_rect(s, x - 6, y + 18, 3, 6, c2); e_rect(s, x + 4, y + 18, 3, 6, c2);
         break;
     }
+    case 28: { // v0.44 : gerbe / épouvantail
+        int b = (horloge / 10) % 4, bal = b == 1 ? 2 : b == 3 ? -2 : 0;
+        e_rect(s, x - 2, y - 8, 4, 26, COUL(70, 44, 28));                        // le piquet
+        e_rect(s, x - 20 + bal, y - 5, 40, 4, COUL(70, 44, 28));                 // les bras
+        for (int k = 0; k < 5; k++) {
+            e_rect(s, x - 21 + bal - k % 2, y - 3 + k * 2, 5 - k / 2, 2, c2);
+            e_rect(s, x + 16 + bal + k % 2, y - 3 + k * 2, 5 - k / 2, 2, c2);
+        }
+        for (int k = 0; k < 16; k++) {                                           // la robe de paille
+            int l = 5 + k * 2 / 3;
+            e_rect(s, x - l, y - 3 + k, l * 2, 1, k % 4 == 3 ? c2 : c1);
+        }
+        for (int k = -3; k <= 3; k++) e_rect(s, x + k * 4 - 1, y + 13, 2, 3 + (k & 1) * 2, c2);
+        e_disque(s, x + bal / 2, y - 12, 8, 8, c1);
+        e_rect(s, x - 13 + bal / 2, y - 18, 26, 2, COUL(40, 28, 24));            // le chapeau
+        e_rect(s, x - 7 + bal / 2, y - 25, 14, 8, COUL(40, 28, 24));
+        e_rect(s, x - 7 + bal / 2, y - 20, 14, 2, c2);
+        break;
+    }
+    case 29: { // v0.44 : le Moulin d'ombre, ses ailes tournent
+        static const signed char AX[8] = { 10, 9, 7, 4, 0, -4, -7, -9 }, AY[8] = { 0, 4, 7, 9, 10, 9, 7, 4 };
+        for (int k = 0; k < 44; k++) {
+            int l = 11 + k / 4;
+            e_rect(s, x - l, y - 12 + k, l * 2, 1, k % 9 == 8 ? COUL(24, 16, 34) : c1);
+        }
+        for (int k = 0; k < 12; k++) e_rect(s, x - 14 + k, y - 13 - k, 28 - k * 2, 1, COUL(80, 40, 110));   // le toit
+        e_rect(s, x - 5, y + 20, 10, 12, COUL(8, 4, 14));                        // la porte
+        int a = (horloge / (e->rage ? 3 : 6)) % 4;
+        for (int p = 0; p < 4; p++) {                                            // quatre ailes
+            int q = (a + p * 4) % 16, sg = q >= 8 ? -1 : 1, dx = AX[q % 8] * sg, dy = AY[q % 8] * sg;
+            for (int k = 2; k < 13; k++) {
+                int px = x + dx * k * 3 / 10, py = y - 12 + dy * k * 3 / 10;
+                e_rect(s, px - 1, py - 1, 3, 3, COUL(120, 100, 130));
+                if (k > 4) e_rect(s, px - dy * 4 / 10 - 1, py + dx * 4 / 10 - 1, 4, 4, c2);
+            }
+        }
+        e_disque(s, x, y - 12, 4, 4, COUL(230, 200, 255));
+        break;
+    }
     default:
         e_disque(s, x, y + 6, 28, 28, c1);
         e_disque(s, x, y - 16, 15, 13, c1);
@@ -1077,7 +1131,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
                   : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
                   : f == 17 ? -5 : f == 18 ? -8 : f == 20 ? 11 : f == 21 ? 6 : f == 22 ? 14 : f == 23 ? -1
-                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : 2);
+                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : f == 18 ? x - 12 : f == 20 ? x - 2 : f == 21 ? x - 18
              : f == 24 ? x - 13 : f == 26 ? x - 3 : f == 27 ? x - 4 : x;
     u16 oeil = e->rage ? COUL(255, 70, 70) : COUL(255, 230, 120);
@@ -2188,7 +2242,7 @@ int combat_apparence(const char *groupe)
         int f = type_ennemi(GROUPES[i].membres[0])->forme;
         if (f == 1 || f == 8 || f == 19 || f == 27) return S16_AILE;
         if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
-        if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23) return S16_ARMURE;
+        if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23 || f == 28) return S16_ARMURE;
         return S16_OMBRE;
     }
     return S16_OMBRE;

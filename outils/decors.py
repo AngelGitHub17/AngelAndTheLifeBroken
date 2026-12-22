@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_"}
 
 
 # ---------------------------------------------------------------------------
@@ -5919,7 +5919,338 @@ def coin_rond(t, vide, coin, r=6):
     return v
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER')}
+# ---------------------------------------------------------------------------
+# v0.44 : les Moissons d'Or (chapitre 4, monde 1) : prés roussis, mer de blé, pommiers
+# ---------------------------------------------------------------------------
+def z_pre(graine):
+    t = Tuile(); g = rnd(4400 + graine)
+    for y in range(16):
+        for x in range(16):
+            v = g.random(); t.met(x, y, "mousse", 2 if v < .1 else 4 if v < .24 else 3)
+    for _ in range(8):
+        x, y = g.randrange(1, 15), g.randrange(3, 15)
+        t.met(x, y, "or", 2); t.met(x, y - 1, "or", 3); t.met(x + 1, y - 2, "or", 3)
+    if graine:
+        for (x, y) in ((3, 5), (11, 10)): t.met(x, y, "cuivre", 2); t.met(x + 1, y, "cuivre", 3)
+    return t
+
+
+def z_feuilles():
+    t = z_pre(0); g = rnd(4410)
+    for k in range(11):
+        x, y = g.randrange(0, 14), g.randrange(1, 15)
+        r, n = (("canyon", 2), ("cuivre", 2), ("or", 2), ("canyon", 3))[k % 4]
+        t.met(x, y, r, n); t.met(x + 1, y, r, n + 1); t.met(x + 1, y - 1, r, n); t.met(x, y + 1, "mousse", 1)
+    return t
+
+
+def z_chemin():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            h = (x * 13 + y * 29 + x * y) % 23
+            t.met(x, y, "gres", 4 if h in (0, 5) else 2 if h == 11 else 3)
+    for x in range(16):
+        if (x // 3) % 2: t.met(x, 4, "gres", 2); t.met(x, 11, "gres", 2)
+    return t
+
+
+def z_tiges(t, y0, clair):
+    """Des épis serrés, de y0 jusqu'en bas."""
+    for x in range(16):
+        d = (x * 5) % 4
+        for y in range(y0 + d, 16):
+            t.met(x, y, "or", (clair - 1 if x % 2 else clair - 2) if y > y0 + d + 3 else (clair if (x + y) % 2 else clair - 1))
+    return t
+
+
+def z_mer(graine):
+    """La mer de blé : trop haute et trop serrée pour y entrer."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            onde = (x + graine * 7 + (y // 5) * 3) % 8
+            k = (y + (1 if onde < 4 else 0)) % 5
+            t.met(x, y, "or", (2, 2, 1, 1, 0)[k] if (x + y) % 3 else (3 if k == 0 else 1))
+    return t
+
+
+def z_bord():
+    t = z_mer(0)
+    t.rect(0, 0, 15, 2, "gres", 1)
+    for x in range(16):
+        d = (x * 7) % 3
+        for y in range(3 + d, 9):
+            t.met(x, y, "or", 3 if y == 3 + d else 2 if x % 2 else 1)
+    return t
+
+
+def z_pont():
+    t = z_mer(0)
+    t.rect(0, 3, 15, 12, "bois", 4)
+    for x in range(0, 16, 4):
+        t.rect(x, 3, x, 12, "bois", 2); t.rect(x + 1, 3, x + 1, 12, "bois", 5)
+    t.rect(0, 3, 15, 3, "bois", 5); t.rect(0, 12, 15, 12, "bois", 1)
+    return t
+
+
+def z_ble(graine):
+    t = z_chaume(); g = rnd(4430 + graine)
+    for x in range(16):
+        h = 2 + (x * 5 + graine * 3) % 4
+        for y in range(h, 15):
+            t.met(x, y, "or", 4 if y < h + 2 else 3 if y < h + 5 and x % 2 else 2 if x % 3 else 1)
+    if graine:
+        for _ in range(2):
+            x, y = g.randrange(2, 13), g.randrange(4, 9)
+            t.rect(x, y, x + 1, y + 1, "rouge", 4); t.met(x, y, "rouge", 5)
+    return t
+
+
+def z_chaume():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            t.met(x, y, "gres", 3 if (x * 3 + y * 5) % 7 else 2)
+    for y in (2, 6, 10, 14):
+        for x in range((y // 2) % 3, 16, 3):
+            t.met(x, y, "or", 3); t.met(x, y - 1, "or", 4); t.met(x + 1, y, "gres", 1)
+    return t
+
+
+def z_ombre(t, x0, x1, y=15):
+    t.rect(x0, y, x1, y, "mousse", 1)
+
+
+def z_pommier(fond):
+    t = fond.copie(); z_ombre(t, 3, 13)
+    t.rect(7, 9, 9, 15, "bois", 2); t.rect(7, 9, 7, 15, "bois", 4)
+    for y in range(0, 12):
+        for x in range(16):
+            d = ((x - 7.5) / 7.6) ** 2 + ((y - 5) / 5.4) ** 2
+            if d < 1 + 0.12 * math.sin(x * 1.9 + y):
+                n = 3 if x + y < 9 else 2 if x + y < 15 else 1
+                t.met(x, y, "canyon" if (x // 3 + y // 2) % 3 else "cuivre", min(3, n + (1 if (x * y) % 5 == 0 else 0)))
+    for (x, y) in ((4, 4), (10, 3), (7, 7), (12, 7), (3, 8)):
+        t.rect(x, y, x + 1, y + 1, "rouge", 3); t.met(x, y, "rouge", 5)
+    return t
+
+
+def z_herbes(fond):
+    t = fond.copie()
+    for (x0, h, d) in ((3, 6, -1), (5, 9, 0), (8, 11, 0), (10, 8, 1), (12, 6, 1)):
+        for i in range(h):
+            t.met(max(0, min(15, x0 + d * (i // 3))), 14 - i, "or", 1 if i < 2 else 2 if i < h - 3 else 4)
+            t.met(max(0, min(15, x0 + 1 + d * (i // 3))), 14 - i, "or", 1 if i < h - 3 else 3)
+    z_ombre(t, 3, 13)
+    return t
+
+
+def z_meule(fond):
+    """Une meule de foin."""
+    t = fond.copie(); z_ombre(t, 1, 14)
+    for y in range(1, 15):
+        w = min(7, 1 + (y * 9) // 10) if y < 9 else 7
+        for x in range(8 - w, 8 + w):
+            n = 3 if x < 7 else 2
+            if (x * 3 + y * 5) % 7 == 0: n += 1
+            if (x + y * 2) % 9 == 0: n -= 1
+            t.met(x, y, "or", n)
+        t.met(7 + w, y, "or", 1)
+    t.rect(1, 9, 14, 9, "bois", 3); t.rect(7, 0, 8, 1, "or", 4)
+    return t
+
+
+def z_courge_en(t, cx, cy, r, visage=False):
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) / r) ** 2 + ((y - cy) / (r * .8)) ** 2
+            if d < 1: t.met(x, y, "canyon", (4 if (x - int(cx)) % 3 else 3) if visage else 3 if (x - int(cx)) % 3 else 2 if x > cx else 4)
+    t.rect(int(cx), int(cy - r * .8) - 1, int(cx) + 1, int(cy - r * .8), "feuille", 3)
+
+
+def z_lanterne(fond):
+    t = fond.copie(); z_ombre(t, 4, 12)
+    t.rect(7, 10, 8, 15, "bois", 3)
+    z_courge_en(t, 7.5, 6.5, 6.2, True)
+    for (x, y) in ((4, 5), (5, 5), (5, 4), (10, 5), (11, 5), (10, 4), (5, 8), (6, 9), (7, 8), (8, 9), (9, 8), (10, 8)):
+        t.met(x, y, "flamme", 3)
+    t.met(7, 9, "flamme", 4)
+    return t
+
+
+def z_maison(fond):
+    t = fond.copie()
+    t.rect(1, 8, 14, 15, "creme", 3); t.rect(1, 8, 2, 15, "bois", 2); t.rect(13, 8, 14, 15, "bois", 1)
+    t.rect(1, 11, 14, 11, "bois", 2)
+    for y in range(0, 9):
+        w = 2 + (y * 3) // 4
+        for x in range(8 - w, 8 + w): t.met(x, y, "or", 3 if (x + y * 2) % 5 else 1)
+        t.met(8 - w, y, "or", 4); t.met(7 + w, y, "or", 0)
+    t.rect(6, 10, 9, 15, "bois", 3); t.rect(6, 10, 6, 15, "bois", 5); t.met(8, 13, "or", 4)
+    t.rect(3, 12, 4, 13, "flamme", 3); t.rect(11, 12, 12, 13, "flamme", 3)
+    return t
+
+
+def z_socle(fond):
+    t = fond.copie()
+    t.rect(2, 9, 13, 15, "pave", 3); t.rect(2, 9, 13, 9, "pave", 5); t.rect(2, 15, 13, 15, "pave", 1); t.rect(13, 9, 13, 15, "pave", 2)
+    t.rect(4, 6, 11, 8, "pave", 4); t.rect(6, 7, 9, 8, "or", 3)
+    return t
+
+
+def z_etal(fond):
+    t = fond.copie()
+    t.rect(1, 9, 14, 14, "bois", 3); t.rect(1, 14, 14, 14, "bois", 1); t.rect(1, 9, 14, 9, "bois", 5)
+    for x in range(1, 15): t.rect(x, 1, x, 4, "toile" if (x // 2) % 2 else "cuivre", 2)
+    t.rect(1, 5, 1, 9, "bois", 1); t.rect(14, 5, 14, 9, "bois", 1)
+    for (x, r, n) in ((3, "rouge", 3), (6, "canyon", 3), (9, "or", 3), (12, "rouge", 4)): t.rect(x, 7, x + 1, 8, r, n)
+    return t
+
+
+def z_charrette(fond):
+    t = fond.copie()
+    for y in range(0, 8):
+        w = 3 + y // 2
+        for x in range(8 - w, 8 + w): t.met(x, y, "or", 3 if (x * 3 + y) % 4 else 2)
+    t.rect(0, 8, 15, 11, "bois", 3); t.rect(0, 8, 15, 8, "bois", 5); t.rect(0, 11, 15, 11, "bois", 1)
+    for cx in (4, 11):
+        for y in range(9, 16):
+            for x in range(cx - 3, cx + 4):
+                d = ((x - cx) ** 2 + (y - 12) ** 2) ** 0.5
+                if d < 3.4: t.met(x, y, "bois", 1 if d > 2.2 or d < 0.8 else 5)
+    return t
+
+
+def z_courge(fond):
+    t = fond.copie(); z_ombre(t, 1, 14)
+    z_courge_en(t, 10, 8, 4.6); z_courge_en(t, 5, 11, 4.4)
+    t.rect(12, 13, 14, 13, "feuille", 4)
+    return t
+
+
+def z_moulin(fond):
+    t = fond.copie(); z_ombre(t, 3, 13)
+    for y in range(5, 15):
+        w = 3 + (y - 5) // 4
+        t.rect(8 - w, y, 7 + w, y, "creme", 3); t.met(7 + w, y, "creme", 1); t.met(8 - w, y, "creme", 5)
+    for y in range(2, 5): t.rect(8 - y, y, 7 + y, y, "canyon", 2)
+    t.rect(7, 11, 8, 14, "bois", 1)
+    for k in range(1, 8):
+        for (a, b) in ((7 - k, 6 - k), (8 + k, 7 + k), (8 + k, 6 - k), (7 - k, 7 + k)):
+            t.met(a, b, "pales", 3 if k % 2 else 1)
+            if k > 2: t.met(a, b + 1, "pales", 2)
+    return t
+
+
+def z_ruche(fond):
+    t = fond.copie(); z_ombre(t, 2, 13)
+    t.rect(3, 12, 12, 14, "bois", 2)
+    for y in range(2, 12):
+        w = 2 + min(4, y - 1) - (1 if y > 9 else 0)
+        for x in range(8 - w, 8 + w): t.met(x, y, "or", 1 if y % 3 == 1 else 3 if x < 8 else 2)
+    t.rect(7, 8, 8, 10, "bois", 0)
+    for (x, y) in ((1, 4), (14, 6), (13, 1)): t.met(x, y, "or", 4); t.met(x + 1, y, "bois", 0)
+    return t
+
+
+def z_pantin(t, manteau, chapeau):
+    t.rect(7, 4, 8, 15, "bois", 2); t.rect(1, 6, 14, 7, "bois", 3)
+    t.rect(4, 6, 11, 12, manteau, 2); t.rect(4, 6, 4, 12, manteau, 3); t.rect(11, 6, 11, 12, manteau, 1); t.rect(2, 6, 4, 8, manteau, 2); t.rect(11, 6, 13, 8, manteau, 1)
+    for x in (0, 1, 14, 15): t.met(x, 7, "or", 4); t.met(x, 8, "or", 3)
+    for x in range(5, 11): t.met(x, 13, "or", 3 if x % 2 else 4)
+    t.rect(5, 2, 10, 5, "toile", 2); t.met(6, 3, "noir", 0); t.met(9, 3, "noir", 0); t.rect(6, 5, 9, 5, "bois", 1)
+    t.rect(3, 1, 12, 1, chapeau, 1); t.rect(5, 0, 10, 0, chapeau, 2)
+    return t
+
+
+def z_epouvantail(fond):
+    t = fond.copie(); z_ombre(t, 4, 11)
+    return z_pantin(t, "bleu", "bois")
+
+
+def z_pantin_bloc(fond):
+    """Un épouvantail sur sa caisse à roulettes : celui-là se pousse."""
+    t = z_pantin(fond.copie(), "rouge", "or")
+    t.rect(2, 12, 13, 15, "bois", 4); t.rect(2, 12, 13, 12, "bois", 6); t.rect(2, 15, 13, 15, "bois", 1)
+    t.rect(6, 13, 9, 14, "bois", 2)
+    return t
+
+
+def z_marque(fond, plein):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** .5
+            if 5 < d < 6.6: t.met(x, y, "rouge", 3)
+            elif d <= 5: t.met(x, y, "gres", 2)
+    if not plein:
+        for k in range(4, 12): t.met(k, 7, "gres", 1); t.met(7, k, "gres", 1)
+        return t
+    return z_pantin(t, "rouge", "or")
+
+
+def z_stele(fond):
+    t = fond.copie(); z_ombre(t, 3, 13)
+    t.rect(3, 3, 12, 14, "pave", 3); t.rect(4, 2, 11, 2, "pave", 4); t.rect(3, 3, 3, 14, "pave", 5); t.rect(12, 3, 12, 14, "pave", 1)
+    for y in range(5, 12): t.met(7, y, "or", 3); t.met(8, y, "or", 2)
+    for (x, y) in ((6, 5), (5, 6), (9, 5), (10, 6), (6, 8), (5, 9), (9, 8), (10, 9)): t.met(x, y, "or", 3)
+    return t
+
+
+def z_mur_face():
+    """Un mur de pierres sèches et de colombages."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            dec = 4 if (y // 4) % 2 else 0
+            joint = y % 4 == 3 or (x + dec) % 8 == 7
+            t.met(x, y, "creme", 1 if joint else 2 + ((x + dec) // 8 + y // 4) % 2)
+    t.rect(0, 0, 15, 1, "bois", 3); t.rect(0, 2, 15, 2, "bois", 1)
+    return t
+
+
+def z_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "or", 1 if (x * 3 + y * 7) % 5 else 0)
+    for y in (3, 8, 13): t.rect(0, y, 15, y, "bois", 1)
+    return t
+
+
+def z_plancher():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            j = y % 5 == 4 or (x == (5 if (y // 5) % 2 else 12))
+            t.met(x, y, "bois", 2 if j else 4 if (x * 3 + (y // 5) * 5) % 9 else 5)
+    for (x, y) in ((3, 2), (10, 7), (7, 12)): t.met(x, y, "or", 3); t.met(x + 1, y, "or", 2)
+    return t
+
+
+def tuiles_moisson(tuiles):
+    Z = z_pre(0); P = z_plancher()
+    tuiles.update({"Z_PRE_1": Z, "Z_PRE_2": z_pre(1), "Z_FEUILLES": z_feuilles(), "Z_CHEMIN": z_chemin(), "Z_MER_1": z_mer(0), "Z_MER_2": z_mer(1),
+                   "Z_BORD": z_bord(), "Z_PONT": z_pont(), "Z_BLE_1": z_ble(0), "Z_BLE_2": z_ble(1), "Z_CHAUME": z_chaume(), "Z_PLANCHER": P,
+                   "Z_MUR_FACE": z_mur_face(), "Z_MUR_DESSUS": z_mur_dessus(), "Z_PANTIN": z_pantin_bloc(z_chaume()),
+                   "Z_MARQUE": z_marque(z_chaume(), False), "Z_MARQUE_PLEINE": z_marque(z_chaume(), True)})
+    for n, f in (("POMMIER", z_pommier), ("HERBES", z_herbes), ("MEULE", z_meule), ("LANTERNE", z_lanterne), ("MAISON", z_maison), ("SOCLE", z_socle),
+                 ("ETAL", z_etal), ("CHARRETTE", z_charrette), ("COURGE", z_courge), ("MOULIN", z_moulin), ("RUCHE", z_ruche),
+                 ("EPOUVANTAIL", z_epouvantail), ("STELE", z_stele)):
+        tuiles["Z_" + n] = f(Z)
+    tuiles["Z_VIOLET"] = sur_sol(tuiles["D_VIOLET"], d_sol(0), Z)
+    for n in Z_DALLE: tuiles["Z_%s_M" % n] = sur_sol(tuiles["Z_" + n], Z, P)
+    ponts_derives(tuiles, "Z_PONT")
+
+
+Z_DALLE = ("MEULE", "LANTERNE", "SOCLE", "ETAL", "CHARRETTE", "COURGE", "EPOUVANTAIL", "STELE")
+NOMS += ["Z_" + n for n in ("PRE_1 PRE_2 FEUILLES CHEMIN PONT PONT_V PONT_LH PONT_LV MER_1 MER_2 BORD BLE_1 BLE_2 CHAUME POMMIER HERBES MEULE LANTERNE "
+                            "MAISON SOCLE ETAL CHARRETTE COURGE MOULIN RUCHE EPOUVANTAIL VIOLET STELE PANTIN MARQUE MARQUE_PLEINE MUR_FACE "
+                            "MUR_DESSUS PLANCHER").split()] + ["Z_%s_M" % n for n in Z_DALLE]
+NOMS += ["Z_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER')}
 
 
 def main():
@@ -6362,6 +6693,7 @@ def main():
     for sens in "NSEO":
         v = d_vent(sens); r = d_ravin(0); f = p_vide(0)
         tuiles["P_VENT_" + sens] = sur_sol(v, r, f)
+    tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():
         for c in ("HG", "HD", "BG", "BD"):

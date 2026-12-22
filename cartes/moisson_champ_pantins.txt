@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 1 — Le Champ des épouvantails : 12. Le Champ des épouvantails
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Champ des épouvantails ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Moissons d'Or — Le Champ des épouvantails
+theme moisson
+teinte 100 96 94
+exterieur
+ambiance petales
+au_chargement mo_pantins_ev
+entree premier_champ 12 16 haut
+sortie 11 17 moisson_premier_champ champ_pantins
+sortie 12 17 moisson_premier_champ champ_pantins
+entree verger 12 1 bas
+sortie 11 0 moisson_verger champ_pantins
+sortie 12 0 moisson_verger champ_pantins
+si plaques_mp1 tuile 11 1 =
+si plaques_mp1 tuile 12 1 =
+si plaques_mp1 tuile 11 2 =
+si plaques_mp1 tuile 12 2 =
+plaques mp1 mo_pantins_mp1_ev
+sol_rocher ,
+si plaques_mp1 remplacer 9 !
+si plaques_mp1 remplacer 0 ,
+panneau 4 13 mo_regle_pantins
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,~~,,~~~~~~~~~
+~~~,,,,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,,,,,,,,,~~~
+~~~,,,,,r9,,,,9r,,,,,~~~
+~~~,,,,,,,,0,,,,,,,,,~~~
+~~~,,,,,,,r,,0,,,,,,,,~~
+~~~,,,,,,0,,,,r,,,,,,,,~
+~~~,,,,,,,,,9,,,,,,,,,,~
+~~~,,,,,,,,,,,,,,,,,,,,~
+~~~,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,~
+~~,,<,,,,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,,,,,,,,,~~~
+~~~~~,,,,,,::,,,~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

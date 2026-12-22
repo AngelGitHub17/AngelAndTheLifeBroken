@@ -1,0 +1,52 @@
+# Chapitre 4 — Monde 1 — Gerbeval, le bourg : 4. Gerbeval, le bourg
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Gerbeval, le bourg ; 15 ; 21
+# sculptée (outils/sculpter.py) : anneau ; bosquet, amphithéâtre
+lieu: Moissons d'Or — Gerbeval, le bourg
+theme moisson
+teinte 96 93 100
+exterieur
+ambiance petales
+au_chargement mo_bourg_ev
+entree croisee 15 20 haut
+sortie 14 21 moisson_croisee gerbeval
+sortie 15 21 moisson_croisee gerbeval
+entree granges 1 11 droite
+sortie 0 10 moisson_granges gerbeval
+sortie 0 11 moisson_granges gerbeval
+entree place_fete 28 11 gauche
+sortie 29 10 moisson_place_fete gerbeval
+sortie 29 11 moisson_place_fete gerbeval
+entree maison_gerbaude 15 1 bas
+sortie 14 0 moisson_maison_gerbaude gerbeval
+sortie 15 0 moisson_maison_gerbaude gerbeval
+panneau 15 10 mo_charrette
+pnj lison P_ENFANT 12 12 droite parler mo_lison
+pnj moissonneur P_HOMME 19 9 bas parler mo_moissonneur
+pnj moissonneuse P_HABITANTE 9 11 droite parler mo_moissonneuse
+examiner 25 12 mo_borne_ev
+entree borne 24 12 gauche
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~,~~~~~~~~~~~~
+~~~~~~~~~~~~~~=:,,,,r~~~~~~~~~
+~~~~~~~,,~~~::::,,,,,,,,~~~~~~
+~~~~~,,,a~h~::,.f,,a,.,,A~~~~~
+~~~~,~~,,,,,::,,.,,,,h,,,a,~~~
+~~~~r,h,r,r,:~~~,,,,,,,,,~,~~~
+~~~r,,,,,,,r:~~~~~~,,,,,h,,,~~
+~~.,aaa,aaa,:~~~~~,,,,,,,,,~~~
+~~,,,aa,aa,a::,,:::::::::::~~~
+,=,,,a,,,,,,::,p::,,,,,,::::=,
+,=::::::::::::,,::,~~,,,::,:=:
+~~,,,,,n,,,,:::::~~~~,,,:<,,~~
+~~,,,,,,,,,,,,,::~~~~,,,,,,~~~
+~~,,,a,,,a,A,,,::~~,,,,,,,,,~~
+~~a,,,,h,,,,,,,::,a,,,,.,..~~~
+~~,a,,,,,A,a,A,::,,,,h,ff.~~~~
+~~~,,,,,A,a,A,A::,,,,,,,,~~~~~
+~~~,,,,,,A,a,,,::,,,,a,~~~~~~~
+~~~~,,,,,,A,~~,::,,,,~~~~~~~~~
+~~~~~~~~~~~~~~==:,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

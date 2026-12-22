@@ -19,8 +19,8 @@ static const Fiche FICHES[PERSO_NB] = {
     [P_NOAM]        = { { 22, 14, 5, 3, 8 }, { "Voile d'ombre", SORT_AFFAIBLIR, 4, 30, -1 } },
     [P_ELINA]       = { { 22, 16, 4, 3, 6 }, { "Soin", SORT_SOIN_ALLIE, 3, 12, SORT_SOIN } },
     [P_SOREN]       = { { 26, 12, 8, 4, 5 }, { "Éclat", SORT_DEGATS, 5, 220, SORT_DEMONIAQUE } },
-    [P_ANGEL_DEMON] = { { 28, 20, 7, 4, 7 }, { "Petit sort", SORT_DEGATS, 1, 120, SORT_DEMONIAQUE } },
-    [P_ANGEL_ANGE]  = { { 28, 20, 7, 4, 7 }, { "Petit sort", SORT_DEGATS, 1, 120, SORT_ANGELIQUE } },
+    [P_ANGEL_DEMON] = { { 28, 20, 9, 3, 7 }, { "Petit sort", SORT_DEGATS, 1, 125, SORT_DEMONIAQUE } },
+    [P_ANGEL_ANGE]  = { { 30, 20, 6, 5, 7 }, { "Petit sort", SORT_DEGATS, 1, 120, SORT_ANGELIQUE } },
     [P_ELIOR]       = { { 30, 14, 6, 5, 5 }, { "Bouclier", SORT_BOUCLIER, 4, 50, -1 } },
     [P_SETH]        = { { 32, 0, 7, 5, 5 }, { "Provocation", SORT_PROVOCATION, 0, 0, -1 } },
     // Chaos (chapitre 2) : sa magie du Chaos dérègle les sorts (PROPOSITION)
@@ -81,6 +81,22 @@ void equipe_soigner_tout(void)
         heros[p].pv = s.pv_max;
         heros[p].pm = s.pm_max;
     }
+}
+
+void equipe_rattraper(Personnage p, int niveau)
+{
+    if (p < 0 || p >= PERSO_NB || heros[p].niveau >= niveau) return;
+    heros[p].niveau = niveau > 99 ? 99 : niveau;
+    heros[p].xp = 0;
+    Stats s = equipe_stats(p);
+    heros[p].pv = s.pv_max;
+    heros[p].pm = s.pm_max;
+}
+
+void equipe_devenir(Personnage de, Personnage a)
+{
+    heros[a] = heros[de];
+    equipe_regler(a, heros[de].pv, heros[de].pm);
 }
 
 int equipe_niveau(Personnage p) { return heros[p].niveau; }

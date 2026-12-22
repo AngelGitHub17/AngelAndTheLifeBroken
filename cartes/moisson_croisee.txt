@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 1 — La Croisée des moissons : 3. La Croisée des moissons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Croisée des moissons ; 15 ; 21
+# sculptée (outils/sculpter.py) : etoile ; damier, cercle de pierres
+lieu: Moissons d'Or — La Croisée des moissons
+theme moisson
+teinte 91 93 100
+exterieur
+ambiance petales
+au_chargement mo_croisee_ev
+entree chemin_creux 1 11 droite
+sortie 0 10 moisson_chemin_creux croisee
+sortie 0 11 moisson_chemin_creux croisee
+entree gerbeval 15 1 bas
+sortie 14 0 moisson_gerbeval croisee
+sortie 15 0 moisson_gerbeval croisee
+entree grands_bles 28 11 gauche
+sortie 29 10 moisson_grands_bles croisee
+sortie 29 11 moisson_grands_bles croisee
+entree pont_couvert 15 20 haut
+sortie 14 21 moisson_pont_couvert croisee
+sortie 15 21 moisson_pont_couvert croisee
+panneau 15 9 mo_basile_2
+rencontre 22 15 mo_corneilles
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:::~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,:~~~~~~~~~~~~
+~~~~~~~~~~~~~a,,,:~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,:~~~~~~~~~~~~
+~~~~~~~~~~~~~aaA.:~~~~~~~~~~~~
+~~~~m,m,~~~~~.,r,:~~~~,,,,~~~~
+~~~m,m,m,m,m,,,,,::,,r,,,,,~~~
+~,,,m,m,m,m,,,,Z,::,,,,,,,,~~~
+,,,,,m,m,m,m,,,,,::rr,,,,,,==,
+,::::::::::::,,rr::,rr,,,,:==:
+~,,,,m,m,m,::::::::::::::::~~~
+~,,,m,m,m,m,:::,,,n,,,r,~~~~~~
+~.,,,,,,,,,,,::r,,,,,,,,~~~~~~
+~~~~~~,,f,,,,::rr,,,,,,,~~~~~~
+~~~~~~,,,..,,:~~rrr,,,,,~~~~~~
+~~~~~~,,,.,,,:~~~~~,,.,~~~~~~~
+~~~~~~~,....,:~~~~~~~~~~~~~~~~
+~~~~~~~~~~f.,::::f~~~~~~~~~~~~
+~~~~~~~~~~f,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

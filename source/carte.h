@@ -27,7 +27,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LUCIOLES,                   // v0.39 : chapitre 3, monde 4, le Marais des Lucioles
        THEME_JUNGLE,                     // v0.40 : chapitre 3, monde 5, la Jungle des Titans
        THEME_CANYON,                     // v0.41 : chapitre 3, monde 6, les Canyons Rouges
-       THEME_GEOLE };                    // v0.43 : chapitre 3, la Geôle d'Obsidienne
+       THEME_GEOLE,                      // v0.43 : chapitre 3, la Geôle d'Obsidienne
+       THEME_MOISSON };                  // v0.44 : chapitre 4, monde 1, les Moissons d'Or
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -108,6 +109,9 @@ typedef struct {
     struct { int x, y; char id[24]; } souvenirs[2];
     // v0.43 : yeux de surveillance de la Geôle (« oeil X Y PERIODE DIRECTIONS », ex. oeil 8 5 70 BDHG)
     int nb_yeux;
+    // v0.44 : champ à faucher d'un seul passage (drapeau champ_ID) ; aide : le début d'une solution
+    char champ[16], champ_ev[NOM_MAX], champ_aide[NOM_MAX];
+    int champ_x, champ_y;
     struct { int x, y, periode; char dirs[9]; } yeux[8];
     // ennemi (zone de test)
     bool a_ennemi;

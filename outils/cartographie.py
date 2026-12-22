@@ -53,9 +53,9 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
          "c": "COFFRE"}
 
 
-SUR_DALLE = {'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
+SUR_DALLE = {'Z_MEULE', 'Z_LANTERNE', 'Z_SOCLE', 'Z_ETAL', 'Z_CHARRETTE', 'Z_COURGE', 'Z_EPOUVANTAIL', 'Z_STELE', 'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT", "Z_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -88,7 +88,7 @@ def pont_forme(g, x, y):
 
 # v0.42 : coins arrondis (mêmes règles que bloc_a() dans source/exploration.c)
 ARRONDIS = {"archipel": ("K", 0), "verre": ("J", 0), "etoiles": ("X", 1), "geant": ("G", 1), "seuil": ("U", 1), "abysses": ("Q", 1),
-            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1)}
+            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1), "moisson": ("Z", 1)}
 
 
 def arrondi(g, theme, x, y):
@@ -123,6 +123,15 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "moisson":                        # v0.44 : chapitre 4, monde 1
+        Z_ = {".": "FEUILLES", "f": "FEUILLES", ":": "CHEMIN", "=": "PONT", "m": "PLANCHER", "k": "CHAUME", "A": "POMMIER", "a": "HERBES",
+              "r": "MEULE", "l": "LANTERNE", "h": "MAISON", "{": "SOCLE", "}": "ETAL", "p": "CHARRETTE", "n": "COURGE", "G": "MOULIN",
+              "W": "RUCHE", "Z": "EPOUVANTAIL", "v": "VIOLET", "<": "STELE", "0": "PANTIN", "9": "MARQUE", "!": "MARQUE_PLEINE"}
+        if c in Z_: return "Z_" + Z_[c]
+        if c in "Bx": return "Z_BLE_1" if variante(x, y, 5) else "Z_BLE_2"
+        if c == "~": return "Z_BORD" if (y > 0 and dessus not in "~=") else ("Z_MER_1" if variante(x, y, 3) else "Z_MER_2")
+        if c == ",": return "Z_PRE_1" if variante(x, y, 4) else "Z_PRE_2"
+        if c == "#": return "Z_MUR_DESSUS" if dessous == "#" else "Z_MUR_FACE"
     if theme == "geole":                          # v0.43 : la Geôle d'Obsidienne
         P_ = {".": "P_FISSURE", "f": "P_FISSURE", ":": "P_ALLEE", "=": "P_PONT", "m": "P_DAMIER", "A": "P_COLONNE",
               "a": "P_ECLATS", "r": "P_BLOC_BRISE", "l": "P_LANTERNE", "{": "P_SOCLE", "}": "P_SERRURE", "n": "P_CHAINES",
@@ -449,7 +458,7 @@ def lire(chemin):
     info = {"nom": os.path.basename(chemin)[:-4], "grille": g, "theme": None, "pieces": [],
             "cachettes": [], "sorties": [], "lieu": "", "titre": ""}
     for l in tete.split("\n"):
-        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2") or l.startswith("# Chapitre 3")) and not info["titre"]:
+        if (l.startswith("# Maison d'Angel —") or l.startswith("# Monde ") or l.startswith("# Chapitre 2") or l.startswith("# Chapitre 3") or l.startswith("# Chapitre 4")) and not info["titre"]:
             t = l[2:].replace("Maison d'Angel — ", "")
             t = re.sub(r"^(?:Monde \d+|Château de Nox|Chapitre [23]) — [^:]+: ", "", t)
             if mn := re.match(r"^(\d+)\. ", t):
@@ -509,7 +518,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -634,7 +643,8 @@ def main():
                   "lucioles": "Chapitre 3 — Monde 4 : le Marais des Lucioles (30 cartes)",
                   "jungle": "Chapitre 3 — Monde 5 : la Jungle des Titans (30 cartes)",
                   "canyons": "Chapitre 3 — Monde 6 : les Canyons Rouges (30 cartes)",
-                  "geole": "Chapitre 3 — la Geôle d'Obsidienne (70 cartes)"}.get(prefixe, prefixe)
+                  "geole": "Chapitre 3 — la Geôle d'Obsidienne (70 cartes)",
+                  "moisson": "Chapitre 4 — Monde 1 : les Moissons d'Or (30 cartes)"}.get(prefixe, prefixe)
     titre_long = titre_plan + " — cartographie (PROPOSITION à valider)"
     taille = getattr(p_grand, "size", 0)
     while taille > 18 and d.textlength(titre_long, font=p_grand) > W - 60:      # v0.41 : le titre tient en largeur

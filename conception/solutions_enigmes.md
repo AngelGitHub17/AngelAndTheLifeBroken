@@ -365,3 +365,15 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Épreuves** : Élina (Marées), Elior (Givre et tour), Seth (Rouages), Léo et Noam (Lueurs), Soren et Kaël (Racines), Noam (Vent).
 - **Sceaux** : battre le gardien suffit. Au sixième, revenir dans le hall : la grille de la tour s'ouvre.
 - **Le sort interdit** : toucher les mots du dernier au premier. Une erreur fait seulement recommencer la phrase.
+
+## Chapitre 4 — Monde 1 : les Moissons d'Or (v0.44)
+- **Faucille** : parler à Gerbaude, au nord de Gerbeval.
+- **Champs d'un seul passage** (la première direction fait entrer dans le blé) :
+  - **Premier Champ** : droite ×1, haut ×1, droite ×1, bas ×1, droite ×1, haut ×1, droite ×2, bas ×3, gauche ×1, haut ×1, gauche ×1, bas ×1, gauche ×2, haut ×1.
+  - **Second Champ** : droite ×1, haut ×2, droite ×2, bas ×1, gauche ×1, bas ×2, droite ×1, bas ×1, gauche ×2, bas ×1, droite ×3, haut ×4, droite ×1, haut ×1, droite ×2, bas ×2, gauche ×2, bas ×2, droite ×1, bas ×1, droite ×1, haut ×1.
+  - **Champ de la butte** : bas ×2, gauche ×2, haut ×1, gauche ×1, bas ×5, droite ×1, haut ×2, droite ×1, haut ×1, droite ×2, haut ×1, droite ×1, haut ×1, droite ×1, bas ×5, gauche ×1, haut ×2, gauche ×2, bas ×2.
+- **Épouvantails** (coordonnées depuis le coin en haut à gauche, en partant de 0) :
+  - **Champ des épouvantails** : bloc (9,8) haut ×3, puis bloc (11,6) bas ×3, puis bloc (13,7) haut ×2, puis bloc (11,9) droite ×1, puis bloc (13,5) droite ×1.
+  - **Réserve du Grand Moulin** : bloc (9,9) droite ×4, puis bloc (8,6) bas ×2, puis bloc (11,7) droite ×1, puis bloc (12,7) haut ×1.
+- **Épreuves** : Soren (pont), Noam (ruches), Léo (vignes), Kaël (potager), Elior (corneilles), Angel (les meules) ; facultatives : Élina (abreuvoir), Seth (clairière). Les trois moulins : souffler dans le micro ou frotter au stylet.
+- **Porte du Grand Moulin** : examiner la stèle quand les trois champs sont fauchés et que les trois moulins tournent.

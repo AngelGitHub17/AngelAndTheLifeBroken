@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 1 — La Lisière dorée : 1. La Lisière dorée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Lisière dorée ; 13 ; 19
+# sculptée (outils/sculpter.py) : delta ; trois bassins, portique
+lieu: Moissons d'Or — La Lisière dorée
+theme moisson
+teinte 100 100 96
+exterieur
+ambiance petales
+au_chargement mo_arrivee_ev
+entree chemin_creux 24 10 gauche
+sortie 25 9 moisson_chemin_creux lisiere
+sortie 25 10 moisson_chemin_creux lisiere
+entree machine 13 10 haut
+panneau 17 8 mo_basile_1
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,n,,,n,,~
+~~~~~~~~~~~~~~ar,,,,,,,,,~
+~~~~~~~~~~~~~,,,,,,,,,,,,~
+~~~~~~~~~~~,::::::l,~~l,,~
+~,~~~~~~~,~~::~~::::~~~~~~
+~,,,,,,,,~~,,:~~,Z::,,,~~~
+~,~~,,f.,,~,,::,,,::,,,,=,
+~~~~~,,,f,,,,::,.,::::::::
+~~~~,,,,,,,,,,,,,,,,,,,,,~
+~~~~~,,,~~~,,,,,,,,,,,,,,~
+~~~~~~,~~~~~,,,,,,,,,,,~~~
+~~~~~~~~~~~,,.,~~~,,,f,~~~
+~~~~~~~~~~~~~~~~~~~~~,,,,~
+~~~~~~~~~~~~~~~~~~~~~~..,~
+~~~~~~~~~~~~~~~~~~~~~~~,,~
+~~~~~~~~~~~~~~~~~~~~~~~~,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

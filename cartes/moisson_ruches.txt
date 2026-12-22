@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 1 — Les Ruches endormies : 14. Les Ruches endormies
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Les Ruches endormies ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; éboulis, étang
+lieu: Moissons d'Or — Les Ruches endormies
+theme moisson
+teinte 99 100 95
+exterieur
+ambiance petales
+au_chargement mo_ruches_ev
+entree verger 1 9 droite
+sortie 0 8 moisson_verger ruches
+sortie 0 9 moisson_verger ruches
+entree vignes 24 9 gauche
+sortie 25 8 moisson_vignes ruches
+sortie 25 9 moisson_vignes ruches
+si ombre_moom tuile 24 8 =
+si ombre_moom tuile 23 8 =
+si ombre_moom tuile 24 9 =
+si ombre_moom tuile 23 9 =
+ombre moom 17 6 mo_moom_ev mo_moom_fini
+si ombre_moom tuile 17 6 ,
+pnj apiculteur P_HOMME 9 11 droite parler mo_apiculteur
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,r,,A~~~~~~~~~~~~,,,,a,~
+~~,,,,,~~~~~~~~~~~~,,,,,,~
+~,,,,,,~~~~~~~~~~~~,,,,,,~
+~a,,,,,~~~~~~~~,,,,,,,,,r~
+~a,.,,A~~~~~~~~.,,,,,,,,,~
+~~~,,,,~~~~~~~~,,v,,,~~~~~
+~~~,,,,~~~~~~~~,,,,,,,,~~~
+,==,r,,,~~~~~~~:::::,::~~,
+,==:::::~~~~~~~~~,:aa::~~,
+~~~,,r,:::,~~~~~~~:::,,,,~
+~~,,,,,,,:,~~~~~~~:~~,,f.~
+~~,,,,r,,::::::::::~~~~,~~
+~,,,,,,,r,,r,,,a,~~~~~~~~~
+~,,,,,,r,,,,,,,aa,~~~~~,~~
+~,,,,,,,,r,,r,,,a,,~~~,,~~
+~..,,,,,a,,,,,,,,,,,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

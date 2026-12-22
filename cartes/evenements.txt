@@ -6642,3 +6642,337 @@ aller labo1_coeur rituel
 == ge_apres_machine_ev
 dialogue ge_apres_machine
 # === fin du monde 31 (généré) ===
+
+# === Monde 40 : Chapitre 4, Moissons d'Or (généré par outils/construire_moisson.py) ===
+== mo_champ_c1_ev
+remplacer x k
+tuile 11 5 :
+flash
+secousse 8
+dialogue mo_champ_c1_ok
+sauvegarder
+
+== mo_champ_c2_ev
+remplacer x k
+tuile 15 8 :
+flash
+secousse 8
+dialogue mo_champ_c2_ok
+sauvegarder
+
+== mo_champ_c3_ev
+remplacer x k
+flash
+secousse 8
+dialogue mo_champ_c3_ok
+sauvegarder
+
+== mo_pantins_mp1_ev
+flash
+tuile 11 1 =
+tuile 12 1 =
+tuile 11 2 =
+tuile 12 2 =
+dialogue mo_pantins_mp1_ok
+
+== mo_pantins_mp2_ev
+flash
+tuile 10 1 m
+tuile 11 1 m
+tuile 10 2 m
+tuile 11 2 m
+dialogue mo_pantins_mp2_ok
+
+== mo_creux_ev
+si_pas vu_mo_creux
+attendre 10
+dialogue mo_creux
+drapeau vu_mo_creux
+
+== mo_croisee_ev
+si_pas vu_mo_croisee
+attendre 10
+dialogue mo_croisee
+drapeau vu_mo_croisee
+
+== mo_bourg_ev
+si_pas vu_mo_bourg
+attendre 10
+dialogue mo_bourg
+drapeau vu_mo_bourg
+
+== mo_fete_ev
+si_pas vu_mo_fete
+attendre 10
+dialogue mo_fete
+drapeau vu_mo_fete
+
+== mo_firmin_ev
+si_pas vu_mo_firmin
+attendre 10
+dialogue mo_firmin
+drapeau vu_mo_firmin
+
+== mo_bles_ev
+si_pas vu_mo_bles
+attendre 10
+dialogue mo_bles
+drapeau vu_mo_bles
+
+== mo_champ_ev
+si_pas vu_mo_champ
+attendre 10
+dialogue mo_champ
+drapeau vu_mo_champ
+
+== mo_pantins_ev
+si_pas vu_mo_pantins
+attendre 10
+dialogue mo_pantins
+drapeau vu_mo_pantins
+
+== mo_ruches_ev
+si_pas vu_mo_ruches
+attendre 10
+dialogue mo_ruches
+drapeau vu_mo_ruches
+
+== mo_vignes_ev
+si_pas vu_mo_vignes
+attendre 10
+dialogue mo_vignes
+drapeau vu_mo_vignes
+
+== mo_pont_ev
+si_pas vu_mo_pont
+attendre 10
+dialogue mo_pont
+drapeau vu_mo_pont
+
+== mo_bois_ev
+si_pas vu_mo_bois
+attendre 10
+dialogue mo_bois
+drapeau vu_mo_bois
+
+== mo_clairiere_ev
+si_pas vu_mo_clairiere
+attendre 10
+dialogue mo_clairiere
+drapeau vu_mo_clairiere
+
+== mo_potager_ev
+si_pas vu_mo_potager
+attendre 10
+dialogue mo_potager
+drapeau vu_mo_potager
+
+== mo_vent_1_ev
+flash
+dialogue mo_moulin_ok
+
+== mo_vent_2_ev
+flash
+dialogue mo_moulin_ok
+
+== mo_vent_3_ev
+flash
+dialogue mo_moulin_ok
+
+== mo_colline_ev
+si_pas vu_mo_colline
+attendre 10
+dialogue mo_colline
+drapeau vu_mo_colline
+
+== mo_corneilles_ev
+si_pas vu_mo_corneilles
+attendre 10
+dialogue mo_corneilles
+drapeau vu_mo_corneilles
+
+== mo_pied_ev
+si_pas vu_mo_pied
+attendre 10
+dialogue mo_pied
+drapeau vu_mo_pied
+
+== mo_gmoulin_ev
+si_pas vu_mo_gmoulin
+attendre 10
+dialogue mo_gmoulin
+drapeau vu_mo_gmoulin
+
+== mo_meules_ev
+si_pas vu_mo_meules
+attendre 10
+dialogue mo_meules
+drapeau vu_mo_meules
+
+== mo_comble_ev
+si_pas vu_mo_comble
+attendre 10
+dialogue mo_comble
+drapeau vu_mo_comble
+
+== c4_ouverture_ev
+si_pas chapitre_4
+dialogue c4_avant
+choix c4go 1 On est prêts|Pas encore
+arreter_si_pas choix_c4go
+chapitre 4
+cacher angel
+dialogue c4_table
+cinematique epee_livre
+dialogue c4_livre
+fin_cinematique
+dialogue c4_lame
+dialogue c4_angel
+groupe_ajouter P_ANGEL_ANGE
+drapeau chapitre_4
+dialogue c4_depart
+sauvegarder
+flash
+secousse 20
+aller moisson_lisiere machine
+
+== c4_machine_ev
+si chapitre_4
+dialogue c4_machine
+choix c4re 1 Retourner aux Moissons|Rester ici
+arreter_si_pas choix_c4re
+flash
+aller moisson_lisiere machine
+
+== mo_arrivee_ev
+si_pas mo_arrivee_vue
+attendre 20
+cinematique moisson_vue
+dialogue mo_arrivee
+fin_cinematique
+dialogue mo_arrivee_2
+drapeau mo_arrivee_vue
+sauvegarder
+
+== mo_gerbaude_ev
+si_pas mo_faucille
+attendre 10
+dialogue mo_gerbaude
+objet Faucille de Gerbeval
+drapeau mo_faucille
+dialogue mo_gerbaude_2
+sauvegarder
+
+== mo_gerbaude_parle_ev
+dialogue_selon mo_fini mo_gerbaude_repos mo_gerbaude_rappel
+
+== mo_porte_ev
+dialogue mo_porte
+arreter_si mo_moulin_ouvert
+arreter_si_moins champ_c 3
+arreter_si_moins moulin_mov 3
+drapeau mo_moulin_ouvert
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+flash
+secousse 14
+dialogue mo_porte_ouverte
+sauvegarder
+
+== mo_apres_epouv
+drapeau mo_epouv_vaincu
+dialogue mo_epouv_vaincu
+sauvegarder
+
+== mo_apres_moulin
+drapeau mo_moulin_vaincu
+dialogue mo_moulin_vaincu
+cinematique eclat_aube
+dialogue mo_eclat
+fin_cinematique
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_1
+drapeau mo_fini
+dialogue mo_matin
+flash
+sauvegarder
+aller moisson_butte_aube moulin
+
+== mo_socle_ev
+dialogue_selon mo_fini mo_socle_apres mo_socle
+
+== mo_aube_ev
+si_pas vu_mo_aube
+attendre 20
+dialogue mo_aube
+drapeau vu_mo_aube
+sauvegarder
+
+== mo_retour_ev
+dialogue mo_retour
+choix more 1 Descendre à Gerbeval|Rester ici
+arreter_si_pas choix_more
+flash
+aller moisson_gerbeval borne
+
+== mo_borne_ev
+dialogue_selon mo_fini mo_borne mo_borne_avant
+arreter_si_pas mo_fini
+choix mobo 1 Monter à la butte|Rester ici
+arreter_si_pas choix_mobo
+flash
+aller moisson_butte_aube moulin
+
+== mo_porte_suivante_ev
+dialogue mo_porte_suivante
+
+== mo_moom_ev
+flash
+tuile 24 8 =
+tuile 23 8 =
+tuile 24 9 =
+tuile 23 9 =
+dialogue mo_moom_ok
+
+== mo_mosrc_ev
+flash
+dialogue mo_mosrc_ok
+
+== mo_mofeu_ev
+flash
+tuile 13 18 =
+tuile 13 17 =
+tuile 14 18 =
+tuile 14 17 =
+dialogue mo_mofeu_ok
+
+== mo_moroc_ev
+flash
+tuile 12 18 =
+tuile 12 17 =
+tuile 13 18 =
+tuile 13 17 =
+dialogue mo_moroc_ok
+
+== mo_moprov_ev
+flash
+dialogue mo_moprov_ok
+
+== mo_moeg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue mo_moeg_ok
+
+== mo_mosc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue mo_mosc_ok
+# === fin du monde 40 (généré) ===

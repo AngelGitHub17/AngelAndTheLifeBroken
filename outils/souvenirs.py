@@ -16,7 +16,7 @@ nox_titre sablier_dunes|angel_petits_sorts sablier_oasis|angel_deux sablier_jard
 angel_ecrivain labo1_carnets|xavier_angel labo2_ponton|elior_defi labo3_hall|temps labo5_hall|nox_concentration dim1_port
 elior_controle dim2_grande_clairiere|xavier_jugement dim3_champ|elior_cicatrices dim3_oasis_place|elior_ange_surnom dim4_chambre_tapis|elior_mere dim5_souvenir_hall
 chaos_regen abysses_port_epaves|chaos_xavier glacebrume_sapiniere|freres glacebrume_foret_blanche|chaos_nox rouages_quartier_ateliers|leo_esprit lucioles_roseaux
-noam_seth jungle_ruines|elior_leo jungle_riviere|leo_sourire canyons_mesa_basse|interdit canyons_os_geants""".replace("\n", "|").split("|")]
+noam_seth jungle_ruines|elior_leo jungle_riviere|leo_sourire canyons_mesa_basse|interdit canyons_os_geants|xavier_nox moisson_etang_saules|xavier_seth moisson_bois_roux""".replace("\n", "|").split("|")]
 titres = dict(re.findall(r"^== svt_(\w+)\n(.+)$", open("histoire/souvenirs.txt", encoding="utf-8").read(), re.M))
 assert set(titres) == {a for a, _ in LIEUX}, set(titres) ^ {a for a, _ in LIEUX}
 for f in glob.glob("cartes/*.txt"):

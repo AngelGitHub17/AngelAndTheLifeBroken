@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 1 — Le Chemin creux : 2. Le Chemin creux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Chemin creux ; 15 ; 17
+# sculptée (outils/sculpter.py) : gorge ; champ, portique
+lieu: Moissons d'Or — Le Chemin creux
+theme moisson
+teinte 100 94 99
+exterieur
+ambiance petales
+au_chargement mo_creux_ev
+entree lisiere 1 9 droite
+sortie 0 8 moisson_lisiere chemin_creux
+sortie 0 9 moisson_lisiere chemin_creux
+entree croisee 28 9 gauche
+sortie 29 8 moisson_croisee chemin_creux
+sortie 29 9 moisson_croisee chemin_creux
+rencontre 15 5 mo_mulots
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~a,A,~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,,,a~~~~~~~~~
+~~~~~~~~~~~~,A,,,,,,,,,~~~~~~~
+~~~~~~~~~~~,,a,,,....fff~~~,f~
+~~,~~~~~~~,,,::::::::::::::::~
+,=,~~~~~,,l,:::f..ff.ff...,,::
+,==::~~:::::::,f..........,,::
+~~~::::::,,,~~~~~~~~..f...,,~~
+~~~,f,Z,,,Z~~~~~~~~~~~~~~,,~~~
+~.,,,,,,,,~~~~~~~~~~~~~~~~,,,~
+~,,.,,,,,~~~~~~~~~~~~~~~~~~~,~
+~,,.,,l~~~~~~~~~~~~~~~~~~~~~~~
+~~~.,,~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

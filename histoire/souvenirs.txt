@@ -280,7 +280,7 @@ Ce que Chaos déteste
 [Chaos] Ça, c'était déjà vrai avant qu'il entre dans ma tête.
 
 == svt_freres
-Les trois frères
+Se chamailler
 == sv_freres
 [Léo] Et avec Angel, vous vous disputiez souvent ?
 [Chaos] Tout le temps. C'est comme ça qu'on sait que tout va bien.
@@ -323,3 +323,21 @@ La couleur noire
 [Xavier] Et noir, pour la magie interdite.
 [Léo] Vous l'avez déjà vu ? Des yeux noirs ?
 [Xavier] Une fois. Je préfère vos copies.
+
+# --- Chapitre 4 (v0.44) : la fiche de Xavier, ses anciens élèves
+== svt_xavier_seth
+Le fond de la classe
+== sv_xavier_seth
+[Seth] Vous me mettiez toujours au premier rang. J'ai mis des années à comprendre que ce n'était pas une punition.
+[Xavier] Au fond, tu t'amusais. Devant, tu travaillais. Tu avais un potentiel immense, Seth.
+[Seth] Et quand on m'a renvoyé ?
+[Xavier] J'étais déçu. Mais je n'ai jamais cessé de penser que tu pouvais changer.
+[Seth] …C'est malin. Je n'ai aucune blague pour répondre à ça.
+== svt_xavier_nox
+L'élève irréprochable
+== sv_xavier_nox
+[Noam] Nox aussi était votre élève. Il était comment ?
+[Xavier] Très intelligent. Très poli. Il ne faisait jamais une erreur, et c'est cela qui m'inquiétait.
+[Xavier] Quand un camarade pleurait, il regardait les autres pour savoir quelle tête il fallait faire.
+[Noam] Vous avez essayé de l'aider ?
+[Xavier] Oui. Je n'y suis pas arrivé.

@@ -56,7 +56,7 @@ static Acteur pnj[CARTE_MAX_PNJ];
 static int anim;
 
 // Groupe : le chef (dirigé par le joueur) et ceux qui le suivent
-#define MAX_GROUPE 8
+#define MAX_GROUPE 9            // v0.44 : Angel rejoint le groupe
 static Personnage chef = P_XAVIER;
 static Personnage groupe[MAX_GROUPE];
 static int nb_groupe;
@@ -249,6 +249,7 @@ static bool rochers_actifs(void)
            || carte.theme == THEME_REMPARTS || carte.theme == THEME_SABLIER || carte.theme == THEME_CHATEAU
            || carte.theme == THEME_ETOILES      // v0.33 : on pousse les étoiles tombées
            || carte.theme == THEME_GEANT        // v0.34 : et les morceaux de sucre
+           || carte.theme == THEME_MOISSON      // v0.44 : et les épouvantails
            || carte.theme == THEME_SEUIL        // v0.35 : et les fragments de mémoire
            || carte.theme == THEME_ABYSSES      // v0.36 : et les perles
            || carte.theme == THEME_GLACE        // v0.37 : et les blocs de glace (qui glissent)
@@ -284,7 +285,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -328,6 +329,44 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_MOISSON) {       // v0.44 : les Moissons d'Or (chapitre 4, monde 1)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_Z_BORD;
+            return variante(x, y, 3) ? T_Z_MER_1 : T_Z_MER_2;
+        }
+        case ',': return variante(x, y, 4) ? T_Z_PRE_1 : T_Z_PRE_2;
+        case '.': case 'f': return T_Z_FEUILLES;
+        case ':': return T_Z_CHEMIN;
+        case '=': return pont_tuile(x, y, T_Z_PONT, T_Z_PONT_V, T_Z_PONT_LH, T_Z_PONT_LV);
+        case 'm': return T_Z_PLANCHER;
+        case 'B': case 'x': return variante(x, y, 5) ? T_Z_BLE_1 : T_Z_BLE_2;
+        case 'k': return T_Z_CHAUME;
+        case 'A': return T_Z_POMMIER;
+        case 'a': return T_Z_HERBES;
+        case 'r': return dalle ? T_Z_MEULE_M : T_Z_MEULE;
+        case 'l': return dalle ? T_Z_LANTERNE_M : T_Z_LANTERNE;
+        case 'h': return T_Z_MAISON;
+        case '{': return dalle ? T_Z_SOCLE_M : T_Z_SOCLE;
+        case '}': return dalle ? T_Z_ETAL_M : T_Z_ETAL;
+        case 'p': return dalle ? T_Z_CHARRETTE_M : T_Z_CHARRETTE;
+        case 'n': return dalle ? T_Z_COURGE_M : T_Z_COURGE;
+        case 'G': return T_Z_MOULIN;
+        case 'W': return T_Z_RUCHE;
+        case 'Z': return dalle ? T_Z_EPOUVANTAIL_M : T_Z_EPOUVANTAIL;
+        case 'v': return T_Z_VIOLET;
+        case '<': return dalle ? T_Z_STELE_M : T_Z_STELE;
+        case '0': return T_Z_PANTIN;
+        case '9': return T_Z_MARQUE;
+        case '!': return T_Z_MARQUE_PLEINE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            return (b == '#' || y + 1 >= carte.h) ? T_Z_MUR_DESSUS : T_Z_MUR_FACE;
+        }
+        }
+    }
     if (carte.theme == THEME_GEOLE) {         // v0.43 : la Geôle d'Obsidienne (chapitre 3)
         if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x]
             && (c == ',' || c == '.' || c == 'f' || c == ':' || c == 'm'))
@@ -1227,10 +1266,20 @@ static PnjCarte *pnj_en(int x, int y, int *indice)
     return NULL;
 }
 
+// v0.44 : un champ à faucher d'un seul passage (chapitre 4, Moissons d'Or)
+static bool champ_actif(void)
+{
+    if (!carte.champ[0]) return false;
+    char f[NOM_MAX];
+    snprintf(f, sizeof(f), "champ_%s", carte.champ);
+    return !drapeau(f);
+}
+
 static bool bloquant(int x, int y)
 {
     char c = case_de(x, y);
     if (c == 'w') return false;   // faux mur : on passe à travers (secret)
+    if (c == 'k' && champ_actif()) return true;   // v0.44 : on ne repasse pas sur le blé coupé
     if (est_mur(c) || c == 'b' || c == 'B' || c == 'p' || c == '~' || c == 'D')
         return true;
     if (c == 'c' || c == 'S' || c == 'e' || c == 'X' || c == 's' || c == 'K' || c == 'H')
@@ -1268,7 +1317,11 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_CANYON && ch == '~') c = COUL(60, 24, 24);                        // v0.41 : le ravin
+    if (carte.theme == THEME_MOISSON && ch == '~') c = COUL(150, 108, 34);                    // v0.44 : la mer de blé
+    else if (carte.theme == THEME_MOISSON && (ch == 'B' || ch == 'x')) c = COUL(250, 214, 96);
+    else if (carte.theme == THEME_MOISSON && ch == 'k') c = COUL(196, 160, 100);
+    else if (carte.theme == THEME_MOISSON && (ch == '0' || ch == '!')) c = COUL(220, 80, 60);
+    else if (carte.theme == THEME_CANYON && ch == '~') c = COUL(60, 24, 24);                        // v0.41 : le ravin
     else if (carte.theme == THEME_CANYON && strchr("NRCP", ch)) c = COUL(150, 210, 245);       // v0.41 : le vent
     else if (carte.theme == THEME_JUNGLE && ch == '~') c = COUL(50, 110, 170);                      // v0.40 : la rivière
     else if (carte.theme == THEME_JUNGLE && (ch == '0' || ch == '!')) c = COUL(200, 190, 160);
@@ -1451,18 +1504,40 @@ static bool menu_equipe;
 static const Bouton b_eq_valider = { 176, 162, 74, 26, "Valider", ICONE_AUCUNE };
 static const Bouton b_eq_effacer = { 6, 162, 74, 26, "Effacer", ICONE_AUCUNE };
 
-static Bouton tuile_membre(int i)
-{
-    Bouton b = { 6 + (i % 3) * 82, 44 + (i / 3) * 38, 80, 36, "", 0 };
-    return b;
-}
+static const Bouton b_eq_forme = { 81, 162, 94, 26, "", ICONE_AUCUNE };
 
 int exploration_groupe_complet(Personnage *out, int max);
+
+// v0.44 : jusqu'à neuf héros en trois colonnes, puis cinq colonnes plus étroites
+static Bouton tuile_membre(int i, int n)
+{
+    Bouton b = { 6 + (i % 3) * 82, 44 + (i / 3) * 38, 80, 36, "", 0 };
+    if (n > 9) { b.x = 4 + (i % 5) * 50; b.y = 44 + (i / 5) * 58; b.w = 48; b.h = 56; }
+    return b;
+}
 
 static int rang_equipe(Personnage p)
 {
     for (int i = 0; i < nb_equipe_combat; i++) if (equipe_combat[i] == p) return i;
     return -1;
+}
+
+static int angel_du_groupe(void)
+{
+    for (int k = 0; k < nb_groupe; k++) if (groupe[k] == P_ANGEL_ANGE || groupe[k] == P_ANGEL_DEMON) return k;
+    return -1;
+}
+
+// Angel est une seule personne avec deux formes (sa fiche) : on choisit celle qui combat
+static void angel_changer_forme(void)
+{
+    int k = angel_du_groupe();
+    if (k < 0) return;
+    Personnage a = groupe[k], b = a == P_ANGEL_ANGE ? P_ANGEL_DEMON : P_ANGEL_ANGE;
+    equipe_devenir(a, b);
+    groupe[k] = b;
+    for (int i = 0; i < nb_equipe_combat; i++) if (equipe_combat[i] == a) equipe_combat[i] = b;
+    if (b == P_ANGEL_DEMON) drapeau_lever("angel_demon"); else drapeau_baisser("angel_demon");
 }
 
 static void dessiner_menu_equipe(void)
@@ -1471,37 +1546,52 @@ static void dessiner_menu_equipe(void)
     ui_fond(s);
     ui_entete(s, "Équipe de combat", COUL(170, 60, 80), COUL(90, 24, 44), true);
     texte_centre(s, 128, 28, "Choisis 3 héros : touche A, B puis X", UI_TEXTE, UI_FOND_HAUT, 1);
-    Personnage tous[9];
-    int n = exploration_groupe_complet(tous, 9);
+    Personnage tous[10];
+    int n = exploration_groupe_complet(tous, 10);
     static const char *const L[3] = { "A", "B", "X" };
     for (int i = 0; i < n; i++) {
-        Bouton b = tuile_membre(i);
+        Bouton b = tuile_membre(i, n);
         int r = rang_equipe(tous[i]);
         StylePanneau st = r >= 0 ? PANNEAU_ROUGE : PANNEAU_SOMBRE;
         ui_panneau(s, b.x, b.y, b.w, b.h, st);
         u16 fond = ui_couleur_panneau(st);
-        ui_portrait(s, b.x + 5, b.y + 6, tous[i], false);
-        ui_texte_contour(s, b.x + 32, b.y + 4, perso_nom(tous[i]), UI_OR, COUL(10, 8, 18), 1);
         char buf[16];
         snprintf(buf, sizeof(buf), "Nv %d", equipe_niveau(tous[i]));
-        texte(s, b.x + 32, b.y + 20, buf, -1, UI_TEXTE_DOUX, fond, 1);
+        int lx = b.x + 60, ly = b.y + 18;
+        if (n > 9) {
+            ui_portrait(s, b.x + 12, b.y + 3, tous[i], false);
+            ui_texte_contour_centre(s, b.x + 24, b.y + 27, perso_nom(tous[i]), UI_OR, COUL(10, 8, 18), 1);
+            texte_centre(s, b.x + 24, b.y + 40, buf, UI_TEXTE_DOUX, fond, 1);
+            lx = b.x + 31; ly = b.y + 2;
+        } else {
+            ui_portrait(s, b.x + 5, b.y + 6, tous[i], false);
+            ui_texte_contour(s, b.x + 32, b.y + 4, perso_nom(tous[i]), UI_OR, COUL(10, 8, 18), 1);
+            texte(s, b.x + 32, b.y + 20, buf, -1, UI_TEXTE_DOUX, fond, 1);
+        }
         if (r >= 0) {
-            surf_rect(s, b.x + 60, b.y + 18, 16, 14, COUL(250, 220, 90));
-            texte_centre(s, b.x + 68, b.y + 19, L[r], COUL(30, 20, 10), COUL(250, 220, 90), 1);
+            surf_rect(s, lx, ly, 16, 14, COUL(250, 220, 90));
+            texte_centre(s, lx + 8, ly + 1, L[r], COUL(30, 20, 10), COUL(250, 220, 90), 1);
         }
     }
     bouton_dessiner(s, &b_eq_effacer, false);
     bouton_dessiner(s, &b_eq_valider, false);
+    int k = angel_du_groupe();
+    if (k >= 0) {
+        Bouton b = b_eq_forme;
+        b.libelle = groupe[k] == P_ANGEL_ANGE ? "Angel : ange" : "Angel : démon";
+        bouton_dessiner(s, &b, false);
+    }
 }
 
 static void toucher_menu_equipe(int x, int y)
 {
-    Personnage tous[9];
-    int n = exploration_groupe_complet(tous, 9);
+    Personnage tous[10];
+    int n = exploration_groupe_complet(tous, 10);
     if (bouton_touche(&b_eq_effacer, x, y)) { nb_equipe_combat = 0; dessiner_menu_equipe(); return; }
     if (bouton_touche(&b_eq_valider, x, y)) { menu_equipe = false; return; }
+    if (angel_du_groupe() >= 0 && bouton_touche(&b_eq_forme, x, y)) { angel_changer_forme(); dessiner_menu_equipe(); return; }
     for (int i = 0; i < n; i++) {
-        Bouton b = tuile_membre(i);
+        Bouton b = tuile_membre(i, n);
         if (!bouton_touche(&b, x, y)) continue;
         int r = rang_equipe(tous[i]);
         if (r >= 0) {
@@ -1874,6 +1964,9 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_MOISSON && carte.exterieur) {
+        if (drapeau("mo_fini")) lumiere_carte(256, 250, 240);        // le lendemain, enfin
+        else lumiere_carte(256, 226, 178);                          // v0.44 : un soir d'automne qui dure
     } else if (carte.theme == THEME_GEOLE) {
         lumiere_carte(236, 226, 256);                               // v0.43 : la lueur violette de la Geôle
     } else if (carte.theme == THEME_ETOILES) {
@@ -2271,6 +2364,16 @@ static bool membre_present(Personnage p)
     return false;
 }
 
+// v0.44 : l'expérience est partagée à égalité ; ceux qui ont rejoint le groupe en route (Elior,
+// Chaos, Angel) étaient restés au niveau 1. Ils ont maintenant le niveau de l'équipe.
+static void groupe_niveler(void)
+{
+    int n = equipe_niveau(chef);
+    for (int k = 0; k < nb_groupe; k++) if (equipe_niveau(groupe[k]) > n) n = equipe_niveau(groupe[k]);
+    equipe_rattraper(chef, n);
+    for (int k = 0; k < nb_groupe; k++) equipe_rattraper(groupe[k], n);
+}
+
 static bool kael_present(void) { return membre_present(P_KAEL); }
 
 // Préfixe du drapeau d'un objet à mini-jeu (« brasero_ID », « egide_ID »...)
@@ -2467,8 +2570,66 @@ static void verifier_enigme(void)
 }
 
 // Arrivée sur une case : sorties, déclencheurs, interrupteurs
+// v0.44 : le champ. Une case coupée se referme derrière soi ; coincé, ou ressorti trop tôt, le blé
+// repousse. Après trois essais ratés, Angel montre le début (puis un peu plus à chaque essai).
+static int champ_essais;
+static char champ_essais_id[16];
+
+static void champ_repousser(void)
+{
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            if (case_de(x, y) == 'k') { changer_case(x, y, 'x'); mini_case(x, y); }
+}
+
+static bool champ_maj(void)
+{
+    if (!champ_actif()) return false;
+    int restent = 0, coupes = 0, x = joueur.gx, y = joueur.gy;
+    for (int j = 0; j < carte.h; j++)
+        for (int i = 0; i < carte.w; i++) {
+            char c = case_de(i, j);
+            if (c == 'x') restent++; else if (c == 'k') coupes++;
+        }
+    if (!coupes) return false;
+    chemin.actif = chemin.actif && case_de(x, y) == 'k';
+    if (!restent) {
+        char f[NOM_MAX];
+        snprintf(f, sizeof(f), "champ_%s", carte.champ);
+        drapeau_lever(f);
+        chemin.actif = false;
+        script_lancer(carte.champ_ev);
+        return true;
+    }
+    if (case_de(x, y) != 'k') {                 // ressorti avant la fin
+        champ_repousser();
+        toast("Le blé repousse aussitôt…");
+        return false;
+    }
+    if (!bloquant(x + 1, y) || !bloquant(x - 1, y) || !bloquant(x, y + 1) || !bloquant(x, y - 1)) return false;
+    // coincé : on recommence depuis le bord du champ
+    if (strcmp(champ_essais_id, carte.champ)) { champ_essais = 0; snprintf(champ_essais_id, sizeof(champ_essais_id), "%s", carte.champ); }
+    champ_essais++;
+    champ_repousser();
+    x = carte.champ_x; y = carte.champ_y;
+    int aide = champ_essais < 3 ? 0 : (int)strlen(carte.champ_aide) * (champ_essais - 2) / 4;
+    for (int k = 0; k < aide && carte.champ_aide[k]; k++) {
+        char d = carte.champ_aide[k];
+        if (d == 'H') y--; else if (d == 'B') y++; else if (d == 'G') x--; else x++;
+        changer_case(x, y, 'k');
+    }
+    joueur.gx = x; joueur.gy = y; joueur.px = x * 16; joueur.py = y * 16;
+    joueur.pas = 0; joueur.a_parcourir = 0;
+    chemin.actif = false;
+    historique_remplir();
+    exploration_reprendre();
+    toast(aide ? "Angel te montre le début" : "Coincé ! Le blé repousse");
+    return true;
+}
+
 static void arrivee_sur_case(void)
 {
+    if (champ_maj()) return;
     if (case_de(joueur.gx, joueur.gy) == 'w') {
         char f[48];   // au plus 7 + 12 + 6 = 25 caractères (< NOM_MAX)
         snprintf(f, sizeof(f), "secret_%.12s_%d_%d", carte.nom, joueur.gx & 63, joueur.gy & 63);
@@ -2659,6 +2820,7 @@ static bool essayer_pas(Direction d)
         joueur.gx = x;
         joueur.gy = y;
         joueur.pas = 16;
+        if (carte.theme == THEME_MOISSON && case_de(x, y) == 'x') changer_case(x, y, 'k');   // v0.44 : la faucille
         mini_case(ax, ay);
         mini_case(x, y);
     }
@@ -3030,7 +3192,10 @@ static void script_maj(void)
             dessiner_panneau();
         } else if (!strcmp(c, "groupe_ajouter")) {
             int p = carte_perso_par_nom(m[1]);
-            if (p >= 0 && nb_groupe < MAX_GROUPE) groupe[nb_groupe++] = p;
+            if (p >= 0 && nb_groupe < MAX_GROUPE && !membre_present((Personnage)p)) {
+                groupe[nb_groupe++] = p;
+                groupe_niveler();
+            }
             dessiner_panneau();
         } else if (!strcmp(c, "aller")) {              // aller CARTE ENTREE
             script.actif = false;
@@ -3535,11 +3700,13 @@ bool exploration_charger_sauvegarde(void)
     }
     fclose(f);
     if (!nom_carte[0]) return false;
+    groupe_niveler();
     script.actif = false;
     demande_titre = false;
     charger_carte(nom_carte, "");
     if (x >= 0) {
         joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;
+        if (champ_actif() && case_de(x, y) == 'x') { joueur.gx = x = carte.champ_x; joueur.gy = y = carte.champ_y; }
         joueur.px = x * 16; joueur.py = y * 16;
         historique_remplir();
         exploration_reprendre();

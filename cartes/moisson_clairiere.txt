@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 1 — La Clairière aux courges : 20. La Clairière aux courges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: La Clairière aux courges ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; jardin, bassin
+lieu: Moissons d'Or — La Clairière aux courges
+theme moisson
+teinte 100 100 100
+exterieur
+ambiance petales
+au_chargement mo_clairiere_ev
+entree bois_roux 24 9 gauche
+sortie 25 8 moisson_bois_roux clairiere
+sortie 25 9 moisson_bois_roux clairiere
+provoc moprov 15 7 mo_moprov_ev mo_moprov_fini
+si provoc_moprov tuile 15 7 ,
+coffre mo_c_clairiere 7 6 mo_coffre Tarte aux pommes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,,,,aa~~~~~~,,,,,~~~~~
+~.,,,,,,,,a~~~~~,,,,,,~~~~
+~f,,,,,,,,,,,,.,,,,,f,~~~~
+~,,afa,c,afa,,,,,,,,.~~~~~
+~~~faf,,,faf,,,Z,,~~~~~,~~
+~~~~~,,,,,,,,:::::~~~~~,,,
+~~~~~~,Z,,,,f:::::,~~~~,:,
+~~~~,,,,,,,,,,,:,,,~~~~,:~
+~~~~af,,,faf,,,::::::::::~
+~~~afa,,,afa~~~~~,~~~~~,~~
+~~~,,,,,,,,~~~~~~~~~~~~~~~
+~~~~,,,,,,~~~~~~~~~~~~~~~~
+~~~~~,,,~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

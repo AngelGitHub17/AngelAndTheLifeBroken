@@ -3058,6 +3058,142 @@ def rgb15(c):
     return (c[0] >> 3) | ((c[1] >> 3) << 5) | ((c[2] >> 3) << 10)
 
 
+# ---------------------------------------------------------------------------
+# v0.44 : chapitre 4
+# ---------------------------------------------------------------------------
+def epee_livre():
+    """Chapitre 4 : l'Épée de l'Aube, dessinée dans le livre de Xavier (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (58, 36, 30), (30, 18, 18))
+    t.forme([(18, 30), (128, 22), (238, 30), (242, 180), (128, 172), (14, 180)], (110, 62, 40), contour=(50, 26, 20), ep=1.4)
+    for (g, d, s) in ((24, 127, 1), (129, 232, -1)):
+        a, b = (24, 122) if s == 1 else (134, 232)
+        t.forme([(g, 34), (d, 27), (d, 168), (g, 175)], (238, 222, 184), contour=(170, 140, 96), ep=0.8)
+    t.poser(t.couche_degrade((180, 150, 110), (238, 222, 184), 0, H, 118, 138), t.masque([(120, 27), (136, 27), (136, 168), (120, 168)]), 0.5)
+    rnd = random.Random(44)
+    for k in range(13):                                    # page de gauche : un texte ancien
+        y = 52 + k * 8.6
+        if k in (0, 6): continue
+        x = 34
+        while x < 112:
+            l = rnd.uniform(5, 15)
+            t.trait([(x, y), (min(x + l, 114), y - .3)], (120, 92, 66), 1.0); x += l + 3.5
+    t.forme(ellipse_pts(74, 48, 9, 7, 20), (196, 150, 70), contour=(120, 84, 40), ep=.7)
+    for k in range(12):
+        a = k * math.pi / 6
+        t.trait([(74 + 11 * math.cos(a), 48 + 9 * math.sin(a)), (74 + 15 * math.cos(a), 48 + 12 * math.sin(a))], (196, 150, 70), .8)
+    halo = ellipse_pts(181, 100, 40, 58, 40)               # page de droite : l'épée dans la lumière
+    t.lueur(halo, (90, 60, 20), 10, .6)
+    for k in range(20):
+        a = k * math.pi / 10 + .15
+        t.trait([(181 + 16 * math.cos(a), 88 + 18 * math.sin(a)), (181 + (38 + 5 * (k % 2)) * math.cos(a), 88 + (48 + 8 * (k % 2)) * math.sin(a))], (222, 170, 80), .9)
+    lame = [(181, 40), (186, 50), (185, 116), (177, 116), (176, 50)]
+    t.forme(lame, (250, 240, 206), contour=(130, 100, 60), ep=1.0)
+    t.forme([(181, 42), (185, 51), (184, 115), (181, 115)], (222, 204, 160), contour=None)
+    t.trait([(181, 52), (181, 108)], (150, 120, 76), .6)
+    sc.marquer_lueur(t.masque(lame).filter(ImageFilter.MaxFilter(3)))
+    t.forme([(164, 116), (198, 116), (201, 121), (181, 125), (161, 121)], (206, 150, 60), contour=(110, 70, 30), ep=.9)
+    t.forme([(178, 124), (184, 124), (184, 140), (178, 140)], (126, 60, 50), contour=(70, 30, 26), ep=.8)
+    t.forme(ellipse_pts(181, 144, 5, 5, 16), (240, 190, 90), contour=(110, 70, 30), ep=.8)
+    for k in range(8):                                     # huit éclats autour
+        a = k * math.pi / 4 - math.pi / 2
+        x, y = 181 + 43 * math.cos(a), 98 + 62 * math.sin(a)
+        e = [(x, y - 5), (x + 3, y), (x, y + 5), (x - 3, y)]
+        t.forme(e, (252, 206, 104), contour=(150, 100, 40), ep=.7); sc.marquer_lueur(t.masque(e))
+    vignette(t, .5)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def moisson_vue():
+    """Chapitre 4, monde 1 : la mer de blé et le Grand Moulin (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (236, 150, 92), (255, 224, 158))
+    soleil = ellipse_pts(52, 84, 19, 19, 40)
+    t.lueur(soleil, (120, 70, 20), 16, 1.0)
+    sc.marquer_lueur(t.forme(soleil, (255, 246, 206), contour=None))
+    rnd = random.Random(441)
+    for k in range(9):
+        x, y = rnd.uniform(0, W), rnd.uniform(16, 60)
+        for j in range(4): t.forme(ellipse_pts(x + j * 9, y + (j % 2) * 1.5, 11, 2.6, 16), (255, 204, 146) if k % 2 else (246, 176, 122), contour=None)
+    t.forme([(0, 104), (40, 96), (100, 103), (160, 94), (W, 102), (W, 130), (0, 130)], (214, 142, 74), contour=None)
+    # le Grand Moulin
+    t.forme([(158, 122), (165, 52), (191, 52), (199, 122)], (206, 176, 138), contour=(96, 60, 44), ep=1.1)
+    t.forme([(182, 52), (191, 52), (199, 122), (186, 122)], (158, 122, 96), contour=None)
+    for y in (70, 88, 106): t.trait([(163 - (y - 70) * .08, y), (194 + (y - 70) * .1, y)], (140, 104, 82), .7)
+    t.forme([(161, 54), (178, 30), (195, 54)], (142, 62, 46), contour=(80, 34, 30), ep=1.1)
+    fen = [(174, 60), (182, 60), (182, 68), (174, 68)]
+    sc.marquer_lueur(t.forme(fen, (190, 120, 255), contour=(60, 30, 60), ep=.8)); t.lueur(fen, (90, 30, 130), 5, 1.2)
+    t.forme([(172, 122), (172, 108), (178, 103), (184, 108), (184, 122)], (70, 40, 34), contour=None)
+    for k in range(4):
+        a = k * math.pi / 2 + .5; c, s = math.cos(a), math.sin(a)
+        t.trait([(178, 50), (178 + 54 * c, 50 + 54 * s)], (84, 52, 38), 1.8)
+        p = [(178 + r * c - n * s, 50 + r * s + n * c) for r, n in ((13, 1), (53, 1), (53, 11), (13, 9))]
+        t.forme(p, (242, 224, 190), contour=(110, 74, 52), ep=.8)
+        for r in range(20, 53, 7): t.trait([(178 + r * c - s, 50 + r * s + c), (178 + r * c - 10 * s, 50 + r * s + 10 * c)], (150, 112, 84), .6)
+        t.trait([(178 + 13 * c - 5 * s, 50 + 13 * s + 5 * c), (178 + 53 * c - 6 * s, 50 + 53 * s + 6 * c)], (150, 112, 84), .6)
+    t.forme(ellipse_pts(178, 50, 3.5, 3.5, 16), (84, 52, 38), contour=None)
+    for (x, h) in ((96, 12), (110, 15), (124, 11), (222, 13), (236, 10)):      # le bourg
+        t.forme([(x - 7, 118), (x - 7, 118 - h * .55), (x + 7, 118 - h * .55), (x + 7, 118)], (236, 214, 176), contour=(110, 70, 50), ep=.7)
+        t.forme([(x - 9, 118 - h * .5), (x, 118 - h * 1.3), (x + 9, 118 - h * .5)], (196, 136, 60), contour=(110, 70, 40), ep=.7)
+        sc.marquer_lueur(t.forme([(x - 2, 113), (x + 2, 113), (x + 2, 117), (x - 2, 117)], (255, 220, 130), contour=None))
+    # les vagues de blé, de plus en plus proches
+    for k, (y, c) in enumerate(((116, (222, 156, 70)), (128, (232, 172, 78)), (143, (240, 190, 90)), (160, (226, 168, 70)))):
+        pts = [(x, y + 3 * math.sin(x * .035 + k * 1.7) + 1.5 * math.sin(x * .11 + k)) for x in range(-4, W + 8, 4)]
+        t.forme(pts + [(W + 4, H), (-4, H)], c, contour=None)
+        for x, yy in pts[::1]:
+            for j in range(2):
+                xx = x + rnd.uniform(-2, 2); h = 3 + k * 1.8
+                t.trait([(xx, yy + 3), (xx + rnd.uniform(-1, 1.6), yy - h * rnd.uniform(.5, 1))], (255, 222, 130) if rnd.random() < .5 else (188, 124, 44), .6 + k * .2)
+    for _ in range(46):                                    # les épis du premier plan
+        x = rnd.uniform(-4, W + 4); h = rnd.uniform(26, 50); p = rnd.uniform(-5, 7)
+        t.trait([(x, H), (x + p * .5, H - h * .6), (x + p, H - h)], (170, 110, 38), 1.2)
+        for j in range(6):
+            q = j / 6; yy = H - h + j * 2.3; xx = x + p - p * q * .25
+            for s in (-1, 1): t.forme(ellipse_pts(xx + s * 1.5, yy, 1.5, 1.7, 8), (255, 218, 116) if s < 0 else (214, 156, 58), contour=None)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def eclat_aube():
+    """Chapitre 4 : le premier éclat du Cœur d'Aube, dans le comble du Grand Moulin (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (40, 26, 30), (74, 46, 38))
+    for k in range(6):                                     # la charpente
+        x = k * 51
+        t.forme([(x - 5, H), (x - 5, 60), (x + 5, 60), (x + 5, H)], (92, 58, 40), contour=(44, 26, 24), ep=1)
+    for (a, b) in (((-10, 76), (128, -30)), ((266, 76), (128, -30)), ((-10, 110), (128, 6)), ((266, 110), (128, 6))):
+        t.trait([a, b], (44, 26, 24), 9); t.trait([a, b], (112, 72, 48), 6.5)
+    centre = (128, 88)
+    for k in range(16):                                    # les rayons du premier matin
+        a = k * math.pi / 8 + .1
+        t.forme([centre, (128 + 190 * math.cos(a - .07), 88 + 190 * math.sin(a - .07)), (128 + 190 * math.cos(a + .07), 88 + 190 * math.sin(a + .07))],
+                (255, 206, 120), contour=None, opacite=.2)
+    t.lueur(ellipse_pts(128, 88, 34, 34, 32), (130, 80, 30), 18, 1.2)
+    e = [(128, 46), (143, 74), (138, 112), (126, 130), (115, 106), (112, 72)]
+    t.forme(e, (255, 236, 176), contour=(170, 104, 40), ep=1.3)
+    t.forme([(128, 46), (143, 74), (138, 112), (126, 130), (129, 84)], (246, 190, 96), contour=None)
+    t.forme([(128, 46), (129, 84), (112, 72)], (255, 252, 226), contour=None)
+    t.trait([(112, 72), (129, 84), (143, 74)], (200, 130, 56), .8); t.trait([(129, 84), (126, 130)], (200, 130, 56), .8)
+    sc.marquer_lueur(t.masque(e).filter(ImageFilter.MaxFilter(3)))
+    clip = t.masque(e)                                     # dedans, un tout petit lever de soleil
+    t.forme([(110, 104), (146, 100), (146, 134), (110, 134)], (196, 108, 60), contour=None, clip=clip)
+    t.forme(ellipse_pts(127, 103, 7, 7, 20), (255, 255, 236), contour=None, clip=clip)
+    for (x, y, s) in ((60, 150, 1), (200, 146, -1), (40, 60, 1), (222, 66, -1)):   # les fils violets, rompus
+        t.trait([(x - s * 60, y + 10), (x - s * 20, y - 4), (x, y)], (120, 60, 170), 1.4)
+        t.trait([(x, y), (x + s * 8, y + 8), (x + s * 6, y + 16)], (170, 110, 220), 1)
+    t.forme([(92, H), (98, 152), (158, 152), (164, H)], (96, 86, 92), contour=(40, 32, 40), ep=1.2)
+    t.forme([(94, 156), (96, 149), (160, 149), (162, 156)], (150, 138, 136), contour=(40, 32, 40), ep=1)
+    vignette(t, .45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("epee_livre", epee_livre, "Chapitre 4 : l'Épée de l'Aube dans le livre de Xavier (PROPOSITION)"),
+    ("moisson_vue", moisson_vue, "Chapitre 4, monde 1 : les Moissons d'Or (PROPOSITION)"),
+    ("eclat_aube", eclat_aube, "Chapitre 4 : un éclat du Cœur d'Aube (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

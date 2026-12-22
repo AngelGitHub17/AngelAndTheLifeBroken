@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 1 — Les Granges pleines : 5. Les Granges pleines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Les Granges pleines ; 14 ; 17
+# sculptée (outils/sculpter.py) : place ; trois bassins, alignements
+lieu: Moissons d'Or — Les Granges pleines
+theme moisson
+teinte 92 100 93
+exterieur
+ambiance petales
+entree gerbeval 26 9 gauche
+sortie 27 8 moisson_gerbeval granges
+sortie 27 9 moisson_gerbeval granges
+entree atelier_firmin 13 1 bas
+sortie 12 0 moisson_atelier_firmin granges
+sortie 13 0 moisson_atelier_firmin granges
+panneau 17 11 mo_grange_pleine
+pnj batteur P_HOMME 12 9 bas parler mo_batteur
+si_pas mo_fini rencontre 22 12 mo_mulots
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~,~~~,~,,:,,.,~~~,,~~~~~
+~~~~,n,n,n,,,:::f,,,,,,,~~~~
+~~~~,,f,,,,,,h,::,,,,~~,,,~~
+~~~~,,h,,,,,,,,,:,,,,h~,,,~~
+~~~n,,,,,n,n,,,~:~,,,,,,~~~~
+~~~,,,,,,,,,,,~~:~~,,,,,~,,~
+~~~,,,~~~,,,,,,~:~,,,,aa~,,,
+~~~~,~~~~~,,,,,,:::::::::::,
+~~~~,,~~~,,,,,,,,,:,,,,,,,,~
+~~~~,,,,,,.,,~~~,r:,.,,,,,,~
+~~~,,,,,.,f,~~~~,,,,.,,,~~~~
+~~~,,,,,h,,,,~~~,,,,f,,,~~~~
+~~~~,,,,,,,,,,,,,,,,,,,r~~~~
+~~~~~~,a,~~~,,,~~~,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 1 — Le Grand Moulin, la réserve : 27. Le Grand Moulin, la réserve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Grand Moulin, la réserve ; 11 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Moissons d'Or — Le Grand Moulin, la réserve
+theme moisson
+teinte 100 100 98
+exterieur
+ambiance poussiere
+entree moulin_bas 1 8 droite
+sortie 0 7 moisson_moulin_bas moulin_reserve
+sortie 0 8 moisson_moulin_bas moulin_reserve
+entree moulin_engrenages 11 1 bas
+sortie 10 0 moisson_moulin_engrenages moulin_reserve
+sortie 11 0 moisson_moulin_engrenages moulin_reserve
+si plaques_mp2 tuile 10 1 m
+si plaques_mp2 tuile 11 1 m
+si plaques_mp2 tuile 10 2 m
+si plaques_mp2 tuile 11 2 m
+plaques mp2 mo_pantins_mp2_ev
+sol_rocher m
+si plaques_mp2 remplacer 9 !
+si plaques_mp2 remplacer 0 m
+panneau 3 12 mo_regle_pantins
+
+== grille
+##########mm##########
+##########~~##########
+##mmmmmmmm~~mmmmmmmm##
+##mmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmm##
+##mmmmrmmmmmmmmrmmmm##
+##mmmmmm0mrm9mmmmmmm##
+mmmmmmmmmmm0mmmmmmmmm#
+mmmmmmmr9mmmmrmmmmmmm#
+##mmmmmmm0mmm9mmmmmmm#
+##mmmmrmmmmmmmmrmmmm##
+##mmmmmmmmmmmmmmmmmm##
+##m<mmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmm##
+#########mmmmmm#######
+######################

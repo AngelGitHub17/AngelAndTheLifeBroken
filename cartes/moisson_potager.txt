@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 1 — Le Potager géant : 21. Le Potager géant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_moisson.py.
+# piece: Le Potager géant ; 14 ; 19
+# sculptée (outils/sculpter.py) : croissant ; lampions, couronne
+lieu: Moissons d'Or — Le Potager géant
+theme moisson
+teinte 92 100 91
+exterieur
+ambiance petales
+au_chargement mo_potager_ev
+entree bois_roux 1 10 droite
+sortie 0 9 moisson_bois_roux potager
+sortie 0 10 moisson_bois_roux potager
+entree second_champ 26 10 gauche
+sortie 27 9 moisson_second_champ potager
+sortie 27 10 moisson_second_champ potager
+si jamais_mo tuile 13 10 =
+si jamais_mo tuile 14 10 =
+si jamais_mo tuile 15 10 =
+si jamais_mo tuile 16 10 =
+portail mop 9 9
+portail mop 19 9
+si portail_mop tuile 9 9 &
+si portail_mop tuile 19 9 &
+rencontre 7 13 mo_gerbes
+panneau 22 6 mo_plus_grosse
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,,,,,,~~~~~~~
+~~~~~~~~~,,a.,,,,,,AAA~~~~~~
+~~~~~,,,,,,,a,,,,AA,,,A~~~~~
+~~~,,,aa,,,,,,A,A,,,,,,~~~~~
+~~,,~~~~~~~~,,,,A,,,,,,,~~~~
+~~~~~~~~~~~~~~r,A,r,n,n,A~~~
+~~~~~~~,,,,,~~,,,,,,,,,,A,~~
+~~~~~~~,,,,,,~~~~,,,,,.,,,,~
+,==~~~~:,@,,,~~~~,,@,:,,,,,,
+,==,,,,:,,,,,~~~~,,,,::::::,
+~~~,..,.,,,f,~~~~~,,,,,,,,,~
+~~~~~~,,,~~,~~~~~,,,,,,,,,~~
+~~~~~~,,,~~~~,l,,l,,l,,,,~~~
+~~~~~~,,,~~~~,,,,,,,,,,,,~~~
+~~~~~~~~~~~~,,,,,,,,,,a,~~~~
+~~~~~~~~~,,.,,l,,l,,l,~~~~~~
+~~~~~~,,,,,,.,,,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

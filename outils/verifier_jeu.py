@@ -173,6 +173,7 @@ def jouer(depart, but, drapeaux=()):
             elif c == "examiner" and pres(int(m[1]), int(m[2])): lancer(m[3])
             elif c == "coffre" and pres(int(m[2]), int(m[3])): F.add(nom31("coffre_" + m[1]))
             elif c == "pnj" and len(m) > 7 and m[6] != "parler" and pres(int(m[3]), int(m[4])): lancer(m[7])
+            elif c == "champ" and any(g[y][x] == "x" for x, y in vus): F.add(nom31("champ_" + m[1])); lancer(m[4])
             elif c == "plaques" and vus: F.add(nom31("plaques_" + m[1])); lancer(m[2])
             elif c == "enigme":
                 cases = [(x, y) for y in range(H) for x in range(W) if g[y][x] in set(m[1])]
@@ -212,5 +213,13 @@ if __name__ == "__main__":
     ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    # chapitre 4 : la machine du laboratoire ouvre la route des mondes
+    for w, n in (("moisson", 1),):
+        tot = {x for x in CARTES if x.startswith(w + "_")}
+        manque = sorted(tot - c)
+        ecl = "eclat_aube_%d" % n in F
+        ok = ok and ecl and not manque
+        print("  %-11s %d/%d cartes, éclat %s%s" % (w, len(tot) - len(manque), len(tot), "obtenu" if ecl else "MANQUANT",
+                                                    " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)
