@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 6 — La Grande Conque : 25. La Grande Conque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Grande Conque ; 14 ; 19
+# sculptée (outils/sculpter.py) : escalier ; bosquet, couronne
+lieu: Vallon des Échos — La Grande Conque
+theme echo
+teinte 100 99 94
+ambiance poussiere
+au_chargement ec_conque_ev
+entree corne_nord 14 18 haut
+sortie 13 19 echo_corne_nord conque
+sortie 14 19 echo_corne_nord conque
+examiner 14 5 ec_grande_porte_ev
+panneau 9 8 ec_conque_livre
+
+== grille
+############################
+#Ammmmmm####################
+#mmmmmmm####################
+#mmmmmmmlmmm################
+#mmmmmmmmmmm#mmm############
+#mmmmmmmmmmmmm{m############
+####mmmmmmmmmmmm############
+####mmmmmmmmlmmm############
+####mmmlm}mmmmmm############
+########mmmmmAAmmmAA########
+########mmmmAmmmmmmmm#######
+#########mmmAmmmmmmSmmmm####
+############Ammmnmmmmmlm####
+############AmmmmmmmmAmm####
+############AmmmmmAmlmAmAmm#
+#############AmmmmmAmAmlmlm#
+#############mmmmlmmmmmmmmm#
+#############mm#####mAmmmml#
+#############mm#####mmmmAmm#
+#############mm#############

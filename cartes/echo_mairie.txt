@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 6 — La Maison du maire : 3. La Maison du maire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Maison du maire ; 12 ; 15
+# sculptée (outils/sculpter.py) : peigne ; quinconce, amphithéâtre
+lieu: Vallon des Échos — La Maison du maire
+theme echo
+teinte 98 100 100
+ambiance poussiere
+au_chargement ec_mairie_ev
+entree village 22 8 gauche
+sortie 23 7 echo_village mairie
+sortie 23 8 echo_village mairie
+pnj bemol P_HABITANT 12 6 bas evenement ec_bemol_ev
+panneau 8 6 ec_registre_maire
+panneau 16 6 ec_diapason_maire
+
+== grille
+########################
+#mmmmmmmmmmmmmmmmmmmAmm#
+#mmm###mmmAmAmAmAmAmmAA#
+#mm#m}mmmmmmmmmmmm##mmA#
+#mmm}mmmmmAmAmAmAm}mmAm#
+#mmmmmmmmmmmmmmmmmmmmm##
+#mmmmmlm}mAmmmAmnmAmmmm#
+#mmmm##mmmmmmmmmmmmmmmmm
+#mmmm###AAmAAAmAAAmAmmmm
+#mmmm###mmAmAAmAAmAmmmm#
+#mmmm###mmm###mmA###mm##
+#mmmm###mmm###mmm###mmm#
+#mmmm###mmm###Wmm###mmm#
+#mmmm###mmm###mmm###mmm#
+#mmmm###mmm###mAm###mmm#
+########################

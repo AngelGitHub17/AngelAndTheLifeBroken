@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 6 — Le Lac tambour : 15. Le Lac tambour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Lac tambour ; 14 ; 19
+# sculptée (outils/sculpter.py) : (forme gardée) ; étang, trois bassins
+lieu: Vallon des Échos — Le Lac tambour
+theme echo
+teinte 95 100 100
+ambiance petales
+au_chargement ec_lac_ev
+entree foret_flutes 1 10 droite
+sortie 0 9 echo_foret_flutes lac_tambour
+sortie 0 10 echo_foret_flutes lac_tambour
+entree corne_ouest 14 1 bas
+sortie 13 0 echo_corne_ouest lac_tambour
+sortie 14 0 echo_corne_ouest lac_tambour
+si source_ecsrc tuile 13 1 =
+si source_ecsrc tuile 13 2 =
+si source_ecsrc tuile 14 1 =
+si source_ecsrc tuile 14 2 =
+source ecsrc 14 6 ec_ecsrc_ev ec_ecsrc_fini
+si source_ecsrc tuile 14 6 ,
+rencontre 19 12 ec_tambours
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~a,,,,,,::,.,,~~~~~~~~~
+~~~~a,,~~~,,,::,,.r,~~~~~~~~
+~~~.a,.~~~~,f::,.f,,,,~~~~~~
+~~~af~~~~~~~,:v,,,f,,.,,~~~~
+~~~aa,~W~~~,,::,,,,,,,,~~~.~
+~~~~a.,~~~,,,::,,,,,.,~~~~,~
+,===,aa,,,aa,,~~~,,,.,,~~f,~
+,====:::::::::~~f~rf,..,.,,~
+~~~~~,TTTTTT,f~~~,,,,f,,.a.~
+~~~~,,TTTTTT,,.,,,,,,~~~ra,~
+~~~~,,TTTTTT,W,,,,,,,~~aa~~~
+~~~~,.,,rW,f,r,,,,,,,~~~~~~~
+~~~~,,,,,,,,,,,.,.r,.~~~~~~~
+~~~~,..,,,.,,,,,,,,,~~~~~~~~
+~~~~~~a.,,a.,,.,,,,~~~~~~~~~
+~~~~~~~~~~~~Wr,,a~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

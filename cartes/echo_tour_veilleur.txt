@@ -1,0 +1,32 @@
+# Chapitre 4 — Monde 6 — La Tour du veilleur : 24. La Tour du veilleur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Tour du veilleur ; 12 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; trois bassins, amphithéâtre
+lieu: Vallon des Échos — La Tour du veilleur
+theme echo
+teinte 99 100 95
+ambiance poussiere
+au_chargement ec_tour_ev
+entree terrasse_vents 1 8 droite
+sortie 0 7 echo_terrasse_vents tour_veilleur
+sortie 0 8 echo_terrasse_vents tour_veilleur
+pnj sol P_HOMME 12 7 bas parler ec_sol
+panneau 16 6 ec_gong_tour
+
+== grille
+########################
+##################mmmmm#
+##################lmlmm#
+#######m##########mmmlm#
+#mmmm#{mmmmllmAAAmAAAmm#
+###mmmmmmmmmmmmmmmAAmAm#
+####mml####mmm#m{mmAmmm#
+mmmmmmm####mmm#mmmmmmmm#
+mmmmm###mmmmmm###mmmmmm#
+###m#####mmmmmmmmmmmmmm#
+###mm###mmm#############
+#mmmmmmmm{m#####mmm#####
+#mmmmmmmmmm#####m{mmmmm#
+#mmmm{mmmmmm###mm##mmmm#
+#mmm##mmmmmmmmmmmlmmmmm#
+########################

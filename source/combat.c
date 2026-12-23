@@ -227,6 +227,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "bambou_ombre", "Bambou grinçant", 200, 55, 18, 10, 176, 41, COUL(58, 96, 70), COUL(180, 110, 255), M_ONDE | M_RUEE, true },
     { "tigre_papier", "Le Tigre de papier", 1660, 64, 18, 26, 1020, 42, COUL(240, 226, 196), COUL(180, 90, 240), M_RUEE | M_PIQUE | M_ONDE, true },
     { "grande_brume", "La Grande Brume", 2800, 69, 19, 20, 3400, 43, COUL(204, 212, 226), COUL(180, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 4 — Monde 6, le Vallon des Échos (v0.49)
+    { "cloche_ombre", "Cloche fêlée", 172, 58, 14, 18, 184, 44, COUL(176, 128, 60), COUL(200, 130, 255), M_PIQUE | M_ONDE, true },
+    { "tambour_ombre", "Tambour fou", 210, 57, 19, 12, 188, 45, COUL(150, 50, 60), COUL(190, 120, 255), M_RUEE | M_ONDE, true },
+    { "note_ombre", "Fausse note", 164, 59, 10, 30, 184, 46, COUL(30, 24, 52), COUL(190, 110, 250), M_PIQUE | M_ORBE, true },
+    { "metronome", "Le Métronome", 1760, 66, 20, 24, 1080, 47, COUL(120, 70, 44), COUL(200, 120, 255), M_RUEE | M_PIQUE | M_ORBE, true },
+    { "vacarme", "Le Grand Vacarme", 2960, 71, 20, 22, 3600, 48, COUL(196, 144, 62), COUL(190, 100, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -454,6 +460,13 @@ static const Groupe GROUPES[] = {
     { "bb_mix", { "carpe_ombre", "bambou_ombre", "ombrelle_ombre" }, false },
     { "bb_tigre", { "ombrelle_ombre", "tigre_papier", "ombrelle_ombre" }, true },
     { "bb_grande_brume", { "carpe_ombre", "grande_brume", "carpe_ombre" }, true },
+    // v0.49 : chapitre 4, Vallon des Échos
+    { "ec_cloches", { "cloche_ombre", "cloche_ombre", "cloche_ombre" }, false },
+    { "ec_tambours", { "tambour_ombre", "tambour_ombre", NULL }, false },
+    { "ec_notes", { "note_ombre", "note_ombre", "note_ombre" }, false },
+    { "ec_mix", { "tambour_ombre", "note_ombre", "cloche_ombre" }, false },
+    { "ec_metronome", { "note_ombre", "metronome", "note_ombre" }, true },
+    { "ec_vacarme", { "cloche_ombre", "vacarme", "tambour_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -491,6 +504,7 @@ static const ObjetCombat OBJETS[] = {
     { "Chocolat du carnaval", 190, 40, false, false },    // v0.45 : Cité des Masques
     { "Biscuit de lecture", 210, 44, false, false },      // v0.46 : Grande Bibliothèque
     { "Casse-croûte du mineur", 230, 48, false, false },  // v0.47 : Profonde-Veine
+    { "Caramel silencieux", 270, 56, false, false },       // v0.49 : Vallon des Échos
     { "Gâteau de riz", 250, 52, false, false },            // v0.48 : Monts des Bambous
     { "Tarte aux pommes", 170, 36, false, false },    // v0.44 : Moissons d'Or
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
@@ -885,9 +899,9 @@ static u16 eclaircir_c(u16 c)
 static int hauteur_vol(const Ennemi *e)
 {
     int f = e->t->forme;
-    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 ? 18 : 0;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 || f == 44 || f == 46 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43 || f == 47 || f == 48; }
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
@@ -1207,6 +1221,63 @@ static void dessiner_un_ennemi(Surface *s, int i)
         for (int k = 0; k < 6; k++) e_rect(s, x + 2 + k * 5, y - 10 + (k + v / 2) % 2 * 2, 4, 5, COUL(255, 246, 220));
         e_rect(s, x - 14, y + 6, 54, 12, COUL(22, 18, 32));
         for (int k = 0; k < 6; k++) e_disque(s, x - 9 + k * 9, y + 12, 4, 4, (k + v / 2) % 3 ? COUL(110, 104, 140) : c2);
+        break;
+    }
+    case 44: { // v0.49 : une cloche fêlée qui se balance
+        int p = (sinLerp((horloge * 700 + i * 6000) & 32767) * 7) >> 12;
+        for (int k = 0; k < 30; k++) { int w = k < 5 ? 5 + k : k < 22 ? 10 + (k - 5) / 4 : 14 + (k - 22); e_rect(s, x - w + p * k / 30, y - 24 + k, w * 2, 1, k > 26 ? COUL(226, 184, 96) : c1); e_rect(s, x - w + 3 + p * k / 30, y - 24 + k, 3, 1, COUL(240, 206, 130)); }
+        for (int k = 0; k < 14; k++) e_rect(s, x + 6 + p * (16 + k) / 30 - k % 4, y - 8 + k, 2, 1, COUL(40, 20, 30));                  // la fêlure
+        e_disque(s, x + p * 2, y + 9, 4, 4, COUL(90, 62, 36)); e_rect(s, x - 3, y - 29, 6, 6, COUL(90, 62, 36));
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + q * 6 + p / 2, y - 9, 4, 4, COUL(255, 246, 220)); e_disque(s, x + q * 6 + p / 2, y - 9, 2, 2, COUL(110, 30, 160)); }
+        break;
+    }
+    case 45: { // un tambour qui n'a plus besoin de personne
+        int b = horloge / 6 % 4 == 0 ? 2 : 0;
+        for (int k = 0; k < 26; k++) { int w = 20 - (k < 13 ? k : 25 - k) / 4; e_rect(s, x - w, y - 12 + k + b, w * 2, 1, c1); }
+        for (int k = 0; k < 6; k++) for (int j = 0; j < 22; j++) e_rect(s, x - 18 + k * 7 + (j < 11 ? j : 22 - j) / 3, y - 9 + j + b, 1, 1, COUL(240, 214, 140));
+        e_disque(s, x, y - 13 + b, 21, 6, COUL(244, 230, 200)); e_disque(s, x, y - 13 + b, 17, 4, COUL(226, 206, 168));
+        for (int q = -1; q <= 1; q += 2) {
+            e_disque(s, x + q * 8, y - 1 + b, 5, 5, COUL(255, 246, 220)); e_disque(s, x + q * 8, y - 1 + b, 2, 3, COUL(110, 30, 160));
+            int h = (horloge / 6 + (q > 0) * 2) % 4 * 4; for (int k = 0; k < 14; k++) e_rect(s, x + q * (10 + k), y - 20 - h - k / 3, 2, 2, COUL(120, 84, 56));
+            e_disque(s, x + q * 9, y - 19 - h, 3, 3, c2);
+        }
+        for (int k = 0; k < 5; k++) e_rect(s, x - 9 + k * 4, y + 7 + b + k % 2, 3, 3, COUL(24, 12, 30));
+        break;
+    }
+    case 46: { // une fausse note
+        int o = (sinLerp((horloge * 620 + i * 9000) & 32767) * 4) >> 12;
+        e_disque(s, x - 7, y + 4 + o, 11, 8, c2); e_disque(s, x - 7, y + 4 + o, 10, 7, c1);
+        e_rect(s, x + 1, y - 26 + o, 3, 31, c1); e_rect(s, x + 3, y - 26 + o, 1, 31, c2);
+        for (int k = 0; k < 15; k++) e_rect(s, x + 4 + k * 3 / 4, y - 26 + k + o + (horloge / 5 + k) % 2, 4 - k / 5, 5, k % 5 ? c1 : c2);
+        for (int q = 0; q < 2; q++) { e_disque(s, x - 11 + q * 8, y + 2 + o, 3, 3, COUL(255, 246, 220)); e_rect(s, x - 11 + q * 8, y + 2 + o, 2, 2, COUL(110, 30, 160)); }
+        e_rect(s, x - 11, y + 8 + o, 8, 2, COUL(255, 246, 220));
+        break;
+    }
+    case 47: { // le Métronome
+        x -= 8;
+        int a = (sinLerp((horloge * (e->rage ? 760 : 420)) & 32767) * 26) >> 12;
+        for (int k = 0; k < 58; k++) { int w = 9 + k * 17 / 58; e_rect(s, x - w, y - 42 + k, w * 2, 1, k < 3 || k > 53 ? COUL(226, 184, 96) : k % 9 == 0 ? COUL(96, 54, 36) : c1); e_rect(s, x + w - 4, y - 42 + k, 4, 1, COUL(80, 44, 32)); }
+        for (int k = 0; k < 40; k++) { int w = 5 + k * 11 / 40; e_rect(s, x - w, y - 34 + k, w * 2, 1, COUL(250, 238, 206)); if (k % 5 == 0) e_rect(s, x - 4, y - 34 + k, 8, 1, COUL(150, 110, 80)); }
+        for (int k = 0; k < 52; k++) e_rect(s, x - 1 + a * k / 52, y + 4 - k, 3, 1, COUL(60, 60, 84));                                  // le balancier
+        e_disque(s, x + a * 36 / 52, y - 32, 6, 5, c2); e_disque(s, x + a * 36 / 52, y - 32, 3, 2, COUL(255, 240, 255));
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + q * 8, y - 8, 5, 5, COUL(255, 255, 255)); e_rect(s, x + q * 8 - 1 + (a > 0 ? 1 : -2), y - 10, 3, 5, COUL(110, 30, 160)); e_rect(s, x + q * 8 - 5, y - 16 + (q * a > 0 ? 2 : 0), 10, 2, COUL(70, 36, 30)); }
+        e_rect(s, x - 6, y + 2, 12, 3, COUL(70, 36, 30));
+        e_rect(s, x - 30, y + 16, 60, 5, COUL(226, 184, 96)); e_rect(s, x - 30, y + 20, 60, 2, COUL(120, 84, 40));
+        break;
+    }
+    case 48: { // le Grand Vacarme : des pavillons, des tuyaux, et bien trop de bouches
+        x -= 14;
+        int g = (horloge / 6) % 4; g = g < 2 ? g : 4 - g;
+        for (int k = 0; k < 5; k++) { int h = 26 + (k * 7) % 17; e_rect(s, x - 22 + k * 11, y - 22 - h + g, 8, h, k % 2 ? c1 : COUL(150, 106, 48)); e_rect(s, x - 21 + k * 11, y - 22 - h + g, 2, h, COUL(250, 216, 140)); e_rect(s, x - 24 + k * 11, y - 24 - h + g, 12, 4, COUL(250, 216, 140)); }
+        e_disque(s, x, y - 8, 31, 24, COUL(120, 82, 40)); e_disque(s, x - 1, y - 9, 29, 22, c1);
+        static const s8 P[3][3] = { { -27, -12, 12 }, { 2, 6, 15 }, { 25, -16, 10 } };                                             // trois pavillons
+        for (int k = 0; k < 3; k++) {
+            int r = P[k][2] + ((horloge / 6 + k) % 3 == 0);
+            e_disque(s, x + P[k][0], y + P[k][1], r, r, COUL(250, 216, 140)); e_disque(s, x + P[k][0], y + P[k][1], r - 2, r - 2, COUL(64, 24, 70)); e_disque(s, x + P[k][0], y + P[k][1], r - 6, r - 6, c2);
+            for (int q = 0; q < 5; q++) e_rect(s, x + P[k][0] - r / 2 + q * r / 5, y + P[k][1] - r + 3, 2, 3, COUL(255, 250, 230));
+        }
+        for (int q = 0; q < 2; q++) { e_disque(s, x - 9 + q * 18, y - 22, 6, 6, COUL(255, 255, 255)); e_disque(s, x - 10 + q * 18, y - 21, 3, 3, COUL(110, 30, 160)); }
+        for (int k = 0; k < 3; k++) { int r = (horloge / 2 + k * 14) % 42; if (r > 8) for (int q = -2; q <= 2; q++) e_rect(s, x - 28 - r, y - 12 + q * r / 4, 2, 4, c2); }     // le bruit
         break;
     }
     case 39: { // v0.48 : une ombrelle qui tourne sur elle-même
@@ -2480,7 +2551,7 @@ int combat_apparence(const char *groupe)
         if (strcmp(GROUPES[i].id, groupe)) continue;
         if (GROUPES[i].boss) return S16_BOSS;
         int f = type_ennemi(GROUPES[i].membres[0])->forme;
-        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40) return S16_AILE;
+        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 || f == 44 || f == 46) return S16_AILE;
         if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
         if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23 || f == 28) return S16_ARMURE;
         return S16_OMBRE;

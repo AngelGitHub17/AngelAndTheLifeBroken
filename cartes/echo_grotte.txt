@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 6 — La Grotte aux gouttes : 18. La Grotte aux gouttes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Grotte aux gouttes ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; champ, bosquet
+lieu: Vallon des Échos — La Grotte aux gouttes
+theme echo
+teinte 92 94 100
+ambiance petales
+au_chargement ec_grotte_ev
+entree defile 1 9 droite
+sortie 0 8 echo_defile grotte
+sortie 0 9 echo_defile grotte
+panneau 13 7 ec_goutte
+coffre ec_c_grotte 19 11 ec_coffre Caramel silencieux
+rencontre 9 11 ec_cloches
+
+== grille
+##########################
+##########################
+##############,,##########
+#####,A,####,a,,A,,#######
+####,A,a,####,,,,,,,,,,,##
+####A,A,A#####f.f....ff.,#
+##.,,A,A,###,,,.....f...,#
+#,,,A,A,A###,r,.f.f.....##
+,,,,,a,A,,##,,,f.......f##
+,:::::::::##,..f:..f.ff###
+##,,.,,,,::::::::,,,,,,###
+####,,,,,,,,,,,,,,,c,,a###
+#####,,A,,,,,,,,,,,,,,####
+#####,,,,,##,r,,,,,#######
+#####,,,a###,,a,.#########
+#####,A###################
+##########################
+##########################

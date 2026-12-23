@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 6 — L'Atelier du luthier : 5. L'Atelier du luthier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: L'Atelier du luthier ; 12 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; ruines, portique
+lieu: Vallon des Échos — L'Atelier du luthier
+theme echo
+teinte 100 100 95
+ambiance poussiere
+au_chargement ec_luthier_ev
+entree auberge 12 14 haut
+sortie 11 15 echo_auberge luthier
+sortie 12 15 echo_auberge luthier
+pnj archet P_ANCIEN 12 6 bas parler ec_archet
+panneau 8 7 ec_tambour_luthier
+panneau 16 7 ec_partition
+
+== grille
+########################
+#mmAmmmmAmmmmmmmmlmmAlm#
+#mmmmmlmmmlmmmmmmAmmmmm#
+##mmmmmmmmmmmmmmmmmmAmm#
+#mmmmmmmm}mmmmmmmmmmmmm#
+#mmmmmnmmmmmmmmmmm}mmmA#
+#mmmmmmmmmmmmmmmmm}mmmm#
+##mmmmmmWmmmmmmm}mmmmmm#
+#m}mmmlmmmlmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmllmllllm#
+#mmmmmmm}mmmmmmmmmmmmlm#
+#mmmmmmmmmmmAmmlmmnmmlm#
+#mmmmmmmmmmmmmmlmmmmmmm#
+#mmmmmmmmmmmmmmlllmmllm#
+#mmmmmmmm#mmmmmmmmmmmmm#
+###########mm###########

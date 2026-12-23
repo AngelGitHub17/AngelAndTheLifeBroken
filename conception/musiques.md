@@ -1,8 +1,9 @@
-# Musiques et bruitages (v0.48)
+# Musiques et bruitages (v0.49)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 29 musiques
+## 30 musiques
+- **Vallon des Échos** (v0.49) : le cor appelle, et la flûte répond une octave plus haut. Le village de Sourdine, lui, reste sans musique jusqu'à la fin du monde.
 - **Monts des Bambous** (v0.48) : cinq notes seulement, une flûte de bambou et une corde pincée.
 - **La nuit des lanternes** (v0.48) : la mélodie de l'École de Magie, celle de l'adieu de Xavier, mais elle marche de nouveau.
 - **Angel** (v0.47) : une seule mélodie, jouée trois fois. L'ange (flûte, harpe), le démon (violoncelle, cor, clavecin), puis les deux ensemble. Elle joue à son retour, pour son nouvel œil, dans la scène de sa rencontre avec Elior et quand il allume une lampe avec Xavier.

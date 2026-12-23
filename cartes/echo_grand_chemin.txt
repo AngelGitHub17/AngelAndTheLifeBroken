@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 6 — Le Chemin des crêtes : 7. Le Chemin des crêtes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Chemin des crêtes ; 15 ; 21
+# sculptée (outils/sculpter.py) : diagonale ; haies, double cercle
+lieu: Vallon des Échos — Le Chemin des crêtes
+theme echo
+teinte 100 100 91
+ambiance petales
+au_chargement ec_chemin_ev
+entree village 15 20 haut
+sortie 14 21 echo_village grand_chemin
+sortie 15 21 echo_village grand_chemin
+entree pre_clochettes 1 11 droite
+sortie 0 10 echo_pre_clochettes grand_chemin
+sortie 0 11 echo_pre_clochettes grand_chemin
+entree grandes_orgues 28 11 gauche
+sortie 29 10 echo_grandes_orgues grand_chemin
+sortie 29 11 echo_grandes_orgues grand_chemin
+entree foret_flutes 15 1 bas
+sortie 14 0 echo_foret_flutes grand_chemin
+sortie 15 0 echo_foret_flutes grand_chemin
+si ec_deux tuile 14 1 =
+si ec_deux tuile 14 2 =
+si ec_deux tuile 15 1 =
+si ec_deux tuile 15 2 =
+rencontre 21 14 ec_notes
+panneau 17 9 ec_carrefour
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,,,~~~~~~~~~~~~~~~~ara~
+~,,a,,aaaaaa,,~~,,~~~~~~,,,,,~
+~,,,,,,,,,,,,,::,,~~~~~,,a,,,~
+~f,aaaaaaaa,,,::,,~~~r,,a,a~~~
+~f,,,,,,,,,,,,~~~~~~,,,,aa~~~~
+~,,a,,aaaaaaaa,~~~,,,a,,~~~~~~
+~~,,,,,,,,,,,,,,,.,,,.,~~~~~~~
+~~~~aaaaaaa,,a,S,,,.,,~~~~~~~~
+~~~~~,,,,,,,,,,,,<,,~~~~~~~~~~
+,=,~~,,,,,AA,,,,,,,,~~~~~~~==,
+,:::::::,,A,aaaaa,,a,,~~~~~==:
+~,,,f.:::A,,a,,,a,,,,,,r~~~:~~
+~,,,..,:::,a,,l,,::::::::::::~
+~,,,,,,.:::::::::::A,,,,,,,,~~
+~~~~~,..,,A,aaa::,A,,,,,,,,,~~
+~~~~,,f,.,AA,,,::AA,,a,,,,.,.~
+~~~,,,,,,,,,AAA::,,,,,,,,,,,,~
+~,,,,,,~~~~~,,,::,,,r,,,,,,,,~
+~,,,,a~~~~~~,,,::~~,,,,,r.,.A~
+~.,,~~~~~~~~~~==~~~~,,,A,,,,a~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -3736,6 +3736,128 @@ CINEMATIQUES += [
 ]
 
 
+def alpage(t, y0, amp, c, graine):
+    """Un pré en pente, avec ses touffes d'herbe et ses fleurs."""
+    P = crete(t, y0, amp, c, graine); r = random.Random(graine + 7)
+    for _ in range(46):
+        x, y = r.choice(P); y += r.uniform(5, 60)
+        if y > H: continue
+        t.trait([(x, y), (x + r.uniform(-1.5, 1.5), y - r.uniform(2, 4))], tuple(int(v * .8) for v in c), .8)
+        if r.random() < .5: t.forme(ellipse_pts(x + 3, y - 2, 1, 1, 7), r.choice(((255, 255, 255), (255, 214, 90), (240, 130, 180), (130, 150, 240))), contour=None)
+
+
+def orgues_dessin(t, x0, x1, base, haut, rnd, c=(112, 104, 158), contour=(44, 36, 76)):
+    """Une falaise de tuyaux de pierre."""
+    x = x0
+    while x < x1:
+        w = rnd.uniform(5, 9); h = haut * rnd.uniform(.66, 1.08); y = base - h
+        t.forme([(x, base), (x, y), (x + w, y), (x + w, base)], c, contour=contour, ep=.8)
+        t.forme([(x + w * .1, base), (x + w * .1, y + 1), (x + w * .34, y + 1), (x + w * .34, base)], tuple(min(255, v + 46) for v in c), contour=None, opacite=.8)
+        t.forme([(x + w * .72, base), (x + w * .72, y + 1), (x + w * .98, y + 1), (x + w * .98, base)], tuple(int(v * .66) for v in c), contour=None, opacite=.8)
+        t.forme(ellipse_pts(x + w / 2, y, w / 2, 1.8, 14), tuple(int(v * .4) for v in c), contour=contour, ep=.6)
+        m = y + h * .3; t.forme([(x + w * .24, m), (x + w * .76, m), (x + w * .66, m + 6), (x + w * .34, m + 6)], tuple(int(v * .3) for v in c), contour=None)
+        x += w
+
+
+def corne_dessin(t, x, y, r, a=0.0):
+    """Une grande corne de cuivre, vue de trois quarts."""
+    ca, sa = math.cos(a), math.sin(a); f = lambda u, v: (x + r * (u * ca - v * sa), y + r * (u * sa + v * ca))                      # noqa: E731
+    P = [f(u, v) for u, v in lisse_ouvert([(3.4, 1.0), (2.2, .55), (1.1, .5), (.1, .98)], 8)] + [f(u, v) for u, v in lisse_ouvert([(.1, -.98), (1.1, -.36), (2.2, -.1), (3.4, .62)], 8)]
+    t.forme(P, (206, 140, 62), contour=(92, 50, 26), ep=max(.7, r * .06)); t.trait([f(u, v) for u, v in lisse_ouvert([(.3, -.7), (1.1, -.2), (2.2, .05), (3.3, .7)], 8)], (250, 212, 130), max(.7, r * .1))
+    for k, c in ((1, (244, 196, 104)), (.86, (196, 126, 54)), (.66, (120, 66, 40)), (.42, (54, 26, 36))): t.forme([f(.62 * k * math.cos(q), k * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 30)], c, contour=(92, 50, 26) if k == 1 else None, ep=max(.6, r * .05))
+
+
+def echo_vue():
+    """Chapitre 4, monde 6 : le Vallon des Échos, dans une aube qui n'avance pas (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(491)
+    degrade(sc, (112, 130, 214), (255, 200, 190))
+    for k in range(5): t.lueur(ellipse_pts(150, 92, 60 - k * 8, 22, 30), (60, 30, 30), 22, .5)
+    for (y, a, c, g) in ((100, 60, (150, 138, 196), 31), (118, 48, (122, 120, 186), 37)): crete(t, y, a, c, g); nappe_brume(t, y - 6, 20, (255, 214, 214), .7, g)
+    orgues_dessin(t, -4, 74, 150, 118, rnd); orgues_dessin(t, 190, 262, 150, 96, rnd, (126, 112, 166))
+    corne_dessin(t, 60, 46, 11, math.pi + .1); corne_dessin(t, 200, 66, 9, .1)
+    alpage(t, 150, 20, (96, 160, 86), 41)
+    for (x, y, k) in ((116, 138, .8), (132, 142, .95), (150, 137, .8), (100, 146, 1)):                     # le village
+        t.forme([(x - 7 * k, y), (x - 7 * k, y - 7 * k), (x + 7 * k, y - 7 * k), (x + 7 * k, y)], (150, 104, 66), contour=(60, 36, 36), ep=.6)
+        t.forme([(x - 10 * k, y - 6 * k), (x, y - 15 * k), (x + 10 * k, y - 6 * k)], (134, 92, 170), contour=(54, 32, 76), ep=.7); t.forme([(x - 3 * k, y - 2.4 * k), (x - 3 * k, y - 5 * k), (x - .6 * k, y - 5 * k), (x - .6 * k, y - 2.4 * k)], (255, 220, 130), contour=None)
+    for k in range(6):                                                                                       # le « bon… jour » qui revient
+        q = np.linspace(-.7, .7, 14); r = 20 + k * 17
+        t.trait([(74 + r * math.cos(v) * 1.1, 160 - 18 - r * .55 + r * math.sin(v) * .62) for v in q], (255, 246, 214), 1.5 - k * .16)
+    alpage(t, 178, 14, (70, 134, 74), 45)
+    C = ((70, 90, 170), (230, 130, 60), (236, 140, 180), (40, 40, 60), (206, 206, 220), (60, 130, 80), (150, 40, 70), (90, 60, 40), (90, 60, 130))
+    for k in range(9):
+        x, y = 34 + k * 8.6, 184 - k % 3 * 2.4; h = 17 if k != 1 else 16
+        t.forme([(x - 2.6, y), (x - 2.1, y - h * .62), (x + 2.1, y - h * .62), (x + 2.6, y)], (30, 34, 62), contour=(16, 16, 32), ep=.5); t.forme(ellipse_pts(x, y - h * .78, 2.3, 2.6, 12), C[k], contour=(16, 16, 32), ep=.5)
+        if k == 1: t.trait([(x + 1.6, y - h * .55), (x + 3.6, y - h * .78)], (240, 206, 180), 1.2)
+    vignette(t, .28)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def echo_petite():
+    """Écho dit son premier mot à elle (PROPOSITION). On ne la voit que dans l'air qui tremble."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(492)
+    degrade(sc, (22, 18, 52), (96, 62, 124))
+    for k in range(13):                                                                                      # l'intérieur de la coquille
+        a = k * math.pi / 12; t.forme([(128, 214), (128 + 260 * math.cos(math.pi + a - .06), 214 + 240 * math.sin(math.pi + a - .06)), (128 + 260 * math.cos(math.pi + a + .06), 214 + 240 * math.sin(math.pi + a + .06))], (150, 110, 170), contour=None, opacite=.26)
+    # le Vacarme, qui recule dans le noir
+    t.forme(ellipse_pts(214, 84, 62, 66, 40), (36, 22, 44), contour=(20, 10, 28), ep=1)
+    for (x, y, r) in ((196, 70, 21), (232, 100, 17), (226, 46, 13), (190, 112, 12)):
+        t.forme(ellipse_pts(x, y, r, r, 30), (150, 100, 52), contour=(50, 26, 30), ep=1); t.forme(ellipse_pts(x, y, r * .78, r * .78, 30), (52, 20, 60), contour=None); t.forme(ellipse_pts(x, y, r * .4, r * .4, 24), (120, 50, 170), contour=None)
+    # des ondes dorées, et au milieu, une petite silhouette qu'elles dessinent
+    for k in range(9):
+        r = 26 + k * 15; q = np.linspace(-1.15, 1.15, 40); t.trait([(74 + r * math.cos(v), 118 + r * math.sin(v)) for v in q], (255, 224, 140) if k % 2 else (255, 250, 220), 2.4 - k * .2)
+    clair, or_ = (255, 246, 208), (255, 214, 126)
+    for k in range(6):                                                                                       # ses cheveux, faits d'air
+        P = lisse_ouvert([(70 - k * 1.2, 92 + k * 2), (54 - k * 3, 98 + k * 5), (46 - k * 2.4, 114 + k * 7), (30 - k * 2, 122 + k * 9)], 8)
+        t.trait(P, (190, 130, 90), 5.4 - k * .4); t.trait(P, or_ if k % 2 else clair, 4 - k * .4)
+    robe = lisse_ouvert([(68, 126), (62, 146), (50, 172), (40, 194)], 8) + lisse_ouvert([(112, 194), (100, 172), (90, 146), (84, 126)], 8)
+    t.lueur(robe, (150, 110, 50), 24, 1); sc.marquer_lueur(t.forme(robe, or_, contour=(255, 252, 232), ep=1.3, opacite=.8))
+    for k in range(4): t.trait(lisse_ouvert([(72 + k * 3, 142), (62 + k * 9, 168), (52 + k * 15, 192)], 8), clair, 1)
+    capsule(t, (71, 132), (56, 152), 3.6, clair, (190, 130, 90), .8); capsule(t, (82, 131), (106, 122), 3.6, clair, (190, 130, 90), .8)
+    tete = ellipse_pts(77, 106, 16.5, 17.5, 40); t.lueur(tete, (150, 110, 50), 16, .9); sc.marquer_lueur(t.forme(tete, clair, contour=(190, 130, 90), ep=1))
+    t.forme(lisse_ouvert([(60, 108), (62, 92), (76, 86), (92, 92), (94, 106)], 8) + lisse_ouvert([(94, 106), (86, 98), (74, 102), (66, 99), (60, 108)], 8), or_, contour=(190, 130, 90), ep=.9)
+    for x in (72.5, 86): t.forme(ellipse_pts(x, 108, 2.3, 3.4, 16), (116, 62, 46), contour=None); t.forme(ellipse_pts(x + .8, 106.8, .8, 1.1, 8), (255, 255, 255), contour=None)
+    t.trait([(69, 102.6), (75.4, 104.4)], (150, 92, 56), 1.2); t.trait([(89.6, 102.4), (83.4, 104.4)], (150, 92, 56), 1.2)
+    t.forme(ellipse_pts(80, 116.6, 3.2, 2.7, 16), (170, 70, 62), contour=(116, 50, 46), ep=.6)
+    vignette(t, .45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def echo_matin():
+    """La première note du matin, et cette fois, elle finit (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(493)
+    degrade(sc, (92, 164, 236), (255, 232, 176))
+    t.lueur(ellipse_pts(116, 76, 34, 34, 30), (120, 90, 40), 46, 1.2)
+    for k in range(22):
+        a = math.pi + k * math.pi / 21; t.forme([(128, 96), (128 + 240 * math.cos(a - .035), 96 + 240 * math.sin(a - .035)), (128 + 240 * math.cos(a + .035), 96 + 240 * math.sin(a + .035))], (255, 250, 214), contour=None, opacite=.3)
+    s = ellipse_pts(116, 76, 21, 21, 40); sc.marquer_lueur(t.forme(s, (255, 250, 214), contour=(255, 226, 130), ep=1.4))
+    crete(t, 118, 44, (132, 156, 206), 51); crete(t, 130, 34, (104, 150, 166), 55)
+    orgues_dessin(t, -4, 60, 158, 122, rnd, (146, 128, 176)); orgues_dessin(t, 204, 262, 158, 108, rnd, (152, 132, 178))
+    for (x, y, r, a) in ((50, 48, 12, math.pi + .1), (206, 56, 11, .1), (40, 96, 9, math.pi - .1), (216, 100, 9, -.05)): corne_dessin(t, x, y, r, a)
+    # la note traverse la vallée
+    B = [(64 + k * 2.2, 74 + 13 * math.sin(k * .11) - k * .16) for k in range(60)]
+    for d in range(5): t.trait([(x, y + d * 4.4) for x, y in B], (255, 255, 246), .9)
+    for (k, d) in ((6, 3), (14, 1), (22, 2.5), (30, .5), (38, 2), (46, 0), (54, 1.5)):
+        x, y = B[k][0], B[k][1] + d * 4.4; b = ellipse_pts(x, y, 3, 2.3, 14); t.lueur(b, (160, 110, 40), 7, 1); sc.marquer_lueur(t.forme(b, (255, 214, 96), contour=(170, 100, 40), ep=.6)); t.trait([(x + 2.7, y), (x + 2.7, y - 12)], (170, 100, 40), 1)
+    alpage(t, 158, 18, (122, 190, 92), 61)
+    for (x, y, k) in ((110, 152, 1), (130, 156, 1.15), (152, 151, 1), (92, 158, 1.1), (170, 157, 1.05)):
+        t.forme([(x - 7 * k, y), (x - 7 * k, y - 7 * k), (x + 7 * k, y - 7 * k), (x + 7 * k, y)], (190, 136, 84), contour=(80, 48, 40), ep=.6); t.forme([(x - 10 * k, y - 6 * k), (x, y - 15 * k), (x + 10 * k, y - 6 * k)], (166, 116, 200), contour=(70, 42, 92), ep=.7)
+        t.forme([(x - 1.6 * k, y), (x - 1.6 * k, y - 4.6 * k), (x + 1.6 * k, y - 4.6 * k), (x + 1.6 * k, y)], (110, 66, 46), contour=None)
+    for _ in range(26):                                                                                      # tout le village est dehors
+        x, y = rnd.uniform(74, 190), rnd.uniform(163, 176); c = rnd.choice(((200, 80, 70), (80, 110, 190), (230, 180, 70), (90, 150, 90), (170, 100, 170)))
+        t.forme([(x - 1.7, y), (x - 1.3, y - 5), (x + 1.3, y - 5), (x + 1.7, y)], c, contour=(50, 34, 44), ep=.35); t.forme(ellipse_pts(x, y - 6.4, 1.5, 1.6, 10), (240, 206, 180), contour=(50, 34, 44), ep=.35)
+        if rnd.random() < .5: t.trait([(x - 1.4, y - 4.4), (x - 2.8, y - 7.6)], c, .8); t.trait([(x + 1.4, y - 4.4), (x + 2.8, y - 7.6)], c, .8)
+    alpage(t, 186, 8, (90, 160, 78), 65)
+    vignette(t, .2)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("echo_vue", echo_vue, "Chapitre 4, monde 6 : le Vallon des Échos (PROPOSITION)"),
+    ("echo_petite", echo_petite, "Chapitre 4, monde 6 : le premier mot d'Écho (PROPOSITION)"),
+    ("echo_matin", echo_matin, "Chapitre 4, monde 6 : la première note du matin (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

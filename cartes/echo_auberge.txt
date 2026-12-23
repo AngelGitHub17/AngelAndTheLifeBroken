@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 6 — Auberge « Au Mot de trop » : 4. Auberge « Au Mot de trop »
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Auberge « Au Mot de trop » ; 13 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; cercle de pierres, trois bassins
+lieu: Vallon des Échos — Auberge « Au Mot de trop »
+theme echo
+teinte 100 100 100
+ambiance poussiere
+au_chargement ec_auberge_ev
+entree village 1 8 droite
+sortie 0 7 echo_village auberge
+sortie 0 8 echo_village auberge
+entree luthier 13 1 bas
+sortie 12 0 echo_luthier auberge
+sortie 13 0 echo_luthier auberge
+pnj chut P_HABITANTE 13 6 bas parler ec_chut
+panneau 18 7 ec_menu
+pnj client P_HABITANT 8 9 droite parler ec_client
+
+== grille
+############mm############
+############mm############
+############mm############
+########mmmmmmmmmm########
+######WWWWWmmmm###mm######
+##m##WWmmmWWmmm####mm#####
+#mmmmWmmmmmWmmm##mmmmm####
+mmmmWmmmzmmmmmmmmm}mmmmmm#
+mmmmmm#mmmmWmmmmmmmmmmlAm#
+###mmmmmmmWWm###mmmmml####
+####mmmmmmWmm####mmmm#####
+######mmmmmmm###mmmm######
+########mmmmmmmmmm########
+###########mmmm###########
+###########mmmm###########
+##########################

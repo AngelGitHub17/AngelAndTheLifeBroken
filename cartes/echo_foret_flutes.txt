@@ -1,0 +1,52 @@
+# Chapitre 4 — Monde 6 — Le Bois des flûtes : 13. Le Bois des flûtes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Bois des flûtes ; 15 ; 21
+# sculptée (outils/sculpter.py) : clairieres ; alignements, verger
+lieu: Vallon des Échos — Le Bois des flûtes
+theme echo
+teinte 93 100 96
+ambiance petales
+au_chargement ec_foret_ev
+entree grand_chemin 15 20 haut
+sortie 14 21 echo_grand_chemin foret_flutes
+sortie 15 21 echo_grand_chemin foret_flutes
+entree clairiere_diapasons 1 11 droite
+sortie 0 10 echo_clairiere_diapasons foret_flutes
+sortie 0 11 echo_clairiere_diapasons foret_flutes
+entree lac_tambour 28 11 gauche
+sortie 29 10 echo_lac_tambour foret_flutes
+sortie 29 11 echo_lac_tambour foret_flutes
+entree defile 15 1 bas
+sortie 14 0 echo_defile foret_flutes
+sortie 15 0 echo_defile foret_flutes
+si ec_corne_3 tuile 14 1 :
+si ec_corne_3 tuile 14 2 :
+si ec_corne_3 tuile 15 1 :
+si ec_corne_3 tuile 15 2 :
+rencontre 8 14 ec_mix
+rencontre 21 8 ec_notes
+panneau 10 7 ec_flute
+
+== grille
+##############,,##############
+############,,################
+############,,##,,############
+####.,a,Aar,,,::,,,,,,,a######
+###,,,,,,,,,,,::,f,.,,,,,#####
+##A,,A,,A,,A,#####,,.,,,,#####
+##,,,,,,,,,,,####,,,,,.,.a####
+###,,A,,A,A,,,A,,,,,,,,,.a####
+####,,,,,,,,,,,,.,a,,,,,,,####
+#####A,,A,,A,,A,,A,,,,,,,a####
+,,,########,,::,,,,,#######,,,
+,::########,,::,,,..###,r,#:::
+#::########,f::.f,,.,,,,,,,:##
+#:::###,,,,,.::,,,,,,,,,,,,::#
+#.,:##,,,:::::::,W,W,W,W,W,::#
+#,,::::::::,,,:::::::::::::::#
+#,,,,A,,,r,,,,.::,,,,,,,,,,,,#
+##r,,A,A,,.,,,,::W,W,W,W,W,,##
+##,,a,,,,,,,,,,::###,,,,,#####
+######,,a.,,,,,:##############
+######,,r,,,##,:##############
+##############,,##############

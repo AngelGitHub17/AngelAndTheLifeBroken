@@ -421,3 +421,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Clairière des trente jours** : le **vingt-neuvième**.
 - **Moulin à papier** (facultatif) : récolter, tremper, battre, puiser, sécher.
 - **Épreuves** : Soren (Terrasses hautes), Noam (Cascade blanche), Chaos (Grotte sèche), Kaël (Pont coupé).
+
+## Chapitre 4 — Monde 6 : le Vallon des Échos (v0.49)
+- **Chaussons de feutre** : parler à Dame Bémol (ouest du village) ; le chemin du nord s'ouvre.
+- **Cornes** : une solution possible ; les pierres sont données par leur position (colonne, ligne), les cloches de 1 (la plus grande) à 6.
+  - La Corne de l'Est : pierres jaune (10, 3), jaune (10, 9), rouge (10, 15), jaune (10, 9), rouge (10, 15) ; mélodie 1-3-4
+  - La Corne du Sud : pierres jaune (10, 15), jaune (10, 9), rouge (4, 3), jaune (4, 9), jaune (10, 9) ; mélodie 3-4-6-5
+  - La Corne de l'Ouest : pierres bleue (10, 9), rouge (16, 9), bleue (22, 9), jaune (22, 15), rouge (16, 9) ; mélodie 6-4-5-3-1
+  - La Corne du Nord : pierres bleue (10, 15), rouge (22, 15), bleue (16, 15), jaune (4, 15), bleue (16, 15), rouge (22, 15) ; mélodie 1-4-3-5-2-6
+- **Les Quatre Tuyaux** : le deuxième plus grave est celui du **renard**.
+- **La Grande Conque** : l'air de l'École, 1-3-4-3-4-6.
+- **Épreuves** : Élina (Lac tambour), Léo (Défilé des murmures), Elior (Terrasse des vents).

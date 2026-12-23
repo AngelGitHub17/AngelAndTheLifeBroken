@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 6 — Le Pré aux clochettes : 6. Le Pré aux clochettes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Pré aux clochettes ; 14 ; 19
+# sculptée (outils/sculpter.py) : etoile ; double cercle, étoile
+lieu: Vallon des Échos — Le Pré aux clochettes
+theme echo
+teinte 100 94 98
+ambiance petales
+au_chargement ec_pre_ev
+entree grand_chemin 26 10 gauche
+sortie 27 9 echo_grand_chemin pre_clochettes
+sortie 27 10 echo_grand_chemin pre_clochettes
+pnj tobie P_HOMME 12 8 bas parler ec_tobie
+coffre ec_c_pre 7 13 ec_coffre Caramel silencieux
+panneau 18 10 ec_mouton
+rencontre 19 13 ec_cloches
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~,f,,~~~~~~~~~~~~~~~~~~
+~~~~~,.,..,,~~~~~~~~~,.~~~~~
+~~~~~,,,,,,,,~~~~,,.,,.,~~~~
+~~~~~~,,,AAAAA~~,,,.,.,,~~~~
+~~~~~~~AA,,,,,AA,..,G,...,~~
+~~~~~~~~,aa,,,,A,,,.,.,,,,~~
+~~~~~~~~~a,,,,,,A,,,,.,,,,=,
+~~~~~~~~a,,l,,a,A,z::::::==,
+~~~~~~A,,,,,,a,,::::,,,,,~~~
+~~~~~,,,,,,aaa,A:,,,,,~~~~~~
+~~~~~,,c,.,,,,,,:,,,,,~~~~~~
+~~~~~,,,,,,~~~~a,,,,,,,~~~~~
+~~~~~~~~~~~~~~~~,A,,,.,~~~~~
+~~~~~~~~~~~~~~~~~~,,.,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

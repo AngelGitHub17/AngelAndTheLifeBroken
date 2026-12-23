@@ -133,6 +133,8 @@ def jouer(depart, but, drapeaux=()):
             if c == "arreter_si_moins" and sum(f.startswith(m[1]) for f in F) < int(m[2]): break
             if c == "drapeau": F.add(nom31(m[1]))
             elif c == "choix": F.add(nom31("choix_" + m[1]))
+            elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
+            elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
             elif c == "ranger": F.add(nom31("recit_" + m[1][:24]))
             elif c == "aller": places.add((m[1], m[2][:15]))
         return (len(F), len(places)) != n0
@@ -170,6 +172,25 @@ def jouer(depart, but, drapeaux=()):
                     else: continue
                     if s not in etats: etats.add(s); fe.append(s)
             vus, f = {q for q, _ in etats}, []
+        col = next((m[1] for m in L if m[0] == "colonnes"), None)
+        if col and p0:                                            # v0.49 : les colonnes font partie de l'état
+            H_, B_, S_ = "();", "+CP", "_$*"
+            if nom31("colonnes_" + col) in F: g = [[B_[H_.index(c)] if c in H_ else c for c in l] for l in g]
+            else:
+                def ouvert(x, y, e):
+                    if not (0 <= x < W and 0 <= y < H) or (x, y) in pnj: return False
+                    c = g[y][x]
+                    return not e >> B_.index(c) & 1 if c in B_ else bool(e >> H_.index(c) & 1) if c in H_ else c not in BLOQUANT
+                etats, fe = {(p0[0], 0)}, [(p0[0], 0)]
+                while fe:
+                    (x, y), e = fe.pop()
+                    if (x, y) in sorties and (x, y) not in p0: places.add(sorties[x, y]); continue
+                    for dx, dy in D4:
+                        a, b = x + dx, y + dy
+                        c = g[b][a] if 0 <= a < W and 0 <= b < H else "#"
+                        s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
+                        if s and s not in etats: etats.add(s); fe.append(s)
+                vus, f = {q for q, _ in etats}, []
         fl = next((m for m in L if m[0] == "flamme"), None)
         if fl:                                                    # v0.48 : porter la flamme de lanterne en lanterne
             lant = {(int(m[1]), int(m[2])): int(m[3]) for m in L if m[0] == "lanterne"}
@@ -277,7 +298,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5), ("echo", 6)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

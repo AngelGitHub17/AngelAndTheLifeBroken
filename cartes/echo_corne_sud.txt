@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 6 — La Corne du Sud : 12. La Corne du Sud
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Corne du Sud ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Vallon des Échos — La Corne du Sud
+theme echo
+teinte 93 98 100
+ambiance poussiere
+au_chargement ec_salle_sud_ev
+entree quatre_tuyaux 14 18 haut
+sortie 13 19 echo_quatre_tuyaux corne_sud
+sortie 14 19 echo_quatre_tuyaux corne_sud
+examiner 22 3 ec_corne_2_ev
+colonnes ec2
+
+== grille
+############################
+##mmmmm#mmmmm#mmmmm#mmmmA###
+##mmmmm+mmmmm(mmmmmCmmmmm###
+##mm_mm+mmmmm(mmmmmCmmZmm###
+##mmmmm+mmmmm(mmmmmCmmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###(((###CCC#########+++####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm)mmmmm)mmmmmCmmmmm###
+##mm$mm)mm$mm)mmmmmCmmmmm###
+##mmmmm)mmmmm)mmmmmCmmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+###+++#######m#######(((####
+##mmmmm#mmmmGmlmmmm#mmmmm###
+##mmmmm)mmmmmmmmmmmmmmmmm###
+##mmmmm)mm$mmmmmmmmmmmmmm###
+##mmmmm)mmmmmmmmmmmmmmmmm###
+##mmmmm#mmmmmmmmmmm#Gmmmm###
+#############mm#############
+#############mm#############

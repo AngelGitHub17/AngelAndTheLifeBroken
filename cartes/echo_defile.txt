@@ -1,0 +1,47 @@
+# Chapitre 4 — Monde 6 — Le Défilé des murmures : 17. Le Défilé des murmures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Défilé des murmures ; 14 ; 19
+# sculptée (outils/sculpter.py) : gorge ; étoile, portique
+lieu: Vallon des Échos — Le Défilé des murmures
+theme echo
+teinte 96 99 100
+ambiance petales
+au_chargement ec_defile_ev
+entree foret_flutes 14 18 haut
+sortie 13 19 echo_foret_flutes defile
+sortie 14 19 echo_foret_flutes defile
+entree grotte 26 10 gauche
+sortie 27 9 echo_grotte defile
+sortie 27 10 echo_grotte defile
+entree amphitheatre 14 1 bas
+sortie 13 0 echo_amphitheatre defile
+sortie 14 0 echo_amphitheatre defile
+si brasero_ecfeu tuile 13 1 :
+si brasero_ecfeu tuile 13 2 :
+si brasero_ecfeu tuile 14 1 :
+si brasero_ecfeu tuile 14 2 :
+brasero ecfeu 14 6 ec_ecfeu_ev ec_ecfeu_fini
+si brasero_ecfeu tuile 14 6 ,
+rencontre 8 12 ec_mix
+
+== grille
+#############,,#############
+############################
+############################
+###,l,#######::,,###########
+##,,,,,,###,,::,,#########.#
+#,,,,,,,####.::,,########f,#
+#,,,z,,,z###,:v,.#######ff,#
+#,,,,,,,,,##,::,,######,,,,#
+#,,,,,,,,,,:,::,f#####,,,,,#
+#r######l,,:::#######.l,,,,,
+########,,,f,::,###,,.,::::,
+#######,,,.ff,::::::::::,,,#
+#######,,,,.,,:...,z,...####
+#######,,,,,,,:,,,.,.,,#####
+############,,:,,.,,.#######
+############,,:,l.,#########
+############,,:,,###########
+###########,,,:,,###########
+############,,:,,###########
+#############,,#############

@@ -32,7 +32,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_MASQUES,                    // v0.45 : chapitre 4, monde 2, la Cité des Masques
        THEME_LIVRES,                     // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
        THEME_MINE,                       // v0.47 : chapitre 4, monde 4, Profonde-Veine
-       THEME_BAMBOU };                   // v0.48 : chapitre 4, monde 5, les Monts des Bambous
+       THEME_BAMBOU,                     // v0.48 : chapitre 4, monde 5, les Monts des Bambous
+       THEME_ECHO };                     // v0.49 : chapitre 4, monde 6, le Vallon des Échos
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -146,6 +147,9 @@ typedef struct {
     struct { int x, y; } quais[6];
     struct { int x, y; Direction tronc, d[2]; } aiguillages[8];
     struct { int x, y; unsigned masque; } leviers[8];
+    // v0.49 : Vallon des Échos — colonnes ID : tant que colonnes_ID n'est pas levé, les pierres « _ $ * »
+    //   font monter ou descendre les colonnes de leur couleur (« ( ) ; » levées, « + C P » baissées)
+    char colonnes_id[16];
     // v0.48 : Monts des Bambous — une flamme à porter sous la pluie
     //   flamme ID PAS EVENEMENT : la flamme tient PAS cases (pas de perte sur « m », à l'abri) ; quand toutes
     //                             les lanternes brûlent, drapeau flamme_ID + événement

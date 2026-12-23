@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 6 — L'Amphithéâtre : 19. L'Amphithéâtre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: L'Amphithéâtre ; 14 ; 19
+# sculptée (outils/sculpter.py) : croix ; bassin, éboulis
+lieu: Vallon des Échos — L'Amphithéâtre
+theme echo
+teinte 100 95 91
+ambiance poussiere
+au_chargement ec_amphi_ev
+entree defile 14 18 haut
+sortie 13 19 echo_defile amphitheatre
+sortie 14 19 echo_defile amphitheatre
+entree terrasse_vents 14 1 bas
+sortie 13 0 echo_terrasse_vents amphitheatre
+sortie 14 0 echo_terrasse_vents amphitheatre
+si ec_metronome_vaincu tuile 13 1 m
+si ec_metronome_vaincu tuile 13 2 m
+si ec_metronome_vaincu tuile 14 1 m
+si ec_metronome_vaincu tuile 14 2 m
+si_pas ec_metronome_vaincu rencontre 14 9 ec_metronome ec_apres_metronome
+panneau 19 9 ec_programme
+
+== grille
+#############mm#############
+##########l######m##########
+##########m######m##########
+##########m##mm#mm##########
+##########mmmmmmml##########
+##########mmmmmmmm##########
+##########mmmAmGmm##########
+#mmAmmmmmmmmAmmGmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmm}mmmmmmm#
+#mmlmmmmmmmmmmmmmmmmmmmmmmm#
+#mmAmmmmmmmm###mmmmmmmGmGml#
+#mmmmAmmmmm#####mmmmmmmmGmm#
+#################m##########
+##########m#####mm##########
+##########mm###mmm##########
+##########mmmmmmmm##########
+##########mmmmmmmm##########
+##########mmmmmmmA##########
+#############mm#############

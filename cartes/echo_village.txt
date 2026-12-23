@@ -1,0 +1,58 @@
+# Chapitre 4 — Monde 6 — Sourdine : 2. Sourdine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Sourdine ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; damier, étoile
+lieu: Vallon des Échos — Sourdine
+theme echo
+teinte 90 100 90
+ambiance petales
+au_chargement ec_village_ev
+entree porte 16 22 haut
+sortie 15 23 echo_porte village
+sortie 16 23 echo_porte village
+entree mairie 1 12 droite
+sortie 0 11 echo_mairie village
+sortie 0 12 echo_mairie village
+entree auberge 30 12 gauche
+sortie 31 11 echo_auberge village
+sortie 31 12 echo_auberge village
+entree grand_chemin 16 1 bas
+sortie 15 0 echo_grand_chemin village
+sortie 16 0 echo_grand_chemin village
+si ec_chaussons tuile 15 1 =
+si ec_chaussons tuile 15 2 =
+si ec_chaussons tuile 16 1 =
+si ec_chaussons tuile 16 2 =
+examiner 25 15 ec_borne_ev
+entree borne 24 15 gauche
+pnj crieur P_HOMME 15 9 bas parler ec_crieur
+pnj croche P_ENFANT 11 14 droite parler ec_croche
+pnj ritournelle P_ANCIENNE 21 10 gauche parler ec_ritournelle
+panneau 13 7 ec_gong_village
+panneau 18 14 ec_cloche_village
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~f,~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,,~~,,~~,,,~~~~~~~~
+~~~~~,,,,.,,,,,::,,,,,,,,r,~~~~~
+~~~~,,,,,,f.,,,::,...,,,,,,A~~~~
+~~~~,,,,.,..,.,,,,,,f,,,,,a,~~~~
+~~~,,,,,I,,I,,,,,,,,I,,,,,,r,,~~
+~~~,m,m,,,,,,{,,,,,,,,,I,f,,,,~~
+~~~m,m,m,m,m,,,,,,,rA,,,,,,.,.~~
+~~~~m,m,m,m,,,,,,a,,,,,,,,,,,,,~
+~~~~,m,m,m,m,,,,,.,,,,,,,,,,,,,~
+,==~m,m,m,m,,,,,,,a,,,,,,,,,,,,,
+,==::::m,m,m,,,,:::::::::::::::,
+~~~,m,:::::::::::,,,,,,,:,,,,,,~
+~~~,,,I,,,,,,,,,:,z,,A,,:,I,,,f~
+~~,,,,,,f,,,,,,.:,,,,,,,:<,,~~~~
+~~,,,,,,,,,,.,,.:,,,,,,,,,,,~~~~
+~~A,,,,,I,,,.,.,:,,,,,,,I,,r~~~~
+~~~,,,.,,,..,G,.:.l,I,,,,,,A,~~~
+~~~~.,,,,,,,.,.,:,,,,,,,,,,a~~~~
+~~~~,,,,,,,.,,,,:,,,,,,A,,,~~~~~
+~~~~,,,,,,l.,,,,=~~a,~~~,~~~~~~~
+~~~~,,,,,,,,,~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

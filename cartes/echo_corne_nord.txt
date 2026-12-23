@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 6 — La Corne du Nord : 22. La Corne du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Corne du Nord ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Vallon des Échos — La Corne du Nord
+theme echo
+teinte 100 100 97
+ambiance poussiere
+au_chargement ec_salle_nord_ev
+entree escalier_gammes 14 18 haut
+sortie 13 19 echo_escalier_gammes corne_nord
+sortie 14 19 echo_escalier_gammes corne_nord
+entree conque 14 1 bas
+sortie 13 0 echo_conque corne_nord
+sortie 14 0 echo_conque corne_nord
+examiner 10 3 ec_corne_4_ev
+si ec_corne_4 tuile 13 1 m
+si ec_corne_4 tuile 13 2 m
+si ec_corne_4 tuile 14 1 m
+si ec_corne_4 tuile 14 2 m
+colonnes ec4
+
+== grille
+#############mm#############
+##Gmmmm#mmmmm##mmmm#mmmml###
+##mmmmm#mmmmm##mmmm;mmmmm###
+##mmmmm#mmZmm+mmmmm;mmmmm###
+##mmmmm#mmmmm+mmmmm;mmmmm###
+##Gmmmn#Ammmm#mmmmm#mmmmm###
+###mmm#########;;;###)))####
+##Wmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmm)mmmmm#mmmmm###
+##mm*mm(mmmmm)mmmmm#mmmmm###
+##mmmmm(mmmmm)mmmmm#mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###(((###)))###PPP###+++####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmmCmmmmm;mmmmm###
+##mm$mm(mm*mmCmm*mm;mm_mm###
+##mmmmm(mmmmmCmmmmm;mmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+#############mm#############
+#############mm#############

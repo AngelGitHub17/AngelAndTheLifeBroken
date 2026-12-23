@@ -309,6 +309,13 @@ def morceaux():
     x = m("lanternes", 84, 65, "majeur", "I IV I V vi IV V I vi iii IV V I ii V I", ECOLE, souple=.14, salle=(3.0, .42), niveau=.145)
     x.chant("koto", 58, tours=[0]).chant("souffle", 40, tours=[0]).arpege("harpe", "0 2 3 4 3 2 3 2", 2, 36, 0).nappe("cordes", 26, voix=2).basse("bassepizz", "0:8 2:8", 46)
     x.chant("violon", 56, tours=[1]).chant("cor", 42, -1, tours=[1], tierce="alto", vol2=34).nappe("choeur", 28, tours=[1]).basse("contrebasse", "0:16", 40, tours=[1]).arpege("celesta", "4 . 3 . 5 . 4 .", 2, 26, 0, tours=[1]).rythme(tours=[1], triangle="x.......x.......", taiko="x...............")
+    # Le Vallon des Échos (v0.49) : un appel, et sa réponse une octave plus haut
+    x = m("echos", 104, 67, "lydien", "I I V V vi vi II II I I IV IV V V I I",
+          """1:4 3:2 5:6 r:4 | 1':4 3':2 5':6 r:4 | 5:4 6:2 5:6 r:4 | 5':4 6':2 5':6 r:4 | 6:3 5:1 3:4 1:8 | 6':3 5':1 3':4 1':8 | 2:4 4:4 6:8 | 2':4 4':4 6:8
+           | 3:2 5 1':8 r:4 | 3':2 5' 1':8 r:4 | 6:4 1':2 6:2 4:8 | 6':4 5':2 4':2 1':8 | 7:4 5 2':8 | 7:2 5 2 5 7:8 | 5:4 3:2 2:2 1:8 | 1':4 5:4 1:8""", souple=.08, salle=(4.2, .6), niveau=.145)
+    x.chant("cor", 56, 0, tours=[0]).chant("flutepan", 44, 0, tours=[0]).chant("violon", 50, 0, tours=[1]).chant("clarinette", 42, tours=[1], tierce="alto", vol2=32)
+    x.arpege("vibraphone", "0 . 2 . 3 . 4 .", 2, 34, 0).arpege("marimba", "0 . 2 0 . 2 3 .", 2, 40, 0, tours=[1]).nappe("cordes", 24, 0, voix=2).nappe("ouh", 24, 0, tours=[1]).basse("bassepizz", "0:6 2:2 0:4 2:4", 52)
+    x.rythme(bois="x.....x...x.....", triangle="x.......x.......").rythme(tours=[1], tambourin="....x.......x...", shaker="x.x.x.x.x.x.x.x.")
     x = m("mystere", 70, 66, "mineur", "i i bII i VI iv V+ i i bII VII i VI iv V+ i",
           """5:12 4:4 | 3:4 1:12 | 2b:8 4:4 6 | 5:16 | 3:8 6:4 5 | 4:12 1:4 | 2:8 7#, | 1:16 | 1':8 7:4 5 | 6:12 4:4 | 4:4 7 2':8 | 1':16 | 6:8 3 | 4:4 6 1':8 | 7#:12 5:4 | 1:16""", souple=.1, salle=(4.0, .6), niveau=.12)
     x.chant("celesta", 46, tours=[0]).chant("clarinette", 38, -1, tours=[0]).chant("ouh", 48, tours=[1]).chant("violonseul", 32, tours=[1]).arpege("harpe", "0 . 2 . 4 . 5 .", 2, 38).nappe("tremolo", 18, 0).nappe("violoncelle", 26, -1, voix=2)
@@ -388,6 +395,7 @@ def bruitages():
         ble=(.4, souffle(.12, 2200, 7800, .035, .015)), grondement=(.8, souffle(.9, 30, 240, .32, .05)), eclair=(.7, plus(souffle(.6, 200, 7000, .13), balayage(.5, 120, 40, .2))),
         page=(.5, plus(souffle(.22, 1200, 7600, .06, .05), np.pad(souffle(.08, 600, 5000, .02), (2300, 0)) * .7)),
         rail=(.4, plus(souffle(.05, 300, 2600, .008, .001), np.pad(souffle(.05, 260, 2200, .008, .001), (1500, 0)) * .8)),
+        cloche=(.7, vrai(("vibraphone", "celesta"), [72], .1, .9, notes([72], .1, .3, (1, .1, .3, .1), .8))),       # v0.49 : un do, joué à six hauteurs
         masque=(.55, plus(notes([74, 81, 86], .05, .09, (1, 0, .4), .3), souffle(.15, 3000, 7800, .05) * .4)), clic=(.5, souffle(.03, 900, 5000, .006, .001)),
         elan=(.7, plus(balayage(.7, 200, 1200, .4, (1, .5, .4, .2)), notes([79, 84, 91], .16, .2, fin=.4))), cristal=(0.55, vrai(("celesta", "glock"), [84, 91, 96, 103], .1, .9, notes([84, 91, 96, 103], .1, .3, (1, 0, .25, .1), .7))))
 

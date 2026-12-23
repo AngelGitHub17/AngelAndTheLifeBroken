@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 6 — La Corne de l'Ouest : 16. La Corne de l'Ouest
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Corne de l'Ouest ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Vallon des Échos — La Corne de l'Ouest
+theme echo
+teinte 100 97 100
+ambiance poussiere
+au_chargement ec_salle_ouest_ev
+entree lac_tambour 14 18 haut
+sortie 13 19 echo_lac_tambour corne_ouest
+sortie 14 19 echo_lac_tambour corne_ouest
+examiner 4 3 ec_corne_3_ev
+colonnes ec3
+
+== grille
+############################
+##Ammmm#mmmmm#mmmmm#mmmm}###
+##mmmmm)mmmmm+mmmmm#mmmmm###
+##mmZmm)mmmmm+mmmmm#mmmmm###
+##mmmmm)mmmmm+mmmmm#mmmmm###
+##Ammmm#mmmmm#mmmmm#mmmmm###
+#########CCC###PPP###;;;####
+##Ammmm#mmmmm#mmmmm#mmmmm###
+##mmmmmCmmmmm;mmmmmmmmmmm###
+##mmmmmCmm*mm;mm_mmmmm*mm###
+##mmmmmCmmmmm;mmmmmmmmmmm###
+##Gmmmm#mmmmmmmmmmm#mmmmm###
+###mmm###+++#m#;;;###(((####
+##mmmmA#mmmmmmmmmmm#mmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+##mmmmm#mmmmmmmmmmm#mm$mm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+##}mmmA#}mmmmmmmmml#GmmmA###
+#############mm#############
+#############mm#############

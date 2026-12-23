@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 6 — Les Quatre Tuyaux : 11. Les Quatre Tuyaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Les Quatre Tuyaux ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; lampions, champ
+lieu: Vallon des Échos — Les Quatre Tuyaux
+theme echo
+teinte 100 92 100
+ambiance petales
+au_chargement ec_tuyaux_ev
+entree pont_chantant 13 16 haut
+sortie 12 17 echo_pont_chantant quatre_tuyaux
+sortie 13 17 echo_pont_chantant quatre_tuyaux
+entree corne_sud 13 1 bas
+sortie 12 0 echo_corne_sud quatre_tuyaux
+sortie 13 0 echo_corne_sud quatre_tuyaux
+si choix_ecgrave tuile 12 1 :
+si choix_ecgrave tuile 12 2 :
+si choix_ecgrave tuile 13 1 :
+si choix_ecgrave tuile 13 2 :
+examiner 13 7 ec_grave_ev
+panneau 7 6 ec_tuyau_a
+panneau 10 6 ec_tuyau_b
+panneau 16 6 ec_tuyau_c
+panneau 19 6 ec_tuyau_d
+
+== grille
+############,,############
+#,,.,,,r,r,,####aA,,,,,,##
+#,,,,,,,,,.,##,#,.,,,,.,##
+#,,,,,,,,,,,::,,,,a,,,.f##
+#,l,,l,,l,,,::,,a,a,,f..##
+#,,,,,,,,,,,,,,,,,,,,,.,##
+#,,,,,,A,,A,,,,,A,,A,,f,,#
+#,l,,l,,,,,,,},,,,,,,,f,,#
+#,,,,,,,,,,,:::::..,.,.,a#
+#,,,,,,,,,,::,,###....,,a#
+#,l,,l,,l,.:#######,,,,,a#
+#,,,,,,,,,,:#######,,,,,,#
+#,..f..f..f:#######,,,,,,#
+#,....ff...:#######a.,,,,#
+#,ff....ff.:#######,,,a,.#
+##f.ffff.f.:,,#####,,,,,,#
+##,,,,,,,,,:::#####.,,a,,#
+############,,############

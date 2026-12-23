@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 6 — Les Grandes Orgues : 9. Les Grandes Orgues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Les Grandes Orgues ; 14 ; 19
+# sculptée (outils/sculpter.py) : archipel ; quinconce, bassin
+lieu: Vallon des Échos — Les Grandes Orgues
+theme echo
+teinte 100 100 98
+ambiance petales
+au_chargement ec_orgues_ev
+entree grand_chemin 1 10 droite
+sortie 0 9 echo_grand_chemin grandes_orgues
+sortie 0 10 echo_grand_chemin grandes_orgues
+entree corne_est 26 10 gauche
+sortie 27 9 echo_corne_est grandes_orgues
+sortie 27 10 echo_corne_est grandes_orgues
+entree pont_chantant 14 1 bas
+sortie 13 0 echo_pont_chantant grandes_orgues
+sortie 14 0 echo_pont_chantant grandes_orgues
+rencontre 8 13 ec_tambours
+panneau 17 7 ec_tuyau
+
+== grille
+#############,,#############
+#############,:#############
+#############,:#############
+#############,:#############
+##########,,,,:#############
+#########,,,,,:#############
+#########,,r,a:r,,,r########
+#########,,,,,:,,A,,,,###,##
+##,######,,a,r:a,,,a,,,,#,##
+,,,######,,,,,:,,,,,,,,,#,,,
+,:::######,r,a:r,a,r,,.::::,
+##,::::###,:::::::::::::,,##
+###,##::::::#####,,a,,,##,##
+#######,,,,#################
+#######,,,##################
+############################
+############################
+############################
+############################
+############################

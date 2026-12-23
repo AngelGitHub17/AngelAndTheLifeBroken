@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 6 — Le Cœur de la Conque : 26. Le Cœur de la Conque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Cœur de la Conque ; 15 ; 21
+# sculptée (outils/sculpter.py) : losange ; ruines, lampions
+lieu: Vallon des Échos — Le Cœur de la Conque
+theme echo
+teinte 100 100 100
+ambiance poussiere
+au_chargement ec_coeur_ev
+entree conque 15 17 haut
+si_pas ec_vacarme_vaincu rencontre 15 9 ec_vacarme ec_apres_vacarme
+examiner 14 6 ec_coeur_stele_ev
+
+== grille
+##############################
+#mmmmmmmmmmlAmAmmlmmlmmmmmmmm#
+#mmmmmmmmmlmlmmmmmmAmmmmmmmmm#
+#lmm#######lmmmmmmmm######mmm#
+#mmm######mmmmmmmmmm######mmm#
+#Amm#####mmmmmmmmmmmm#####mmm#
+#mmm####mmmmmmZmmmmmmA####mmm#
+#mmm##mmmAmmmmmmmmmmmmmm##mmm#
+#mmmmmmmmmmmmmmmmlmmlmmlmmmmm#
+#mmmmmAAmAAAAmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmAmmmmmmmmmmmmmmmm#
+#mmmmmAmmGmmAmmmmlmmlmmlmmmmm#
+#mmmmmAmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmAAAmmAAmmmmmmmmmmmmmmmm#
+#mmm##mmmmmmmmmmmlmmlmml##mmm#
+#mmm####lAmmmmmmmmmmmm####mmA#
+#mmm#####mAmmmmmmmmmm#####mmm#
+#mmm######mmmmmmmmmm######mml#
+#mmm#######mmmmmmmml######mmm#
+#mmmmmllmmmmmmmmmmmAlAlmmmmmm#
+#mmmmmAAmAmmmmmmmmmmmmmmmmmmm#
+##############################

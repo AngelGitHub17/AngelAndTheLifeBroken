@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 6 — Carillon : 28. Carillon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Carillon ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; haies, place ronde
+lieu: Vallon des Échos — Carillon
+theme echo
+teinte 93 91 100
+ambiance petales
+au_chargement ec_fete_ev
+entree premier_matin 16 1 bas
+sortie 15 0 echo_premier_matin village_chante
+sortie 16 0 echo_premier_matin village_chante
+entree belvedere 16 22 haut
+sortie 15 23 echo_belvedere village_chante
+sortie 16 23 echo_belvedere village_chante
+pnj crieur P_HOMME 15 8 bas parler ec_f_crieur
+pnj bemol P_HABITANTE 10 11 droite parler ec_f_bemol
+pnj chut P_HABITANTE 21 10 gauche parler ec_f_chut
+pnj croche P_ENFANT 12 15 droite parler ec_f_croche
+pnj archet P_ANCIEN 20 15 gauche parler ec_f_archet
+pnj tobie P_HOMME 24 12 gauche parler ec_f_tobie
+panneau 13 6 ec_f_gong
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~.,,~~~==~~~~,,,~~~~~~~~
+~~~~~,,.,,.,,,,,:,,,.f,,,,,~~~~~
+~~~~,,,,,,,,r,,,:,f.....,,.f~~~~
+~~~~,mm,.,,,,,,f:,f,,,.,.,,,~~~~
+~~~,mmm,I,,I,{,,::,,I,,,,,,,,,~~
+~~~mmmm,,,,,,,,,,:a,,,,I,,,,,,~~
+~~~mmmzmmmm,f,,,,:,r,a,,,,,Aa,~~
+~~~~mmmmmm,,,,,,,:,a,,,,.,.,~~~~
+~~~~mmmmm,,,,,,r,:a,,,,,,,,a~~~~
+~~~~,mmm,,,,,,,::::,,,,,,,,,~~~~
+~~~,,,,,,,,,,,,,,,:,.,,,,,,,,,~~
+~~~,a.,,aaaaaaa,,,:,,,,,,,.,,,~~
+~~~,,,I,,,,,,,,,,,:,,,,,,,I,,,~~
+~~~~a,,,aaa,,,a,,,:,,,,,,,,,~~~~
+~~~~,,,,,f,,,,,,f,:,,,r,,,,,~~~~
+~~~~a,,,I,aaaaa,.,:,,,A,I,,,~~~~
+~~~,,,,,,,,,,,,,,,:,I,,,,,,,.~~~
+~~~~aaaaaaaa,,a,.f:,,,A,,,,,~~~~
+~~~~~,,,,,,,,,,,,,:,,a,,,,,~~~~~
+~~~~~~~,a~~~,,,,:::,,~~~a~~~~~~~
+~~~~~~~~~~~~~~~,:,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

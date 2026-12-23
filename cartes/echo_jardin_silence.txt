@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 6 — Le Jardin du silence : 23. Le Jardin du silence
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Jardin du silence ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; haies, place ronde
+lieu: Vallon des Échos — Le Jardin du silence
+theme echo
+teinte 100 97 100
+ambiance petales
+au_chargement ec_jardin_ev
+entree terrasse_vents 24 9 gauche
+sortie 25 8 echo_terrasse_vents jardin_silence
+sortie 25 9 echo_terrasse_vents jardin_silence
+panneau 13 8 ec_banc
+coffre ec_c_jardin 7 11 ec_coffre Caramel silencieux
+pnj liseuse P_HABITANTE 9 8 droite parler ec_liseuse
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~a,,,,~~~~~
+~~~~~mmmm,~~~~~,,,,,,,,~~~
+~~~mmzmmmm,~~~~,a,,r,,,~~~
+~~mmmmmmm,,,~~,,,,,,,,,,~~
+~~~mmmmm,,a,,aaaaaaaa,,~~~
+~~~~mmm,,,,,,::,,,,,,~~~~~
+~~~~~~~~,,,a,G::a~~~~~~==,
+~~~~~~~~,,,,,,,::~~~~~~==,
+~~~~~~,,,,a,,aaa::aa~~~:~~
+~~~~~,,c,,,,,,,,,:::::::.~
+~~~~,,,,,,aaaaaaaa,,a,,,~~
+~~~~,,,,,,,~~~~~,,,,,,,,~~
+~~~~,,,,,,,~~~~~,,,,,,,~~~
+~~~~,,,,,~~~~~~~~A,,,,,~~~
+~~~~~~~~~~~~~~~~~~~~,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

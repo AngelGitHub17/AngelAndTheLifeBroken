@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 6 — Le Balcon du départ : 29. Le Balcon du départ
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Balcon du départ ; 13 ; 17
+# sculptée (outils/sculpter.py) : sablier ; spirale, damier
+lieu: Vallon des Échos — Le Balcon du départ
+theme echo
+teinte 96 100 99
+ambiance petales
+au_chargement ec_belvedere_ev
+entree village_chante 13 1 bas
+sortie 12 0 echo_village_chante belvedere
+sortie 13 0 echo_village_chante belvedere
+entree porte_roses 13 16 haut
+sortie 12 17 echo_porte_roses belvedere
+sortie 13 17 echo_porte_roses belvedere
+panneau 17 8 ec_au_revoir
+si ec_fini tuile 12 16 =
+si ec_fini tuile 13 16 =
+si ec_fini tuile 12 15 =
+si ec_fini tuile 13 15 =
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~.~~~~~~~,,==~~~~~~~~~.~~
+~~,,,~~~~~~~~:,~~~~~,,,,~~
+~~,,,a,~~~~~~:,~~,m,m,m,~~
+~~,,,,,,,l~~~:,m,m,m,m,m~~
+~~,la,a,,,,a,:,,m,m,m,m,~~
+~~,,,,,,,,,,.:,m,,,m,m,m~~
+~~a,,,,a,,,,,:,,,<,,m,m,~~
+~~,a,,,,,,a,,:,m,,,m,m,m~~
+~~,,,,a,,,,,,:,,m,m,m,m,~~
+~~,l,,,,f,,,,:,,,,,,,,,,~~
+~~,,,,,,,,.,,:f.,,,,r,,,~~
+~~a,,,,a~~,,,,,f,,r,,,,,~~
+~~,,,~~~~~,,,,,,~~~,A,a,~~
+~~,~~~~~~~,,~~,.~~~~~~,,~~
+~~~~~~~~~~,,~~,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

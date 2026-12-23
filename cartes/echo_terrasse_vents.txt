@@ -1,0 +1,50 @@
+# Chapitre 4 — Monde 6 — La Terrasse des vents : 20. La Terrasse des vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Terrasse des vents ; 15 ; 19
+# sculptée (outils/sculpter.py) : spirale ; jardin, alignements
+lieu: Vallon des Échos — La Terrasse des vents
+theme echo
+teinte 95 100 100
+ambiance petales
+au_chargement ec_terrasse_ev
+entree amphitheatre 15 18 haut
+sortie 14 19 echo_amphitheatre terrasse_vents
+sortie 15 19 echo_amphitheatre terrasse_vents
+entree jardin_silence 1 10 droite
+sortie 0 9 echo_jardin_silence terrasse_vents
+sortie 0 10 echo_jardin_silence terrasse_vents
+entree tour_veilleur 28 10 gauche
+sortie 29 9 echo_tour_veilleur terrasse_vents
+sortie 29 10 echo_tour_veilleur terrasse_vents
+entree escalier_gammes 15 1 bas
+sortie 14 0 echo_escalier_gammes terrasse_vents
+sortie 15 0 echo_escalier_gammes terrasse_vents
+si egide_ecegi tuile 14 1 =
+si egide_ecegi tuile 14 2 =
+si egide_ecegi tuile 15 1 =
+si egide_ecegi tuile 15 2 =
+egide ecegi 15 5 ec_ecegi_ev ec_ecegi_fini
+si egide_ecegi tuile 15 5 ,
+rencontre 22 13 ec_notes
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~~,r,,.,~~,,,,,~~~~~~~~~
+~~~~~~,,,,,,,,::,,::,,,~~~~~~~
+~~~~,,,,,,~~,,::,,::.f,,~~~~~~
+~~~,,,,~~~~~,,:v,,::::::,,~~~~
+~~,,,r~~~.a,,,::,,::~~:::,~~~~
+~~~,,~~~,,,,,,::,,::~~~::,f,~~
+~~~,~~~,,S,,~~~a,,::,~~:::,,,~
+,==,~~,,,,,~~,,,A,::,~~,:::,,,
+,==::~,,,,,~,,,:::::~~~,,:::::
+~~~::~,,afa~~,,::W,W~~,W,W,,,~
+~~~::~,,faf~~~~::~~~~,,,,,,,,~
+~~,:::::::::,~~::~~,,,,,,~~~~~
+~~~,,,W,,.:::::::W,W,,,,~~~~~~
+~~~,,,,,,,,,,,,::,,,,,~~~~~~~~
+~~~af,r,faf,A,,::,~~~~~~~~~~~~
+~~~~~~.,afa,,~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

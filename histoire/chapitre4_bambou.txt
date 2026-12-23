@@ -472,6 +472,5 @@
 [] Il ne recompte pas.
 == bb_porte_suivante
 [] Derrière la porte de lumière, il n'y a pas d'image. Il y a un son : quelqu'un dit « bonjour », et la montagne répond la première.
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == bb_coffre
 [] Un gâteau de riz, dans une feuille. Un petit mot : « Partagez. C'est meilleur, et c'est la règle. »

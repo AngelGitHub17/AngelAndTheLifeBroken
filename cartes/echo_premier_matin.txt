@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 6 — Le Premier Matin : 27. Le Premier Matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Premier Matin ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; verger, cercle de pierres
+lieu: Vallon des Échos — Le Premier Matin
+theme echo
+teinte 100 97 91
+ambiance petales
+au_chargement ec_aube_ev
+entree coeur 13 9 bas
+entree village_chante 13 16 haut
+sortie 12 17 echo_village_chante premier_matin
+sortie 13 17 echo_village_chante premier_matin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~,,~
+~~~~~~~~~~~~~~~~~~~~~~f,,~
+~~~~~~~~~,r,,,,,~~~~f..,~~
+~~~~~~~,,,,,,,,,r,,,..~~~~
+~~~~~,,A,,A,,A,,,,,,~~~~~~
+~~~~,,,,,,,,,,,,,,~~~~~,,~
+~~,,A,,A,,A,,,,,,r~~~,r,,~
+~,,,,,,,,,,,,:,,,r,,,,,,~~
+~a,,A~~A,,A,::,,r,,,W~~~~~
+~,~~~~~~~~,,,:,,,r~~~~~~~~
+~~~~~~~~~~~~,:.,,r~~~~rr,~
+~~~~~~~~~~~~~:,,,,rrrrr,,~
+~~~~~~~~~~~~~:,,,,,,,,,,~~
+~~~~~~~~~~,,,:,,,,,,~~~~~~
+~~~~~~~~~~,,,:~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

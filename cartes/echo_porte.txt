@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 6 — Le Balcon du vallon : 1. Le Balcon du vallon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Balcon du vallon ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; jardin, éboulis
+lieu: Vallon des Échos — Le Balcon du vallon
+theme echo
+teinte 91 91 100
+ambiance petales
+au_chargement ec_arrivee_ev
+entree village 13 1 bas
+sortie 12 0 echo_village porte
+sortie 13 0 echo_village porte
+entree porte 13 11 haut
+panneau 17 8 ec_bienvenue
+panneau 9 9 ec_clochette_coton
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~A~~~,,~==~~,,~~~~~~~~
+~~~~,,.,,,,,:::,,,,,,,~~~~
+~~,,.,,,,,,,::,,.,,,.,f~~~
+~~,,,,,,,,,.::,,,,,,,,,~~~
+~~~,,.,,,,,,::,afa,,,afa~~
+~~~r,,,,,,,,::,f,,,,,faf~~
+~~~,.,,,,,,.::,,,<,,,,,,~~
+~~.,,,,,,z,,::,,,,,W,,,~~~
+~~,,,r,,,,,,::,,,,,,,,,~~~
+~~,,,,r,r.,,:::,af,,,fa~~~
+~~~,,,,.,,r,::,,fa,,,afa~~
+~~~,,,,,,,,,,,,,,,,,,,,,~~
+~~~~A.,,,,.,,...,f,,,,~~~~
+~~~~~~r,,~~~...~~~f,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 6 — La Clairière des diapasons : 14. La Clairière des diapasons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: La Clairière des diapasons ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; amphithéâtre, place ronde
+lieu: Vallon des Échos — La Clairière des diapasons
+theme echo
+teinte 96 96 100
+ambiance petales
+au_chargement ec_clairiere_ev
+entree foret_flutes 24 9 gauche
+sortie 25 8 echo_foret_flutes clairiere_diapasons
+sortie 25 9 echo_foret_flutes clairiere_diapasons
+panneau 13 7 ec_grand_diapason
+coffre ec_c_clairiere 8 11 ec_coffre Caramel silencieux
+pnj souffleur P_ANCIEN 16 10 gauche parler ec_souffleur
+
+== grille
+##########################
+##########################
+##########################
+####mmmmm,######,,,,,,####
+##,mmmmmmm,#####r,r,r,r###
+##mmmmGmmmm,###r,,,,,,,###
+##,mmmmmmm,,,,,,aaa,aaa###
+###,mmmmm,,,,n,a,aa,aa,###
+#########,,,,,,,,a,,,a,,,,
+#########,,,,,,,:::::::::,
+######,,,,,,,,,,,,,z,,,,##
+####,,,,c,,####,,,,,,,,,##
+###.,.,,,,,#####,,,,,,.,,#
+###,ff,,,,a#####,,,,,,,.##
+###,f,,,,,,######,,,,,,,##
+####,,,,,#########,,,,,###
+#####,,############,,,####
+##########################

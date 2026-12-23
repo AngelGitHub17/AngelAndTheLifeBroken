@@ -94,7 +94,7 @@ static void ouvrir(int m, unsigned debut)
 
 static bool effet_du_jeu(int i)
 {
-    static const u8 T[] = { SFX_SFX_AIE, SFX_SFX_ALERTE, SFX_SFX_BLE, SFX_SFX_BOND, SFX_SFX_CLIC, SFX_SFX_COFFRE, SFX_SFX_CRISTAL, SFX_SFX_CURSEUR, SFX_SFX_ECLAIR, SFX_SFX_ELAN, SFX_SFX_ENNEMI_KO, SFX_SFX_ERREUR, SFX_SFX_FRAPPE, SFX_SFX_FUITE, SFX_SFX_GRONDEMENT, SFX_SFX_MASQUE, SFX_SFX_NIVEAU, SFX_SFX_OBJET, SFX_SFX_PAGE, SFX_SFX_PARE, SFX_SFX_RAIL, SFX_SFX_PARFAIT, SFX_SFX_PORTAIL, SFX_SFX_PORTE, SFX_SFX_POUSSER, SFX_SFX_RATE, SFX_SFX_RETOUR, SFX_SFX_REUSSI, SFX_SFX_SAUT, SFX_SFX_SOIN, SFX_SFX_SORT, SFX_SFX_SOUVENIR, SFX_SFX_VALIDER, SFX_SFX_VOIX };
+    static const u8 T[] = { SFX_SFX_AIE, SFX_SFX_ALERTE, SFX_SFX_BLE, SFX_SFX_BOND, SFX_SFX_CLIC, SFX_SFX_CLOCHE, SFX_SFX_COFFRE, SFX_SFX_CRISTAL, SFX_SFX_CURSEUR, SFX_SFX_ECLAIR, SFX_SFX_ELAN, SFX_SFX_ENNEMI_KO, SFX_SFX_ERREUR, SFX_SFX_FRAPPE, SFX_SFX_FUITE, SFX_SFX_GRONDEMENT, SFX_SFX_MASQUE, SFX_SFX_NIVEAU, SFX_SFX_OBJET, SFX_SFX_PAGE, SFX_SFX_PARE, SFX_SFX_RAIL, SFX_SFX_PARFAIT, SFX_SFX_PORTAIL, SFX_SFX_PORTE, SFX_SFX_POUSSER, SFX_SFX_RATE, SFX_SFX_RETOUR, SFX_SFX_REUSSI, SFX_SFX_SAUT, SFX_SFX_SOIN, SFX_SFX_SORT, SFX_SFX_SOUVENIR, SFX_SFX_VALIDER, SFX_SFX_VOIX };
     for (unsigned k = 0; k < sizeof(T); k++) if (T[k] == i) return true;
     return false;
 }
@@ -168,12 +168,12 @@ void musique_lieu(int theme, const char *nom)
         [THEME_LABO] = MUS_LABO, [THEME_ARCHIPEL] = MUS_CIEL, [THEME_VERRE] = MUS_NUIT, [THEME_ETOILES] = MUS_NEIGE,
         [THEME_GEANT] = MUS_MAISON, [THEME_SEUIL] = MUS_MYSTERE, [THEME_ABYSSES] = MUS_EAU, [THEME_GLACE] = MUS_NEIGE,
         [THEME_ROUAGES] = MUS_LABO, [THEME_LUCIOLES] = MUS_NUIT, [THEME_JUNGLE] = MUS_JUNGLE, [THEME_CANYON] = MUS_DESERT,
-        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE, [THEME_BAMBOU] = MUS_BAMBOUS,
+        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE, [THEME_BAMBOU] = MUS_BAMBOUS, [THEME_ECHO] = MUS_ECHOS,
     };
     static const char *const VILLAGES[] = { "village", "auberge", "_maison_", "_camp", "_place", "tentes", "marche", "quartier", "hautefonte", "clairefont",
         "lueurval", "faubourg", "gerbeval", "granges", "taverne", "ville_haute", "ateliers", "artisans", "hutte_", "cabane_", "halle", "infirmerie" };
     int m = theme >= 0 && theme < (int)(sizeof(T) / sizeof(T[0])) ? T[theme] : MUS_VILLAGE;
-    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_BAMBOU && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
+    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_BAMBOU && theme != THEME_ECHO && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
         for (unsigned i = 0; i < sizeof(VILLAGES) / sizeof(VILLAGES[0]); i++)
             if (strstr(nom, VILLAGES[i])) m = MUS_VILLAGE;
     if (!strcmp(nom, "moisson_place_fete") && drapeau("mo_fini")) m = MUS_MOISSONS;
@@ -187,6 +187,13 @@ void musique_lieu(int theme, const char *nom)
         if (!strcmp(nom, "bambou_foret_noire") || !strcmp(nom, "bambou_grotte_seche") || !strcmp(nom, "bambou_pagode")) m = MUS_MYSTERE;
         if (!strcmp(nom, "bambou_mer_brume")) m = drapeau("bb_brume_vaincue") ? MUS_BAMBOUS : MUS_MYSTERE;
         if (!strcmp(nom, "bambou_veille") || !strcmp(nom, "bambou_belvedere") || !strcmp(nom, "bambou_porte_matin")) m = MUS_LANTERNES;
+    }
+    if (theme == THEME_ECHO) {                                                                  // v0.49 : à Sourdine, on vit sans bruit
+        bool chante = drapeau("ec_vacarme_vaincu");
+        if (!chante && (!strcmp(nom, "echo_village") || !strcmp(nom, "echo_mairie") || !strcmp(nom, "echo_auberge") || !strcmp(nom, "echo_jardin_silence"))) m = -1;
+        if (!strcmp(nom, "echo_grotte") || !strcmp(nom, "echo_conque") || !strcmp(nom, "echo_defile")) m = MUS_MYSTERE;
+        if (!strcmp(nom, "echo_coeur_conque")) m = -1;
+        if (chante && (!strcmp(nom, "echo_village") || !strcmp(nom, "echo_village_chante"))) m = MUS_MOISSONS;
     }
     if (m != du_lieu) reprise = 0;
     du_lieu = m;
@@ -204,7 +211,7 @@ int musique_cinematique(const char *nom)
         { "sort_interdit", MUS_MYSTERE }, { "lien_mental", MUS_MYSTERE }, { "angel_retour", MUS_ANGEL }, { "oeil_don", MUS_ESPOIR },
         { "nouvel_oeil", MUS_ANGEL }, { "chaos_libere", MUS_ESPOIR }, { "aurore", MUS_ESPOIR }, { "cendrelune_aube", MUS_ESPOIR },
         { "sources_renouveau", MUS_ESPOIR }, { "reflets_retour", MUS_ESPOIR }, { "orages_pluie", MUS_ESPOIR }, { "remparts_egide", MUS_ESPOIR },
-        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE }, { "bambou_voix", MUS_MYSTERE }, { "bambou_rubans", MUS_LANTERNES }, { "bambou_lanternes", MUS_LANTERNES },
+        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE }, { "bambou_voix", MUS_MYSTERE }, { "echo_petite", MUS_MYSTERE }, { "echo_matin", MUS_ESPOIR }, { "bambou_rubans", MUS_LANTERNES }, { "bambou_lanternes", MUS_LANTERNES },
         { "epee_livre", MUS_TITRE },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++) if (!strncmp(nom, T[i].debut, strlen(T[i].debut))) return T[i].m;

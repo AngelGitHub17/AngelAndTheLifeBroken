@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 6 — Le Sentier des épines : 30. Le Sentier des épines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Sentier des épines ; 12 ; 15
+# sculptée (outils/sculpter.py) : trefle ; spirale, bassin
+lieu: Vallon des Échos — Le Sentier des épines
+theme echo
+teinte 100 96 100
+ambiance petales
+au_chargement ec_suite_ev
+entree belvedere 12 1 bas
+sortie 11 0 echo_belvedere porte_roses
+sortie 12 0 echo_belvedere porte_roses
+examiner 12 10 ec_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~,~~==~~~~~~~~~~~
+~~~~~,,,,,,,:~~~~~~~~~~~
+~~~~,,a,,,a,:,,,,,~~~~~~
+~~~,,,,,,,,,:,l,,,~~~~~~
+~~~~,,,,la,a:,,,,~~~~~~~
+~~~~~a,,,,,::,,,~~~~~~~~
+~~~~~~~a,,::a,,,,~~~~~~~
+~~~~~~~,a,,,,,,a,,~~~~~~
+~~~~~~a,,,,,Y,,~~~~~~~~~
+~~~~~~,,l,,,,,a~~~~~~~~~
+~~~~~~~,,,,,,,~~~~~~~~~~
+~~~~~~~~,a,,a~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

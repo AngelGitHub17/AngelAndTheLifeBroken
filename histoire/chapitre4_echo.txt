@@ -1,0 +1,400 @@
+# Chapitre 4 — monde 6 : le Vallon des Échos (30 cartes)
+# Validé par DidiKaria : le monde, sa place, « chaque son fait bouger quelque chose », des mélodies courtes à rejouer.
+# De ses fiches : Noam parle peu ; Seth plaisante et a vraiment changé ; Chaos est taquin et garde des séquelles du
+#   contrôle de Nox ; Elior protège ; Angel est une seule personne, avec deux formes ; Soren et Kaël sont rivaux.
+# PROPOSITION : le village de Sourdine, ses habitants, Écho, les cornes, toutes les paroles.
+# La mélodie de la Grande Conque est celle de l'École de Magie, déjà dans les musiques du jeu.
+# Jamais dit ici : la mort de Seth, l'arrivée de Karia, et tout ce que les fiches gardent secret.
+
+== ec_arrivee
+[] Des alpages, des fleurs, des falaises hautes comme des orgues. Le ciel est rose. C'est l'aube.
+[] C'est l'aube depuis longtemps, apparemment.
+[Léo] Bon…
+[???] …jour !
+[Léo|surpris] Je n'avais pas fini !
+== ec_arrivee_2
+[Élina] L'écho a répondu avant toi.
+[Léo] C'est de la triche.
+[???] …triche !
+[Seth] Oh, je sens que je vais adorer cet endroit.
+[Kaël] Pas trop fort. Regardez les pierres.
+[] Au bord du sentier, un caillou s'est mis à trembler. Il tremble encore.
+== ec_bienvenue
+[] « Bienvenue au Vallon des Échos. Tout ce que vous direz sera répété. » On a ajouté en dessous, à la craie : « et répété, et répété, et »
+== ec_clochette_coton
+[] Une rangée de clochettes. On les a toutes remplies de coton.
+
+# --- Sourdine -------------------------------------------------------------------------------------------------
+== ec_village
+[] Un village sans un bruit. Les gens marchent en chaussons. Les portes ont des coussins. Le panneau dit « Carillon », barré, puis « Sourdine ».
+[] Un chien ouvre la gueule, réfléchit, et la referme.
+[Kaël] (On chuchote.)
+[Léo] (JE CHUCHOTE !)
+[] Tout le village se retourne.
+== ec_crieur
+[Crieur Hugon] (Oyez, oyez… Il est sept heures… Il est sept heures depuis quarante jours… Merci…)
+== ec_croche
+[Petite Croche] (Avant, je jouais du tambour. Maintenant, je joue du tambour dans ma tête. Je suis très douée, mais personne ne le sait.)
+== ec_ritournelle
+[Mère Ritournelle] (Chaque matin, une petite lumière chantait une note, là-haut, dans la Grande Conque. La vallée répondait, et la journée commençait.)
+[Mère Ritournelle] (Elle est devenue violette. Maintenant, la note commence, et elle ne finit plus. Alors tous les bruits font pareil. Un éternuement, et on perd un toit.)
+== ec_gong_village
+[] Le gong du village. On l'a habillé d'un gros pull. Il a l'air vexé.
+== ec_cloche_village
+[] Les cloches du carillon. Une pancarte : « NE PAS. » C'est tout.
+== ec_borne
+[] Une borne de pierre. Quand on la touche, elle dit son nom, tout bas : « borne ».
+== ec_mairie
+[] La maison du maire. Des tapis sur les tapis. Au mur, un portrait officiel, un doigt sur les lèvres.
+== ec_bemol
+[] Une dame très droite écrit sur une ardoise, vite, d'une craie enveloppée de laine. L'ardoise dit : « BONJOUR. DAME BÉMOL, MAIRE. »
+[Kaël] (Bonjour, madame. Nous cherchons la lumière de la Conque.)
+[] Elle efface. Elle écrit : « QUATRE GRANDES CORNES RECUEILLAIENT LES BRUITS DE LA VALLÉE. ELLES SE SONT TUES. RÉVEILLEZ-LES. »
+[] Elle efface. « CHAQUE CORNE A SA MÉLODIE. IL FAUT L'ÉCOUTER, PUIS LA REJOUER. »
+[] Elle efface. « ET ESSUYEZ VOS PIEDS. »
+[] Elle leur donne neuf paires de chaussons.
+== ec_bemol_2
+[] (Vous obtenez des chaussons de feutre. Le chemin des crêtes est ouvert.)
+[Chaos] (Les miens ont des oreilles de lapin.)
+[Soren] (On échange ?)
+[Chaos] (Jamais.)
+== ec_bemol_rappel
+[] L'ardoise dit : « EST ET SUD D'ABORD. PUIS LE BOIS DES FLÛTES. COURAGE. » Le mot « courage » est souligné deux fois.
+== ec_registre_maire
+[] Le registre du village. À la ligne « Bruits signalés ce mois-ci » : « un soupir, deux éternuements, une biscotte ».
+== ec_diapason_maire
+[] Un diapason d'argent. Il vibre depuis si longtemps qu'on ne voit plus que son milieu.
+== ec_auberge
+[] L'auberge « Au Mot de trop ». On y mange de la purée, de la soupe et du fromage mou. Rien qui croque.
+== ec_chut
+[Aubergiste Chut] (La maison offre un caramel à qui passe un repas entier sans parler.)
+[] Tout le monde se tourne vers Noam. Noam a déjà neuf caramels.
+[Seth] (Neuf ?)
+[Noam] (Je vous en ai gardé un chacun.)
+== ec_menu
+[] « Purée douce. Soupe discrète. Omelette sans éclat. » Le mot « croustillant » a été découpé aux ciseaux.
+== ec_client
+[Client] (Ma femme et moi, on ne s'est pas disputés depuis quarante jours. Elle me manque.)
+== ec_luthier
+[] Un atelier rempli d'instruments qui dorment. Même la poussière tombe doucement.
+== ec_archet
+[Maître Archet] (Un instrument qu'on ne joue pas, il ne se repose pas. Il oublie. Je leur parle, le soir. Je leur chante les airs, sans la voix.)
+== ec_tambour_luthier
+[] Un petit tambour rouge. Une étiquette : « Pour Croche, quand ce sera fini. »
+== ec_partition
+[] Une partition vide. En haut : « Matin, pour vallée entière. » Il manque la première note.
+
+# --- Le pré, le chemin, les orgues, la corne de l'Est : Écho ---------------------------------------------------
+== ec_pre
+[] Des moutons, et une clochette à chaque cou. Ils broutent avec une prudence extrême.
+== ec_tobie
+[Berger Tobie] (J'ai mis du coton dans cent douze clochettes. La cent treizième, je ne la retrouve pas. Si vous entendez un mouton, dites-le-moi. Doucement.)
+== ec_mouton
+[] Derrière la barrière, un mouton vous regarde. Il a une clochette sans coton. Il a l'air de savoir ce qu'il risque.
+== ec_chemin
+[] Le Chemin des crêtes. Chaque pas fait un petit « toc », et la vallée le rend, un peu plus loin.
+[???] …loin.
+[] Une voix de petite fille, toute fine. Il n'y a personne.
+[Élina] Tu es l'écho ?
+[???] …écho.
+[Élina] C'est ton prénom ?
+[Écho] …prénom ?
+[] Elle a dit ce mot-là comme si on lui faisait un cadeau.
+== ec_carrefour
+[] « Est : les Orgues et leur corne, puis le pont et la corne du Sud. Nord : le bois des flûtes, quand les deux premières auront chanté. »
+== ec_orgues
+[] Les Grandes Orgues. Des colonnes de pierre, creuses, plus hautes que des clochers. Le vent y joue sans savoir.
+[Angel] J'ai le droit d'appuyer sur quelque chose ?
+[Elior] Non.
+[Écho] …Non.
+[Angel] Vous êtes deux, maintenant ?
+== ec_tuyau
+[] Un tuyau de pierre. On a gravé : « Do. Trois tonnes. Ne pas accorder seul. »
+== ec_salle_est
+[] La Corne de l'Est. Des colonnes barrent le passage. Certaines sont levées, d'autres rentrées dans le sol.
+[] (Touche une pierre pour la faire sonner : toutes les colonnes de sa couleur changent. Celles qui sont levées descendent, et les autres remontent.)
+== ec_corne_1_avant
+[] La première grande corne. Une mélodie dort au fond, très courte.
+[] (Écoute les cloches, puis touche-les dans le même ordre. « Réécouter » recommence la mélodie.)
+== ec_corne_1
+[] La corne avale le bruit, le roule, et le rend tout doux. Autour, les colonnes se couchent.
+[Écho] …tout doux.
+[Soren] Elle répète tout ce qu'on dit ? C'est agaçant.
+[Écho] …gaçant.
+[Kaël] Je connais quelqu'un qui répond toujours la fin de mes phrases.
+[Soren] C'est parce que je les finis mieux.
+[Noam] Elle ne se moque pas. Elle n'a que les mots qu'on lui laisse.
+[] Personne n'avait pensé à cela. L'écho non plus. On n'entend plus rien pendant un moment.
+== ec_deux
+[] Les deux cornes se répondent, d'un bout à l'autre de la vallée. Au nord du chemin des crêtes, le bois des flûtes s'ouvre.
+
+# --- Le pont, les tuyaux, la corne du Sud : Seth ---------------------------------------------------------------
+== ec_pont
+[] Un pont de bois et de cuivre. Chaque planche a sa note. Léo l'a traversé trois fois.
+[Kaël] Léo.
+[Léo] Il me manquait le fa !
+== ec_pont_regle
+[] « Traversez en musique. Ne vous arrêtez pas sur le si. Personne n'aime s'arrêter sur le si. »
+== ec_tuyaux
+[] Quatre tuyaux d'orgue, chacun surmonté d'un animal de pierre. Au milieu, un pupitre.
+== ec_tuyau_a
+[] Le tuyau du chat. « Je suis plus long que celui du hibou. »
+== ec_tuyau_b
+[] Le tuyau du hibou. « Je suis plus long que celui de la souris. »
+== ec_tuyau_c
+[] Le tuyau de la souris. « Je suis le plus petit, et je m'entends très bien. »
+== ec_tuyau_d
+[] Le tuyau du renard. « Je suis plus court que celui du chat, mais plus long que celui du hibou. »
+== ec_grave_question
+[] « Plus un tuyau est long, plus il est grave. Quel tuyau est le deuxième plus grave ? »
+== ec_grave_ok
+[Élina] Le chat, le renard, le hibou, la souris. Donc, le renard !
+[] Le renard de pierre s'incline. Un mur de tuyaux coulisse, au nord.
+== ec_grave_non
+[] Un « pouêt » très triste.
+[Kaël] Rangeons-les, du plus long au plus court. Ensuite, on prend le deuxième.
+== ec_salle_sud
+[] La Corne du Sud. Deux couleurs, quatre pierres. On dirait que quelqu'un a pris le temps de compliquer les choses.
+== ec_corne_2_avant
+[] La deuxième grande corne. Il y a de la poussière dedans, et un nid d'oiseau. L'oiseau a l'air au courant de la mélodie.
+== ec_corne_2
+[] La corne chante. Devant elle, la vallée s'ouvre, immense. Seth s'avance jusqu'au bord.
+[Seth] On peut crier ? Juste une fois ?
+[Kaël] Une fois.
+[Seth] JE SUIS SETH !
+[] La vallée prend son temps. Elle choisit.
+[Écho] …Seth !
+[] Il attend la suite. Il n'y a pas de suite.
+[Seth] C'est tout ?
+[Écho] …tout.
+[Seth] D'habitude, les gens ajoutent quelque chose, après mon nom.
+[] Il sourit, un peu bizarrement. Il reste au bord encore une minute.
+[Léo] Seth. Seth, Seth, Seth. Tu viens ?
+[Seth] J'arrive.
+
+# --- Le bois, la clairière, le lac, la corne de l'Ouest : Chaos -------------------------------------------------
+== ec_foret
+[] Le Bois des flûtes. Le vent passe dans les troncs percés, et chaque arbre a son avis.
+== ec_flute
+[] Un arbre creux, sept trous. Quelqu'un a marqué, au couteau : « Il joue faux exprès. »
+== ec_clairiere
+[] Une clairière pleine de diapasons, plantés comme des tulipes. Si on en touche un, tous les autres sont d'accord.
+== ec_grand_diapason
+[] Le plus grand. Il donne le la depuis mille ans. Il commence à en avoir assez.
+== ec_souffleur
+[Vieux Souffleur] (Quand j'étais jeune, j'ai demandé ma femme en mariage du haut de cette colline. L'écho a répondu oui avant elle. Elle ne le lui a jamais pardonné.)
+== ec_lac
+[] Le Lac tambour. Les gouttes y rebondissent. Au nord, l'eau s'est figée en un bloc violet.
+[Élina] Laissez-moi faire. Elle est malade, c'est tout.
+== ec_ecsrc_ok
+[] Élina pose ses mains sur la glace violette. L'eau se souvient, et elle repart en faisant un petit bruit content.
+[Élina] Voilà.
+[Écho] …là.
+== ec_ecsrc_fini
+[] L'eau passe, claire. Elle fait « plic », et la vallée fait « ploc ».
+== ec_salle_ouest
+[] La Corne de l'Ouest. Trois couleurs, cette fois.
+[Chaos] Et si on touchait tout ?
+[Kaël] Non.
+[Chaos] C'est exactement ce que je voulais entendre.
+== ec_corne_3_avant
+[] La troisième grande corne. Sa mélodie descend, comme quelqu'un qui rentre chez lui.
+== ec_corne_3
+[] La corne chante, puis se tait. Un vrai silence tombe sur la salle. Chaos se met à parler, très vite.
+[Chaos] Bon, on y va ? C'est grand, ici. C'est haut. Quelqu'un a une blague ? Seth ? Une chanson ? N'importe quoi ?
+[Elior] Chaos.
+[Chaos] Quand il me tenait, c'était silencieux. À l'intérieur. Je hurlais, et ça ne faisait aucun bruit.
+[] Il a dit cela en souriant. Il se rend compte que personne d'autre ne sourit.
+[Chaos] Je n'aime pas le silence. Voilà. Ne le répétez pas.
+[Écho] …pas.
+[] Elior s'adosse au mur, juste à côté de lui. Il se met à siffloter. C'est très faux.
+[Chaos] C'est affreux.
+[Elior] Je peux tenir toute la nuit.
+[Chaos] …Continue.
+[] Au loin, dans le bois des flûtes, le passage du nord se dégage.
+
+# --- Le défilé, la grotte, l'amphithéâtre -----------------------------------------------------------------------
+== ec_defile
+[] Le Défilé des murmures. Ici, l'écho ne rend pas ce qu'on dit. Il rend ce qu'on n'a pas osé dire.
+[Soren] C'est ridicule. Kaël est nul en cartes.
+[Écho] …Kaël est mon ami.
+[] Un grand silence.
+[Soren|surpris] Je n'ai JAMAIS dit ça !
+[Kaël] Et Soren est insupportable.
+[Écho] …Je dors mieux quand il monte la garde.
+[Kaël|surpris] On avance. On avance tout de suite.
+[Léo] Moi, j'ai faim !
+[Écho] …J'ai faim.
+[Élina] Au moins, avec toi, c'est simple.
+== ec_ecfeu_ok
+[] Léo allume le grand brasero. L'air chaud monte, et le brouillard qui bouchait le nord s'envole en sifflant.
+[Léo] Doucement ! Vous avez vu ? Tout doucement !
+[Écho] …doucement !
+== ec_ecfeu_fini
+[] Le brasero ronronne. Il est le seul, ici, à dire ce qu'il pense.
+== ec_grotte
+[] La Grotte aux gouttes. Chaque goutte tombe à l'heure. Aucune n'a la même heure.
+== ec_goutte
+[] Ploc. … Ploc. … On attend la suivante. … On attend toujours. … Ploc.
+[Noam] C'était la bonne.
+== ec_amphi
+[] L'Amphithéâtre. Des gradins vides. Sur la scène, une ombre de bois et de métal bat la mesure. Trop vite. Tout le monde respire trop vite avec elle.
+[Angel] Je n'ai jamais su compter en mesure.
+[Elior] On sait.
+== ec_metronome_vaincu
+[] Tic. … Tac. … Le balancier s'arrête au milieu, soulagé.
+[] Tout le monde reprend son souffle. Chacun à sa vitesse. C'est bien mieux.
+== ec_programme
+[] Le programme de la saison : « Printemps : chorale. Été : fanfare. Automne : annulé. »
+
+# --- La terrasse, le jardin, la tour, l'escalier, la corne du Nord : Angel -----------------------------------------
+== ec_terrasse
+[] La Terrasse des vents. Un tourbillon violet ferme l'escalier, au nord. Il hurle une seule note, toujours la même.
+[Elior] Derrière moi.
+== ec_ecegi_ok
+[] Elior lève son bouclier, et la note se brise dessus. Elle retombe en petits morceaux, presque jolis.
+[Angel] Tu as entendu ? C'était un la.
+[Elior] J'ai surtout entendu que c'était fort.
+== ec_ecegi_fini
+[] Il reste un courant d'air, et un très léger bourdonnement.
+== ec_jardin
+[] Le Jardin du silence. Ici, il n'y a pas d'écho du tout. C'est un petit endroit pour se reposer.
+[] Noam s'assoit sur un banc. Il parle à voix basse, vers la barrière, là où l'écho s'arrête.
+[Noam] Tu peux venir. On n'est pas obligé de répondre.
+[] Rien. Puis, tout doucement, quelqu'un respire à côté de lui.
+[] Ils restent là un long moment. C'est la meilleure conversation de la journée.
+== ec_banc
+[] Un banc de pierre. Une plaque : « Pour deux personnes, ou une personne et ce qu'elle pense. »
+== ec_liseuse
+[Lectrice] J'ai le droit de parler normalement, ici. J'avais oublié ma voix. Elle est plus grave que dans mon souvenir. Elle me plaît.
+== ec_tour
+[] La Tour du veilleur. Un escalier, un gong, un lit de camp, et une vue sur toute la vallée.
+== ec_sol
+[Veilleur Sol] (C'est moi qui annonçais le matin. Je suis prêt depuis quarante jours. J'ai le bras levé. Il commence à fatiguer.)
+== ec_gong_tour
+[] Le gong du matin. Il n'y a pas un grain de poussière dessus. Le veilleur l'essuie chaque jour, du bout de la manche.
+== ec_escalier
+[] L'Escalier des gammes. On monte, et les marches montent aussi.
+== ec_marche_do
+[] « Do. On commence en bas, comme tout le monde. »
+== ec_marche_sol
+[] « Sol. Regardez la vue, reprenez votre souffle, et ne faites pas de jeu de mots. »
+[Seth] Trop tard.
+== ec_marche_do2
+[] « Do, encore. C'est le même qu'en bas. Mais vous, vous avez grandi. »
+== ec_salle_nord
+[] La Corne du Nord, la dernière. Trois couleurs, cinq pierres.
+[Soren] Qui veut parier que je trouve avant Kaël ?
+[Écho] …avant Kaël.
+[Soren] Merci. Enfin quelqu'un de sensé.
+== ec_corne_4_avant
+[] La quatrième grande corne. Sa mélodie grimpe, redescend, hésite, et repart plus haut.
+== ec_corne_4
+[] Les quatre cornes chantent ensemble. Angel se penche au bord, les mains en porte-voix.
+[Angel] À mon tour !
+[] La vallée réfléchit. Et elle répond deux fois en même temps : une voix claire, et une voix grave. La même phrase.
+[Écho] …À mon tour ! À mon tour !
+[Léo] Il y en a deux !
+[Angel] Non. Il n'y en a qu'un. Elle a mis moins de temps que moi à le comprendre.
+[Elior] Beaucoup moins.
+[] Angel rit. La vallée rit aussi, deux fois, et cela fait un accord.
+[] Au nord, les portes de la Grande Conque apparaissent dans la falaise.
+
+# --- La Grande Conque ------------------------------------------------------------------------------------------
+== ec_conque
+[] La Grande Conque. Une coquille haute comme une cathédrale. Une note violette tourne à l'intérieur, sans pouvoir sortir.
+== ec_conque_livre
+[] « Le matin ne s'ouvre pas avec une clé. Il s'ouvre avec un air que la vallée n'a jamais entendu. »
+== ec_conque_porte
+[] La porte écoute. Elle a l'air d'écouter depuis longtemps.
+[Kaël] Un air que la vallée n'a jamais entendu… Quelqu'un connaît une chanson qui n'est pas d'ici ?
+[Élina] La cloche de l'École. Celle du matin, avant le premier cours.
+[Léo] Je l'entends encore, quand je suis en retard.
+[] Il la fredonne. Soren, malgré lui, fredonne avec. Puis Angel. Puis Seth et Chaos, un peu plus bas.
+[Seth] Ils ne l'ont jamais changée.
+[] (Rejoue l'air de l'École de Magie.)
+== ec_conque_ouverte
+[] Six notes. La vallée ne répète pas. Elle écoute jusqu'au bout.
+[] Puis la porte s'ouvre, très lentement, comme quelqu'un qui n'a pas envie que ça s'arrête.
+== ec_conque_apres
+[] La porte est ouverte. Le vent, en passant, fredonne encore l'air de l'École.
+== ec_coeur
+[] Le Cœur de la Conque. Au milieu, une chose énorme, faite de cuivres, de tuyaux et de bouches. Elle crie tous les bruits qu'elle a gardés, tous en même temps.
+[Kaël] À gauche ! Soren, à…
+[Soren] QUOI ?
+[Kaël] À DROITE !
+[Léo] J'AI RIEN COMPRIS, MAIS JE SUIS D'ACCORD !
+[] Noam lève la main. Il montre Kaël. Il montre la gauche, la droite, le haut. Un, deux, trois.
+[] Tout le monde a compris.
+== ec_vacarme_vaincu
+[] Le Grand Vacarme tombe à genoux. Mais il ouvre encore une bouche, la plus grande, et il aspire tout l'air de la salle.
+[] Personne n'a plus de voix. On n'entend plus rien. Il va crier.
+== ec_non
+[Écho] Non.
+[] Ce n'est pas un écho. Personne n'avait rien dit.
+[Écho] Non. C'est MA vallée.
+[] Le Vacarme referme la bouche. Il cherche quoi répondre. Il n'a jamais eu de mots à lui.
+[] Il se défait, cuivre après cuivre, et il ne reste qu'une petite cloche, qui roule, et qui ne dit rien.
+[Noam|sourire] Tu vois. Tu en avais un.
+[Écho] J'en ai trois autres. Je les garde pour plus tard.
+== ec_eclat
+[] Une lumière dorée sort de la coquille, sur la pointe des pieds. Elle vient se poser dans la main d'Angel.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+[Kaël] Six.
+[Léo] Chut. Écoutez.
+
+# --- Le premier matin, la fête, le départ --------------------------------------------------------------------------
+== ec_aube
+[] Une note. Une seule, claire, qui monte de la Conque.
+[] Elle traverse la vallée. Et cette fois, elle finit.
+[] Un grand silence, tout neuf. Puis la vallée répond, avec toutes ses falaises, et le soleil passe enfin par-dessus la crête.
+[] En bas, quelqu'un ouvre une porte. Elle grince. Tout le village applaudit la porte.
+== ec_aube_2
+[Seth] Quarante jours d'aube, et on arrive pile pour le lever du soleil. Je trouve qu'on a du talent.
+[Élina] On descend ? J'entends un tambour.
+[Kaël] Un très mauvais tambour.
+[Chaos] Je l'adore.
+== ec_fete
+[] On a repeint le panneau : « Carillon ». Il y a de la fanfare, des biscottes, et cent treize moutons qui sonnent.
+[Léo] JE PEUX PARLER FORT !
+[] Tout le village répond « OUI ! », et une tuile tombe. Tout le monde s'en moque.
+== ec_f_crieur
+[Crieur Hugon] OYEZ, OYEZ ! IL EST SEPT HEURES UNE ! ON N'Y CROYAIT PLUS !
+== ec_f_bemol
+[Dame Bémol] Je n'ai jamais aimé cette ardoise. Merci à vous neuf. Et vos pieds sont très propres.
+== ec_f_chut
+[Aubergiste Chut] Pain grillé ! Noix ! Croûtons ! Ce soir, tout croque !
+== ec_f_croche
+[Petite Croche] Il m'a rendu mon tambour ! Je vais jouer jusqu'à la nuit ! Et après, je jouerai la nuit !
+[] Derrière elle, son père achète du coton.
+== ec_f_archet
+[Maître Archet] Ils n'avaient pas oublié. Pas une note. Ils attendaient seulement que quelqu'un commence.
+== ec_f_tobie
+[Berger Tobie] Cent treize ! Il était derrière la barrière depuis le début. Il n'osait plus bouger, le pauvre.
+== ec_f_gong
+[] On a enlevé son pull au gong. Il le porte en écharpe. Il a grande allure.
+== ec_belvedere
+[] Le Balcon du départ. Toute la vallée est en bas, et elle fait un raffut magnifique.
+[Kaël] Tout le monde est là ?
+[Noam] Neuf. Et une.
+[Écho] Je ne peux pas quitter la vallée. Mais si vous parlez fort, je vous entendrai.
+[Léo] De très loin ?
+[Écho] Essaie toujours.
+[] Elle a l'air de chercher quelque chose. Puis elle se lance.
+[Écho] Au revoir !
+[] C'est la première fois qu'elle le dit d'abord. Alors, tous ensemble, ils lui font l'écho.
+[Léo] …revoir !
+[Élina] …revoir !
+[Noam|sourire] …revoir.
+== ec_au_revoir
+[] Un panneau tout neuf : « Vallon des Échos. Répondez, ça lui fait plaisir. »
+== ec_suite
+[] Le sentier descend. L'herbe se fait rare. Des ronces, de chaque côté, avec des boutons fermés.
+[Soren] Il n'y a plus un bruit.
+[Chaos] Ne me regardez pas tous comme ça. Je vais bien.
+[] Elior se remet à siffloter quand même. Toujours aussi faux.
+== ec_porte_suivante
+[] Derrière la porte de lumière, un parfum de roses, très lourd. Un palais dort, quelque part, sous les épines.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== ec_coffre
+[] Un caramel silencieux. Il colle aux dents. C'est son principe.

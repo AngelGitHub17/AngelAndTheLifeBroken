@@ -8419,6 +8419,10 @@ dialogue bb_borne
 
 == bb_porte_suivante_ev
 dialogue bb_porte_suivante
+choix bbsu 1 Passer la porte|Pas encore
+arreter_si_pas choix_bbsu
+flash
+aller echo_porte porte
 
 == bb_bbroc_ev
 flash
@@ -8444,3 +8448,340 @@ tuile 13 1 :
 tuile 13 2 :
 dialogue bb_bbpv_ok
 # === fin du monde 44 (généré) ===
+
+# === Monde 45 : Chapitre 4, le Vallon des Échos (généré par outils/construire_echo.py) ===
+== ec_corne_1_ev
+arreter_si ec_corne_1
+dialogue ec_corne_1_avant
+melodie ec1 134
+arreter_si_pas melodie_ec1
+colonnes_baisser ec1
+drapeau ec_corne_1
+flash
+dialogue ec_corne_1
+sauvegarder
+arreter_si_pas ec_corne_2
+drapeau ec_deux
+dialogue ec_deux
+sauvegarder
+
+== ec_corne_2_ev
+arreter_si ec_corne_2
+dialogue ec_corne_2_avant
+melodie ec2 3465
+arreter_si_pas melodie_ec2
+colonnes_baisser ec2
+drapeau ec_corne_2
+flash
+dialogue ec_corne_2
+sauvegarder
+arreter_si_pas ec_corne_1
+drapeau ec_deux
+dialogue ec_deux
+sauvegarder
+
+== ec_corne_3_ev
+arreter_si ec_corne_3
+dialogue ec_corne_3_avant
+melodie ec3 64531
+arreter_si_pas melodie_ec3
+colonnes_baisser ec3
+drapeau ec_corne_3
+flash
+dialogue ec_corne_3
+sauvegarder
+
+== ec_corne_4_ev
+arreter_si ec_corne_4
+dialogue ec_corne_4_avant
+melodie ec4 143526
+arreter_si_pas melodie_ec4
+colonnes_baisser ec4
+drapeau ec_corne_4
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+dialogue ec_corne_4
+sauvegarder
+
+== ec_salle_est_ev
+si_pas vu_ec_salle_est
+attendre 10
+dialogue ec_salle_est
+drapeau vu_ec_salle_est
+
+== ec_salle_sud_ev
+si_pas vu_ec_salle_sud
+attendre 10
+dialogue ec_salle_sud
+drapeau vu_ec_salle_sud
+
+== ec_salle_ouest_ev
+si_pas vu_ec_salle_ouest
+attendre 10
+dialogue ec_salle_ouest
+drapeau vu_ec_salle_ouest
+
+== ec_salle_nord_ev
+si_pas vu_ec_salle_nord
+attendre 10
+dialogue ec_salle_nord
+drapeau vu_ec_salle_nord
+
+== ec_village_ev
+si_pas vu_ec_village
+attendre 10
+dialogue ec_village
+drapeau vu_ec_village
+
+== ec_mairie_ev
+si_pas vu_ec_mairie
+attendre 10
+dialogue ec_mairie
+drapeau vu_ec_mairie
+
+== ec_auberge_ev
+si_pas vu_ec_auberge
+attendre 10
+dialogue ec_auberge
+drapeau vu_ec_auberge
+
+== ec_luthier_ev
+si_pas vu_ec_luthier
+attendre 10
+dialogue ec_luthier
+drapeau vu_ec_luthier
+
+== ec_pre_ev
+si_pas vu_ec_pre
+attendre 10
+dialogue ec_pre
+drapeau vu_ec_pre
+
+== ec_chemin_ev
+si_pas vu_ec_chemin
+attendre 10
+dialogue ec_chemin
+drapeau vu_ec_chemin
+
+== ec_orgues_ev
+si_pas vu_ec_orgues
+attendre 10
+dialogue ec_orgues
+drapeau vu_ec_orgues
+
+== ec_pont_ev
+si_pas vu_ec_pont
+attendre 10
+dialogue ec_pont
+drapeau vu_ec_pont
+
+== ec_tuyaux_ev
+si_pas vu_ec_tuyaux
+attendre 10
+dialogue ec_tuyaux
+drapeau vu_ec_tuyaux
+
+== ec_foret_ev
+si_pas vu_ec_foret
+attendre 10
+dialogue ec_foret
+drapeau vu_ec_foret
+
+== ec_clairiere_ev
+si_pas vu_ec_clairiere
+attendre 10
+dialogue ec_clairiere
+drapeau vu_ec_clairiere
+
+== ec_lac_ev
+si_pas vu_ec_lac
+attendre 10
+dialogue ec_lac
+drapeau vu_ec_lac
+
+== ec_defile_ev
+si_pas vu_ec_defile
+attendre 10
+dialogue ec_defile
+drapeau vu_ec_defile
+
+== ec_grotte_ev
+si_pas vu_ec_grotte
+attendre 10
+dialogue ec_grotte
+drapeau vu_ec_grotte
+
+== ec_amphi_ev
+si_pas vu_ec_amphi
+attendre 10
+dialogue ec_amphi
+drapeau vu_ec_amphi
+
+== ec_terrasse_ev
+si_pas vu_ec_terrasse
+attendre 10
+dialogue ec_terrasse
+drapeau vu_ec_terrasse
+
+== ec_jardin_ev
+si_pas vu_ec_jardin
+attendre 10
+dialogue ec_jardin
+drapeau vu_ec_jardin
+
+== ec_tour_ev
+si_pas vu_ec_tour
+attendre 10
+dialogue ec_tour
+drapeau vu_ec_tour
+
+== ec_escalier_ev
+si_pas vu_ec_escalier
+attendre 10
+dialogue ec_escalier
+drapeau vu_ec_escalier
+
+== ec_conque_ev
+si_pas vu_ec_conque
+attendre 10
+dialogue ec_conque
+drapeau vu_ec_conque
+
+== ec_coeur_ev
+si_pas vu_ec_coeur
+attendre 10
+dialogue ec_coeur
+drapeau vu_ec_coeur
+
+== ec_fete_ev
+si_pas vu_ec_fete
+attendre 10
+dialogue ec_fete
+drapeau vu_ec_fete
+
+== ec_suite_ev
+si_pas vu_ec_suite
+attendre 10
+dialogue ec_suite
+drapeau vu_ec_suite
+
+== ec_arrivee_ev
+si_pas ec_arrivee_vue
+attendre 20
+cinematique echo_vue
+dialogue ec_arrivee
+fin_cinematique
+dialogue ec_arrivee_2
+drapeau ec_arrivee_vue
+sauvegarder
+
+== ec_bemol_ev
+dialogue_selon ec_chaussons ec_bemol_rappel ec_bemol
+arreter_si ec_chaussons
+drapeau ec_chaussons
+objet Chaussons de feutre
+dialogue ec_bemol_2
+sauvegarder
+
+== ec_grave_ev
+arreter_si choix_ecgrave
+dialogue ec_grave_question
+choix ecgrave 3 Le tuyau du chat|Le tuyau du hibou|Le tuyau de la souris|Le tuyau du renard
+dialogue_selon choix_ecgrave ec_grave_ok ec_grave_non
+arreter_si_pas choix_ecgrave
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+flash
+sauvegarder
+
+== ec_apres_metronome
+drapeau ec_metronome_vaincu
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ec_metronome_vaincu
+sauvegarder
+
+== ec_grande_porte_ev
+dialogue_selon ec_vacarme_vaincu ec_conque_apres ec_conque_porte
+arreter_si ec_vacarme_vaincu
+melodie ecole 134346
+arreter_si_pas melodie_ecole
+dialogue ec_conque_ouverte
+sauvegarder
+aller echo_coeur_conque conque
+
+== ec_coeur_stele_ev
+arreter_si_pas ec_vacarme_vaincu
+aller echo_premier_matin coeur
+
+== ec_apres_vacarme
+drapeau ec_vacarme_vaincu
+dialogue ec_vacarme_vaincu
+cinematique echo_petite
+dialogue ec_non
+fin_cinematique
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_6
+flash
+dialogue ec_eclat
+sauvegarder
+aller echo_premier_matin coeur
+
+== ec_aube_ev
+si_pas vu_ec_aube
+attendre 20
+cinematique echo_matin
+dialogue ec_aube
+fin_cinematique
+dialogue ec_aube_2
+drapeau vu_ec_aube
+sauvegarder
+
+== ec_belvedere_ev
+si_pas ec_fini
+attendre 20
+dialogue ec_belvedere
+drapeau ec_fini
+tuile 12 16 =
+tuile 13 16 =
+tuile 12 15 =
+tuile 13 15 =
+sauvegarder
+
+== ec_borne_ev
+dialogue ec_borne
+
+== ec_porte_suivante_ev
+dialogue ec_porte_suivante
+
+== ec_ecsrc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ec_ecsrc_ok
+
+== ec_ecfeu_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue ec_ecfeu_ok
+
+== ec_ecegi_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ec_ecegi_ok
+# === fin du monde 45 (généré) ===

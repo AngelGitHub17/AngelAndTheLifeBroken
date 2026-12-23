@@ -25,7 +25,7 @@ from monde import BLOQUANT  # noqa: E402
 
 D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 MARQUE = "# sculptée (outils/sculpter.py)"
-PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou"]
+PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo"]
 # décor de chaque thème : grand, petit, rocher, lumière, objets marquants, objets qui ont une version sur sol dallé, sol dallé ?
 VOC = {
     "archipel": ("A", "a", "r", "l", "W", "", False), "verre": ("A", "a", "r", "l", "n", "", False),
@@ -39,7 +39,8 @@ VOC = {
     "masques": ("A", "a", "r", "l", "nGWZ", "rlnGWZ", True),
     "livres": ("A", "a", "r", "l", "pnGWZ", "AarlpnGWZ", True),
     "mine": ("A", "a", "r", "l", "GWZz", "AarlGWZz", True),
-    "bambou": ("A", "a", "r", "l", "nWz", "alnWz", True)}
+    "bambou": ("A", "a", "r", "l", "nWz", "alnWz", True),
+    "echo": ("A", "a", "r", "l", "nWzG", "AlnWzG", True)}
 SOLS = set(",.f:=m")
 SPECIAUX = set("09!NRCP/\\")
 # un mot du nom de la carte -> une forme
@@ -153,7 +154,7 @@ class C:
         self.dedans = self.sol == "m" or self.theme in ("chateau", "geole")
         self.enigme = bool(SPECIAUX & set(plat)) and self.theme not in ("chateau",) or "remplacer" in self.tete or "prisme" in self.tete or "\noeil " in self.tete or "\nportail " in self.tete and self.theme == "geole"
         if self.theme == "chateau": self.enigme = bool(set("09") & set(plat))
-        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
+        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete or "\ncolonnes " in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
         if self.theme == "masques" and set("uoT") & set(plat): self.enigme = True       # les vestiaires à tentures
         self.decor = set("".join(VOC[self.theme][:5]))
         for y in range(self.h):                            # leviers, coffres, portails… : tout ce qui se touche

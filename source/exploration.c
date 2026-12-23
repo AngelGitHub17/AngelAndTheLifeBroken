@@ -20,6 +20,7 @@
 #include "cloches.h"
 #include "son.h"
 #include "recit.h"
+#include "melodie.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -129,6 +130,7 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char melodie_id[NOM_MAX];        // v0.49
 static char recit_id[NOM_MAX];          // v0.46 : drapeau de l'histoire en cours de rangement
 
 static Bouton bouton_choix(int i)
@@ -336,7 +338,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -380,6 +382,35 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_ECHO) {          // v0.49 : le Vallon des Échos (chapitre 4, monde 6)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_EC_BORD;
+            return variante(x, y, 5) ? T_EC_VIDE_1 : T_EC_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_EC_SOL_1 : T_EC_SOL_2;
+        case '.': case 'f': return dalle ? T_EC_FLEURS_M : T_EC_FLEURS;
+        case ':': return T_EC_CHEMIN;
+        case '=': return pont_tuile(x, y, T_EC_PONT, T_EC_PONT_V, T_EC_PONT_LH, T_EC_PONT_LV);
+        case 'm': return T_EC_DALLE;
+        case 'T': return T_EC_EAU;
+        case 'I': return T_EC_MAISON;
+        case '_': return T_EC_PIERRE_1; case '$': return T_EC_PIERRE_2; case '*': return T_EC_PIERRE_3;
+        case '(': return T_EC_HAUT_1; case ')': return T_EC_HAUT_2; case ';': return T_EC_HAUT_3;
+        case '+': return T_EC_BAS_1; case 'C': return T_EC_BAS_2; case 'P': return T_EC_BAS_3;
+#define DEUX(c, n) case c: return dalle ? T_EC_##n##_M : T_EC_##n
+        DEUX('A', ORGUE); DEUX('a', BUISSON); DEUX('r', ROCHE); DEUX('l', LAMPE); DEUX('{', GONG); DEUX('}', PUPITRE); DEUX('n', DIAPASON);
+        DEUX('G', COLONNE); DEUX('W', TAMBOUR); DEUX('z', CLOCHETTES); DEUX('Z', CORNE); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_EC_MUR_DESSUS;
+            return x % 5 == 2 ? T_EC_MUR_2 : variante(x, y, 6) ? T_EC_MUR_1 : T_EC_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_BAMBOU) {        // v0.48 : les Monts des Bambous (chapitre 4, monde 5)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1525,7 +1556,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_BAMBOU && strchr("~#T%uo{", ch) && ch)
+    if (carte.theme == THEME_ECHO && strchr("~#T_$*();+CP", ch) && ch)       // v0.49
+        c = ch == '~' ? COUL(70, 96, 150) : ch == '#' ? COUL(92, 92, 120) : ch == 'T' ? COUL(90, 170, 220) : strchr("_(+", ch) ? COUL(220, 70, 70) : strchr("$)C", ch) ? COUL(240, 200, 60) : COUL(70, 130, 240);
+    else if (carte.theme == THEME_BAMBOU && strchr("~#T%uo{", ch) && ch)
         c = ch == '~' ? COUL(120, 140, 150) : ch == '#' ? COUL(48, 92, 60) : ch == 'T' ? COUL(90, 160, 200) : ch == '%' ? COUL(214, 222, 230) : ch == 'u' ? COUL(150, 60, 60) : COUL(255, 190, 70);   // v0.48
     else if (carte.theme == THEME_MINE && strchr("~#Tuo", ch) && ch) c = ch == '~' ? COUL(14, 12, 28) : ch == '#' ? COUL(56, 58, 76) : ch == 'T' ? COUL(190, 150, 90) : COUL(240, 90, 70);   // v0.47
     else if (carte.theme == THEME_LIVRES && (ch == '~' || ch == '#')) c = ch == '~' ? COUL(40, 26, 66) : COUL(110, 70, 40);   // v0.46
@@ -2017,6 +2050,10 @@ static void dessiner_panneau(void)
         recit_dessiner();
         return;
     }
+    if (melodie_active()) {
+        melodie_dessiner();
+        return;
+    }
     if (choix.actif) {
         dessiner_choix();
         return;
@@ -2204,6 +2241,9 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_ECHO) {   // v0.49 : une aube qui commence sans finir, puis le vrai matin
+        if (drapeau("ec_vacarme_vaincu")) lumiere_carte(256, 250, 236);
+        else lumiere_carte(246, 214, 222);
     } else if (carte.theme == THEME_BAMBOU) { // v0.48 : une pluie du soir, puis la nuit des lanternes
         int n = 0; char q[16];
         for (int k = 1; k <= 5; k++) { snprintf(q, sizeof(q), "bb_lanterne_%d", k); n += drapeau(q); }
@@ -2576,6 +2616,41 @@ static void flamme_avancer(void)
     toast("La pluie a éteint la flamme"); SON(RATE);
 }
 
+// v0.49 : les colonnes du Vallon des Échos. Une pierre qui sonne fait bouger toutes celles de sa couleur.
+static const char COL_PIERRE[] = "_$*", COL_HAUT[] = "();", COL_BAS[] = "+CP";
+
+static bool colonnes_actives(void)
+{
+    if (!carte.colonnes_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "colonnes_%s", carte.colonnes_id);
+    return !drapeau(f);
+}
+
+static void colonnes_charger(void)               // déjà résolu : tout reste baissé
+{
+    if (!carte.colonnes_id[0] || colonnes_actives()) return;
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) carte.grille[y][x] = COL_BAS[k];
+}
+
+static bool pierre_sonner(int x, int y)
+{
+    char c = case_de(x, y);
+    if (!carte.colonnes_id[0] || !c || !strchr(COL_PIERRE, c)) return false;
+    int k = strchr(COL_PIERRE, c) - COL_PIERRE;
+    melodie_note(k == 0 ? 0 : k == 1 ? 2 : 4);
+    cinematique_secousse(6);
+    if (!colonnes_actives()) return true;
+    for (int j = 0; j < carte.h; j++)
+        for (int i = 0; i < carte.w; i++) {
+            char q = carte.grille[j][i];
+            if (q == COL_HAUT[k]) { changer_case(i, j, COL_BAS[k]); mini_case(i, j); }
+            else if (q == COL_BAS[k] && !(i == joueur.gx && j == joueur.gy)) { changer_case(i, j, COL_HAUT[k]); mini_case(i, j); }
+        }
+    return true;
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
     if (!carte_charger(&carte, nom)) {
@@ -2618,6 +2693,7 @@ static void charger_carte(const char *nom, const char *entree)
     }
     wagon_placer();
     flamme_charger();
+    colonnes_charger();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -2856,6 +2932,7 @@ static bool utiliser_objet(int x, int y)
 {
     if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
     if (flamme_toucher(x, y)) return true;
+    if (pierre_sonner(x, y)) return true;
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -3405,6 +3482,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (cc == '/' || cc == '\\'))
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
+                      || (carte.colonnes_id[0] && cc && strchr("_$*", cc))                                                                     // v0.49
                       || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
@@ -3557,7 +3635,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif()) return;
+        if (choix.actif || recit_actif() || melodie_active()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -3731,9 +3809,23 @@ static void script_maj(void)
             inversion_lancer(histoire_premiere_ligne(m[1]), atoi(m[2]), atoi(m[3]));
             return;
         } else if (!strcmp(c, "ranger")) {
+            // (voir aussi melodie)
             // ranger SCENE (v0.46) : remettre les phrases dans l'ordre ; lève recit_SCENE
             snprintf(recit_id, sizeof(recit_id), "recit_%.24s", m[1]);
             recit_lancer(m[1]);
+            return;
+        } else if (!strcmp(c, "colonnes_baisser")) {   // v0.49 : elles restent toutes baissées, pour de bon
+            if (carte.colonnes_id[0]) {
+                char f[NOM_MAX]; snprintf(f, sizeof(f), "colonnes_%s", carte.colonnes_id);
+                drapeau_lever(f);
+                for (int y = 0; y < carte.h; y++)
+                    for (int x = 0; x < carte.w; x++)
+                        for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) { changer_case(x, y, COL_BAS[k]); mini_case(x, y); }
+            }
+        } else if (!strcmp(c, "melodie")) {
+            // melodie ID NOTES (v0.49) : écouter puis rejouer ; lève melodie_ID
+            snprintf(melodie_id, sizeof(melodie_id), "melodie_%.20s", m[1]);
+            melodie_lancer(m[2]);
             return;
         } else if (!strcmp(c, "page")) {               // le bruit d'une page qu'on tourne (v0.46)
             SON(PAGE);
@@ -3963,6 +4055,17 @@ ResultatExplo exploration_maj(void)
     if (recit_actif()) {
         int res = dialogue_actif() ? 0 : recit_maj();
         if (res > 0) drapeau_lever(recit_id);
+        if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- une mélodie à rejouer (v0.49) ---
+    if (melodie_active()) {
+        int res = dialogue_actif() ? 0 : melodie_maj();
+        if (res > 0) drapeau_lever(melodie_id);
         if (res) dessiner_panneau();
         script_maj();
         mettre_a_jour_camera();

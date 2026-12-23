@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 6 — L'Escalier des gammes : 21. L'Escalier des gammes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: L'Escalier des gammes ; 13 ; 23
+# sculptée (outils/sculpter.py) : anneau ; jardin, étang
+lieu: Vallon des Échos — L'Escalier des gammes
+theme echo
+teinte 100 98 99
+ambiance petales
+au_chargement ec_escalier_ev
+entree terrasse_vents 13 22 haut
+sortie 12 23 echo_terrasse_vents escalier_gammes
+sortie 13 23 echo_terrasse_vents escalier_gammes
+entree corne_nord 13 1 bas
+sortie 12 0 echo_corne_nord escalier_gammes
+sortie 13 0 echo_corne_nord escalier_gammes
+rencontre 17 14 ec_mix
+panneau 9 17 ec_marche_do
+panneau 16 11 ec_marche_sol
+panneau 10 6 ec_marche_do2
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~f~~~~~~~~~
+~~~~~~~~~~~~==~~,,~~~~~~~~
+~~~~~~,,,a,,,::,,,,,~~~~~~
+~~~~,~~~,,a,,::,,,,,a~~~~~
+~~~,~~~~~,,,:::,,,.,,A~~~~
+~~,~~~~~~,<:::,,,,,r,,,~~~
+~~a,~~~~~,::~~~~~,,,,a,~~~
+~~a,,~~~,,:~~~~~~,,,,a,,~~
+~,,aa,,,aa:~~~~~~,r,,,,,~~
+~,,,,,,a,,::::,,,,,,,,,,~~
+~,,afa,,,afa::::<,,..,f,,~
+~,,faf,r,faf,r,:::,.,.,,,~
+~,,,,,,,,,,,,,,,::,,.,,,,~
+~~,,,,,G,,,~~~~~::,,.,,,,~
+~~,,,,,,,,,~~~~~::,,,,,,~~
+~~~faf,,,,,f~~~~::,,,,,,~~
+~~~afa,,,<,a,,,,::,,,,,~~~
+~~~~,,,,,,,,,,A,::,,,,~~~~
+~~~~,,,,,,,,,,.,::,,,~~~~~
+~~~~~,,,,,a,,,,:::,.~~~~~~
+~~~~~~,,,,,,,,::~~~~~~~~~~
+~~~~~~~,,a,,,:::~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

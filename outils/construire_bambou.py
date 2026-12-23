@@ -396,7 +396,7 @@ drapeau bb_fini
 %ssauvegarder""" % "".join("tuile %d %d =\n" % q for q in SORTIE_B))
 ev("== bb_lanterne_nom_ev\ndialogue bb_lanterne_nom")
 ev("== bb_borne_ev\ndialogue bb_borne")
-ev("== bb_porte_suivante_ev\ndialogue bb_porte_suivante")
+ev("== bb_porte_suivante_ev\ndialogue bb_porte_suivante\nchoix bbsu 1 Passer la porte|Pas encore\narreter_si_pas choix_bbsu\nflash\naller echo_porte porte")
 
 
 if __name__ == "__main__":

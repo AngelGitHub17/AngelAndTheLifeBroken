@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 6 — Le Pont qui chante : 10. Le Pont qui chante
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_echo.py.
+# piece: Le Pont qui chante ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; couronne, alignements
+lieu: Vallon des Échos — Le Pont qui chante
+theme echo
+teinte 93 100 100
+ambiance petales
+au_chargement ec_pont_ev
+entree grandes_orgues 8 16 haut
+sortie 7 17 echo_grandes_orgues pont_chantant
+sortie 8 17 echo_grandes_orgues pont_chantant
+entree quatre_tuyaux 22 1 bas
+sortie 21 0 echo_quatre_tuyaux pont_chantant
+sortie 22 0 echo_quatre_tuyaux pont_chantant
+rencontre 24 11 ec_cloches
+panneau 6 7 ec_pont_regle
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~,::~~~~~~
+~~~~~~,,,~~~~~~~~~~~~~::~~~~~~
+~~~~AAA,,,,~~~~~~~~~~~,::~~~~~
+~~~~,,,,A,,,~~~~~~~~~~.::~~~~~
+~~~~,,<,,A,,~~~~~~~~~~,::~~~~~
+~~~~~,,,,A,~~~~~~~~~~~,::~~~~~
+~~~~~z,,,A,~~~~~~~~~~~~::~~~~~
+~~~~~~,,,A,,~~~~~~~~~~~::,~~~~
+~~~~~~,,,A,,~~~~~~~~~~~::,~~~~
+~~~~~~~~~~,::,z~~~:::::::,~~~~
+~~~~~~~~~~,:::::::::,,,,~~~~~~
+~~~~~~~~~::::,,,,,,,,,,~~~~~~~
+~~~~~~~,::~A,,z,z,z,z,z~~~~~~~
+~~~~~~~==~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~
