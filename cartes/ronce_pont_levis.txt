@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 7 — Le Pont-levis : 13. Le Pont-levis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Pont-levis ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; quinconce, place ronde
+lieu: Royaume des Ronces — Le Pont-levis
+theme ronce
+teinte 100 100 99
+ambiance petales
+au_chargement ro_pontlevis_ev
+entree allee 14 16 haut
+sortie 13 17 ronce_allee pont_levis
+sortie 14 17 ronce_allee pont_levis
+entree grand_escalier 14 1 bas
+sortie 13 0 ronce_grand_escalier pont_levis
+sortie 14 0 ronce_grand_escalier pont_levis
+rencontre 19 11 ro_herissons
+panneau 10 8 ro_garde_pont
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==,,~~~~~~~~~~~
+~~~~~~~~~~~~~,:,,~~~~~~~~~~~
+~~~~~~,,,,~~~,:~~~~~~~~~~~~~
+~~~~~,,,,,,,,::~~~~~~~~~~~~~
+~~~~~,,,,,,,r:~~~~~~~~~~~~~~
+~~~~~~,,,,.,::~~~~~~~~~~~~~~
+~~~~~~~,,,,::,~~~~~~~~~~~~~~
+~~~~~~,a,,G:,r~~~~~~~~~~~~~~
+~~~~~,,,,,::,,~~~~~~~~~~~~~~
+~~~,,a,r,a:r,a~~~~,,,mm~~~~~
+~~,,,,,,,,:,,,~~~~,,,mmmm~~~
+~~.,,r,a,r:a,r,~~~,,,mmmmm~~
+~~,a,,,,,,:,,,,~~~~mmmlmmm~~
+~~~~a,~~,,:::::~~~~mmmmmm~~~
+~~~~~~~~~,a~~=:,,,,,m~~~~~~~
+~~~~~~~~~~~~~==~~,,,~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

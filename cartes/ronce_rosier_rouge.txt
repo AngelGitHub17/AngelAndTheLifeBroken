@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 7 — Le Rosier de l'Est : 8. Le Rosier de l'Est
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Rosier de l'Est ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Royaume des Ronces — Le Rosier de l'Est
+theme ronce
+teinte 98 99 100
+ambiance poussiere
+au_chargement ro_salle_1_ev
+entree labyrinthe 1 10 droite
+sortie 0 9 ronce_labyrinthe rosier_rouge
+sortie 0 10 ronce_labyrinthe rosier_rouge
+examiner 16 15 ro_rosier_1_ev
+colonnes ro1
+
+== grille
+############################
+##rmmmm#mmmmG#mmmmr#mmmmA###
+##mmmmm(mmmmm#mmmmmmmmmmm###
+##mmmmm(mm*mm#mmmmmmmmmmm###
+##mmmmm(mmmmm#mmmmmmmmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###(((###)))###(((###(((####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmm)mmmmm(mmmmm###
+mmmm_mm(mmmmm)mm_mm(mmmmm###
+mmmmmmm(mmmmm)mmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###############(((###)))####
+##Gmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmm)mmmmm(mmmmm###
+##mmmmm(mmmmm)mmZmm(mmmmm###
+##mmmmm(mmmmm)mmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+############################
+############################

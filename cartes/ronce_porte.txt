@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 7 — La Lisière des roses : 1. La Lisière des roses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Lisière des roses ; 13 ; 17
+# sculptée (outils/sculpter.py) : gorge ; champ, bassin
+lieu: Royaume des Ronces — La Lisière des roses
+theme ronce
+teinte 100 98 100
+ambiance petales
+au_chargement ro_arrivee_ev
+entree village 13 1 bas
+sortie 12 0 ronce_village porte
+sortie 13 0 ronce_village porte
+entree porte 13 11 haut
+panneau 17 8 ro_bienvenue
+panneau 9 9 ro_premier_rosier
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~f...~~~~~~:,~~~~~~~~~~~~
+~,.f.f.~~~~~:,~~~~~~~~~,,~
+~,..f...~~~.:,~~~~~~~~,,,~
+~,f..f..~~f.:~~~~~~~~~~,,~
+~,.....fffff:~~~,,,~~~~~,~
+~~~~~,,,,,,,:~~~,<,~~~~~~~
+~~~~~~rA,A,,:~~~,,,~~~~~~~
+~~~~~~~~,:::::,~,,,,,~~~~~
+~~~~~~~~~aA,,:,,ff.,~~~~~~
+~~~~~~~~~~a,,,,,.,.~~~~~~~
+~~~~~~~~~~~,,,,,.,~~~~~~~~
+~~~~~~~~~~~~,,,,,~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

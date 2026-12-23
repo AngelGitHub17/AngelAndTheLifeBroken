@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 7 — Chez Nourrice Aubépine : 3. Chez Nourrice Aubépine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Chez Nourrice Aubépine ; 12 ; 15
+# sculptée (outils/sculpter.py) : escalier ; ruines, trois bassins
+lieu: Royaume des Ronces — Chez Nourrice Aubépine
+theme ronce
+teinte 95 95 100
+ambiance poussiere
+au_chargement ro_herbo_ev
+entree village 22 8 gauche
+sortie 23 7 ronce_village herboristerie
+sortie 23 8 ronce_village herboristerie
+pnj aubepine P_ANCIENNE 12 6 bas evenement ro_aubepine_ev
+panneau 8 6 ro_bocaux
+panneau 16 6 ro_menthe_pot
+
+== grille
+########################
+#################mmmmmm#
+####################mmm#
+##############mm#####mm#
+##############mmm##mm#m#
+#######mmm#mmmmmmmmm}m##
+#######m}m#mmm}mAm}mmm##
+#######mmmmmmmmmmmmmmmmm
+###mmmrrmrrrrm#####mmmmm
+###m}mmmmmmmrmm###mmm###
+###mmmrmmrmmrm##mmmm####
+#mmmmmrmmmmm####m}m}m###
+#mmmmmrrmm}m####mmmmm###
+#mmmmmm##}mm##mmmmm}####
+#mmmmmm#######m}mmm#####
+########################

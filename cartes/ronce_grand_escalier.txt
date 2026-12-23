@@ -1,0 +1,49 @@
+# Chapitre 4 — Monde 7 — Le Grand Escalier : 14. Le Grand Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Grand Escalier ; 15 ; 19
+# sculptée (outils/sculpter.py) : croix ; cercle de pierres, lampions
+lieu: Royaume des Ronces — Le Grand Escalier
+theme ronce
+teinte 100 96 93
+ambiance poussiere
+au_chargement ro_hall_ev
+entree pont_levis 15 18 haut
+sortie 14 19 ronce_pont_levis grand_escalier
+sortie 15 19 ronce_pont_levis grand_escalier
+entree cuisines 1 10 droite
+sortie 0 9 ronce_cuisines grand_escalier
+sortie 0 10 ronce_cuisines grand_escalier
+entree salle_bal 28 10 gauche
+sortie 29 9 ronce_salle_bal grand_escalier
+sortie 29 10 ronce_salle_bal grand_escalier
+entree galerie_portraits 15 1 bas
+sortie 14 0 ronce_galerie_portraits grand_escalier
+sortie 15 0 ronce_galerie_portraits grand_escalier
+si ro_rosier_3 tuile 14 1 m
+si ro_rosier_3 tuile 14 2 m
+si ro_rosier_3 tuile 15 1 m
+si ro_rosier_3 tuile 15 2 m
+panneau 9 7 ro_garde_hall
+panneau 20 7 ro_tapis_hall
+
+== grille
+##############mm##############
+##########mm####mmmm##########
+##########mmmm##mmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+########mmmmmmlmmlmmmm########
+###mmmmmm{mmmmmmmmmmWmmmmmm###
+###mmmmmmmmmmmmSmmmmmmmmmmm###
+mmmmmmmmmrrrrrmmmlmmlmmmmmmmmm
+mmmmmmmmrrmmmrrmmmmmmmmmmmmmmm
+##mmmmmmrmmmmmrmmmmmmmmmmmmm##
+##mmrlmrmmmWmmmrmlmmlmmrmmmm##
+##lmrmmmrmmmmmmmmmmm##########
+##mrmmmmrrmmmmmmmmmm##########
+##mmmmmmmrrrmmmmmmmm##########
+#mmmm####mmmmmmmmmmm##########
+#mmrl#####mm##mm#mmm##########
+#mmmm#####mm##mm##mm##########
+##############mm##############

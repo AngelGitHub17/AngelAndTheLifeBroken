@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 7 — Le Rosier du Couchant : 17. Le Rosier du Couchant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Rosier du Couchant ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Royaume des Ronces — Le Rosier du Couchant
+theme ronce
+teinte 90 100 100
+ambiance poussiere
+au_chargement ro_salle_3_ev
+entree salle_bal 14 18 haut
+sortie 13 19 ronce_salle_bal rosier_bleu
+sortie 14 19 ronce_salle_bal rosier_bleu
+examiner 22 9 ro_rosier_3_ev
+colonnes ro3
+
+== grille
+############################
+##Ammmm#mmmmm#mmmmm#mmmmm###
+##mmmmm;mmmmm)mmmmm;mmmmm###
+##mm_mm;mmmmm)mm@mm;mmmmm###
+##mmmmm;mmmmm)mmmmm;mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmA###
+###;;;###(((###)))###mmm####
+##mmmmm#mmmmm#mmmmm#ammmA###
+##mmmmm)mmmmm;mmmmm#mmmmm###
+##mm^mm)mm&mm;mmmmm#mmZmm###
+##mmmmm)mmmmm;mmmmm#mmmmm###
+##Ammmm#mmmmm#mmmmm#mmmmm###
+#########)))###;;;###)))####
+##Ammmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmm;mmmmm(mmmmm###
+##mmmmm(mm&mm;mmmmm(mmmmm###
+##mmmmm(mmmmm;mmmmm(mmmmm###
+##rmmmm#mmmmmmmmmmm#mmmma###
+#############mm#############
+#############mm#############

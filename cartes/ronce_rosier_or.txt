@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 7 — Le Rosier du Midi : 10. Le Rosier du Midi
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Rosier du Midi ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Royaume des Ronces — Le Rosier du Midi
+theme ronce
+teinte 100 100 100
+ambiance poussiere
+au_chargement ro_salle_2_ev
+entree cour_statues 14 18 haut
+sortie 13 19 ronce_cour_statues rosier_or
+sortie 14 19 ronce_cour_statues rosier_or
+examiner 4 3 ro_rosier_2_ev
+colonnes ro2
+
+== grille
+############################
+##mmmmm#mmmmm#mmmmm#mmmmr###
+##mmmmm(mmmmm;mmmmm(mmmmm###
+##mmZmm(mmmmm;mm_mm(mmmmm###
+##mmmmm(mmmmm;mmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###)))###;;;###(((###;;;####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmmmmmmmm;mmmmm###
+##mmmmm(mmmmmmmm@mm;mm^mm###
+##mmmmm(mmmmmmmmmmm;mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###(((###)))###(((###(((####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm)mmmmm;mmmmm;mmmmm###
+##mmmmm)mm&mm;mmmmm;mmmmm###
+##mmmmm)mmmmm;mmmmm;mmmmm###
+##mmmmm#mmmmmmmmmmm#mmmml###
+#############mm#############
+#############mm#############

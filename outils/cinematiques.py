@@ -3858,6 +3858,129 @@ CINEMATIQUES += [
 ]
 
 
+def palais_rose(sc, x, y, k, lum):
+    """Le palais de la reine Églantine : marbre rose, toits bleus."""
+    t = sc.t; M_, O_ = (238, 178, 172) if lum else (196, 140, 156), (92, 40, 62)
+    def tour(tx, w, h, fl=True):
+        X = x + tx * k; t.forme([(X - w * k, y), (X - w * k, y - h * k), (X + w * k, y - h * k), (X + w * k, y)], M_, contour=O_, ep=.7 * k)
+        t.forme([(X + w * .35 * k, y), (X + w * .35 * k, y - h * k), (X + w * k, y - h * k), (X + w * k, y)], tuple(int(v * .82) for v in M_), contour=None)
+        t.forme([(X - w * 1.3 * k, y - h * k), (X, y - (h + w * 3.4) * k), (X + w * 1.3 * k, y - h * k)], (92, 110, 176), contour=(40, 40, 86), ep=.7 * k)
+        t.forme([(X, y - (h + w * 3.4) * k), (X + w * 1.3 * k, y - h * k), (X + w * .3 * k, y - h * k)], (68, 82, 144), contour=None)
+        for j in range(int(h // 15)):
+            f = [(X - 1.7 * k, y - (h - 7 - j * 14) * k), (X - 1.7 * k, y - (h - 2 - j * 14) * k), (X + 1.7 * k, y - (h - 2 - j * 14) * k), (X + 1.7 * k, y - (h - 7 - j * 14) * k)]
+            m = t.forme(f, (255, 226, 140) if lum else (72, 40, 84), contour=O_, ep=.35 * k)
+            if lum: sc.marquer_lueur(m)
+        if fl: t.trait([(X, y - (h + w * 3.4) * k), (X, y - (h + w * 3.4 + 8) * k)], (230, 190, 90), .8 * k); t.forme([(X, y - (h + w * 3.4 + 8) * k), (X + 7 * k, y - (h + w * 3.4 + 6) * k), (X, y - (h + w * 3.4 + 3.4) * k)], (214, 60, 90), contour=None)
+    tour(-34, 6, 46); tour(34, 6, 46); tour(-20, 7, 64); tour(21, 7, 60); tour(0, 9, 84)
+    t.forme([(x - 42 * k, y), (x - 42 * k, y - 26 * k), (x + 42 * k, y - 26 * k), (x + 42 * k, y)], M_, contour=O_, ep=.8 * k)
+    for u in range(-40, 42, 8): t.forme([(x + u * k, y - 26 * k), (x + u * k, y - 30 * k), (x + (u + 4) * k, y - 30 * k), (x + (u + 4) * k, y - 26 * k)], M_, contour=O_, ep=.5 * k)
+    t.forme(lisse_ouvert([(x - 7 * k, y), (x - 7 * k, y - 11 * k), (x, y - 17 * k), (x + 7 * k, y - 11 * k), (x + 7 * k, y)], 8), (92, 56, 60), contour=O_, ep=.7 * k)
+    for u in (-30, -18, 18, 30):
+        m = t.forme(lisse_ouvert([(x + (u - 2.4) * k, y - 9 * k), (x + (u - 2.4) * k, y - 17 * k), (x + u * k, y - 20 * k), (x + (u + 2.4) * k, y - 17 * k), (x + (u + 2.4) * k, y - 9 * k)], 6), (255, 226, 140) if lum else (72, 40, 84), contour=O_, ep=.45 * k)
+        if lum: sc.marquer_lueur(m)
+
+
+def rose_dessin(t, x, y, r, c=(210, 48, 76)):
+    clair, sombre = tuple(min(255, v + 60) for v in c), tuple(int(v * .5) for v in c)
+    t.forme(ellipse_pts(x, y, r, r * .92, 22), c, contour=sombre, ep=max(.5, r * .1))
+    for k in range(5):
+        a = k * 1.257 + .4; t.trait([(x + r * .82 * math.cos(a + u * .3) * (1 - u * .1), y + r * .74 * math.sin(a + u * .3) * (1 - u * .1)) for u in range(4)], clair if k % 2 else sombre, max(.5, r * .13))
+    t.trait([(x + r * .42 * math.cos(u * .8) * (1 - u * .1), y + r * .38 * math.sin(u * .8) * (1 - u * .1)) for u in range(9)], sombre, max(.5, r * .12)); t.forme(ellipse_pts(x, y, r * .16, r * .15, 8), clair, contour=None)
+
+
+def ronce_dessin(t, P, w, rnd, c=(64, 104, 66), fleurs=.5, rouge=(210, 48, 76)):
+    """Une longue ronce, ses épines, ses feuilles et ses roses."""
+    Q = lisse_ouvert(P, 10); s, l = tuple(int(v * .45) for v in c), tuple(min(255, int(v * 1.5)) for v in c)
+    t.trait(Q, s, w + 1.4); t.trait(Q, c, w); t.trait([(x - w * .2, y - w * .24) for x, y in Q], l, max(.5, w * .24))
+    for i in range(3, len(Q) - 3, max(3, int(9 - w))):
+        (x, y), (a, b) = Q[i], Q[i + 1]; n = math.hypot(a - x, b - y) or 1; u, v = -(b - y) / n, (a - x) / n; q = rnd.choice((-1, 1))
+        t.forme([(x - (a - x) / n * w * .4, y - (b - y) / n * w * .4), (x + u * q * w * 1.5, y + v * q * w * 1.5), (x + (a - x) / n * w * .4, y + (b - y) / n * w * .4)], (236, 222, 186), contour=s, ep=.4)
+    for i in range(5, len(Q) - 4, 11):
+        x, y = Q[i]; q = rnd.choice((-1, 1))
+        t.forme(meche(x, y, x + q * w * 2.6, y - w * 1.6, w * .9, q * 1.6), l, contour=s, ep=.4)
+        if rnd.random() < fleurs: rose_dessin(t, x + rnd.uniform(-w, w), y + rnd.uniform(-w, w), w * rnd.uniform(1, 1.5), rouge)
+
+
+def ronce_vue():
+    """Chapitre 4, monde 7 : le palais sous les ronces (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(501)
+    degrade(sc, (118, 84, 156), (246, 186, 176)); t.lueur(ellipse_pts(186, 54, 20, 20, 24), (110, 70, 50), 36, 1); t.forme(ellipse_pts(186, 54, 13, 13, 30), (255, 228, 190), contour=None)
+    crete(t, 126, 34, (150, 108, 160), 71); crete(t, 140, 24, (118, 82, 132), 75)
+    palais_rose(sc, 128, 150, 1.05, False)
+    for k in range(9): ronce_dessin(t, [(30 + k * 25 + rnd.uniform(-9, 9), 196), (46 + k * 21 + rnd.uniform(-16, 16), 150), (60 + k * 17 + rnd.uniform(-18, 18), 116 - rnd.uniform(0, 30)), (84 + k * 11 + rnd.uniform(-22, 22), 84 - rnd.uniform(0, 34))], rnd.uniform(2.2, 3.8), rnd, (70, 88, 82), .45, (190, 50, 92))
+    for (P, w) in (([(-8, 190), (24, 120), (4, 64), (38, 8)], 7), ([(264, 186), (228, 130), (250, 76), (220, 14)], 7.4), ([(-6, 174), (60, 170), (120, 186), (190, 172), (262, 182)], 6.6), ([(-6, 196), (70, 186), (150, 194), (262, 192)], 7)): ronce_dessin(t, P, w, rnd, (52, 92, 58), .7)
+    for _ in range(26): x, y = rnd.uniform(0, 256), rnd.uniform(10, 180); t.forme(ellipse_pts(x, y, 1.7, 1, 8), (255, 176, 196), contour=None, opacite=.9)
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def reine_eglantine(t, yeux_ouverts=False):
+    """La reine, couchée ; de profil, les poings serrés."""
+    t.forme([(26, 196), (26, 146), (232, 146), (232, 196)], (122, 70, 60), contour=(58, 28, 34), ep=1.4)
+    t.forme(lisse_ouvert([(30, 150), (34, 128), (70, 124), (94, 134), (98, 150)], 8), (250, 240, 230), contour=(150, 116, 120), ep=1)
+    t.forme(lisse_ouvert([(84, 152), (104, 128), (150, 118), (206, 130), (228, 152)], 10) + [(228, 176), (84, 176)], (150, 92, 176), contour=(70, 36, 92), ep=1.2)
+    for k in range(6): t.trait(lisse_ouvert([(108 + k * 19, 130 - (k in (1, 2)) * 5), (104 + k * 20, 152), (110 + k * 19, 175)], 6), (116, 64, 142), 1)
+    H1 = (226, 146, 84)
+    for k in range(7): t.trait(lisse_ouvert([(70 - k, 112 + k * 2), (50 - k * 3, 118 + k * 4), (38 - k * 3, 134 + k * 4), (30 - k * 2, 150 + k * 5)], 8), H1 if k % 2 else (200, 116, 64), 5)
+    t.forme(ellipse_pts(74, 122, 17, 15.5, 36), (250, 218, 198), contour=(130, 76, 72), ep=1)
+    t.forme(lisse_ouvert([(56, 124), (56, 108), (72, 102), (88, 108), (92, 116)], 8) + lisse_ouvert([(92, 116), (80, 112), (68, 112), (62, 118), (56, 124)], 8), H1, contour=(130, 66, 44), ep=1)
+    for x in (71, 83): t.trait(lisse_ouvert([(x - 4, 122), (x, 124.6), (x + 4, 122)], 6), (96, 50, 54), 1.4)
+    for x in (71, 83): t.trait([(x - 3.6, 116.6), (x + 3.4, 117.6 - (x > 75))], (170, 96, 60), 1)
+    t.trait([(76, 131.4), (81, 131)], (180, 84, 90), 1.3)
+    for (x, y) in ((66, 128), (87, 127)): t.forme(ellipse_pts(x, y, 2.6, 1.5, 10), (246, 170, 164), contour=None, opacite=.8)
+    c = [(60, 106), (57, 94), (65, 100), (71, 89), (77, 99), (86, 92), (86, 105)]; t.forme(c, (244, 200, 92), contour=(130, 84, 30), ep=1)
+    for (x, y) in ((57, 94), (71, 89), (86, 92)): t.forme(ellipse_pts(x, y, 1.7, 1.7, 10), (214, 60, 90), contour=(110, 24, 44), ep=.4)
+    capsule(t, (106, 146), (126, 134), 5, (250, 218, 198), (130, 76, 72), .9)
+    for (x, y) in ((130, 131), (142, 134)):
+        t.forme(ellipse_pts(x, y, 6.4, 5.8, 18), (250, 218, 198), contour=(130, 76, 72), ep=1)
+        for k in range(3): t.trait([(x - 3 + k * 3, y - 4.4), (x - 2.6 + k * 3, y + .6)], (190, 130, 120), .7)
+
+
+def ronce_reine():
+    """La reine Églantine, dans la cage qu'elle a fait pousser elle-même (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(502)
+    degrade(sc, (24, 12, 40), (86, 44, 92))
+    for x in (40, 128, 216): t.forme(lisse_ouvert([(x - 22, 128), (x - 22, 46), (x, 20), (x + 22, 46), (x + 22, 128)], 8), (40, 22, 58), contour=(92, 56, 104), ep=1.2)
+    e = [(128, 34), (139, 50), (136, 72), (129, 82), (120, 70), (118, 50)]; t.lueur(ellipse_pts(128, 58, 20, 26, 24), (110, 40, 170), 30, 1.3)
+    sc.marquer_lueur(t.forme(e, (206, 140, 255), contour=(110, 40, 170), ep=1.2)); t.forme([(128, 34), (129, 58), (118, 50)], (244, 220, 255), contour=None); t.trait([(118, 50), (129, 58), (139, 50)], (140, 70, 200), .8); t.trait([(129, 58), (129, 82)], (140, 70, 200), .8)
+    reine_eglantine(t)
+    for k in range(6):
+        x = 8 + k * 48; h = 24 + 26 * abs(k - 2.5) / 2.5
+        ronce_dessin(t, [(x, 200), (x + rnd.uniform(-9, 9), 150), (x + (128 - x) * .3 + rnd.uniform(-8, 8), 86), (128 + (x - 128) * .3, h * .5 + 4)], 4.6 if k not in (1, 2) else 3.6, rnd, (58, 76, 74), .5, (150, 60, 170))
+    ronce_dessin(t, [(-6, 170), (60, 184), (140, 176), (262, 188)], 5.6, rnd, (52, 70, 66), .8, (150, 60, 170))
+    vignette(t, .5)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=2)
+
+
+def ronce_reveil():
+    """Midi moins quatre : le palais ouvre toutes ses fenêtres (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(503)
+    degrade(sc, (96, 172, 236), (252, 236, 208)); t.lueur(ellipse_pts(46, 40, 24, 24, 24), (120, 90, 40), 40, 1); sc.marquer_lueur(t.forme(ellipse_pts(46, 40, 15, 15, 30), (255, 250, 214), contour=None))
+    for (x, y, r) in ((200, 34, 12), (216, 38, 9), (186, 39, 8), (92, 24, 7), (102, 27, 9)): t.forme(ellipse_pts(x, y, r * 1.6, r * .7, 20), (255, 255, 255), contour=None, opacite=.85)
+    crete(t, 128, 34, (150, 190, 200), 71); crete(t, 144, 22, (122, 178, 140), 75)
+    palais_rose(sc, 132, 158, 1.2, True)
+    for (x0, x1) in ((84, 98), (166, 180)): ronce_dessin(t, [(x0, 160), ((x0 + x1) / 2, 138), (x1, 126)], 1.8, rnd, (84, 142, 76), .8, (232, 84, 116))
+    t.forme(lisse_ouvert([(-6, 166), (70, 156), (128, 158), (190, 155), (262, 168)], 8) + [(262, 200), (-6, 200)], (120, 186, 92), contour=None); t.forme(lisse_ouvert([(116, 158), (104, 176), (84, 200)], 8) + lisse_ouvert([(172, 200), (156, 176), (142, 158)], 8), (240, 222, 186), contour=(190, 160, 130), ep=.8)
+    for k in range(15):                                                                                      # les rosiers taillés, le long de l'allée
+        s = -1 if k % 2 else 1; u = k // 2 / 7.5; x, y = 128 + s * (24 + u * 66), 166 + u * 26; r = 4 + u * 6
+        t.forme(ellipse_pts(x, y - r, r * 1.25, r, 20), (74, 146, 76), contour=(34, 82, 50), ep=.7)
+        for q in range(4): rose_dessin(t, x + rnd.uniform(-r, r) * .9, y - r + rnd.uniform(-r, r) * .6, r * .3, rnd.choice(((226, 60, 90), (250, 170, 190), (250, 214, 100))))
+    for _ in range(34):
+        x, y = rnd.uniform(70, 194), rnd.uniform(160, 192); k = .7 + (y - 160) / 40; c = rnd.choice(((200, 80, 96), (90, 110, 190), (236, 190, 90), (150, 100, 180), (240, 236, 226)))
+        t.forme([(x - 2.2 * k, y), (x - 1.4 * k, y - 6 * k), (x + 1.4 * k, y - 6 * k), (x + 2.2 * k, y)], c, contour=(56, 34, 50), ep=.4); t.forme(ellipse_pts(x, y - 7.6 * k, 1.6 * k, 1.8 * k, 10), (246, 212, 188), contour=(56, 34, 50), ep=.4)
+        if rnd.random() < .5: t.trait([(x - 1.4 * k, y - 5.4 * k), (x - 3.2 * k, y - 9.4 * k)], c, .9 * k); t.trait([(x + 1.4 * k, y - 5.4 * k), (x + 3.2 * k, y - 9.4 * k)], c, .9 * k)      # ils s'étirent
+    for _ in range(50): x, y = rnd.uniform(0, 256), rnd.uniform(4, 170); t.forme(ellipse_pts(x, y, 2, 1.1, 8), rnd.choice(((255, 160, 184), (255, 210, 220), (240, 90, 120))), contour=None, opacite=.95)
+    vignette(t, .18)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("ronce_vue", ronce_vue, "Chapitre 4, monde 7 : le Royaume des Ronces (PROPOSITION)"),
+    ("ronce_reine", ronce_reine, "Chapitre 4, monde 7 : la reine Églantine (PROPOSITION)"),
+    ("ronce_reveil", ronce_reveil, "Chapitre 4, monde 7 : midi moins quatre (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

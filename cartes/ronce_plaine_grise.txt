@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 7 — La Plaine grise : 30. La Plaine grise
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Plaine grise ; 12 ; 15
+# sculptée (outils/sculpter.py) : plaine ; étang, éboulis
+lieu: Royaume des Ronces — La Plaine grise
+theme ronce
+teinte 100 100 100
+ambiance petales
+au_chargement ro_suite_ev
+entree jardin_ouvert 12 1 bas
+sortie 11 0 ronce_jardin_ouvert plaine_grise
+sortie 12 0 ronce_jardin_ouvert plaine_grise
+examiner 12 10 ro_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~,,,,,a,~~~==~~,,.,~~~~~
+~,a,,a,,A~~==~,,,,,,,,~~
+~ara,,,,,,,,::,,f,,,,,~~
+~,a.,,,,,,a,::r,.,,,,a~~
+~a,,,,~~~,,a::,,,,,,,,~~
+~,,,,~~~~~,a::::,,r,,a~~
+~,,,~~~~~~~,a,::rr,,,,~~
+~,aa,~~~~~,aa,::r,r,,,~~
+~,,a,,~~~,,,,,::,,,,,,~~
+~,,,aa,,,aa,Y,,,,,,,r,,~
+~~,,,,aaa,,,,,,,,,,,,r,~
+~~,,,,,,,,a,,,,,,,.,,r,~
+~~,,,,,,,,,a,,,,a,,.,,,~
+~~~,,,,,~~~~~,A,A,,.,,A~
+~~~~~~~~~~~~~~~~~~~~~~~~

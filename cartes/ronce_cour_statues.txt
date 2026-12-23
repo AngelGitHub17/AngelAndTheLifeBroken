@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 7 — La Cour des statues : 9. La Cour des statues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Cour des statues ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; portique, quinconce
+lieu: Royaume des Ronces — La Cour des statues
+theme ronce
+teinte 100 100 100
+ambiance petales
+au_chargement ro_statues_ev
+entree labyrinthe 13 16 haut
+sortie 12 17 ronce_labyrinthe cour_statues
+sortie 13 17 ronce_labyrinthe cour_statues
+entree rosier_or 13 1 bas
+sortie 12 0 ronce_rosier_or cour_statues
+sortie 13 0 ronce_rosier_or cour_statues
+si choix_rocinq tuile 12 1 :
+si choix_rocinq tuile 12 2 :
+si choix_rocinq tuile 13 1 :
+si choix_rocinq tuile 13 2 :
+examiner 13 7 ro_cinq_ev
+panneau 8 8 ro_statue_roi
+panneau 18 8 ro_statue_chien
+
+== grille
+############,,############
+#,,,,,,,.,######.f,,,A,r,#
+#,l,,,l,,.######f.,f,,,,,#
+#,,,,,,,,.##::,,.f,f,,,f,#
+#,,,f,,,,,,,::,.,,f.f,.,,#
+##r,,,r,,,,,.,,,,....f.,,#
+##,,,,,,,,:::::##,,,,,,,,#
+#,,,a,,,,,:#,r:##,,,,,,Aa#
+#,l,,,l,r,:#,,,##,r,,,,,##
+#,,,,,,,,::######,,,,,,,##
+#,a,r,a,r:#########,A,a,##
+#,,,,,,,,:#########a,r,,##
+#,r,a,r,a:#########r,,,,##
+##,,,,,,,:#########,,,,,##
+##a,r,a,r:#########,,,,.,#
+##,,,,,,,:::::,,###,,,,,,#
+##,,,,,,,,##:::,###,,,,,.#
+############,,############

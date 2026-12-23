@@ -8760,6 +8760,10 @@ dialogue ec_borne
 
 == ec_porte_suivante_ev
 dialogue ec_porte_suivante
+choix ecsu 1 Passer la porte|Pas encore
+arreter_si_pas choix_ecsu
+flash
+aller ronce_porte porte
 
 == ec_ecsrc_ev
 flash
@@ -8785,3 +8789,345 @@ tuile 15 1 =
 tuile 15 2 =
 dialogue ec_ecegi_ok
 # === fin du monde 45 (généré) ===
+
+# === Monde 46 : Chapitre 4, le Royaume des Ronces (généré par outils/construire_ronce.py) ===
+== ro_rosier_1_ev
+arreter_si ro_rosier_1
+dialogue ro_rosier_1
+colonnes_baisser ro1
+drapeau ro_rosier_1
+flash
+dialogue ro_rosier_1_fin
+sauvegarder
+arreter_si_pas ro_rosier_2
+drapeau ro_deux
+dialogue ro_deux
+sauvegarder
+
+== ro_rosier_2_ev
+arreter_si ro_rosier_2
+dialogue ro_rosier_2
+colonnes_baisser ro2
+drapeau ro_rosier_2
+flash
+dialogue ro_rosier_2_fin
+sauvegarder
+arreter_si_pas ro_rosier_1
+drapeau ro_deux
+dialogue ro_deux
+sauvegarder
+
+== ro_rosier_3_ev
+arreter_si ro_rosier_3
+dialogue ro_rosier_3
+colonnes_baisser ro3
+drapeau ro_rosier_3
+flash
+dialogue ro_rosier_3_fin
+sauvegarder
+
+== ro_rosier_4_ev
+arreter_si ro_rosier_4
+dialogue ro_rosier_4
+colonnes_baisser ro4
+drapeau ro_rosier_4
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+dialogue ro_rosier_4_fin
+sauvegarder
+
+== ro_salle_1_ev
+si_pas vu_ro_salle_1
+attendre 10
+dialogue ro_salle_1
+drapeau vu_ro_salle_1
+
+== ro_salle_2_ev
+si_pas vu_ro_salle_2
+attendre 10
+dialogue ro_salle_2
+drapeau vu_ro_salle_2
+
+== ro_salle_3_ev
+si_pas vu_ro_salle_3
+attendre 10
+dialogue ro_salle_3
+drapeau vu_ro_salle_3
+
+== ro_salle_4_ev
+si_pas vu_ro_salle_4
+attendre 10
+dialogue ro_salle_4
+drapeau vu_ro_salle_4
+
+== ro_village_ev
+si_pas vu_ro_village
+attendre 10
+dialogue ro_village
+drapeau vu_ro_village
+
+== ro_herbo_ev
+si_pas vu_ro_herbo
+attendre 10
+dialogue ro_herbo
+drapeau vu_ro_herbo
+
+== ro_relais_ev
+si_pas vu_ro_relais
+attendre 10
+dialogue ro_relais
+drapeau vu_ro_relais
+
+== ro_roseraie_ev
+si_pas vu_ro_roseraie
+attendre 10
+dialogue ro_roseraie
+drapeau vu_ro_roseraie
+
+== ro_allee_ev
+si_pas vu_ro_allee
+attendre 10
+dialogue ro_allee
+drapeau vu_ro_allee
+
+== ro_labyrinthe_ev
+si_pas vu_ro_labyrinthe
+attendre 10
+dialogue ro_labyrinthe
+drapeau vu_ro_labyrinthe
+
+== ro_statues_ev
+si_pas vu_ro_statues
+attendre 10
+dialogue ro_statues
+drapeau vu_ro_statues
+
+== ro_ecuries_ev
+si_pas vu_ro_ecuries
+attendre 10
+dialogue ro_ecuries
+drapeau vu_ro_ecuries
+
+== ro_voliere_ev
+si_pas vu_ro_voliere
+attendre 10
+dialogue ro_voliere
+drapeau vu_ro_voliere
+
+== ro_pontlevis_ev
+si_pas vu_ro_pontlevis
+attendre 10
+dialogue ro_pontlevis
+drapeau vu_ro_pontlevis
+
+== ro_hall_ev
+si_pas vu_ro_hall
+attendre 10
+dialogue ro_hall
+drapeau vu_ro_hall
+
+== ro_cuisines_ev
+si_pas vu_ro_cuisines
+attendre 10
+dialogue ro_cuisines
+drapeau vu_ro_cuisines
+
+== ro_bal_ev
+si_pas vu_ro_bal
+attendre 10
+dialogue ro_bal
+drapeau vu_ro_bal
+
+== ro_portraits_ev
+si_pas vu_ro_portraits
+attendre 10
+dialogue ro_portraits
+drapeau vu_ro_portraits
+
+== ro_couturier_ev
+si_pas vu_ro_couturier
+attendre 10
+dialogue ro_couturier
+drapeau vu_ro_couturier
+
+== ro_pages_ev
+si_pas vu_ro_pages
+attendre 10
+dialogue ro_pages
+drapeau vu_ro_pages
+
+== ro_armes_ev
+si_pas vu_ro_armes
+attendre 10
+dialogue ro_armes
+drapeau vu_ro_armes
+
+== ro_hiver_ev
+si_pas vu_ro_hiver
+attendre 10
+dialogue ro_hiver
+drapeau vu_ro_hiver
+
+== ro_horloge_ev
+si_pas vu_ro_horloge
+attendre 10
+dialogue ro_horloge
+drapeau vu_ro_horloge
+
+== ro_balcon_ev
+si_pas vu_ro_balcon
+attendre 10
+dialogue ro_balcon
+drapeau vu_ro_balcon
+
+== ro_anti_ev
+si_pas vu_ro_anti
+attendre 10
+dialogue ro_anti
+drapeau vu_ro_anti
+
+== ro_suite_ev
+si_pas vu_ro_suite
+attendre 10
+dialogue ro_suite
+drapeau vu_ro_suite
+
+== ro_arrivee_ev
+si_pas ro_arrivee_vue
+attendre 20
+cinematique ronce_vue
+dialogue ro_arrivee
+fin_cinematique
+dialogue ro_arrivee_2
+drapeau ro_arrivee_vue
+sauvegarder
+
+== ro_aubepine_ev
+dialogue_selon ro_menthe ro_aubepine_rappel ro_aubepine
+arreter_si ro_menthe
+drapeau ro_menthe
+objet Sachets de menthe
+dialogue ro_aubepine_2
+sauvegarder
+
+== ro_cinq_ev
+arreter_si choix_rocinq
+dialogue ro_cinq_question
+choix rocinq 1 Sept|Cinq|Douze|Aucune
+dialogue_selon choix_rocinq ro_cinq_ok ro_cinq_non
+arreter_si_pas choix_rocinq
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+flash
+sauvegarder
+
+== ro_robe_ev
+dialogue_selon vu_ro_robe ro_robe_encore ro_robe
+drapeau vu_ro_robe
+
+== ro_apres_chevalier
+drapeau ro_chevalier_vaincu
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ro_chevalier_vaincu
+sauvegarder
+
+== ro_tapisserie_ev
+dialogue_selon ro_mere_vaincue ro_tapisserie_apres ro_tapisserie
+arreter_si ro_mere_vaincue
+ranger ro_conte
+arreter_si_pas recit_ro_conte
+flash
+dialogue ro_conte_fin
+sauvegarder
+aller ronce_coeur antichambre
+
+== ro_coeur_ev
+si_pas vu_ro_coeur
+attendre 20
+cinematique ronce_reine
+dialogue ro_coeur
+fin_cinematique
+dialogue ro_coeur_2
+drapeau vu_ro_coeur
+
+== ro_lit_reine_ev
+arreter_si_pas ro_mere_vaincue
+aller ronce_grand_reveil coeur
+
+== ro_apres_mere
+drapeau ro_mere_vaincue
+dialogue ro_mere_vaincue
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_7
+flash
+dialogue ro_eclat
+sauvegarder
+aller ronce_grand_reveil coeur
+
+== ro_reveil_ev
+si_pas vu_ro_reveil
+attendre 20
+cinematique ronce_reveil
+dialogue ro_reveil
+fin_cinematique
+dialogue ro_reveil_2
+drapeau vu_ro_reveil
+sauvegarder
+
+== ro_jardin_ev
+si_pas ro_fini
+attendre 20
+dialogue ro_jardin
+drapeau ro_fini
+tuile 13 18 =
+tuile 14 18 =
+tuile 13 17 =
+tuile 14 17 =
+sauvegarder
+
+== ro_borne_ev
+dialogue ro_borne
+
+== ro_porte_suivante_ev
+dialogue ro_porte_suivante
+
+== ro_roroc_ev
+flash
+tuile 14 1 :
+tuile 14 2 :
+tuile 15 1 :
+tuile 15 2 :
+dialogue ro_roroc_ok
+
+== ro_roomb_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue ro_roomb_ok
+
+== ro_ropv_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue ro_ropv_ok
+
+== ro_rofeu_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue ro_rofeu_ok
+# === fin du monde 46 (généré) ===

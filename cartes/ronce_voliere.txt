@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 7 — La Volière : 12. La Volière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Volière ; 12 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; trois bassins, quinconce
+lieu: Royaume des Ronces — La Volière
+theme ronce
+teinte 93 100 100
+ambiance petales
+au_chargement ro_voliere_ev
+entree ecuries 12 16 haut
+sortie 11 17 ronce_ecuries voliere
+sortie 12 17 ronce_ecuries voliere
+panneau 12 7 ro_oiseaux
+coffre ro_c_voliere 17 11 ro_coffre Brioche à la rose
+rencontre 8 10 ro_guepes
+
+== grille
+########################
+#,,,,,A#############.,r#
+#,,,.,.,,##########.,.,#
+#,,,,,,,,,,######,,,.,##
+#,f,,,,,,,f,#####,,,,###
+##,,,,,,,,,,######,#####
+###,,###,,,,,,###,######
+#########,a,a,,,########
+########,,,:,,,,########
+#######,,,,:###,,#######
+#######,,,,:####,,,.####
+######,,,,,:###,,c,.,###
+#####,..,,,:,,,,,,,,,,##
+###,,,.,##a::r,a,r,a,r,#
+##,,,.,#####:,,,,,,,,,,#
+#a,,,####,,,:,,r,a,r,a,#
+#,,a#####,,,:,,##,,,,,,#
+###########,,###########

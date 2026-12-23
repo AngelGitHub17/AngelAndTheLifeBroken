@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 7 — Le Grand Réveil : 28. Le Grand Réveil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Grand Réveil ; 15 ; 21
+# sculptée (outils/sculpter.py) : rotonde ; verger, cercle de pierres
+lieu: Royaume des Ronces — Le Grand Réveil
+theme ronce
+teinte 98 100 97
+ambiance poussiere
+au_chargement ro_reveil_ev
+entree coeur 15 9 bas
+entree jardin_ouvert 15 20 haut
+sortie 14 21 ronce_jardin_ouvert grand_reveil
+sortie 15 21 ronce_jardin_ouvert grand_reveil
+pnj reine P_HABITANTE 14 6 bas parler ro_r_reine
+pnj cuisiniere P_HABITANTE 9 9 droite parler ro_r_cuisiniere
+pnj couturier P_HOMME 20 9 gauche parler ro_r_couturier
+pnj florimond P_ENFANT 11 13 droite parler ro_r_florimond
+pnj garde P_HOMME 19 14 gauche parler ro_r_garde
+pnj aubepine P_ANCIENNE 22 11 gauche parler ro_r_aubepine
+
+== grille
+##############################
+#############mmmm#############
+#############mmrr#############
+#############mmmr#############
+#########rmmmWmmmrmrm#########
+########mmrmmmmmrmmmmr########
+######rmmmrrmmmmrmmmmmmm######
+#####mmmmmmrrmmmmmmmmmmmm#####
+#####mmmmmmmmmmmmmmmmmmmm#####
+#mmlmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmWmmWmmWmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#####WmmWmmmmmWmmmmmmmmmm#####
+#####mmmmmmmmmmmmmmmmmmmm#####
+######mmWmmWmmWmmmmmmmmm######
+########mmmmmmmmmmmmmm########
+#########mmmmmmmmmmmm#########
+#############mmmmm############
+#############mmmmm############
+##############mmmm############
+##############mm##############

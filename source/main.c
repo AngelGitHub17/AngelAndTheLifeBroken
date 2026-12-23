@@ -239,6 +239,7 @@ int main(int argc, char **argv)
             swiWaitForVBlank();
     }
     histoire_charger();
+    exploration_preparer();
     son_init();
     cloches_init();
     sauvegarde_init();

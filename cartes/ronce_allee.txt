@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 7 — L'Allée royale : 6. L'Allée royale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: L'Allée royale ; 15 ; 21
+# sculptée (outils/sculpter.py) : place ; alignements, jardin
+lieu: Royaume des Ronces — L'Allée royale
+theme ronce
+teinte 99 100 97
+ambiance petales
+au_chargement ro_allee_ev
+entree village 15 20 haut
+sortie 14 21 ronce_village allee
+sortie 15 21 ronce_village allee
+entree labyrinthe 28 11 gauche
+sortie 29 10 ronce_labyrinthe allee
+sortie 29 11 ronce_labyrinthe allee
+entree ecuries 1 11 droite
+sortie 0 10 ronce_ecuries allee
+sortie 0 11 ronce_ecuries allee
+entree pont_levis 15 1 bas
+sortie 14 0 ronce_pont_levis allee
+sortie 15 0 ronce_pont_levis allee
+si ro_deux tuile 14 1 :
+si ro_deux tuile 14 2 :
+si ro_deux tuile 15 1 :
+si ro_deux tuile 15 2 :
+rencontre 21 14 ro_herissons
+panneau 17 9 ro_carrefour
+
+== grille
+##############,,##############
+##############################
+#########,,.,,##,.###,,,######
+#####,,,f,.,,,::,.,Ar,,,,#####
+####,,,,f...,,::,,,,A,,,,,,###
+####,,....,f,,,,,,,,,,,,,,,###
+###,,,,,f,,,,,,,,,,,,,.,,,,,##
+###,,,,,,,a,.,,,,f,,,,,,r,,,##
+###,,,,,,,,,,,,S,,,,,,,,.,A,f#
+####,r,r,r,r,r,,,<,,.,r,A,,,,#
+,,,#::::::::::::::::::::::::,,
+,::::,,,,,,,,,,fa:,,afa,,,,::,
+###,,r,r,r,r,r,af:,,faf,,,,,,#
+###,,,,,,,,,,,,,,:,,,,,,,,,,.#
+###,..,,,,,,r,,,,:r,,,,,,,,,##
+##...,.,,,,,,,,,,:,,,,,,,,,###
+##,f..,...,,,,fa::,,faf,,,,###
+###,,,,,,,,,,,a::,,,afa,,.a###
+####,,,,,,,,,,,:,,,,,,,,,#####
+####,,,,,,,,,,,:,,###,,A######
+####,a,,,a.,##,:##############
+##############,,##############

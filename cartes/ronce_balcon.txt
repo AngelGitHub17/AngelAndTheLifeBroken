@@ -1,0 +1,32 @@
+# Chapitre 4 — Monde 7 — Le Balcon de la reine : 24. Le Balcon de la reine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Balcon de la reine ; 12 ; 15
+# sculptée (outils/sculpter.py) : trefle ; place ronde, amphithéâtre
+lieu: Royaume des Ronces — Le Balcon de la reine
+theme ronce
+teinte 100 95 100
+ambiance petales
+au_chargement ro_balcon_ev
+entree jardin_hiver 1 8 droite
+sortie 0 7 ronce_jardin_hiver balcon
+sortie 0 8 ronce_jardin_hiver balcon
+panneau 13 7 ro_vue
+coffre ro_c_balcon 17 9 ro_coffre Brioche à la rose
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~r,r,r~~~~~~~~
+~~~~~~~~~~r,,,,,,~~~~~~~
+~~~~~~~~~r,aaa,aaa~~~~~~
+~~~~~~,~~,,,aa,aa,~~~~~~
+~~,,,,,,mmm,,,,,a~~~~~~~
+,,,,A,,mmmmm,A,,,~~~~~~~
+,::::::::::::,,,,,,~~~~~
+~,,,,mmmmGmmmm,,,c,~~~~~
+~~~,,,mmmmmmm,,,,,,,~~~~
+~~~~,,,mmmmm,,,,..,~~~~~
+~~~~~~~~~~~~,,,,,.~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

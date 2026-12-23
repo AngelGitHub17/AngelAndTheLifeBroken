@@ -1,8 +1,9 @@
-# Musiques et bruitages (v0.49)
+# Musiques et bruitages (v0.50)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 30 musiques
+## 31 musiques
+- **Royaume des Ronces** (v0.50) : une valse de boîte à musique, dans un palais où personne ne danse plus.
 - **Vallon des Échos** (v0.49) : le cor appelle, et la flûte répond une octave plus haut. Le village de Sourdine, lui, reste sans musique jusqu'à la fin du monde.
 - **Monts des Bambous** (v0.48) : cinq notes seulement, une flûte de bambou et une corde pincée.
 - **La nuit des lanternes** (v0.48) : la mélodie de l'École de Magie, celle de l'adieu de Xavier, mais elle marche de nouveau.

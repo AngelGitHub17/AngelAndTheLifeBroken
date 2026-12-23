@@ -72,10 +72,22 @@ def lignes_nues(nom):
 
 
 # ---------------------------------------------------------------------------
+def hache(s):
+    h = 2166136261
+    for b in s.encode(): h = (h ^ b) * 16777619 & 0xFFFFFFFF
+    return h
+
+
 def controles():
     err = ["événement en double : " + n for n in DOUBLES]
     err += ["événement trop long : " + n for n, l in EVS.items() if len(l) > 96]                       # source/exploration.c
     err += ["ligne trop longue : " + " ".join(m)[:60] for l in EVS.values() for m in l if len(" ".join(m).encode()) > 127]
+    # v0.50 : le jeu retrouve scènes et événements par une empreinte de leur nom (source/histoire.c)
+    for quoi, noms in (("événements", list(EVS)), ("scènes", re.findall(r"^== *(.+?) *$", "\n".join(open(f, encoding="utf-8").read() for f in glob.glob("histoire/*.txt")), re.M))):
+        if len({hache(n) for n in noms}) != len(set(noms)): err.append("deux %s ont la même empreinte" % quoi)
+    for f in glob.glob("histoire/*.txt"):
+        for b in re.split(r"^(?===)", open(f, encoding="utf-8").read(), flags=re.M)[1:]:
+            if len(b.encode()) > 65000: err.append("scène trop longue : " + b[:40])
     ids = collections.defaultdict(set)
     entrees = {n: {m[1][:15] for m in lignes_nues(n) if m[0] == "entree"} for n in CARTES}
     for n in CARTES:
@@ -181,6 +193,12 @@ def jouer(depart, but, drapeaux=()):
                     if not (0 <= x < W and 0 <= y < H) or (x, y) in pnj: return False
                     c = g[y][x]
                     return not e >> B_.index(c) & 1 if c in B_ else bool(e >> H_.index(c) & 1) if c in H_ else c not in BLOQUANT
+                levees = {H_.index(c) for l in g for c in l if c in H_}       # (chaque couleur a un seul état, chez les roses)
+
+                def rose(e, o, f):
+                    if o in levees: e |= 1 << o
+                    else: e &= ~(1 << o)
+                    return e & ~(1 << f) if f in levees else e | 1 << f
                 etats, fe = {(p0[0], 0)}, [(p0[0], 0)]
                 while fe:
                     (x, y), e = fe.pop()
@@ -188,7 +206,10 @@ def jouer(depart, but, drapeaux=()):
                     for dx, dy in D4:
                         a, b = x + dx, y + dy
                         c = g[b][a] if 0 <= a < W and 0 <= b < H else "#"
-                        s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
+                        ROSES = {"_": (0, 1), "$": (0, 2), "*": (1, 0), "&": (1, 2), "@": (2, 0), "^": (2, 1)}
+                        if ["theme", "ronce"] in L:                # v0.50 : une rose ouvre une couleur et en referme une autre
+                            s = ((x, y), rose(e, *ROSES[c])) if c in ROSES else ((a, b), e) if ouvert(a, b, e) else None
+                        else: s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
                         if s and s not in etats: etats.add(s); fe.append(s)
                 vus, f = {q for q, _ in etats}, []
         fl = next((m for m in L if m[0] == "flamme"), None)
@@ -298,7 +319,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5), ("echo", 6)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5), ("echo", 6), ("ronce", 7)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

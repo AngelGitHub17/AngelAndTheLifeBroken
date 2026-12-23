@@ -338,7 +338,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -382,6 +382,34 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_RONCE) {         // v0.50 : le Royaume des Ronces (chapitre 4, monde 7)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_RO_BORD;
+            return variante(x, y, 5) ? T_RO_VIDE_1 : T_RO_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_RO_SOL_1 : T_RO_SOL_2;
+        case '.': case 'f': return dalle ? T_RO_PETALES_M : T_RO_PETALES;
+        case ':': return T_RO_CHEMIN;
+        case '=': return pont_tuile(x, y, T_RO_PONT, T_RO_PONT_V, T_RO_PONT_LH, T_RO_PONT_LV);
+        case 'm': return T_RO_DALLE;
+        case 'I': return T_RO_MAISON;
+        case '_': return T_RO_ROSE_12; case '$': return T_RO_ROSE_13; case '*': return T_RO_ROSE_21; case '&': return T_RO_ROSE_23; case '@': return T_RO_ROSE_31; case '^': return T_RO_ROSE_32;
+        case '(': return T_RO_HAUT_1; case ')': return T_RO_HAUT_2; case ';': return T_RO_HAUT_3;
+        case '+': return T_RO_BAS_1; case 'C': return T_RO_BAS_2; case 'P': return T_RO_BAS_3;
+#define DEUX(c, n) case c: return dalle ? T_RO_##n##_M : T_RO_##n
+        DEUX('A', ROSIER); DEUX('a', BUIS); DEUX('r', STATUE); DEUX('l', LAMPE); DEUX('{', LIT); DEUX('}', TABLE); DEUX('n', MANNEQUIN);
+        DEUX('G', ARMURE); DEUX('W', TAPISSERIE); DEUX('Z', GRAND_ROSIER); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_RO_MUR_DESSUS;
+            return x % 5 == 2 ? T_RO_MUR_2 : variante(x, y, 6) ? T_RO_MUR_1 : T_RO_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_ECHO) {          // v0.49 : le Vallon des Échos (chapitre 4, monde 6)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1556,7 +1584,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_ECHO && strchr("~#T_$*();+CP", ch) && ch)       // v0.49
+    if (carte.theme == THEME_RONCE && strchr("~#_$*&@^();+CP", ch) && ch)    // v0.50
+        c = ch == '~' ? COUL(66, 34, 88) : ch == '#' ? COUL(150, 72, 84) : ch == '(' || ch == '_' || ch == '$' ? COUL(220, 50, 60) : ch == ')' || ch == '*' || ch == '&' ? COUL(240, 200, 60) : ch == ';' || ch == '@' || ch == '^' ? COUL(70, 120, 230)
+          : ch == '+' ? COUL(216, 168, 160) : ch == 'C' ? COUL(222, 206, 150) : COUL(160, 176, 214);
+    else if (carte.theme == THEME_ECHO && strchr("~#T_$*();+CP", ch) && ch)       // v0.49
         c = ch == '~' ? COUL(70, 96, 150) : ch == '#' ? COUL(92, 92, 120) : ch == 'T' ? COUL(90, 170, 220) : strchr("_(+", ch) ? COUL(220, 70, 70) : strchr("$)C", ch) ? COUL(240, 200, 60) : COUL(70, 130, 240);
     else if (carte.theme == THEME_BAMBOU && strchr("~#T%uo{", ch) && ch)
         c = ch == '~' ? COUL(120, 140, 150) : ch == '#' ? COUL(48, 92, 60) : ch == 'T' ? COUL(90, 160, 200) : ch == '%' ? COUL(214, 222, 230) : ch == 'u' ? COUL(150, 60, 60) : COUL(255, 190, 70);   // v0.48
@@ -2241,6 +2272,9 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_RONCE) {  // v0.50 : un après-midi arrêté, puis le réveil
+        if (drapeau("ro_mere_vaincue")) lumiere_carte(256, 250, 238);
+        else lumiere_carte(236, 206, 232);
     } else if (carte.theme == THEME_ECHO) {   // v0.49 : une aube qui commence sans finir, puis le vrai matin
         if (drapeau("ec_vacarme_vaincu")) lumiere_carte(256, 250, 236);
         else lumiere_carte(246, 214, 222);
@@ -2634,8 +2668,32 @@ static void colonnes_charger(void)               // déjà résolu : tout reste 
             for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) carte.grille[y][x] = COL_BAS[k];
 }
 
+// v0.50 : les roses du Royaume des Ronces. Les pétales ouvrent les ronces de leur couleur, le pot referme celles de la sienne.
+static bool rose_toucher(int x, int y)
+{
+    static const char ROSES[] = "_$*&@^"; static const u8 OF[6][2] = { { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 2 }, { 2, 0 }, { 2, 1 } };
+    char c = case_de(x, y);
+    if (!carte.colonnes_id[0] || !c || !strchr(ROSES, c)) return false;
+    int o = OF[strchr(ROSES, c) - ROSES][0], f = OF[strchr(ROSES, c) - ROSES][1];
+    SON(BLE);
+    if (!colonnes_actives()) return true;
+    bool bouge = false;
+    for (int j = 0; j < carte.h; j++)
+        for (int i = 0; i < carte.w; i++) {
+            char q = carte.grille[j][i];
+            if (q == COL_HAUT[o]) { changer_case(i, j, COL_BAS[o]); mini_case(i, j); bouge = true; }
+            else if (q == COL_BAS[f] && !(i == joueur.gx && j == joueur.gy)) { changer_case(i, j, COL_HAUT[f]); mini_case(i, j); bouge = true; }
+        }
+    static const char *const N[3] = { "rouges", "jaunes", "bleues" };
+    char m[56];
+    if (bouge) snprintf(m, sizeof(m), "Ronces %s ouvertes, %s fermées", N[o], N[f]); else snprintf(m, sizeof(m), "Rien ne bouge");
+    toast(m);
+    return true;
+}
+
 static bool pierre_sonner(int x, int y)
 {
+    if (carte.theme == THEME_RONCE) return rose_toucher(x, y);
     char c = case_de(x, y);
     if (!carte.colonnes_id[0] || !c || !strchr(COL_PIERRE, c)) return false;
     int k = strchr(COL_PIERRE, c) - COL_PIERRE;
@@ -3482,7 +3540,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (cc == '/' || cc == '\\'))
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
-                      || (carte.colonnes_id[0] && cc && strchr("_$*", cc))                                                                     // v0.49
+                      || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
                       || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
@@ -3542,46 +3600,42 @@ static bool suivre_chemin(void)
 // ===========================================================================
 // Scènes scriptées : cartes/evenements.txt
 // ===========================================================================
-static const char *chercher_evenement(const char *nom, const char **fin)
+// v0.50 : seul l'index reste en mémoire ; l'événement est lu au moment de le lancer (à libérer ensuite)
+static char *chercher_evenement(const char *nom)
 {
-    static char *evenements;          // v0.20 : lu une fois dans NitroFS, gardé en RAM
-    if (!evenements)
-        evenements = fichier_lire("nitro:/cartes/evenements.txt", NULL);
-    for (int f = 0; f < 1 && evenements; f++) {
-        const char *p = evenements;
-        size_t l = strlen(nom);
-        while (*p) {
-            if (p[0] == '=' && p[1] == '=') {
-                const char *q = p + 2;
-                while (*q == ' ') q++;
-                if (!strncmp(q, nom, l) && (q[l] == '\n' || q[l] == '\r' || q[l] == ' '
-                                            || q[l] == 0)) {
-                    const char *debut = strchr(q, '\n');
-                    if (!debut) return NULL;
-                    debut++;
-                    const char *e = debut;
-                    while (*e && !(e[0] == '=' && e[1] == '=')) {
-                        const char *n = strchr(e, '\n');
-                        e = n ? n + 1 : e + strlen(e);
-                    }
-                    *fin = e;
-                    return debut;
-                }
-            }
-            const char *n = strchr(p, '\n');
-            p = n ? n + 1 : p + strlen(p);
-        }
+    static struct { unsigned hache, pos, taille; } *index;
+    static int nb;
+    if (!index) {
+        char *t = fichier_lire("nitro:/cartes/evenements.txt", NULL);
+        if (!t) return NULL;
+        const char *p, *n, *fin; int l, total = 0;
+        for (p = t; (p = texte_bloc(p, &n, &l, &fin)); p = fin) total++;
+        char *garde = malloc(total * sizeof(*index));
+        if (!garde) { free(t); return NULL; }
+        index = (void *)garde;
+        for (p = t; (p = texte_bloc(p, &n, &l, &fin)); p = fin) { index[nb].hache = texte_hache(n, l); index[nb].pos = p - t; index[nb++].taille = fin - p; }
+        free(t);
+    }
+    unsigned h = texte_hache(nom, -1);
+    for (int i = 0; i < nb; i++) {
+        if (index[i].hache != h) continue;
+        char *t = malloc(index[i].taille + 1);
+        if (!t || !fichier_lire_morceau("nitro:/cartes/evenements.txt", index[i].pos, t, index[i].taille)) { free(t); return NULL; }
+        t[index[i].taille] = 0;
+        return t;
     }
     return NULL;
 }
 
+void exploration_preparer(void) { free(chercher_evenement("")); }   // l'index, dès le démarrage
+
 static bool script_lancer(const char *nom)
 {
-    const char *fin;
-    const char *p = chercher_evenement(nom, &fin);
+    char *bloc = chercher_evenement(nom);
+    const char *p = bloc;
     if (!p) return false;
     script.nb = 0;
-    while (p < fin && script.nb < SCRIPT_MAX_LIGNES) {
+    while (*p && script.nb < SCRIPT_MAX_LIGNES) {
         const char *n = strchr(p, '\n');
         int l = n ? (int)(n - p) : (int)strlen(p);
         if (l > 127) l = 127;
@@ -3589,10 +3643,11 @@ static bool script_lancer(const char *nom)
         memcpy(d, p, l);
         d[l] = 0;
         if (l && d[l - 1] == '\r') d[--l] = 0;
-        if (l && d[0] != '#')
+        if (l && d[0] != '#' && !(d[0] == '=' && d[1] == '='))
             script.nb++;
-        p = n ? n + 1 : fin;
+        p = n ? n + 1 : "";
     }
+    free(bloc);
     // conditions en tête : « si DRAPEAU » / « si_pas DRAPEAU »
     script.pc = 0;
     while (script.pc < script.nb) {

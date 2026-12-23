@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 7 — Le Cabinet du couturier : 19. Le Cabinet du couturier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Cabinet du couturier ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; bassin
+lieu: Royaume des Ronces — Le Cabinet du couturier
+theme ronce
+teinte 96 97 100
+ambiance poussiere
+au_chargement ro_couturier_ev
+entree galerie_portraits 22 8 gauche
+sortie 23 7 ronce_galerie_portraits atelier_couture
+sortie 23 8 ronce_galerie_portraits atelier_couture
+panneau 12 6 ro_couturier_dort
+examiner 16 7 ro_robe_ev
+panneau 8 7 ro_epingles
+
+== grille
+########################
+#mmrmm############mmmmm#
+#mmmmm############mmmmm#
+#mmmm####mmnm#######mmm#
+####mmnm#m}mm###mnnmmmm#
+##nmmmmmmmmmmm##mmmmmmm#
+#mnmnmmmmmmm{mrmmmmmmmm#
+#mmmmmmm}mmmmmmmnm}mmmmm
+#mmmmmmmmmmmmmmmmmmmmmmm
+#m###mmmmmmmmnmmm}mmm###
+#m#########mmmmmmmmn####
+#m#########m}nmmmmnm#rm#
+#m#########mmmm}mmmmmlm#
+#m###m#mmmmmmmmmmmn#mmr#
+#mmmmm##nmmmnm######mmm#
+########################

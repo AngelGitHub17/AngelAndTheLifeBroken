@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 7 — Le Rosier de la Nuit : 25. Le Rosier de la Nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Rosier de la Nuit ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Royaume des Ronces — Le Rosier de la Nuit
+theme ronce
+teinte 92 100 100
+ambiance poussiere
+au_chargement ro_salle_4_ev
+entree jardin_hiver 14 18 haut
+sortie 13 19 ronce_jardin_hiver rosier_nuit
+sortie 14 19 ronce_jardin_hiver rosier_nuit
+entree antichambre 14 1 bas
+sortie 13 0 ronce_antichambre rosier_nuit
+sortie 14 0 ronce_antichambre rosier_nuit
+examiner 10 3 ro_rosier_4_ev
+si ro_rosier_4 tuile 13 1 m
+si ro_rosier_4 tuile 13 2 m
+si ro_rosier_4 tuile 14 1 m
+si ro_rosier_4 tuile 14 2 m
+colonnes ro4
+
+== grille
+#############mm#############
+##rmmmm#mmmmm##mmmm#mmmmm###
+##mmmmm)mmmmm##mmmm(mmmmm###
+##mmmmm)mmZmm(mm$mm(mm$mm###
+##mmmmm)mmmmm(mmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###mmm#########)))###;;;####
+##rmmmG#mmmmm#mmmmm#mmmmm###
+##mmmmmmmmmmmmmmmmmmmmmmm###
+##mmmmmmmmmmmmmm&mmmmm&mm###
+##mmmmmmmmmmmmmmmmmmmmmmm###
+##mmmmm#Ammml#mmmmm#mmmmm###
+###;;;#########(((###(((####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm)mmmmm;mmmmm)mmmmm###
+##mm^mm)mm&mm;mmmmm)mmmmm###
+##mmmmm)mmmmm;mmmmm)mmmmm###
+##Wmmmm#mmmmmmmmmmm#mmmmr###
+#############mm#############
+#############mm#############

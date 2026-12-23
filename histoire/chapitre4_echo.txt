@@ -395,6 +395,5 @@
 [] Elior se remet à siffloter quand même. Toujours aussi faux.
 == ec_porte_suivante
 [] Derrière la porte de lumière, un parfum de roses, très lourd. Un palais dort, quelque part, sous les épines.
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == ec_coffre
 [] Un caramel silencieux. Il colle aux dents. C'est son principe.

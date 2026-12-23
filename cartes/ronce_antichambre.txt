@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 7 — L'Antichambre : 26. L'Antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: L'Antichambre ; 13 ; 17
+# sculptée (outils/sculpter.py) : nef ; couronne, ruines
+lieu: Royaume des Ronces — L'Antichambre
+theme ronce
+teinte 100 97 91
+ambiance poussiere
+au_chargement ro_anti_ev
+entree rosier_nuit 13 16 haut
+sortie 12 17 ronce_rosier_nuit antichambre
+sortie 13 17 ronce_rosier_nuit antichambre
+examiner 13 5 ro_tapisserie_ev
+panneau 8 8 ro_dame_dort
+
+== grille
+##########################
+#######mmmmmmrmrmmm#######
+#######mmmmmmmmmmmm#######
+#######mmmmmmmmmmmm#######
+#######rrrrmmmmmmmm#######
+#######mmmrmmWmWmmm#######
+#######WmmrmmmmmWmm#######
+#######mmmmmmmmmWmm#######
+#mmmrrrm{mrmWmmmWmmmmmlmr#
+#mmmmmmmmmmmmmmmWmmmmmmrl#
+#######mWmmmmmmmWmSm######
+#######mmWWmmmWWmmmm######
+#######mmmmWWWmmmmm#######
+#######rmlmmmmmmmmm#######
+#######mrmmmmmmmmmr#######
+#######mmmmmmmmmlmr#######
+#######mmm#mmmmmmmm#######
+############mm############

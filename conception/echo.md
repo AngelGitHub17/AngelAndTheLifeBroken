@@ -1,6 +1,7 @@
 # Chapitre 4, monde 6 — Le Vallon des Échos (v0.49)
 
 **Validé par DidiKaria** : ce monde, sa place dans le chapitre, « chaque son fait bouger quelque chose », des mélodies courtes à rejouer.
+**Validé ensuite (23/12/2026)** : le personnage d'Écho, et les moments de Seth, Chaos et Angel.
 **PROPOSITION** : tout le reste (village, habitants, Écho, énigmes, combats, paroles).
 
 ## L'idée

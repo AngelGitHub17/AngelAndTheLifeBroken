@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 7 — Les Écuries : 11. Les Écuries
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Les Écuries ; 13 ; 15
+# sculptée (outils/sculpter.py) : peigne ; haies, bassin
+lieu: Royaume des Ronces — Les Écuries
+theme ronce
+teinte 93 100 100
+ambiance poussiere
+au_chargement ro_ecuries_ev
+entree allee 24 8 gauche
+sortie 25 7 ronce_allee ecuries
+sortie 25 8 ronce_allee ecuries
+entree voliere 13 1 bas
+sortie 12 0 ronce_voliere ecuries
+sortie 13 0 ronce_voliere ecuries
+pnj palefrenier P_HOMME 12 7 bas parler ro_palefrenier
+panneau 8 6 ro_cheval
+coffre ro_c_ecuries 18 9 ro_coffre Brioche à la rose
+
+== grille
+############mm############
+#llmmmmmmm##mm##mmmmmmmmm#
+#mmmmmmmmm##mmmmaaaaaammm#
+#mmmmmmmmmmmmmmmmmmmm#mmm#
+#mmm##mrlmmmmaaaaaam{mmml#
+##mmm{mmmmm{mmmmmmmmmmmm##
+#m{mmmmm{mmmmmaaaaaaaammm#
+#mmmmmmmmmmmmmmmmmmmmmmmmm
+#mmmm###mmmmmmaaammmmammmm
+#m######mmmmmmmmmmcmmmm###
+#m#####mmmmmm##rmmmmmmm###
+#m####mm{mm{m##mmmm##mmmm#
+#m####m}}mmmmmmmmmm##mmmm#
+#m#######{}mm{mmmmm##mmmm#
+#mmmm#########mmm}m##lmmm#
+##########################

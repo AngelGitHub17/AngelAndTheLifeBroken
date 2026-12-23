@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 7 — Les Jardins ouverts : 29. Les Jardins ouverts
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Les Jardins ouverts ; 14 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; champ, couronne
+lieu: Royaume des Ronces — Les Jardins ouverts
+theme ronce
+teinte 100 100 95
+ambiance petales
+au_chargement ro_jardin_ev
+entree grand_reveil 14 1 bas
+sortie 13 0 ronce_grand_reveil jardin_ouvert
+sortie 14 0 ronce_grand_reveil jardin_ouvert
+entree plaine_grise 14 18 haut
+sortie 13 19 ronce_plaine_grise jardin_ouvert
+sortie 14 19 ronce_plaine_grise jardin_ouvert
+panneau 18 8 ro_derniere_rose
+si ro_fini tuile 13 18 =
+si ro_fini tuile 14 18 =
+si ro_fini tuile 13 17 =
+si ro_fini tuile 14 17 =
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~,::,~~~~~~~~~~~
+~~~~~~~~~~~,,,::f,,,,~~~~~~~
+~~~~~~~~~~~~~~:::::,,,,~~~~~
+~~~~~~~~~~~~~~,,,::,,,,~~~~~
+~~~~~~~~~~~~~~,,,::,,,,,~~~~
+~~~~~~~~~~~~~~,,,::,,,,,~~~~
+~~~~~~~~~~~~,,,,.::,,,,,~~~~
+~~~~~~~~~~,,.,,,,:A,,,,~~~~~
+~~~~~~~~~A,,,,,,,::,,,,~~~~~
+~~~~~~~~,,A,a,,,...ffff..~~~
+~~~~~~,,,,A,,,r,~f....f.f.~~
+~~~~~,r,,,A,,,~~~.f.....ff~~
+~~~~.,,,a,A,~~~~~.....f...~~
+~~~~,,,,,,A,~~~~~...f..f..~~
+~~~~,,,,AA,,,,,,f,,,,,,,,,~~
+~~~~~,,A,,,,,,,,,.,a,,,,f~~~
+~~~~~~~~~~~~~~~~~~~~rr,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

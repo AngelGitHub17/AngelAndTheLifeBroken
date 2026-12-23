@@ -316,6 +316,13 @@ def morceaux():
     x.chant("cor", 56, 0, tours=[0]).chant("flutepan", 44, 0, tours=[0]).chant("violon", 50, 0, tours=[1]).chant("clarinette", 42, tours=[1], tierce="alto", vol2=32)
     x.arpege("vibraphone", "0 . 2 . 3 . 4 .", 2, 34, 0).arpege("marimba", "0 . 2 0 . 2 3 .", 2, 40, 0, tours=[1]).nappe("cordes", 24, 0, voix=2).nappe("ouh", 24, 0, tours=[1]).basse("bassepizz", "0:6 2:2 0:4 2:4", 52)
     x.rythme(bois="x.....x...x.....", triangle="x.......x.......").rythme(tours=[1], tambourin="....x.......x...", shaker="x.x.x.x.x.x.x.x.")
+    # Le Royaume des Ronces (v0.50) : une valse de boîte à musique, dans un palais où personne ne danse plus
+    x = m("ronces", 112, 62, "mineur", "i i iv V+ VI III iv V+ i VI iv VII III VI V+ i",
+          """5:8 4:2 3 | 2:4 1:4 5,:4 | 1:6 4:2 6:4 | 5:10 r:2 | 6:8 5:2 4 | 5:4 3 1 | 4:4 3 2 | 7#,:10 r:2
+           | 1':8 7:2 5 | 6:4 3':4 1' | 4':6 3':2 1':4 | 2':10 r:2 | 3':4 2' 7 | 1':4 6 4 | 5:4 4 2 | 1:10 r:2""", mesure=12, souple=.2, salle=(3.6, .5), niveau=.135)
+    x.chant("boite", 54, 0, tours=[0]).chant("violonseul", 30, -1, tours=[0]).chant("violon", 52, 0, tours=[1]).chant("clarinette", 40, tours=[1], tierce="alto", vol2=32)
+    x.arpege("harpe", "0 2 3 2 4 2", 2, 36, 0).nappe("cordes", 24, 0, voix=2).nappe("choeur", 22, 0, tours=[1]).basse("bassepizz", "0:12", 52).basse("contrebasse", "0:12", 34, tours=[1])
+    x.rythme(triangle="x...........", balai="....x...x...").rythme(tours=[1], timbale="x...........")
     x = m("mystere", 70, 66, "mineur", "i i bII i VI iv V+ i i bII VII i VI iv V+ i",
           """5:12 4:4 | 3:4 1:12 | 2b:8 4:4 6 | 5:16 | 3:8 6:4 5 | 4:12 1:4 | 2:8 7#, | 1:16 | 1':8 7:4 5 | 6:12 4:4 | 4:4 7 2':8 | 1':16 | 6:8 3 | 4:4 6 1':8 | 7#:12 5:4 | 1:16""", souple=.1, salle=(4.0, .6), niveau=.12)
     x.chant("celesta", 46, tours=[0]).chant("clarinette", 38, -1, tours=[0]).chant("ouh", 48, tours=[1]).chant("violonseul", 32, tours=[1]).arpege("harpe", "0 . 2 . 4 . 5 .", 2, 38).nappe("tremolo", 18, 0).nappe("violoncelle", 26, -1, voix=2)

@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_"}
 
 
 # ---------------------------------------------------------------------------
@@ -7614,7 +7614,281 @@ NOMS += ["EC_" + n for n in EC_DALLE] + ["EC_%s_M" % n for n in EC_DALLE]
 NOMS += ["EC_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
+# ---------------------------------------------------------------------------
+# v0.50 : le Royaume des Ronces (chapitre 4, monde 7) : un palais de marbre rose, endormi sous les épines
+# ---------------------------------------------------------------------------
+def ro_herbe(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (x * 3 + y * 7 + graine * 5 + (x * y) % 6) % 25
+            t.met(x, y, "feuille", 4 if v in (2, 14) else 2 if v == 9 else 3)
+    for (x, y) in (((4, 3), (11, 10)) if graine else ((9, 4), (3, 12), (13, 13))): t.met(x, y, "fleur_rose", 2); t.met(x + 1, y, "fleur_rose", 1); t.met(x, y + 1, "fleur_rose", 1)   # des pétales
+    return t
+
+
+def ro_allee():
+    """Une allée de sable, bordée de pétales."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "toile", 2 if (x * 7 + y * 11) % 13 else 1 if (x + y) % 2 else 3)
+    for (x, y) in ((3, 5), (12, 2), (8, 11), (14, 13)): t.met(x, y, "fleur_rose", 1); t.met(x + 1, y, "fleur_rose", 2)
+    return t
+
+
+def ro_marbre():
+    """Un damier crème et rose."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            a = (x // 8 + y // 8) % 2
+            t.met(x, y, "creme" if a else "corail", (5 if a else 4) - (x % 8 == 7 or y % 8 == 7) - ((x * 5 + y * 3) % 19 == 0))
+    return t
+
+
+def ro_vide(graine):
+    """Un océan de ronces, en contrebas."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "violet", 0)
+    for k in range(2):
+        for x in range(16):
+            y = int(4 + k * 8 + 2.4 * math.sin(x * .55 + graine * 2 + k * 2)); t.met(x, y % 16, "violet", 2); t.met(x, (y + 1) % 16, "violet", 1)
+            if (x + k * 2 + graine) % 5 == 0: t.met(x, (y - 1) % 16, "violet", 3)
+    if graine: t.met(10, 9, "rouge", 3); t.met(11, 9, "rouge", 2); t.met(10, 10, "rouge", 2)
+    return t
+
+
+def ro_bord():
+    t = ro_vide(0); t.rect(0, 0, 15, 1, "feuille", 2); t.rect(0, 2, 15, 2, "feuille", 1)
+    for x in range(16):
+        h = 6 + (x * 5 % 7) // 2
+        for y in range(3, h): t.met(x, y, "roche", 3 if (x + y) % 5 else 2)
+        t.met(x, h, "roche", 1)
+    return t
+
+
+def ro_pont():
+    t = ro_vide(0)
+    for x in range(16): t.rect(x, 3, x, 12, "marbre", 1 if x % 8 == 7 else 3 if (x * 3) % 7 else 2)
+    t.rect(0, 1, 15, 2, "corail", 3); t.rect(0, 1, 15, 1, "corail", 4); t.rect(0, 13, 15, 14, "corail", 2); t.rect(0, 13, 15, 13, "corail", 4)
+    for x in (2, 10): t.rect(x, 0, x + 2, 2, "or", 3); t.rect(x, 12, x + 2, 14, "or", 2)
+    return t
+
+
+def ro_tige(t, P, c="feuille", n=2, epines=True):
+    for i, (x, y) in enumerate(P):
+        x, y = int(round(x)), int(round(y))
+        if 0 <= x < 16 and 0 <= y < 16: t.met(x, y, c, n + 2)
+        if 0 <= x < 16 and 0 <= y + 1 < 16: t.met(x, y + 1, c, n)
+        if epines and i % 5 == 2 and 0 <= x + 1 < 16 and 0 <= y - 1 < 16: t.met(x + 1, y - 1, "creme", 4)
+
+
+def ro_mur(k):
+    """Le mur du palais : marbre rose, lierre, fenêtre, ou des ronces qui l'ont mangé."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            j = y % 5 == 4 or (x + (y // 5) * 4) % 8 == 7
+            t.met(x, y, "corail", 2 if j else 3 if (x * 3 + y) % 11 else 4)
+    t.rect(0, 0, 15, 0, "creme", 5); t.rect(0, 1, 15, 1, "creme", 3); t.rect(0, 15, 15, 15, "corail", 0)
+    if k == 1:
+        t.rect(4, 3, 11, 13, "or", 2); t.rect(5, 4, 10, 13, "violet", 1); t.rect(5, 4, 7, 7, "violet", 3); t.rect(7, 4, 8, 13, "or", 3); t.rect(5, 8, 10, 8, "or", 3); t.met(4, 3, "corail", 3); t.met(11, 3, "corail", 3)
+    if k == 2:
+        ro_tige(t, [(x, 6 + 3 * math.sin(x * .6)) for x in range(16)]); ro_tige(t, [(x, 12 + 2 * math.sin(x * .5 + 2)) for x in range(16)], n=1)
+        for (x, y) in ((4, 8), (11, 4)): t.rect(x, y, x + 2, y + 2, "rouge", 3); t.met(x + 1, y + 1, "rouge", 5); t.met(x, y, "rouge", 4)
+    return t
+
+
+def ro_mur_dessus():
+    t = Tuile(); t.rect(0, 0, 15, 15, "feuille", 0)
+    for k in range(3): ro_tige(t, [(x, 3 + k * 5 + 2 * math.sin(x * .7 + k * 2)) for x in range(16)], n=0)
+    t.met(6, 5, "rouge", 2); t.met(12, 11, "rouge", 2)
+    return t
+
+
+RO_C = (("rouge", (1, 3, 4, 5)), ("fleur_jaune", (0, 0, 1, 2)), ("bleu", (1, 2, 3, 4)))
+
+
+def ro_fleur(t, cx, cy, r, g):
+    c, (s, m, l, b) = RO_C[g]
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** .5
+            if d <= r: t.met(x, y, c, b if d < r * .28 else m if int(d * 1.6 + math.atan2(y - cy, x - cx)) % 2 else l)
+            elif d <= r + .8: t.met(x, y, c, s)
+
+
+def ro_ronce(fermee, g):
+    """Des ronces d'une couleur : fermées (on ne passe pas) ou rentrées dans le sol."""
+    t = ro_marbre(); c, (s, m, l, b) = RO_C[g]
+    if fermee:
+        t.rect(0, 14, 15, 15, "corail", 1)
+        for k in range(3): ro_tige(t, [(u * 15 / 23, 3 + k * 4.6 + 2.6 * math.sin(u * .5 + k * 2.1)) for u in range(24)], "feuille", 1)
+        for k in range(2): ro_tige(t, [(4 + k * 7 + 2 * math.sin(v * .5 + k), v) for v in range(15)], "feuille", 2, False)
+        for (x, y) in ((4, 4), (11, 6), (6, 11)): ro_fleur(t, x, y, 2.3, g)
+        for k in range(g + 1): t.met(13, 12 - k * 2, "marbre", 4); t.met(14, 12 - k * 2, "marbre", 4)
+    else:
+        for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13), (8, 8)): t.met(x, y, "feuille", 3); t.met(x, y + 1 if y < 15 else y, "feuille", 1)
+        for (x, y) in ((5, 5), (10, 10), (11, 4), (4, 11)): t.met(x, y, c, m); t.met(x + 1, y, c, l)
+        for k in range(g + 1): t.rect(8 - g * 2 + k * 4 - 1, 7, 8 - g * 2 + k * 4, 8, c, m)
+    return t
+
+
+def ro_rose(o, f):
+    """Une grande rose en pot : ses pétales ouvrent leur couleur, le ruban du pot referme la sienne."""
+    t = ro_marbre(); t.rect(3, 15, 13, 15, "corail", 1); c, (s, m, l, b) = RO_C[f]
+    for y in range(10, 16):
+        w = 5 - (y - 10) // 3
+        for x in range(8 - w, 8 + w): t.met(x, y, c, b if y == 10 else l if x < 6 else m if x < 10 else s)
+    for k in range(f + 1): t.rect(8 - f * 2 + k * 4 - 1, 12, 8 - f * 2 + k * 4, 13, "marbre", 4)
+    t.rect(7, 8, 8, 10, "feuille", 3); t.rect(3, 9, 5, 9, "feuille", 4); t.rect(10, 8, 12, 8, "feuille", 4)
+    ro_fleur(t, 7.5, 4.4, 4.3, o)
+    return t
+
+
+def ro_ombre(t, x0, x1, y=14): t.rect(x0, y, x1, y, "violet", 1)
+
+
+def ro_rosier(fond):
+    t = fond.copie(); ro_ombre(t, 2, 13)
+    for y in range(2, 14):
+        for x in range(1, 15):
+            if ((x - 7.5) / 6.4) ** 2 + ((y - 8) / 5.8) ** 2 < 1: t.met(x, y, "feuille", 4 if (x * 5 + y * 3) % 7 == 0 else 2 if x + y > 17 else 3)
+    for (x, y) in ((4, 5), (9, 4), (11, 9), (6, 10)): t.rect(x, y, x + 2, y + 1, "rouge", 3); t.met(x + 1, y, "rouge", 5); t.met(x + 1, y + 2, "rouge", 2)
+    return t
+
+
+def ro_buis(fond):
+    """Un buis taillé en boule, sur son pied."""
+    t = fond.copie(); ro_ombre(t, 4, 12, 15)
+    t.rect(7, 11, 8, 15, "bois", 2)
+    for y in range(0, 12):
+        for x in range(2, 14):
+            d = (x - 7.5) ** 2 + (y - 5.8) ** 2
+            if d < 33: t.met(x, y, "feuille", 5 if d < 9 and x + y < 12 else 4 if x + y < 13 else 3 if x + y < 17 else 2)
+    return t
+
+
+def ro_statue(fond):
+    t = fond.copie(); ro_ombre(t, 3, 13, 15)
+    t.rect(3, 12, 12, 15, "marbre", 2); t.rect(3, 12, 12, 12, "marbre", 4); t.rect(12, 13, 12, 15, "marbre", 0)
+    for y in range(4, 12): w = 2 + (y - 4) // 3; t.rect(8 - w, y, 7 + w, y, "marbre", 3); t.met(8 - w, y, "marbre", 4); t.met(7 + w, y, "marbre", 1)
+    for y in range(0, 5):
+        for x in range(5, 11):
+            if (x - 7.5) ** 2 + (y - 2) ** 2 < 6: t.met(x, y, "marbre", 4 if x < 8 else 2)
+    ro_tige(t, [(4 + u * .55, 13 - u * .8 + math.sin(u)) for u in range(13)], n=1)
+    return t
+
+
+def ro_lampe(fond):
+    t = fond.copie(); ro_ombre(t, 4, 11, 15)
+    t.rect(7, 5, 8, 14, "or", 2); t.rect(7, 5, 7, 14, "or", 3); t.rect(5, 14, 10, 15, "or", 2); t.rect(2, 6, 13, 6, "or", 3)
+    for x in (2, 7, 12): t.rect(x, 3 - (x == 7) * 2, x + 1, 5, "creme", 5); t.met(x, 2 - (x == 7) * 2, "flamme", 3); t.met(x + 1, 2 - (x == 7) * 2 if x != 7 else 0, "flamme", 4)
+    return t
+
+
+def ro_lit(fond):
+    """Un dormeur, sous une couverture de pétales."""
+    t = fond.copie(); ro_ombre(t, 1, 14, 15)
+    t.rect(1, 3, 14, 14, "or", 2); t.rect(2, 2, 13, 13, "creme", 5); t.rect(2, 6, 13, 13, "violet", 3); t.rect(2, 6, 13, 6, "violet", 5); t.rect(1, 1, 14, 2, "or", 3)
+    t.rect(6, 3, 9, 5, "gres", 4); t.rect(5, 2, 10, 3, "bois", 3); t.met(7, 5, "gres", 2); t.met(6, 4, "gres", 1); t.met(9, 4, "gres", 1)
+    for (x, y) in ((4, 9), (10, 8), (7, 11), (12, 11)): t.met(x, y, "fleur_rose", 2); t.met(x + 1, y, "fleur_rose", 1)
+    return t
+
+
+def ro_table(fond):
+    t = fond.copie(); ro_ombre(t, 1, 14, 15)
+    t.rect(1, 5, 14, 11, "creme", 5); t.rect(1, 10, 14, 13, "creme", 3); t.rect(1, 5, 14, 5, "marbre", 4)
+    for x in (2, 6, 10, 13): t.met(x, 13, "creme", 2); t.met(x, 12, "creme", 2)
+    t.rect(3, 6, 5, 7, "or", 3); t.rect(9, 6, 12, 8, "marbre", 2); t.rect(10, 6, 11, 7, "rouge", 4); t.rect(7, 3, 7, 6, "or", 4)
+    return t
+
+
+def ro_coffret(fond):
+    """Un mannequin de couture, un ruban autour du cou."""
+    t = fond.copie(); ro_ombre(t, 4, 12, 15)
+    t.rect(7, 11, 8, 14, "bois", 2); t.rect(4, 14, 11, 15, "bois", 3)
+    for y in range(2, 12):
+        w = 4 if y in (3, 4, 5) else 3 if y in (6, 7) else 4 if y > 7 else 2
+        t.rect(8 - w, y, 7 + w, y, "toile", 3); t.met(8 - w, y, "toile", 2); t.met(7 + w, y, "toile", 0)
+    t.rect(6, 2, 9, 2, "or", 3); t.rect(8, 3, 8, 9, "rouge", 3); t.met(9, 5, "rouge", 4)
+    return t
+
+
+def ro_armure(fond):
+    t = fond.copie(); ro_ombre(t, 3, 12, 15)
+    t.rect(5, 1, 10, 5, "marbre", 2); t.rect(5, 1, 6, 5, "marbre", 4); t.rect(6, 3, 9, 3, "noir", 0); t.rect(7, 0, 8, 0, "rouge", 4)
+    t.rect(3, 6, 12, 10, "marbre", 1); t.rect(4, 6, 6, 10, "marbre", 3); t.rect(7, 6, 8, 10, "or", 2); t.rect(4, 11, 6, 14, "marbre", 2); t.rect(9, 11, 11, 14, "marbre", 0); t.rect(13, 1, 13, 14, "bois", 3); t.rect(12, 0, 14, 2, "marbre", 3)
+    return t
+
+
+def ro_tapisserie(fond):
+    t = fond.copie(); ro_ombre(t, 1, 14, 15)
+    t.rect(0, 0, 15, 1, "or", 3); t.rect(1, 2, 14, 13, "bleu", 1); t.rect(2, 3, 13, 12, "bleu", 2)
+    t.rect(6, 4, 9, 7, "or", 3); t.rect(6, 3, 6, 4, "or", 4); t.rect(9, 3, 9, 4, "or", 4)
+    ro_tige(t, [(2 + u * .9, 10 + 1.6 * math.sin(u * .8)) for u in range(13)], n=2)
+    for x in range(1, 15, 2): t.met(x, 14, "or", 2)
+    return t
+
+
+def ro_grand_rosier(fond):
+    """Un des quatre grands rosiers, en bouton."""
+    t = fond.copie(); ro_ombre(t, 1, 14, 15)
+    for x0, s in ((7, 0), (8, 1)): ro_tige(t, [(x0 + (1 if s else -1) * 3 * math.sin(v * .3), 14 - v) for v in range(11)], n=1)
+    for y in range(0, 10):
+        for x in range(3, 13):
+            d = ((x - 7.5) / 4.4) ** 2 + ((y - 4.6) / 4.8) ** 2
+            if d < 1: t.met(x, y, "fleur_rose", 2 if d < .22 else 0 if int(d * 6 + math.atan2(y - 4.6, x - 7.5)) % 2 else 1)
+    t.rect(4, 9, 11, 9, "feuille", 4); t.met(3, 8, "feuille", 4); t.met(12, 8, "feuille", 4)
+    return t
+
+
+def ro_panneau(fond):
+    t = fond.copie(); ro_ombre(t, 5, 10, 15)
+    t.rect(7, 9, 8, 15, "or", 1); t.rect(1, 2, 14, 9, "or", 2); t.rect(2, 3, 13, 8, "creme", 5)
+    for y in (4, 6): t.rect(4, y, 11, y, "corail", 1)
+    return t
+
+
+def ro_maison(fond):
+    t = fond.copie(); ro_ombre(t, 1, 14, 15)
+    t.rect(2, 7, 13, 14, "creme", 4); t.rect(2, 7, 13, 7, "bois", 2); t.rect(2, 7, 2, 14, "bois", 2); t.rect(13, 7, 13, 14, "bois", 2); t.rect(2, 11, 13, 11, "bois", 2)
+    t.rect(4, 8, 5, 10, "flamme", 3); t.rect(10, 8, 11, 10, "flamme", 3); t.rect(7, 10, 8, 14, "bois", 3); t.met(8, 12, "or", 4)
+    for y in range(8):
+        a = max(0, 6 - y)
+        for x in range(a, 16 - a): t.met(x, y, "corail", 3 if (x + y * 3) % 5 else 1)
+    ro_tige(t, [(13 + math.sin(v * .8), 14 - v) for v in range(7)], n=2); t.met(12, 9, "rouge", 4); t.met(14, 12, "rouge", 4)
+    return t
+
+
+def ro_petales(fond):
+    t = fond.copie()
+    for (x, y, c) in ((3, 3, 2), (10, 5, 1), (6, 9, 2), (13, 12, 1), (2, 13, 1), (9, 14, 2)): t.met(x, y, "fleur_rose", c); t.met(x + 1, y, "fleur_rose", c - 1); t.met(x, y + 1, "fleur_rose", 0)
+    return t
+
+
+RO_DALLE = ("PETALES", "ROSIER", "BUIS", "STATUE", "LAMPE", "LIT", "TABLE", "MANNEQUIN", "ARMURE", "TAPISSERIE", "GRAND_ROSIER", "VIOLET", "PANNEAU")
+
+
+def tuiles_ronce(tuiles):
+    S, P = ro_herbe(0), ro_marbre()
+    tuiles.update({"RO_SOL_1": S, "RO_SOL_2": ro_herbe(1), "RO_CHEMIN": ro_allee(), "RO_DALLE": P, "RO_VIDE_1": ro_vide(0), "RO_VIDE_2": ro_vide(1), "RO_BORD": ro_bord(), "RO_PONT": ro_pont(), "RO_MAISON": ro_maison(S),
+                   "RO_MUR_1": ro_mur(0), "RO_MUR_2": ro_mur(1), "RO_MUR_3": ro_mur(2), "RO_MUR_DESSUS": ro_mur_dessus()})
+    for g in range(3): tuiles["RO_HAUT_%d" % (g + 1)] = ro_ronce(True, g); tuiles["RO_BAS_%d" % (g + 1)] = ro_ronce(False, g)
+    for o in range(3):
+        for f in range(3):
+            if o != f: tuiles["RO_ROSE_%d%d" % (o + 1, f + 1)] = ro_rose(o, f)
+    F = dict(PETALES=ro_petales, ROSIER=ro_rosier, BUIS=ro_buis, STATUE=ro_statue, LAMPE=ro_lampe, LIT=ro_lit, TABLE=ro_table, MANNEQUIN=ro_coffret, ARMURE=ro_armure, TAPISSERIE=ro_tapisserie, GRAND_ROSIER=ro_grand_rosier, PANNEAU=ro_panneau,
+             VIOLET=lambda b: sur_sol(tuiles["D_VIOLET"], d_sol(0), b))
+    for n in RO_DALLE: tuiles["RO_" + n] = F[n](S); tuiles["RO_%s_M" % n] = F[n](P)
+    ponts_derives(tuiles, "RO_PONT")
+
+
+NOMS += ["RO_" + n for n in ("SOL_1 SOL_2 CHEMIN DALLE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD MAISON HAUT_1 HAUT_2 HAUT_3 BAS_1 BAS_2 BAS_3 ROSE_12 ROSE_13 ROSE_21 ROSE_23 ROSE_31 ROSE_32 MUR_1 MUR_2 MUR_3 MUR_DESSUS").split()]
+NOMS += ["RO_" + n for n in RO_DALLE] + ["RO_%s_M" % n for n in RO_DALLE]
+NOMS += ["RO_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
 def main():
@@ -8062,6 +8336,7 @@ def main():
     tuiles_mine(tuiles)                          # v0.47 : Profonde-Veine
     tuiles_bambou(tuiles)                        # v0.48 : les Monts des Bambous
     tuiles_echo(tuiles)                          # v0.49 : le Vallon des Échos
+    tuiles_ronce(tuiles)                         # v0.50 : le Royaume des Ronces
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

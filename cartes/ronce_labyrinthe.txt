@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 7 — Le Labyrinthe de buis : 7. Le Labyrinthe de buis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Labyrinthe de buis ; 15 ; 21
+# sculptée (outils/sculpter.py) : etoile ; jardin, haies
+lieu: Royaume des Ronces — Le Labyrinthe de buis
+theme ronce
+teinte 90 99 100
+ambiance petales
+au_chargement ro_labyrinthe_ev
+entree allee 1 11 droite
+sortie 0 10 ronce_allee labyrinthe
+sortie 0 11 ronce_allee labyrinthe
+entree rosier_rouge 28 11 gauche
+sortie 29 10 ronce_rosier_rouge labyrinthe
+sortie 29 11 ronce_rosier_rouge labyrinthe
+entree cour_statues 15 1 bas
+sortie 14 0 ronce_cour_statues labyrinthe
+sortie 15 0 ronce_cour_statues labyrinthe
+si roc_roroc tuile 14 1 :
+si roc_roroc tuile 14 2 :
+si roc_roroc tuile 15 1 :
+si roc_roroc tuile 15 2 :
+roc roroc 15 7 ro_roroc_ev ro_roroc_fini
+si roc_roroc tuile 15 7 ,
+rencontre 8 14 ro_guepes
+rencontre 22 13 ro_mix
+panneau 9 7 ro_buis_lapin
+
+== grille
+##############,,##############
+##############################
+##################,###########
+##############::,,,,,#########
+############,,::,,,.,#########
+############,,::,.,,,#########
+########,,,#,,::,,,,,#########
+########,a,#,,:v,,,,,#########
+##,#####,,,fa,::,,,,#######,,#
+##,###f,,,faf,::,,,,#######,,#
+,,,#,,,,,,,,,,,,,,,,#######,,,
+,::::..,r,,aa,a,,aaaaa#####,::
+###::::::::::::::::::::::::::#
+###,faf,,,faf,aaaaaaa,,,a,,###
+###,afa,,,afa,,,,,,,,,,,,#####
+###,,,,,,,######,aaaaaaaa#####
+#################,,,,,,,,#####
+###################aaa,,######
+##############################
+##############################
+##############################
+##############################

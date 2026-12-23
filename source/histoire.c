@@ -1,127 +1,137 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
 #include "histoire.h"
 #include "fichiers.h"
-#include <stdio.h>
 #include "gen/textes.h"
 
-// v0.40.1 : les tableaux grandissent selon les besoins. Avec 2048 scènes et 4096 répliques
-// au maximum (taille fixe), le chapitre 3 a fait dépasser les limites : les derniers fichiers
-// chargés (dont le prologue) étaient perdus, d'où « Scène introuvable » puis un plantage.
+// v0.50 : les textes ne restent plus en mémoire (850 Ko avec le chapitre 4 : la console n'avait plus de
+// place, et les cinématiques ne s'affichaient plus). Au démarrage, on note seulement où commence chaque
+// scène ; elle est lue dans NitroFS quand on en a besoin. Les quatre dernières scènes restent prêtes.
 
-typedef struct {
-    const char *id;
-    int debut, nb;
-} Scene;
+typedef struct { unsigned hache, pos; unsigned short taille; unsigned char fichier; } Scene;
 
 static Scene *scenes;
 static int nb_scenes, cap_scenes;
-static Replique *repliques;
-static int nb_repliques, cap_repliques;
 
-static bool grandir(void **tab, int *cap, int voulu, size_t taille)
-{
-    if (voulu <= *cap) return true;
-    int n = *cap ? *cap * 2 : 1024;
-    while (n < voulu) n *= 2;
-    void *t = realloc(*tab, (size_t)n * taille);
-    if (!t) return false;
-    *tab = t;
-    *cap = n;
-    return true;
-}
+#define PRETES 4
+static struct { unsigned hache; char *texte; Replique *r; int nb; unsigned age; } pretes[PRETES];
+static unsigned horloge;
+
 static const Replique replique_manquante = {
     "ERREUR", "Scène introuvable dans le fichier d'histoire.", ""
 };
 
-static void analyser(char *p);
+unsigned texte_hache(const char *s, int n)
+{
+    unsigned h = 2166136261u;
+    for (int i = 0; n < 0 ? s[i] != 0 : i < n; i++) h = (h ^ (unsigned char)s[i]) * 16777619u;
+    return h;
+}
+
+// Parcourt les blocs « == nom » d'un texte : renvoie le suivant (ou NULL), son nom et la fin de son bloc.
+const char *texte_bloc(const char *p, const char **nom, int *l, const char **fin)
+{
+    while (*p && !(p[0] == '=' && p[1] == '=')) { const char *n = strchr(p, '\n'); p = n ? n + 1 : p + strlen(p); }
+    if (!*p) return NULL;
+    const char *q = p + 2, *e = strchr(q, '\n');
+    if (!e) e = q + strlen(q);
+    while (*q == ' ') q++;
+    const char *f = e;
+    while (f > q && (f[-1] == ' ' || f[-1] == '\t' || f[-1] == '\r')) f--;
+    *nom = q; *l = f - q;
+    e = *e ? e + 1 : e;
+    while (*e && !(e[0] == '=' && e[1] == '=')) { const char *n = strchr(e, '\n'); e = n ? n + 1 : e + strlen(e); }
+    *fin = e;
+    return p;
+}
+
+static void chemin_de(char *c, int n, int f) { snprintf(c, n, "nitro:/histoire/%s.txt", textes_histoire[f].nom); }
 
 void histoire_charger(void)
 {
-    // Chaque fichier d'histoire est copié (le texte d'origine reste intact dans
-    // la ROM) puis la copie est découpée en lignes.
-    // v0.20 : les fichiers sont lus dans NitroFS (nitro:/histoire/*.txt)
-    for (int f = 0; f < textes_histoire_nb; f++) {
-        char chemin[96];
-        snprintf(chemin, sizeof(chemin), "nitro:/histoire/%s.txt", textes_histoire[f].nom);
-        char *copie = fichier_lire(chemin, NULL);
-        if (copie)
-            analyser(copie);
+    char chemin[96];
+    cap_scenes = 4096;
+    scenes = malloc(cap_scenes * sizeof(Scene));
+    for (int f = 0; f < textes_histoire_nb && scenes; f++) {
+        chemin_de(chemin, sizeof(chemin), f);
+        char *t = fichier_lire(chemin, NULL);
+        if (!t) continue;
+        const char *p = t, *nom, *fin; int l;
+        while ((p = texte_bloc(p, &nom, &l, &fin))) {
+            if (nb_scenes == cap_scenes) {
+                Scene *g = realloc(scenes, (cap_scenes + 1024) * sizeof(Scene));
+                if (!g) break;
+                scenes = g; cap_scenes += 1024;
+            }
+            scenes[nb_scenes++] = (Scene){ texte_hache(nom, l), (unsigned)(p - t), (unsigned short)(fin - p), (unsigned char)f };
+            p = fin;
+        }
+        free(t);
     }
 }
 
-static void analyser(char *p)
+// Découpe le bloc (« == nom » compris) en répliques ; le texte lui-même n'est jamais modifié.
+static int analyser(char *p, Replique *r, int max)
 {
-    // Saute un éventuel BOM UTF-8
-    if ((unsigned char)p[0] == 0xEF && (unsigned char)p[1] == 0xBB
-        && (unsigned char)p[2] == 0xBF)
-        p += 3;
-
-    int courante = -1;           // indice (le tableau peut être déplacé par realloc)
+    int nb = 0;
     while (*p) {
-        char *ligne = p;
-        char *fin = strchr(p, '\n');
-        if (fin) { *fin = 0; p = fin + 1; } else { p += strlen(p); }
+        char *ligne = p, *fin = strchr(p, '\n');
+        if (fin) { *fin = 0; p = fin + 1; } else p += strlen(p);
         size_t l = strlen(ligne);
         if (l && ligne[l - 1] == '\r') ligne[--l] = 0;
-
-        if (l == 0 || ligne[0] == '#')
-            continue;
-
-        if (ligne[0] == '=' && ligne[1] == '=') {
-            char *id = ligne + 2;
-            while (*id == ' ') id++;
-            char *f = id + strlen(id);
-            while (f > id && (f[-1] == ' ' || f[-1] == '\t')) *--f = 0;
-            if (grandir((void **)&scenes, &cap_scenes, nb_scenes + 1, sizeof(Scene))) {
-                courante = nb_scenes++;
-                scenes[courante].id = id;
-                scenes[courante].debut = nb_repliques;
-                scenes[courante].nb = 0;
-            }
-            continue;
-        }
-
-        if (ligne[0] == '[' && courante >= 0
-            && grandir((void **)&repliques, &cap_repliques, nb_repliques + 1, sizeof(Replique))) {
-            char *ferme = strchr(ligne, ']');
-            if (!ferme) continue;
+        if (ligne[0] != '[') continue;
+        char *ferme = strchr(ligne, ']');
+        if (!ferme) continue;
+        if (r && nb < max) {
             *ferme = 0;
-            char *texte = ferme + 1;
-            if (*texte == ' ') texte++; // l'espace séparateur après ]
-            repliques[nb_repliques].nom = ligne + 1;
-            // [Nom|expression] : l'expression du visage est facultative
-            char *barre = strchr(ligne + 1, '|');
-            repliques[nb_repliques].expression = "";
-            if (barre) {
-                *barre = 0;
-                repliques[nb_repliques].expression = barre + 1;
-            }
-            repliques[nb_repliques].texte = texte;
-            nb_repliques++;
-            scenes[courante].nb++;
+            char *barre = strchr(ligne + 1, '|');           // [Nom|expression] : l'expression du visage est facultative
+            if (barre) *barre = 0;
+            r[nb].nom = ligne + 1;
+            r[nb].expression = barre ? barre + 1 : "";
+            r[nb].texte = ferme[1] == ' ' ? ferme + 2 : ferme + 1;
         }
+        nb++;
     }
+    return nb;
+}
+
+int histoire_scene(const char *id, const Replique **out)
+{
+    unsigned h = texte_hache(id, -1);
+    horloge++;
+    int v = 0;
+    for (int i = 0; i < PRETES; i++) {
+        if (pretes[i].r && pretes[i].hache == h) { pretes[i].age = horloge; *out = pretes[i].r; return pretes[i].nb; }
+        if (pretes[i].age < pretes[v].age) v = i;
+    }
+    for (int i = 0; i < nb_scenes; i++) {
+        if (scenes[i].hache != h) continue;
+        int n = scenes[i].taille, lignes = 0;
+        char chemin[96], *t = malloc(n + 1);
+        if (!t) break;
+        chemin_de(chemin, sizeof(chemin), scenes[i].fichier);
+        if (!fichier_lire_morceau(chemin, scenes[i].pos, t, n)) { free(t); break; }
+        t[n] = 0;
+        for (char *c = t; c; c = strchr(c, '\n')) { while (*c == '\n') c++; lignes += *c == '['; }
+        Replique *r = lignes ? malloc(lignes * sizeof(Replique)) : NULL;
+        if (!r) { free(t); if (lignes) break; return 0; }
+        free(pretes[v].texte); free(pretes[v].r);
+        pretes[v].texte = t; pretes[v].r = r; pretes[v].hache = h; pretes[v].age = horloge;
+        pretes[v].nb = analyser(t, r, lignes);
+        if (pretes[v].nb > lignes) pretes[v].nb = lignes;
+        *out = r;
+        return pretes[v].nb;
+    }
+    *out = &replique_manquante;
+    return 1;
 }
 
 // Texte de la première réplique d'une scène, ou NULL si la scène n'existe pas
 const char *histoire_premiere_ligne(const char *id)
 {
-    for (int i = 0; i < nb_scenes; i++)
-        if (strcmp(scenes[i].id, id) == 0 && scenes[i].nb > 0)
-            return repliques[scenes[i].debut].texte;
-    return NULL;
-}
-
-int histoire_scene(const char *id, const Replique **out)
-{
-    for (int i = 0; i < nb_scenes; i++) {
-        if (strcmp(scenes[i].id, id) == 0) {
-            *out = &repliques[scenes[i].debut];
-            return scenes[i].nb;
-        }
-    }
-    *out = &replique_manquante;
-    return 1;
+    const Replique *r;
+    int n = histoire_scene(id, &r);
+    return n > 0 && r != &replique_manquante ? r[0].texte : NULL;
 }

@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 7 — La Chambre des pages : 20. La Chambre des pages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Chambre des pages ; 12 ; 15
+# sculptée (outils/sculpter.py) : (forme gardée) ; bosquet, étoile
+lieu: Royaume des Ronces — La Chambre des pages
+theme ronce
+teinte 100 94 93
+ambiance poussiere
+au_chargement ro_pages_ev
+entree galerie_portraits 1 8 droite
+sortie 0 7 ronce_galerie_portraits chambre_pages
+sortie 0 8 ronce_galerie_portraits chambre_pages
+panneau 8 6 ro_page_1
+panneau 12 6 ro_page_2
+panneau 16 6 ro_page_3
+coffre ro_c_pages 18 10 ro_coffre Brioche à la rose
+
+== grille
+########################
+########################
+################m{{#####
+#######m#####mmmmmmmm###
+####{{mmlmmlmlmmamWmW###
+###mlmmmmmmmmmmmmmmWm###
+###mmmmm{mmm{mmm{mamW###
+mmmmmlmmmmGmmmmmmmmWl###
+mmmmmmmmmmmmm{mmlmamWm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmm{mlmmmmm{{m{mcmm###
+#####mmmmm{mmmmmmmmm####
+########{mmmm{mmllm#####
+#########mlmmmmmmr######
+##########mmmmmmm#######
+########################

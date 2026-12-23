@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 7 — Le Jardin d'hiver : 22. Le Jardin d'hiver
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Le Jardin d'hiver ; 14 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; damier, étang
+lieu: Royaume des Ronces — Le Jardin d'hiver
+theme ronce
+teinte 100 92 100
+ambiance petales
+au_chargement ro_hiver_ev
+entree salle_armes 14 18 haut
+sortie 13 19 ronce_salle_armes jardin_hiver
+sortie 14 19 ronce_salle_armes jardin_hiver
+entree tour_horloge 1 10 droite
+sortie 0 9 ronce_tour_horloge jardin_hiver
+sortie 0 10 ronce_tour_horloge jardin_hiver
+entree balcon 26 10 gauche
+sortie 27 9 ronce_balcon jardin_hiver
+sortie 27 10 ronce_balcon jardin_hiver
+entree rosier_nuit 14 1 bas
+sortie 13 0 ronce_rosier_nuit jardin_hiver
+sortie 14 0 ronce_rosier_nuit jardin_hiver
+si brasero_rofeu tuile 13 1 :
+si brasero_rofeu tuile 13 2 :
+si brasero_rofeu tuile 14 1 :
+si brasero_rofeu tuile 14 2 :
+brasero rofeu 14 6 ro_rofeu_ev ro_rofeu_fini
+si brasero_rofeu tuile 14 6 ,
+rencontre 20 12 ro_roses
+rencontre 8 12 ro_mix
+
+== grille
+#############,,#############
+########,,##################
+#####,,,,,,,,##,,###########
+###m,m,m,m,f,::,,###########
+##m,m,m,m,m,,::,,,#####,####
+##,m,m,m,m,,f::,,###########
+##m,m,m,m,m,,:v,.,#####,####
+###m,m,m,.,,.::,,,,###,,,###
+####m,m,,S,,,::,,aa,,,aa,,,#
+,,,##m,m,,,,,,,,,,,aaa,,,,,,
+,:::::,,,,,,,,:::::::::::::,
+###,,::,,,,,,::Aaa,,,,,,,,,#
+###,,,::::::::,#,,a,,,,,,,,#
+##,,,,,,,,,:####,r,,,,,#####
+##,,,,,,,,r:####,,,,,.,#####
+##,,,,,,,,a:####,,,,,,######
+###,,,,,A,,:####,,,,########
+###,,,,,A,,:::,,,,##########
+###.,,,,,A,##::#############
+#############,,#############

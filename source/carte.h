@@ -33,7 +33,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LIVRES,                     // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
        THEME_MINE,                       // v0.47 : chapitre 4, monde 4, Profonde-Veine
        THEME_BAMBOU,                     // v0.48 : chapitre 4, monde 5, les Monts des Bambous
-       THEME_ECHO };                     // v0.49 : chapitre 4, monde 6, le Vallon des Échos
+       THEME_ECHO,                       // v0.49 : chapitre 4, monde 6, le Vallon des Échos
+       THEME_RONCE };                    // v0.50 : chapitre 4, monde 7, le Royaume des Ronces
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;

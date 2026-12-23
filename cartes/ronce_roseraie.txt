@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 7 — La Vieille Roseraie : 5. La Vieille Roseraie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Vieille Roseraie ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; damier, lampions
+lieu: Royaume des Ronces — La Vieille Roseraie
+theme ronce
+teinte 99 98 100
+ambiance petales
+au_chargement ro_roseraie_ev
+entree relais 13 16 haut
+sortie 12 17 ronce_relais roseraie
+sortie 13 17 ronce_relais roseraie
+coffre ro_c_roseraie 18 10 ro_coffre Brioche à la rose
+panneau 13 8 ro_rose_sauvage
+rencontre 8 9 ro_guepes
+
+== grille
+##########################
+##########################
+#,,#######################
+#,.,,#####################
+##f,,.,######.,l,#########
+####..,.ar,,,,,,,,,#######
+#####,,,,,,,,,,,,,,,,#####
+#,,########,,,,l,,l,,l####
+#,,,,,m,,,m,,A:,,,,,,,,A##
+##,,,m,,,,,m,,:,,,,,,,,,a#
+####,,m,,,m,m,:l,,c,,l,A,#
+########,m,m,m:,,,,,######
+#.,,,###m,m,m,:###########
+#,,,,m,m,m,m,m:###########
+#,a,,,m,m,m,,,:###########
+##########,,,,:.##########
+##########,,,::,##########
+############,,############

@@ -1,0 +1,50 @@
+# Chapitre 4 — Monde 7 — La Galerie des portraits : 18. La Galerie des portraits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Galerie des portraits ; 15 ; 17
+# sculptée (outils/sculpter.py) : losange ; spirale, trois bassins
+lieu: Royaume des Ronces — La Galerie des portraits
+theme ronce
+teinte 93 100 94
+ambiance poussiere
+au_chargement ro_portraits_ev
+entree grand_escalier 15 16 haut
+sortie 14 17 ronce_grand_escalier galerie_portraits
+sortie 15 17 ronce_grand_escalier galerie_portraits
+entree atelier_couture 1 9 droite
+sortie 0 8 ronce_atelier_couture galerie_portraits
+sortie 0 9 ronce_atelier_couture galerie_portraits
+entree chambre_pages 28 9 gauche
+sortie 29 8 ronce_chambre_pages galerie_portraits
+sortie 29 9 ronce_chambre_pages galerie_portraits
+entree salle_armes 15 1 bas
+sortie 14 0 ronce_salle_armes galerie_portraits
+sortie 15 0 ronce_salle_armes galerie_portraits
+si provoc_ropv tuile 14 1 m
+si provoc_ropv tuile 14 2 m
+si provoc_ropv tuile 15 1 m
+si provoc_ropv tuile 15 2 m
+provoc ropv 15 5 ro_ropv_ev ro_ropv_fini
+si provoc_ropv tuile 15 5 ,
+panneau 9 6 ro_portrait_1
+panneau 21 6 ro_portrait_2
+rencontre 22 11 ro_mix
+
+== grille
+##############mm##############
+#mmmmmmlmrmrm#####mrmrmmmmmmm#
+#mmmmmmlmrmmmm##m#mmrmmmmmmmm#
+#mmm######mmmmmmmmmmm#####mmm#
+#mmm#####mmmmmmmmmmmm#####mmm#
+#mmm####mmmmmmmvmmmmmmm###mmm#
+###a##mamWmmmmmmmmmmmWmm##mmm#
+###mmmmmmmmlmmmmmmmmmmmmmmmmm#
+mmmmmlamammmmmmmmmm#####mmmmmm
+mmmmmmmmmmm###mmmmmm###mmmmmmm
+###mammmmammmm#mmmmmmmmmmmmmm#
+###mmammmmmmammmmmmmmmmm##mm##
+#mmam###ammmmmmmmm###mmm##mmm#
+#mmmm####mmmmmmmm#########mmm#
+#mmmm####mmmmmmmmm########mmm#
+#mmmammmmammmmmmm#mmmmmmmmmml#
+#lrmmmmmmmmmmmmm##mmmmmmmmmmm#
+##############mm##############

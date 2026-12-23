@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 7 — Les Cuisines : 15. Les Cuisines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Les Cuisines ; 13 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; verger, portique
+lieu: Royaume des Ronces — Les Cuisines
+theme ronce
+teinte 100 95 92
+ambiance poussiere
+au_chargement ro_cuisines_ev
+entree grand_escalier 24 8 gauche
+sortie 25 7 ronce_grand_escalier cuisines
+sortie 25 8 ronce_grand_escalier cuisines
+panneau 12 6 ro_cuisiniere_dort
+panneau 17 7 ro_gateau
+coffre ro_c_cuisines 7 9 ro_coffre Brioche à la rose
+
+== grille
+##########################
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmrmmrmmrmmrmlmmmlmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+######rmmrmmrmmrmmmm######
+######mmmmmmmmmmmWmr######
+#mmmmmrm{mmm{mmrmmmmmmm###
+#mmmmmmmmmmmmmmmm}m{mmmmmm
+#l#mmmmmmmrm}mmmmmmmmlmmmm
+#mm{mmmcmmmmm}mmmmmmmmmmm#
+#mmmm{mmmmmmmmmmmmmmmmmmm#
+#mmmmmmmlm}mmmm{mmmmmm}mm#
+#mmmmmmmmmmmmmm}}mmmmmm#m#
+#mmmmmmmmmmmmmmm##mmmmmrl#
+#mmmmmmmmmmmmmmmmmmmmmmmr#
+##########################

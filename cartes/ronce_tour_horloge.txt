@@ -1,0 +1,32 @@
+# Chapitre 4 — Monde 7 — La Tour de l'horloge : 23. La Tour de l'horloge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Tour de l'horloge ; 12 ; 15
+# sculptée (outils/sculpter.py) : escalier ; amphithéâtre, éboulis
+lieu: Royaume des Ronces — La Tour de l'horloge
+theme ronce
+teinte 100 100 100
+ambiance poussiere
+au_chargement ro_horloge_ev
+entree jardin_hiver 22 8 gauche
+sortie 23 7 ronce_jardin_hiver tour_horloge
+sortie 23 8 ronce_jardin_hiver tour_horloge
+panneau 12 6 ro_cadran
+coffre ro_c_horloge 7 9 ro_coffre Brioche à la rose
+
+== grille
+########################
+#rmmmmm#################
+#mmmmml#################
+#mmmrmmmrm##############
+#mmmmmmmmm##############
+###mmmrmrmmmmm##########
+###mlmmmmrmmWm#######mm#
+######mmmmmmmmmmr####mmm
+######mmmmmmmrmmm####mmm
+######mcmmmrrmaammaammm#
+######mmmrmmmamaamaamm##
+##############mammmammm#
+##############mmmmmmmmm#
+#################Gmmmmm#
+#################mmmlmm#
+########################

@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 7 — La Salle d'armes : 21. La Salle d'armes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Salle d'armes ; 14 ; 19
+# sculptée (outils/sculpter.py) : galerie ; étoile, bosquet
+lieu: Royaume des Ronces — La Salle d'armes
+theme ronce
+teinte 93 100 100
+ambiance poussiere
+au_chargement ro_armes_ev
+entree galerie_portraits 14 18 haut
+sortie 13 19 ronce_galerie_portraits salle_armes
+sortie 14 19 ronce_galerie_portraits salle_armes
+entree jardin_hiver 14 1 bas
+sortie 13 0 ronce_jardin_hiver salle_armes
+sortie 14 0 ronce_jardin_hiver salle_armes
+si ro_chevalier_vaincu tuile 13 1 m
+si ro_chevalier_vaincu tuile 13 2 m
+si ro_chevalier_vaincu tuile 14 1 m
+si ro_chevalier_vaincu tuile 14 2 m
+si_pas ro_chevalier_vaincu rencontre 14 9 ro_chevalier ro_apres_chevalier
+panneau 19 9 ro_rateliers
+
+== grille
+#############mm#############
+#mmmmmmmmmm######mmlmmmmmmm#
+#mmmmmmmmmmmm####mmmmmamlmm#
+#mmmmmmmmmmmmmmmmmmmmammmlm#
+#mmmmmmmmmmmmmmmmmmmlmmmlmm#
+#mmmmmm##############lmlmmm#
+#mmmmmm##############mammmm#
+#mmmmmm##############mmlmlm#
+#mmmmmm####lmmmml#mmmmlmmmm#
+#mmmmmm####mmmmmmmmGmmmmmmm#
+#mmmmmm####mmmmmmmmmmmmmmmm#
+#mmmmmm####mmGmmmml##mmmmmm#
+#mmmmmm#######mm#####mmmmmm#
+#mmmmmm#######mm#####mmmmmm#
+#mmmmmm#######ml#####mmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#lmmlmmmmmmmmmmm#mmmmmmmmmm#
+#mmlmrmmmmmmmmm##mmmmmmmmmm#
+#############mm#############

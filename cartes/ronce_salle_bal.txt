@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 7 — La Salle de bal : 16. La Salle de bal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Salle de bal ; 15 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; double cercle, spirale
+lieu: Royaume des Ronces — La Salle de bal
+theme ronce
+teinte 100 98 98
+ambiance poussiere
+au_chargement ro_bal_ev
+entree grand_escalier 1 10 droite
+sortie 0 9 ronce_grand_escalier salle_bal
+sortie 0 10 ronce_grand_escalier salle_bal
+entree rosier_bleu 15 1 bas
+sortie 14 0 ronce_rosier_bleu salle_bal
+sortie 15 0 ronce_rosier_bleu salle_bal
+si ombre_roomb tuile 14 1 m
+si ombre_roomb tuile 14 2 m
+si ombre_roomb tuile 15 1 m
+si ombre_roomb tuile 15 2 m
+ombre roomb 15 6 ro_roomb_ev ro_roomb_fini
+si ombre_roomb tuile 15 6 ,
+panneau 9 8 ro_danseurs
+panneau 21 8 ro_orchestre
+rencontre 21 13 ro_roses
+
+== grille
+##############mm##############
+#mmmrmmmmmmm####mm#mmmmmmlmmm#
+#mmmmmmmmmmmmm##m{mmmmmmmmmmm#
+#mmm##mmmrmm{mmmmmmmm##lml####
+#mmm##mmmmmmmmmmmmm{m{#mmm####
+#rlmmmmmmlmmmmmmmmmmmm##lmmmm#
+#mmmmrmmmmmmmmmvmmmmmm{mmmmmm#
+###mmmmmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmm{mmmmmmmmmmm}mmmmmmm#
+mmmmmWWWmmmmmmmm{mmmmmmmmm####
+mmmmWmmmmmWmmmammmammmmmmm####
+###mmaaaaammmmmmmmmmmmlmmmmmm#
+###mmammmammmmmmlamammmmmmmmr#
+#mWmammlmmammammmmmmmmmmmmmlm#
+#mWmmammmammmmmammmmmmmmmmmmm#
+#mmWmammmmmmmmmmammmmmmam{####
+#mmWWmmmmmWWmmammmmammmmm#####
+#mmmmWWWWWmmmmmmlmmmmmmmmmrmr#
+#mmmmmmmmmmmmmmmmmmmmmmlmmlrm#
+##############################

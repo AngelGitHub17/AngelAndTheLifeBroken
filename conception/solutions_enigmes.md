@@ -432,3 +432,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Les Quatre Tuyaux** : le deuxième plus grave est celui du **renard**.
 - **La Grande Conque** : l'air de l'École, 1-3-4-3-4-6.
 - **Épreuves** : Élina (Lac tambour), Léo (Défilé des murmures), Elior (Terrasse des vents).
+
+## Chapitre 4 — Monde 7 : le Royaume des Ronces (v0.50)
+- **Sachets de menthe** : parler à Nourrice Aubépine (ouest du village) ; l'Allée royale s'ouvre.
+- **Rosiers** : une solution possible ; les roses sont données par leur position (colonne, ligne).
+  - Le Rosier de l'Est : roses rouge sur pot jaune (4, 9), jaune sur pot rouge (10, 3), rouge sur pot jaune (16, 9)
+  - Le Rosier du Midi : roses jaune sur pot bleu (10, 15), bleue sur pot rouge (16, 9), rouge sur pot jaune (16, 3)
+  - Le Rosier du Couchant : roses jaune sur pot bleu (10, 15), bleue sur pot jaune (4, 9), rouge sur pot jaune (4, 3), jaune sur pot bleu (10, 9), bleue sur pot rouge (16, 3)
+  - Le Rosier de la Nuit : roses jaune sur pot bleu (10, 15), bleue sur pot jaune (4, 15), jaune sur pot bleu (16, 9), rouge sur pot bleu (16, 3)
+- **La Cour des statues** : il en reste **cinq**.
+- **L'Antichambre** (la tapisserie) : la reine aimait son peuple ; la lumière vira au violet ; elle ferma le palais ; les ronces fermèrent le reste ; elle s'endormit.
+- **Épreuves** : Soren (Labyrinthe), Noam (Salle de bal), Seth (Galerie des portraits), Léo (Jardin d'hiver).

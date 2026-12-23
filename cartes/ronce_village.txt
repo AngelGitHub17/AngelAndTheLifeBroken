@@ -1,0 +1,57 @@
+# Chapitre 4 — Monde 7 — Lisière : 2. Lisière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: Lisière ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; couronne, spirale
+lieu: Royaume des Ronces — Lisière
+theme ronce
+teinte 96 100 100
+ambiance petales
+au_chargement ro_village_ev
+entree porte 16 22 haut
+sortie 15 23 ronce_porte village
+sortie 16 23 ronce_porte village
+entree herboristerie 1 12 droite
+sortie 0 11 ronce_herboristerie village
+sortie 0 12 ronce_herboristerie village
+entree relais 30 12 gauche
+sortie 31 11 ronce_relais village
+sortie 31 12 ronce_relais village
+entree allee 16 1 bas
+sortie 15 0 ronce_allee village
+sortie 16 0 ronce_allee village
+si ro_menthe tuile 15 1 =
+si ro_menthe tuile 15 2 =
+si ro_menthe tuile 16 1 =
+si ro_menthe tuile 16 2 =
+examiner 25 15 ro_borne_ev
+entree borne 24 15 gauche
+pnj jardinier P_ANCIEN 15 9 bas parler ro_jardinier
+pnj pivoine P_ENFANT 11 14 droite parler ro_pivoine
+pnj valet P_HOMME 21 10 gauche parler ro_valet
+panneau 13 7 ro_fontaine
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,a,~~~~~~,~~,,,~~~~~~~~
+~~~~~,,,,,,,,~~=:,,,A,,,,,a~~~~~
+~~~~,,,,la,a,~,::,,,r,a,,,ar~~~~
+~~~~,a,,.,,,f,,,..,,,,,,,,,,~~~~
+~~~A,,,,I,,I,,,,,,,,I,,,,,,.A,~~
+~~~A,,,,,,,,,r,a,.,,,,,I,,,,,r~~
+~~~,,,a,,,,a,,,,,,.,f.,,,,,,a,~~
+~,,,,,,,l,,,,,,,,,,,,,,,f,,,,,~~
+~~,,,,,,,,,,,,,,,,,,,,,,..,,,,~~
+,=,,,,,a,,,,a,,,,,,,,,,f.f,,,,=,
+,=::::::::::::::::,:::::::::::=:
+~~~,,.,,r,,,,,A,:::::,,,::,,,,~~
+~~~,.,I,,,,,,,,A::,,r,,,::I,,~~~
+~~.,,,,,.,,,,,,A::,,,,,,:<,,~~~~
+~~,,.,,,,,,G,a,A::,,a,,,,,,,~~~~
+~~.,..,,I,,,,a,A::,,,,,,I,,,~~~~
+~~~,,,,,,,,,,,,A::,,I,,,,,,,,~~~
+~~~~,,,,AA,,,AA,::,,,,,,a,,.~~~~
+~~~~,,,,,,AAA,,,::,,,,,,,,,~~~~~
+~~~~,a,,,,,,,~,,::,,,~~~A~~~~~~~
+~~~~~~~~~~~~~~~,::,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

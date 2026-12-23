@@ -1,0 +1,403 @@
+# Chapitre 4 — monde 7 : le Royaume des Ronces (30 cartes)
+# Validé par DidiKaria : le monde (un palais endormi sous les roses), sa place, « ouvrir et refermer les ronces ».
+# De ses fiches : Elior est le Démon Protecteur, costumier, et il a du mal à faire confiance ; Angel est impulsif et
+#   parfois naïf ; Chaos et lui se chamaillent ; Soren déteste perdre et cache sa sensibilité ; Léo est le meilleur ami
+#   de Kaël ; Noam a de l'intuition ; Seth plaisante.
+# PROPOSITION : la reine Églantine, Lisière, ses habitants, les quatre rosiers, les rêves, toutes les paroles.
+# Jamais dit ici : la mort de Seth, l'arrivée de Karia, et tout ce que les fiches gardent secret.
+
+== ro_arrivee
+[] Un palais rose, avec beaucoup de tours. On ne voit presque plus les tours. On voit surtout les ronces.
+[] Elles montent jusqu'au ciel, elles fleurissent, et tout le vallon sent la rose.
+[Léo] Ça sent drôlement bon.
+== ro_arrivee_2
+[Seth] Oui. Très bon. Je vais m'asseoir une minute.
+[] Il s'assoit. Il ne se relève pas. Il ronfle.
+[Kaël] Seth ?
+[Élina] Il dort ! C'est le parfum. Il endort !
+[Chaos] Je m'en occupe.
+[Élina] Doucement !
+[Chaos] SETH. ON A MANGÉ TA PART.
+[Seth|surpris] QUOI ?
+== ro_bienvenue
+[] « Royaume des Ronces. Visites du palais tous les jours, de neuf heures à midi. » En dessous : « Il est midi moins cinq depuis l'été. »
+== ro_premier_rosier
+[] Un rosier sauvage. Il pousse pendant qu'on le regarde. C'est un peu gênant pour tout le monde.
+
+# --- Lisière ---------------------------------------------------------------------------------------------------
+== ro_village
+[] Lisière, le dernier village encore réveillé. Tout le monde bâille. Personne ne s'assoit.
+[Noam] Ils ont peur des chaises.
+== ro_jardinier
+[Vieux Jardinier] Au printemps, une petite lumière allait de bouton en bouton, et les roses s'ouvraient. C'était elle qui commençait la saison.
+[Vieux Jardinier] Elle est devenue violette. Depuis, les roses n'arrêtent plus de s'ouvrir. J'ai taillé, taillé… On ne taille pas une forêt avec un sécateur.
+== ro_pivoine
+[Petite Pivoine] Ma maman travaille au palais. Elle est rentrée prendre son panier, et les ronces ont fermé la porte. Elle a dit : « Je reviens tout de suite. »
+[] Élina s'accroupit, et elle lui promet quelque chose, tout bas.
+== ro_valet
+[Valet] Je suis sorti pour acheter des bougies. J'ai toujours les bougies.
+== ro_fontaine
+[] La statue d'une dame qui bâille. Le sculpteur était quelqu'un de très patient, ou de très fatigué.
+== ro_borne
+[] Une borne de marbre rose. Elle indique le palais, et, plus bas : « Attention au parfum. »
+== ro_herbo
+[] Des bocaux, des bouquets pendus la tête en bas, et une odeur de menthe à réveiller un mort.
+[] Un silence.
+[Léo] …À réveiller un ours. On dit « un ours ».
+== ro_aubepine
+[Nourrice Aubépine] Restez debout ! Voilà. Vous allez au palais ? Bien sûr que vous y allez, avec ces têtes-là.
+[Nourrice Aubépine] Quatre grands rosiers tiennent toute la ronceraie. Tant qu'ils restent en bouton, les autres montent la garde. Faites-les fleurir, et le reste se calmera.
+[Nourrice Aubépine] J'ai élevé la reine Églantine. Une enfant qui fermait sa porte à clé, et qui revenait vérifier. Deux fois.
+[] Elior relève la tête.
+== ro_aubepine_2
+[] (Vous obtenez des sachets de menthe. Avec eux, on peut entrer dans l'Allée royale.)
+[Nourrice Aubépine] Ça tient éveillé. Presque tout le temps. Ne vous asseyez pas, ne vous couchez pas, et ne comptez pas les moutons.
+== ro_aubepine_rappel
+[Nourrice Aubépine] D'abord le rosier de l'Est, et celui du Midi. Ensuite, le palais. Et si l'un de vous s'endort, laissez-le finir son rêve. On se réveille mieux.
+== ro_bocaux
+[] « Menthe. » « Menthe forte. » « Ne pas ouvrir. » Le dernier bocal est vide. On comprend le village.
+== ro_menthe_pot
+[] Un pot de menthe. Elle est si fraîche qu'il y a du givre dessus.
+== ro_relais
+[] Le Relais du Dormeur debout. Il n'y a pas une seule chaise. Les tables sont accrochées très haut.
+== ro_aubergiste_dort
+[] L'aubergiste dort derrière son comptoir. Dans son sommeil, il compte la monnaie. Il se trompe.
+== ro_menu
+[] « Café. Café au café. Soupe au café. » Et, en plus petit : « Brioche à la rose (à manger dehors). »
+== ro_client
+[Client] Je ne dors pas ! Je regardais l'intérieur de mes paupières.
+== ro_roseraie
+[] La Vieille Roseraie. Les premières roses du royaume. Elles, au moins, elles ne poussent pas plus vite que d'habitude.
+== ro_rose_sauvage
+[] Une églantine toute simple, cinq pétales. On a accroché une étiquette : « Pour la petite princesse. Ne pas mettre en vase. »
+
+# --- L'allée, le labyrinthe, le rosier de l'Est : Léo -----------------------------------------------------------
+== ro_allee
+[] L'Allée royale. Au nord, le pont-levis, et un mur d'épines grosses comme le bras.
+[Kaël] Personne ne s'assoit. Seth, donne-moi la main.
+[Seth] C'est humiliant.
+[Seth] …Ne lâche pas.
+== ro_carrefour
+[] « Est : le labyrinthe, et deux rosiers. Ouest : les écuries. Nord : le palais, quand il voudra bien. »
+== ro_labyrinthe
+[] Le Labyrinthe de buis. Au nord, un bloc violet bouche le passage. À l'est, on entend pousser quelque chose.
+[Kaël] À gauche, toujours à gauche.
+[Soren] À droite, toujours à droite.
+[Élina] J'ai demandé au buis en forme de lapin. C'est tout droit.
+== ro_buis_lapin
+[] Un buis taillé en lapin. Il a l'air de bien connaître le quartier.
+== ro_roroc_ok
+[] Soren pose la main sur la pierre, il attend, il frappe. Elle s'ouvre en deux, bien proprement.
+[Soren] Une seule fois. Je suis presque élégant.
+[Kaël] Presque.
+== ro_roroc_fini
+[] Deux moitiés de roche violette. Un escargot les a déjà adoptées.
+== ro_salle_1
+[] Le Rosier de l'Est. Des ronces ferment les passages. Des roses en pot attendent, dans les coins.
+[] (Touche une rose : ses pétales ouvrent toutes les ronces de leur couleur, et son pot referme celles de la sienne.)
+== ro_rosier_1
+[] Le premier grand rosier. Un seul bouton, haut comme un homme, fermé comme un poing.
+[Léo] On fait comment, pour… pour…
+[] Il bâille. Il s'appuie contre le rosier. Il dort debout, avec un sourire immense.
+[Kaël] Léo ! Léo, réveille-toi !
+[Élina] « Laissez-le finir son rêve. » C'est ce qu'elle a dit.
+[] Ils attendent. Le bouton s'ouvre, un pétale à la fois, exactement au rythme où Léo respire.
+== ro_rosier_1_fin
+[] Léo ouvre les yeux. Le grand rosier est en fleur.
+[Léo] J'étais en classe. C'était un jour normal. Il pleuvait. Il me grondait parce que j'avais fait brûler mon cahier.
+[Kaël] C'était bien ?
+[Léo] C'était super.
+[] Il s'essuie les yeux. Il garde le sourire. On peut faire les deux.
+== ro_deux
+[] Deux grands rosiers sont en fleur. Au nord de l'Allée royale, les épines se retirent du pont-levis, en grinçant.
+
+# --- La cour des statues, le rosier du Midi : Soren --------------------------------------------------------------
+== ro_statues
+[] La Cour des statues. Du lierre les tient par les épaules. L'une d'elles garde un bassin plein de roses.
+== ro_statue_roi
+[] Un vieux roi de marbre. « Il a régné quarante ans. Il s'est trompé souvent. Il s'est excusé à chaque fois. »
+== ro_statue_chien
+[] Un chien de marbre, le museau poli par des milliers de caresses. Élina en ajoute une.
+== ro_cinq_question
+[] La statue parle sans bouger les lèvres : « Douze roses flottaient dans mon bassin. Un enfant les a toutes cueillies, sauf cinq. Combien en reste-t-il ? »
+== ro_cinq_ok
+[Léo] Cinq ! « Toutes sauf cinq » ! Il en reste cinq !
+[Kaël] J'allais dire sept.
+[Léo|surpris] Attends. J'ai trouvé avant Kaël. J'AI TROUVÉ AVANT KAËL !
+[] La statue s'écarte, au nord. Elle a l'air contente pour lui.
+== ro_cinq_non
+[] La statue soupire, ce qui est rare pour une statue.
+[Élina] Relisez la phrase. Doucement. « Toutes, sauf cinq. »
+== ro_salle_2
+[] Le Rosier du Midi. Trois couleurs de ronces, maintenant. Elles s'écartent d'un côté, et se referment de l'autre.
+[Elior] Comme les gens.
+== ro_rosier_2
+[] Le deuxième grand rosier. Cette fois, tout le monde se tient les paupières.
+[Soren] Moi, je ne m'endormirai jamais. C'est une question de volont…
+[] Il dort.
+[Seth] C'était magnifique.
+== ro_rosier_2_fin
+[] Le bouton s'ouvre. Soren aussi, mais plus lentement.
+[Soren] J'avais gagné.
+[Kaël] Gagné quoi ?
+[Soren] Tout. J'étais le meilleur, partout. Il y avait une estrade, et une médaille grosse comme une assiette.
+[Kaël] Tu devais être content.
+[Soren] Il n'y avait personne à qui la montrer. Je t'ai cherché dans toute la salle, pour voir ta tête.
+[] Il se rend compte de ce qu'il vient de dire.
+[Soren] Pour voir ta tête DE PERDANT.
+[Kaël] Bien sûr.
+
+# --- Les écuries, la volière (facultatifs) ------------------------------------------------------------------------
+== ro_ecuries
+[] Les chevaux dorment debout. Eux, ils ne voient pas où est le problème.
+== ro_palefrenier
+[Palefrenier] Je les brosse trois fois par jour. Ça m'occupe, et ça leur fait faire de beaux rêves. Celui du fond galope.
+== ro_cheval
+[] Un cheval gris. Ses sabots bougent. Il est en train de gagner une course.
+== ro_voliere
+[] La Volière. La porte est ouverte depuis toujours. Les oiseaux restent parce qu'ils le veulent bien.
+== ro_oiseaux
+[] Trente oiseaux, la tête sous l'aile. L'un d'eux chante en dormant. Il a oublié la fin, alors il recommence.
+
+# --- Le palais : hall, cuisines, bal, rosier du Couchant : Angel --------------------------------------------------
+== ro_pontlevis
+[] Le Pont-levis. En dessous, un océan de ronces. On dirait qu'il respire.
+[Angel] Et si on passait par-dessus en…
+[Elior] Non.
+[Angel] Tu ne sais même pas ce que j'allais dire !
+[Elior] Est-ce que ça commençait par « sauter » ?
+[Angel] …Pas forcément.
+== ro_garde_pont
+[] Une armure monte la garde. À l'intérieur, quelqu'un ronfle, et ça résonne.
+== ro_hall
+[] Le Grand Escalier. Des dizaines de gens endormis, là où ils étaient. Un valet tient encore son plateau. Rien n'est tombé.
+[Kaël] Ils vont bien. Ils dorment, c'est tout.
+[Élina] Regardez. Les ronces font le tour. Elles n'ont touché personne.
+[Elior] Elles ne les attaquent pas. Elles les gardent.
+== ro_garde_hall
+[Garde endormi] Zzz… Halte… Qui va… Zzz… Passez…
+== ro_tapis_hall
+[] Une tapisserie. Un roi, une reine, et une petite fille cachée derrière le rideau. On ne voit que ses chaussures.
+== ro_cuisines
+[] Les Cuisines. Une sauce mijote depuis l'été. Elle a pris des responsabilités.
+== ro_cuisiniere_dort
+[Cuisinière] Zzz… Pivoine… Finis ton assiette… Zzz…
+[Élina] C'est elle. C'est la maman de Pivoine.
+[] Élina remonte la couverture. « Je reviens tout de suite », dit-elle.
+== ro_gateau
+[] Un gâteau à sept étages. Seth le regarde. Kaël regarde Seth. Le gâteau ne risque rien.
+== ro_bal
+[] La Salle de bal. Les danseurs se sont endormis par deux, l'un contre l'autre. Au nord, une forme d'ombre occupe toute la porte.
+[Noam] Elle danse. Laissez-moi finir le morceau avec elle.
+== ro_roomb_ok
+[] Noam tend la main à l'ombre. Un tour, deux tours, une révérence. Elle s'efface, très émue.
+[Léo] Tu sais DANSER ?
+[Noam] Oui.
+[Léo] Depuis QUAND ?
+[Noam] Oui.
+== ro_roomb_fini
+[] Un peu d'ombre par terre, en rond. On dirait des pas de valse.
+== ro_danseurs
+[] Deux danseurs endormis. Elle lui marche sur le pied. Il sourit.
+== ro_orchestre
+[] L'orchestre dort. Le violoniste tient encore sa note, dans sa tête. Ça se voit à ses sourcils.
+== ro_salle_3
+[] Le Rosier du Couchant. Cinq roses en pot. Certaines ont l'air de faire exactement le contraire des autres.
+[Chaos] Enfin une pièce qui me ressemble.
+== ro_rosier_3
+[] Le troisième grand rosier. Angel s'approche, très sûr de lui, trois sachets de menthe sous le nez.
+[Angel] Vous voyez ? Il suffit de resp…
+[] Il dort, la tête sur l'épaule d'Elior. Le bouton commence à s'ouvrir.
+[Chaos] Trois sachets. C'est un record.
+[] Un long moment passe. Elior ne bouge pas d'un pouce. Chaos fait semblant de ne pas veiller aussi.
+== ro_rosier_3_fin
+[] Le rosier est en fleur. Angel se redresse d'un coup.
+[Angel|surpris] Je n'ai pas dormi !
+[Chaos] Tu as parlé. Tu as dit : « Tout est réparé. »
+[Angel] …C'était ça, mon rêve. Tout était réparé. Je faisais le tour, je cherchais quelque chose à arranger. Et il n'y avait plus rien. Personne n'avait besoin de moi.
+[Elior] Et c'était un cauchemar ?
+[Angel] C'était un pique-nique. On m'avait gardé une place.
+[] Il a l'air encore étonné.
+[Chaos] Évidemment, qu'on t'avait gardé une place. Tu avais les sandwichs.
+
+# --- Les portraits, le couturier, les pages, les armes -------------------------------------------------------------
+== ro_portraits
+[] La Galerie des portraits. Tous les rois, toutes les reines. Au nord, une armure violette croise les bras.
+[Seth] Bonjour. C'est à toi, cette tête, ou on te l'a prêtée ?
+== ro_ropv_ok
+[] L'armure se met à trembler, elle lève un doigt, elle cherche ses mots. Elle s'en va les chercher plus loin.
+[Seth] J'ai encore la main.
+[Kaël] Tu ne t'es pas endormi.
+[Seth] Je n'allais pas rater ça.
+== ro_ropv_fini
+[] La place de l'armure est vide. On entend, très loin, une assez bonne réplique, mais il est trop tard.
+== ro_portrait_1
+[] « Reine Églantine, à neuf ans. » Elle ne sourit pas. Le peintre a noté, dans un coin : « Elle m'a demandé si la porte était fermée. »
+== ro_portrait_2
+[] « Reine Églantine, le jour du couronnement. » Derrière elle, toutes les fenêtres sont ouvertes. Elle les regarde du coin de l'œil.
+== ro_couturier
+[] Le Cabinet du couturier. Des rouleaux de soie, des mannequins, un dé à coudre en argent. Elior entre sur la pointe des pieds, comme dans une bibliothèque.
+== ro_couturier_dort
+[Couturier du roi] Zzz… Point avant… Point arrière… Pas de l'orange… Zzz…
+== ro_epingles
+[] Un coussin d'épingles en forme de hérisson. Il a l'air calme. Pour un hérisson de ce palais, c'est remarquable.
+== ro_robe
+[] Une robe bleue, sur un mannequin. Il manque un ourlet. L'aiguille est encore dedans.
+[] Elior regarde le couturier endormi. Il s'assoit. Il finit l'ourlet, en silence, avec le même point que l'autre.
+[Angel] Il ne saura jamais que c'était toi.
+[Elior] Il verra que c'est fini. C'est mieux.
+== ro_robe_encore
+[] La robe bleue. L'ourlet est parfait. Il faut vraiment savoir où regarder.
+== ro_pages
+[] La Chambre des pages. Trois lits, trois garçons, et une bataille de polochons arrêtée en plein vol. Il y a encore des plumes en l'air.
+== ro_page_1
+[] Il dort avec un polochon levé. Il allait gagner.
+== ro_page_2
+[] Il dort avec un polochon sur la figure. Il allait perdre.
+== ro_page_3
+[Page Florimond] Zzz… C'est pas moi… Zzz… C'est lui…
+[Léo] Je l'aime bien, lui.
+== ro_armes
+[] La Salle d'armes. Une grande armure se lève. Il n'y a personne dedans : seulement des ronces, qui se tiennent très droites.
+[Soren] Elle est à moi !
+[Kaël] Elle est à nous.
+[Soren] …C'est ce que je voulais dire.
+== ro_chevalier_vaincu
+[] Le Chevalier met un genou à terre. Il pose son épée, avec respect. Les ronces se dénouent, et l'armure redevient une armure.
+[] À l'intérieur du casque, on a gravé : « Pour garder la reine. »
+[Elior] Encore quelqu'un qui faisait de son mieux.
+== ro_rateliers
+[] Des épées de parade. Elles brillent beaucoup. Elles ne coupent pas le beurre.
+
+# --- Le jardin d'hiver, l'horloge, le balcon, le rosier de la Nuit : Elior ------------------------------------------
+== ro_hiver
+[] Le Jardin d'hiver. Une verrière, des palmiers, et une ronce givrée qui barre l'escalier du nord.
+[Léo] Un tout petit feu. Comme pour réchauffer les mains.
+== ro_rofeu_ok
+[] Léo souffle une flamme pas plus grosse qu'une bougie. La ronce frissonne, elle dégèle, et elle se pousse d'elle-même.
+[Léo] Elle avait froid, c'est tout !
+[Élina] Très bien, Léo.
+[] Léo devient plus rouge que son feu.
+== ro_rofeu_fini
+[] La ronce s'est roulée près du brasero, comme un chat.
+== ro_horloge
+[] La Tour de l'horloge. Les poids sont en bas. Les engrenages attendent. Tout le monde se met à parler plus bas.
+== ro_cadran
+[] Midi moins cinq. La grande aiguille tremble un peu. Elle voudrait bien.
+== ro_balcon
+[] Le Balcon de la reine. On voit tout le royaume, le village, et, très loin, une plaine grise où rien ne pousse.
+[Noam] C'est là-bas, après.
+== ro_vue
+[] Un rosier en pot, et une chaise. Une seule. Elle est tournée vers la porte, pas vers la vue.
+== ro_salle_4
+[] Le Rosier de la Nuit. Six roses, et presque plus de menthe.
+== ro_rosier_4
+[] Le dernier grand rosier. Il est noir, et il attend. Personne ne s'endort.
+[Kaël] C'est à qui, cette fois ?
+[] Tout le monde regarde Elior. Il est debout, bien droit, près de la porte.
+[Elior] Ça ne marchera pas. Je ne dors pas beaucoup. Je vérifie les fenêtres, je vérifie la porte. Et puis je recommence.
+[Léo] Toutes les nuits ?
+[Elior] Quelqu'un doit le faire.
+[] Silence. Puis Soren va se planter devant la fenêtre. Kaël, devant la porte. Noam se fond dans l'ombre du couloir. Élina s'assoit à côté, et Léo se couche carrément en travers du seuil.
+[Seth] Moi, je surveille Léo.
+[Chaos] Moi, je surveille tout le monde. J'adore ça.
+[Angel] Et je prends la première garde. Cinq minutes, Elior. On ne bougera pas.
+[] Elior les regarde, l'un après l'autre. Longtemps. Puis il s'assoit contre le rosier.
+[Elior] …Cinq minutes.
+== ro_rosier_4_fin
+[] Il dort une demi-heure. Personne ne le lui dira.
+[] Le rosier noir s'ouvre, et à l'intérieur, il est blanc.
+[Elior] Il ne s'est rien passé ?
+[Angel] Rien du tout.
+[Elior] J'ai rêvé que la porte était ouverte. Et que ça allait.
+[] Au nord, les dernières ronces s'écartent. Il ne reste que l'antichambre.
+
+# --- L'antichambre, la Chambre close -------------------------------------------------------------------------------
+== ro_anti
+[] L'Antichambre. Une porte sans poignée. À côté, une tapisserie dont les morceaux ont été recousus dans le désordre.
+== ro_dame_dort
+[Dame d'honneur] Zzz… Majesté… Vous l'avez déjà vérifiée… Zzz…
+== ro_tapisserie
+[] La tapisserie raconte une histoire. Quelqu'un l'a décousue, puis recousue, d'une main qui tremblait.
+[] (Touche une phrase, puis une autre, pour les échanger. « Relire » vérifie l'histoire.)
+== ro_conte
+[] La reine aimait tout son peuple.
+[] Un soir, une lumière vira au violet.
+[] Elle eut peur, et ferma le palais.
+[] Les ronces fermèrent tout le reste.
+[] Elle s'endormit sans savoir rouvrir.
+== ro_conte_fin
+[Élina] Ce n'est pas un sortilège contre elle. C'est elle. C'est elle qui a tout fermé.
+[Elior] Pour les protéger.
+[] La porte s'ouvre, d'une main. À l'intérieur, il fait noir.
+== ro_tapisserie_apres
+[] La tapisserie est dans le bon ordre. On a ajouté un dernier morceau, tout neuf : une fenêtre ouverte.
+== ro_coeur
+[] La Chambre close. Au milieu, un lit, et une cage de ronces. Dans la cage, une jeune reine dort, les poings serrés.
+[] Une lumière violette bat au-dessus d'elle, comme un cœur qui aurait couru.
+== ro_coeur_2
+[Elior] Majesté.
+[] Elle ne se réveille pas. Mais les ronces se tournent vers lui, toutes ensemble. Elles écoutent.
+[Elior] Je connais ça. On ferme une porte, parce qu'on aime quelqu'un. Puis on en ferme une autre. Et un jour, il n'y a plus de porte. On est tranquille, et tout le monde étouffe.
+[Elior] Protéger, ce n'est pas fermer. C'est rester à côté pendant que c'est ouvert.
+[] Il baisse son bouclier. Il fait un pas, les mains vides.
+[] La reine ouvre les doigts. Au-dessus d'elle, la lumière violette hurle, et toutes les ronces du palais se dressent d'un coup.
+[Kaël] Tous avec Elior !
+== ro_mere_vaincue
+[] La Mère des Ronces plie. Elle a une couronne, des épines, et plus personne à garder. Elle baisse la tête.
+[] Elior ramasse sa couronne, et il la lui remet, bien droite.
+[Elior] Vous avez bien travaillé. C'est fini. Vous pouvez dormir.
+[] Elle se défait en pétales. Il y en a jusqu'aux genoux.
+== ro_eclat
+[] La lumière est redevenue dorée. Elle va d'un bouton à l'autre, une dernière fois, puis elle vient dans la main d'Angel.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+[Kaël] Sept.
+[Soren] Il n'en reste qu'un.
+[] Derrière eux, quelqu'un bâille.
+
+# --- Le réveil, les jardins, la plaine ------------------------------------------------------------------------------
+== ro_reveil
+[] Midi moins quatre.
+[] La grande aiguille a bougé. Quelque part, un plateau tombe enfin. Une sauce brûle. Un polochon atteint sa cible.
+[] Et tout le palais se réveille en même temps, avec les cheveux de travers.
+== ro_reveil_2
+[Reine Églantine] J'ai rêvé que quelqu'un frappait à la porte. Très poliment.
+[] Elle voit la fenêtre grande ouverte. Elle fait un pas vers elle, par habitude. Elle s'arrête.
+[Reine Églantine] …Laissons-la comme ça. Il fait bon.
+== ro_r_reine
+[Reine Églantine] J'ai voulu les mettre à l'abri, et j'ai failli les perdre. Vous faites ce métier aussi, je crois. Comment faites-vous, la nuit ?
+[Elior] Je laisse les autres prendre un tour de garde. C'est récent.
+== ro_r_cuisiniere
+[Cuisinière] Pivoine ! Où est Pivoine ? J'avais dit « tout de suite » !
+[Élina] Elle vous attend à Lisière. Elle a grandi de deux centimètres. Elle voudra vous les montrer.
+== ro_r_couturier
+[Couturier du roi] C'est curieux. Je ne me souviens pas d'avoir fini cet ourlet. C'est du beau travail. Je me félicite.
+[] Elior ne dit rien. Il a l'air ravi.
+== ro_r_florimond
+[Page Florimond] J'AI GAGNÉ ! Vous avez vu ? Il a dormi, et moi, j'ai GAGNÉ !
+[] Le polochon d'en face n'est pas d'accord.
+== ro_r_garde
+[Garde endormi] Halte ! Qui va là ? …Ah, vous êtes déjà partis. Enfin, arrivés. Bon.
+== ro_r_aubepine
+[Nourrice Aubépine] Elle a ouvert la fenêtre toute seule. Vingt ans que j'attends ça. Mouchez-vous, mon grand, vous me faites pleurer.
+[Léo] C'est le pollen.
+== ro_jardin
+[] Les Jardins ouverts. Les roses sont de taille normale. On en est presque déçu.
+[Seth] Bon. Plus de parfum, plus de danger. Personne ne va s'endormir. Je peux m'asseoir ?
+[Kaël] Tu peux.
+[] Il s'assoit. Il ferme les yeux. Il ronfle.
+[Élina] Il n'y a plus de parfum, pourtant.
+[Noam] Il est fatigué. Laissons-le.
+[] Alors tout le monde s'assoit dans l'herbe. Quelqu'un sort des sandwichs. Angel regarde la place qu'on lui a gardée, et il ne dit rien du tout.
+== ro_derniere_rose
+[] Une églantine, cinq pétales, au bord du chemin. Elle est ouverte. Elle fait exactement ce qu'elle a à faire.
+== ro_suite
+[] Le vert s'arrête net. Après, il y a de l'herbe grise, et du vent.
+[Soren] On voit quelque chose, là-bas. Des arbres ?
+[Noam] Non.
+[] Des milliers de traits, plantés dans la terre, à perte de vue. Quand le vent passe, ça sonne comme de l'acier.
+== ro_porte_suivante
+[] Derrière la porte de lumière, une plaine. Des épées, partout, debout. Chacune attend quelqu'un.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== ro_coffre
+[] Une brioche à la rose. Un petit mot : « À manger dehors, et en bonne compagnie. »

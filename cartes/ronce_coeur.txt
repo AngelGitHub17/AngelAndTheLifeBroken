@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 7 — La Chambre close : 27. La Chambre close
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ronce.py.
+# piece: La Chambre close ; 15 ; 21
+# sculptée (outils/sculpter.py) : octogone ; double cercle, éboulis
+lieu: Royaume des Ronces — La Chambre close
+theme ronce
+teinte 100 98 100
+ambiance poussiere
+au_chargement ro_coeur_ev
+entree antichambre 15 17 haut
+si_pas ro_mere_vaincue rencontre 15 9 ro_mere ro_apres_mere
+examiner 14 6 ro_lit_reine_ev
+
+== grille
+##############################
+##########mmmmmmmmmm##########
+#########mmmmmmmmmmmm#########
+#######mmmmmmmmmmmmmmmm#######
+######mmmmmmmmmmmmmmmmmm######
+#####mmmmmmmmmmmmmmmmmmmm#####
+###mmmmmmmmmmm{mmmmmmmmmmmm###
+##mrmmrmmmmmmmmmmmmmmmmmmmmm##
+#mmmmmmmmmmmmmmmmmmmmmmmmmWmm#
+#mmmmmrrmmmmmmmmmmWmaaaaamWmm#
+#mmmmmmmmmmmmmmmmWmmmmmmammWm#
+#mmmmmmmmmmmmmmrmWmmmmlmmamWm#
+#mmmmmmmmmmmmmmmmWmmmmmmammWm#
+#mmmmmmmmmrmmrmmmmWmaaaaamWmm#
+##mmmmmmmmmmmmmmmmWWmmmmmWWm##
+###mmmmmmmmmrmmmmmmmWWWWWmm###
+#####mmmmmmmmmmmmmmmmmmmm#####
+######mmmmmmmmmmmmmmmmmm######
+#######mmmmmmmmmmmmmmmm#######
+#########mmmmmmmmmmmm#########
+##########mmmmmmmmmm##########
+##############################

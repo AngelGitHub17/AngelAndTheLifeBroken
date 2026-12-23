@@ -370,7 +370,7 @@ dialogue ec_belvedere
 drapeau ec_fini
 %ssauvegarder""" % "".join("tuile %d %d =\n" % q for q in SORTIE_B))
 ev("== ec_borne_ev\ndialogue ec_borne")
-ev("== ec_porte_suivante_ev\ndialogue ec_porte_suivante")
+ev("== ec_porte_suivante_ev\ndialogue ec_porte_suivante\nchoix ecsu 1 Passer la porte|Pas encore\narreter_si_pas choix_ecsu\nflash\naller ronce_porte porte")
 
 
 if __name__ == "__main__":
