@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 8 — La Première Trêve : 28. La Première Trêve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Première Trêve ; 15 ; 21
+# sculptée (outils/sculpter.py) : plaine ; trois bassins, étang
+lieu: Champ des Lames — La Première Trêve
+theme lame
+teinte 100 97 93
+ambiance poussiere
+au_chargement lm_treve_ev
+entree coeur 15 9 bas
+entree escalier_etoiles 15 1 bas
+sortie 14 0 lame_escalier_etoiles premiere_treve
+sortie 15 0 lame_escalier_etoiles premiere_treve
+pnj ortie P_ANCIENNE 12 7 bas parler lm_t_ortie
+pnj basile P_ANCIEN 18 7 bas parler lm_t_basile
+pnj lucien P_ENFANT 9 11 droite parler lm_t_lucien
+pnj soldat P_ANCIEN 21 11 gauche parler lm_t_soldat
+pnj cantiniere P_HABITANTE 11 14 droite parler lm_t_cantiniere
+pnj aldo P_HOMME 19 15 gauche parler lm_t_aldo
+si lm_fini tuile 14 1 =
+si lm_fini tuile 15 1 =
+si lm_fini tuile 14 2 =
+si lm_fini tuile 15 2 =
+examiner 15 6 lm_depart_ev
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,ara,~,~~,,,~~~~,,,,A,~
+~,,,aa,,,,,,.,~~,,,,,,,,.,,.a~
+~,,,,,aa,,,,,,,,,,,,,,ff,f,,,~
+~,,~~~,,a,,,,,,,,,...f.f..,,A~
+~,~~~~~,aa,,,,,,:,fff,,f..,,,~
+~,~~~~~~,a,,,,,Z:,,,,,,,,,,,,~
+~,~~~~~,aa,,,,,::,,,,,.,,,.f.~
+~,,~~~,,a,,,,,,:,,,,A,,,,,,ff~
+~,a,,,aa,,,.,,,:,,,,A.,,,,,..~
+~,,aaa,,,,,,,,,:,,,r,,,,,,,f,~
+~,,,,,,,,,,,,,,:,,,,,,,,,,,,,~
+~,,.,,,,,,,,,,,:,,,,,,,~~~,,~~
+~,,.,,.a,,,,,,,:,,,,,,~~~~~,~~
+~,,,,,,,,,,,,,~:~,,,,,,~~~,,~~
+~,,,,,,,,,,,,~~~~~,,,,,,,,,~~~
+~,,,,,,,,,,,,,~~~,,,,,,,,,,~~~
+~,,,,,,,,,,.,,,,,,,,,~~~,,,~~~
+~,,,,,,,,,,,,,,,,,,,~~~~~,,~~~
+~~,,,,,,,~~~~,,,,,,,,~~~,,,~~~
+~~,,,,,A~~~~~~,,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -367,7 +367,7 @@ dialogue ro_jardin
 drapeau ro_fini
 %ssauvegarder""" % "".join("tuile %d %d =\n" % q for q in SORTIE_J))
 ev("== ro_borne_ev\ndialogue ro_borne")
-ev("== ro_porte_suivante_ev\ndialogue ro_porte_suivante")
+ev("== ro_porte_suivante_ev\ndialogue ro_porte_suivante\nchoix rosu 1 Passer la porte|Pas encore\narreter_si_pas choix_rosu\nflash\naller lame_porte porte")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,53 @@
+# Chapitre 4 — Monde 8 — Le Champ de coquelicots : 15. Le Champ de coquelicots
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Champ de coquelicots ; 15 ; 21
+# sculptée (outils/sculpter.py) : croissant ; ruines, verger
+lieu: Champ des Lames — Le Champ de coquelicots
+theme lame
+teinte 100 100 95
+ambiance poussiere
+au_chargement lm_coquelicots_ev
+entree porte_serments 15 20 haut
+sortie 14 21 lame_porte_serments coquelicots
+sortie 15 21 lame_porte_serments coquelicots
+entree colline_tambours 1 11 droite
+sortie 0 10 lame_colline_tambours coquelicots
+sortie 0 11 lame_colline_tambours coquelicots
+entree arsenal 28 11 gauche
+sortie 29 10 lame_arsenal coquelicots
+sortie 29 11 lame_arsenal coquelicots
+entree tour_guet 15 1 bas
+sortie 14 0 lame_tour_guet coquelicots
+sortie 15 0 lame_tour_guet coquelicots
+si source_lmsrc tuile 14 1 =
+si source_lmsrc tuile 14 2 =
+si source_lmsrc tuile 15 1 =
+si source_lmsrc tuile 15 2 =
+source lmsrc 15 8 lm_lmsrc_ev lm_lmsrc_fini
+rencontre 8 13 lm_mix
+rencontre 22 14 lm_lames
+panneau 20 8 lm_fleurs
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~~~~,,,~~~~~~~~~
+~~~~~~Aa,,,..,::,,,,,,,~~~~~~~
+~~~~,,,,,,,,,,::,,,,A,,A,~~~~~
+~~,,,~~,,,,,,,,,,,,,,,,,,,,~~~
+~~~~~~~~~~,,,,,A,A,,A,,A,,A,~~
+~~~~~~~~~~~~~~,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~,v,A,,,,,A,,A~~~
+~~,~~~~~~~~~~~,,,,,,,,,,,,,~~~
+,,,~~~~~~~~~~~~,,r:rr,rrr,,==,
+,::~~~~~~~~~~~~~~,:::::::::==,
+~,::::::::~~~~~~~,:,,,,,r,,~~~
+~,.,a,,,,:~~~~~~r,:,n,,,r,,.~~
+~,a,,,,,,::~~~,,r,:,,,,,r,~~~~
+~,,,,,,,,,:~~~,,,,:,,,,,r~~~~~
+~~~~~~,,,,:~~,,,rr:,,rrr,~~~~~
+~~~~~~,,,,:::::::::,,,,,,~~~~~
+~~~~~~~,,,,,,,,,,,:,,,,,,~~~~~
+~~~~~~~~,,,,.,,,,,:,,,,,~~~~~~
+~~~~~~~~~r,,~,,::::~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,30 @@
+# Chapitre 4 — Monde 8 — La Lame du Soir : 25. La Lame du Soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Lame du Soir ; 12 ; 15
+# sculptée (outils/sculpter.py) : trefle ; couronne, cercle de pierres
+lieu: Champ des Lames — La Lame du Soir
+theme lame
+teinte 100 94 99
+ambiance poussiere
+au_chargement lm_stele_4_ev
+entree plaine 12 11 haut
+examiner 12 7 lm_lame_4_ev
+examiner 15 10 lm_retour_4_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,,~~~~~~~~~
+~~~~~~~,,,,,a,,,~~~~~~~~
+~~~~~~~AA,,.,,,.~~~~~~~~
+~~~~~~~,,A,A,a,,~~~~~~~~
+~~~~~~~,,A,,,,,rr~~~~~~~
+~~~~~a,.,A::Z,rr,,,a~~~~
+~~~,,,,,,A,:::r,,,,.,,~~
+~~,,,.,,,A,,::,,,a,,,r~~
+~~AA,,,AA,,,::,<,,,,r,~~
+~~~,AAA,,,,,::,,,,,rr~~~
+~~~~~,,,,,,,,,,rrrr~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

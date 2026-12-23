@@ -1,0 +1,30 @@
+# Chapitre 4 — Monde 8 — La Lame de l'Est : 12. La Lame de l'Est
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Lame de l'Est ; 12 ; 15
+# sculptée (outils/sculpter.py) : lac ; amphithéâtre, éboulis
+lieu: Champ des Lames — La Lame de l'Est
+theme lame
+teinte 99 100 90
+ambiance poussiere
+au_chargement lm_stele_1_ev
+entree plaine 12 11 haut
+examiner 12 7 lm_lame_1_ev
+examiner 15 10 lm_retour_1_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~r,r,r,,,,,,.~~~~~~
+~~~~~~,,,,,r,,,.,.,~~~~~
+~~~~~aa,aaa,rr,,f,,~~~~~
+~~~a,aa,aa,a,,~~~,,,~~~~
+~~,,,a,,,~~,,,~~~~,,~~~~
+~~..,,,,,~~,Z,~~~~,,a~~~
+~~~r,.,a,~~,,,~~~~,,,~~~
+~~~,,,,,,~~,,,,,,,,,,~~~
+~~~~,.,,r,,,:,,<,,,,~~~~
+~~~~,,,,..,,:,,,,,,~~~~~
+~~~~~.,,,,,,,,,,,,~~~~~~
+~~~~~~,,.,,,,,,,,,~~~~~~
+~~~~~~~~~~~~,,a,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

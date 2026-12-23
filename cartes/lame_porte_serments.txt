@@ -1,0 +1,49 @@
+# Chapitre 4 — Monde 8 — La Porte des Serments : 8. La Porte des Serments
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Porte des Serments ; 15 ; 19
+# sculptée (outils/sculpter.py) : peigne ; haies, champ
+lieu: Champ des Lames — La Porte des Serments
+theme lame
+teinte 100 97 99
+ambiance poussiere
+au_chargement lm_serments_ev
+entree camp 15 18 haut
+sortie 14 19 lame_camp porte_serments
+sortie 15 19 lame_camp porte_serments
+entree tranchees 28 10 gauche
+sortie 29 9 lame_tranchees porte_serments
+sortie 29 10 lame_tranchees porte_serments
+entree pont_boucliers 1 10 droite
+sortie 0 9 lame_pont_boucliers porte_serments
+sortie 0 10 lame_pont_boucliers porte_serments
+entree coquelicots 15 1 bas
+sortie 14 0 lame_coquelicots porte_serments
+sortie 15 0 lame_coquelicots porte_serments
+si lm_deux tuile 14 1 =
+si lm_deux tuile 14 2 =
+si lm_deux tuile 15 1 =
+si lm_deux tuile 15 2 =
+panneau 17 9 lm_poteau
+rencontre 20 13 lm_lames
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,,,,.~~~~~~,,,,,,,,,,,~
+~,..ff.fff,,,,~~~~,a,,aaaaaa,~
+~,f.fff...,,.,::,,,,,,,,,,,,,~
+~,.f...fff,,.,::,.,aaaaaaaa,,~
+~,f..ff..f,,..,.,f,,,,,,,,,,,~
+~,.:::::::::::::::,a,,aaaaaa,~
+~~,::,,,,,,,,~~~::,,,~~~~,,,,~
+~~,::,,,,.,S,~~~::,aa~~~~a,,,~
+,=:::,,,,,,,,~~~:<,,,~~~~,,,,,
+,==,,~~~~,,,,~~~:::f,~~~~r,:::
+~~~,,~~~~,,,,~~~~::,.~~~~,::~~
+~~~,,~~~~.,,,~~~~::,,,~~~::~~~
+~,,.,~~~~,,,,~~~~::,,,~~~::,r~
+~,,,,~~~~,,,,~~~~::::::::::,,~
+~a,,,~~~~,,,,~~~~::,f,,,,,,,,~
+~,,,,~~~~,,,.~~~~::,,~~~~,,,,~
+~,,,,~~~~,,.,,,::::,,~~~~,,,,~
+~,a,,~~~~,,f,,,:~~,.,~~~~,,.,~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

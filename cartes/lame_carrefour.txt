@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 8 — Le Carrefour des Étendards : 19. Le Carrefour des Étendards
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Carrefour des Étendards ; 15 ; 19
+# sculptée (outils/sculpter.py) : etoile ; alignements, bassin
+lieu: Champ des Lames — Le Carrefour des Étendards
+theme lame
+teinte 98 97 100
+ambiance poussiere
+au_chargement lm_carrefour_ev
+entree tour_guet 15 18 haut
+sortie 14 19 lame_tour_guet carrefour
+sortie 15 19 lame_tour_guet carrefour
+entree cour_belier 15 1 bas
+sortie 14 0 lame_cour_belier carrefour
+sortie 15 0 lame_cour_belier carrefour
+si lm_lame_3 tuile 14 1 =
+si lm_lame_3 tuile 14 2 =
+si lm_lame_3 tuile 15 1 =
+si lm_lame_3 tuile 15 2 =
+examiner 7 8 lm_vers_3_ev
+entree retour 7 10 bas
+rencontre 21 12 lm_etendards
+rencontre 15 6 lm_mix
+panneau 22 7 lm_deux_etendards
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,.~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,::,,,,~~~~~~~~~~
+~~~~~~~~~~~~,,::,,,,~~~~~~~~~~
+~~~~~~~~~~~,,,,::.,.~~~~~~~~~~
+~~~~~~~~~~~,,,,::,..~,,~~~~~~~
+~~~~~~,,,~~,,,,::,.,~,G,~~~~~~
+~~~~~~,<,~~,,.,::,,,,,,,~~~~~~
+~~~~~~,,,,,,,,,::,S,,..a~~~~~~
+~~~~,,,::::::::::,,,,,,,~~~~~~
+~~~,f,,,,,,,G,G::,G,,,,~~~~~~~
+~~~.,,,,,,,,,,,::,,,,,,~~~~~~~
+~~~~.,.,,,,,,,,::,,,,,,~~~~~~~
+~~~~~~~..,,,G,G::,G,G,~~~~~~~~
+~~~~~~~~~~~~~~~:::,~~,~~~,~~~~
+~~~~~~~~~~~~~~~~::a~~~~~~~~~~~
+~~~~~~~~~~~~~~==::,~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

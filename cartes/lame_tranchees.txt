@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 8 — Les Vieilles Tranchées : 9. Les Vieilles Tranchées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Les Vieilles Tranchées ; 15 ; 19
+# sculptée (outils/sculpter.py) : fer ; alignements, damier
+lieu: Champ des Lames — Les Vieilles Tranchées
+theme lame
+teinte 100 98 98
+ambiance poussiere
+au_chargement lm_tranchees_ev
+entree porte_serments 1 10 droite
+sortie 0 9 lame_porte_serments tranchees
+sortie 0 10 lame_porte_serments tranchees
+egide lmeg 17 8 lm_lmeg_ev lm_lmeg_fini
+examiner 23 8 lm_vers_1_ev
+entree retour 23 10 bas
+rencontre 10 13 lm_heaumes
+panneau 9 7 lm_lettre_soldat
+
+== grille
+##############################
+#,,,,,,,##############,,,,,,##
+#,m,m,m,##############,G,G,G,#
+##,m,m,m##############,,,,,,,#
+##m,m,m,##############,,,,,,,#
+##,m,m,m##############,G,G,G,#
+#,m,m,m,,,,###########,,,,,,,#
+##,m,m,m,{,#####,,,###,,,...,#
+#,,,m,m,,,,#####,v,###,<,,f,##
+,,,,,,,,,,######:::#,,,,,,.,##
+,::::::,,.######::##:::::,.,##
+##,,.:{,f,####,:::##::,,,,,,##
+###,f:::.,,,,,,::###::,,,,..##
+#,r,..:::,,,,{:::###::.,,,,,##
+#,,,,,,:::,,,:::::::::,,,,,,##
+#,,,a,,.:::::::,,,,,,,,,,,,,##
+#,A,,,,,,,,ff.,,,,,,,,{,,,,,##
+#a,,ar,.,,,,,,,,,,,,,,,,,,,,##
+#,,,,,,,,,,ar,A,,,,,,,,,,,,r##
+##############################

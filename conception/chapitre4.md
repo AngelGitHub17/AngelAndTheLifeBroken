@@ -44,7 +44,8 @@
 - **v0.47** : le **monde 4, Profonde-Veine** (30 cartes, `conception/mine.md`) et la **mort de Xavier** ; Kaël marche en tête ; thème d'Angel. La scène de Xavier, ses derniers mots et Kaël en tête du groupe : **VALIDÉS** par DidiKaria (23/12/2026).
 - **v0.48** : le **monde 5, les Monts des Bambous** (30 cartes, `conception/bambou.md`), le deuil du groupe.
 - **v0.49** : le **monde 6, le Vallon des Échos** (30 cartes, `conception/echo.md`). Écho, et les moments de Seth, Chaos et Angel : **VALIDÉS** par DidiKaria (23/12/2026).
-- **v0.50** : le **monde 7, le Royaume des Ronces** (30 cartes, `conception/ronce.md`).
+- **v0.50** : le **monde 7, le Royaume des Ronces** (30 cartes, `conception/ronce.md`). Le moment d'Elior et de la reine : **VALIDÉ** par DidiKaria (23/12/2026).
+- **v0.51** : le **monde 8, le Champ des Lames** (30 cartes, `conception/lame.md`). Les huit éclats sont réunis.
 
 ## L'arrivée de Karia (proposée par Claude, VALIDÉE par DidiKaria le 22/12/2026)
 - **Avant** : ses frères parlent un peu de lui (ouverture, auberge de Mirevelle, deux souvenirs). Angel n'a pas osé lui écrire : il est en plein procès et ne sait ni que Nox s'est évadé, ni qu'Angel est mort puis revenu.
@@ -52,8 +53,8 @@
 - **Pourquoi c'est cohérent avec sa fiche** : il ne se téléporte que dans un lieu déjà visité, donc la maison, pas la forge ; il est avocat, protecteur, et déteste Nox.
 - **Ensuite** : il cherche Xavier des yeux, pour une plaisanterie sur les échecs. Personne ne répond.
 
-## La mort de Seth et le mot de son sceau — PROPOSITIONS demandées par DidiKaria (23/12/2026), PAS ENCORE VALIDÉES
-Rien de ceci n'est dans le jeu tant que DidiKaria n'a pas choisi. 
+## La mort de Seth
+DidiKaria a choisi la **proposition A** (23/12/2026). Elle se passera à la Forge des Étoiles ; le détail n'est pas écrit ici, car le dépôt est public. Rien n'est encore dans le jeu.
 
 ## À décider par DidiKaria
-1. Laquelle des propositions garder pour la mort de Seth, et le mot de son sceau.
+1. Le mot du sceau de Seth.

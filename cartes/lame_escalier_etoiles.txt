@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 8 — L'Escalier des étoiles : 29. L'Escalier des étoiles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: L'Escalier des étoiles ; 14 ; 19
+# sculptée (outils/sculpter.py) : gorge ; double cercle, étoile
+lieu: Champ des Lames — L'Escalier des étoiles
+theme lame
+teinte 92 100 100
+ambiance poussiere
+au_chargement lm_escalier_ev
+entree premiere_treve 14 18 haut
+sortie 13 19 lame_premiere_treve escalier_etoiles
+sortie 14 19 lame_premiere_treve escalier_etoiles
+entree seuil_forge 14 1 bas
+sortie 13 0 lame_seuil_forge escalier_etoiles
+sortie 14 0 lame_seuil_forge escalier_etoiles
+panneau 18 9 lm_derniere_epee
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~f,,::,~~~~~~~~~~~
+~~~~~~~,,,,,,,,:~~~~~~~~~~~~
+~~~~~~,,.l,,,,,:~~~~~~~~~~~~
+~~~~~.,,.,,,,,,:~~~~~~~~~~~~
+~~~~,.,.,,,,,,,:~~~~~~~~~~~~
+~~~..,n,...l,f,:~~~~~~~~~~~~
+~~,,,.,.~~~,,,,:,,,,~~~~~~~~
+~.,,.,~~~~~~..,:,,a,~~~~~~,~
+~,,l.~~~~~~~~,,:,,,,~~~~~A,~
+~,,,~~~~~~~~~,,:A,,a,,,a,,,~
+~,,~~~~~~~~~~~,:A,a,,l,,a,,~
+~.~~~~~~~~~~~~a::,,a,,,a,,,~
+~~~~~~~~~~~~~~~,:A,aaaaa,A,~
+~~~~~~~~~~~~~~~~:AA,,,,,AA~~
+~~~~~~~~~~~~~~~~:,~~AAAA~~~~
+~~~~~~~~~~~.,,:::r~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

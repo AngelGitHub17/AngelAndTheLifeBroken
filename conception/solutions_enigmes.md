@@ -443,3 +443,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **La Cour des statues** : il en reste **cinq**.
 - **L'Antichambre** (la tapisserie) : la reine aimait son peuple ; la lumière vira au violet ; elle ferma le palais ; les ronces fermèrent le reste ; elle s'endormit.
 - **Épreuves** : Soren (Labyrinthe), Noam (Salle de bal), Seth (Galerie des portraits), Léo (Jardin d'hiver).
+
+## Chapitre 4 — Monde 8 : le Champ des Lames (v0.51)
+- **La leçon** : parler à la Générale Ortie (nord du camp) ; la route du nord s'ouvre.
+- **Les plaines** : les côtés par où sortir, dans l'ordre.
+  - La Plaine de l'Est : nord, est, est, nord
+  - La Plaine de l'Ouest : sud, est, nord, sud, est
+  - La Plaine du Nord : est, ouest, sud, nord, ouest, sud
+  - La Plaine du Soir : nord, sud, nord, ouest, est, est, est
+- **La Tour de guet** : **nord, puis est**.
+- **La Table de la trêve** : deux armées se battaient ; le tambour s'arrêta ; une alouette chanta ; chacun planta son épée ; personne ne revint la chercher.
+- **Épreuves** : Elior (Tranchées), Soren (Pont des Boucliers), Élina (Champ de coquelicots), Seth (Colline des tambours ; il faut y passer avant la Plaine du Nord).

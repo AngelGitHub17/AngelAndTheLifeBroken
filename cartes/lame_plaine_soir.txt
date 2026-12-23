@@ -1,0 +1,26 @@
+# Chapitre 4 — Monde 8 — La Plaine du Soir : 24. La Plaine du Soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Plaine du Soir ; 8 ; 11
+# sculptée (outils/sculpter.py)
+lieu: Champ des Lames — La Plaine du Soir
+theme lame
+teinte 100 100 90
+ambiance poussiere
+au_chargement lm_plaine_4_ev
+examiner 5 5 lm_sortir_4_ev
+entree plaine 8 8 haut
+egarement lm4 RBCDAHCBRGCHAD lm_fin_4_ev
+
+== grille
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,.,,,,,,,,,
+,,,,,a,,,,,,a,,,
+,,,,.,,mmm,,a,,,
+,,,,,<,m*m,,,,,,
+,,,,,,,mmm,,,,,,
+,,,,.,,,,,,,,,,,
+,,,a,,a,,,,,a,,,
+,,,,a,,,,.,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,

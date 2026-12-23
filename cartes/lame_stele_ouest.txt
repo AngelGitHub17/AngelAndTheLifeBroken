@@ -1,0 +1,30 @@
+# Chapitre 4 — Monde 8 — La Lame de l'Ouest : 14. La Lame de l'Ouest
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Lame de l'Ouest ; 12 ; 15
+# sculptée (outils/sculpter.py) : delta ; ruines, bassin
+lieu: Champ des Lames — La Lame de l'Ouest
+theme lame
+teinte 100 97 90
+ambiance poussiere
+au_chargement lm_stele_2_ev
+entree plaine 12 11 haut
+examiner 12 7 lm_lame_2_ev
+examiner 15 10 lm_retour_2_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~A,r,,.,aa~~~~~~~~~~~~~~
+~,,.a,,A.,,~~~~~~~~~~~~~
+~~~~~~~~~~,,.~~~~~~~~~~~
+~~~~~,,,~~,,,,,~~~~~~,,~
+~~,rrr,rrrr,Z,~~~~~,,,a~
+~,,r,~~~,,,,:,~~~~~~,,~~
+~,~~~~~n,,,,:,,,,~~,~~~~
+~~~~,,,,,,,,:,,<,~~~~~~~
+~~~,rrr,,r,,:,,,,~~~~~~~
+~r,,,~~~~~~,,,~~~~~~~~~~
+~,a~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

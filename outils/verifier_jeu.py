@@ -212,6 +212,14 @@ def jouer(depart, but, drapeaux=()):
                         else: s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
                         if s and s not in etats: etats.add(s); fe.append(s)
                 vus, f = {q for q, _ in etats}, []
+        eg = next((m for m in L if m[0] == "egarement"), None)
+        if eg and p0:                                             # v0.51 : suivre les épées mène toujours au bout (les quatre bords sont ouverts)
+            vus2, f2 = set(p0), list(p0)
+            while f2:
+                x, y = f2.pop()
+                for dx, dy in D4:
+                    if libre(x + dx, y + dy) and (x + dx, y + dy) not in vus2: vus2.add((x + dx, y + dy)); f2.append((x + dx, y + dy))
+            if any(x == 0 for x, _ in vus2) and any(y == 0 for _, y in vus2) and any(x == W - 1 for x, _ in vus2) and any(y == H - 1 for _, y in vus2): F.add(nom31("egarement_" + eg[1])); lancer(eg[3])
         fl = next((m for m in L if m[0] == "flamme"), None)
         if fl:                                                    # v0.48 : porter la flamme de lanterne en lanterne
             lant = {(int(m[1]), int(m[2])): int(m[3]) for m in L if m[0] == "lanterne"}
@@ -319,7 +327,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5), ("echo", 6), ("ronce", 7)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5), ("echo", 6), ("ronce", 7), ("lame", 8)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

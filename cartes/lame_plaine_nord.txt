@@ -1,0 +1,26 @@
+# Chapitre 4 — Monde 8 — La Plaine du Nord : 20. La Plaine du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Plaine du Nord ; 8 ; 11
+# sculptée (outils/sculpter.py)
+lieu: Champ des Lames — La Plaine du Nord
+theme lame
+teinte 100 94 100
+ambiance poussiere
+au_chargement lm_plaine_3_ev
+examiner 5 5 lm_sortir_3_ev
+entree plaine 8 8 haut
+egarement lm3 CHRDABCGAGRH lm_fin_3_ev
+
+== grille
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,a,..a,,,aa,,,,
+,,a,,,,,,,,,a,,,
+,,,,,,,mmm,,a,,,
+,,,,,<,m*m,,,,,,
+,,,,,,,mmm,,,,,,
+,,,.a,,,,,,,,a,,
+,,,,.,,,,,,a,a,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,

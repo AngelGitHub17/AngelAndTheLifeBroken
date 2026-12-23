@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 8 — Le Pont des Boucliers : 10. Le Pont des Boucliers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Pont des Boucliers ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; jardin, quinconce
+lieu: Champ des Lames — Le Pont des Boucliers
+theme lame
+teinte 92 98 100
+ambiance poussiere
+au_chargement lm_pont_ev
+entree porte_serments 28 9 gauche
+sortie 29 8 lame_porte_serments pont_boucliers
+sortie 29 9 lame_porte_serments pont_boucliers
+roc lmroc 13 7 lm_lmroc_ev lm_lmroc_fini
+examiner 7 7 lm_vers_2_ev
+entree retour 7 9 bas
+rencontre 21 11 lm_etendards
+panneau 22 6 lm_boucliers
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~,,,,~~~~~~~~~~~~~~~~~~~~~~~
+~~,,f,.,f~~~~~~~~~~~~~~~~~~~~~
+~,.,.,,..~~~~~~~~~~~~~~~~~~~~~
+~,,,,.,,,~~~~~~~~~~~,,,,A~~~~~
+~~,,,,,,,~~~,,,~~~,:::n,r,,,,~
+~~~~~~,<,~~~,v,,,,.:::::::::,~
+~~~~~~,,,~~~,,,fa,,::fa,,,:::,
+~~~~~~,::~~~~~~~~~,::af,a,,:::
+~~~~~~,,::~~~~~~~~,::,,,,r,~~~
+~~~~~~,,,:::~~~~,,G::,,,,~~~~~
+~~~~a,r,a,r::::::::::,,,~~~~~~
+~~~,,,,,,,,,,,faf,r,faf~~~~~~~
+~~~,r,a,r,a,r~~fa,,,afa~~~~~~~
+~~~,,,,,,,~~~~~~,,,,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 8 — Le Tertre de la promesse : 23. Le Tertre de la promesse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Tertre de la promesse ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; spirale, amphithéâtre
+lieu: Champ des Lames — Le Tertre de la promesse
+theme lame
+teinte 100 93 94
+ambiance poussiere
+au_chargement lm_tertre_ev
+entree cour_belier 13 16 haut
+sortie 12 17 lame_cour_belier tertre_promesse
+sortie 13 17 lame_cour_belier tertre_promesse
+entree table_treve 13 1 bas
+sortie 12 0 lame_table_treve tertre_promesse
+sortie 13 0 lame_table_treve tertre_promesse
+si lm_lame_4 tuile 12 1 =
+si lm_lame_4 tuile 12 2 =
+si lm_lame_4 tuile 13 1 =
+si lm_lame_4 tuile 13 2 =
+examiner 18 8 lm_vers_4_ev
+entree retour 18 10 bas
+panneau 8 8 lm_petite_epee
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~,,,~~~~~~~
+~~~~~~.r,.,,::,~r,r,r~~~~~
+~~~~~,,,,.,,::,.,,,,,,~~~~
+~~~~,.,,,,~~,rr,aaa,aa~~~~
+~~~~,,,,,,~~~~,a,aa,aa,~~~
+~~~,,,,,,,~~~~~::,,,,a,,~~
+~.,,a,,,a,~~~~~:,,<,,,,,~~
+~,,,,,,,,,~~~~~:,,,,,,,,~~
+~,,,,,la,a~~~::::::,,,,,~~
+~,,a,,,,,,,,,:,,,,,,,,,,~~
+~~~,,a,,,,a,,:,,,,,,,,,~~~
+~~~~,,a,,,,,,:,,,,,,,,~~~~
+~~~~a,,,,a,,,:,,AarA,r~~~~
+~~~~~,l,,,,,,:,,~~~,,~~~~~
+~~~~~~~~,,.,,:,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

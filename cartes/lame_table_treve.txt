@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 8 — La Table de la trêve : 26. La Table de la trêve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Table de la trêve ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; double cercle, damier
+lieu: Champ des Lames — La Table de la trêve
+theme lame
+teinte 99 100 100
+ambiance poussiere
+au_chargement lm_table_ev
+entree tertre_promesse 13 16 haut
+sortie 12 17 lame_tertre_promesse table_treve
+sortie 13 17 lame_tertre_promesse table_treve
+examiner 13 6 lm_relire_ev
+panneau 8 9 lm_chaises
+
+== grille
+##########################
+#############,.,,,########
+############,,,,,,,#######
+#######,,,,,,,AAAAA,,#####
+#######,,,,,AA,,,,,AA,####
+######A,,,,,,,,aa,,,A,,###
+#####,,a,,,A,},,,,,,,A,###
+####,,,,,,,A,,,,l,,a,A,###
+###,m,m,,,##,,a,,,a,,A####
+###m,m,,n,###,aaa,,,A,####
+###,m,m,,,###,,,,,S,A#####
+###m,m,m,####,,::,,,,#####
+###,m,m,m###,a:::,,,.#####
+###m,m,m,m,m,:::,,,,,#####
+###,m,m,m,m,,::,,,,,######
+#####,,,,,,,,::,,,,#######
+#######,,,,,,::,,,########
+############,,############

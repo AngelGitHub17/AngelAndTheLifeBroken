@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 8 — La Colline des tambours : 16. La Colline des tambours
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Colline des tambours ; 13 ; 17
+# sculptée (outils/sculpter.py) : sablier ; quinconce, portique
+lieu: Champ des Lames — La Colline des tambours
+theme lame
+teinte 100 99 100
+ambiance poussiere
+au_chargement lm_colline_ev
+entree coquelicots 24 9 gauche
+sortie 25 8 lame_coquelicots colline_tambours
+sortie 25 9 lame_coquelicots colline_tambours
+provoc lmpv 13 7 lm_lmpv_ev lm_lmpv_fini
+coffre lm_c_colline 8 9 lm_coffre Ragoût de la trêve
+panneau 18 8 lm_tambours
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~.,~~~~~~~~~~~~~~~~~~~a~~
+~~,,,,~~~~~~~~~~~~~~,,,,~~
+~~l,,,l,r~~~~~~~~~,,,.,,~~
+~~,,,,,,r,,~~~~~,,,,,,,,~~
+~~,,.,,,,,,,,,,,.,,,,,,,~~
+~~G,,,r,a,r,,v,,a,,,,,,~~~
+~~,,.,,,,,,,,,,,,,r,,,,==,
+~~,,,,a,c,a,r,a,:::::::==,
+~~l,,,,,,,,,,,,,.,,,,,,~~~
+~~,,,,r,a,r,a,r,,,,...,~~~
+~~,,.,,,,,,~~~~~~.,,..,,~~
+~~.f,f,,~~~~~~~~~~~,,,.,~~
+~~,,,f~~~~~~~~~~~~~~~.,.~~
+~~,~~~~~~~~~~~~~~~~~~~~,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

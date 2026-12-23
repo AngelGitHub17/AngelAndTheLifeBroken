@@ -91,6 +91,9 @@ static int cam_x, cam_y;
 static int secousse;
 static int banniere;     // durée restante du nom de lieu affiché en haut
 static bool demande_titre;
+static int sens_indice(char c);
+enum { EGARE_X = 8, EGARE_Y = 5 };        // v0.51 : la case de l'épée à lire, dans toutes les plaines
+static int egare;                         // v0.51 : la place dans la suite d'épées de la plaine
 static struct { int pas; } flamme;        // v0.48 : la flamme qu'on porte (0 : aucune)
 static void flamme_afficher(void);
 static bool sauver_a_l_arrivee;           // v0.47
@@ -338,7 +341,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -382,6 +385,37 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_LAME) {          // v0.51 : le Champ des Lames (chapitre 4, monde 8)
+        bool dalle = sur_dalle(x, y);
+        if (carte.egare_id[0] && c == 'a') {   // la plaine sans fin ne se ressemble jamais tout à fait
+            static const s16 V[5] = { T_LM_EPEE, T_LM_EPEES, T_LM_BOUCLIER, T_LM_ROCHE, T_LM_ETENDARD };
+            return V[(x * 7 + y * 13 + egare * 3 + x * y) % 5];
+        }
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_LM_BORD;
+            return variante(x, y, 5) ? T_LM_VIDE_1 : T_LM_VIDE_2;
+        }
+        case ',': if (!strcmp(carte.nom, "lame_premiere_treve") && (x * 5 + y * 7 + x * y) % 8 < 5) return T_LM_COQUELICOT;   // la plaine en fleurs
+            return variante(x, y, 4) ? T_LM_SOL_1 : T_LM_SOL_2;
+        case '.': case 'f': return dalle ? T_LM_COQUELICOT_M : T_LM_COQUELICOT;
+        case ':': return T_LM_CHEMIN;
+        case '=': return pont_tuile(x, y, T_LM_PONT, T_LM_PONT_V, T_LM_PONT_LH, T_LM_PONT_LV);
+        case 'm': return T_LM_DALLE;
+        case 'I': return T_LM_TENTE;
+        case '*': return T_LM_DALLE;           // l'épée à lire est posée dessus (sprite16_grand)
+#define DEUX(c, n) case c: return dalle ? T_LM_##n##_M : T_LM_##n
+        DEUX('A', EPEES); DEUX('a', EPEE); DEUX('r', ROCHE); DEUX('l', FEU); DEUX('{', CAISSE); DEUX('}', TABLE); DEUX('n', BOUCLIER);
+        DEUX('G', ETENDARD); DEUX('z', CHOUX); DEUX('Z', STELE); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_LM_MUR_DESSUS;
+            return x % 5 == 2 ? T_LM_MUR_2 : variante(x, y, 6) ? T_LM_MUR_1 : T_LM_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_RONCE) {         // v0.50 : le Royaume des Ronces (chapitre 4, monde 7)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1584,7 +1618,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_RONCE && strchr("~#_$*&@^();+CP", ch) && ch)    // v0.50
+    if (carte.theme == THEME_LAME && strchr("~#*", ch) && ch)               // v0.51
+        c = ch == '~' ? COUL(60, 62, 76) : ch == '#' ? COUL(110, 76, 50) : COUL(250, 240, 200);
+    else if (carte.theme == THEME_RONCE && strchr("~#_$*&@^();+CP", ch) && ch)    // v0.50
         c = ch == '~' ? COUL(66, 34, 88) : ch == '#' ? COUL(150, 72, 84) : ch == '(' || ch == '_' || ch == '$' ? COUL(220, 50, 60) : ch == ')' || ch == '*' || ch == '&' ? COUL(240, 200, 60) : ch == ';' || ch == '@' || ch == '^' ? COUL(70, 120, 230)
           : ch == '+' ? COUL(216, 168, 160) : ch == 'C' ? COUL(222, 206, 150) : COUL(160, 176, 214);
     else if (carte.theme == THEME_ECHO && strchr("~#T_$*();+CP", ch) && ch)       // v0.49
@@ -2272,6 +2308,10 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_LAME) {   // v0.51 : un matin de fer, puis la trêve, puis les étoiles
+        if (!strcmp(carte.nom, "lame_escalier_etoiles") || !strcmp(carte.nom, "lame_seuil_forge")) lumiere_carte(168, 172, 236);
+        else if (drapeau("lm_melee_vaincue")) lumiere_carte(256, 246, 226);
+        else lumiere_carte(222, 220, 230);
     } else if (carte.theme == THEME_RONCE) {  // v0.50 : un après-midi arrêté, puis le réveil
         if (drapeau("ro_mere_vaincue")) lumiere_carte(256, 250, 238);
         else lumiere_carte(236, 206, 232);
@@ -2478,6 +2518,9 @@ static void dessiner_sprites(void)
     } else if (flamme.pas > 0) {             // v0.48 : la flamme, au-dessus de celui qui la porte
         int haut = (chef == P_XAVIER ? 66 : 59) + (anim / 12 % 4 == 1), img = S16_FLAMME + (flamme.pas * 3 <= carte.flamme_pas ? 2 : 0) + anim / 8 % 2;
         sprite16_devant(8, joueur.px - cam_x, joueur.py + 15 - haut - cam_y, img, false);
+    } else if (carte.egare_id[0]) {          // v0.51 : la grande épée à lire, au milieu de la plaine
+        char g = carte.egare_suite[egare * 2];
+        sprite16_grand(8, EGARE_X * 16 + 8 - cam_x, EGARE_Y * 16 + 8 - cam_y, S16_EPEE + (g == 'R' ? 1 : g == 'C' ? 2 : 0), sens_indice(carte.egare_suite[egare * 2 + 1]));
     } else sprite_cacher(8);
 
     // v0.42 : les souvenirs, une étoile qui flotte (sprites 0 et 1)
@@ -2709,8 +2752,58 @@ static bool pierre_sonner(int x, int y)
     return true;
 }
 
+// ---------------------------------------------------------------------------
+// v0.51 : la plaine sans fin du Champ des Lames : à chaque bord, on lit l'épée du milieu
+// ---------------------------------------------------------------------------
+static const char SENS[] = "HDBG";            // dans l'ordre des aiguilles d'une montre
+static int sens_indice(char c) { const char *p = c ? strchr(SENS, c) : NULL; return p ? p - SENS : 0; }
+
+static int egare_attendu(void)
+{
+    int s = sens_indice(carte.egare_suite[egare * 2 + 1]);
+    char g = carte.egare_suite[egare * 2];
+    return g == 'R' ? (s + 2) % 4 : g == 'C' ? (s + 1) % 4 : s;
+}
+
+static void egare_annoncer(void)
+{
+    static const char *const N[4] = { "le nord", "l'est", "le sud", "l'ouest" };
+    char g = carte.egare_suite[egare * 2], m[64];
+    snprintf(m, sizeof(m), "Épée %s, vers %s", g == 'R' ? "rouillée" : g == 'C' ? "brisée" : "claire", N[sens_indice(carte.egare_suite[egare * 2 + 1])]);
+    toast(m);
+}
+
+// Au bord de la plaine : renvoie vrai si l'on est reparti de l'autre côté
+static bool egare_bord(void)
+{
+    if (!carte.egare_id[0]) return false;
+    int x = joueur.gx, y = joueur.gy, d = y == 0 ? 0 : x == carte.w - 1 ? 1 : y == carte.h - 1 ? 2 : x == 0 ? 3 : -1;
+    if (d < 0) return false;
+    chemin.actif = false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "egarement_%s", carte.egare_id);
+    if (drapeau(f)) { script_lancer(carte.egare_evenement); return true; }
+    bool juste = d == egare_attendu();
+    egare = juste ? egare + 1 : 0;
+    if (juste && !carte.egare_suite[egare * 2]) {
+        egare--;
+        drapeau_lever(f); SON(REUSSI);
+        script_lancer(carte.egare_evenement);
+        return true;
+    }
+    if (juste) SON(PORTE); else SON(RATE);
+    // on ressort de l'autre côté
+    joueur.gx = d == 1 ? 1 : d == 3 ? carte.w - 2 : x; joueur.gy = d == 0 ? carte.h - 2 : d == 2 ? 1 : y;
+    joueur.px = joueur.gx * 16; joueur.py = joueur.gy * 16; joueur.pas = 0; joueur.a_parcourir = 0;
+    historique_remplir();
+    fondu_entree = FONDU_LIEU; setBrightness(1, -16);
+    exploration_reprendre();
+    if (juste) egare_annoncer(); else toast("Perdus… On repart du début");
+    return true;
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
+    egare = 0;
     if (!carte_charger(&carte, nom)) {
         // carte introuvable : on reste sur place (erreur de fichier)
         setBrightness(1, 0);
@@ -2990,6 +3083,7 @@ static bool utiliser_objet(int x, int y)
 {
     if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
     if (flamme_toucher(x, y)) return true;
+    if (carte.egare_id[0] && case_de(x, y) == '*') { egare_annoncer(); return true; }
     if (pierre_sonner(x, y)) return true;
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
@@ -3203,6 +3297,7 @@ static bool champ_maj(void)
 
 static void arrivee_sur_case(void)
 {
+    if (egare_bord()) return;
     flamme_avancer();
     if (champ_maj()) return;
     if (case_de(joueur.gx, joueur.gy) == 'w') {
@@ -3541,6 +3636,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
                       || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
+                      || (carte.egare_id[0] && cc == '*')                                                                                      // v0.51
                       || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)

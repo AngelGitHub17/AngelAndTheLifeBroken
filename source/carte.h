@@ -34,7 +34,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_MINE,                       // v0.47 : chapitre 4, monde 4, Profonde-Veine
        THEME_BAMBOU,                     // v0.48 : chapitre 4, monde 5, les Monts des Bambous
        THEME_ECHO,                       // v0.49 : chapitre 4, monde 6, le Vallon des Échos
-       THEME_RONCE };                    // v0.50 : chapitre 4, monde 7, le Royaume des Ronces
+       THEME_RONCE,                      // v0.50 : chapitre 4, monde 7, le Royaume des Ronces
+       THEME_LAME };                     // v0.51 : chapitre 4, monde 8, le Champ des Lames
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -148,6 +149,10 @@ typedef struct {
     struct { int x, y; } quais[6];
     struct { int x, y; Direction tronc, d[2]; } aiguillages[8];
     struct { int x, y; unsigned masque; } leviers[8];
+    // v0.51 : Champ des Lames — egarement ID SUITE EVENEMENT : une plaine sans fin. SUITE : des paires
+    //   genre + sens (« AHRGCD ») : épée claire (A : on la suit), rouillée (R : à l'opposé), brisée (C : un quart
+    //   de tour à droite) ; sens H, B, G ou D. Au bout de la suite : drapeau egarement_ID + événement.
+    char egare_id[16], egare_suite[24], egare_evenement[NOM_MAX];
     // v0.49 : Vallon des Échos — colonnes ID : tant que colonnes_ID n'est pas levé, les pierres « _ $ * »
     //   font monter ou descendre les colonnes de leur couleur (« ( ) ; » levées, « + C P » baissées)
     char colonnes_id[16];

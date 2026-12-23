@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 8 — L'Arsenal : 17. L'Arsenal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: L'Arsenal ; 14 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; couronne, spirale
+lieu: Champ des Lames — L'Arsenal
+theme lame
+teinte 94 100 96
+ambiance poussiere
+au_chargement lm_arsenal_ev
+entree coquelicots 1 9 droite
+sortie 0 8 lame_coquelicots arsenal
+sortie 0 9 lame_coquelicots arsenal
+examiner 14 6 lm_parfaite_ev
+panneau 9 6 lm_registre
+coffre lm_c_arsenal 21 11 lm_coffre Ragoût de la trêve
+rencontre 20 8 lm_heaumes
+
+== grille
+############################
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmnmmmnmmmm#
+#mmm##mmm####mmmm###mmmm####
+#mmm##mmm#{mmmmmm###lnmn####
+#mmmmmmmmmmmmmmmmnmmmmmmmmm#
+###mmmmmm{mmmmZmmmmm{mmmnmm#
+##mmmmmmmmmnmmmmmmmmmmmmmmm#
+mmmmmmmnnmmmnnmmmmnmmmmn####
+mmmmmmnmmmmmmmmmmmmmmmmm####
+##mmmmnmmmmmmmmmmmmmmmmmmml#
+##mmmmnmmmnmmmmmmmmnmcmmnmm#
+#m#mmmnmmmmmmmmmmmmmmmmmmmm#
+#m#{mmnmmmm##mmmm###mmmm####
+#m###mmnnmm##mmmm###mmmm####
+#mmlmmmmmnnmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmlmlmmmmmmmmm#
+############################

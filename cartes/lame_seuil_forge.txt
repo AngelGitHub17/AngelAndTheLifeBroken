@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 8 — Au-dessus du champ : 30. Au-dessus du champ
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Au-dessus du champ ; 12 ; 15
+# sculptée (outils/sculpter.py) : terrasses ; place ronde, lampions
+lieu: Champ des Lames — Au-dessus du champ
+theme lame
+teinte 100 96 97
+ambiance poussiere
+au_chargement lm_suite_ev
+entree escalier_etoiles 12 14 haut
+sortie 11 15 lame_escalier_etoiles seuil_forge
+sortie 12 15 lame_escalier_etoiles seuil_forge
+examiner 12 5 lm_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,.,,,,,,,AA,r,r,,,,,~
+~,,,.,,,,,rr,,,,.A,,rr,~
+~~~~~~~~~~~~~~~~,,.,A,,~
+~,,l,,l,,l,,,,,,,,.,A,r~
+~,,,,,,,,,,,Y,,,f,,,.,r~
+~~~,,,,,,,,,,,::,,,,,,,~
+~,,l,,l,,l,,,,::,mmm,,,~
+~,,,,,,,,,,,,,::mmmmm,,~
+~~~~~~~~~~~,::::mmmmmm,~
+~,,l,,l,,l,,::mmmmGmmm,~
+~,,,,,,,,,,,::,mmmmmmm,~
+~~~,,,,A,,,,::,,mmmmm,,~
+~.,,,,,,,,,,::,,,mmm,,a~
+~,,,,,,,Af,,::~,,,,,,a,~
+~~~~~~~~~~~,,~~~~~~~~~~~

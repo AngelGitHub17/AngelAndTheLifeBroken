@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 8 — Le Potager des casques : 7. Le Potager des casques
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Potager des casques ; 13 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; verger, étoile
+lieu: Champ des Lames — Le Potager des casques
+theme lame
+teinte 100 100 93
+ambiance poussiere
+au_chargement lm_potager_ev
+entree infirmerie 1 9 droite
+sortie 0 8 lame_infirmerie potager
+sortie 0 9 lame_infirmerie potager
+panneau 13 8 lm_choux
+coffre lm_c_potager 18 10 lm_coffre Ragoût de la trêve
+rencontre 9 12 lm_lames
+
+== grille
+##########################
+#,,,,,#######,########,,,#
+#,,,,,.,.####,zf####.,,,,#
+#,l...,a,...l,f,###,..,,##
+#,,,,,.,.,,,,,###A,,,,####
+#,,,,,,,,.,,,,##,,,,,,####
+###,l,{,,{.,,,rr,,,,,,####
+###,,,,,,,,,,,,A,,,z,z,###
+,,,,ra,,,:,,,z,,raf,,.,###
+,:::::::::,,,,,,,,,,,#####
+###,,,A,f{,,,,A,,,c,A,####
+###,,,A,,,,,,,,,,,,,,,,###
+####r,,.,,,.,,A,,A,,A,,A##
+####r,,,,,,##,,,,,,,,,,,,#
+##,,,,,#######A,,.,,A,,A,#
+#,,,,a########,,z,,,,,,,,#
+#,,a##############,,,,,,,#
+##########################

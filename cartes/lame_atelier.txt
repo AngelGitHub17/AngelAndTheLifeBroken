@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 8 — L'Atelier d'Aldo : 4. L'Atelier d'Aldo
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: L'Atelier d'Aldo ; 12 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; éboulis, trois bassins
+lieu: Champ des Lames — L'Atelier d'Aldo
+theme lame
+teinte 100 91 100
+ambiance poussiere
+au_chargement lm_atelier_ev
+entree tente_cartes 12 14 haut
+sortie 11 15 lame_tente_cartes atelier
+sortie 12 15 lame_tente_cartes atelier
+pnj aldo P_HOMME 12 6 bas parler lm_aldo
+panneau 8 6 lm_socs
+coffre lm_c_atelier 17 9 lm_coffre Ragoût de la trêve
+
+== grille
+########################
+##########m#############
+##########m#{m##########
+########Gmmmmmmm########
+######GmmmGm###mmm######
+###{mmmmmmmmmm##mmm#####
+##mmm#mm{mmmmmmmmmmm####
+#m#####mmmmmmmGmmmmmmmm#
+##mm##mmmmmmmmmmmmmm{m##
+##{mmmmmm{m##mmGmcmmm{##
+##mmmmmmmmm###mmmmm{m###
+##mmmmmmmm###mmmGmmmm###
+####{mmmmmmmmmmm########
+######lmm##mmmm#########
+###########mmmm#########
+###########mm###########

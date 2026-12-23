@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 8 — Le Milieu du champ : 27. Le Milieu du champ
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Milieu du champ ; 15 ; 21
+# sculptée (outils/sculpter.py) : anneau ; damier, cercle de pierres
+lieu: Champ des Lames — Le Milieu du champ
+theme lame
+teinte 100 94 100
+ambiance poussiere
+au_chargement lm_coeur_ev
+entree table 15 17 haut
+si_pas lm_melee_vaincue rencontre 15 9 lm_melee lm_apres_melee
+examiner 14 6 lm_tambour_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~A,,~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,a,,,,,,~~~~~~~~~~
+~~~~~~,,,,,,,,,,,,,rrrr~~~~~~~
+~~~~~,...,,,,,,,a,rr,,,rr~~~~~
+~~~~,,..,,,,,,,,,,r,,,,,r,~~~~
+~~~,,,,,,,,,,,Z,~~,,,n,,,r,~~~
+~~,,,,,,,,~~~,,,~~~~,,,,r,,a~~
+~~,,,,,,,~~~~.,,,~~~~,,rr,,,~~
+~,,,,,,,,~~~~,,,,~~~~,rr,,,,,~
+~,,m,m,m~~~~,::,,,~~~~,,,,,,r~
+~,m,m,m,~~~~,:::.,~~~~,,,,.,,~
+~,,m,m,m,~~~~,:::f~~~,,,,,,,,~
+~~m,m,m,m~~~~~,::,~~,,,,,,,,~~
+~~,m,m,m,m~~~~~::.,,,,,,,.,a~~
+~~~,m,m,m,m,,~~::,,,,,,,,A~~~~
+~~~~~m,m,m,,f,,::,,,,,.,,~~~~~
+~~~~~~,,,,,,,,,::,,,,,a,~~~~~~
+~~~~~~~~,,,,,,,,,,,,,,r~~~~~~~
+~~~~~~~~~~~,,,,,,,,,,,~~~~~~~~
+~~~~~~~~~~~~~,a,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

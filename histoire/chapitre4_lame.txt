@@ -1,0 +1,430 @@
+# Chapitre 4 — monde 8 : le Champ des Lames (30 cartes)
+# Validé par DidiKaria : le monde (une plaine où des milliers d'épées sont plantées), sa place, « lire les épées pour trouver
+#   le chemin » ; l'épée est pour Angel.
+# De ses fiches : Angel est impulsif, et il préfère les petits pouvoirs ; Soren déteste perdre et cache sa sensibilité ;
+#   Kaël est le cerveau ; Élina soigne ; Noam parle peu ; Léo est le meilleur ami de Kaël ; Chaos est taquin ; Seth plaisante.
+# PROPOSITION : la trêve, les deux généraux, le camp, les quatre grandes Lames, l'ombre de Nox et toutes les paroles.
+# Jamais dit ici : ce qui arrive à la fin du chapitre, et tout ce que les fiches gardent secret.
+
+== lm_arrivee
+[] De l'herbe grise, un ciel de fer, et des épées. Des milliers. Plantées droites, comme si on les avait semées.
+[] Le vent passe dessus. Toute la plaine chante, très bas.
+== lm_arrivee_2
+[Léo] Il y en a combien ?
+[Noam] Beaucoup.
+[Seth] C'est un cimetière, ou un magasin ?
+[Soren] Les lames ne sont pas couchées. Personne ne les a perdues. On les a posées.
+[Kaël] Alors on ne touche à rien.
+[] Neuf paires de mains rentrent dans neuf paires de poches.
+== lm_bienvenue
+[] « Champ des Lames. Merci de ne pas arracher les épées. Quelqu'un les a mises là exprès. » Et dessous : « OUI, MÊME CELLE-LÀ. »
+== lm_premiere_epee
+[] Une épée toute simple. Un prénom est gravé sur la garde. Il y a un nid de mésange sous le pommeau.
+
+# --- Le camp ----------------------------------------------------------------------------------------------------
+== lm_camp
+[] Un camp, avec un drapeau rouge et un drapeau bleu, sur le même mât. Le linge sèche entre les deux.
+[Chaos] Ils sont en guerre, ou en vacances ?
+== lm_ortie
+[Générale Ortie] Halte ! …Pardon. L'habitude. Générale Ortie, armée bleue. L'autre armée est dans la tente, il me doit une revanche.
+[Générale Ortie] Il y a quarante ans, nous nous battions ici. Un matin, tout le monde a planté son épée, et personne ne l'a reprise. C'est la Trêve.
+[Générale Ortie] Chaque printemps, une petite lumière venait la recommencer. Cette année, elle est devenue violette. Et ce n'est plus la Trêve qui recommence. C'est la bataille.
+[Élina] Mais… qui se bat ?
+[Générale Ortie] Personne. C'est bien ce qui m'inquiète. Les épées se lèvent toutes seules.
+[Générale Ortie] Quatre grandes Lames gardaient la paix. Retrouvez-les. Mais la plaine tourne en rond, à présent. Il faut lire les épées.
+[Générale Ortie] Regardez où pointe le pommeau. Une épée CLAIRE dit vrai : suivez-la.
+[Générale Ortie] Une épée ROUILLÉE a oublié : allez à l'opposé.
+[Générale Ortie] Une épée BRISÉE dévie : un quart de tour vers la droite.
+[Kaël] Claire, tout droit. Rouillée, l'inverse. Brisée, un quart de tour à droite.
+[Générale Ortie] Vous auriez fait un bon caporal.
+[Soren] Seulement caporal ?
+== lm_ortie_rappel
+[Générale Ortie] Claire : on la suit. Rouillée : à l'opposé. Brisée : un quart de tour vers la droite. Si vous la montrez du doigt, elle vous dira laquelle c'est.
+== lm_lucien
+[Tambour Lucien] C'est le tambour de mon grand-père. C'est lui qui jouait, à la bataille. Et c'est lui qui a arrêté.
+[Tambour Lucien] Il disait que c'était le meilleur morceau de sa vie. Le silence, juste après.
+== lm_porte_etendard
+[Porte-étendard] Je porte les deux drapeaux. On a voulu m'en donner un seul, mais je penchais.
+== lm_borne
+[] Une borne entourée de coquelicots. Quelqu'un y a rangé les épées perdues, par taille.
+== lm_cartes
+[] Une tente pleine de cartes. Celle de la bataille est tout au fond, sous une nappe et un pot de confiture.
+== lm_basile
+[Général Basile] Général Basile, armée rouge. Ne me parlez pas, je réfléchis. Je réfléchis depuis mardi.
+[Général Basile] Pourquoi nous faisions la guerre ? Une histoire de barrière. Ou de chèvre. Ortie le sait peut-être.
+[Général Basile] J'ai perdu trois ans à vouloir la battre. Et j'en ai gagné quarante à ne plus y arriver.
+== lm_dames
+[] Une partie de dames. D'après la feuille de marque : « Ortie, 6 214. Basile, 6 213. »
+[Soren] Un point d'écart. En quarante ans.
+[Kaël] Ne me regarde pas.
+[Soren] Je ne te regardais pas.
+== lm_vieille_carte
+[] Une vieille carte, avec des flèches rouges et des flèches bleues. On a dessiné une maison à l'endroit où elles se croisent.
+== lm_atelier
+[] Ça tape, ça souffle, ça sent le fer chaud. Au mur, des bêches, des socs, des casseroles.
+== lm_aldo
+[Forgeron Aldo] Avant, je faisais des épées. Maintenant, je fais des casseroles. Personne n'a jamais pleuré à cause d'une casserole. Sauf ma femme, une fois, à cause du ragoût.
+[Angel] Et si on vous demandait encore une épée ? Une seule ?
+[] Aldo le regarde longtemps, de haut en bas.
+[Forgeron Aldo] Je demanderais pour quoi faire. Et si la réponse venait trop vite, je dirais non.
+== lm_socs
+[] Des caisses de socs de charrue. On devine encore les gardes. Elles labourent très bien.
+== lm_cantine
+[] La Cantine. Deux longues tables, une rouge, une bleue. Tout le monde est assis à la rouge : elle est plus près de la marmite.
+== lm_cantiniere
+[Cantinière] Mangez ! Ici, on commence par manger. Si on avait commencé par là, il y a quarante ans, il n'y aurait pas de panneau à l'entrée.
+[Léo] J'aime beaucoup cette dame.
+== lm_menu
+[] « Ragoût de la trêve. » Un seul plat. Les deux armées ont mis deux ans à se mettre d'accord sur l'ail.
+== lm_soldat
+[Vieux Soldat] Mon épée est dehors, quelque part. Une lame avec un « J ». Je n'ai pas envie de la reprendre. Je voudrais juste savoir si elle va bien.
+[] Noam note le « J » dans sa main.
+== lm_infirmerie
+[] Des lits bien faits, tous vides. Il y a une plante sur chaque oreiller.
+== lm_mauve
+[Infirmière Mauve] Pas un blessé depuis quarante ans. C'est le poste le plus ennuyeux du monde. J'en suis très fière.
+[Élina] C'est mon rêve.
+[Infirmière Mauve] Alors faites-moi plaisir : ne me ramenez personne.
+== lm_bandages
+[] Des bandages, pliés au carré. Quelqu'un en a fait des rideaux.
+== lm_potager
+[] Le Potager. Chaque chou pousse dans un casque retourné.
+== lm_choux
+[] Un très beau chou, dans le casque d'un capitaine. Il a gardé le plumet.
+[Chaos] Mon capitaine.
+[] Le chou ne répond pas. C'est un militaire.
+
+# --- La Porte des Serments ; l'Est et l'Ouest -----------------------------------------------------------------------
+== lm_serments
+[] La Porte des Serments. Deux poteaux, pas de porte. Au nord, un rideau de brouillard. On y entend ferrailler, et personne ne crie.
+[Noam] Ce sont juste les épées. Elles ne savent plus s'arrêter.
+== lm_poteau
+[] « Est : les tranchées, et la Lame de l'Est. Ouest : le pont, et la Lame de l'Ouest. Nord : après. »
+== lm_tranchees
+[] De vieilles tranchées, pleines d'herbe et de marguerites. Au-dessus, des lames volent en rond, comme de mauvais oiseaux.
+== lm_lettre_soldat
+[] Une lettre jamais envoyée. « Chère maman, tout va bien. » C'est écrit trois fois, de plus en plus petit.
+== lm_lmeg_fini
+[] Un cristal éteint. Les lames sont retombées, bien rangées, la pointe en bas.
+== lm_lmeg_ok
+[] Elior lève son bouclier. Les lames viennent s'y cogner, une par une. Il ne bouge pas. Elles se fatiguent avant lui.
+[Elior] Voilà. Ça suffit, maintenant.
+[Seth] Il parle aux épées comme à Chaos.
+[Elior] Ça marche mieux sur les épées.
+== lm_ferme_1
+[] Une volée de lames tourne au-dessus du passage. Il faut d'abord quelqu'un pour les arrêter.
+== lm_libre_1
+[] « Ici commence la plaine de l'Est. » Le passage est libre.
+== lm_vers_1
+[Kaël] On reste groupés, et on lit l'épée du milieu. Toujours celle du milieu.
+== lm_plaine_1
+[] De l'herbe, des épées. Quand on se retourne, c'est la même chose. Au milieu, une épée couchée sur une dalle.
+[] (Regarde vers où pointe le pommeau, puis sors de l'écran de ce côté. Claire : on la suit. Rouillée : à l'opposé. Brisée : un quart de tour vers la droite. Touche l'épée pour la lire.)
+[Léo] Et si on se trompe ?
+[Noam] On revient ici.
+[Léo] Ah. Ce n'est pas si grave.
+== lm_sortir
+[] Un petit panneau : « Fatigué ? Par ici. » Il marche dans tous les sens.
+== lm_retour
+[] Un sentier discret. Il ramène d'où l'on vient, sans faire d'histoires.
+== lm_stele_1
+[] Le brouillard s'ouvre. Une épée haute comme une maison, penchée sur l'herbe.
+== lm_lame_1
+[] La Lame de l'Est. Une phrase est gravée dessus, d'une écriture pressée : « Je voulais gagner. »
+[] Soren la lit. Puis il la relit.
+[Soren] C'est tout ? Il ne dit pas s'il a gagné.
+[Kaël] Il a planté son épée.
+[Soren] Ça ne répond pas à la question.
+[] Il pose quand même la main sur la garde. Avec Elior, ils la redressent, tout doucement.
+== lm_lame_1_fin
+[] La Lame est droite. Très loin, un bruit de ferraille s'arrête.
+[Soren] …Peut-être que si.
+== lm_lame_encore_1
+[] « Je voulais gagner. » Une coccinelle fait le tour de la garde.
+== lm_pont
+[] Le Pont des Boucliers. Les deux armées ont cloué les leurs, côte à côte. C'est solide. Ça résonne, aussi.
+== lm_boucliers
+[] Un bouclier rouge, un bouclier bleu, un bouclier rouge. Quelqu'un en a peint un en jaune, pour embêter.
+== lm_lmroc_fini
+[] Le bloc est ouvert en deux. Un lézard s'est installé au soleil.
+== lm_lmroc_ok
+[] Un bloc violet barre la route. Soren pose la main dessus, il attend, et il frappe une fois.
+[Soren] C'est fait.
+[] Il ne se retourne pas pour voir si on regardait. Tout le monde regardait.
+== lm_ferme_2
+[] Un gros bloc violet est tombé en travers du chemin. Il faut d'abord s'en occuper.
+== lm_libre_2
+[] « Ici commence la plaine de l'Ouest. » Le passage est libre.
+== lm_vers_2
+[Élina] Claire, rouillée… et brisée, c'est vers la droite ?
+[Kaël] Un quart de tour vers la droite. Si elle montre le nord, on va à l'est.
+== lm_plaine_2
+[] Le vent couche l'herbe. L'épée du milieu, elle, ne bouge pas.
+== lm_stele_2
+[] Une deuxième épée géante. Des gants d'enfant sont accrochés à la garde, pour l'hiver.
+== lm_lame_2
+[] La Lame de l'Ouest. L'écriture est ronde, et un peu effacée : « Je voulais rentrer. »
+[] Élina passe le doigt sur les lettres.
+[Élina] Il devait être de la même taille que nous.
+[Léo] Il est rentré, hein ?
+[Noam] Regarde les gants.
+[] Ils sont tout neufs. Quelqu'un vient encore les changer.
+== lm_lame_2_fin
+[] La Lame se redresse. Les gants applaudissent, avec le vent.
+== lm_lame_encore_2
+[] « Je voulais rentrer. » Les gants sont rouges d'un côté, bleus de l'autre.
+== lm_deux
+[] Deux Lames sont debout. Au nord de la Porte des Serments, le brouillard se lève.
+
+# --- Les coquelicots, la colline, l'arsenal, la tour -------------------------------------------------------------------
+== lm_coquelicots
+[] Des coquelicots, enfin. Pas beaucoup. Au nord, l'herbe est sèche, et couverte de rouille.
+[Élina] Il y avait une source, ici. Je l'entends. Elle a la gorge prise.
+== lm_fleurs
+[] Des coquelicots. On ne peut pas les cueillir : ils fanent aussitôt. Alors on vient les voir, c'est tout.
+== lm_lmsrc_fini
+[] L'eau court entre les épées. Elle les lave une par une, et elle prend son temps.
+== lm_lmsrc_ok
+[] Élina s'agenouille. Sous la croûte de rouille, l'eau remonte, d'abord orange, puis claire.
+[] La rouille s'en va, au nord, comme une mauvaise idée. Un coquelicot s'ouvre aussitôt.
+[Élina|sourire] Personne à soigner. Juste un ruisseau. J'aime bien cet endroit.
+== lm_colline
+[] Les tambours des deux armées, empilés en haut d'une colline. Une grande armure vide monte la garde. Elle barre la route de l'ouest à tout le monde.
+== lm_tambours
+[] Un tambour crevé. Des moineaux y ont fait une résidence, avec étage.
+== lm_lmpv_fini
+[] L'armure est partie. Il reste deux grandes traces de pieds, et un silence vexé.
+== lm_lmpv_ok
+[Seth] Eh, le casque ! C'est vrai que tu gardes des tambours depuis quarante ans, et que tu n'as jamais appris à en jouer ?
+[] L'armure se retourne. L'armure réfléchit. L'armure s'en va, en grinçant, et elle disparaît derrière la colline.
+[Seth] J'ai été gentil. Je n'ai rien dit sur le plumet.
+[Chaos] Moi, j'aurais parlé du plumet.
+[Angel] Tout le monde aurait parlé du plumet.
+== lm_arsenal
+[] L'Arsenal. Tout ce qui n'a pas été planté est ici, sous la poussière. On a mis des housses.
+== lm_registre
+[] Un registre. « Entrées : 0. Sorties : 0. » Quarante ans de pages. Le gardien a dessiné des chats dans la marge.
+== lm_parfaite
+[] Une épée, seule, sur un socle. La lame est si fine que la lumière se coupe dessus.
+[] Soren la prend. Il la fait tourner une fois. L'air siffle une note parfaite.
+[Soren] C'est la meilleure que j'aie jamais tenue.
+[Kaël] Personne ne te dira rien, si tu la gardes. Elle n'est pas plantée.
+[] Soren la regarde encore un moment. Puis il la remet sur son socle, exactement dans sa poussière.
+[Soren] Je n'en ai pas besoin. C'est très agaçant.
+[Seth] Je suis témoin. Je le raconterai à tout le monde.
+[Soren] Ne raconte rien à personne.
+== lm_parfaite_encore
+[] L'épée parfaite, sur son socle. Quelqu'un a essuyé une trace de doigts. Il en reste une.
+== lm_tour
+[] La Tour de guet. On y surveillait l'ennemi. Maintenant, on y surveille la marmite.
+== lm_longue_vue
+[] Une longue-vue. Elle est réglée sur la fenêtre de la cantine.
+== lm_tour_question
+[Éclaireuse] Au nord, la plaine est plus maligne. Je n'ouvre qu'à ceux qui savent lire.
+[Éclaireuse] Première épée : rouillée, le pommeau vers le sud. Deuxième épée : brisée, le pommeau vers le nord. Par où passez-vous ?
+== lm_tour_ok
+[Noam] Nord. Puis est.
+[Éclaireuse] Tout juste. Allez-y, et saluez les étendards. Ils sont susceptibles.
+[] La herse se lève, au nord.
+== lm_tour_non
+[Éclaireuse] Vous seriez déjà revenus au début. Rouillée : à l'opposé. Brisée : un quart de tour vers la droite. Reprenez.
+== lm_tour_rappel
+[Éclaireuse] Il y a de la fumée au nord. Quelque chose avance, avec des roues, et une très mauvaise humeur.
+
+# --- Le Nord ; le Bélier ----------------------------------------------------------------------------------------------
+== lm_carrefour
+[] Le Carrefour des Étendards. Des dizaines de drapeaux, déchirés, qui claquent sans vent. Ils appellent encore à l'assaut.
+[Seth] Ils ont une façon de vous regarder de travers…
+== lm_deux_etendards
+[] Deux vieux étendards, noués ensemble par le vent. On a essayé de les défaire. On a arrêté d'essayer.
+== lm_ferme_3
+[] Une grande armure vide barre la route. Elle fait des rondes depuis la Colline des tambours, à l'ouest des coquelicots. Il faudrait la renvoyer.
+== lm_libre_3
+[] « Ici commence la plaine du Nord. » L'armure n'est plus là.
+== lm_vers_3
+[Soren] Je lis, tu vérifies.
+[Kaël] D'habitude, c'est moi qui lis.
+[Soren] C'est bien ce que je dis.
+== lm_plaine_3
+[] La plaine du Nord. Le brouillard est couleur de fer, et les épées sont très vieilles.
+== lm_stele_3
+[] La troisième Lame. Ici, l'herbe est rase. On dirait que beaucoup de gens sont venus s'asseoir.
+== lm_lame_3
+[] La Lame du Nord. L'écriture est petite, serrée, et elle a recommencé plusieurs fois : « J'aurais pu. »
+[] Personne ne dit rien. Angel s'est approché.
+[Angel] Il aurait pu. Il avait une épée, il était assez fort, et quelqu'un était devant lui.
+[Angel] Et il ne l'a pas fait. Et après, il a dû vivre avec tout le monde qui lui demandait pourquoi.
+[Elior] Tu crois qu'il l'a regretté ?
+[Angel] Le matin, sûrement. Un peu.
+[] Soren lève les yeux. Il a déjà entendu cette phrase-là, un soir, près d'une lanterne.
+[Soren] Aide-moi à la relever. Elle est lourde.
+[] Elle n'est pas si lourde. Angel vient quand même.
+== lm_lame_3_fin
+[] La Lame est debout. Au nord du Carrefour, une barricade s'effondre toute seule.
+== lm_lame_encore_3
+[] « J'aurais pu. » Dessous, une autre main a ajouté, bien plus tard : « Merci. »
+== lm_belier
+[] Une cour, et au milieu, une machine à enfoncer les portes. Elle recule. Elle prend son élan.
+[Kaël] Il n'y a pas de porte.
+[Seth] Il n'a pas l'air au courant.
+== lm_porte_absente
+[] Les restes d'une porte. Ils datent d'il y a quarante ans. Le Bélier vient quand même vérifier tous les matins.
+== lm_belier_vaincu
+[] Le Bélier s'arrête, une roue en l'air. Il regarde autour de lui. Il n'y a plus de mur, plus de porte, plus personne à impressionner.
+[Léo] Il est fatigué.
+[] Léo lui tapote la tête. Le Bélier s'assoit, comme une grosse chèvre, et l'ombre s'en va.
+[Léo] On pourrait lui apprendre à labourer.
+
+# --- Le Tertre ; le Soir ------------------------------------------------------------------------------------------------
+== lm_tertre
+[] Le Tertre de la promesse. L'endroit le plus haut de la plaine. D'ici, on voit toutes les épées. Il commence à faire doux.
+[] Angel s'est arrêté. Il ne regarde pas la vue.
+[Angel] Il nous manque un éclat. Après, il y aura une forge, et après, il y aura une épée. Et tout le monde me regarde déjà.
+[Kaël] On ne te regarde pas.
+[] Neuf têtes se tournent ailleurs, avec beaucoup de naturel. Il y en a même une qui est la sienne.
+[Angel] Je n'en veux pas.
+[] Un silence. Puis Élina se met à sourire. Kaël aussi.
+[Angel] …Quoi ?
+[Élina] À la Grande Bibliothèque. Octavie. Kaël, tu l'as recopié.
+[] Kaël tourne les pages de son carnet. Il connaît déjà la ligne.
+[Kaël] « Et quelqu'un pour la porter, qui n'ait pas envie de s'en servir. »
+[] Angel ouvre la bouche. Il la referme.
+[Soren] Moi, je m'en servirais tout de suite. Je m'en servirais très bien, d'ailleurs. C'est pour ça qu'elle n'est pas pour moi.
+[Soren] Tu as eu un sort dans la main, un jour, et tu l'as gardé dans la main. Je t'ai vu. Je n'ai jamais rien vu d'aussi fort.
+[] Il a l'air furieux de l'avoir dit.
+[Angel] C'est un compliment ?
+[Soren] C'est un constat.
+[Elior] Tu n'as pas à en avoir envie. Tu as juste à ne pas la porter tout seul.
+[] Angel regarde la plaine. Quand il repart, il marche un tout petit peu plus droit.
+== lm_petite_epee
+[] Une épée de bois, plantée au milieu des autres, avec beaucoup de sérieux. Un prénom : « Lucien, 6 ans ». Il a fait la paix aussi.
+== lm_vers_4
+[Noam] C'est la plus longue. Ne vous pressez pas.
+[Léo] Je n'ai pas peur du soir.
+[] Il prend quand même la manche de Kaël.
+== lm_plaine_4
+[] La plaine du Soir. Les ombres des épées sont immenses. Elles montrent toutes le même endroit, et ce n'est pas le bon.
+[Noam] N'écoutez pas les ombres. Lisez l'épée.
+== lm_stele_4
+[] La dernière grande Lame. Celle-ci n'est pas tombée. Elle est seulement très fatiguée.
+== lm_lame_4
+[] La Lame du Soir. L'écriture est calme : « J'ai posé. »
+[Seth] C'est tout ?
+[Chaos] Il devait avoir mal au bras.
+[] Ça fait rire Elior, le premier. Et puis les autres.
+[Elior] « J'ai posé. » Ça me paraît complet.
+[] Ils s'y mettent à neuf. Ce n'est pas nécessaire. Personne n'en fait la remarque.
+== lm_lame_4_fin
+[] La quatrième Lame est droite. Les ombres des épées se retournent, toutes ensemble, et montrent le nord.
+== lm_lame_encore_4
+[] « J'ai posé. » On a creusé un petit banc dans l'herbe, juste à côté.
+== lm_table
+[] Une longue table, au milieu de rien. Des chaises des deux côtés. La nappe est mise. C'est ici qu'on a signé.
+== lm_chaises
+[] Une chaise rouge, une chaise bleue. Elles sont usées pareil.
+== lm_table_dressee
+[] Le Serment de la Trêve est gravé dans le bois. La lumière violette en a mélangé les lignes.
+[] (Touche une phrase, puis une autre, pour les échanger. « Relire » vérifie l'histoire.)
+== lm_serment
+[] Deux armées se battaient ici.
+[] Un matin, le tambour s'arrêta.
+[] On entendit une alouette chanter.
+[] Chacun planta son épée en terre.
+[] Personne ne revint la chercher.
+== lm_serment_fin
+[Kaël] Ils n'ont pas arrêté parce que quelqu'un avait gagné.
+[Élina] Ils ont arrêté parce qu'il y a eu un silence.
+[] Au nord, toutes les épées de la plaine se soulèvent d'un coup.
+[Kaël] Alors il en faut un autre. Venez.
+== lm_table_apres
+[] Le Serment est dans le bon ordre. Une dernière ligne est apparue, plus petite : « Et on s'est mis à table. »
+== lm_coeur
+[] Le Milieu du champ. Un vieux tambour est posé là, tout seul, depuis quarante ans.
+[] Au-dessus, une boule de lames, de boucliers et de cris. Au fond, une petite lumière violette bat la charge, et elle ne sait plus comment on arrête.
+[Seth] C'est une bataille entière. Sans personne dedans.
+[Angel] Alors on ne lui fait pas la guerre. On la fatigue, et on la pose.
+[Kaël] Tous ensemble !
+== lm_melee_vaincue
+[] Une épée tombe. Puis une autre. La Grande Mêlée cherche quelqu'un contre qui continuer.
+[] Personne ne lève la main. Alors elle se défait, lame par lame, et chacune se plante dans la terre.
+[] Un silence. Le même qu'il y a quarante ans.
+[] Et puis, au fond du silence, quelqu'un applaudit. Très lentement.
+
+# --- L'ombre de Nox ------------------------------------------------------------------------------------------------------
+== lm_nox
+[] Une ombre s'est levée entre les épées. Elle a pris une forme que tout le monde connaît. Ce n'est qu'une ombre. Elle sourit très bien.
+[Nox] Huit. Vous avez fait vite. J'en aurais presque de l'admiration.
+[] Elior est déjà devant. Chaos ne bouge plus. Seth se place à côté de lui, sans rien dire.
+[Nox] Angel. Il y a dix mille épées autour de toi, et je suis à trois pas. Prends-en une. N'importe laquelle.
+[Nox] Tu en meurs d'envie. Je t'ai pris un professeur.
+[] Angel regarde l'épée la plus proche. Elle est claire. Il lui suffirait de tendre la main.
+[] Toute la plaine retient son souffle.
+[Angel] Non.
+[Nox] Non ?
+[Angel] Celles-là, on les a posées.
+== lm_nox_2
+[] L'ombre ne sourit plus. Elle le regarde comme on relit une phrase qu'on croyait connaître.
+[Nox] …Comme tu voudras. Je sais où vous allez. Le ciel n'est pas si grand.
+[] Le vent passe. Entre les épées, il n'y a plus rien.
+[] Angel s'assoit d'un coup dans l'herbe. Ses mains tremblent.
+[Soren] Moi, je l'aurais fait.
+[Angel] J'ai failli.
+[Soren] Je sais. J'étais juste à côté. J'aurais pris l'autre.
+[] Il s'assoit aussi.
+== lm_eclat
+[] La petite lumière redevient dorée. Elle fait le tour du tambour, une fois, sans un bruit. Puis elle se pose dans la main d'Angel.
+[] (Vous obtenez le dernier Éclat du Cœur d'Aube.)
+[Kaël] Huit.
+[] Quelque part, une alouette se met à chanter.
+
+# --- La trêve, l'escalier ----------------------------------------------------------------------------------------------------
+== lm_treve
+[] Tout le camp est venu, à pied, avec les chaises. On a apporté la marmite, bien sûr.
+[] D'un coup, sans que personne l'ait vu commencer, la plaine est couverte de coquelicots.
+[Tambour Lucien] Ça y est ! Ça recommence ! La bonne !
+== lm_t_ortie
+[Générale Ortie] Quarante et une fois, maintenant. Je pleure à chaque printemps. C'est réglementaire.
+== lm_t_basile
+[Général Basile] J'ai égalisé ! 6 214 partout !
+[Générale Ortie] Je l'ai laissé gagner. Ne le lui dites pas.
+[Général Basile] Je l'ai laissée croire qu'elle m'avait laissé gagner. Ne le lui dites pas non plus.
+[] Kaël et Soren regardent chacun de leur côté, avec un grand intérêt pour les nuages.
+== lm_t_lucien
+[Tambour Lucien] J'ai essayé de jouer le morceau de grand-père. Celui où on ne joue pas. C'est super dur.
+[Chaos] Je confirme.
+== lm_t_soldat
+[Vieux Soldat] Le garçon silencieux l'a trouvée. Mon épée, avec le « J ». Il m'a dessiné l'endroit.
+[Vieux Soldat] Il y a un nid de mésange dessous. Alors elle va très bien.
+== lm_t_cantiniere
+[Cantinière] Neuf bols ! Et deux pour le petit qui a déjà fini le sien. Et trois pour le grand qui dit qu'il n'a pas faim.
+== lm_t_aldo
+[Forgeron Aldo] Vous m'aviez demandé, pour une épée. Une seule. Je vous ai regardé, tout à l'heure, dans le champ.
+[Forgeron Aldo] Votre réponse n'est pas venue vite. Celle-là, je veux bien qu'on la forge.
+== lm_depart
+[] Angel ouvre la main. Les huit éclats se cherchent, se touchent, et ne se quittent plus.
+[] Une lumière monte. Pas une lumière du soir, ni du matin. Celle qu'il y a entre les deux, et qui ne dure jamais.
+[] Marche après marche, elle dessine un escalier dans le ciel.
+== lm_depart_2
+[Léo] C'est… c'est par là ?
+[Noam] C'est par là.
+[Seth] Personne n'aurait pu forger ça au rez-de-chaussée ?
+[Kaël] Tout le monde a mangé ? Tout le monde a ses affaires ? Alors on monte.
+[] (Un passage s'est ouvert au nord de la fête.)
+== lm_escalier
+[] L'Escalier des étoiles. On pose le pied sur de la lumière, et elle tient.
+[] En bas, le camp est tout petit. Quelqu'un agite un drapeau rouge et un drapeau bleu.
+[Élina] Ne regardez pas en bas.
+[Léo|surpris] Pourquoi tu l'as DIT ?
+== lm_derniere_epee
+[] Une épée, plantée dans l'escalier. Quelqu'un est monté jusqu'ici, il y a très longtemps, pour poser la sienne.
+== lm_suite
+[] Au-dessus du champ, au-dessus des nuages. L'air est froid, et il sent le métal chaud.
+[Soren] Écoutez.
+[] Très haut, régulier comme un cœur, un marteau frappe une enclume.
+[Kaël] Quelqu'un travaille.
+[Noam] Ou quelque chose attend.
+== lm_porte_suivante
+[] Derrière la porte de lumière, un feu qui n'est pas d'ici. La Forge des Étoiles.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== lm_coffre
+[] Un ragoût de la trêve, encore chaud. L'étiquette dit : « Avec ail. C'est voté. »

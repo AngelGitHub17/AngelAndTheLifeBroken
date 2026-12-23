@@ -142,7 +142,23 @@ def goutte():
     return im
 
 
-bande = Image.new("RGB", (16 * 25, 16), F)
+def epee_guide(genre):
+    """v0.51 : la grande épée à lire (affichée deux fois plus grande) ; le pommeau en haut. 0 claire, 1 rouillée, 2 brisée."""
+    im = image(); c, o = ((B, H), (R, U), (H, G))[genre]
+    for y in range(6, 15):
+        if genre == 2 and y in (10, 11): continue
+        d = 2 if genre == 2 and y > 11 else 0
+        for x, q in ((7, c), (8, o)): im.putpixel((x + d, y), q)
+    if genre == 1:
+        for (x, y) in ((7, 8), (8, 11), (7, 13)): im.putpixel((x, y), O)
+    for x in range(3, 13): im.putpixel((x, 5), O)
+    for y in (2, 3, 4): im.putpixel((7, y), M); im.putpixel((8, y), S)
+    for x in (7, 8): im.putpixel((x, 1), Y); im.putpixel((x, 0), O)
+    return contour(im)
+
+
+bande = Image.new("RGB", (16 * 28, 16), F)
+for k in range(3): bande.paste(epee_guide(k), ((25 + k) * 16, 0))
 for k in range(4): bande.paste(flamme(k >= 2, k % 2), ((20 + k) * 16, 0))
 bande.paste(goutte(), (24 * 16, 0))
 for k in (0, 1): bande.paste(wagon(k), ((18 + k) * 16, 0))
@@ -155,4 +171,4 @@ p = Image.new("P", bande.size, 0)
 p.putpalette([v for c in couleurs for v in c] + [0] * (768 - 3 * len(couleurs)))
 p.putdata([couleurs.index(bande.getpixel((x, y))) for y in range(16) for x in range(bande.width)])
 p.save(os.path.join(RACINE, "graphismes", "sprites16.png"))
-print("petits sprites : 25")
+print("petits sprites : 28")

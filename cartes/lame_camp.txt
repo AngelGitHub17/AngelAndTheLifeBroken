@@ -1,0 +1,56 @@
+# Chapitre 4 — Monde 8 — Le Camp des Deux Drapeaux : 2. Le Camp des Deux Drapeaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: Le Camp des Deux Drapeaux ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; place ronde, étang
+lieu: Champ des Lames — Le Camp des Deux Drapeaux
+theme lame
+teinte 100 98 100
+ambiance poussiere
+au_chargement lm_camp_ev
+entree porte 16 22 haut
+sortie 15 23 lame_porte camp
+sortie 16 23 lame_porte camp
+entree tente_cartes 1 12 droite
+sortie 0 11 lame_tente_cartes camp
+sortie 0 12 lame_tente_cartes camp
+entree cantine 30 12 gauche
+sortie 31 11 lame_cantine camp
+sortie 31 12 lame_cantine camp
+entree porte_serments 16 1 bas
+sortie 15 0 lame_porte_serments camp
+sortie 16 0 lame_porte_serments camp
+si lm_lecon tuile 15 1 =
+si lm_lecon tuile 15 2 =
+si lm_lecon tuile 16 1 =
+si lm_lecon tuile 16 2 =
+examiner 25 15 lm_borne_ev
+entree borne 24 15 gauche
+pnj ortie P_ANCIENNE 15 8 bas evenement lm_ortie_ev
+pnj lucien P_ENFANT 11 14 droite parler lm_lucien
+pnj porte_etendard P_HOMME 21 10 gauche parler lm_porte_etendard
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~~~~~~~A,,~~~~~~~~
+~~~~~,,,,...,~~==,,,,,a,,,,~~~~~
+~~~~,,,,f,..,~~::,,,,,a,,,,,~~~~
+~~~~aaa,,,.,,.,..,,,,,,,,,,,~~~~
+~~~a,,,,I,,I,..f..,,I,,,,,,,,,~~
+~~~,~~~,,,,,,f,,,f.,,,,I,,,.,,~~
+~~~~~~~~,aa,.,,,,f,.f.,,,,,,A,~~
+~~,~~~~~~,a,f,,,,,f.,,,,,a,,~~~~
+~~,,~~~~,aa,..,.,,..,,,,,,,,~,~~
+,=,,~~~,,a,,.f,,,,::,,,,,,,,~,=,
+,=::::::::::::::::::::::::::::=:
+~~,,,,,,,,,,,mmm,,::,.,,::,,,,~~
+~~,,,,I,,,,,,mmmm,:S,,,,::I,,~~~
+~~,,,,,,,,,,,mmmmm::,,,,:<,,~~~~
+~~,,a,,,,,mmmmnmmm::,,,,,,,,~~~~
+~~,,.,,,I,,mmmmmmm::,,,.,,,,~~~~
+~~~,,,,,,,,,mmmmm,::I,,,I,,,,~~~
+~~~~,f,..,,,,mmm,,::,,,,,~,,~~~~
+~~~~,.,,,,,,,,,,,,::..,aa,,~~~~~
+~~~~,ff.,,,,,,,,,:::,~~~,~~~~~~~
+~~~~,,,,,,,,,~,,:::~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -3981,6 +3981,96 @@ CINEMATIQUES += [
 ]
 
 
+def epee_plantee(t, x, y, h, c=(150, 156, 180), inc=0.0, garde=(196, 158, 84), fil=True, etat=0):
+    """Une épée plantée en terre : (x, y) est le pied, h la hauteur ; etat : 1 rouillée, 2 brisée."""
+    if etat == 1: c = (158, 92, 60)
+    u = (math.sin(inc), -math.cos(inc)); v = (-u[1], u[0]); w = h * .042; q = tuple(int(k * .4) for k in c); cl = tuple(min(255, int(k * 1.45)) for k in c)
+    P = lambda a, b: (x + u[0] * a * h + v[0] * b, y + u[1] * a * h + v[1] * b)                                        # noqa: E731
+    H1 = .7
+    t.forme([P(0, -w * .7), P(H1, -w), P(H1, w), P(0, w * .7)], c, contour=q, ep=max(.4, h * .008))
+    if fil: t.forme([P(0, -w * .5), P(H1, -w * .75), P(H1, -w * .1), P(0, 0)], cl, contour=None)
+    t.forme([P(H1, -w * 4.2), P(H1 + .035, -w * 4.6), P(H1 + .035, w * 4.6), P(H1, w * 4.2)], garde, contour=q, ep=max(.4, h * .008))
+    t.forme([P(H1 + .035, -w * .7), P(.94, -w * .6), P(.94, w * .6), P(H1 + .035, w * .7)], (96, 62, 58), contour=q, ep=max(.4, h * .006))
+    t.forme(ellipse_pts(*P(.965, 0), w * 1.15, w * 1.15, 12), garde, contour=q, ep=max(.4, h * .006))
+
+
+def champ_epees(t, rnd, y0, y1, n, c0, c1, creux=0):
+    """Des épées plantées jusqu'à l'horizon : petites et pâles au loin, grandes et nettes devant."""
+    L = sorted(rnd.random() ** 1.7 for _ in range(n))
+    for u in L:
+        x, y = rnd.uniform(-8, 264), y0 + (y1 - y0) * u
+        if creux and abs(x - 128) < creux * (.35 + u): continue
+        epee_plantee(t, x, y, 7 + 54 * u, tuple(int(a + (b - a) * u) for a, b in zip(c0, c1)), rnd.uniform(-.2, .2), tuple(int(a + (b - a) * u) for a, b in zip(c0, (206, 164, 84))), u > .12, 1 if rnd.random() < .16 else 0)
+
+
+def lame_vue():
+    """Chapitre 4, monde 8 : des milliers d'épées plantées (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(601)
+    degrade(sc, (86, 92, 118), (214, 208, 206)); t.lueur(ellipse_pts(172, 82, 22, 16, 24), (120, 104, 80), 40, 1); t.forme(ellipse_pts(172, 80, 9, 9, 24), (250, 244, 226), contour=None)
+    for (x, y, l) in ((40, 34, 60), (120, 22, 74), (214, 40, 56), (84, 54, 44), (180, 60, 50)): t.forme(lisse_ouvert([(x - l, y), (x - l * .3, y - 7), (x + l * .4, y - 4), (x + l, y + 1)], 8) + lisse_ouvert([(x + l, y + 1), (x + l * .2, y + 5), (x - l * .5, y + 4), (x - l, y)], 8), (150, 152, 172), contour=None, opacite=.5)
+    crete(t, 98, 18, (142, 146, 164), 31); crete(t, 106, 10, (120, 126, 140), 33)
+    for k in range(30): u = k / 29; t.forme([(-6, 100 + 100 * u), (262, 100 + 100 * u), (262, 206), (-6, 206)], tuple(int(a + (b - a) * u) for a, b in zip((132, 138, 142), (66, 78, 74))), contour=None)
+    for _ in range(260): u = rnd.random(); x, y = rnd.uniform(0, 256), 102 + 92 * u; t.trait([(x, y), (x + 1 + 2.6 * u, y - 1.5 - 5 * u)], rnd.choice(((96, 108, 100), (120, 130, 120), (72, 84, 80))), .4 + .5 * u)
+    champ_epees(t, rnd, 102, 176, 150, (150, 154, 170), (150, 158, 186), 22)
+    epee_plantee(t, 60, 190, 104, (166, 174, 202), -.12); epee_plantee(t, 206, 194, 126, (166, 174, 202), .1); epee_plantee(t, 158, 186, 58, inc=-.2, etat=1)
+    for (x, y, r) in ((74, 186, 3), (82, 190, 2.4), (190, 190, 2.8)):
+        t.trait([(x, y + r), (x + 1, y + r + 7)], (70, 104, 66), .9); t.forme(ellipse_pts(x, y, r * 1.3, r, 14), (206, 52, 48), contour=(110, 22, 30), ep=.5); t.forme(ellipse_pts(x, y, r * .35, r * .35, 8), (40, 16, 26), contour=None)
+    nappe_brume(t, 104, 14, (214, 212, 216), .28, 4); vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def lame_nox():
+    """Une ombre a pris la forme de Nox, au milieu des épées (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(602)
+    degrade(sc, (20, 16, 40), (104, 78, 128)); t.lueur(ellipse_pts(128, 104, 70, 60, 30), (70, 36, 120), 34, .9)
+    for k in range(16): u = k / 15; t.forme([(-6, 128 + 72 * u), (262, 128 + 72 * u), (262, 206), (-6, 206)], tuple(int(a + (b - a) * u) for a, b in zip((74, 62, 98), (28, 26, 44))), contour=None)
+    champ_epees(t, rnd, 130, 150, 60, (92, 84, 122), (104, 100, 140), 0)
+    for k in range(26):
+        x = 128 + rnd.uniform(-58, 58); t.forme(meche(x, 206, 128 + (x - 128) * rnd.uniform(.4, 1.5), rnd.uniform(50, 150), rnd.uniform(6, 14), rnd.uniform(-12, 12)), (14, 6, 26), contour=None, opacite=.6)
+    buste(t, "Nox", "sourire", 128, 122)
+    t.forme([(0, 0), (256, 0), (256, H), (0, H)], (34, 14, 62), contour=None, opacite=.5)
+    for k in range(18):
+        x = 128 + rnd.uniform(-74, 74); t.forme(meche(x, 210, x + rnd.uniform(-26, 26), rnd.uniform(128, 172), rnd.uniform(6, 12), rnd.uniform(-9, 9)), (20, 8, 38), contour=None, opacite=.85)
+    for (x, y, h, i, e) in ((26, 196, 128, -.1, 0), (232, 198, 142, .12, 0), (62, 200, 84, .14, 1), (196, 202, 78, -.16, 0)): epee_plantee(t, x, y, h, (150, 146, 190), i, (150, 122, 116), etat=e)
+    for (x0, y0) in ((22, 130), (238, 120)): sc.marquer_lueur(t.forme([(x0, y0), (x0 + .8, y0 - 22), (x0 + 1.6, y0)], (206, 160, 255), contour=None))
+    vignette(t, .55)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+def lame_eclats():
+    """Les huit éclats se rejoignent, et un escalier monte vers les étoiles (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(603)
+    degrade(sc, (20, 22, 66), (240, 160, 132)); etoiles(t, 130, 90, 41)
+    crete(t, 158, 12, (116, 84, 120), 35)
+    t.lueur(ellipse_pts(128, 52, 40, 36, 30), (140, 96, 44), 40, 1.1)
+    for k in range(17):                                                          # l'escalier, de la plaine jusqu'au ciel
+        u = (16 - k) / 16; x = 128 + 46 * math.sin(k * .42 + .5) * (.25 + u * .75); y = 74 + 96 * u ** 1.15; w = 7 + 27 * u; h = 1.6 + 4.6 * u
+        f = t.forme([(x - w, y), (x - w * .84, y - h * .9), (x + w * .84, y - h * .9), (x + w, y)], (255, 240, 190), contour=(214, 150, 84), ep=.6); sc.marquer_lueur(f)
+        t.forme([(x - w, y), (x + w, y), (x + w * .96, y + h * .5), (x - w * .96, y + h * .5)], (226, 162, 96), contour=None)
+    for k in range(12): u = k / 11; t.forme([(-6, 162 + 34 * u), (262, 162 + 34 * u), (262, 206), (-6, 206)], tuple(int(a + (b - a) * u) for a, b in zip((112, 112, 96), (52, 74, 58))), contour=None)
+    champ_epees(t, rnd, 164, 188, 46, (128, 116, 142), (164, 166, 196), 26)
+    for _ in range(150):
+        u = rnd.random(); x, y = rnd.uniform(0, 256), 164 + 28 * u; r = .9 + 1.7 * u
+        t.forme(ellipse_pts(x, y, r * 1.3, r, 10), rnd.choice(((222, 56, 50), (240, 84, 66), (190, 40, 46))), contour=None)
+        if u > .5: t.forme(ellipse_pts(x, y, r * .35, r * .35, 6), (40, 14, 24), contour=None)
+    for k in range(16):
+        a = k * math.pi / 8 + .12; t.forme([(128, 46), (128 + 120 * math.cos(a - .05), 46 + 120 * math.sin(a - .05)), (128 + 120 * math.cos(a + .05), 46 + 120 * math.sin(a + .05))], (255, 226, 160), contour=None, opacite=.13)
+    for k in range(8):                                                           # les huit éclats, presque réunis
+        a = k * math.pi / 4 - math.pi / 2; d, dx, dy = 9, math.cos(a), math.sin(a); X, Y = 128 + d * dx, 46 + d * dy
+        P = [(X, Y), (X + 9 * dx - 5.6 * dy, Y + 9 * dy + 5.6 * dx), (X + 24 * dx, Y + 24 * dy), (X + 9 * dx + 5.6 * dy, Y + 9 * dy - 5.6 * dx)]
+        sc.marquer_lueur(t.forme(P, (255, 238, 184), contour=(180, 112, 44), ep=1)); t.forme([P[0], P[1], P[2]], (246, 194, 100), contour=None); t.trait([P[0], P[2]], (200, 134, 60), .6)
+    sc.marquer_lueur(t.forme(ellipse_pts(128, 46, 5, 5, 20), (255, 255, 240), contour=None))
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("lame_vue", lame_vue, "Chapitre 4, monde 8 : le Champ des Lames (PROPOSITION)"),
+    ("lame_nox", lame_nox, "Chapitre 4, monde 8 : l'ombre de Nox (PROPOSITION)"),
+    ("lame_eclats", lame_eclats, "Chapitre 4, monde 8 : les huit éclats (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

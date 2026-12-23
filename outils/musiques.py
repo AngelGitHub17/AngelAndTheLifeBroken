@@ -323,6 +323,13 @@ def morceaux():
     x.chant("boite", 54, 0, tours=[0]).chant("violonseul", 30, -1, tours=[0]).chant("violon", 52, 0, tours=[1]).chant("clarinette", 40, tours=[1], tierce="alto", vol2=32)
     x.arpege("harpe", "0 2 3 2 4 2", 2, 36, 0).nappe("cordes", 24, 0, voix=2).nappe("choeur", 22, 0, tours=[1]).basse("bassepizz", "0:12", 52).basse("contrebasse", "0:12", 34, tours=[1])
     x.rythme(triangle="x...........", balai="....x...x...").rythme(tours=[1], timbale="x...........")
+    # Le Champ des Lames (v0.51) : un cor, très loin, et une marche qui a posé ses armes
+    x = m("lames", 72, 57, "dorien", "i i VII i III IV VII i VI III iv V i VII IV i",
+          """1:6 5,:2 1:4 3 | 4:6 3:2 1:8 | 7,:4 2 5:6 4:2 | 3:12 r:4 | 5:6 3:2 5:4 7 | 6:8 4:4 6 | 5:4 4 2 7, | 1:12 r:4
+           | 1':6 6:2 3:8 | 5:6 3:2 1:8 | 4:4 6 1':6 7:2 | 5:12 r:4 | 1':4 7 5 3 | 4:6 2:2 7,:8 | 1:4 4 6:6 4:2 | 1:12 r:4""", souple=.16, salle=(4.4, .6), niveau=.14)
+    x.chant("cor", 54, 0, tours=[0]).chant("violoncelle", 50, 0, tours=[1]).chant("flutepan", 38, 1, tours=[1])
+    x.nappe("cordes", 28, 0).nappe("choeur", 24, 0, tours=[1]).arpege("harpe", "0 . . 2 . . 4 .", 2, 30, 0, tours=[1]).basse("contrebasse", "0:16", 44)
+    x.rythme(taiko="x.......x.x....." + "." * 16, caisse="....x..x........" + "." * 16).rythme(tours=[1], triangle="x" + "." * 31)
     x = m("mystere", 70, 66, "mineur", "i i bII i VI iv V+ i i bII VII i VI iv V+ i",
           """5:12 4:4 | 3:4 1:12 | 2b:8 4:4 6 | 5:16 | 3:8 6:4 5 | 4:12 1:4 | 2:8 7#, | 1:16 | 1':8 7:4 5 | 6:12 4:4 | 4:4 7 2':8 | 1':16 | 6:8 3 | 4:4 6 1':8 | 7#:12 5:4 | 1:16""", souple=.1, salle=(4.0, .6), niveau=.12)
     x.chant("celesta", 46, tours=[0]).chant("clarinette", 38, -1, tours=[0]).chant("ouh", 48, tours=[1]).chant("violonseul", 32, tours=[1]).arpege("harpe", "0 . 2 . 4 . 5 .", 2, 38).nappe("tremolo", 18, 0).nappe("violoncelle", 26, -1, voix=2)

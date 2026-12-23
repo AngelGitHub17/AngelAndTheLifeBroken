@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 8 — L'Infirmerie : 6. L'Infirmerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: L'Infirmerie ; 12 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; cercle de pierres, alignements
+lieu: Champ des Lames — L'Infirmerie
+theme lame
+teinte 100 100 94
+ambiance poussiere
+au_chargement lm_infirmerie_ev
+entree cantine 12 14 haut
+sortie 11 15 lame_cantine infirmerie
+sortie 12 15 lame_cantine infirmerie
+entree potager 22 8 gauche
+sortie 23 7 lame_potager infirmerie
+sortie 23 8 lame_potager infirmerie
+pnj mauve P_HABITANTE 12 6 bas parler lm_mauve
+panneau 8 6 lm_bandages
+
+== grille
+########################
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm###mmmmmmmmm#
+#mmmm###mmmm}mmmmmmmmmm#
+######}}mmmmm{m{mmmmmm##
+#####mmmmmmmmmm}mmmm}m##
+##mmmmmm{mmmmmmmm}mmm###
+#m}mmmmmmmmmmmmmmm{mmmmm
+#mmmmGmGmmmGm{mmmmmmmmmm
+#mmmmmmmm{mmmmmmmmmmm###
+#mmmmmm}mmmmmmmlllllm###
+#mmGmGmmmmmGmmllmmmllmm#
+#mmmmmm#}mmmmmmmmmmmlmm#
+#mmmmmm#mmmmmmmmmGmmmlm#
+#mmmmmmmm#mmmmmmmmmmmmm#
+###########mm###########

@@ -1,0 +1,30 @@
+# Chapitre 4 — Monde 8 — La Lame du Nord : 21. La Lame du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Lame du Nord ; 12 ; 15
+# sculptée (outils/sculpter.py) : spirale ; jardin, portique
+lieu: Champ des Lames — La Lame du Nord
+theme lame
+teinte 92 100 94
+ambiance poussiere
+au_chargement lm_stele_3_ev
+entree plaine 12 11 haut
+examiner 12 7 lm_lame_3_ev
+examiner 15 10 lm_retour_3_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,~~~~~~~~~~
+~~~~~~l,afa,,,afa,~~~~~~
+~~~~,,,~~~~~~~~af,,,~~~~
+~~~,,~~~,,,,,,~~~,,,,~~~
+~~,,~~a,,,a:a,,,~~,,,,~~
+~~,~~,,,,~,:,,,,,~~,.,~~
+~a,~a,,,~~f:Z,faf~~,..~~
+~,~~a,l,~fa:,,afa~~,,,~~
+~~~~r,,,~~,:,,,,,,,.,,~~
+~~~~~,,,,~,:,,,<,,,.,~~~
+~~~~~~,,,,,::,,,,,.,~~~~
+~~~~~~~~,,,,,,,,,,~~~~~~
+~~~~~~~~~~~,,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

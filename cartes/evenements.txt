@@ -9098,6 +9098,10 @@ dialogue ro_borne
 
 == ro_porte_suivante_ev
 dialogue ro_porte_suivante
+choix rosu 1 Passer la porte|Pas encore
+arreter_si_pas choix_rosu
+flash
+aller lame_porte porte
 
 == ro_roroc_ev
 flash
@@ -9131,3 +9135,404 @@ tuile 14 1 :
 tuile 14 2 :
 dialogue ro_rofeu_ok
 # === fin du monde 46 (généré) ===
+
+# === Monde 47 : Chapitre 4, le Champ des Lames (généré par outils/construire_lame.py) ===
+== lm_plaine_1_ev
+si_pas vu_lm_plaine_1
+attendre 10
+dialogue lm_plaine_1
+drapeau vu_lm_plaine_1
+
+== lm_fin_1_ev
+flash
+aller lame_stele_est plaine
+
+== lm_sortir_1_ev
+dialogue lm_sortir
+aller lame_tranchees retour
+
+== lm_stele_1_ev
+si_pas vu_lm_stele_1
+attendre 10
+dialogue lm_stele_1
+drapeau vu_lm_stele_1
+
+== lm_retour_1_ev
+dialogue lm_retour
+aller lame_tranchees retour
+
+== lm_lame_1_ev
+dialogue_selon lm_lame_1 lm_lame_encore_1 lm_lame_1
+arreter_si lm_lame_1
+drapeau lm_lame_1
+flash
+dialogue lm_lame_1_fin
+sauvegarder
+arreter_si_pas lm_lame_2
+drapeau lm_deux
+dialogue lm_deux
+sauvegarder
+
+== lm_plaine_2_ev
+si_pas vu_lm_plaine_2
+attendre 10
+dialogue lm_plaine_2
+drapeau vu_lm_plaine_2
+
+== lm_fin_2_ev
+flash
+aller lame_stele_ouest plaine
+
+== lm_sortir_2_ev
+dialogue lm_sortir
+aller lame_pont_boucliers retour
+
+== lm_stele_2_ev
+si_pas vu_lm_stele_2
+attendre 10
+dialogue lm_stele_2
+drapeau vu_lm_stele_2
+
+== lm_retour_2_ev
+dialogue lm_retour
+aller lame_pont_boucliers retour
+
+== lm_lame_2_ev
+dialogue_selon lm_lame_2 lm_lame_encore_2 lm_lame_2
+arreter_si lm_lame_2
+drapeau lm_lame_2
+flash
+dialogue lm_lame_2_fin
+sauvegarder
+arreter_si_pas lm_lame_1
+drapeau lm_deux
+dialogue lm_deux
+sauvegarder
+
+== lm_plaine_3_ev
+si_pas vu_lm_plaine_3
+attendre 10
+dialogue lm_plaine_3
+drapeau vu_lm_plaine_3
+
+== lm_fin_3_ev
+flash
+aller lame_stele_nord plaine
+
+== lm_sortir_3_ev
+dialogue lm_sortir
+aller lame_carrefour retour
+
+== lm_stele_3_ev
+si_pas vu_lm_stele_3
+attendre 10
+dialogue lm_stele_3
+drapeau vu_lm_stele_3
+
+== lm_retour_3_ev
+dialogue lm_retour
+aller lame_carrefour retour
+
+== lm_lame_3_ev
+dialogue_selon lm_lame_3 lm_lame_encore_3 lm_lame_3
+arreter_si lm_lame_3
+drapeau lm_lame_3
+flash
+dialogue lm_lame_3_fin
+sauvegarder
+
+== lm_plaine_4_ev
+si_pas vu_lm_plaine_4
+attendre 10
+dialogue lm_plaine_4
+drapeau vu_lm_plaine_4
+
+== lm_fin_4_ev
+flash
+aller lame_stele_soir plaine
+
+== lm_sortir_4_ev
+dialogue lm_sortir
+aller lame_tertre_promesse retour
+
+== lm_stele_4_ev
+si_pas vu_lm_stele_4
+attendre 10
+dialogue lm_stele_4
+drapeau vu_lm_stele_4
+
+== lm_retour_4_ev
+dialogue lm_retour
+aller lame_tertre_promesse retour
+
+== lm_lame_4_ev
+dialogue_selon lm_lame_4 lm_lame_encore_4 lm_lame_4
+arreter_si lm_lame_4
+drapeau lm_lame_4
+flash
+dialogue lm_lame_4_fin
+sauvegarder
+
+== lm_camp_ev
+si_pas vu_lm_camp
+attendre 10
+dialogue lm_camp
+drapeau vu_lm_camp
+
+== lm_cartes_ev
+si_pas vu_lm_cartes
+attendre 10
+dialogue lm_cartes
+drapeau vu_lm_cartes
+
+== lm_atelier_ev
+si_pas vu_lm_atelier
+attendre 10
+dialogue lm_atelier
+drapeau vu_lm_atelier
+
+== lm_cantine_ev
+si_pas vu_lm_cantine
+attendre 10
+dialogue lm_cantine
+drapeau vu_lm_cantine
+
+== lm_infirmerie_ev
+si_pas vu_lm_infirmerie
+attendre 10
+dialogue lm_infirmerie
+drapeau vu_lm_infirmerie
+
+== lm_potager_ev
+si_pas vu_lm_potager
+attendre 10
+dialogue lm_potager
+drapeau vu_lm_potager
+
+== lm_serments_ev
+si_pas vu_lm_serments
+attendre 10
+dialogue lm_serments
+drapeau vu_lm_serments
+
+== lm_tranchees_ev
+si_pas vu_lm_tranchees
+attendre 10
+dialogue lm_tranchees
+drapeau vu_lm_tranchees
+
+== lm_vers_1_ev
+dialogue_selon egide_lmeg lm_libre_1 lm_ferme_1
+arreter_si_pas egide_lmeg
+dialogue lm_vers_1
+aller lame_plaine_est plaine
+
+== lm_pont_ev
+si_pas vu_lm_pont
+attendre 10
+dialogue lm_pont
+drapeau vu_lm_pont
+
+== lm_vers_2_ev
+dialogue_selon roc_lmroc lm_libre_2 lm_ferme_2
+arreter_si_pas roc_lmroc
+dialogue lm_vers_2
+aller lame_plaine_ouest plaine
+
+== lm_coquelicots_ev
+si_pas vu_lm_coquelicots
+attendre 10
+dialogue lm_coquelicots
+drapeau vu_lm_coquelicots
+
+== lm_colline_ev
+si_pas vu_lm_colline
+attendre 10
+dialogue lm_colline
+drapeau vu_lm_colline
+
+== lm_arsenal_ev
+si_pas vu_lm_arsenal
+attendre 10
+dialogue lm_arsenal
+drapeau vu_lm_arsenal
+
+== lm_tour_ev
+si_pas vu_lm_tour
+attendre 10
+dialogue lm_tour
+drapeau vu_lm_tour
+
+== lm_carrefour_ev
+si_pas vu_lm_carrefour
+attendre 10
+dialogue lm_carrefour
+drapeau vu_lm_carrefour
+
+== lm_vers_3_ev
+dialogue_selon provoc_lmpv lm_libre_3 lm_ferme_3
+arreter_si_pas provoc_lmpv
+dialogue lm_vers_3
+aller lame_plaine_nord plaine
+
+== lm_belier_ev
+si_pas vu_lm_belier
+attendre 10
+dialogue lm_belier
+drapeau vu_lm_belier
+
+== lm_tertre_ev
+si_pas vu_lm_tertre
+attendre 10
+dialogue lm_tertre
+drapeau vu_lm_tertre
+
+== lm_vers_4_ev
+dialogue lm_vers_4
+aller lame_plaine_soir plaine
+
+== lm_table_ev
+si_pas vu_lm_table
+attendre 10
+dialogue lm_table
+drapeau vu_lm_table
+
+== lm_suite_ev
+si_pas vu_lm_suite
+attendre 10
+dialogue lm_suite
+drapeau vu_lm_suite
+
+== lm_arrivee_ev
+si_pas lm_arrivee_vue
+attendre 20
+cinematique lame_vue
+dialogue lm_arrivee
+fin_cinematique
+dialogue lm_arrivee_2
+drapeau lm_arrivee_vue
+sauvegarder
+
+== lm_ortie_ev
+dialogue_selon lm_lecon lm_ortie_rappel lm_ortie
+arreter_si lm_lecon
+drapeau lm_lecon
+tuile 15 1 =
+tuile 15 2 =
+tuile 16 1 =
+tuile 16 2 =
+sauvegarder
+
+== lm_borne_ev
+dialogue lm_borne
+
+== lm_parfaite_ev
+dialogue_selon vu_lm_parfaite lm_parfaite_encore lm_parfaite
+drapeau vu_lm_parfaite
+
+== lm_guet_ev
+dialogue_selon choix_lmtour lm_tour_rappel lm_tour_question
+arreter_si choix_lmtour
+choix lmtour 2 Sud, puis nord|Nord, puis est|Nord, puis ouest|Sud, puis est
+dialogue_selon choix_lmtour lm_tour_ok lm_tour_non
+arreter_si_pas choix_lmtour
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+flash
+sauvegarder
+
+== lm_apres_belier
+drapeau lm_belier_vaincu
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue lm_belier_vaincu
+sauvegarder
+
+== lm_relire_ev
+dialogue_selon lm_melee_vaincue lm_table_apres lm_table_dressee
+arreter_si lm_melee_vaincue
+ranger lm_serment
+arreter_si_pas recit_lm_serment
+flash
+dialogue lm_serment_fin
+sauvegarder
+aller lame_coeur table
+
+== lm_coeur_ev
+si_pas vu_lm_coeur
+attendre 20
+dialogue lm_coeur
+drapeau vu_lm_coeur
+
+== lm_tambour_ev
+arreter_si_pas lm_melee_vaincue
+aller lame_premiere_treve coeur
+
+== lm_apres_melee
+drapeau lm_melee_vaincue
+dialogue lm_melee_vaincue
+cinematique lame_nox
+dialogue lm_nox
+fin_cinematique
+dialogue lm_nox_2
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_8
+flash
+dialogue lm_eclat
+sauvegarder
+aller lame_premiere_treve coeur
+
+== lm_treve_ev
+si_pas vu_lm_treve
+attendre 20
+dialogue lm_treve
+drapeau vu_lm_treve
+sauvegarder
+
+== lm_depart_ev
+arreter_si lm_fini
+cinematique lame_eclats
+dialogue lm_depart
+fin_cinematique
+dialogue lm_depart_2
+drapeau lm_fini
+tuile 14 1 =
+tuile 15 1 =
+tuile 14 2 =
+tuile 15 2 =
+sauvegarder
+
+== lm_escalier_ev
+si_pas vu_lm_escalier
+attendre 20
+dialogue lm_escalier
+drapeau vu_lm_escalier
+sauvegarder
+
+== lm_porte_suivante_ev
+dialogue lm_porte_suivante
+
+== lm_lmeg_ev
+flash
+dialogue lm_lmeg_ok
+
+== lm_lmroc_ev
+flash
+dialogue lm_lmroc_ok
+
+== lm_lmsrc_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue lm_lmsrc_ok
+
+== lm_lmpv_ev
+flash
+dialogue lm_lmpv_ok
+# === fin du monde 47 (généré) ===

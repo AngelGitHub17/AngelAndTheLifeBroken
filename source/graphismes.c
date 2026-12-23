@@ -149,10 +149,23 @@ void carte_remplir_damier(int bloc_a, int bloc_b)
             bloc_poser(x, y, ((x * 7 + y * 13) % 5 == 0) ? bloc_b : bloc_a);
 }
 
+// Cacher un sprite, même agrandi (v0.51 : oamSetHidden refuse les sprites tournés)
+static void oam_cacher(int id)
+{
+    if (oamMain.oamMemory[id].isRotateScale) oamClearSprite(&oamMain, id);
+    else oamSetHidden(&oamMain, id, true);
+}
+
 void sprite16(int id, int x, int y, int image, bool miroir)
 {
     oamSet(&oamMain, id + OAM_PETITS, x, y, 1, 0, SpriteSize_16x16, SpriteColorFormat_16Color,
            image < 12 ? SPRITE_GFX + image * 4 * 16 : (u16 *)((u8 *)SPRITE_GFX + OCTET_MASQUES + (image - 12) * 128), -1, false, false, miroir, false, false);
+}
+void sprite16_grand(int id, int cx, int cy, int image, int quarts)
+{
+    oamRotateScale(&oamMain, 0, -quarts * 8192, 128, 128);
+    oamSet(&oamMain, id + OAM_PETITS, cx - 16, cy - 16, 1, 0, SpriteSize_16x16, SpriteColorFormat_16Color,
+           (u16 *)((u8 *)SPRITE_GFX + OCTET_MASQUES + (image - 12) * 128), 0, true, false, false, false, false);
 }
 // Devant les personnages (v0.45 : le masque)
 void sprite16_devant(int id, int x, int y, int image, bool miroir)
@@ -164,13 +177,13 @@ void sprite16_devant(int id, int x, int y, int image, bool miroir)
 
 void sprite_cacher(int id)
 {
-    oamSetHidden(&oamMain, id + OAM_PETITS, true);
+    oam_cacher(id + OAM_PETITS);
 }
 
 void sprites_tout_cacher(void)
 {
     for (int i = 0; i < 128; i++)
-        oamSetHidden(&oamMain, i, true);
+        oam_cacher(i);
     nb_dessins = 0;
 }
 
@@ -426,15 +439,15 @@ void persos_fin(void)
     }
     for (int i = 0; i < PERSO_EMPLACEMENTS; i++) {
         if (i >= nb_dessins) {
-            oamSetHidden(&oamMain, i, true);
-            oamSetHidden(&oamMain, OAM_OMBRES + i, true);
+            oam_cacher(i);
+            oam_cacher(OAM_OMBRES + i);
             continue;
         }
         Dessin *d = &dessins[i];
         // hors de l'écran : on cache (sinon le sprite réapparaîtrait de l'autre côté)
         if (d->x <= -32 || d->x >= 256 || d->y <= -64 || d->y >= 192) {
-            oamSetHidden(&oamMain, i, true);
-            oamSetHidden(&oamMain, OAM_OMBRES + i, true);
+            oam_cacher(i);
+            oam_cacher(OAM_OMBRES + i);
             continue;
         }
         oamSet(&oamMain, i, d->x & 511, d->y & 255, 1, pal_emplacement(d->perso), SpriteSize_32x64,

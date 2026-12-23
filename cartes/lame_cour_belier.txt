@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 8 — La Cour du Bélier : 22. La Cour du Bélier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_lame.py.
+# piece: La Cour du Bélier ; 14 ; 19
+# sculptée (outils/sculpter.py) : archipel ; champ, amphithéâtre
+lieu: Champ des Lames — La Cour du Bélier
+theme lame
+teinte 100 99 99
+ambiance poussiere
+au_chargement lm_belier_ev
+entree carrefour 14 18 haut
+sortie 13 19 lame_carrefour cour_belier
+sortie 14 19 lame_carrefour cour_belier
+entree tertre_promesse 14 1 bas
+sortie 13 0 lame_tertre_promesse cour_belier
+sortie 14 0 lame_tertre_promesse cour_belier
+si lm_belier_vaincu tuile 13 1 :
+si lm_belier_vaincu tuile 13 2 :
+si lm_belier_vaincu tuile 14 1 :
+si lm_belier_vaincu tuile 14 2 :
+si_pas lm_belier_vaincu rencontre 14 9 lm_belier lm_apres_belier
+panneau 19 9 lm_porte_absente
+
+== grille
+#############,,#############
+############################
+############################
+#######,.#,,,::,,###########
+######,{,,,.,::,,,,{########
+######,,,..f.fffff,,,#######
+######,,,.....f.f.ff,,######
+#####,,,,f,,f.......,.,#####
+#####,{,,f,{,,,,f.,,,,,,####
+#####,,,,f,.,,,,..,{,,,,####
+######,,,,,,,,,,,,,,,.,a,,,#
+#######,,,{.,r,r,{..,,,,,,{#
+#######,{,,,r,:,,,,,{,,,r,,#
+#######,,,rr,a:a,aa,{,r#####
+#######,,,,,a,:a,aa..,,#####
+########,,,,,,:,,,a,,{######
+#########,A,,,:,,###,#######
+##########,,,,:,,###########
+##########,.,,:#############
+#############,,#############
