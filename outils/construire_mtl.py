@@ -260,7 +260,7 @@ une_fois(perce, "perce"); panneau(perce, 13, 8, ".", "mt_perce_2"); coffre(perce
 une_fois(couronne, "couronne"); pnj(couronne, "rosalie3", 9, 17, "droite", "mt_rosalie_2")
 sommet.debut.append("au_chargement mt_sommet_ev"); panneau(sommet, 15, 7, "l", "mt_lampe_haute"); examiner(sommet, 20, 10, "Z", "mt_descendre_ev")
 refuge.entree("matin", 17, 11, "haut"); refuge.debut.append("si mt_fini au_chargement mt_veillee_ev"); examiner(refuge, 24, 11, "Z", "mt_remonter_ev")
-une_fois(col, "porte"); panneau(col, 9, 9, "<", "mt_borne_col"); examiner(col, 14, 6, "Z", "mt_porte_suivante_ev"); cristal(col, 18, 10)
+col.entree("terres", 14, 9, "bas"); une_fois(col, "porte"); panneau(col, 9, 9, "<", "mt_borne_col"); examiner(col, 14, 6, "Z", "mt_porte_suivante_ev"); cristal(col, 18, 10)
 
 # =============================================================================
 # Événements
@@ -342,7 +342,7 @@ ev("== mt_sommet_ev\nsi_pas mt_fini\nattendre 20\ncinematique mtl_sommet\ndialog
 ev("== mt_descendre_ev\nchoix mtdes 1 Redescendre au Refuge|Rester\narreter_si_pas choix_mtdes\nflash\naller mtl_refuge matin")
 ev("== mt_remonter_ev\ndialogue_selon mt_fini mt_remonter mt_pierre\narreter_si_pas mt_fini\nflash\naller mtl_sommet couronne")
 ev("== mt_veillee_ev\nsi_pas vu_mt_veillee\nattendre 10\ndialogue mt_veillee\ndrapeau vu_mt_veillee")
-ev("== mt_porte_suivante_ev\ndialogue mt_porte_suivante")
+ev("== mt_porte_suivante_ev\ndialogue mt_porte_suivante\nchoix mtts 1 On y va|Pas encore\narreter_si_pas choix_mtts\nsauvegarder\nflash\naller tsl_frontiere col")
 
 
 if __name__ == "__main__":

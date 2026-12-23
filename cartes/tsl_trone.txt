@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 7 — La Salle du trône : 25. La Salle du trône
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Salle du trône ; 14 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; amphithéâtre, lampions
+lieu: Terres sans Loi — La Salle du trône
+theme sansloi
+teinte 100 92 100
+ambiance poussiere
+au_chargement ts_trone_ev
+entree regle_4 14 16 haut
+sortie 13 17 tsl_regle_4 trone
+sortie 14 17 tsl_regle_4 trone
+entree plaisir 14 1 bas
+sortie 13 0 tsl_plaisir trone
+sortie 14 0 tsl_plaisir trone
+si ts_baronne tuile 13 1 m
+si ts_baronne tuile 13 2 m
+si ts_baronne tuile 14 1 m
+si ts_baronne tuile 14 2 m
+si_pas ts_baronne pnj baronne P_ANCIENNE 14 5 bas evenement ts_baronne_ev
+examiner 14 7 ts_barre_ev
+
+== grille
+#############mm#############
+#mmmmmmmmmm######mmmmmmmmmm#
+#mmmmmmmmmmmm####lmmlmmlmmm#
+####mmmm###mmmmmmmmmmm##mmm#
+####mmmm###mmmmmmmmmmm##mmm#
+#mmmmmmmrrmrrmmmmlmmlmmlmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmZmmmmmmmmmmmm#
+####mmmm###mmmmmmlmmlm##mmA#
+####mmmm###rmrmrmmmmmm##mmm#
+#mmmmmmmrmmmmmmmrmmmmmmmmmm#
+#mmmmmrrmrrrmrrrmrrmSmmmmmm#
+#mmmmmmmrmrrmrrmrmmmmmmmmmm#
+####mmmm###mmmrmmmmmmm##mmm#
+####lmmm###mmmmmmmmmmm##mmm#
+#mrAmmmmmmAmmmmm#mmlmlmmmmm#
+#mmmAmmmmllmmmm##mmllmmmmmm#
+#############mm#############

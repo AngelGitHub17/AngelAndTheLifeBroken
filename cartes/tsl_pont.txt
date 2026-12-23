@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 7 — Le Pont des drapeaux : 15. Le Pont des drapeaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Pont des drapeaux ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; ruines, éboulis
+lieu: Terres sans Loi — Le Pont des drapeaux
+theme sansloi
+teinte 100 100 98
+ambiance poussiere
+au_chargement ts_pont_ev
+entree prison 14 16 haut
+sortie 13 17 tsl_prison pont
+sortie 14 17 tsl_prison pont
+entree regle_3 14 1 bas
+sortie 13 0 tsl_regle_3 pont
+sortie 14 0 tsl_regle_3 pont
+si egide_tseg tuile 13 1 =
+si egide_tseg tuile 13 2 =
+si egide_tseg tuile 14 1 =
+si egide_tseg tuile 14 2 =
+egide tseg 14 7 ts_tseg_ev ts_tseg_fini
+rencontre 8 11 ts_drapeaux
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~==,.~,,,,,~~~~~
+~~~~~~~~~~~.,::,,,rr,rrr~~~~
+~~~~~~~~~~~~~~~.f,,,,,,,~~~~
+~~~~~~~~~~~~~,,,,,r,,G,,r~~~
+~~~~~~~~~~~~,,G,,,r,,,,,,,.~
+~r,~~~~~~~~~f:::A~~~~~~rr,,~
+~,,,,~~~~~~,,:,,~~~~~~~~,,,~
+~,r.,,,,,,,f.:,~~~~~~~~~~,,~
+~,,,rr,,,,,:::~~~~~~~~~~~~,~
+~~,,,rr,,,,:~~~~~~~~~~~~~~~~
+~~~~,,,.,r,:~~~~~~~~~~~~~~~~
+~~~~~~,,,rr:~~~~~~~~~~~~~~~~
+~~~~~~~~,,,::::,,~~~~~~~~~~~
+~~~~~~~~~,,~,,:,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

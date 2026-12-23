@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 7 — Le Carrefour : 29. Le Carrefour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Carrefour ; 14 ; 17
+# sculptée (outils/sculpter.py) : etoile ; cercle de pierres, éboulis
+lieu: Terres sans Loi — Le Carrefour
+theme sansloi
+teinte 90 100 95
+ambiance poussiere
+au_chargement ts_carrefour_ev
+entree cercle 14 16 haut
+sortie 13 17 tsl_cercle carrefour
+sortie 14 17 tsl_cercle carrefour
+entree porte_tribunal 14 1 bas
+sortie 13 0 tsl_porte_tribunal carrefour
+sortie 14 0 tsl_porte_tribunal carrefour
+si ts_carte tuile 13 1 =
+si ts_carte tuile 13 2 =
+si ts_carte tuile 14 1 =
+si ts_carte tuile 14 2 =
+examiner 14 8 ts_carte_ev
+panneau 17 8 ts_the
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~,,~~~~~~~~~
+~~~~~~~~~~~,,::,,,,~~~~~~~~~
+~~~~~~~~~~~,,::,,r,~~~~~~~~~
+~~~~~~~~~~~~,,.,,,,~~~~~~~~~
+~~~~,,,,,,~~,,,,,,.~~~~~~~~~
+~~~,,,,,,rr,.,,,,,,~~~~~~~~~
+~~~,,,.,rr,,f,},,r,,.r,~~~~~
+~~~~~~,,r,,,,::,,,,,.,,,r~~~
+~~~~~~~~~~,G,:::,,.,,,.,,~~~
+~~~~~~~~~~,,,,::~~,..,,,~~~~
+~~~~~~~~~r,,,r::~~~~~~~~~~~~
+~~~~~~~~~rrrrr::~~~~~~~~~~~~
+~~~~~~~~~,,,,,::~~~~~~~~~~~~
+~~~~~~~~~.,,,,::,~~~~~~~~~~~
+~~~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

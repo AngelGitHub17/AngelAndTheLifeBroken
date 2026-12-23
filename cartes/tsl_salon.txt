@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 7 — Le Salon des oui : 22. Le Salon des oui
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Salon des oui ; 14 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; bosquet, couronne
+lieu: Terres sans Loi — Le Salon des oui
+theme sansloi
+teinte 100 100 97
+ambiance poussiere
+au_chargement ts_salon_ev
+entree cour 14 16 haut
+sortie 13 17 tsl_cour salon
+sortie 14 17 tsl_cour salon
+entree cuisines 14 1 bas
+sortie 13 0 tsl_cuisines salon
+sortie 14 0 tsl_cuisines salon
+si ombre_tsom tuile 13 1 m
+si ombre_tsom tuile 13 2 m
+si ombre_tsom tuile 14 1 m
+si ombre_tsom tuile 14 2 m
+ombre tsom 14 6 ts_tsom_ev ts_tsom_fini
+panneau 9 8 ts_miroir_oui
+rencontre 20 11 ts_mix
+
+== grille
+#############mm#############
+#mmmmm######################
+#mmmmm######################
+#mmmmm#####mmmmm############
+#mmmmmmmmmmmmmmmmAmmAmmmmmm#
+#mmmmmmmmmmmmmmmmmmmAmmmmmA#
+##mmmr#######mvmGm##########
+#}mmmm##mmm##mmmmm##########
+#}mmmm##mGm##mmm}m##########
+##mmmrmAmmmmmAAmmmAAmmmmmmm#
+#mmmrmAmAmrmmmmAAAmmmmmmmmm#
+##mmmmmmmrmrm######mmmmmmmm#
+##mmAmAmmmrmm######mmmmmmmm#
+#######mmAmmr######mmmmmmmm#
+#mmmmr#}mmmmmmmmmmmmmmmmmmm#
+#mmmml##mmrmmmmm}mmmmmmmmmm#
+#mmmrmmmmArmmmmm}#mmrmmmmmm#
+#############mm#############

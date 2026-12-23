@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 7 — La Porte du Palais : 20. La Porte du Palais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Porte du Palais ; 14 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; étang
+lieu: Terres sans Loi — La Porte du Palais
+theme sansloi
+teinte 99 100 98
+ambiance poussiere
+au_chargement ts_porte_ev
+entree tempete 14 16 haut
+sortie 13 17 tsl_tempete porte_palais
+sortie 14 17 tsl_tempete porte_palais
+entree cour 14 1 bas
+sortie 13 0 tsl_cour porte_palais
+sortie 14 0 tsl_cour porte_palais
+si ts_percepteur tuile 13 1 =
+si ts_percepteur tuile 13 2 =
+si ts_percepteur tuile 14 1 =
+si ts_percepteur tuile 14 2 =
+si_pas ts_percepteur rencontre 14 8 ts_percepteur ts_apres_percepteur
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,,,f,,~~~~~,,,{,,,~~~~~~
+~~~,,r,.,,,~,::,,,,,,f,~~~~~
+~~,A~~~,,,,,,::,.,,,..{~,~~~
+~~,,,{,,,rrr,,,f..,{,,,,,~~~
+~~r,,,,rr,,,rr,:,,,{,,,,~~~~
+~~~r,,r,,~~~,,,:f,,,,,,,~~~~
+~~~~~rr,~~~~~,,:,~~~~,{,~~~~
+~~~~~~,~~~~~~,,:f~~~~,.,~~~~
+~~~~~rr.,,~~~,,:~~~~~.,,~~~~
+~~~,,,r,S,~~,,::~~,,,,.,r~~~
+~~,,,,,,,,,,,.:,,r,,{f,,r~~~
+~~~,,,,,,rr,,,:,,,,,,,,,~~~~
+~~~~~,,,,,,,,,:,,.,,f,,~~~~~
+~~~~~~~~,,,~~,:,,.,,,{,~~~~~
+~~~~~~~~~~~~~==,,~~~,~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

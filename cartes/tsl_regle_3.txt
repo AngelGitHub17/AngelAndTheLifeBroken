@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 7 — Le Domaine de l'Indécis : 16. Le Domaine de l'Indécis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Domaine de l'Indécis ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Terres sans Loi — Le Domaine de l'Indécis
+theme sansloi
+teinte 100 100 97
+ambiance poussiere
+au_chargement ts_regle_3_ev
+entree pont 14 18 haut
+sortie 13 19 tsl_pont regle_3
+sortie 14 19 tsl_pont regle_3
+entree champ 14 1 bas
+sortie 13 0 tsl_champ regle_3
+sortie 14 0 tsl_champ regle_3
+regle ts3 t 15 18 4 16
+si_pas regle_ts3 declencheur 12 3 ts_regle3_ev
+panneau 12 17 ts_regle_3
+
+== grille
+#############mm#############
+###mmmmmmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmmmmmm###
+############m###############
+###+##+mm+##+mm+############
+###m##m#####m##m############
+###m##m#####m##m############
+###+mm+mm+##+mm+##+mm+mm+###
+###m##m##m##m##m##m#########
+###m##m##m##m##m##m#########
+###+mm+##+mm+mm+mm+##+##+###
+###m##m#####m#####m##m##m###
+###m##m#####m#####m##m##m###
+###+mm+mm+mm+##+##+mm+mm+###
+###m##m##m##m##m##m#####m###
+###m##m##m##m##m##m#####m###
+###+mm+mm+mm+mm+mm+mm+mm+###
+############<##m############
+###mmmmmmmmmmmmmmmmmmmmmm###
+#############mm#############

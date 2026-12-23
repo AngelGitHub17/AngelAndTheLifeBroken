@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 7 — Le Grenier du trône : 26. Le Grenier du trône
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Grenier du trône ; 15 ; 19
+# sculptée (outils/sculpter.py) : croix ; haies, double cercle
+lieu: Terres sans Loi — Le Grenier du trône
+theme sansloi
+teinte 95 97 100
+ambiance poussiere
+au_chargement ts_bon_plaisir_ev
+entree trone 15 18 haut
+sortie 14 19 tsl_trone plaisir
+sortie 15 19 tsl_trone plaisir
+si_pas ts_fini rencontre 15 8 ts_plaisir ts_apres_plaisir
+
+== grille
+##############################
+##########mmmmmmmmlm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+###{m#####mmmmmmmmmm####m{m###
+##mmm#####mmmmmmmmmm####mmm###
+#m{mrrrrrrrrmmmmmmmAAAAAmmmmm#
+#mmmmmmmmmmmmmmmmAAmmmmmAAmmm#
+#mrrrrrrrm{mmmmmmAmmrrrmmAmmm#
+#mmmmmmmmmmmmmmmAmmrmmmrmmmmm#
+#mmmrrrrrrrrmm{mAmrmmlmmmmAmm#
+#mmmmmmmmmmmmmmmmmmrmmm{mmAmm#
+##rrrrrrm{mrmmmmmmmrrrmmm#####
+###mmmmmm{mmmmmmmmmm##########
+########mmmmmmmmmmmm##########
+########mmmmmmmmmmmm##########
+########mmmmmmmmmm{m##########
+#########mmmmmmmmm{###########
+##############mm##############

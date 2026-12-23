@@ -1,0 +1,48 @@
+# Chapitre 5 — Monde 7 — Fin-des-Lois : 2. Fin-des-Lois
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Fin-des-Lois ; 16 ; 21
+# sculptée (outils/sculpter.py) : place ; couronne, double cercle
+lieu: Terres sans Loi — Fin-des-Lois
+theme sansloi
+teinte 95 96 100
+ambiance poussiere
+au_chargement ts_camp_ev
+entree frontiere 16 20 haut
+sortie 15 21 tsl_frontiere camp
+sortie 16 21 tsl_frontiere camp
+entree taverne 1 11 droite
+sortie 0 10 tsl_taverne camp
+sortie 0 11 tsl_taverne camp
+entree marche 30 11 gauche
+sortie 31 10 tsl_marche camp
+sortie 31 11 tsl_marche camp
+entree piste 16 1 bas
+sortie 15 0 tsl_piste camp
+sortie 16 0 tsl_piste camp
+pnj gamin P_ENFANT 20 10 gauche parler ts_gamin
+panneau 12 11 ts_panneau_camp
+panneau 22 13 ts_cristal_camp
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~==~~~~AAA~~~~~~~~
+~~~~~,A,,,,,A:::::,AA,,,AA,~~~~~
+~~~~A,,,.,,.,::,,,,,,,,,,,A,~~~~
+~~~~,,,,,,,,I::,,,,,I,,,,,A,~~~~
+~~~,,,,,I,,,,::,,,,,,,G,,,A,,,~~
+~~~,,,,,,,,,r::,,,,,r,,,I,A,.,~~
+~,,,,,,.f,,,,::,,,,,,,,,,,A,f,,~
+~,,,,,,..,,,,::,,,,,,,,,AA,,,,~~
+,,,~,,,,,,,,,::,,,,,,,,A,,,,,==,
+,::~,,,AAAA,<::,,::::::::::::==:
+~,:::::::::::::::::,.,,,r,,,,~~~
+~~~,,A,rrrrr,A,,,:S,,,Z,,,,.,~~~
+~~~,A,,,,,,r,,A,,::,,,,,,I,,r,~~
+~~,,A,~I,l,,,,A,,::,..,,,,,,~~~~
+~~,,A,~~,,,,I,A,,::,,I,,,,r,~~~~
+~~~,,A,,,rr,,,,,,::r,,,,,,,r~~~~
+~~~~,A,,,,,,,,,,,::rA,,r,,A~~~~~
+~~~~,,,.f,,,,,,,,::~~,,.~~~~~~~~
+~~~~,.,,.,,,A.,,:::~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 7 — Le Ravin : 8. Le Ravin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Ravin ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; lampions, verger
+lieu: Terres sans Loi — Le Ravin
+theme sansloi
+teinte 100 100 100
+ambiance poussiere
+au_chargement ts_ravin_ev
+entree ferme 14 16 haut
+sortie 13 17 tsl_ferme ravin
+sortie 14 17 tsl_ferme ravin
+entree dispensaire 14 1 bas
+sortie 13 0 tsl_dispensaire ravin
+sortie 14 0 tsl_dispensaire ravin
+si roc_tsro tuile 13 1 =
+si roc_tsro tuile 13 2 =
+si roc_tsro tuile 14 1 =
+si roc_tsro tuile 14 2 =
+roc tsro 14 7 ts_tsro_ev ts_tsro_fini
+rencontre 20 11 ts_epineux
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,~~,,~~~~~~~~~~~
+~~~~~,,,,,,,,::,,~~~~~~~~~~~
+~~~~,,l,,l,,,::,,~~~~~~~~~~~
+~~~,,,,,,,,,,~~~~~~~~~~~~~~~
+~~,,,,,,,,,,,,,,~~~~~~~~~~~~
+~,,,,,l~~l,,l,*,~~~~~~~~~~,~
+~,,,,~~~~,,,,,,,,~~~~~~~,,,~
+~,,~~~~,,,,,,,A,,A~~~~~A,,,~
+~,~~~~~,S,~~l,,,,,::,,,,,,,~
+~~~~~~~,,,~~~,A,,A::,,,A,,,~
+~~~~~~~~~~~~~~,,,,::,,,,,.~~
+~~~~~~~~~~~~~~A,::::A,,A,~~~
+~~~~~~~~~~~~~~~,:~~,,,,~~~~~
+~~~~~~~~~~~~~,:::~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

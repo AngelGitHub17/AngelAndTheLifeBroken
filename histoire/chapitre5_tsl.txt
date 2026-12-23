@@ -1,0 +1,431 @@
+# Chapitre 5, monde 7 : les Terres sans Loi (30 cartes)
+# De DidiKaria : ce monde et sa place (le dernier avant le lieu final) ; le procès de Nox ; Léo et Kaël se remettent, et Kaël reprend la
+#   tête du groupe (validé le 24/12/2026).
+# Déjà dans le jeu : la juge Balancine demande « des voix, beaucoup de voix » (monde 1) ; Côme, son « Non », et le petit Barnabé que Nox
+#   faisait saluer (monde 5) ; le carnet que Kaël a confié à Soren (monde 4).
+# PROPOSITION : ces terres, leurs habitants, les règles absurdes, le jury de six personnes, ce que Barnabé est devenu, et toutes les paroles.
+# Nox n'a ici ni allié ni serviteur : la Baronne ne le connaît pas.
+# Jamais dit ici : la suite du chapitre.
+
+== ts_arrivee
+[] Les Terres sans Loi. Le ciel est bas, la terre est rouge, et il y a des drapeaux partout. Aucun ne ressemble au voisin. Chacun a le sien.
+== ts_arrivee_2
+[Léo] Sans loi, sans loi… genre on peut manger le dessert en premier ?
+[Karia] On peut tout faire. C'est bien le problème. Les autres aussi.
+[Kaël] Pourquoi c'est ici, notre dernière pièce ?
+[Karia] On a les preuves. On a les témoins. Il nous manque un jury. Six personnes. Pas des héros, pas des mages. Six personnes ordinaires, capables de regarder Nox dans les yeux, et de lui dire non.
+[Soren] Et tu viens les chercher dans l'endroit où personne ne dit jamais non ?
+[Karia] Quelqu'un qui n'a jamais vu de loi, et qui sait quand même que ce n'est pas juste : c'est exactement ce juré-là que je veux.
+== ts_retour
+[] Le col. Derrière, la neige, et beaucoup de lampes.
+== ts_plaque
+[] « Bienvenue. Faites comme vous voulez. » Quelqu'un a volé le poteau. Le panneau est posé par terre, un peu gêné.
+== ts_camp
+[] Fin-des-Lois. Des tentes, des baraques, trois maires. Le quatrième est en train de se nommer.
+== ts_gamin
+[Gamin sans nom] J'ai pas de nom. J'en change tous les jours. Aujourd'hui, c'est Tempête. Hier, c'était Gérard.
+[Léo] Gérard, c'était bien.
+[Gamin sans nom] …Ouais. Gérard me manque.
+== ts_panneau_camp
+[] « Règle numéro un : pas de règle numéro un. »
+== ts_cristal_camp
+[] « La Baronne passe les impôts jeudi. Dites oui. »
+== ts_taverne
+[] Au Bon Plaisir. On y boit ce qu'on veut, on paie ce qu'on veut, et personne n'a l'air de s'amuser.
+== ts_motus
+[] Un très vieux monsieur, assis dans le coin. Il fait un petit salut de la tête à tous ceux qui entrent. Puis il a l'air de le regretter.
+[] C'est Motus. Il ne parle pas. Il n'a jamais parlé. Et il ne supporte pas qu'on lui dise merci.
+[Élina] Bonjour, monsieur.
+[] Il la regarde. Il regarde la main de Karia, et le petit carnet vert qui dépasse de sa poche. Il le regarde très longtemps.
+== ts_tabouret
+[] Un tabouret. « Réservé à celui qui le prend. »
+== ts_marche
+[] Le Marché des prix au choix. Tout est gratuit, ou hors de prix. Ça dépend de qui crie le plus fort.
+== ts_sanprix_0
+[Marchand Sanprix] Servez-vous ! Payez si vous voulez ! …Personne ne veut jamais. J'ai vendu mon étal la semaine dernière. Enfin, on me l'a pris.
+[Soren] Et vous n'avez rien dit ?
+[Marchand Sanprix] Que voulez-vous que je dise ?
+== ts_etal
+[] Un étal vide, très propre. Il l'époussette quand même tous les matins.
+== ts_piste
+[] La Piste. Chaque virage a un propriétaire, et chaque propriétaire a un panneau.
+== ts_affiche
+[] « Par décision de MOI : c'est à MOI. » Signé : « MOI. » Il y en a dix-sept, avec dix-sept écritures.
+== ts_regle_1
+[] Le Domaine du Gauchissime. Un grand panneau : « ICI, IL EST INTERDIT DE TOURNER À GAUCHE. »
+[Léo] Pourquoi ?
+[Noam] C'est écrit en dessous. « Parce que. »
+[] (Aux carrefours : pas de virage à gauche, pas de demi-tour. En cas d'impasse, « Recommencer ».)
+== ts_regle_fin_1
+[Kaël] Trois virages à droite. Ça fait une gauche.
+[Léo] C'est de la TRICHE.
+[Kaël] C'est de la géométrie.
+== ts_ferme
+[] La Ferme de Zoé. Trois rangées de choux, une clôture, et une dame qui n'a pas l'air commode.
+== ts_zoe
+[Fermière Zoé] Le percepteur prend un chou sur deux. Puis un sur deux de ce qui reste. J'ai fait le calcul. Un jour, il me prendra un demi-chou, et il me dira merci.
+[Kaël] Et si vous disiez non ?
+[Fermière Zoé] On n'a pas le mot, ici. Enfin, si. Mais personne ne l'a jamais essayé.
+[] Un homme en uniforme arrive justement. Il tend la main vers un chou. Il sourit.
+[] Zoé regarde le chou. Elle regarde l'homme. Elle ouvre la bouche. Ça a l'air de peser très lourd.
+[Fermière Zoé] …Non.
+[] L'homme cligne des yeux. Il regarde son livre de comptes. Il n'y a pas de case pour ça. Il repart.
+[Fermière Zoé|surpris] Ça MARCHE ?
+[Karia] Madame. Que faites-vous, ces prochains jours ?
+[] (Zoé rejoint le jury. 1 sur 6.)
+== ts_zoe_rappel
+[Fermière Zoé] Non. Non. Non. Pardon, je m'entraîne. C'est très agréable.
+== ts_chou
+[] Un chou. Zoé lui a planté un petit drapeau. « À MOI. » Pour une fois, c'est vrai.
+== ts_ravin
+[] Le Ravin. Le pont appartient à celui qui est dessus. On se dépêche.
+== ts_tsro_fini
+[] La barricade est en petits morceaux. On a fait un tas bien propre, sur le côté. Par principe.
+== ts_tsro_ok
+[] Une barricade. « Péage : tout. » Soren la regarde. Il fait craquer ses doigts.
+[Soren] Je paie en une fois.
+== ts_dispensaire
+[] Le Dispensaire. C'est la seule maison du pays qui ferme à clé. Il y a une queue devant. Tout le monde y attend son tour, et personne ne sait expliquer pourquoi.
+== ts_taillefer
+[Doctoresse Taillefer] Le grand blond, assis. Non, l'autre grand. Vous, là, le bras. Montrez.
+[Kaël] Je ne suis pas blond.
+[Doctoresse Taillefer] Vous êtes pâle, ça revient au même.
+[] Un coup sec. Le plâtre s'ouvre en deux, avec ses deux lapins, dont un en feu. Kaël plie les doigts. Un par un. Un tout petit portail s'ouvre au bout de l'index, gros comme une bille.
+[Kaël|surpris] …Il est revenu.
+[Doctoresse Taillefer] Et le rouquin ? Cœur.
+[] Elle écoute. Longtemps.
+[Doctoresse Taillefer] Il bat fort. Il bat un peu vite. Il y a comme… un deuxième rythme, derrière. Quelqu'un d'autre a compté pour toi, mon garçon.
+[Léo] Oui, madame.
+[] Karia regarde ses chaussures avec beaucoup d'intérêt.
+[Doctoresse Taillefer] Tu peux courir. Tu peux même faire le malin. Un peu.
+== ts_carnet
+[] Soren sort le carnet. Il a une page cornée, une tache de soupe, et des dizaines de lignes, à gauche, dans une écriture carrée.
+[Soren] Tiens. J'ai tenu la page de gauche. La page de droite, j'ai laissé quelques trous.
+[Kaël] Tu les as tous ramenés.
+[Soren] À un cheveu près. Je ne veux plus JAMAIS refaire ça.
+[] Il tend le carnet. Il ne le lâche pas tout de suite.
+[Soren] …Tu comptais, toi aussi ? La nuit ?
+[Kaël] Toutes les nuits.
+[Soren] Bon. Alors on comptera à deux.
+[] (Kaël reprend la tête du groupe. Kaël et Léo peuvent de nouveau combattre.)
+== ts_taillefer_jure
+[Karia] Docteur. Tous ces gens qui attendent leur tour. Qui a fait cette règle ?
+[Doctoresse Taillefer] Moi. Un jour, un homme très important a voulu passer devant un enfant qui avait de la fièvre. J'ai dit non. Il est allé au bout de la queue. Depuis, ils y vont tous.
+[Karia] Vous avez écrit la première loi de ce pays, et vous ne l'avez dit à personne.
+[Doctoresse Taillefer] J'avais du monde.
+[] (La doctoresse Taillefer rejoint le jury. 2 sur 6.)
+== ts_taillefer_rappel
+[Doctoresse Taillefer] SUIVANT !
+== ts_queue
+[] La queue. Un brigand tient la place d'une grand-mère partie chercher ses lunettes. Il a menacé trois personnes pour la garder.
+== ts_regle_2
+[] Le Domaine du Droitissime. « ICI, IL EST INTERDIT DE TOURNER À DROITE. » Il ne parle plus au Gauchissime depuis vingt ans. Ils sont frères.
+== ts_regle_fin_2
+[Chaos] Vingt ans. Pour un virage.
+[Angel] Ça paraît long, vu d'ici.
+[] Ils marchent côte à côte un moment. Léo le frère leur manque. Karia ralentit, pour être à leur hauteur. Aucun des trois ne dit pourquoi.
+== ts_moulin
+[] Le Moulin à drapeaux. On y coud des drapeaux toute la journée. Dès que deux se ressemblent, il y a une bagarre.
+== ts_peutetre
+[Brigand Peut-être] Halte ! La bourse ou… Enfin, si vous voulez. C'est comme vous le sentez.
+[Léo] C'est vous, le brigand ?
+[Brigand Peut-être] Je suppose. On m'a dit « tu feras brigand ». J'ai dit oui. Je dis toujours oui. J'ai onze parapluies, et il ne pleut jamais.
+[Élina] Vous, qu'est-ce que vous vouliez faire ?
+[Brigand Peut-être] …
+[Brigand Peut-être] Coudre.
+[] Elior lui tend une aiguille, sans un mot. L'autre la prend comme on prend une clé.
+[] Dehors, quelqu'un crie : « Peut-être ! Au travail ! »
+[Brigand Peut-être] Non !
+[] Il met sa main devant sa bouche. Puis il recommence, pour voir.
+[Brigand Peut-être|sourire] Non merci !
+[] (Peut-être rejoint le jury. 3 sur 6.)
+== ts_peutetre_rappel
+[Brigand Peut-être] Je fais un drapeau. Il n'est à personne. Il est juste joli.
+== ts_drapeau
+[] Un drapeau. Il représente un drapeau, qui représente un drapeau. Son propriétaire a eu une idée, et il s'y est tenu.
+== ts_pancartes
+[] La Place du Crieur. Un grand tableau : « VOTE. Aimez-vous la Baronne ? OUI : 312. NON : 0. »
+== ts_crieur_0
+[Crieur Ouï-dire] OYEZ ! Trois cent douze pour ! Zéro contre ! C'est la volonté du peuple ! …Je la crie depuis vingt-six ans. J'ai la gorge en feu.
+[Noam] Où sont les bulletins ?
+[Crieur Ouï-dire] Dans la Salle des urnes, à l'est. Personne n'y va. Pourquoi irait-on ? On connaît le résultat.
+== ts_urnes
+[] La Salle des urnes. Une montagne de petits papiers. Ils disent tous « OUI ».
+== ts_bulletins
+[] Noam en prend un. Puis dix. Puis il s'assoit par terre, et il en étale cent autour de lui.
+[Noam] Regardez le O. Il y a une petite boucle, en haut. Là aussi. Là aussi.
+[Élina] C'est la même écriture.
+[Noam] Trois cent douze fois. La même personne a voté pour tout le monde. Elle a dû y passer la nuit.
+[] (Vous obtenez les Bulletins de vote.)
+== ts_bulletins_deja
+[] Trois cent douze « OUI ». À force de les regarder, le mot ne veut plus rien dire.
+== tm_crieur
+[Crieur Ouï-dire] Tout le monde a voté. Trois cent douze habitants, trois cent douze voix.
+[Crieur Ouï-dire] Chacun a écrit son bulletin lui-même, de sa propre main.
+[Crieur Ouï-dire] Tous ont dit oui. C'est bien la preuve qu'on est heureux.
+[Crieur Ouï-dire] Alors je crie. Si on arrêtait de crier, on pourrait croire qu'il y a un doute.
+== tm_crieur_1
+[Kaël] Vous avez voté, vous ?
+[Crieur Ouï-dire] …J'étais occupé à crier.
+== tm_crieur_2
+[Soren] Vous les avez vus écrire ?
+[Crieur Ouï-dire] On me l'a dit. C'est ma spécialité, ce qu'on me dit.
+== tm_crieur_3
+[Léo] Vous avez l'air heureux comme un parapluie cassé.
+[Crieur Ouï-dire] C'est la fatigue.
+== tm_crieur_4
+[Karia] Et il y en a un ? Un doute ?
+[Crieur Ouï-dire] Moins fort, voyons.
+== tm_crieur_d
+[Bulletins de vote] Trois cent douze « OUI ». La même petite boucle, en haut du O, sur chacun d'eux.
+[Chou de Zoé] Un beau chou. Il est à elle.
+[Vieux plâtre] Celui de Kaël. Deux lapins. L'un est en feu.
+== ts_crieur_fin
+[Kaël] Ils sont tous de la même main. Regardez la boucle.
+[] Le crieur regarde un bulletin. Puis un autre. Il sort de sa poche un vieux papier, plié en huit : ses ordres du jour. La même boucle.
+[Crieur Ouï-dire] C'est ELLE. Elle a voté pour nous. Pour nous TOUS.
+[Crieur Ouï-dire] Vingt-six ans que je crie quelque chose que personne n'a dit.
+[] Il monte sur sa caisse. Il prend une très grande inspiration. Toute la place attend.
+[Crieur Ouï-dire] …
+[Crieur Ouï-dire] NON !
+[] On l'a entendu jusqu'aux frontières. Il redescend. Il a la voix complètement cassée, et vingt ans de moins.
+[] (Le crieur rejoint le jury. 4 sur 6. La route du nord est ouverte.)
+== ts_crieur_rappel
+[Crieur Ouï-dire] (tout bas) C'est merveilleux, de parler doucement. On entend les autres.
+== ts_prison
+[] La Prison ouverte. Toutes les portes sont enlevées. Il y a quand même des gens dedans.
+== ts_prisonnier
+[Prisonnier volontaire] Dehors, il y a trop de choix. Ici, je sais où est mon lit.
+[Angel] …Je comprends. Moi aussi, il m'a fallu du temps, pour sortir.
+== ts_porte_prison
+[] Une porte, posée contre le mur. On a peint dessus : « Elle vous manque ? Moi, un peu. »
+== ts_pont
+[] Le Pont des drapeaux. Ils claquent tous en même temps. On dirait une dispute de linge.
+== ts_tseg_fini
+[] Le bouclier a laissé une trace dans la poussière. Un cercle parfait, assez grand pour neuf.
+== ts_tseg_ok
+[] On leur jette des cailloux du haut du pont. Pour rien. Pour voir.
+[Elior] Restez dedans.
+[Léo] C'est la baronne ?
+[Elior] Non. C'est juste quelqu'un à qui personne n'a jamais dit que ça faisait mal.
+== ts_regle_3
+[] Le Domaine de l'Indécis. « ICI, IL EST INTERDIT DE CONTINUER TOUT DROIT AUX CARREFOURS. »
+[Soren] Celui-là a eu une enfance compliquée.
+[] (À chaque carrefour, il faut tourner. Pas de demi-tour.)
+== ts_regle_fin_3
+[Kaël] Gauche, droite, gauche, droite.
+[Noam] On a fait des marches d'escalier.
+== ts_champ
+[] Le Champ des panneaux. Des centaines de règles, plantées dans la terre comme des croix. C'est là qu'on jette celles qui n'amusent plus personne.
+== ts_puits_
+[] Le Vieux Puits. Il appartient à tout le monde. C'est écrit nulle part, et personne n'a jamais essayé de le prendre.
+== ts_vieux_panneau
+[] Un panneau très ancien, en bois gris. « On partage l'eau. » Il est couché. Quelqu'un l'a gardé propre.
+[Karia] Il y a eu une loi, ici. Une seule. Et elle était bonne.
+== ts_sanprix_1
+[] Sanprix est là, au milieu des panneaux. Il en ramasse un, vierge. Il sort un pinceau. Sa main tremble.
+[Marchand Sanprix] « Un chou : deux sous. » …Et si quelqu'un dit que c'est trop ?
+[Kaël] Alors vous discutez.
+[Marchand Sanprix] Et si quelqu'un le prend sans payer ?
+[Léo] Alors vous dites le mot !
+[Marchand Sanprix] Le mot. Oui. Je l'ai. Je l'ai répété toute la nuit dans mon sac de couchage. Non. NON. Non mais dites donc !
+[] (Sanprix rejoint le jury. 5 sur 6.)
+== ts_sanprix_rappel
+[Marchand Sanprix] « Non mais dites donc », c'est de moi. Je vais le faire breveter.
+== ts_tempete
+[] La Plaine des tempêtes. Ici, même le ciel fait ce qu'il veut.
+== ts_tspv_fini
+[] Le nuage boude dans un coin. Chaos lui a dit pardon. Le nuage fait semblant de ne pas avoir entendu.
+== ts_tspv_ok
+[] Un orage leur barre la route. Chaos s'avance, les mains dans les poches.
+[Chaos] Hé. Tu tonnes comme une casserole.
+[] L'orage le vise. Une fois. Deux fois. Il rate toujours, de très peu.
+[Léo] C'est Seth qui t'a appris ça ?
+[Chaos] Oui. Il disait que le secret, c'est d'avoir l'air de s'ennuyer.
+== ts_baton
+[] Un paratonnerre. On y a gravé un petit éclair, et : « Touche-moi si t'es un homme. » Il est tout noir.
+== ts_porte
+[] La Porte du Palais. Devant, le grand percepteur, son coffre, et son sourire. Il a pris du poids. Le coffre aussi.
+== ts_percepteur_vaincu
+[] Le coffre s'ouvre en tombant. Il en sort des choux, des chapeaux, un étal entier, et une trottinette.
+[Gamin sans nom] MA TROTTINETTE !
+[Élina] Tu nous suis depuis quand, toi ?
+[Gamin sans nom] Depuis Gérard.
+== ts_cour
+[] La Cour du palais. Tout est neuf, tout est doré, et rien ne sert à rien.
+== ts_courtisan
+[Courtisan Tout-à-fait] La Baronne a dit qu'il faisait nuit. Il fait nuit. Bonne nuit.
+[Kaël] Il est midi.
+[Courtisan Tout-à-fait] Tout à fait.
+== ts_fontaine_or
+[] Une fontaine en or massif. Il n'y a pas d'eau. L'eau, c'était trop commun.
+== ts_salon
+[] Le Salon des oui. Cent miroirs, cent courtisans, et cent fois le même hochement de tête.
+== ts_miroir_oui
+[] Un miroir. On hausse un sourcil. Le reflet dit oui.
+== ts_tsom_fini
+[] L'ombre du rideau est partie se promener. Le rideau, lui, dit toujours oui.
+== ts_tsom_ok
+[] Un rideau d'ombre bouche l'escalier. Noam lui parle tout bas.
+[Noam] Elle croyait qu'elle n'avait pas le droit de bouger.
+[] Il s'écarte, pour la laisser passer. L'ombre hésite. Et puis elle part en courant.
+== ts_cuisines
+[] Les Cuisines du palais. Des piles de choux, jusqu'au plafond. Personne ne les mange. La Baronne n'aime pas ça.
+== ts_motus_2
+[] Le vieux Motus est assis devant le four. Il les attendait. Il montre le carnet du doigt.
+[Karia] Vous l'avez reconnu.
+[] Il fait oui de la tête. Il s'arrête aussitôt, comme s'il s'était pincé.
+[] Karia pose le carnet devant lui. Le vieil homme n'a pas besoin de chercher. Il l'ouvre à la page cent douze.
+[] « Les petits ne passent plus par le couloir de l'est. » Son doigt suit la ligne. Puis il se pose sur sa propre poitrine.
+[Élina] « Les petits. » Vous étiez…
+[Noam] La table. Le réfectoire. Celui qui saluait.
+[Léo] …Barnabé ?
+[] Il ferme les yeux. Personne ne l'a appelé comme ça depuis une vie entière.
+[] Il avait huit ans. Ce soir-là, sa tête avait dit oui pendant une heure, et ce n'était pas lui. Trois jours après, il a posé une question à Seth, et Seth n'a pas su répondre. Depuis, il n'a plus jamais laissé un seul mot sortir. Au cas où ce ne serait pas le sien.
+[Karia] Quelqu'un est monté sur la table, pour vous. Je voudrais qu'on le juge, ce qu'il lui a coûté. Je ne vous demande rien. Vous avez le droit de ne pas venir.
+[] Le vieux monsieur regarde le mot « Non », écrit bien droit, souligné une fois.
+[] Ses lèvres bougent. Rien ne sort. Il n'insiste pas. Il se lève, et il marche derrière eux.
+== ts_four
+[] Le four. Quelqu'un y a fait cuire un gâteau minuscule, avec une bougie. Il y en a un tous les ans, à la même date.
+== ts_regle_4
+[] La Salle de la dernière règle. La porte claque derrière eux. Un panneau d'or : « ICI, IL EST INTERDIT DE SORTIR. »
+[Soren] Il y a un truc. Il y a toujours un truc.
+== ts_panneau_or
+[] Le panneau d'or. « ICI, IL EST INTERDIT DE SORTIR. »
+[Kaël] On a cherché un chemin qui respecte la règle. Il n'y en a pas.
+[Léo] Alors on est coincés ?
+[] Kaël regarde le panneau. Il a toujours suivi les règles. Il les aime bien. Il en a même recopié quelques-unes, pour le plaisir.
+== ts_panneau_attendre
+[] Le panneau d'or a l'air très content de lui.
+== ts_panneau_non
+[Kaël] Une règle, ça sert à protéger quelqu'un. Celle-là ne protège personne.
+[Kaël] Donc : non.
+[] Il attrape le panneau à deux mains. Il tire. Il y a un bruit de clou qui abandonne.
+[] La porte n'était même pas fermée.
+[Soren] Tu viens de désobéir.
+[Kaël] Oui.
+[Soren] Volontairement.
+[Kaël] Note-le.
+== ts_panneau_deja
+[] Quatre trous de clous. C'est tout ce qui faisait tenir la règle.
+== ts_trone
+[] La Salle du trône. Il est immense. Dessus, il y a une dame minuscule, en robe très grande, avec un balai et une perruque trop lourde.
+[Baronne Caprice] Qui ose ! J'ai dit que personne n'entrait ! …Je l'ai dit, non ? Quelqu'un ? Je ne l'ai pas dit ?
+== ts_barre_baronne
+[Baronne Caprice] Je suis aimée ! À l'unanimité ! Je peux le prouver ! Je vais vous le raconter, et vous direz oui.
+== ts_barre_baronne_deja
+[] Le trône. Vu de près, c'est une chaise de cuisine, avec de la dorure par-dessus.
+== tm_baronne
+[Baronne Caprice] Tout le monde m'aime. On me le dit chaque matin, et chaque soir.
+[Baronne Caprice] Je n'ai peur de rien. Je dors très bien, toute seule, dans mon grand palais.
+[Baronne Caprice] Un jour, quelqu'un pourrait me dire non. Je lui répondrais que ça m'est égal.
+[Baronne Caprice] D'ailleurs, si on ne m'aimait pas, on me l'aurait dit. Personne n'a rien dit. Donc, on m'aime.
+== tm_baronne_1
+[Angel] Et vous les croyez ?
+[Baronne Caprice] Évidemment ! …La plupart du temps. Le matin, surtout.
+== tm_baronne_2
+[Élina] Il n'y a qu'une assiette, dans votre cuisine.
+[Baronne Caprice] Les autres sont en or. On ne peut pas manger dedans, c'est froid.
+== tm_baronne_3
+[Soren] Ça vous serait égal.
+[Baronne Caprice] Complètement ! Quelle question ! Je n'y pense JAMAIS !
+== tm_baronne_4
+[Karia] Est-ce qu'ils savent qu'ils ont le droit ?
+[Baronne Caprice] Le droit de quoi ?
+== tm_baronne_d
+[Bulletins de vote] Trois cent douze « OUI », tous de sa main. Elle y a passé une nuit entière, toute seule.
+[Chou de Zoé] Il est à elle. Elle l'a dit.
+[Panneau d'or] « Il est interdit de sortir. » Quatre clous, tout neufs.
+== ts_baronne_fin
+[Kaël] « Ça me serait égal. » Si ça vous était égal, vous n'auriez pas passé une nuit à écrire trois cent douze « oui ».
+[] La Baronne regarde les bulletins. Sa perruque glisse. Elle ne la rattrape pas.
+[Baronne Caprice] J'ai demandé, une fois. La première année. J'ai mis une urne. Le soir, elle était vide.
+[Baronne Caprice] Pas un oui. Pas un non. RIEN. Vous savez ce que c'est, rien ? Alors j'ai écrit. Un. Puis deux. Et puis il fallait bien que ça fasse un compte.
+[Élina] Ils avaient peur de vous.
+[Baronne Caprice] De MOI ? Je fais un mètre quarante !
+[] Personne ne rit. Derrière elle, dans le grand trône doré, quelque chose grince.
+[] Vingt-six ans qu'on lui dit oui, à ce trône. Il a fini par y croire.
+[Baronne Caprice|inquiet] …Il bouge. Pourquoi il BOUGE ?
+[] (Le nord de la salle est ouvert. Le trône s'est enfui par là.)
+== ts_bon_plaisir
+[] Le Bon Plaisir. C'est un trône. Il a des pieds, des bras, une couronne, et l'habitude qu'on s'incline.
+== ts_plaisir_vaincu
+[] Le trône vacille. Il se redresse. Il est plus grand. Tout ce qu'on lui a dit, pendant vingt-six ans, lui tient chaud.
+[Karia] Ça ne marchera pas. Il se nourrit de « oui ». Il lui faut autre chose.
+[] Kaël dit non. Le trône ricane. Léo dit non. Le trône hausse les accoudoirs. Il a l'habitude des étrangers.
+[] Quelqu'un passe devant eux, à petits pas. Il est très vieux. Il s'appuie sur une canne. Il monte sur une caisse. Il a du mal.
+[] Il se tient aussi droit qu'il peut. Et il ouvre la bouche.
+== ts_non_cine
+[Barnabé] …
+[Barnabé] Non.
+[] C'est une toute petite voix. Elle a huit ans.
+== ts_non_apres
+[] Le trône se fend, du haut en bas. Il n'y a rien dedans. Un peu de dorure, et un clou.
+[] Le vieil homme tremble de partout. Il a porté la main à sa bouche. Il a l'air d'écouter.
+[Barnabé] C'est… c'est MA voix.
+[Élina] Oui, monsieur.
+[Barnabé] Il m'avait dit… Côme. Après. Il m'avait dit : « La prochaine fois, c'est toi qui le diras. » Et je n'ai pas… Il n'y a pas eu de prochaine fois.
+[Karia] Il y en a une. Dans quelques jours. Au Grand Tribunal.
+[Barnabé] Alors je viens. Mettez-moi au premier rang.
+[] Léo se retourne d'un coup. Il fait semblant de chercher quelque chose par terre. Kaël cherche avec lui.
+[] (Barnabé rejoint le jury. 6 sur 6.)
+== ts_matin
+[] Fin-des-Lois, le lendemain. On a sorti toutes les tables. Trois cent douze personnes se disputent, et c'est magnifique.
+== ts_m_zoe
+[Fermière Zoé] Première loi : un chou, c'est un chou. On a mis quatre heures. Il y a eu des larmes.
+== ts_m_baronne
+[Baronne Caprice] On a revoté. En vrai. J'ai eu onze oui.
+[Baronne Caprice] ONZE ! Je les ai comptés ! Ils sont tous d'une écriture différente !
+[] Elle est en tablier. Elle épluche des choux. Elle goûte. Elle a l'air très surprise.
+== ts_m_gamin
+[Gamin sans nom] J'ai choisi. C'est Gérard.
+[Léo] Excellent choix.
+[Gamin sans nom] Gérard Tempête.
+== ts_m_panneau
+[] « On partage l'eau. » On l'a remis debout, au milieu de la place.
+== ts_m_partir
+[] Six personnes, avec six baluchons. Aucune n'a l'air d'un héros.
+[Karia] Vous pouvez encore refuser. Celui que vous allez juger n'aime pas qu'on lui dise non. Il a tué pour ça.
+[] Ils se regardent. Zoé hausse les épaules.
+[Fermière Zoé] Il aime les choux ?
+[] (Le jury vous attend sur la route du nord.)
+== ts_cercle
+[] Le Cercle. Six pierres, un feu. Les jurés se sont assis sans qu'on leur dise où. Il y en a une septième, pour les pieds de Barnabé.
+== ts_cercle_scene
+[Doctoresse Taillefer] Une question. Et s'il est innocent ?
+[] Tout le monde se tait. Karia sourit. C'est la première fois depuis longtemps que son sourire n'est pas fatigué.
+[Karia] Alors vous le direz. C'est tout ce que je vous demande. Pas de le condamner. De dire ce que vous pensez vraiment, même s'il vous regarde.
+[Marchand Sanprix] C'est plus difficile.
+[Karia] Oui. C'est pour ça que je suis venu vous chercher, vous.
+[] Barnabé s'est endormi contre l'épaule de Peut-être. Peut-être n'ose plus bouger. Il coud d'une main.
+== ts_barnabe
+[Barnabé] (il dort) …non… non merci… non…
+[] Il a l'air très heureux.
+== ts_feu
+[] Le feu. Il y a assez de place pour tout le monde. On s'est serrés quand même.
+== ts_carrefour
+[] Le Carrefour. Cinq routes, et pas un panneau. Au milieu, une petite table, avec une nappe. Une tasse de thé fume encore.
+== ts_carte_nox
+[] Sous la tasse, une carte blanche, d'une écriture parfaite.
+[] « On me dit que vous avez trouvé six personnes capables de me dire non. J'ai hâte. Je n'en ai connu qu'une seule. N. »
+[] Personne ne touche au thé.
+[Kaël] Il sait qu'on a le carnet.
+[Karia] Il sait tout. Et il vient quand même. C'est ce qui m'inquiète.
+[Barnabé] …Il a gardé la même écriture.
+[] Il a pris la carte. Il l'a pliée, une fois, et il l'a mise dans sa poche. Ses mains ne tremblaient pas.
+== ts_carte_deja
+[] La tasse est froide. Toute froide.
+== ts_the
+[] Une chaise vide, bien rangée sous la table.
+== ts_porte_tribunal
+[] Une porte, au bout de tout. Elle est si haute que les nuages s'appuient dessus. Deux plateaux de bronze y sont gravés, exactement à la même hauteur.
+[] On lit : « GRAND TRIBUNAL. Ici, tout le monde peut parler. »
+== ts_porte_suivante
+[Karia] Le carnet de Côme. Le fil du pacte. Les ombres rendues. Les témoins sont en route. Le jury est là.
+[Angel] Et toi, tu as dormi ?
+[Karia] Non.
+[Angel] Alors on s'assoit. Une heure. Il a attendu toute sa vie qu'on lui dise non. Il attendra bien ça.
+[] Neuf personnes, et six autres, assises devant une porte immense. Quelqu'un fait passer un chou.
+[] (Le lieu final du chapitre 5 arrivera dans une prochaine version.)
+== ts_coffre
+[] Une choucroute de voyage. On ne l'a pas volée. On vérifie deux fois.

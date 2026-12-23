@@ -74,6 +74,11 @@ static void trio_passer(int k);
 static bool membre_present(Personnage p);
 static void trio_ranger(void);
 static void lampes_charger(void);
+static Direction regle_dir;              // v0.60 : le dernier pas
+static bool regle_ici(void);
+static bool regle_permet(int x, int y, Direction der, Direction d);
+static void regle_recommencer(void);
+static bool regle_chemin(int cx, int cy, bool adjacent);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
 
@@ -197,6 +202,7 @@ static const Bouton b_infos = { 150, 84, 100, 46, "Menu", ICONE_INFO };
 static const Bouton b_agir3 = { 150, 30, 100, 31, "Agir", ICONE_BULLE }, b_infos3 = { 150, 99, 100, 31, "Menu", ICONE_INFO };      // v0.55 : trois boutons
 static const Bouton b_epoque_1 = { 150, 64, 100, 32, "Ce jour-là", ICONE_AUCUNE }, b_epoque_2 = { 150, 64, 100, 32, "Aujourd'hui", ICONE_AUCUNE };
 static const Bouton b_reve_1 = { 150, 64, 100, 32, "Se rendormir", ICONE_AUCUNE }, b_reve_2 = { 150, 64, 100, 32, "Tout oublier", ICONE_AUCUNE };      // v0.57
+static const Bouton b_regle = { 150, 64, 100, 32, "Recommencer", ICONE_AUCUNE };      // v0.60
 static const Bouton b_trio[3] = { { 150, 64, 100, 32, "À Seth", ICONE_AUCUNE }, { 150, 64, 100, 32, "À Angel", ICONE_AUCUNE }, { 150, 64, 100, 32, "À Nox", ICONE_AUCUNE } };      // v0.58
 static bool epoques_ici(void);
 static bool trois_boutons(void);
@@ -371,7 +377,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -415,6 +421,32 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_SANSLOI) {       // v0.60 : les Terres sans Loi (chapitre 5, monde 7)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_TS_BORD;
+            return !variante(x, y, 5) ? T_TS_VIDE_1 : T_TS_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_TS_SOL_1 : T_TS_SOL_2;
+        case '.': case 'f': return dalle ? T_TS_FLEURS_M : T_TS_FLEURS;
+        case ':': return T_TS_CHEMIN;
+        case '=': return pont_tuile(x, y, T_TS_PONT, T_TS_PONT_V, T_TS_PONT_LH, T_TS_PONT_LV);
+        case 'm': return T_TS_DALLE;
+        case '+': return T_TS_ROSACE;
+        case 'I': return T_TS_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_TS_##n##_M : T_TS_##n
+        DEUX('A', ARBRE); DEUX('a', CHOUX); DEUX('r', CAISSE); DEUX('l', TORCHE); DEUX('n', BUTIN); DEUX('G', DRAPEAU); DEUX('{', COFFRE);
+        DEUX('}', TABLE); DEUX('W', HAMAC); DEUX('Z', URNE); DEUX('v', VIOLET); DEUX('<', PANNEAU); DEUX('*', BARRICADE);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_TS_MUR_DESSUS;
+            return x % 6 == 2 ? T_TS_MUR_2 : x % 6 == 5 ? T_TS_MUR_3 : T_TS_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_LAMPES) {        // v0.59 : la Montagne des Lampes (chapitre 5, monde 6)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1867,7 +1899,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_LAMPES && strchr("~#Zuo", ch) && ch)           // v0.59
+    if (carte.theme == THEME_SANSLOI && strchr("~#Z+*", ch) && ch)          // v0.60
+        c = ch == '~' ? COUL(120, 104, 130) : ch == '#' ? COUL(96, 60, 48) : ch == 'Z' ? COUL(230, 196, 90) : ch == '+' ? COUL(220, 90, 60) : COUL(120, 70, 50);
+    else if (carte.theme == THEME_LAMPES && strchr("~#Zuo", ch) && ch)           // v0.59
         c = ch == '~' ? COUL(22, 28, 62) : ch == '#' ? COUL(70, 80, 112) : ch == 'o' ? COUL(255, 214, 90) : ch == 'u' ? COUL(96, 70, 60) : COUL(150, 190, 230);
     else if (carte.theme == THEME_JADIS && faisceau[y][x] && ch == 'm') c = COUL(255, 224, 110);      // v0.58
     else if (carte.theme == THEME_JADIS && strchr("~#Z*?123();+CPENR", ch) && ch)
@@ -2114,7 +2148,7 @@ static int rang_equipe(Personnage p)
 }
 
 // v0.56 : Élina est blessée : elle nous accompagne, mais elle ne combat pas
-static bool se_repose(Personnage p) { return (p == P_LEO && drapeau("leo_faible") && !drapeau("leo_gueri")) || (p == P_ELINA && drapeau("elina_blessee") && !drapeau("elina_guerie")) || (p == P_KAEL && drapeau("kael_blesse")); }      // v0.57 : Kaël aussi
+static bool se_repose(Personnage p) { return (p == P_LEO && drapeau("leo_faible") && !drapeau("leo_gueri")) || (p == P_ELINA && drapeau("elina_blessee") && !drapeau("elina_guerie")) || (p == P_KAEL && drapeau("kael_blesse") && !drapeau("kael_gueri")); }      // v0.57 : Kaël aussi
 
 static int angel_du_groupe(void)
 {
@@ -2424,7 +2458,11 @@ static void dessiner_panneau(void)
     ui_fond(s);
     ui_entete(s, "Exploration", COUL(70, 88, 176), COUL(36, 44, 104), true);
     dessiner_mini_carte();
-    if (trio_ici()) {                          // v0.58
+    if (regle_ici()) {                         // v0.60
+        bouton_dessiner(s, &b_agir3, false);
+        bouton_dessiner(s, &b_regle, true);
+        bouton_dessiner(s, &b_infos3, false);
+    } else if (trio_ici()) {                   // v0.58
         Personnage p = trio.p[(trio.cur + 1) % trio.n];
         bouton_dessiner(s, &b_agir3, false);
         bouton_dessiner(s, &b_trio[p == P_SETH_ELEVE ? 0 : p == P_ANGEL_ELEVE ? 1 : 2], true);
@@ -2618,6 +2656,11 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_SANSLOI) { // v0.60 : un ciel bas ; puis il se lève
+        if (drapeau("ts_fini")) lumiere_carte(256, 244, 224);
+        else if (!strcmp(carte.nom, "tsl_tempete")) lumiere_carte(170, 172, 214);
+        else if (!strcmp(carte.nom, "tsl_plaisir")) lumiere_carte(226, 180, 150);
+        else lumiere_carte(240, 218, 208);
     } else if (carte.theme == THEME_LAMPES) { // v0.59 : la nuit de la montagne ; dedans, le noir ; puis toutes les lampes
         static const char *const DEDANS[] = { "mtl_tunnel", "mtl_croisee", "mtl_etais", "mtl_casques", "mtl_glaces", "mtl_plafond", "mtl_puits", "mtl_longue", "mtl_eboulis", "mtl_crochet", "mtl_rochers", "mtl_tenu", NULL };
         static const char *const NOIR[] = { "mtl_noir", "mtl_main", NULL };
@@ -3403,7 +3446,7 @@ static bool jumelle_arrivee(void)
 // v0.55 : la Lanterne des âmes : la même salle, aujourd'hui ou le jour de l'évasion.
 // L'époque est un drapeau (epoque_passe) : elle est gardée dans la sauvegarde, et oubliée en changeant de salle.
 // ---------------------------------------------------------------------------
-static bool trois_boutons(void) { return epoques_ici() || reves_ici() || trio_ici(); }
+static bool trois_boutons(void) { return epoques_ici() || reves_ici() || trio_ici() || regle_ici(); }
 static bool epoques_ici(void) { return carte.epoques_id[0] && drapeau("pa_lanterne"); }
 
 static char epoque_case(char c, bool passe)
@@ -3557,6 +3600,7 @@ static void charger_carte(const char *nom, const char *entree)
     reves_charger();
     trio_charger();
     lampes_charger();
+    regle_dir = joueur.dir;
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -3945,8 +3989,16 @@ static void agir(void)
     int i;
     PnjCarte *p = pnj_en(x, y, &i);
     if (!p || p->action == PNJ_RIEN) {
-        utiliser_objet(ox, oy);
-        return;
+        if (utiliser_objet(ox, oy)) return;
+        // v0.60 : rien devant soi ? On se tourne vers la personne ou l'objet d'à côté
+        for (int d = 0; d < 4; d++) {
+            voisin(joueur.gx, joueur.gy, (Direction)d, &x, &y);
+            p = pnj_en(x, y, &i);
+            if (p && p->action != PNJ_RIEN) { joueur.dir = (Direction)d; break; }
+            p = NULL;
+            if (objet_en(x, y)) { joueur.dir = (Direction)d; if (utiliser_objet(x, y)) return; }
+        }
+        if (!p) return;
     }
     pnj[i].dir = oppose(joueur.dir);
     dessiner_sprites();
@@ -4239,6 +4291,15 @@ static bool essayer_pas(Direction d)
     joueur.dir = d;
     int x, y;
     voisin(joueur.gx, joueur.gy, d, &x, &y);
+    if (regle_ici() && !bloquant(x, y)) {                    // v0.60
+        if (!regle_permet(joueur.gx, joueur.gy, regle_dir, d)) {
+            static u32 dit; if (temps_de_jeu - dit > 50) { SON(RATE); toast(regle_dir == oppose(d) ? "Pas de demi-tour !" : carte.regle_type == 'g' ? "Interdit de tourner à gauche !" : carte.regle_type == 'd' ? "Interdit de tourner à droite !" : "Interdit de continuer tout droit !"); }
+            dit = temps_de_jeu;
+            joueur.dir = regle_dir; chemin.actif = false;
+            return false;
+        }
+        regle_dir = d;
+    }
     if ((rencontre_active = rencontre_en(x, y)) >= 0)
         return true;
     if (rochers_actifs() && case_de(x, y) == '0')
@@ -4302,8 +4363,67 @@ static bool sortie_en(int x, int y)
 }
 
 // Plus court chemin sur la grille (parcours en largeur)
+// v0.60 : la règle du panneau : elle ne vaut qu'entre deux rangées ; dehors, on marche comme on veut
+static bool regle_ici(void)
+{
+    if (!carte.regle_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "regle_%s", carte.regle_id);
+    return !drapeau(f);
+}
+
+static bool regle_permet(int x, int y, Direction der, Direction d)
+{
+    static const Direction GAUCHE_DE[4] = { [HAUT] = GAUCHE, [GAUCHE] = BAS, [BAS] = DROITE, [DROITE] = HAUT };
+    if (y < carte.regle_h || y > carte.regle_b) return true;                 // devant l'entrée, après la sortie
+    if (d == oppose(der)) return false;
+    if (carte.regle_type == 'g') return d != GAUCHE_DE[der];
+    if (carte.regle_type == 'd') return der != GAUCHE_DE[d];
+    return !(d == der && case_de(x, y) == '+');
+}
+
+static void regle_recommencer(void)
+{
+    if (!regle_ici() || joueur.pas > 0) return;
+    joueur.gx = carte.regle_x; joueur.gy = carte.regle_y; joueur.px = joueur.gx * 16; joueur.py = joueur.gy * 16; joueur.dir = regle_dir = HAUT; joueur.a_parcourir = 0;
+    chemin.actif = false;
+    historique_remplir();
+    SON(PORTE);
+    fondu_entree = 14;
+    dessiner_panneau();
+}
+
+static bool regle_chemin(int cx, int cy, bool adjacent)                       // le plus court trajet permis (la case, et le dernier pas)
+{
+    static s16 prec[CARTE_MAX * CARTE_MAX * 4], file[CARTE_MAX * CARTE_MAX * 4];
+    int W = carte.w, N = W * carte.h * 4, debut = 0, fin = 0, trouve = -1, dep = (joueur.gy * W + joueur.gx) * 4 + (int)regle_dir;
+    for (int i = 0; i < N; i++) prec[i] = -2;
+    prec[dep] = -1; file[fin++] = dep;
+    while (debut < fin && trouve < 0) {
+        int e = file[debut++], c = e / 4, x = c % W, y = c / W;
+        if (adjacent ? abs(x - cx) + abs(y - cy) == 1 : x == cx && y == cy) { trouve = e; break; }
+        for (int d = 0; d < 4; d++) {
+            int nx, ny; voisin(x, y, (Direction)d, &nx, &ny);
+            if (nx < 0 || ny < 0 || nx >= W || ny >= carte.h || bloquant(nx, ny) || !regle_permet(x, y, (Direction)(e % 4), (Direction)d)) continue;
+            if (!(nx == cx && ny == cy) && sortie_en(nx, ny)) continue;
+            int n = (ny * W + nx) * 4 + d;
+            if (prec[n] == -2) { prec[n] = e; file[fin++] = n; }
+        }
+    }
+    int nb = 0, zone = 0;                                    // le stylet ne résout pas l'énigme : deux carrefours à la fois, pas plus
+    for (int e = trouve; e >= 0 && e != dep; e = prec[e]) { nb++; int y = e / 4 / W; zone += y >= carte.regle_h && y <= carte.regle_b; }
+    bool loin = cy <= carte.regle_b && joueur.gy >= carte.regle_h && abs(cx - joueur.gx) + abs(cy - (joueur.gy > carte.regle_b ? carte.regle_b : joueur.gy)) > 7;
+    if (loin) { SON(RATE); toast("Trop loin : un carrefour après l'autre"); return false; }
+    if (trouve < 0 || zone > 7) { SON(RATE); toast("La règle ne le permet pas d'ici"); return false; }
+    if (nb > (int)(sizeof(chemin.x) / sizeof(chemin.x[0]))) return false;
+    chemin.nb = nb;
+    for (int e = trouve, i = nb - 1; e != dep; e = prec[e], i--) { chemin.x[i] = e / 4 % W; chemin.y[i] = e / 4 / W; }
+    chemin.indice = 0; chemin.actif = true;
+    return true;
+}
+
 static bool calculer_chemin(int cx, int cy, bool adjacent)
 {
+    if (regle_ici()) return regle_chemin(cx, cy, adjacent);
     static s16 precedent[CARTE_MAX * CARTE_MAX];
     static s16 file[CARTE_MAX * CARTE_MAX];
     int debut = 0, fin = 0, W = carte.w, N = carte.w * carte.h;
@@ -4441,7 +4561,7 @@ static bool suivre_chemin(void)
         return essayer_pas(direction_vers(joueur.gx, joueur.gy, nx, ny));
     }
     chemin.actif = false;
-    joueur.dir = direction_vers(joueur.gx, joueur.gy, chemin.cible_x, chemin.cible_y);
+    if (chemin.cible_x != joueur.gx || chemin.cible_y != joueur.gy) joueur.dir = direction_vers(joueur.gx, joueur.gy, chemin.cible_x, chemin.cible_y);      // v0.60 : arrivé pile sur la case, on garde sa direction
     if (chemin.but == BUT_PARLER)
         agir();
     else if (chemin.but == BUT_COMBAT)
@@ -5196,6 +5316,8 @@ ResultatExplo exploration_maj(void)
                 page_sac = (page_sac + 1) % sac_pages;
             }
             dessiner_panneau();
+        } else if (regle_ici() && bouton_touche(&b_regle, entrees.tx, entrees.ty)) {           // v0.60
+            regle_recommencer();
         } else if (trio_ici() && bouton_touche(&b_reve_1, entrees.tx, entrees.ty)) {           // v0.58
             trio_passer((trio.cur + 1) % trio.n);
         } else if (reves_ici() && bouton_touche(&b_reve_1, entrees.tx, entrees.ty)) {          // v0.57
@@ -5248,6 +5370,7 @@ ResultatExplo exploration_maj(void)
         if (vent_porte()) ;                    // v0.41 : le vent décide
         else if (entrees.appuis & KEY_A) agir();
         else if ((entrees.appuis & KEY_B) && epoques_ici()) epoque_changer();      // v0.55
+        else if ((entrees.appuis & KEY_B) && regle_ici()) regle_recommencer();     // v0.60
         else if ((entrees.appuis & KEY_B) && trio_ici()) trio_passer((trio.cur + 1) % trio.n);      // v0.58
         else if ((entrees.appuis & KEY_B) && reves_ici()) reve_rendormir();        // v0.57
         else if (k & KEY_UP) combat = essayer_pas(HAUT);
@@ -5346,6 +5469,8 @@ bool exploration_charger_sauvegarde(void)
     if (x >= 0) {
         joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;
         if (champ_actif() && case_de(x, y) == 'x') { joueur.gx = x = carte.champ_x; joueur.gy = y = carte.champ_y; }
+        regle_dir = (Direction)d;
+        if (regle_ici()) { joueur.gx = x = carte.regle_x; joueur.gy = y = carte.regle_y; joueur.dir = regle_dir = HAUT; }      // v0.60
         if (trio_ici()) { joueur.gx = x = carte.trio_x; joueur.gy = y = carte.trio_y; joueur.dir = HAUT; }      // v0.58 : une salle à trois recommence au début
         joueur.px = x * 16; joueur.py = y * 16;
         wagon_placer();

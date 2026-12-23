@@ -25,7 +25,7 @@ from monde import BLOQUANT  # noqa: E402
 
 D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 MARQUE = "# sculptée (outils/sculpter.py)"
-PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl"]
+PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl", "tsl"]
 # décor de chaque thème : grand, petit, rocher, lumière, objets marquants, objets qui ont une version sur sol dallé, sol dallé ?
 VOC = {
     "archipel": ("A", "a", "r", "l", "W", "", False), "verre": ("A", "a", "r", "l", "n", "", False),
@@ -50,7 +50,8 @@ VOC = {
     "midi": ("A", "a", "r", "l", "nGW", "AarlnGW", True),
     "songe": ("A", "a", "r", "l", "nGW", "AarlnGW", True),
     "jadis": ("A", "a", "r", "l", "nG", "AarlnG", True),
-    "lampes": ("A", "a", "r", "l", "nG", "AarlnG", True)}
+    "lampes": ("A", "a", "r", "l", "nG", "AarlnG", True),
+    "sansloi": ("A", "r", "r", "l", "nG", "AarlnG", True)}
 SOLS = set(",.f:=m")
 SPECIAUX = set("09!NRCP/\\")
 # un mot du nom de la carte -> une forme
@@ -164,7 +165,7 @@ class C:
         self.dedans = self.sol == "m" or self.theme in ("chateau", "geole")
         self.enigme = bool(SPECIAUX & set(plat)) and self.theme not in ("chateau",) or "remplacer" in self.tete or "prisme" in self.tete or "\noeil " in self.tete or "\nportail " in self.tete and self.theme == "geole"
         if self.theme == "chateau": self.enigme = bool(set("09") & set(plat))
-        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete or "\ncolonnes " in self.tete or "\negarement " in self.tete or "\nepoques ronde" in self.tete or "\njumelle " in self.tete or "\nreves " in self.tete or "\ntrio " in self.tete or "\nlampes " in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
+        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete or "\ncolonnes " in self.tete or "\negarement " in self.tete or "\nepoques ronde" in self.tete or "\njumelle " in self.tete or "\nreves " in self.tete or "\ntrio " in self.tete or "\nlampes " in self.tete or "\nregle " in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
         if self.theme == "masques" and set("uoT") & set(plat): self.enigme = True       # les vestiaires à tentures
         self.decor = set("".join(VOC[self.theme][:5]))
         for y in range(self.h):                            # leviers, coffres, portails… : tout ce qui se touche

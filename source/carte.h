@@ -43,7 +43,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_MIDI,                       // v0.56 : chapitre 5, monde 3, le Quartier des Ombres volées
        THEME_SONGE,                      // v0.57 : chapitre 5, monde 4, la Maison des Songes
        THEME_JADIS,                      // v0.58 : chapitre 5, monde 5, l'École de Magie, autrefois
-       THEME_LAMPES };                   // v0.59 : chapitre 5, monde 6, la Montagne des Lampes
+       THEME_LAMPES,                     // v0.59 : chapitre 5, monde 6, la Montagne des Lampes
+       THEME_SANSLOI };                  // v0.60 : chapitre 5, monde 7, les Terres sans Loi
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -176,6 +177,9 @@ typedef struct {
     // v0.59 : la Montagne des Lampes — lampes ID EVENEMENT : « u » éteinte, « o » allumée ; en toucher une change aussi ses voisines
     //   (à trois cases). Toutes allumées : drapeau lampes_ID, puis l'événement.
     char lampes_id[16], lampes_ev[NOM_MAX];
+    // v0.60 : les Terres sans Loi — regle ID TYPE X Y HAUT BAS : entre ces deux rangées, aux carrefours, on ne tourne pas à gauche (g),
+    //   pas à droite (d), ou on ne va pas tout droit aux dalles « + » (t) ; jamais de demi-tour. « Recommencer » ramène en X Y. Drapeau regle_ID.
+    char regle_id[16], regle_type; int regle_x, regle_y, regle_h, regle_b;
     char reves_id[16]; int reves_max, reves_x, reves_y;
     // v0.58 : l'École de Magie, autrefois — trio ID X Y X0 Y0 X1 Y1 EVENEMENT : les amis se séparent (départ X Y) et doivent se
     //   retrouver tous dans le rectangle. Dalles « 1 2 3 », portes « ( ) ; » / « + C P » ; « E » Seth, « N » Angel, « R » Nox. Drapeau trio_ID.

@@ -1,8 +1,10 @@
-# Musiques et bruitages (v0.59)
+# Musiques et bruitages (v0.60)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 49 musiques
+## 51 musiques
+- **Les Terres sans Loi** (v0.60) : une guitare qui traîne les pieds, et un sifflet qui n'est d'accord avec personne.
+- **Le caprice** (v0.60) : une marche de cour, un peu trop sûre d'elle.
 - **La Montagne des Lampes** (v0.59) : quelqu'un monte, une lampe à la main, et il n'est pas pressé.
 - **Le cœur** (v0.59) : un piano, un violon, et un battement que tout le monde attend.
 - **L'École de Magie, autrefois** (v0.58) : la chanson de Seth, du temps où elle courait dans les couloirs.

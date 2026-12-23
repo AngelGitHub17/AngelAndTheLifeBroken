@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 7 — La Piste : 5. La Piste
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Piste ; 14 ; 19
+# sculptée (outils/sculpter.py) : lac ; amphithéâtre, place ronde
+lieu: Terres sans Loi — La Piste
+theme sansloi
+teinte 99 92 100
+ambiance poussiere
+au_chargement ts_piste_ev
+entree camp 14 18 haut
+sortie 13 19 tsl_camp piste
+sortie 14 19 tsl_camp piste
+entree regle_1 14 1 bas
+sortie 13 0 tsl_regle_1 piste
+sortie 14 0 tsl_regle_1 piste
+panneau 17 9 ts_affiche
+rencontre 9 12 ts_epineux
+
+== grille
+#############,,#############
+#############::##,##########
+##########,##::##,,,,#######
+#####,,,,,,::::,,,,,,,,<####
+####,,,,,,:::.,.,,,,,<.,,###
+###,r,r,r,::.,,,r,,,,,..,###
+##,,,,,,,r::,#####,,,,,,,,##
+##rrr,rrr,::,#######r,f,,,##
+#,,rr,rr,r::,###,,,#,f<,,,r#
+#,,r,,,r,,::,###,<,,,,,,,,r#
+#,,,,,,,,<::r###,,,,,,,,#,A#
+#,r,,G,,,,::,####mm,,,,<#,r#
+#,,,,,,,,,::r#####mm,,,,f,,#
+##r,,,,f,,::,,####mmm,<,r,##
+####r,,,..::,mmmmammmf,,,###
+######,..,::,,mmmmmm,,f,####
+#######.ff::,,,,,mmm,<,#####
+########.,::,,,,.mm,,,######
+#########.::::::,###########
+#############,,#############

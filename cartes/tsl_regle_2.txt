@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 7 — Le Domaine du Droitissime : 10. Le Domaine du Droitissime
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Domaine du Droitissime ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Terres sans Loi — Le Domaine du Droitissime
+theme sansloi
+teinte 100 96 96
+ambiance poussiere
+au_chargement ts_regle_2_ev
+entree dispensaire 14 18 haut
+sortie 13 19 tsl_dispensaire regle_2
+sortie 14 19 tsl_dispensaire regle_2
+entree moulin 14 1 bas
+sortie 13 0 tsl_moulin regle_2
+sortie 14 0 tsl_moulin regle_2
+regle ts2 d 12 18 4 16
+si_pas regle_ts2 declencheur 12 3 ts_regle2_ev
+panneau 15 17 ts_regle_2
+
+== grille
+#############mm#############
+###mmmmmmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmmmmmm###
+############m###############
+###+mm+mm+##+mm+##+mm+mm+###
+#########m##m##m##m##m##m###
+#########m##m##m##m##m##m###
+###+##+mm+mm+mm+mm+mm+mm+###
+###m##m##m##m##m##m#####m###
+###m##m##m##m##m##m#####m###
+###+mm+##+mm+##+mm+mm+mm+###
+###m##m##m########m#####m###
+###m##m##m########m#####m###
+###+mm+mm+mm+mm+mm+mm+mm+###
+######m##m##m########m##m###
+######m##m##m########m##m###
+###+mm+mm+##+##+mm+mm+mm+###
+############m##<############
+###mmmmmmmmmmmmmmmmmmmmmm###
+#############mm#############

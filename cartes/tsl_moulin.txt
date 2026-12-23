@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 7 — Le Moulin à drapeaux : 11. Le Moulin à drapeaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Moulin à drapeaux ; 14 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; lampions, spirale
+lieu: Terres sans Loi — Le Moulin à drapeaux
+theme sansloi
+teinte 95 100 92
+ambiance poussiere
+au_chargement ts_moulin_ev
+entree regle_2 14 16 haut
+sortie 13 17 tsl_regle_2 moulin
+sortie 14 17 tsl_regle_2 moulin
+entree place_crieur 14 1 bas
+sortie 13 0 tsl_place_crieur moulin
+sortie 14 0 tsl_place_crieur moulin
+si ts_j_peutetre tuile 13 1 =
+si ts_j_peutetre tuile 13 2 =
+si ts_j_peutetre tuile 14 1 =
+si ts_j_peutetre tuile 14 2 =
+pnj peutetre P_HOMME 14 7 bas evenement ts_peutetre_ev
+panneau 19 8 ts_drapeau
+rencontre 20 12 ts_drapeaux
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,r,,,.,~~~~~~~~~~~~~~,,,~
+~,r,,,r,,,,~~~~~~~~~~~,,,f,~
+~,,,,,,,,,l,,::,,~~~,,,,,f~~
+~,,,lr,r,,,,,::,,~~r,r,.~~~~
+~~,,,,,,,,,,,,~~,,Ar,,,~~~~~
+~~~r,,,,r,l,,,,,l,,,,~~~~~~~
+~~~~r,,,,,,,,::,,,,,,~~~~~~~
+~~~~~~~r,,,,,,:,,,,G,~~~~~~~
+~~~~~~~,,,l,,l:,l,,,,~~~~~~~
+~~~~~~~,S,,,,,:,,,rr,r,,~~~~
+~~~~~~~,,,,,,,:,,,r,,,,,,,~~
+~~~~~,,,,,l,,l:,l,,,,,,,.,,~
+~~~~,,,r,~~~~~:,,,,,,,,,,,,~
+~~,r,,,,~~~~~~:,,,r,A,,,,.,~
+~,,r,,~~~~~,,,:,f~~.,.,f..,~
+~,,r~~~~~~~,,,:,,~~~,,,,f,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

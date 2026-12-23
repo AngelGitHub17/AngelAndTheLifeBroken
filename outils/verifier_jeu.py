@@ -265,6 +265,24 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        rg = next((m for m in L if m[0] == "regle"), None)
+        if rg and p0 and nom31("regle_" + rg[1]) not in F:        # v0.60 : la sortie s'atteint en respectant la règle ; sans elle, on ne passe pas
+            GD = {(0, -1): (-1, 0), (-1, 0): (0, 1), (0, 1): (1, 0), (1, 0): (0, -1)}; h_, b_ = int(rg[5]), int(rg[6])
+            def permis(x, y, d0, d):
+                if not h_ <= y <= b_: return True
+                if d == (-d0[0], -d0[1]): return False
+                return d != GD[d0] if rg[2][0] == "g" else d0 != GD[d] if rg[2][0] == "d" else not (d == d0 and g[y][x] == "+")
+            e0 = ((int(rg[3]), int(rg[4])), (0, -1)); et, fe = {e0}, [e0]
+            while fe:
+                (x, y), d0 = fe.pop()
+                for d in D4:
+                    q = (x + d[0], y + d[1])
+                    if libre(*q) and permis(x, y, d0, d) and (q, d) not in et and q not in sorties: et.add((q, d)); fe.append((q, d))
+            zone = {q for q, _ in et}; vus, f = zone | set(p0), []
+            for q in p0:                                          # l'entrée du sud, elle, reste toujours libre
+                for d in D4:
+                    if (q[0] + d[0], q[1] + d[1]) in sorties: vus.add((q[0] + d[0], q[1] + d[1]))
+            if int(rg[6]) > int(rg[5]) and not any(q[1] < h_ for q in zone): COINCES.add(nom)
         lp = next((m for m in L if m[0] == "lampes"), None)
         if lp and p0 and nom31("lampes_" + lp[1]) not in F:       # v0.59 : les lampes sœurs ; on peut toujours tout allumer, et toutes se touchent
             LP = [(x, y) for y in range(H) for x in range(W) if g[y][x] in "uo"]; IX = {q: 1 << k for k, q in enumerate(LP)}
@@ -501,5 +519,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, carnet %s%s ; %d drapeaux en tout (2048 au plus)" % ("jad", len(tot) - len(manque), len(tot), "lu" if fin else "NON LU", " ; jamais atteintes : " + ", ".join(manque) if manque else "", len(F)))
     tot = {x for x in CARTES if x.startswith("mtl_")}; manque = sorted(tot - c); fin = "mt_fini" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, lampes %s%s%s" % ("mtl", len(tot) - len(manque), len(tot), "allumées" if fin else "NON ALLUMÉES", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("tsl_")}; manque = sorted(tot - c); fin = "ts_fini" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, jury %s%s%s" % ("tsl", len(tot) - len(manque), len(tot), "au complet" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

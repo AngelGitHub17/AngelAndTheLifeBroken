@@ -543,3 +543,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **L'inspecteur** : d'abord la Galerie des étais (à l'ouest de la Croisée). Puis phrase 2 (« ils ont cassé sous le poids ») + « Relevé de Noam ».
 - **Tobin** : phrase 2 (« je l'avais mal remplie ») + « Lampe de Léo ».
 - **Le noir** (Élina seule) : la flamme est tout au nord.
+
+## Chapitre 5 — Les Terres sans Loi (v0.60)
+- **La règle du panneau** (de carrefour en carrefour, depuis l'entrée du sud) :
+  - Le Domaine du Gauchissime (interdit de tourner à gauche) : 4 haut, 2 droite, 2 bas, 1 gauche, 1 haut, 2 droite, 1 bas, 1 gauche, 3 haut
+  - Le Domaine du Droitissime (interdit de tourner à droite) : 1 haut, 2 gauche, 1 bas, 1 droite, 3 haut, 1 gauche, 2 bas, 4 droite, 2 haut, 3 gauche, 1 bas, 1 droite, 3 haut
+  - Le Domaine de l'Indécis (interdit de continuer tout droit) : 1 gauche, 1 haut, 1 gauche, 1 bas, 1 gauche, 1 haut, 1 gauche, 1 haut, 1 droite, 1 haut, 1 droite, 1 bas, 1 droite, 1 haut, 1 droite, 1 haut, 1 gauche, 1 haut
+  - « Recommencer » (ou B) ramène à l'entrée.
+- **Le crieur** : d'abord la Salle des urnes (à l'est de la place). Puis phrase 2 (« de sa propre main ») + « Bulletins de vote ».
+- **La dernière règle** (« Il est interdit de sortir ») : répondre « Non. »
+- **La Baronne** : phrase 3 + « Bulletins de vote ».

@@ -394,6 +394,17 @@ def morceaux():
           """r:16 | 5:8 4:4 3 | 1:12 r:4 | r:8 3:4 4 | 6:8 5:4 4 | 4:12 r:4 | 2:4 4 7#,:8 | 1:12 r:4
            | 3':8 1':4 6 | 2':8 7:4 4 | 5:12 r:4 | 1':4 7 5 3 | 4:4 6 5 4 | 5:8 7#,:8 | 1:12 r:4 | r:16""", souple=.12, salle=(3.6, .5), niveau=.16)
     x.chant("piano", 46, 0, tours=[0]).chant("violonseul", 44, 0, tours=[1]).nappe("cordes", 22, 0).basse("contrebasse", "0:16", 36).rythme(grossecaisse="x.o.............")
+    # Les Terres sans Loi (v0.60) : une guitare, un violon qui n'est pas d'accord, et du vent
+    x = m("sansloi", 104, 57, "dorien", "i i VII IV i III VII i IV IV i VII III IV V i",
+          """1:3 5 3:2 4:3 3 1:2 | 5,:4 1 5:8 | 7:3 5 4:2 5:3 4 2:2 | 4:12 r:4 | 5:3 5 7:2 1':4 7 | 5:4 3:2 5 7:8 | 7:3 5 4:2 2:4 7, | 1:12 r:4
+           | 6:4 1':2 6 4:4 6 | 1':6 7:2 6:8 | 5:3 3 5:2 1':4 7 | 5:4 4:2 2 7,:8 | 3:4 5 7 5 | 6:3 5 4:2 6:8 | 5:4 4 2 7, | 1:12 r:4""", souple=.05, salle=(1.8, .3), niveau=.16)
+    x.chant("guitare", 60, 0, tours=[0]).chant("violonseul", 48, 0, tours=[1]).arpege("guitare", "0 . 2 1 . 2 1 2", 2, 36, 0).basse("bassepizz", "0:6 2:2 0:4 2:4", 54).nappe("alto", 22, 0, tours=[1])
+    x.rythme(claves="....x.......x...").rythme(tours=[1], shaker="x.xxx.xxx.xxx.xx", grossecaisse="x.......x.......")
+    # Le Caprice (v0.60) : un menuet où tout le monde fait semblant de s'amuser
+    x = m("caprice", 118, 67, "majeur", "I I V V vi IV V I IV I ii V I IV V I",
+          """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
+           | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
+    x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

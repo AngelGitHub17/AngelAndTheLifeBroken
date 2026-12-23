@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 6 — La Galerie des étais : 13. La Galerie des étais
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
 # piece: La Galerie des étais ; 14 ; 17
-# sculptée (outils/sculpter.py) : galerie ; étoile, portique
+# sculptée (outils/sculpter.py) : galerie ; bassin, étoile
 lieu: Montagne des Lampes — La Galerie des étais
 theme lampes
 teinte 100 95 100
@@ -16,20 +16,20 @@ coffre mt_c_etais 20 12 mt_coffre Chocolat des veilleurs
 
 == grille
 ############################
-#mmmmmmmlmmmmmmmmmmmmmmmmmm#
-#mlmmmlmmAmrmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmlrmmmrmmmmmmmmmmmmm#
-#mnmmmn##############mmmmmm#
-#mmmmmm######mmm#####mmmmmm#
-#mmmmmm####lmmZmm####mmmmmm#
-#mlmmml####mmmmmmmmmmmmmmmmm
-#mmmmmm####mmmmmmmmmmmmmmmmm
-#mmmmmm#mmmmmmmlm###lmmmmmm#
+#mmmmmmmmmmmmAmmmmmmmmmmmmm#
+#mm#####mmmmmmmmlmmmmmmmmmm#
+#m#######mmmmmmmmmmmmmmmmmm#
+#mm#####mmmAmmlmmmmlmmmmmmm#
+#mmm#################mmmmmm#
+#mmmmmm######mmm#####mmmlmm#
+#mmmmmm####lmmZmn####lmmmmm#
+#mmlmmm####mmmmmmmmmmmmmmmmm
+#mmmmmA####mmmmmmmmmmmmmmmmm
+#mmmmmm#mmmmmlmmm###mmmmmmm#
 #mmmmmm#mmm########mmmmmmm##
-#mmmmmmmmmm########mcmmmmmm#
-#mmmmmmmmmmmlmmmmnmmmmlmmmm#
+#mmmmmmAmmm########mcmmmmmm#
+#mmmmmmmAmmmmmmArAmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmml#
+#mmmmmmmmmmmmmmmmmmmmmmmmmA#
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmAAmmmmmmmmm#
-#mmmmmmmmmmmmmmmAAmmmlmmmmm#
 ############################

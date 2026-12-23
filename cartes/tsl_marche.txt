@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 7 — Le Marché des prix au choix : 4. Le Marché des prix au choix
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Marché des prix au choix ; 14 ; 17
+# sculptée (outils/sculpter.py) : place ; trois bassins, haies
+lieu: Terres sans Loi — Le Marché des prix au choix
+theme sansloi
+teinte 100 95 93
+ambiance poussiere
+au_chargement ts_marche_ev
+entree camp 1 9 droite
+sortie 0 8 tsl_camp marche
+sortie 0 9 tsl_camp marche
+pnj sanprix P_HOMME 14 7 bas parler ts_sanprix_0
+panneau 18 8 ts_etal
+rencontre 20 12 ts_drapeaux
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,~~~,,,~~~~~~~~~,,~~~~~
+~~~~,rrrrrrrr,,,},,r,r,,~~~~
+~~,~.f,,,,,,,,,,,,,,,,~~~~~~
+~~r,}.rrr,,,r,,,,,,,.,}~~~~~
+~~~~,,,,,,},,,,,,,,,r,,,~~~~
+~~~,,rrrr,,,r,,,,,,,,,,,~~~~
+,==,,,,,,,,,,,,,f,n,,,~~~~~~
+,==:rrrrrr,,,,,,,,,,,~~~~~~~
+~~~:,,,,,,,,,~~~,,,,,,~~~,~~
+~~~:,,,,}:::::~~~,,,,,,,,,~~
+~~~:::::::,,,~~~,,f,,,,,~~~~
+~~~,,,,,fff.,,,,,,,,,,~,~~~~
+~~~~,r,f,,,,..,,,,,~~~~~~~~~
+~~~~~~,,f~~~f.,~~~,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

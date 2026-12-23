@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 7 — La Frontière : 1. La Frontière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Frontière ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; damier, bassin
+lieu: Terres sans Loi — La Frontière
+theme sansloi
+teinte 100 97 96
+ambiance poussiere
+au_chargement ts_arrivee_ev
+entree camp 13 1 bas
+sortie 12 0 tsl_camp frontiere
+sortie 13 0 tsl_camp frontiere
+entree col 13 11 haut
+panneau 17 8 ts_plaque
+examiner 9 9 ts_retour_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~,~~~~~~~~~
+~~~~~~~~~~~~==~~f,~~~~~~~~
+~~~~~~~~~~~~,::,,,,~~~~~~~
+~~~~~~~~~~~~~:::,m,m~~~~~~
+~~~~~~~~~~~~~,::m,m,m,m,,~
+~~~~~~~~~~~~~,::,m,m,m,m,~
+~~~~~~~~~~~~~~:::,,,m,m,,~
+~~~~~~~~,,,~~~~::<,m,m,m,~
+~~~~~~~~,*,,~~,::,,,m,m,,~
+~~~~~~~~,,,,,::::~~m,m,m,~
+~~~~~~~~,,,,,::~~~~,,,,~~~
+~~~~~~~~,,,,,,,~~~~,,,~~~~
+~~~~~~~~r,,,,,,,~~~~,~~~~~
+~~~~~~~~~A,,,,~~~~~~~~~~~~
+~~~~~~~~~~,,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

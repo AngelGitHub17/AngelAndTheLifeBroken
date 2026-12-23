@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 7 — Le Domaine du Gauchissime : 6. Le Domaine du Gauchissime
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Domaine du Gauchissime ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Terres sans Loi — Le Domaine du Gauchissime
+theme sansloi
+teinte 100 96 100
+ambiance poussiere
+au_chargement ts_regle_1_ev
+entree piste 14 18 haut
+sortie 13 19 tsl_piste regle_1
+sortie 14 19 tsl_piste regle_1
+entree ferme 14 1 bas
+sortie 13 0 tsl_ferme regle_1
+sortie 14 0 tsl_ferme regle_1
+regle ts1 g 15 18 4 16
+si_pas regle_ts1 declencheur 21 3 ts_regle1_ev
+panneau 12 17 ts_regle_1
+
+== grille
+#############mm#############
+###mmmmmmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmmmmmm###
+#####################m######
+###+##+mm+mm+##+mm+mm+##+###
+###m###########m##m##m##m###
+###m###########m##m##m##m###
+###+mm+mm+#####+##+mm+mm+###
+###m##m########m##m##m##m###
+###m##m########m##m##m##m###
+###+##+mm+##+mm+##+mm+mm+###
+###m##m##m#####m##m#####m###
+###m##m##m#####m##m#####m###
+###+mm+##+mm+##+##+##+mm+###
+######m##m##m##m#####m##m###
+######m##m##m##m#####m##m###
+###+mm+mm+mm+##+mm+mm+mm+###
+############<##m############
+###mmmmmmmmmmmmmmmmmmmmmm###
+#############mm#############

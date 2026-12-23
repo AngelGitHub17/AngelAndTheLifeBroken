@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 7 — Le Champ des panneaux : 17. Le Champ des panneaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Champ des panneaux ; 15 ; 19
+# sculptée (outils/sculpter.py) : (forme gardée) ; place ronde, alignements
+lieu: Terres sans Loi — Le Champ des panneaux
+theme sansloi
+teinte 100 100 100
+ambiance poussiere
+au_chargement ts_champ_ev
+entree regle_3 15 18 haut
+sortie 14 19 tsl_regle_3 champ
+sortie 15 19 tsl_regle_3 champ
+entree vieux_puits 1 10 droite
+sortie 0 9 tsl_vieux_puits champ
+sortie 0 10 tsl_vieux_puits champ
+entree tempete 15 1 bas
+sortie 14 0 tsl_tempete champ
+sortie 15 0 tsl_tempete champ
+si ts_j_sanprix tuile 14 1 =
+si ts_j_sanprix tuile 14 2 =
+si ts_j_sanprix tuile 15 1 =
+si ts_j_sanprix tuile 15 2 =
+pnj sanprix2 P_HOMME 15 8 bas evenement ts_sanprix_ev
+panneau 20 10 ts_affiche
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,A,,<~~~~~~~~~
+~~~~~~~~~~~~~,::,A,,,.,~~~~~~~
+~~~~~~~~~~~,,,::,,,,,,,<<~~~~~
+~~~~~<.,,<,<,,,r,,,<,.,,A,,~~~
+~~.<,,<,,,f,,,..,<,,,,,,,.,.~~
+~,,,.,,,.,,,,f,,,,,,,,,,,,f.,~
+~,,,nAn,n,n,n,,,,,,,,.,,A,fA,~
+,,,,,,,,,,,,,,,::::,,,,,<,<,~~
+,::::::::::::::::.,,<,<,,,,~~~
+~~,,n,,,,,n,.,,::,.,,,,,.A~~~~
+~~~~,,,<,,,,,,,::A.,.mm,,~~~~~
+~~~~~.,,,,S,f.,::,AmAmmm,~~~~~
+~~~~~r,,.,,,,,,::,mmmmm.m~~~~~
+~~~~~~A.,.,,r,r::mmmfGmmmm~~~~
+~~~~~~~~A,,,,,,::,mmmmmmm~~~~~
+~~~~~~~~~~~~.,,::,,,,m,,,~~~~~
+~~~~~~~~~~~~~~==:,A<,,,<~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

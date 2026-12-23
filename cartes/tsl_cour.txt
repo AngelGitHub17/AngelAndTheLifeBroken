@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 7 — La Cour du palais : 21. La Cour du palais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Cour du palais ; 15 ; 19
+# sculptée (outils/sculpter.py) : croissant ; quinconce, bosquet
+lieu: Terres sans Loi — La Cour du palais
+theme sansloi
+teinte 100 100 92
+ambiance poussiere
+au_chargement ts_cour_ev
+entree porte_palais 15 18 haut
+sortie 14 19 tsl_porte_palais cour
+sortie 15 19 tsl_porte_palais cour
+entree salon 15 1 bas
+sortie 14 0 tsl_salon cour
+sortie 15 0 tsl_salon cour
+pnj courtisan P_HOMME 18 9 gauche parler ts_courtisan
+panneau 11 10 ts_fontaine_or
+rencontre 20 14 ts_tampons
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~,r.~~==~~~~~~~~~~~~~~
+~~~~~~~~r,,,~~==~~,,~~~~.~~~~~
+~~~~~~~,,,,,,,,:,,,f,,,,,,~~~~
+~~~~~~r,r,r,r,r:....,.f,,,,~~~
+~~~~~,,,,,,,,,,:,,,,,,,,{,~~~~
+~~,,A,r,r,r,r,r:.,,,,,,,,,~~~~
+~~rr,,,,,,,,,,,:,,,,~~~~~~~~~~
+~~,r,,r,r,r,r,r:r,,,~~~~~~~~~~
+~~,.,,,,,,,,,,,:,,,,~~~~~~~~~~
+~~~,,,,,,,,{,,,:,,,,~~~~~,,~~~
+~~~,,,,A,r,:::::,,~~~,,,,,{~~~
+~~~,.,A,A,A,,,,:{,~~~,{,,,,~~~
+~~~,,,,A,,,A,,,:,.,,,,,,,r~~~~
+~~~,r,A,,,A,r,,:,{,,,,{,~~~~~~
+~~~~,A,r,r,r,,,:,,,,,,,,~~~~~~
+~~~~~~A,r,A,,,,:,,{,,,{~~~~~~~
+~~~~~~~~,,,,,,,:,,,,,~~~~~~~~~
+~~~~~~~~~~A,,,,:,,,,~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

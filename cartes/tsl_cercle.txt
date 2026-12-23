@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 7 — Le Cercle : 28. Le Cercle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Cercle ; 13 ; 17
+# sculptée (outils/sculpter.py) : anneau ; champ, portique
+lieu: Terres sans Loi — Le Cercle
+theme sansloi
+teinte 95 100 95
+ambiance poussiere
+au_chargement ts_cercle_ev
+entree matin 13 16 haut
+sortie 12 17 tsl_matin cercle
+sortie 13 17 tsl_matin cercle
+entree carrefour 13 1 bas
+sortie 12 0 tsl_carrefour cercle
+sortie 13 0 tsl_carrefour cercle
+panneau 13 8 ts_feu
+pnj c_zoe P_HABITANTE 10 7 droite parler ts_zoe_rappel
+pnj c_tail P_HABITANTE 16 7 gauche parler ts_taillefer_rappel
+pnj c_peut P_HOMME 9 9 droite parler ts_peutetre_rappel
+pnj c_crieur P_HOMME 17 9 gauche parler ts_crieur_rappel
+pnj c_san P_HOMME 11 11 haut parler ts_sanprix_rappel
+pnj c_barn P_ANCIEN 15 11 haut parler ts_barnabe
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~,~~~~~~~~~
+~~~~~~~~,,,,:,~~,,,~~~~~~~
+~~~~~~rr,,,,:,,,.....~~~~~
+~~~~,,,,,,,,:f......f..~~~
+~~l,,,l,,,,.:f~~...ff.ff~~
+~~,,,,,,A,,,:f.,,,..ff..~~
+~,,,,,,,r,,,:,,,,,...fff,~
+~,G,,,G,,,,,:l,,,,,,,,,,,~
+~,,,,,,,,,,,::::,,,,,,,,~~
+~~,,,,,,,,,,,,,:,,,ff..,~~
+~~l,,,l,,,,,,,,:,..,f,,,~~
+~~~,,,,,,,,,,.::,,...,,~~~
+~~~A,,,,,,,f,::.,f..,.,~~~
+~~~~~,,,.,,,,:,,.,.,,~~~~~
+~~~~~~~r,r,,,:,~.,,~~~~~~~
+~~~~~~~~~~,,==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

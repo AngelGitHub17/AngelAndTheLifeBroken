@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 7 — Le Dispensaire : 9. Le Dispensaire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Dispensaire ; 13 ; 15
+# sculptée (outils/sculpter.py) : galerie ; bassin, portique
+lieu: Terres sans Loi — Le Dispensaire
+theme sansloi
+teinte 98 100 100
+ambiance poussiere
+au_chargement ts_dispensaire_ev
+entree ravin 13 14 haut
+sortie 12 15 tsl_ravin dispensaire
+sortie 13 15 tsl_ravin dispensaire
+entree regle_2 13 1 bas
+sortie 12 0 tsl_regle_2 dispensaire
+sortie 13 0 tsl_regle_2 dispensaire
+si ts_j_taillefer tuile 12 1 m
+si ts_j_taillefer tuile 12 2 m
+si ts_j_taillefer tuile 13 1 m
+si ts_j_taillefer tuile 13 2 m
+pnj taillefer P_HABITANTE 13 5 bas evenement ts_soins_ev
+panneau 9 9 ts_queue
+
+== grille
+############mm############
+#mmmmmmmmm####mmmmmAmmrmr#
+#mm###mmmmmm##mmmmmmmmmAm#
+#m#######mmmmmmmmmmmmmmmm#
+#m######{mmmmmmm##mm#mmmm#
+#m###mmmmmmmmmmm##mWm##lm#
+#mm##m{mmmmmmmmm##mmmWmmm#
+#mmmmmWmmmm{mmmm##mmmmmmm#
+#mmmmmmmmmmmmWmmmmmmmmmnm#
+#mmm{mmmmrm{mmmmmWmm{mmmm#
+#mmmWmm{mmmmmmmmmmmmmmmmm#
+#r#mmmmmmmmmmmmmmmmlmmmlm#
+#m#WmmmmmmmmmmmWmmmmmmmmm#
+#m###mm{m{m#mmm{mmmm{mmmm#
+#mmmmm######mm###mm###mmm#
+############mm############

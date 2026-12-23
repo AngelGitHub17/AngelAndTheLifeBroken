@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 6 — La Salle des glaces : 15. La Salle des glaces
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
 # piece: La Salle des glaces ; 14 ; 17
-# sculptée (outils/sculpter.py) : chapelles ; haies, trois bassins
+# sculptée (outils/sculpter.py) : chapelles ; haies, bosquet
 lieu: Montagne des Lampes — La Salle des glaces
 theme lampes
 teinte 98 100 100
@@ -24,19 +24,19 @@ rencontre 20 11 mt_mix
 == grille
 #############mm#############
 #lmmmmmmmmm######mmmmmmmmmm#
-#mmmmmmmmmmmm##mmmmm###mmmm#
-#mmmmmmmmmmmmmmmmmm#####mml#
-#mmmmmmmmmmmmmmmmmmm###mmAm#
-#mmmmmmmmm###mmmmmmmmmmmmmm#
-#rmmmmmmmmm##mGmmmmmmmmmmml#
-#mmmmmmmmmmmmmmmmmm##mmmmmm#
-#mAmmmmamGmaaaaaaam###mmmmm#
-#rmmmmmmmmmmmmmmmmm##mmmmmm#
-#mrmmmmaaaaaaaammammmmmmmmm#
+#mmmmmmmmmmmm##mmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmlmmmmmmmmmmmmmmmmmmAmmmm#
+#mmmmmmmmmmmmmmmmmmmmAmamAm#
+#rmmmmmmmmmmmmGmmmmmAmamAmm#
+#mmmmmmmmmmmmmmmmmmmmAmAmmm#
+#AAmmmmamGmaaaaaaammamAmAmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmam#
+#mmrlmmaaaaaaaammammmmamamm#
 ######mmmmmmmmmmmmmmmm######
 ######mammaaaaaaaammmm######
 ######mmmmmmmmmmmmmmmm######
-#mmmAmmaaaaammmmmammmmmmmmm#
+#mmlmmmaaaaammmmmammmmmmmmm#
 #mmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmm##mm##mmmmmmmmmm#
+#Ammmmmmmmm##mm##mmmAlmmmmm#
 #############mm#############

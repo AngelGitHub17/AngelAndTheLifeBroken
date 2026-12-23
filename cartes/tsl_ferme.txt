@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 7 — La Ferme de Zoé : 7. La Ferme de Zoé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Ferme de Zoé ; 14 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; jardin, alignements
+lieu: Terres sans Loi — La Ferme de Zoé
+theme sansloi
+teinte 93 100 92
+ambiance poussiere
+au_chargement ts_ferme_ev
+entree regle_1 14 16 haut
+sortie 13 17 tsl_regle_1 ferme
+sortie 14 17 tsl_regle_1 ferme
+entree ravin 14 1 bas
+sortie 13 0 tsl_ravin ferme
+sortie 14 0 tsl_ravin ferme
+si ts_j_zoe tuile 13 1 =
+si ts_j_zoe tuile 13 2 =
+si ts_j_zoe tuile 14 1 =
+si ts_j_zoe tuile 14 2 =
+pnj zoe P_HABITANTE 14 7 bas evenement ts_zoe_ev
+panneau 18 9 ts_chou
+coffre ts_c_ferme 8 11 ts_coffre Choucroute de voyage
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~,,::,,,a,~~~~~~~~
+~rrr~~~~~,,f,::,,.,,rfr,,,,~
+~r,,,a,a.,,a,,frf,,,frf,.,~~
+~,,,,.,,,,.,a,,,,,,,,,,,,aa~
+~,,f,,,,,,,,,,,,.,n,.,,,a,,~
+~,.a.,,,,a,,,,,,,,,,,,,,,,.~
+~,,,a,,,,,f,,,frf,a,fr,a,,,~
+~~n,,,n,,,n,,,rfr,,,,,,a~~~~
+~,,,,,,,c,,,.,,,,,,,,a,,~,,~
+~,,,,,,,,,,,,,A,,.,,.,.,..,~
+~,n,n~a,n,,:::,,,,,,.,,,.f,~
+~~~~~~~,,,,a::,,,,,,.,a,,,,~
+~,,,,,,,,,,,:::,,,a,,,,~,,,~
+~,,,r,,,,,.~~=::,,,,,,,,,,A~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

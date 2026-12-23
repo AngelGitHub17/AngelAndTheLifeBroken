@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 7 — La Prison ouverte : 14. La Prison ouverte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Prison ouverte ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; étoile, bassin
+lieu: Terres sans Loi — La Prison ouverte
+theme sansloi
+teinte 96 100 95
+ambiance poussiere
+au_chargement ts_prison_ev
+entree place_crieur 14 16 haut
+sortie 13 17 tsl_place_crieur prison
+sortie 14 17 tsl_place_crieur prison
+entree pont 14 1 bas
+sortie 13 0 tsl_pont prison
+sortie 14 0 tsl_pont prison
+pnj prisonnier P_HOMME 11 7 bas parler ts_prisonnier
+panneau 18 8 ts_porte_prison
+rencontre 20 12 ts_tampons
+
+== grille
+#############mm#############
+#mmmmm#######mm######mlmmmm#
+#mmmm##}mm###mm######mmmmmm#
+#mm##m}Wmm###mm######lmmmmm#
+#mm#}mmmmmmmmmmmWm#mmmmmmmm#
+#mm#mmmmmmm}mmmmmmmmWmmmmmm#
+#mmmmmmmmmmmmlmmmmGmmmmmmmm#
+#mmmmm}mmmmmmmmmmmmmWmmWmmm#
+#mmmmmmmmmmmmmmmmm*mmmmmmmm#
+#m##mmmmmmmmWWmlmmmmlmmmmmW#
+#l#WmmWmmmmmmmmmm}mmmmmmmmm#
+#m##WmmmmWmmmmmmmmmmmmmW}mm#
+#mm#mm#mSmmmmmmmmmmmmmmmm#m#
+#mm####mmmmmmmmmmWmmmmmmmml#
+#m#######mmmmmmmWmWmmmmmmmm#
+#mm#####mmmmmmmmmmm##mmmrmm#
+#mmmmmmm#Wmmmmmmmm###mmmmmm#
+#############mm#############

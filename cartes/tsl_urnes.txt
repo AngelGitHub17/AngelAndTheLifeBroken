@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 7 — La Salle des urnes : 13. La Salle des urnes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Salle des urnes ; 12 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; portique
+lieu: Terres sans Loi — La Salle des urnes
+theme sansloi
+teinte 100 98 93
+ambiance poussiere
+au_chargement ts_urnes_ev
+entree place_crieur 1 8 droite
+sortie 0 7 tsl_place_crieur urnes
+sortie 0 8 tsl_place_crieur urnes
+examiner 12 6 ts_bulletins_ev
+coffre ts_c_urnes 17 10 ts_coffre Choucroute de voyage
+
+== grille
+########################
+##########rmmm##########
+##########mmmm##########
+########mmmmmmm#########
+######mmmmmmmmZmmA######
+#####mmZmmmmmmmmmlmmm###
+####mmZmmlmmZmmmmmmZmm##
+mmmmmmmZmmmmmmmmmZmmmZm#
+mmmmmmmmmmmmmmmmmmmmmmm#
+###mmGmmmGmZmmZmmmmm####
+###ZmmmmmmmmmZmmmcmm####
+####mmmmmmmmmmmmmmmmm###
+####mlmmmlmmmmmmmmmZm###
+##########mmmm##########
+##########mmmm##########
+########################

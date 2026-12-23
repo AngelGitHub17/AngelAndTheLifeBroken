@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 7 — Fin-des-Lois, le lendemain : 27. Fin-des-Lois, le lendemain
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Fin-des-Lois, le lendemain ; 16 ; 21
+# sculptée (outils/sculpter.py) : plaine ; verger, étang
+lieu: Terres sans Loi — Fin-des-Lois, le lendemain
+theme sansloi
+teinte 99 100 96
+ambiance poussiere
+au_chargement ts_matin_ev
+entree cercle 16 1 bas
+sortie 15 0 tsl_cercle matin
+sortie 16 0 tsl_cercle matin
+entree palais 17 11 haut
+pnj zoe2 P_HABITANTE 12 9 droite parler ts_m_zoe
+pnj baronne2 P_ANCIENNE 21 9 gauche parler ts_m_baronne
+pnj gamin2 P_ENFANT 11 13 droite parler ts_m_gamin
+pnj crieur2 P_HOMME 22 13 gauche parler ts_crieur_rappel
+pnj peutetre2 P_HOMME 17 7 bas parler ts_peutetre_rappel
+pnj sanprix3 P_HOMME 14 16 droite parler ts_sanprix_rappel
+panneau 18 9 ts_m_panneau
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,,,,,,~~~~~~~==~~~~~~~~~~~,,A~
+~,,,,,,f,,,,,,~==~~~~~~,.,,,,,,~
+~,,rrr,,},,,.,,,:,,,,,,,.,,,,,,~
+~,r,,,r,,,,,},,,:,,,,.,,,,,Ar,,~
+~,,~~~,,,,,},.,,:,,,,,,,,,,~r,,~
+~,~~~~~,I,,,,,,,:,,,.,,,,,},,,,~
+~,~~~~~,,,,,.,,,:,,.r,,,I,,,,r,~
+~,~~~~~,rr,,,,,,:,,,,,,,,,,A,,A~
+~~,~~~,,r,,,,,.,::<,,,,,,,,r,,~~
+~~,,,,,,,,,,,,,,,:,,,,,},,,,,,~~
+~~,A,,A,,A,},,,,,:,,,},,.,,},,~~
+~~~,,,,,,,,,,,,},,,,,,,,,,,,,~~~
+~~~A,,A,,A,,,,,.,,},,,,,,,,,,~~~
+~~~~,,,,,,,,,,,,.,,,,,,,,I,,~~~~
+~~~~,,,I,A,,A,,,,,},S,,,,,,,~~~~
+~~~~,,,,,,,,,,,,..,,,,r,.,,,~~~~
+~~~~,,,,,,,,r,,,,f,,,,,,,,,,,~~~
+~~~~,,,,,,.,.,,,,,,,,.,,,rrr,~~~
+~~~~~~~~,,,,,,~~~,,,,,,,,A,r,~~~
+~~~~~~~~~~~~~~~~~~~,f,,r,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

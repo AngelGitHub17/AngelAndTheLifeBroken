@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 7 — Le Vieux Puits : 18. Le Vieux Puits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: Le Vieux Puits ; 12 ; 15
+# sculptée (outils/sculpter.py) : spirale ; alignements, place ronde
+lieu: Terres sans Loi — Le Vieux Puits
+theme sansloi
+teinte 100 100 95
+ambiance poussiere
+au_chargement ts_puits__ev
+entree champ 22 8 gauche
+sortie 23 7 tsl_champ vieux_puits
+sortie 23 8 tsl_champ vieux_puits
+panneau 12 6 ts_vieux_panneau
+coffre ts_c_puits 7 9 ts_coffre Choucroute de voyage
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,~~~~~~~~~~~
+~~~~~~G,G,G,G,,,.~~~~~~~
+~~~~,,,,,~~~~,,,,,,~~~~~
+~~~,,,~~~~~,~~~~.,,A~~~~
+~~r,G~~,G,G,,,.~~,,,,,~~
+~~r,~~,,,,,:<,,,~~r,,,,~
+~,,~~,,,,~,:,,mm~~,,,,,,
+~.r~~r,,,~,::::::::::::,
+~~,~~,,c,~~,mmmmmmm,,,~~
+~~,,~~,,,,~~~~~rmmmm~~~~
+~~~,,~~,,,,,mmmmmmm~~~~~
+~~~~,,,,,,,,,mmmm~~~~~~~
+~~~~~~,,~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 7 — La Porte du Grand Tribunal : 30. La Porte du Grand Tribunal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Porte du Grand Tribunal ; 14 ; 17
+# sculptée (outils/sculpter.py) : trefle ; jardin, champ
+lieu: Terres sans Loi — La Porte du Grand Tribunal
+theme sansloi
+teinte 100 95 100
+ambiance poussiere
+au_chargement ts_porte_tribunal_ev
+entree carrefour 14 16 haut
+sortie 13 17 tsl_carrefour porte_tribunal
+sortie 14 17 tsl_carrefour porte_tribunal
+examiner 14 5 ts_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,,,~~~~~~~~~~~~~
+~~~~~~.,rfr,,,rfr~~~~~~~~~~~
+~~~~~,f,frf,,,,,f,~~~~~~~~~~
+~~~~~,,,,,,,,,Z,,,A~~~~~~~~~
+~~~~~~,,,,,,G,,,.,,,,,,,~~~~
+~~~~~~~,,,,,,,,,,,,.,..,,~~~
+~~~~~~~,frf,,,frf,.,..,,,~~~
+~~~~~,,,rfr,,,rfr,,,..,,,~~~
+~~~~,,,,,,,,,,::::S,,,,,,~~~
+~~~~......f.f,::,,,,rr,,~~~~
+~~~~.f.....f.,:~~,rAA,,~~~~~
+~~~~.ffff.ff.,:~~~~~~~~~~~~~
+~~~~~.....f.,,:~~~~~~~~~~~~~
+~~~~~~~~..f,,,::.~~~~~~~~~~~
+~~~~~~~~~~~.,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

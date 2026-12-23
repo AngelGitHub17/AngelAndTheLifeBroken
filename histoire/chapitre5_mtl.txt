@@ -42,7 +42,7 @@
 == mt_soupe
 [] Chez Galine. Elle a installé sa marmite dehors, et un toit autour de la marmite.
 == mt_galine
-[Galine] Onze bols. J'en fais toujours un de plus. On me dit que c'est du gâchis. Il est vide tous les matins.
+[Galine] Dix bols. J'en fais toujours un de plus. On me dit que c'est du gâchis. Il est vide tous les matins.
 [] Elle hausse les épaules.
 [Galine] C'est sûrement le renard. Je n'ai jamais surveillé.
 == mt_bol
@@ -173,7 +173,7 @@
 [Kaël] Non.
 [] Mais il a souri. Léo a grandi d'au moins trois centimètres.
 == mt_reflet
-[] Dans la glace, dix reflets. On se compte, sans le faire exprès.
+[] Dans la glace, neuf reflets. On se compte, sans le faire exprès.
 == mt_puits
 [] Le Puits. Autrefois, on y descendait. Aujourd'hui, quelque chose y remonte, un peu.
 == mt_mtom_fini
@@ -382,7 +382,7 @@
 == mt_perce
 [] Le Champ des perce-neige. Hier, il n'y en avait pas.
 == mt_perce_2
-[] Il y en a une au milieu du chemin. Dix personnes en font le tour, l'une après l'autre. Karia aussi. Il soulève même son manteau.
+[] Il y en a une au milieu du chemin. Neuf personnes en font le tour, l'une après l'autre. Karia aussi. Il soulève même son manteau.
 == mt_rosalie_2
 [Guide Rosalie] Quinze lampes. Je les vois se disputer depuis que je suis née.
 == mt_couronne
@@ -409,13 +409,13 @@
 == mt_pierre
 [] Une pierre levée. Derrière elle, la pente est bien trop raide pour le moment.
 == mt_lampe_haute
-[] « Xavier, professeur. » On y a accroché dix petits papiers. Sur l'un, il y a écrit : « Présent. »
+[] « Xavier, professeur. » On y a accroché neuf petits papiers. Sur l'un, il y a écrit : « Présent. »
 == mt_veillee
 [] Le Refuge, au matin. Il y a une fête. On ne l'a pas décidée. Elle s'est faite toute seule autour d'une marmite.
 == mt_v_tobin
 [Tobin] J'ai dormi ! Sept heures ! Ma femme m'a cru mort !
 == mt_v_galine
-[Galine] Onze bols. Et le onzième… Venez voir. Doucement.
+[Galine] Dix bols. Et le dixième… Venez voir. Doucement.
 [] Dans la neige, un petit renard roux lèche le fond du bol. Il lève la tête. Il a l'air très digne. Il finit, et il s'en va sans courir.
 == mt_v_nino
 [Nino] « Bonjour professeur. On est redescendus. » Six mots ! Zéro faute !
@@ -432,6 +432,5 @@
 [Soren] Il y a des règles, là-bas ?
 [Karia] Une seule. « Personne ne te dira non. »
 [] Noam regarde Soren. Soren regarde Kaël. On sait tous qui a dû adorer cette phrase.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
 == mt_coffre
 [] Un chocolat des veilleurs, dans une gourde de laine. Il est encore brûlant.

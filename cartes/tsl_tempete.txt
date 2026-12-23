@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 7 — La Plaine des tempêtes : 19. La Plaine des tempêtes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
+# piece: La Plaine des tempêtes ; 15 ; 19
+# sculptée (outils/sculpter.py) : fer ; trois bassins, damier
+lieu: Terres sans Loi — La Plaine des tempêtes
+theme sansloi
+teinte 100 100 99
+ambiance poussiere
+au_chargement ts_tempete_ev
+entree champ 15 18 haut
+sortie 14 19 tsl_champ tempete
+sortie 15 19 tsl_champ tempete
+entree porte_palais 15 1 bas
+sortie 14 0 tsl_porte_palais tempete
+sortie 15 0 tsl_porte_palais tempete
+si provoc_tspv tuile 14 1 =
+si provoc_tspv tuile 14 2 =
+si provoc_tspv tuile 15 1 =
+si provoc_tspv tuile 15 2 =
+provoc tspv 15 7 ts_tspv_ev ts_tspv_fini
+panneau 9 11 ts_baton
+rencontre 21 12 ts_mix
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~,,,,.,,,,,~~~~~~,,f,,,,,rAA~
+~~,,,,,,,,,,~~~~~~,.,,~~~,,,~~
+~~,m,m,m,m,,,,::,,,,,~~~~~,,~~
+~~m,m,m,m,m,,,::,,ff,,~~~,,,~~
+~~,m,m,m,m,,~~~~~,,.,,,,,,,,~~
+~~m,m,m,m:::::::,~~~~,,,,,.,~~
+~~,m,m,m,:~~~~:v,~~~~~~,,,,,~~
+~~m,m,m,m:~~~~,,,~~~~~~~,.,,~~
+~~,m,m,m,:~~~~~~~~~~~~~,,,,r~~
+~~,,,,,,,::~~~~~~~~~,,,,,,,,~~
+~~.,,,,,,l:~~~~~~~~~,,,,,,,,~~
+~~,,,,,,,,::::~~~~~~,,,,,,,,~~
+~~,rr,,,,,,,::~~~~~~,,,,,,,,,~
+~r,,,,,,,,,,::~~~~~~~,,.,,,.,~
+~,,,,,,.~~~~,:~~~~~~~~,.,,.,.~
+~,,,,,,r~~~~,:~~~~~~~~,,,,,f,~
+~,,,,,,,~~~~,::,,,,,,,,,,,.,~~
+~,r,.,,A~~~~,::::,,,,,,,,,,,~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
