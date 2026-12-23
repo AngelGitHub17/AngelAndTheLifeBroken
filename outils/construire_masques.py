@@ -466,7 +466,7 @@ ev("== mq_lustre_ev\ndialogue_selon mq_fini mq_lustre_apres mq_lustre")
 ev("== mq_aube_ev\nsi_pas vu_mq_aube\nattendre 20\ndialogue mq_aube\ndrapeau vu_mq_aube\nsauvegarder")
 ev("== mq_retour_ev\ndialogue mq_retour\nchoix mqre 1 Redescendre en ville|Rester ici\narreter_si_pas choix_mqre\nflash\naller masques_grande_place borne")
 ev("== mq_borne_ev\ndialogue_selon mq_fini mq_borne mq_borne_avant\narreter_si_pas mq_fini\nchoix mqbo 1 Monter à la terrasse|Rester ici\narreter_si_pas choix_mqbo\nflash\naller masques_terrasse_aube bal")
-ev("== mq_porte_suivante_ev\ndialogue mq_porte_suivante")
+ev("== mq_porte_suivante_ev\ndialogue mq_porte_suivante\nchoix mqsu 1 Entrer dans la Bibliothèque|Pas encore\narreter_si_pas choix_mqsu\nflash\nsecousse 12\naller livres_perron porte")
 
 if __name__ == "__main__":
     for (ev_id, drapeau, c, sc) in PORTES:

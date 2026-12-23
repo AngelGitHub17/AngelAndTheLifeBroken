@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 3 — Le Commandant, première page : 5. Le Commandant, première page
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Commandant, première page ; 14 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; champ, verger
+lieu: Grande Bibliothèque — Le Commandant, première page
+theme abysses
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+au_chargement li_mer1_ev
+entree capitaine_epave 14 1 bas
+sortie 13 0 livres_capitaine_epave capitaine_quai
+sortie 14 0 livres_capitaine_epave capitaine_quai
+entree garde 14 16 haut
+sortie 13 17 livres_rayon_voyages livre1
+sortie 14 17 livres_rayon_voyages livre1
+examiner 7 7 li_feuille_11_ev
+si_pas li_mot_1 pnj commandant P_HOMME 16 8 bas parler li_commandant
+rencontre 20 11 li_taches
+si li_mot_1 pnj commandant2 P_HOMME 16 8 bas parler li_commandant_fin
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~.,==~~~~~~~~~~~~~
+~~~~~~~,,,,.,,::::,,a,~~~~~~
+~~~~,,r,,,,,,,,,::,,,,,~~~~~
+~~~,,,,,,A,,A,,A::A,,,,~~~~~
+~~~~,,,,,,,,,,,,::,,,,,~~~~~
+~~~~~a,{,A,,A,:::::,f~~~~~~~
+~~~~~~,,,~~,,,::,,,~~~~~~~~~
+~~~~~~~~~~~,A,::,,A~~~~~~~~~
+~~~~~,,,,~~,,,::,,,,,,,~~~~~
+~~~~.......f..:~~,,,,,,,,~~~
+~~~~f.f.....f.:~~~r,,,,,,,~~
+~~~~f.ff..ff..:~~~,,,r,,.,,~
+~~~~~.f.f..f,,:~~~~~,,r,,,~~
+~~~~~~f.f..,,,::,~~~~~~,,,~~
+~~~~~~~~~~~,,,:~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

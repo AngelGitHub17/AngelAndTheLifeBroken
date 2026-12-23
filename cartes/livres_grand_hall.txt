@@ -1,0 +1,63 @@
+# Chapitre 4 — Monde 3 — Le Grand Hall : 2. Le Grand Hall
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Grand Hall ; 16 ; 23
+# sculptée (outils/sculpter.py) : colonnade ; quinconce, alignements
+lieu: Grande Bibliothèque — Le Grand Hall
+theme livres
+teinte 100 92 97
+ambiance poussiere
+au_chargement li_hall_ev
+entree perron 16 22 haut
+sortie 15 23 livres_perron grand_hall
+sortie 16 23 livres_perron grand_hall
+entree bureau_prets 30 12 gauche
+sortie 31 11 livres_bureau_prets grand_hall
+sortie 31 12 livres_bureau_prets grand_hall
+entree rayon_voyages 1 12 droite
+sortie 0 11 livres_rayon_voyages grand_hall
+sortie 0 12 livres_rayon_voyages grand_hall
+entree porte_mots 16 1 bas
+sortie 15 0 livres_porte_mots grand_hall
+sortie 16 0 livres_porte_mots grand_hall
+si li_carte tuile 1 11 =
+si li_carte tuile 2 11 =
+si li_carte tuile 1 12 =
+si li_carte tuile 2 12 =
+si li_carte tuile 15 1 =
+si li_carte tuile 15 2 =
+si li_carte tuile 16 1 =
+si li_carte tuile 16 2 =
+panneau 11 9 li_colonne
+panneau 21 14 li_globe
+si_pas li_fini pnj lecteur P_HOMME 9 13 droite parler li_lecteur
+si li_fini pnj lecteur2 P_HOMME 9 13 droite parler li_lecteur_fin
+si_pas li_fini pnj lectrice P_HABITANTE 21 9 gauche parler li_lectrice
+si li_fini pnj lectrice2 P_HABITANTE 21 9 gauche parler li_lectrice_fin
+examiner 25 15 li_borne_ev
+entree borne 24 15 gauche
+
+== grille
+###############mm###############
+#mmmmmmmmmmmm##~~#mmmmmmmmmmmmm#
+#mmmmmmmmmmmm##~~mmmmmmmmmmmmmm#
+#mmmmmmmmmmmm#mmmmmmmmmmmmmmmml#
+#mmm###mmmmmmmmmmmmm###mmmmm####
+#lmm###mmmmmmmmmmmmm###Ammmm####
+#mmmmmmmmmmmmmmmmmmmmmmlmmmmmmm#
+#mmmmmmlmAmmmmmmmmmmmmmlmmmmmmm#
+#mmmmmmrmmmmmmmmmmmmmmmmrmmmmmm#
+#mmmmmmmmmmGmmmmmmmmmmmrmmmmmm##
+#mmmmmrmmmmmmGmGmGmGmmmmlmmmmm##
+m~~mm##rmmmmm##mmmmmmmmmmmmmmmmm
+m~~mm##lmmmmm##mmmmmmmmmmmmmmmmm
+##mmmmmmmmmGmGmGmGmGmmmmmmmmm###
+##mmmmmmmmmmmmmmmmmmmrmmmmmmm###
+#mmmmmmmrmamrmamrmmmmmmmm<mmmmm#
+#mmmmmmmmmmmmmmmmmmmAlmmmmmmmmm#
+#mmmmmmmamrmamrmammmAmmmmmmmmmm#
+#mmm###mmmmmm##mmmmm###mmmmm####
+#mmm###mrmamr##mrmmm###mmmmm####
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmm##mmmmmmmmmmmmmmmm#
+#Ammmmmmmmmmr##mm#mmmmmmmmmrAlm#
+###############mm###############

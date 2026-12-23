@@ -359,3 +359,21 @@ La table de Karia
 [Elior] La première fois, il m'a fait un gâteau. Il m'a regardé manger sans un mot. Puis il a dit : « Bon. Toi, tu restes. »
 [Angel] Il t'aime plus que moi.
 [Elior] Il prend moins de risques avec moi.
+
+# --- Chapitre 4 (v0.46) : la rivalité de Kaël et Soren, et la relecture de Karia, d'après les fiches
+== svt_kael_soren
+Le plus compétent
+== sv_kael_soren
+[Élina] Pourquoi vous vous disputez toujours pour savoir qui est le meilleur ?
+[Kaël] Parce que Soren est le seul qui me fait vérifier mes réponses.
+[Soren] Parce que Kaël est le seul qui a parfois raison avant moi.
+[Élina] C'est un compliment, ça.
+[Kaël|surpris] Non.
+[Soren|surpris] Non !
+== svt_noam_leo
+La question de Léo
+== sv_noam_leo
+[Léo] Noam, tu lis quoi ? C'est bien ? Ça parle de quoi ? Il y a des images ?
+[Noam] …
+[Léo] D'accord. Je reste à côté, alors.
+[] Un long moment passe. Noam tourne une page. Puis il tourne le livre, juste un peu, pour que Léo voie aussi.

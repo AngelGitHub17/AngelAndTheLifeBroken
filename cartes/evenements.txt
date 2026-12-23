@@ -7222,6 +7222,11 @@ aller masques_terrasse_aube bal
 
 == mq_porte_suivante_ev
 dialogue mq_porte_suivante
+choix mqsu 1 Entrer dans la Bibliothèque|Pas encore
+arreter_si_pas choix_mqsu
+flash
+secousse 12
+aller livres_perron porte
 
 == mq_mqom_ev
 flash
@@ -7259,3 +7264,461 @@ tuile 1 9 =
 tuile 2 9 =
 dialogue mq_mqroc_ok
 # === fin du monde 41 (généré) ===
+
+# === Monde 42 : Chapitre 4, Grande Bibliothèque (généré par outils/construire_livres.py) ===
+== li_livre1_ev
+dialogue_selon li_mot_1 li_livre1_relu li_livre1
+choix lientre 1 Entrer dans le livre|Le laisser fermé
+arreter_si_pas choix_lientre
+page
+flash
+aller livres_capitaine_quai garde
+
+== li_feuille_11_ev
+dialogue_selon li_f_11 li_feuille_vide li_feuille_11
+arreter_si li_f_11
+page
+drapeau li_f_11
+objet Feuille arrachée
+
+== li_feuille_12_ev
+dialogue_selon li_f_12 li_feuille_vide li_feuille_12
+arreter_si li_f_12
+page
+drapeau li_f_12
+objet Feuille arrachée
+
+== li_feuille_13_ev
+dialogue_selon li_f_13 li_feuille_vide li_feuille_13
+arreter_si li_f_13
+page
+drapeau li_f_13
+objet Feuille arrachée
+
+== li_ranger_1_ev
+arreter_si li_mot_1
+dialogue li_reliure_1
+arreter_si_pas li_f_11
+arreter_si_pas li_f_12
+arreter_si_pas li_f_13
+dialogue li_ranger_aide
+ranger li_histoire_1
+arreter_si_pas recit_li_histoire_1
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+flash
+dialogue li_histoire_1_fin
+drapeau li_mot_1
+objet Mot « était »
+sauvegarder
+page
+flash
+aller livres_rayon_voyages livre1
+
+== li_livre2_ev
+dialogue_selon li_mot_2 li_livre2_relu li_livre2
+choix lientre 1 Entrer dans le livre|Le laisser fermé
+arreter_si_pas choix_lientre
+page
+flash
+aller livres_geant_tapis garde
+
+== li_feuille_21_ev
+dialogue_selon li_f_21 li_feuille_vide li_feuille_21
+arreter_si li_f_21
+page
+drapeau li_f_21
+objet Feuille arrachée
+
+== li_feuille_22_ev
+dialogue_selon li_f_22 li_feuille_vide li_feuille_22
+arreter_si li_f_22
+page
+drapeau li_f_22
+objet Feuille arrachée
+
+== li_feuille_23_ev
+dialogue_selon li_f_23 li_feuille_vide li_feuille_23
+arreter_si li_f_23
+page
+drapeau li_f_23
+objet Feuille arrachée
+
+== li_ranger_2_ev
+arreter_si li_mot_2
+dialogue li_reliure_2
+arreter_si_pas li_f_21
+arreter_si_pas li_f_22
+arreter_si_pas li_f_23
+dialogue li_ranger_aide
+ranger li_histoire_2
+arreter_si_pas recit_li_histoire_2
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+flash
+dialogue li_histoire_2_fin
+drapeau li_mot_2
+objet Mot « une »
+sauvegarder
+page
+flash
+aller livres_rayon_contes livre2
+
+== li_livre3_ev
+dialogue_selon li_mot_3 li_livre3_relu li_livre3
+choix lientre 1 Entrer dans le livre|Le laisser fermé
+arreter_si_pas choix_lientre
+page
+flash
+aller livres_neige_colline garde
+
+== li_feuille_31_ev
+dialogue_selon li_f_31 li_feuille_vide li_feuille_31
+arreter_si li_f_31
+page
+drapeau li_f_31
+objet Feuille arrachée
+
+== li_feuille_32_ev
+dialogue_selon li_f_32 li_feuille_vide li_feuille_32
+arreter_si li_f_32
+page
+drapeau li_f_32
+objet Feuille arrachée
+
+== li_feuille_33_ev
+dialogue_selon li_f_33 li_feuille_vide li_feuille_33
+arreter_si li_f_33
+page
+drapeau li_f_33
+objet Feuille arrachée
+
+== li_ranger_3_ev
+arreter_si li_mot_3
+dialogue li_reliure_3
+arreter_si_pas li_f_31
+arreter_si_pas li_f_32
+arreter_si_pas li_f_33
+dialogue li_ranger_aide
+ranger li_histoire_3
+arreter_si_pas recit_li_histoire_3
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+retirer_objet Feuille arrachée
+flash
+dialogue li_histoire_3_fin
+drapeau li_mot_3
+objet Mot « fois »
+sauvegarder
+page
+flash
+aller livres_rayon_saisons livre3
+
+== li_hall_ev
+si_pas vu_li_hall
+attendre 10
+dialogue li_hall
+drapeau vu_li_hall
+
+== li_scriptorium_ev
+si_pas vu_li_scriptorium
+attendre 10
+dialogue li_scriptorium
+drapeau vu_li_scriptorium
+
+== li_reliure_ev
+si_pas vu_li_reliure
+attendre 10
+dialogue li_reliure
+drapeau vu_li_reliure
+
+== li_voyages_ev
+si_pas vu_li_voyages
+attendre 10
+dialogue li_voyages
+drapeau vu_li_voyages
+
+== li_mer1_ev
+si_pas vu_li_mer1
+attendre 10
+dialogue li_mer1
+drapeau vu_li_mer1
+
+== li_mer3_ev
+si_pas vu_li_mer3
+attendre 10
+dialogue li_mer3
+drapeau vu_li_mer3
+
+== li_galerie_ev
+si_pas vu_li_galerie
+attendre 10
+dialogue li_galerie
+drapeau vu_li_galerie
+
+== li_puits_ev
+si_pas vu_li_puits
+attendre 10
+dialogue li_puits
+drapeau vu_li_puits
+
+== li_contes_ev
+si_pas vu_li_contes
+attendre 10
+dialogue li_contes
+drapeau vu_li_contes
+
+== li_geant1_ev
+si_pas vu_li_geant1
+attendre 10
+dialogue li_geant1
+drapeau vu_li_geant1
+
+== li_geant3_ev
+si_pas vu_li_geant3
+attendre 10
+dialogue li_geant3
+drapeau vu_li_geant3
+
+== li_silence_ev
+si_pas vu_li_silence
+attendre 10
+dialogue li_silence
+drapeau vu_li_silence
+
+== li_droit_ev
+si_pas vu_li_droit
+attendre 10
+dialogue li_droit
+drapeau vu_li_droit
+
+== li_index_ev
+si_pas vu_li_index
+attendre 10
+dialogue li_index
+drapeau vu_li_index
+
+== li_jardin_ev
+si_pas vu_li_jardin
+attendre 10
+dialogue li_jardin
+drapeau vu_li_jardin
+
+== li_passerelle_ev
+si_pas vu_li_passerelle
+attendre 10
+dialogue li_passerelle
+drapeau vu_li_passerelle
+
+== li_saisons_ev
+si_pas vu_li_saisons
+attendre 10
+dialogue li_saisons
+drapeau vu_li_saisons
+
+== li_neige1_ev
+si_pas vu_li_neige1
+attendre 10
+dialogue li_neige1
+drapeau vu_li_neige1
+
+== li_neige3_ev
+si_pas vu_li_neige3
+attendre 10
+dialogue li_neige3
+drapeau vu_li_neige3
+
+== li_encrier_ev
+si_pas vu_li_encrier
+attendre 10
+dialogue li_encrier
+drapeau vu_li_encrier
+
+== li_reserve_ev
+si_pas vu_li_reserve
+attendre 10
+dialogue li_reserve
+drapeau vu_li_reserve
+
+== li_porte_mots_ev
+si_pas vu_li_porte_mots
+attendre 10
+dialogue li_porte_mots
+drapeau vu_li_porte_mots
+
+== li_coupole_ev
+si_pas vu_li_coupole
+attendre 10
+dialogue li_coupole
+drapeau vu_li_coupole
+
+== li_arrivee_ev
+si_pas li_arrivee_vue
+attendre 20
+cinematique livres_vue
+dialogue li_arrivee
+fin_cinematique
+dialogue li_arrivee_2
+drapeau li_arrivee_vue
+sauvegarder
+
+== li_prets_ev
+si_pas li_carte
+attendre 10
+dialogue li_octavie
+drapeau li_carte
+objet Carte de lecteur
+tuile 11 1 =
+tuile 11 2 =
+tuile 12 1 =
+tuile 12 2 =
+dialogue li_octavie_2
+sauvegarder
+
+== li_octavie_ev
+dialogue_selon li_fini li_octavie_fin li_octavie_rappel
+
+== li_anselme_ev
+dialogue_selon li_fini li_anselme_fin li_anselme
+
+== li_lettre_ev
+dialogue_selon vu_li_lettre li_lettre_encore li_lettre
+drapeau vu_li_lettre
+
+== li_apres_relieur
+drapeau li_relieur_vaincu
+dialogue li_relieur_vaincu
+drapeau li_ficelle
+objet Aiguille du relieur
+sauvegarder
+
+== li_index_ev
+arreter_si choix_livide
+dialogue li_index_question
+choix livide 2 Le Rouge|L'Or|Le Vert|Le Bleu
+dialogue_selon choix_livide li_index_ok li_index_non
+arreter_si_pas choix_livide
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+flash
+sauvegarder
+
+== li_rencontre_ev
+dialogue_selon vu_li_rencontre li_rencontre_encore li_rencontre
+drapeau vu_li_rencontre
+
+== li_encre_ev
+dialogue_selon li_encre li_encre_deja li_encre_prise
+arreter_si li_encre
+drapeau li_encre
+objet Dernière goutte d'encre
+sauvegarder
+
+== li_grande_porte_ev
+arreter_si li_porte_ouverte
+dialogue li_porte_lire
+arreter_si_pas li_mot_1
+arreter_si_pas li_mot_2
+arreter_si_pas li_mot_3
+arreter_si_pas li_encre
+arreter_si_pas li_ficelle
+drapeau li_porte_ouverte
+page
+tuile 11 1 m
+tuile 12 1 m
+tuile 11 2 m
+tuile 12 2 m
+secousse 10
+dialogue li_porte_ouverte_sc
+sauvegarder
+
+== li_apres_rature
+drapeau li_rature_vaincue
+dialogue li_rature_vaincue
+cinematique livres_mots
+dialogue li_eclat
+fin_cinematique
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_3
+drapeau li_fini
+dialogue li_apres
+flash
+sauvegarder
+aller livres_salle_matin coupole
+
+== li_lutrin_ev
+dialogue_selon li_fini li_lutrin_apres li_lutrin
+
+== li_matin_ev
+si_pas vu_li_matin
+attendre 20
+dialogue li_matin
+drapeau vu_li_matin
+sauvegarder
+
+== li_retour_ev
+dialogue li_retour
+choix lire 1 Redescendre au hall|Rester ici
+arreter_si_pas choix_lire
+flash
+aller livres_grand_hall borne
+
+== li_borne_ev
+dialogue_selon li_fini li_borne li_borne_avant
+arreter_si_pas li_fini
+choix libo 1 Monter à la salle du matin|Rester ici
+arreter_si_pas choix_libo
+flash
+aller livres_salle_matin coupole
+
+== li_porte_suivante_ev
+dialogue li_porte_suivante
+
+== li_lisrc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue li_lisrc_ok
+
+== li_lipv_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue li_lipv_ok
+
+== li_liom_ev
+flash
+tuile 26 9 =
+tuile 25 9 =
+tuile 26 10 =
+tuile 25 10 =
+dialogue li_liom_ok
+
+== li_liroc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue li_liroc_ok
+
+== li_lisr2_ev
+flash
+dialogue li_lisr2_ok
+
+== li_libr_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue li_libr_ok
+# === fin du monde 42 (généré) ===

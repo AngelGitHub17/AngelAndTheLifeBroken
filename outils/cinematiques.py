@@ -3289,6 +3289,104 @@ CINEMATIQUES += [
 ]
 
 
+def page_volante(t, x, y, k, rot, c=(250, 242, 220), lignes=True):
+    """Une feuille de papier qui vole, un peu courbée."""
+    co, si = math.cos(rot), math.sin(rot)
+    P = lambda l: [(x + (a * co - b * si) * k, y + (a * si + b * co) * k) for a, b in l]      # noqa: E731
+    t.forme(P([(-6, -8), (0, -9.4), (6, -7.6), (6.6, 7.6), (0, 9), (-5.6, 7.4)]), c, contour=(96, 70, 60), ep=.5)
+    t.forme(P([(0, -9.4), (6, -7.6), (6.6, 7.6), (0, 9)]), tuple(int(v * .9) for v in c), contour=None)
+    if lignes:
+        for j in range(4): t.trait(P([(-4, -5 + j * 3.2), (4 - j % 2 * 2, -5.4 + j * 3.2)]), (120, 92, 84), .4 * k)
+
+
+def rayonnage(t, x0, y0, x1, y1, etages, rnd, sombre=1.0):
+    """Un mur de livres vu de face."""
+    t.forme([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], tuple(int(v * sombre) for v in (74, 46, 34)), contour=None)
+    C = ((170, 60, 58), (62, 92, 150), (72, 122, 84), (190, 146, 66), (116, 76, 140), (206, 190, 158), (150, 92, 60))
+    h = (y1 - y0) / etages
+    for e in range(etages):
+        x = x0 + 1.2
+        while x < x1 - 1.5:
+            w = rnd.uniform(1.6, 3.6) * h / 14; hh = h * rnd.uniform(.62, .84)
+            if rnd.random() < .93: t.forme([(x, y0 + (e + 1) * h - 1.2), (x, y0 + (e + 1) * h - 1.2 - hh), (min(x + w, x1 - 1), y0 + (e + 1) * h - 1.2 - hh), (min(x + w, x1 - 1), y0 + (e + 1) * h - 1.2)], tuple(int(v * sombre * rnd.uniform(.85, 1.1)) for v in rnd.choice(C)), contour=None)
+            x += w + .25
+        t.trait([(x0, y0 + (e + 1) * h - .6), (x1, y0 + (e + 1) * h - .6)], tuple(int(v * sombre) for v in (142, 96, 60)), 1.3)
+
+
+def livres_vue():
+    """Chapitre 4, monde 3 : la Grande Bibliothèque, qui n'a ni sol ni plafond (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (236, 190, 116), (44, 26, 66)); rnd = random.Random(463)
+    # au fond, des tours de livres dans la brume
+    for (x, w, s) in ((70, 20, .95), (100, 15, 1.1), (142, 15, 1.12), (166, 20, .98)): rayonnage(t, x, -6, x + w, H + 6, 26, rnd, s)
+    for k in range(14): t.forme([(58, k * 5), (200, k * 5), (200, k * 5 + 5), (58, k * 5 + 5)], (250, 214, 150), contour=None, opacite=max(0, .62 - k * .045))
+    for k in range(14): t.forme([(58, H - k * 5), (200, H - k * 5), (200, H - k * 5 - 5), (58, H - k * 5 - 5)], (52, 28, 78), contour=None, opacite=max(0, .72 - k * .05))
+    # la lumière de la coupole, devenue violette
+    for k in range(5): t.forme([(122 - k, -4), (136 + k, -4), (150 + k * 7, H), (108 - k * 7, H)], (196, 130, 255), contour=None, opacite=.1)
+    # les deux grands murs, au premier plan
+    rayonnage(t, -4, -8, 58, H + 8, 9, rnd, .8); rayonnage(t, 200, -8, 262, H + 8, 9, rnd, .8)
+    t.trait([(58, 0), (58, H)], (40, 22, 26), 2.4); t.trait([(200, 0), (200, H)], (40, 22, 26), 2.4)
+    # une échelle, une passerelle, et des lecteurs minuscules
+    for d in (0, 7): t.trait([(30 + d, H), (44 + d, 34)], (222, 176, 104), 1.4)
+    for k in range(18): t.trait([(30 + k * .8 + .4, H - 4 - k * 8.6), (37 + k * .8 + .4, H - 4 - k * 8.6)], (222, 176, 104), 1)
+    t.forme([(56, 128), (202, 122), (202, 127), (56, 133)], (112, 70, 46), contour=(40, 22, 26), ep=.8)
+    for x in range(60, 202, 10): t.trait([(x, 128 - (x - 56) * .04), (x, 118 - (x - 56) * .04)], (226, 178, 90), .8)
+    t.trait([(56, 118), (202, 112)], (226, 178, 90), 1.1)
+    C = ((226, 206, 170), (70, 90, 170), (230, 130, 60), (40, 40, 60), (236, 140, 180), (200, 200, 214), (60, 160, 180))
+    for k in range(7):
+        x = 92 + k * 9; y = 127 - (x - 56) * .04; h = 13 if k else 16
+        t.forme([(x - 2.4, y), (x - 1.8, y - h * .66), (x + 1.8, y - h * .66), (x + 2.4, y)], (34, 30, 58) if k else (226, 220, 206), contour=(20, 12, 26), ep=.5)
+        t.forme(ellipse_pts(x, y - h * .8, 2.1, 2.3, 12), (240, 206, 180), contour=(20, 12, 26), ep=.4); t.forme(ellipse_pts(x, y - h * .9, 2.2, 1.5, 10), C[k], contour=None)
+    for (x, y) in ((22, 58), (232, 84), (240, 26)):
+        b = ellipse_pts(x, y, 3.4, 4.2, 14); t.lueur(b, (120, 80, 30), 9, 1); sc.marquer_lueur(t.forme(b, (255, 226, 140), contour=(110, 70, 30), ep=.7))
+    for k in range(26):
+        x, y = rnd.uniform(64, 194), rnd.uniform(6, 186); page_volante(t, x, y, rnd.uniform(.25, .55), rnd.uniform(-1.2, 1.2), lignes=False)
+    for (x, y, k, r) in ((76, 34, 1.3, -.4), (184, 60, 1.5, .5), (70, 164, 1.9, .7), (176, 168, 2.3, -.5)): page_volante(t, x, y, k, r)
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def livres_mots():
+    """Chapitre 4, monde 3 : les mots retournent dans leurs livres, et le troisième éclat (PROPOSITION)."""
+    W = 256; sc = Scene(W, 4); t = sc.t
+    degrade(sc, (112, 74, 60), (246, 204, 130)); rnd = random.Random(99)
+    rayonnage(t, -4, 30, 74, H + 4, 6, rnd, .78); rayonnage(t, 182, 30, 262, H + 4, 6, rnd, .78)
+    # la coupole, avec ses nervures
+    t.forme([(-10, 60)] + [(128 - 150 * math.cos(a), 74 - 96 * math.sin(a)) for a in np.linspace(0, math.pi, 30)] + [(266, 60), (266, -10), (-10, -10)], (74, 44, 48), contour=(236, 184, 96), ep=1.8)
+    for k in range(20):
+        a = k * math.pi / 10 + .1
+        t.forme([(128, 82), (128 + 210 * math.cos(a - .05), 82 + 210 * math.sin(a - .05)), (128 + 210 * math.cos(a + .05), 82 + 210 * math.sin(a + .05))], (255, 236, 184), contour=None, opacite=.28)
+    # deux spirales de lettres d'or
+    TR = {"A": [[(0, 8), (4, 0), (8, 8)], [(2, 5), (6, 5)]], "E": [[(7, 0), (1, 0), (1, 8), (7, 8)], [(1, 4), (6, 4)]], "L": [[(1, 0), (1, 8), (6, 8)]], "T": [[(0, 0), (8, 0)], [(4, 0), (4, 8)]],
+          "O": [[(4 + 4 * math.cos(q), 4 + 4 * math.sin(q)) for q in np.linspace(0, 6.3, 14)]], "N": [[(1, 8), (1, 0), (7, 8), (7, 0)]], "V": [[(0, 0), (4, 8), (8, 0)]], "M": [[(0, 8), (1, 0), (4, 6), (7, 0), (8, 8)]],
+          "I": [[(4, 0), (4, 8)]], "Z": [[(0, 0), (8, 0), (0, 8), (8, 8)]]}
+    N = list(TR)
+    for k in range(76):
+        a = k * .36; r = 24 + k * 1.45; x = 128 + r * math.cos(a) * 1.12; y = 86 + r * math.sin(a) * .72
+        if y < 4 or y > 188 or x < 2 or x > 252: continue
+        z = .45 + k * .009; ro = rnd.uniform(-.6, .6); c = ((255, 240, 180), (255, 214, 116), (255, 255, 236))[k % 3]
+        for l in TR[N[k * 7 % 10]]: t.trait([(x + ((u - 4) * math.cos(ro) - (v - 4) * math.sin(ro)) * z, y + ((u - 4) * math.sin(ro) + (v - 4) * math.cos(ro)) * z) for u, v in l], c, 1.1 + z * .5)
+    # l'éclat
+    t.lueur(ellipse_pts(128, 84, 24, 24, 30), (150, 100, 40), 16, 1.1)
+    e = [(126, 52), (140, 72), (138, 102), (129, 118), (118, 100), (115, 70)]
+    t.forme(e, (255, 236, 176), contour=(180, 110, 50), ep=1.2); t.forme([(126, 52), (140, 72), (138, 102), (129, 118), (129, 80)], (248, 192, 98), contour=None)
+    t.forme([(126, 52), (129, 80), (115, 70)], (255, 252, 228), contour=None); t.trait([(115, 70), (129, 80), (140, 72)], (206, 136, 60), .8); t.trait([(129, 80), (129, 118)], (206, 136, 60), .8)
+    sc.marquer_lueur(t.masque(e).filter(ImageFilter.MaxFilter(3)))
+    # le livre ouvert, en bas, qui les attend
+    t.forme([(58, 178), (62, 158), (94, 151), (128, 160), (162, 151), (194, 158), (198, 178), (128, 189)], (130, 46, 52), contour=(60, 20, 30), ep=1.2)
+    for s in (-1, 1):
+        t.forme([(128, 183), (128, 161), (128 + s * 34, 152), (128 + s * 63, 159), (128 + s * 66, 174), (128 + s * 34, 171)], (252, 244, 222) if s < 0 else (240, 228, 200), contour=(120, 90, 70), ep=.8)
+        for j in range(3): t.trait([(128 + s * 10, 165 + j * 5), (128 + s * 32, 159 + j * 5), (128 + s * 56, 163 + j * 4.4)], (150, 112, 90), .8)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("livres_vue", livres_vue, "Chapitre 4, monde 3 : la Grande Bibliothèque (PROPOSITION)"),
+    ("livres_mots", livres_mots, "Chapitre 4, monde 3 : les mots reviennent (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

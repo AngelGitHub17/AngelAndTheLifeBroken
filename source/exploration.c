@@ -19,6 +19,7 @@
 #include "gen/textes.h"
 #include "cloches.h"
 #include "son.h"
+#include "recit.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -125,6 +126,8 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char recit_id[NOM_MAX];          // v0.46 : drapeau de l'histoire en cours de rangement
+
 static Bouton bouton_choix(int i)
 {
     Bouton b = { 16, 56 + i * 32, 224, 28, choix.rep[i], 0 };
@@ -135,8 +138,8 @@ static void dessiner_choix(void)
 {
     Surface *s = &ecran_bas;
     ui_fond(s);
-    ui_entete(s, "Ta réponse ?", COUL(150, 110, 40), COUL(80, 56, 20), false);
-    texte_centre(s, 128, 32, "Touche la bonne réponse.", UI_TEXTE, UI_FOND_HAUT, 1);
+    ui_entete(s, "À toi de choisir", COUL(150, 110, 40), COUL(80, 56, 20), false);
+    texte_centre(s, 128, 32, "Touche une réponse.", UI_TEXTE, UI_FOND_HAUT, 1);
     for (int i = 0; i < choix.nb; i++) {
         Bouton b = bouton_choix(i);
         bouton_dessiner(s, &b, false);
@@ -294,7 +297,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -338,6 +341,42 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_LIVRES) {        // v0.46 : la Grande Bibliothèque (chapitre 4, monde 3)
+        if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x] && strchr(",.f:m", c)) return T_BI_REGARD;
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_BI_BORD;
+            return variante(x, y, 5) ? T_BI_VIDE_1 : T_BI_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_BI_SOL_1 : T_BI_SOL_2;
+        case '.': case 'f': return dalle ? T_BI_PAGES_M : T_BI_PAGES;
+        case ':': return T_BI_TAPIS;
+        case '=': return pont_tuile(x, y, T_BI_PONT, T_BI_PONT_V, T_BI_PONT_LH, T_BI_PONT_LV);
+        case 'm': return T_BI_PARQUET;
+        case 'A': return dalle ? T_BI_PILE_M : T_BI_PILE;
+        case 'a': return dalle ? T_BI_PETITE_PILE_M : T_BI_PETITE_PILE;
+        case 'r': return dalle ? T_BI_GLOBE_M : T_BI_GLOBE;
+        case 'l': return dalle ? T_BI_LAMPE_M : T_BI_LAMPE;
+        case 'p': return dalle ? T_BI_ECHELLE_M : T_BI_ECHELLE;
+        case '{': return dalle ? T_BI_PUPITRE_M : T_BI_PUPITRE;
+        case '}': return dalle ? T_BI_BUREAU_M : T_BI_BUREAU;
+        case 'n': return dalle ? T_BI_BUSTE_M : T_BI_BUSTE;
+        case 'G': return dalle ? T_BI_COLONNE_M : T_BI_COLONNE;
+        case 'W': return dalle ? T_BI_VITRINE_M : T_BI_VITRINE;
+        case 'Z': return dalle ? T_BI_FAUTEUIL_M : T_BI_FAUTEUIL;
+        case 'v': return dalle ? T_BI_VIOLET_M : T_BI_VIOLET;
+        case '<': return dalle ? T_BI_PANNEAU_M : T_BI_PANNEAU;
+        case 'u': return dalle ? T_BI_LIVRE_M : T_BI_LIVRE;
+        case '?': return T_BI_CHOUETTE;
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_BI_MUR_DESSUS;
+            return variante(x, y, 3) ? (variante(x, y, 2) ? T_BI_MUR_1 : T_BI_MUR_2) : T_BI_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_MASQUES) {       // v0.45 : la Cité des Masques (chapitre 4, monde 2)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1381,7 +1420,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_MASQUES && ch == '~') c = COUL(24, 40, 90);                       // v0.45 : les canaux
+    if (carte.theme == THEME_LIVRES && (ch == '~' || ch == '#')) c = ch == '~' ? COUL(40, 26, 66) : COUL(110, 70, 40);   // v0.46
+    else if (carte.theme == THEME_LIVRES && faisceau[y][x]) c = COUL(255, 220, 110);
+    else if (carte.theme == THEME_LIVRES && ch == 'u') c = COUL(236, 70, 70);
+    else if (carte.theme == THEME_MASQUES && ch == '~') c = COUL(24, 40, 90);                       // v0.45 : les canaux
     else if (carte.theme == THEME_MASQUES && (ch == 'u' || (ch == '1' && !carte.enigme_ordre[0]))) c = COUL(236, 70, 70);
     else if (carte.theme == THEME_MASQUES && (ch == 'o' || (ch == '2' && !carte.enigme_ordre[0]))) c = COUL(110, 150, 255);
     else if (carte.theme == THEME_MASQUES && (ch == 'T' || (ch == '3' && !carte.enigme_ordre[0]))) c = COUL(255, 210, 80);
@@ -1863,6 +1905,10 @@ static void dessiner_clavier(void)
 static void dessiner_panneau(void)
 {
     Surface *s = &ecran_bas;
+    if (recit_actif()) {
+        recit_dessiner();
+        return;
+    }
     if (choix.actif) {
         dessiner_choix();
         return;
@@ -2049,6 +2095,9 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_LIVRES && carte.exterieur) {
+        if (drapeau("li_fini")) lumiere_carte(256, 244, 220);
+        else lumiere_carte(222, 206, 236);                          // v0.46 : une lumière de fin de soirée
     } else if (carte.theme == THEME_MASQUES && carte.exterieur) {
         if (drapeau("mq_fini")) lumiere_carte(256, 226, 206);        // le jour se lève enfin
         else lumiere_carte(196, 190, 246);                          // v0.45 : une nuit de carnaval
@@ -3193,7 +3242,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif) return;
+        if (choix.actif || recit_actif()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -3349,6 +3398,13 @@ static void script_maj(void)
         } else if (!strcmp(c, "inversion")) {         // v0.43 : inversion SCENE NUMERO TOTAL (sort interdit)
             inversion_lancer(histoire_premiere_ligne(m[1]), atoi(m[2]), atoi(m[3]));
             return;
+        } else if (!strcmp(c, "ranger")) {
+            // ranger SCENE (v0.46) : remettre les phrases dans l'ordre ; lève recit_SCENE
+            snprintf(recit_id, sizeof(recit_id), "recit_%.24s", m[1]);
+            recit_lancer(m[1]);
+            return;
+        } else if (!strcmp(c, "page")) {               // le bruit d'une page qu'on tourne (v0.46)
+            SON(PAGE);
         } else if (!strcmp(c, "choix")) {
             // choix ID BONNE Réponse 1|Réponse 2|Réponse 3 : lève choix_ID si c'est juste
             const char *r = script.lignes[script.pc - 1];
@@ -3474,11 +3530,11 @@ static void pieges_maj(void)
 // v0.43 : les yeux de la Geôle. Chacun regarde dans une direction, puis dans la suivante ; son
 // regard s'élargit après deux cases et s'arrête aux murs, colonnes et objets. Être vu ramène à
 // l'entrée de la salle. Le dernier quart de seconde, le regard clignote : il va tourner.
-static bool yeux_ouverts(void) { return carte.nb_yeux > 0 && !drapeau("yeux_fermes"); }
+static bool yeux_ouverts(void) { return carte.nb_yeux > 0 && !drapeau(carte.theme == THEME_LIVRES ? "li_fini" : "yeux_fermes"); }
 
 static void yeux_maj(void)
 {
-    if (carte.theme != THEME_GEOLE || !carte.nb_yeux || anim % 5) return;
+    if ((carte.theme != THEME_GEOLE && carte.theme != THEME_LIVRES) || !carte.nb_yeux || anim % 5) return;
     static unsigned char vu[CARTE_MAX][CARTE_MAX];
     memset(vu, 0, sizeof(vu));
     static const int DX[4] = { 0, 0, -1, 1 }, DY[4] = { -1, 1, 0, 0 };
@@ -3511,7 +3567,7 @@ static void yeux_maj(void)
 // Vrai si le chef est pris dans un regard (et qu'on le ramène à l'entrée)
 static bool yeux_reperer(void)
 {
-    if (carte.theme != THEME_GEOLE || !yeux_ouverts() || script.actif || dialogue_actif() || epreuve_active()
+    if ((carte.theme != THEME_GEOLE && carte.theme != THEME_LIVRES) || !yeux_ouverts() || script.actif || dialogue_actif() || epreuve_active()
         || panneau_infos || choix.actif || fondu_entree > 0 || fondu_sortie > 0) return false;
     if (!faisceau[joueur.gy][joueur.gx]) return false;
     for (int i = 0; i < carte.nb_entrees; i++)
@@ -3533,7 +3589,7 @@ ResultatExplo exploration_maj(void)
     yeux_maj();
     static bool repere;                        // le message attend la fin du fondu
     if (yeux_reperer()) repere = true;
-    else if (repere && fondu_sortie == 0 && fondu_entree == 0) { repere = false; toast("Repéré ! Retour à l'entrée."); SON(ALERTE); }
+    else if (repere && fondu_sortie == 0 && fondu_entree == 0) { repere = false; toast(carte.theme == THEME_LIVRES ? "Chut ! Retour à l'entrée." : "Repéré ! Retour à l'entrée."); SON(ALERTE); }
     emotion_avancer(&emo_joueur);
     for (int k = 0; k < MAX_GROUPE; k++) emotion_avancer(&emo_groupe[k]);
     for (int i = 0; i < CARTE_MAX_PNJ; i++) emotion_avancer(&emo_pnj[i]);
@@ -3567,6 +3623,17 @@ ResultatExplo exploration_maj(void)
         if (inversion_maj()) { script.flash = 30; dessiner_panneau(); }
         mettre_a_jour_camera();
         if (!cinematique_active()) dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- une histoire à remettre dans l'ordre (v0.46) ---
+    if (recit_actif()) {
+        int res = dialogue_actif() ? 0 : recit_maj();
+        if (res > 0) drapeau_lever(recit_id);
+        if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
         return EXPLO_RIEN;
     }
 

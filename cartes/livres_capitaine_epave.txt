@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 3 — Le Commandant, page du milieu : 6. Le Commandant, page du milieu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Commandant, page du milieu ; 14 ; 19
+# sculptée (outils/sculpter.py) : plaine ; couronne, bassin
+lieu: Grande Bibliothèque — Le Commandant, page du milieu
+theme abysses
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+entree capitaine_quai 14 18 haut
+sortie 13 19 livres_capitaine_quai capitaine_epave
+sortie 14 19 livres_capitaine_quai capitaine_epave
+entree capitaine_salon 14 1 bas
+sortie 13 0 livres_capitaine_salon capitaine_epave
+sortie 14 0 livres_capitaine_salon capitaine_epave
+si source_lisrc tuile 13 1 =
+si source_lisrc tuile 13 2 =
+si source_lisrc tuile 14 1 =
+si source_lisrc tuile 14 2 =
+examiner 20 8 li_feuille_12_ev
+source lisrc 13 8 li_lisrc_ev li_lisrc_fini
+panneau 8 12 li_epave
+rencontre 18 13 li_mix
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~,.f,,,,~~~~
+~~,,,,ff,,A~~~~~~,.,,~~~,,~~
+~~,,,,,,,,A,,::,,,,,~~~~~,~~
+~,,,,,W,,,A,,::,,f,~~~~~~~~~
+~,A,,,,,,,A,,,,f,.,,~~~~~,~~
+~~A,,,,,,,A,,,,,.,,,,~~~,,~~
+~~,AA,,,AA,,,,,,.,,,,,,,,,~~
+~~~,,AAA,,,,,{,,,,,,{,,,,,,~
+~~~,,,,,,,,,,,,f,,,,,,,,,,,~
+~~~,,.,,.,,,,,,f::,,,,,,,,,~
+~~~,.,,,,,,,,,..::,,,,,,,,,~
+~~~ff.,,Z,,,...,::,,,,,,,,,~
+~~,,.f,,,,,,,,f,::,,,,,,,,,~
+~~,,,,,,,,.,,,,,::,,,,,,,,,~
+~~,,,,,,,,,,,,,,::,,,A,,,,,~
+~~,,,,,..,,,,,,,::,,,,,,,,,~
+~~A,,,,,.,,,,,,,::,,,r,,,,,~
+~~~,,.,,,,,.,,:::~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

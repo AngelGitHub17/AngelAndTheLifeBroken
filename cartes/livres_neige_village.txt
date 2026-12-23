@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 3 — Bonhomme de neige, au milieu : 23. Bonhomme de neige, au milieu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Bonhomme de neige, au milieu ; 14 ; 19
+# sculptée (outils/sculpter.py) : place ; double cercle, éboulis
+lieu: Grande Bibliothèque — Bonhomme de neige, au milieu
+theme glace
+# (teinte du constructeur)
+exterieur
+ambiance neige
+entree neige_colline 14 18 haut
+sortie 13 19 livres_neige_colline neige_village
+sortie 14 19 livres_neige_colline neige_village
+entree neige_cave 14 1 bas
+sortie 13 0 livres_neige_cave neige_village
+sortie 14 0 livres_neige_cave neige_village
+si brasero_libr tuile 13 1 =
+si brasero_libr tuile 13 2 =
+si brasero_libr tuile 14 1 =
+si brasero_libr tuile 14 2 =
+examiner 20 8 li_feuille_32_ev
+brasero libr 13 8 li_libr_ev li_libr_fini
+rencontre 18 13 li_mix
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,~~~~~~,~~~,~~~~~~
+~~~~,,,,,,,.,::,,,,A,a,,~~~~
+~~~~,,,AAAA,,::,,,,,,,,,,~~~
+~~~~,AA,,,,,AA,r,,,,,,,,,,~~
+~~~,,A,aaaaa,A,,,,,,,,,,~~~~
+~~~,A,,a,,,a,,,,..,,,,,,~~~~
+~~~,A,a,,l,,,b,,,,,,{,,,~~~~
+~~~~A,,,,,,a,,,,,,,,,,,,,,~~
+~~~~,A,,,aaa,,,,,,,rr,,,,,~~
+~~~~,AA,,,,::::rr,,,,,,r,,~~
+~~~,,,,AAA,,,,:r,,,,,,.,~~~~
+~~~,,,,,,,,.A,:,A,,,,,,.~~~~
+~~~,,,,,,,a,,,:,,,,,,,,,~~~~
+~~~~,,a,,,,,a,:,,,,,,,,,,~~~
+~~~~,,r,,AaA,,:,,,,,,,,,~~~~
+~~~~~~,A,~~,,,:,,,,,,~~~~~~~
+~~~~~~~~~~~,,,:,f~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

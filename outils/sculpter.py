@@ -25,7 +25,7 @@ from monde import BLOQUANT  # noqa: E402
 
 D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 MARQUE = "# sculptée (outils/sculpter.py)"
-PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques"]
+PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres"]
 # décor de chaque thème : grand, petit, rocher, lumière, objets marquants, objets qui ont une version sur sol dallé, sol dallé ?
 VOC = {
     "archipel": ("A", "a", "r", "l", "W", "", False), "verre": ("A", "a", "r", "l", "n", "", False),
@@ -36,7 +36,8 @@ VOC = {
     "canyon": ("A", "a", "r", "l", "nWZ", "rlnWZ", True), "chateau": ("p", "}", ";", "}", ";", "p};", False),
     "geole": ("A", "a", "r", "l", "nGWZ", "AarlnGWZ", True),
     "moisson": ("A", "a", "r", "l", "pnWZ", "rlnZ", True),
-    "masques": ("A", "a", "r", "l", "nGWZ", "rlnGWZ", True)}
+    "masques": ("A", "a", "r", "l", "nGWZ", "rlnGWZ", True),
+    "livres": ("A", "a", "r", "l", "pnGWZ", "AarlpnGWZ", True)}
 SOLS = set(",.f:=m")
 SPECIAUX = set("09!NRCP/\\")
 # un mot du nom de la carte -> une forme

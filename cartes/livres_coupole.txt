@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 3 — La Coupole : 29. La Coupole
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Coupole ; 15 ; 21
+# sculptée (outils/sculpter.py) : zigzag ; étoile, spirale
+lieu: Grande Bibliothèque — La Coupole
+theme livres
+teinte 91 100 100
+ambiance poussiere
+au_chargement li_coupole_ev
+entree porte 15 20 haut
+sortie 14 21 livres_porte_mots coupole
+sortie 15 21 livres_porte_mots coupole
+si_pas li_rature_vaincue rencontre 15 10 li_rature li_apres_rature
+examiner 15 4 li_lutrin_ev
+
+== grille
+##############################
+#mmmmmm#######################
+#mmmmmm#######################
+#mmmmmm#######mmm#############
+#mmmmmm#######m{m#############
+#rmmmmmmmmmmmmmmmmmmmmAmlmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmlmmmmlmmAmrmmmmmmmmmmmmmmm#
+#mmmmmm#######lmm#############
+#mmmmmm#######mmm#############
+#mmmmpm#######mmm#############
+#mmmmmmmmmmmmmmmmmmmmmmlamamm#
+#mmmmmmmmmmmmmmmmmmmammmmmmmm#
+#mlmmmmlmmmmmmmmmmmmmmammmmam#
+###############mm######ammmmm#
+###############mm######mmmamm#
+###############mm######lmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmammmmam#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmm##mm##mmmmmmmmmmm#
+##############mm##############

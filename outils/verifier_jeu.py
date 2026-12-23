@@ -125,6 +125,7 @@ def jouer(depart, but, drapeaux=()):
             if c == "arreter_si_moins" and sum(f.startswith(m[1]) for f in F) < int(m[2]): break
             if c == "drapeau": F.add(nom31(m[1]))
             elif c == "choix": F.add(nom31("choix_" + m[1]))
+            elif c == "ranger": F.add(nom31("recit_" + m[1][:24]))
             elif c == "aller": places.add((m[1], m[2][:15]))
         return (len(F), len(places)) != n0
 
@@ -228,7 +229,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

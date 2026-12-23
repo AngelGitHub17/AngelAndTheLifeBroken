@@ -1,0 +1,47 @@
+# Chapitre 4 — Monde 3 — Le Géant, page du milieu : 13. Le Géant, page du milieu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Géant, page du milieu ; 14 ; 19
+# sculptée (outils/sculpter.py) : lac ; cercle de pierres, place ronde
+lieu: Grande Bibliothèque — Le Géant, page du milieu
+theme geant
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+entree geant_tapis 14 18 haut
+sortie 13 19 livres_geant_tapis geant_bureau
+sortie 14 19 livres_geant_tapis geant_bureau
+entree geant_poche 14 1 bas
+sortie 13 0 livres_geant_poche geant_bureau
+sortie 14 0 livres_geant_poche geant_bureau
+si roc_liroc tuile 13 1 =
+si roc_liroc tuile 13 2 =
+si roc_liroc tuile 14 1 =
+si roc_liroc tuile 14 2 =
+examiner 20 8 li_feuille_22_ev
+roc liroc 13 8 li_liroc_ev li_liroc_fini
+si roc_liroc tuile 13 8 ,
+panneau 8 12 li_tasse
+rencontre 18 13 li_mix
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,r,,~~~~~~~~~~~~~~~~~
+~~~~,p,,,r,~,::,,,,,,,~~~~~~
+~~r,,,,,r,,,,::,,.,,,,,,~~~~
+~~rr,,,rr,,,,,,ff,,,,,,,,~~~
+~,,rrrrr,,,,,::,.,,,.,,,,,~~
+~,,,,,,,~~~.,::,,,,,,,,,,,~~
+~,,mmm,~~~~,,v:f~~a,{,,,,,~~
+~~mmmmm~~~~,,::,~~,,,,,,,~~~
+~~mmmmmm~~~.,::,~~,,Ar,.,~~~
+~~mmmmm,,,~~~,,~~~rA,,,,,~~~
+~~mmmmm,n,,:,.,~~,,,,,,,A~~~
+~~~mmmm,,,,:,,,a,,,,a,,,~~~~
+~~~mmm,,,,,:,,,a.,,,,,aa~~~~
+~~~~~,,,,,.:,.,,,r,,,,,~~~~~
+~~~~~~~,,,,:,,,,,r,,,,,~~~~~
+~~~~~~~~,,,::,,,,,,,,~~~~~~~
+~~~~~~~~~~,~:::,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

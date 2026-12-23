@@ -1,19 +1,23 @@
-# Musiques et bruitages (v0.45)
+# Musiques et bruitages (v0.46)
 
-Tout est composé et synthétisé par `outils/musiques.py` : aucune mélodie et aucun son ne viennent d'ailleurs. **PROPOSITION**.
+DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 23 musiques
+## 24 musiques
 - **Le thème du jeu** (écran titre), avec sa version triste et sa version d'espoir.
-- **Lieux** : école, maison d'Angel, prison et Geôle, villages, moissons, nuit et forêts, eau, forges, ciel, désert, neige, jungle, laboratoires, château de Nox, carnaval, mystère.
+- **Lieux** : école, maison d'Angel, prison et Geôle, villages, moissons, nuit et forêts, eau, forges, ciel, désert, neige, jungle, laboratoires, château de Nox, carnaval, bibliothèque, mystère.
 - **Combats** : combat, boss, victoire, défaite.
 
-La musique change en fondu. Après un combat, celle du lieu reprend là où elle s'était arrêtée. La table des lieux et des cinématiques est dans `source/son.c`. Dans un événement : `musique NOM`, puis `musique lieu`.
+## Comment c'est fait
+1. `outils/musiques.py` contient les partitions (4 à 25 pupitres par morceau).
+2. `outils/orchestre.py` les joue avec de **vrais instruments enregistrés** (piano, cordes, harpe, flûte, cor, chœur, percussions…) : la banque libre **MuseScore General** (licence MIT), lue par FluidSynth. Il ajoute les nuances, de petites imprécisions humaines et l'écho d'une salle.
+3. Le résultat est un enregistrement stéréo à 24 kHz (`nitrofs/musique/NOM.son`) que la console **lit en continu** (`source/son.c`, `source/flux.arm.c`), avec 3,4 secondes d'avance.
 
-## 33 bruitages
-Boutons, coffres, objets, souvenirs, portes, portails, coups, esquives, sorts, soins, niveau gagné, énigme réussie ou ratée… Chaque personnage a aussi sa petite voix, plus grave ou plus aiguë, quand son texte s'écrit.
+La ROM passe d'environ 10 Mo à 53 Mo.
+
+Pour recompiler les musiques : `apt install fluidsynth musescore-general-soundfont ffmpeg` et `pip install numpy scipy`. Sans eux, le jeu se compile, mais sans musique.
+
+## Bruitages
+Les bruitages musicaux (coffre, objet, soin, niveau…) utilisent les mêmes instruments. Les coups et les souffles sont calculés. Chaque personnage garde sa petite voix.
 
 ## Réglages
-Menu → Options : musique et bruitages, chacun coupé, doux, moyen ou fort. Le choix est gardé dans la sauvegarde.
-
-## Technique
-Maxmod, fichiers XM, 7 à 13 voix. Les instruments sont lus par morceaux de 4 Ko pendant le fondu, pour ne pas figer le jeu. La musique baisse quand le micro écoute. Python a besoin de `numpy`.
+Menu → Options : musique et bruitages, chacun coupé, doux, moyen ou fort. La musique baisse quand le micro écoute.

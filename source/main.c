@@ -88,7 +88,7 @@ static void titre_animer(void)
 static void ecran_titre(void)
 {
     etat = E_TITRE;
-    musique(MOD_MUS_TITRE);
+    musique(MUS_TITRE);
     sprites_tout_cacher();
     lumiere_lieu(256, 256, 256);
     carte_remplir_damier(T_HERBE_1, T_HERBE_FLEURS);
@@ -333,7 +333,7 @@ int main(int argc, char **argv)
                 exploration_apres_fuite();
                 break;
             case COMBAT_DEFAITE:
-                musique(MOD_MUS_DEFAITE);
+                musique(MUS_DEFAITE);
                 dialogue_lancer("combat_defaite", ETQ_DEFAITE);
                 break;
             default:

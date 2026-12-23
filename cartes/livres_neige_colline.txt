@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 3 — Bonhomme de neige, première page : 22. Bonhomme de neige, première page
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Bonhomme de neige, première page ; 14 ; 17
+# sculptée (outils/sculpter.py) : grotte ; étang, haies
+lieu: Grande Bibliothèque — Bonhomme de neige, première page
+theme glace
+# (teinte du constructeur)
+exterieur
+ambiance neige
+au_chargement li_neige1_ev
+entree neige_village 14 1 bas
+sortie 13 0 livres_neige_village neige_colline
+sortie 14 0 livres_neige_village neige_colline
+entree garde 14 16 haut
+sortie 13 17 livres_rayon_saisons livre3
+sortie 14 17 livres_rayon_saisons livre3
+examiner 7 7 li_feuille_31_ev
+si_pas li_mot_3 pnj jo P_ENFANT 15 8 bas parler li_jo
+si_pas li_mot_3 pnj lou P_ENFANT 17 9 gauche parler li_lou
+panneau 11 6 li_bonhomme
+rencontre 21 12 li_taches
+si li_mot_3 pnj jo2 P_ENFANT 15 8 bas parler li_jo_fin
+si li_mot_3 pnj lou2 P_ENFANT 17 9 gauche parler li_lou_fin
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==:,~~~~~~~~~~~
+~~~~~~~~~~~~,,::.~~~~~~~~~~~
+~~~~~~~~~~,,,,::,,,~~~~~~~~~
+~~~~~~~~~,,,.:::,,,,,~~~~~~~
+~~~~~~~~~A,,,::,a,,aaa~~~~~~
+~~~~~~,,,,,Z,::,,,,,,,,~~~~~
+~a~~~~,{,,,,,::,,aaaaaa~~~~~
+~aaA.,,,,~~~,::,,,,,,,,,,~~~
+~,,r,,,,~~~~:::,,,,aaaaaaa~~
+~ra,,~~~~~~~::a,,,,,,,,,,,,~
+~~~,~~~~~~~a::::aaaa,,,a,,~~
+~~~~~~~~~~,a,.::,,,,,,,,,,~~
+~~~~~~~~~,aa,,::,,,,,,,,,,~~
+~~~~,~~~,,a,,,::,~~~~~~~~~~~
+~~~~~,,,aa,~~=::,~~~~~~~~~~~
+~~~~~~~,,,,~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

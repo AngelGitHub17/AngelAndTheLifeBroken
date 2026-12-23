@@ -291,11 +291,11 @@ void ui_jauge(Surface *s, int x, int y, int w, int h, int val, int max)
 // Noms des personnages (pour afficher le bon portrait dans les dialogues)
 // ---------------------------------------------------------------------------
 // v0.42 : le visage d'un habitant d'après son nom (outils/habitants.py lit ces listes pour les cartes)
-static const char *const H_ENFANT = "|Petite au masque|Margot|Lison|Petit |Petite |Enfant|Lisette|Milo|Pépin|Garçon|Fillette|Tipo|Tidi|Pipa|Lise|Plume|Bouton|Apprenti|Chat des|";
+static const char *const H_ENFANT = "|Plumette|Petite au masque|Margot|Lison|Petit |Petite |Enfant|Lisette|Milo|Pépin|Garçon|Fillette|Tipo|Tidi|Pipa|Lise|Plume|Bouton|Apprenti|Chat des|";
 static const char *const H_ANCIEN = "|Odilon|Vieil|Vieux|Bourdon|Odo|Ozias|Barnabé|Sélim|Veilleur Ambroise|Maître Corentin|Conteur|Astronome|Azur|Ermite de|";
-static const char *const H_ANCIENNE = "|Mère Gerbaude|Vieille|Doyenne|Mère Saule|Mère Ondine|Myrtha|Ysolde|Ermite Sélène|Mabel|Bobine|Meunière Aude|";
-static const char *const H_FEMME = "|Pervenche|Chanteuse|Danseuse|Spectatrice|Dame au|Chouette|Moissonneuse|Vigneronne|Cueilleuse|Habitante|Ventoise|Nahia|Amaya|Maëva|Marchande|Opaline|Gardienne|Mira|Chasseuse|Soigneuse|Tisseuse|Cristelle|Lyse|Lumen|Aëlle|Agathe|Archère|Armurière|Bibliothécaire|Capitaine|Guetteuse|Guérisseuse|Jardinière|Mère de|Passante|Réfugiée|Soldate|Tisserande|Voyageuse|Zahra|Ombeline|Aubergiste Hortense|Aubergiste Rosine|Fermière|Zélie|Maîtresse|Lucie|Veilleuse|Prospectrice|Clémence|Pêcheuse|Miroitière|Cliente|Bergère|Sourcière|Forgeronne|Herboriste|Nour|";
-static const char *const H_HOMME = "|Crispin|Régisseur|Portier|Passant|Homme au|Renard|Chat|Cerf|Firmin|Moissonneur|Batteur|Cidrier|Apiculteur|Violoneux|Marchand|Gardien du phare|Pêcheur|Aubergiste|Client|Garde|Meunier|Guérisseur|Sourcier|Voyageur|Kalo|Oren|Calen|Garen|Père|Berger|Veilleur|Horloger|Jardinier|Forgeron|Fondeur|Mineur|Maître|Gédéon|Guetteur|Instructeur|Porteur|Potier|Sergent|Soldat|Tavernier|Chamelier|Crieur|Maçon|Passeur|Allumeur|Musicien|Peintre|Baigneur|Éclaireur|Voisin|Réfugié|Poète|";
+static const char *const H_ANCIENNE = "|Octavie|Mère Gerbaude|Vieille|Doyenne|Mère Saule|Mère Ondine|Myrtha|Ysolde|Ermite Sélène|Mabel|Bobine|Meunière Aude|";
+static const char *const H_FEMME = "|Lectrice|Miette|Pervenche|Chanteuse|Danseuse|Spectatrice|Dame au|Chouette|Moissonneuse|Vigneronne|Cueilleuse|Habitante|Ventoise|Nahia|Amaya|Maëva|Marchande|Opaline|Gardienne|Mira|Chasseuse|Soigneuse|Tisseuse|Cristelle|Lyse|Lumen|Aëlle|Agathe|Archère|Armurière|Bibliothécaire|Capitaine|Guetteuse|Guérisseuse|Jardinière|Mère de|Passante|Réfugiée|Soldate|Tisserande|Voyageuse|Zahra|Ombeline|Aubergiste Hortense|Aubergiste Rosine|Fermière|Zélie|Maîtresse|Lucie|Veilleuse|Prospectrice|Clémence|Pêcheuse|Miroitière|Cliente|Bergère|Sourcière|Forgeronne|Herboriste|Nour|";
+static const char *const H_HOMME = "|Anselme|Lecteur|Commandant|Crispin|Régisseur|Portier|Passant|Homme au|Renard|Chat|Cerf|Firmin|Moissonneur|Batteur|Cidrier|Apiculteur|Violoneux|Marchand|Gardien du phare|Pêcheur|Aubergiste|Client|Garde|Meunier|Guérisseur|Sourcier|Voyageur|Kalo|Oren|Calen|Garen|Père|Berger|Veilleur|Horloger|Jardinier|Forgeron|Fondeur|Mineur|Maître|Gédéon|Guetteur|Instructeur|Porteur|Potier|Sergent|Soldat|Tavernier|Chamelier|Crieur|Maçon|Passeur|Allumeur|Musicien|Peintre|Baigneur|Éclaireur|Voisin|Réfugié|Poète|";
 
 static bool dans_liste(const char *liste, const char *nom)
 {
@@ -384,6 +384,9 @@ static int perso_du_nom(const char *nom)
         { "Soldate", P_HABITANT }, { "Sélim l'ermite", P_HABITANT }, { "Tavernier", P_HABITANT },
         { "Tisserande", P_HABITANT }, { "Vieil homme", P_HABITANT }, { "Vieille dame", P_HABITANT },
         { "Voisin", P_HABITANT }, { "Voix sur le rempart", P_HABITANT }, { "Zahra la caravanière", P_HABITANT },
+        // Grande Bibliothèque (chapitre 4, monde 3)
+        { "Octavie", P_HABITANT }, { "Anselme", P_HABITANT }, { "Lecteur", P_HABITANT }, { "Lectrice", P_HABITANT }, { "Commandant Houle", P_HABITANT },
+        { "Plumette", P_HABITANT }, { "Miette", P_HABITANT }, { "Petit Jo", P_HABITANT }, { "Petite Lou", P_HABITANT },
         // Cité des Masques (chapitre 4, monde 2)
         { "Pervenche", P_HABITANT },
         { "Crispin", P_HABITANT },

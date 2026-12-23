@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 3 — Le Rayon des Saisons : 21. Le Rayon des Saisons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Rayon des Saisons ; 13 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; haies, bassin
+lieu: Grande Bibliothèque — Le Rayon des Saisons
+theme livres
+teinte 94 94 100
+ambiance poussiere
+au_chargement li_saisons_ev
+entree passerelle_papier 13 16 haut
+sortie 12 17 livres_passerelle_papier rayon_saisons
+sortie 13 17 livres_passerelle_papier rayon_saisons
+entree salle_encres 24 9 gauche
+sortie 25 8 livres_salle_encres rayon_saisons
+sortie 25 9 livres_salle_encres rayon_saisons
+examiner 8 6 li_livre3_ev
+entree livre3 8 7 bas
+rencontre 17 12 li_lettres
+panneau 17 6 li_herbier
+
+== grille
+##########################
+###########mmmm###########
+###########mmmm###########
+#########mmmmmmmm#########
+#######mammaaaaaaaa#######
+######mmmmmmmmmmmmmm######
+#####mmmummaaaaamWmmm#####
+####mmmmmmmmmmmmmmmmmm####
+#mmmmmmmmmmaaaaaaaammmmmmm
+#mmmmmmmmmmmmmmmmmmmmmmmmm
+####mmmmaaaaaaaammammmmmm#
+#####Ammmmmmmmmmmmmmm##mm#
+######mm#####mmmmmmm######
+##############mmmmm#######
+###########mmmmmm#########
+########m#mmmmmm##########
+#########m##mm############
+############mm############

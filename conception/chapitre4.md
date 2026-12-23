@@ -40,8 +40,9 @@
 ## Avancement
 - **v0.44** : l'ouverture, Angel jouable, et le **monde 1, les Moissons d'Or** (30 cartes, `conception/moisson.md`).
 - **v0.45** : le **monde 2, la Cité des Masques** (30 cartes, `conception/masques.md`) ; musiques et bruitages (`conception/musiques.md`).
+- **v0.46** : le **monde 3, la Grande Bibliothèque** (30 cartes, `conception/livres.md`) ; toutes les musiques refaites avec de vrais instruments.
 
-## L'arrivée de Karia (PROPOSITION ; DidiKaria a laissé le choix le 22/12/2026)
+## L'arrivée de Karia (proposée par Claude, VALIDÉE par DidiKaria le 22/12/2026)
 - **Avant** : ses frères parlent un peu de lui (ouverture, auberge de Mirevelle, deux souvenirs). Angel n'a pas osé lui écrire : il est en plein procès et ne sait ni que Nox s'est évadé, ni qu'Angel est mort puis revenu.
 - **À la fin** : après la mort de Seth, le groupe se replie dans la maison d'Angel avec l'épée. Nox les suit et tend la main vers Angel. Quelqu'un lui attrape le poignet : Karia, manteau noir, marques bleu électrique. Son premier mot : « Objection. »
 - **Pourquoi c'est cohérent avec sa fiche** : il ne se téléporte que dans un lieu déjà visité, donc la maison, pas la forge ; il est avocat, protecteur, et déteste Nox.
@@ -49,4 +50,3 @@
 
 ## À décider par DidiKaria
 1. Comment Seth meurt, et le mot de son sceau.
-2. Si cette arrivée de Karia convient.

@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 3 — Le Scriptorium : 9. Le Scriptorium
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Scriptorium ; 12 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; amphithéâtre, alignements
+lieu: Grande Bibliothèque — Le Scriptorium
+theme livres
+teinte 100 98 99
+ambiance poussiere
+au_chargement li_scriptorium_ev
+entree bureau_prets 12 16 haut
+sortie 11 17 livres_bureau_prets scriptorium
+sortie 12 17 livres_bureau_prets scriptorium
+entree atelier_reliure 22 9 gauche
+sortie 23 8 livres_atelier_reliure scriptorium
+sortie 23 9 livres_atelier_reliure scriptorium
+pnj anselme P_HOMME 12 7 bas evenement li_anselme_ev
+panneau 8 7 li_encrier_vide
+examiner 16 7 li_lettre_ev
+
+== grille
+########################
+#mmmmlm###mmmmmmmmmmmmm#
+#mAmmmmm}mmm##mWmWmWmWm#
+###mmmmmmmmm}mmmmmm##mm#
+###mmm}mmmmmmmmmmmm##mm#
+####mmmmmmmmm}m}mWmWmWm#
+####}mmmmmmmmm}mmmmmm###
+#####}mm}m}mmmmm}mmmmm##
+###m#mmmmmmmmmmmmmm##mmm
+###mmmmmrmrmrmrmmmm##mmm
+#mmmmmmrmmmmmmmrmmmmmmm#
+#mmmmrrmaaamaaamrrmmmmm#
+#mmmmmmamaamaamammmmmm}#
+###mmmmmmammmmmmmmmmm###
+###mmmmmmmmmmm}m}#mmmmm#
+#mmmm#}}mmmmmmm###mmmmm#
+#mmmm#####mmm##mmmmmmmm#
+###########mm###########

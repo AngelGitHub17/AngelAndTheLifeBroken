@@ -1,0 +1,506 @@
+# Chapitre 4 — monde 3 : la Grande Bibliothèque (30 cartes)
+# De DidiKaria (22/12/2026) : le monde, sa place, le troisième éclat ; les frères de Karia parlent un peu de lui.
+# De ses fiches : Xavier enseigne et aime la rigueur ; Kaël et Soren sont rivaux ; Noam parle peu et semble parfois
+#   savoir des choses ; Léo ne tient pas en place ; Angel et Elior se sont rencontrés dans un bar, sur un défi ;
+#   Karia est avocat, exigeant, et relit tout ; Nox annule et efface.
+# PROPOSITION : Octavie, Anselme, les mots disparus, les trois livres, leurs habitants, et tout le reste.
+# Jamais dit ici : la suite du chapitre, le passé de Noam, celui des frères, et tout ce que les fiches gardent secret.
+
+== li_arrivee
+[] Des étagères. Elles montent, elles montent, et elles disparaissent dans une brume dorée. En bas, il n'y a pas de sol : seulement d'autres étagères.
+[] Des pages volent dans le vide, par centaines, comme des oiseaux qui ne savent plus où se poser.
+[Noam] …
+[Léo] Noam ? Tu souris ?
+[Noam] Non.
+== li_arrivee_2
+[Xavier] La Grande Bibliothèque. On dit que tous les livres du monde y ont un double. Je n'avais jamais osé y croire.
+[Kaël] Moi, j'habite ici, maintenant. Allez-y sans moi.
+[Soren] Je parie que je lis plus vite que toi.
+[Kaël] Je parie que tu lis plus mal.
+[Xavier] Moins fort. Nous sommes dans une bibliothèque.
+[Léo] ON EST DANS UNE BIBLI…
+[] Toutes les pages, dans le vide, se tournent vers lui.
+[Léo] …othèque.
+== li_reglement
+[] « Règlement. Un : parler tout bas. Deux : ne pas corner les pages. Trois : ne pas ____ les ____. Quatre : ____. »
+[Élina] Il manque des mots.
+[Angel] Trois, c'est « nourrir les livres », je suis presque sûr.
+== li_buste
+[] Le buste d'un écrivain célèbre. Son nom a disparu de la plaque. Il a l'air vexé.
+
+== li_hall
+[] Le Grand Hall. Des lecteurs sont assis partout. Ils ont tous un livre ouvert, et aucun ne tourne la page.
+[Élina] Regardez : leurs livres sont presque vides. Il ne reste que des bouts de phrases.
+[Noam] Les mots ne sont pas effacés. Ils sont partis. On voit encore la place qu'ils avaient.
+[] Au nord, une porte immense. À l'ouest, les rayons. À l'est, une petite lampe verte, et quelqu'un derrière.
+== li_colonne
+[] Gravé dans la colonne : « Un livre fermé dort. Un livre ouvert ____. »
+== li_globe
+[] Un globe. Les océans sont là, les montagnes aussi. Aucun pays n'a de nom.
+[Chaos] Ça réglerait pas mal de disputes.
+== li_lecteur
+[Lecteur] J'en suis au moment où le héros ouvre la ____ et découvre que ____. C'est insoutenable.
+== li_lectrice
+[Lectrice] Je lisais une histoire d'amour. Il lui a dit : « Je ____. » Depuis, je réfléchis. Il aurait pu dire tellement de choses.
+== li_lecteur_fin
+[Lecteur] La porte ! Il ouvre la PORTE, et il découvre que c'était un placard. Tout ça pour un placard. Je suis ravi.
+== li_lectrice_fin
+[Lectrice] « Je déménage. » Il lui a dit « Je déménage ». …J'avais préféré la version avec le trou.
+
+# --- Octavie ------------------------------------------------------------------------------------------------
+== li_octavie
+[] Derrière le bureau, une vieille dame minuscule, trois paires de lunettes sur le front.
+[Octavie] Bonsoir, bonsoir. Bienvenue à la Grande… À la Grande… Voyons. L'endroit avec les livres.
+[Xavier] La Bibliothèque ?
+[Octavie] Oh, que c'est joli ! Comment avez-vous fait ?
+[] Elle note le mot dans la paume de sa main, avec beaucoup de soin. L'encre s'efface aussitôt.
+[Octavie] Je m'appelle Octavie. Ça, je l'ai cousu dans ma manche. Je garde les livres depuis… Un nombre. Un grand nombre.
+[Elior] Qu'est-ce qui est arrivé ?
+[Octavie] Chaque matin, une lumière descendait de la coupole. Quand elle touchait un livre, il s'ouvrait à la première page. Tout commençait là.
+[Octavie] Et puis elle est devenue ____. La couleur des prunes.
+[Seth] Violette.
+[Octavie] Merci, mon grand. Depuis, quelque chose là-haut raye les mots, un par un. D'abord dans les livres. Ensuite, dans nos têtes.
+[Chaos] L'ombre de Nox. Tout ce qu'elle touche, elle l'efface. Ça lui ressemble.
+== li_octavie_2
+[Octavie] Il vous faut une carte de lecteur. Nom ? Prénom ? Et vous promettez de rendre ce que vous empruntez ?
+[Angel] Toujours.
+[Elior] Jamais. Il a encore le parapluie du voisin.
+[Octavie] La porte du nord mène à la coupole. Il y a une phrase dessus. Elle ouvre toutes les histoires, et je l'ai perdue. Il y manque trois mots.
+[Octavie] Je crois qu'ils se sont cachés dans trois livres. Des petits livres, avec de grandes images. Il faudra entrer dedans.
+[Soren] Entrer « dedans ».
+[Octavie] Comment lisez-vous, vous ?
+[] (Vous obtenez une carte de lecteur. Les passages de l'ouest et du nord sont ouverts.)
+== li_octavie_rappel
+[Octavie] Trois mots, dans trois livres : le rayon des Voyages, celui des Contes, celui des Saisons. Tous par l'ouest.
+[Octavie] Pour les remettre sur la porte, il faudra de l'encre et une aiguille. Un mot, ça s'écrit, et puis ça se coud. Sinon, ça ____. Ça s'en va.
+[Octavie] L'aiguille est à l'atelier de reliure, au bout du scriptorium. La dernière encre est dans la réserve interdite, tout au nord.
+== li_octavie_fin
+[Octavie] Bibliothèque. Lampe. Mercredi. Parapluie. Je les dis tous, un par un. Je fais l'appel.
+== li_retours
+[] La pile des retours. Le livre du dessous est en retard de deux cents ans. Un mot dépasse : « Pardon. »
+
+# --- Scriptorium et reliure ---------------------------------------------------------------------------------
+== li_scriptorium
+[] Vingt pupitres, vingt plumes, un seul copiste. Il écrit très vite. Derrière lui, les lignes s'effacent presque aussi vite.
+[Anselme] Presque ! C'est le mot important. Je gagne une ligne par jour.
+== li_anselme
+[Anselme] Je recopie le dictionnaire. Je me dis que si je tiens celui-là, je tiens les autres. J'en suis à « abricot ».
+[Anselme] Pour l'aiguille, demandez au relieur, à l'est. Enfin, à ce qui a pris sa place. Il relie tout ce qu'il trouve. Les livres fermés, les portes, un chat.
+[Élina] Un chat ?!
+[Anselme] Le chat s'en est très bien sorti. Il a l'habitude.
+== li_anselme_fin
+[Anselme] J'ai arrêté le dictionnaire. Il est revenu tout seul. Du coup, j'écris autre chose. C'est l'histoire d'un abricot.
+== li_encrier_vide
+[] Un encrier vide. Au fond, une petite étiquette : « Ne pas désespérer ». Le mot « pas » tremble un peu.
+== li_lettre
+[] Une table libre, une feuille blanche. Angel s'assoit devant. Il se relève. Il se rassoit.
+[Elior] Tu écris à Karia ?
+[Angel] J'essaie. « Cher Karia. Il faut que je te ____. »
+[Angel] Vous voyez ! C'est le monde entier qui m'en empêche, pas moi.
+[Chaos] Pratique.
+[Angel] « Je vais bien. C'est une longue ____. Surtout, ne ____ pas. »
+[Chaos] Il va lire ça comme un avocat. Il va compter les trous.
+[Elior] Et il va comprendre exactement ce qu'il y avait dedans.
+[] Angel plie la feuille en quatre, et la range dans sa poche, tout au fond.
+== li_lettre_encore
+[] La table garde la trace d'une lettre. On a appuyé très fort sur le mot « bien ».
+== li_reliure
+[] Des livres cousus à d'autres livres, cousus au plafond. Au milieu, une forme sombre tire un long fil violet.
+[Elior] Ces points sont affreux. Il coud comme on ferme un sac.
+[Elior|colere] On ne coud pas pour empêcher les choses de s'ouvrir.
+== li_relieur_vaincu
+[] Le fil violet casse. Partout dans l'atelier, des centaines de livres s'ouvrent en même temps, avec le bruit d'une grande respiration.
+[] Un chat sort de l'un d'eux, s'étire, et s'en va sans remercier.
+[Elior] Une aiguille en argent. Elle a servi à de belles choses, avant. Je m'en occupe.
+[] (Vous obtenez l'aiguille du relieur.)
+
+# --- Livre 1 : le Commandant --------------------------------------------------------------------------------
+== li_voyages
+[] Le Rayon des Voyages. Les livres sentent le sel, le sable et un peu la mule.
+[Kaël] Là. Un livre plus haut que moi. Et il est ouvert.
+== li_mappemonde
+[] Une mappemonde gravée d'un seul voyage, qui revient toujours à son point de départ. Au bout du trait : « On mange quoi ? »
+== li_livre1
+[] « Le Commandant qui avait le mal de mer. » La page est ronde et bleue, comme un hublot. De l'eau clapote derrière le papier.
+[Léo] On peut vraiment entrer ?
+[Xavier] C'est ce que je vous répète depuis la rentrée, Léo. Ouvrez un livre, et entrez.
+== li_livre1_relu
+[] « Le Commandant qui avait le mal de mer. » Toutes les pages sont à leur place. On entend quelqu'un ronfler, très heureux.
+== li_mer1
+[] Le fond de la mer. On y respire très bien : c'est écrit. Tout a la couleur du vieux papier.
+[Soren] Donc si c'est écrit, c'est vrai.
+[Noam] Ici, oui. Ne lis rien à voix haute sans réfléchir.
+== li_commandant
+[Commandant Houle] Ah, des lecteurs ! Commandant Houle. Je suis très bien ici, sauf que je ne sais plus comment j'y suis venu.
+[Commandant Houle] Mon histoire a perdu trois feuilles. Elle s'est décousue. Je tombe à l'eau avant d'avoir un bateau, je prends le thé pendant la tempête… C'est épuisant.
+[Commandant Houle] Une feuille par page, je crois. Ramenez-les au bureau, tout au nord, et remettez tout ça dans l'ordre. Dans le bon, si possible.
+== li_commandant_fin
+[Commandant Houle] « Était. » C'était le mot qui me manquait. J'étais malade. J'ÉTAIS ! Vous ne pouvez pas savoir comme c'est agréable, au passé.
+== li_feuille_11
+[] Une feuille arrachée, coincée dans un corail. « … tous les matins, avant même de lever l'ancre … » (Vous trouvez une feuille.)
+== li_feuille_12
+[] Une feuille arrachée. Une théière y est dessinée, avec une tache de thé tout autour. (Vous trouvez une feuille.)
+== li_feuille_13
+[] Une feuille arrachée. Un fauteuil, un poisson, un fauteuil. (Vous trouvez une feuille.)
+== li_feuille_vide
+[] Il n'y a plus rien ici.
+== li_lisrc_ok
+[] Une flaque d'encre bouchait le passage, noire et collante. Élina y pose la main, et l'encre redevient de l'eau.
+[Élina] Elle a emporté un dessin de crabe. Pardon, le crabe.
+== li_lisrc_fini
+[] L'eau est claire. Le crabe a été redessiné, en mieux.
+== li_epave
+[] Un bateau posé sur le sable. Sur la coque, son nom : « Le Peut-Être ».
+== li_mer3
+[] Un salon, au fond de l'eau : un tapis, une lampe, un fauteuil qui ne bouge pas du tout. À côté, le bureau de l'histoire.
+== li_fauteuil
+[] Le fauteuil du Commandant. Une pancarte : « Stable. »
+== li_reliure_1
+[] Le bureau de l'histoire. Il attend les trois feuilles du livre.
+== li_reliure_2
+[] Le bureau de l'histoire. Il attend les trois feuilles du livre.
+== li_reliure_3
+[] Le bureau de l'histoire. Il attend les trois feuilles du livre.
+== li_ranger_aide
+[] Les trois feuilles se collent d'elles-mêmes. Les phrases, elles, se sont mélangées.
+[] (Touche une phrase, puis une autre, pour les échanger. « Relire » vérifie l'histoire.)
+== li_histoire_1
+[] Houle avait le mal de mer.
+[] Il essaya le thé, puis la sieste.
+[] Une tempête le jeta à l'eau.
+[] Tout au fond, rien ne bougeait.
+[] Il y fit descendre son fauteuil.
+== li_histoire_1_fin
+[Kaël] Le thé avant la tempête, la chute, le fond, puis le fauteuil. C'est logique.
+[Commandant Houle] C'est surtout confortable ! Tenez. Ce mot-là traînait dans ma cale.
+[] (Vous obtenez le mot « était ».)
+
+# --- La galerie, le puits ------------------------------------------------------------------------------------
+== li_galerie
+[] Des échelles contre des échelles. Une armure de papier garde le passage du nord. Elle imite tout ce qu'on fait.
+[Léo] Seth, elle est pour toi.
+[Seth] Elle n'a aucune chance.
+== li_lipv_ok
+[Seth] Et maintenant, sur une jambe. Et maintenant, sur l'autre. Et maintenant, sur aucune.
+[] L'armure réfléchit. Puis elle essaie.
+[] Un grand bruit de papier froissé. Le passage est libre.
+== li_lipv_fini
+[] Une boule de papier de la taille d'une armure.
+== li_echelle
+[] Une échelle. Quelqu'un a gravé un trait à chaque barreau, avec un âge à côté. Un enfant a grandi ici.
+== li_puits
+[] Un puits. Au fond, pas d'eau : des lettres. Des milliers de lettres qui se cognent, et qui ne savent plus à quel mot elles appartiennent.
+[Léo] On dirait une soupe.
+[Soren] Tu as faim.
+[Léo] J'ai très faim.
+== li_puits_bord
+[] Sur le bord du puits, des lettres ont essayé de se ranger toutes seules : « AU SECOURS ». Il manque le O. Elles ont mis un caillou.
+== li_liom_ok
+[] Une ombre s'est accrochée au passage. Elle murmure une phrase, toujours la même, sans les mots.
+[] Noam écoute. Longtemps. Puis il lui souffle quelque chose à l'oreille.
+[] L'ombre s'arrête, soulagée, et se défait.
+[Élina] Tu connaissais la phrase ?
+[Noam] Non. J'ai deviné ce qu'elle avait envie d'entendre.
+== li_liom_fini
+[] Le murmure a cessé.
+
+# --- Livre 2 : le Géant --------------------------------------------------------------------------------------
+== li_contes
+[] Le Rayon des Contes. Des coussins, des fauteuils, des miettes de biscuit. Tous les livres ont été lus cent fois.
+== li_fauteuil_conte
+[] Un fauteuil usé des deux côtés. On s'y assoit à deux depuis très longtemps.
+== li_plumette
+[Plumette] Octavie me lit une histoire tous les soirs. Maintenant, elle s'arrête au milieu. Alors c'est moi qui invente. Hier, il y avait neuf dragons.
+[Léo] Neuf ?!
+[Plumette] J'ai manqué de place.
+== li_plumette_fin
+[Plumette] Octavie se rappelle toutes les fins. Mais elle m'a demandé de garder les dragons.
+== li_livre2
+[] « Le Géant qui ne trouvait plus ses clés. » La couverture tremble : quelque chose marche, dedans.
+[Soren] C'est grand comment, un géant ?
+[] Le livre fait un bond.
+[Kaël] Comme ça.
+== li_livre2_relu
+[] « Le Géant qui ne trouvait plus ses clés. » On entend un rire énorme, et un trousseau qui tinte.
+== li_geant1
+[] Un tapis, grand comme une plaine. Au-dessus, une table, haute comme une cathédrale. BOUM. Encore un pas. BOUM.
+[Chaos] Enfin quelqu'un de plus bruyant qu'Angel.
+== li_miette
+[Miette] Baissez-vous ! Il a perdu ses clés ! Il va encore soulever l'armoire !
+[Miette] D'habitude, on lui dit où elles sont, et il rit. Mais la fin de l'histoire est partie. Alors il cherche. Depuis des jours et des jours.
+[Miette] Il faut les trois feuilles, une à chaque page. Le bureau est au nord. Faites vite, il s'approche du buffet.
+== li_miette_fin
+[Miette] Il a promis d'accrocher ses clés à un clou. On connaît la suite. On lui redira.
+== li_feuille_21
+[] Une feuille arrachée, sous un bouton de manteau. On y voit un grand œil, très inquiet. (Vous trouvez une feuille.)
+== li_feuille_22
+[] Une feuille arrachée. Une armoire vole au-dessus d'un village minuscule. (Vous trouvez une feuille.)
+== li_feuille_23
+[] Une feuille arrachée. Quelqu'un de tout petit est debout sur une très grande oreille. (Vous trouvez une feuille.)
+== li_liroc_ok
+[] Un caillou violet, au milieu de la nappe. Soren le regarde de haut en bas.
+[Soren] Pour un géant, c'est une miette.
+[Miette] EH !
+[Soren] Pas toi.
+[] Le caillou vole en éclats.
+== li_liroc_fini
+[] Quelques éclats violets, vite balayés par quelqu'un de tout petit.
+== li_tasse
+[] Une tasse où l'on pourrait nager. Le thé est encore chaud. Léo est retenu par le col, juste à temps.
+== li_geant3
+[] Il fait sombre, chaud, et tout balance doucement. Des peluches, une pièce de monnaie, un très vieux bonbon.
+[Noam] Nous sommes dans sa poche.
+== li_cles
+[] Un trousseau de clés, gros comme une maison. Dans la poche. Depuis le début.
+[Seth] Personne ne lui dit. S'il vous plaît. Encore une minute.
+== li_histoire_2
+[] Un géant ne trouvait plus ses clés.
+[] Il souleva tout, même l'armoire.
+[] L'armoire tomba sur un petit toit.
+[] « Et dans ta poche ? » cria Miette.
+[] Il rit si fort que tout se rangea.
+== li_histoire_2_fin
+[] Un rire énorme secoue la page. Au loin, une armoire se repose toute seule, bien droite.
+[Miette] Il a dit merci ! Et il a trouvé ça au fond de sa poche, avec les clés. Je crois que c'est pour vous.
+[] (Vous obtenez le mot « une ».)
+
+# --- Silence, droit, rencontres -------------------------------------------------------------------------------
+== li_silence
+[] La Salle du silence. Des chouettes de pierre ouvrent et ferment leurs grands yeux dorés. Une pancarte montre un doigt sur une bouche.
+[Xavier] Restons hors de leur regard, et surtout, plus un mot.
+[Léo] Et si j'ai envie d'éternuer ?
+[Xavier] Vous n'avez pas envie d'éternuer.
+[] (Avance quand les yeux sont fermés. Si une chouette te voit, tu repars de l'entrée.)
+== li_silence_regle
+[] « Merci. » C'est écrit en tout petit, pour ne pas faire de bruit.
+== li_droit
+[] Le Rayon du Droit. Des milliers de volumes, tous de la même couleur, tous très épais.
+[Léo] Je vais dormir debout.
+[Angel] …Attendez. Cette écriture, dans la marge.
+[] Au bord des pages, à l'encre bleue, quelqu'un a laissé des notes. Droites. Serrées. Impitoyables. « Faux. » « Encore faux. » « Qui a écrit ça ? »
+[Chaos] Oh non. Il est venu jusqu'ici.
+[Élina] C'est Karia ?
+[Angel] Il a corrigé les livres de la bibliothèque. Il a CORRIGÉ les livres de la BIBLIOTHÈQUE.
+[Xavier] Celui-ci, il a raison.
+[Xavier] Celui-là aussi.
+[Elior] Regarde, en bas de la page. Il y a une autre note, plus petite.
+[] « Parler de cette loi à Angel. Il trouvera quelque chose que je n'ai pas vu. »
+[] Angel lit la phrase deux fois. Il ne fait aucune blague.
+[Chaos] Aucun de ces mots-là n'est parti.
+[Angel] Il appuie tellement fort. Ils n'ont pas osé.
+== li_code
+[] Un énorme code de lois. Dans la marge : « Article 12 : voir article 40. » À l'article 40 : « Voir article 12. » Et à l'encre bleue : « NON. »
+== li_echelle_droit
+[] Une échelle réglée pour quelqu'un de très, très grand.
+== li_rencontres
+[] Le Rayon des Rencontres. Ici, chaque livre ne raconte qu'une soirée : la première.
+== li_deux_plumes
+[] Deux plumes croisées. « Il faut être deux pour écrire ce rayon-là. »
+== li_rencontre
+[] Un livre s'ouvre tout seul devant Angel et Elior. Une seule ligne : « Ce soir-là, dans un bar, deux inconnus se lancèrent un défi. »
+[Angel] J'ai gagné.
+[Elior] C'est moi qui ai gagné.
+[Angel] C'est écrit ?
+[] Ils se penchent. La suite est effacée.
+[Elior] Il manque des mots.
+[Angel] Ça va. Celle-là, je la connais par cœur.
+[] Elior ne répond pas. Il a les oreilles un peu rouges.
+[Léo] Et alors, qui a ga…
+[Élina] Léo. On les laisse lire.
+== li_rencontre_encore
+[] « Ce soir-là, dans un bar, deux inconnus se lancèrent un défi. » Quelqu'un a ajouté au crayon : « Égalité. »
+
+# --- L'index, le jardin, la passerelle -----------------------------------------------------------------------
+== li_index
+[] Quatre grands livres sous verre, sur une seule rangée. L'un des quatre est vide : ses mots ont été rayés, et il fait semblant.
+[Kaël] Un pupitre, des indices. J'aime cet endroit.
+== li_tiroir_rouge
+[] Le livre Rouge. Il est tout à gauche de la rangée. Sa note dit : « Je suis à gauche des trois autres. »
+== li_tiroir_or
+[] Le livre d'Or. Sa note dit : « Le Vert est quelque part à ma droite. »
+== li_tiroir_vert
+[] Le livre Vert. Sa note dit : « Le Bleu est quelque part à ma droite. »
+== li_tiroir_bleu
+[] Le livre Bleu. Sa note dit : « Le livre vide touche le Rouge. »
+== li_index_question
+[] Sur le pupitre : « Une seule rangée, quatre livres. Le livre vide touche le Rouge. Lequel est-ce ? »
+== li_index_ok
+[] Le livre d'Or s'ouvre. Toutes ses pages sont blanches. Il soupire, et il glisse sur le côté, avec le mur qui va avec.
+[Kaël] Rouge, Or, Vert, Bleu. Un seul voisin pour le Rouge.
+[Soren] Je l'avais.
+[Kaël] Tu l'avais ?
+[Soren] Je l'avais presque.
+== li_index_non
+[] Le livre s'ouvre, plein de mots, et un peu vexé.
+[Xavier] Rangez-les d'abord dans l'ordre. Le reste viendra tout seul.
+== li_jardin
+[] Un jardin suspendu, au milieu des étages. Des fauteuils sous des lampes, et une fontaine qui ne coule plus.
+[Elior] Cinq minutes de pause. C'est un ordre.
+[Angel] Tu n'as même pas regardé si j'étais fatigué.
+[Elior] Je n'ai pas eu besoin.
+== li_lisr2_ok
+[] La fontaine se remet à chanter. Autour d'elle, trois lecteurs ferment les yeux, et sourient.
+[Élina] C'est le bruit qui leur manquait. On lit mieux avec de l'eau pas loin.
+== li_lisr2_fini
+[] La fontaine chante doucement. C'est le seul bruit autorisé.
+== li_banc
+[] Un fauteuil face au vide. Sur l'accoudoir, un marque-page brodé : « Je reviens. »
+== li_passerelle
+[] Une passerelle de pages cousues, au-dessus du vide. Au milieu, il n'y a plus de pages.
+[Léo] Kaël ? Un petit portail ?
+[Kaël] Personne ne court dessus. C'est du papier.
+[Léo] Pourquoi tu me regardes ?
+
+# --- Livre 3 : le Bonhomme de neige --------------------------------------------------------------------------
+== li_saisons
+[] Le Rayon des Saisons. À gauche, il neige. À droite, des cigales. On passe de l'une à l'autre en trois pas.
+== li_herbier
+[] Un herbier. Sous chaque fleur, un nom, et sous le nom, un jour. Il reste les fleurs, et les jours.
+== li_livre3
+[] « Le Bonhomme de neige qui voulait voir l'été. » La page est froide. Un flocon en tombe, et fond sur le tapis.
+== li_livre3_relu
+[] « Le Bonhomme de neige qui voulait voir l'été. » Quelqu'un rit, et quelqu'un claque des dents.
+== li_neige1
+[] Une colline toute blanche, et deux enfants qui se disputent à côté d'un bonhomme de neige.
+== li_jo
+[Petit Jo] On le range à la cave, et APRÈS il pose sa question !
+[Petite Lou] Non ! Il pose sa question, et après on le range !
+[Petit Jo] Alors pourquoi il est déjà dans la cave ET ici ?!
+== li_lou
+[Petite Lou] L'histoire est toute mélangée. Il faut trois feuilles, une par page, et les porter au bureau, au nord. Moi, j'ai des moufles, je ne peux pas.
+== li_bonhomme
+[Bonhomme de neige] Bonjour. Dites, c'est comment, l'été ? Je l'ai déjà demandé ? J'ai l'impression de l'avoir déjà demandé.
+== li_jo_fin
+[Petit Jo] Il nous a rapporté un coquillage. Il est resté une minute, et il a rapporté un coquillage !
+== li_lou_fin
+[Petite Lou] L'année prochaine, il veut essayer deux minutes. On est en train de lui fabriquer un parasol.
+== li_feuille_31
+[] Une feuille arrachée, plantée dans la neige. Trois boules, une carotte, un vieux chapeau. (Vous trouvez une feuille.)
+== li_feuille_32
+[] Une feuille arrachée. Un soleil dessiné au crayon, avec un point d'interrogation dedans. (Vous trouvez une feuille.)
+== li_feuille_33
+[] Une feuille arrachée. Un escalier qui descend, et beaucoup de glaçons. (Vous trouvez une feuille.)
+== li_libr_ok
+[] Un vieux poêle, éteint, au milieu du passage gelé. Léo souffle dessus. Doucement. Très doucement.
+[Léo] Vous avez vu ? Rien n'a brûlé !
+[Kaël] Ta manche.
+[Léo] PRESQUE rien !
+== li_libr_fini
+[] Le poêle ronronne. La glace a fondu juste ce qu'il fallait.
+== li_neige3
+[] Une cave à glace, bien fraîche. Sur la porte, une pancarte : « Ne pas déranger, il attend l'été. »
+== li_chapeau
+[] Un socle vide, et la trace ronde de quelqu'un qui a attendu là, très patiemment.
+== li_histoire_3
+[] Ils firent un bonhomme de neige.
+[] « C'est comment, l'été ? » dit-il.
+[] Comment lui montrer l'été ?
+[] Il attendit la chaleur à la cave.
+[] En juillet, il sortit une minute.
+== li_histoire_3_fin
+[Bonhomme de neige] Ah ! D'abord la question, ensuite la cave, ensuite la minute ! C'est bien mieux dans ce sens-là.
+[Bonhomme de neige] Tenez. Je l'avais gardé au frais. C'est un petit mot, mais il recommence chaque fois.
+[] (Vous obtenez le mot « fois ».)
+
+# --- Les encres, la réserve ----------------------------------------------------------------------------------
+== li_encrier
+[] La Salle des encres. Quatre cuves, quatre dalles. La porte de la réserve, à l'est, est murée d'encre sèche.
+== li_encre_bleue
+[] L'encre bleue. Pour les lettres et les voyages.
+== li_encre_noire
+[] L'encre noire. Pour ce qui est sûr.
+== li_encre_rouge
+[] L'encre rouge. Pour les corrections. La cuve est presque vide.
+[Angel] Karia est passé par là.
+== li_encre_verte
+[] L'encre verte. Pour les notes qu'on se fait à soi-même.
+== li_encre_regle
+[] « Quatre encres, une fois chacune, et la réserve s'ouvrira. »
+[] « La noire sèche la première. La rouge coule juste après la bleue. La verte ne vient jamais en dernier. »
+== li_encres_ok
+[] La noire, la verte, la bleue, la rouge. L'encre sèche craque, et le mur de l'est s'écroule en poussière. Un petit placard s'ouvre aussi.
+== li_encres_erreur
+[] Les encres se mélangent en un marron très triste. Ce n'était pas le bon ordre.
+== li_reserve
+[] La Réserve interdite. Des livres enchaînés, des chouettes de pierre, et tout au fond, une lueur.
+[Xavier] Ne touchez à rien. J'enseigne ce qu'il y a dans ces livres-là, et j'enseigne surtout pourquoi on les enchaîne.
+[Kaël] Oui, professeur.
+[Soren] Oui, professeur.
+[Léo] J'ai déjà touché.
+== li_encre_prise
+[] Un flacon minuscule. Dedans, une seule goutte, noire et brillante. Une étiquette : « Pour quelque chose qui en vaut la peine. »
+[] (Vous obtenez la dernière goutte d'encre.)
+== li_encre_deja
+[] La place du flacon, bien propre, dans la poussière.
+
+# --- La porte des mots ----------------------------------------------------------------------------------------
+== li_porte_mots
+[] La grande porte. Une phrase de pierre la traverse d'un bout à l'autre. Il n'en reste qu'un mot.
+[] « Il ____ ____ ____… »
+== li_porte_lire
+[] « Il ____ ____ ____… » Il faut trois mots, venus de trois livres. Il faut aussi de l'encre pour les écrire, et une aiguille pour les coudre.
+== li_porte_ouverte_sc
+[] Xavier écrit. Une seule goutte, trois mots, et pas une rature. Elior coud, à tout petits points, et l'aiguille chante dans la pierre.
+[] « Il était une fois… »
+[] Quelque part, très loin en bas, un livre s'ouvre. Puis un autre. La porte aussi.
+[Élina] C'est tellement simple.
+[Xavier] Ce sont toujours les mêmes mots. Et ce n'est jamais la même histoire.
+== li_coupole
+[] La Coupole. Une lumière violette tourne lentement. Tous les mots volés sont là, serrés les uns contre les autres.
+[] Une ligne noire passe dessus. Et repasse. Et repasse. Elle se redresse. Elle a des bras, faits de mille traits.
+[Noam] Une rature.
+[] Elle ne parle pas. Elle lève la main vers Octavie, tout en bas, et vers son prénom cousu dans sa manche.
+[Seth|colere] Ah non. Pas celui-là.
+[Soren] On la gomme ?
+[Angel] On la gomme.
+== li_rature_vaincue
+[] Un trait se casse. Puis dix. Puis mille. La Grande Rature se défait comme un tricot dont on tire le fil.
+[] En dessous, tous les mots sont intacts.
+[Noam] On peut rayer un mot. Il était là quand même.
+== li_eclat
+[] Les mots s'envolent. Ils tourbillonnent dans la coupole, ils redescendent, étage après étage, et chacun retrouve sa ligne.
+[] Au milieu, il reste une petite lumière dorée. Angel lève la main, et elle vient s'y poser.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+== li_apres
+[Xavier] Trois sur huit.
+[Voix de l'œil] Analyse : quatorze millions de mots restitués. Un mot en trop : « saperlipopette ». Propriétaire inconnu.
+[Xavier] …C'est à moi.
+[Léo|surpris] PROFESSEUR ?!
+[Xavier] J'ai été jeune, Léo.
+== li_lutrin
+[] Un lutrin, au centre de la coupole. Le livre posé dessus n'est plus qu'une longue rature.
+== li_lutrin_apres
+[] Un livre neuf attend sur le lutrin. La première page est blanche. Elle n'a rien perdu : elle n'a pas encore commencé.
+
+# --- Le matin -------------------------------------------------------------------------------------------------
+== li_matin
+[] Le matin descend de la coupole, étage par étage. Là où la lumière passe, les livres s'ouvrent, à la première page.
+[] En bas, des milliers de gens tournent la leur en même temps. Cela fait un bruit de vague.
+[Octavie] BIBLIOTHÈQUE ! Bi-blio-thèque ! Oh, que c'est long, et que c'est bon !
+[Octavie] Vous cherchiez un livre, je crois ? Le mot vient de me revenir. « L'Épée de l'Aube ». Quelqu'un l'avait rangé dans les recettes de cuisine.
+[] Elle ouvre le livre à la dernière page.
+[Octavie] « Huit éclats pour la lame. Un feu qui n'est pas d'ici : la Forge des Étoiles. Et quelqu'un pour la porter, qui n'ait pas envie de s'en servir. »
+[] Tout le monde regarde Angel.
+[Angel] Je n'ai toujours pas envie.
+[Xavier] Alors c'est parfait.
+[] Angel sort de sa poche une feuille pliée en quatre. Les trous se sont remplis. Il la lit, et il devient un peu pâle.
+[Chaos] Tu l'envoies ?
+[Angel] Je n'ai pas de timbre.
+[Octavie] J'ai des timbres !
+[Angel] …C'est très gentil.
+== li_octavie_matin
+[Octavie] Gardez votre carte de lecteur. Elle est valable toute la vie. Et vous avez trois livres à me raconter.
+== li_anselme_matin
+[Anselme] Abricot, absence, absolument… Tous là. Je ne sais pas quoi faire de mes dix doigts. Je crois que je vais dormir.
+== li_retour
+[] Une borne : « Grand Hall. »
+== li_borne
+[] Une borne : « Salle de lecture du matin. »
+== li_borne_avant
+[] Une borne : « Salle de lecture du ____. » Elle ne mène nulle part pour l'instant.
+== li_porte_suivante
+[] Derrière la porte de lumière, une odeur de pierre mouillée et d'huile de lampe. Au loin, des rails, et le bruit régulier d'une pioche.
+[] « Profonde-Veine, ville de la mine. Attention à la marche. »
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== li_coffre
+[] Un Biscuit de lecture. Il ne fait pas de miettes : c'est écrit dessus.

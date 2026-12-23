@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 3 — Le Commandant, dernière page : 7. Le Commandant, dernière page
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Commandant, dernière page ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; amphithéâtre, trois bassins
+lieu: Grande Bibliothèque — Le Commandant, dernière page
+theme abysses
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+au_chargement li_mer3_ev
+entree capitaine_epave 13 16 haut
+sortie 12 17 livres_capitaine_epave capitaine_salon
+sortie 13 17 livres_capitaine_epave capitaine_salon
+examiner 7 8 li_feuille_13_ev
+examiner 13 6 li_ranger_1_ev
+panneau 18 8 li_fauteuil
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,,,,~~~~~~~~~~~~,aaa,~~
+~~,,,,,~~~~~~~~~~~~r,,,,~~
+~~,a,,,~~~~~~~~~~~~,,,,,~~
+~~,,,,,~~~~~~~~~~~~,~~~,~~
+~~,,,,,~~~~~,,,~~~~~~~~~~~
+~~a,,,,~~~~~,},~~~~,~~~,~~
+~,,,,.,,,~~~,,,~~,,,,,,,~~
+~,,,..,{,~~~~~,~~,n,,,,,~~
+~,,fff,,,~~~~,,~~,,,~,,,~~
+~,,,,,,r,~~~~r:~~~~~~~,,~~
+~,.,,,r,,~~~~,:~~,~~~,,.~~
+~,,,rr,aaa,aaa::r,,,,,,a~~
+~,,,,,a,aa,aa:::,,,ff.,,~~
+~,,,,,,,a,,,,::,,,,,f,,,~~
+~r,,,,,,,,,,,::,.,,,,,,,~~
+~,a,,,.,,,~~=::,,,,,,,,,~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 3 — Le Géant, dernière page : 14. Le Géant, dernière page
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Géant, dernière page ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; jardin, ruines
+lieu: Grande Bibliothèque — Le Géant, dernière page
+theme geant
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+au_chargement li_geant3_ev
+entree geant_bureau 13 16 haut
+sortie 12 17 livres_geant_bureau geant_poche
+sortie 13 17 livres_geant_bureau geant_poche
+examiner 7 8 li_feuille_23_ev
+examiner 13 6 li_ranger_2_ev
+panneau 18 8 li_cles
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,aa,,r,,~
+~~~~~~~~~~~~~~,,.,,,,,,,,~
+~~~~~~~~~~~~,,,,,~~~~~,,a~
+~~~~~~~~~~~,,},~~~~~~~~~~~
+~.,afa,,,afa,,,,,,,,,~~~~~
+~,,faf,{,faf,,,rr,Z,rr,,~~
+~~~,,,,,,,,,,,,,,,,,,r,,,~
+~~~~~,,v,A,,.,,:,,v,~~~~,~
+~~~~~~,,,,,,,,,:,,,,~~~~~~
+~~~~~~~A,faf,,::rr,,rr~~~~
+~~~~~~~~,afa,,:~~~~~,,,,~~
+~~~~~~~~~,,,,::~~~~~~~,,,~
+~~~~~~~~~~,,,:~~~~~~~~~~,~
+~~~~~~~~~~,~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

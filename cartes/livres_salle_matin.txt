@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 3 — La Salle de lecture du matin : 30. La Salle de lecture du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Salle de lecture du matin ; 13 ; 19
+# sculptée (outils/sculpter.py) : trefle ; damier, étoile
+lieu: Grande Bibliothèque — La Salle de lecture du matin
+theme livres
+teinte 100 93 100
+exterieur
+ambiance poussiere
+au_chargement li_matin_ev
+entree coupole 13 13 haut
+examiner 13 5 li_porte_suivante_ev
+examiner 7 12 li_retour_ev
+pnj octavie P_ANCIENNE 17 9 gauche parler li_octavie_matin
+pnj anselme P_HOMME 9 9 droite parler li_anselme_matin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,,m,m,m,,,,~~,,.l,~~~~
+~~~~,m,m,m,m,Y,,.,,.,,a~~~
+~~~,,,m,m,m,,,,,.,.,,,,~~~
+~~~,,m,m,m,m,m,.,Z,...l~~~
+~~~a,,m,,,,,m,,,,,,,,,,~~~
+~~~~,m,m,,,m,m,.,,,,,.~~~~
+~~~~~,m,,,,,m,,.,,,l,~~~~~
+~~~~~~,,,,,,,,,::,,,~~~~~~
+~~~~~~,<,,,,,,,:,ra~~~~~~~
+~~~~~~,,,,,,,:::,,,~~~~~~~
+~~~~~~~,f,,,,,,,,,,~~~~~~~
+~~~~~~~~,.,,,,,,,,,~~~~~~~
+~~~~~~~~~,,,a,,,,,~~~~~~~~
+~~~~~~~~~~,,,r,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -209,6 +209,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "page_ombre", "Page d'ombre", 159, 49, 20, 16, 144, 2, COUL(40, 34, 70), COUL(240, 200, 90), M_RUEE | M_ORBE, true },
     { "souffleur", "Le Souffleur d'ombre", 1387, 57, 15, 22, 820, 20, COUL(48, 28, 76), COUL(236, 210, 130), M_RUEE | M_ORBE | M_PIQUE, true },
     { "bal_ombre", "Le Bal d'ombre", 2413, 63, 14, 20, 2700, 32, COUL(232, 226, 240), COUL(170, 90, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 4 — Monde 3, la Grande Bibliothèque (v0.46) : formes d'ombre nées de la magie de Nox
+    { "lettre_ombre", "Lettre perdue", 143, 51, 7, 36, 150, 33, COUL(44, 30, 70), COUL(200, 120, 255), M_PIQUE | M_RUEE, true },
+    { "livre_mordant", "Livre mordant", 166, 51, 14, 20, 156, 34, COUL(140, 44, 60), COUL(250, 240, 214), M_RUEE | M_ONDE, true },
+    { "tache_encre", "Tache d'encre", 172, 51, 9, 14, 152, 0, COUL(24, 18, 44), COUL(150, 110, 230), M_ONDE | M_ORBE, true },
+    { "relieur", "Le Relieur d'ombre", 1440, 59, 16, 22, 900, 20, COUL(40, 30, 60), COUL(200, 210, 230), M_RUEE | M_ORBE | M_PIQUE, true },
+    { "rature", "La Grande Rature", 2520, 65, 14, 22, 3000, 35, COUL(20, 14, 34), COUL(180, 100, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -415,6 +421,13 @@ static const Groupe GROUPES[] = {
     { "mq_mix", { "page_ombre", "masque_vide", "danseur_ombre" }, false },
     { "mq_souffleur", { "masque_vide", "souffleur", "masque_vide" }, true },
     { "mq_bal", { "danseur_ombre", "bal_ombre", "danseur_ombre" }, true },
+    // v0.46 : chapitre 4, la Grande Bibliothèque
+    { "li_lettres", { "lettre_ombre", "lettre_ombre", "lettre_ombre" }, false },
+    { "li_livres", { "livre_mordant", "livre_mordant", NULL }, false },
+    { "li_taches", { "tache_encre", "tache_encre", NULL }, false },
+    { "li_mix", { "livre_mordant", "lettre_ombre", "tache_encre" }, false },
+    { "li_relieur", { "livre_mordant", "relieur", "livre_mordant" }, true },
+    { "li_rature", { "lettre_ombre", "rature", "lettre_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -450,6 +463,7 @@ static const ObjetCombat OBJETS[] = {
     { "Fruit de vie", 140, 30, false, false },      // v0.40 : Jungle des Titans
     { "Vivres des nomades", 160, 34, false, false }, // v0.43 : Geôle d'Obsidienne
     { "Chocolat du carnaval", 190, 40, false, false },    // v0.45 : Cité des Masques
+    { "Biscuit de lecture", 210, 44, false, false },      // v0.46 : Grande Bibliothèque
     { "Tarte aux pommes", 170, 36, false, false },    // v0.44 : Moissons d'Or
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
@@ -843,9 +857,9 @@ static u16 eclaircir_c(u16 c)
 static int hauteur_vol(const Ennemi *e)
 {
     int f = e->t->forme;
-    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 ? 18 : 0;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35; }
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
@@ -1132,6 +1146,42 @@ static void dessiner_un_ennemi(Surface *s, int i)
         e_disque(s, x, y - 12, 4, 4, COUL(230, 200, 255));
         break;
     }
+    case 33: { // v0.46 : une lettre qui a perdu son mot (A, E ou K)
+        static const u8 L[3][7] = { { 0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11 }, { 0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x1F }, { 0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11 } };
+        for (int b = 1; b >= 0; b--)
+            for (int j = 0; j < 7; j++)
+                for (int k = 0; k < 5; k++)
+                    if (L[i % 3][j] >> (4 - k) & 1) e_rect(s, x - 13 + k * 5 + b * 2 + ((horloge / 7 + j) % 4 == 0), y - 17 + j * 5 + b * 2, 5, 5, b ? COUL(10, 6, 20) : j < 2 ? c2 : c1);
+        e_disque(s, x - 5, y - 2, 3, 3, COUL(255, 255, 255)); e_disque(s, x + 5, y - 2, 3, 3, COUL(255, 255, 255));
+        e_rect(s, x - 5, y - 2, 2, 2, COUL(20, 10, 40)); e_rect(s, x + 5, y - 2, 2, 2, COUL(20, 10, 40));
+        break;
+    }
+    case 34: { // un livre qui ouvre et ferme la gueule
+        int b = (horloge / 8) % 4, o = b == 0 ? 2 : b == 2 ? 10 : 6;
+        for (int k = 0; k < 2; k++) {
+            int yy = k ? y + 4 + o / 2 : y - 10 - o;
+            e_rect(s, x - 18, yy, 36, 10, c1); e_rect(s, x - 18, k ? yy + 8 : yy, 36, 2, COUL(246, 200, 96));
+            e_rect(s, x - 15, k ? yy - 3 : yy + 9, 32, 4, c2);
+            for (int d = 0; d < 6; d++) e_rect(s, x - 14 + d * 5, k ? yy - 6 : yy + 12, 3, 3, COUL(255, 255, 255));
+        }
+        e_rect(s, x - 20, y - 10 - o, 4, 24 + o * 3 / 2, COUL(90, 24, 40));      // le dos du livre
+        e_disque(s, x + 2, y - 5 - o, 4, 3, COUL(255, 230, 120)); e_rect(s, x + 2, y - 6 - o, 2, 3, COUL(30, 10, 30));
+        e_rect(s, x + 4, y + 2, 12, 2, COUL(230, 60, 80));                       // le marque-page, comme une langue
+        break;
+    }
+    case 35: { // la Grande Rature : mille traits, deux yeux
+        int v = horloge / (e->rage ? 4 : 8);
+        for (int k = 0; k < 34; k++) {
+            int l = 12 + (k * 37 % 17) + (k > 8 && k < 26 ? 9 : 0), dx = ((k * 53 + v) % 9) - 4, dy = ((k * 29 + v) % 5) - 2;
+            e_rect(s, x - l + dx, y - 34 + k * 2 + dy / 2, l * 2, 2, k % 5 == 3 ? c2 : k % 3 ? c1 : COUL(52, 34, 84));
+        }
+        for (int c = -1; c <= 1; c += 2)
+            for (int k = 0; k < 12; k++) e_rect(s, x + c * (24 + k * 2) - 4, y - 14 + k * 2 + ((v + k) % 3) - (c > 0 ? 8 : 0), 9, 2, k % 4 == 2 ? c2 : c1);   // les bras
+        e_rect(s, x - 14, y - 20, 11, 5, COUL(255, 246, 220)); e_rect(s, x + 4, y - 20, 11, 5, COUL(255, 246, 220));
+        e_rect(s, x - 9, y - 20, 4, 5, COUL(130, 30, 180)); e_rect(s, x + 6, y - 20, 4, 5, COUL(130, 30, 180));
+        for (int k = 0; k < 5; k++) e_rect(s, x - 12 + k * 5, y - 7 + (k + v) % 2 * 2, 5, 2, COUL(255, 246, 220));   // une bouche barrée
+        break;
+    }
     case 30:   // v0.45 : un masque sans personne dessous
         e_disque(s, x, y, 13, 14, c1);
         e_rect(s, x - 14, y - 9, 28, 5, c1);
@@ -1176,7 +1226,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
                   : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
                   : f == 17 ? -5 : f == 18 ? -8 : f == 20 ? 11 : f == 21 ? 6 : f == 22 ? 14 : f == 23 ? -1
-                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : f == 30 ? 2 : f == 31 ? 18 : f == 32 ? 8 : 2);
+                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : f == 30 ? 2 : f == 31 ? 18 : f == 32 ? 8 : f == 33 ? 2 : f == 34 ? 14 : f == 35 ? 6 : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : f == 18 ? x - 12 : f == 20 ? x - 2 : f == 21 ? x - 18
              : f == 24 ? x - 13 : f == 26 ? x - 3 : f == 27 ? x - 4 : x;
     u16 oeil = e->rage ? COUL(255, 70, 70) : COUL(255, 230, 120);
@@ -1983,7 +2033,7 @@ static void tour_suivant(void)
         distribuer_recompenses();
         phase = P_FIN_VICTOIRE;
         t = 0;
-        musique(MOD_MUS_VICTOIRE);
+        musique(MUS_VICTOIRE);
         annoncer("Victoire !", COUL(250, 220, 90), 30000);
         Surface *s = &ecran_bas;
         dessiner_bas(NULL);
@@ -2303,7 +2353,7 @@ int combat_apparence(const char *groupe)
         if (strcmp(GROUPES[i].id, groupe)) continue;
         if (GROUPES[i].boss) return S16_BOSS;
         int f = type_ennemi(GROUPES[i].membres[0])->forme;
-        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30) return S16_AILE;
+        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33) return S16_AILE;
         if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
         if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23 || f == 28) return S16_ARMURE;
         return S16_OMBRE;

@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 3 — Le Jardin de lecture : 19. Le Jardin de lecture
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Jardin de lecture ; 13 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; étang, damier
+lieu: Grande Bibliothèque — Le Jardin de lecture
+theme livres
+teinte 97 100 100
+exterieur
+ambiance poussiere
+au_chargement li_jardin_ev
+entree salle_index 24 10 gauche
+sortie 25 9 livres_salle_index jardin_lecture
+sortie 25 10 livres_salle_index jardin_lecture
+source lisr2 13 8 li_lisr2_ev li_lisr2_fini
+coffre li_c_jardin 6 11 li_coffre Biscuit de lecture
+panneau 18 8 li_banc
+si_pas sv_noam_leo souvenir noam_leo 4 13
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~,,~~~~~~
+~~~~~~~~~~~~~~~~,,,,,~~~~~
+~~~~,m,m,~~~~~,,f...,,~~~~
+~~~,m,m,m,m~~,.,f,,,.,~~~~
+~~~,,m,m,m,~~,,,......~~~~
+~~~,m,m,m,m,m,r,.,,f.,~~~~
+~~~,,m,m,m,m,,,,,,,,,,~,~~
+~~~,m,m,~~m,,{,,::Z,,~~,,~
+~~~~,m,m~~,m,,,,~:::,~~,,,
+~~~~,,,,~~,,,aaa~,::.,~:::
+~~~,,,c,,,,aa,,,aa:::::::~
+~~,,,,,,,,a,,~~~,,a,,,,,,~
+~~,,,,,.,aa,~~~~~,aa,,,~~~
+~~,,,,,,,a,~~~~~~~,,,,,~~~
+~~~,,a,,,aa,~~~~~,,,,,r~~~
+~~~~,,,,,,a,~~~~,,,,,,~~~~
+~~~~~~,,,,~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

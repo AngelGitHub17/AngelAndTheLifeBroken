@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 3 — Le Bureau des prêts : 3. Le Bureau des prêts
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Bureau des prêts ; 12 ; 15
+# sculptée (outils/sculpter.py) : peigne ; haies, bosquet
+lieu: Grande Bibliothèque — Le Bureau des prêts
+theme livres
+teinte 100 100 100
+ambiance poussiere
+au_chargement li_prets_ev
+entree grand_hall 1 8 droite
+sortie 0 7 livres_grand_hall bureau_prets
+sortie 0 8 livres_grand_hall bureau_prets
+entree scriptorium 12 1 bas
+sortie 11 0 livres_scriptorium bureau_prets
+sortie 12 0 livres_scriptorium bureau_prets
+si li_carte tuile 11 1 =
+si li_carte tuile 11 2 =
+si li_carte tuile 12 1 =
+si li_carte tuile 12 2 =
+pnj octavie P_ANCIENNE 12 6 bas evenement li_octavie_ev
+panneau 7 6 li_retours
+
+== grille
+###########mm###########
+#mml###Am##~~##m###mmmm#
+#mmm###mmmm~~##m###mmmm#
+#mmA###mmmmmmm#m###mmmm#
+#mmm###mmmmmmmmm###mmmm#
+###l##mmmmmmmmmm###mmmm#
+###mmmmAmmmmmmmm###mmmm#
+mmmmammmmm}}m}}m###maml#
+mmmmmmmmmmmmmmmm###mmmm#
+###maaaaaaaammam###mAmm#
+###mmmmmmmmmmmmm###Ammm#
+#mmmammaaaaaaaamAmmmAmm#
+#mmmmmmmmmmmmmmmmammmAm#
+#mmmaaaaaaaammammmmmAmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+########################

@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 3 — La Réserve interdite : 27. La Réserve interdite
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Réserve interdite ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grande Bibliothèque — La Réserve interdite
+theme livres
+teinte 93 100 99
+ambiance poussiere
+au_chargement li_reserve_ev
+entree salle_encres 1 9 droite
+sortie 0 8 livres_salle_encres reserve_interdite
+sortie 0 9 livres_salle_encres reserve_interdite
+oeil 7 3 96 B-
+oeil 11 14 96 H-
+oeil 15 3 96 B-
+oeil 19 14 90 H-G-
+examiner 24 8 li_encre_ev
+
+== grille
+############################
+############################
+##mmmmmmmmmmm#mmmmmmmmmmmm##
+##mAmmm?mmmmm#m?mmmmmmmmmA##
+##mmm#mmmmmAm#mmmmmAm#mmmm##
+##mmm#mmmmmmm#mmmmmmm#mmmm##
+##mmm#mmm#mmm#mmm#mmm#mmmm##
+##mmmmmmm#mmmmmmm#mmm#mmmm##
+mmmmmmmmm#mmmmmmm#mmmmmm{m##
+mmmmmmmmm#mmmmmmm#mmmmmmmm##
+##mmmmmmm#mmmmmmm#mmm#mmmm##
+##mmm#mmm#mmm#mmm#mmm#mmmm##
+##mmm#mmmmmmm#mmmmmmm#mmmm##
+##mAm#mmmmmmm#mAmmmmm#mmmm##
+##mmmmmmmmm?m#mmmmm?mmmmmm##
+##mmmmmmmmmmm#mmmmmmmmmmmm##
+############################
+############################

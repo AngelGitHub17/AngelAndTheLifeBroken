@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_"}
 
 
 # ---------------------------------------------------------------------------
@@ -6515,7 +6515,255 @@ NOMS += ["MQ_" + n for n in ("PAVE_1 PAVE_2 CONFETTIS TAPIS PONT PONT_V PONT_LH 
 NOMS += ["MQ_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET')}
+# ---------------------------------------------------------------------------
+# v0.46 : la Grande Bibliothèque (chapitre 4, monde 3) : murs de livres, tapis verts, pages dans le vide
+# ---------------------------------------------------------------------------
+BI_DOS = (("rouge", 3), ("bleu", 3), ("feuille", 3), ("or", 2), ("violet", 3), ("canyon", 2), ("creme", 2))
+
+
+def bi_parquet(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            r = y // 4; dec = (r * 5 + graine * 3) % 16
+            joint = y % 4 == 3 or (x + dec) % 16 == 15
+            t.met(x, y, "bois", 2 if joint else 4 if (x * 7 + r * 11 + graine) % 13 else 3)
+    return t
+
+
+def bi_dalle(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            a = (x // 8 + y // 8) % 2
+            t.met(x, y, "marbre" if a else "creme", (2 if a else 3) - (x % 8 == 7 or y % 8 == 7) - ((x * 5 + y * 3 + graine * 7) % 29 == 0))
+    return t
+
+
+def bi_pages(fond):
+    t = fond.copie()
+    for (x, y, k) in ((2, 3, 0), (9, 8, 1)):
+        t.rect(x, y, x + 4, y + 5, "creme", 5); t.rect(x + 1 + k, y + 5, x + 5, y + 5, "creme", 2); t.met(x, y, "creme", 3)
+        for j in (1, 3): t.rect(x + 1, y + j, x + 3, y + j, "bois", 3)
+    return t
+
+
+def bi_tapis():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            los = abs(x % 16 - 7.5) + abs(y % 16 - 7.5)
+            if 5 < los < 6.2: t.met(x, y, "or", 2)
+            else: t.met(x, y, "feuille", 2 if los < 3 or (x + y * 3) % 7 == 0 else 1)
+    return t
+
+
+def bi_vide(graine):
+    """Le vide entre les étages : très loin en bas, des rayons, et des pages qui volent."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "violet", 0 if (y // 4 + graine) % 2 or x % 5 == 4 else 1)
+    if graine:
+        for (x, y) in ((4, 5), (11, 11)): t.rect(x, y, x + 2, y + 1, "creme", 2); t.met(x + 2, y, "creme", 3)
+    return t
+
+
+def bi_bord():
+    t = bi_vide(0)
+    t.rect(0, 0, 15, 0, "or", 2); t.rect(0, 1, 15, 1, "bois", 1)
+    x = 0
+    for k, w in enumerate((3, 2, 3, 2, 3, 3)):
+        c, n = BI_DOS[(k * 3) % 7]
+        t.rect(x, 2, x + w - 1, 8, c, max(1, n - 1)); t.rect(x, 2, x, 8, c, n); x += w
+    t.rect(0, 9, 15, 9, "bois", 0)
+    return t
+
+
+def bi_pont():
+    """Une passerelle de papier : de grandes pages cousues bout à bout."""
+    t = bi_vide(0)
+    t.rect(0, 3, 15, 12, "creme", 4)
+    for y in (5, 7, 9): t.rect(2, y, 6, y, "bois", 3); t.rect(9, y, 13, y, "bois", 3)
+    t.rect(0, 2, 15, 2, "creme", 5); t.rect(0, 12, 15, 13, "creme", 1); t.rect(7, 3, 8, 12, "creme", 2)
+    return t
+
+
+def bi_ombre(t, x0, x1): t.rect(x0, 15, x1, 15, "bois", 0)
+
+
+def bi_pile(fond, haut):
+    """Des livres empilés, plus ou moins droits."""
+    t = fond.copie(); bi_ombre(t, 2, 13); y = 14
+    for k in range(6 if haut else 3):
+        c, n = BI_DOS[(k * 2 + haut) % 7]; d = (0, 1, -1, 1, 0, -1)[k]
+        x0, x1 = 3 + d - (k == 0), 12 + d - (k > 3)
+        t.rect(x0, y - 1, x1, y, c, n); t.rect(x0, y - 1, x1, y - 1, c, n + 1); t.met(x1, y, "creme", 4); t.rect(x0 + 2, y, x0 + 3, y, "or", 3); y -= 2 + (k % 2 and haut and 1)
+    return t
+
+
+def bi_globe(fond):
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(7, 11, 8, 14, "bois", 3); t.rect(4, 14, 11, 14, "bois", 4)
+    for y in range(1, 12):
+        for x in range(2, 14):
+            d = ((x - 7.5) ** 2 + (y - 6) ** 2) ** .5
+            if d < 5: t.met(x, y, "feuille" if (x * 3 + y * 5) % 11 < 4 and 3 < y < 9 else "bleu", 4 if x + y < 12 else 3)
+            elif d < 5.9 and x < 9: t.met(x, y, "or", 3)
+    return t
+
+
+def bi_lampe(fond):
+    t = fond.copie(); bi_ombre(t, 4, 11)
+    t.rect(5, 13, 10, 14, "or", 2); t.rect(7, 6, 8, 13, "or", 3)
+    for y in range(1, 7): t.rect(6 - y // 2, y, 9 + y // 2, y, "feuille", 4 if y < 3 else 3)
+    t.rect(3, 7, 12, 7, "flamme", 3); t.rect(5, 8, 10, 8, "flamme", 2)
+    return t
+
+
+def bi_echelle(fond):
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(3, 0, 4, 15, "bois", 4); t.rect(11, 0, 12, 15, "bois", 2)
+    for y in range(1, 15, 3): t.rect(4, y, 11, y, "bois", 5); t.rect(4, y + 1, 11, y + 1, "bois", 1)
+    return t
+
+
+def bi_pupitre(fond):
+    """Un lutrin et son livre ouvert."""
+    t = fond.copie(); bi_ombre(t, 4, 11)
+    t.rect(7, 9, 8, 13, "bois", 2); t.rect(5, 13, 10, 14, "bois", 3)
+    t.rect(1, 3, 14, 9, "bois", 2); t.rect(2, 2, 7, 8, "creme", 5); t.rect(8, 2, 13, 8, "creme", 4); t.rect(7, 2, 8, 8, "creme", 2)
+    for y in (4, 6): t.rect(3, y, 5, y, "bois", 3); t.rect(10, y, 12, y, "bois", 3)
+    return t
+
+
+def bi_bureau(fond):
+    t = fond.copie(); bi_ombre(t, 0, 15)
+    t.rect(0, 6, 15, 9, "bois", 4); t.rect(0, 6, 15, 6, "bois", 5); t.rect(0, 10, 15, 14, "bois", 2); t.rect(2, 11, 6, 13, "bois", 3); t.rect(9, 11, 13, 13, "bois", 3)
+    t.rect(2, 4, 6, 7, "creme", 5); t.rect(3, 5, 5, 5, "bois", 3); t.rect(10, 5, 12, 7, "bleu", 2); t.met(12, 3, "creme", 5); t.met(11, 4, "creme", 5); t.met(13, 2, "creme", 5)
+    return t
+
+
+def bi_buste(fond):
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(4, 10, 11, 14, "marbre", 2); t.rect(4, 10, 11, 10, "marbre", 4); t.rect(11, 11, 11, 14, "marbre", 0)
+    t.rect(4, 7, 11, 9, "creme", 3); t.rect(6, 1, 9, 7, "creme", 4); t.rect(9, 2, 9, 7, "creme", 2); t.met(7, 4, "bois", 1); t.met(9, 4, "bois", 1); t.rect(6, 0, 9, 1, "creme", 2)
+    return t
+
+
+def bi_colonne(fond):
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(4, 2, 11, 13, "bois", 3); t.rect(4, 2, 5, 13, "bois", 5); t.rect(10, 2, 11, 13, "bois", 1); t.rect(7, 2, 7, 13, "bois", 2)
+    t.rect(3, 0, 12, 2, "or", 2); t.rect(3, 13, 12, 14, "or", 2); t.rect(3, 0, 12, 0, "or", 4)
+    return t
+
+
+def bi_vitrine(fond):
+    t = fond.copie(); bi_ombre(t, 1, 14)
+    t.rect(1, 9, 14, 14, "bois", 2); t.rect(1, 2, 14, 9, "bois", 4); t.rect(2, 3, 13, 8, "bleu", 1); t.rect(4, 5, 11, 7, "creme", 4); t.rect(7, 5, 8, 7, "creme", 2)
+    for k in range(4): t.met(3 + k, 6 - k, "creme", 5)
+    t.rect(6, 11, 9, 12, "or", 3)
+    return t
+
+
+def bi_fauteuil(fond):
+    t = fond.copie(); bi_ombre(t, 2, 13)
+    t.rect(3, 1, 12, 9, "rouge", 3); t.rect(3, 1, 12, 1, "rouge", 5); t.rect(3, 1, 3, 9, "rouge", 4)
+    t.rect(1, 6, 4, 13, "rouge", 2); t.rect(11, 6, 14, 13, "rouge", 2); t.rect(1, 6, 4, 6, "rouge", 4); t.rect(11, 6, 14, 6, "rouge", 4)
+    t.rect(5, 9, 10, 12, "rouge", 4); t.rect(5, 13, 10, 13, "rouge", 1); t.rect(2, 14, 3, 14, "bois", 1); t.rect(12, 14, 13, 14, "bois", 1)
+    for (x, y) in ((5, 4), (8, 4), (10, 4), (6, 7), (9, 7)): t.met(x, y, "or", 3)
+    return t
+
+
+def bi_panneau(fond):
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(7, 9, 8, 14, "or", 2); t.rect(5, 14, 10, 14, "or", 3); t.rect(2, 2, 13, 9, "bois", 1); t.rect(3, 3, 12, 8, "creme", 5)
+    for y in (4, 6): t.rect(4, y, 11, y, "bois", 2)
+    return t
+
+
+def bi_livre(fond):
+    """Un livre plus haut qu'un homme, ouvert : on peut y entrer."""
+    t = fond.copie(); bi_ombre(t, 0, 15)
+    t.rect(0, 1, 15, 14, "rouge", 2); t.rect(0, 1, 15, 1, "or", 3); t.rect(0, 14, 15, 14, "or", 2)
+    t.rect(1, 2, 7, 13, "creme", 5); t.rect(8, 2, 14, 13, "creme", 4); t.rect(7, 2, 8, 13, "creme", 1)
+    for y in (4, 6, 8, 10): t.rect(2, y, 5, y, "bois", 3)
+    for y in range(4, 11):
+        w = 2 - abs(y - 7) // 2
+        t.rect(11 - w, y, 11 + w, y, "flamme", 3)
+    t.met(11, 7, "creme", 5)
+    return t
+
+
+def bi_chouette(fond):
+    """Une chouette de pierre : la gardienne du silence."""
+    t = fond.copie(); bi_ombre(t, 3, 12)
+    t.rect(4, 12, 11, 14, "marbre", 1); t.rect(4, 12, 11, 12, "marbre", 3)
+    for y in range(1, 12):
+        w = 4 if 2 < y < 10 else 3
+        t.rect(8 - w, y, 7 + w, y, "marbre", 2)
+        t.rect(8 - w, y, 8 - w, y, "marbre", 4)
+    t.met(4, 0, "marbre", 3); t.met(11, 0, "marbre", 3)
+    for x in (5, 9): t.rect(x, 3, x + 2, 5, "or", 3); t.met(x + 1, 4, "noir", 0)
+    t.rect(7, 6, 8, 6, "or", 2)
+    for (x, y) in ((6, 8), (9, 8), (7, 10), (10, 9)): t.met(x, y, "marbre", 0)
+    return t
+
+
+def bi_regard(fond):
+    t = fond.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 2 == 0: t.met(x, y, "flamme", 2 if (x + y) % 4 else 1)
+    return t
+
+
+def bi_mur_face(k):
+    """Une étagère pleine : deux rangées de dos de livres ; l'une des trois a une échelle, l'autre un trou."""
+    t = Tuile()
+    t.rect(0, 0, 15, 15, "bois", 0)
+    for r, y0 in enumerate((1, 8)):
+        x = 0; i = k * 5 + r * 3
+        while x < 16:
+            w = (2, 3, 2, 2, 3, 1)[i % 6]; c, n = BI_DOS[(i * 3 + r) % 7]; h = (0, 1, 0, 0, 1, 2)[(i * 5) % 6]
+            if not (k == 2 and r == 0 and 5 <= x <= 9):
+                t.rect(x, y0 + h, min(15, x + w - 1), y0 + 5, c, n - 1); t.rect(x, y0 + h, x, y0 + 5, c, n)
+                if w > 1: t.met(x + w - 1 if x + w < 16 else 15, y0 + h + 1, "or", 2)
+            x += w; i += 1
+        t.rect(0, y0 + 6, 15, y0 + 6, "bois", 4)
+    t.rect(0, 0, 15, 0, "bois", 4); t.rect(0, 15, 15, 15, "bois", 0)
+    if k == 2: t.rect(6, 4, 9, 6, "creme", 3); t.rect(6, 4, 9, 4, "creme", 5)
+    return t
+
+
+def bi_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "violet", 0)
+    t.rect(0, 7, 15, 7, "bois", 0); t.rect(0, 15, 15, 15, "bois", 0)
+    return t
+
+
+BI_DALLE = ("PILE", "PETITE_PILE", "GLOBE", "LAMPE", "ECHELLE", "PUPITRE", "BUREAU", "BUSTE", "COLONNE", "VITRINE", "FAUTEUIL", "PANNEAU", "LIVRE", "VIOLET")
+
+
+def tuiles_livres(tuiles):
+    S, P = bi_dalle(0), bi_parquet(0)
+    tuiles.update({"BI_SOL_1": S, "BI_SOL_2": bi_dalle(1), "BI_PAGES": bi_pages(S), "BI_TAPIS": bi_tapis(), "BI_PARQUET": P, "BI_VIDE_1": bi_vide(0), "BI_VIDE_2": bi_vide(1),
+                   "BI_BORD": bi_bord(), "BI_PONT": bi_pont(), "BI_MUR_1": bi_mur_face(0), "BI_MUR_2": bi_mur_face(1), "BI_MUR_3": bi_mur_face(2), "BI_MUR_DESSUS": bi_mur_dessus(),
+                   "BI_CHOUETTE": bi_chouette(P), "BI_REGARD": bi_regard(P), "BI_PAGES_M": bi_pages(P), "BI_VIOLET": sur_sol(tuiles["D_VIOLET"], d_sol(0), S)})
+    for n, f in (("PILE", lambda b: bi_pile(b, True)), ("PETITE_PILE", lambda b: bi_pile(b, False)), ("GLOBE", bi_globe), ("LAMPE", bi_lampe), ("ECHELLE", bi_echelle), ("PUPITRE", bi_pupitre),
+                 ("BUREAU", bi_bureau), ("BUSTE", bi_buste), ("COLONNE", bi_colonne), ("VITRINE", bi_vitrine), ("FAUTEUIL", bi_fauteuil), ("PANNEAU", bi_panneau), ("LIVRE", bi_livre)):
+        tuiles["BI_" + n] = f(S)
+    for n in BI_DALLE: tuiles["BI_%s_M" % n] = sur_sol(tuiles["BI_" + n], S, P)
+    ponts_derives(tuiles, "BI_PONT")
+
+
+NOMS += ["BI_" + n for n in ("SOL_1 SOL_2 PAGES PAGES_M TAPIS PARQUET PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD PILE PETITE_PILE GLOBE LAMPE ECHELLE PUPITRE BUREAU BUSTE "
+                             "COLONNE VITRINE FAUTEUIL PANNEAU LIVRE VIOLET CHOUETTE REGARD MUR_1 MUR_2 MUR_3 MUR_DESSUS").split()] + ["BI_%s_M" % n for n in BI_DALLE]
+NOMS += ["BI_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET')}
 
 
 def main():
@@ -6959,6 +7207,7 @@ def main():
         v = d_vent(sens); r = d_ravin(0); f = p_vide(0)
         tuiles["P_VENT_" + sens] = sur_sol(v, r, f)
     tuiles_masques(tuiles)                       # v0.45 : la Cité des Masques
+    tuiles_livres(tuiles)                        # v0.46 : la Grande Bibliothèque
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

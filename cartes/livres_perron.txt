@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 3 — Le Perron : 1. Le Perron
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Perron ; 13 ; 17
+# sculptée (outils/sculpter.py) : gorge ; cercle de pierres, place ronde
+lieu: Grande Bibliothèque — Le Perron
+theme livres
+teinte 94 94 100
+exterieur
+ambiance poussiere
+au_chargement li_arrivee_ev
+entree grand_hall 13 1 bas
+sortie 12 0 livres_grand_hall perron
+sortie 13 0 livres_grand_hall perron
+entree porte 13 11 haut
+panneau 17 8 li_reglement
+panneau 9 8 li_buste
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~f~~~~~~~~~~
+~~~~~~~~~~~~:,~~~~~~,,,~~~
+~~~~~~~~~~~~:,~~~~rrrr,,,~
+~,~~~~~~~~~,:,~~rr,,,rr,,~
+~,a,~~~~~~,,:~~,r,,,,,r,,~
+~r,,f~~~,,,.:~,r,,,p~~~r,~
+~~,.,,~~,n,f:,,,,<,~~~~~,~
+~~~,,mmm,,,,::,,,,,~~~~~~~
+~~~~mmmmmmm,,:,,,~~~~~~~~~
+~~~~mmmammm,,:,,~~~~~~~~~~
+~~~~~~mmmmm,,,,~~~~~~~~~~~
+~~~~~~~mmm,,,~~~~~~~~~~~~~
+~~~~~~~~m,,.~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

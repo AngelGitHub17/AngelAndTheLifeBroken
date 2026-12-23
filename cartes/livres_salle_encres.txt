@@ -1,0 +1,47 @@
+# Chapitre 4 — Monde 3 — La Salle des encres : 26. La Salle des encres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Salle des encres ; 12 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; cercle de pierres, portique
+lieu: Grande Bibliothèque — La Salle des encres
+theme livres
+teinte 100 100 100
+ambiance poussiere
+au_chargement li_encrier_ev
+entree rayon_saisons 1 9 droite
+sortie 0 8 livres_rayon_saisons salle_encres
+sortie 0 9 livres_rayon_saisons salle_encres
+entree reserve_interdite 22 9 gauche
+sortie 23 8 livres_reserve_interdite salle_encres
+sortie 23 9 livres_reserve_interdite salle_encres
+panneau 4 10 li_encre_bleue
+panneau 9 10 li_encre_noire
+panneau 14 10 li_encre_rouge
+panneau 19 10 li_encre_verte
+enigme 2413 porte 12 2 ok li_encres_ok erreur li_encres_erreur
+si enigme_livres_salle_encres tuile 12 2 O
+panneau 12 7 li_encre_regle
+coffre li_c_encres 12 1 li_coffre Biscuit de lecture
+si enigme_livres_salle_encres tuile 22 8 m
+si enigme_livres_salle_encres tuile 22 9 m
+si enigme_livres_salle_encres tuile 21 8 m
+si enigme_livres_salle_encres tuile 21 9 m
+
+== grille
+########################
+#Ammmlmmmm##c##m###mmmm#
+#mmmmmmmmA##D##mm}#mmmm#
+#mmmmmmmmm##m#mmmmmmmmm#
+#rmmmmmmmmmmmmmmlmmmlmm#
+#mmmmmmrrrrrmmmmmmmmmmm#
+##mmmmrrmmmmmmmmmmmmmm##
+##mmmmrmmmmm<mmmpmmmmm##
+mmmmmrmmmpmmmmmmmm}mm##m
+mmmmmmrmmmmmrmmmmmmmm##m
+##mmWmrmmWmmrmWmlmmWmm##
+###mmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmm####
+####1#mm#2#}m#3#lm#4####
+#lm###mm###mm###mm###mm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmm#}mmmmmmmmmmm#
+########################

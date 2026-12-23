@@ -388,3 +388,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Portraits** : **le Soleil**.
 - **Salle des pas** : Vent, Rose, Flamme, Cygne = dalles **4, 1, 3, 2**.
 - **Épreuves** : Kaël (toits), Noam (jardin), Seth (ruelles sombres), Elior (quai de la brume), Soren (passerelle) ; facultative : Élina (fontaine).
+
+## Chapitre 4 — Monde 3 : la Grande Bibliothèque (v0.46)
+- **Carte de lecteur** : parler à Octavie, à l'est du hall. **Aiguille** : battre le Relieur (scriptorium, puis est).
+- **Le Commandant** : mal de mer, thé et sieste, tempête, rien ne bouge, fauteuil.
+- **Le Géant** : clés perdues, il soulève tout, l'armoire tombe, « ta poche ? », il rit.
+- **Le Bonhomme de neige** : on le fait, il pose sa question, comment lui montrer, la cave, juillet.
+- **Le livre vide** : **l'Or** (Rouge, Or, Vert, Bleu).
+- **Encres** : noire, verte, bleue, rouge = dalles **2, 4, 1, 3**.
+- **La grande porte** : les trois mots, l'aiguille et la dernière goutte d'encre (au fond de la réserve).
+- **Épreuves** : Élina (page du milieu du Commandant), Soren (Géant), Léo (Bonhomme de neige), Seth (galerie), Noam (puits), Kaël (passerelle) ; facultative : Élina (jardin).

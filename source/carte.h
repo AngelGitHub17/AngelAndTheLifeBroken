@@ -29,7 +29,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_CANYON,                     // v0.41 : chapitre 3, monde 6, les Canyons Rouges
        THEME_GEOLE,                      // v0.43 : chapitre 3, la Geôle d'Obsidienne
        THEME_MOISSON,                    // v0.44 : chapitre 4, monde 1, les Moissons d'Or
-       THEME_MASQUES };                  // v0.45 : chapitre 4, monde 2, la Cité des Masques
+       THEME_MASQUES,                    // v0.45 : chapitre 4, monde 2, la Cité des Masques
+       THEME_LIVRES };                   // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;

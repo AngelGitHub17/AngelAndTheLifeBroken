@@ -1,0 +1,46 @@
+# Chapitre 4 — Monde 3 — Le Puits aux lettres : 25. Le Puits aux lettres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Puits aux lettres ; 14 ; 19
+# sculptée (outils/sculpter.py) : galerie ; ruines, couronne
+lieu: Grande Bibliothèque — Le Puits aux lettres
+theme livres
+teinte 100 96 95
+ambiance poussiere
+au_chargement li_puits_ev
+entree galerie_echelles 14 18 haut
+sortie 13 19 livres_galerie_echelles puits_lettres
+sortie 14 19 livres_galerie_echelles puits_lettres
+entree rayon_contes 26 10 gauche
+sortie 27 9 livres_rayon_contes puits_lettres
+sortie 27 10 livres_rayon_contes puits_lettres
+si ombre_liom tuile 26 9 =
+si ombre_liom tuile 25 9 =
+si ombre_liom tuile 26 10 =
+si ombre_liom tuile 25 10 =
+ombre liom 19 7 li_liom_ev li_liom_fini
+si ombre_liom tuile 19 7 ,
+rencontre 8 8 li_lettres
+coffre li_c_puits 7 13 li_coffre Biscuit de lecture
+panneau 13 9 li_puits_bord
+
+== grille
+############################
+#mmmmAAmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmrrmrrrrm#
+#mmmmmmmmmmmmmmmmmmmmmmmmrm#
+#mmmmmmmrmmmmmmmmmmrmmGmmrm#
+#mmmmmm##########mmmmmmmmmm#
+#mmmmmm##########mmmmmmmrrm#
+#mmmmmmmmm#######mmvmmmmmm##
+#mmmmmmmmm#Ammmmmmmmmmmmmm##
+#mmmmmmmmm#lm{mmmmmmmmmmm~~m
+#mmmmmmm###mmmmmm####mmmm~~m
+#mmmmAAA###mmmmmm####Ammmmm#
+#mmAAmmmm####mmm#####lmmmmm#
+#mAmmmmcm####mmm#####mmAlmm#
+#mAmmmmmm####mmm#####mmmmmm#
+#mAmmmGmmmAmmmmmmmmmAmmmmmm#
+#mmmmmmmmmAmmmmmmmmmmmmmmmm#
+#mmmmmmmmmAmmmm##mmmmmmmmmm#
+#mmmmmmmmmmm#mm##mmmrlmmmmm#
+#############mm#############

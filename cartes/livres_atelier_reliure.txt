@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 3 — L'Atelier de reliure : 10. L'Atelier de reliure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: L'Atelier de reliure ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; lampions, éboulis
+lieu: Grande Bibliothèque — L'Atelier de reliure
+theme livres
+teinte 94 100 100
+ambiance poussiere
+au_chargement li_reliure_ev
+entree scriptorium 1 9 droite
+sortie 0 8 livres_scriptorium atelier_reliure
+sortie 0 9 livres_scriptorium atelier_reliure
+si_pas li_relieur_vaincu rencontre 15 8 li_relieur li_apres_relieur
+coffre li_c_reliure 20 11 li_coffre Biscuit de lecture
+
+== grille
+##########################
+#mmmmml###################
+#mAmmmm###################
+#mAmmmmm#mm###############
+#mrmAmmmm}m###############
+###Almmmmmmmmmm###########
+###mmmlmmlmmlmm###########
+###mmmmmmmmmmmmmm#########
+mmmmmmmmmmmmmmmmmmm###mm##
+mmmmmmlmmlmmlmmmmrm###m}m#
+##mmmmmmmmmmmmrmmmmmmmmmm#
+##mmmmmmmm}mmmmmmmrmcmm###
+##mmmmlmmmmmlmmmmmmmmmm###
+##mmmm##mmmmmmmm}mmmmmmmm#
+###}}m##m}m####mmmmmmrmmm#
+###################mmmmmm#
+###################mmmmmm#
+##########################

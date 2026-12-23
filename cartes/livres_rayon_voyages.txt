@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 3 — Le Rayon des Voyages : 4. Le Rayon des Voyages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Rayon des Voyages ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; spirale, couronne
+lieu: Grande Bibliothèque — Le Rayon des Voyages
+theme livres
+teinte 100 100 95
+ambiance poussiere
+au_chargement li_voyages_ev
+entree grand_hall 24 9 gauche
+sortie 25 8 livres_grand_hall rayon_voyages
+sortie 25 9 livres_grand_hall rayon_voyages
+entree galerie_echelles 13 1 bas
+sortie 12 0 livres_galerie_echelles rayon_voyages
+sortie 13 0 livres_galerie_echelles rayon_voyages
+examiner 8 6 li_livre1_ev
+entree livre1 8 7 bas
+panneau 17 6 li_mappemonde
+rencontre 16 12 li_lettres
+
+== grille
+############mm############
+#mmmmmmmAA##mm##mmmmmmmmm#
+#mmmmArmmlmmmmmmmmAAAmmmm#
+#mmm#####mmmmmmmAA####Amm#
+#mmm####mmmmmmmAmm####mAm#
+#mmm###mmmmmmmmAmmm###mAm#
+#mmmmmmmummmmamAmrmpmmm###
+#mmmmmmmmmmmmmmmmmmmmmm###
+#mmmmmmmmmmlamammmmmmmmmmm
+#mmmmmmmmmmmmmmmmmmmmmmmmm
+#mmmmmmmmmammmmammmmmmm###
+#mmmmmmmmmmammmmmmammmmm##
+#mmm###mmammmmammmm###mmm#
+#mmm####mmmlmmmmmm####mmm#
+#mmm#####mmmmmmmmm####mmm#
+#mmmmmmmmmammmmammmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+##########################

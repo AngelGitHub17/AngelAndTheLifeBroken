@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 3 — La Salle du silence : 15. La Salle du silence
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Salle du silence ; 13 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grande Bibliothèque — La Salle du silence
+theme livres
+teinte 100 91 100
+ambiance poussiere
+au_chargement li_silence_ev
+entree rayon_contes 13 16 haut
+sortie 12 17 livres_rayon_contes salle_silence
+sortie 13 17 livres_rayon_contes salle_silence
+entree rayon_droit 24 9 gauche
+sortie 25 8 livres_rayon_droit salle_silence
+sortie 25 9 livres_rayon_droit salle_silence
+entree salle_index 1 9 droite
+sortie 0 8 livres_salle_index salle_silence
+sortie 0 9 livres_salle_index salle_silence
+oeil 12 3 90 B-
+oeil 7 9 100 D-G-
+oeil 18 9 100 G-B-
+panneau 23 7 li_silence_regle
+
+== grille
+##########################
+##########################
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mlmmmmmmmm?mmmmmmmmmmm##
+##mmmmmmm#mmmmmmmmammmml##
+##mmm#mmm#mmmmmm#mmmmmmm##
+##mmm#mmm#mmmlmm#mmm#mmm##
+##mmm#mlm#mmmmmm#mmm#mm<##
+mmmmmmmmmmmmmmmm#mmmmmmmmm
+mmmmmmm?mmmmmmmmmm?mmmmmmm
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mm##mm####mmmmmmmmm#mm##
+##mmmmmmmmmmmmm####mm#mm##
+##mmmmmmmmmmmmmmmmmmm#mm##
+##mlmmmmmmammmmmmmmmmmml##
+##mmmmmmmmmmmmmmmmmmmmmm##
+############mm############
+############mm############

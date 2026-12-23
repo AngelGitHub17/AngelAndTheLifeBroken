@@ -1,0 +1,47 @@
+# Chapitre 4 — Monde 3 — La Salle des index : 18. La Salle des index
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Salle des index ; 13 ; 17
+# sculptée (outils/sculpter.py) : ailes ; bosquet, portique
+lieu: Grande Bibliothèque — La Salle des index
+theme livres
+teinte 100 99 100
+ambiance poussiere
+au_chargement li_index_ev
+entree salle_silence 24 9 gauche
+sortie 25 8 livres_salle_silence salle_index
+sortie 25 9 livres_salle_silence salle_index
+entree jardin_lecture 1 9 droite
+sortie 0 8 livres_jardin_lecture salle_index
+sortie 0 9 livres_jardin_lecture salle_index
+entree passerelle_papier 13 1 bas
+sortie 12 0 livres_passerelle_papier salle_index
+sortie 13 0 livres_passerelle_papier salle_index
+si choix_livide tuile 12 1 =
+si choix_livide tuile 12 2 =
+si choix_livide tuile 13 1 =
+si choix_livide tuile 13 2 =
+panneau 7 6 li_tiroir_rouge
+panneau 11 6 li_tiroir_or
+panneau 15 6 li_tiroir_vert
+panneau 19 6 li_tiroir_bleu
+examiner 13 10 li_index_ev
+
+== grille
+############mm############
+#mmmmmm#####~~#####mmAmmm#
+#mmmmml###mm~~m####lmmlmm#
+#mmmmmm###mmmmmm###rlmmmm#
+#mmmmmm###mmmmmm###mmmmmm#
+#mmmmlmmmlmmmmmmmmmmmmmmm#
+###mmmmWmmmWmmmWmmmWmmm###
+###mmmmmmmmmmmmmmAmmmAm###
+mmmmmmmmmmmmmmmmAmamAmmmmm
+mmmmmm}}mm}mmmmmmmmAmammmm
+##mmmmmmmmmmm}mmmmAmammmm#
+#mmmmlmmmlmmmmmmmamAmammm#
+#mmmmmm}m####mm####mAmmmm#
+#mmmm}mmm####mm####mmmm}m#
+#mmm#}mm####mmm####m}mm###
+#mmm########m}m#######mmm#
+#mmmmmm############mmmmmm#
+##########################

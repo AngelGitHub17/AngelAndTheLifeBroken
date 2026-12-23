@@ -9,6 +9,7 @@
 #include <fat.h>
 #include <sys/stat.h>
 #include "fichiers.h"
+#include "son.h"
 #include "jeu.h"
 
 static int etat;   // 0 : pas encore essayé, 1 : monté, -1 : échec
@@ -131,6 +132,7 @@ char *fichier_lire(const char *chemin, unsigned *taille)
 {
     if (!fichiers_init())
         return NULL;
+    son_avance();
     FILE *f = fopen(chemin, "rb");
     if (!f)
         return NULL;
@@ -155,6 +157,7 @@ bool fichier_lire_morceau(const char *chemin, long decalage, void *dest, unsigne
 {
     if (!fichiers_init())
         return false;
+    son_avance();
     FILE *f = fopen(chemin, "rb");
     if (!f)
         return false;

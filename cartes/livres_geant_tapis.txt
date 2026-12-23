@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 3 — Le Géant, première page : 12. Le Géant, première page
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: Le Géant, première page ; 14 ; 17
+# sculptée (outils/sculpter.py) : anneau ; quinconce, double cercle
+lieu: Grande Bibliothèque — Le Géant, première page
+theme geant
+# (teinte du constructeur)
+exterieur
+ambiance poussiere
+au_chargement li_geant1_ev
+entree geant_bureau 14 1 bas
+sortie 13 0 livres_geant_bureau geant_tapis
+sortie 14 0 livres_geant_bureau geant_tapis
+entree garde 14 16 haut
+sortie 13 17 livres_rayon_contes livre2
+sortie 14 17 livres_rayon_contes livre2
+examiner 7 7 li_feuille_21_ev
+si_pas li_mot_2 pnj miette P_HABITANTE 15 8 bas parler li_miette
+si li_mot_2 pnj miette2 P_HABITANTE 15 8 bas parler li_miette_fin
+rencontre 20 11 li_taches
+teinte 112 104 88
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~r,A,a~~==~~,,,~~~~~~~~
+~~~~,,,,,,,,,,::,,,.f,~~~~~~
+~~~,,,,,,,,.,r::.f..,,,,~~~~
+~~,,,AAAAA,,~~::,,,,,,,,,~~~
+~~,AA,,,,,~~~~::,r,a,r,a,r~~
+~~,A,a,{,~~~~~::,,,,,,,,,,~~
+~~A,,a,,,~~~A,:::a,r,a,r,a,~
+~~A,a,,l~~~~,,,::~~,,,,,,,,~
+~~A,,a,,~~~~~~,::~~,,,,a,r,~
+~~,A,a,a,~~~~~~::,,,,,,,,,,~
+~~~AA,,,,,~~~~~::,,,,,,,,,~~
+~~~~~AAA,,,,,,:::,,,,,,,.~~~
+~~~~~~,,,,,,,,::,,,,,,~~~~~~
+~~~~~~~~A,,,,,::,,A~~~~~~~~~
+~~~~~~~~~~,,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

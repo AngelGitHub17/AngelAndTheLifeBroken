@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 3 — La Galerie des échelles : 8. La Galerie des échelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_livres.py.
+# piece: La Galerie des échelles ; 14 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; alignements, portique
+lieu: Grande Bibliothèque — La Galerie des échelles
+theme livres
+teinte 100 97 94
+ambiance poussiere
+au_chargement li_galerie_ev
+entree rayon_voyages 14 18 haut
+sortie 13 19 livres_rayon_voyages galerie_echelles
+sortie 14 19 livres_rayon_voyages galerie_echelles
+entree puits_lettres 14 1 bas
+sortie 13 0 livres_puits_lettres galerie_echelles
+sortie 14 0 livres_puits_lettres galerie_echelles
+si provoc_lipv tuile 13 1 =
+si provoc_lipv tuile 13 2 =
+si provoc_lipv tuile 14 1 =
+si provoc_lipv tuile 14 2 =
+provoc lipv 13 8 li_lipv_ev li_lipv_fini
+si provoc_lipv tuile 13 8 ,
+rencontre 7 12 li_livres
+panneau 20 9 li_echelle
+
+== grille
+#############mm#############
+#mmmmmmmmmm##~~##mmmmrmmmmm#
+#mmlmmmlmmm##~~##mmmmmmmmmm#
+#mmmmmmmmmm##mmmmGmGmGmGmGm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmGmmmGmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmGmGmGmGmGm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#rmlmmmlmmmmmZmmlmrmmmmmAmm#
+#mmmmmmmmmmmmmmmmmmmpmmmlmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#llmmmmmmmmmmmmmmmmmmmmmrmm#
+######mmmmmmmmmmmmmmmm######
+######mmmmmmmmmmmmmmmm######
+######rmmmmmmmmmmmmmmm######
+#mmmmmmmmmmmmmmmmmmmAmmmmmm#
+#mmmmmmmAmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm#mmmmmmmmmmmmmmm#
+#############mm#############
