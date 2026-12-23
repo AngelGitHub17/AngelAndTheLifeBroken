@@ -1,0 +1,58 @@
+# Chapitre 4 — Monde 5 — Douce-Pluie : 2. Douce-Pluie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Douce-Pluie ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; étoile, damier
+lieu: Monts des Bambous — Douce-Pluie
+theme bambou
+teinte 100 100 100
+ambiance pluie
+au_chargement bb_village_ev
+entree porte 16 22 haut
+sortie 15 23 bambou_porte village
+sortie 16 23 bambou_porte village
+entree lanternier 1 12 droite
+sortie 0 11 bambou_lanternier village
+sortie 0 12 bambou_lanternier village
+entree maison_the 30 12 gauche
+sortie 31 11 bambou_maison_the village
+sortie 31 12 bambou_maison_the village
+entree grand_sentier 16 1 bas
+sortie 15 0 bambou_grand_sentier village
+sortie 16 0 bambou_grand_sentier village
+si bb_papier tuile 15 1 :
+si bb_papier tuile 15 2 :
+si bb_papier tuile 16 1 :
+si bb_papier tuile 16 2 :
+examiner 25 15 bb_borne_ev
+entree borne 24 15 gauche
+pnj osier P_ANCIENNE 15 9 bas parler bb_osier
+pnj ondee P_ENFANT 11 14 droite parler bb_ondee
+pnj planteur P_HOMME 21 10 gauche parler bb_planteur
+panneau 13 7 bb_lanterne_village
+panneau 9 9 bb_carillon
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~~~
+~~~~~~~~~r,,,,,~~,~~~,,,~~~~~~~~
+~~~~~,,,,,,,.,,::,,,,,m,m,m~~~~~
+~~~~,,,,,,,,.,,::,.,,m,m,m,m~~~~
+~~~~.,,,,.,,,,,,,,,,,,~,m,m,~~~~
+~~~,,,,,I,I,,,,f,f,I,I,m,m,m,m~~
+~~~,,,,,,,,,,u,,f,,,,,,,,,m,m,~~
+~~~,,,,,,,,,,,,,,.,,,m,,I,,m,m~~
+~~~~,,,,,z,,,.,,,.,,,,,,,,m,m,,~
+~~~~,,,,,,,,,,,,,,::,,,,,,,,,,,~
+,==~,,,,,,,,,.,,,,::,,,,,,,,,,,,
+,==:::::::::::::::::::::::::::::
+~~~,.,,.,,,,,,,,::.,,,,,::I,,,,~
+~~~,,,I,,,,,,,,,::,TTTT,::,,,,,~
+~~,,l,,,.l,,,,,,::,TTTT,:<,A~~~~
+~~,,,.,,,,,,..,,::,TTTT,,,,,~~~~
+~~,,,.,,I,,,,,,,::,,,ff,,,,r~~~~
+~~~..,n,,,,I,,,,::,,,,,I,,.,,~~~
+~~~~,.,.,,,,,,,,::,,I,,,,,,,~~~~
+~~~~.,,.,,,,,,,,::,,,,r,,,,~~~~~
+~~~~.,,,l,.,,,,,:~~,A~~~,~~~~~~~
+~~~~,,,,,,,,,,~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

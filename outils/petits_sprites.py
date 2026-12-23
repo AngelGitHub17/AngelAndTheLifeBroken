@@ -125,7 +125,26 @@ def wagon(cote):
     return contour(im)
 
 
-bande = Image.new("RGB", (16 * 20, 16), F)
+def flamme(petite, f):
+    """v0.48 : la flamme qu'on porte jusqu'aux lanternes."""
+    im = image(); h = 7 if petite else 13
+    for k in range(h):
+        w = max(0, round((2.6 if petite else 4.6) * math.sin(math.pi * min(1, (k + 1.6) / (h + 1.2)) ** .8)))
+        d = (1 if (k // 3 + f) % 2 else 0) if k > h // 2 else 0
+        for x in range(8 - w, 8 + w + (w > 0)):
+            im.putpixel((max(0, min(15, x + d)), 14 - k), B if abs(x - 8) < w * .28 and k < h * .4 else Y if abs(x - 8) < w * .62 and k < h * .62 else O)
+    return contour(im)
+
+
+def goutte():
+    im = image()
+    for k in range(4): im.putpixel((8 - k // 2, 5 + k), B if k > 1 else H)
+    return im
+
+
+bande = Image.new("RGB", (16 * 25, 16), F)
+for k in range(4): bande.paste(flamme(k >= 2, k % 2), ((20 + k) * 16, 0))
+bande.paste(goutte(), (24 * 16, 0))
 for k in (0, 1): bande.paste(wagon(k), ((18 + k) * 16, 0))
 for k in range(6): bande.paste(masque(k // 2, k % 2), ((12 + k) * 16, 0))
 for k, fn in enumerate((ombre, aile, bete, armure, boss, souvenir)):
@@ -136,4 +155,4 @@ p = Image.new("P", bande.size, 0)
 p.putpalette([v for c in couleurs for v in c] + [0] * (768 - 3 * len(couleurs)))
 p.putdata([couleurs.index(bande.getpixel((x, y))) for y in range(16) for x in range(bande.width)])
 p.save(os.path.join(RACINE, "graphismes", "sprites16.png"))
-print("petits sprites : 20")
+print("petits sprites : 25")

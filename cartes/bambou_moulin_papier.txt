@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 5 — Le Moulin à papier : 12. Le Moulin à papier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Moulin à papier ; 12 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; bosquet, verger
+lieu: Monts des Bambous — Le Moulin à papier
+theme bambou
+teinte 100 94 95
+ambiance poussiere
+au_chargement bb_moulin_ev
+entree terrasses 1 8 droite
+sortie 0 7 bambou_terrasses moulin_papier
+sortie 0 8 bambou_terrasses moulin_papier
+pnj papetiere P_HABITANTE 9 7 droite evenement bb_papetiere_ev
+panneau 13 5 bb_feuilles
+examiner 16 7 bb_registre_ev
+
+== grille
+########################
+#mmlmlmmmlmmmmmmmmmmmmm#
+#mmmmmmlmmmmmmmmmmmmmmm#
+##mmmmmmmmmmmmmzmmzmmzm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmmpmmmpmzmmzmmzm#
+###mmmmmmmmmmmmmmmmmmmm#
+mmmmmmmmmmmmmzmm}mzmmzm#
+mmmmmmmpmmmmamzmmmmmmmm#
+#mmmmmmmmzmamzmammmm}mm#
+#mmmmmmmzmzmzmzmammmpmm#
+#mmmmmmmmammmzmmmmmmmmm#
+#mmmmmmmmmzmzmmmmmmmmmm#
+#lmmmmmmmmmzmzmpmmmmmmm#
+#mmlmlllmmmmmm###lmmmmm#
+########################

@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 5 — Le Grand Sentier : 7. Le Grand Sentier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Grand Sentier ; 15 ; 21
+# sculptée (outils/sculpter.py) : gorge ; étoile, étang
+lieu: Monts des Bambous — Le Grand Sentier
+theme bambou
+teinte 100 98 97
+ambiance pluie
+au_chargement bb_sentier_ev
+entree village 15 20 haut
+sortie 14 21 bambou_village grand_sentier
+sortie 15 21 bambou_village grand_sentier
+entree pavillon_source 1 11 droite
+sortie 0 10 bambou_pavillon_source grand_sentier
+sortie 0 11 bambou_pavillon_source grand_sentier
+entree pont_dormeur 28 11 gauche
+sortie 29 10 bambou_pont_dormeur grand_sentier
+sortie 29 11 bambou_pont_dormeur grand_sentier
+entree foret_noire 15 1 bas
+sortie 14 0 bambou_foret_noire grand_sentier
+sortie 15 0 bambou_foret_noire grand_sentier
+si bb_deux tuile 14 1 :
+si bb_deux tuile 14 2 :
+si bb_deux tuile 15 1 :
+si bb_deux tuile 15 2 :
+rencontre 21 14 bb_ombrelles
+panneau 17 9 bb_carrefour
+
+== grille
+##############,,##############
+##############################
+############f,################
+############,,::,#############
+############,,::,,,aa,########
+################,,,,,aa,######
+###############,,,###,,a,#####
+##############,,,#####,aa,####
+##,###########,S,,,####,a,,,,#
+##,##########,,,,<,###,aa,,,,#
+,,,#########,,,,,,,##,,a,,,,,,
+,::::#####,,,,::::::::::::::::
+###:::##::::::::,,aaa,,,,r,,##
+###,,:::::,,,:::,###,,,#######
+#a,,,l,,,.l,,,::,###,,,#######
+##r,,,.,,.,,,,::,###,,,#######
+###,,,.,.,,,,,::,###,,########
+###...,W,...l,::a##,,,########
+###,,,.,.,,,,,:::##,,#########
+###,,.,,.,,A,,,::,,,,#########
+###########r,,,:##,,##########
+##############,,##############

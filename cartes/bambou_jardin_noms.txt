@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 5 — Le Jardin des noms : 23. Le Jardin des noms
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Jardin des noms ; 14 ; 19
+# sculptée (outils/sculpter.py) : anneau ; double cercle, spirale
+lieu: Monts des Bambous — Le Jardin des noms
+theme bambou
+teinte 100 98 91
+ambiance pluie
+au_chargement bb_noms_ev
+entree observatoire 26 10 gauche
+sortie 27 9 bambou_observatoire jardin_noms
+sortie 27 10 bambou_observatoire jardin_noms
+panneau 10 8 bb_nom_1
+panneau 14 7 bb_nom_2
+panneau 18 9 bb_nom_3
+examiner 14 12 bb_nom_ev
+coffre bb_c_noms 7 12 bb_coffre Gâteau de riz
+
+== grille
+############################
+############,,,a,###########
+########,,,,,,,,,,,,########
+######,,.,,,r,,.,,,,,.######
+#####,,,,,,,,A,,,,,.,.,,####
+####r,,,,,,,,,,,,,,,,,,,,###
+###,A,,,,,,,,,,,,,,AAAAA,,##
+##,,,r,,,,,,,,n,,AA,,,,,A###
+##,a,,,a,,n,,,,,,,,,aaaa,###
+##,,,,,##,,,,,,,r,n,,,,,,,,,
+##,,,la###,,,,,A#,,,,l,,,,:,
+##a,,,,,,####,,,#::::::::::#
+##,,a,,c,####,u,##,aaaaa,,##
+##,,,a,,,,,##,,,##A,,,,,AA##
+###a,,,,a,,,,,,,a,,AAAAA,###
+####,l,,,,,,,,,,,,,,,,,#####
+#####,,,,,,,,,,,,,f.f.######
+#########a,,,r,,,,,,########
+##############,,############
+############################

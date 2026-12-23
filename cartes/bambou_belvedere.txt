@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 5 — Le Belvédère : 29. Le Belvédère
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Belvédère ; 13 ; 17
+# sculptée (outils/sculpter.py) : place ; alignements, lampions
+lieu: Monts des Bambous — Le Belvédère
+theme bambou
+teinte 100 93 100
+ambiance lucioles
+au_chargement bb_belvedere_ev
+entree veille 13 16 haut
+sortie 12 17 bambou_veille belvedere
+sortie 13 17 bambou_veille belvedere
+entree matin 13 1 bas
+sortie 12 0 bambou_porte_matin belvedere
+sortie 13 0 bambou_porte_matin belvedere
+examiner 13 7 bb_lanterne_nom_ev
+si bb_fini tuile 12 1 =
+si bb_fini tuile 13 1 =
+si bb_fini tuile 12 2 =
+si bb_fini tuile 13 2 =
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,~~~~~~~~~~
+~~~~~r~~~,~~~~,,a,~~~~~~~~
+~~~~,,,,,,~,,,,,,,a,a,~~~~
+~~.a,,,,,,.,,,,,,,,,.,,~~~
+~~a,,A,,f,,A,a,,.,,a,A,~~~
+~~~a,a.,..,,,,,,,,,,,,,,~~
+~~~,,,,.,::::o,l,,l,,l,a~~
+~~~A.,,,.,,,:,,,,,,,,,,a~~
+~~,,,,,,,,,,:,,,,,,,,,,~~~
+~~,z,z,z,z,z:a,l,,l,,l,~~~
+~~,,,,,,,,,,:,,,,,,,,,,~~~
+~~~,,,,,,,,,:a,,,,,,,,,,~~
+~~~z,z,z,z,z:,,l,,l,,l,,~~
+~~~~,,,,,,,,:,,,,,,,,,~~~~
+~~~~~~,,A~~~=,,,~~.r,~~~~~
+~~~~~~~~~~~~==~f~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

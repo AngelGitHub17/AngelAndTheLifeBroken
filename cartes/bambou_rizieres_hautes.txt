@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 5 — Les Terrasses hautes : 11. Les Terrasses hautes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Les Terrasses hautes ; 14 ; 19
+# sculptée (outils/sculpter.py) : (forme gardée) ; alignements, lampions
+lieu: Monts des Bambous — Les Terrasses hautes
+theme bambou
+teinte 93 98 100
+ambiance pluie
+au_chargement bb_rizieres_ev
+entree terrasses 14 18 haut
+sortie 13 19 bambou_terrasses rizieres_hautes
+sortie 14 19 bambou_terrasses rizieres_hautes
+entree pavillon_roche 14 1 bas
+sortie 13 0 bambou_pavillon_roche rizieres_hautes
+sortie 14 0 bambou_pavillon_roche rizieres_hautes
+si roc_bbroc tuile 13 1 :
+si roc_bbroc tuile 13 2 :
+si roc_bbroc tuile 14 1 :
+si roc_bbroc tuile 14 2 :
+roc bbroc 14 6 bb_bbroc_ev bb_bbroc_fini
+si roc_bbroc tuile 14 6 ,
+rencontre 19 8 bb_ombrelles
+pnj porteur P_HOMME 9 8 droite parler bb_porteur
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~af,~~~~~~~~~~~~~~~
+~~~~~~~~,aa,,~~,~~~~~~~~~~~~
+~~~~~~~A,,,a,::,.~~~~~~~~~~~
+~~~~~~,.,,,,,::,.,~~~~~~~~~~
+~~~~~~Aaf,f,,::,,,,,,.~~~~~~
+~~~~~,,.f,,,,:v,.nfn,n,n.a~~
+~~~~ar,.,,,,,::,,,,,,,,,,,,~
+~~~a,,,,,,,.r::,,,,,,,,,rr,~
+~~~.a,,,,,,.,l,n,.,,,nrn,.,~
+~~~,,,,,,,f,a,,f,,,,.,,.,,.~
+~~~~,TTTTTT,:::a,.TTTTTT,,A~
+~~~~,TTTTTT,,l::l,TTTTTT,,,~
+~~~~,TTTTTT,,,::,.TTTTTTr.~~
+~~~~~.,,,,.,,,::,,,,a,,,a,~~
+~~~~~,,,,,,,,l::l,.,,.aaa~~~
+~~~~~,f,,,r,,,::,a,,r.~~~~~~
+~~~~~,.,a.,,,,:~~~~~~~~~~~~~
+~~~~~~~,,af,,==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

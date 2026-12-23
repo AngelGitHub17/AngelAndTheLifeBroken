@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 5 — Le Pavillon de la Roche : 13. Le Pavillon de la Roche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pavillon de la Roche ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Monts des Bambous — Le Pavillon de la Roche
+theme bambou
+teinte 100 98 100
+ambiance pluie
+au_chargement bb_roche_ev
+entree rizieres_hautes 14 18 haut
+sortie 13 19 bambou_rizieres_hautes pavillon_roche
+sortie 14 19 bambou_rizieres_hautes pavillon_roche
+flamme bbf2 16 bb_flamme_2_ev
+foyer 9 16
+lanterne 20 6 4
+lanterne 9 9 4
+lanterne 17 10 3
+lanterne 6 5 4
+
+== grille
+############################
+############################
+##AA,.A.rl,,,l.r,,,,%,,,,.##
+##,.,,aa,.,,,,,.,A%%%%%,,.##
+##...,,,,,,....,AA%,,,%%,,##
+##...,u,,%,,,,,,,A,,,AAAAA##
+##.,.,,%A%%%,,.,%Aa,uA,%%,##
+##,,,,%%A,,TTTTmmA,,,A,%,,##
+##,.,,%,A,,TTTTmmA%,.A%%,,##
+##r,mmm,Au,TTTT,,AmmmAA,,.##
+##A.mmm,A,,,%,aa,ummmA,,.A##
+##,.mmm%A,,%%,,.,,mmmA,,.,##
+##A,,.,AA%%%,,AAAAAAAA,,l.##
+##..TTrAA%,,,,..TTTT,A.,Ar##
+##,,TTaA,,,,...,TTTT,A,.Al##
+##,,.A.A,,,.a,..TTTTAAAAA,##
+##a,,AA.A{,,,,,,.a,A,r..A,##
+##.A,A,,A,,,,,,,lA.A.,,,A,##
+#############,,#############
+#############,,#############

@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 5 — Le Jardin de mousse : 6. Le Jardin de mousse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Jardin de mousse ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; quinconce, champ
+lieu: Monts des Bambous — Le Jardin de mousse
+theme bambou
+teinte 100 100 100
+ambiance pluie
+au_chargement bb_mousse_ev
+entree lanternier 13 16 haut
+sortie 12 17 bambou_lanternier jardin_mousse
+sortie 13 17 bambou_lanternier jardin_mousse
+panneau 13 8 bb_rocher
+coffre bb_c_mousse 18 10 bb_coffre Gâteau de riz
+pnj bambin P_ENFANT 8 9 droite parler bb_bambin
+
+== grille
+##########################
+##########################
+##########################
+#####.f....#####,,,,,,####
+####......ff###r,a,r,a,###
+###f.f.....ff,,,,,,,,,,,##
+####.....f..f,,a,r,a,r,a##
+#####.......,,,,,,,,,,,###
+#######,,,::,r,r,a,r,a####
+#######,,,::,,,,,,,,,#####
+####,,,,,,::.,,,,,c,r#####
+###,,,f.f.::,,,,,,,,,,####
+##,,,,..,,:::::,,,,,,,####
+#,,,,,,,,,###::,,,,,A#####
+#,,,aaA,#####::,,a,,######
+##########f,,::,,,########
+############,:############
+############,,############

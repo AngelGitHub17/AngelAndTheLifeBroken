@@ -299,6 +299,16 @@ def morceaux():
     x = m("adieu", 63, 65, "majeur", "I IV I V vi IV V I vi iii IV V I ii V I", ECOLE, souple=.3, salle=(3.0, .45), niveau=.145)
     x.chant("piano", 58, tours=[0]).arpege("piano", "0 2 3 2", 4, 32, -1).nappe("cordes", 22, tours=[0], voix=2)
     x.chant("violon", 58, tours=[1]).chant("cor", 44, -1, tours=[1]).nappe("cordes", 34, tours=[1]).nappe("choeur", 28, tours=[1]).arpege("harpe", "0 2 3 4", 4, 36, tours=[1]).basse("contrebasse", "0:16", 42, tours=[1])
+    # Les Monts des Bambous (v0.48) : cinq notes seulement (1 2 3 5 6), une flûte, une corde pincée, et la pluie
+    x = m("bambous", 66, 62, "majeur", "I I vi vi IV I V V I iii vi IV I V I I",
+          """5:6 6:2 5:4 3 | 2:4 3 5:8 | 6:6 1':2 6:4 5 | 3:12 r:4 | 1':6 6:2 5:4 6 | 5:4 3 2 1 | 2:6 3:2 5:4 6 | 5:12 r:4
+           | 1':4 2' 3':6 2':2 | 1':4 6 5:8 | 6:4 1' 2':6 1':2 | 6:12 r:4 | 5:4 6 1':6 6:2 | 5:4 3 2:8 | 1:4 2 3:4 2 | 1:12 r:4""", souple=.18, salle=(3.0, .42), niveau=.135)
+    x.chant("souffle", 54, 0, tours=[0]).chant("koto", 56, 0, tours=[1]).chant("violonseul", 34, 0, tours=[1]).arpege("koto", "0 . 2 . 3 . 2 .", 2, 40, -1, tours=[0]).arpege("harpe", "0 . 2 3 . 4 3 .", 2, 34, 0, tours=[1])
+    x.nappe("cordes", 20, 0, voix=2).nappe("ouh", 22, 0, tours=[1], voix=2).basse("bassepizz", "0:12 2:4", 44).rythme(bois="....x.......x.x.", taiko="x" + "." * 31).rythme(tours=[1], triangle="........x.......", shaker="x...x...x...x...")
+    # La nuit des lanternes (v0.48) : la mélodie de l'École, celle de l'adieu, mais elle marche de nouveau
+    x = m("lanternes", 84, 65, "majeur", "I IV I V vi IV V I vi iii IV V I ii V I", ECOLE, souple=.14, salle=(3.0, .42), niveau=.145)
+    x.chant("koto", 58, tours=[0]).chant("souffle", 40, tours=[0]).arpege("harpe", "0 2 3 4 3 2 3 2", 2, 36, 0).nappe("cordes", 26, voix=2).basse("bassepizz", "0:8 2:8", 46)
+    x.chant("violon", 56, tours=[1]).chant("cor", 42, -1, tours=[1], tierce="alto", vol2=34).nappe("choeur", 28, tours=[1]).basse("contrebasse", "0:16", 40, tours=[1]).arpege("celesta", "4 . 3 . 5 . 4 .", 2, 26, 0, tours=[1]).rythme(tours=[1], triangle="x.......x.......", taiko="x...............")
     x = m("mystere", 70, 66, "mineur", "i i bII i VI iv V+ i i bII VII i VI iv V+ i",
           """5:12 4:4 | 3:4 1:12 | 2b:8 4:4 6 | 5:16 | 3:8 6:4 5 | 4:12 1:4 | 2:8 7#, | 1:16 | 1':8 7:4 5 | 6:12 4:4 | 4:4 7 2':8 | 1':16 | 6:8 3 | 4:4 6 1':8 | 7#:12 5:4 | 1:16""", souple=.1, salle=(4.0, .6), niveau=.12)
     x.chant("celesta", 46, tours=[0]).chant("clarinette", 38, -1, tours=[0]).chant("ouh", 48, tours=[1]).chant("violonseul", 32, tours=[1]).arpege("harpe", "0 . 2 . 4 . 5 .", 2, 38).nappe("tremolo", 18, 0).nappe("violoncelle", 26, -1, voix=2)

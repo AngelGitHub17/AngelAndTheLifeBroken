@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 5 — La Mer de brume : 27. La Mer de brume
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: La Mer de brume ; 15 ; 21
+# sculptée (outils/sculpter.py) : trefle ; jardin, damier
+lieu: Monts des Bambous — La Mer de brume
+theme bambou
+teinte 100 97 90
+ambiance pluie
+au_chargement bb_mer_ev
+entree pagode 15 17 haut
+si_pas bb_brume_vaincue rencontre 15 9 bb_grande_brume bb_apres_brume
+examiner 14 8 bb_mer_stele_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,,,,,,~~~~~~~~~~,,,~~~~~~
+~~~~,afa,.,afa~~~.,,,,,,,,~~~~
+~~~,,faf,,,faf,ar,,,m,m,m,m~~~
+~~~,,,,,,,,,,,,,.,,m,m,m,m,~~~
+~~~~,,,,,n,,,,n,,,,,m,m,m,m~~~
+~~~~,,,,,,,,,,,,,,:::m,m,m,~~~
+~~~~~faf,,,faf,,,,::m,m,m,m~~~
+~~~~~~fa,,,afa,,,,::,m,m,m~~~~
+~~~~~~~~,,,,,,,:::::m,m,m~~~~~
+~~~~~~~~~,,ra,a::.,,~~~~~~~~~~
+~~~~~~~~~,,a.,A::,,,~~~~~~~~~~
+~~~~~~~~~,,rA,,::,.,~~~~~~~~~~
+~~~~~~~~~a,r,,,::,,,~~~~~~~~~~
+~~~~~~~~~,a,A,,::,,,~~~~~~~~~~
+~~~~~~~~~~~,,,,,,,,~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,a~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

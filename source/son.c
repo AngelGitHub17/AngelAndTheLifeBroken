@@ -168,12 +168,12 @@ void musique_lieu(int theme, const char *nom)
         [THEME_LABO] = MUS_LABO, [THEME_ARCHIPEL] = MUS_CIEL, [THEME_VERRE] = MUS_NUIT, [THEME_ETOILES] = MUS_NEIGE,
         [THEME_GEANT] = MUS_MAISON, [THEME_SEUIL] = MUS_MYSTERE, [THEME_ABYSSES] = MUS_EAU, [THEME_GLACE] = MUS_NEIGE,
         [THEME_ROUAGES] = MUS_LABO, [THEME_LUCIOLES] = MUS_NUIT, [THEME_JUNGLE] = MUS_JUNGLE, [THEME_CANYON] = MUS_DESERT,
-        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE,
+        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE, [THEME_BAMBOU] = MUS_BAMBOUS,
     };
     static const char *const VILLAGES[] = { "village", "auberge", "_maison_", "_camp", "_place", "tentes", "marche", "quartier", "hautefonte", "clairefont",
         "lueurval", "faubourg", "gerbeval", "granges", "taverne", "ville_haute", "ateliers", "artisans", "hutte_", "cabane_", "halle", "infirmerie" };
     int m = theme >= 0 && theme < (int)(sizeof(T) / sizeof(T[0])) ? T[theme] : MUS_VILLAGE;
-    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
+    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_BAMBOU && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
         for (unsigned i = 0; i < sizeof(VILLAGES) / sizeof(VILLAGES[0]); i++)
             if (strstr(nom, VILLAGES[i])) m = MUS_VILLAGE;
     if (!strcmp(nom, "moisson_place_fete") && drapeau("mo_fini")) m = MUS_MOISSONS;
@@ -182,6 +182,11 @@ void musique_lieu(int theme, const char *nom)
         if (!strcmp(nom, "mine_galerie_longue")) m = MUS_MYSTERE;
         if (!strcmp(nom, "mine_eboulis")) m = -1;                                               // le silence
         if (!strcmp(nom, "mine_veillee") || !strcmp(nom, "mine_porte_jour")) m = MUS_TRISTE;
+    }
+    if (theme == THEME_BAMBOU) {                                                                // v0.48
+        if (!strcmp(nom, "bambou_foret_noire") || !strcmp(nom, "bambou_grotte_seche") || !strcmp(nom, "bambou_pagode")) m = MUS_MYSTERE;
+        if (!strcmp(nom, "bambou_mer_brume")) m = drapeau("bb_brume_vaincue") ? MUS_BAMBOUS : MUS_MYSTERE;
+        if (!strcmp(nom, "bambou_veille") || !strcmp(nom, "bambou_belvedere") || !strcmp(nom, "bambou_porte_matin")) m = MUS_LANTERNES;
     }
     if (m != du_lieu) reprise = 0;
     du_lieu = m;
@@ -199,7 +204,7 @@ int musique_cinematique(const char *nom)
         { "sort_interdit", MUS_MYSTERE }, { "lien_mental", MUS_MYSTERE }, { "angel_retour", MUS_ANGEL }, { "oeil_don", MUS_ESPOIR },
         { "nouvel_oeil", MUS_ANGEL }, { "chaos_libere", MUS_ESPOIR }, { "aurore", MUS_ESPOIR }, { "cendrelune_aube", MUS_ESPOIR },
         { "sources_renouveau", MUS_ESPOIR }, { "reflets_retour", MUS_ESPOIR }, { "orages_pluie", MUS_ESPOIR }, { "remparts_egide", MUS_ESPOIR },
-        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE },
+        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE }, { "bambou_voix", MUS_MYSTERE }, { "bambou_rubans", MUS_LANTERNES }, { "bambou_lanternes", MUS_LANTERNES },
         { "epee_livre", MUS_TITRE },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++) if (!strncmp(nom, T[i].debut, strlen(T[i].debut))) return T[i].m;

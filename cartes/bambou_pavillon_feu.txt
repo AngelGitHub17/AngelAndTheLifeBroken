@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 5 — Le Pavillon du Feu : 22. Le Pavillon du Feu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pavillon du Feu ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Monts des Bambous — Le Pavillon du Feu
+theme bambou
+teinte 100 96 96
+ambiance pluie
+au_chargement bb_feu_ev
+entree pont_suspendu 15 18 haut
+sortie 14 19 bambou_pont_suspendu pavillon_feu
+sortie 15 19 bambou_pont_suspendu pavillon_feu
+flamme bbf4 15 bb_flamme_4_ev
+foyer 13 15
+lanterne 3 16 4
+lanterne 6 11 4
+lanterne 17 7 4
+lanterne 26 13 4
+lanterne 6 4 4
+
+== grille
+##############################
+##############################
+##,.a.a,,Aa,.r,a.l,a.,r.AA,.##
+##,.,,,,,,,,,.mmmmm,,.,,,,a,##
+##.,.,u,,,TTTTmmmmm%,,,.A.,,##
+##,,,,,,.aTTTT%%,,,%%,,rA,..##
+##a.TTTTAA,A,,%,,,,,%,,aA.,,##
+##r,TTTTAAAA,%%,,u,,%%,.Al,,##
+##,,TTTTmm.A,,%,,,,,%,,AAAaa##
+##,%%,lAmm.Al,%%,,,TTTTAA.,A##
+##,%,,,,mm,Ar,,%%%ATTTTAAA,.##
+##%%,,u,mm%A..,,,%,,,l.A.,.a##
+##,%,,,,mm,A,l.r,,,,,,rA,,,,##
+##,%%,,,%%,AAr,,A,,,a.,Aa,u,##
+##,,%%%%%,,A,,,.A,mmmmmA,,,,##
+##,,,,AAAAA,,{,lA,mmmmmA..,a##
+##,u,,.,.,.,,,,,,,,A,,,..,aA##
+##,,,,r,a,l..,,,,...a..,a,.,##
+##############,,##############
+##############,,##############

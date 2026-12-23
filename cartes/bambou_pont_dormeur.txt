@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 5 — Le Pont du dormeur : 9. Le Pont du dormeur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pont du dormeur ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; quinconce
+lieu: Monts des Bambous — Le Pont du dormeur
+theme bambou
+teinte 96 96 100
+ambiance pluie
+au_chargement bb_dormeur_ev
+entree grand_sentier 1 10 droite
+sortie 0 9 bambou_grand_sentier pont_dormeur
+sortie 0 10 bambou_grand_sentier pont_dormeur
+entree terrasses 28 10 gauche
+sortie 29 9 bambou_terrasses pont_dormeur
+sortie 29 10 bambou_terrasses pont_dormeur
+examiner 14 9 bb_panda_ev
+si bb_panda tuile 14 9 =
+examiner 15 9 bb_panda_ev
+si bb_panda tuile 15 9 =
+si bb_panda tuile 21 6 Z
+si bb_panda tuile 22 6 V
+si bb_panda panneau 21 6 bb_panda_apres
+rencontre 24 11 bb_carpes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~,,.f,~~~~~
+~~~~~~~,,,,~~~~~~~~,,,,,,~~~~~
+~~~,,,,,,,,,~~~~~~~,,,,,,~~~~~
+~~~r,a,r,a,r~~~~~~~,,,,,,~~~~~
+~~,,,,,,,,,,~~~~~~,,,,,,,~~~~~
+,=,,,r,a,r,,==ZV==,,,,,,:~~==,
+,=,,,,,,,,,,~~~~~,,,,,,,::::=:
+~~,,,a,r,a,r~~~~~.~~,,,,,,,,~~
+~~~~~~,,,,,~~~~~~~~~~~,,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~a,,~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

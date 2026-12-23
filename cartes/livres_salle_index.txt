@@ -24,7 +24,7 @@ panneau 7 6 li_tiroir_rouge
 panneau 11 6 li_tiroir_or
 panneau 15 6 li_tiroir_vert
 panneau 19 6 li_tiroir_bleu
-examiner 13 10 li_index_ev
+examiner 13 10 li_index_livre_ev
 
 == grille
 ############mm############

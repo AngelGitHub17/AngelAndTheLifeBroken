@@ -8,7 +8,7 @@
 
 // Sprites 16x16 de graphismes/sprites16.png
 // v0.42 (outils/petits_sprites.py) : ennemis sur la carte (2 images chacun) et souvenirs
-enum { S16_OMBRE = 0, S16_AILE = 2, S16_BETE = 4, S16_ARMURE = 6, S16_BOSS = 8, S16_SOUVENIR = 10, S16_MASQUE = 12, S16_WAGON = 18 };
+enum { S16_OMBRE = 0, S16_AILE = 2, S16_BETE = 4, S16_ARMURE = 6, S16_BOSS = 8, S16_SOUVENIR = 10, S16_MASQUE = 12, S16_WAGON = 18, S16_FLAMME = 20, S16_GOUTTE = 24 };
 // Sprites 32x32 de graphismes/sprites32.png
 enum { S32_HEROS, S32_ENNEMI };
 

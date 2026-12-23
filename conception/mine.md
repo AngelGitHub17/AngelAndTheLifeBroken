@@ -1,7 +1,8 @@
 # Chapitre 4, monde 4 — Profonde-Veine (v0.47)
 
 **De DidiKaria** : une ville souterraine dans une mine ; Nox désactive le pacte qui rend Xavier immortel ; Xavier meurt en sauvant tout le groupe d'un éboulement, au milieu du chapitre.
-**PROPOSITION** : le nom de la ville, ses habitants, les énigmes, la mise en scène et toutes les paroles.
+**Validé par DidiKaria (23/12/2026)** : la scène de Xavier, ses derniers mots, et Kaël en tête du groupe.
+**PROPOSITION** : le nom de la ville, ses habitants, les énigmes et les autres paroles.
 
 ## L'idée
 L'éclat faisait commencer la journée des mineurs. Devenu violet, il fait commencer la mine toute seule : les pioches creusent sans personne, et le plafond s'affaiblit. Il faut rallumer trois grandes lampes pour atteindre le Cœur. La ville s'éclaire un peu plus à chaque lampe.

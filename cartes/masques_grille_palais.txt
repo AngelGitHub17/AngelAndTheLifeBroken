@@ -18,7 +18,7 @@ si mq_palais_ouvert tuile 13 1 =
 si mq_palais_ouvert tuile 13 2 =
 si mq_palais_ouvert tuile 14 1 =
 si mq_palais_ouvert tuile 14 2 =
-examiner 17 7 mq_grille_ev
+examiner 17 7 mq_registre_ev
 rencontre 8 13 mq_mix
 
 == grille

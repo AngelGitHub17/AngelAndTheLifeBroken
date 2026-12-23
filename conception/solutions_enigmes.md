@@ -408,3 +408,16 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Canaris** : le faux est **le gris**.
 - **Grandes lampes** : Cristaux, Fonderie (elle ouvre le quai de l'est au triage), Veine d'or.
 - **Épreuves** : Soren (étais), Elior (Vieille Ville), Kaël (Puits du Vertige).
+
+## Chapitre 4 — Monde 5 : les Monts des Bambous (v0.48)
+- **Lanterne de papier** : parler à Maître Filigrane (ouest du village) ; le sentier du nord s'ouvre.
+- **Pont du dormeur** : aller voir le panda, puis demander des pousses tièdes à Dame Théière (est du village).
+- **Pavillons** : une solution possible, les lanternes sont données par leur position (colonne, ligne).
+  - Le Pavillon de la Source (flamme : 17 pas) : foyer (21, 13) ; (21, 3) depuis le foyer, 10 pas ; (4, 5) depuis (21, 3), 14 pas ; (17, 8) depuis (4, 5), 10 pas
+  - Le Pavillon de la Roche (flamme : 16 pas) : foyer (9, 16) ; (17, 10) depuis le foyer, 12 pas ; (20, 6) depuis (17, 10), 2 pas ; (6, 5) depuis (17, 10), 13 pas ; (9, 9) depuis (6, 5), 5 pas
+  - Le Pavillon de l'Ombre (flamme : 15 pas) : foyer (19, 16) ; (24, 9) depuis le foyer, 10 pas ; (16, 6) depuis (24, 9), 9 pas ; (4, 11) depuis (16, 6), 12 pas ; (5, 4) depuis (4, 11), 2 pas
+  - Le Pavillon du Feu (flamme : 15 pas) : foyer (13, 15) ; (3, 16) depuis le foyer, 9 pas ; (6, 11) depuis (3, 16), 6 pas ; (6, 4) depuis (6, 11), 11 pas ; (17, 7) depuis (6, 4), 9 pas ; (26, 13) depuis le foyer, 12 pas
+  - Le Pavillon du Seuil (flamme : 14 pas) : foyer (20, 17) ; (22, 12) depuis le foyer, 11 pas ; (22, 5) depuis (22, 12), 2 pas ; (3, 5) depuis (22, 12), 10 pas ; (9, 13) depuis (3, 5), 9 pas ; (3, 15) depuis (9, 13), 10 pas ; (11, 4) depuis (22, 5), 10 pas
+- **Clairière des trente jours** : le **vingt-neuvième**.
+- **Moulin à papier** (facultatif) : récolter, tremper, battre, puiser, sécher.
+- **Épreuves** : Soren (Terrasses hautes), Noam (Cascade blanche), Chaos (Grotte sèche), Kaël (Pont coupé).

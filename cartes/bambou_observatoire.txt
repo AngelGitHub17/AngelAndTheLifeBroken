@@ -1,0 +1,52 @@
+# Chapitre 4 — Monde 5 — L'Observatoire des nuages : 20. L'Observatoire des nuages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: L'Observatoire des nuages ; 15 ; 21
+# sculptée (outils/sculpter.py) : fer ; lampions, jardin
+lieu: Monts des Bambous — L'Observatoire des nuages
+theme bambou
+teinte 90 100 92
+ambiance pluie
+au_chargement bb_nuages_ev
+entree mille_marches 15 20 haut
+sortie 14 21 bambou_mille_marches observatoire
+sortie 15 21 bambou_mille_marches observatoire
+entree jardin_noms 1 11 droite
+sortie 0 10 bambou_jardin_noms observatoire
+sortie 0 11 bambou_jardin_noms observatoire
+entree grotte_seche 28 11 gauche
+sortie 29 10 bambou_grotte_seche observatoire
+sortie 29 11 bambou_grotte_seche observatoire
+entree kiosque 15 1 bas
+sortie 14 0 bambou_kiosque observatoire
+sortie 15 0 bambou_kiosque observatoire
+si bb_lanterne_4 tuile 14 1 :
+si bb_lanterne_4 tuile 14 2 :
+si bb_lanterne_4 tuile 15 1 :
+si bb_lanterne_4 tuile 15 2 :
+panneau 18 8 bb_lunette
+rencontre 21 14 bb_mix
+pnj guetteur P_ENFANT 11 9 bas parler bb_guetteur
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~,,,,,,,,,,f,~~,~,,,,,,,,,,~~
+~~,,,,,,,,,,,,~~,,afa,,,afa,~~
+~~,,,,,,,,,,,,::,.faf,,,faf,~~
+~~,,,l,,l,,l,,::,f,,,,,,,,,,~~
+~~,,,,,,,,,,,,,:,,,r,,z,,,,,~~
+~~.,,,,,,,,,::::,,,,,,,,,,,,~~
+~.A,,l,,l,,l:~~~,,,,f,,,faf,~~
+~~~,,,,,,,,,:~~~~,n,a,,,afa.~~
+~~~,,,,,,,,,:~~~~,,,,,,,,,,,,~
+,==,,l,,l,:::~~~~~~~~,,,,,,,,,
+,==::::::::~~~~~~~~~~,,,,,:::,
+~~~,,,,,.,:~~~~~~~~~~,,,:::,,~
+~~~,,,,,f,:~~~~~~~~~,,,.:,,,,~
+~~a,a,,f,,:~~~~~~~~~,,,,:..,,~
+~~,,a,,..,:~~~~~~::::::::,,,,~
+~~,,,,,..,:~~~~~::,,,,,f,,,,,~
+~~,,A,,..,:~~~~::,~~~~,,.f,.,~
+~,a,,a,,,,:~~~~:,~~~~~,..,,,,~
+~aa,,,,,,,::::==~~~~~~..,f.,,~
+~,aa,r,,ra,,~~==~~~~~~f,..,,,~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

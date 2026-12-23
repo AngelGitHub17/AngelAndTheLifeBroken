@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 5 — La Clairière des trente jours : 15. La Clairière des trente jours
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: La Clairière des trente jours ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; cercle de pierres, éboulis
+lieu: Monts des Bambous — La Clairière des trente jours
+theme bambou
+teinte 96 94 100
+ambiance pluie
+au_chargement bb_jours_ev
+entree foret_noire 24 9 gauche
+sortie 25 8 bambou_foret_noire clairiere_jours
+sortie 25 9 bambou_foret_noire clairiere_jours
+examiner 12 7 bb_jour_ev
+panneau 15 7 bb_stele_jours
+
+== grille
+##########################
+##########################
+##################,#######
+###############rrrrr,,####
+##############rr,,,rr,,###
+##############,,,,,,r,,###
+###########,,,,,,z,,,r,###
+###########,A,,n,,,,r,,,,#
+##########.,,,,,,,,rr,,,,,
+##########,,,r,rr:::::::::
+###########,r.###::,,,,,,#
+################,::,,,#f,#
+###############,r,,,,,####
+###############.,,.,,,####
+################,,,,r,####
+#################,r,,#####
+##########################
+##########################

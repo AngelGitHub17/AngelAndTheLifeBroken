@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 5 — La Grande Pagode : 26. La Grande Pagode
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: La Grande Pagode ; 13 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; couronne, bassin
+lieu: Monts des Bambous — La Grande Pagode
+theme bambou
+teinte 100 100 100
+ambiance poussiere
+au_chargement bb_pagode_ev
+entree pavillon_seuil 13 18 haut
+sortie 12 19 bambou_pavillon_seuil pagode
+sortie 13 19 bambou_pavillon_seuil pagode
+panneau 9 9 bb_registre_pagode
+examiner 13 5 bb_sommet_ev
+
+== grille
+##########################
+##########mmmml###########
+##########mGmmmmG#########
+##########mmmmmmmm########
+########mmmmmmmmmm########
+#######Gmmmmm{mmmmmm######
+#####mmmmmGmmmmmmmmmm#####
+####mmmmmmmmGmmGmGmmmm####
+#lmmmmmmmmmmmmmmmmmGm###m#
+##mmmmmmmnmmGmmGmmmmm###m#
+##Gmmmmmmmmmmmmmmmm#####m#
+##mmmGmmmmmnnnmmmSmmmm##m#
+##mmmmmmmnnmmmnnmmmmGm####
+####mmmmnmmmmmmmnmmmmmmm##
+#####mmmmmmmmmGmmmmmmmGm##
+#####mmmGmmmnmmmGm###mmm##
+######mmmmmmmmmmmm########
+#######mGmmmmm############
+############mm############
+############mm############

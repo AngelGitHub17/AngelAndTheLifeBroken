@@ -287,7 +287,7 @@ une_fois(droit, "droit"); panneau(droit, 8, 6, "}", "li_code"); panneau(droit, 1
 examiner(rencontres, 13, 7, "u", "li_rencontre_ev"); coffre(rencontres, "rencontres", 20, 9); panneau(rencontres, 7, 7, "W", "li_deux_plumes")
 une_fois(index, "index")
 for k, nom in enumerate(("rouge", "or", "vert", "bleu")): panneau(index, 7 + 4 * k, 6, "W", "li_tiroir_" + nom)
-examiner(index, 13, 10, "}", "li_index_ev")
+examiner(index, 13, 10, "}", "li_index_livre_ev")
 epreuve(jardin, "source", "lisr2", 13, 8, "{", (13, 9)); une_fois(jardin, "jardin"); coffre(jardin, "jardin", 6, 11); panneau(jardin, 18, 8, "Z", "li_banc")
 passerelle[8, 9] = "@"; passerelle[20, 9] = "@"
 passerelle.l("portail lip 8 9", "portail lip 20 9", "si portail_lip tuile 8 9 &", "si portail_lip tuile 20 9 &", "rencontre 23 12 li_mix")
@@ -361,7 +361,7 @@ dialogue li_relieur_vaincu
 drapeau li_ficelle
 objet Aiguille du relieur
 sauvegarder""")
-ev("""== li_index_ev
+ev("""== li_index_livre_ev
 arreter_si choix_livide
 dialogue li_index_question
 choix livide 2 Le Rouge|L'Or|Le Vert|Le Bleu

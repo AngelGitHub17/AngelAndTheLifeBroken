@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 5 — Le Col du matin : 30. Le Col du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Col du matin ; 12 ; 15
+# sculptée (outils/sculpter.py) : plaine ; champ, étang
+lieu: Monts des Bambous — Le Col du matin
+theme bambou
+teinte 92 97 100
+ambiance lucioles
+au_chargement bb_matin_ev
+entree belvedere 12 14 haut
+sortie 11 15 bambou_belvedere matin
+sortie 12 15 bambou_belvedere matin
+examiner 12 5 bb_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~,,,,,,,,,,~~~~~~,,,~~
+~~,,,,,,,,,,,,,,,,,aa,~~
+~~a,,,,,,,,,,,,,~~~,,a~~
+~~a,,,,,,.,,,,,~~~~~,a,~
+~~,,,,,,.A,,Y,~~~~~~~,,~
+~~,,,,,,,,,,,,,~~~~~,a,~
+~~......f....,,::~~,,a~~
+~~.f...f..ff.,a::,,aa,~~
+~~fff........,:::aa,,,~~
+~~..........f:::,,,,,,~~
+~~.ff.......:::,,,,,,~~~
+~~,,,,,,,,,,::,,,,,,,~~~
+~~,,,rA,r,,,::.,,,,.~~~~
+~~~a,,~~~,,,=~~,,~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

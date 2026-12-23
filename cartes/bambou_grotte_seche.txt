@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 5 — La Grotte sèche : 19. La Grotte sèche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: La Grotte sèche ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; couronne, ruines
+lieu: Monts des Bambous — La Grotte sèche
+theme bambou
+teinte 94 100 99
+ambiance pluie
+au_chargement bb_grotte_ev
+entree observatoire 1 9 droite
+sortie 0 8 bambou_observatoire grotte_seche
+sortie 0 9 bambou_observatoire grotte_seche
+entree pont_suspendu 13 1 bas
+sortie 12 0 bambou_pont_suspendu grotte_seche
+sortie 13 0 bambou_pont_suspendu grotte_seche
+si provoc_bbpv tuile 12 1 :
+si provoc_bbpv tuile 12 2 :
+si provoc_bbpv tuile 13 1 :
+si provoc_bbpv tuile 13 2 :
+provoc bbpv 12 6 bb_bbpv_ev bb_bbpv_fini
+si provoc_bbpv tuile 12 6 ,
+rencontre 18 11 bb_bambous
+coffre bb_c_grotte 20 7 bb_coffre Gâteau de riz
+
+== grille
+############,,############
+##########################
+###############,##########
+####,AA,,###::,,##,a######
+###,A,,,,#,,::,,#,,aa#####
+##,,A,.,,#,,::,,,,,,,,,,,#
+#,f,A,,,z,,,v:,,,,,,,,,,,#
+#,,,A,,,,,,,::,,,,,,c,,###
+,,,,A,,,,,::::,###a,,,####
+,:::::::::AA,a############
+######,AA:,,,,###,,,######
+#######,,:,rrr###,,,######
+#######,,::::,,,,,,,,#####
+#######,,,,r,.,z,,,r,.####
+###########r,,,,,,,r,,####
+#############rr,,rrr,#####
+##############,,,,,#######
+##########################

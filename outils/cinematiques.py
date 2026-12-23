@@ -3569,6 +3569,173 @@ CINEMATIQUES += [
 ]
 
 
+def crete(t, y0, amp, c, graine, haut=False):
+    """Une ligne de montagnes rondes, dont le pied se perd dans la brume."""
+    r = random.Random(graine); a, b, d = r.uniform(0, 6), r.uniform(0, 6), r.uniform(.018, .03)
+    P = [(x, y0 - amp * (abs(math.sin(x * d + a)) ** (.8 if haut else 1.3)) - amp * .22 * math.sin(x * .09 + b)) for x in range(-6, 264, 3)]
+    t.forme(P + [(264, H + 6), (-6, H + 6)], c, contour=None)
+    return P
+
+
+def nappe_brume(t, y, h, c=(236, 240, 244), o=.5, graine=0):
+    for k in range(6):
+        yy = y + k * h / 6; P = [(x, yy + 2.6 * math.sin(x * .045 + k * 1.7 + graine)) for x in range(-6, 264, 6)]
+        t.forme(P + [(264, yy + h), (-6, yy + h)], c, contour=None, opacite=o / 3)
+
+
+def tige_bambou(t, x, y0, y1, w, c, rnd, feuilles=True, pente=0):
+    clair, sombre = tuple(min(255, int(v * 1.35 + 14)) for v in c), tuple(int(v * .6) for v in c)
+    f = lambda y: x + pente * (y0 - y)                                                                       # noqa: E731
+    t.forme([(f(y0) - w, y0), (f(y1) - w * .8, y1), (f(y1) + w * .8, y1), (f(y0) + w, y0)], c, contour=sombre, ep=max(.5, w * .16))
+    t.forme([(f(y0) - w * .6, y0), (f(y1) - w * .5, y1), (f(y1) - w * .1, y1), (f(y0) - w * .1, y0)], clair, contour=None, opacite=.7)
+    y = y0 - rnd.uniform(4, 16)
+    while y > y1:
+        t.trait([(f(y) - w * 1.15, y), (f(y) + w * 1.15, y)], sombre, max(.7, w * .3)); t.trait([(f(y) - w, y - w * .3), (f(y) + w, y - w * .3)], clair, max(.5, w * .16))
+        if feuilles and rnd.random() < .7:
+            s = rnd.choice((-1, 1))
+            for k in range(rnd.randint(2, 4)):
+                a = rnd.uniform(-.5, .7); l = w * rnd.uniform(4, 7); X, Y = f(y) + s * (w + l * math.cos(a)), y + l * math.sin(a)
+                t.forme(meche(f(y) + s * w, y, X, Y, w * .8, rnd.uniform(-2, 2)), rnd.choice((clair, c, sombre)), contour=None)
+        y -= w * rnd.uniform(5, 7.5) + 5
+
+
+def lanterne_volante(sc, x, y, r, nom=None):
+    t = sc.t
+    t.lueur(ellipse_pts(x, y, r * 1.3, r * 1.5, 20), (160, 92, 34), r * 1.6, 1)
+    P = [(x - r * .62, y + r), (x - r * .95, y - r * .3), (x - r * .7, y - r * 1.05), (x + r * .7, y - r * 1.05), (x + r * .95, y - r * .3), (x + r * .62, y + r)]
+    sc.marquer_lueur(t.forme(P, (255, 214, 130), contour=(170, 90, 40), ep=max(.4, r * .07)))
+    t.forme([(x - r * .4, y + r), (x - r * .5, y - r * .1), (x + r * .5, y - r * .1), (x + r * .4, y + r)], (255, 246, 208), contour=None)
+    t.trait([(x - r * .62, y + r), (x + r * .62, y + r)], (150, 60, 44), max(.6, r * .16))
+    if nom:
+        for u in (-.32, .32): t.trait([(x + r * u, y - r), (x + r * u * .9, y + r * .9)], (236, 170, 90), max(.4, r * .04))
+        ImageDraw.Draw(t.img).text((x * t.k, (y - r * .12) * t.k), nom, fill=(92, 44, 30), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", int(r * .4 * t.k)), anchor="mm")
+
+
+def pagode_dessin(t, x, y, k, etages, c=(150, 50, 52), toit=(46, 78, 104), lum=True):
+    for e in range(etages):
+        w, h = k * (18 - e * 2.6), k * 11; yy = y - e * k * 14
+        t.forme([(x - w * .62, yy), (x - w * .62, yy - h), (x + w * .62, yy - h), (x + w * .62, yy)], c, contour=(50, 22, 34), ep=.7 * k)
+        for u in (-.36, 0, .36): t.forme([(x + w * u - k * 1.6, yy - k * 2), (x + w * u - k * 1.6, yy - h + k * 3), (x + w * u + k * 1.6, yy - h + k * 3), (x + w * u + k * 1.6, yy - k * 2)], (255, 214, 128) if lum else (70, 52, 70), contour=(50, 22, 34), ep=.4 * k)
+        P = lisse_ouvert([(x - w * 1.18, yy - h - k * 1.5), (x - w * .8, yy - h - k * .2), (x, yy - h + k * .3), (x + w * .8, yy - h - k * .2), (x + w * 1.18, yy - h - k * 1.5)], 6)
+        t.forme(P + [(x + w * .5, yy - h - k * 5), (x - w * .5, yy - h - k * 5)], toit, contour=(20, 30, 50), ep=.7 * k)
+    t.trait([(x, y - etages * k * 14 - k * 1), (x, y - etages * k * 14 - k * 9)], (224, 178, 84), 1.2 * k)
+
+
+def bambou_vue():
+    """Chapitre 4, monde 5 : les Monts des Bambous sous la pluie (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(481)
+    degrade(sc, (150, 172, 184), (222, 230, 226))
+    for (y, a, c, g) in ((92, 52, (150, 176, 182), 1), (116, 48, (112, 148, 150), 5), (142, 40, (74, 116, 112), 9)):
+        crete(t, y, a, c, g); nappe_brume(t, y - 12, 26, o=.8, graine=g)
+        if g == 5: pagode_dessin(t, 176, 84, .9, 5)
+    crete(t, 172, 30, (48, 86, 78), 14); nappe_brume(t, 158, 22, o=.6, graine=3)
+    # le sentier, le village, et les neuf
+    for (x, y, k) in ((38, 160, .9), (62, 166, 1), (22, 172, 1.05)):
+        t.forme([(x - 9 * k, y), (x - 9 * k, y - 9 * k), (x + 9 * k, y - 9 * k), (x + 9 * k, y)], (204, 186, 156), contour=(60, 44, 44), ep=.7)
+        t.forme([(x - 13 * k, y - 8 * k), (x - 6 * k, y - 15 * k), (x + 6 * k, y - 15 * k), (x + 13 * k, y - 8 * k)], (54, 88, 114), contour=(26, 38, 56), ep=.8)
+        b = ellipse_pts(x + 11 * k, y - 4 * k, 1.7, 2.2, 12); t.lueur(b, (150, 80, 30), 6, 1); sc.marquer_lueur(t.forme(b, (255, 206, 120), contour=(150, 50, 40), ep=.5))
+    t.forme(lisse_ouvert([(96, 200), (112, 186), (150, 180), (176, 168), (168, 156)], 8) + lisse_ouvert([(174, 156), (186, 170), (166, 184), (150, 192), (150, 200)], 8), (190, 180, 152), contour=(90, 96, 80), ep=.8)
+    C = ((70, 90, 170), (230, 130, 60), (236, 140, 180), (40, 40, 60), (206, 206, 220), (60, 130, 80), (150, 40, 70), (90, 60, 40), (90, 60, 130))
+    P = ((166, 66, 66), (74, 104, 160), (196, 146, 70))
+    for k in range(9):
+        x, y = 110 + k * 7.4, 189 - k * 1.9 + (k % 2) * 1.6; h = 13 - k * .25
+        t.forme([(x - 2, y), (x - 1.6, y - h * .62), (x + 1.6, y - h * .62), (x + 2, y)], (30, 34, 58), contour=(16, 16, 30), ep=.4); t.forme(ellipse_pts(x, y - h * .76, 1.8, 2, 10), C[k], contour=(16, 16, 30), ep=.4)
+        if k % 2 == 0: t.forme([(x - 6, y - h * .95), (x - 3, y - h * 1.25), (x, y - h * 1.36), (x + 3, y - h * 1.25), (x + 6, y - h * .95)], P[k // 2 % 3], contour=(40, 20, 30), ep=.5)
+    for (x, w, p) in ((10, 5.4, .02), (-2, 4, .05), (30, 3.4, -.03), (246, 6, -.02), (228, 4, .03), (258, 4.6, -.05)): tige_bambou(t, x, 204, -8, w, (70, 120, 76), rnd, True, p)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_PLUIE, pulse=1)
+
+
+def bambou_voix():
+    """La brume prend une voix, et presque une forme (PROPOSITION) : ce n'est pas lui."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(482)
+    degrade(sc, (112, 124, 136), (196, 204, 210))
+    for _ in range(16): tige_bambou(t, rnd.uniform(0, 256), 200, -8, rnd.uniform(1.6, 2.8), (112, 134, 130), rnd, False, rnd.uniform(-.03, .03))
+    nappe_brume(t, 10, 180, o=.9)
+    # une silhouette très grande, qui se défait par le bas
+    S = lisse_ouvert([(96, 192), (102, 130), (88, 100), (104, 84), (116, 78), (113, 60), (120, 44), (128, 40), (136, 44), (143, 60), (140, 78), (152, 84), (168, 100), (154, 130), (160, 192)], 8)
+    for k, o in ((7, .16), (4, .22), (0, .5)):
+        t.forme([(128 + (x - 128) * (1 + k * .035), y - k * .6) for x, y in S], (116, 122, 146), contour=None, opacite=o)
+    for s in (-1, 1): t.forme(lisse_ouvert([(128 + s * 22, 92), (128 + s * 62, 40), (128 + s * 92, 34), (128 + s * 84, 74), (128 + s * 60, 108), (128 + s * 28, 118)], 8), (146, 152, 172), contour=None, opacite=.34)
+    for x in (122.5, 133.5):
+        b = ellipse_pts(x, 60, 2.1, 1.3, 12); t.lueur(b, (110, 40, 170), 9, 1); sc.marquer_lueur(t.forme(b, (214, 160, 255), contour=None))
+    for k in range(9): nappe_brume(t, 84 + k * 7, 60, o=.12 + k * .02, graine=2 + k)
+    # au premier plan, une main tient un col
+    buste(t, "Léo", "surpris", 60, 92); buste(t, "Noam", "neutre", 206, 98)
+    for (x, w) in ((4, 5), (252, 5.6), (128, 0)):
+        if w: tige_bambou(t, x, 204, -8, w, (44, 74, 62), rnd, True)
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def bambou_rubans():
+    """Neuf rubans blancs et or (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(483)
+    degrade(sc, (52, 38, 54), (128, 78, 58))
+    for k in range(9): t.forme([(-4, 118 + k * 10), (260, 118 + k * 10), (260, 128 + k * 10), (-4, 128 + k * 10)], (120 + k % 3 * 8, 74 + k % 3 * 5, 50), contour=(70, 40, 34), ep=.7)
+    for (x0, x1) in ((8, 76), (94, 162), (180, 248)):                                                        # la fenêtre de papier, la pluie derrière
+        t.forme([(x0, 14), (x1, 14), (x1, 106), (x0, 106)], (176, 176, 176), contour=(64, 36, 36), ep=2.4); t.forme([(x0 + 2, 16), (x1 - 2, 16), (x1 - 2, 104), (x0 + 2, 104)], (214, 204, 184), contour=None)
+        for u in (.33, .66): t.trait([(x0 + (x1 - x0) * u, 14), (x0 + (x1 - x0) * u, 106)], (92, 56, 46), 1.3)
+        for v in (44, 74): t.trait([(x0, v), (x1, v)], (92, 56, 46), 1.3)
+        for _ in range(7):
+            x, y = rnd.uniform(x0 + 6, x1 - 6), rnd.uniform(20, 90); t.forme(meche(x, y, x + rnd.uniform(-9, 9), y + 12, 3, rnd.uniform(-3, 3)), (150, 160, 140), contour=None, opacite=.5)
+    b = ellipse_pts(214, 132, 9, 12, 24); t.lueur(b, (170, 96, 40), 40, 1.1); sc.marquer_lueur(t.forme(b, (255, 222, 146), contour=(150, 60, 40), ep=1))
+    for k in range(-2, 3): t.trait([(214 + k * 3.6, 121), (214 + k * 4.4, 132), (214 + k * 3.6, 143)], (236, 160, 84), .7)
+    t.trait([(207, 120), (221, 120)], (150, 40, 44), 2); t.trait([(207, 144), (221, 144)], (150, 40, 44), 2)
+    # huit rubans rangés, et le neuvième, sur un poignet
+    def ruban(P, w):
+        t.trait(P, (70, 52, 62), w + 1.6); t.trait(P, (226, 178, 84), w + .4); t.trait(P, (250, 248, 240), w - 1.6)
+    for k in range(8): ruban(lisse_ouvert([(14 + k * 9.5, 188 - k % 2 * 3), (20 + k * 9.5, 172), (17 + k * 9.5, 158), (24 + k * 9.5, 148 - k % 3 * 2)], 8), 5.4)
+    capsule(t, (264, 192), (176, 176), 13, (44, 58, 108), (22, 26, 52), 1.2); t.forme([(182, 160), (170, 162), (168, 190), (180, 194)], (226, 226, 236), contour=(60, 60, 90), ep=1)
+    capsule(t, (170, 176), (140, 172), 9.4, (246, 212, 186), (120, 72, 66), 1.1)
+    for k in range(4): capsule(t, (138, 166 + k * 4.4), (120 - (k in (1, 2)) * 3, 165 + k * 4.8), 2.7, (246, 212, 186), (120, 72, 66), .8)
+    t.trait([(158, 162), (155, 176), (158, 187)], (70, 52, 62), 9); t.trait([(158, 163), (155, 176), (158, 186)], (226, 178, 84), 7.4); t.trait([(158, 163), (155, 176), (158, 186)], (250, 248, 240), 4.6)
+    ruban(lisse_ouvert([(156, 164), (148, 150), (152, 136), (146, 126)], 8), 5.6); ruban(lisse_ouvert([(158, 164), (166, 150), (176, 146), (182, 134)], 8), 5.6)
+    for (a, b_) in (((74, -24), (122, 104)), ((252, -24), (205, 104))):                                      # les manches de sa veste
+        capsule(t, a, b_, 17, (52, 62, 60), (22, 26, 30), 1.4); capsule(t, (b_[0] - (b_[0] - a[0]) * .05, b_[1] - 5), b_, 14.5, (92, 128, 104), (30, 44, 40), 1)
+    for (a, b_, w) in (((123, 106), (143, 130), 5), ((204, 106), (184, 130), 5)):                             # les mains du couturier, ses deux bagues
+        capsule(t, a, b_, w + 3, (232, 200, 178), (110, 70, 66), 1.1)
+    for (x, y, s) in ((143, 128, 1), (184, 128, -1)):
+        for k in range(3): capsule(t, (x + s * (k * 3 - 3), y), (x + s * (k * 3 + 1), y + 11), 2.5, (232, 200, 178), (110, 70, 66), .8)
+    for (x, y) in ((139, 124), (188, 124)): t.trait([(x - 4, y + 2), (x + 4, y - 2)], (206, 212, 228), 1.8)
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def bambou_lanternes():
+    """La nuit des lanternes : la sienne monte la première (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(484)
+    degrade(sc, (16, 20, 56), (92, 74, 122))
+    for _ in range(110):
+        x, y = rnd.uniform(0, 256), rnd.uniform(0, 120); r = rnd.choice((.35, .5, .8)); t.forme(ellipse_pts(x, y, r, r, 7), (236, 236, 255), contour=None, opacite=rnd.uniform(.5, 1))
+    crete(t, 140, 40, (52, 52, 98), 21); crete(t, 156, 30, (38, 42, 80), 25); nappe_brume(t, 142, 34, (196, 190, 224), .8, 1)
+    pagode_dessin(t, 214, 146, .8, 5, (92, 36, 62), (30, 40, 78))
+    L = sorted((rnd.uniform(1.4, 7.5), rnd.uniform(6, 250), 0) for _ in range(64))
+    for r, x, _ in L:
+        y = 150 - (r ** .5) * 22 - rnd.uniform(-34, 74)
+        if abs(x - 128) < 30 and 34 < y < 104: continue
+        lanterne_volante(sc, x, max(5, y), r)
+    lanterne_volante(sc, 128, 70, 25, "Xavier")
+    # sur le belvédère, neuf dos
+    t.forme(lisse_ouvert([(-6, 184), (60, 176), (128, 173), (196, 176), (262, 184)], 8) + [(262, 200), (-6, 200)], (24, 24, 48), contour=(14, 14, 32), ep=1)
+    C = ((52, 66, 130), (214, 118, 52), (58, 48, 78), (222, 130, 170), (196, 198, 214), (96, 66, 46), (66, 50, 98), (112, 126, 112), (150, 44, 86))
+    for k, h in enumerate((24, 21, 23, 20, 24, 26, 26, 26, 22)):
+        x = 66 + k * 15.5; y = 178 + abs(k - 4) * .5
+        t.forme([(x - 5.4, y + 2), (x - 5, y - h * .56), (x - 2.4, y - h * .7), (x + 2.4, y - h * .7), (x + 5, y - h * .56), (x + 5.4, y + 2)], (30, 30, 58), contour=(196, 132, 92), ep=.6)
+        t.forme(ellipse_pts(x, y - h * .84, 3.7, 4.2, 16), C[k], contour=(24, 18, 40), ep=.6); t.trait([(x - 2.6, y - h * .84 - 2.6), (x + .5, y - h * .84 - 3.6)], tuple(min(255, v + 70) for v in C[k]), .9)
+        if k in (3, 2, 8): t.forme([(x - 3.6, y - h * .84), (x - 4.2, y - h * .3), (x + 4.2, y - h * .3), (x + 3.6, y - h * .84)], C[k], contour=(24, 18, 40), ep=.5)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("bambou_vue", bambou_vue, "Chapitre 4, monde 5 : les Monts des Bambous (PROPOSITION)"),
+    ("bambou_voix", bambou_voix, "Chapitre 4, monde 5 : la brume prend une voix (PROPOSITION)"),
+    ("bambou_rubans", bambou_rubans, "Chapitre 4, monde 5 : les rubans d'Elior (PROPOSITION)"),
+    ("bambou_lanternes", bambou_lanternes, "Chapitre 4, monde 5 : la nuit des lanternes (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

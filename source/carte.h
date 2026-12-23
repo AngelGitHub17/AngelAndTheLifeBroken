@@ -31,8 +31,9 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_MOISSON,                    // v0.44 : chapitre 4, monde 1, les Moissons d'Or
        THEME_MASQUES,                    // v0.45 : chapitre 4, monde 2, la Cité des Masques
        THEME_LIVRES,                     // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
-       THEME_MINE };                     // v0.47 : chapitre 4, monde 4, Profonde-Veine
-enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT };   // v0.37 : neige
+       THEME_MINE,                       // v0.47 : chapitre 4, monde 4, Profonde-Veine
+       THEME_BAMBOU };                   // v0.48 : chapitre 4, monde 5, les Monts des Bambous
+enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
 
@@ -145,6 +146,15 @@ typedef struct {
     struct { int x, y; } quais[6];
     struct { int x, y; Direction tronc, d[2]; } aiguillages[8];
     struct { int x, y; unsigned masque; } leviers[8];
+    // v0.48 : Monts des Bambous — une flamme à porter sous la pluie
+    //   flamme ID PAS EVENEMENT : la flamme tient PAS cases (pas de perte sur « m », à l'abri) ; quand toutes
+    //                             les lanternes brûlent, drapeau flamme_ID + événement
+    //   foyer X Y               : un feu où prendre une flamme
+    //   lanterne X Y RAYON      : à allumer ; elle chasse la brume (« % ») autour d'elle
+    char flamme_id[16], flamme_evenement[NOM_MAX];
+    int flamme_pas, nb_foyers, nb_lanternes;
+    struct { int x, y; } foyers[4];
+    struct { int x, y, rayon; } lanternes[10];
 } Carte;
 
 // Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont

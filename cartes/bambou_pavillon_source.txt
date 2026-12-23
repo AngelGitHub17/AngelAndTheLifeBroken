@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 5 — Le Pavillon de la Source : 8. Le Pavillon de la Source
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pavillon de la Source ; 13 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Monts des Bambous — Le Pavillon de la Source
+theme bambou
+teinte 94 100 96
+ambiance pluie
+au_chargement bb_source_ev
+entree grand_sentier 24 9 gauche
+sortie 25 8 bambou_grand_sentier pavillon_source
+sortie 25 9 bambou_grand_sentier pavillon_source
+flamme bbf1 17 bb_flamme_1_ev
+foyer 21 13
+lanterne 17 8 4
+lanterne 4 5 4
+lanterne 21 3 3
+
+== grille
+##########################
+##########################
+##,l.r....,,,..,,,,%,,,%##
+##.mmmmmAAA.AAAAAAA%,u,%##
+##,mmmmm,.,,,,..,AAAA,,%##
+##.,u,,...aAaTTTmmmmAA,,##
+##r,,,,,aAAAATTTmmmm%%,.##
+##l,,.,.,,TTT,%A,,A,%,,,##
+##l,.mmmmmTTT%%A,uAAAA,,,,
+##..,mmmmmTTT,%A,,A,%,,,,,
+##....AAAAl.,,%A,,,%%,.,##
+##l.,l,.,..,,TT%%%%%,,ll##
+##,l.l,..AAl.TTmmmm,,,,.##
+##a,.a,,,.A,r,mmmmma,{AA##
+##r.A.l.a.A.,.,.,,,,,,A,##
+##a,.A.Ar,Aa.ra..,r,,.A,##
+##########################
+##########################

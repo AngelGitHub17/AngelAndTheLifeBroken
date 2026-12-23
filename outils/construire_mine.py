@@ -467,7 +467,7 @@ fin_cinematique
 drapeau mi_fini
 sauvegarder""")
 ev("== mi_borne_ev\ndialogue mi_borne")
-ev("== mi_porte_suivante_ev\ndialogue mi_porte_suivante")
+ev("== mi_porte_suivante_ev\ndialogue mi_porte_suivante\nchoix misu 1 Passer la porte|Pas encore\narreter_si_pas choix_misu\nflash\naller bambou_porte porte")
 
 
 if __name__ == "__main__":

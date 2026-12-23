@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 5 — Le Pavillon du Seuil : 25. Le Pavillon du Seuil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pavillon du Seuil ; 15 ; 21
+# sculptée (outils/sculpter.py)
+lieu: Monts des Bambous — Le Pavillon du Seuil
+theme bambou
+teinte 96 100 99
+ambiance pluie
+au_chargement bb_seuil_ev
+entree kiosque 15 20 haut
+sortie 14 21 bambou_kiosque pavillon_seuil
+sortie 15 21 bambou_kiosque pavillon_seuil
+entree pagode 15 1 bas
+sortie 14 0 bambou_pagode pavillon_seuil
+sortie 15 0 bambou_pagode pavillon_seuil
+flamme bbf5 14 bb_flamme_5_ev
+foyer 20 17
+lanterne 3 15 4
+lanterne 11 4 3
+lanterne 3 5 4
+lanterne 22 5 3
+lanterne 9 13 4
+lanterne 22 12 4
+si bb_lanterne_5 tuile 14 1 :
+si bb_lanterne_5 tuile 14 2 :
+si bb_lanterne_5 tuile 15 1 :
+si bb_lanterne_5 tuile 15 2 :
+
+== grille
+##############,,##############
+##############################
+##..A...,%%,.,##,..rrr..,Ala##
+##a,.,.,,%,,,,,,,.,,ar,,,A.,##
+##,,,,,,%%,u,%%,,,..,,,,.,,.##
+##,u,,,,A%TTTTmmm,,,.,u,,.aA##
+##,,,l,,A%TTTTmmm,r,,,,,r,,l##
+##.mmmmmm,TTTT,rA...mm..,,,l##
+##,mTTTmm.....rAAa,Amm,,,,,,##
+##,.TTTAAl,,,,mmmmmAmm,.,,Ar##
+##,,AAAAAAA,,,mmmmmAmm.AAAAA##
+##,%,,,,..,.,,,.,,.Amm,,,r,.##
+##%%%%,A,,,,,,A,,l,A,,u,.,,,##
+##,,,%%A,u,,,AA..,,A.,,,,,,a##
+##,,,,%A,,,,,.A.l,.A.,,.,,,A##
+##,u,,%AA.,,,.A.A.,A,,,.,,a,##
+##,,,,%A.,l..,ArA.,,AAAAAAA.##
+##,,,%%AAAAAAAA.A.,,{,..,.r,##
+##%%%%,A,,a,,.,,a,,,,,..,,l,##
+##,%,,,Aa.a.,,,,,..A,A,,rl,,##
+##############,,##############
+##############,,##############

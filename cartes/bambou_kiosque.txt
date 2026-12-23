@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 5 — Le Kiosque de papier : 24. Le Kiosque de papier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Kiosque de papier ; 13 ; 17
+# sculptée (outils/sculpter.py) : octogone ; amphithéâtre, bassin
+lieu: Monts des Bambous — Le Kiosque de papier
+theme bambou
+teinte 99 99 100
+ambiance poussiere
+au_chargement bb_kiosque_ev
+entree observatoire 13 16 haut
+sortie 12 17 bambou_observatoire kiosque
+sortie 13 17 bambou_observatoire kiosque
+entree pavillon_seuil 13 1 bas
+sortie 12 0 bambou_pavillon_seuil kiosque
+sortie 13 0 bambou_pavillon_seuil kiosque
+si bb_tigre_vaincu tuile 12 1 :
+si bb_tigre_vaincu tuile 12 2 :
+si bb_tigre_vaincu tuile 13 1 :
+si bb_tigre_vaincu tuile 13 2 :
+si_pas bb_tigre_vaincu rencontre 13 8 bb_tigre bb_apres_tigre
+panneau 18 8 bb_paravent
+
+== grille
+############mm############
+#########m######m#########
+########mmmm##mmmmm#######
+######pmmmmmmmmmmmmm######
+####mmmmmmmmmmmmmmmmmm####
+######mmpmmmmmmmmmmmmmm###
+#m#####mmmmmmmmmmpmmmmm###
+#m####mmmmmmmmmmmmmmmmmmp#
+#m####mpmmmmmmmmmmpmmmmmm#
+#mm###mmmmmpmmmmmmmmmmmml#
+#mmmmmmmmammmmmpmammmmmmm#
+#mmmmmmaamaaammmmmaammmpm#
+###mmmmmmamaamaamammmmmm##
+####mmmmmmmammmammmmpm####
+######mmmpmmmmmmmmmm######
+######mmmmmmmmmmmp########
+#######llm##mm############
+############mm############

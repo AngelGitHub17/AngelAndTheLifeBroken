@@ -1,0 +1,51 @@
+# Chapitre 4 — Monde 5 — Les Mille Marches : 16. Les Mille Marches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Les Mille Marches ; 13 ; 23
+# sculptée (outils/sculpter.py) : place ; place ronde, ruines
+lieu: Monts des Bambous — Les Mille Marches
+theme bambou
+teinte 100 100 93
+ambiance pluie
+au_chargement bb_marches_ev
+entree foret_noire 13 22 haut
+sortie 12 23 bambou_foret_noire mille_marches
+sortie 13 23 bambou_foret_noire mille_marches
+entree cascade 1 12 droite
+sortie 0 11 bambou_cascade mille_marches
+sortie 0 12 bambou_cascade mille_marches
+entree observatoire 13 1 bas
+sortie 12 0 bambou_observatoire mille_marches
+sortie 13 0 bambou_observatoire mille_marches
+si bb_lanterne_3 tuile 12 1 :
+si bb_lanterne_3 tuile 12 2 :
+si bb_lanterne_3 tuile 13 1 :
+si bb_lanterne_3 tuile 13 2 :
+rencontre 17 15 bb_ombrelles
+panneau 9 17 bb_marche_un
+panneau 16 7 bb_marche_mille
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~.,~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~~aA~~~~~~~~
+~~~~a,,,,,,,::,~r,,,f,~~~~
+~~~,,,,,,,,,::,,,,,,.,,~~~
+~~,,,,.,,,,fff,,,,,,,,a~~~
+~~~,,,,,,,,,,,,,,,,,,,a,~~
+~~~rrr,r,,,,,,,,<,mmm,,,~~
+~~~r,,,,,S,r,,,,,,mmmm,,~~
+~~~r,a,z,,,r,,,,mmmmmmm~~~
+~~~,,,,,,,,r,,,mmmmlmmm~~~
+,==,rrr,,rrr,,,,mmmmmmm~~~
+,==:,,,,,,,,:ff,,mmmmm,,~~
+~~~:,,,,,,,.:,,.,,mmm,,,~~
+~~~:.,,,,,,,:,,,,,,,,,,,~~
+~~,::::::::::..,,,,,,,a~~~
+~~a,..,,,,,,:,.,,,,a.,,~~~
+~~,fff,,,<,,:,,,..,,,,,~~~
+~~~,,.,,,,,,::,,,,a,,,,,~~
+~~~,ff.,,,,,,:,,,,,aa,,~~~
+~~~,f.f.,,,,,:,,,,,,,,~~~~
+~~~,,,..f,,,,:~~~~,r~~~~~~
+~~~,.,,,.,,,,=~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

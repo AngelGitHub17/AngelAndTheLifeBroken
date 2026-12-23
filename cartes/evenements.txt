@@ -7154,7 +7154,7 @@ dialogue_selon vu_mq_petite mq_petite_encore mq_petite
 arreter_si vu_mq_petite
 drapeau vu_mq_petite
 
-== mq_grille_ev
+== mq_registre_ev
 dialogue mq_grille_lire
 arreter_si mq_palais_ouvert
 arreter_si_pas mq_inv_1
@@ -7594,7 +7594,7 @@ drapeau li_ficelle
 objet Aiguille du relieur
 sauvegarder
 
-== li_index_ev
+== li_index_livre_ev
 arreter_si choix_livide
 dialogue li_index_question
 choix livide 2 Le Rouge|L'Or|Le Vert|Le Bleu
@@ -8047,6 +8047,10 @@ dialogue mi_borne
 
 == mi_porte_suivante_ev
 dialogue mi_porte_suivante
+choix misu 1 Passer la porte|Pas encore
+arreter_si_pas choix_misu
+flash
+aller bambou_porte porte
 
 == mi_miroc_ev
 flash
@@ -8064,3 +8068,379 @@ tuile 26 10 =
 tuile 25 10 =
 dialogue mi_mieg_ok
 # === fin du monde 43 (généré) ===
+
+# === Monde 44 : Chapitre 4, les Monts des Bambous (généré par outils/construire_bambou.py) ===
+== bb_flamme_1_ev
+attendre 30
+flash
+drapeau bb_lanterne_1
+dialogue bb_lanterne_1
+sauvegarder
+arreter_si_pas bb_lanterne_2
+drapeau bb_deux
+dialogue bb_deux
+sauvegarder
+
+== bb_flamme_2_ev
+attendre 30
+flash
+drapeau bb_lanterne_2
+dialogue bb_lanterne_2
+sauvegarder
+arreter_si_pas bb_lanterne_1
+drapeau bb_deux
+dialogue bb_deux
+sauvegarder
+
+== bb_flamme_3_ev
+attendre 30
+flash
+drapeau bb_lanterne_3
+dialogue bb_lanterne_3
+sauvegarder
+
+== bb_flamme_4_ev
+attendre 30
+flash
+drapeau bb_lanterne_4
+dialogue bb_lanterne_4
+sauvegarder
+
+== bb_flamme_5_ev
+attendre 30
+flash
+drapeau bb_lanterne_5
+tuile 14 1 :
+tuile 14 2 :
+tuile 15 1 :
+tuile 15 2 :
+dialogue bb_lanterne_5
+sauvegarder
+
+== bb_source_ev
+si_pas vu_bb_source
+attendre 10
+dialogue bb_source
+drapeau vu_bb_source
+
+== bb_roche_ev
+si_pas vu_bb_roche
+attendre 10
+dialogue bb_roche
+drapeau vu_bb_roche
+
+== bb_ombre_ev
+si_pas vu_bb_ombre
+attendre 10
+dialogue bb_ombre
+drapeau vu_bb_ombre
+
+== bb_feu_ev
+si_pas vu_bb_feu
+attendre 10
+dialogue bb_feu
+drapeau vu_bb_feu
+
+== bb_seuil_ev
+si_pas vu_bb_seuil
+attendre 10
+dialogue bb_seuil
+drapeau vu_bb_seuil
+
+== bb_village_ev
+si_pas vu_bb_village
+attendre 10
+dialogue bb_village
+drapeau vu_bb_village
+
+== bb_lanternier_ev
+si_pas vu_bb_lanternier
+attendre 10
+dialogue bb_lanternier
+drapeau vu_bb_lanternier
+
+== bb_the_ev
+si_pas vu_bb_the
+attendre 10
+dialogue bb_the
+drapeau vu_bb_the
+
+== bb_bains_ev
+si_pas vu_bb_bains
+attendre 10
+dialogue bb_bains
+drapeau vu_bb_bains
+
+== bb_mousse_ev
+si_pas vu_bb_mousse
+attendre 10
+dialogue bb_mousse
+drapeau vu_bb_mousse
+
+== bb_sentier_ev
+si_pas vu_bb_sentier
+attendre 10
+dialogue bb_sentier
+drapeau vu_bb_sentier
+
+== bb_dormeur_ev
+si_pas vu_bb_dormeur
+attendre 10
+dialogue bb_dormeur
+drapeau vu_bb_dormeur
+
+== bb_terrasses_ev
+si_pas vu_bb_terrasses
+attendre 10
+dialogue bb_terrasses
+drapeau vu_bb_terrasses
+
+== bb_rizieres_ev
+si_pas vu_bb_rizieres
+attendre 10
+dialogue bb_rizieres
+drapeau vu_bb_rizieres
+
+== bb_moulin_ev
+si_pas vu_bb_moulin
+attendre 10
+dialogue bb_moulin
+drapeau vu_bb_moulin
+
+== bb_foret_ev
+si_pas vu_bb_foret
+attendre 10
+cinematique bambou_voix
+dialogue bb_foret
+fin_cinematique
+drapeau vu_bb_foret
+
+== bb_jours_ev
+si_pas vu_bb_jours
+attendre 10
+dialogue bb_jours
+drapeau vu_bb_jours
+
+== bb_marches_ev
+si_pas vu_bb_marches
+attendre 10
+dialogue bb_marches
+drapeau vu_bb_marches
+
+== bb_cascade_ev
+si_pas vu_bb_cascade
+attendre 10
+dialogue bb_cascade
+drapeau vu_bb_cascade
+
+== bb_nuages_ev
+si_pas vu_bb_nuages
+attendre 10
+dialogue bb_nuages
+drapeau vu_bb_nuages
+
+== bb_noms_ev
+si_pas vu_bb_noms
+attendre 10
+dialogue bb_noms
+drapeau vu_bb_noms
+
+== bb_grotte_ev
+si_pas vu_bb_grotte
+attendre 10
+dialogue bb_grotte
+drapeau vu_bb_grotte
+
+== bb_suspendu_ev
+si_pas vu_bb_suspendu
+attendre 10
+dialogue bb_suspendu
+drapeau vu_bb_suspendu
+
+== bb_kiosque_ev
+si_pas vu_bb_kiosque
+attendre 10
+dialogue bb_kiosque
+drapeau vu_bb_kiosque
+
+== bb_pagode_ev
+si_pas vu_bb_pagode
+attendre 10
+dialogue bb_pagode
+drapeau vu_bb_pagode
+
+== bb_mer_ev
+si_pas vu_bb_mer
+attendre 10
+dialogue bb_mer
+drapeau vu_bb_mer
+
+== bb_matin_ev
+si_pas vu_bb_matin
+attendre 10
+dialogue bb_matin
+drapeau vu_bb_matin
+
+== bb_arrivee_ev
+si_pas bb_arrivee_vue
+attendre 20
+cinematique bambou_vue
+dialogue bb_arrivee
+fin_cinematique
+dialogue bb_arrivee_2
+drapeau bb_arrivee_vue
+sauvegarder
+
+== bb_filigrane_ev
+dialogue_selon bb_papier bb_filigrane_rappel bb_filigrane
+arreter_si bb_papier
+drapeau bb_papier
+objet Lanterne de papier
+dialogue bb_filigrane_2
+sauvegarder
+
+== bb_theiere_ev
+dialogue_selon bb_panda bb_theiere_apres bb_theiere
+arreter_si bb_panda
+arreter_si_pas bb_panda_vu
+arreter_si bb_pousses
+drapeau bb_pousses
+dialogue bb_theiere_pousses
+objet Pousses de bambou tièdes
+
+== bb_panda_ev
+arreter_si bb_panda
+dialogue_selon bb_pousses bb_panda_pousses bb_panda_dort
+drapeau bb_panda_vu
+arreter_si_pas bb_pousses
+retirer_objet Pousses de bambou tièdes
+drapeau bb_panda
+tuile 14 9 =
+tuile 15 9 =
+tuile 21 6 Z
+tuile 22 6 V
+dialogue bb_panda_parti
+sauvegarder
+
+== bb_rubans_ev
+arreter_si bb_rubans
+dialogue bb_rubans_0
+cinematique bambou_rubans
+dialogue bb_rubans
+fin_cinematique
+drapeau bb_rubans
+objet Ruban blanc et or
+sauvegarder
+
+== bb_papetiere_ev
+dialogue_selon recit_bb_papier_recit bb_papetiere_merci bb_papetiere
+
+== bb_registre_ev
+arreter_si recit_bb_papier_recit
+dialogue bb_registre
+ranger bb_papier_recit
+arreter_si_pas recit_bb_papier_recit
+flash
+dialogue bb_papier_recit_fin
+objet Gâteau de riz
+objet Gâteau de riz
+
+== bb_jour_ev
+arreter_si choix_bbjour
+dialogue bb_jour_question
+choix bbjour 2 Le quinzième|Le vingtième|Le vingt-neuvième|Le trentième
+dialogue_selon choix_bbjour bb_jour_ok bb_jour_non
+arreter_si_pas choix_bbjour
+flash
+sauvegarder
+
+== bb_nom_ev
+dialogue_selon vu_bb_nom bb_nom_encore bb_nom
+drapeau vu_bb_nom
+
+== bb_apres_tigre
+drapeau bb_tigre_vaincu
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+dialogue bb_tigre_vaincu
+sauvegarder
+
+== bb_sommet_ev
+dialogue_selon bb_brume_vaincue bb_sommet_apres bb_sommet
+arreter_si bb_brume_vaincue
+flash
+sauvegarder
+aller bambou_mer_brume pagode
+
+== bb_mer_stele_ev
+arreter_si_pas bb_brume_vaincue
+aller bambou_veille mer
+
+== bb_apres_brume
+drapeau bb_brume_vaincue
+dialogue bb_brume_vaincue
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_5
+flash
+dialogue bb_eclat
+sauvegarder
+aller bambou_veille mer
+
+== bb_veille_ev
+si_pas vu_bb_veille
+attendre 30
+dialogue bb_veille
+drapeau vu_bb_veille
+sauvegarder
+
+== bb_belvedere_ev
+si_pas bb_fini
+attendre 20
+dialogue bb_belvedere
+retirer_objet Lanterne de papier
+cinematique bambou_lanternes
+dialogue bb_belvedere_2
+fin_cinematique
+dialogue bb_belvedere_3
+drapeau bb_fini
+tuile 12 1 =
+tuile 13 1 =
+tuile 12 2 =
+tuile 13 2 =
+sauvegarder
+
+== bb_lanterne_nom_ev
+dialogue bb_lanterne_nom
+
+== bb_borne_ev
+dialogue bb_borne
+
+== bb_porte_suivante_ev
+dialogue bb_porte_suivante
+
+== bb_bbroc_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue bb_bbroc_ok
+
+== bb_bbom_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue bb_bbom_ok
+
+== bb_bbpv_ev
+flash
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+dialogue bb_bbpv_ok
+# === fin du monde 44 (généré) ===

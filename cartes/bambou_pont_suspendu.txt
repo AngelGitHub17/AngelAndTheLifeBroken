@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 5 — Le Pont coupé : 21. Le Pont coupé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pont coupé ; 15 ; 19
+# sculptée (outils/sculpter.py) : archipel ; alignements
+lieu: Monts des Bambous — Le Pont coupé
+theme bambou
+teinte 97 100 94
+ambiance pluie
+au_chargement bb_suspendu_ev
+entree grotte_seche 8 18 haut
+sortie 7 19 bambou_grotte_seche pont_suspendu
+sortie 8 19 bambou_grotte_seche pont_suspendu
+entree pavillon_feu 22 1 bas
+sortie 21 0 bambou_pavillon_feu pont_suspendu
+sortie 22 0 bambou_pavillon_feu pont_suspendu
+si jamais_bb tuile 12 10 =
+si jamais_bb tuile 13 10 =
+si jamais_bb tuile 14 10 =
+si jamais_bb tuile 15 10 =
+si jamais_bb tuile 16 10 =
+si jamais_bb tuile 17 10 =
+portail bbp 8 10
+portail bbp 21 10
+si portail_bbp tuile 8 10 &
+si portail_bbp tuile 21 10 &
+rencontre 23 13 bb_carpes
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~~~~~~~~~n,n,n,,:~~~~~~~
+~~~~~~~~~~~~~~~,,,,,,,:~~~~~~~
+~~~~~~~~~~~~~~,,,,,,,,:~~~~~~~
+~~~~~~.,,~~~~~,n,n,n,n:n,~~~~~
+~~~~~,,,,,,~~~~,,,,,,,:,,A,~~~
+~~~~f,,,.,,,,~~~~~,,,::,,,a~~~
+~~~~,,,,,,,,,~~~~~,,,::,,,,~~~
+~~~~,,.:@,,,~~~~~~,,,@:,,A~~~~
+~~~~~,,::,,,~~~~~~,,,,,,,~~~~~
+~~~~~~,::,,~~~~~~~,,,,,,,~~~~~
+~~~~~~~~,,~~~~~~~~~~~~,,,~~~~~
+~~~~~~~~,,~~~~~~~~~~~~,,,~~~~~
+~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,,,~~~~~~~~~~~~~~~~~~~
+~~~~~~~==~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~

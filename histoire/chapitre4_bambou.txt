@@ -1,0 +1,477 @@
+# Chapitre 4 — monde 5 : les Monts des Bambous (30 cartes)
+# Validé par DidiKaria : le monde (brume, pavillons, lanternes, un temps pour le deuil) ; Kaël en tête du groupe.
+# De ses fiches : Kaël est le cerveau du groupe et garde son sang-froid ; Soren et lui sont rivaux, et Soren cache sa
+#   sensibilité ; Élina pense d'abord aux autres ; Noam parle peu et comprend vite ; Léo est le meilleur ami de Kaël ;
+#   Chaos adorait faire perdre patience à Xavier, et protège les élèves ; Elior est costumier ; Seth plaisante.
+# PROPOSITION : le village, ses habitants, la brume qui prend la voix des absents, les cinq lanternes, toutes les paroles.
+# « La brume » qui parle n'est jamais Xavier : c'est une forme d'ombre qui imite.
+# Jamais dit ici : la mort de Seth, l'arrivée de Karia, et tout ce que les fiches gardent secret.
+
+== bb_arrivee
+[] Une montagne, puis une autre, puis une autre. Entre elles, de la brume, comme du lait dans un bol.
+[] Il pleut très doucement. Sur les feuilles, cela fait un bruit de pages.
+== bb_arrivee_2
+[] Personne ne parle.
+[Kaël] Un, deux, trois, quatre…
+[] Il compte à voix basse. Il arrive à neuf. Il recommence.
+[Soren] On est tous là, Kaël.
+[Kaël] Je sais. Restez groupés.
+== bb_bienvenue
+[] « Monts des Bambous. Sentier glissant. Prenez votre temps, il est fourni. »
+== bb_premiere_lanterne
+[] Une petite lanterne de pierre. Quelqu'un l'a allumée ce matin, et personne n'est autour.
+
+# --- Douce-Pluie --------------------------------------------------------------------------------------------
+== bb_village
+[] Douce-Pluie. Des toits bleus, des lampions rouges, et des parapluies devant chaque porte.
+[] Au-dessus du village, la brume monte. Elle monte vraiment, tout le temps, comme si quelqu'un la tirait.
+== bb_osier
+[Mère Osier] Ici, le soir, on allume une lanterne pour chaque personne qui manque. Au matin, on la laisse s'envoler. C'est tout. On ne fait rien de plus, et cela suffit.
+[Mère Osier] Il y avait une petite lumière, en haut de la Grande Pagode. Chaque soir, elle faisait monter la brume, et chaque matin, la brume redescendait.
+[Mère Osier] Elle est devenue violette. La brume monte, et elle ne redescend plus. Les lanternes ne peuvent plus partir.
+[Mère Osier] Et puis, dans la brume, on entend des voix. Celles des gens qui nous manquent. Certains sont allés s'asseoir là-haut pour les écouter. Ils ne redescendent plus non plus.
+[] Kaël ne répond pas tout de suite.
+[Kaël] Comment on va à la pagode ?
+[Mère Osier] En allumant les cinq grands pavillons. Passez voir Maître Filigrane, à l'ouest. On ne monte pas les mains vides.
+== bb_ondee
+[Petite Ondée] Ma lanterne attend depuis trente-deux jours. C'est pour mon grand-père. Il était pressé, d'habitude.
+== bb_planteur
+[Planteur] Le bambou, ça pousse si vite qu'on l'entend. Le plus dur, c'est de le laisser faire.
+== bb_lanterne_village
+[] Des dizaines de lanternes éteintes, bien rangées, avec un prénom sur chacune. Elles attendent un matin.
+== bb_carillon
+[] Un carillon de bambou. Il sonne juste avant chaque goutte. Personne ne sait comment il fait.
+== bb_borne
+[] Une borne de pierre, un peu moussue. Elle indique le village, et, dessous : « thé ».
+
+# --- Lanternier ---------------------------------------------------------------------------------------------
+== bb_lanternier
+[] Un atelier plein de papier. Un très vieil homme plie, plie, plie. Il ne regarde pas ses mains.
+== bb_filigrane
+[Maître Filigrane] Entrez, entrez. Vous êtes neuf. Il en faut combien ?
+[] Silence.
+[Léo] …Une.
+[Maître Filigrane] Ah.
+[] Il ne pose pas de question. Il choisit une feuille, très blanche, et il la plie avec beaucoup de soin.
+[Maître Filigrane] Voilà. On écrit le nom dessus quand on est prêt. Pas avant. Une lanterne n'est jamais en retard.
+[] Il la tend à Kaël. Kaël la prend comme si elle pesait très lourd.
+== bb_filigrane_2
+[] (Vous obtenez une lanterne de papier.)
+[Maître Filigrane] Pour les grands pavillons, il faut porter le feu. Prenez une flamme au foyer, et marchez. La pluie n'aime pas ça : elle vous laissera quelques pas.
+[Maître Filigrane] Sous un toit, la flamme se repose. Et chaque lanterne allumée vous en redonne une neuve. Il ne faut pas aller loin d'un coup. Il faut aller jusqu'à la suivante.
+[] (Le sentier du nord est ouvert.)
+== bb_filigrane_rappel
+[Maître Filigrane] Toujours blanche ? C'est très bien. Elle a le temps.
+== bb_papiers
+[] Du papier de riz, du papier de soie, du papier d'emballage. Le vieil homme jure que le dernier vole le mieux.
+== bb_etabli
+[] Un pinceau, un bol d'encre, et une liste de prénoms. Elle est longue. Elle est écrite en souriant.
+
+# --- Maison de thé, bains -----------------------------------------------------------------------------------
+== bb_the
+[] Une maison basse. La porte est vraiment très basse.
+[] Tout le monde entre. Et tout le monde se retourne, en même temps, pour regarder la poutre.
+[] Personne ne se cogne.
+[] Léo renifle. Élina lui prend la main.
+== bb_theiere
+[Dame Théière] Asseyez-vous. Je ne demande pas ce que vous voulez. J'apporte du chaud.
+== bb_theiere_pousses
+[Dame Théière] Monsieur Pataud dort encore sur le pont ? Il ne se lève que pour mes pousses tièdes. Tenez. Ne soufflez pas dessus, il est susceptible.
+== bb_theiere_apres
+[Dame Théière] Il est passé ce matin. Il a dormi sur la terrasse, pour changer.
+== bb_pecheur
+[Vieux Pêcheur] Je viens tous les jours, et je commande deux bols. Je bois le premier. Le deuxième, je le regarde refroidir. Et puis je rentre. Ça va mieux qu'avant.
+== bb_menu
+[] « Thé de brume. Thé de pluie. Thé du silence (servi par quelqu'un qui se tait). »
+[Chaos] Le dernier. Pour tout le monde.
+== bb_bains
+[] Des bassins d'eau chaude, entre les bambous. La vapeur sent la mandarine.
+[Seth] Ah. Enfin un piège que j'accepte.
+== bb_baigneur
+[Baigneur] J'étais venu pour cinq minutes. C'était en automne.
+== bb_rubans_0
+[] Une table, à l'abri. Elior a posé sa trousse de couture, et il ne dort pas.
+== bb_rubans
+[] Il a découpé un ruban blanc, bordé d'or. Puis un autre. Il en est au neuvième.
+[Kaël] C'est la couleur de son manteau.
+[Elior] C'est son manteau. Un pan est resté accroché à ma veste, quand on courait. Je n'ai rien coupé qui ne l'était pas déjà.
+[] Il noue le premier au poignet de Kaël. Il ne serre pas trop fort.
+[Elior] Je ne sais pas parler de ces choses-là. Je sais coudre.
+[Chaos] Et le mien, il est de travers ?
+[Elior] Le tien est exprès de travers.
+[Chaos] …Il aurait détesté.
+[] Il le garde quand même. Il le garde très bien.
+[Angel] Merci, Elior.
+== bb_mousse
+[] Un jardin où rien ne presse. La mousse a mis cent ans à couvrir ce rocher, et elle n'a pas fini.
+== bb_rocher
+[] Un gros rocher tout rond. Il ressemble un peu à un professeur qui attend le silence.
+[Soren] Ne lui dites pas ça.
+[Noam] Il ne se vexera pas.
+== bb_bambin
+[Bambin] Je fais la course avec la mousse. Je gagne, mais elle dit que c'est pas fini.
+
+# --- Le grand sentier, la Source : Élina --------------------------------------------------------------------
+== bb_sentier
+[] Le Grand Sentier. À l'ouest, un pavillon. À l'est, un pont. Au nord, la bambouseraie, et un mur de brume.
+== bb_carrefour
+[] « Ouest : la Source. Est : les terrasses, la Roche. Nord : quand les deux premiers pavillons brilleront. »
+== bb_source
+[] Le Pavillon de la Source. Un feu brûle sous un petit toit. Autour, des lanternes éteintes, et des paquets de brume.
+[] (Touche le feu pour prendre une flamme. La pluie l'éteint après quelques pas, sauf sur le plancher couvert. Une lanterne allumée chasse la brume, et redonne une flamme.)
+== bb_lanterne_1
+[] La dernière lanterne s'allume. Au milieu du pavillon, la grande lanterne attend. Élina s'approche. Elle ne la touche pas.
+[Élina] J'ai soigné Léo, il s'était coupé. J'ai soigné la cheville de Soren. J'ai fait dormir tout le monde.
+[Élina] Je peux soigner tout le monde. Tout le monde. Et ce jour-là, j'étais à trente pas, et je n'ai rien pu faire.
+[Elior] Moi non plus. Et c'est mon seul métier, protéger. Enfin, avec la couture.
+[] Elle rit, un tout petit peu. Puis elle ne rit plus, et elle pleure pour de bon, et Elior ne dit rien, et il reste.
+[Elior] Qui est-ce qui s'occupe de toi, quand tu t'occupes de nous ?
+[] Quatre mains se lèvent. Léo lève les deux.
+[] Élina allume la grande lanterne. L'eau de la source devient claire.
+
+# --- Le pont du dormeur, les terrasses, le moulin -----------------------------------------------------------
+== bb_dormeur
+[] Un pont rouge. Au milieu, un panda immense dort en travers. Il ronfle comme une porte.
+== bb_panda_dort
+[] Il dort. On peut lui parler, le contourner, le pousser. On ne peut rien faire de tout cela.
+[Soren] J'ai poussé. J'ai VRAIMENT poussé.
+[Seth] J'ai enfin trouvé mon modèle.
+[] Une étiquette, à sa patte : « Monsieur Pataud. En cas de blocage, voir la maison de thé. »
+== bb_panda_pousses
+[] Un nez s'ouvre. Puis un œil. Monsieur Pataud sent les pousses tièdes, et il se lève, en plusieurs fois.
+== bb_panda_parti
+[] Il mange tout. Il pose une patte énorme sur la tête de Léo, très délicatement. Puis il va se coucher trois mètres plus loin.
+[Léo] …Je crois qu'il m'a dit que ça irait.
+[Noam] C'est ce qu'il a dit.
+== bb_panda_apres
+[] Monsieur Pataud dort. Il a gardé une pousse pour plus tard, derrière l'oreille.
+== bb_terrasses
+[] Des terrasses d'eau, l'une au-dessus de l'autre, jusqu'en haut. Chacune garde un petit morceau de ciel.
+== bb_planteuse
+[Planteuse] On plante une pousse, on recule d'un pas. Une pousse, un pas. À la fin de la journée, on se retourne, et le champ est vert. Il ne faut pas se retourner avant.
+== bb_moulin
+[] Le Moulin à papier. Les roues tournent, les feuilles sèchent, et tout a un peu l'air de respirer.
+== bb_papetiere
+[Papetière] La brume a mouillé mon registre, et toutes les étapes se sont mélangées ! Si je me trompe dans l'ordre, je fais de la soupe. Vous sauriez les remettre ?
+== bb_papetiere_merci
+[Papetière] Récolter, tremper, battre, puiser, sécher. Je l'ai recopié sur le mur. En grand.
+== bb_feuilles
+[] Des feuilles qui sèchent. Dans l'une d'elles, un pétale s'est endormi.
+== bb_registre
+[] Le registre du moulin. Comment fait-on une feuille de papier ?
+[] (Touche une phrase, puis une autre, pour les échanger. « Relire » vérifie l'ordre.)
+== bb_papier_recit
+[] On récolte les jeunes bambous.
+[] On les trempe tout un mois.
+[] On bat les fibres en bouillie.
+[] On puise la bouillie au tamis.
+[] On pose la feuille au soleil.
+== bb_papier_recit_fin
+[Papetière] C'est ça ! Tenez, deux gâteaux de riz. Et une feuille neuve à qui la voudra.
+[Kaël] Merci. J'en ai déjà une.
+== bb_rizieres
+[] Les Terrasses hautes. Au nord, un bloc violet barre l'escalier.
+[Kaël] Soren.
+[Soren] Oui. Je sais. Sans frapper trop fort.
+== bb_bbroc_ok
+[] Soren pose la main. Il attend. Il frappe une fois, au bon endroit. La pierre s'ouvre sans un éclat.
+[] Il se retourne, par habitude, pour voir si quelqu'un l'a vu.
+[] Personne ne sait quoi dire. Alors c'est Kaël qui parle.
+[Kaël] Excellent, Soren.
+[Soren] …Tais-toi.
+[Soren] Merci.
+== bb_bbroc_fini
+[] Des morceaux de roche violette. Soren les a empilés. Ça tient.
+== bb_porteur
+[Porteur de pierres] On monte les pierres une par une. Quelqu'un m'a demandé si c'était lourd. J'ai dit : ça dépend si on est deux.
+
+# --- La Roche : Soren ---------------------------------------------------------------------------------------
+== bb_roche
+[] Le Pavillon de la Roche. Ici, les lanternes sont plus loin les unes des autres.
+[Soren] Donnez-moi la flamme. Je cours vite.
+[Noam] Il ne s'agit pas de courir.
+== bb_lanterne_2
+[] La grande lanterne est posée sur une dalle fendue. Soren lui tourne le dos.
+[Soren] « Vous la tenez très bien. » C'est ce qu'il a dit. Je ne la tenais pas, la montagne. Il l'a dit pour que je sorte.
+[Soren] J'étais le plus fort. C'était MON travail.
+[Angel] Et moi, j'avais un sort.
+[] Soren se retourne.
+[Angel] J'en avais même plusieurs. Je le savais, il le savait. J'ai promis de ne pas m'en servir. C'est la chose la plus difficile que j'aie faite, et elle consistait à ne rien faire.
+[Soren] Tu lui en veux ?
+[Angel] Un peu. Le matin.
+[Soren] …Moi aussi.
+[] Ils restent là. C'est beaucoup plus facile à deux.
+[] Soren allume la grande lanterne. Il a les mains qui tremblent. Personne ne fait de remarque, même pas Léo.
+== bb_deux
+[] Au loin, sur le Grand Sentier, le mur de brume se déchire. La bambouseraie est ouverte.
+
+# --- La bambouseraie noire, la clairière --------------------------------------------------------------------
+== bb_foret
+[] La Bambouseraie noire. On ne voit pas à dix pas. Et quelqu'un parle.
+[La brume] Doucement, Léo.
+[] Léo s'arrête net.
+[Léo|surpris] Vous avez entendu ? Vous avez ENTENDU ?
+[La brume] Très bien, Kaël. Venez. Je suis juste là.
+[Léo] Professeur !
+[] Il court. Une main l'attrape par le col. Celle de Noam.
+[Noam] Ce n'est pas lui.
+[Léo] C'est sa voix ! Lâche-moi ! Comment tu peux savoir ?
+[Noam] On est tous là, dans le brouillard, et il n'a pas fait l'appel.
+[] Un long silence. La voix ne trouve rien à répondre.
+[Chaos] Une ombre qui fait des imitations. Chez moi, on appelle ça un mauvais goût.
+[] Léo ne pleure pas. Il est en colère, et cela lui fait presque du bien.
+== bb_dormeuse
+[Dormeuse] Chut. Il me raconte sa journée.
+[] Elle est assise dans la mousse, trempée. Elle sourit à la brume. Il n'y a personne.
+[Élina] Madame ? Vous devriez rentrer.
+[Dormeuse] Encore cinq minutes.
+[] Élina lui laisse son écharpe.
+== bb_stele_foret
+[] Une vieille stèle : « Ici, le vent dit ce que vous voulez entendre. Demandez-lui plutôt votre chemin. »
+== bb_jours
+[] Une clairière toute ronde. Au milieu, un seul bambou monte plus haut que tous les autres.
+== bb_stele_jours
+[] « Je suis né petit comme un doigt. Chaque jour, j'ai doublé de hauteur. Le trentième jour, j'ai touché la lune. »
+== bb_jour_question
+[] Une question est gravée dans l'écorce : « Quel jour étais-je exactement à mi-chemin ? »
+== bb_jour_ok
+[Soren] Il double tous les jours. Donc la veille, il en était à la moitié. Le vingt-neuvième.
+[Kaël] J'allais le dire.
+[Soren] Je sais. C'est pour ça que j'ai fait vite.
+[] Le bambou s'incline. Au nord de la bambouseraie, le chemin s'ouvre.
+== bb_jour_non
+[] Le bambou ne bouge pas. Il a l'air un peu déçu.
+[Kaël] Il double chaque jour. Il faut peut-être partir de la fin.
+
+# --- Les Mille Marches, la cascade, l'Ombre : Noam ----------------------------------------------------------
+== bb_marches
+[] Les Mille Marches. Elles montent dans le blanc, et on ne voit pas la dernière.
+[Seth] Qui a compté ?
+[Kaël] Moi. Mille quatre.
+[Seth] Alors ils ont menti de quatre. Ça va.
+== bb_marche_un
+[] Une petite plaque, sur la première marche : « 1. Bravo, c'était la plus dure. »
+== bb_marche_mille
+[] Une petite plaque : « 1000. » Et quatre marches plus haut, une autre : « Pardon. »
+== bb_cascade
+[] La Cascade blanche. Elle tombe sans bruit : c'est de la brume. Au nord, une forme violette bouche l'escalier.
+[Noam] Je m'en occupe.
+== bb_bbom_ok
+[] Noam marche dans l'ombre comme dans une pièce qu'il connaît. Il lui dit deux mots. Elle s'en va.
+[Léo] Tu lui as dit quoi ?
+[Noam] Que c'était l'heure.
+== bb_bbom_fini
+[] Il reste un peu de noir au pied du mur, bien plié.
+== bb_ombre
+[] Le Pavillon de l'Ombre. La pluie est plus serrée, ici. La flamme tiendra moins longtemps.
+== bb_lanterne_3
+[] La grande lanterne est au fond, dans le noir. Noam reste devant, sans rien dire. Les autres attendent. Longtemps.
+[Seth] Tu veux que je parle ? Je sais très bien parler pour deux.
+[Noam] Non.
+[] Une minute passe.
+[Noam] Il posait toujours une question, et il attendait ma réponse. Même quand elle n'arrivait pas. Il n'a jamais répondu à ma place.
+[] C'est la phrase la plus longue qu'on ait entendue de lui depuis la mine.
+[Seth] Il m'a fait la même chose, au même âge. Je répondais des bêtises. Il attendait la suite.
+[Noam] Il y en avait une ?
+[Seth] Ça a pris le temps. Mais oui.
+[] Noam allume la grande lanterne. Elle est derrière lui, et pour une fois, son ombre est devant.
+[] Tout en haut des marches, un passage s'éclaire.
+
+# --- Les nuages, les noms, la grotte, le pont ---------------------------------------------------------------
+== bb_nuages
+[] L'Observatoire des nuages. Des coussins, des longues-vues, et rien d'autre à faire.
+== bb_guetteur
+[Bambin] Moi, je note les nuages. Celui-là, c'est un lapin. Celui-là, c'est un lapin qui réfléchit.
+== bb_lunette
+[] Dans la longue-vue : du blanc. En tournant la molette : du blanc plus net.
+== bb_noms
+[] Le Jardin des noms. Des pierres dressées, toutes différentes. On vient les saluer en passant, comme des voisins.
+== bb_nom_1
+[] « Elle chantait faux. On n'a jamais retrouvé la même fausse note. »
+== bb_nom_2
+[] « Il a planté tous les arbres de la vallée. Il s'excusait auprès de chacun. »
+== bb_nom_3
+[] « Elle a dit : je reviens. Nous avons laissé la lumière. »
+== bb_nom
+[] Une place est libre, au soleil, s'il y avait du soleil. Kaël sort la lanterne de papier. Elle est toujours blanche.
+[] Il prend le pinceau. Il regarde la feuille. Il repose le pinceau.
+[Kaël] Pas encore.
+[Léo] D'accord.
+== bb_nom_encore
+[] La place est libre. Rien ne presse.
+== bb_grotte
+[] La Grotte sèche. Enfin un toit. Une armure de papier mâché garde le passage du nord, et elle a l'air de très mauvaise humeur.
+[Chaos] Oh, pour moi ? Il ne fallait pas.
+== bb_bbpv_ok
+[Chaos] « Monsieur Chaos, descendez de ce lustre. » « Monsieur Chaos, ceci n'est pas une chaise. » Il m'a dit tout ça depuis qu'on voyage ensemble. Toi, tu n'as même pas haussé un sourcil. Amateur.
+[] L'armure, vexée, tourne les talons et s'en va.
+[] Chaos ne rit pas. Il regarde le bout de ruban, à son poignet.
+[Chaos] Il était tellement facile à agacer. Et il revenait toujours vérifier que j'avais mangé.
+== bb_bbpv_fini
+[] L'armure de papier est partie bouder plus loin.
+== bb_suspendu
+[] Le Pont coupé. Au milieu, il manque le milieu. Une pierre de passage attend de chaque côté.
+[Kaël] Je vais ouvrir un portail.
+[] Il lève la main. Elle ne bouge plus. La dernière fois, il l'avait ouvert, et il s'était éteint.
+[Léo] Prends ton temps.
+[Kaël] …Les yeux ouverts. Toujours.
+
+# --- Le Feu : Léo -------------------------------------------------------------------------------------------
+== bb_feu
+[] Le Pavillon du Feu. Cinq lanternes, beaucoup de pluie, et un seul foyer.
+[Élina] Léo ? Tu veux la porter ?
+[Léo] …Non. Vas-y, toi.
+== bb_lanterne_4
+[] La grande lanterne est éteinte. C'est du feu. C'est pour Léo. Tout le monde le sait. Léo regarde ses chaussures.
+[Léo] À la mine, j'ai dit « on va avoir une note ? » C'est le dernier truc que je lui ai demandé. Une NOTE.
+[Chaos] Et il a répondu quoi ?
+[Léo] « Nous verrons cela en remontant. »
+[Chaos] Alors tu es en train d'attendre ta note. Depuis des jours. Assis sous la pluie.
+[] Chaos s'assoit à côté de lui. Dans la flaque. Il ne remarque même pas.
+[Chaos] Je t'ai observé, avec la lampe de la Fonderie. Pas une étincelle de trop. Tu sais ce qu'il a fait, derrière toi ? Il a souri. Il croyait que personne ne regardait. Je regarde toujours, c'est comme ça que je trouve quoi casser.
+[Léo] …Il a souri ?
+[Chaos] Jusqu'aux oreilles. C'était très gênant pour lui.
+[] Léo se lève. Il s'essuie le nez sur sa manche. Il tend la main.
+[Léo] Doucement.
+[] Une flamme toute droite. La grande lanterne s'allume, et la pluie, autour, fume un peu.
+[] À l'observatoire, la porte du nord s'ouvre.
+
+# --- Le kiosque ---------------------------------------------------------------------------------------------
+== bb_kiosque
+[] Le Kiosque de papier. Des paravents déchirés. Au milieu, quelque chose d'énorme se déplie, pli après pli, et rugit.
+[Seth] Attendez. Attendez, attendez. C'est un tigre.
+[Kaël] Oui.
+[Seth] En papier.
+[Kaël] Seth.
+[Seth] Je n'ai rien dit. C'est lui qui le dit.
+== bb_tigre_vaincu
+[] Le Tigre se replie. Moyen, petit, tout petit. Il finit dans la main d'Élina : un pliage pas plus grand qu'une noix.
+[] Il ronronne. Puis ce n'est plus que du papier.
+[] La porte du nord coulisse.
+== bb_paravent
+[] Un paravent peint : une montagne, une route, neuf petits points. On jurerait qu'ils avancent.
+
+# --- Le Seuil : Kaël ----------------------------------------------------------------------------------------
+== bb_seuil
+[] Le Pavillon du Seuil, le dernier. Six lanternes, et la flamme tient à peine.
+[Kaël] J'ai fait un plan. Soren porte. Non : Noam. Élina reste à l'abri. Léo ne court pas. Personne ne court. Personne ne…
+[Élina] Kaël. Tu as dormi quand ?
+[Kaël] Ce n'est pas le sujet.
+== bb_lanterne_5
+[] La grande lanterne est devant lui. Et la brume, tout autour, se met à parler, très bas.
+[La brume] Vous étiez à trois pas, Kaël. Votre portail s'est éteint.
+[La brume] Vous auriez dû y penser avant. C'est vous qui pensez, n'est-ce pas ?
+[] Kaël ne bouge pas. Il répond, d'une voix très calme, qui n'est pas la sienne.
+[Kaël] Je compte tout le monde. Trente fois par jour. Je vérifie les portes, les sacs, les pansements. Je dis « restez groupés ». Je fais tout ce qu'il faisait. Et ça ne marche pas. Il manque toujours quelqu'un.
+[Soren] Évidemment que ça ne marche pas. Tu es nul, en Xavier.
+[Élina] Soren !
+[Soren] Il est nul ! Il est beaucoup trop petit, ses ailes ne sont même pas blanches, et il a peur de gronder Léo ! …Mais en Kaël, il est très bon. Et c'est le seul qu'on ait. Alors si tu pouvais revenir, ce serait bien.
+[] Kaël ouvre la bouche. Rien ne sort.
+[Élina] Je m'occupe des pansements. C'était déjà moi, de toute façon.
+[Soren] Je porte les sacs. Tous. D'une main.
+[Noam] Je compte. Sans bruit.
+[Léo] Et moi, je… je me gronde tout seul !
+[] Kaël regarde les quatre. Il rit. Il pleure aussi, un peu, et il ne se cache pas.
+[Kaël] Et moi, qu'est-ce qu'il me reste ?
+[Soren] Trouver le chemin. Comme d'habitude. Crâneur.
+[] Kaël allume la grande lanterne. La brume recule, et elle se tait.
+
+# --- La pagode, la Mer de brume -----------------------------------------------------------------------------
+== bb_pagode
+[] La Grande Pagode. Le rez-de-chaussée est vide, et très propre. Des dizaines de paires de sandales attendent près de la porte.
+[Elior] Ils sont tous montés. Ils n'ont pas pris leurs chaussures.
+== bb_registre_pagode
+[] Un grand livre de visites. Les dernières pages disent toutes la même chose : « Je reste encore un peu. »
+== bb_sommet
+[] Un grand feu éteint. Au-dessus, l'escalier s'arrête dans le blanc.
+[Kaël] Léo.
+[Léo] Doucement ?
+[Kaël] Non. Cette fois, vas-y fort.
+[] La flamme monte jusqu'au toit. Dans la brume, un chemin s'ouvre.
+== bb_sommet_apres
+[] Le feu brûle, clair et tranquille. L'escalier donne sur le ciel.
+== bb_mer
+[] Le toit du monde. Une mer de brume, et, dedans, des gens assis, en chaussettes, qui écoutent.
+[La brume] Asseyez-vous. Vous êtes fatigués. Je suis là. Je suis tous ceux que vous voulez.
+[La brume] Angel. Un seul mot, un tout petit sort, et vous l'entendrez tous les jours. Ce n'est pas difficile.
+[] Tout le monde regarde Angel. Il a fermé les yeux. Autour de son poignet, il tient le ruban, très fort.
+[Angel] J'ai promis.
+[] Il les rouvre.
+[Angel] Et tu l'imites très mal. Il ne m'a jamais dit que c'était facile. Il m'a surtout dit que j'étais en retard.
+[] La brume se dresse. Elle essaie un visage, puis un autre, puis un autre. Aucun ne lui va.
+[Kaël] Bien. Tout le monde est là. On y va.
+== bb_brume_vaincue
+[] La Grande Brume cherche encore une voix. Il ne lui en reste aucune. Elle fait un tout petit bruit, comme un soupir, et elle se couche dans la vallée.
+[] Pour la première fois depuis trente-deux jours, elle redescend.
+[] Les gens se lèvent. Ils ont froid aux pieds. Ils se regardent, ils se reconnaissent.
+== bb_eclat
+[] Il ne pleut plus. Une petite lumière dorée flotte à la hauteur des yeux d'Angel. Il lui fait signe, et elle vient.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+[Noam] Cinq.
+[Élina] Venez. Ils vont allumer les lanternes.
+
+# --- La nuit des lanternes ----------------------------------------------------------------------------------
+== bb_veille
+[] La nuit est claire. À Douce-Pluie, il y a de la soupe, des sandales retrouvées, et des lanternes devant chaque porte.
+[Seth] Je crois que c'est maintenant.
+[Élina] Quoi donc ?
+[Seth] La blague. Celle que j'avais préparée pour quand on remonterait.
+[] Tout le monde se tait. Seth s'éclaircit la gorge. Il est très sérieux.
+[Seth] Qu'est-ce qui mesure deux mètres quinze, qui est tout blanc, et qui connaît personnellement toutes les poutres de Profonde-Veine ?
+[] Un silence.
+[] C'est Noam qui craque le premier. On ne l'avait jamais entendu rire. Puis Élina. Puis tous les autres, et Léo doit s'asseoir par terre, et Chaos aussi.
+[Soren] Elle est nulle.
+[Soren] Elle est vraiment nulle. Encore.
+== bb_v_osier
+[Mère Osier] Le Belvédère est au nord. On monte, on lâche, on regarde. On redescend quand on a froid. Il n'y a pas de bonne façon de faire.
+== bb_v_filigrane
+[Maître Filigrane] Toujours blanche ?
+[Kaël] Plus pour longtemps.
+[Maître Filigrane] Le pinceau est dans le tiroir du haut. Il y est toujours.
+== bb_v_theiere
+[Dame Théière] J'ai sorti le grand service. Et j'ai fait mettre un coussin sur la poutre. On ne sait jamais, il y a des gens qui grandissent.
+== bb_v_ondee
+[Petite Ondée] Elle part ce soir ! J'ai écrit « Papi », et j'ai dessiné une montre. Pour qu'il sache qu'il est en retard.
+== bb_v_dormeuse
+[Dormeuse] J'ai entendu votre voix, mademoiselle. Pas la sienne. La vôtre. Vous disiez de rentrer. Tenez, votre écharpe.
+[Élina] Gardez-la. Il fait encore frais, le matin.
+== bb_v_panda
+[] Monsieur Pataud dort au milieu de la place. On a accroché un lampion à son oreille.
+
+== bb_belvedere
+[] Le Belvédère. Toute la vallée est dessous, et la brume dort dedans, blanche, bien sage.
+[] Kaël pose la lanterne de papier. Il prend le pinceau. Cette fois, il écrit.
+[] « Xavier. »
+[Léo] On peut mettre autre chose ?
+[] Le pinceau passe de main en main. Soren écrit « Excellent », et il souligne. Élina dessine deux ailes. Léo dessine une poutre.
+[] Noam écrit un mot, plie le coin, et ne le montre à personne.
+[] Chaos met une tache d'encre, exprès. Seth, une petite moustache. Elior recoud un bord qui ne tenait pas.
+[Angel] …
+[] Angel écrit en dernier. « Merci, professeur. En retard, comme toujours. »
+[] Léo souffle sur la mèche. Doucement.
+== bb_belvedere_2
+[] Elle monte. Derrière elle, une autre. Puis toutes celles du village, trente-deux jours de lanternes, d'un seul coup.
+[] Personne ne dit rien. C'est un silence où l'on est bien.
+[] Tout en haut, on ne sait plus lesquelles sont des étoiles.
+[Kaël] Bon.
+[Kaël] Tout le monde est là ?
+[] Les autres se regardent.
+[Léo] Presque.
+[] Kaël lève la tête. Il sourit.
+[Kaël] Presque. Oui.
+== bb_belvedere_3
+[] Dans son sac, le grimoire est resté fermé. Mais il n'est plus froid.
+[] Au nord, le chemin du col est ouvert.
+== bb_lanterne_nom
+[] Une lanterne de pierre, allumée. À côté, quelqu'un a laissé un pinceau, pour les suivants.
+== bb_matin
+[] Le Col du matin. Le ciel est rose. Il a fini de pleuvoir.
+[Soren] Il reste trois éclats. Je les porte.
+[Noam] Neuf.
+[Kaël] Merci, Noam.
+[] Il ne recompte pas.
+== bb_porte_suivante
+[] Derrière la porte de lumière, il n'y a pas d'image. Il y a un son : quelqu'un dit « bonjour », et la montagne répond la première.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== bb_coffre
+[] Un gâteau de riz, dans une feuille. Un petit mot : « Partagez. C'est meilleur, et c'est la règle. »

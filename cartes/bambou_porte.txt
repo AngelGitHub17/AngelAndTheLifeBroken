@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 5 — Le Sentier de pluie : 1. Le Sentier de pluie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Sentier de pluie ; 13 ; 17
+# sculptée (outils/sculpter.py) : etoile ; portique, bosquet
+lieu: Monts des Bambous — Le Sentier de pluie
+theme bambou
+teinte 100 93 93
+ambiance pluie
+au_chargement bb_arrivee_ev
+entree village 13 1 bas
+sortie 12 0 bambou_village porte
+sortie 13 0 bambou_village porte
+entree porte 13 11 haut
+panneau 17 8 bb_bienvenue
+panneau 9 9 bb_premiere_lanterne
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~r,~~,:,f~~~~~~~~~~
+~~~~~~~A,,,,::,~~~~~~~~~~~
+~~~~~~~a,,,::,.~~~~~~~~~~~
+~~~~~~,,,,::l,,,l,,,,,,~~~
+~~~~~~,I.,:,,,,,,,,I,f,~~~
+~~~~~~,,,,:,,,f,,,,,,.~~~~
+~~~~~~~,,,::z,,,,<,,,~~~~~
+~~~~~,A,,o,::,,,,,,~~~~~~~
+~~~A,a,A,,,,::,,,,~~~~~~~~
+~~~,A,a,,,.,,:,,l,~~~~~~~~
+~~~A,A,A,~~~,,,,,,,~~~~~~~
+~~~~~~~~~~~~~~,,,,,~~~~~~~
+~~~~~~~~~~~~~~~,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -362,7 +362,7 @@ une_fois(clocher, "clocher")
 epreuve(sombres, "provoc", "mqpv", 12, 8, "Z", (12, 9), True); sombres.l("rencontre 20 6 mq_pages"); une_fois(sombres, "sombres")
 epreuve(brume, "egide", "mqeg", 13, 7, "{", (13, 8)); brume.l("rencontre 20 12 mq_mix"); une_fois(brume, "brume")
 epreuve(passerelle, "roc", "mqroc", 7, 6, "v", (7, 7), True); passerelle.l("rencontre 21 6 mq_danseurs")
-grille[17, 7] = "<"; grille.l("examiner 17 7 mq_grille_ev", "rencontre 8 13 mq_mix"); grille.voir(17, 8, "registre"); une_fois(grille, "grille")
+grille[17, 7] = "<"; grille.l("examiner 17 7 mq_registre_ev", "rencontre 8 13 mq_mix"); grille.voir(17, 8, "registre"); une_fois(grille, "grille")
 une_fois(parvis, "parvis"); pnj(parvis, "regisseur", 17, 9, "gauche", "mq_regisseur"); panneau(parvis, 9, 7, "<", "mq_programme")
 for y in (6, 9, 12):
     for x in (7, 9, 11, 16, 18, 20):
@@ -432,7 +432,7 @@ ev("""== mq_petite_ev
 dialogue_selon vu_mq_petite mq_petite_encore mq_petite
 arreter_si vu_mq_petite
 drapeau vu_mq_petite""")
-ev("""== mq_grille_ev
+ev("""== mq_registre_ev
 dialogue mq_grille_lire
 arreter_si mq_palais_ouvert
 arreter_si_pas mq_inv_1

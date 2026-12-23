@@ -31,6 +31,7 @@ INSTRUMENTS = dict(
     choeur=(0, 52, 64, .95, "tenu"), ouh=(0, 53, 64, .9, "tenu"), orgue=(0, 19, 64, .75, "tenu"), clavecin=(0, 6, 60, .6, "libre"), accordeon=(8, 21, 56, .75, "tenu"),
     cor=(0, 60, 44, .95, "tenu"), trompette=(0, 56, 76, .78, "tenu"), trombone=(0, 57, 84, .8, "tenu"), cuivres=(0, 61, 74, .75, "tenu"), tuba=(0, 58, 80, .8, "tenu"),
     basse=(0, 32, 64, 1.0, "libre"), contrebasse=(50, 49, 80, 1.05, "tenu"), bassepizz=(50, 45, 78, 1.1, "libre"), nappe=(0, 89, 64, .6, "tenu"),
+    koto=(0, 107, 74, 1.0, "sonne"), souffle=(0, 77, 54, .95, "tenu"),      # v0.48
     taiko=(0, 116, 60, .9, "coup"), timbale=(0, 47, 70, 1.0, "coup"), grossecaisse=(8, 116, 64, 1.0, "coup"),
 )
 # batterie et petites percussions : (jeu, note, place, force)

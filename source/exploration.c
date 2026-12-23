@@ -90,6 +90,8 @@ static int cam_x, cam_y;
 static int secousse;
 static int banniere;     // durée restante du nom de lieu affiché en haut
 static bool demande_titre;
+static struct { int pas; } flamme;        // v0.48 : la flamme qu'on porte (0 : aucune)
+static void flamme_afficher(void);
 static bool sauver_a_l_arrivee;           // v0.47
 
 // ===========================================================================
@@ -334,7 +336,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -378,6 +380,35 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_BAMBOU) {        // v0.48 : les Monts des Bambous (chapitre 4, monde 5)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_BB_BORD;
+            return variante(x, y, 5) ? T_BB_VIDE_1 : T_BB_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_BB_SOL_1 : T_BB_SOL_2;
+        case '.': case 'f': return dalle ? T_BB_FOUGERE_M : T_BB_FOUGERE;
+        case ':': return T_BB_CHEMIN;
+        case '=': return pont_tuile(x, y, T_BB_PONT, T_BB_PONT_V, T_BB_PONT_LH, T_BB_PONT_LV);
+        case 'm': return T_BB_PLANCHER;
+        case 'T': return case_de(x, y - 1) != 'T' ? T_BB_EAU_H : T_BB_EAU;
+        case '%': return variante(x, y, 3) ? T_BB_BRUME_1 : T_BB_BRUME_2;
+        case 'Z': return case_de(x - 1, y) == '=' ? T_BB_PANDA_G : T_BB_PANDA_GH;
+        case 'V': return case_de(x + 1, y) == '=' ? T_BB_PANDA_D : T_BB_PANDA_DH;
+        case 'I': return T_BB_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_BB_##n##_M : T_BB_##n
+        DEUX('A', BAMBOU); DEUX('a', POUSSE); DEUX('r', ROCHE); DEUX('l', LAMPION); DEUX('{', FOYER); DEUX('}', TABLE); DEUX('n', STELE);
+        DEUX('G', POTEAU); DEUX('W', JARRE); DEUX('z', CARILLON); DEUX('v', VIOLET); DEUX('<', PANNEAU); DEUX('u', LANTERNE); DEUX('o', LANTERNE_ON); DEUX('p', PARAVENT);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_BB_MUR_DESSUS;
+            return x % 5 == 2 ? T_BB_MUR_2 : variante(x, y, 6) ? T_BB_MUR_1 : T_BB_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_MINE) {          // v0.47 : Profonde-Veine (chapitre 4, monde 4)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1494,7 +1525,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_MINE && strchr("~#Tuo", ch) && ch) c = ch == '~' ? COUL(14, 12, 28) : ch == '#' ? COUL(56, 58, 76) : ch == 'T' ? COUL(190, 150, 90) : COUL(240, 90, 70);   // v0.47
+    if (carte.theme == THEME_BAMBOU && strchr("~#T%uo{", ch) && ch)
+        c = ch == '~' ? COUL(120, 140, 150) : ch == '#' ? COUL(48, 92, 60) : ch == 'T' ? COUL(90, 160, 200) : ch == '%' ? COUL(214, 222, 230) : ch == 'u' ? COUL(150, 60, 60) : COUL(255, 190, 70);   // v0.48
+    else if (carte.theme == THEME_MINE && strchr("~#Tuo", ch) && ch) c = ch == '~' ? COUL(14, 12, 28) : ch == '#' ? COUL(56, 58, 76) : ch == 'T' ? COUL(190, 150, 90) : COUL(240, 90, 70);   // v0.47
     else if (carte.theme == THEME_LIVRES && (ch == '~' || ch == '#')) c = ch == '~' ? COUL(40, 26, 66) : COUL(110, 70, 40);   // v0.46
     else if (carte.theme == THEME_LIVRES && faisceau[y][x]) c = COUL(255, 220, 110);
     else if (carte.theme == THEME_LIVRES && ch == 'u') c = COUL(236, 70, 70);
@@ -2002,6 +2035,7 @@ static void dessiner_panneau(void)
     bouton_dessiner(s, &b_agir, false);
     bouton_dessiner(s, &b_infos, false);
     dessiner_groupe();
+    if (flamme.pas > 0) flamme_afficher();
 }
 
 static void dessiner_banniere(void)
@@ -2170,6 +2204,13 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_BAMBOU) { // v0.48 : une pluie du soir, puis la nuit des lanternes
+        int n = 0; char q[16];
+        for (int k = 1; k <= 5; k++) { snprintf(q, sizeof(q), "bb_lanterne_%d", k); n += drapeau(q); }
+        if (!strcmp(carte.nom, "bambou_mer_brume") && !drapeau("bb_brume_vaincue")) lumiere_carte(178, 184, 214);
+        else if (drapeau("bb_fini")) lumiere_carte(250, 246, 236);
+        else if (drapeau("bb_brume_vaincue")) lumiere_carte(170, 158, 212);
+        else lumiere_carte(196 + n * 8, 208 + n * 5, 220);
     } else if (carte.theme == THEME_MINE) {   // v0.47 : la ville s'éclaire avec chaque grande lampe
         int n = drapeau("mi_lampe_1") + drapeau("mi_lampe_2") + drapeau("mi_lampe_3");
         if (drapeau("xavier_mort")) lumiere_carte(176, 182, 214);
@@ -2259,6 +2300,11 @@ static void ambiance_maj(void)
                 p->y = (cam_y - 8) << 8;
                 p->vx = amb_hasard(40) - 20; p->vy = 60 + amb_hasard(50); p->vie = 400;
                 break;
+            case AMB_PLUIE:                                    // v0.48 : une pluie fine
+                p->x = (cam_x + amb_hasard(290)) << 8;
+                p->y = (cam_y - 8) << 8;
+                p->vx = -160; p->vy = 900 + amb_hasard(300); p->vie = 300;
+                break;
             case AMB_VENT:                                     // v0.41 : poussière emportée par le vent
                 p->x = (cam_x - 8) << 8;
                 p->vx = 420 + amb_hasard(300); p->vy = amb_hasard(60) - 30; p->vie = 300;
@@ -2288,6 +2334,7 @@ static void ambiance_maj(void)
             sprite_cacher(PART_ID + i);
             continue;
         }
+        if (amb_type == AMB_PLUIE) { sprite16_devant(PART_ID + i, sx, sy, S16_GOUTTE, false); continue; }
         static const int IMG[] = { 0, 0, PART_IMG_POUSSIERE, PART_IMG_LUCIOLE, PART_IMG_PETALE,
                                    PART_IMG_AME, PART_IMG_POUSSIERE, PART_IMG_POUSSIERE };
         bulle(PART_ID + i, sx, sy, IMG[amb_type]);
@@ -2354,6 +2401,9 @@ static void dessiner_sprites(void)
         bool cote = wagon.dir == GAUCHE || wagon.dir == DROITE;
         int k = wagon.roule ? wagon.pas : 0;
         sprite16_devant(8, wagon.x * 16 + RAIL_D[wagon.dir][0] * k - cam_x, wagon.y * 16 + RAIL_D[wagon.dir][1] * k + 2 - (wagon.roule && k % 8 < 4) - cam_y, S16_WAGON + cote, false);
+    } else if (flamme.pas > 0) {             // v0.48 : la flamme, au-dessus de celui qui la porte
+        int haut = (chef == P_XAVIER ? 66 : 59) + (anim / 12 % 4 == 1), img = S16_FLAMME + (flamme.pas * 3 <= carte.flamme_pas ? 2 : 0) + anim / 8 % 2;
+        sprite16_devant(8, joueur.px - cam_x, joueur.py + 15 - haut - cam_y, img, false);
     } else sprite_cacher(8);
 
     // v0.42 : les souvenirs, une étoile qui flotte (sprites 0 et 1)
@@ -2444,6 +2494,88 @@ static void wagon_placer(void)
     }
 }
 
+// ---------------------------------------------------------------------------
+// v0.48 : les lanternes des Monts des Bambous (la même règle est dans outils/flamme.py)
+// ---------------------------------------------------------------------------
+static void brume_chasser(int k)
+{
+    int r = carte.lanternes[k].rayon, lx = carte.lanternes[k].x, ly = carte.lanternes[k].y;
+    for (int y = ly - r; y <= ly + r; y++)
+        for (int x = lx - r; x <= lx + r; x++)
+            if (case_de(x, y) == '%' && (x - lx) * (x - lx) + (y - ly) * (y - ly) <= r * r) { changer_case(x, y, ','); mini_case(x, y); }
+}
+
+static void flamme_nom(char *f, int n) { snprintf(f, n, "flamme_%s", carte.flamme_id); }
+
+static void flamme_charger(void)
+{
+    flamme.pas = 0;
+    if (!carte.flamme_id[0]) return;
+    char f[NOM_MAX]; flamme_nom(f, sizeof(f));
+    if (!drapeau(f)) return;
+    for (int y = 0; y < carte.h; y++)            // déjà allumées : plus de brume
+        for (int x = 0; x < carte.w; x++) if (carte.grille[y][x] == '%') carte.grille[y][x] = ',';
+    for (int k = 0; k < carte.nb_lanternes; k++) carte.grille[carte.lanternes[k].y][carte.lanternes[k].x] = 'o';
+}
+
+static void flamme_prendre(void)
+{
+    flamme.pas = carte.flamme_pas + 1;       // elle s'éteint au pas d'après
+    char m[48]; snprintf(m, sizeof(m), "Une flamme ! Elle tiendra %d pas", carte.flamme_pas);
+    toast(m); SON(ELAN);
+    flamme_afficher();
+}
+
+static bool flamme_toucher(int x, int y)
+{
+    if (!carte.flamme_id[0]) return false;
+    char f[NOM_MAX]; flamme_nom(f, sizeof(f));
+    if (drapeau(f)) return false;
+    for (int k = 0; k < carte.nb_foyers; k++) if (carte.foyers[k].x == x && carte.foyers[k].y == y) { flamme_prendre(); return true; }
+    for (int k = 0; k < carte.nb_lanternes; k++) {
+        if (carte.lanternes[k].x != x || carte.lanternes[k].y != y) continue;
+        if (case_de(x, y) == 'o') { flamme_prendre(); return true; }
+        if (flamme.pas <= 0) { toast("Il faut une flamme"); return true; }
+        changer_case(x, y, 'o'); mini_case(x, y);
+        brume_chasser(k);
+        flamme.pas = carte.flamme_pas + 1;       // la lanterne redonne une flamme neuve
+        int restent = 0;
+        for (int i = 0; i < carte.nb_lanternes; i++) restent += case_de(carte.lanternes[i].x, carte.lanternes[i].y) != 'o';
+        SON(REUSSI);
+        if (!restent) {
+            flamme.pas = 0; chemin.actif = false;
+            drapeau_lever(f);
+            script_lancer(carte.flamme_evenement);
+            return true;
+        }
+        flamme_afficher();
+        char m[48]; snprintf(m, sizeof(m), restent > 1 ? "Encore %d lanternes" : "Encore une lanterne", restent);
+        toast(m);
+        return true;
+    }
+    return false;
+}
+
+// Les pas qui restent, dans l'en-tête de l'écran tactile
+static void flamme_afficher(void)
+{
+    if (panneau_infos || dialogue_actif()) return;
+    Surface *s = &ecran_bas;
+    ui_degrade(s, 106, 1, 90, 20, COUL(69, 86, 173), COUL(38, 46, 108));
+    if (flamme.pas <= 0) return;
+    char m[24]; snprintf(m, sizeof(m), "Flamme : %d", flamme.pas - 1);
+    ui_texte_contour(s, 108, 4, m, flamme.pas * 3 <= carte.flamme_pas ? COUL(255, 130, 90) : COUL(255, 220, 120), COUL(10, 10, 20), 1);
+}
+
+// Un pas de plus : la pluie, sauf sous un toit (« m »)
+static void flamme_avancer(void)
+{
+    if (flamme.pas <= 0 || case_de(joueur.gx, joueur.gy) == 'm') return;
+    flamme.pas--; flamme_afficher();
+    if (flamme.pas > 0) return;
+    toast("La pluie a éteint la flamme"); SON(RATE);
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
     if (!carte_charger(&carte, nom)) {
@@ -2485,6 +2617,7 @@ static void charger_carte(const char *nom, const char *entree)
         pnj[i].visible = carte.pnj[i].visible;
     }
     wagon_placer();
+    flamme_charger();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -2722,6 +2855,7 @@ static bool wagon_maj(void)
 static bool utiliser_objet(int x, int y)
 {
     if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
+    if (flamme_toucher(x, y)) return true;
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -2934,6 +3068,7 @@ static bool champ_maj(void)
 
 static void arrivee_sur_case(void)
 {
+    flamme_avancer();
     if (champ_maj()) return;
     if (case_de(joueur.gx, joueur.gy) == 'w') {
         char f[48];   // au plus 7 + 12 + 6 = 25 caractères (< NOM_MAX)
@@ -3194,6 +3329,30 @@ static bool calculer_chemin(int cx, int cy, bool adjacent)
     precedent[depart] = -1;
     file[fin++] = depart;
     int trouve = -1;
+    if (flamme.pas > 0) {        // v0.48 : avec une flamme, on prend le trajet le plus abrité (puis le plus court)
+        static u16 cout[CARTE_MAX * CARTE_MAX];
+        static bool dedans[CARTE_MAX * CARTE_MAX];
+        memset(cout, 0xFF, sizeof(cout)); memset(dedans, 0, sizeof(dedans));
+        cout[depart] = 0;
+        for (int en_file = 1; en_file; en_file--) {
+            int c = file[debut]; debut = (debut + 1) % N;
+            dedans[c] = false;
+            for (int d = 0; d < 4; d++) {
+                int nx, ny;
+                voisin(c % W, c / W, (Direction)d, &nx, &ny);
+                if (nx < 0 || ny < 0 || nx >= W || ny >= carte.h || bloquant(nx, ny) || (!(nx == cx && ny == cy) && sortie_en(nx, ny))) continue;
+                int n = ny * W + nx, q = cout[c] + (case_de(nx, ny) == 'm' ? 1 : 41);
+                if (q >= cout[n]) continue;
+                cout[n] = q; precedent[n] = c;
+                if (!dedans[n]) { dedans[n] = true; file[fin] = n; fin = (fin + 1) % N; en_file++; }
+            }
+        }
+        for (int i = 0; i < N; i++) {
+            if (cout[i] == 0xFFFF || !(adjacent ? abs(i % W - cx) + abs(i / W - cy) == 1 : i % W == cx && i / W == cy)) continue;
+            if (trouve < 0 || cout[i] < cout[trouve]) trouve = i;
+        }
+        debut = fin = 0;
+    }
     while (debut < fin) {
         int c = file[debut++];
         int x = c % W, y = c / W;
@@ -3245,7 +3404,8 @@ static void toucher_mini_carte(int tx, int ty)
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
                       || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (cc == '/' || cc == '\\'))
                       || (rochers_actifs() && cc == '0')
-                      || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)));   // v0.47
+                      || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
+                      || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;

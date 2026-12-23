@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 5 — Les Terrasses d'eau : 10. Les Terrasses d'eau
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Les Terrasses d'eau ; 15 ; 19
+# sculptée (outils/sculpter.py) : (forme gardée) ; double cercle, quinconce
+lieu: Monts des Bambous — Les Terrasses d'eau
+theme bambou
+teinte 100 100 99
+ambiance pluie
+au_chargement bb_terrasses_ev
+entree pont_dormeur 1 10 droite
+sortie 0 9 bambou_pont_dormeur terrasses
+sortie 0 10 bambou_pont_dormeur terrasses
+entree moulin_papier 28 10 gauche
+sortie 29 9 bambou_moulin_papier terrasses
+sortie 29 10 bambou_moulin_papier terrasses
+entree rizieres_hautes 15 1 bas
+sortie 14 0 bambou_rizieres_hautes terrasses
+sortie 15 0 bambou_rizieres_hautes terrasses
+rencontre 21 13 bb_bambous
+pnj planteuse P_HABITANTE 10 8 bas parler bb_planteuse
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~=,,.f.,,~~~~~~~~
+~~~~~~~~~~~~~,:,,,,,,,,,~~~~~~
+~~~~~~~~~~~~r,:,,,,,,f,,,~~~~~
+~~~~~,,,a,,,,f:,,,TTTTTTT,~~~~
+~~,,a,r,a,r,a,:,,,TTTTTTT,,~~~
+~a.,f::::::::::,,,TTTTTTTar,~~
+~,,,r:a,.,,,rr::::::::,a.,,,~~
+,:::::,,,,,,,,AAAAA,,:::::::=,
+,=,,,,,,,,,,AA,,,,,A,,,,,,,:=,
+~~,,a,,.,,,,,,,,.,a,,.,...,~~~
+~~~.r,TTTTTT,,a,,,a,,,,f,r~~~~
+~~~~.,TTTTTT,a,,lf,f,,,..,~~~~
+~~~~f,TTTTTT,,a,,,a,,,,,,~~~~~
+~~~~~~,,a.,f,,aafaa.,,..,~~~~~
+~~~~~~~~~,.,.A,,.,,AA,f,r~~~~~
+~~~~~~~~~~~~~~aAAaa,,,,.a~~~~~
+~~~~~~~~~~~~~~~~,,,aa,a,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

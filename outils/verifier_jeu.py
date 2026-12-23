@@ -12,6 +12,7 @@
 Usage : verifier_jeu.py [carte entree but [drapeau...]]
 """
 import collections
+import flamme
 import glob
 import os
 import re
@@ -27,6 +28,9 @@ D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 VENT = {"N": (0, -1), "R": (0, 1), "C": (1, 0), "P": (-1, 0)}
 
 
+DOUBLES = []
+
+
 def lire():
     cartes = {}
     for f in sorted(glob.glob("cartes/*.txt")):
@@ -39,7 +43,9 @@ def lire():
     evs, cour = {}, None
     for l in open("cartes/evenements.txt", encoding="utf-8").read().split("\n"):
         if l.startswith("=="):
-            cour = evs.setdefault(l[2:].strip(), [])
+            nom = l[2:].strip()
+            if nom in evs: DOUBLES.append(nom); cour = []          # v0.48 : le jeu ne lit que le premier
+            else: cour = evs[nom] = []
         elif l.strip() and l[0] != "#" and cour is not None:
             cour.append(l.split())
     return cartes, evs
@@ -67,7 +73,9 @@ def lignes_nues(nom):
 
 # ---------------------------------------------------------------------------
 def controles():
-    err = []
+    err = ["événement en double : " + n for n in DOUBLES]
+    err += ["événement trop long : " + n for n, l in EVS.items() if len(l) > 96]                       # source/exploration.c
+    err += ["ligne trop longue : " + " ".join(m)[:60] for l in EVS.values() for m in l if len(" ".join(m).encode()) > 127]
     ids = collections.defaultdict(set)
     entrees = {n: {m[1][:15] for m in lignes_nues(n) if m[0] == "entree"} for n in CARTES}
     for n in CARTES:
@@ -162,6 +170,13 @@ def jouer(depart, but, drapeaux=()):
                     else: continue
                     if s not in etats: etats.add(s); fe.append(s)
             vus, f = {q for q, _ in etats}, []
+        fl = next((m for m in L if m[0] == "flamme"), None)
+        if fl:                                                    # v0.48 : porter la flamme de lanterne en lanterne
+            lant = {(int(m[1]), int(m[2])): int(m[3]) for m in L if m[0] == "lanterne"}
+            if nom31("flamme_" + fl[1]) in F: g = [["," if c == "%" else c for c in l] for l in g]
+            elif p0:
+                tout = flamme.allumer([l[:] for l in g], [(int(m[1]), int(m[2])) for m in L if m[0] == "foyer"], lant, int(fl[2]), p0[0])[1]
+                if tout: F.add(nom31("flamme_" + fl[1])); lancer(fl[3])
         quais = [(int(m[1]), int(m[2])) for m in L if m[0] == "wagon"]
         if quais and p0:                                          # v0.47 : aiguillages et place du wagonnet font partie de l'état
             DN = {"bas": (0, 1), "haut": (0, -1), "gauche": (-1, 0), "droite": (1, 0)}
@@ -262,7 +277,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4), ("bambou", 5)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

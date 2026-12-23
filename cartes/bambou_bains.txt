@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 5 — Les Bains fumants : 5. Les Bains fumants
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Les Bains fumants ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; bosquet, portique
+lieu: Monts des Bambous — Les Bains fumants
+theme bambou
+teinte 95 100 100
+ambiance pluie
+au_chargement bb_bains_ev
+entree maison_the 13 16 haut
+sortie 12 17 bambou_maison_the bains
+sortie 13 17 bambou_maison_the bains
+pnj baigneur P_HOMME 16 9 gauche parler bb_baigneur
+examiner 18 12 bb_rubans_ev
+coffre bb_c_bains 6 9 bb_coffre Gâteau de riz
+
+== grille
+##########################
+##########################
+##########################
+###,,,,,,,################
+#r,l,,,l,,,f##############
+#r,,####,,,.,#############
+########,,,,,,f,##########
+####,,,zfTTTTT,,,,,,A,,,,#
+#,,,,,,,.TTTTT,,,::,,,,,r#
+#,,,,,c,,TTTTT,,,::,,,a###
+#,,l,,,,,TTTTT.,,::,,#####
+####,a,a,,,,,,,.,::,######
+###,A,A,A,A,,:::::},######
+##,A,,,a,,,A,::,,,,,######
+#,,,A###,,,,,::###########
+#,a#####,A,,,:############
+########,,,#,:############
+############,,############

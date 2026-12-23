@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 5 — Le Pavillon de l'Ombre : 18. Le Pavillon de l'Ombre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bambou.py.
+# piece: Le Pavillon de l'Ombre ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Monts des Bambous — Le Pavillon de l'Ombre
+theme bambou
+teinte 100 93 93
+ambiance pluie
+au_chargement bb_ombre_ev
+entree cascade 14 18 haut
+sortie 13 19 bambou_cascade pavillon_ombre
+sortie 14 19 bambou_cascade pavillon_ombre
+flamme bbf3 15 bb_flamme_3_ev
+foyer 19 16
+lanterne 4 11 4
+lanterne 16 6 4
+lanterne 5 4 3
+lanterne 24 9 4
+
+== grille
+############################
+############################
+##r,l.rra,...Ala,..,,.r,r.##
+##,,,,,..,,,.,a...,,,,,.l.##
+##,,,u,.,,TTT,,,,..,...AAA##
+##,.,,,...TTT,,A,,l.lAAAAA##
+##r,,mmmmmTTT,,Au,,,a,,AaA##
+##,,%mmmmmmATTTA,,,l.,,.a.##
+##%%%%%,.,,aTTTAa..,.,,,,,##
+##%,mmmmmm...,aAa,.,.,,,u,##
+##,,mmmmmma,.alAa,,,,,,,,,##
+##l,u,,%%,.,,..Aa..,,r...,##
+##,,,,,%AAAA.,TTT,,r,A,,,,##
+##%,,,%%,l,l,.TTT..,.a,,,r##
+##%%%%%,,.AAAAmmm,,,r,,a,,##
+##,,%,AAAAAa.ammm.,,,AAAAA##
+##,,,,l.,,r,.,,,..,{,aA,r,##
+##,..a,.Arr.,,,,.,,,,.A,,,##
+#############,,#############
+#############,,#############
