@@ -97,7 +97,7 @@ int carte_perso_par_nom(const char *nom)
         "P_XAVIER", "P_KAEL", "P_LEO", "P_NOAM", "P_ELINA", "P_SOREN", "P_ANGEL_DEMON",
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
         "P_DETENU", "P_ELEVE", "P_HABITANT", "P_CHAOS", "P_LEO_FRERE", "P_ELIOR_OEIL", "P_HABITANTE", "P_HOMME",
-        "P_ANCIEN", "P_ANCIENNE", "P_ENFANT", "P_ELIOR_BLESSE",
+        "P_ANCIEN", "P_ANCIENNE", "P_ENFANT", "P_ELIOR_BLESSE", "P_KARIA",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -238,7 +238,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "echo") ? THEME_ECHO
                  : !strcmp(m[1], "ronce") ? THEME_RONCE
                  : !strcmp(m[1], "lame") ? THEME_LAME
-                 : !strcmp(m[1], "ciel") ? THEME_CIEL : THEME_PRISON;
+                 : !strcmp(m[1], "ciel") ? THEME_CIEL
+                 : !strcmp(m[1], "forge") ? THEME_FORGE : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {

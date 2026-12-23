@@ -1,0 +1,37 @@
+# Chapitre 4 — La Forge — L'Escalier du matin : 33. L'Escalier du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: L'Escalier du matin ; 14 ; 19
+# sculptée (outils/sculpter.py) : peigne ; étang, couronne
+lieu: Forge des Étoiles — L'Escalier du matin
+theme ciel
+teinte 100 100 92
+ambiance poussiere
+au_chargement fg_matin_ev
+entree ciel_fourchette 14 18 haut
+sortie 13 19 forge_ciel_fourchette escalier_matin
+sortie 14 19 forge_ciel_fourchette escalier_matin
+entree dernier_palier 14 1 bas
+sortie 13 0 forge_dernier_palier escalier_matin
+sortie 14 0 forge_dernier_palier escalier_matin
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,,~~~~,,,~==~~,a~~~~.,,r~
+~,,.,~~~~,,,::,~~a,~~~~,,,A~
+~a,,,~~~~.,,:,,~,,a~~~~,,..~
+~,,,A~~~~A,,:AA~,,a~~~~,,,,~
+~,,,a~~~~,,,:,,~A,,~~~~,,.,~
+~,,,,~~~~,,,:,,~,A,~~~~,,,,~
+~,,.,~~~~,,::,,~,A,~~~~A,,,~
+~,.,,~~~~,,a:n,~,A,~~~~,,,,~
+~,f,,~~~~,,,::,~,A,~~~~a,,,~
+~,,,a~~~~,,,,::~,A,~~~~,,,a~
+~,aa,~~~~,,A,,:~A,,~~~~,,,,~
+~,,,~~~~~a,,AA:,,,,~~~~,r,,~
+~,,~~~~~,aa,,,:,,,,.,,,,,,r~
+~,~~~~~~~,a,,,:,,,,,,,,,,,,~
+~,,~~~~~,aa,,,:,,aa,,,,,.,r~
+~,,,~~~,,a,,,,:,,,,,,.,,,,,~
+~,.,,,,aa,,,,,:,~,a,,,,,,,,~
+~,,,,,,,,,,,,,=~~,,,,,,AaaA~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

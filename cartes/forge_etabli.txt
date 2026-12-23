@@ -1,0 +1,38 @@
+# Chapitre 4 — La Forge — L'Établi : 29. L'Établi
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: L'Établi ; 12 ; 15
+# sculptée (outils/sculpter.py) : octogone ; éboulis, quinconce
+lieu: Forge des Étoiles — L'Établi
+theme forge
+teinte 100 98 100
+ambiance poussiere
+au_chargement fg_etabli_ev
+entree forge_froide 12 14 haut
+sortie 11 15 forge_forge_froide etabli
+sortie 12 15 forge_forge_froide etabli
+entree galerie_silence 1 8 droite
+sortie 0 7 forge_galerie_silence etabli
+sortie 0 8 forge_galerie_silence etabli
+si fg_fourreau tuile 1 7 m
+si fg_fourreau tuile 2 7 m
+si fg_fourreau tuile 1 8 m
+si fg_fourreau tuile 2 8 m
+examiner 12 6 fg_fourreau_ev
+
+== grille
+########################
+########mmmmmm##########
+#######mmmm####}mmm#####
+#########mrm}mmmmmm}{###
+#####}m{mmmmmmrmmmmmm###
+####mmmmm}mmmmmmmmmmmm##
+###mmmmmmmmm}mmmrmmmmmm#
+m##mmrmamrmmmmmmmrmmmmm#
+m##mmmmmmmmmmmmmmmmmrmm#
+#mmmmamrmam{mam{mmmmmrm#
+##mmmmmmmmmmmmmmmmmmmm##
+##Ammrmam}mamrmmmmmmm###
+###Ammmmmmmmmmm{mm}m####
+#####mmmmmmmmmmmmm######
+#####mmmm##mmmm}m#######
+###########mm###########

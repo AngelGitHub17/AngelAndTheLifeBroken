@@ -820,6 +820,11 @@ PERSOS = [
          reflet=(126, 182, 126), longueur="epaules", yeux=(242, 212, 40), oeil_ferme=True,
          boucles=ARGENT, pendentif=(60, 192, 92), bagues=ARGENT, haut=(112, 112, 124),
          veste_ouverte=(48, 48, 60), pantalon=(82, 82, 94)),
+    # v0.53 : Karia, l'aîné d'Angel, Chaos et Léo (fiche personnages/13-karia.md)
+    dict(nom="Karia", info="1,98 m", taille_px=taille_px(1.98), carrure=1, boutons=ARGENT, doublure=(34, 52, 120),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(26, 30, 56), reflet=(70, 104, 210),
+         longueur="epaules", ondule=True, yeux=(36, 150, 255), bagues=ARGENT, pendentif=(196, 204, 220), haut=(22, 22, 30), chemise=(26, 26, 36),
+         manteau=(18, 18, 28), manteau_bord=(50, 78, 170), pantalon=(26, 26, 36), chaussures=(20, 20, 26)),
 ]
 
 

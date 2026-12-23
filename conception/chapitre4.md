@@ -47,6 +47,7 @@
 - **v0.50** : le **monde 7, le Royaume des Ronces** (30 cartes, `conception/ronce.md`). Le moment d'Elior et de la reine : **VALIDÉ** par DidiKaria (23/12/2026).
 - **v0.51** : le **monde 8, le Champ des Lames** (30 cartes, `conception/lame.md`). Les huit éclats sont réunis. Angel qui ne veut pas de l'épée, et l'ombre de Nox : **VALIDÉS** par DidiKaria (23/12/2026).
 - **v0.52** : la **Forge des Étoiles, première moitié : la montée** (35 cartes, `conception/astre.md`).
+- **v0.53** : la **Forge des Étoiles, deuxième moitié** (35 cartes, `conception/forge.md`) et la **fin du chapitre 4**.
 
 ## L'arrivée de Karia (proposée par Claude, VALIDÉE par DidiKaria le 22/12/2026)
 - **Avant** : ses frères parlent un peu de lui (ouverture, auberge de Mirevelle, deux souvenirs). Angel n'a pas osé lui écrire : il est en plein procès et ne sait ni que Nox s'est évadé, ni qu'Angel est mort puis revenu.
@@ -54,6 +55,5 @@
 - **Pourquoi c'est cohérent avec sa fiche** : il ne se téléporte que dans un lieu déjà visité, donc la maison, pas la forge ; il est avocat, protecteur, et déteste Nox.
 - **Ensuite** : il cherche Xavier des yeux, pour une plaisanterie sur les échecs. Personne ne répond.
 
-## La mort de Seth
-DidiKaria a choisi la **proposition A** (23/12/2026). Elle se passera à la Forge des Étoiles ; le détail n'est pas écrit ici, car le dépôt est public. Rien n'est encore dans le jeu.
-Le mot du sceau est choisi aussi (23/12/2026) ; il restera secret jusqu'à la scène.
+## La mort de Seth et l'arrivée de Karia
+Dans le jeu depuis la v0.53 (`conception/forge.md`). Choisis ou validés par DidiKaria le 23/12/2026 : la proposition A, le mot du sceau, les derniers mots de Seth, la petite étoile blanche, les cerfs-volants de Chaos.

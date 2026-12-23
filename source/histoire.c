@@ -52,6 +52,14 @@ static void chemin_de(char *c, int n, int f) { snprintf(c, n, "nitro:/histoire/%
 void histoire_charger(void)
 {
     char chemin[96];
+    // v0.53 : l'index est préparé à la compilation (outils/version_nitrofs.py) ; sinon, on relit tous les textes
+    _Static_assert(sizeof(Scene) == 12, "index.bin : même forme que Scene");
+    unsigned tete[2];
+    if (fichier_lire_morceau("nitro:/index.bin", 0, tete, 8) && tete[0] > 0 && tete[0] < 20000) {
+        scenes = malloc(tete[0] * sizeof(Scene));
+        if (scenes && fichier_lire_morceau("nitro:/index.bin", 8, scenes, tete[0] * sizeof(Scene))) { nb_scenes = cap_scenes = tete[0]; return; }
+        free(scenes);
+    }
     cap_scenes = 4096;
     scenes = malloc(cap_scenes * sizeof(Scene));
     for (int f = 0; f < textes_histoire_nb && scenes; f++) {

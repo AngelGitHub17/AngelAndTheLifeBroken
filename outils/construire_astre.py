@@ -224,7 +224,7 @@ for (c, cote, p) in ((lever, "N", 14), (portes, "S", 12)):
         y, d = (0, 1) if cote == "N" else (c.h - 1, -1)
         while c[k, y] == "~": c[k, y] = "="; y += d
 for (i, x, y, d, sc) in (("zenith", 12, 8, "bas", "fo_l_zenith"), ("azimut", 18, 8, "bas", "fo_l_azimut"), ("nova", 9, 11, "droite", "fo_l_nova"), ("cadran", 21, 11, "gauche", "fo_l_cadran"), ("nadir", 11, 15, "droite", "fo_l_nadir"), ("lyra", 19, 15, "gauche", "fo_l_lyra")): pnj(lever, i, x, y, d, sc)
-une_fois(portes, "seuil"); portes[13, 6] = "Y"; portes.voir(13, 7, "les portes"); portes.l("examiner 13 6 fo_portes_ev"); panneau(portes, 17, 8, "<", "fo_ecriteau")
+une_fois(portes, "seuil"); portes[13, 6] = "Y"; portes.voir(13, 7, "les portes"); portes.l("si_pas fo_portes examiner 13 6 fo_portes_ev", "si fo_portes examiner 13 6 fo_portes_deja_ev"); panneau(portes, 17, 8, "<", "fo_ecriteau")
 
 # =============================================================================
 # Événements
@@ -254,7 +254,8 @@ ev("== fo_eclipse_ev\nsi_pas vu_fo_eclipse\nattendre 20\ncinematique astre_nuit\
 ev("== fo_soleil_ev\narreter_si_pas fo_eclipse_vaincue\naller astre_grand_lever eclipse")
 ev("== fo_apres_eclipse\ndrapeau fo_eclipse_vaincue\ndialogue fo_eclipse_vaincue\nsauvegarder\naller astre_grand_lever eclipse")
 ev("== fo_lever_ev\nsi_pas vu_fo_lever\nattendre 20\ncinematique astre_lever\ndialogue fo_lever\nfin_cinematique\ndialogue fo_lever_2\ndrapeau vu_fo_lever\nsauvegarder")
-ev("== fo_portes_ev\ndialogue_selon fo_portes fo_portes_encore fo_portes_1\narreter_si fo_portes\ncinematique astre_portes\ndialogue fo_portes_2\nfin_cinematique\ndialogue fo_portes_3\ndrapeau fo_portes\nsauvegarder")
+ev("== fo_portes_ev\ndialogue fo_portes_1\ncinematique astre_portes\ndialogue fo_portes_2\nfin_cinematique\ndialogue fo_portes_3\ndrapeau fo_portes\nsauvegarder\nflash\naller forge_seuil porte")
+ev("== fo_portes_deja_ev\ndialogue fo_portes_encore\nflash\naller forge_seuil porte")
 
 
 if __name__ == "__main__":

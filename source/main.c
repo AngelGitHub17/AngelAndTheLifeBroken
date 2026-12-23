@@ -226,7 +226,9 @@ int main(int argc, char **argv)
     console_detecter();
     ecran_init();
     graphismes_init();
+    setBrightness(3, -16);         // v0.53 : noir pendant le chargement, au lieu d'un écran d'herbe
     if (!fichiers_init()) {
+        setBrightness(3, 0);
         // v0.20 : l'histoire, les cartes et les images sont dans NitroFS
         ui_fond(&ecran_bas);
         texte_centre(&ecran_bas, 128, 50, "Fichiers du jeu introuvables", COUL(255, 200, 120), UI_FOND_HAUT, 1);

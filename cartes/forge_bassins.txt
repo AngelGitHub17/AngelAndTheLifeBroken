@@ -1,0 +1,44 @@
+# Chapitre 4 — La Forge — Les Bassins : 14. Les Bassins
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Les Bassins ; 15 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; ruines, verger
+lieu: Forge des Étoiles — Les Bassins
+theme forge
+teinte 90 100 100
+ambiance poussiere
+au_chargement fg_bassins_ev
+entree escalier_trempe 15 18 haut
+sortie 14 19 forge_escalier_trempe bassins
+sortie 15 19 forge_escalier_trempe bassins
+entree siphon 15 1 bas
+sortie 14 0 forge_siphon bassins
+sortie 15 0 forge_siphon bassins
+si ombre_fgom tuile 14 1 m
+si ombre_fgom tuile 14 2 m
+si ombre_fgom tuile 15 1 m
+si ombre_fgom tuile 15 2 m
+ombre fgom 15 7 fg_fgom_ev fg_fgom_fini
+rencontre 21 13 fg_eteignoirs
+panneau 9 8 fg_bassin
+
+== grille
+##############mm##############
+#mmmmmmmmmmmmm####mmmllrrmmmr#
+#mmmmmmmmmmmmm##mmmmmmmmmmmmm#
+#mmlmmmmmmmmmmmmmmmmmmmAmmmmm#
+#######mmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmmmmmmmm#######
+#mmmmmmmmmmmmmmvmmmmmmmmmmmml#
+#mmmmmmmmAmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmrmmmmmrrrrmrrrm#
+#mmmmmmmmmmmmmmmmmmrmmmmmmmmm#
+#mmmmAmmAmmAmmAmmmmrmmmmmmmrm#
+#mmmmmmmmmmmmmmmmmmrmmmGmmmrm#
+#mmmmAmmAmmAmmAmAmmrmmmmmmmrm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmrm#
+#mmmmAmmAmmAmmAmmmmrrrmmrrrmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmm##Ammmmmmmmmm#
+#mmmmmmmmmmm##mm##mmmmmmmmmmm#
+##############mm##############

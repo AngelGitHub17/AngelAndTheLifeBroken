@@ -1,0 +1,36 @@
+# Chapitre 4 — La Forge — Le Grand Soufflet : 12. Le Grand Soufflet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Grand Soufflet ; 14 ; 19
+# sculptée (outils/sculpter.py) : terrasses ; jardin, double cercle
+lieu: Forge des Étoiles — Le Grand Soufflet
+theme forge
+teinte 100 96 100
+ambiance poussiere
+au_chargement fg_soufflet_ev
+entree orgue_air 14 18 haut
+sortie 13 19 forge_orgue_air grand_soufflet
+sortie 14 19 forge_orgue_air grand_soufflet
+si_pas fg_soufflet_vaincu rencontre 14 9 fg_soufflet fg_apres_soufflet
+examiner 14 5 fg_tuyere_ev
+
+== grille
+############################
+#,,,,,,,,,,aa,,,,..f,,.,r,,#
+#,,,A,,,,,,,,,f,.,,,f,,,,,,#
+#,,,,,,,,,,,,,,..,,,,,,f,,,#
+####afa,,,afa,,,,f,,,.,..,,#
+#,,,faf,,,faf,A,,,,,,,,,.,,#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,#
+#r,aa,,,G,aA,,,,,,,,AAA,,,A#
+############,,,::::,,,,AA,,#
+#,,,faf,,,faf,,::,aaaaa,A,,#
+#a,,afa,,,afa,,::,a,,,a,,A,#
+####,,,,,,,,,,,::a,,l,,a,A,#
+#,,f.,,,.,,,,,,::,a,,,a,,A,#
+#a,..,,,,ff,,f,::,a,,,,,A,,#
+#,,,,,,,,,f..,f::A,,,,,AA,,#
+#############f:::,AAAAA,,,,#
+#,,,,,a,,,,,,,::,,,,,,,,,,.#
+#,,,.,,,,f,,,,:##,,..,.,,,,#
+#,,,,,,,,,,##,:##,,,.,,,,,,#
+#############,,#############

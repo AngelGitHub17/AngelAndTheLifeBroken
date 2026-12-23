@@ -1,0 +1,35 @@
+# Chapitre 4 — La Forge — La Réserve de charbon de nuit : 7. La Réserve de charbon de nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Réserve de charbon de nuit ; 13 ; 17
+# sculptée (outils/sculpter.py) : delta ; lampions, alignements
+lieu: Forge des Étoiles — La Réserve de charbon de nuit
+theme forge
+teinte 98 100 97
+ambiance poussiere
+au_chargement fg_reserve_ev
+entree table_braises 13 16 haut
+sortie 12 17 forge_table_braises reserve_nuit
+sortie 13 17 forge_table_braises reserve_nuit
+panneau 13 7 fg_charbon
+coffre fg_c_reserve 18 11 fg_coffre Braise sucrée
+rencontre 8 12 fg_scories
+
+== grille
+##########################
+##########################
+#######################A,#
+######################,,,#
+####,,,###,f.,#####..,,,##
+####,{,,,,,{,,,,,,,,.,A###
+####,.,,,,,,,,,l,,l,,,,###
+####A,A,A::,,r,,,,,,,{,,,#
+##,,,,,,,:,,,,,,,,,,,,.,,#
+#,,,,,,{,:,,l,,l,,l,,aa,##
+#,A,A,,,,:A,,,,,,,,,,,####
+#####,,,,:,,,,,,,,c,,A####
+#######,,:,,l,,l,,,,,,,,,#
+#######,,:,,,,,,,,,{#r,.,#
+#######,,:.,,,,,,r,,#,,,,#
+#######,.:{,,,,,##########
+########,:::::,###########
+############,,############

@@ -1,0 +1,39 @@
+# Chapitre 4 — La Forge — Le Dernier Crochet du ciel : 32. Le Dernier Crochet du ciel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Dernier Crochet du ciel ; 12 ; 15
+# sculptée (outils/sculpter.py) : etoile ; champ, bassin
+lieu: Forge des Étoiles — Le Dernier Crochet du ciel
+theme ciel
+teinte 100 97 98
+ambiance poussiere
+au_chargement fg_ciel_ev
+entree terrasse_orage 12 14 haut
+sortie 11 15 forge_terrasse_orage ciel_fourchette
+sortie 12 15 forge_terrasse_orage ciel_fourchette
+entree escalier_matin 12 1 bas
+sortie 11 0 forge_escalier_matin ciel_fourchette
+sortie 12 0 forge_escalier_matin ciel_fourchette
+si fg_fourchette tuile 11 1 =
+si fg_fourchette tuile 11 2 =
+si fg_fourchette tuile 12 1 =
+si fg_fourchette tuile 12 2 =
+pnj forgeronne P_ANCIENNE 14 7 gauche parler fg_c_forgeronne
+examiner 12 6 fg_crochet_ev
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,~~,~,,~~~~~~~
+~~~~~~~~~,,::,.,,,~~~~~~
+~~~~~~~~~,,::,,,,A~~~~~~
+~~~~~~~~~~~,,,,,,,~~~~~~
+~~~~~.f..f.,Z,,,,~~~~~~~
+~~~...f....,,,,,,~~~~~~~
+~~....f..ff::,,,~~~~~~~~
+~~....ff...::~~~~~~~~~~~
+~~~~~~~.~~~:::~~~~~~~~~~
+~~~~~~~~~~~~::~~~~,~~~~~
+~~~~~~~~~~~~::,~~,~~~~~~
+~~~~~~~~~,,,::~~~~~~~~~~
+~~~~~~~~~,,==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

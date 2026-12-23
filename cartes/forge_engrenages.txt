@@ -1,0 +1,43 @@
+# Chapitre 4 — La Forge — La Chambre des pistons : 20. La Chambre des pistons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Chambre des pistons ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Forge des Étoiles — La Chambre des pistons
+theme forge
+teinte 100 99 100
+ambiance poussiere
+au_chargement fg_pistons_ev
+entree salle_enclumes 14 18 haut
+sortie 13 19 forge_salle_enclumes engrenages
+sortie 14 19 forge_salle_enclumes engrenages
+entree atelier_poing 14 1 bas
+sortie 13 0 forge_atelier_poing engrenages
+sortie 14 0 forge_atelier_poing engrenages
+examiner 10 3 fg_vanne_3_ev
+si fg_vanne_3 tuile 13 1 m
+si fg_vanne_3 tuile 13 2 m
+si fg_vanne_3 tuile 14 1 m
+si fg_vanne_3 tuile 14 2 m
+colonnes fg3
+
+== grille
+#############mm#############
+##rmmmm#mmmmm##mmmm#mmmmm###
+##mmmmm(mmmmm##mmmmCmmmmm###
+##mm*mm(mmZmm)mmmmmCmmmmm###
+##mmmmm(mmmmm)mmmmmCmmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###mmm#########;;;###mmm####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm)mmmmmCmmmmm)mmmmm###
+##mmmmm)mm$mmCmmmmm)mm_mm###
+##mmmmm)mmmmmCmmmmm)mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###;;;###mmm###(((###)))####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm+mmmmm(mmmmmPmmmmm###
+##mmmmm+mmmmm(mm$mmPmm$mm###
+##mmmmm+mmmmm(mmmmmPmmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+#############mm#############
+#############mm#############

@@ -1,0 +1,47 @@
+# Chapitre 4 — La Forge — Les Grandes Soupapes : 10. Les Grandes Soupapes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Les Grandes Soupapes ; 14 ; 19
+# sculptée (outils/sculpter.py) : archipel ; champ, damier
+lieu: Forge des Étoiles — Les Grandes Soupapes
+theme forge
+teinte 100 100 91
+ambiance poussiere
+au_chargement fg_orgue_ev
+entree conduits 14 18 haut
+sortie 13 19 forge_conduits orgue_air
+sortie 14 19 forge_conduits orgue_air
+entree nid_braises 1 10 droite
+sortie 0 9 forge_nid_braises orgue_air
+sortie 0 10 forge_nid_braises orgue_air
+entree grand_soufflet 14 1 bas
+sortie 13 0 forge_grand_soufflet orgue_air
+sortie 14 0 forge_grand_soufflet orgue_air
+si brasero_fgfeu tuile 13 1 :
+si brasero_fgfeu tuile 13 2 :
+si brasero_fgfeu tuile 14 1 :
+si brasero_fgfeu tuile 14 2 :
+brasero fgfeu 14 7 fg_fgfeu_ev fg_fgfeu_fini
+rencontre 20 13 fg_tenailles
+panneau 8 8 fg_soupapes
+
+== grille
+#############,,#############
+############################
+#########,,#################
+########,,,,,::##,,#########
+####ff..f.ff,::,,,,,########
+###..f.......,,,A,,,########
+##...ff.f....,,,,,,,########
+###....,,,ff.,v,,,.,,,######
+###,f..,G,..f,,,.f.,,,,#####
+,,,,,,,,,,::::,.##,,..,#####
+,:::,m,m,m:#######,,.,,#####
+###::::::::#######a,,,,#####
+###,,m,m,m:#######,,,,######
+###,m,m,m,:########,,,######
+###,,m,m,m:m#######,,,######
+###,m,m,m,:,m###############
+#######m,m:m,###############
+########,,:::::,,###########
+########,,,,,,:,,###########
+#############,,#############

@@ -1,0 +1,43 @@
+# Chapitre 4 — La Forge — Le Siphon : 15. Le Siphon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Siphon ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Forge des Étoiles — Le Siphon
+theme forge
+teinte 97 97 100
+ambiance poussiere
+au_chargement fg_siphon_ev
+entree bassins 14 18 haut
+sortie 13 19 forge_bassins siphon
+sortie 14 19 forge_bassins siphon
+entree grotte_rosee 14 1 bas
+sortie 13 0 forge_grotte_rosee siphon
+sortie 14 0 forge_grotte_rosee siphon
+examiner 10 3 fg_vanne_2_ev
+si fg_vanne_2 tuile 13 1 m
+si fg_vanne_2 tuile 13 2 m
+si fg_vanne_2 tuile 14 1 m
+si fg_vanne_2 tuile 14 2 m
+colonnes fg2
+
+== grille
+#############mm#############
+##rmmmm#mmmmm##mmmm#mmmmm###
+##mmmmm+mmmmm##mmmm(mmmmm###
+##mmmmm+mmZmmPmmmmm(mmmmm###
+##mmmmm+mmmmmPmmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###PPP#########mmm###)))####
+##mmmmm#mmmmm#mmmmr#mmmmm###
+##mmmmm(mmmmm;mmmmmmmmmmm###
+##mmmmm(mmmmm;mm$mmmmm_mm###
+##mmmmm(mmmmm;mmmmmmmmmmm###
+##mmmmm#mmmmm#mmmmm#mmmmm###
+###(((###+++###)))###)))####
+##mmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm#mmmmmCmmmmm(mmmmm###
+##mmmmm#mm*mmCmmmmm(mm$mm###
+##mmmmm#mmmmmCmmmmm(mmmmm###
+##ammmG#mmmmmmmmmmm#mmmmm###
+#############mm#############
+#############mm#############

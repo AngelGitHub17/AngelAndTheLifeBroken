@@ -61,6 +61,7 @@ RETOUCHES = {
     "Ancien": dict(tenue="detenu", visage="mature", coiffure="soigne_court"),
     "Ancienne": dict(tenue="detenu", visage="doux", coiffure="attache", epaules=20),
     "Enfant": dict(tenue="detenu", visage="doux", coiffure="decoiffe", epaules=24),
+    "Karia": dict(tenue="nox", visage="mature", coiffure="milong", regard="froid"),
     "Chaos": dict(tenue="nox", visage="mature", coiffure="epaules", regard="froid", sourire_neutre=True),
 }
 
@@ -619,6 +620,8 @@ def cheveux_arriere(t, p, r):
     elif st == "epaules":
         polys.append(lisse([(28, 36), (50, 16), (72, 36), (75, 60), (76, 80), (62, 84), (38, 84),
                             (24, 80), (25, 60)], 8))
+    elif st == "milong":                            # v0.53 : Karia
+        polys.append(lisse([(28, 36), (50, 15), (72, 36), (75, 56), (72, 72), (60, 74), (40, 74), (28, 72), (25, 56)], 8))
     elif st == "attache":
         # cheveux attachés : la queue retombe sur l'épaule (dessinée devant, plus loin)
         polys.append(lisse([(29, 36), (50, 16), (71, 36), (68, 58), (32, 58)], 8))
@@ -730,6 +733,12 @@ def polys_avant(p, r):
             polys.append(g + d[::-1])
         lignes = [[(46, 24), (38, 34), (33, 44)], [(54, 24), (60, 34), (66, 46)],
                   [(30, 40), (28, 56), (31, 70), (28, 86)], [(70, 40), (72, 56), (69, 70), (72, 86)]]
+    elif st == "milong":                            # mi-longs, un peu en désordre (Karia)
+        polys += volume_dessus()
+        polys += [meche(41, 19, 29, 46, 11, -3), meche(46, 19, 38, 52, 9, -2), meche(51, 19, 53, 47, 8, 1.5), meche(56, 20, 65, 52, 11, 3), meche(62, 22, 72, 48, 9, 2),
+                  meche(31, 33, 25, 68, 8, -2.5), meche(34, 38, 31, 62, 6, -1), meche(69, 33, 75, 68, 8, 2.5), meche(66, 38, 69, 62, 6, 1),
+                  meche(40, 20, 31, 10, 7, 2), meche(56, 18, 62, 8, 7, 1.5)]
+        lignes = [[(44, 23), (38, 33), (33, 43)], [(56, 24), (61, 34), (65, 46)], [(29, 44), (27, 56), (27, 66)], [(71, 44), (73, 56), (73, 66)]]
     elif st == "epaules":
         polys += volume_dessus()
         polys += [meche(44, 19, 32, 47, 11, -3), meche(50, 19, 46, 50, 9, -1),

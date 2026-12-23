@@ -1,0 +1,38 @@
+# Chapitre 4 — La Forge — Le Cœur de la Forge : 27. Le Cœur de la Forge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Cœur de la Forge ; 15 ; 21
+# sculptée (outils/sculpter.py) : anneau ; spirale, amphithéâtre
+lieu: Forge des Étoiles — Le Cœur de la Forge
+theme forge
+teinte 100 91 98
+ambiance poussiere
+si_pas forge_epee au_chargement fg_coeur_ev
+si forge_epee si_pas fg_nuit_la au_chargement fg_nox_ev
+entree vestibule 15 15 haut
+si fg_nuit_la si_pas fg_nuit_vaincue rencontre 15 10 fg_nuit fg_apres_nuit
+examiner 14 6 fg_foyer_ev
+examiner 16 6 fg_ouvrage_ev
+
+== grille
+##############################
+###########,,,,.,#############
+########,,,,,,,,f,.,,#########
+#######,,,,f.,,.,,,,,a,#######
+######f,a,,,,,..f,,,,r,,,#####
+#####,,,,,,,l,,,,,,,,,.,,,####
+###,,,la,a,,,,Z,n,,,,,,,.,####
+##,a,,,,,,###,,,,,##aa,,,,,###
+##,,,a,,a####,,,,####r,,,,,###
+#,,,,,a,,####a,,,####,,,,,,,##
+#,,,a,,,####::,,,,####,,,,,,##
+#,,,,,l,####:::,,,####r,r,r,##
+#,,,,,,,#####:::,####,,,,,,r##
+##,,,a,,,#####::,###aaa,aaa,##
+###,,,,,,#####::,##a,aa,aa,a##
+###,A,,,,,,###:::,,,,a,,,a,###
+####,,,,,,,,,,,,,,,,,,,,,,####
+####,a,,.,,,,,,,,,,,,,,G,#####
+######a,,.,,,,,,,,,a,,,#######
+#########,.r,,,,,,,,##########
+##############################
+##############################

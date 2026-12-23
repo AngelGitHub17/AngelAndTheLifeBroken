@@ -1,0 +1,35 @@
+# Chapitre 4 — La Forge — La Galerie des essais : 6. La Galerie des essais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Galerie des essais ; 13 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; portique, éboulis
+lieu: Forge des Étoiles — La Galerie des essais
+theme forge
+teinte 100 97 98
+ambiance poussiere
+au_chargement fg_essais_ev
+entree chambre_forgeronne 13 16 haut
+sortie 12 17 forge_chambre_forgeronne galerie_essais
+sortie 13 17 forge_chambre_forgeronne galerie_essais
+panneau 9 7 fg_rate_1
+panneau 17 7 fg_rate_2
+examiner 13 8 fg_petite_ev
+
+== grille
+##########################
+#############mm###########
+##########m{mmm###########
+#########mmmmmmmm#########
+#######mmmmmmmmmmmm#######
+######mmmmmmmmmlmrml######
+#####mmmmmmmmmmmmmmmm#####
+####rmmmmammmmmmmammmm####
+#mrmmrmmmmmmmnmAmmmAmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+####rmmmmmmm{mmmmmmmmmm###
+#####mmmrmmmmmmlmmmlm{m###
+######mmmmmmmmmmmmmmmmm###
+######mmmmmmmmmmm{m#######
+######mmmrmmmmmmmmm#######
+######m{mmmmmmm###########
+#######mmmmmmm############
+############mm############

@@ -1,0 +1,31 @@
+# Chapitre 4 — La Forge — Une porte en bois : 35. Une porte en bois
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Une porte en bois ; 12 ; 15
+# sculptée (outils/sculpter.py) : clairieres ; bassin, amphithéâtre
+lieu: Forge des Étoiles — Une porte en bois
+theme ciel
+teinte 93 98 100
+ambiance poussiere
+au_chargement fg_bois_ev
+entree dernier_palier 12 14 haut
+sortie 11 15 forge_dernier_palier porte_bois
+sortie 12 15 forge_dernier_palier porte_bois
+examiner 12 6 fg_porte_bois_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~.~~~~~~~~~~~~~~~~~~
+~~~~,,,,,~~~~~~~~~~~~~~~
+~~a,,~~~,,~~~~~,,.,~~~~~
+~~,,~~~~~,,,f,,,,.,,~~~~
+~~,~~~~~~~,,,,.,,,,a~~~~
+~~,,~~~~~,,,Y,,,,,,,~~~~
+~~~~,~~~,,r,,,r,r,~~~~~~
+~~~~~~~,,r,,,,,,,r~~~~~~
+~a,,,,,rr,aaa,aaa,rr~~~~
+~,,,,,,,,a,aa::::a,,,~~~
+~,,,f,,,,,~~,:,a,,,,,~~~
+~,,f,,.,,,~~~:,,,,,,,~~~
+~~~~~~~~~,,,,:,,~~,~~~~~
+~~~~~~~~~~,,::,~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

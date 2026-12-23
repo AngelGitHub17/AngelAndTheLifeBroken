@@ -1,0 +1,547 @@
+# Chapitre 4 — la Forge des Étoiles, deuxième moitié (35 cartes), et la fin du chapitre
+# De DidiKaria : Seth meurt à la fin (proposition A, validée le 23/12/2026) ; le mot de son sceau ; ses derniers mots ;
+#   Karia arrive chez Angel, « Objection. » (proposition validée le 22/12/2026) ; l'épée est pour Angel.
+# De ses fiches : Seth est drôle et taquin, il a vraiment changé, il maîtrise parfaitement la foudre, et le sceau demande un mot ;
+#   Nox annule la magie au contact, tant qu'il reste concentré ; Karia est l'aîné, avocat, sarcastique, protecteur, il se
+#   téléporte là où il est déjà allé, il est l'ami de Xavier, il déteste Nox, et il ne connaît pas les cinq élèves.
+# PROPOSITION : la Forgeronne, les étincelles, les trois ailes, et toutes les autres paroles.
+# Jamais dit ici : la relation d'Angel et de Nox, leur passé, la séparation des frères, et ce que les fiches gardent secret.
+
+== fg_arrivee
+[] De l'autre côté des portes, il fait chaud comme dans un four, et rouge comme dans un cœur.
+[] Une salle immense. Des marteaux, des chaînes, des creusets. Et devant l'enclume, une femme aux bras de charbon, qui ne lève pas les yeux.
+== fg_arrivee_2
+[La Forgeronne] La porte.
+[] Léo la referme.
+[La Forgeronne] Merci. Neuf. J'avais compté neuf paires de pieds, et une qui traîne.
+[Seth] C'est mon style.
+== fg_ecriteau
+[] « Règles de la Forge. 1 : on écoute le métal. 2 : on frappe quand il le demande. 3 : on ne dit pas qu'on est fatigué, il le sait. »
+== fg_lingots
+[] Des lingots d'étoile, empilés. Ils ronronnent quand on passe la main au-dessus.
+
+# --- La Halle ----------------------------------------------------------------------------------------------------
+== fg_halle
+[] La Grande Halle. De petites étincelles courent partout, avec des tabliers trop grands. Ce sont les apprentis.
+[Élina] Elles ont des GANTS.
+== fg_forgeronne
+[La Forgeronne] Pas de nom. Les noms, je les donne aux étoiles, il ne m'en reste plus. « La Forgeronne », ça ira.
+[] Angel ouvre la main. Elle regarde les huit éclats sans les toucher. Son visage bouge à peine.
+[La Forgeronne] Je l'ai déjà faite une fois, celle-là. J'étais jeune. Elle a servi un matin. C'est moi qui l'ai brisée, le soir.
+[Kaël] Vous accepteriez de recommencer ?
+[La Forgeronne] Qui la portera ?
+[] Tout le monde regarde Angel. Angel regarde ses chaussures.
+[Angel] …Je n'en ai toujours pas envie.
+[La Forgeronne] Bien. L'autre avait répondu pareil.
+[La Forgeronne] Mais on ne forge pas l'aube avec un feu malade. L'ombre est entrée par les cheminées. Mon Soufflet s'est emballé, ma Source est froide, et mon grand marteau s'est fendu.
+[La Forgeronne] Et je ne prête pas ma Forge à des gens qui n'ont jamais tapé sur un clou. L'enclume est là. Montrez-moi.
+== fg_forgeronne_rappel
+[La Forgeronne] L'air, à l'ouest de la Salle des moules. L'eau, à l'est. Le marteau, au nord. Et ne laissez pas les étincelles vous suivre : elles s'attachent.
+== fg_clou_avant
+[] Une enclume. Dessus, un petit bout d'argent, tout tiède.
+== fg_clou
+[] Un clou d'argent. Il est un peu de travers.
+[Soren] Il est parfait.
+[La Forgeronne] Il est de travers. Mais il tient. C'est tout ce qu'on demande à un clou.
+[] Elle le met dans sa poche, avec une centaine d'autres. Au nord, une grille se lève.
+== fg_clou_encore
+[] L'enclume est encore chaude. Une étincelle essaie d'y faire cuire une châtaigne.
+== fg_escarbille
+[Escarbille] Je suis apprentie ! Ça fait quatre mille ans ! Bientôt, j'aurai le droit de porter le seau !
+== fg_tison
+[Vieux Tison] Je suis presque éteint. C'est très reposant. Je raconte des histoires aux petites. Asseyez-vous, je ne brûle plus.
+== fg_chambre
+[] Une chambre minuscule, pour quelqu'un de si grand. Au plafond, une seule étoile, pendue à un fil.
+== fg_lit
+[] Le lit n'a presque pas servi. Il y a des outils dessous, rangés comme des jouets.
+== fg_tablier
+[] Un tablier de cuir, usé. Quelqu'un vient d'en recoudre la poche, en tout petits points.
+[Léo] Elior ?
+[Elior] Quoi ? Elle était décousue.
+== fg_essais
+[] La Galerie des essais. Toutes les étoiles ratées sont là. On ne les a pas jetées.
+== fg_rate_1
+[] Une étoile à sept branches et demie. L'étiquette dit : « Bien essayé. »
+== fg_rate_2
+[] Une étoile carrée. L'étiquette dit : « Pourquoi pas. »
+== fg_petite
+[] Sur une petite enclume, une étoile commencée. Il lui manque quelques coups. Personne n'est revenu la finir.
+[Noam] On peut ?
+== fg_petite_fin
+[] L'étoile cligne. Elle éternue. Puis elle s'envole par le trou du plafond, sans dire merci, comme tous les enfants pressés.
+[Noam|sourire] Elle est jolie.
+== fg_petite_encore
+[] L'enclume est vide. Sur l'étiquette, quelqu'un a écrit : « Partie. »
+== fg_braises
+[] La Table des braises. On mange ici depuis avant les restaurants.
+== fg_cendrine
+[Cuisinière Cendrine] Asseyez-vous ! C'est brûlé. C'est normal. Ici, « pas brûlé », ça veut dire « pas prêt ».
+[Seth] Enfin une cuisine à ma portée.
+== fg_menu
+[] « Braises sucrées. Braises salées. Soupe (fumée). » Dessous : « Enfants : souffler dessus. »
+== fg_reserve
+[] Le charbon de nuit. C'est du noir qu'on ramasse entre les étoiles. Il est plein de petits points qui brillent.
+== fg_charbon
+[] Un morceau de nuit. Il est froid, il est lourd, et il chuchote quand on le secoue.
+
+# --- La Salle des moules -------------------------------------------------------------------------------------------
+== fg_moules
+[] La Salle des moules. Un pour chaque étoile du ciel. Trois routes partent d'ici. On entend, à l'ouest, quelque chose qui respire très fort.
+== fg_poteau
+[] « Ouest : l'air. Est : l'eau. Nord : le marteau (quand l'air et l'eau seront revenus). »
+== fg_moule
+[] Un moule en forme de fourchette. Il est barré d'un grand trait rouge.
+[Seth] Elle AUSSI elle y avait pensé !
+== fg_deux
+[] Le feu a retrouvé son souffle, et l'eau sa lumière. Toute la Forge se remet à chanter, un ton plus haut.
+[] Au nord, la chaîne du Monte-charge se tend. Le passage est ouvert.
+
+# --- L'aile du Soufflet --------------------------------------------------------------------------------------------
+== fg_vents
+[] Le Couloir des vents. Ça aspire, ça souffle, ça aspire. Il faut marcher au bon moment, comme avec les vagues.
+[Kaël] Maintenant. …Maintenant. Seth, MAINTENANT.
+== fg_courant
+[] Une lampe dont la flamme est horizontale. Elle a l'air d'y être habituée.
+== fg_conduits
+[] Les Conduits. Des jets de vapeur barrent les portes. Au milieu des pièces, de grandes vannes de couleur.
+[] (Tourne une vanne : les jets de sa couleur s'arrêtent, et ceux qui étaient arrêtés repartent.)
+== fg_vanne_1
+[] La vanne maîtresse. Elle résiste. Ils s'y mettent à trois.
+== fg_vanne_1_fin
+[] Un long soupir passe dans les tuyaux. Toute la vapeur retombe. Au nord, la porte refroidit.
+== fg_orgue
+[] Les Grandes Soupapes. Elles ouvrent et ferment la bouche. Au nord, un bouchon de suie violette bloque le passage.
+== fg_soupapes
+[] Une soupape bavarde. Elle dit « pof ». Léo lui répond « pof ». Ça peut durer longtemps.
+== fg_fgfeu_fini
+[] Le brasero tire bien. La suie est partie par la cheminée.
+== fg_fgfeu_ok
+[] Léo allume le brasero du bout du doigt. La suie violette crépite, et elle s'enfuit par la cheminée.
+[Léo] Dans une forge, au moins, personne ne me dit de faire attention.
+[Élina] Fais attention.
+[Léo] Voilà.
+== fg_voliere
+[] Un nid de petites étincelles qui n'ont pas encore de tablier. Elles dorment en tas.
+== fg_flammeche
+[Flammèche] Chut. C'est la sieste. Si on en réveille une, elles se réveillent toutes, et après, il faut faire toutes les voix de l'histoire.
+[] Seth s'est déjà assis par terre. Il fait déjà toutes les voix.
+== fg_soufflet
+[] Le Grand Soufflet. Il est haut comme une maison. L'ombre s'est coincée dans ses plis, et il s'étouffe de colère.
+[Élina] Il ne peut plus s'arrêter d'inspirer. Il faut l'aider à souffler !
+== fg_soufflet_vaincu
+[] Le Soufflet tousse. Un gros nuage violet sort par sa tuyère. Puis il soupire, longuement, comme on se couche après une journée beaucoup trop longue.
+== fg_tuyere_avant
+[] La grande tuyère. On ne peut pas l'approcher tant que le Soufflet est dans cet état.
+== fg_tuyere
+[] La grande tuyère. Elle tremble doucement, au rythme du feu.
+== fg_air
+[] Kaël ouvre la trappe. Un air frais descend de tout là-haut, il court dans les murs, et le feu de la Forge fait un bond.
+[Seth] Ça décoiffe.
+[Elior] Ça ne change rien, chez toi.
+[] (L'air est revenu. Un courant d'air vous ramène à la Salle des moules.)
+
+# --- L'aile de la Trempe -------------------------------------------------------------------------------------------
+== fg_trempe
+[] L'Escalier de la Trempe. Plus on descend, plus il fait frais. C'est ici qu'on plonge le métal, pour qu'il se souvienne de sa forme.
+== fg_marches
+[] « Ne pas courir. Ne pas éclabousser. Ne pas demander au métal s'il a mal : il fait semblant que non. »
+== fg_bassins
+[] Les Bassins. L'eau est noire et immobile. Une ombre s'est installée devant la porte du nord, les pieds dans l'eau.
+== fg_bassin
+[] Un bassin d'eau du soir. On y voit son reflet, mais plus tard.
+== fg_fgom_fini
+[] L'ombre a changé de bassin. Elle fait la planche.
+== fg_fgom_ok
+[] Noam s'assoit à côté de l'ombre, et il trempe les pieds aussi. Ils ne disent rien, tous les deux, pendant un bon moment.
+[] Puis elle se pousse.
+[Léo] Vous avez parlé de quoi ?
+[Noam] De l'eau.
+== fg_siphon
+[] Le Siphon. L'eau passe par ici, et par là, et parfois par en dessous. Trois couleurs de vapeur, cette fois.
+[Soren] C'est comme le premier. En plus vexant.
+== fg_vanne_2
+[] La vanne maîtresse du Siphon. Elle est couverte de givre.
+== fg_vanne_2_fin
+[] Le givre craque. L'eau trouve enfin son chemin, et elle le prend en courant.
+== fg_rosee
+[] Une grotte où il tombe de la rosée. Chaque goutte fait une note. Au nord, un rideau de glace violette.
+[Élina] Vous vous souvenez du Vallon ?
+[] Quelque part, une goutte tombe deux fois. On dirait un écho.
+== fg_fgsrc_fini
+[] Il ne reste qu'une flaque, et trois petites fleurs qui n'ont rien à faire là.
+== fg_fgsrc_ok
+[] Élina pose les mains sur la glace. Une lumière verte, très douce. La glace se souvient qu'elle était de l'eau.
+[Élina] Je préfère quand c'est l'hiver qu'on soigne.
+== fg_source
+[] La Source de l'aube. Un tout petit bassin. C'est ici que la nuit vient boire avant de partir.
+== fg_eau_1
+[] L'eau est grise. Chacun se penche. Neuf visages un peu flous, serrés les uns contre les autres pour tenir dans le cadre.
+[Chaos] On a tous l'air bizarre.
+[Angel] Vous avez toujours l'air bizarre.
+[] Quelqu'un rit, l'eau tremble, et une lueur rose monte du fond.
+== fg_eau_2
+[] La Source se remet à briller. Le reflet, lui, reste encore un moment. Il est très réussi.
+[] (L'eau est revenue. Un petit canal vous ramène à la Salle des moules.)
+== fg_source_encore
+[] L'eau rose de l'aube. On voit le fond, et au fond, le matin.
+
+# --- L'aile du Marteau ---------------------------------------------------------------------------------------------
+== fg_monte
+[] Le Monte-charge. Une plaque dit : « Poids maximum : une lune. »
+== fg_laiton
+[Maître Laiton] Je monte, je descends. On me demande souvent si je ne m'ennuie pas. Je réponds : ça dépend de l'étage.
+== fg_charge
+[] Une caisse. « Fragile. Haut. Bas. Haut. » Quelqu'un a hésité.
+== fg_enclumes
+[] La Salle des enclumes. Il y en a cent. Elles sont toutes un peu tournées vers le nord, comme si elles écoutaient quelqu'un crier.
+== fg_fgroc_fini
+[] Le rocher est ouvert en deux moitiés égales. On les a mesurées. Quelqu'un a noté : « Au millimètre. »
+== fg_fgroc_ok
+[] Un bloc de scories ferme la porte du nord. Soren regarde les cent enclumes. Il choisit la bonne hauteur, il pose la main, il écoute.
+[] Un coup.
+[Soren] Avant, j'aurais mis cinq coups, et j'aurais été très fier du bruit.
+== fg_magasin
+[] Le Magasin de marteaux. Du plus grand au plus petit. Le plus petit sert à réveiller les fourmis.
+== fg_marteaux
+[] « Marteau pour planètes. » « Marteau pour comètes. » « Marteau pour Vieux Tison quand il ronfle (caoutchouc). »
+== fg_marteau_mou
+[] Un marteau tout mou. Chaos le prend en main, il regarde Angel, il le repose.
+[Chaos] J'ai grandi.
+[] Il le reprend. Pouet.
+[Chaos] Presque.
+== fg_pistons
+[] La Chambre des pistons. Ils montent, ils descendent, ils ne s'excusent jamais. C'est le dernier réseau de vapeur.
+== fg_vanne_3
+[] La dernière vanne maîtresse. Elle a une petite poignée d'enfant, plus bas, pour les étincelles.
+== fg_vanne_3_fin
+[] Les pistons s'arrêtent tous en haut, poliment, pour laisser passer.
+== fg_poing
+[] L'Atelier du poing. Le grand marteau de la Forge est là, fendu en deux. Et devant lui, une enclume qui a décidé que ça suffisait.
+[Kaël] Elle a pris des coups pendant des milliers d'années.
+[Seth] Je comprends qu'elle en ait gros sur le socle.
+== fg_enclume_vaincue
+[] L'Enclume retombe. L'ombre s'échappe par une fêlure. Il y a un silence embarrassé.
+[] Élina lui demande si elle veut qu'on lui mette un coussin. On n'avait jamais demandé ça à l'Enclume. Elle réfléchit encore.
+== fg_marteau_0
+[] Le grand marteau, fendu. On ne peut pas travailler avec cette enclume-là dans le dos.
+== fg_marteau_1
+[] Le grand marteau, fendu de haut en bas. Le métal est tiède. Il demande qu'on le frappe, pour une fois.
+== fg_marteau_fin
+[] La fente se referme. Le marteau sonne clair. Dans toute la Forge, les petites étincelles applaudissent avec leurs gants.
+[] (Le grand marteau est réparé. Au nord, on peut monter vers le premier feu.)
+
+# --- Vers le premier feu ----------------------------------------------------------------------------------------------
+== fg_passerelle
+[] La Passerelle haute. En dessous, tout le métal du ciel, en fusion. Une grande armure d'ombre garde le passage du nord.
+[Léo] Je ne regarde pas en bas. Il y a quoi, en bas ?
+== fg_vertige
+[] « Vous avez le vertige ? C'est normal. Il y a de quoi. »
+== fg_fgpv_fini
+[] L'armure est partie changer de casque. Elle a peur d'avoir l'air ridicule.
+== fg_fgpv_ok
+[Seth] Bonjour ! Joli casque. Il existait en homme ?
+[] L'armure lève le poing. Puis elle touche son casque. Puis elle cherche un miroir.
+[Seth] Non, non, il te va très bien. C'est le reste.
+[] L'armure s'en va.
+[Noam] …C'était ta meilleure.
+[Seth] Tu trouves ? J'en garde toujours une de côté, au cas où.
+== fg_balcon
+[] Le Balcon des étincelles. On se penche, et on voit les étoiles naître. Elles montent de la cheminée une par une, encore rouges, et elles pâlissent en s'éloignant.
+[] Pendant un moment, personne n'est pressé.
+== fg_etincelles
+[] Une rambarde. Des prénoms y sont gravés, des centaines. Léo ajoute le sien. Puis il ajoute celui de tous les autres, en s'appliquant.
+== fg_couronne
+[] La Couronne de feu. Des flammes tournent autour du sommet, et elles crachent sur tout ce qui approche.
+== fg_fgeg_fini
+[] Les flammes se penchent encore, par curiosité. Elles ne crachent plus.
+== fg_fgeg_ok
+[] Elior plante son bouclier dans le sol. Les flammes tapent dessus, encore, encore, puis elles se lassent.
+[Elior] Passez. Un par un. Angel, tes cheveux.
+[] Angel rentre ses cheveux dans son col.
+== fg_vestibule
+[] La porte du premier feu. Il fait si chaud que l'air ondule. La Forgeronne attend, le grand marteau sur l'épaule.
+[La Forgeronne] Derrière, c'est le feu qui a fait la première étoile. Il n'y en a pas d'autre. On ne le rallume pas.
+[La Forgeronne] Et le Cœur d'Aube ne se chauffe qu'une fois. Si l'épée refroidit avant la fin, ce sera du fer. Vous avez compris ?
+[Kaël] Oui.
+[La Forgeronne] Alors buvez un coup d'eau. Tous. C'est la quatrième règle.
+== fg_premier_feu
+[] La porte du Cœur de la Forge. On entend battre le feu, de l'autre côté. (Après ce passage, l'histoire ira d'une traite. Tu peux te soigner et sauvegarder avant d'entrer.)
+
+# --- Le Cœur de la Forge -------------------------------------------------------------------------------------------------
+== fg_coeur
+[] Le Cœur de la Forge. Un feu blanc, sans un bruit. Tout ce qui brille dans le ciel est sorti de là.
+[] Angel ouvre la main au-dessus de l'enclume. Les huit éclats tombent ensemble. Ils fondent, et ils n'en font plus qu'un.
+[La Forgeronne] Moi, je tiens. Vous, vous frappez. Chacun son coup : une lame faite par une seule personne, ça casse.
+== fg_coeur_encore
+[La Forgeronne] Le métal est chaud. Reprenez le marteau.
+== fg_epee_presque
+[] Kaël a frappé. Soren a frappé. Léo, Élina, Noam. Elior, Chaos. Seth a frappé en faisant une blague. Angel, en dernier.
+[] Sur l'enclume, il y a une épée. Elle est rouge comme un soleil qui se lève.
+[La Forgeronne] Encore trois coups. Les trois derniers. Remettez-la au feu.
+[] La flamme penche. Il n'y a pourtant pas de vent.
+== fg_nox_1
+[] Quelqu'un marche. Des pas tranquilles, sur le métal. Toutes les petites étincelles sont allées se cacher.
+== fg_nox_2
+[Nox] Ne vous arrêtez pas pour moi.
+[] Cette fois, ce n'est pas une ombre. Il a une vraie bouche, de vraies mains, et du feu dans les yeux, parce que la pièce est claire.
+[Nox] Une épée. J'admets que c'est très beau. J'aurais aimé la voir finie.
+[Angel] Recule.
+[Nox] Tu dis toujours cela trop tard.
+== fg_nox_3
+[] Il claque des doigts. Tout le noir de la pièce se décolle des murs, et il se lève.
+[Kaël] C'est la nuit entière qu'il nous envoie. Restez ensemble !
+[Kaël] Protégez l'enclume !
+[] (Avance vers la Nuit vivante pour l'affronter.)
+== fg_foyer
+[] Le premier feu. On ne peut pas le regarder longtemps.
+== fg_nuit_vaincue
+[] La Nuit vivante se déchire. La lumière revient d'un coup.
+[Soren] C'est tout ce que tu as ?
+[] Personne ne répond. Nox n'a pas regardé le combat. Pendant qu'ils se battaient, il a marché, sans se presser, jusqu'au premier feu.
+[Kaël|inquiet] …Ce n'était pas pour nous arrêter. C'était pour nous occuper.
+== fg_main
+[] Nox a posé la main sur le feu. Comme sur la tête d'un chien.
+[Nox] Ce que je touche s'arrête. Il suffit que je ne pense à rien d'autre.
+[] Le feu devient gris. Il ne tombe pas : il s'arrête. Le bouclier d'Elior s'éteint. La flamme de Léo aussi. La lumière d'Élina aussi.
+[] Sur l'enclume, le rouge de l'épée commence à pâlir.
+[La Forgeronne] Dans une minute, ce sera du fer.
+[Nox] Je sais être patient une minute.
+== fg_demande
+[Kaël] Un portail… rien. Plus rien ne marche.
+[Soren] Alors on lui saute dessus !
+[Kaël] Il nous annulera un par un, sans même tourner la tête. Il faudrait quelqu'un qui l'oblige à penser à autre chose. Vraiment.
+[] Un silence. Puis Seth se met à rire. Un petit rire, tout à fait normal.
+[Seth] Obliger quelqu'un à penser à autre chose. Les gars. C'est littéralement tout ce que je sais faire.
+[] Il se tourne vers Noam. Il s'accroupit, pour être à sa hauteur.
+[Seth] Petit. Le mot.
+[Noam] …Non.
+[Seth] Tu te souviens de ta règle ? Il faut que je dise oui. Sinon on ne peut pas, et on ne doit pas.
+[Noam] Seth.
+[Seth|sourire] Je dis oui.
+[] Noam a compris avant tout le monde. Il a les poings serrés. L'épée est orange, maintenant. Puis presque brune.
+[Noam] Je l'avais choisi le premier jour. Je ne te connaissais pas.
+== fg_mot
+[Noam] Confiance.
+== fg_mot_2
+[] Autour des poignets de Seth, un cercle doré apparaît. Il se fend, très doucement. Il tombe en poussière.
+[] Une étincelle. Puis mille.
+[Seth] …C'était ÇA ? À un détenu ? Le premier jour ?
+[Noam] Oui.
+[] Seth ouvre la bouche. Pour la deuxième fois de sa vie, il ne trouve rien à dire. Alors il lui ébouriffe les cheveux.
+[Seth|sourire] Bien visé.
+== fg_seconde
+[] Il traverse la salle en marchant. Il attrape le poignet de Nox, comme on attrape celui d'un vieux camarade.
+[Seth] Salut, Nox. Je dérange ?
+[] La foudre court sur son bras, et elle s'éteint aussitôt. Nox a tourné les yeux vers lui. Rien que les yeux.
+[Nox] Seth. Je peux t'annuler, toi aussi.
+[Seth] Oui. Mais pas les deux.
+[] Derrière eux, le feu gris frémit. Une petite flamme blanche se relève, toute seule.
+[Nox] …Lâche-moi.
+[Seth] Tu sais ce que j'ai compris, en prison ? J'avais tout mon temps, alors j'ai cherché ce que tu avais de plus que moi. J'ai trouvé.
+[Nox] Et ?
+[Seth] Rien. Moi, on me garde une place à table.
+[] Pendant une seconde, Nox ne pense plus à rien. Une seule seconde.
+[Seth] Merci. C'est tout ce qu'il me fallait.
+[Seth] ANGEL ! Tu tapes toujours en premier ! C'EST LE MOMENT !
+== fg_foudre
+[] Le Démon de la Foudre ouvre les ailes. Personne ne les avait jamais vues.
+[] Tout l'orage du ciel descend dans la Forge. Il passe par lui. Il ne garde rien. Il donne tout à l'épée.
+[Angel|inquiet] Seth ! Lâche !
+[Seth] FRAPPE !
+[] (Angel lève le marteau. Trois coups.)
+== fg_forgee
+[] Au troisième coup, il n'y a plus de bruit du tout. Il y a une lumière qui n'est ni le jour, ni la nuit.
+[] Quand elle retombe, l'épée est finie.
+[] Nox a été jeté contre le mur du fond. Il regarde sa main. Elle est brûlée, et elle ne guérit pas tout de suite.
+[] Il regarde l'épée. Puis il regarde celui qui est tombé à côté de l'enclume. Il le regarde une seconde de trop.
+[] Il s'en va sans un mot. On n'entend même pas la porte.
+== fg_adieu
+[] Seth est assis par terre, le dos contre l'enclume. Il fume un peu. Il a l'air très content de lui.
+[] Élina a déjà les deux mains sur lui. La lumière verte vient, et elle vient, et elle ne trouve rien à réparer. Il n'y a plus rien dedans. Il a tout donné.
+[Élina] Ça ne prend pas. Pourquoi ça ne prend pas ?
+[Seth] Tu as fait exactement ce qu'il fallait. C'est moi qui ai vidé les placards.
+[] Angel est à genoux. Il ouvre la main, il la referme. Seth pose la sienne dessus.
+[Seth] Non. On t'a déjà fait promettre. Et je n'ai pas envie qu'on se dispute. Alors, l'épée ? Elle est belle ?
+[Angel] …Elle est magnifique.
+[Seth|sourire] Évidemment. Il y a de moi dedans.
+[] Il cherche quelqu'un des yeux. Noam est là. Il ne l'a pas quitté.
+[Seth|sourire] Bien joué, petit.
+[Noam] …Je ne suis pas petit.
+[] Seth le regarde longtemps.
+[Seth|sourire] Non. C'est vrai.
+[] Une dernière étincelle court au bout de ses doigts. Il la regarde passer.
+[Seth|sourire] Tu vois, ça chatouille toujours autant.
+== fg_silence
+[] Très loin, au-dessus de tous les mondes, le tonnerre gronde. Une seule fois.
+
+# --- Après -------------------------------------------------------------------------------------------------------------------
+== fg_froide
+[] Le marteau est posé. Les petites étincelles sont sorties de leurs cachettes. Elles ont enlevé leurs gants.
+[] On a étendu Seth près du premier feu, là où il fait bon. Elior l'a couvert avec sa propre veste, celle qu'il ne prête à personne.
+[] L'épée est encore sur l'enclume. Personne ne l'a touchée.
+== fg_cendres
+[] Le premier feu. Il est revenu, blanc et droit. De temps en temps, il fait une petite étincelle rouge, qui n'est pas de lui.
+== fg_f_forgeronne
+[La Forgeronne] J'ai forgé toutes les lumières du ciel, et je n'avais jamais vu ça. Il n'a rien demandé en échange. Même les comètes demandent quelque chose.
+[La Forgeronne] Il peut rester ici, près du feu. Il n'aura jamais froid.
+[La Forgeronne] L'épée, prenez-la. Il l'a faite autant que moi.
+== fg_epee
+[] L'Épée de l'Aube. Elle ne brille pas. Elle éclaire. C'est différent.
+[] Angel la regarde longtemps, les bras le long du corps.
+[Angel] Je n'en ai pas envie.
+[Elior] Je sais.
+[Angel] J'en ai encore moins envie qu'avant.
+[Elior] Je sais.
+[] Il la prend quand même. À deux mains, comme quelque chose qui dort.
+== fg_epee_2
+[] (Vous obtenez l'Épée de l'Aube.)
+[] Le long de la lame, sous la lumière, il y a un trait rouge, tout fin, en zigzag. Si on passe le doigt dessus, ça picote.
+[Chaos] C'est lui, ça.
+[] Il rit. Puis il ne rit plus du tout. Elior lui prend l'épaule, et Chaos le laisse faire.
+== fg_epee_encore
+[] L'enclume est vide. Une étincelle y a posé une châtaigne. Elle n'y a pas touché.
+== fg_etabli
+[] L'Établi. Un étau, du cuir, du fil. Elior s'arrête sur le seuil.
+[Elior] Une lame ne voyage pas toute nue. Donnez-moi un quart d'heure.
+[] Il a la veste rouge de Seth pliée sur le bras. Il la tient comme si elle était en verre.
+== fg_fourreau
+[Elior] Il m'avait demandé de lui recoudre une poche. Au Vallon. J'avais dit « demain matin ». Il n'y a jamais eu de bon moment.
+[] Il coud. Les points sont tout petits, et très droits. Personne ne regarde ses yeux.
+[] Un fourreau rouge sombre, avec une doublure. Et, sur le côté, une petite poche, parfaitement recousue.
+== fg_fourreau_2
+[Léo] Il y a quelque chose dedans.
+[] Dans la poche, une carte usée. Une Carte de Téléportation. Elle ne marche plus depuis longtemps. Il l'avait gardée.
+[Elior] Elle y reste.
+[] Angel met l'épée au fourreau. Ça fait un petit bruit de porte qu'on ferme doucement. À l'ouest, on peut sortir.
+== fg_fourreau_encore
+[] Il reste un bout de fil rouge sur l'établi. Elior l'a noué autour de son poignet, avec l'autre ruban.
+== fg_galerie
+[] Une longue galerie. Leurs pas font du bruit. Ils sont huit, et chacun compte en silence, et recommence.
+[Soren] J'ai cherché ce qu'il aurait dit.
+[] On attend.
+[Soren] Je ne trouve pas. Je n'ai jamais été drôle.
+[Kaël] Une fois. À l'Arsenal. « Je n'en ai pas besoin. C'est très agaçant. »
+[Soren] Ce n'était pas une blague.
+[Kaël] C'est pour ça.
+[] Il y a un bruit bizarre. C'est Soren. On ne sait pas si c'est un rire. Il ne le sait pas non plus.
+== fg_fenetre
+[] Une fenêtre ronde. Les étoiles sont toutes allumées. Aucune ne clignote.
+== fg_terrasse
+[] La Terrasse de l'orage. Il n'y a pas un nuage. Pourtant, l'air sent la pluie, et tout au fond, l'horizon clignote.
+[] Noam s'est assis au bord. Il n'a rien dit depuis la Forge.
+[Léo] Je peux ?
+[] Noam se pousse un peu. Léo s'assoit. Il ne pose pas une seule question. C'est la première fois de sa vie.
+[] Il se passe un long moment.
+[Noam] J'aurais pu ne pas le dire.
+[Léo] Oui.
+[Noam] Il aurait trouvé autre chose. Il aurait fait l'idiot tout seul.
+[Léo] Oui.
+[Noam] …Il a dit oui.
+[Léo] Oui.
+[] Noam pose la tête sur l'épaule de Léo. Au loin, un éclair. Ça ne fait pas peur. On dirait quelqu'un qui fait signe.
+== fg_loin
+[] On voit d'ici la lune, bien ronde, et les Anneaux, et le Relais. Les Veilleurs ont mis toutes les lampes dehors.
+== fg_ciel
+[] Le Dernier Crochet du ciel. C'est ici qu'on accroche les étoiles qui n'ont pas trouvé de place. La Forgeronne est là, un moule sous le bras.
+== fg_c_forgeronne
+[La Forgeronne] Les Veilleurs l'avaient refusée deux fois. Pas assez noble, il paraît. Mais les étoiles, c'est moi qui les fais.
+== fg_crochet
+[] Quatre étoiles neuves, dans un moule barré d'un trait rouge. La Forgeronne gratte le trait avec l'ongle, jusqu'à ce qu'il n'y en ait plus.
+[La Forgeronne] À vous. Un clou chacun. Vous savez faire.
+== fg_fourchette
+[] Ils accrochent les étoiles eux-mêmes, avec les clous d'argent de travers.
+[] Un long manche. Quatre dents. Tout le ciel la voit. On ne peut absolument pas la prendre pour autre chose.
+[Léo] La Fourchette.
+[Kaël] …La Fourchette.
+[] Quelque part, en bas, dans huit mondes, des gens lèvent la tête. Ils ne comprennent pas. Et ils se mettent à sourire.
+== fg_fourchette_2
+[Chaos] C'est la constellation la plus bête que j'aie jamais vue.
+[Angel] Il serait insupportable.
+[Élina] Pendant des années.
+[] Ils rient. Ils pleurent aussi. On peut très bien faire les deux.
+== fg_crochet_encore
+[] La Fourchette brille, un peu de travers. À côté d'elle, le Chat ouvre un œil.
+== fg_matin
+[] L'Escalier du matin. Derrière eux, la Forge a repris. TOC. TOC. Elle ira bien. Elle a une très bonne raison de travailler.
+[Escarbille] Attendez ! Attendez ! Il m'a fait toutes les voix ! Vous direz à quelqu'un qu'il m'a fait TOUTES les voix !
+[Élina] On le dira à tout le monde.
+== fg_palier
+[] Le Dernier Palier. Angel s'arrête. Il a la main sur le fourreau, et il regarde la petite poche.
+[Angel] C'est moi qui l'avais envoyé en prison.
+[Elior] Oui.
+[Angel] Il ne m'en a jamais parlé. Pas une fois. J'attendais qu'il me le reproche. J'avais préparé une réponse.
+[Elior] Tu l'as encore ?
+[Angel] Elle est nulle.
+[Elior] Alors garde seulement le reste.
+[] Ils restent un moment sur la marche. Le jour se lève, et pour une fois, personne n'est pressé qu'il finisse.
+== fg_flechage
+[] « Partout : tout droit. » La Forge ne fait pas dans le détail.
+== fg_bois
+[] Au bout de la lumière, il y a une porte. Une porte en bois, avec une poignée un peu lâche, et des traces de doigts.
+[Angel] C'est la mienne.
+[Kaël] J'ai demandé à la Forgeronne la sortie la plus proche de chez nous. Elle a dit que ça se fabriquait.
+== fg_porte_bois
+[Kaël] On rentre.
+
+# --- La maison d'Angel ------------------------------------------------------------------------------------------------------------
+== fg_maison
+[] Le grand hall. Il fait nuit. Une seule lampe est restée allumée, près de la porte. C'est Léo, le frère, qui l'avait laissée pour eux.
+[Léo (frère)] Vous voilà. Je vous sentais arriver. J'ai fait du thé, et…
+[] Il compte. Il est très rapide, d'habitude.
+[Léo (frère)] …Ah.
+[] Il ne demande rien. Il enlève une tasse du plateau. Puis il la remet.
+[Léo (frère)] Asseyez-vous. Tous.
+[] Personne ne s'assoit. Derrière eux, la lampe baisse.
+== fg_maison_nuit
+[] Elle ne s'éteint pas. C'est le noir qui se rapproche.
+[Chaos|surpris] Il nous a suivis.
+[Nox] Une porte s'ouvre des deux côtés. On ne vous apprend donc plus rien, à l'école ?
+== fg_maison_nox
+[] Il est dans le hall. Il a une main bandée d'ombre. De l'autre, il ne menace personne. Il la tend, simplement.
+[Nox] Vous êtes épuisés. Vous n'avez plus de magie, et vous n'avez plus de Seth. Je pourrais attendre demain, ce serait plus élégant. Mais j'ai mal à la main.
+[Nox] Angel. Donne-moi l'épée. Et viens.
+[] Angel a la main sur la garde. Il ne tire pas. Il est tellement fatigué.
+[] Elior fait un pas. Chaos aussi. Léo aussi. Ils sont trop loin.
+[] La main de Nox arrive à un doigt de son épaule.
+== fg_objection
+[???] Objection.
+[] Une main gantée de noir s'est refermée sur le poignet de Nox. Personne ne l'a vue venir. Personne n'a entendu la porte.
+[] Un manteau noir. Des yeux bleu électrique. Et, le long du cou, des lignes de la même couleur, qui s'éteignent l'une après l'autre. Ça n'a pas l'air de le gêner.
+[Nox] …J'annule ce que je touche, avocat.
+[Karia] Je sais lire un dossier. Vous annulez la magie. Je ne fais pas de magie : je vous tiens le poignet.
+[] Il serre un tout petit peu. On entend le bois du parquet.
+[Karia] Vous êtes entré sans y être invité, vous avez menacé mon client, et vous alliez toucher mon frère. Je vous laisse choisir par lequel des trois je commence.
+[] Nox regarde Karia. Il regarde Angel, Chaos, Léo, debout tous les trois. Il regarde l'épée. Il fait le calcul.
+[Nox] Quatre. Comme c'est touchant.
+[Karia] La porte est derrière vous.
+[] La lampe remonte. À la place de Nox, il n'y a plus que du parquet. Karia garde encore la main fermée, une seconde. Puis il l'ouvre.
+== fg_karia
+[Angel] …Karia ?
+[Karia] J'ai reçu une lettre. Une page. « Cher Karia, tout va bien. » Le mot « bien » était écrit si fort qu'il avait traversé le papier.
+[Karia] Je lis des témoignages toute la journée, Angel. J'ai pris mon manteau.
+[] Angel veut répondre quelque chose de drôle. Il ouvre la bouche. Et puis il pose le front contre le manteau noir, et il ne bouge plus.
+[] Karia ne dit rien. Il pose une main sur sa tête. De l'autre, il attrape Chaos par le col, qui faisait semblant de regarder ailleurs, et Léo, qui ne faisait semblant de rien.
+[Chaos] Tu m'étrangles.
+[Karia] C'est l'idée.
+== fg_karia_2
+[] Au bout d'un moment, il relève la tête. Il regarde les cinq élèves. Ils ont de la suie partout, et les yeux rouges.
+[Karia] Vous devez être sa classe. Il m'écrit des pages entières sur vous. Il prétend qu'il ne vous met que des notes justes.
+[] Il cherche quelqu'un, derrière eux. Il a déjà un demi-sourire.
+[Karia] D'ailleurs, où est-il ? J'ai enfin trouvé comment le battre en douze coups. Je répète la partie depuis trois semaines.
+[] Personne ne répond.
+[Karia] …Xavier ?
+[] La lampe éclaire huit visages. Kaël serre un grand livre blanc et or contre lui.
+[] Le demi-sourire de Karia s'en va, tout doucement. Il enlève ses gants. Il les plie. Il s'assoit par terre, au milieu d'eux, dans son beau manteau.
+[Karia] J'ai annulé mes rendez-vous. Racontez-moi. Depuis le début.
+[] Alors ils racontent.
+== fg_fin_chapitre
+[] Fin du chapitre 4.
+[] (La partie a été sauvegardée.)
+== fg_apres_karia
+[Karia] Le petit silencieux m'a parlé d'une constellation en forme de fourchette. J'ai cru qu'il plaisantait. J'ai ouvert la fenêtre.
+[Karia] …Je regrette de ne pas l'avoir mieux connu.
+[] (La suite de l'histoire arrivera au chapitre 5.)
+== fg_apres_leo
+[Léo (frère)] J'ai laissé les deux tasses sur le plateau. La blanche, et la rouge ébréchée. Personne ne les range. On est tous d'accord.
+== fg_coffre
+[] Une braise sucrée. Croustillante. C'est-à-dire brûlée.

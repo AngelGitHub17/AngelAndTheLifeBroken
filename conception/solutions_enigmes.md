@@ -466,3 +466,12 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Les Archives du ciel** : la plus vieille est la **troisième**.
 - **Le Vestibule** : un métal tomba ; on en forgea une épée ; elle servit une fois ; on la brisa ; on la cacha dans huit mondes.
 - **Épreuves** : Léo (Jardin des comètes), Noam (Mer de nuages), Soren (Grand Cratère), Seth (Face claire), Elior (Champ de météores), Élina (Nid de la comète, facultatif).
+
+## Chapitre 4 — La Forge des Étoiles, deuxième moitié (v0.53)
+- **Au début** : parler à la Forgeronne, puis frapper le clou sur l'enclume juste à côté.
+- **Vannes** : une solution possible ; les vannes sont données par leur position (colonne, ligne).
+  - Les Conduits : jaune (4, 15), rouge (22, 3), jaune (22, 15), jaune (4, 15)
+  - Le Siphon : bleue (10, 15), jaune (16, 9), rouge (22, 9), jaune (22, 15), bleue (10, 15), jaune (22, 15)
+  - La Chambre des pistons : jaune (10, 9), bleue (4, 3), jaune (10, 9), rouge (22, 9), jaune (16, 15)
+- **L'air** : après le Grand Soufflet, toucher la grande tuyère. **L'eau** : toucher la Source de l'aube. **Le marteau** : le frapper après l'Enclume fâchée.
+- **Épreuves** : Léo (Grandes Soupapes), Noam (Bassins), Élina (Grotte de la rosée), Soren (Salle des enclumes), Seth (Passerelle haute), Elior (Couronne de feu).

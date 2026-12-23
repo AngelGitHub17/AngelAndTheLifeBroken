@@ -323,6 +323,24 @@ def morceaux():
     x.chant("boite", 54, 0, tours=[0]).chant("violonseul", 30, -1, tours=[0]).chant("violon", 52, 0, tours=[1]).chant("clarinette", 40, tours=[1], tierce="alto", vol2=32)
     x.arpege("harpe", "0 2 3 2 4 2", 2, 36, 0).nappe("cordes", 24, 0, voix=2).nappe("choeur", 22, 0, tours=[1]).basse("bassepizz", "0:12", 52).basse("contrebasse", "0:12", 34, tours=[1])
     x.rythme(triangle="x...........", balai="....x...x...").rythme(tours=[1], timbale="x...........")
+    # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
+    x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
+          """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4
+           | 1':6 7:2 5:8 | 3:4 5 7 5 | 6:6 7:2 1':8 | 7:12 r:4 | 5:4 1' 7 5 | 6:4 4 6 1' | 7:6 5:2 2:8 | 1:12 r:4""", souple=.05, salle=(2.6, .4), niveau=.16)
+    x.chant("basson", 56, 0, tours=[0]).chant("cor", 56, 0, tours=[1]).chant("clarinette", 44, 1, tours=[1])
+    x.nappe("violoncelle", 32, -1).arpege("pizz", "0 . 2 . 1 . 2 .", 2, 40, 0).basse("tuba", "0:8 2:8", 48)
+    x.rythme(claves="x.......x.......", grossecaisse="x.......x.......", triangle="....x.......x..." ).rythme(tours=[1], bois="..x...x...x...x.")
+    # Seth (v0.53) : une chanson légère, jouée très doucement
+    x = m("seth", 66, 55, "majeur", "I vi IV V I iii IV V vi IV I V IV V I I",
+          """5:4 3 1' 6 | 5:6 3:2 1:8 | 4:4 6 1' 6 | 5:12 r:4 | 5:4 1' 3' 1' | 7:6 5:2 3:8 | 6:4 5 4 2 | 5:12 r:4
+           | 1':6 7:2 6:4 3 | 4:4 6 1':8 | 3':6 2':2 1':4 5 | 2':12 r:4 | 1':4 6 4 6 | 5:4 2:2 3 4:8 | 3:4 r 5 r | 1:16""", souple=.4, salle=(3.4, .5), niveau=.13)
+    x.chant("clarinette", 46, 0, tours=[0]).chant("violonseul", 44, 0, tours=[1]).arpege("guitare", "0 2 1 2 3 2 1 2", 2, 34, 0).nappe("cordes", 24, 0, tours=[1]).basse("contrebasse", "0:16", 34)
+    # Karia (v0.53) : un club de jazz, à trois heures du matin, et quelqu'un qui n'a pas fini de travailler
+    x = m("karia", 92, 48, "dorien", "i IV i i IV VII i V i IV III VI ii V i V",
+          """5:4 4:2 3 1:8 | r:2 3 4 5 6:4 4 | 5:6 3:2 1:8 | r:4 7, 1 3 | 4:4 6:2 5 4:8 | r:2 2 4 6 7:4 5 | 5:6 4:2 3:8 | 2:12 r:4
+           | 1':6 7:2 5:4 3 | 4:4 6:2 1' 6:8 | 5:4 7 2':4 7 | 1':6 6:2 3:8 | 4:4 2 6 4 | 5:6 7:2 2':8 | 1':4 5 3 1 | r:4 7,:4 2 5,""", souple=.1, salle=(1.8, .3), niveau=.17)
+    x.chant("vibraphone", 54, 1, tours=[0]).chant("trompette", 40, 0, tours=[1]).chant("piano", 40, 0, tours=[1])
+    x.nappe("piano", 30, 0).basse("bassepizz", "0:4 1:4 2:4 1:4", 62).rythme(balai="x...x..xx...x..x", hat="....x.......x...", kick="x.........x.....")
     # La montée vers la Forge (v0.52) : une boîte à musique qui prend son élan, et le ciel qui répond
     x = m("etoiles", 84, 62, "lydien", "I II I V vi II V V I II iii vi II V I I",
           """5:4 1' 7 5 | 6:6 4:2 2:8 | 3:4 5 1' 7 | 2':12 r:4 | 1':4 7 6 3 | 4:6 6:2 2':8 | 7:4 6 5 2 | 5:12 r:4

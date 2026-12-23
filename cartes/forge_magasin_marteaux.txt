@@ -1,0 +1,33 @@
+# Chapitre 4 — La Forge — Le Magasin de marteaux : 21. Le Magasin de marteaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Magasin de marteaux ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; haies, cercle de pierres
+lieu: Forge des Étoiles — Le Magasin de marteaux
+theme forge
+teinte 100 100 91
+ambiance poussiere
+au_chargement fg_magasin_ev
+entree salle_enclumes 22 8 gauche
+sortie 23 7 forge_salle_enclumes magasin_marteaux
+sortie 23 8 forge_salle_enclumes magasin_marteaux
+panneau 9 6 fg_marteaux
+panneau 14 6 fg_marteau_mou
+coffre fg_c_magasin 7 10 fg_coffre Braise sucrée
+
+== grille
+########################
+#mmmmm############mmmmm#
+#mmmmm#######m{###rmmmm#
+#mmmmm#######mm{##rrmmm#
+#mamma#######mmmm#mrmmm#
+#mmmmm##mmm##mmmnmmmr###
+#maaaaaamGmmamGmmmmrmmm#
+#mmmmmmmmmmmmmmmmmrrmmmm
+#mammaaaaaaaamrrrrrmmmmm
+#mmmmmmmmmmmmmmmmmmmmmm#
+#maaaamcmam{m#####mmmm##
+#mmmmmmmmmmmm#####mmmmm#
+#mmmmm###m{m######mmmmr#
+#mmmmm###mmm######rmmmm#
+#mmmmm############mmmmm#
+########################

@@ -4193,6 +4193,270 @@ CINEMATIQUES += [
 ]
 
 
+def interieur_forge(sc, feu=(255, 170, 70), chaud=1.0):
+    """Le Cœur de la Forge : des arches de métal, des chaînes, une lueur au sol."""
+    t = sc.t; rnd = random.Random(801)
+    degrade(sc, tuple(int(v * chaud) for v in (44, 20, 34)), tuple(int(v * (.5 + .5 * chaud)) for v in (120, 52, 44)))
+    for (x, w) in ((-6, 46), (216, 46)):
+        t.forme([(x, 200), (x, -4), (x + w, -4), (x + w, 200)], (40, 34, 52), contour=(14, 8, 20), ep=1.2)
+        for y in range(8, 200, 26): t.forme([(x, y), (x + w, y), (x + w, y + 4), (x, y + 4)], (96, 66, 52), contour=(14, 8, 20), ep=.6)
+    t.forme(lisse_ouvert([(40, -4), (62, 26), (128, 40), (194, 26), (216, -4)], 10), (40, 34, 52), contour=(14, 8, 20), ep=1.2)
+    for x in (66, 188):
+        for k in range(9): t.trait(ellipse_pts(x, 26 + k * 7, 2.2, 3.8, 12), (110, 100, 122), 1.1)
+        t.trait([(x, 88), (x, 96), (x - 5, 101), (x - 2, 105)], (130, 120, 140), 2)
+    t.lueur(ellipse_pts(128, 190, 110, 40, 30), tuple(int(v * .4 * chaud) for v in feu), 40, 1.1)
+    return rnd
+
+
+def braises(sc, rnd, n, c=(255, 190, 90)):
+    for _ in range(n):
+        x, y, r = rnd.uniform(0, 256), rnd.uniform(4, 188), rnd.uniform(.5, 1.3); sc.marquer_lueur(sc.t.forme(ellipse_pts(x, y, r, r, 8), c, contour=None))
+
+
+def premier_feu(sc, x, y, k, gris=False):
+    """Le premier feu, blanc ; ou gris, quand il s'arrête."""
+    t = sc.t; C = ((96, 92, 116), (138, 134, 156), (182, 178, 196)) if gris else ((255, 176, 90), (255, 230, 170), (255, 255, 246))
+    if not gris: t.lueur(ellipse_pts(x, y - 26 * k, 30 * k, 36 * k, 30), (170, 110, 60), 26 * k, 1.3)
+    for (w, h, c) in ((24, 62, C[0]), (17, 48, C[1]), (10, 32, C[2])):
+        f = t.forme(lisse([(x - w * k, y), (x - w * .9 * k, y - h * .34 * k), (x - w * .4 * k, y - h * .62 * k), (x - w * .1 * k, y - h * k), (x + w * .34 * k, y - h * .6 * k), (x + w * .86 * k, y - h * .4 * k), (x + w * k, y)], 8), c, contour=(70, 64, 88) if gris and w == 24 else None, ep=.8)
+        if not gris: sc.marquer_lueur(f)
+    t.forme([(x - 34 * k, y + 14 * k), (x - 28 * k, y - 2 * k), (x + 28 * k, y - 2 * k), (x + 34 * k, y + 14 * k)], (58, 50, 72), contour=(14, 8, 20), ep=1); t.forme([(x - 28 * k, y - 2 * k), (x + 28 * k, y - 2 * k), (x + 26 * k, y + 2 * k), (x - 26 * k, y + 2 * k)], (118, 84, 62), contour=None)
+
+
+def enclume_dessin(t, x, y, k):
+    P = lambda a, b: (x + a * k, y + b * k)                                                              # noqa: E731
+    t.forme([P(-34, 0), P(-22, -4), P(26, -4), P(26, 10), P(10, 14), P(12, 28), P(22, 34), P(-18, 34), P(-8, 28), P(-6, 14), P(-22, 10)], (78, 76, 102), contour=(16, 12, 26), ep=1.1)
+    t.forme([P(-34, 0), P(-22, -4), P(26, -4), P(26, -.5), P(-24, 1)], (156, 156, 186), contour=None)
+
+
+def epee_aube(sc, a, b, w, chaud=(255, 240, 200), lueur=(180, 120, 60), eclair=False):
+    """L'Épée de l'Aube, de la garde (a) à la pointe (b)."""
+    t = sc.t; n = math.hypot(b[0] - a[0], b[1] - a[1]); u = ((b[0] - a[0]) / n, (b[1] - a[1]) / n); v = (-u[1], u[0]); P = lambda k, q: (a[0] + u[0] * k + v[0] * q, a[1] + u[1] * k + v[1] * q)  # noqa: E731
+    if lueur: t.lueur([P(0, -w * 1.6), P(n, -w), P(n, w), P(0, w * 1.6)], lueur, w * 2.6, 1.2)
+    sc.marquer_lueur(t.forme([P(0, -w), P(n * .88, -w * .84), P(n, 0), P(n * .88, w * .84), P(0, w)], chaud, contour=(110, 70, 60), ep=.9)); t.forme([P(0, -w * .7), P(n * .87, -w * .6), P(n * .96, 0), P(0, 0)], (255, 255, 250), contour=None, opacite=.7)
+    if eclair:
+        Z = [P(n * k / 9, w * .42 * (-1) ** k) for k in range(1, 9)]; t.trait(Z, (232, 60, 60), max(.8, w * .24))
+    t.forme([P(0, -w * 3.4), P(w * .9, -w * 3.8), P(w * 1.1, 0), P(w * .9, w * 3.8), P(0, w * 3.4), P(-w * .6, 0)], (226, 182, 92), contour=(90, 52, 30), ep=.9)
+    t.forme([P(-w * .4, -w * .6), P(-w * 5, -w * .5), P(-w * 5, w * .5), P(-w * .4, w * .6)], (110, 48, 52), contour=(50, 20, 26), ep=.8)
+    for k in range(4): t.trait([P(-w * (1.2 + k), -w * .55), P(-w * (.8 + k), w * .55)], (170, 90, 80), .7)
+    t.forme(ellipse_pts(*P(-w * 5.7, 0), w, w, 16), (236, 196, 110), contour=(90, 52, 30), ep=.8)
+
+
+def foudre_trait(sc, a, b, rnd, w=2.2, c=(255, 96, 96), branches=2):
+    """Un éclair rouge et blanc, de a vers b."""
+    n = max(4, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 9)); P = [a] + [(a[0] + (b[0] - a[0]) * k / n + rnd.uniform(-6, 6), a[1] + (b[1] - a[1]) * k / n + rnd.uniform(-5, 5)) for k in range(1, n)] + [b]
+    t = sc.t; t.lueur(P + P[::-1], (150, 30, 40), w * 3, .9)
+    for (e, q) in ((w * 1.7, c), (w * .7, (255, 250, 240))): t.trait(P, q, e)
+    for (x, y) in P[1:-1:2]: sc.marquer_lueur(t.forme(ellipse_pts(x, y, w * .5, w * .5, 6), (255, 250, 240), contour=None))
+    for _ in range(branches):
+        i = rnd.randrange(1, len(P) - 1); x, y = P[i]; Q = [(x, y)]
+        for k in range(4): Q.append((Q[-1][0] + rnd.uniform(-9, 9), Q[-1][1] + rnd.uniform(-1, 9)))
+        t.trait(Q, c, w * .7); t.trait(Q, (255, 230, 220), w * .28)
+
+
+def cheveux_dos(t, cx, haut, w, h, c, clair, meche_c=None):
+    """Une chevelure longue, vue de dos : arrondie en haut, en pointes en bas."""
+    G = lisse_ouvert([(cx - w, haut + h * .8), (cx - w * 1.04, haut + h * .42), (cx - w * .74, haut + h * .1), (cx, haut), (cx + w * .74, haut + h * .1), (cx + w * 1.04, haut + h * .42), (cx + w, haut + h * .8)], 8)
+    n = 7; B = []
+    for k in range(n): x = cx + w - 2 * w * k / n; B += [(x - w / n * .7, haut + h * (1 + .07 * ((k * 3) % 4 - 1))), (x - 2 * w / n, haut + h * .84)]
+    m = t.forme(G + B[:-1], c, contour=(10, 6, 16), ep=1.2)
+    for k in range(6): x = cx - w * .72 + k * w * .29; t.trait(lisse_ouvert([(cx + (x - cx) * .5, haut + h * .1), (x, haut + h * .45), (x + (1 if k > 2 else -1), haut + h * .88)], 6), meche_c if meche_c and k in (1, 4) else clair, 2 if meche_c and k in (1, 4) else .9)
+    t.forme(lisse_ouvert([(cx - w * .7, haut + h * .27), (cx, haut + h * .2), (cx + w * .7, haut + h * .27)], 8) + lisse_ouvert([(cx + w * .7, haut + h * .32), (cx, haut + h * .26), (cx - w * .7, haut + h * .32)], 8), clair, contour=None, opacite=.6)
+    return m
+
+
+def forge_vue():
+    """La Grande Halle, et la Forgeronne devant son enclume (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = interieur_forge(sc)
+    premier_feu(sc, 196, 128, .8)
+    for (x, y, r) in ((46, 118, 15), (78, 126, 12)):
+        t.forme([(x - r, y - r * .6), (x + r, y - r * .6), (x + r * .7, y + r), (x - r * .7, y + r)], (62, 56, 78), contour=(16, 10, 22), ep=1); sc.marquer_lueur(t.forme(ellipse_pts(x, y - r * .6, r, r * .32, 24), (255, 206, 120), contour=(150, 80, 40), ep=.8))
+    t.forme([(-6, 144), (262, 144), (262, 206), (-6, 206)], (52, 42, 60), contour=(20, 12, 26), ep=1)
+    for k in range(9): t.trait([(128 + (k - 4) * 20, 144), (128 + (k - 4) * 44, 200)], (34, 26, 42), .8)
+    for y in (156, 174): t.trait([(-4, y), (260, y)], (34, 26, 42), .8)
+    N, B = (74, 46, 44), (24, 12, 20)                       # la Forgeronne : de dos, immense, le marteau levé
+    t.forme(lisse_ouvert([(96, 172), (92, 132), (100, 100), (118, 92), (138, 92), (156, 100), (164, 132), (160, 172)], 8), (120, 62, 50), contour=B, ep=1.3)
+    t.forme([(104, 172), (106, 122), (150, 122), (152, 172)], (64, 44, 46), contour=B, ep=1); t.trait([(106, 122), (128, 128), (150, 122)], (196, 150, 90), 1.6)
+    capsule(t, (102, 106), (82, 134), 9, N, B, 1.2); capsule(t, (82, 134), (104, 148), 8, N, B, 1.2)
+    capsule(t, (154, 104), (176, 82), 9.5, N, B, 1.2); capsule(t, (176, 82), (170, 54), 8.5, N, B, 1.2)
+    t.trait([(170, 62), (176, 18)], (60, 36, 26), 6); t.trait([(170, 62), (176, 18)], (136, 90, 56), 3.6)
+    t.forme([(156, 6), (198, 10), (195, 34), (153, 30)], (120, 122, 152), contour=B, ep=1.3); t.forme([(156, 6), (198, 10), (197.4, 15), (155.4, 11)], (206, 210, 232), contour=None)
+    t.forme(ellipse_pts(128, 78, 15, 17, 30), (150, 92, 76), contour=B, ep=1.2)
+    t.forme(lisse([(111, 82), (109, 64), (120, 56), (136, 56), (147, 64), (145, 82), (128, 90)], 8), (206, 198, 208), contour=B, ep=1.1); t.forme(ellipse_pts(128, 54, 8, 7, 20), (222, 216, 226), contour=B, ep=1)
+    for k in range(3): t.trait([(116 + k * 9, 62), (118 + k * 8, 82)], (150, 140, 158), .7)
+    enclume_dessin(t, 128, 168, 1.0); epee = [(112, 163), (146, 161), (146, 165), (112, 167)]; sc.marquer_lueur(t.forme(epee, (255, 210, 120), contour=(180, 80, 40), ep=.6))
+    for k in range(14): a = -math.pi * (k + .5) / 14; r = rnd.uniform(14, 34); sc.marquer_lueur(t.trait([(130 + 5 * math.cos(a), 162 + 5 * math.sin(a)), (130 + r * math.cos(a), 162 + r * math.sin(a))], (255, 206, 110), .9) or t.forme(ellipse_pts(130 + r * math.cos(a), 162 + r * math.sin(a), 1, 1, 6), (255, 240, 190), contour=None))
+    for (x, y) in ((40, 176), (62, 184), (206, 178), (226, 186)):   # les petites étincelles, en tablier
+        t.lueur(ellipse_pts(x, y - 6, 5, 6, 12), (110, 60, 20), 5, .8); sc.marquer_lueur(t.forme(lisse([(x - 5, y), (x - 4, y - 8), (x, y - 15), (x + 4, y - 8), (x + 5, y)], 6), (255, 190, 80), contour=(180, 80, 30), ep=.7)); t.forme([(x - 3.4, y), (x - 3, y - 5), (x + 3, y - 5), (x + 3.4, y)], (110, 74, 54), contour=None)
+        for q in (-1.6, 1.6): t.forme(ellipse_pts(x + q, y - 7.4, .7, 1, 8), (60, 24, 20), contour=None)
+    braises(sc, rnd, 40); vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def forge_main():
+    """Nox pose la main sur le premier feu, et il s'arrête (événement : DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = interieur_forge(sc, (120, 80, 170), .42)
+    for _ in range(22): x, y = rnd.uniform(-10, 266), rnd.uniform(-10, 200); t.forme(meche(x, y, x + rnd.uniform(-60, 60), y + rnd.uniform(-50, 50), rnd.uniform(5, 12), rnd.uniform(-9, 9)), (10, 4, 18), contour=None, opacite=.5)
+    buste(t, "Nox", "sourire", 70, 132)
+    t.forme([(0, 0), (256, 0), (256, H), (0, H)], (18, 8, 34), contour=None, opacite=.26)
+    premier_feu(sc, 186, 180, 1.35, True)
+    for (x, h, q) in ((150, 62, -8), (163, 84, 6), (178, 104, -7), (194, 112, 8), (208, 88, -6), (221, 60, 7)): t.forme(meche(x, 182, x + q * .5, 182 - h, 13, q), (120, 116, 140), contour=(70, 64, 88), ep=.7); t.forme(meche(x, 182, x + q * .5, 182 - h * .72, 7, q), (170, 166, 186), contour=None)
+    for k in range(3): t.trait(ellipse_pts(186, 112, 40 + k * 7, 13 + k * 2, 40), (128, 70, 200), 1.1 - k * .25)
+    t.forme([(88, 206), (112, 152), (138, 134), (152, 148), (138, 172), (128, 206)], (18, 14, 26), contour=(110, 60, 170), ep=1.2); t.forme([(136, 136), (147, 128), (160, 140), (150, 149)], (206, 206, 222), contour=(70, 60, 90), ep=.9)
+    t.forme(lisse([(148, 130), (162, 116), (182, 110), (196, 114), (194, 124), (178, 130), (162, 144), (152, 142)], 8), (230, 224, 238), contour=(70, 50, 96), ep=1.1)
+    for k, (x, y) in enumerate(((206, 104), (211, 112), (209, 120), (201, 127))): capsule(t, (186, 114 + k * 3), (x, y), 4.2, (236, 230, 244), (70, 50, 96)); t.forme(ellipse_pts(x + 1.4, y, 2.4, 2.1, 10), (196, 180, 222), contour=None)
+    capsule(t, (170, 120), (184, 100), 4.4, (236, 230, 244), (70, 50, 96)); t.lueur(ellipse_pts(192, 116, 26, 18, 24), (80, 30, 140), 12, .8)
+    vignette(t, .55)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+def forge_mot():
+    """Le sceau de Seth se brise (événement et mot : DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = interieur_forge(sc, (255, 90, 80), .5)
+    t.lueur(ellipse_pts(150, 110, 74, 84, 30), (150, 34, 40), 36, 1.1)
+    for (a, b) in (((236, -4), (206, 78)), ((78, -4), (104, 70)), ((256, 60), (210, 120)), ((40, 40), (96, 108))): foudre_trait(sc, a, b, rnd, 1.7)
+    buste_p(t, PERSO["Seth"], "sourire", 150, 150, couleur_sort=(255, 40, 50))
+    for k in range(3): t.trait(ellipse_pts(150, 170, 74 - k * 4, 17 - k * 2, 60), (226, 170, 70) if k != 1 else (255, 236, 160), 1.6 - k * .3)
+    for k in range(26):                                      # le cercle doré, en morceaux
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(1.02, 1.36); x, y = 150 + 74 * r * math.cos(a), 170 + 17 * r * math.sin(a) - rnd.uniform(0, 26); q = rnd.uniform(1.4, 3.4); sc.marquer_lueur(t.forme([(x - q, y), (x, y - q * 1.3), (x + q * .8, y + q * .5)], (255, 224, 130), contour=(170, 110, 40), ep=.4))
+    # Noam, de dos, tout petit devant lui
+    K = (22, 18, 32); t.forme(lisse_ouvert([(20, 206), (24, 168), (40, 154), (62, 154), (78, 168), (84, 206)], 8), (38, 40, 72), contour=(12, 8, 20), ep=1.2); cheveux_dos(t, 51, 110, 23, 74, K, (62, 56, 88))
+    for (a, b) in (((92, 150), (74, 134)), ((214, 158), (242, 176))): foudre_trait(sc, a, b, rnd, 1.1, branches=1)
+    braises(sc, rnd, 26, (255, 130, 110)); vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=3)
+
+
+def forge_foudre():
+    """Toute la foudre du ciel passe par Seth et va dans l'épée (événement : DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = interieur_forge(sc, (255, 110, 90), .5)
+    t.forme(lisse([(84, -6), (100, 22), (128, 30), (156, 22), (172, -6)], 8), (255, 214, 200), contour=(120, 40, 50), ep=1); t.lueur(ellipse_pts(128, 60, 60, 90, 30), (170, 50, 50), 40, 1.2)
+    t.forme([(-6, 160), (262, 160), (262, 206), (-6, 206)], (44, 32, 50), contour=(18, 8, 22), ep=1)
+    D, L = (26, 14, 28), (255, 120, 110)
+    for s in (-1, 1):                                        # les ailes de démon, grandes ouvertes
+        W = [(118, 88), (118 + s * 30, 52), (118 + s * 66, 34), (118 + s * 92, 44), (118 + s * 84, 66), (118 + s * 88, 92), (118 + s * 66, 88), (118 + s * 58, 112), (118 + s * 40, 100), (118 + s * 22, 116), (118 + s * 6, 108)]
+        t.forme(W, (58, 22, 40), contour=L, ep=1.3)
+        for q in (3, 5, 7, 9): t.trait([(118 + s * 34, 56), W[q]], (128, 48, 66), 1.1)
+    t.trait(lisse_ouvert([(120, 140), (96, 158), (74, 150), (62, 162)], 8), D, 3.4); t.forme([(62, 156), (52, 170), (70, 166)], D, contour=L, ep=.8)
+    t.forme(lisse_ouvert([(104, 172), (106, 130), (104, 100), (112, 88), (126, 88), (134, 100), (132, 130), (134, 172)], 8), D, contour=L, ep=1.4)
+    t.forme(ellipse_pts(119, 74, 11, 12.5, 26), D, contour=L, ep=1.2)
+    for (x, y) in ((109, 64), (113, 59), (120, 57), (126, 60), (130, 66)): t.forme([(x - 3, y + 6), (x + (x - 119) * .4, y - 6), (x + 3, y + 5)], D, contour=L, ep=.6)
+    for s in (-1, 1): t.forme(lisse_ouvert([(119 + s * 7, 64), (119 + s * 15, 56), (119 + s * 15, 44)], 6) + lisse_ouvert([(119 + s * 12, 54), (119 + s * 9, 60), (119 + s * 4, 63)], 6), (70, 40, 52), contour=L, ep=.8)
+    for x in (115, 123): sc.marquer_lueur(t.forme(ellipse_pts(x, 75, 1.9, 1.4, 10), (255, 70, 70), contour=None))
+    capsule(t, (108, 98), (82, 78), 4.6, D, L, 1); capsule(t, (131, 98), (160, 128), 4.8, D, L, 1)
+    enclume_dessin(t, 190, 156, 1.0); epee_aube(sc, (170, 149), (240, 144), 3.4, (255, 250, 226), (200, 110, 80))
+    for (a, b, w) in (((106, -4), (82, 74), 3), ((146, -4), (119, 60), 2.6), ((128, 0), (112, 96), 2.2), ((160, 128), (180, 146), 3.4), ((158, 126), (214, 145), 2.6), ((36, -4), (56, 60), 1.8), ((226, -4), (206, 70), 1.8)): foudre_trait(sc, a, b, rnd, w, branches=3)
+    for k in range(18): a = rnd.uniform(-math.pi, 0); r = rnd.uniform(12, 44); t.trait([(196 + r * .4 * math.cos(a), 144 + r * .4 * math.sin(a)), (196 + r * math.cos(a), 144 + r * math.sin(a))], (255, 236, 190), .9)
+    # Angel, le marteau levé
+    t.forme(lisse_ouvert([(214, 206), (216, 172), (226, 160), (240, 160), (250, 172), (254, 206)], 8), (60, 28, 44), contour=(16, 8, 18), ep=1.1); cheveux_dos(t, 232, 130, 15, 62, (186, 42, 58), (232, 100, 104), (150, 74, 190))
+    capsule(t, (244, 162), (252, 132), 4, (60, 28, 44), (16, 8, 18), 1); t.trait([(252, 134), (244, 100)], (120, 78, 50), 3); t.forme([(230, 90), (254, 84), (258, 98), (234, 104)], (134, 134, 164), contour=(16, 12, 26), ep=1)
+    braises(sc, rnd, 40, (255, 170, 150)); vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=3)
+
+
+def forge_adieu():
+    """Seth, contre l'enclume, et Noam qui lui tient la main (événement : DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = interieur_forge(sc, (255, 170, 90), .62)
+    premier_feu(sc, 34, 150, .8)
+    enclume_dessin(t, 196, 104, 1.9)
+    buste(t, "Seth", "sourire", 158, 136)
+    t.forme([(0, 0), (256, 0), (256, H), (0, H)], (60, 26, 34), contour=None, opacite=.16)
+    # Noam, de dos, à gauche ; leurs deux mains au milieu
+    t.forme(lisse_ouvert([(-4, 206), (2, 158), (22, 140), (52, 138), (78, 156), (90, 206)], 8), (38, 40, 72), contour=(12, 8, 20), ep=1.3); cheveux_dos(t, 42, 78, 33, 100, (24, 20, 34), (66, 60, 94))
+    capsule(t, (72, 172), (108, 180), 8, (38, 40, 72), (12, 8, 20), 1.1); capsule(t, (176, 192), (146, 184), 8.5, (112, 40, 40), (40, 14, 18), 1.1)
+    capsule(t, (112, 180), (128, 180), 6.4, (246, 216, 196), (92, 56, 52), 1); capsule(t, (142, 183), (124, 184), 6.4, (222, 176, 140), (92, 56, 42), 1)
+    for k in range(3): capsule(t, (118 + k * 5, 186), (117 + k * 5, 178), 2.4, (222, 176, 140), (92, 56, 42), .7)
+    for (a, b) in (((134, 176), (141, 166)), ((126, 175), (122, 163))): foudre_trait(sc, a, b, rnd, .6, branches=0)       # la dernière étincelle
+    braises(sc, rnd, 22, (255, 200, 130)); vignette(t, .5)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def forge_fourchette():
+    """La Fourchette, enfin dans le ciel (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(806)
+    degrade(sc, (16, 18, 58), (150, 108, 168)); etoiles(t, 170, 150, 71)
+    for (n, x, y, k) in (("lanterne", 26, 34, .26), ("cle", 226, 84, .24), ("livre", 34, 112, .26)): figure_ciel(sc, x, y, k, *FIG_CIEL[n], r=2, c=(170, 170, 220))
+    t.lueur([(60, 128), (196, 30), (204, 44), (68, 140)], (90, 60, 60), 20, 1)
+    P = [(60, 132), (98, 105), (134, 80), (150, 60), (190, 32), (158, 70), (200, 44), (166, 82), (210, 56), (170, 94), (216, 72)]
+    for (a, b) in ((0, 1), (1, 2), (2, 3), (2, 9), (3, 9), (3, 4), (5, 6), (7, 8), (9, 10)): t.trait([P[a], P[b]], (255, 214, 150), 1.5)
+    for k, (x, y) in enumerate(P): etoile_belle(sc, x, y, 6.4 if k in (0, 4, 6, 8, 10) else 4.4, (255, 236, 200) if k % 2 else (255, 214, 190))
+    for x in (8, 0): etoile_belle(sc, 232 + x, 22 + x // 4, 1.8, (180, 240, 180))                             # les yeux du Chat
+    nuages_bande(t, 168, 10, (110, 88, 150), (158, 132, 190), rnd); nuages_bande(t, 188, 13, (138, 112, 172), (190, 164, 212), rnd, 28)
+    for k in range(8):                                                                                       # huit, vus de dos, sur le bord du nuage
+        x, h = 86 + k * 12, 17 + (k * 5 % 4); f = (22, 16, 40)
+        t.forme(lisse_ouvert([(x - 5, 186), (x - 4.4, 189 - h), (x - 1.6, 185 - h), (x + 1.6, 185 - h), (x + 4.4, 189 - h), (x + 5, 186)], 6), f, contour=(150, 120, 190), ep=.5); t.forme(ellipse_pts(x, 183 - h, 3.8, 4.2, 14), f, contour=(150, 120, 190), ep=.5)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def hall_nuit(sc):
+    """Le grand hall de la maison d'Angel, la nuit : une fenêtre, une lampe."""
+    t = sc.t; degrade(sc, (14, 12, 30), (52, 34, 48))
+    for x in (22, 204):
+        t.forme(lisse_ouvert([(x - 16, 110), (x - 16, 38), (x, 22), (x + 16, 38), (x + 16, 110)], 8), (40, 52, 96), contour=(92, 62, 48), ep=1.6); t.trait([(x, 24), (x, 110)], (92, 62, 48), 1.4); t.trait([(x - 16, 66), (x + 16, 66)], (92, 62, 48), 1.4)
+        for (a, b) in ((-8, 44), (7, 54), (-6, 84), (9, 92)): t.forme(ellipse_pts(x + a, b, .8, .8, 6), (236, 236, 255), contour=None)
+    for k in range(6): t.trait([(0, 128 + k * 14), (256, 128 + k * 14)], (34, 20, 32), .8)
+
+
+def maison_nox():
+    """Nox tend la main vers Angel, dans le hall (scène validée par DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(807); hall_nuit(sc)
+    for _ in range(26): x, y = rnd.uniform(120, 270), rnd.uniform(-10, 200); t.forme(meche(x, y, x + rnd.uniform(-80, 30), y + rnd.uniform(-50, 50), rnd.uniform(6, 14), rnd.uniform(-9, 9)), (6, 2, 14), contour=None, opacite=.6)
+    buste(t, "Nox", "neutre", 196, 130); t.forme([(0, 0), (256, 0), (256, H), (0, H)], (16, 8, 34), contour=None, opacite=.3)
+    buste(t, "Angel (ange)", "inquiet", 44, 104)
+    t.forme([(206, 206), (184, 168), (150, 150), (142, 164), (166, 186), (176, 206)], (18, 14, 26), contour=(110, 60, 170), ep=1.2); t.forme([(152, 149), (143, 146), (136, 160), (146, 166)], (206, 206, 222), contour=(70, 60, 90), ep=.9)
+    t.forme(lisse([(145, 148), (130, 142), (116, 144), (112, 152), (122, 160), (138, 164)], 8), (230, 224, 238), contour=(70, 50, 96), ep=1.1)
+    for k, (x, y) in enumerate(((94, 142), (91, 149), (93, 156), (100, 162))): capsule(t, (120, 146 + k * 4), (x, y), 4, (236, 230, 244), (70, 50, 96)); t.forme(ellipse_pts(x - 1.4, y, 2.3, 2, 10), (196, 180, 222), contour=None)
+    capsule(t, (128, 144), (114, 132), 4.2, (236, 230, 244), (70, 50, 96)); t.lueur(ellipse_pts(106, 150, 22, 16, 24), (80, 30, 140), 12, .8)
+    vignette(t, .5)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+def karia_objection():
+    """« Objection. » Karia arrête la main de Nox (arrivée validée par DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(808); degrade(sc, (8, 12, 34), (30, 54, 116))
+    for k in range(26):                                      # des lignes de vitesse, bleu nuit et argent
+        a = rnd.uniform(0, 6.28); c = rnd.choice(((56, 96, 190), (90, 140, 230), (28, 44, 96))); t.forme([(128 + 70 * math.cos(a), 84 + 60 * math.sin(a)), (128 + 260 * math.cos(a - .03), 84 + 240 * math.sin(a - .03)), (128 + 260 * math.cos(a + .03), 84 + 240 * math.sin(a + .03))], c, contour=None, opacite=.6)
+    t.lueur(ellipse_pts(116, 90, 64, 74, 30), (30, 70, 160), 30, 1)
+    f = buste_p(t, PERSO["Karia"], "neutre", 112, 156, couleur_sort=(60, 170, 255))
+    for (P, w) in (([(62, 70), (60, 78), (63, 86), (59, 96)], 1.5), ([(39, 72), (41, 80), (38, 88)], 1.3)): Q = [f(*p) for p in P]; t.trait(Q, (40, 120, 230), w * 1.6); t.trait(Q, (190, 236, 255), w * .6)
+    # au premier plan : la main gantée, refermée sur le poignet pâle
+    t.forme([(262, 118), (222, 132), (206, 150), (214, 176), (262, 186)], (18, 14, 26), contour=(110, 60, 170), ep=1.2); t.forme([(222, 131), (207, 148), (214, 172), (224, 178), (232, 134)], (206, 206, 222), contour=(70, 60, 90), ep=.9)
+    t.forme([(212, 144), (170, 142), (160, 148), (160, 166), (172, 172), (214, 170)], (230, 224, 238), contour=(70, 50, 96), ep=1.1)
+    for k, (x, y) in enumerate(((132, 138), (126, 148), (127, 158), (134, 167))): capsule(t, (160, 149 + k * 5), (x, y), 4.2, (236, 230, 244), (70, 50, 96))
+    N, C = (24, 24, 36), (8, 8, 16)
+    t.forme([(196, 208), (190, 186), (182, 176), (160, 180), (164, 208)], (18, 18, 28), contour=(60, 96, 200), ep=1.2); t.forme([(160, 181), (183, 175), (186, 183), (163, 189)], (196, 204, 220), contour=(60, 64, 84), ep=.8)
+    t.forme(lisse([(160, 184), (156, 166), (168, 156), (188, 158), (196, 170), (186, 184)], 8), N, contour=C, ep=1.1)
+    for k, x in enumerate((168, 177, 186, 195)): capsule(t, (x, 164), (x + 1, 140 + abs(k - 1.4) * 1.6), 5, N, C, 1); t.trait([(x - 1.6, 158), (x - 1.2, 146)], (72, 82, 116), 1)
+    capsule(t, (162, 172), (156, 150), 5.2, N, C, 1); t.lueur(ellipse_pts(178, 154, 24, 20, 24), (30, 60, 140), 10, .6)
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def fin_chapitre_4():
+    sc = Scene(256, 4); t = sc.t
+    t.poser(t.couche_unie((4, 2, 8)), Image.new("L", t.img.size, 255))
+    P = [(98, 58), (112, 50), (124, 42), (130, 35), (144, 26), (133, 39), (147, 31), (136, 43), (150, 36), (138, 48), (152, 42)]
+    for (a, b) in ((0, 1), (1, 2), (2, 3), (2, 9), (3, 9), (3, 4), (5, 6), (7, 8), (9, 10)): t.trait([P[a], P[b]], (120, 100, 130), .7)
+    for (x, y) in P: etoile_belle(sc, x, y, 2.4, (240, 224, 200))
+    d = ImageDraw.Draw(t.img); T = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+    d.text((128 * t.k, 92 * t.k), "Fin du chapitre 4", fill=(200, 190, 215), font=ImageFont.truetype(T, int(16 * t.k)), anchor="mm")
+    d.text((128 * t.k, 116 * t.k), "L'Épée de l'Aube", fill=(214, 170, 130), font=ImageFont.truetype(T, int(10 * t.k)), anchor="mm")
+    return sc, dict(pan=0, particules=PART_AUCUNE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("forge_vue", forge_vue, "Chapitre 4 : la Forgeronne (PROPOSITION)"),
+    ("forge_main", forge_main, "Chapitre 4 : Nox arrête le premier feu (DidiKaria)"),
+    ("forge_mot", forge_mot, "Chapitre 4 : le sceau de Seth se brise (DidiKaria)"),
+    ("forge_foudre", forge_foudre, "Chapitre 4 : la foudre de la forge (DidiKaria)"),
+    ("forge_adieu", forge_adieu, "Chapitre 4 : l'adieu de Seth (DidiKaria)"),
+    ("forge_fourchette", forge_fourchette, "Chapitre 4 : la Fourchette (PROPOSITION)"),
+    ("maison_nox", maison_nox, "Chapitre 4 : Nox dans la maison d'Angel (DidiKaria)"),
+    ("karia_objection", karia_objection, "Chapitre 4 : l'arrivée de Karia (DidiKaria)"),
+    ("fin_chapitre_4", fin_chapitre_4, "Fin du chapitre 4"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

@@ -157,6 +157,7 @@ def jouer(depart, but, drapeaux=()):
             elif c == "choix": F.add(nom31("choix_" + m[1]))
             elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
             elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
+            elif c == "forger": F.add(nom31("forge_" + m[1][:20]))
             elif c == "constellation": F.add(nom31("constel_" + m[1][:20]))
             elif c == "ranger": F.add(nom31("recit_" + m[1][:24]))
             elif c == "aller": places.add((m[1], m[2][:15]))
@@ -348,5 +349,8 @@ if __name__ == "__main__":
     # v0.52 : la montée vers la Forge des Étoiles
     tot = {x for x in CARTES if x.startswith("astre_")}; manque = sorted(tot - c); fin = "fo_portes" in F; ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, portes de la Forge %s%s" % ("astre", len(tot) - len(manque), len(tot), "atteintes" if fin else "NON ATTEINTES", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    # v0.53 : la Forge des Étoiles et la fin du chapitre 4
+    tot = {x for x in CARTES if x.startswith("forge_")}; manque = sorted(tot - c); fin = "c4_fini" in F and "seth_mort" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, fin du chapitre 4 %s%s" % ("forge", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

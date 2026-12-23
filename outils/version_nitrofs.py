@@ -28,3 +28,29 @@ t = "// Généré par outils/version_nitrofs.py\n#pragma once\n#define TOTAL_COF
 h = os.path.join(RACINE, "source", "gen", "totaux.h")
 if not os.path.exists(h) or open(h, encoding="utf-8").read() != t:
     open(h, "w", encoding="utf-8").write(t)
+
+# v0.53 : l'index des scènes et des événements, préparé ici (au démarrage, le jeu relisait tous les textes : 13 s)
+import struct
+
+
+def hache(b):
+    n = 2166136261
+    for c in b: n = ((n ^ c) * 16777619) & 0xffffffff
+    return n
+
+
+def blocs(chemin):
+    """Les blocs « == nom » d'un texte, comme texte_bloc (source/histoire.c) : (nom, début, taille)."""
+    b = open(chemin, "rb").read(); d = []; p = 0
+    for l in b.splitlines(keepends=True):
+        if l.startswith(b"=="): d.append((l[2:].lstrip(b" ").rstrip(b" \t\r\n"), p))
+        p += len(l)
+    return [(n, a, (d[i + 1][1] if i + 1 < len(d) else len(b)) - a) for i, (n, a) in enumerate(d)]
+
+
+noms = re.findall(r'\{ "([^"]+)"', open(os.path.join(RACINE, "source", "gen", "textes.c"), encoding="utf-8").read().split("textes_cartes[]")[0])
+S = b"".join(struct.pack("<IIHBB", hache(n), a, t, f, 0) for f, nom in enumerate(noms) for n, a, t in blocs(os.path.join(RACINE, "histoire", nom + ".txt")))
+E = b"".join(struct.pack("<III", hache(n), a, t) for n, a, t in blocs(os.path.join(RACINE, "cartes", "evenements.txt")))
+t = struct.pack("<II", len(S) // 12, len(E) // 12) + S + E
+x = os.path.join(RACINE, "nitrofs", "index.bin")
+if not os.path.exists(x) or open(x, "rb").read() != t: open(x, "wb").write(t)

@@ -1,0 +1,42 @@
+# Chapitre 4 — La Forge — La Grotte de la rosée : 16. La Grotte de la rosée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Grotte de la rosée ; 14 ; 17
+# sculptée (outils/sculpter.py) : grotte ; place ronde, spirale
+lieu: Forge des Étoiles — La Grotte de la rosée
+theme forge
+teinte 100 97 100
+ambiance poussiere
+au_chargement fg_rosee_ev
+entree siphon 14 16 haut
+sortie 13 17 forge_siphon grotte_rosee
+sortie 14 17 forge_siphon grotte_rosee
+entree source_aube 14 1 bas
+sortie 13 0 forge_source_aube grotte_rosee
+sortie 14 0 forge_source_aube grotte_rosee
+si source_fgsrc tuile 13 1 =
+si source_fgsrc tuile 13 2 =
+si source_fgsrc tuile 14 1 =
+si source_fgsrc tuile 14 2 =
+source fgsrc 14 7 fg_fgsrc_ev fg_fgsrc_fini
+rencontre 8 11 fg_mix
+coffre fg_c_rosee 21 8 fg_coffre Braise sucrée
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~AarA,r,,~~,,~~~~~~~~~~~
+~~~~,,,,,,,,,::,,a,~~~~~~~~~
+~~~,mmm,,ra,,::,,,,,,~~~~~~~
+~~~mmmmm,,,,,,a,,,a,a,,,~~~~
+~~mmmmmmm,,,,,,,,,,,,,l,.~~~
+~~mmmrmmm~~~:,v,la,a,,,,,,~~
+~~mmmmmmm~~~:,,,,,,,,c,,A.a~
+~~~mmmmm,~~~:,,a,,,,,,,,,Aa~
+~~~,mmm,,,~~:,,,a,,,,,,a,,,~
+~~~,,,,,,,~~:,a,,,,a,,,,,,~~
+~~~~,,,,,,,,:,,,l,,,,,,,,~~~
+~~~~~~A,,,,,:.,,,,,,~~~~~~~~
+~~~~~~~~,,,,:,,,,,~~~~~~~~~~
+~~~~~~~~A,r,:::,,~~~~~~~~~~~
+~~~~~~~~~.,~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

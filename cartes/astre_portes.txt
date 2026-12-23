@@ -10,7 +10,8 @@ au_chargement fo_seuil_ev
 entree grand_lever 13 16 haut
 sortie 12 17 astre_grand_lever portes
 sortie 13 17 astre_grand_lever portes
-examiner 13 6 fo_portes_ev
+si_pas fo_portes examiner 13 6 fo_portes_ev
+si fo_portes examiner 13 6 fo_portes_deja_ev
 panneau 17 8 fo_ecriteau
 
 == grille

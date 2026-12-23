@@ -9880,14 +9880,20 @@ drapeau vu_fo_lever
 sauvegarder
 
 == fo_portes_ev
-dialogue_selon fo_portes fo_portes_encore fo_portes_1
-arreter_si fo_portes
+dialogue fo_portes_1
 cinematique astre_portes
 dialogue fo_portes_2
 fin_cinematique
 dialogue fo_portes_3
 drapeau fo_portes
 sauvegarder
+flash
+aller forge_seuil porte
+
+== fo_portes_deja_ev
+dialogue fo_portes_encore
+flash
+aller forge_seuil porte
 
 == fo_fofeu_ev
 flash
@@ -9933,3 +9939,538 @@ dialogue fo_foeg_ok
 flash
 dialogue fo_fosrc_ok
 # === fin du monde 48 (généré) ===
+
+# === Monde 49 : Chapitre 4, la Forge des Étoiles et la fin du chapitre (généré par outils/construire_forge.py) ===
+== fg_vanne_1_ev
+arreter_si fg_vanne_1
+dialogue fg_vanne_1
+colonnes_baisser fg1
+drapeau fg_vanne_1
+secousse 14
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+dialogue fg_vanne_1_fin
+sauvegarder
+
+== fg_vanne_2_ev
+arreter_si fg_vanne_2
+dialogue fg_vanne_2
+colonnes_baisser fg2
+drapeau fg_vanne_2
+secousse 14
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+dialogue fg_vanne_2_fin
+sauvegarder
+
+== fg_vanne_3_ev
+arreter_si fg_vanne_3
+dialogue fg_vanne_3
+colonnes_baisser fg3
+drapeau fg_vanne_3
+secousse 14
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+dialogue fg_vanne_3_fin
+sauvegarder
+
+== fg_conduits_ev
+si_pas vu_fg_conduits
+attendre 10
+dialogue fg_conduits
+drapeau vu_fg_conduits
+
+== fg_siphon_ev
+si_pas vu_fg_siphon
+attendre 10
+dialogue fg_siphon
+drapeau vu_fg_siphon
+
+== fg_pistons_ev
+si_pas vu_fg_pistons
+attendre 10
+dialogue fg_pistons
+drapeau vu_fg_pistons
+
+== fg_halle_ev
+si_pas vu_fg_halle
+attendre 10
+dialogue fg_halle
+drapeau vu_fg_halle
+
+== fg_chambre_ev
+si_pas vu_fg_chambre
+attendre 10
+dialogue fg_chambre
+drapeau vu_fg_chambre
+
+== fg_braises_ev
+si_pas vu_fg_braises
+attendre 10
+dialogue fg_braises
+drapeau vu_fg_braises
+
+== fg_moules_ev
+si_pas vu_fg_moules
+attendre 10
+dialogue fg_moules
+drapeau vu_fg_moules
+
+== fg_essais_ev
+si_pas vu_fg_essais
+attendre 10
+dialogue fg_essais
+drapeau vu_fg_essais
+
+== fg_reserve_ev
+si_pas vu_fg_reserve
+attendre 10
+dialogue fg_reserve
+drapeau vu_fg_reserve
+
+== fg_vents_ev
+si_pas vu_fg_vents
+attendre 10
+dialogue fg_vents
+drapeau vu_fg_vents
+
+== fg_orgue_ev
+si_pas vu_fg_orgue
+attendre 10
+dialogue fg_orgue
+drapeau vu_fg_orgue
+
+== fg_voliere_ev
+si_pas vu_fg_voliere
+attendre 10
+dialogue fg_voliere
+drapeau vu_fg_voliere
+
+== fg_soufflet_ev
+si_pas vu_fg_soufflet
+attendre 10
+dialogue fg_soufflet
+drapeau vu_fg_soufflet
+
+== fg_trempe_ev
+si_pas vu_fg_trempe
+attendre 10
+dialogue fg_trempe
+drapeau vu_fg_trempe
+
+== fg_bassins_ev
+si_pas vu_fg_bassins
+attendre 10
+dialogue fg_bassins
+drapeau vu_fg_bassins
+
+== fg_rosee_ev
+si_pas vu_fg_rosee
+attendre 10
+dialogue fg_rosee
+drapeau vu_fg_rosee
+
+== fg_source_ev
+si_pas vu_fg_source
+attendre 10
+dialogue fg_source
+drapeau vu_fg_source
+
+== fg_monte_ev
+si_pas vu_fg_monte
+attendre 10
+dialogue fg_monte
+drapeau vu_fg_monte
+
+== fg_enclumes_ev
+si_pas vu_fg_enclumes
+attendre 10
+dialogue fg_enclumes
+drapeau vu_fg_enclumes
+
+== fg_magasin_ev
+si_pas vu_fg_magasin
+attendre 10
+dialogue fg_magasin
+drapeau vu_fg_magasin
+
+== fg_poing_ev
+si_pas vu_fg_poing
+attendre 10
+dialogue fg_poing
+drapeau vu_fg_poing
+
+== fg_passerelle_ev
+si_pas vu_fg_passerelle
+attendre 10
+dialogue fg_passerelle
+drapeau vu_fg_passerelle
+
+== fg_balcon_ev
+si_pas vu_fg_balcon
+attendre 10
+dialogue fg_balcon
+drapeau vu_fg_balcon
+
+== fg_couronne_ev
+si_pas vu_fg_couronne
+attendre 10
+dialogue fg_couronne
+drapeau vu_fg_couronne
+
+== fg_vestibule_ev
+si_pas vu_fg_vestibule
+attendre 10
+dialogue fg_vestibule
+drapeau vu_fg_vestibule
+
+== fg_etabli_ev
+si_pas vu_fg_etabli
+attendre 40
+dialogue fg_etabli
+drapeau vu_fg_etabli
+sauvegarder
+
+== fg_galerie_ev
+si_pas vu_fg_galerie
+attendre 40
+dialogue fg_galerie
+drapeau vu_fg_galerie
+sauvegarder
+
+== fg_terrasse_ev
+si_pas vu_fg_terrasse
+attendre 40
+dialogue fg_terrasse
+drapeau vu_fg_terrasse
+sauvegarder
+
+== fg_ciel_ev
+si_pas vu_fg_ciel
+attendre 40
+dialogue fg_ciel
+drapeau vu_fg_ciel
+sauvegarder
+
+== fg_matin_ev
+si_pas vu_fg_matin
+attendre 40
+dialogue fg_matin
+drapeau vu_fg_matin
+sauvegarder
+
+== fg_palier_ev
+si_pas vu_fg_palier
+attendre 40
+dialogue fg_palier
+drapeau vu_fg_palier
+sauvegarder
+
+== fg_bois_ev
+si_pas vu_fg_bois
+attendre 40
+dialogue fg_bois
+drapeau vu_fg_bois
+sauvegarder
+
+== fg_arrivee_ev
+si_pas fg_arrivee_vue
+attendre 20
+cinematique forge_vue
+dialogue fg_arrivee
+fin_cinematique
+dialogue fg_arrivee_2
+drapeau fg_arrivee_vue
+sauvegarder
+
+== fg_forgeronne_ev
+dialogue_selon forge_clou fg_forgeronne_rappel fg_forgeronne
+drapeau fg_accueil
+
+== fg_enclume_ev
+dialogue_selon forge_clou fg_clou_encore fg_clou_avant
+arreter_si forge_clou
+arreter_si_pas fg_accueil
+forger clou
+arreter_si_pas forge_clou
+tuile 15 1 :
+tuile 15 2 :
+tuile 16 1 :
+tuile 16 2 :
+flash
+dialogue fg_clou
+sauvegarder
+
+== fg_petite_ev
+dialogue_selon forge_etoile fg_petite_encore fg_petite
+arreter_si forge_etoile
+forger etoile
+arreter_si_pas forge_etoile
+flash
+dialogue fg_petite_fin
+sauvegarder
+
+== fg_apres_soufflet
+drapeau fg_soufflet_vaincu
+dialogue fg_soufflet_vaincu
+sauvegarder
+
+== fg_tuyere_ev
+dialogue_selon fg_soufflet_vaincu fg_tuyere fg_tuyere_avant
+arreter_si_pas fg_soufflet_vaincu
+arreter_si fg_air
+drapeau fg_air
+flash
+dialogue fg_air
+aller forge_salle_moules retour
+
+== fg_puiser_ev
+dialogue_selon fg_eau fg_source_encore fg_eau_1
+arreter_si fg_eau
+drapeau fg_eau
+flash
+dialogue fg_eau_2
+aller forge_salle_moules retour
+
+== fg_deux_ev
+si fg_air
+si fg_eau
+si_pas fg_deux
+attendre 20
+drapeau fg_deux
+tuile 14 1 :
+tuile 14 2 :
+tuile 15 1 :
+tuile 15 2 :
+flash
+dialogue fg_deux
+sauvegarder
+
+== fg_apres_enclume
+drapeau fg_enclume_vaincue
+dialogue fg_enclume_vaincue
+sauvegarder
+
+== fg_marteau_ev
+dialogue_selon fg_enclume_vaincue fg_marteau_1 fg_marteau_0
+arreter_si_pas fg_enclume_vaincue
+arreter_si forge_marteau
+forger marteau
+arreter_si_pas forge_marteau
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+flash
+dialogue fg_marteau_fin
+sauvegarder
+
+== fg_premier_feu_ev
+dialogue fg_premier_feu
+choix fgpf 1 Entrer|Pas encore
+arreter_si_pas choix_fgpf
+sauvegarder
+aller forge_coeur_forge vestibule
+
+== fg_coeur_ev
+attendre 20
+dialogue_selon vu_fg_coeur fg_coeur_encore fg_coeur
+drapeau vu_fg_coeur
+forger epee
+arreter_si_pas forge_epee
+aller forge_coeur_forge vestibule
+
+== fg_nox_ev
+si forge_epee
+si_pas fg_nuit_la
+attendre 10
+flash
+dialogue fg_epee_presque
+musique rien
+secousse 20
+dialogue fg_nox_1
+cinematique nox_menace
+dialogue fg_nox_2
+fin_cinematique
+drapeau fg_nuit_la
+dialogue fg_nox_3
+sauvegarder
+aller forge_coeur_forge vestibule
+
+== fg_ouvrage_ev
+arreter_si fg_nuit_la
+arreter_si forge_epee
+forger epee
+arreter_si_pas forge_epee
+aller forge_coeur_forge vestibule
+
+== fg_foyer_ev
+dialogue fg_foyer
+
+== fg_apres_nuit
+drapeau fg_nuit_vaincue
+dialogue fg_nuit_vaincue
+musique rien
+cinematique forge_main
+dialogue fg_main
+fin_cinematique
+dialogue fg_demande
+attendre 40
+dialogue fg_mot
+flash
+cinematique forge_mot
+dialogue fg_mot_2
+fin_cinematique
+secousse 20
+dialogue fg_seconde
+cinematique forge_foudre
+dialogue fg_foudre
+fin_cinematique
+forger foudre
+flash
+secousse 40
+musique rien
+dialogue fg_forgee
+cinematique forge_adieu
+dialogue fg_adieu
+attendre 90
+dialogue fg_silence
+groupe_retirer P_SETH
+drapeau seth_mort
+fin_cinematique
+sauvegarder
+aller forge_forge_froide coeur
+
+== fg_froide_ev
+si_pas vu_fg_froide
+attendre 80
+dialogue fg_froide
+drapeau vu_fg_froide
+sauvegarder
+
+== fg_epee_ev
+dialogue_selon fg_epee fg_epee_encore fg_epee
+arreter_si fg_epee
+drapeau fg_epee
+objet Épée de l'Aube
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+dialogue fg_epee_2
+sauvegarder
+
+== fg_fourreau_ev
+dialogue_selon fg_fourreau fg_fourreau_encore fg_fourreau
+arreter_si fg_fourreau
+drapeau fg_fourreau
+tuile 1 7 m
+tuile 2 7 m
+tuile 1 8 m
+tuile 2 8 m
+dialogue fg_fourreau_2
+sauvegarder
+
+== fg_crochet_ev
+dialogue_selon fg_fourchette fg_crochet_encore fg_crochet
+arreter_si fg_fourchette
+cinematique forge_fourchette
+dialogue fg_fourchette
+fin_cinematique
+drapeau fg_fourchette
+tuile 11 1 =
+tuile 11 2 =
+tuile 12 1 =
+tuile 12 2 =
+dialogue fg_fourchette_2
+sauvegarder
+
+== fg_porte_bois_ev
+dialogue fg_porte_bois
+drapeau fg_retour
+sauvegarder
+flash
+aller manoir_hall forge
+
+== fg_maison_ev
+si fg_retour
+si_pas c4_fini
+attendre 30
+dialogue fg_maison
+musique rien
+attendre 40
+secousse 16
+dialogue fg_maison_nuit
+cinematique maison_nox
+dialogue fg_maison_nox
+flash
+cinematique karia_objection
+dialogue fg_objection
+fin_cinematique
+apparaitre karia
+dialogue fg_karia
+dialogue fg_karia_2
+drapeau c4_fini
+cinematique fin_chapitre_4
+dialogue fg_fin_chapitre
+fin_cinematique
+sauvegarder
+aller manoir_hall forge
+
+== fg_fgfeu_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue fg_fgfeu_ok
+
+== fg_fgom_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue fg_fgom_ok
+
+== fg_fgsrc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue fg_fgsrc_ok
+
+== fg_fgroc_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue fg_fgroc_ok
+
+== fg_fgpv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue fg_fgpv_ok
+
+== fg_fgeg_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue fg_fgeg_ok
+# === fin du monde 49 (généré) ===

@@ -22,6 +22,7 @@
 #include "recit.h"
 #include "melodie.h"
 #include "constel.h"
+#include "forger.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -134,6 +135,7 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char forge_id[NOM_MAX];          // v0.53
 static char constel_id[NOM_MAX];        // v0.52
 static char melodie_id[NOM_MAX];        // v0.49
 static char recit_id[NOM_MAX];          // v0.46 : drapeau de l'histoire en cours de rangement
@@ -343,7 +345,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -387,6 +389,33 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_FORGE) {         // v0.53 : la Forge des Étoiles
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_FG_BORD;
+            return variante(x, y, 2) ? T_FG_VIDE_1 : T_FG_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_FG_SOL_1 : T_FG_SOL_2;
+        case '.': case 'f': return dalle ? T_FG_ETINCELLES_M : T_FG_ETINCELLES;
+        case ':': return T_FG_CHEMIN;
+        case '=': return pont_tuile(x, y, T_FG_PONT, T_FG_PONT_V, T_FG_PONT_LH, T_FG_PONT_LV);
+        case 'm': return T_FG_DALLE;
+        case '(': return T_FG_HAUT_1; case ')': return T_FG_HAUT_2; case ';': return T_FG_HAUT_3;
+        case '+': return T_FG_BAS_1; case 'C': return T_FG_BAS_2; case 'P': return T_FG_BAS_3;
+        case '_': return T_FG_VANNE_1; case '$': return T_FG_VANNE_2; case '*': return T_FG_VANNE_3;
+#define DEUX(c, n) case c: return dalle ? T_FG_##n##_M : T_FG_##n
+        DEUX('A', CREUSET); DEUX('a', BARRE); DEUX('r', ROCHE); DEUX('l', LAMPE); DEUX('n', ENCLUME); DEUX('G', RATELIER);
+        DEUX('{', CAISSE); DEUX('}', TABLE); DEUX('W', LIT); DEUX('Z', FOYER); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_FG_MUR_DESSUS;
+            return x % 6 == 2 ? T_FG_MUR_2 : x % 6 == 5 ? T_FG_MUR_3 : T_FG_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_CIEL) {          // v0.52 : la montée vers la Forge des Étoiles
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1645,7 +1674,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_CIEL && strchr("~#Z", ch) && ch)               // v0.52
+    if (carte.theme == THEME_FORGE && strchr("~#Z_$*();+CP", ch) && ch)      // v0.53
+        c = ch == '~' ? COUL(150, 56, 30) : ch == '#' ? COUL(60, 58, 78) : ch == 'Z' ? COUL(255, 200, 90) : ch == '(' || ch == '_' ? COUL(230, 60, 60) : ch == ')' || ch == '$' ? COUL(240, 200, 60) : ch == ';' || ch == '*' ? COUL(80, 130, 230) : COUL(150, 120, 104);
+    else if (carte.theme == THEME_CIEL && strchr("~#Z", ch) && ch)               // v0.52
         c = ch == '~' ? COUL(22, 20, 48) : ch == '#' ? COUL(58, 80, 150) : COUL(255, 214, 110);
     else if (carte.theme == THEME_LAME && strchr("~#*", ch) && ch)               // v0.51
         c = ch == '~' ? COUL(60, 62, 76) : ch == '#' ? COUL(110, 76, 50) : COUL(250, 240, 200);
@@ -2154,6 +2185,10 @@ static void dessiner_panneau(void)
         constel_dessiner();
         return;
     }
+    if (forger_active()) {
+        forger_dessiner();
+        return;
+    }
     if (choix.actif) {
         dessiner_choix();
         return;
@@ -2341,9 +2376,18 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
+        lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_FORGE) {  // v0.53 : le feu ; puis plus de feu ; puis le matin
+        if (drapeau("seth_mort")) lumiere_carte(142, 158, 212);
+        else lumiere_carte(256, 244, 226);
     } else if (carte.theme == THEME_CIEL) {   // v0.52 : plus une constellation brille, plus il fait clair
         int n = drapeau("constel_lanterne") + drapeau("constel_cerfvolant") + drapeau("constel_cle") + drapeau("constel_livre") + drapeau("constel_epee");
-        if (drapeau("fo_eclipse_vaincue")) lumiere_carte(262, 250, 236);
+        if (!strncmp(carte.nom, "forge_", 6)) {                            // v0.53 : après Seth
+            if (!drapeau("fg_fourchette")) lumiere_carte(150, 162, 214);
+            else if (!strcmp(carte.nom, "forge_ciel_fourchette")) lumiere_carte(206, 206, 246);
+            else lumiere_carte(262, 232, 224);                             // le matin
+        } else if (drapeau("fo_eclipse_vaincue")) lumiere_carte(262, 250, 236);
         else if (!strcmp(carte.nom, "astre_escalier_lune") || !strcmp(carte.nom, "astre_face_claire") || !strcmp(carte.nom, "astre_cratere") || !strcmp(carte.nom, "astre_jardin_poussiere"))
             lumiere_carte(282, 282, 214);                                  // la lune : de la poussière d'argent
         else if (!strcmp(carte.nom, "astre_face_cachee") || !strcmp(carte.nom, "astre_dernier_quartier")) lumiere_carte(176, 178, 168);
@@ -2781,7 +2825,7 @@ static bool pierre_sonner(int x, int y)
     char c = case_de(x, y);
     if (!carte.colonnes_id[0] || !c || !strchr(COL_PIERRE, c)) return false;
     int k = strchr(COL_PIERRE, c) - COL_PIERRE;
-    melodie_note(k == 0 ? 0 : k == 1 ? 2 : 4);
+    if (carte.theme == THEME_FORGE) { SON(RAIL); } else melodie_note(k == 0 ? 0 : k == 1 ? 2 : 4);      // v0.53 : une vanne
     cinematique_secousse(6);
     if (!colonnes_actives()) return true;
     for (int j = 0; j < carte.h; j++)
@@ -3196,7 +3240,7 @@ static bool utiliser_objet(int x, int y)
             dialogue_lancer("source_sans_elina", ETQ_PNJ);
         } else if (o->code[0] == 'B' && !membre_present(P_SOREN)) {
             dialogue_lancer("roc_sans_soren", ETQ_PNJ);
-        } else if (o->code[0] == 'P' && !membre_present(P_SETH)) {
+        } else if (o->code[0] == 'P' && !membre_present(P_SETH) && !(drapeau("seth_mort") && membre_present(P_CHAOS))) {   // v0.53 : Chaos a appris
             dialogue_lancer("provoc_sans_seth", ETQ_PNJ);
         } else if (o->code[0] == 'E' && !membre_present(P_ELIOR) && !membre_present(P_ELIOR_DEMON)) {
             dialogue_lancer("egide_sans_elior", ETQ_PNJ);
@@ -3742,6 +3786,12 @@ static char *chercher_evenement(const char *nom)
 {
     static struct { unsigned hache, pos, taille; } *index;
     static int nb;
+    unsigned tete[2];
+    if (!index && fichier_lire_morceau("nitro:/index.bin", 0, tete, 8) && tete[1] > 0 && tete[1] < 20000) {        // v0.53
+        char *garde = malloc(tete[1] * 12);
+        if (garde && fichier_lire_morceau("nitro:/index.bin", 8 + tete[0] * 12, garde, tete[1] * 12)) { index = (void *)garde; nb = tete[1]; }
+        else free(garde);
+    }
     if (!index) {
         char *t = fichier_lire("nitro:/cartes/evenements.txt", NULL);
         if (!t) return NULL;
@@ -3827,7 +3877,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif() || melodie_active() || constel_active()) return;
+        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -3936,6 +3986,17 @@ static void script_maj(void)
                     nb_groupe--;
                     break;
                 }
+            {                                             // v0.53 : il quitte aussi l'équipe de combat, et quelqu'un prend sa place
+                int e = 0, avant = nb_equipe_combat;
+                for (int k = 0; k < nb_equipe_combat; k++) if (equipe_combat[k] != (Personnage)p) equipe_combat[e++] = equipe_combat[k];
+                nb_equipe_combat = e;
+                for (int k = 0; k < nb_groupe && e < avant; k++) {
+                    bool deja = false;
+                    for (int j = 0; j < e; j++) deja |= equipe_combat[j] == groupe[k];
+                    if (!deja) equipe_combat[e++] = groupe[k];
+                }
+                nb_equipe_combat = e;
+            }
             dessiner_panneau();
         } else if (!strcmp(c, "chef")) {               // chef PERSONNAGE : il passe en tête ; l'ancien chef quitte le groupe (v0.47)
             int p = carte_perso_par_nom(m[1]);
@@ -4014,6 +4075,11 @@ static void script_maj(void)
                     for (int x = 0; x < carte.w; x++)
                         for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) { changer_case(x, y, COL_BAS[k]); mini_case(x, y); }
             }
+        } else if (!strcmp(c, "forger")) {
+            // forger PIECE (v0.53) : frapper au bon moment ; lève forge_PIECE
+            snprintf(forge_id, sizeof(forge_id), "forge_%.20s", m[1]);
+            forger_lancer(m[1]);
+            return;
         } else if (!strcmp(c, "constellation")) {
             // constellation NOM (v0.52) : la retracer au stylet ; lève constel_NOM
             snprintf(constel_id, sizeof(constel_id), "constel_%.20s", m[1]);
@@ -4252,6 +4318,17 @@ ResultatExplo exploration_maj(void)
     if (recit_actif()) {
         int res = dialogue_actif() ? 0 : recit_maj();
         if (res > 0) drapeau_lever(recit_id);
+        if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- une pièce à forger (v0.53) ---
+    if (forger_active()) {
+        int res = dialogue_actif() ? 0 : forger_maj();
+        if (res > 0) drapeau_lever(forge_id);
         if (res) dessiner_panneau();
         script_maj();
         mettre_a_jour_camera();

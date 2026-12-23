@@ -447,9 +447,7 @@
 [???] Vous êtes en retard. Entrez, et fermez derrière vous. Il y a des courants d'air.
 == fo_portes_3
 [Seth] Je l'aime déjà.
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == fo_portes_encore
 [] Les portes sont entrouvertes. La lumière attend.
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == fo_coffre
 [] Un biscuit de lune. Croquant dehors, creux dedans.

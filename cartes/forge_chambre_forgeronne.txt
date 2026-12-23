@@ -1,0 +1,35 @@
+# Chapitre 4 — La Forge — La Chambre de la Forgeronne : 3. La Chambre de la Forgeronne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Chambre de la Forgeronne ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; portique, quinconce
+lieu: Forge des Étoiles — La Chambre de la Forgeronne
+theme forge
+teinte 100 97 100
+ambiance poussiere
+au_chargement fg_chambre_ev
+entree grande_halle 22 8 gauche
+sortie 23 7 forge_grande_halle chambre_forgeronne
+sortie 23 8 forge_grande_halle chambre_forgeronne
+entree galerie_essais 12 1 bas
+sortie 11 0 forge_galerie_essais chambre_forgeronne
+sortie 12 0 forge_galerie_essais chambre_forgeronne
+panneau 9 6 fg_lit
+panneau 15 6 fg_tablier
+
+== grille
+###########mm###########
+#######mm##mm##mm#######
+#######mm##mm##mm#######
+#######mmmmmmmmmmm######
+#mmmm##mmmmmmmmmm{mmmmm#
+#mmm###mmmmmmmmmmmmmmmm#
+#m{m###lmWmlmmm}mmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmm
+#mmmmmmmmrmmm{mamm{mmmmm
+#mmmm{{mmmmAmmmmmmmmm###
+#mmm#{mmmammmamrmammm###
+#####mmmmmmmmmmmmmm#####
+#######lmrmlmrmamm{#####
+#######mmmmmmmmmmmm#####
+#######mmmmrm{mmm#######
+########################

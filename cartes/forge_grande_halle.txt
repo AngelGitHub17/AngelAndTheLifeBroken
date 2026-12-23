@@ -1,0 +1,55 @@
+# Chapitre 4 — La Forge — La Grande Halle : 2. La Grande Halle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Grande Halle ; 16 ; 23
+# sculptée (outils/sculpter.py) : place ; ruines, lampions
+lieu: Forge des Étoiles — La Grande Halle
+theme forge
+teinte 97 100 97
+ambiance poussiere
+au_chargement fg_halle_ev
+entree seuil 16 22 haut
+sortie 15 23 forge_seuil grande_halle
+sortie 16 23 forge_seuil grande_halle
+entree chambre_forgeronne 1 12 droite
+sortie 0 11 forge_chambre_forgeronne grande_halle
+sortie 0 12 forge_chambre_forgeronne grande_halle
+entree table_braises 30 12 gauche
+sortie 31 11 forge_table_braises grande_halle
+sortie 31 12 forge_table_braises grande_halle
+entree salle_moules 16 1 bas
+sortie 15 0 forge_salle_moules grande_halle
+sortie 16 0 forge_salle_moules grande_halle
+si forge_clou tuile 15 1 :
+si forge_clou tuile 15 2 :
+si forge_clou tuile 16 1 :
+si forge_clou tuile 16 2 :
+pnj forgeronne P_ANCIENNE 16 8 bas evenement fg_forgeronne_ev
+examiner 14 8 fg_enclume_ev
+pnj escarbille P_ENFANT 10 14 droite parler fg_escarbille
+pnj tison P_ANCIEN 22 13 gauche parler fg_tison
+
+== grille
+###############,,###############
+#################,,#############
+#########,,,,{,##,f,,,,,########
+#####rrr,rr,,,,::,,.{,,,,,,#####
+####r,,,,,r,,,,::,,,,,,,,.,,####
+####,,,,,,r,,,,,,:,,,,,f,,,,####
+###,r,,n,,r,,,,,,:,,,,,,,,,,,,##
+###,r,,,,,,,.,,,,:,,.,,,,#r,,a##
+###,r,,,,,,,,,n,,:,f,,,,{,,A,A##
+####rr,,r,,{,,,,,:,,S,,,,,,A####
+####,,,,,,{,,,,A,:{,,,,,,,,a#,,#
+,,,#,,A,,,,,,,,,,:,,,.,,,,,,#,,,
+,::::::::::::::::::::::::::::::,
+###,,,,,{,,,l,,l:,l,.,,,{,,,,,,#
+###,a,,,,,,,,,,,:,,,,,,,,,,,,,,#
+##,,.,,,,,,,,,,,:,,,,,,.,{,,####
+##,,a,,{,,,,l,,l:,l,..,,,,,,####
+##,,.,f.,,,,,,,,:,,,.,,{,,,,####
+###,,,,.,,{,,,,,:,,,..,,,,,,,###
+####,r,,a,,,l,,l:,l,,..,,,,a####
+####,ar,,,,,,,,,:,,,..,,.,,#####
+####,,A,aa,,A##,:##,.###,#######
+###############,:###############
+###############,,###############

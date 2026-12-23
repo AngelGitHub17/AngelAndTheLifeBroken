@@ -1,0 +1,36 @@
+# Chapitre 4 — La Forge — La Galerie : 30. La Galerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Galerie ; 15 ; 17
+# sculptée (outils/sculpter.py) : croix ; trois bassins, bosquet
+lieu: Forge des Étoiles — La Galerie
+theme forge
+teinte 90 100 92
+ambiance poussiere
+au_chargement fg_galerie_ev
+entree etabli 28 9 gauche
+sortie 29 8 forge_etabli galerie_silence
+sortie 29 9 forge_etabli galerie_silence
+entree terrasse_orage 15 1 bas
+sortie 14 0 forge_terrasse_orage galerie_silence
+sortie 15 0 forge_terrasse_orage galerie_silence
+panneau 9 6 fg_fenetre
+
+== grille
+##############mm##############
+##########mmmmmm##mm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+########mmmmmmmmmmmm##########
+#mmmmmmmmammmmmmm###mmamAmm###
+#mmmmAmmmmmmmmmm#####mmmmmm###
+#lmmmmmm###mmmmmm###mmAmammmmm
+#mmlmAm#####mmmmmmmmmamammmmmm
+#mmmmmmm###mmmmmmmmmamamAmmmm#
+#mmmmmmmmmmmmmm###mmmamAmAmmm#
+##########Ammm#####m##########
+##########mmmmm###mm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmlmmm##########
+##############################

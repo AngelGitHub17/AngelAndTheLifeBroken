@@ -1,0 +1,32 @@
+# Chapitre 4 — La Forge — Le Balcon des étincelles : 24. Le Balcon des étincelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Balcon des étincelles ; 12 ; 15
+# sculptée (outils/sculpter.py) : gorge ; bassin, place ronde
+lieu: Forge des Étoiles — Le Balcon des étincelles
+theme forge
+teinte 100 94 100
+ambiance poussiere
+au_chargement fg_balcon_ev
+entree passerelle_haute 1 8 droite
+sortie 0 7 forge_passerelle_haute balcon_etincelles
+sortie 0 8 forge_passerelle_haute balcon_etincelles
+panneau 12 6 fg_etincelles
+coffre fg_c_balcon 17 9 fg_coffre Braise sucrée
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~,~~~
+~~~~~~~~~~~~~~~~~~,Aaa,~
+~,f~~~~~~~~~~~~~~~,,,,,~
+~~f,~~~~~~~,,,~~~~~,,,a~
+~~,,,~~~~~~,l,~~~~~~,,,~
+,==,f,~~~~~,,,~~~~~~~~~~
+,==::::m~~~~::,~,,,~~~~~
+~~~,,:::::::::,,,c,~~~~~
+~~~,,mmmmnmmmm~~,,,~~~~~
+~~~~~~mmmmmmm,~~~~~~~~~~
+~~~~~~~mmmmm,~~~~~~~~~~~
+~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

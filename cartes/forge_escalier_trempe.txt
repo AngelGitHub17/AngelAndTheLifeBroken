@@ -1,0 +1,37 @@
+# Chapitre 4 — La Forge — L'Escalier de la Trempe : 13. L'Escalier de la Trempe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: L'Escalier de la Trempe ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; damier, haies
+lieu: Forge des Étoiles — L'Escalier de la Trempe
+theme forge
+teinte 95 100 99
+ambiance poussiere
+au_chargement fg_trempe_ev
+entree salle_moules 1 9 droite
+sortie 0 8 forge_salle_moules escalier_trempe
+sortie 0 9 forge_salle_moules escalier_trempe
+entree bassins 14 1 bas
+sortie 13 0 forge_bassins escalier_trempe
+sortie 14 0 forge_bassins escalier_trempe
+rencontre 19 11 fg_scories
+panneau 9 8 fg_marches
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~,,~~==~~~~~~~~,,.,~
+~~,,,.,,,,,,,,:,,,,,a,,A,,,~
+~~,,f,,,,,,,,,:,,,,,,,,,,,,~
+~~,f,,,,,,,,,,:,,m,m,m,m,,r~
+~~,,,..,,,,r,,:,m,m,m,m,m,,~
+~~~fff.,,,,,,,:,,m,m,m,m,,A~
+~~~,.,,,,,,.,,:,m,m,m,m,m,,~
+,,,,..,,,<:::::::m,m,m,m,,,~
+,::::::::::aaaa,m,m,m,m,m,,~
+~,,,,,,,,,,,,,,,,m,,,m,m,,,~
+~.,,,,,aaaaaaaa,,,,,,,,,,,,~
+~.,,,,,,,,,,,,,,,,,,,a.,f,~~
+~ra,,.,a,,aaaaaaaa,,,a,,,~~~
+~,,,,,,,,,,,,,,,,,,,,,,,~~~~
+~,,r,,,aaaaaaaa,,a,,,,,~~~~~
+~,,r,,,,~~~~~~,,,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,43 @@
+# Chapitre 4 — La Forge — Les Conduits : 9. Les Conduits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Les Conduits ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Forge des Étoiles — Les Conduits
+theme forge
+teinte 98 100 92
+ambiance poussiere
+au_chargement fg_conduits_ev
+entree couloir_vents 14 18 haut
+sortie 13 19 forge_couloir_vents conduits
+sortie 14 19 forge_couloir_vents conduits
+entree orgue_air 14 1 bas
+sortie 13 0 forge_orgue_air conduits
+sortie 14 0 forge_orgue_air conduits
+examiner 10 3 fg_vanne_1_ev
+si fg_vanne_1 tuile 13 1 m
+si fg_vanne_1 tuile 13 2 m
+si fg_vanne_1 tuile 14 1 m
+si fg_vanne_1 tuile 14 2 m
+colonnes fg1
+
+== grille
+#############mm#############
+##Ammmm#mmmmm##mmmm#mmmmm###
+##mmmmm)mmmmm##mmmm+mmmmm###
+##mmmmm)mmZmmmmmmmm+mm_mm###
+##mmmmm)mmmmmmmmmmm+mmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmm###
+#########(((#m#mmm###(((####
+##mmmmm#mmmmmmmmmmn#mmmmm###
+##mmmmm)mmmmm+mmmmmmmmmmm###
+##mmmmm)mmmmm+mmmmmmmmmmm###
+##mmmmm)mmmmm+mmmmmmmmmmm###
+##Ammmm#mmmmm#mmmmm#mmmmm###
+###mmm#########(((###)))####
+##AmmmA#Ammmm#mmmmm#mmmmm###
+##mmmmmmmmmmmCmmmmmmmmmmm###
+##mm$mmmmmmmmCmmmmmmmm$mm###
+##mmmmmmmmmmmCmmmmmmmmmmm###
+##mmmma#mmmmmmmmmmm#mmmmG###
+#############mm#############
+#############mm#############

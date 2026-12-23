@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.52)
+# Musiques et bruitages (v0.53)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 33 musiques
+## 36 musiques
+- **Karia** (v0.53) : un club de jazz, à trois heures du matin (il aime le jazz, d'après sa fiche).
+- **Seth** (v0.53) : une chanson légère, jouée très doucement.
+- **La Forge** (v0.53) : un marteau qui bat la mesure.
 - **La montée vers la Forge** (v0.52) : une boîte à musique qui prend son élan, et le ciel qui répond.
 - **Champ des Lames** (v0.51) : un cor, très loin, et une marche qui a posé ses armes.
 - **Royaume des Ronces** (v0.50) : une valse de boîte à musique, dans un palais où personne ne danse plus.

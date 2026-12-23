@@ -1,0 +1,44 @@
+# Chapitre 4 — La Forge — La Couronne de feu : 25. La Couronne de feu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Couronne de feu ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; bosquet, alignements
+lieu: Forge des Étoiles — La Couronne de feu
+theme forge
+teinte 99 100 100
+ambiance poussiere
+au_chargement fg_couronne_ev
+entree passerelle_haute 15 18 haut
+sortie 14 19 forge_passerelle_haute couronne_feu
+sortie 15 19 forge_passerelle_haute couronne_feu
+entree vestibule_feu 15 1 bas
+sortie 14 0 forge_vestibule_feu couronne_feu
+sortie 15 0 forge_vestibule_feu couronne_feu
+si egide_fgeg tuile 14 1 =
+si egide_fgeg tuile 14 2 =
+si egide_fgeg tuile 15 1 =
+si egide_fgeg tuile 15 2 =
+egide fgeg 15 8 fg_fgeg_ev fg_fgeg_fini
+rencontre 8 12 fg_eteignoirs
+rencontre 22 12 fg_mix
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~,,,~~,,~~~~~~~~~~~~
+~~~~~,,,~~~a,,::,,,,,~~~~~~~~~
+~~~,,,,,,~~~,,::,,:,,,~~~~~~~~
+~~n,n,n,n~~~,,,a,::,,,,~~~~~~~
+~,,,,,,,,~~~,,,,,::,.,,~~~~~~~
+~,,,,,,,,~~~,,,,,::,,~~~~~~~~~
+~,n,n,n,n,f,f,,v,::~~~~~,~~~~~
+~,~~~~~~~,,,,.,,,:~~~~~r,,,~~~
+~,~~~~~~~a,A,f,,,:~~~~~,,,,~~~
+~~~~~~~,,,,,,,,,f:~~~,,,,,,~~~
+~~~~~,,,,,,a,a:::::,,,,,,,~~~~
+~~~~,,A,,,A,A,::,,,,a,,,,~~~~~
+~~~~,,,A,A,a,,::,,~~~~~~~~~~~~
+~~~~,,,,A,A,,,::,,~~~~~~~~~~~~
+~~~~rrr,~~~,,,::,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~==,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

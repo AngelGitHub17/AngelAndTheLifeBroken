@@ -1,0 +1,43 @@
+# Chapitre 4 — La Forge — L'Atelier du poing : 22. L'Atelier du poing
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: L'Atelier du poing ; 14 ; 19
+# sculptée (outils/sculpter.py) : diagonale ; jardin, double cercle
+lieu: Forge des Étoiles — L'Atelier du poing
+theme forge
+teinte 100 93 93
+ambiance poussiere
+au_chargement fg_poing_ev
+entree engrenages 14 18 haut
+sortie 13 19 forge_engrenages atelier_poing
+sortie 14 19 forge_engrenages atelier_poing
+entree passerelle_haute 14 1 bas
+sortie 13 0 forge_passerelle_haute atelier_poing
+sortie 14 0 forge_passerelle_haute atelier_poing
+si forge_marteau tuile 13 1 :
+si forge_marteau tuile 13 2 :
+si forge_marteau tuile 14 1 :
+si forge_marteau tuile 14 2 :
+si_pas fg_enclume_vaincue rencontre 14 10 fg_enclume fg_apres_enclume
+examiner 14 6 fg_marteau_ev
+
+== grille
+#############,,#############
+#,,,################,,,,,,,#
+#,,,,,#############AAAAA,,,#
+##,,,,a####,,::###A,,,,,AA,#
+###a,a,,,##,,::,,A,aaaaa,A,#
+#####,,,,,###,,,A,,a,,,a,###
+######,,,,,r,,n,A,a,,l,,####
+########a,,,,,,,A,,a,,,#####
+#########,,,,,,,,,,,,,######
+#########,afa,,,afa,,,######
+#######,A,faf,,,faf,A#######
+#####,,,,,,,,,,,::,,########
+####,,,,,,,,r,G,::.A########
+##,,,,,,,,,,,,::::,,,,######
+#f,,,,,,,,faf,::##f,,,,#####
+#,,,r,,,,,afa,:####,,,,,,###
+#,,.,,,.,,#,,,:######,,,,,##
+#.,,,,,,###,,,::,#####,,,,,#
+#,,a,,,####,,,::,#######,.,#
+#############,,#############

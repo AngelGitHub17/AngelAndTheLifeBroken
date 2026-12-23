@@ -1,0 +1,36 @@
+# Chapitre 4 — La Forge — La Terrasse de l'orage : 31. La Terrasse de l'orage
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Terrasse de l'orage ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; jardin, étoile
+lieu: Forge des Étoiles — La Terrasse de l'orage
+theme ciel
+teinte 91 100 90
+ambiance poussiere
+au_chargement fg_terrasse_ev
+entree galerie_silence 14 16 haut
+sortie 13 17 forge_galerie_silence terrasse_orage
+sortie 14 17 forge_galerie_silence terrasse_orage
+entree ciel_fourchette 14 1 bas
+sortie 13 0 forge_ciel_fourchette terrasse_orage
+sortie 14 0 forge_ciel_fourchette terrasse_orage
+panneau 14 7 fg_loin
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,::,,~~~~~~~~~~~
+~~~~~~~~~~..,::,,~~~~,,~~~~~
+~~~~~~~,,,,,,::,,,,~~~,.~~~~
+~~~~~,,.l,,a,::,,,,,a~~.,~~~
+~~~~.,,.,~~~~::,,a,,,,~~,,~~
+~~~,.,.~~~,,,:r,~~,..,~~,,,~
+~~~.,n,~~.::.::,~~,,,,~~,,,~
+~~~,.,.~~,::::::~~afa,~~af,~
+~~~.,,.~~r,..,::a,faf~~~fa,~
+~~~.,,,~~~,,.,::,,,,~~~,,,~~
+~~~~,,,,~~~~,,::,A~~~~n,f~~~
+~~~~~,,,aa~~.,::,,~~,,,,~~~~
+~~~~~~a,,,,,,,::,,faf,,~~~~~
+~~~~~~~~raA,,,::,,afa~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

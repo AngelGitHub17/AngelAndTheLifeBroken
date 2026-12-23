@@ -1,0 +1,33 @@
+# Chapitre 4 — La Forge — Devant le premier feu : 26. Devant le premier feu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Devant le premier feu ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; haies, cercle de pierres
+lieu: Forge des Étoiles — Devant le premier feu
+theme forge
+teinte 99 100 94
+ambiance poussiere
+au_chargement fg_vestibule_ev
+entree couronne_feu 13 16 haut
+sortie 12 17 forge_couronne_feu vestibule_feu
+sortie 13 17 forge_couronne_feu vestibule_feu
+examiner 13 6 fg_premier_feu_ev
+
+== grille
+##########################
+#mmlmmm###################
+#mmmmrr###################
+#rAmrrmmmrm###############
+#Ammrmmmmmm###############
+###rmmmAmmmmmmm###########
+###mrmmmmmmmmZm###########
+###mrrmmmrmmmmm###########
+#######rrrmammaaaaa#######
+#######mmmmmmmmmmmmm######
+###########aaaaaamSmmam###
+###########mmmmmmmmmmmm###
+###########ammaaaaaaaam###
+#############mmmmmmmmmmmm#
+##############mmaaammammm#
+##########mmmmmmm##mmmmmm#
+############mmmm###mmmmmm#
+############mm############

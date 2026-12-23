@@ -1,0 +1,40 @@
+# Chapitre 4 — La Forge — La Forge, sans marteau : 28. La Forge, sans marteau
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Forge, sans marteau ; 13 ; 17
+# sculptée (outils/sculpter.py) : trefle ; alignements, verger
+lieu: Forge des Étoiles — La Forge, sans marteau
+theme forge
+teinte 100 100 100
+ambiance poussiere
+au_chargement fg_froide_ev
+entree etabli 13 1 bas
+sortie 12 0 forge_etabli forge_froide
+sortie 13 0 forge_etabli forge_froide
+si fg_epee tuile 12 1 :
+si fg_epee tuile 12 2 :
+si fg_epee tuile 13 1 :
+si fg_epee tuile 13 2 :
+entree coeur 13 14 haut
+examiner 13 7 fg_epee_ev
+pnj forgeronne P_ANCIENNE 16 8 gauche parler fg_f_forgeronne
+panneau 9 8 fg_cendres
+
+== grille
+############,,############
+##########################
+##########################
+############::,,##########
+######,,,,,,::,,,a,,######
+####,G,G,G,G,G,,a,,,,a####
+###,,,,,,,,,,,,,,,,..,####
+###,,,,,,,,,,n,,,,,,,,,###
+###a,G,G,Z,G,,,,,,,,,,####
+####,,,,,,,,##,,,,,,,#####
+######,,,,,,,,,,,#########
+#######A,,A,,A,,A#########
+#######,,,::::,,,,########
+#######A,,A,::,,A#########
+########,,,,:::,,#########
+#########,A,,,,###########
+##########################
+##########################

@@ -1,0 +1,45 @@
+# Chapitre 4 — La Forge — La Passerelle haute : 23. La Passerelle haute
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Passerelle haute ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; étang, couronne
+lieu: Forge des Étoiles — La Passerelle haute
+theme forge
+teinte 100 100 95
+ambiance poussiere
+au_chargement fg_passerelle_ev
+entree atelier_poing 15 16 haut
+sortie 14 17 forge_atelier_poing passerelle_haute
+sortie 15 17 forge_atelier_poing passerelle_haute
+entree balcon_etincelles 28 9 gauche
+sortie 29 8 forge_balcon_etincelles passerelle_haute
+sortie 29 9 forge_balcon_etincelles passerelle_haute
+entree couronne_feu 15 1 bas
+sortie 14 0 forge_couronne_feu passerelle_haute
+sortie 15 0 forge_couronne_feu passerelle_haute
+si provoc_fgpv tuile 14 1 =
+si provoc_fgpv tuile 14 2 =
+si provoc_fgpv tuile 15 1 =
+si provoc_fgpv tuile 15 2 =
+provoc fgpv 15 7 fg_fgpv_ev fg_fgpv_fini
+rencontre 21 11 fg_mix
+panneau 9 7 fg_vertige
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,.,~~~~~~~~~~~
+~~~~~~~~~~~~,,::,,,a,,~~~,~~~~
+~~~~~~~~~~~~,,::,,aa,~~~~~,~~~
+~~~~~~~~~~~~~~~,A,a,~~~~~~~~~~
+~~~~~~~~,,,~~~,,,,aa,~~~~~,,~~
+~~~~~~~~,<,,,~,v,,,a,,~~~,,,,~
+~~~~~~~~,,,,,A,,,,,,aa,,,a,,,,
+~~~~~~~a,,AA,,,A:::::::::::::,
+~~~~~~~~,A,,,.,,:A,,,,,~~~~,,~
+~~~~~~~~~A,,,,,,:A,,,,,~~~~,,~
+~~~~~~~~~A,,,A,::A,,,,,~~~~~~~
+~~~~~~~~~~~,,,,:,A,~~~~~~~~~~~
+~~~~~~~~~~~~a,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

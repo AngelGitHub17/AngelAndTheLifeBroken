@@ -1,0 +1,51 @@
+# Chapitre 4 — La Forge — La Salle des moules : 5. La Salle des moules
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Salle des moules ; 15 ; 19
+# sculptée (outils/sculpter.py) : croissant ; ruines, trois bassins
+lieu: Forge des Étoiles — La Salle des moules
+theme forge
+teinte 100 98 96
+ambiance poussiere
+au_chargement fg_moules_ev
+si fg_air si fg_eau si_pas fg_deux au_chargement fg_deux_ev
+entree grande_halle 15 18 haut
+sortie 14 19 forge_grande_halle salle_moules
+sortie 15 19 forge_grande_halle salle_moules
+entree couloir_vents 1 10 droite
+sortie 0 9 forge_couloir_vents salle_moules
+sortie 0 10 forge_couloir_vents salle_moules
+entree escalier_trempe 28 10 gauche
+sortie 29 9 forge_escalier_trempe salle_moules
+sortie 29 10 forge_escalier_trempe salle_moules
+entree monte_charge 15 1 bas
+sortie 14 0 forge_monte_charge salle_moules
+sortie 15 0 forge_monte_charge salle_moules
+si fg_deux tuile 14 1 :
+si fg_deux tuile 14 2 :
+si fg_deux tuile 15 1 :
+si fg_deux tuile 15 2 :
+entree retour 15 12 bas
+panneau 18 9 fg_poteau
+panneau 10 7 fg_moule
+
+== grille
+##############,,##############
+##########,,######,###########
+########,,,,,,####,,,,,,,#####
+######,,f.,,,,::,,,,,###,,####
+###,,,,,..,,,,::,,,,#####,a###
+##r,,,,,..,,###,,,,,,###,,,,##
+#,,,f,,,,,,,####,,,A,,,,,,,,##
+##,f,,,,,,A,###,,,::::::::::,#
+##,,ff,,,,,,,,,::::,#####r,:,#
+,:::::::::::::::,,<,######,::,
+,:,,,,,,,,,,,,,:,,,,######,,:,
+###,,rrrr,rrr,,:,,,,ff#####,,#
+###,r,,,,,,,,,,:,##,S,########
+##,,r,f,,,,,r,,:,##,,,########
+###,r,,,n,,,r,,:,,r,f,########
+###,r,,,,,,,r,,:a,,f,f########
+###,,,,,,,,,r,,:,,,,##########
+####rrr,,rrr,,,:,,############
+######,,,,,,,,,:##############
+##############,,##############

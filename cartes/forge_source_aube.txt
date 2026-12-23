@@ -1,0 +1,31 @@
+# Chapitre 4 — La Forge — La Source de l'aube : 17. La Source de l'aube
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: La Source de l'aube ; 12 ; 15
+# sculptée (outils/sculpter.py) : lac ; damier, verger
+lieu: Forge des Étoiles — La Source de l'aube
+theme forge
+teinte 91 100 100
+ambiance poussiere
+au_chargement fg_source_ev
+entree grotte_rosee 12 14 haut
+sortie 11 15 forge_grotte_rosee source_aube
+sortie 12 15 forge_grotte_rosee source_aube
+examiner 12 6 fg_puiser_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~A,,A,,A,,,~~~~~~~~
+~~~~,,,,,,,,,,,,,,~~~~~~
+~~~A,,A,,A,,A,,,,,,,~~~~
+~~~,,,,,,,,,,,m,m,m,m~~~
+~~,A,,A~~~~,A,,m,m,m,m~~
+~~,,,,,~~~~,,,m,m,m,m,~~
+~~,f,f,~~~~~:m,m,m,m,m~~
+~~,,f,,,~~~~:,m,m,m,m,~~
+~~~,,,,,,,.,:m,m,m,m,m~~
+~~~~r,,,.,,,:,m,m,m,m,~~
+~~~~~,,,.,,,:,,,,,,,,~~~
+~~~~~~..,~~=:,,,,,,~~~~~
+~~~~~~~~~~~==~,,,~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 4 — La Forge — Le Couloir des vents : 8. Le Couloir des vents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Couloir des vents ; 15 ; 17
+# sculptée (outils/sculpter.py) : gorge ; cercle de pierres, étoile
+lieu: Forge des Étoiles — Le Couloir des vents
+theme forge
+teinte 100 100 100
+ambiance poussiere
+au_chargement fg_vents_ev
+entree salle_moules 28 9 gauche
+sortie 29 8 forge_salle_moules couloir_vents
+sortie 29 9 forge_salle_moules couloir_vents
+entree conduits 15 1 bas
+sortie 14 0 forge_conduits couloir_vents
+sortie 15 0 forge_conduits couloir_vents
+rencontre 8 11 fg_eteignoirs
+panneau 20 7 fg_courant
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,:,~~.,.,,,~~~~~
+~~~~~~~~~~~~~~~:...,n,...l~~~~
+~~~~~~~~~~~~~~~:,,,.,.,,,,,~~~
+~~~~~~~~~~~~~~,:,,.,,,,,.,,,,~
+~,~~~~~~~~~~~,,::::,l,l,.,,,,~
+~,,~~~~~~~~~rrrr,,:,,,,,f,,,=,
+~,.,~~~~~,rr,,,rr,:::::::::==,
+~,,,f.,,,,r,,,,,,,,,aa,,,A,~~~
+~~.ff..,,,,,,n~~~~~~~~~~~~~~~~
+~~ff,,.,,,r,,~~~~~~~~~~~~~~~~~
+~~~,,....,rr~~~~~~~~~~~~~~~~~~
+~~~~..,..,~~~~~~~~~~~~~~~~~~~~
+~~~~~~,f~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

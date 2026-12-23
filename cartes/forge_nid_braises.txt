@@ -1,0 +1,32 @@
+# Chapitre 4 — La Forge — Le Nid des étincelles : 11. Le Nid des étincelles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_forge.py.
+# piece: Le Nid des étincelles ; 12 ; 15
+# sculptée (outils/sculpter.py) : archipel ; amphithéâtre, quinconce
+lieu: Forge des Étoiles — Le Nid des étincelles
+theme forge
+teinte 100 93 95
+ambiance poussiere
+au_chargement fg_voliere_ev
+entree orgue_air 22 8 gauche
+sortie 23 7 forge_orgue_air nid_braises
+sortie 23 8 forge_orgue_air nid_braises
+pnj flammeche P_ENFANT 12 7 bas parler fg_flammeche
+coffre fg_c_voliere 7 9 fg_coffre Braise sucrée
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,,r~~~~~r,,,~~~~~~~~
+~~~,,r,,,,,,,r,,~~~~~~~~
+~~~rr,aaa,aaa,rr~~~~~~~~
+~~~,,a,aa,aa,a,~~a,r,~~~
+~~~~~,,a,,,,,,,~~,,,,~~~
+~~~~~~~,,,,,,,,a,r,a,,=,
+~~~~~~,,,G,:::::::::::::
+~~~~~~,c,~~~,a,r,a,r,,,~
+~~~~~~,,,~~~~~~~~~~~~,,~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
