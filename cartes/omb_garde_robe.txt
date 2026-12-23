@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 3 — La Garde-robe oubliée : 16. La Garde-robe oubliée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Garde-robe oubliée ; 12 ; 15
+# sculptée (outils/sculpter.py) : losange ; quinconce, couronne
+lieu: Quartier des Ombres volées — La Garde-robe oubliée
+theme midi
+teinte 100 92 96
+ambiance poussiere
+au_chargement qo_garderobe_ev
+entree talons 22 8 gauche
+sortie 23 7 omb_talons garde_robe
+sortie 23 8 omb_talons garde_robe
+panneau 12 6 qo_manteaux
+coffre qo_c_garderobe 16 10 qo_coffre Limonade bien fraîche
+
+== grille
+########################
+#mmmmmmmmmmmm##mmmmmAAm#
+#mmmmmmmmmmmm{mmmmmmmrA#
+#mmm####mmmmmmmmr###Amm#
+#mmm###mmmmmmm{mm###mmm#
+#mm#mmmmmmmmmmmmmAmrm###
+#mm#{mm{mmmmnmmAAmmmmm##
+#mmmmmmmmmmmmmAmmmmmmmmm
+#mmmmmmmmmmmmmmm{mmmmmmm
+#mmmmmrmamrmamrmmmnmmmm#
+#mmmmmmmmmmmmmmmcmmmm{{#
+#m#mm##mrmamrmammm##mm##
+#m#{m###mmmmmmmmAm##AAm#
+#m##mmrmamrmamrmmAAAmmm#
+#mmmmmmmmmmmmmmmmmmmmAm#
+########################

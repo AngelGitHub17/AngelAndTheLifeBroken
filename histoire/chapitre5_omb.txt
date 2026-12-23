@@ -1,0 +1,477 @@
+# Chapitre 5, monde 3 : le Quartier des Ombres volées (30 cartes)
+# De DidiKaria : Élina est blessée dans ce chapitre ; elle l'est en protégeant quelqu'un, et elle ne peut plus combattre pendant
+#   un moment (validé le 23/12/2026) ; l'idée du procès, ce monde et sa place.
+# Des fiches : Noam et la magie des ombres, son calme, son passé dont il ne parle pas ; Soren et sa méfiance envers lui ; Élina qui
+#   protège les autres avant elle ; Nox qui perd le contrôle quand il absorbe trop de choses ; Karia qui agit sur le sang de
+#   quelqu'un seulement après l'avoir touché, et qui cache sa fatigue.
+# PROPOSITION : le quartier, ses habitants, les ombres, les témoignages et toutes les paroles.
+# Jamais dit ici : le passé de Noam (rien n'est inventé dessus), et la suite du chapitre.
+
+# --- L'arrivée --------------------------------------------------------------------------------------------------------
+== qo_arrivee
+[] Un quartier blanc, au bord d'une mer trop claire. Au-dessus des toits, une lampe grande comme une maison brûle sans jamais s'éteindre.
+== qo_arrivee_2
+[Léo] Il est quelle heure ?
+[Kaël] Midi. Enfin… Il est toujours midi, on dirait.
+[Noam] Regardez par terre.
+[] Un chat traverse le quai. Il est tout seul. Vraiment tout seul. Sous lui, il n'y a rien.
+[Élina] Son ombre…
+[Karia] Trois cents habitants. Plus une seule ombre. La plainte est sur mon bureau depuis des semaines. Personne n'avait osé la signer.
+[Angel] À la Cité des Reflets, elles montaient au palais. Ici, on n'a jamais su où elles étaient passées.
+== qo_plaque
+[] « Bienvenue au Quartier de Midi. » On a rayé l'ancien nom. Il commençait par « Quartier du Soir ».
+== qo_retour
+[] Une barque. Elle retourne à la Prison des âmes. Le passeur a mis trois chapeaux.
+
+# --- La place, le café, la ruelle ----------------------------------------------------------------------------------------
+== qo_place
+[] La Place de Midi. Des maisons blanches, des volets fermés, des lampes à chaque porte. Quand Noam s'avance, les conversations s'arrêtent.
+[] Son ombre est là, elle, bien noire, à ses pieds. Tout le monde la regarde.
+[Soren] Qu'est-ce qu'ils ont ?
+[Noam] Rien.
+== qo_fanette
+[Petite Fanette] Avant, on jouait à chat perché avec nos ombres. Maintenant, on joue à chat. C'est moins bien, et il fait très chaud.
+== qo_rosalba
+[Marchande Rosalba] Je vends des parasols. Personne ne sait plus pourquoi on en achète. Ils ne font plus d'ombre. Mais on se sent moins bête, dessous.
+== qo_borne
+[] Une borne, avec un soleil gravé des deux côtés. Quelqu'un a gratté le deuxième, pour essayer d'en faire une lune.
+== qo_cadran_place
+[] Un cadran solaire. L'aiguille ne montre plus rien. Une main d'enfant a écrit à la craie : « L'HEURE DE RIEN ».
+== qo_cafe
+[] Le Café sans terrasse. On y vit les rideaux tirés, avec quatre lampes allumées. C'est tout le quartier en une seule pièce.
+== qo_simeon
+[Cafetier Siméon] Sans ombre, on dort mal. On ferme les yeux, et c'est encore clair dedans.
+[Cafetier Siméon] Alors on a allumé des lampes. Plus on y verrait clair, plus vite on les retrouverait. C'est logique, non ?
+[Noam] …Non.
+[Cafetier Siméon] Pardon ?
+[Noam] Rien.
+== qo_table_vide
+[] Une table, deux verres. L'un est pour le client. L'autre est pour son ombre. « Au cas où. »
+== qo_ruelle
+[] La Ruelle des volets. Ils claquent, sans un souffle de vent. Ils ont l'air de ne plus savoir s'ils doivent cacher la lumière ou la laisser entrer.
+== qo_volet_mot
+[] « PERDU : une ombre, taille moyenne, un peu voûtée, très gentille. Récompense : tout ce que j'ai. »
+
+# --- Nuitée, le lavoir, le marché --------------------------------------------------------------------------------------------
+== qo_atelier
+[] Une petite pièce, tout au fond d'une cour. C'est la première où l'on ne plisse pas les yeux. Une vieille dame y coud à la lueur d'une bougie.
+== qo_nuitee
+[Raccommodeuse Nuitée] Entrez, entrez. Fermez derrière vous. La lumière me donne la migraine, et je suis la seule à oser le dire.
+[Raccommodeuse Nuitée] Je raccommode les ombres. Un accroc au talon, une manche déchirée. On venait me voir après chaque bal.
+[Raccommodeuse Nuitée] Le Dévoreur est passé une nuit. Il les a toutes avalées, d'un seul coup. Mais il a été trop gourmand. J'ai entendu, moi, sous la rue, quand il les a recrachées.
+[Kaël] Alors elles sont encore là ?
+[Raccommodeuse Nuitée] En dessous. Et elles ne remontent pas. Je ne sais pas pourquoi. Moi, je sais seulement les recoudre.
+[] Elle regarde l'ombre de Noam. Puis elle regarde Noam.
+[Raccommodeuse Nuitée] La vôtre est très bien cousue, jeune homme. Et elle vous aime bien. Ça, ça ne se coud pas.
+[Noam] …Merci.
+[] C'est la première fois de la journée que quelqu'un lui parle gentiment. Élina lui passe le thé.
+[] (Vous obtenez l'Aiguille de lune.)
+[Raccommodeuse Nuitée] Ramenez-les, et je les recoudrai toutes. Le passage vers le bas est au nord, après la Cour du cadran.
+== qo_nuitee_rappel
+[Raccommodeuse Nuitée] La Cour du cadran est au nord de la place. Et tenez-vous près de votre ami. Les gens qui ont trop de lumière ont vite besoin d'un coupable.
+== qo_bobines
+[] Des bobines de fil noir. Les étiquettes : « Soir d'été. » « Sous un arbre. » « Quelqu'un derrière la porte, mais gentil. »
+== qo_lavoir
+[] Le Lavoir. L'eau est si claire qu'on dirait qu'il n'y en a pas. Au sud, un escalier est condamné par des planches.
+[Lavandière Crépine] On l'a fermé. On entendait marcher, en bas.
+== qo_crepine
+[Lavandière Crépine] Je lave du linge blanc toute la journée. Je n'ai jamais eu autant de clients. Ils disent qu'ils se sentent sales. Ils ne sont pas sales, les pauvres. Ils sont seuls.
+== qo_drap
+[] Un drap tendu. D'habitude, on verrait à travers la silhouette de celui qui passe derrière. Léo passe derrière. On ne voit que Léo, qui dépasse.
+== qo_marche
+[] Le Marché aux parasols. Il y en a des centaines, ouverts, les uns contre les autres. Dessous, il fait exactement aussi clair que dehors.
+== qo_parasol_1
+[] « Modèle Grand Soupir. Ne protège de rien. Très joli. »
+== qo_oranges
+[] Des oranges. Elles sont mûres depuis des mois. Elles attendent le soir pour tomber.
+
+# --- La cour du cadran : Noam est accusé --------------------------------------------------------------------------------------
+== qo_cadran
+[] La Cour du cadran. Elle est pleine de monde. Quand le groupe entre, les gens se referment derrière eux.
+[Allumeur Hélio] C'est lui ! Le garçon en noir ! Il fait BOUGER son ombre ! Je l'ai vu !
+[Maîtresse Zénobie] C'est lui qui les a prises !
+[Léo] Hein ? NOAM ?
+[] Noam ne dit rien. Il a mis les mains dans ses poches. Il a l'air de trouver le moment un peu long.
+[Élina|colere] Il n'a rien fait ! Noam, dis-leur !
+[Noam] Ils ont peur. Ça ne servirait à rien.
+[Karia] Alors on va le faire à ta place. Qui veut prendre sa défense ?
+[] Quelqu'un s'avance d'un pas. Ce n'est pas celui qu'on attendait.
+[Soren] Moi.
+== qo_helio
+[Allumeur Hélio] J'ai allumé cent lampes dans cette ville. Cent ! Et vous, vous m'amenez quelqu'un qui aime le NOIR !
+== qo_foule
+[Maîtresse Zénobie] Je dis à mes élèves de ne pas accuser sans preuve. Et là, j'ai crié la première. Ne leur dites pas.
+== qo_foule_2
+[Marchande Rosalba] Il a une ombre. Nous, non. Avouez que c'est louche.
+== qo_proces_1
+[Soren] Je me méfie de lui depuis le premier jour. Il ne parle pas, il sait toujours tout, et il m'énerve.
+[Noam] Merci.
+[Soren] Donc je l'ai regardé. Tout le temps. Je peux vous dire à quelle heure il se couche. Ce n'est pas lui. Et je vais vous le prouver.
+== qo_proces_1_deja
+[] Le cadran solaire. On a posé un chapeau sur l'aiguille.
+== tm_helio
+[Allumeur Hélio] La nuit où nos ombres sont parties, j'étais à ma fenêtre. Je n'arrivais pas à dormir.
+[Allumeur Hélio] Un homme en noir marchait dans la rue. Il touchait les ombres du bout des doigts, et elles tombaient dans sa main.
+[Allumeur Hélio] C'était CE garçon ! Il a même dû se baisser pour passer sous mon enseigne !
+[Allumeur Hélio] Et regardez-le ! Il ne se défend même pas ! Quelqu'un d'innocent, ça crie !
+== tm_helio_1
+[Kaël] Il faisait sombre, alors.
+[Allumeur Hélio] C'était la nuit. On avait encore des nuits.
+== tm_helio_2
+[Chaos] Il était pressé ?
+[Allumeur Hélio] Non. Il se promenait. Il avait l'air… de choisir.
+[Chaos] C'est tout lui.
+== tm_helio_3
+[Soren] Il s'est baissé. Vous en êtes sûr ?
+[Allumeur Hélio] Oh oui ! Beaucoup ! Avec élégance !
+== tm_helio_4
+[Élina] Il ne crie jamais. C'est comme ça. Il faut seulement rester à côté, et attendre un peu.
+[Allumeur Hélio] …Ah.
+== tm_helio_d
+[Enseigne d'Hélio] Soren a mis Noam dessous, bien droit. Il restait la place d'un chapeau.
+[Fenêtre d'Hélio] Premier étage. Elle donne bien sur la rue.
+[Une lampe] Numéro 1. Datée du lendemain. Il n'y en avait aucune, cette nuit-là.
+== qo_proces_1_fin
+[Soren] Il ne se baisse pas pour passer sous votre enseigne. Il n'en a pas besoin. Il est à peine plus grand que moi.
+[Noam] Plus grand.
+[Soren] À PEINE. Celui que vous avez vu mesure une tête de plus. Il est élégant, il se promène, il choisit. On le connaît. On le cherche.
+[Allumeur Hélio] …Mais il faisait bouger son ombre…
+[Soren] Et moi, je casse des murs. Vous avez perdu un mur ?
+[] Un silence. Puis quelqu'un rit, au fond. Un tout petit rire, un peu rouillé. La foule s'ouvre.
+[Noam] Soren.
+[Soren] Quoi ?
+[Noam] Je me couche à onze heures et quart. Pas onze heures.
+[Soren] JE SAIS.
+[] (Le nord de la Cour est ouvert.)
+
+# --- La rue des lampes, l'école, l'infirmerie ------------------------------------------------------------------------------------
+== qo_lampes
+[] La Rue des cent lampes. On y voit si clair qu'on n'y voit presque plus rien.
+[Elior] J'ai mal aux yeux. Enfin, à un œil. L'autre a mis un filtre.
+== qo_lampe_1
+[] « Lampe n° 1. Pour qu'elles nous retrouvent. »
+== qo_lampe_99
+[] « Lampe n° 99. Toujours rien. Demain, j'en fais une plus grande. »
+== qo_ecole
+[] La Petite École. Au mur, des dessins de familles. Sous chaque personnage, les enfants ont colorié un grand rond noir. Ils ont appuyé très fort.
+== qo_zenobie
+[Maîtresse Zénobie] J'ai demandé pardon à votre ami. Il m'a dit : « Ce n'est rien. » Je crois que c'est quelque chose, mais qu'il est poli.
+== qo_cahiers
+[] Une rédaction : « Mon ombre ». Il n'y a qu'une seule phrase : « Elle me tenait la main par en dessous. »
+== qo_infirmerie
+[] L'Infirmerie du docteur Vesper. Des lits blancs, des rideaux blancs. Une bonne odeur de savon et de menthe.
+== qo_vesper
+[Docteur Vesper] Je soigne surtout des coups de soleil et des insomnies. Je n'ai pas de remède contre l'absence. Je prescris du thé.
+
+# --- Le puits, les dessous ----------------------------------------------------------------------------------------------------------
+== qo_puits
+[] Le Puits clair. Un petit garçon est assis sur la margelle, un cahier sur les genoux. Il ne lève pas la tête.
+[Petit Lazare] Elle est en bas. Je l'entends. Mais elle ne veut pas remonter.
+[Élina] Qui ça ?
+[Petit Lazare] Mon ombre. Le soir, on faisait des lapins sur le mur. Je lui en dessine un tous les jours, pour qu'elle n'oublie pas.
+[] Il lui tend le cahier. Des lapins, page après page. Sous chacun, une phrase.
+[Petit Lazare] Vous lui donnerez ? Moi, on m'a interdit de descendre.
+[Élina] Promis. Et toi, tu restes ici. Promis aussi ?
+[Petit Lazare] …
+[] (Vous obtenez le Cahier de Lazare.)
+[Soren] Il n'a pas dit « promis ».
+== qo_lazare_rappel
+[Petit Lazare] Vous allez descendre ? Vous n'avez pas peur ? Moi non plus. Je demande, c'est tout.
+== qo_margelle
+[] Sur la margelle, des dizaines de prénoms, gravés tête en bas. C'est pour qu'on puisse les lire d'en dessous.
+== qo_qosrc_fini
+[] L'eau s'est écartée. Un escalier descend dans le noir.
+== qo_qosrc_ok
+[] Une croûte d'ombre bouche l'escalier du puits. Élina pose les mains dessus. Elle attend. L'eau se retire en chantonnant.
+[Élina] Voilà. Elle avait seulement besoin qu'on lui demande gentiment.
+[Noam] Tu fais toujours ça.
+[Élina] Quoi donc ?
+[Noam] Demander.
+== qo_dessous
+[] Les Dessous. Il fait frais, il fait sombre. C'est la première fois depuis leur arrivée que tout le monde ouvre vraiment les yeux.
+[Léo] Oh, que ça fait du bien. J'avais des petits carrés verts partout.
+[Noam] On nous regarde. Ne bougez pas trop vite.
+== qo_plafond
+[] Le plafond, c'est la rue, vue d'en dessous. On voit des semelles aller et venir. Elles ont l'air de chercher quelque chose.
+== qo_jumelle_1
+[] Une salle coupée en deux par un mur. De l'autre côté, une ombre. Quand Kaël lève la main, elle lève l'autre.
+[Noam] Elle fait comme toi, en miroir. Quand un mur l'arrête, elle s'arrête. Toi, tu continues.
+[] (Va sur le soleil quand elle est sur la lune. Elle fait les mêmes pas que toi, mais elle échange la gauche et la droite. Pour recommencer, sors et reviens.)
+== qo_jumelle_1_fin
+[] Les deux plaques s'allument ensemble. L'ombre fait une petite révérence, et la porte du nord s'ouvre.
+[Kaël] Merci.
+[] De l'autre côté, elle bouge les lèvres. En miroir.
+== qo_jumelle_2
+[] Encore une salle à deux moitiés. L'ombre d'en face a l'air plus grande, et beaucoup moins patiente.
+[Soren] Celle-là, c'est la mienne. Je le sens.
+== qo_jumelle_2_fin
+[Soren] On l'a fait en même temps.
+[Léo] C'est le principe.
+[Soren] Non, mais EXACTEMENT en même temps.
+== qo_jumelle_3
+[] La Grande Jumelle, tout en haut de l'escalier des toits. En face, il n'y a presque plus d'ombre. Elle est pâle comme de l'eau.
+[Noam] Il y a trop de lumière. Elle tient à peine. On va faire doucement.
+== qo_jumelle_3_fin
+[] L'ombre pâle touche la plaque, du bout du pied. Elle s'assoit, épuisée. Noam attend qu'elle se relève avant d'ouvrir la porte.
+== qo_talons
+[] Le Couloir des talons. C'est là que les ombres étaient cousues : au talon. Il reste des fils partout. Quelqu'un les a arrachés sans défaire les nœuds.
+== qo_talon
+[] Un talon de fil noir, noué deux fois. Une couture d'enfant. Quelqu'un avait essayé de la recoudre tout seul.
+== qo_qoroc_fini
+[] Deux moitiés de bloc, bien rangées. Au milieu, le passage.
+== qo_qoroc_ok
+[] Un bloc d'ombre durcie ferme le couloir. Soren lève le poing. Puis il s'arrête, et il frappe à la porte. Trois petits coups.
+[] Le bloc s'ouvre tout seul.
+[Soren] …Ne le dites à personne.
+== qo_garderobe
+[] La Garde-robe oubliée. Des manteaux d'ombre, sur des cintres. Ils sont chauds, comme si on venait de les enlever.
+== qo_manteaux
+[] Un tout petit manteau, avec des oreilles de lapin sur la capuche.
+== qo_refuge
+[] Le Refuge des ombres. Il y en a des centaines. Des grandes, des petites, une qui tient encore un parapluie. Elles se serrent les unes contre les autres.
+[] Et quand Noam entre, elles se poussent un peu, pour lui faire une place.
+[Élina] Elles te connaissent ?
+[Noam] Non. Elles voient que j'ai l'habitude.
+== qo_o_petite
+[Petite ombre] …
+[] Elle montre le plafond. Elle fait semblant de se cacher les yeux. Puis elle secoue la tête, très vite.
+[Noam] Elle dit que ça brûle, là-haut.
+== qo_o_grande
+[Grande ombre] …
+[] Elle mime un homme qui allume une lampe. Puis une autre. Puis une autre. Elle hausse les épaules. Elle a l'air triste, mais elle l'imite très bien.
+[Léo] C'est Hélio ! C'est l'ombre d'Hélio !
+== qo_o_chat
+[Ombre] …
+[] L'ombre d'un chat. Elle ronronne. On ne l'entend pas, mais le sol vibre un peu.
+== qo_nid
+[] Un nid de couvertures, pour les plus petites. Les grandes dorment autour.
+
+# --- Le théâtre d'ombres : une ombre témoigne ---------------------------------------------------------------------------------------
+== qo_theatre
+[] Le Théâtre d'ombres. Un drap blanc, une bougie, des bancs vides. Une petite ombre est assise au premier rang. Elle fait un lapin avec ses mains, et elle le défait.
+[Karia] Une ombre peut témoigner, si quelqu'un lui prête sa voix.
+[Noam] Je peux. Elle parle, et je répète. Je n'ajoute rien.
+== qo_o_lazare
+[Ombre de Lazare] …
+[Noam] Elle demande si on est venus la gronder.
+== qo_proces_2
+[Karia] Voilà quelqu'un qui a tout vu : elle était dans son ventre. Mais il y a autre chose, dans son histoire. Elle croit une chose fausse, et ça lui fait beaucoup de mal.
+[Élina] On ne va pas crier « Objection », cette fois.
+[Karia] Si. Mais tout doucement.
+== qo_proces_2_deja
+[] Le drap est vide. Un lapin y passe encore, de temps en temps, par habitude.
+== tm_ombre
+[Ombre de Lazare] J'étais cousue à Lazare depuis toujours. Le soir, on faisait des lapins. C'était notre moment.
+[Ombre de Lazare] Un homme nous a prises, toutes à la fois. Dedans, on était trop serrées. Il a eu mal au ventre, et il nous a rejetées.
+[Ombre de Lazare] Je suis remontée, une fois. Lazare avait allumé toutes ses lampes, pour que je ne revienne plus.
+[Ombre de Lazare] Alors je suis redescendue. Ici, il fait doux, et personne ne nous marche dessus.
+== tm_ombre_1
+[Léo] Un seul lapin ?
+[Ombre de Lazare] Deux. Le mien avait une oreille plus longue. Lazare disait que c'était le chef.
+== tm_ombre_2
+[Kaël] Il l'a fait exprès ?
+[Ombre de Lazare] Non. Il en voulait encore. Il ne savait pas s'arrêter.
+[Karia] Notez. C'est exactement ce que je dirai au tribunal.
+== tm_ombre_3
+[Élina] Tu as essayé de lui parler ?
+[Ombre de Lazare] Je n'ai pas pu entrer. Ça brûlait trop. J'ai gratté à la fenêtre. Il ne m'a pas entendue.
+== tm_ombre_4
+[Noam] Tu es bien, ici ?
+[Ombre de Lazare] …Il manque quelqu'un.
+== tm_ombre_d
+[Cahier de Lazare] Un lapin par jour. « Reviens. J'ai allumé toutes les lampes, pour que tu retrouves le chemin. »
+[Aiguille de lune] Elle recoud les ombres. Il faut que les deux soient d'accord.
+[Manteau à oreilles] Trouvé dans la garde-robe. Taille huit ans. Il est encore chaud.
+== qo_proces_2_fin
+[Élina] Il ne les a pas allumées pour te chasser. Il les a allumées pour que tu le retrouves. C'est écrit là. À chaque page.
+[] La petite ombre prend le cahier. Elle tourne les pages. Elle en saute une, elle revient en arrière. Ses épaules se mettent à trembler.
+[Ombre de Lazare] …Il a mis l'oreille du bon côté.
+[Noam] Ils ont fait trop de lumière parce qu'ils vous aiment. Et la lumière vous empêche de rentrer.
+[Kaël] Alors il faut l'éteindre. La grande lampe, là-haut.
+[Karia] Il faudra convaincre un homme d'éteindre la seule chose qui le console. J'ai connu des procès plus faciles.
+[] (La petite ombre ouvre le nord du Refuge. Elle vous suit, de loin.)
+
+# --- Le Gouffre : Élina --------------------------------------------------------------------------------------------------------------------
+== qo_gouffre
+[] Le Gouffre. C'est là que Nox a recraché ce qu'il avait en trop. Le trou ne s'est jamais refermé. Il a gardé la forme d'une bouche.
+[Noam] Il a encore faim. Restez groupés.
+== qo_bord_gouffre
+[] Le bord est lisse comme du verre. Rien n'y pousse.
+== qo_gueule_1
+[] La Gueule se referme. Tout le monde souffle. Soren tend la main à Léo pour l'aider à se relever.
+[Petit Lazare] Élina ? J'ai entendu du bruit… J'ai pas pu attendre…
+[] Il est là, au bord, tout petit, avec sa lampe. Il a suivi la lumière de l'escalier.
+[Noam] LAZARE, RECULE !
+[] Derrière lui, la Gueule se rouvre.
+== qo_elina_cine
+[] Personne n'a eu le temps. Sauf elle.
+[] Elle ne crie pas. Elle ne fait pas de magie. Elle met seulement les bras autour de lui, et elle tourne le dos.
+== qo_gueule_2
+[] La griffe passe. Puis Chaos, Angel et Karia frappent en même temps, et la Gueule n'existe plus.
+[] Élina est à genoux. Lazare n'a rien. Elle vérifie quand même. Elle vérifie ses mains, son front, ses mains encore.
+[Élina] C'est bon… Il n'a rien… Il n'a…
+[] Elle regarde sa propre main. Elle est rouge.
+[Léo] Élina. ÉLINA !
+[Élina] …Ça ne se referme pas. Je n'arrive pas à la refermer. C'est drôle. Je sais faire, d'habitude.
+[] Karia est déjà par terre, à côté d'elle. Il a jeté son manteau. Sa voix est très calme.
+[Karia] Élina. Je peux t'aider, mais il faut que je te touche le poignet. Tu veux bien ?
+[Élina] …Oui.
+[] Il pose deux doigts. Les marques bleues s'allument jusqu'à son cou. Le sang ralentit, il hésite, il s'arrête.
+[Karia] Voilà. Je tiens. Il ne sortira plus rien tant que je tiens. Soren, porte-la. Tout doucement. Je ne la lâche pas.
+[] Soren la soulève. Il ne dit pas un mot. Il marche comme s'il portait la chose la plus précieuse du monde, et comme si quelqu'un allait la noter.
+== qo_reveil
+[] Une nuit. Ou un midi. On ne sait plus. Une chaise grince.
+[Docteur Vesper] Elle va vivre. Votre ami a tenu quatre heures sans bouger d'un millimètre. Sans lui…
+[] Karia est debout contre le mur, les mains dans les poches. Elles tremblent. Angel les a vues. Il lui a apporté une chaise, sans rien dire. Karia s'est assis, sans rien dire non plus.
+[Docteur Vesper] Mais c'est une blessure d'ombre. Elle boit la magie. Pas de sorts, pas de combats. Avant longtemps.
+[Élina] …Lazare ?
+[Léo] Il va bien ! Il va très bien ! Il t'a dessiné onze lapins ! Tu as mal ? Tu as faim ? Je t'ai fait un thé, il est froid, je l'ai réchauffé, il est trop chaud !
+[Élina|sourire] Ça va, Léo.
+[Léo|inquiet] D'habitude, c'est toi qui nous protèges.
+[Élina] Aujourd'hui aussi.
+[] Noam est assis par terre, au pied du lit. Il n'a pas bougé depuis le début.
+[Noam] J'ai crié trop tard.
+[Élina] Tu as crié, Noam. Je ne t'avais jamais entendu crier. C'est grâce à ça que je me suis retournée.
+[] Il baisse la tête. Elle tend la main. Il la prend. Il ne dit rien, et cette fois, ça veut dire beaucoup de choses.
+[Soren] On éteint cette lampe. On ramène tout le monde. Et on revient te chercher.
+[] (Élina reste à l'infirmerie. Quand elle reviendra, elle marchera avec vous, mais elle ne combattra pas avant d'être guérie.)
+[] (Le nord de l'Infirmerie mène aux toits.)
+== qo_elina_lit
+[Élina] Ne me regardez pas comme ça. J'ai trois couvertures, onze lapins et quatre thés. Allez-y. Je vous attends.
+
+== qo_remontee
+[] La Remontée. Un long escalier, que les ombres n'ont jamais osé finir. Il mène au Lavoir.
+== qo_marches
+[] Sur chaque marche, la trace de deux petits pieds. Ils montent douze marches. Puis ils redescendent.
+
+# --- Les toits, la terrasse, le beffroi ------------------------------------------------------------------------------------------------------
+== qo_toits
+[] Les Toits de tuiles. La Lampe de midi est tout près. L'air tremble. Une armure en plein soleil garde le passage, les bras croisés.
+== qo_corde
+[] Une corde à linge entre deux cheminées. Des chaussettes, et un petit costume de lapin.
+== qo_qopv_fini
+[] L'armure est partie se mettre au frais.
+== qo_qopv_ok
+[Chaos] Eh. Tu n'as pas chaud, là-dedans ?
+[] L'armure ne répond pas. Une goutte coule de son casque.
+[Chaos] Parce que nous, on a de la limonade.
+[] L'armure tient encore trois secondes. C'est très courageux. Puis elle descend l'échelle en courant.
+[Léo] On n'a pas de limonade.
+[Chaos] Elle le découvrira en bas.
+[] Il cherche quelqu'un du regard, à côté de lui, pour rire avec. Angel rit. Il rit exactement au bon moment.
+== qo_terrasse
+[] La Terrasse de Lazare. Il y a vingt lampes sur les murs, sur les marches, dans les pots de fleurs. Au milieu, une petite chaise.
+== qo_lazare_2
+[Petit Lazare] C'est ma faute, pour Élina.
+[Kaël] Non. C'est la faute de celui qui a creusé le trou.
+[Petit Lazare] Elle a lu mon cahier ? Mon ombre ?
+[Kaël] Tout entier. Elle veut rentrer. Mais tes lampes lui brûlent les yeux.
+[] Lazare regarde ses vingt lampes. Il en éteint une. Il attend un peu. Puis il en éteint une autre, et une autre.
+[Petit Lazare] …Vous pouvez m'aider ? Je n'arrive pas à celles du haut.
+== qo_lampes_lazare
+[] Une lampe, avec un lapin peint sur le verre. L'oreille est du bon côté.
+== qo_beffroi
+[] Le Beffroi sans heure. La cloche est emballée dans une couverture. Depuis qu'il est toujours midi, elle ne savait plus quand s'arrêter.
+== qo_cloche
+[] L'horloge. On a retiré les aiguilles. Il reste leur trace, plus claire, sur le cadran.
+== qo_qoeg_fini
+[] Le verre brûlant est retombé plus loin. L'escalier de la Lampe est libre.
+== qo_qoeg_ok
+[] Des éclats de verre brûlant pleuvent de la Lampe. Elior passe devant, son bouclier au-dessus de tout le monde.
+[Elior] Il manque quelqu'un, dessous. J'avais mis sa place.
+[] Il garde le bouclier un peu plus large qu'il ne faudrait, jusqu'en haut.
+
+# --- La Lampe de midi -------------------------------------------------------------------------------------------------------------------------------
+== qo_lampe
+[] La Lampe de midi. Elle est grande comme une maison. Hélio est assis à côté, une burette d'huile à la main. Ses yeux sont tout rouges.
+== qo_helio_lampe
+[Allumeur Hélio] C'est la centième. Si elle ne suffit pas, j'en ferai une cent unième.
+[Noam] Votre ombre est en bas. Elle vous imite. Elle fait très bien le geste.
+[Allumeur Hélio] …Elle fait le geste ?
+[Noam] Avec le petit doigt levé.
+[] Hélio regarde son petit doigt. Il est levé.
+== qo_lampe_avant
+[Allumeur Hélio] Si j'éteins, et qu'elles ne reviennent pas… Alors on sera dans le noir, et on sera seuls.
+[Noam] Une ombre, ça ne se cherche pas avec une lampe. Ça revient le soir. Il faut lui laisser un soir.
+[Allumeur Hélio] Et vous, vous n'avez jamais eu peur ? Du noir ?
+[Noam] Dans le noir, on ne voit pas les gens. Mais on entend beaucoup mieux qui est assis à côté.
+== qo_lampe_deja
+[] La Lampe est froide. On voit la mer, d'ici. On voit même les étoiles.
+== qo_lampe_apres
+[] Hélio pose sa main sur la grande roue. Celle de Noam vient se poser à côté. Ils tournent ensemble.
+[] La lumière baisse. Tout le quartier pousse un cri. Et puis, tout doucement, il fait nuit.
+[] Une vraie nuit. Bleue. Avec du vent.
+== qo_lampe_apres_2
+[] Et le sol se met à trembler. Dans le puits, quelque chose déborde.
+[Karia] Elles remontent ?
+[Noam] Toutes à la fois. Elles sont encore collées, comme quand il les a avalées. Elles vont avoir peur, et elles vont tout casser.
+[] (L'ouest est ouvert. La rue est noyée d'ombre.)
+== qo_rue_noyee
+[] La Rue noyée. L'ombre y coule comme une rivière. Des volets, des chaussures, un parasol passent dans le courant.
+== qo_qoom_fini
+[] L'ombre endormie s'est levée. Elle vous fait signe : le puits est là, juste derrière.
+== qo_qoom_ok
+[] Une ombre s'est couchée en travers du chemin. C'est la petite. Celle de Lazare. Elle essaie de retenir le courant, toute seule.
+[Noam] Tu peux lâcher. On est là.
+[] Elle lâche. Il la rattrape.
+== qo_descendre
+[] Le puits. Tout au fond, quelque chose respire, avec beaucoup trop de souffles.
+== qo_descendre_non
+[] Le courant est trop fort. Quelqu'un, un peu plus bas, essaie de le retenir.
+
+# --- Le Trop-plein ---------------------------------------------------------------------------------------------------------------------------------------
+== qo_fond
+[] Trois cents ombres en une seule. Des têtes, des bras, un parapluie. Chacune tire de son côté, et aucune n'arrive à partir.
+[Soren] On ne peut pas frapper ÇA. Ce sont des gens !
+[Noam] C'est un nœud. On ne va pas leur faire mal. On va le défaire.
+[Noam] Suivez-moi.
+[] C'est la première fois qu'il le dit. Tout le monde le suit.
+== qo_trop_vaincu
+[] Le nœud cède. Une ombre s'échappe, puis dix, puis cent. Elles montent le long du puits comme des oiseaux.
+[] L'une d'elles s'arrête devant Noam. Elle lui touche la joue. Elle file rejoindre les autres.
+[Léo] C'était qui ?
+[Noam] Personne. Quelqu'un de poli.
+[] Mais il sourit. Et personne ne le lui fait remarquer.
+
+# --- Le soir ------------------------------------------------------------------------------------------------------------------------------------------------------
+== qo_soir
+[] Le premier soir. Le soleil descend sur la mer. Et sur les murs blancs, l'une après l'autre, elles arrivent.
+[] Nuitée court d'une porte à l'autre avec son aiguille. Elle a quatre-vingts ans. Elle court.
+[] Sur le plus grand mur de la place, deux lapins se regardent. L'un des deux a une oreille plus longue.
+== qo_soir_2
+[] Quelqu'un arrive, au bras de Soren. Elle marche lentement. Son ombre marche lentement, à côté d'elle.
+[Élina] J'ai demandé au docteur. J'ai promis de m'asseoir souvent.
+[Soren] Elle a promis TOUTES les dix minutes.
+[] Lazare lâche son lapin. Il court. Il s'arrête juste avant, et il la serre tout doucement, comme on tient un œuf.
+== qo_soir_3
+[] (Élina est de retour ! Elle marche avec vous. Elle ne combattra pas avant d'être guérie.)
+[Karia] Nuitée et Hélio viendront témoigner. Et la petite, avec Noam pour prêter sa voix. Une ombre à la barre. On n'a jamais vu ça.
+[Allumeur Hélio] Jeune homme. Vous auriez pu vous défendre, dans la cour. Pourquoi vous n'avez rien dit ?
+[Noam] Quelqu'un l'a fait.
+[] Soren regarde ailleurs. Ses oreilles sont rouges. Son ombre, elle, lève le poing.
+== qo_s_lazare
+[Petit Lazare] Elle a dormi dans mon lit ! Enfin, dessous ! Enfin, on a échangé !
+== qo_s_ombre
+[Ombre de Lazare] …
+[Noam] Elle dit merci. Et elle dit que ton lapin à toi, Élina, c'est le chef, maintenant.
+== qo_s_helio
+[Allumeur Hélio] Je garde une lampe. Une seule. Pour lire. Mon ombre tient le livre de l'autre côté.
+== qo_s_nuitee
+[Raccommodeuse Nuitée] Trois cent douze coutures en une nuit. J'ai mal aux doigts. Je n'ai jamais été aussi contente d'avoir mal quelque part.
+== qo_s_fanette
+[Petite Fanette] CHAT ! Non, pas toi ! Ton ombre !
+== qo_s_simeon
+[Cafetier Siméon] J'ai sorti les tables ! UNE TERRASSE ! Il fait frais ! On a froid ! C'est MERVEILLEUX !
+== qo_passerelle
+[] La Passerelle du soir. On y voit enfin la mer changer de couleur. Personne n'est pressé de partir.
+== qo_plaque_soir
+[] On a repeint le panneau. « Quartier du Soir. » Dessous, plus petit : « De midi à midi, comme tout le monde. »
+== qo_porte_suivante
+[] Chaos est appuyé à la rambarde. Il a les yeux cernés. Il n'a pas dormi de la nuit. Ni celle d'avant.
+[Karia] Il nous manque une voix. La plus importante.
+[Chaos] Je sais.
+[Karia] Tu n'es pas obligé.
+[Chaos] Je sais. C'est ça qui me fait peur.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+== qo_coffre
+[] Une limonade bien fraîche. Dans ce quartier, c'est un trésor.

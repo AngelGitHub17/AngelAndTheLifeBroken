@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 3 — La Rue noyée : 27. La Rue noyée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Rue noyée ; 15 ; 19
+# sculptée (outils/sculpter.py) : (forme gardée) ; amphithéâtre, quinconce
+lieu: Quartier des Ombres volées — La Rue noyée
+theme midi
+teinte 94 93 100
+ambiance poussiere
+au_chargement qo_rue_noyee_ev
+entree grande_lampe 28 10 gauche
+sortie 29 9 omb_grande_lampe rue_noyee
+sortie 29 10 omb_grande_lampe rue_noyee
+ombre qoom 15 7 qo_qoom_ev qo_qoom_fini
+rencontre 8 12 qo_mix
+examiner 15 4 qo_descendre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~n,,,,~~~~~~~~~~
+~~~~~~~~~~~~~,,,,,,{,,~~~~~~~~
+~~~~~~~~~~~,,a,,,,nf,,~~~~~~~~
+~~~~~~~~~f,{,,,Z,,,,,v,~~~~~~~
+~~~~~~~f,,,,,n,,,,,,v,,~~~~~~~
+~~~~~vv,,a,r,.,,,v,.,.,{~~~~~~
+~~~~,n,,.,,,,.,v,,,,,S,,.~~~~~
+~~~~,rna,v,a,,,,:::::::,,a,~~~
+~~~,,,,,,,.,,,,,,,,,,:::::::=:
+~~~r,a,rfa,,v,,,,,,,,,,,,,,,::
+~~~,,,,,,,,,,,fv,r,.,r,.,,,,,~
+~~{,{,v,,,,,,,,,,,,,,,,,r.,,,~
+~~ff,.,,,,.,.,rr.aaa,aaa,rr,~~
+~~v,,..n.,,,,,,,afaa,,,,,,,~~~
+~~,,,,,{n,,,,,.,,,a,,,{.{,v~~~
+~~~~,.,.,,.,,,n,{,..,,,,,,~~~~
+~~~~~~~~~~~~~~~~,,,,G,,f~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

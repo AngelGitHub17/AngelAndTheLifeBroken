@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 3 — L'Atelier de Nuitée : 5. L'Atelier de Nuitée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: L'Atelier de Nuitée ; 12 ; 15
+# sculptée (outils/sculpter.py) : octogone ; étoile, portique
+lieu: Quartier des Ombres volées — L'Atelier de Nuitée
+theme midi
+teinte 93 100 94
+ambiance poussiere
+au_chargement qo_atelier_ev
+entree ruelle_volets 12 14 haut
+sortie 11 15 omb_ruelle_volets atelier_nuitee
+sortie 12 15 omb_ruelle_volets atelier_nuitee
+pnj nuitee P_ANCIENNE 12 6 bas evenement qo_nuitee_ev
+panneau 16 7 qo_bobines
+
+== grille
+########################
+########mm###llm########
+#######mmmm{mmmmm#######
+#####mmmmmmmmmmmm{######
+###mmmmlmrmmlmmlmmmlm###
+##mmmmmmmmmmmmmmmmmmmm##
+#mmmmmmmmmmmmmmmmmmm####
+#mmmlmmmmWmmmmlmnmmWm{##
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmm{mmmmmmmmmmmmmmmmmm#
+##mmmmlmmmmlmmmm{mmlmm##
+###mmmmmmmmmmmmmmmmmm###
+####mmmmmmmmmmmmmmm#####
+#####mmmmmmmmmmmA#######
+#######mm##mm##m########
+###########mm###########

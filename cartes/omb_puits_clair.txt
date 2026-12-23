@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 3 — Le Puits clair : 12. Le Puits clair
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Puits clair ; 13 ; 17
+# sculptée (outils/sculpter.py) : peigne ; éboulis, quinconce
+lieu: Quartier des Ombres volées — Le Puits clair
+theme midi
+teinte 96 100 96
+ambiance poussiere
+au_chargement qo_puits_ev
+entree rue_lampes 13 16 haut
+sortie 12 17 omb_rue_lampes puits_clair
+sortie 13 17 omb_rue_lampes puits_clair
+entree dessous 13 1 bas
+sortie 12 0 omb_dessous puits_clair
+sortie 13 0 omb_dessous puits_clair
+si source_qosrc tuile 12 1 =
+si source_qosrc tuile 12 2 =
+si source_qosrc tuile 13 1 =
+si source_qosrc tuile 13 2 =
+source qosrc 13 7 qo_qosrc_ev qo_qosrc_fini
+panneau 18 8 qo_margelle
+si_pas elina_blessee pnj lazare P_ENFANT 9 9 droite parler qo_lazare_rappel
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,f,,,,,,.,,~~~~,,,,,,,,,~
+~.,,,,,,f.,,~~,,,a,r,a,r,~
+~,,a,,,,,,,,::,.,,,,,,,,,~
+~,,,,,r,,,,,::,f,r,a,r,a,~
+~,,,,,,r,,r,,.,,,,,,,,,,,~
+~,,,,~~~,,,,,,,::a,r,a,r,~
+~,,,,~~~,,rr,v,::,,,,,,,,~
+~,,,a~~~,,,r,,,::,r,,,,,,~
+~A,,,~~~,,,,:::::,,,,,.,.~
+~r,,,~~~,,,,:~~r,,~~~,,ff~
+~,.,,~~~,.,,:~~,,.~~~,,,f~
+~,,,,~~~,..,:~~,,.~~~,f,f~
+~,,,,~~~,,,,:~~,,.~~~,,,f~
+~,,,,~~~.,,,:~~,,,~~~,,,,~
+~,,,.~~~,.,,:=~~a,~~~,,,a~
+~r,,,~~~..~~==~~,a~~~aarr~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

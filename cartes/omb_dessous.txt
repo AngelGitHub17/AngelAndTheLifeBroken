@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 3 — Les Dessous : 13. Les Dessous
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Les Dessous ; 15 ; 19
+# sculptée (outils/sculpter.py) : fer ; champ, double cercle
+lieu: Quartier des Ombres volées — Les Dessous
+theme midi
+teinte 98 99 100
+ambiance poussiere
+au_chargement qo_dessous_ev
+entree puits_clair 15 18 haut
+sortie 14 19 omb_puits_clair dessous
+sortie 15 19 omb_puits_clair dessous
+entree jumelle_1 15 1 bas
+sortie 14 0 omb_jumelle_1 dessous
+sortie 15 0 omb_jumelle_1 dessous
+rencontre 21 12 qo_silhouettes
+panneau 10 8 qo_plafond
+coffre qo_c_dessous 7 13 qo_coffre Limonade bien fraîche
+
+== grille
+##############,,##############
+##,,a,aa######::######,,,,,.,#
+##a,r,,A######:,#######,,,,,,#
+##,,,,,,###,{,:,####,{,,,,,,,#
+##,A,aaa###,,,:#####,{,.,,,,,#
+##A,###,###,A,:#####,,,,{,.,,#
+##A,#{,l###,A,:######,,,,,,,,#
+##A,,,,,#,,,A,:#######,,.,,,,#
+#,,A,,aaa,r,,,:#######,,{,..,#
+#,,AA,,,,,,,,,::,,###,,,.,,,,#
+#,,,,AAAAA,,,,,:{.###,,{,,,,,#
+#,,.,,,,,,,,,{,:,,##,,,,,,.,,#
+#,,.,,,,,,,,,.,:,###,,,,,,f,,#
+#,,,,,,c,,,{,,,:,###,,,f..,,.#
+#,....,,,.,,,{,:,aa,,,,,,,,,,#
+#,..fff.f...,,,:,,,,,,,,,,.,,#
+##..f.ffff...,,:,,,,{f,,,,,,,#
+##ff..ff....,,,:,,,,,,,,,a,,,#
+##,,,,,,,,,,#,,:,,,,,,,a,a,,,#
+##############,,##############

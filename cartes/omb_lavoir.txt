@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 3 — Le Lavoir : 6. Le Lavoir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Lavoir ; 14 ; 17
+# sculptée (outils/sculpter.py) : sablier ; trois bassins, étang
+lieu: Quartier des Ombres volées — Le Lavoir
+theme midi
+teinte 99 98 100
+ambiance poussiere
+au_chargement qo_lavoir_ev
+entree ruelle_volets 1 9 droite
+sortie 0 8 omb_ruelle_volets lavoir
+sortie 0 9 omb_ruelle_volets lavoir
+entree marche_parasols 14 1 bas
+sortie 13 0 omb_marche_parasols lavoir
+sortie 14 0 omb_marche_parasols lavoir
+entree remontee 14 16 haut
+sortie 13 17 omb_remontee lavoir
+sortie 14 17 omb_remontee lavoir
+si elina_blessee tuile 13 16 =
+si elina_blessee tuile 13 15 =
+si elina_blessee tuile 14 16 =
+si elina_blessee tuile 14 15 =
+pnj crepine P_HABITANTE 14 7 bas parler qo_crepine
+rencontre 21 11 qo_parasols
+panneau 9 8 qo_drap
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~:::,~~~~~~~~~~~
+~~,~~~~~~~~,:::,,~~~~~~~,a~~
+~~,,,,~~~~~,::~~~~~~~,,,,,~~
+~~,,,,,,,~~,:~~~~~~,a,,,,,~~
+~~,,,~~~,,a,:~~~f,,,,,,,.,~~
+~~~,~~~~~,aa::,,,,,,,,,,,,~~
+~~,,~~~~,,,a::,,,,,,,,~~~,~~
+,,,,~~~~,n,a::,::,,,,~~~~~~~
+,::::::::::::::::,,,,,~~~,~~
+~~,,a,,,aa,,~~~~~,,,,,,,,,~~
+~~,,,aaa,,,,,~~~,,,,,,,,,,~~
+~~,,,,,,,,~~~~,,,,,,,,,,,,~~
+~~,.,.,,~~~,,::,.~~~~~~~,,~~
+~~,,,,~~~~~,,::,,~~~~~~,,,~~
+~~,,~~~~~~~~~~~~,~~~~~~~.,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -28,3 +28,6 @@
 
 ## Les combats (niveau visé : 72)
 Trousseau perdu, Boulet rancunier, Lanterne aveugle ; mini-boss **la Grande Lanterne** ; boss **l'Effigie**.
+
+## Une seule prison (v0.56, remarque de DidiKaria)
+La Prison des âmes existait déjà au chapitre 1 (11 cartes, côté visiteurs). Une porte de service relie maintenant la Cour d'honneur au Hall des gardiens. Les cellules de Seth et de Nox sont les mêmes, vues de l'autre côté ; la barrière de Nox a été rallumée le soir de l'évasion, « pour que le compte soit juste ».

@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 3 — La Place au crépuscule : 29. La Place au crépuscule
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Place au crépuscule ; 16 ; 21
+# sculptée (outils/sculpter.py) : lac ; champ, jardin
+lieu: Quartier des Ombres volées — La Place au crépuscule
+theme midi
+teinte 92 99 100
+ambiance poussiere
+au_chargement qo_soir_ev
+entree passerelle 16 1 bas
+sortie 15 0 omb_passerelle place_soir
+sortie 16 0 omb_passerelle place_soir
+entree fond 16 12 bas
+pnj lazare P_ENFANT 12 10 bas parler qo_s_lazare
+pnj helio P_HOMME 20 11 gauche parler qo_s_helio
+pnj nuitee P_ANCIENNE 10 14 droite parler qo_s_nuitee
+pnj fanette P_ENFANT 22 14 gauche parler qo_s_fanette
+pnj simeon P_HOMME 19 16 haut parler qo_s_simeon
+pnj o_lazare P_OMBRE 13 10 bas parler qo_s_ombre
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,::,~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,,::,,,,,},,~~~~~~
+~~~~~,,,,,,,,,r,::,,,,,,,,,~~~~~
+~~,,,,,,,,,,I,,,::,,I,,,,,,,~~~~
+~,f.f..,I,.,,,,,::,,,,,,,,,,~~~~
+~,f..ff,,,...,},:::,,,,,I,,,,~~~
+~,ff...f...ff,,,,:~~,.,,,,,,,~~~
+~,.....f...,,,,.,:~~~~~~~~,.f,~~
+~,~~,...ff.,,,,,,::,,,~~~~,,f,~~
+~,,},,,,,,,,,,,,,:},,,~~~~,,,,~~
+~.,,,,,,.,,,,,,,::::::~~~~,,,.~~
+~,,,,.,,,,,,,a,,,,,af,,,,,,f,.~~
+~,,~~,,,,,,,,f,},,,fa,,,,I,,,,~~
+~~~~~~,I,,,,,,,,,,,,,,,,,,,,,,,~
+~~~~~~,,,,..,,,.,W,,,.,,,,,,,},~
+~~~~~~~~.,,,.}.,,,,,,,},,a,,,~~~
+~~~~~~~~~~~,,,,f,,,fa,f},~~~~~~~
+~~~~~~~~~~~~~~fa,,,afa~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

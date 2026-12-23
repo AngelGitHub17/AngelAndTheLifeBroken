@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 3 — Le Fond du puits : 28. Le Fond du puits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Fond du puits ; 15 ; 21
+# sculptée (outils/sculpter.py) : etoile ; amphithéâtre, bassin
+lieu: Quartier des Ombres volées — Le Fond du puits
+theme midi
+teinte 93 93 100
+ambiance poussiere
+au_chargement qo_fond_ev
+entree rue 15 17 haut
+si_pas qo_trop_vaincu rencontre 15 9 qo_trop qo_apres_trop
+examiner 14 6 qo_remonter_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~..~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,v,.~~~~~~~~~~~~
+~~~~~~~~~,.,,,,,,f.~~~~~~~~~~~
+~~~~~~~~,,v.,,,,.,,~~~~~~~~~~~
+~~~~~~~~,vf,,,,,,,,~~~~~~~~~~~
+~~~~~~~,,,,,,,Z,,,A~~~~~~~~~~~
+~~~~~~~,v,,v,,,,,,,~~~~~~~~~~~
+~~~~~.v,,,,,,.,,,r,~~~~~~~~~~~
+~~~~,,,,.,.,,,,,,,,,,,,~~~~~~~
+~~~.v,,,,,,,,,,,,,,,,v,~~,,~~~
+~~~f,,,r,,,r,r,,,::,,f,,,,v,~~
+~~~~,,r,fv,,,,r,,::~~~,,v,,,~~
+~~~,rr,a,,,aaa,::::~~~~,,f~~~~
+~~~,,,a,.,,aa,a::,~~~~~~,,~~~~
+~~~,,,,,v,,,a,,::,,,,.~,,,~~~~
+~~~~~,,,,,,,,,,::,v,v,,,,~~~~~
+~~~~~~~~,,n,.,,::,.,,.,,~~~~~~
+~~~~~~~~~,,.,,,,,,,,,,v,~~~~~~
+~~~~~~~~~~.v.~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -11139,6 +11139,24 @@ sauvegarder
 
 == pa_porte_suivante_ev
 dialogue pa_porte_suivante
+choix paqo 1 On y va|Pas encore
+arreter_si_pas choix_paqo
+sauvegarder
+flash
+aller omb_quai_blanc quai
+
+== pa_visiteurs_ev
+dialogue_selon pa_visiteurs pa_visiteurs_2 pa_visiteurs
+drapeau pa_visiteurs
+choix pavis 1 Entrer|Rester
+arreter_si_pas choix_pavis
+aller prison_2_hall magistrats
+
+== pa_hall_ev
+si_pas vu_pa_hall
+attendre 10
+dialogue pa_hall
+drapeau vu_pa_hall
 
 == pa_paeg_ev
 flash
@@ -11176,3 +11194,358 @@ tuile 13 1 m
 tuile 13 2 m
 dialogue pa_paom_ok
 # === fin du monde 51 (généré) ===
+
+# === Monde 52 : Chapitre 5, le Quartier des Ombres volées (généré par outils/construire_omb.py) ===
+== qo_deux_1_ev
+flash
+tuile 3 1 m
+tuile 3 2 m
+tuile 4 1 m
+tuile 4 2 m
+dialogue qo_jumelle_1_fin
+sauvegarder
+
+== qo_deux_2_ev
+flash
+tuile 3 1 m
+tuile 3 2 m
+tuile 4 1 m
+tuile 4 2 m
+dialogue qo_jumelle_2_fin
+sauvegarder
+
+== qo_deux_3_ev
+flash
+tuile 3 1 m
+tuile 3 2 m
+tuile 4 1 m
+tuile 4 2 m
+dialogue qo_jumelle_3_fin
+sauvegarder
+
+== qo_jumelle_1_ev
+si_pas vu_qo_jumelle_1
+attendre 10
+dialogue qo_jumelle_1
+drapeau vu_qo_jumelle_1
+
+== qo_jumelle_2_ev
+si_pas vu_qo_jumelle_2
+attendre 10
+dialogue qo_jumelle_2
+drapeau vu_qo_jumelle_2
+
+== qo_jumelle_3_ev
+si_pas vu_qo_jumelle_3
+attendre 10
+dialogue qo_jumelle_3
+drapeau vu_qo_jumelle_3
+
+== qo_place_ev
+si_pas vu_qo_place
+attendre 10
+dialogue qo_place
+drapeau vu_qo_place
+
+== qo_cafe_ev
+si_pas vu_qo_cafe
+attendre 10
+dialogue qo_cafe
+drapeau vu_qo_cafe
+
+== qo_ruelle_ev
+si_pas vu_qo_ruelle
+attendre 10
+dialogue qo_ruelle
+drapeau vu_qo_ruelle
+
+== qo_atelier_ev
+si_pas vu_qo_atelier
+attendre 10
+dialogue qo_atelier
+drapeau vu_qo_atelier
+
+== qo_lavoir_ev
+si_pas vu_qo_lavoir
+attendre 10
+dialogue qo_lavoir
+drapeau vu_qo_lavoir
+
+== qo_marche_ev
+si_pas vu_qo_marche
+attendre 10
+dialogue qo_marche
+drapeau vu_qo_marche
+
+== qo_barre_helio_ev
+dialogue_selon qo_innocent qo_proces_1_deja qo_proces_1
+arreter_si qo_innocent
+temoignage helio 3 1
+arreter_si_pas temoin_helio
+drapeau qo_innocent
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue qo_proces_1_fin
+sauvegarder
+
+== qo_lampes_ev
+si_pas vu_qo_lampes
+attendre 10
+dialogue qo_lampes
+drapeau vu_qo_lampes
+
+== qo_ecole_ev
+si_pas vu_qo_ecole
+attendre 10
+dialogue qo_ecole
+drapeau vu_qo_ecole
+
+== qo_infirmerie_ev
+si_pas vu_qo_infirmerie
+attendre 10
+dialogue qo_infirmerie
+drapeau vu_qo_infirmerie
+
+== qo_puits_ev
+si_pas vu_qo_puits
+attendre 10
+dialogue qo_puits
+drapeau qo_cahier
+objet Cahier de Lazare
+drapeau vu_qo_puits
+
+== qo_dessous_ev
+si_pas vu_qo_dessous
+attendre 10
+dialogue qo_dessous
+drapeau vu_qo_dessous
+
+== qo_talons_ev
+si_pas vu_qo_talons
+attendre 10
+dialogue qo_talons
+drapeau vu_qo_talons
+
+== qo_garderobe_ev
+si_pas vu_qo_garderobe
+attendre 10
+dialogue qo_garderobe
+drapeau vu_qo_garderobe
+
+== qo_refuge_ev
+si_pas vu_qo_refuge
+attendre 10
+dialogue qo_refuge
+drapeau vu_qo_refuge
+
+== qo_theatre_ev
+si_pas vu_qo_theatre
+attendre 10
+dialogue qo_theatre
+drapeau vu_qo_theatre
+
+== qo_barre_ombre_ev
+dialogue_selon qo_ombre_parle qo_proces_2_deja qo_proces_2
+arreter_si qo_ombre_parle
+temoignage ombre 3 1
+arreter_si_pas temoin_ombre
+drapeau qo_ombre_parle
+flash
+dialogue qo_proces_2_fin
+sauvegarder
+
+== qo_gouffre_ev
+si_pas vu_qo_gouffre
+attendre 10
+dialogue qo_gouffre
+drapeau vu_qo_gouffre
+
+== qo_remontee_ev
+si_pas vu_qo_remontee
+attendre 10
+dialogue qo_remontee
+drapeau vu_qo_remontee
+
+== qo_toits_ev
+si_pas vu_qo_toits
+attendre 10
+dialogue qo_toits
+drapeau vu_qo_toits
+
+== qo_terrasse_ev
+si_pas vu_qo_terrasse
+attendre 10
+dialogue qo_terrasse
+drapeau vu_qo_terrasse
+
+== qo_beffroi_ev
+si_pas vu_qo_beffroi
+attendre 10
+dialogue qo_beffroi
+drapeau vu_qo_beffroi
+
+== qo_lampe_ev
+si_pas vu_qo_lampe
+attendre 10
+dialogue qo_lampe
+drapeau vu_qo_lampe
+
+== qo_rue_noyee_ev
+si_pas vu_qo_rue_noyee
+attendre 10
+dialogue qo_rue_noyee
+drapeau vu_qo_rue_noyee
+
+== qo_passerelle_ev
+si_pas vu_qo_passerelle
+attendre 10
+dialogue qo_passerelle
+drapeau vu_qo_passerelle
+
+== qo_arrivee_ev
+si_pas qo_arrivee_vue
+attendre 20
+cinematique omb_vue
+dialogue qo_arrivee
+fin_cinematique
+dialogue qo_arrivee_2
+drapeau qo_arrivee_vue
+sauvegarder
+
+== qo_retour_ev
+dialogue qo_retour
+choix qoret 1 Retourner à la prison|Rester
+arreter_si_pas choix_qoret
+flash
+aller ame_sortie grand_registre
+
+== qo_borne_ev
+dialogue qo_borne
+
+== qo_nuitee_ev
+dialogue_selon qo_aiguille qo_nuitee_rappel qo_nuitee
+arreter_si qo_aiguille
+drapeau qo_aiguille
+objet Aiguille de lune
+sauvegarder
+
+== qo_cadran_ev
+si_pas vu_qo_cadran
+attendre 10
+secousse 10
+dialogue qo_cadran
+drapeau vu_qo_cadran
+
+== qo_apres_gueule
+drapeau qo_gueule_vaincue
+dialogue qo_gueule_1
+secousse 40
+cinematique omb_elina
+dialogue qo_elina_cine
+fin_cinematique
+dialogue qo_gueule_2
+groupe_retirer P_ELINA
+drapeau elina_blessee
+sauvegarder
+flash
+aller omb_infirmerie lit
+
+== qo_reveil_ev
+si_pas qo_reveil
+attendre 40
+dialogue qo_reveil
+drapeau qo_reveil
+drapeau vu_qo_infirmerie
+sauvegarder
+
+== qo_roue_ev
+dialogue_selon qo_lampe qo_lampe_deja qo_lampe_avant
+arreter_si qo_lampe
+choix qoeteindre 1 L'éteindre|Attendre encore
+arreter_si_pas choix_qoeteindre
+drapeau qo_lampe
+flash
+tuile 1 8 =
+tuile 2 8 =
+tuile 1 9 =
+tuile 2 9 =
+dialogue qo_lampe_apres
+secousse 40
+dialogue qo_lampe_apres_2
+sauvegarder
+
+== qo_descendre_ev
+dialogue_selon ombre_qoom qo_descendre qo_descendre_non
+arreter_si_pas ombre_qoom
+aller omb_fond_du_puits rue
+
+== qo_fond_ev
+si_pas vu_qo_fond
+attendre 20
+dialogue qo_fond
+drapeau vu_qo_fond
+
+== qo_remonter_ev
+arreter_si_pas qo_trop_vaincu
+aller omb_place_soir fond
+
+== qo_apres_trop
+drapeau qo_trop_vaincu
+dialogue qo_trop_vaincu
+sauvegarder
+aller omb_place_soir fond
+
+== qo_soir_ev
+si_pas qo_fini
+attendre 20
+cinematique omb_soir
+dialogue qo_soir
+fin_cinematique
+drapeau qo_fini
+dialogue qo_soir_2
+groupe_ajouter P_ELINA
+dialogue qo_soir_3
+sauvegarder
+
+== qo_porte_suivante_ev
+dialogue qo_porte_suivante
+
+== qo_qosrc_ev
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue qo_qosrc_ok
+
+== qo_qoroc_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue qo_qoroc_ok
+
+== qo_qopv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue qo_qopv_ok
+
+== qo_qoeg_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue qo_qoeg_ok
+
+== qo_qoom_ev
+flash
+dialogue qo_qoom_ok
+# === fin du monde 52 (généré) ===

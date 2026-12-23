@@ -256,7 +256,7 @@ for k, c in enumerate((ronde1, ronde2, ronde3), 1): une_fois(c, "ronde_%d" % k)
 # =============================================================================
 porte.entree("porte", 13, 11, "haut"); porte.depart = (13, 11); porte.debut.append("au_chargement pa_arrivee_ev")
 panneau(porte, 17, 8, "<", "pa_plaque"); examiner(porte, 9, 9, "Y", "pa_retour_ev")
-une_fois(cour, "cour"); panneau(cour, 11, 8, "r", "pa_statue"); panneau(cour, 19, 8, "<", "pa_directions"); cour[21, 12] = "S"; cour.voir(21, 13, "cristal"); cour.l("rencontre 9 13 pa_cles")
+une_fois(cour, "cour"); panneau(cour, 11, 8, "r", "pa_statue"); panneau(cour, 19, 8, "<", "pa_directions"); examiner(cour, 9, 7, "Y", "pa_visiteurs_ev"); cour.entree("visiteurs", 9, 8, "bas"); cour[21, 12] = "S"; cour.voir(21, 13, "cristal"); cour.l("rencontre 9 13 pa_cles")
 une_fois(guichet, "guichet"); pnj(guichet, "isaure", 13, 6, "bas", "pa_isaure"); panneau(guichet, 17, 7, "{", "pa_consigne")
 une_fois(parloir, "parloir"); pnj(parloir, "goupil", 11, 6, "bas", "pa_goupil"); panneau(parloir, 15, 7, "}", "pa_table_parloir"); coffre(parloir, "parloir", 7, 10)
 une_fois(directrice, "directrice"); pnj(directrice, "ferrane", 15, 6, "bas", "pa_ferrane"); proces(directrice, 13, 7, "pa_permis", "directrice", 3, 1, "pa_proces_1", "drapeau pa_permis\nflash\ndialogue pa_proces_1_fin\nobjet Permis de la directrice\nsauvegarder"); panneau(directrice, 19, 7, "n", "pa_tableau")
@@ -344,7 +344,22 @@ ev("== pa_derriere_ev\nsi_pas vu_pa_derriere\nattendre 20\ndialogue pa_derriere\
 ev("== pa_revenir_ev\narreter_si_pas pa_effigie_vaincue\naller ame_grand_registre cellule")
 ev("== pa_apres_effigie\ndrapeau pa_effigie_vaincue\ndialogue pa_effigie_vaincue\nsauvegarder\naller ame_grand_registre cellule")
 ev("== pa_registre_ev\nsi_pas pa_registre\nattendre 20\ndialogue pa_registre_avant\ncinematique ame_registre\ndialogue pa_registre_cine\nfin_cinematique\ndialogue pa_registre_apres\ndrapeau pa_registre\nsauvegarder")
-ev("== pa_porte_suivante_ev\ndialogue pa_porte_suivante")
+ev("== pa_porte_suivante_ev\ndialogue pa_porte_suivante\nchoix paqo 1 On y va|Pas encore\narreter_si_pas choix_paqo\nsauvegarder\nflash\naller omb_quai_blanc quai")
+ev("== pa_visiteurs_ev\ndialogue_selon pa_visiteurs pa_visiteurs_2 pa_visiteurs\ndrapeau pa_visiteurs\nchoix pavis 1 Entrer|Rester\narreter_si_pas choix_pavis\naller prison_2_hall magistrats")
+
+
+ev("== pa_hall_ev\nsi_pas vu_pa_hall\nattendre 10\ndialogue pa_hall\ndrapeau vu_pa_hall")
+
+
+def preparer_ancienne_prison():
+    """v0.56 : le côté des visiteurs (chapitre 1) et le côté des magistrats sont une seule prison (lignes « # c5p »)."""
+    def poser(nom, lignes):
+        p = os.path.join(monde.CARTES, nom + ".txt")
+        s = "\n".join(l for l in open(p, encoding="utf-8").read().split("\n") if not l.endswith("# c5p"))
+        i = s.index("\n\n== grille"); open(p, "w", encoding="utf-8").write(s[:i] + "\n" + "\n".join(l + " # c5p" for l in lignes) + s[i:])
+    poser("prison_2_hall", ["entree magistrats 21 2 bas", "si pa_arrivee_vue tuile 21 1 O", "si pa_arrivee_vue sortie 21 1 ame_cour visiteurs", "si pa_arrivee_vue au_chargement pa_hall_ev"])
+    # la barrière de Nox a été rallumée le soir même ; elle s'éteint pour de bon avec l'Effigie
+    poser("prison_5_haute_securite", ["si pa_arrivee_vue si_pas pa_effigie_vaincue tuile 9 4 B", "si pa_arrivee_vue si_pas pa_effigie_vaincue tuile 10 4 B"])
 
 
 if __name__ == "__main__":
@@ -357,5 +372,6 @@ if __name__ == "__main__":
     for c in CARTES:
         if c.nom not in RONDES: orner(c)
     n = tout_ecrire(M["prefixe"])
+    preparer_ancienne_prison()
     ecrire_evenements(51, "Chapitre 5, la Prison des âmes", M["outil"])
     print("ame :", n, "cartes ;", " ; ".join("%s : %d bascules, %d pas" % (k, b, len(s)) for k, (s, b) in RONDES.items()))

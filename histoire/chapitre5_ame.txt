@@ -33,6 +33,16 @@
 [Élina] Il y en avait une dans le hall, aussi. C'est la même fleur.
 == pa_directions
 [] « Ouest : le Bourg des gardiens. Est : le Potager. Nord : le Guichet. Sud : la sortie, sur présentation d'une raison. »
+== pa_visiteurs
+[] Une petite porte de service. De l'autre côté, un tapis rouge, et des torches.
+[Léo] C'est le hall ! Celui de la sortie scolaire ! On était juste derrière !
+[Kaël] C'est la même prison. On n'en avait vu que le côté des visiteurs.
+== pa_hall
+[] Le hall des visiteurs. Le tapis rouge, les torches, les deux statues. Rien n'a bougé.
+[Léo] C'est moi, ou c'était plus grand ?
+[Élina] C'est toi. Tu as grandi.
+== pa_visiteurs_2
+[] La porte de service. Elle mène au hall des visiteurs.
 == pa_guichet
 [] Le Guichet. Une vitre, une petite cloche, et un sourire de l'autre côté.
 == pa_isaure
@@ -261,7 +271,7 @@
 
 # --- La cellule de Seth ------------------------------------------------------------------------------------------------------------------------
 == pa_seth
-[] La Cellule de Seth. Un lit au carré. Une couverture trop courte pour un garçon d'un mètre quatre-vingt-sept.
+[] La Cellule de Seth. La première fois, ils ne l'avaient vue que depuis le couloir des visiteurs. Ici, on est du côté où il dormait. Un lit au carré. Une couverture trop courte pour un garçon d'un mètre quatre-vingt-sept.
 [Angel] C'est moi qui l'ai mis là.
 [] Personne ne sait quoi répondre. Chaos s'assoit par terre, le dos contre le mur, comme s'il tenait compagnie à quelqu'un.
 [Chaos] Il t'en voulait ?
@@ -425,7 +435,7 @@
 [] Puis l'ombre se lève, et elle ouvre la porte. Et le son revient d'un seul coup, comme après une plongée.
 [Léo] …ET C'EST POUR ÇA QUE LES CHÈVRES… Oh. Pardon.
 == pa_nox
-[] La Cellule de haute sécurité. La barrière est là. Elle brille. Elle est parfaite.
+[] La Cellule de haute sécurité, vue du côté des gardiens. La barrière est là. On l'a rallumée le soir même de l'évasion, pour que le compte soit juste.
 [] Et derrière, dans le noir, quelqu'un est assis.
 [Soren] C'est PAS possible.
 [Voix dans la cellule] Bonsoir. Je me demandais quand vous viendriez.
@@ -538,6 +548,5 @@
 [Karia] Théodule parlera de l'évasion. Dame Solange, des souvenirs volés. Il nous faut ceux à qui il a pris autre chose.
 [Noam] Les ombres.
 [Karia] Il y a un quartier entier, à ce qu'on raconte, où plus personne n'en a.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
 == pa_coffre
 [] Un pain de la veille. C'était la veille de quoi, on ne sait pas. Il est encore très bon.

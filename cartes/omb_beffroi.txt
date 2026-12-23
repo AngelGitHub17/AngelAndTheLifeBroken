@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 3 — Le Beffroi sans heure : 25. Le Beffroi sans heure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Beffroi sans heure ; 13 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; haies, cercle de pierres
+lieu: Quartier des Ombres volées — Le Beffroi sans heure
+theme midi
+teinte 93 100 100
+ambiance poussiere
+au_chargement qo_beffroi_ev
+entree jumelle_3 13 16 haut
+sortie 12 17 omb_jumelle_3 beffroi
+sortie 13 17 omb_jumelle_3 beffroi
+entree grande_lampe 13 1 bas
+sortie 12 0 omb_grande_lampe beffroi
+sortie 13 0 omb_grande_lampe beffroi
+si egide_qoeg tuile 12 1 m
+si egide_qoeg tuile 12 2 m
+si egide_qoeg tuile 13 1 m
+si egide_qoeg tuile 13 2 m
+egide qoeg 13 7 qo_qoeg_ev qo_qoeg_fini
+rencontre 18 11 qo_mix
+panneau 8 9 qo_cloche
+
+== grille
+############mm############
+#mmmmmmmmm######mmAmmmmmm#
+#mmmmmmmmm######mmmmAmmmm#
+#mmmmmmmmmmmmmmmmmmmmAmrm#
+######mmmmmmmmmmmmmm######
+######mmmmmmmmmmmmmm######
+######rrmmmmmmmmmmmm######
+#mrrmmmrmmmmmvmaaaaaaaamm#
+#mrmmmmmmmmmmmmmmmmmmmmml#
+#mmmmWmmZmmmaaaaaaaammamA#
+#mrmmmmmmmmmmmmmmmmmmmmmm#
+#mrrmmmrrmmmammaammmaaamm#
+#mmrrrrrmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmaaaaaaaammamm#
+#mmlmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmAmmmmm##mmm#mAAmlmmAm#
+############mm############

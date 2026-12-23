@@ -496,3 +496,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Le gardien** : il faut d'abord le Dessin de Clavette (Bourg des gardiens). Phrase 3 (la clé et la serrure) + « Plan de la cellule ».
 - **Le Vestibule** : allumer la lanterne et parler à Xavier.
 - **La voix dans la cellule** : il faut les Pages arrachées (Bibliothèque des peines, au nord, avec la lanterne). Phrase 3 (la fenêtre) + « Règlement ».
+
+## Chapitre 5 — Le Quartier des Ombres volées (v0.56)
+- **Au début** : parler à Nuitée (Ruelle des volets, au nord) pour ouvrir la Cour du cadran.
+- **L'allumeur Hélio** : phrase 3 (« Il a dû se baisser ») + « Enseigne d'Hélio ».
+- **Les jumelles**, depuis l'entrée du sud (le nombre de pas, puis le sens) :
+  - Salle 1 : 10 haut, 1 droite, 1 haut, 1 gauche, 2 haut
+  - Salle 2 : 6 haut, 1 droite, 7 haut, 1 droite, 1 haut, 1 gauche, 1 haut, 4 gauche
+  - Salle 3 : 1 haut, 1 gauche, 4 haut, 1 droite, 6 haut, 1 droite, 1 haut, 4 gauche, 2 bas, 1 droite, 5 haut, 1 gauche, 1 haut
+- **L'ombre de Lazare** : phrase 3 (« pour que je ne revienne plus ») + « Cahier de Lazare ».
+- **La Lampe de midi** : toucher la roue et choisir « L'éteindre ». Puis la rue noyée, à l'ouest, et le puits.

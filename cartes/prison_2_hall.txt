@@ -27,6 +27,10 @@ panneau 25 2 hall_registres
 panneau 26 2 hall_registres
 panneau 4 4 hall_pilier
 panneau 23 8 hall_pilier
+entree magistrats 21 2 bas # c5p
+si pa_arrivee_vue tuile 21 1 O # c5p
+si pa_arrivee_vue sortie 21 1 ame_cour visiteurs # c5p
+si pa_arrivee_vue au_chargement pa_hall_ev # c5p
 
 == grille
 ############################

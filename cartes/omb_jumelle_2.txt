@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 3 — Les Jumelles, deuxième palier : 19. Les Jumelles, deuxième palier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Les Jumelles, deuxième palier ; 8 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Quartier des Ombres volées — Les Jumelles, deuxième palier
+theme midi
+teinte 100 96 99
+ambiance poussiere
+au_chargement qo_jumelle_2_ev
+entree refuge 4 18 haut
+sortie 3 19 omb_refuge jumelle_2
+sortie 4 19 omb_refuge jumelle_2
+entree gouffre 4 1 bas
+sortie 3 0 omb_gouffre jumelle_2
+sortie 4 0 omb_gouffre jumelle_2
+si jumelle_qo2 tuile 3 1 m
+si jumelle_qo2 tuile 3 2 m
+si jumelle_qo2 tuile 4 1 m
+si jumelle_qo2 tuile 4 2 m
+si jumelle_qo2 tuile 3 1 m
+si jumelle_qo2 tuile 3 2 m
+si jumelle_qo2 tuile 4 1 m
+si jumelle_qo2 tuile 4 2 m
+jumelle qo2 12 18 qo_deux_2_ev
+
+== grille
+###mm############
+#################
+#mm##mrr#mmmmmmm#
+#Pmmmmrr#rmmmrmm#
+#mrmrmmm#rmmmrmm#
+#mmmmmmm#rmmmmmm#
+#mmmmmmm#mmmmmmm#
+#mmrrmmm#mrmmmmr#
+#mmmmmmm#mrmmmmr#
+#mmmmmmm#rmmmrmm#
+#mmmmmmm#mmmmrmm#
+#mmmmmmm#mmmmrmm#
+#mmmmmmm#mmmmmmm#
+#mmmmrrm#mmrmmmm#
+#mmmmrrm#mCrrmmm#
+#mmmmrmm#mmrrmmm#
+#mmmmmmm#mmmmmmm#
+#mmmmmmm#mmmmmmm#
+###mm#######m####
+###mm############

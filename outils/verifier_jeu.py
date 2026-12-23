@@ -239,6 +239,18 @@ def jouer(depart, but, drapeaux=()):
                         else: s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
                         if s and s not in etats: etats.add(s); fe.append(s)
                 vus, f = {q for q, _ in etats}, []
+        ju = next((m for m in L if m[0] == "jumelle"), None)
+        if ju and p0 and nom31("jumelle_" + ju[1]) not in F:       # v0.56 : l'ombre fait les mêmes pas, en miroir
+            j0 = (int(ju[2]), int(ju[3])); vu_, fe = {(p0[0], j0)}, [(p0[0], j0)]; gagne = False
+            while fe and not gagne:
+                (x, y), (a, b) = fe.pop()
+                if g[y][x] == "P" and g[b][a] == "C": gagne = True
+                for dx, dy in D4:
+                    if not libre(x + dx, y + dy) or (x + dx, y + dy) in sorties: continue
+                    q = (a - dx, b + dy); q = q if libre(*q) and g[q[1]][q[0]] != "P" else (a, b)
+                    s = ((x + dx, y + dy), q)
+                    if s not in vu_: vu_.add(s); fe.append(s)
+            if gagne: F.add(nom31("jumelle_" + ju[1])); lancer(ju[4])
         ep = next((m[1] for m in L if m[0] == "epoques"), None)
         if ep:                                                    # v0.55 : aujourd'hui, ou le jour de l'évasion ; on ne reste jamais coincé
             if nom31("epoques_" + ep) in F: g = [["m" if c in "()+C" else c for c in l] for l in g]
@@ -400,5 +412,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, affaire %s%s" % ("loi", len(tot) - len(manque), len(tot), "acceptée" if fin else "NON ACCEPTÉE", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     tot = {x for x in CARTES if x.startswith("ame_")}; manque = sorted(tot - c); fin = "pa_registre" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, registre %s%s%s" % ("ame", len(tot) - len(manque), len(tot), "corrigé" if fin else "NON CORRIGÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; ON PEUT RESTER COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("omb_")}; manque = sorted(tot - c); fin = "qo_fini" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, ombres %s%s" % ("omb", len(tot) - len(manque), len(tot), "rendues" if fin else "NON RENDUES", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

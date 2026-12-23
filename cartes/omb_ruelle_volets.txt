@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 3 — La Ruelle des volets : 4. La Ruelle des volets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Ruelle des volets ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; étoile, spirale
+lieu: Quartier des Ombres volées — La Ruelle des volets
+theme midi
+teinte 95 93 100
+ambiance poussiere
+au_chargement qo_ruelle_ev
+entree place_midi 1 9 droite
+sortie 0 8 omb_place_midi ruelle_volets
+sortie 0 9 omb_place_midi ruelle_volets
+entree atelier_nuitee 14 1 bas
+sortie 13 0 omb_atelier_nuitee ruelle_volets
+sortie 14 0 omb_atelier_nuitee ruelle_volets
+entree lavoir 26 9 gauche
+sortie 27 8 omb_lavoir ruelle_volets
+sortie 27 9 omb_lavoir ruelle_volets
+panneau 9 7 qo_volet_mot
+rencontre 18 11 qo_volets
+
+== grille
+#############,,#############
+########,,,##,:###,,,,,,,,a#
+###,,l,,,.l#,,:,.,,,,,,,,,,#
+##,,,,.,,.,,,,:,,,,,,.,,,,##
+#,,,,,.,.,,,,,:.,,,,,a,,,###
+#,l...,W,...l,:.,a,,,,,,,###
+###,,,.,,,,,,,:,,,,,,l,,,,##
+#,,,,.,,,<,,,,:la,a,,,,,,###
+,,,,l.,,:::::::::::::::::,,,
+,::::::::,,,,,a,,,,a,,,,:::,
+#,,,,,,A,,,,,,,a,,,,,,a,,###
+##.,,,A,,,,,,a,,,,,,,,,,,###
+##,,,,,r,,,,,,,l,,,,,,,,,a##
+##,A,,,,Ar,rr,,,,,,,,,,,,A##
+##,,,,,,,,A,,,a,,,,a,.,,,,##
+##a,,,r,,,,,,,,,,,,,,.,,,,##
+###,r,,,#####r,aa,,..,,,,,,#
+############################

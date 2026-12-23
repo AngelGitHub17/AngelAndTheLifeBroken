@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 3 — La Passerelle du soir : 30. La Passerelle du soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Passerelle du soir ; 13 ; 17
+# sculptée (outils/sculpter.py) : archipel ; double cercle, alignements
+lieu: Quartier des Ombres volées — La Passerelle du soir
+theme midi
+teinte 99 100 97
+ambiance poussiere
+au_chargement qo_passerelle_ev
+entree place_soir 13 16 haut
+sortie 12 17 omb_place_soir passerelle
+sortie 13 17 omb_place_soir passerelle
+examiner 13 6 qo_porte_suivante_ev
+panneau 17 8 qo_plaque_soir
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,AAAAA~~~~~~~~
+~~~~~~~~~~~AA,,,,,A~~~~~~~
+~~~~~~~~~~~A,,,aaa,A~~~~~~
+~~~~~~,A,,A,,Y,,,a,,~~~~~~
+~~~~~~,a,,A,,,,l,,,~~~~~~~
+~~~~~~~rr,A,,,,,,<,~~~~~~~
+~~~~~~~,,,,A,,,a,,,~~~~~~~
+~~~~~~~~,a,A::,~~~~~~~~~~~
+~~~~~~~~~~~~~:A~~~~~~~~~~~
+~~~~~~~~~~~~~:,,,G,G,G~~~~
+~~~~~~~~~~~~~:,,,,,,,,,~~~
+~~~~~~~~~~~~~:,,,,,,,,,~~~
+~~~~~~~~~~,,,:,.,G,G,G~~~~
+~~~~~~~~~~,,,:,,,,,,~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 3 — Le Quai blanc : 1. Le Quai blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Quai blanc ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; trois bassins, ruines
+lieu: Quartier des Ombres volées — Le Quai blanc
+theme midi
+teinte 93 98 100
+ambiance poussiere
+au_chargement qo_arrivee_ev
+entree place_midi 13 1 bas
+sortie 12 0 omb_place_midi quai_blanc
+sortie 13 0 omb_place_midi quai_blanc
+entree quai 13 11 haut
+panneau 17 8 qo_plaque
+examiner 9 9 qo_retour_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~..~~~~~==~~~~~~~~~~~~
+~~~~,,,,.,,,==~~~~~~~~~~~~
+~~~,,,,,,,,,,::,,r,,,~~~~~
+~aa,,~~~,,,,,::,,.,,,,,~~~
+~,,,~~~~~,,,,::,{,,,,,,~~~
+~,,,,~~~,,,.,::,,,,,.,,,~~
+~,,,,,,,,,f{,::a,,,f,,,,,~
+~,,,,,,.,,,,,::,,<,{..,,,~
+~,,~~~,,,Y,,,::,,,,,,{,,,~
+~,~~~~,{,,,,,::,rrrr.,,,r~
+~~,~~~f,,,,,,::,,,,r,,{,,~
+~~~~,,,{,a.,,,,,G,,~~,,,,~
+~~~~~~,,,,,,,,,,,,,~~~~~~~
+~~~~~~~~,{,,,rrr,,r~~~~~~~
+~~~~~~~~,,,,,,,,,,~~~~~~~~
+~~~~~~~~~~~,{,,,,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,54 @@
+# Chapitre 5 — Monde 3 — La Place de Midi : 2. La Place de Midi
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Place de Midi ; 16 ; 21
+# sculptée (outils/sculpter.py) : lac ; lampions, cercle de pierres
+lieu: Quartier des Ombres volées — La Place de Midi
+theme midi
+teinte 100 92 100
+ambiance poussiere
+au_chargement qo_place_ev
+entree quai_blanc 16 20 haut
+sortie 15 21 omb_quai_blanc place_midi
+sortie 16 21 omb_quai_blanc place_midi
+entree cafe 1 11 droite
+sortie 0 10 omb_cafe place_midi
+sortie 0 11 omb_cafe place_midi
+entree ruelle_volets 30 11 gauche
+sortie 31 10 omb_ruelle_volets place_midi
+sortie 31 11 omb_ruelle_volets place_midi
+entree cadran 16 1 bas
+sortie 15 0 omb_cadran place_midi
+sortie 16 0 omb_cadran place_midi
+si qo_aiguille tuile 15 1 =
+si qo_aiguille tuile 15 2 =
+si qo_aiguille tuile 16 1 =
+si qo_aiguille tuile 16 2 =
+pnj fanette P_ENFANT 12 12 droite parler qo_fanette
+pnj rosalba P_HABITANTE 21 9 gauche parler qo_rosalba
+examiner 23 12 qo_borne_ev
+entree borne 22 12 gauche
+panneau 14 8 qo_cadran_place
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,~~~~~~,,~~~~~~~~~~~
+~~~~~~~~,,,,,~~~~~~a,,~~~~~~~~~~
+~~~~~~~,,,AA,~~==,,,,,,~~~~~~~~~
+~~~~~~,,,,,,.,,::,,,,,,A,~~~~~~~
+~~~~~,,,,,,,I,,,,,,,I,,A,A~~,,~~
+~~~~a,,,I,,,,,,,,,,,,,,.,,,,,,,~
+~~~~,,,,,,ar,,,,,,,,f.,,I,,,..,~
+~~~~rrr,,~~~,,Z,,,,,,,,,,,,,,~~~
+~,,,,,rr,~~~~,,,,,~~,,,A,,,,,~~~
+,,,,,,,r,~~~~,,,,,~~,,,,,,,,,==,
+,:::G,,,,~~,,,,l::~~~,:::::::==:
+~,:::::::~~,,,,,:::::::<,,,,,~~~
+~,,,,,rr::::::::::S,,,,,,,,,,~~~
+~,rrrr,,,l,,l,,l::,,,,,,,I,,~~~~
+~,,,,,,I,,,,.,,,::,,,,,,,,,,~~~~
+~~~~~~~~,,,,I,,,::,,,I,,,.,,~~~~
+~~~~~~~,,l,,,,,l::,,,,,Aa,,~~~~~
+~~~~~~~~,,,,,,,,::,,,,,,~~~~~~~~
+~~~~~~~~.,,,,,,,::.,ar~~~~~~~~~~
+~~~~~~~~,,,,A,,,::,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

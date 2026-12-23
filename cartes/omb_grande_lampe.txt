@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 3 — La Lampe de midi : 26. La Lampe de midi
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Lampe de midi ; 14 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; verger, damier
+lieu: Quartier des Ombres volées — La Lampe de midi
+theme midi
+teinte 93 91 100
+ambiance poussiere
+au_chargement qo_lampe_ev
+entree beffroi 14 16 haut
+sortie 13 17 omb_beffroi grande_lampe
+sortie 14 17 omb_beffroi grande_lampe
+entree rue_noyee 1 9 droite
+sortie 0 8 omb_rue_noyee grande_lampe
+sortie 0 9 omb_rue_noyee grande_lampe
+si qo_lampe tuile 1 8 =
+si qo_lampe tuile 2 8 =
+si qo_lampe tuile 1 9 =
+si qo_lampe tuile 2 9 =
+examiner 14 7 qo_roue_ev
+si_pas qo_fini pnj helio P_HOMME 17 9 gauche parler qo_helio_lampe
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,a,,,A,,,~~~~~~~~~~~~~~,,a~
+~.,,,,,,,,,~~~~~~~~~~~Ar,,a~
+~,,,,,,,,,,~~~~~~~~~aa,,AA~~
+~~,,,r,,,,,,,,~~~~~,,,,a~~~~
+~~~,,,,,A,,A,,A,,A,,,a,~~~~~
+~~~,,Aa,,,,,,,,,,,,,,~~~~~~~
+~~,,,,,,A,,A,,Z,,A,~~~~~~~~~
+,~~::~~,,,,,,,,,,,,~~~~~~~~~
+,~~::~~~A,,A,,A,,,,,~~~~~~~~
+~~,,,~~~,,,,,,,,::,,m~~~~~~~
+~~.f,~~A,,,,,,,:::,m,m,m~~~~
+~~~~,,,,,,,~~,:::,m,m,m,m,~~
+~~~~,,,,.~~~~~::,m,m,m,m,m,~
+~~,,,,a,~~~~~~::,,m,m,m,m,,~
+~r,,r,~~~~~~~,::,m,m,m,m,m,~
+~,,,~~~~~~~~~==:,~~,,,,,,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

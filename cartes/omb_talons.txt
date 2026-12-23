@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 3 — Le Couloir des talons : 15. Le Couloir des talons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Couloir des talons ; 14 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; spirale, amphithéâtre
+lieu: Quartier des Ombres volées — Le Couloir des talons
+theme midi
+teinte 99 100 99
+ambiance poussiere
+au_chargement qo_talons_ev
+entree jumelle_1 14 16 haut
+sortie 13 17 omb_jumelle_1 talons
+sortie 14 17 omb_jumelle_1 talons
+entree garde_robe 1 9 droite
+sortie 0 8 omb_garde_robe talons
+sortie 0 9 omb_garde_robe talons
+entree refuge 14 1 bas
+sortie 13 0 omb_refuge talons
+sortie 14 0 omb_refuge talons
+si roc_qoroc tuile 13 1 m
+si roc_qoroc tuile 13 2 m
+si roc_qoroc tuile 14 1 m
+si roc_qoroc tuile 14 2 m
+roc qoroc 14 7 qo_qoroc_ev qo_qoroc_fini
+rencontre 20 11 qo_silhouettes
+panneau 9 8 qo_talon
+
+== grille
+#############mm#############
+#mmmmmmmmmm######mmmmmmmmml#
+#mmmmmmmmmm######mmmmmmmmmm#
+#mmm##mmmmmmmmm#m###mrmr####
+#mmm##mmmmmmmmmmm###mmmm####
+#mmmAmmmmmmmlmmmrrmaaamaaam#
+###mmmammmmmmmmmmmamaamaamm#
+###mmmmmmmmmmmvmmmmmammmamm#
+mmmmlamamGm##mmmm###mmmm####
+mmmmmmmmmmm##mmmm###mmGm####
+###mmmmmammmmmmmmmmmmmmmmmm#
+###mammmmmmammmmmmmmmmmmmmm#
+#mammmmammmmmmmmmmlmmmmmmmm#
+#mmmlmmmmmm##mmmm###lAmm####
+#mmmmmmmmmm##mmmm###llmm####
+#AmammmmammmmmmmmmAmmmmmmmm#
+#AmmmmmmmmmmmmmmmmAlmlmmmmm#
+#############mm#############

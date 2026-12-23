@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 3 — La Remontée : 21. La Remontée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Remontée ; 13 ; 17
+# sculptée (outils/sculpter.py) : croissant ; couronne, place ronde
+lieu: Quartier des Ombres volées — La Remontée
+theme midi
+teinte 100 98 97
+ambiance poussiere
+au_chargement qo_remontee_ev
+entree gouffre 13 16 haut
+sortie 12 17 omb_gouffre remontee
+sortie 13 17 omb_gouffre remontee
+entree lavoir 13 1 bas
+sortie 12 0 omb_lavoir remontee
+sortie 13 0 omb_lavoir remontee
+rencontre 17 10 qo_silhouettes
+panneau 9 8 qo_marches
+coffre qo_c_remontee 19 12 qo_coffre Limonade bien fraîche
+
+== grille
+############,,############
+############,:############
+########,,,,,:##,,,#######
+####,,,,.,.,,::,.,,,,#####
+##,,,,,f,,.,,::,,,,r,a,###
+#,,,,,,,,,,f,::###########
+#.,,,,,AAA,,,::###########
+#.,,,AA,,,,A,::###########
+#,.,A,,,,r,,A::###########
+#,f,A,,,,,,,A::#,,,#######
+#ff,A,,,G,m,,::#,,,#######
+#.,,A,m,,,mmm,:#::::,#####
+#,.,A,,mmammmm:##,:c,#####
+###,,A,mmmmmm,:###::,#####
+######,mmmm,,,::##::######
+#######,mm,,,:::::::######
+########,,,,,:##,,,#######
+############,,############

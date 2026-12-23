@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 3 — Le Café sans terrasse : 3. Le Café sans terrasse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Café sans terrasse ; 13 ; 15
+# sculptée (outils/sculpter.py) : galerie ; spirale, portique
+lieu: Quartier des Ombres volées — Le Café sans terrasse
+theme midi
+teinte 100 94 91
+ambiance poussiere
+au_chargement qo_cafe_ev
+entree place_midi 24 8 gauche
+sortie 25 7 omb_place_midi cafe
+sortie 25 8 omb_place_midi cafe
+pnj simeon P_HOMME 13 6 bas parler qo_simeon
+panneau 18 8 qo_table_vide
+coffre qo_c_cafe 7 10 qo_coffre Limonade bien fraîche
+
+== grille
+##########################
+#mmmmmmmmm#}mmmmmmmrmmmmm#
+#mlmmmlmmmmmmmmmmmmmmmmmm#
+#mmmmm##mmmmmmmmmm##mmmmm#
+#mmmmm#}mmmmamm}}m}mmmmmm#
+#mWmmmmmm#mmmmmmmmmmlmm###
+#mm#mmm###mmmmmamammmmmm##
+#mmm}mm###mammmmmmmmmmmmmm
+#mlmmml###mmmammmm}mmmmmmm
+#mmmmmmmmmlmmmammmmmmamm##
+#mmm}mmcmlmmammmmm}}mmmmm#
+#mmmmmmmmlmmmmlmmmmmmmmmr#
+#mmmm}mmmmlmmmmmmmmmmm}mA#
+#mmm#mmmmmmmmammmmammm##m#
+#mmmmmrmmmmmmmmlmmmmmmmmm#
+##########################

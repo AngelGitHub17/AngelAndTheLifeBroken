@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 3 — La Rue des cent lampes : 9. La Rue des cent lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Rue des cent lampes ; 15 ; 17
+# sculptée (outils/sculpter.py) : trefle ; verger, damier
+lieu: Quartier des Ombres volées — La Rue des cent lampes
+theme midi
+teinte 100 94 100
+ambiance poussiere
+au_chargement qo_lampes_ev
+entree cadran 15 16 haut
+sortie 14 17 omb_cadran rue_lampes
+sortie 15 17 omb_cadran rue_lampes
+entree ecole 1 9 droite
+sortie 0 8 omb_ecole rue_lampes
+sortie 0 9 omb_ecole rue_lampes
+entree infirmerie 28 9 gauche
+sortie 29 8 omb_infirmerie rue_lampes
+sortie 29 9 omb_infirmerie rue_lampes
+entree puits_clair 15 1 bas
+sortie 14 0 omb_puits_clair rue_lampes
+sortie 15 0 omb_puits_clair rue_lampes
+panneau 9 7 qo_lampe_1
+panneau 20 7 qo_lampe_99
+rencontre 10 12 qo_volets
+
+== grille
+##############,,##############
+##############,::f############
+############,,,::,.###########
+##############,::,,,f,,#######
+#########,,###,::,,,,,,,,#####
+######m,m,m,,#A::A,,A,,A,#####
+###m,m,m,,,m:::::,,,,,,,,#####
+###,m,m,,l,,::A,,A,,l,,A,##,##
+,,,,,m,m,,,m::,,,,,,,,,,,,,,,,
+,:::::::::::::A,,A,,A,,A::::::
+###,,m,m,m,m::,,,,,,,,,:::,,,#
+###,m,m,m,,,::,,,,,,,S,:###,,#
+###,,,,,,,,,::,,,a::::::######
+###,,,,,,,,,::,,,:::,,,,######
+#####,,,,,,,:::::::,,.,#######
+#########,,,,#::#,ra,r########
+##############::##############
+##############,,##############

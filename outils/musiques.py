@@ -341,6 +341,17 @@ def morceaux():
            | 5:6 7:2 1':8 | 7:4 6 5 4 | 6:4 1' 7 6 | 5:12 r:4 | 4:4 6 5 4 | 3:4 5 7,:8 | 2:4 3 2 7, | 1:12 r:4""", souple=.05, salle=(3.0, .45), niveau=.17)
     x.chant("celesta", 48, 0, tours=[0]).chant("violoncelle", 54, -1, tours=[1]).nappe("choeur", 26, 0).arpege("harpe", "0 . 2 . 1 . 2 .", 2, 32, 0, tours=[1]).basse("contrebasse", "0:16", 40)
     x.rythme(triangle="x...............").rythme(tours=[1], timbale="x.......x.......")
+    # Le Quartier des Ombres volées (v0.56) : une guitare trop polie, un accordéon qui n'ose pas s'arrêter ; il est toujours midi
+    x = m("midi", 100, 62, "mixolydien", "I I VII I IV I v I I VII IV I ii IV VII I",
+          """3:2 5 5 6 5:4 3 | 1:4 3:2 1 5,:8 | 7,:2 2 2 4 2:4 7, | 1:12 r:4 | 4:2 6 6 1' 6:4 4 | 5:4 3:2 1 3:8 | 2:2 4 5 4 2:4 7, | 1:12 r:4
+           | 5:6 6:2 5:4 3 | 4:6 5:2 4:4 2 | 6:4 1':2 6 4:8 | 5:12 r:4 | 2:4 4 6 5 | 4:6 3:2 1:8 | 2:4 1:2 7, 2:8 | 1:12 r:4""", souple=.05, salle=(1.2, .2), niveau=.17)
+    x.chant("guitare", 60, 0, tours=[0]).chant("accordeon", 48, 0, tours=[1]).arpege("guitare", "0 2 1 2", 2, 34, 0).basse("bassepizz", "0:6 2:4 0:6", 50)
+    x.rythme(castagnettes="x..x..x.....x.x.").rythme(tours=[1], tambourin="x..x..x...x..x..")
+    # Les ombres (v0.56) : la même mélodie, à voix basse, et enfin le soir
+    x = m("ombres", 70, 62, "lydien", "I iii vi II I iii ii V vi iii IV I ii II V I",
+          """3:6 5:2 5:8 | 7:4 5 3:8 | 6:6 5:2 3:4 1 | 4:12 r:4 | 3:6 5:2 1':8 | 7:4 6 5:8 | 4:4 3 2 6, | 5,:12 r:4
+           | 1':6 7:2 6:8 | 5:4 7 5:8 | 6:4 5 4 3 | 3:12 r:4 | 2:4 4 6:8 | 4:4 3 2:8 | 5:4 4 2 7, | 1:12 r:4""", souple=.07, salle=(2.8, .42), niveau=.17)
+    x.chant("vibraphone", 54, 0, tours=[0]).chant("clarinette", 48, -1, tours=[1]).nappe("cordes", 26, 0).arpege("harpe", "0 2 3 4", 4, 32, 0, tours=[1]).basse("contrebasse", "0:16", 40).rythme(balai="....x.......x...")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

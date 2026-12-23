@@ -1,0 +1,50 @@
+# Chapitre 5 — Monde 3 — Le Refuge des ombres : 17. Le Refuge des ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Refuge des ombres ; 16 ; 21
+# sculptée (outils/sculpter.py) : spirale ; haies, étang
+lieu: Quartier des Ombres volées — Le Refuge des ombres
+theme midi
+teinte 99 94 100
+ambiance poussiere
+au_chargement qo_refuge_ev
+entree talons 16 20 haut
+sortie 15 21 omb_talons refuge
+sortie 16 21 omb_talons refuge
+entree theatre 1 11 droite
+sortie 0 10 omb_theatre refuge
+sortie 0 11 omb_theatre refuge
+entree jumelle_2 16 1 bas
+sortie 15 0 omb_jumelle_2 refuge
+sortie 16 0 omb_jumelle_2 refuge
+si qo_ombre_parle tuile 15 1 :
+si qo_ombre_parle tuile 15 2 :
+si qo_ombre_parle tuile 16 1 :
+si qo_ombre_parle tuile 16 2 :
+pnj o_petite P_OMBRE 12 9 droite parler qo_o_petite
+pnj o_grande P_OMBRE 19 8 bas parler qo_o_grande
+pnj o_chat P_OMBRE 22 14 gauche parler qo_o_chat
+panneau 9 13 qo_nid
+
+== grille
+###############,,###############
+################################
+#############f,##,,#############
+############,,,::,,#############
+########,,,,,,,::,.a,###########
+######,,.,,,a,,,,,,,,,,####,####
+#####,,,,,,,######,,,aa,###a,###
+####,a,,,#########,,,,,#####a,##
+###,,,a,###,,,,,,,,,,,######aa##
+###,.,,###.,,,,,,,,,,########a,#
+,,,,,.,###,,,,,,,,,##########a,#
+,::::::##,aaaaaaaa,###,######,,#
+###,,,:#,,,,,,,#,,,##,,,,,##,,,#
+##,,,,:a,r,aaaa#,S,,,,,,,###,,##
+###,,,:::::::::,,,,,,,,,###.,,##
+###,f,,a,,##aa:::a,,,,,,##,,,###
+###,,,,,,,##,,,,:,#####,,f,,####
+###,,,,aaaaaaaa,:a####,...,#####
+####,,,,,,,,,,,,:,,,,,,,,#######
+####,,a,,,,,,#,,:,,,,,,#########
+###############,:###############
+###############,,###############

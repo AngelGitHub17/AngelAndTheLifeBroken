@@ -64,6 +64,7 @@ int pose_animee(bool bouge, int temps, int phase, int vue);
 #define PERSO_EMPLACEMENTS 16
 
 void persos_debut(void);
+void persos_ombre(bool avec);              // v0.56 : les suivants auront une ombre, ou non
 void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pieds_y,
                    bool miroir);
 // Soulève le dernier personnage ajouté (saut) : son ombre reste au sol.

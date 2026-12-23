@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 3 — Les Toits de tuiles : 22. Les Toits de tuiles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Les Toits de tuiles ; 15 ; 19
+# sculptée (outils/sculpter.py) : anneau ; verger, étang
+lieu: Quartier des Ombres volées — Les Toits de tuiles
+theme midi
+teinte 100 96 100
+ambiance poussiere
+au_chargement qo_toits_ev
+entree infirmerie 15 18 haut
+sortie 14 19 omb_infirmerie toits
+sortie 15 19 omb_infirmerie toits
+entree terrasse_lazare 15 1 bas
+sortie 14 0 omb_terrasse_lazare toits
+sortie 15 0 omb_terrasse_lazare toits
+si provoc_qopv tuile 14 1 =
+si provoc_qopv tuile 14 2 =
+si provoc_qopv tuile 15 1 =
+si provoc_qopv tuile 15 2 =
+provoc qopv 15 7 qo_qopv_ev qo_qopv_fini
+rencontre 21 12 qo_parasols
+panneau 9 9 qo_corde
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~,~~~~~~~~~~~
+~~~~~~~~~~r,,,~~,,f,.,~~~~~~~~
+~~~~~,,,,ra,,,::,,,...,,,~~~~~
+~~~~,,,,r,,,,,::,.,,,,,,,,~~~~
+~~~,.,,,,a,A.r,,,,,,,,,,,,,~~~
+~~~,..,,,,,,~~,,,~~,a,,,,,,,~~
+~~,,.,,,,,,~~~,v,~~~~A,,,,,,~~
+~~,,f.,,,,,~~~,,,~~~~,,,,,.,~~
+~~,.,,,a,n,~,,,.f,~~~~,,,,,,~~
+~~,,,aa,,,,~,,,,,,~~~~,,,,,,~~
+~~,,a,,~~~~~~~,,A~~~,,,,,A,,~~
+~~,aa,~~~~~~~~~,,~~~,,,,,,,,~~
+~~,a,~~~~~~~~~~,A~~A,,,,,A,~~~
+~~~aa,~~~~~,,,:,,,,,,,,,,,,~~~
+~~~~a,,~~~,,,,:,A,,A,,A,,A~~~~
+~~~~~~a,,,aa,,:,,,,,,,,,~~~~~~
+~~~~~~~~aa,,,,:,,,,,,~~~~~~~~~
+~~~~~~~~,,,,~~==~~r~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

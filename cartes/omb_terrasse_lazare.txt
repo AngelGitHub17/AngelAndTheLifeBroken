@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 3 — La Terrasse de Lazare : 23. La Terrasse de Lazare
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Terrasse de Lazare ; 13 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; éboulis, bassin
+lieu: Quartier des Ombres volées — La Terrasse de Lazare
+theme midi
+teinte 100 100 100
+ambiance poussiere
+au_chargement qo_terrasse_ev
+entree toits 13 16 haut
+sortie 12 17 omb_toits terrasse_lazare
+sortie 13 17 omb_toits terrasse_lazare
+entree jumelle_3 13 1 bas
+sortie 12 0 omb_jumelle_3 terrasse_lazare
+sortie 13 0 omb_jumelle_3 terrasse_lazare
+pnj lazare P_ENFANT 13 8 bas parler qo_lazare_2
+panneau 17 8 qo_lampes_lazare
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~f.,,,,,,,~~==~~~~~~~~~~~~
+~,,,,r.,,,~~==~~~~~~~~~~~~
+~~~,,,,r,,~~,::~~~~~~~~~~~
+~,,,,,,,r,r,,::,.,..,,,,,~
+~.,,.,,,,,.,,::,..,,,,,,,~
+~,r,,,,,,,,r,::.f,,,,,,,.~
+~~~~~~~~~~~,,::,,,,r,,,,,~
+~a,,,,,,f,,,,::r,l,,r,,,,~
+~.,,,,,f.,,,,::r,,,,A,,,,~
+~~~,,,,,,,,,,::,,,,,,,,,,~
+~A,,,,,,S,::,::.,r,~~~,,,~
+~a,,,,,,,,:::::,,,,~~~~,,~
+~,,,,,.,,,,,::a,,~~~~~~~,~
+~~~~~~~,,,,,::,~~,~~~~~,,~
+~,aaa,,,,,,,::,.a,,~~~,,,~
+~,,,,,a,.,~~:::,ar,,,,,,,~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

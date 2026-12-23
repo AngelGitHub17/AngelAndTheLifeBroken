@@ -34,7 +34,7 @@ const char *perso_nom(Personnage p)
     static const char *const N[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior", "Elior",
         "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant", "Chaos", "Léo", "Elior", "Habitante",
-        "Habitant", "Ancien", "Ancienne", "Enfant", "Elior", "Karia" };
+        "Habitant", "Ancien", "Ancienne", "Enfant", "Elior", "Karia", "Ombre" };
     return (p >= 0 && p < PERSO_NB) ? N[p] : "?";
 }
 

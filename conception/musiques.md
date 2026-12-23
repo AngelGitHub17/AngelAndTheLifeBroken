@@ -1,8 +1,10 @@
-# Musiques et bruitages (v0.55)
+# Musiques et bruitages (v0.56)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 39 musiques
+## 41 musiques
+- **Quartier de Midi** (v0.56) : une guitare trop polie et un accordéon qui n'ose pas s'arrêter.
+- **Les ombres** (v0.56) : la même idée, à voix basse, et enfin le soir.
 - **Prison des âmes** (v0.55) : un célesta compte les pas, et un violoncelle répond de l'autre côté du mur.
 - **Cité des Balances** (v0.54) : une petite marche très sérieuse, qui boite un peu, comme la ville.
 - **Les procès** (v0.54) : ça monte, ça insiste, et ça attend la réponse.

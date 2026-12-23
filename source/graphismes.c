@@ -397,6 +397,9 @@ void persos_debut(void)
     nb_dessins = 0;
 }
 
+static bool avec_ombre = true;
+void persos_ombre(bool avec) { avec_ombre = avec; }
+
 void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pieds_y,
                    bool miroir)
 {
@@ -410,7 +413,7 @@ void perso_ajouter(int emplacement, Personnage p, int image, int pieds_x, int pi
     d->x = pieds_x - 16; // le personnage est centré dans le sprite 32x64
     d->y = pieds_y - 63; // ses pieds sont sur la dernière ligne
     d->miroir = miroir;
-    d->ombre_x = pieds_x - 8;
+    d->ombre_x = avec_ombre ? pieds_x - 8 : -64;
     d->ombre_y = pieds_y - 4;
     if (vram_perso[emplacement] != (int)p || vram_image[emplacement] != image) {
         vram_perso[emplacement] = p;

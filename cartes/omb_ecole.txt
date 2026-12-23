@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 3 — La Petite École : 10. La Petite École
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Petite École ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; bosquet
+lieu: Quartier des Ombres volées — La Petite École
+theme midi
+teinte 100 95 96
+ambiance poussiere
+au_chargement qo_ecole_ev
+entree rue_lampes 22 8 gauche
+sortie 23 7 omb_rue_lampes ecole
+sortie 23 8 omb_rue_lampes ecole
+pnj zenobie2 P_HABITANTE 12 6 bas parler qo_zenobie
+panneau 16 7 qo_cahiers
+
+== grille
+########################
+#mmmmm############mmmmm#
+#mmmmm############mmmmm#
+#mmmmA############mm##m#
+#mmmAm###mmm######mm}#m#
+#mmAma###m}mmm####mmmm##
+#mAmAmAmammmmmmmmmmmmm##
+#mmamamammmmmmmm}mmmmmmm
+#mAmmmmmmmmmmmmmmmmmmmmm
+#mmmmm}m}mmmmmm}mmmmmm##
+#rmmmmmmmm}mmmmmmmmm}###
+#lmmm}m##mmm}mm###m###m#
+#mmm##m####mmmm###mmmmm#
+#lmmmm######mmm###mmmmm#
+#mmmmm######m}m###mmmmm#
+########################

@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 3 — La Grande Jumelle : 24. La Grande Jumelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Grande Jumelle ; 8 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Quartier des Ombres volées — La Grande Jumelle
+theme midi
+teinte 92 98 100
+ambiance poussiere
+au_chargement qo_jumelle_3_ev
+entree terrasse_lazare 4 18 haut
+sortie 3 19 omb_terrasse_lazare jumelle_3
+sortie 4 19 omb_terrasse_lazare jumelle_3
+entree beffroi 4 1 bas
+sortie 3 0 omb_beffroi jumelle_3
+sortie 4 0 omb_beffroi jumelle_3
+si jumelle_qo3 tuile 3 1 m
+si jumelle_qo3 tuile 3 2 m
+si jumelle_qo3 tuile 4 1 m
+si jumelle_qo3 tuile 4 2 m
+si jumelle_qo3 tuile 3 1 m
+si jumelle_qo3 tuile 3 2 m
+si jumelle_qo3 tuile 4 1 m
+si jumelle_qo3 tuile 4 2 m
+jumelle qo3 12 18 qo_deux_3_ev
+
+== grille
+###mm############
+#################
+#Pm##mmm#mmmmmmm#
+#mmmmmmm#mmmmmmm#
+#mmmmrrr#rmmmmmm#
+#mmmmmmr#rrrrmmm#
+#mmmmmrr#mmmmmmm#
+#mmmmmmr#mmmmmmm#
+#mmmmmmr#mmmmmmm#
+#rrrmmmm#mmmmmmm#
+#mmmmmmm#mmmmmmr#
+#mmmmmmm#rrmmmmr#
+#mmmmmrm#mrmmmmm#
+#mmmmmrm#mrmrrmm#
+#mmmrmmm#mrCmmmm#
+#mmmrmmm#mmmmmmm#
+#mmmmmrr#mrmmmmm#
+#mmmmmmm#mrmmmmm#
+###mm#######m####
+###mm############

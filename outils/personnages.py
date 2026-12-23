@@ -825,6 +825,10 @@ PERSOS = [
          peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(26, 30, 56), reflet=(70, 104, 210),
          longueur="epaules", ondule=True, yeux=(36, 150, 255), bagues=ARGENT, pendentif=(196, 204, 220), haut=(22, 22, 30), chemise=(26, 26, 36),
          manteau=(18, 18, 28), manteau_bord=(50, 78, 170), pantalon=(26, 26, 36), chaussures=(20, 20, 26)),
+    # v0.56 : une ombre (PROPOSITION) : celles du Quartier des Ombres volées, et l'ombre jumelle
+    dict(nom="Ombre", info="1,75 m · une ombre*", taille_px=taille_px(1.75),
+         peau=(52, 38, 84), peau_ombre=(38, 26, 66), cheveux=(30, 20, 54), reflet=(84, 60, 134), style="decoiffe",
+         yeux=(214, 176, 255), haut=(36, 24, 62), ceinture=(66, 46, 108), pantalon=(28, 18, 50), chaussures=(22, 14, 42)),
 ]
 
 

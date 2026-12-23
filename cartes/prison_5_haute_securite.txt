@@ -20,6 +20,8 @@ si_pas nox_evade declencheur 6 12 nox_evasion
 panneau 3 1 prison_torche_2
 panneau 2 3 haute_securite_pilier
 panneau 17 10 haute_securite_pilier
+si pa_arrivee_vue si_pas pa_effigie_vaincue tuile 9 4 B # c5p
+si pa_arrivee_vue si_pas pa_effigie_vaincue tuile 10 4 B # c5p
 
 == grille
 ####################

@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 3 — La Cour du cadran : 8. La Cour du cadran
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: La Cour du cadran ; 14 ; 19
+# sculptée (outils/sculpter.py) : lac ; bassin, ruines
+lieu: Quartier des Ombres volées — La Cour du cadran
+theme midi
+teinte 90 100 100
+ambiance poussiere
+au_chargement qo_cadran_ev
+entree place_midi 14 18 haut
+sortie 13 19 omb_place_midi cadran
+sortie 14 19 omb_place_midi cadran
+entree rue_lampes 14 1 bas
+sortie 13 0 omb_rue_lampes cadran
+sortie 14 0 omb_rue_lampes cadran
+si qo_innocent tuile 13 1 =
+si qo_innocent tuile 13 2 =
+si qo_innocent tuile 14 1 =
+si qo_innocent tuile 14 2 =
+pnj helio P_HOMME 17 7 gauche parler qo_helio
+pnj zenobie P_HABITANTE 9 10 droite parler qo_foule
+pnj rosalba2 P_HABITANTE 19 12 gauche parler qo_foule_2
+examiner 14 8 qo_barre_helio_ev
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~,~~~~,,~~~~~~~~~~~
+~~~~~~~~,r,,,~~,.,,,~~~~~~~~
+~~~~~~~,a,,,,::,.rrrr~~~~~~~
+~~~~~~~a,,,,,::,.,,,,,~~~~~~
+~~~~~~.,A,,,,,,:r,,,,,,,~~~~
+~~~~~aA,,,,,~~~:,,,,n,,,r~~~
+~~~~,.,,,~~~~,,:,,,,,,,,r,~~
+~~~,,,,,,~~~~,Z:,,,,,,,,r,,~
+~~~a,,,,,,,~~,,:rrr,,rrr,,,~
+~~~,,,a,,,,~~~:::,,,,,,,,,,~
+~~~,,,,,,,,~~~~~:,,,,,,.,,,~
+~~~,,,,~~~,~~~~~:,,,,.,,,,,~
+~~~,,,~~~~~,,,,,:,,,,,.,,,~~
+~~~~,~~~~~~~,.,,:,,,,,,,,a~~
+~~~~~,~~~~~,,,:::,,,,,,Ar~~~
+~~~~~~,~~~,,,,:,,,,,,,~~~~~~
+~~~~~~~~~,,~~==~,,.,~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

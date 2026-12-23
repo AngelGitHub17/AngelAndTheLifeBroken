@@ -39,7 +39,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_CIEL,                       // v0.52 : chapitre 4, la montée vers la Forge des Étoiles
        THEME_FORGE,                      // v0.53 : chapitre 4, la Forge des Étoiles
        THEME_BALANCE,                    // v0.54 : chapitre 5, monde 1, la Cité des Balances
-       THEME_AMES };                     // v0.55 : chapitre 5, monde 2, la Prison des âmes
+       THEME_AMES,                       // v0.55 : chapitre 5, monde 2, la Prison des âmes
+       THEME_MIDI };                     // v0.56 : chapitre 5, monde 3, le Quartier des Ombres volées
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -165,6 +166,9 @@ typedef struct {
     //   « P » : un sol muet, la lanterne n'y marche pas. Drapeau epoques_ID : tout reste ouvert.
     //   Les personnages dont le nom commence par « ec_ » ne se voient que ce jour-là.
     char epoques_id[16];
+    // v0.56 : le Quartier des Ombres volées — jumelle ID X Y EVENEMENT : une ombre part de X Y et fait les mêmes pas que
+    //   le chef, mais en miroir (gauche et droite échangées). Lui sur « P », elle sur « C » : drapeau jumelle_ID + événement.
+    char jumelle_id[16], jumelle_evenement[NOM_MAX]; int jumelle_x, jumelle_y;
     // v0.48 : Monts des Bambous — une flamme à porter sous la pluie
     //   flamme ID PAS EVENEMENT : la flamme tient PAS cases (pas de perte sur « m », à l'abri) ; quand toutes
     //                             les lanternes brûlent, drapeau flamme_ID + événement

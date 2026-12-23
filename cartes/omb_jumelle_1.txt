@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 3 — Les Jumelles, premier palier : 14. Les Jumelles, premier palier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Les Jumelles, premier palier ; 8 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Quartier des Ombres volées — Les Jumelles, premier palier
+theme midi
+teinte 100 98 97
+ambiance poussiere
+au_chargement qo_jumelle_1_ev
+entree dessous 4 18 haut
+sortie 3 19 omb_dessous jumelle_1
+sortie 4 19 omb_dessous jumelle_1
+entree talons 4 1 bas
+sortie 3 0 omb_talons jumelle_1
+sortie 4 0 omb_talons jumelle_1
+si jumelle_qo1 tuile 3 1 m
+si jumelle_qo1 tuile 3 2 m
+si jumelle_qo1 tuile 4 1 m
+si jumelle_qo1 tuile 4 2 m
+si jumelle_qo1 tuile 3 1 m
+si jumelle_qo1 tuile 3 2 m
+si jumelle_qo1 tuile 4 1 m
+si jumelle_qo1 tuile 4 2 m
+jumelle qo1 12 18 qo_deux_1_ev
+
+== grille
+###mm############
+#################
+#mm##mrr#mmmmmmm#
+#mmmmmmm#rmmmmmm#
+#mmmmmrr#rmmmmmm#
+#mmmPmmm#rmmmmmm#
+#mmmmmrr#mmmmmmm#
+#rmmmmmm#mmmmmmm#
+#rmmmmmm#mmmmmmm#
+#rmmmmmr#rmmmmmm#
+#mmmmrmr#rmmmmmm#
+#mmmmrmm#rrmmmmm#
+#mmmmmmm#rmmmmmm#
+#mmmmmmm#rmmmmmm#
+#mmmmmmm#mmCmmmr#
+#mmmmmmr#mmmmmmr#
+#mmmmmmm#mmmrmmm#
+#mmmmmmm#rmmmmmm#
+###mm#######m####
+###mm############

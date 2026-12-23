@@ -62,6 +62,7 @@ RETOUCHES = {
     "Ancienne": dict(tenue="detenu", visage="doux", coiffure="attache", epaules=20),
     "Enfant": dict(tenue="detenu", visage="doux", coiffure="decoiffe", epaules=24),
     "Karia": dict(tenue="nox", visage="mature", coiffure="milong", regard="froid"),
+    "Ombre": dict(tenue="detenu", visage="doux", coiffure="decoiffe"),
     "Chaos": dict(tenue="nox", visage="mature", coiffure="epaules", regard="froid", sourire_neutre=True),
 }
 

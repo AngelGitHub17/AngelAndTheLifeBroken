@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 3 — Le Marché aux parasols : 7. Le Marché aux parasols
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Marché aux parasols ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; jardin, place ronde
+lieu: Quartier des Ombres volées — Le Marché aux parasols
+theme midi
+teinte 92 95 100
+ambiance poussiere
+au_chargement qo_marche_ev
+entree lavoir 15 18 haut
+sortie 14 19 omb_lavoir marche_parasols
+sortie 15 19 omb_lavoir marche_parasols
+panneau 11 8 qo_parasol_1
+panneau 19 8 qo_oranges
+coffre qo_c_marche 22 13 qo_coffre Limonade bien fraîche
+rencontre 9 13 qo_parasols
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~.,,~~~,af~~~,af~~~~~~
+~~~~,,,,,,~~~,,,faf,.,faf,~~~~
+~~~~~~~,.,~{,a,,,,,,,,,,,,r~~~
+~~~~,{,,,.f,,,,,,,f,W,,,,,,~~~
+~~~a,,.,.,,{,,,,,,,,,,,,,,,{~~
+~~~,,,,,,f,,,,,,fa,,,,faf,..,~
+~~~a,,,{,,,G,,,,af,{,,afa,,,~~
+~~~~,,,,,,,,,mm:,,,,,,,,,,,~~~
+~~~~,,,.,,,mmmm:,,,.,,,,,,,~~~
+~~~~,,,,,,mmmmm:m,,,,.,,,,,~~~
+~~~,,,,,,,,mmam:mm,,r,,,,,~~~~
+~~~,,,,,,,,mmmm:m,,,,,c,,,~~~~
+~~~,,,r,,,,mmmm:,,,{,,,,,,~~~~
+~~~~aA,,Aa,,mmm:,,,.,{.,~,,~~~
+~~~~,,a,,,A,,,,:,,,,.,.{~a~~~~
+~~~~~,a,,,,A,,,:,,,,,,,,~~~~~~
+~~~~~~~aa,,A~~,:,,,,,,{~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

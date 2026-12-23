@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 3 — Le Théâtre d'ombres : 18. Le Théâtre d'ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_omb.py.
+# piece: Le Théâtre d'ombres ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; ruines, bosquet
+lieu: Quartier des Ombres volées — Le Théâtre d'ombres
+theme midi
+teinte 100 94 99
+ambiance poussiere
+au_chargement qo_theatre_ev
+entree refuge 26 9 gauche
+sortie 27 8 omb_refuge theatre
+sortie 27 9 omb_refuge theatre
+si_pas qo_ombre_parle pnj o_lazare P_OMBRE 16 7 gauche parler qo_o_lazare
+examiner 13 7 qo_barre_ombre_ev
+
+== grille
+############################
+############mmmm############
+############mmmm############
+##########mmmmllmm##########
+#######mmmmmmmmmmmmmm#######
+######mmmmmmmmmmmmmmmm######
+#####mAmAmmmmmmmmmmmmmm##m##
+####mamammmmmZmmmmmmmmmmmm##
+#lmmAmAmAmmmmmmmmmmmmmmmmmmm
+#rmmmamAmAmrrrmrrrrmmmmmmmmm
+####mmmmAmmrmmmmmmmrmmmlmmm#
+#####AmAmmmrmmmWmmmrmmm##m##
+######Amammrmmmmmmmrmm######
+#######mmmmmrrrmmrrrm#######
+##########Ammmmmmm##########
+############Ammm############
+############mmmm############
+############################

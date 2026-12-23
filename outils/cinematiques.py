@@ -4627,6 +4627,94 @@ CINEMATIQUES += [
 ]
 
 
+def ville_blanche(sc, rnd, y0, soir=False):
+    """Des maisons de chaux, sur la pente, au bord de la mer."""
+    t = sc.t; O = (120, 84, 70) if not soir else (70, 44, 84)
+    B = [(255, 252, 242), (250, 240, 222), (244, 232, 214)] if not soir else [(232, 178, 158), (214, 156, 156), (196, 138, 152)]
+    for rang in range(4):
+        for k in range(9):
+            x = -8 + k * 32 + (rang % 2) * 15 + rnd.uniform(-4, 4); y = y0 + rang * 17; w, h = rnd.uniform(11, 16), rnd.uniform(18, 28); c = rnd.choice(B)
+            t.forme([(x - w, y + 14), (x - w, y - h), (x + w, y - h), (x + w, y + 14)], c, contour=O, ep=.8); t.forme([(x - w - 1.5, y - h), (x - w - 1.5, y - h - 3), (x + w + 1.5, y - h - 3), (x + w + 1.5, y - h)], (214, 128, 90) if not soir else (150, 78, 92), contour=O, ep=.7)
+            if soir: t.forme([(x + w * .35, y + 14), (x + w * .35, y - h), (x + w, y - h), (x + w, y + 14)], (112, 74, 128), contour=None, opacite=.55)
+            for q in (-.5, .45):
+                v = [(x + w * q - 2.4, y - h + 13), (x + w * q - 2.4, y - h + 6), (x + w * q + 2.4, y - h + 6), (x + w * q + 2.4, y - h + 13)]
+                if soir and rnd.random() < .6: sc.marquer_lueur(t.forme(v, (255, 214, 120), contour=O, ep=.5))
+                else: t.forme(v, (86, 150, 178) if not soir else (70, 74, 120), contour=O, ep=.5)
+            t.forme([(x - 2.6, y + 14), (x - 2.6, y + 3), (x + 2.6, y + 3), (x + 2.6, y + 14)], (70, 120, 150) if not soir else (60, 50, 96), contour=O, ep=.5)
+
+
+def omb_vue():
+    """Chapitre 5, monde 3 : un quartier où il est toujours midi (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(921)
+    degrade(sc, (120, 200, 236), (255, 250, 224)); t.lueur(ellipse_pts(128, 42, 60, 60, 30), (90, 80, 50), 50, 1.2)
+    for k in range(24): a = k * math.pi / 12; t.forme([(128, 42), (128 + 240 * math.cos(a - .045), 42 + 240 * math.sin(a - .045)), (128 + 240 * math.cos(a + .045), 42 + 240 * math.sin(a + .045))], (255, 255, 240), contour=None, opacite=.28)
+    ville_blanche(sc, rnd, 108)
+    T, O = (92, 140, 160), (40, 70, 90)                                                 # la lampe, sur son beffroi
+    t.forme([(114, 112), (117, 66), (139, 66), (142, 112)], (250, 240, 222), contour=(120, 84, 70), ep=1.1); t.forme([(106, 68), (108, 62), (148, 62), (150, 68)], T, contour=O, ep=1.1)
+    v = lisse([(110, 62), (106, 42), (116, 24), (128, 20), (140, 24), (150, 42), (146, 62)], 8); t.lueur(v, (120, 100, 50), 26, 1.4); sc.marquer_lueur(t.forme(v, (255, 246, 190), contour=O, ep=1.3)); sc.marquer_lueur(t.forme(ellipse_pts(128, 44, 11, 14, 26), (255, 255, 250), contour=None))
+    for x in (117, 128, 139): t.trait([(x + (x - 128) * -.1, 23), (x, 62)], O, 1)
+    t.forme([(116, 24), (128, 12), (140, 24)], T, contour=O, ep=1.1)
+    t.forme([(-4, 176), (260, 176), (260, 206), (-4, 206)], (120, 208, 226), contour=None)
+    for _ in range(40): x, y = rnd.uniform(0, 256), rnd.uniform(178, 194); t.trait([(x, y), (x + rnd.uniform(4, 13), y)], (226, 250, 250), .9)
+    vignette(t, .1)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def omb_elina():
+    """Élina se met devant l'enfant (événement : DidiKaria ; mise en scène : PROPOSITION). On ne montre pas la blessure."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(922)
+    degrade(sc, (20, 8, 40), (70, 30, 96))
+    for k in range(3): t.forme(ellipse_pts(128, 62, 138 - k * 24, 86 - k * 18, 50), ((34, 14, 60), (18, 6, 34), (6, 2, 14))[k], contour=(130, 70, 200), ep=1.2)
+    for k in range(13):                                                                  # les dents
+        x = 30 + k * 16.4; u = (x - 128) / 100; y = -4 + 26 * u * u; h = 34 - 12 * abs(u); t.forme([(x - 7, y), (x + 1, y + h), (x + 8, y)], (226, 214, 240), contour=(90, 60, 130), ep=1)
+    for s in (-1, 1):
+        for k in range(3): a = lisse_ouvert([(128 + s * (124 - k * 22), 40 + k * 5), (128 + s * (92 - k * 17), 66 + k * 7), (128 + s * (72 - k * 12), 102 + k * 2)], 8); t.trait_effile(a, (150, 90, 220), 8, 1); t.trait_effile(a, (28, 10, 50), 5.5, .5)
+    sol = ellipse_pts(128, 190, 110, 26, 40); t.lueur(sol, (40, 90, 70), 30, 1); t.forme(sol, (62, 44, 92), contour=None)
+    L = ellipse_pts(124, 124, 56, 62, 36); t.lueur(L, (60, 130, 90), 34, 1.1)                                                    # sa lumière verte
+    buste_p(t, PERSO["Élina"], "inquiet", 128, 134)                                     # le dos à la Gueule, les bras autour de lui
+    VE, VO, PE = (42, 46, 84), (20, 20, 44), (250, 220, 204)
+    t.forme(lisse_ouvert([(98, 206), (101, 178), (128, 168), (155, 178), (158, 206)], 8), (226, 176, 70), contour=(90, 50, 30), ep=1.2)                  # l'enfant, de dos, contre elle
+    for q in (-1, 1): t.forme(ellipse_pts(128 + q * 19, 164, 4, 5.4, 14), PE, contour=(120, 70, 70), ep=.9)
+    t.forme([(109, 168), (106, 160), (110, 157), (105, 149), (112, 148), (110, 139), (118, 142), (120, 133), (127, 139), (134, 131), (136, 140), (146, 137), (144, 146), (152, 149), (146, 156), (150, 162), (146, 168), (142, 178), (136, 174), (131, 181), (126, 175), (119, 180), (116, 173), (111, 176)], (140, 84, 46), contour=(66, 36, 26), ep=1.3)
+    for (a, b) in (((116, 146), (121, 156)), ((127, 143), (128, 154)), ((139, 144), (135, 155)), ((114, 160), (120, 168)), ((142, 160), (137, 168))): t.trait([a, b], (196, 132, 78), 1.6)
+    for s in (-1, 1): capsule(t, (128 + s * 66, 204), (128 + s * 34, 184), 11, VE, VO, 1.2); capsule(t, (128 + s * 34, 184), (128 + s * 12, 186), 8, VE, VO, 1.2)
+    for s in (-1, 1):
+        for k in range(3): capsule(t, (128 + s * 9, 181 + k * 4.4), (128 - s * 3, 180 + k * 4.4 + (s > 0) * 1.6), 2.6, PE, (120, 70, 70), .8)
+    for _ in range(22): x, y = rnd.uniform(70, 186), rnd.uniform(90, 190); sc.marquer_lueur(t.forme(ellipse_pts(x, y, .9, .9, 8), (180, 255, 206), contour=None))
+    vignette(t, .45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def omb_soir():
+    """Le premier soir, et deux lapins sur un mur (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(923)
+    degrade(sc, (92, 62, 130), (255, 190, 130)); t.lueur(ellipse_pts(38, 92, 40, 40, 30), (120, 70, 30), 40, 1.2); sc.marquer_lueur(t.forme(ellipse_pts(38, 96, 17, 17, 30), (255, 236, 180), contour=None)); etoiles(t, 26, 46, 97)
+    ville_blanche(sc, rnd, 112, True)
+    t.forme([(-4, 158), (260, 158), (260, 206), (-4, 206)], (226, 164, 140), contour=(110, 64, 84), ep=1)
+    M = [(92, 160), (92, 40), (246, 34), (246, 160)]; t.forme(M, (255, 226, 194), contour=(130, 80, 86), ep=1.4); t.forme([(88, 41), (88, 35), (250, 28), (250, 35)], (190, 104, 92), contour=(110, 60, 70), ep=1.1)       # le grand mur
+    N = (74, 46, 96)
+    def lapin(x, y, k, s, oreille):
+        X = lambda a: x + s * a * k                                                                                                # noqa: E731
+        t.forme(lisse([(X(-20), y + 24 * k), (X(-17), y + 4 * k), (X(-4), y - 6 * k), (X(4), y - 14 * k), (X(14), y - 17 * k), (X(24), y - 9 * k), (X(22), y), (X(12), y + 4 * k), (X(12), y + 24 * k)], 8), N, contour=None)
+        t.forme(lisse([(X(5), y - 13 * k), (X(-2), y - 28 * k), (X(-2), y - (36 + oreille) * k), (X(4), y - 34 * k), (X(12), y - 15 * k)], 8), N, contour=None); t.forme(lisse([(X(11), y - 15 * k), (X(9), y - 30 * k), (X(13), y - 37 * k), (X(18), y - 28 * k), (X(18), y - 14 * k)], 8), N, contour=None)
+        t.forme(ellipse_pts(X(17), y - 10 * k, 1.5 * k, 1.8 * k, 12), (255, 226, 194), contour=None); t.forme(ellipse_pts(X(-20), y + 14 * k, 5 * k, 5 * k, 16), N, contour=None)
+    lapin(136, 104, 1.25, 1, 0); lapin(208, 104, 1.25, -1, 15)
+    def petit(x, h, c, ch, bras=0):                                                                                                 # les gens, et leurs ombres longues
+        t.forme([(x - 4, 192), (x + 5, 192), (x + 5 + h * 1.5, 200), (x - 2 + h * 1.5, 203)], (120, 70, 108), contour=None, opacite=.75)
+        t.forme(lisse_ouvert([(x - 6, 193), (x - 5, 193 - h * .62), (x, 193 - h * .7), (x + 5, 193 - h * .62), (x + 6, 193)], 7), c, contour=(56, 32, 60), ep=1); t.forme(ellipse_pts(x, 193 - h * .84, h * .15 + 1.6, h * .16 + 1.6, 18), ch, contour=(56, 32, 60), ep=1)
+        if bras: capsule(t, (x + 3, 193 - h * .55), (x + 11, 193 - h * .9), 2, c, (56, 32, 60), .8)
+    petit(112, 24, (232, 184, 76), (206, 128, 62), 1); petit(60, 36, (46, 48, 88), (240, 128, 168)); petit(74, 38, (46, 48, 88), (232, 232, 240)); petit(26, 37, (40, 40, 66), (34, 28, 44)); petit(92, 33, (46, 48, 88), (238, 130, 50))
+    vignette(t, .22)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("omb_vue", omb_vue, "Chapitre 5, monde 3 : le Quartier de Midi (PROPOSITION)"),
+    ("omb_elina", omb_elina, "Chapitre 5, monde 3 : Élina protège l'enfant (événement : DidiKaria)"),
+    ("omb_soir", omb_soir, "Chapitre 5, monde 3 : le premier soir (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:
