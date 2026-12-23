@@ -21,6 +21,7 @@
 #include "son.h"
 #include "recit.h"
 #include "melodie.h"
+#include "constel.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -133,6 +134,7 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char constel_id[NOM_MAX];        // v0.52
 static char melodie_id[NOM_MAX];        // v0.49
 static char recit_id[NOM_MAX];          // v0.46 : drapeau de l'histoire en cours de rangement
 
@@ -341,7 +343,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -385,6 +387,31 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_CIEL) {          // v0.52 : la montée vers la Forge des Étoiles
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_CI_BORD;
+            return variante(x, y, 3) ? T_CI_VIDE_1 : T_CI_VIDE_2;
+        }
+        case ',': return variante(x, y, 2) ? T_CI_SOL_1 : T_CI_SOL_2;
+        case '.': case 'f': return dalle ? T_CI_FLEURS_M : T_CI_FLEURS;
+        case ':': return T_CI_CHEMIN;
+        case '=': return pont_tuile(x, y, T_CI_PONT, T_CI_PONT_V, T_CI_PONT_LH, T_CI_PONT_LV);
+        case 'm': return T_CI_DALLE;
+        case 'I': return T_CI_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_CI_##n##_M : T_CI_##n
+        DEUX('A', ARBRE); DEUX('a', POUSSE); DEUX('r', ROCHE); DEUX('l', LAMPE); DEUX('{', CAISSE); DEUX('}', TABLE); DEUX('n', LUNETTE);
+        DEUX('G', SPHERE); DEUX('W', COUSSIN); DEUX('Z', PUPITRE); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_CI_MUR_DESSUS;
+            return x % 4 == 2 ? T_CI_MUR_2 : variante(x, y, 4) ? T_CI_MUR_1 : T_CI_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_LAME) {          // v0.51 : le Champ des Lames (chapitre 4, monde 8)
         bool dalle = sur_dalle(x, y);
         if (carte.egare_id[0] && c == 'a') {   // la plaine sans fin ne se ressemble jamais tout à fait
@@ -1618,7 +1645,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_LAME && strchr("~#*", ch) && ch)               // v0.51
+    if (carte.theme == THEME_CIEL && strchr("~#Z", ch) && ch)               // v0.52
+        c = ch == '~' ? COUL(22, 20, 48) : ch == '#' ? COUL(58, 80, 150) : COUL(255, 214, 110);
+    else if (carte.theme == THEME_LAME && strchr("~#*", ch) && ch)               // v0.51
         c = ch == '~' ? COUL(60, 62, 76) : ch == '#' ? COUL(110, 76, 50) : COUL(250, 240, 200);
     else if (carte.theme == THEME_RONCE && strchr("~#_$*&@^();+CP", ch) && ch)    // v0.50
         c = ch == '~' ? COUL(66, 34, 88) : ch == '#' ? COUL(150, 72, 84) : ch == '(' || ch == '_' || ch == '$' ? COUL(220, 50, 60) : ch == ')' || ch == '*' || ch == '&' ? COUL(240, 200, 60) : ch == ';' || ch == '@' || ch == '^' ? COUL(70, 120, 230)
@@ -2121,6 +2150,10 @@ static void dessiner_panneau(void)
         melodie_dessiner();
         return;
     }
+    if (constel_active()) {
+        constel_dessiner();
+        return;
+    }
     if (choix.actif) {
         dessiner_choix();
         return;
@@ -2308,6 +2341,14 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_CIEL) {   // v0.52 : plus une constellation brille, plus il fait clair
+        int n = drapeau("constel_lanterne") + drapeau("constel_cerfvolant") + drapeau("constel_cle") + drapeau("constel_livre") + drapeau("constel_epee");
+        if (drapeau("fo_eclipse_vaincue")) lumiere_carte(262, 250, 236);
+        else if (!strcmp(carte.nom, "astre_escalier_lune") || !strcmp(carte.nom, "astre_face_claire") || !strcmp(carte.nom, "astre_cratere") || !strcmp(carte.nom, "astre_jardin_poussiere"))
+            lumiere_carte(282, 282, 214);                                  // la lune : de la poussière d'argent
+        else if (!strcmp(carte.nom, "astre_face_cachee") || !strcmp(carte.nom, "astre_dernier_quartier")) lumiere_carte(176, 178, 168);
+        else if (!strcmp(carte.nom, "astre_pont_aurore")) lumiere_carte(206, 286, 236);
+        else lumiere_carte(204 + n * 9, 204 + n * 9, 244 + n * 2);
     } else if (carte.theme == THEME_LAME) {   // v0.51 : un matin de fer, puis la trêve, puis les étoiles
         if (!strcmp(carte.nom, "lame_escalier_etoiles") || !strcmp(carte.nom, "lame_seuil_forge")) lumiere_carte(168, 172, 236);
         else if (drapeau("lm_melee_vaincue")) lumiere_carte(256, 246, 226);
@@ -3786,7 +3827,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif() || melodie_active()) return;
+        if (choix.actif || recit_actif() || melodie_active() || constel_active()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -3973,6 +4014,11 @@ static void script_maj(void)
                     for (int x = 0; x < carte.w; x++)
                         for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) { changer_case(x, y, COL_BAS[k]); mini_case(x, y); }
             }
+        } else if (!strcmp(c, "constellation")) {
+            // constellation NOM (v0.52) : la retracer au stylet ; lève constel_NOM
+            snprintf(constel_id, sizeof(constel_id), "constel_%.20s", m[1]);
+            constel_lancer(m[1]);
+            return;
         } else if (!strcmp(c, "melodie")) {
             // melodie ID NOTES (v0.49) : écouter puis rejouer ; lève melodie_ID
             snprintf(melodie_id, sizeof(melodie_id), "melodie_%.20s", m[1]);
@@ -4206,6 +4252,17 @@ ResultatExplo exploration_maj(void)
     if (recit_actif()) {
         int res = dialogue_actif() ? 0 : recit_maj();
         if (res > 0) drapeau_lever(recit_id);
+        if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- une constellation à retracer (v0.52) ---
+    if (constel_active()) {
+        int res = dialogue_actif() ? 0 : constel_maj();
+        if (res > 0) drapeau_lever(constel_id);
         if (res) dessiner_panneau();
         script_maj();
         mettre_a_jour_camera();

@@ -1,0 +1,33 @@
+# Chapitre 4 — La montée — La Cuisine au clair de lune : 4. La Cuisine au clair de lune
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Cuisine au clair de lune ; 13 ; 15
+# sculptée (outils/sculpter.py) : losange ; bassin, portique
+lieu: Forge des Étoiles — La Cuisine au clair de lune
+theme ciel
+teinte 96 100 100
+ambiance poussiere
+au_chargement fo_cuisine_ev
+entree relais 1 8 droite
+sortie 0 7 astre_relais cuisine
+sortie 0 8 astre_relais cuisine
+pnj nadir P_HOMME 13 6 bas parler fo_nadir
+panneau 18 7 fo_menu
+coffre fo_c_cuisine 7 9 fo_coffre Biscuit de lune
+
+== grille
+##########################
+#mmmrAmmmmml#####mmmmmmmm#
+#mmmmmm##mmmm{m}mmmmmmmmr#
+#mmm##mm}mmm{mmmmmm###mmm#
+#mmr#{mmmmmmmmmmmmm###mmm#
+###m#mmmmmmmmmmm}mmmm#mmm#
+###mlm}mlmmrmmmmmmmm}m##m#
+mmmmmmmmmmlmmmmm{m}mmm}mm#
+mmmmmmmmmmmmmmmmmmmmlmmmm#
+###mnmmcmmm###mmmmmmmmmmm#
+##mmmmmmmm#####mmmmm##mmm#
+#mmmmmmmm######mmmm###mmm#
+#mmmlmmmmm#####m}mm###lmm#
+#mmmmmmmmmm###mmm{#mmmmmm#
+#mmmmmmmmmmmmmmm###mlllmm#
+##########################

@@ -122,6 +122,16 @@ def controles():
         for m in ls:
             if "combat" in m and m.index("combat") + 1 < len(m) and m[m.index("combat") + 1] not in groupes:
                 err.append("événement %s : combat inconnu %s" % (e, " ".join(m)))
+    # v0.52 : une constellation se trace d'un seul geste (au plus deux étoiles impaires, et le départ conseillé est l'une d'elles)
+    figures = {}
+    for nom, nb, pts, traits, dep in re.findall(r'\{ "(\w+)", "[^"]+", (\d+), \{(.*?)\},\s+"([A-P ]+)", \'(\w)\' \}', open("source/constel.c", encoding="utf-8").read(), re.S):
+        t = traits.split(); d = collections.Counter("".join(t)); imp = [c for c in d if d[c] % 2]; figures[nom] = 1
+        grp = {t[0][0]}
+        for _ in t: grp |= {c for a in t if set(a) & grp for c in a}
+        if len(imp) > 2 or imp and dep not in imp or len(set(map(frozenset, t))) != len(t) or grp != set(d) or len(d) != int(nb) or len(re.findall(r"\{ \d+, \d+", pts)) != int(nb): err.append("constellation %s : intraçable" % nom)
+    for e, ls in EVS.items():
+        for m in ls:
+            if m[0] == "constellation" and m[1] not in figures: err.append("constellation inconnue : " + m[1])
     err += ["%s %s en double : %s" % (k + (sorted(v),)) for k, v in ids.items() if len(v) > 1]
     for e, ls in EVS.items():
         if len(ls) > 96:
@@ -147,6 +157,7 @@ def jouer(depart, but, drapeaux=()):
             elif c == "choix": F.add(nom31("choix_" + m[1]))
             elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
             elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
+            elif c == "constellation": F.add(nom31("constel_" + m[1][:20]))
             elif c == "ranger": F.add(nom31("recit_" + m[1][:24]))
             elif c == "aller": places.add((m[1], m[2][:15]))
         return (len(F), len(places)) != n0
@@ -334,5 +345,8 @@ if __name__ == "__main__":
         ok = ok and ecl and not manque
         print("  %-11s %d/%d cartes, éclat %s%s" % (w, len(tot) - len(manque), len(tot), "obtenu" if ecl else "MANQUANT",
                                                     " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    # v0.52 : la montée vers la Forge des Étoiles
+    tot = {x for x in CARTES if x.startswith("astre_")}; manque = sorted(tot - c); fin = "fo_portes" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, portes de la Forge %s%s" % ("astre", len(tot) - len(manque), len(tot), "atteintes" if fin else "NON ATTEINTES", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

@@ -1,0 +1,48 @@
+# Chapitre 4 — La montée — La Mer de nuages : 11. La Mer de nuages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Mer de nuages ; 15 ; 19
+# sculptée (outils/sculpter.py) : spirale ; lampions, quinconce
+lieu: Forge des Étoiles — La Mer de nuages
+theme ciel
+teinte 100 93 93
+ambiance poussiere
+au_chargement fo_mer_ev
+entree quai_nuages 28 10 gauche
+sortie 29 9 astre_quai_nuages mer_nuages
+sortie 29 10 astre_quai_nuages mer_nuages
+entree phare 1 10 droite
+sortie 0 9 astre_phare mer_nuages
+sortie 0 10 astre_phare mer_nuages
+entree ciel_cerfvolant 15 1 bas
+sortie 14 0 astre_ciel_cerfvolant mer_nuages
+sortie 15 0 astre_ciel_cerfvolant mer_nuages
+si ombre_foom tuile 14 1 =
+si ombre_foom tuile 14 2 =
+si ombre_foom tuile 15 1 =
+si ombre_foom tuile 15 2 =
+ombre foom 15 8 fo_foom_ev fo_foom_fini
+rencontre 8 12 fo_lunules
+rencontre 22 12 fo_cometes
+panneau 21 7 fo_mouton
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,,::,,,,~~~~~~~~~~
+~~~~~~,,,,,,,,::,,,,.,~~~~~~~~
+~~~~~,r,a,r~~~~~~,,,,,,~~~~~~~
+~~~,,,,,,~~~~~~~~~~,,,,,~~~,~~
+~,,,r,a~~~a,,.,,,~~~,,,,,~~.,~
+~~,,,,~~~,,,,,,v,.~~,,,,a~~,,~
+,=,,a,~~a,r,,,,,,,,,a,,a,~~,,,
+,==:::~~,,,,::::::::,,,,a~~::,
+~~~,,:~,,,l,:l~~~~~:::::::::~~
+~~~,,::::::::,~~~~,f,,,,r,,~~~
+~~,,A,,,,,,,,,,,,,,.,,,,a,,,~~
+~~~,,,,l,,l,,l,,,,r,,~~a,,,~~~
+~~~~a,,,,,,,~~~~~~~~~~~,,,~~~~
+~~~~~~,,,,,,~~~~~~~~,a,,~~~~~~
+~~~~~~~~,,l,,l,,,,,,,,~~~~~~~~
+~~~~~~~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

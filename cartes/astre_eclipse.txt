@@ -1,0 +1,36 @@
+# Chapitre 4 — La montée — Le Cœur de l'éclipse : 33. Le Cœur de l'éclipse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Cœur de l'éclipse ; 15 ; 21
+# sculptée (outils/sculpter.py) : croissant ; jardin, place ronde
+lieu: Forge des Étoiles — Le Cœur de l'éclipse
+theme ciel
+teinte 92 100 93
+ambiance poussiere
+au_chargement fo_eclipse_ev
+entree vestibule 15 17 haut
+si_pas fo_eclipse_vaincue rencontre 15 9 fo_eclipse fo_apres_eclipse
+examiner 14 6 fo_soleil_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~a,a,,,,,,,m~~~~~~~~~~~
+~~~~~,,a,,.,,,f,,mmmmm~~~~~~~~
+~~~,,,,rr,,,,,,,mmmmmmm~~~~~~~
+~~,,~~~~~~~~~,,,mmmnmmmm~~~~~~
+~~~~~~~~~~~~~,l,mmmmmmm,,~~~~~
+~~~~~~~~~~~~~,,,,mmmmm,,f,.~~~
+~~~~~~~~~~~~~~,,,,mmm,,..,,a~~
+~~~~~~~~~~~~~~,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~,,,,afa,,,afa,,~
+~~~~~~~~~~~~~~,,,,faf,,,faf,a~
+~~~~~~~~~~~~~~~,,,,,,,,,,,,,a~
+~~~~~~~~~~~~~~~::::,,,G,,,A,,~
+~~~~~~~~~~~~~~~::,,,,,,,,,,,~~
+~~~~~~~~~~~~~~~::,faf,,,faf,~~
+~~~~~~~~~~~~~~,::,afa,r,afa~~~
+~~~~~~~~~~~~~,,::,,,,,r,,,~~~~
+~~~~~~~~,ar,,,,,,,aA,,,~~~~~~~
+~~~~~,,,,~~,,,,,,,,,~~~~~~~~~~
+~~~~~~~~~~~~~,,,,.~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

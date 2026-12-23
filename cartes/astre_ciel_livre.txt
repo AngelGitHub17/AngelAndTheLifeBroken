@@ -1,0 +1,31 @@
+# Chapitre 4 — La montée — Le Ciel du Grand Livre : 25. Le Ciel du Grand Livre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Ciel du Grand Livre ; 12 ; 15
+# sculptée (outils/sculpter.py) : lac ; haies, place ronde
+lieu: Forge des Étoiles — Le Ciel du Grand Livre
+theme ciel
+teinte 100 98 100
+ambiance poussiere
+au_chargement fo_livre_ev
+entree archives 12 14 haut
+sortie 11 15 astre_archives ciel_livre
+sortie 12 15 astre_archives ciel_livre
+examiner 12 6 fo_fig_livre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,r,.a,,.~~~~~~~
+~~~~~~,,,,,r,,,,,,,~~~~~
+~~~~~,,.,A,.,,,,,mmm,~~~
+~~~,,,,,,,,,,,,,mmmmm~~~
+~,,a,,aaaaa,,,,mmmmmmm~~
+~,,,,,,,,,,,Z,,mmmlmmm~~
+~,,aaaaaa~~:,,~~~mmmmm~~
+~,,,,,,,,~~:,~~~~mmmm,~~
+~,,a,,aaaaa:a~~~~mmm,~~~
+~,,,,,,,,,,:,~~~,,,,~~~~
+~~,aaaaaaaa:,a,,,,,,~~~~
+~~~,,,,,,,,::,,,,,,~~~~~
+~~~~~~,,A,,,:,,,,,~~~~~~
+~~~~~~~~~~~==~~a~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

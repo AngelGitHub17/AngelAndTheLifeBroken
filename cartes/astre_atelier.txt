@@ -1,0 +1,47 @@
+# Chapitre 4 — La montée — L'Atelier des constellations : 22. L'Atelier des constellations
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: L'Atelier des constellations ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; amphithéâtre, cercle de pierres
+lieu: Forge des Étoiles — L'Atelier des constellations
+theme ciel
+teinte 93 92 100
+ambiance poussiere
+au_chargement fo_atelier_ev
+entree pont_aurore 14 16 haut
+sortie 13 17 astre_pont_aurore atelier
+sortie 14 17 astre_pont_aurore atelier
+entree archives 1 9 droite
+sortie 0 8 astre_archives atelier
+sortie 0 9 astre_archives atelier
+entree reserve 26 9 gauche
+sortie 27 8 astre_reserve atelier
+sortie 27 9 astre_reserve atelier
+entree anneaux 14 1 bas
+sortie 13 0 astre_anneaux atelier
+sortie 14 0 astre_anneaux atelier
+si constel_livre tuile 13 1 m
+si constel_livre tuile 13 2 m
+si constel_livre tuile 14 1 m
+si constel_livre tuile 14 2 m
+panneau 14 6 fo_brouillons
+panneau 8 7 fo_clous
+
+== grille
+#############mm#############
+#mmmm####mm######mm####mmmm#
+#mmmm####mm####m#mm####mmmm#
+#mmmm####mmmmmmmmmmmm##mmmm#
+#mmmm####mmmmmmmmmm{mm#mmmm#
+#mmmm####mmmrmmmrmmm{m#mmmm#
+##mmm##mmmmrrm}mrrmmmm#mmmm#
+#mmmm##m{mmrmmmmmrm####mmmm#
+mmmmm##mmmrm##lmmmr####mmmmm
+mmmmm###mmmr####mmmm###mmmmm
+##mmm####mmr####rmSm###mm###
+###mm####mmm####mmmm###mm###
+#mmmmmmmmmmrrmaaamaaamrrmmm#
+#mmmmmmmmmmmmamaamaamammmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmm{mmmmmmmm{mmmmmmm#
+#mmmmmmmA####mmmmmmmmmmmmmm#
+#############mm#############

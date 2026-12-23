@@ -454,3 +454,15 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **La Tour de guet** : **nord, puis est**.
 - **La Table de la trêve** : deux armées se battaient ; le tambour s'arrêta ; une alouette chanta ; chacun planta son épée ; personne ne revint la chercher.
 - **Épreuves** : Elior (Tranchées), Soren (Pont des Boucliers), Élina (Champ de coquelicots), Seth (Colline des tambours ; il faut y passer avant la Plaine du Nord).
+
+## Chapitre 4 — La Forge des Étoiles, la montée (v0.52)
+- **Constellations** : une solution possible ; les étoiles sont données par leur position sur l'écran du bas (de gauche à droite, de haut en bas).
+  - La Cabane : 170,92 → 170,140 → 86,140 → 86,92 → 170,92 → 128,50 → 86,92
+  - La Lanterne : 128,40 → 92,68 → 164,68 → 164,120 → 92,120 → 92,68 → 128,94 → 92,120 → 128,150 → 164,120 → 128,94 → 164,68 → 128,40
+  - Le Cerf-volant : 120,38 → 78,74 → 120,116 → 162,74 → 120,38 → 120,74 → 120,116 → 142,134 → 182,126 → 176,152 → 142,134
+  - La Clé : 140,88 → 172,88 → 212,88 → 192,122 → 172,88 → 172,122 → 140,122 → 140,88 → 104,88 → 88,58 → 58,58 → 42,88 → 58,118 → 88,118 → 88,58 → 42,88 → 88,118 → 104,88
+  - Le Grand Livre : 128,146 → 54,130 → 54,88 → 54,46 → 128,62 → 202,46 → 202,88 → 202,130 → 128,146 → 128,104 → 128,62 → 54,88 → 128,104 → 202,88 → 128,62
+  - L'Épée : 140,108 → 104,92 → 86,56 → 62,92 → 40,80 → 40,104 → 62,92 → 86,128 → 104,92 → 140,76 → 172,92 → 140,108 → 222,92 → 196,70 → 140,76
+- **Les Archives du ciel** : la plus vieille est la **troisième**.
+- **Le Vestibule** : un métal tomba ; on en forgea une épée ; elle servit une fois ; on la brisa ; on la cacha dans huit mondes.
+- **Épreuves** : Léo (Jardin des comètes), Noam (Mer de nuages), Soren (Grand Cratère), Seth (Face claire), Elior (Champ de météores), Élina (Nid de la comète, facultatif).

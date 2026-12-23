@@ -1,0 +1,31 @@
+# Chapitre 4 — La montée — Le Ciel de la Clé : 19. Le Ciel de la Clé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Ciel de la Clé ; 12 ; 15
+# sculptée (outils/sculpter.py) : terrasses ; étang, champ
+lieu: Forge des Étoiles — Le Ciel de la Clé
+theme ciel
+teinte 100 97 99
+ambiance poussiere
+au_chargement fo_cle_ev
+entree cratere 12 14 haut
+sortie 11 15 astre_cratere ciel_cle
+sortie 12 15 astre_cratere ciel_cle
+examiner 12 6 fo_fig_cle_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~.,,,...f,,a,,A,,,,,,,,~
+~,,,,,,.,,,,aA,,,,aaa,,~
+~~~~~~~~~~~~~~~~aa,,,a,~
+~,...f....f.,,,a,,~~~,,~
+~,.f...ff.f,,,aa,~~~~~,~
+~~~...f.ff:,Z,a,~~~~~~,~
+~,.f..f...::,,aa,~~~~~,~
+~,f......f.:,,,a,,~~~,,~
+~~~~~~~~~~~:,,,,aa,,,,,~
+~,,,,,,,,.,:,,,,,,aa,,,~
+~,A,,,,,,,,:,r,,f,,,,,,~
+~~~a,,,.,,,:,,~~~~~~~~~~
+~aa,,,,ff,,:,,.,,.,,,,,~
+~,,..,,,,~~==~~.,f,,AA,~
+~~~~~~~~~~~,,~~~~~~~~~~~

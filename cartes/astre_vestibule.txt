@@ -1,0 +1,34 @@
+# Chapitre 4 — La montée — Le Vestibule de la Forge : 32. Le Vestibule de la Forge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Vestibule de la Forge ; 13 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; spirale, éboulis
+lieu: Forge des Étoiles — Le Vestibule de la Forge
+theme ciel
+teinte 100 100 97
+ambiance poussiere
+au_chargement fo_vestibule_ev
+entree halte 13 16 haut
+sortie 12 17 astre_halte vestibule
+sortie 13 17 astre_halte vestibule
+examiner 13 6 fo_fresque_ev
+panneau 8 9 fo_enclume
+
+== grille
+##########################
+#mmmmmmmmmmlrmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmrmrmmmm#
+#mmmmmmmmmmmmmmmmrmmmmmmm#
+####################rmmmm#
+############mmm#####mmmmm#
+############mZm#####mmmrm#
+#mmmmlamammmmmmmmmmmmmmmm#
+#mammmmmmmmmmmmAAmmmmmmmm#
+#mmmammmGmm###############
+#mmmmammmmm###############
+#mmammmmamA###############
+#mmmmlmmmmmmmmmmlmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmam###ammmmmm##########
+#mmmmm###mmmmmmm##########
+#mmmAr######mm############
+############mm############

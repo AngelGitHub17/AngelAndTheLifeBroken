@@ -1,0 +1,36 @@
+# Chapitre 4 — La montée — La Dernière Halte : 31. La Dernière Halte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Dernière Halte ; 13 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; éboulis, bosquet
+lieu: Forge des Étoiles — La Dernière Halte
+theme ciel
+teinte 100 100 94
+ambiance poussiere
+au_chargement fo_halte_ev
+entree voie_lait 13 16 haut
+sortie 12 17 astre_voie_lait halte
+sortie 13 17 astre_voie_lait halte
+entree vestibule 13 1 bas
+sortie 12 0 astre_vestibule halte
+sortie 13 0 astre_vestibule halte
+examiner 13 8 fo_feu_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,,,,,,.,~~~==~~~~~~~~a,,~
+~,,,,,,,,a,,,:~~~~~~A,,.,~
+~,,r,,,,,,,,,:~~~~~,,,,,~~
+~,r.,,,,aa,,::~~~A,,,,~~~~
+~,,,,,.,,,,,:,~~,,,.,~~~~~
+~~~~r,,,,,,,:,a,,,,~~~~~~~
+~~~~~,,.,,,,:,,,,,,~~~~~~~
+~~~~~~,,r,,,:l,,,a,~~~~~~~
+~~~~~~~,.rr,::,A,.,,~~~~~~
+~~~~~~~,,,,,,:,,,S,A,,~~~~
+~~~~~~~,.,,,.:A,,,,,A,,~~~
+~~~~~,a,,,,,,:,,,,,A,A,,~~
+~~~~,,,,,~~,r:A,A,A,A,,,,~
+~~.,,,,~~~~,,:,,,A,,,,,,r~
+~,,,,,~~~~,,,:,~A,A,,,,,,~
+~,,,~~~~~~,,,=~~~~~,,a,,,~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

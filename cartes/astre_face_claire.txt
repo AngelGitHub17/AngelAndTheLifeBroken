@@ -1,0 +1,50 @@
+# Chapitre 4 — La montée — La Face claire : 15. La Face claire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Face claire ; 15 ; 19
+# sculptée (outils/sculpter.py) : gorge ; étang, spirale
+lieu: Forge des Étoiles — La Face claire
+theme ciel
+teinte 100 91 91
+ambiance poussiere
+au_chargement fo_claire_ev
+entree escalier_lune 15 18 haut
+sortie 14 19 astre_escalier_lune face_claire
+sortie 15 19 astre_escalier_lune face_claire
+entree cratere 1 10 droite
+sortie 0 9 astre_cratere face_claire
+sortie 0 10 astre_cratere face_claire
+entree jardin_poussiere 28 10 gauche
+sortie 29 9 astre_jardin_poussiere face_claire
+sortie 29 10 astre_jardin_poussiere face_claire
+entree face_cachee 15 1 bas
+sortie 14 0 astre_face_cachee face_claire
+sortie 15 0 astre_face_cachee face_claire
+si provoc_fopv tuile 14 1 =
+si provoc_fopv tuile 14 2 =
+si provoc_fopv tuile 15 1 =
+si provoc_fopv tuile 15 2 =
+provoc fopv 15 6 fo_fopv_ev fo_fopv_fini
+panneau 20 8 fo_poteau_lune
+rencontre 22 13 fo_meteores
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,::,,,,la,a~~~~~~
+~~~~~~~~~~~~,,::,,,,,,,,,,~~~~
+~~~~~~~~~~~~~~,,,,,a,,,,a,,~~~
+~~~~~~~~~~~~~~,v,,,,a,,,,,,a~~
+~~~~~~~~~~~~~~:,,,a,,,,a,,,~~~
+~~,~~~~~~~,,,,::f,,,<,,,,,,~~~
+,,,~~~~~~~,S,,f::::::::::::==,
+,::,.~~~~~,,,,,:.,,a,,.,a,,==,
+~,::::::::::::::,,,,,.,,,,,~~~
+~,,,,,,aaa,,,a,:,~~~~,,,~~~~~~
+~,,,,aa,,,aa,,,:,~~~~,,,~~~~~~
+~,,,a,,~~~,,a,,:,~~~~,,,~~~~~~
+~,,aa,~~~~~,aa,:,~~~~,,~~~~~~~
+~~,a,~~~~~~~,,,:,,,,,,a~~~~~~~
+~~~,,,~~~~~,,,,:,,,,,,~~~~~~~~
+~~~~~,,,,,,,~~,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

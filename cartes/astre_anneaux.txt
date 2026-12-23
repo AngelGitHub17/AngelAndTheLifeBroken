@@ -1,0 +1,52 @@
+# Chapitre 4 — La montée — Les Anneaux : 26. Les Anneaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Les Anneaux ; 15 ; 21
+# sculptée (outils/sculpter.py) : etoile ; bosquet, étoile
+lieu: Forge des Étoiles — Les Anneaux
+theme ciel
+teinte 100 99 91
+ambiance poussiere
+au_chargement fo_anneaux_ev
+entree atelier 15 20 haut
+sortie 14 21 astre_atelier anneaux
+sortie 15 21 astre_atelier anneaux
+entree champ_meteores 28 11 gauche
+sortie 29 10 astre_champ_meteores anneaux
+sortie 29 11 astre_champ_meteores anneaux
+entree nid_comete 1 11 droite
+sortie 0 10 astre_nid_comete anneaux
+sortie 0 11 astre_nid_comete anneaux
+entree voie_lait 15 1 bas
+sortie 14 0 astre_voie_lait anneaux
+sortie 15 0 astre_voie_lait anneaux
+si constel_epee tuile 14 1 =
+si constel_epee tuile 14 2 =
+si constel_epee tuile 15 1 =
+si constel_epee tuile 15 2 =
+rencontre 21 14 fo_meteores
+rencontre 9 14 fo_cometes
+panneau 11 9 fo_poteau_anneaux
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~,~~~~~~~~~
+~~~~~~~~~~~~f,::,,,.l,~~~~~~~~
+~~~~~~~~~~~~,,::,,,.,,,~~~~~~~
+~~~~~~~~~~~~~~~~.,.,,,,~~~~~~~
+~~~~a,,a,A~~~~~.,n,...~~~~~~~~
+~~~,,,,,,,a,~~,,.,.,,,~~~~~~~~
+~~~~,,,A,,,,,,,.,,.,,~~~~~~~~~
+~~~~A,A,A,,<,,l.,,,~~~~~~~~~~~
+,==,,a,A,,,,,,,,,,,,~~~~~~~,,,
+,==::::,A,A,,,,,,,S,,,,~~~~:::
+~~~,.::::a,,,,a,r,,,,.,,,~~::~
+~~,,,,A::::::::::::::::::::::~
+~~~~~~~~,,,,,,::A,,,,,,,,,,,~~
+~~~~~~~~,,,,,,::,a,,,,,.f.f~~~
+~~~~~~~,,,,,,,::,~~~~~~~,~~~~~
+~~~~~~~~a,,,,,::,~~~~~~~~~~~~~
+~~~~~~~~,,,,,,:::~~~~~~~~~~~~~
+~~~~~~~~,f,f.,,::,~~~~~~~~~~~~
+~~~~~~~~~,,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

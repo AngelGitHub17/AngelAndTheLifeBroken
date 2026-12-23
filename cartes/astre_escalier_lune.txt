@@ -1,0 +1,39 @@
+# Chapitre 4 — La montée — L'Escalier de la lune : 14. L'Escalier de la lune
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: L'Escalier de la lune ; 14 ; 19
+# sculptée (outils/sculpter.py) : place ; champ, couronne
+lieu: Forge des Étoiles — L'Escalier de la lune
+theme ciel
+teinte 100 100 100
+ambiance poussiere
+au_chargement fo_escalier_ev
+entree quai_nuages 14 18 haut
+sortie 13 19 astre_quai_nuages escalier_lune
+sortie 14 19 astre_quai_nuages escalier_lune
+entree face_claire 14 1 bas
+sortie 13 0 astre_face_claire escalier_lune
+sortie 14 0 astre_face_claire escalier_lune
+rencontre 18 10 fo_lunules
+panneau 10 9 fo_marche
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~,,,,==~~,~~~,~~~~~~
+~~~~,,,,,,,.,,:,,AAA,,,,~~~~
+~~~~.,,,,,,,,::AA,,,AA,,,~~~
+~~~~,,,aA,,,::A,,,,,,,A,,,~~
+~~~.,,,,,.,f:,A,,,,,,,A,~~~~
+~~~,,,Ar.,,,:,A,,,n,,,A,~~~~
+~~~,,,,,,,,,:,,,f,,,,,A,~~~~
+~~~~,,,,,,r,:,,,.,,,,,A,,a~~
+~~~~a,,,,,,,:,,,,,,,,,,,,,~~
+~~~~,.,,,,,,:.ff.,,,.f..,,~~
+~~~a,,,,,,,,:.ff..fff.f.~~~~
+~~~r,,,,,.,,:......f....~~~~
+~~~ra,,,,,,,:.ff....ff..~~~~
+~~~~,,,,,.,,:ff...ff..ff,~~~
+~~~~A,,,,,.f:,,,,,,,,,,,~~~~
+~~~~~~,,,r,,:::,.~,,,~~~~~~~
+~~~~~~~~~~~,,,:,~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

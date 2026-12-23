@@ -1,0 +1,35 @@
+# Chapitre 4 — La montée — Le Jardin de poussière : 17. Le Jardin de poussière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Jardin de poussière ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; trois bassins, double cercle
+lieu: Forge des Étoiles — Le Jardin de poussière
+theme ciel
+teinte 90 100 90
+ambiance poussiere
+au_chargement fo_poussiere_ev
+entree face_claire 1 9 droite
+sortie 0 8 astre_face_claire jardin_poussiere
+sortie 0 9 astre_face_claire jardin_poussiere
+panneau 13 7 fo_rateau
+coffre fo_c_poussiere 18 10 fo_coffre Biscuit de lune
+rencontre 9 12 fo_lunules
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,r~~~~~~~~~~~~~~~~~
+~~~~~,,,a,,~~~~~~~,,Ar~~~~
+~~~~f,,,,,,,~~~~~~~,,,,~~~
+~~~~,,~~~,,,,,,~~~,,,,,~~~
+~~~~~~~~~~,.,,,,,,,,,a~~~~
+~~~~~~~~~,,,,a,,,r,A~~~~~~
+,==~~~~~~,,,,,,~,,a,~~~~~~
+,:,~AAAAA,,,~~~~~,,,~~~~~~
+~::::::::::::~~~,,c,,~~~~~
+~f,,aaaa,,,,,,,,,,,,.,,~~~
+~,,,a,,,,,,A,..f....f,,~~~
+~~,a,,l,,,,A~~.....,,,,~~~
+~~~,a,,,,,,A~~....,,,,~~~~
+~~~~aaaaa,A~~~~..,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

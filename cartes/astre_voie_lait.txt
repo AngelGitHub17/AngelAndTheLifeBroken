@@ -1,0 +1,42 @@
+# Chapitre 4 — La montée — La Voie de lait : 30. La Voie de lait
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Voie de lait ; 15 ; 21
+# sculptée (outils/sculpter.py) : fer ; étang, champ
+lieu: Forge des Étoiles — La Voie de lait
+theme ciel
+teinte 96 95 100
+ambiance poussiere
+au_chargement fo_lait_ev
+entree anneaux 15 20 haut
+sortie 14 21 astre_anneaux voie_lait
+sortie 15 21 astre_anneaux voie_lait
+entree halte 15 1 bas
+sortie 14 0 astre_halte voie_lait
+sortie 15 0 astre_halte voie_lait
+rencontre 21 12 fo_mix
+rencontre 9 9 fo_cometes
+panneau 17 13 fo_gout
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~,,,,,,,,,,~~==~~r,,r,,,,,,~~
+~~,.f.f.f.f.,,,:::::::,,.,,,~~
+~~,.....f....,,,,,.,,:,,,,,,.~
+~~,ff..f....f.,,,,,,,:,,,,,,.~
+~~,.f......ff.,,,,,,,:,,,,,.,~
+~~,.ff.f....~~,,,,,a,:,,.,,..~
+~~,,,,,,,,,,~~~~~~~~,:,,.,,..~
+~~A,.,,,,,,,~~~~~~~~~:,,.f,f.~
+~~,,,,,,,,,,~~~~~~~~~:,f,,.,,~
+~~,,,,,,,,,,~~~~~~~~~:,.,,f,,~
+~~r,,aa,,,.,~~~~~~~~,:,,.,.ff~
+~~,,,,,aa,,,~~~~,,::::,,f..,.~
+~~,,~~~,,a,,~~~~,,:,,,,,,.,..~
+~,,~~~~~,aa,~~~~:::~~~A,,.,,,~
+~,~~~~~~~,a,~~~~:,~~~~,.,,,,a~
+~,,~~~~~,aa,~~~~:,~~~~,f,.,,,~
+~,,,~~~,,a,,~~~~:,~~~~,.,.,,a~
+~,aa,,,aa,,a~~~~:,~~~~,,..,a~~
+~,,,aaa,,,,,.,,::,~~~~,,,,,.~~
+~,,,,,,,,Ar,~~==~~~~~~,.,,,,~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

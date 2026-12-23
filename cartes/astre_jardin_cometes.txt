@@ -1,0 +1,45 @@
+# Chapitre 4 — La montée — Le Jardin des comètes : 8. Le Jardin des comètes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Jardin des comètes ; 14 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; haies, bassin
+lieu: Forge des Étoiles — Le Jardin des comètes
+theme ciel
+teinte 91 100 100
+ambiance poussiere
+au_chargement fo_cometes_ev
+entree quai_nuages 1 9 droite
+sortie 0 8 astre_quai_nuages jardin_cometes
+sortie 0 9 astre_quai_nuages jardin_cometes
+entree pecherie 26 9 gauche
+sortie 27 8 astre_pecherie jardin_cometes
+sortie 27 9 astre_pecherie jardin_cometes
+entree ciel_lanterne 14 1 bas
+sortie 13 0 astre_ciel_lanterne jardin_cometes
+sortie 14 0 astre_ciel_lanterne jardin_cometes
+si brasero_fofeu tuile 13 1 =
+si brasero_fofeu tuile 13 2 =
+si brasero_fofeu tuile 14 1 =
+si brasero_fofeu tuile 14 2 =
+brasero fofeu 14 7 fo_fofeu_ev fo_fofeu_fini
+rencontre 19 11 fo_cometes
+panneau 8 7 fo_graines
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~,.~~~~~~~~~~~
+~~~~~~a,,~~,,::,,~~~~~~~~~~~
+~~~~~~,,,,,,,::,,~~~~~~~~~~~
+~~~~~~,,,,A~~~~~~~~~~~~~~~~~
+~~~~~~,,,,~~~,,,~~~~~~~~~,~~
+~~~~~~,,a,~~,,v,,~~~~~~~~,,~
+,==,,,a,,,aaa,,,a,.~~~~~~,,,
+,==:::::::::::,,,,.~~~~~~::,
+~~~,,,aaaaaaa:::::,,,,~~~:,~
+~~~,,,,,,,,,,,,,,:::::::::,~
+~~~a,,a,,aaaaaaaa,,,,~~~,,~~
+~~~r,,,,,,,,~~~,,,~~~~~~~~~~
+~~~~,,aaaaaa~~~~a,,~~~~~~~~~
+~~~~~,,,,,,~~~~~~,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

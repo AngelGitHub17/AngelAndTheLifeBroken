@@ -1,0 +1,36 @@
+# Chapitre 4 — La montée — La Maison des Veilleurs : 3. La Maison des Veilleurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Maison des Veilleurs ; 12 ; 15
+# sculptée (outils/sculpter.py) : escalier ; ruines, alignements
+lieu: Forge des Étoiles — La Maison des Veilleurs
+theme ciel
+teinte 100 93 96
+ambiance poussiere
+au_chargement fo_maison_ev
+entree relais 22 8 gauche
+sortie 23 7 astre_relais maison_veilleurs
+sortie 23 8 astre_relais maison_veilleurs
+entree dortoir 12 1 bas
+sortie 11 0 astre_dortoir maison_veilleurs
+sortie 12 0 astre_dortoir maison_veilleurs
+panneau 9 6 fo_sphere
+panneau 15 6 fo_tour_garde
+pnj cadran P_ANCIEN 12 8 bas parler fo_cadran
+
+== grille
+###########mm###########
+#mmmmmm####mm###########
+#mmrrmr##mmmm###########
+#mmmmmmmmrmmm###########
+#mmrmmnmmrmmm###########
+###rmmmmmmmmmAmmm####m{#
+###rrrmmmGmmmmm}m####mm#
+######mmmmmmmmmmmm###mmm
+#####mmmmmmmmmmm{m###mmm
+#####m{mmmmmmmmmmmmmmm##
+#####mmmmmmmmmmnmnmnm###
+############m{mmmmmmmmm#
+############mmmmmmmmmmm#
+#########mmmmn###nmnmnm#
+#########m{mm####mmmmmm#
+########################

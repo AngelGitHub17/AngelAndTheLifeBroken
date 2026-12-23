@@ -1,0 +1,43 @@
+# Chapitre 4 — La montée — Le Dernier Quartier : 20. Le Dernier Quartier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Dernier Quartier ; 14 ; 19
+# sculptée (outils/sculpter.py) : trefle ; double cercle, amphithéâtre
+lieu: Forge des Étoiles — Le Dernier Quartier
+theme ciel
+teinte 100 96 100
+ambiance poussiere
+au_chargement fo_quartier_ev
+entree face_cachee 14 18 haut
+sortie 13 19 astre_face_cachee dernier_quartier
+sortie 14 19 astre_face_cachee dernier_quartier
+entree pont_aurore 14 1 bas
+sortie 13 0 astre_pont_aurore dernier_quartier
+sortie 14 0 astre_pont_aurore dernier_quartier
+si fo_croissant_vaincu tuile 13 1 =
+si fo_croissant_vaincu tuile 13 2 =
+si fo_croissant_vaincu tuile 14 1 =
+si fo_croissant_vaincu tuile 14 2 =
+si_pas fo_croissant_vaincu rencontre 14 9 fo_croissant fo_apres_croissant
+panneau 19 10 fo_miettes
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,::~~r,~~~~~~~~~
+~~~~~~~~,,rf,::,,,r~~~~~~~~~
+~~~~~~~~rr,aaa,aaa,r~~~~~~~~
+~~~~~~~~,,a,,,,aa,a,~~~~~~~~
+~~~~~~~~,,,,,A,,a,,,~~~~~~~~
+~~~~~~~~,aaa,,,,:,,..f~~~~~~
+~~~~~~,,,,,a,,,::r,,,,,,~~~~
+~~~~A,a,,l,,a,,:,,,r,,,.~~~~
+~~~,A,,a,,,a,,A:a,,,,,,,,~~~
+~~~,,A,aaaaa,A,:,,,,,,,.,~~~
+~~~,,AA,,,,,AA,:,a,,,,,,~~~~
+~~~~,,,AAAAA,,,:,,,,,,,,~~~~
+~~~~~~,,,,,~~~~:,,,,,,~~~~~~
+~~~~~~~~~~~~~~~:,,~~~~~~~~~~
+~~~~~~~~~~~,,,::f,~~~~~~~~~~
+~~~~~~~~~~~,,,:,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

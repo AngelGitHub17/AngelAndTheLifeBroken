@@ -1,0 +1,31 @@
+# Chapitre 4 — La montée — Le Ciel du Cerf-volant : 13. Le Ciel du Cerf-volant
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Ciel du Cerf-volant ; 12 ; 15
+# sculptée (outils/sculpter.py) : fer ; portique, quinconce
+lieu: Forge des Étoiles — Le Ciel du Cerf-volant
+theme ciel
+teinte 90 100 99
+ambiance poussiere
+au_chargement fo_cerfvolant_ev
+entree mer_nuages 12 14 haut
+sortie 11 15 astre_mer_nuages ciel_cerfvolant
+sortie 12 15 astre_mer_nuages ciel_cerfvolant
+examiner 12 6 fo_fig_cerfvolant_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,.,,,,,,,,,,,,,,,,~~
+~~,,..,,,,,,r,a,r,a,r,~~
+~~,,f,,,,,,,,,,,,,,,,,~~
+~~,.,.,.,,,,a,r,a,r,a,~~
+~~,,,,,,~~~,,,~~,,,,,,r~
+~~l,,,l,~~~,Z,~~r,a,r,,~
+~~,,,,,,~~~,,,~~~,,,,,,~
+~~,,f,,,~~~~,,~~~,..,,,~
+~~l,.,l~~~~~::~~~.,,,,A~
+~~,,.,,~~~~~::~~~,,,.,,~
+~~,,,,,~~~~~::~~~,,,.,,~
+~~l,f,l~~~~~::~~~,,,,,,~
+~~,,,,,~~,,,::,~~,.,,,,~
+~~,,,,,~~~~==~~~~aa,,,,~
+~~~~~~~~~~~,,~~~~~~~~~~~

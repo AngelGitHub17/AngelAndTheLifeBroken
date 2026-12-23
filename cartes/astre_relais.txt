@@ -1,0 +1,52 @@
+# Chapitre 4 — La montée — Le Relais des Veilleurs : 2. Le Relais des Veilleurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Relais des Veilleurs ; 16 ; 23
+# sculptée (outils/sculpter.py) : terrasses ; champ, haies
+lieu: Forge des Étoiles — Le Relais des Veilleurs
+theme ciel
+teinte 100 100 97
+ambiance poussiere
+au_chargement fo_relais_ev
+entree parvis 16 22 haut
+sortie 15 23 astre_parvis relais
+sortie 16 23 astre_parvis relais
+entree maison_veilleurs 1 12 droite
+sortie 0 11 astre_maison_veilleurs relais
+sortie 0 12 astre_maison_veilleurs relais
+entree cuisine 30 12 gauche
+sortie 31 11 astre_cuisine relais
+sortie 31 12 astre_cuisine relais
+entree observatoire 16 1 bas
+sortie 15 0 astre_observatoire relais
+sortie 16 0 astre_observatoire relais
+examiner 25 15 fo_borne_ev
+entree borne 24 15 gauche
+pnj zenith P_ANCIENNE 15 9 bas parler fo_zenith
+pnj nova P_ENFANT 11 14 droite parler fo_nova
+pnj allumeuse P_HABITANTE 21 10 gauche parler fo_allumeuse
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,,,,,,.,.,,.,==~~,,,,,,,,,,,,~
+~,,,,,,,,,,,,,,::,~,,aaaaaaaa,,~
+~,,,,,,,aa,.,,:::,,,,,,,,,,,,,a~
+~~~~~~~~~~~~~~::,,aaaaaaaa,,a,,~
+~,,,,,,,,,,,,,::,,,,,,,,,,,,,,,~
+~a,,,,,,I,,I,.::,,a,I,,,,aaaa,,~
+~,,,,,,,,,,,,,::,,,,,,,I,,,,,,,~
+~,ra,,ra,,,.,.::,,aaaa,,,a,,a,,~
+~~~~,,,,,,,.,f::,,,,,,,,,,,,,~~~
+~~~,,,,,,,,,,,::,,,,,,,,.,.,,~~~
+,==,,,,,,,,,,,::.,,,,,,,,..,,==,
+,=::::::::::::::::::::::::::::=:
+~~,,,,,f,,,,,,,,,::,,,,,::f,,,,~
+~,,,,,I,,,,,,,,,,::S,,,,::I,,,,~
+~,,,,,,,,,,,,.,,,::,,,,,:<,,.,,~
+~,,,,,,,,,,,,,,,.::r,,,,,,,,,,,~
+~,,f..f,I,...f,,,::,,,,f,,,a,,,~
+~,,f...,,,.ff.,,,::,I,,,I,,,,,,~
+~a,f..f....ff.,,,::,,,,,,,,,,,,~
+~a,f...f.f..ff,,,::,,,,,,a,,,,,~
+~,,f.....f..f,,,::~,...,,a,,,,,~
+~,,,,,,,,,,,,~~==~~..,,a,aa,,r,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

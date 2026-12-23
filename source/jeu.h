@@ -6,4 +6,4 @@
 #define TITRE_LIGNE_1 "Angel and"
 #define TITRE_LIGNE_2 "The Life Broken"
 
-#define VERSION_JEU "Version 0.51"
+#define VERSION_JEU "Version 0.52"

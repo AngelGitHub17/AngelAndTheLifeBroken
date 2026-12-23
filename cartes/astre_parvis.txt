@@ -1,0 +1,35 @@
+# Chapitre 4 — La montée — Le Parvis du ciel : 1. Le Parvis du ciel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Parvis du ciel ; 13 ; 17
+# sculptée (outils/sculpter.py) : plaine ; couronne, double cercle
+lieu: Forge des Étoiles — Le Parvis du ciel
+theme ciel
+teinte 98 98 100
+ambiance poussiere
+au_chargement fo_arrivee_ev
+entree relais 13 1 bas
+sortie 12 0 astre_relais parvis
+sortie 13 0 astre_relais parvis
+entree porte 13 11 haut
+panneau 17 8 fo_bienvenue
+panneau 9 9 fo_longue_vue
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,,,,,,.,,~~==~~,,,r,,~~~~
+~,,,,,,,,.,,:=~~,,,,,a,~~~
+~~,,,,,,,,,,:,,,,,,,,A,~~~
+~~~,,,,,,,.,:,,,,,A,,a,,~~
+~~~r,,,,.,,,:,,,,,,,,,,A~~
+~~~,,,,,,,,,:,,A,,,,,a,A~~
+~~,,,.,,,,,.:,A,,,,,,a,,~~
+~~A,f,,,,,,,:,A,,<,l,,a,,~
+~~A,f,,,,n::::,,,,,,,a,,,~
+~~A,.,l,,,,,,:,,,aaaaa,A,~
+~~A,f,,,,,A,,:,,A,,,,,AA,~
+~~A,,,,,,,A,,,,,,AAAAA,,~~
+~~,AA,,,AA,,,,,,,,,,,,,a~~
+~~,,,AAA,,,,,a,,,,,,,,,~~~
+~~,,,,,,,r~~,,,,,,,a,,,~~~
+~~~,,,A~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

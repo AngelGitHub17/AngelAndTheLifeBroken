@@ -1,0 +1,31 @@
+# Chapitre 4 — La montée — Le Ciel sans nom : 29. Le Ciel sans nom
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Ciel sans nom ; 12 ; 15
+# sculptée (outils/sculpter.py) : sablier ; alignements, damier
+lieu: Forge des Étoiles — Le Ciel sans nom
+theme ciel
+teinte 100 99 100
+ambiance poussiere
+au_chargement fo_epee_ev
+entree champ_meteores 12 14 haut
+sortie 11 15 astre_champ_meteores ciel_epee
+sortie 12 15 astre_champ_meteores ciel_epee
+examiner 12 6 fo_fig_epee_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~,~~~~~~~~~~~~~~~~~.a~~
+~~,r,,~~~~~~~~~~~~,,,.~~
+~~,,,,,,,~~~~~~~,,,,,,~~
+~~l,l,l,l,l,,,,m,m,m,m~~
+~~,,,,,,,,,,Z,m,m,m,m,~~
+~~,,,,,,,,,,,,,m,m,m,m~~
+~~l,l,l,l,l,,,m,m,m,m,~~
+~~,,,,,,,,:::::m,m,m,m~~
+~~,..,,,,,:~~~::m,m,m,~~
+~~,,,,,,,,:~~~~~,m,m,m~~
+~~,,.,~~~,:~~~~~~~~,,,~~
+~~,,~~~~~,::,,,~~~~~~,~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

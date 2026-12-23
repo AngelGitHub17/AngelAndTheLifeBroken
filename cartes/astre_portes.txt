@@ -1,0 +1,34 @@
+# Chapitre 4 — La montée — Les Portes de la Forge : 35. Les Portes de la Forge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Les Portes de la Forge ; 13 ; 17
+# sculptée (outils/sculpter.py) : croissant ; place ronde, étoile
+lieu: Forge des Étoiles — Les Portes de la Forge
+theme ciel
+teinte 98 96 100
+ambiance poussiere
+au_chargement fo_seuil_ev
+entree grand_lever 13 16 haut
+sortie 12 17 astre_grand_lever portes
+sortie 13 17 astre_grand_lever portes
+examiner 13 6 fo_portes_ev
+panneau 17 8 fo_ecriteau
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,a,,,a,,,~~~~~~~~~
+~~~~~~,,,,,,,,,,A,,.~~~~~~
+~~~~~,,,,,,,,,,~~~~~~~~~~~
+~A,,,mmm,,,A,,,~~~~~~~~~~~
+~,,,mmmmm,,.,Y,~~~~~~~~~~~
+~,,mmmmmmm,,,,,~,,,~~~~~~~
+~,mmmmAmmmm,A~~~,<,~~~~~~~
+~,,mmmmmmm,,,,,,,,,~~~~~~~
+~,,,mmmmm,,l,,,.l~~~~~~~~~
+~~,,,mmm,,,,.,,.,~~~~~~~~~
+~~~,,,,,,,,,.,.,,~~~~~~.~~
+~~~~~,.,l...,G::..l~~~,,~~
+~~~~~~,,,,,,,,::,,,,,,,~~~
+~~~~~~~..,,,,,::,a,.Ar~~~~
+~~~~~~~~~,,,,:::~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

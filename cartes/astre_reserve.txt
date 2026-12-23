@@ -1,0 +1,33 @@
+# Chapitre 4 — La montée — La Réserve des couleurs : 24. La Réserve des couleurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Réserve des couleurs ; 12 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; éboulis, ruines
+lieu: Forge des Étoiles — La Réserve des couleurs
+theme ciel
+teinte 100 94 92
+ambiance poussiere
+au_chargement fo_reserve_ev
+entree atelier 1 8 droite
+sortie 0 7 astre_atelier reserve
+sortie 0 8 astre_atelier reserve
+panneau 9 6 fo_pots
+panneau 15 6 fo_pot_vide
+coffre fo_c_reserve 17 10 fo_coffre Biscuit de lune
+
+== grille
+########################
+#mlmmmmmmmlmmmmmmmrmlml#
+#rmmmmmmmmmmmmmmmmmmmmm#
+#lmmm##mmr###mmmmmmmmmm#
+#mmmmm{mmmm{mmmmmmmmmmm#
+###mmm{mmmmmmrmmmmmmmmm#
+###mmmmmm{mrmrm{mmmmmm##
+mmmmmmmmmmmmmmmmm{m{{{##
+mmmmmmmmmmmmmmmrmmmmmm##
+##mmmrrm{mrrrmrmmmmmmmm#
+###{mrmmmmmmmmmmmcmmmmm#
+#A###rmmmlmmmrmmmmmmmrm#
+#mm##rmmmmm{mrmmmmmmmmm#
+#mmmmmrrrmmmmrmm{mmmmmm#
+#mmrmmmmmmmmmmmmm#mmmmm#
+########################

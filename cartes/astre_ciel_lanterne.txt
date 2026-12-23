@@ -1,0 +1,31 @@
+# Chapitre 4 — La montée — Le Ciel de la Lanterne : 10. Le Ciel de la Lanterne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Ciel de la Lanterne ; 12 ; 15
+# sculptée (outils/sculpter.py) : delta ; couronne, verger
+lieu: Forge des Étoiles — Le Ciel de la Lanterne
+theme ciel
+teinte 92 99 100
+ambiance poussiere
+au_chargement fo_lanterne_ev
+entree jardin_cometes 12 14 haut
+sortie 11 15 astre_jardin_cometes ciel_lanterne
+sortie 12 15 astre_jardin_cometes ciel_lanterne
+examiner 12 6 fo_fig_lanterne_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~,a~
+~~~~~~~~~~~~~~~~~~~,,,,~
+~~~~~~~~,,,,,,,,,AAA,~~~
+~~~~~A,,A,,,,,,AA,,~~~~~
+~~~~,,,,,,,,Z,A~~~~~~~,~
+~~A,,A,,A,,,,,A~~~~,,,,~
+~,,,,,,,,,,,,,A,,,n,,,~~
+~,A,,~~~A,,A,,A,,,,~~~~~
+~~~~~~~~~~:::,A,,.,~~~~~
+~~~~~~~~~~~,:,,A,,,,,,a~
+~~~~~~~~~~~~:,,,,,,,,a,~
+~~~~~~~~~,,,:,.~~~~~~~~~
+~~~~~~~~~~,,=~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

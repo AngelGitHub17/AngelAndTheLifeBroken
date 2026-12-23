@@ -1,0 +1,43 @@
+# Chapitre 4 — La montée — Le Grand Lever : 34. Le Grand Lever
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Grand Lever ; 15 ; 21
+# sculptée (outils/sculpter.py) : archipel ; damier, verger
+lieu: Forge des Étoiles — Le Grand Lever
+theme ciel
+teinte 100 100 100
+ambiance poussiere
+au_chargement fo_lever_ev
+entree eclipse 15 11 bas
+entree portes 15 1 bas
+sortie 14 0 astre_portes grand_lever
+sortie 15 0 astre_portes grand_lever
+pnj zenith P_ANCIENNE 12 8 bas parler fo_l_zenith
+pnj azimut P_ANCIEN 18 8 bas parler fo_l_azimut
+pnj nova P_ENFANT 9 11 droite parler fo_l_nova
+pnj cadran P_ANCIEN 21 11 gauche parler fo_l_cadran
+pnj nadir P_HOMME 11 15 droite parler fo_l_nadir
+pnj lyra P_HABITANTE 19 15 gauche parler fo_l_lyra
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,::~~~~,,.,~~~~~
+~~~~~~~~~~~~~,,::~~~,,ff,.~~~~
+~~~~~~~~~~~~~,,::~,,,,,,,,~~~~
+~~~~~~~~~~~~~,A::A,,A,,A,,~~~~
+~~~~~~~~~~~,,,,::,,,,,,,,~~~~~
+~~~~~~~~~~~,,,A::,,,A,,A~~~~~~
+~~~~~~~~~~~,,,,::,,,,,,,~~~~~~
+~~~~~~~~,,,,,,,::,,,,,,A,~~~~~
+~~~~~~,,,,,..,:::,,,,,,,,~~~~~
+~~~~~~,m,,,,f,::,,,,,,,,,~~~~~
+~~~,m,m,m,m,,,~~~~,,,,,,,~~~~~
+~~,m,m,m,m,,,.~~~~,,,,,,,~~~~~
+~,m,m,m,m,,,,.,~~~,,,,,~~~~~~~
+~,,m,m,m,m,,,.,~~~,,,~~~~~~~~~
+~~m,m,m,m,m,,,,~~~~~~~~~~~~~~~
+~~,m,m,m,m,,..~~~~~~~~~~~~~~~~
+~~~~,,~~~~,,,~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

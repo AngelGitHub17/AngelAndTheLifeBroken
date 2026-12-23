@@ -1,0 +1,32 @@
+# Chapitre 4 — La montée — Le Nid de la comète : 28. Le Nid de la comète
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Nid de la comète ; 12 ; 15
+# sculptée (outils/sculpter.py) : peigne ; cercle de pierres, bassin
+lieu: Forge des Étoiles — Le Nid de la comète
+theme ciel
+teinte 100 100 100
+ambiance poussiere
+au_chargement fo_nid_ev
+entree anneaux 22 8 gauche
+sortie 23 7 astre_anneaux nid_comete
+sortie 23 8 astre_anneaux nid_comete
+source fosrc 12 7 fo_fosrc_ev fo_fosrc_fini
+coffre fo_c_nid 17 9 fo_coffre Biscuit de lune
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,~~~,,,~~~,a,~~~,,,,~
+~,,,~~~~~~~~~,,,~~~,,,,~
+~.,,~~~~~~~~~,,,~~~,,,,~
+~f,,~~~~~~~~~,,a~~~,,,A~
+~.,,~~~~~~~~~:,,~~~,,,,~
+~,,,~~~~~~~,,:::~~~A,,,~
+~,,,~~~,,,~,v,,:~~~,,,=,
+~,,,~~~,,,~,,,,::::::==,
+~.,,~~~,r,~~A,r,,c,,,~~~
+~,,,~~~,r,~~,,r,,,,,,~~~
+~,..f,,r,,,l,,,r,,,,,,A~
+~,,,,,,,r,,,,,r,,,,,.,A~
+~,,,,,,,rr,,,rr,,,,,,,,~
+~,,,,ar,,,,,,,,,A,,,r,r~
+~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,42 @@
+# Chapitre 4 — La montée — Les Archives du ciel : 23. Les Archives du ciel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Les Archives du ciel ; 14 ; 17
+# sculptée (outils/sculpter.py) : octogone ; spirale, éboulis
+lieu: Forge des Étoiles — Les Archives du ciel
+theme ciel
+teinte 97 100 93
+ambiance poussiere
+au_chargement fo_archives_ev
+entree atelier 26 9 gauche
+sortie 27 8 astre_atelier archives
+sortie 27 9 astre_atelier archives
+entree ciel_livre 14 1 bas
+sortie 13 0 astre_ciel_livre archives
+sortie 14 0 astre_ciel_livre archives
+si choix_foarch tuile 13 1 m
+si choix_foarch tuile 13 2 m
+si choix_foarch tuile 14 1 m
+si choix_foarch tuile 14 2 m
+pnj ephemere P_HOMME 14 7 bas evenement fo_archiviste_ev
+panneau 8 7 fo_registre
+rencontre 21 12 fo_lunules
+
+== grille
+#############mm#############
+##########m######m##########
+#########mmmm##m#mmm########
+#######{mmmmmmmmmammmm######
+#####mmmmmmmmmmmmmm#mlm#####
+###mmmmm}mmmmmmlam}mmmmAr###
+#mmmmmmmmmmmammmmmmmmmmmAmm#
+#mmmmmmm{mmmmmmmmmmammmmmmm#
+#mmmmmrmmmmmmmmmmmmmmmammmmm
+#lmmmmmmmm{mmmmmmmammmmmmmmm
+#mmmmmm}m}mmm{mlmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmm##
+###mmmmmmmmrrmammmmammmmm###
+####mmmmm{mmmmmmAmmmmmm#####
+####m}mmmmmmrm}mmmmmmm######
+#####mmlm}mmmmmmmrml########
+########mm}mmmmmmm##########
+############################

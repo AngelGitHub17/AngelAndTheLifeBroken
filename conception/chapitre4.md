@@ -45,7 +45,8 @@
 - **v0.48** : le **monde 5, les Monts des Bambous** (30 cartes, `conception/bambou.md`), le deuil du groupe.
 - **v0.49** : le **monde 6, le Vallon des Échos** (30 cartes, `conception/echo.md`). Écho, et les moments de Seth, Chaos et Angel : **VALIDÉS** par DidiKaria (23/12/2026).
 - **v0.50** : le **monde 7, le Royaume des Ronces** (30 cartes, `conception/ronce.md`). Le moment d'Elior et de la reine : **VALIDÉ** par DidiKaria (23/12/2026).
-- **v0.51** : le **monde 8, le Champ des Lames** (30 cartes, `conception/lame.md`). Les huit éclats sont réunis.
+- **v0.51** : le **monde 8, le Champ des Lames** (30 cartes, `conception/lame.md`). Les huit éclats sont réunis. Angel qui ne veut pas de l'épée, et l'ombre de Nox : **VALIDÉS** par DidiKaria (23/12/2026).
+- **v0.52** : la **Forge des Étoiles, première moitié : la montée** (35 cartes, `conception/astre.md`).
 
 ## L'arrivée de Karia (proposée par Claude, VALIDÉE par DidiKaria le 22/12/2026)
 - **Avant** : ses frères parlent un peu de lui (ouverture, auberge de Mirevelle, deux souvenirs). Angel n'a pas osé lui écrire : il est en plein procès et ne sait ni que Nox s'est évadé, ni qu'Angel est mort puis revenu.
@@ -55,6 +56,4 @@
 
 ## La mort de Seth
 DidiKaria a choisi la **proposition A** (23/12/2026). Elle se passera à la Forge des Étoiles ; le détail n'est pas écrit ici, car le dépôt est public. Rien n'est encore dans le jeu.
-
-## À décider par DidiKaria
-1. Le mot du sceau de Seth.
+Le mot du sceau est choisi aussi (23/12/2026) ; il restera secret jusqu'à la scène.

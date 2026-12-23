@@ -4071,6 +4071,128 @@ CINEMATIQUES += [
 ]
 
 
+def nuages_bande(t, y, amp, c, cl, rnd, pas=22):
+    """Une nappe de nuages ronds, éclairés par le haut."""
+    for k in range(-1, 256 // pas + 2):
+        x, r = k * pas + rnd.uniform(-5, 5), amp * rnd.uniform(.75, 1.25)
+        t.forme(ellipse_pts(x, y, r * 1.35, r, 24), cl, contour=None); t.forme(ellipse_pts(x, y + r * .28, r * 1.35, r, 24), c, contour=None)
+    t.forme([(-6, y + amp * .3), (262, y + amp * .3), (262, 206), (-6, 206)], c, contour=None)
+
+
+def etoile_belle(sc, x, y, r, c=(255, 246, 210)):
+    t = sc.t; P = []
+    for k in range(8):
+        a = k * math.pi / 4 - math.pi / 2; q = r if k % 2 == 0 else r * .26; P.append((x + q * math.cos(a), y + q * math.sin(a)))
+    sc.marquer_lueur(t.forme(P, c, contour=None)); t.forme(ellipse_pts(x, y, r * .3, r * .3, 10), (255, 255, 255), contour=None)
+
+
+def figure_ciel(sc, x, y, k, pts, traits, c=(255, 226, 150), r=4):
+    """Une constellation du jeu (source/constel.c), dessinée dans le ciel."""
+    P = [(x + (a - 128) * k, y + (b - 94) * k) for a, b in pts]
+    for tr in traits.split(): sc.t.trait([P[ord(tr[0]) - 65], P[ord(tr[1]) - 65]], tuple(int(v * .72) for v in c), .9)
+    for (a, b) in P: etoile_belle(sc, a, b, r, c)
+
+
+FIG_CIEL = dict(
+    lanterne=([(128, 40), (92, 68), (164, 68), (92, 120), (164, 120), (128, 150), (128, 94)], "AB AC BC BD CE DE DF EF GB GC GD GE"),
+    cerfvolant=([(120, 38), (78, 74), (162, 74), (120, 74), (120, 116), (142, 134), (182, 126), (176, 152)], "AB AC BE CE AD DE EF FG GH HF"),
+    cle=([(58, 58), (88, 58), (104, 88), (88, 118), (58, 118), (42, 88), (140, 88), (172, 88), (212, 88), (140, 122), (172, 122), (192, 122)], "AB BC CD DE EF FA CG GH GJ JK KH HI IL LH BD DF FB"),
+    livre=([(128, 62), (128, 146), (54, 46), (54, 88), (54, 130), (202, 46), (202, 88), (202, 130), (128, 104)], "AC CD DE EB AF FG GH HB AI IB DI IG DA GA"),
+    epee=([(40, 80), (40, 104), (62, 92), (86, 56), (86, 128), (104, 92), (140, 76), (140, 108), (172, 92), (222, 92), (196, 70)], "AB AC BC CD CE DF EF FG FH GI HI GK KJ HJ"))
+
+
+def forge_loin(sc, x, y, k, feu=1.0):
+    """La Forge des Étoiles : une haute cheminée de métal noir sur un îlot de nuages, et le feu dedans."""
+    t = sc.t; P = lambda a, b: (x + a * k, y + b * k)                                                    # noqa: E731
+    t.lueur(ellipse_pts(x, y - 10 * k, 42 * k, 38 * k, 30), (int(170 * feu), int(84 * feu), int(36 * feu)), 26 * k, 1.1)
+    F, B = (44, 34, 62), (16, 10, 28)
+    t.forme([P(-30, 20), P(-26, -8), P(26, -8), P(30, 20)], F, contour=B, ep=.8 * k)
+    t.forme([P(-34, -8), P(0, -34), P(34, -8)], (64, 48, 84), contour=B, ep=.8 * k)
+    t.forme([P(8, -22), P(11, -66), P(21, -66), P(24, -14)], F, contour=B, ep=.8 * k); t.forme([P(9, -66), P(9, -71), P(23, -71), P(23, -66)], (196, 150, 74), contour=B, ep=.7 * k)
+    sc.marquer_lueur(t.forme(lisse_ouvert([P(-10, 20), P(-10, 4), P(0, -5), P(10, 4), P(10, 20)], 8), (255, 176, 74), contour=B, ep=.8 * k)); t.forme(lisse_ouvert([P(-6, 20), P(-6, 8), P(0, 1), P(6, 8), P(6, 20)], 8), (255, 236, 160), contour=None)
+    for a in (-20, 20): sc.marquer_lueur(t.forme(ellipse_pts(*P(a, 4), 3.4 * k, 3.4 * k, 14), (255, 160, 70), contour=B, ep=.6 * k))
+    for (a, b, r) in ((-28, 24, 12), (-10, 27, 13), (10, 26, 13), (28, 24, 12)): t.forme(ellipse_pts(*P(a, b), r * 1.4 * k, r * .8 * k, 22), (132, 112, 176), contour=None); t.forme(ellipse_pts(*P(a, b - 2), r * 1.3 * k, r * .6 * k, 22), (190, 166, 220), contour=None)
+
+
+def astre_vue():
+    """La montée : la Forge, tout en haut, au-dessus d'une mer de nuages (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(701)
+    degrade(sc, (12, 12, 40), (104, 82, 154)); etoiles(t, 150, 150, 61)
+    t.lueur([(20, 120), (90, 70), (190, 40), (250, 10), (250, 40), (190, 74), (96, 106), (30, 140)], (52, 40, 96), 20, 1)
+    forge_loin(sc, 178, 50, .62)
+    for (x, y, r) in ((36, 34, 5), (78, 58, 4), (54, 92, 3.4), (112, 26, 4.4), (232, 96, 4), (132, 78, 3)): etoile_belle(sc, x, y, r)
+    for k in range(12):                                     # des îlots, et le chemin de lumière qui monte
+        u = k / 11; x = 40 + 138 * u + 26 * math.sin(u * 7); y = 150 - 78 * u; w = 12 * (1 - u) + 3
+        sc.marquer_lueur(t.forme([(x - w, y), (x - w * .7, y - w * .24), (x + w * .7, y - w * .24), (x + w, y)], (255, 236, 184), contour=(190, 130, 90), ep=.4))
+    nuages_bande(t, 158, 10, (120, 98, 168), (166, 142, 208), rnd); nuages_bande(t, 172, 13, (150, 126, 194), (204, 184, 232), rnd, 27); nuages_bande(t, 190, 15, (184, 162, 218), (238, 226, 250), rnd, 31)
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def astre_nuit():
+    """L'éclipse : un disque noir posé devant toutes les lumières (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(702)
+    degrade(sc, (8, 4, 20), (44, 22, 74))
+    for k in range(40):
+        a, r = rnd.uniform(0, 6.28), rnd.uniform(64, 150); t.forme(meche(128 + 58 * math.cos(a), 84 + 58 * math.sin(a), 128 + r * math.cos(a + .3), 84 + r * math.sin(a + .3), rnd.uniform(3, 8), rnd.uniform(-10, 10)), (22, 8, 42), contour=None, opacite=.7)
+    t.lueur(ellipse_pts(128, 84, 74, 74, 40), (96, 34, 160), 22, 1.4)
+    for k in range(36):
+        a = k * math.pi / 18; l = 66 + 16 * abs(math.sin(k * 2.3)); sc.marquer_lueur(t.forme([(128 + 56 * math.cos(a - .07), 84 + 56 * math.sin(a - .07)), (128 + l * math.cos(a), 84 + l * math.sin(a)), (128 + 56 * math.cos(a + .07), 84 + 56 * math.sin(a + .07))], (206, 130, 255), contour=None))
+    sc.marquer_lueur(t.forme(ellipse_pts(128, 84, 60, 60, 60), (250, 230, 255), contour=None)); t.forme(ellipse_pts(129, 85, 57.5, 57.5, 60), (10, 4, 22), contour=None)
+    t.forme(lisse_ouvert([(92, 86), (108, 77), (128, 74), (148, 77), (164, 86)], 8) + lisse_ouvert([(164, 86), (148, 91), (128, 93), (108, 91), (92, 86)], 8), (54, 22, 96), contour=None)          # l'œil, presque fermé
+    sc.marquer_lueur(t.trait([(94, 86), (110, 89), (128, 90), (146, 89), (162, 86)], (204, 120, 255), 1.6) or t.forme(ellipse_pts(128, 89.6, 5, 1.6, 14), (226, 170, 255), contour=None))
+    nuages_bande(t, 186, 12, (30, 18, 52), (62, 38, 96), rnd, 26)
+    P = [("Kaël", 84), ("Soren", 97), ("Élina", 109), ("Noam", 120), ("Angel", 131), ("Elior", 143), ("Seth", 155), ("Chaos", 167), ("Léo", 176)]
+    for k, (n, x) in enumerate(P):                            # neuf silhouettes, toutes petites
+        x += (k - 4) * 3; h = 25 + (k * 7 % 5) - (4 if k in (2, 8) else 0); f = (7, 3, 16)
+        for (d, c) in ((1.1, (150, 90, 210)), (0, f)):         # le liseré violet, puis la silhouette
+            t.forme(lisse_ouvert([(x - 5.4 - d, 188), (x - 4.6 - d, 194 - h), (x - 1.6, 189 - h - d), (x + 1.6, 189 - h - d), (x + 4.6 + d, 194 - h), (x + 5.4 + d, 188)], 6), c, contour=None); t.forme(ellipse_pts(x, 186.5 - h, 3.9 + d, 4.2 + d, 16), c, contour=None)
+    vignette(t, .5)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=2)
+
+
+def astre_lever():
+    """Le Grand Lever : toutes les constellations retracées (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(703)
+    degrade(sc, (24, 30, 92), (246, 170, 150)); etoiles(t, 190, 130, 63); t.lueur(ellipse_pts(128, 172, 120, 30, 30), (120, 70, 50), 30, 1)
+    for (n, x, y, k) in (("lanterne", 32, 46, .42), ("cerfvolant", 222, 50, .42), ("cle", 74, 100, .4), ("livre", 184, 108, .38), ("epee", 128, 40, .5)): figure_ciel(sc, x, y, k, *FIG_CIEL[n], r=3.4 if n != "epee" else 4.4, c=(255, 226, 150) if n != "epee" else (255, 246, 214))
+    etoile_belle(sc, 222, 100, 3.2, (255, 255, 255))          # la petite étoile blanche, à côté du Livre
+    for (x, y) in ((140, 82), (24, 116)): t.trait([(x, y), (x + 26, y - 9)], (255, 240, 200), 1.1); etoile_belle(sc, x, y, 3)
+    nuages_bande(t, 160, 10, (196, 130, 160), (250, 196, 190), rnd); nuages_bande(t, 176, 13, (226, 164, 176), (255, 222, 208), rnd, 27); nuages_bande(t, 192, 13, (248, 206, 196), (255, 244, 230), rnd, 31)
+    vignette(t, .2)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def astre_portes():
+    """Les portes de la Forge s'entrouvrent (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(704)
+    degrade(sc, (14, 12, 40), (70, 44, 96)); etoiles(t, 90, 110, 67)
+    t.lueur(ellipse_pts(128, 100, 34, 90, 30), (190, 100, 40), 30, 1.2)
+    N, B, O = (46, 36, 62), (14, 8, 24), (206, 156, 78)
+    t.forme([(34, 200), (34, 34), (128, -10), (222, 34), (222, 200)], (32, 24, 48), contour=B, ep=1.4)
+    sc.marquer_lueur(t.forme([(118, 200), (118, 16), (138, 16), (138, 200)], (255, 214, 120), contour=None)); t.forme([(123, 200), (123, 16), (133, 16), (133, 200)], (255, 250, 220), contour=None)
+    for s in (-1, 1):
+        Q = lambda a, b: (128 + s * a, b)                                                               # noqa: E731
+        t.forme([Q(10, 200), Q(10, 16), Q(80, 36), Q(80, 200)], N, contour=B, ep=1.4); t.forme([Q(10, 200), Q(10, 16), Q(15, 17.4), Q(15, 200)], (236, 156, 84), contour=None)
+        for y in (58, 108, 158): t.forme([Q(15, y), Q(78, y + 5), Q(78, y + 11), Q(15, y + 7)], O, contour=B, ep=.8)
+        for (a, b) in ((30, 86), (60, 90), (30, 136), (60, 140), (45, 40), (44, 182)):
+            X, Y = Q(a, b); p = [(X + (9 if k % 2 == 0 else 3) * math.cos(k * math.pi / 4 - math.pi / 2), Y + (9 if k % 2 == 0 else 3) * math.sin(k * math.pi / 4 - math.pi / 2)) for k in range(8)]; t.forme(p, (120, 92, 84), contour=B, ep=.6); t.forme(ellipse_pts(X, Y, 1.8, 1.8, 8), O, contour=None)
+    t.forme([(118, 200), (138, 200), (190, 206), (66, 206)], (255, 226, 150), contour=None, opacite=.6)
+    for _ in range(46):
+        y = rnd.uniform(20, 196); x = 128 + rnd.uniform(-1, 1) * (8 + 34 * rnd.random()); sc.marquer_lueur(t.forme(ellipse_pts(x, y, .9, .9, 6), (255, 196, 96), contour=None))
+    nuages_bande(t, 194, 9, (110, 78, 128), (214, 150, 130), rnd, 24)
+    vignette(t, .45)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=2)
+
+
+CINEMATIQUES += [
+    ("astre_vue", astre_vue, "Chapitre 4, la montée : la Forge au loin (PROPOSITION)"),
+    ("astre_nuit", astre_nuit, "Chapitre 4, la montée : l'éclipse (PROPOSITION)"),
+    ("astre_lever", astre_lever, "Chapitre 4, la montée : le Grand Lever (PROPOSITION)"),
+    ("astre_portes", astre_portes, "Chapitre 4, la montée : les portes de la Forge (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

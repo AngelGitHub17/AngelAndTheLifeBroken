@@ -1,0 +1,32 @@
+# Chapitre 4 — La montée — Le Dortoir de jour : 5. Le Dortoir de jour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Dortoir de jour ; 12 ; 15
+# sculptée (outils/sculpter.py) : galerie ; étoile, alignements
+lieu: Forge des Étoiles — Le Dortoir de jour
+theme ciel
+teinte 96 100 95
+ambiance poussiere
+au_chargement fo_dortoir_ev
+entree maison_veilleurs 12 14 haut
+sortie 11 15 astre_maison_veilleurs dortoir
+sortie 12 15 astre_maison_veilleurs dortoir
+panneau 8 6 fo_lit_1
+panneau 15 6 fo_lit_2
+
+== grille
+########################
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmr#
+#mnmnmnmnmnmmmmmmmmmmmm#
+#mmmmmmmmmmmm#####mmmmm#
+#mmmm#mmmmmmmmmmm#mmmmm#
+#mnmnmWmWmmWmmmWm#mmm#m#
+#mmmmmmmmmmmmmmmm#mmWmm#
+#mAmlmmmmnmmmml###mmmmm#
+#mlmmmm##mmmmmm###mmmmm#
+#rmmmmm##mmmm#####mmmmm#
+#mmmmmlmmmmlm#####Ammmm#
+#mmmmmmmWmmmmmmmmmmmmmm#
+#lmmmmmmmmmmm##m#Wmmmlm#
+#mmmmmmmm##mm##m###Ammm#
+###########mm###########

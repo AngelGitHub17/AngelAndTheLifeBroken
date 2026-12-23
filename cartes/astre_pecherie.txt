@@ -1,0 +1,35 @@
+# Chapitre 4 — La montée — La Pêcherie d'étoiles filantes : 9. La Pêcherie d'étoiles filantes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Pêcherie d'étoiles filantes ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; portique, jardin
+lieu: Forge des Étoiles — La Pêcherie d'étoiles filantes
+theme ciel
+teinte 100 92 98
+ambiance poussiere
+au_chargement fo_pecherie_ev
+entree jardin_cometes 1 9 droite
+sortie 0 8 astre_jardin_cometes pecherie
+sortie 0 9 astre_jardin_cometes pecherie
+pnj lyra P_HABITANTE 13 7 bas parler fo_lyra
+panneau 17 7 fo_prises
+coffre fo_c_pecherie 8 11 fo_coffre Biscuit de lune
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~{,{.~~~~~~~~~~~~
+~~~~~~~~~,,,,,~~~~~~~~~~~~
+~~~~~~~,,f,,,~~~~~~~~~~~~~
+~~~~,,~{,,,af~~~~~fa~~~~~~
+~~~~,a,,,.,fa~~~~faf,~~~~~
+~~~,,,,,{,,,,,,,,,,,,,~~~~
+~~~,,,l,,,l,,,,G,{,,,,.,~~
+,==,.,,,f,,,::,,,,,,,,,,{~
+,==:::::::::::,,,,af,,.,,~
+~~~,,,G,,,G,fa,,{,f~~,{,,~
+~~~,,,,,c,,,,,,,,,,~~,,.A~
+~~~,r,,,,,,,,,,,,r~~~~~~,~
+~~~~~,l,,,l,,,,,,~~~~~~~~~
+~~~~~,,,a,,,,,,{,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

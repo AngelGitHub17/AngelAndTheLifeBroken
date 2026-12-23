@@ -1,0 +1,44 @@
+# Chapitre 4 — La montée — Le Champ de météores : 27. Le Champ de météores
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Champ de météores ; 15 ; 19
+# sculptée (outils/sculpter.py) : plaine ; trois bassins, lampions
+lieu: Forge des Étoiles — Le Champ de météores
+theme ciel
+teinte 93 100 100
+ambiance poussiere
+au_chargement fo_meteores_ev
+entree anneaux 1 10 droite
+sortie 0 9 astre_anneaux champ_meteores
+sortie 0 10 astre_anneaux champ_meteores
+entree ciel_epee 15 1 bas
+sortie 14 0 astre_ciel_epee champ_meteores
+sortie 15 0 astre_ciel_epee champ_meteores
+si egide_foeg tuile 14 1 =
+si egide_foeg tuile 14 2 =
+si egide_foeg tuile 15 1 =
+si egide_foeg tuile 15 2 =
+egide foeg 15 8 fo_foeg_ev fo_foeg_fini
+rencontre 22 12 fo_mix
+panneau 9 8 fo_voeu
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,.,,,~~~~~~~~~~~,,,r,,,,,..~
+~r,,,,,,,,.,~~~~~~,,,,,,,,,,.~
+~,,,,,,,,,,f,,::,,,r,,,,~~~,~~
+~,,,,,,,,..,,,::,,,r,,,~~~~~~~
+~,,,,,,,,,,.,,,~~~,,,A,,~~~,~~
+~f,,,,,,,,,,f,~~~~~,,,,,,,,,~~
+~~,,,,,,,,,.,,,,,~,,f,,,,,,,~~
+~~,,,,.a,r,,,,,v,,,.,,~~~,,,~~
+,==,.,,,,,,l,,,,,l,,,~~~~~,r~~
+,==::,,rA,,,,,,,,,,,,,~~~,,~~~
+~~~:::::::::::::::,,,,,,,,,~~~
+~~~,f.,,,,,l,,l,,l,.,,,,,,a~~~
+~~~,,,,,,,,,,,,,,,,,,,,,,,a~~~
+~~~,,,,,,,,,,,,,,,,a.,,,,,,~~~
+~~~a,,,,,,,l,,l,,l,.,,,,,,r~~~
+~~~,a,,,.,,,,,,,,,,,,,,,a,,~~~
+~~~,rA,,,~~~,,a,,aa,,,~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

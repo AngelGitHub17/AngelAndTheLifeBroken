@@ -267,7 +267,7 @@ dialogue lm_depart_2
 drapeau lm_fini
 %ssauvegarder""" % "".join("tuile %d %d =\n" % q for q in SORTIE_T))
 ev("== lm_escalier_ev\nsi_pas vu_lm_escalier\nattendre 20\ndialogue lm_escalier\ndrapeau vu_lm_escalier\nsauvegarder")
-ev("== lm_porte_suivante_ev\ndialogue lm_porte_suivante")
+ev("== lm_porte_suivante_ev\ndialogue lm_porte_suivante\nchoix lmsu 1 Passer la porte|Pas encore\narreter_si_pas choix_lmsu\nflash\naller astre_parvis porte")
 
 
 if __name__ == "__main__":

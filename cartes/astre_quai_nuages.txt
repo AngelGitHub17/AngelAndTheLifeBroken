@@ -1,0 +1,49 @@
+# Chapitre 4 — La montée — Le Quai des nuages : 7. Le Quai des nuages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Quai des nuages ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; trois bassins, damier
+lieu: Forge des Étoiles — Le Quai des nuages
+theme ciel
+teinte 98 100 100
+ambiance poussiere
+au_chargement fo_quai_ev
+entree observatoire 15 18 haut
+sortie 14 19 astre_observatoire quai_nuages
+sortie 15 19 astre_observatoire quai_nuages
+entree jardin_cometes 28 10 gauche
+sortie 29 9 astre_jardin_cometes quai_nuages
+sortie 29 10 astre_jardin_cometes quai_nuages
+entree mer_nuages 1 10 droite
+sortie 0 9 astre_mer_nuages quai_nuages
+sortie 0 10 astre_mer_nuages quai_nuages
+entree escalier_lune 15 1 bas
+sortie 14 0 astre_escalier_lune quai_nuages
+sortie 15 0 astre_escalier_lune quai_nuages
+si fo_deux tuile 14 1 =
+si fo_deux tuile 14 2 =
+si fo_deux tuile 15 1 =
+si fo_deux tuile 15 2 =
+panneau 18 8 fo_poteau
+pnj altair P_HOMME 11 8 bas parler fo_altair
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,~~,,~~~,,,~~~~~~
+~~~~,,,,,,f,,,::,,m,m,m,m,~~~~
+~~~~,,,f,,f,.,::,,,m,m,m,m,~~~
+~~~~,,,,,,f.,,,,,,m,m,m,m,,~~~
+~~~,,,,,,,,,,,~~~,,m,m,m,m~~~~
+~~~,,,,,,,,,,~~~~,,,m,m,m,~~~~
+~~~,,~~~,,,,,,~~~:<,,m,m,m~~~~
+,=,~~~~~~,,,,,,,,::,m,m,m,,==,
+,=:~,~~:::::::::::::::::::::=:
+~::::::::,,,~~~,,::,.,,,,,,,~~
+~,,,,.,.,,,~~~~~,::,S,,,,,,,,~
+~,,f,..,,,,,~~~,,::,,,,,,,,,~~
+~,,,,,,,f,,,,,,,,::,,,,,,.,,~~
+~,,,,,,..f,,r,,,,::,,,,,,,,~~~
+~~~,,,..f,,a,,,::::,,r,,,,~~~~
+~~~,,a,.,,,,,,,=~~,,,~~~~~~~~~
+~~~~,r,,,,.A~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

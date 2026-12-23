@@ -1,0 +1,44 @@
+# Chapitre 4 — La montée — La Face cachée : 18. La Face cachée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: La Face cachée ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; quinconce, bassin
+lieu: Forge des Étoiles — La Face cachée
+theme ciel
+teinte 100 92 100
+ambiance poussiere
+au_chargement fo_cachee_ev
+entree face_claire 15 18 haut
+sortie 14 19 astre_face_claire face_cachee
+sortie 15 19 astre_face_claire face_cachee
+entree dernier_quartier 15 1 bas
+sortie 14 0 astre_dernier_quartier face_cachee
+sortie 15 0 astre_dernier_quartier face_cachee
+si constel_cle tuile 14 1 =
+si constel_cle tuile 14 2 =
+si constel_cle tuile 15 1 =
+si constel_cle tuile 15 2 =
+rencontre 9 12 fo_mix
+rencontre 21 8 fo_lunules
+panneau 20 13 fo_coin_noir
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~,.,~~,~~~~~~~~~~~~~
+~~~~~~~,,aA,.,~~,,~~~~~~~~~~~~
+~~~~~~,A,,,,,,::,,,~~~~~~~~~~~
+~~~~~,,,,,,,,,::,,r~~~~,,,~~~~
+~~~~~,r,a,r,a:r,,,r~~~,,,,,~~~
+~~~~,,,,,,,,,:,,,,A~~~,,~~~,~~
+~~~,f,a,r,a,r:a,,,,,,,,~~~~~~~
+~~,.,,,,,,,,,:,,,,,,,,,~~~~~~~
+~~,,f,r,a~~~a:r,,,,,,,,~~~~~~~
+~a,,,,,,,~~~,:,,,,,,,,,,~~~~~~
+~~,,,.,,,,,,.:f,..,,,r,,,,,~~~
+~~,,,,,,,,,,f:,f.,,,,,,,,,~~~~
+~~,,,,,,,,,,.:,.,.,,r,r,,,~~~~
+~~~,,...ff,,.:,,.,,,,,,,,~~~~~
+~~~~,f,.,f.f,:,.,~~~~~~~~~~~~~
+~~~~~~~,,,,,,:,,,~~~~~~~~~~~~~
+~~~~~~~~~,,,,::=~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

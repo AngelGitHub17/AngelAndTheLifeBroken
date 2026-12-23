@@ -1,0 +1,32 @@
+# Chapitre 4 — La montée — Le Phare d'en haut : 12. Le Phare d'en haut
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Phare d'en haut ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; lampions
+lieu: Forge des Étoiles — Le Phare d'en haut
+theme ciel
+teinte 94 100 94
+ambiance poussiere
+au_chargement fo_phare_ev
+entree mer_nuages 22 8 gauche
+sortie 23 7 astre_mer_nuages phare
+sortie 23 8 astre_mer_nuages phare
+panneau 12 6 fo_lampe_phare
+coffre fo_c_phare 7 9 fo_coffre Biscuit de lune
+
+== grille
+########################
+#######mrmArmlmmm#######
+#######mmm###mmmm#######
+#######mmmm{mmmmm#######
+#######mmmmmmmmmm#######
+#######mmmlmmmmml#######
+#######mmmmmlmmmm#######
+#mlmrmmmmmmmmmmmmmmmmmmm
+#mmmmrmmmmlmmlmmmmmmmmmm
+#mmmmmmcmmmmmmm{mmmmmm##
+#mmmmmmmmmmmmmmmmmmmmm##
+#####{mmmmlmmlmmlmmmmm##
+#######mmmmmmmmmmm{mmmm#
+#######mmmmmmmmmmm######
+#######mmmmm{mmrr#######
+########################

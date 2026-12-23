@@ -1,8 +1,9 @@
-# Musiques et bruitages (v0.51)
+# Musiques et bruitages (v0.52)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 32 musiques
+## 33 musiques
+- **La montée vers la Forge** (v0.52) : une boîte à musique qui prend son élan, et le ciel qui répond.
 - **Champ des Lames** (v0.51) : un cor, très loin, et une marche qui a posé ses armes.
 - **Royaume des Ronces** (v0.50) : une valse de boîte à musique, dans un palais où personne ne danse plus.
 - **Vallon des Échos** (v0.49) : le cor appelle, et la flûte répond une octave plus haut. Le village de Sourdine, lui, reste sans musique jusqu'à la fin du monde.

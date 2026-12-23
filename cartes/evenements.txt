@@ -9515,6 +9515,10 @@ sauvegarder
 
 == lm_porte_suivante_ev
 dialogue lm_porte_suivante
+choix lmsu 1 Passer la porte|Pas encore
+arreter_si_pas choix_lmsu
+flash
+aller astre_parvis porte
 
 == lm_lmeg_ev
 flash
@@ -9536,3 +9540,396 @@ dialogue lm_lmsrc_ok
 flash
 dialogue lm_lmpv_ok
 # === fin du monde 47 (généré) ===
+
+# === Monde 48 : Chapitre 4, la montée vers la Forge des Étoiles (généré par outils/construire_astre.py) ===
+== fo_relais_ev
+si_pas vu_fo_relais
+attendre 10
+dialogue fo_relais
+drapeau vu_fo_relais
+
+== fo_maison_ev
+si_pas vu_fo_maison
+attendre 10
+dialogue fo_maison
+drapeau vu_fo_maison
+
+== fo_cuisine_ev
+si_pas vu_fo_cuisine
+attendre 10
+dialogue fo_cuisine
+drapeau vu_fo_cuisine
+
+== fo_dortoir_ev
+si_pas vu_fo_dortoir
+attendre 10
+dialogue fo_dortoir
+drapeau vu_fo_dortoir
+
+== fo_observatoire_ev
+si_pas vu_fo_observatoire
+attendre 10
+dialogue fo_observatoire
+drapeau vu_fo_observatoire
+
+== fo_fig_cabane_ev
+dialogue_selon constel_cabane fo_f_cabane_encore fo_f_cabane
+arreter_si constel_cabane
+constellation cabane
+arreter_si_pas constel_cabane
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+flash
+dialogue fo_f_cabane_fin
+sauvegarder
+
+== fo_quai_ev
+si_pas vu_fo_quai
+attendre 10
+dialogue fo_quai
+drapeau vu_fo_quai
+
+== fo_cometes_ev
+si_pas vu_fo_cometes
+attendre 10
+dialogue fo_cometes
+drapeau vu_fo_cometes
+
+== fo_pecherie_ev
+si_pas vu_fo_pecherie
+attendre 10
+dialogue fo_pecherie
+drapeau vu_fo_pecherie
+
+== fo_lanterne_ev
+si_pas vu_fo_lanterne
+attendre 10
+dialogue fo_lanterne
+drapeau vu_fo_lanterne
+
+== fo_fig_lanterne_ev
+dialogue_selon constel_lanterne fo_f_lanterne_encore fo_f_lanterne
+arreter_si constel_lanterne
+constellation lanterne
+arreter_si_pas constel_lanterne
+flash
+dialogue fo_f_lanterne_fin
+sauvegarder
+arreter_si_pas constel_cerfvolant
+drapeau fo_deux
+dialogue fo_deux
+sauvegarder
+
+== fo_mer_ev
+si_pas vu_fo_mer
+attendre 10
+dialogue fo_mer
+drapeau vu_fo_mer
+
+== fo_phare_ev
+si_pas vu_fo_phare
+attendre 10
+dialogue fo_phare
+drapeau vu_fo_phare
+
+== fo_cerfvolant_ev
+si_pas vu_fo_cerfvolant
+attendre 10
+dialogue fo_cerfvolant
+drapeau vu_fo_cerfvolant
+
+== fo_fig_cerfvolant_ev
+dialogue_selon constel_cerfvolant fo_f_cerfvolant_encore fo_f_cerfvolant
+arreter_si constel_cerfvolant
+constellation cerfvolant
+arreter_si_pas constel_cerfvolant
+flash
+dialogue fo_f_cerfvolant_fin
+sauvegarder
+arreter_si_pas constel_lanterne
+drapeau fo_deux
+dialogue fo_deux
+sauvegarder
+
+== fo_escalier_ev
+si_pas vu_fo_escalier
+attendre 10
+dialogue fo_escalier
+drapeau vu_fo_escalier
+
+== fo_claire_ev
+si_pas vu_fo_claire
+attendre 10
+dialogue fo_claire
+drapeau vu_fo_claire
+
+== fo_cratere_ev
+si_pas vu_fo_cratere
+attendre 10
+dialogue fo_cratere
+drapeau vu_fo_cratere
+
+== fo_poussiere_ev
+si_pas vu_fo_poussiere
+attendre 10
+dialogue fo_poussiere
+drapeau vu_fo_poussiere
+
+== fo_cachee_ev
+si_pas vu_fo_cachee
+attendre 10
+dialogue fo_cachee
+drapeau vu_fo_cachee
+
+== fo_cle_ev
+si_pas vu_fo_cle
+attendre 10
+dialogue fo_cle
+drapeau vu_fo_cle
+
+== fo_fig_cle_ev
+dialogue_selon constel_cle fo_f_cle_encore fo_f_cle
+arreter_si constel_cle
+constellation cle
+arreter_si_pas constel_cle
+flash
+dialogue fo_f_cle_fin
+sauvegarder
+
+== fo_quartier_ev
+si_pas vu_fo_quartier
+attendre 10
+dialogue fo_quartier
+drapeau vu_fo_quartier
+
+== fo_aurore_ev
+si_pas vu_fo_aurore
+attendre 10
+dialogue fo_aurore
+drapeau vu_fo_aurore
+
+== fo_atelier_ev
+si_pas vu_fo_atelier
+attendre 10
+dialogue fo_atelier
+drapeau vu_fo_atelier
+
+== fo_archives_ev
+si_pas vu_fo_archives
+attendre 10
+dialogue fo_archives
+drapeau vu_fo_archives
+
+== fo_reserve_ev
+si_pas vu_fo_reserve
+attendre 10
+dialogue fo_reserve
+drapeau vu_fo_reserve
+
+== fo_livre_ev
+si_pas vu_fo_livre
+attendre 10
+dialogue fo_livre
+drapeau vu_fo_livre
+
+== fo_fig_livre_ev
+dialogue_selon constel_livre fo_f_livre_encore fo_f_livre
+arreter_si constel_livre
+constellation livre
+arreter_si_pas constel_livre
+flash
+dialogue fo_f_livre_fin
+sauvegarder
+
+== fo_anneaux_ev
+si_pas vu_fo_anneaux
+attendre 10
+dialogue fo_anneaux
+drapeau vu_fo_anneaux
+
+== fo_meteores_ev
+si_pas vu_fo_meteores
+attendre 10
+dialogue fo_meteores
+drapeau vu_fo_meteores
+
+== fo_nid_ev
+si_pas vu_fo_nid
+attendre 10
+dialogue fo_nid
+drapeau vu_fo_nid
+
+== fo_epee_ev
+si_pas vu_fo_epee
+attendre 10
+dialogue fo_epee
+drapeau vu_fo_epee
+
+== fo_fig_epee_ev
+dialogue_selon constel_epee fo_f_epee_encore fo_f_epee
+arreter_si constel_epee
+constellation epee
+arreter_si_pas constel_epee
+flash
+dialogue fo_f_epee_fin
+sauvegarder
+
+== fo_lait_ev
+si_pas vu_fo_lait
+attendre 10
+dialogue fo_lait
+drapeau vu_fo_lait
+
+== fo_halte_ev
+si_pas vu_fo_halte
+attendre 10
+dialogue fo_halte
+drapeau vu_fo_halte
+
+== fo_vestibule_ev
+si_pas vu_fo_vestibule
+attendre 10
+dialogue fo_vestibule
+drapeau vu_fo_vestibule
+
+== fo_seuil_ev
+si_pas vu_fo_seuil
+attendre 10
+dialogue fo_seuil
+drapeau vu_fo_seuil
+
+== fo_arrivee_ev
+si_pas fo_arrivee_vue
+attendre 20
+cinematique astre_vue
+dialogue fo_arrivee
+fin_cinematique
+dialogue fo_arrivee_2
+drapeau fo_arrivee_vue
+sauvegarder
+
+== fo_borne_ev
+dialogue fo_borne
+
+== fo_archiviste_ev
+dialogue_selon choix_foarch fo_archiviste_rappel fo_archiviste
+arreter_si choix_foarch
+choix foarch 3 La première|La deuxième|La troisième|La quatrième
+dialogue_selon choix_foarch fo_archiviste_ok fo_archiviste_non
+arreter_si_pas choix_foarch
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+sauvegarder
+
+== fo_apres_croissant
+drapeau fo_croissant_vaincu
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue fo_croissant_vaincu
+sauvegarder
+
+== fo_feu_ev
+dialogue_selon vu_fo_feu fo_feu_encore fo_feu
+drapeau vu_fo_feu
+sauvegarder
+
+== fo_fresque_ev
+dialogue_selon fo_eclipse_vaincue fo_fresque_apres fo_fresque
+arreter_si fo_eclipse_vaincue
+ranger fo_legende
+arreter_si_pas recit_fo_legende
+flash
+dialogue fo_legende_fin
+sauvegarder
+aller astre_eclipse vestibule
+
+== fo_eclipse_ev
+si_pas vu_fo_eclipse
+attendre 20
+cinematique astre_nuit
+dialogue fo_eclipse
+fin_cinematique
+dialogue fo_eclipse_2
+drapeau vu_fo_eclipse
+
+== fo_soleil_ev
+arreter_si_pas fo_eclipse_vaincue
+aller astre_grand_lever eclipse
+
+== fo_apres_eclipse
+drapeau fo_eclipse_vaincue
+dialogue fo_eclipse_vaincue
+sauvegarder
+aller astre_grand_lever eclipse
+
+== fo_lever_ev
+si_pas vu_fo_lever
+attendre 20
+cinematique astre_lever
+dialogue fo_lever
+fin_cinematique
+dialogue fo_lever_2
+drapeau vu_fo_lever
+sauvegarder
+
+== fo_portes_ev
+dialogue_selon fo_portes fo_portes_encore fo_portes_1
+arreter_si fo_portes
+cinematique astre_portes
+dialogue fo_portes_2
+fin_cinematique
+dialogue fo_portes_3
+drapeau fo_portes
+sauvegarder
+
+== fo_fofeu_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue fo_fofeu_ok
+
+== fo_foom_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue fo_foom_ok
+
+== fo_fopv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue fo_fopv_ok
+
+== fo_foroc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue fo_foroc_ok
+
+== fo_foeg_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue fo_foeg_ok
+
+== fo_fosrc_ev
+flash
+dialogue fo_fosrc_ok
+# === fin du monde 48 (généré) ===

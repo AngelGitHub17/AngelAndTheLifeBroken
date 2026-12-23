@@ -1,0 +1,455 @@
+# Chapitre 4 — la Forge des Étoiles, première moitié : la montée (35 cartes)
+# Validé par DidiKaria : le lieu final (une forge au-dessus du ciel, 70 cartes en deux moitiés) ; l'épée est pour Angel.
+# De ses fiches : Kaël est calme et observateur ; Élina soigne ; Soren déteste perdre et cache sa sensibilité ; Noam parle
+#   peu ; Léo est le meilleur ami de Kaël ; Elior protège, et il est costumier ; Seth et Chaos sont taquins ; Angel est impulsif.
+# PROPOSITION : les Veilleurs, les constellations, la nouvelle étoile, la lune, l'éclipse, toutes les paroles.
+# Jamais dit ici : la fin du chapitre, qui arrive, le mot du sceau, et tout ce que les fiches gardent secret.
+
+== fo_arrivee
+[] Sous leurs pieds, des nuages. Au-dessus, la nuit, si proche qu'on pourrait se cogner.
+[] Et tout en haut, une lumière rouge et or, qui s'allume à chaque coup de marteau.
+== fo_arrivee_2
+[Léo] C'est la Forge.
+[Kaël] C'est loin.
+[] TOC. Une étoile s'allume, à gauche. TOC. Une autre, à droite.
+[Élina] C'est elle qui les fabrique. Une par une.
+[] TOC. Celle-là clignote, elle hésite, et elle s'éteint.
+[Noam] Il y a une ombre, entre elles.
+== fo_bienvenue
+[] « Parvis du ciel. Merci d'essuyer vos pieds : ça tombe sur les gens d'en dessous. »
+== fo_longue_vue
+[] Une longue-vue, pointée vers le bas. On voit le camp des Deux Drapeaux. Ils ont remis une tournée de ragoût.
+
+# --- Le Relais ---------------------------------------------------------------------------------------------------
+== fo_relais
+[] Un village rond, avec des toits qui s'ouvrent. Les gens y vivent la nuit, et ils chuchotent pour ne pas réveiller les étoiles.
+[Léo|surpris] Les étoiles DORMENT ?
+[] Tout le village se retourne : « CHUT ! »
+== fo_zenith
+[Dame Zénith] Des gens d'en bas ! Approchez. Nous sommes les Veilleurs. La Forgeronne fait les étoiles, et nous, nous leur apprenons à se tenir par la main.
+[Kaël] Les constellations.
+[Dame Zénith] Voilà. Mais une nuit plus noire que la nuit est tombée sur la route. Elle coupe les fils. Les étoiles se sont lâchées, et le chemin de la Forge avec elles.
+[Dame Zénith] Pour monter, il faudra les retracer. Allez voir Maître Azimut, à l'observatoire. Il explique très bien. Longtemps, mais très bien.
+== fo_nova
+[Petite Nova] Moi, plus tard, je serai étoile. Maman dit que ce n'est pas un métier.
+[Chaos] C'est un métier. C'est beaucoup d'heures, par contre.
+== fo_allumeuse
+[Allumeuse] J'allume les lampes le matin, pour qu'on dorme mieux. Ici, tout se fait à l'envers. Bonsoir ! Enfin, bonjour. Bref.
+== fo_borne
+[] Une borne en forme d'étoile. Ses cinq pointes indiquent toutes « En haut ».
+== fo_maison
+[] La Maison des Veilleurs. Au mur, des centaines de clés. Chacune ouvre un morceau du ciel.
+== fo_sphere
+[] Une sphère faite d'anneaux. On la pousse du doigt, et elle tourne sans un bruit. On a très envie de la pousser encore.
+[Soren] Ne la touchez pas.
+[] Elle tourne déjà.
+[Soren] C'était un essai.
+== fo_tour_garde
+[] Le tableau des tours de garde. « Nuit de lundi : Zénith. Nuit de mardi : Zénith. Nuit de mercredi : quelqu'un d'autre, s'il vous plaît. Zénith. »
+== fo_cadran
+[Vieux Cadran] Je surveille l'heure. C'est la nuit. Voilà, vous savez tout.
+[Vieux Cadran] Avant, on savait aussi quand elle finissait.
+== fo_cuisine
+[] Une cuisine sans plafond. Les casseroles pendent à rien du tout. Personne ne semble trouver ça curieux.
+== fo_nadir
+[Cuistot Nadir] Biscuits de lune ! Croquants dehors, creux dedans. C'est la recette. Enfin, c'est ce que je dis quand on me demande où est passée la crème.
+[Elior] Il manque un bouton à votre tablier.
+[] Trente secondes plus tard, il ne manque plus rien au tablier. Personne n'a vu l'aiguille.
+== fo_menu
+[] « Soupe du jour. » C'est barré. « Soupe de la nuit. »
+== fo_dortoir
+[] Un dortoir. Il fait grand jour dedans : on a peint le soleil au plafond.
+== fo_lit_1
+[] Un lit de nuage. On s'y enfonce jusqu'aux oreilles.
+[Seth] Je vous rejoins dans huit jours.
+[Kaël] Debout.
+== fo_lit_2
+[] Une peluche en forme de comète est bordée jusqu'au menton. Il y a un verre d'eau pour elle.
+== fo_observatoire
+[] Le Petit Observatoire. Une coupole, une lunette, un pupitre noir comme la nuit.
+[] Un très vieil homme parle tout seul, avec des gestes. Il a l'air d'en être au milieu.
+== fo_azimut
+[Maître Azimut] Une constellation, c'est un seul fil ! On le prend, on va d'étoile en étoile, et on ne repasse JAMAIS deux fois au même endroit. Sinon, ça fait des nœuds.
+[Maître Azimut] Un secret ? Comptez les fils de chaque étoile. Si deux étoiles en ont un nombre impair, partez de l'une d'elles. Vous arriverez à l'autre.
+[Kaël] Et s'il n'y en a aucune ?
+[Maître Azimut] Alors partez d'où vous voulez, jeune homme ! C'est ce qu'il y a de plus beau, et de plus rare.
+== fo_telescope
+[] Une lunette. On y voit une étoile de tout près. Elle ronfle un peu.
+== fo_f_cabane
+[] Le pupitre d'exercice. Cinq étoiles, six fils.
+[] (Touche une étoile pour commencer, puis glisse le stylet jusqu'à une étoile voisine. Tous les fils, une seule fois chacun. « Défaire » retire le dernier fil.)
+== fo_f_cabane_fin
+[Maître Azimut] La Cabane ! C'est la première qu'on apprend. Elle ne sert à rien. On l'aime beaucoup.
+[] Au-dessus de la coupole, cinq vraies étoiles se redonnent la main. Une porte s'ouvre, au nord.
+[Léo] On vient de réparer le CIEL.
+[Soren] Un tout petit bout.
+[Léo] LE CIEL, Soren.
+== fo_f_cabane_encore
+[] La Cabane est à sa place. Il y a même un peu de fumée.
+
+# --- Le quai ; la Lanterne et le Cerf-volant ---------------------------------------------------------------------------
+== fo_quai
+[] Le Quai des nuages. Il n'y a pas de bateau. Il n'y a pas d'eau non plus. Mais il y a un quai, et un passeur.
+== fo_altair
+[Passeur Altaïr] Je faisais traverser jusqu'à la lune. Mais mon bateau suivait la Lanterne pour l'aller, et le Cerf-volant pour le vent. Sans eux, je rame dans du coton.
+[Passeur Altaïr] Rallumez-moi ces deux-là, et l'escalier de la lune reviendra tout seul. Il est fidèle.
+== fo_poteau
+[] « Est : le ciel de la Lanterne. Ouest : le ciel du Cerf-volant. Nord : la lune, si elle veut. »
+== fo_cometes
+[] Un jardin où l'on fait pousser des comètes. Au nord, un gros brasero éteint, et une nappe de nuit collée au passage.
+== fo_graines
+[] Une étiquette : « Comète de printemps. Arroser peu. Attacher. »
+== fo_fofeu_fini
+[] Le brasero brûle bien. Les jeunes comètes se serrent autour, pour se réchauffer la queue.
+== fo_fofeu_ok
+[] Léo souffle dans ses mains. La flamme passe sur le brasero sans déborder. La nuit collée au passage fond comme du beurre.
+[Léo] C'est la première fois que je fais du feu au-dessus des nuages.
+[Noam] Ne tousse pas.
+== fo_pecherie
+[] Une jetée, des filets, des cannes. On pêche les étoiles filantes, on les recoud, et on les relâche.
+== fo_lyra
+[Pêcheuse Lyra] Ça mord mal, depuis l'ombre. Vous voulez faire un vœu ? J'en ai de seconde main. Ils marchent presque tous.
+[Léo] Je voudrais que Kaël rie !
+[Kaël] Ça ne se dit pas à voix haute, un vœu.
+[] Seth lui fait une grimace, juste derrière Léo. Kaël rit.
+[Pêcheuse Lyra] Vous voyez ? Presque tous.
+== fo_prises
+[] Une caisse d'étoiles filantes, rangées par vœu. « Pluie. » « Pas de pluie. » « Un poney. » « Un poney. » « Un poney. »
+== fo_lanterne
+[] Le Ciel de la Lanterne. Sept étoiles pendent dans le noir, chacune de son côté.
+== fo_f_lanterne
+[Léo] Laissez-moi essayer ! Les lanternes, je connais.
+[Kaël] Regarde bien avant de partir.
+[Léo] C'est ce que tu dis toujours.
+[] Il regarde bien avant de partir.
+== fo_f_lanterne_fin
+[] La Lanterne s'allume. Une lumière douce descend sur les nuages, et tous les visages deviennent dorés.
+[Léo] Elle ressemble à celles des Monts des Bambous.
+[] Personne ne répond tout de suite. Ce n'est pas un silence triste. C'est un silence avec quelqu'un dedans.
+== fo_f_lanterne_encore
+[] La Lanterne éclaire le quai. En bas, un enfant doit être en train de la montrer du doigt.
+== fo_mer
+[] La Mer de nuages. Ça monte, ça descend, ça a le mal de mer tout seul. Au nord, une ombre s'est allongée en travers du chemin.
+[Seth] Je ne dis pas qu'elle a l'air confortable, mais elle a l'air confortable.
+== fo_mouton
+[] Un nuage en forme de mouton. Il broute un nuage en forme d'herbe.
+== fo_foom_fini
+[] L'ombre s'est roulée en boule plus loin. Elle a laissé la place, et un petit coin tiède.
+== fo_foom_ok
+[] Noam s'accroupit près de l'ombre. Il attend qu'elle le regarde.
+[Noam] Tu es perdue. Ici, tout le monde l'est un peu. Tu peux dormir sur le côté.
+[] L'ombre se pousse, très poliment.
+[Élina] Celle-là n'était pas méchante.
+[Noam] Non. Seulement loin de chez elle.
+== fo_phare
+[] Un phare, posé sur un nuage. Il éclaire vers le bas, pour les rêves qui montent trop vite.
+== fo_lampe_phare
+[] La lampe du phare. Une plaque : « Si vous lisez ceci, vous êtes trop près. »
+[Chaos] Aïe.
+== fo_cerfvolant
+[] Le Ciel du Cerf-volant. Le vent tourne en rond. Il cherche quelque chose à porter.
+== fo_f_cerfvolant
+[Élina] Il a une queue avec un nœud. Il faut finir par là, ou commencer par là.
+[Soren] Deux étoiles impaires. J'ai compté.
+[Kaël] J'allais compter.
+[Soren] Je sais. C'est pour ça que j'ai compté.
+== fo_f_cerfvolant_fin
+[] Le Cerf-volant tire sur son fil, et il s'envole. Tout le vent du ciel se met derrière lui.
+[Chaos] J'en ai cassé onze, quand j'étais petit.
+[Elior] Onze ?
+[Chaos] Le douzième, je l'ai gardé. Je l'ai laissé dans sa boîte. On ne casse pas ce qu'on ne sort pas.
+[] Elior ne dit rien. Il range la phrase quelque part, comme un tissu dont il fera quelque chose.
+== fo_f_cerfvolant_encore
+[] Le Cerf-volant vole haut. Personne ne tient le fil. Il a l'air de le savoir, et de s'en sortir très bien.
+== fo_deux
+[] La Lanterne brille, le Cerf-volant vole. Au nord du Quai, une marche apparaît. Puis deux. Puis cent.
+[Passeur Altaïr] L'escalier ! Je vous l'avais dit. Fidèle.
+
+# --- La lune -------------------------------------------------------------------------------------------------------------
+== fo_escalier
+[] L'Escalier de la lune. Elle grossit à chaque marche. Elle n'est pas ronde : il lui manque un gros morceau.
+[Léo] Quelqu'un l'a mordue !
+[Soren] On ne mord pas la lune, Léo.
+[] Il y a des traces de dents.
+== fo_marche
+[] Une marche plus haute que les autres. Une plaque dit : « Attention à la marche. » Une autre, plus haut : « On vous avait prévenus. »
+== fo_claire
+[] La Face claire. Chaque pas soulève de la poussière d'argent, et elle met une minute entière à retomber.
+[] Au nord, deux gardiens d'ombre, bien plantés, barrent la route de la face cachée.
+== fo_poteau_lune
+[] « Ouest : le Grand Cratère. Est : le Jardin de poussière. Nord : la face cachée. On ne sait pas. Elle est cachée. »
+== fo_fopv_fini
+[] Les gardiens sont partis vérifier. Ils vérifient encore.
+== fo_fopv_ok
+[Seth] Messieurs ! Très bien, la garde. Très droite. Et l'autre face, qui la garde ?
+[] Les deux ombres se regardent.
+[Seth] Parce qu'elle est cachée. Si quelqu'un l'avait volée, vous ne le sauriez pas.
+[] Les deux ombres partent en courant.
+[Elior] …Ça marche à chaque fois.
+[Seth] C'est un don. Je le mets au service du bien, maintenant. Ça me fait des journées bien remplies.
+== fo_cratere
+[] Le Grand Cratère. On voit d'ici le bleu du monde, tout rond, tout petit, posé dans le noir.
+[] Personne ne parle pendant un moment. Même Léo.
+[Angel] On habite là-dessus.
+[Chaos] Tu as laissé la lumière de la cuisine.
+== fo_empreinte
+[] Une empreinte de pas dans la poussière. Une seule. Elle a l'air très ancienne, et assez fière.
+== fo_foroc_fini
+[] Le rocher est ouvert. À l'intérieur, il est tapissé de petits cristaux. On dirait un ciel de poche.
+== fo_foroc_ok
+[] Un rocher tombé de haut ferme le passage du nord. Soren pose la main dessus.
+[Soren] Ici, tout est plus léger. Si je frappe trop fort, il part en orbite.
+[] Il frappe avec deux doigts. Le rocher s'ouvre comme une noix.
+[Soren] Deux doigts.
+[Kaël] J'ai vu.
+[Soren] Je disais ça pour les autres.
+== fo_poussiere
+[] Un jardin ratissé. Des lignes, des cercles, des lignes. Il n'a pas plu ici depuis toujours : rien ne s'efface.
+[Kaël] Marchez sur les pierres.
+== fo_rateau
+[] Quelqu'un a écrit au râteau, en très grand : « COUCOU ». C'est tourné vers le bas.
+[] Léo se demande combien de fois il a regardé la lune sans répondre.
+== fo_cle
+[] Le Ciel de la Clé. Douze étoiles, et un anneau. Elles tintent quand on passe dessous.
+== fo_f_cle
+[Elior] Une clé. Je la prends.
+[Chaos] Tu as peur que je la perde ?
+[Elior] J'ai peur que tu l'essaies sur tout.
+== fo_f_cle_fin
+[] La Clé tourne, une fois, dans une serrure qu'on ne voit pas. Très loin, derrière la lune, quelque chose se déverrouille.
+[Elior] Avant, je pensais que les clés servaient à fermer.
+[Angel] C'est la reine qui t'a appris ça ?
+[Elior] C'est vous tous. Ça a pris du temps. J'ai une grosse serrure.
+== fo_f_cle_encore
+[] La Clé brille. Elle ouvre dans les deux sens.
+== fo_cachee
+[] La Face cachée. Pas de poussière d'argent, ici. Du noir, des bosses, et le bruit de quelqu'un qui mâche.
+[Léo] Kaël ? Ta manche.
+[Kaël] Elle est là.
+== fo_coin_noir
+[] Une montagne de noyaux d'étoiles, recrachés proprement en tas.
+== fo_quartier
+[] Il reste un quartier de lune, là-haut, qui se balance. Il a des dents. Il a une petite voix d'ombre dans le ventre, et elle a très faim.
+[Chaos] C'est la lune qui mange la lune ?
+[Kaël] C'est l'ombre qui l'a affamée. On lui fait recracher, et on ne la casse pas. Tout le monde en a besoin.
+== fo_miettes
+[] Des miettes de lune. Ça a le goût de biscuit. Cuistot Nadir a peut-être dit la vérité.
+== fo_croissant_vaincu
+[] Le Croissant a un hoquet. Il recrache une étoile. Puis douze. Puis un morceau de lune, puis toute la crème des biscuits.
+[] L'ombre s'en va avec le dernier hoquet. La lune se regarde, elle se trouve ronde, et elle rougit un peu.
+[Élina] Il faudra mâcher moins vite.
+[] Au nord, un pont de toutes les couleurs se déroule dans la nuit.
+
+# --- L'Atelier, les Archives, le Grand Livre --------------------------------------------------------------------------------
+== fo_aurore
+[] Le Pont de l'Aurore. On marche dans le vert, puis dans le rose. Les cheveux de Noam deviennent bleus, et il ne dit rien.
+[Élina] Ça te va bien.
+[Noam|sourire] …Merci.
+== fo_couleurs
+[] Une flaque de rose. Seth y trempe un doigt, et il se dessine une moustache. Elle tient jusqu'au bout du pont.
+== fo_atelier
+[] L'Atelier des constellations. Ici, on invente les figures avant de les accrocher. Tout est arrêté. Les marteaux d'argent flottent, à mi-geste.
+== fo_brouillons
+[] Des brouillons de constellations. « Le Lion : trop de fils. » « La Fourchette : refusée. » « La Fourchette (2) : refusée. »
+[Seth] Justice pour la Fourchette.
+== fo_clous
+[] Des clous d'argent. C'est avec ça qu'on accroche les étoiles. Il y a marqué : « Compter avant, compter après. »
+== fo_archives
+[] Les Archives du ciel. Une fiche par étoile. Il y en a jusqu'au plafond, et il n'y a pas de plafond.
+== fo_archiviste
+[Archiviste Éphémère] Une question avant le nord. C'est le règlement. Quatre étoiles sont en rang. La première est plus vieille que la deuxième. La troisième est plus vieille que la première. La quatrième est la plus jeune.
+[Archiviste Éphémère] Laquelle faut-il laisser parler d'abord ? Ici, c'est toujours la plus vieille.
+== fo_archiviste_ok
+[Noam] La troisième.
+[Archiviste Éphémère] Exact. Elle va raconter sa jeunesse. Passez vite, au nord. Elle a sept milliards d'années.
+== fo_archiviste_non
+[Archiviste Éphémère] Celle-ci est vexée. La première est plus vieille que la deuxième, et la troisième, plus vieille que la première. Reprenez, sans vous presser. Elles ne sont pas pressées.
+== fo_archiviste_rappel
+[Archiviste Éphémère] Le Grand Livre est au nord. C'est notre plus vieille figure. Faites attention aux pages.
+== fo_registre
+[] Un registre ouvert à la dernière page. Une seule ligne, écrite il y a très peu de temps : « Étoile inconnue. Personne ne l'a forgée. Elle s'est allumée toute seule. »
+== fo_reserve
+[] La Réserve des couleurs. Des pots, des pots, des pots. Bleu de minuit, bleu de minuit cinq, bleu de minuit dix.
+[Elior] Je veux tout.
+== fo_pots
+[] « Violet du soir. » Le pot est fermé avec trois cordes. Quelqu'un a ajouté : « Ne plus ouvrir pour l'instant. »
+== fo_pot_vide
+[] « Or du matin. » Il est vide. On en a gardé l'étiquette.
+== fo_livre
+[] Le Ciel du Grand Livre. Neuf étoiles. À côté d'elles, toute seule, une dixième. Elle est petite, très droite, et très blanche.
+== fo_f_livre
+[Kaël] Un livre ouvert.
+[Soren] Le bas de la reliure a trois fils. Commence par là.
+[Kaël] D'accord.
+[Soren] …Tu ne discutes pas ?
+[Kaël] Tu as raison.
+[] Soren cherche le piège. Il n'y en a pas. C'est très déstabilisant.
+== fo_f_livre_fin
+[] Le Grand Livre s'ouvre dans le ciel, sur deux pages. Au nord de l'Atelier, les marteaux finissent leur geste.
+[Léo] Et la petite, à côté ? Elle est dans la figure ?
+[Kaël] Non. Elle est juste… à côté du livre.
+[] Ils la regardent. Elle ne scintille pas. Elle ne tremble pas. Elle est exactement à l'heure.
+[Élina] On ne sait pas ce que c'est.
+[Kaël] Non.
+[] Il lève quand même la main, un tout petit peu. Comme quand on répond à l'appel.
+[] Un par un, les autres font pareil.
+== fo_f_livre_encore
+[] Le Grand Livre est ouvert. La petite étoile blanche se tient bien droite, à côté de la marge.
+
+# --- Les Anneaux, les météores, le Ciel sans nom -------------------------------------------------------------------------------
+== fo_anneaux
+[] Les Anneaux. De la glace, de la poussière et des cailloux, qui tournent ensemble depuis toujours sans se disputer.
+[Angel] Prenez des notes, vous deux.
+[Kaël] Je ne vois pas de qui tu parles.
+[Soren] Moi non plus.
+== fo_poteau_anneaux
+[] « Est : les météores. Ouest : un nid, ne pas crier. Nord : la Voie de lait, quand le ciel aura un nom de plus. »
+== fo_meteores
+[] Ça tombe. Pas très droit, mais beaucoup. Impossible de passer au nord sans prendre un caillou sur la tête.
+== fo_voeu
+[] Un caillou du ciel. Il est encore chaud. Quelqu'un avait fait un vœu dessus : il y a une petite trace de main.
+== fo_foeg_fini
+[] Les météores contournent le passage. On dirait qu'ils ont compris.
+== fo_foeg_ok
+[] Elior lève son bouclier au-dessus de tout le monde. Ça fait un bruit de grêle. Il compte à voix basse.
+[Elior] Huit. Et moi. C'est bon. Avancez, je reste au milieu.
+[Seth] Tu nous comptes ?
+[Elior] Toujours.
+[Seth] C'est vexant. J'aime bien.
+== fo_nid
+[] Un nid grand comme une maison, tressé de queues de comètes. Dedans, une toute petite. Elle est prise dans un morceau de nuit gelée.
+== fo_fosrc_fini
+[] Le nid est vide. Il y a encore un peu de chaleur, et trois plumes de feu, bien rangées. Un cadeau.
+== fo_fosrc_ok
+[] Élina pose les deux mains sur la nuit gelée. Elle ne force pas. Elle lui parle du printemps.
+[] La glace fond. La petite comète s'ébroue, elle fait deux fois le tour d'Élina, elle lui brûle un peu les cheveux, et elle file rejoindre sa mère.
+[Élina|sourire] De rien !
+== fo_epee
+[] Un coin de ciel vide. Il n'est sur aucune carte des Veilleurs. Pourtant, onze étoiles s'y sont rangées toutes seules.
+== fo_f_epee
+[Noam] Personne ne l'a dessinée. Elle n'a pas de nom.
+[] Les huit éclats, dans la poche d'Angel, se mettent à chauffer.
+[Angel] …Donnez. Je vais le faire.
+== fo_f_epee_fin
+[] Le fil se referme. Dans la nuit, il y a une épée. Elle ne montre personne du doigt. Elle est couchée, comme un trait qu'on tire sous une phrase finie.
+[Soren] Ta première constellation. Tu trembles.
+[Angel] J'ai froid.
+[Soren] Bien sûr.
+[] Il lui donne son écharpe. Il regarde très fort ailleurs.
+== fo_f_epee_encore
+[] L'Épée, couchée sur la nuit. Les Veilleurs vont devoir refaire toutes leurs cartes. Ils sont ravis.
+
+# --- La Voie de lait, la Halte ----------------------------------------------------------------------------------------------------
+== fo_lait
+[] La Voie de lait. C'est blanc, c'est tiède, et ça avance tout seul.
+[Léo] C'est du VRAI ?
+[] Avant que Kaël ait répondu, Léo a une moustache blanche.
+== fo_gout
+[] Du lait d'étoiles. Il y a une cuillère, attachée par une chaîne. Quelqu'un a prévu.
+== fo_halte
+[] La Dernière Halte. Un feu, des pierres plates autour, un arbre à étoiles. Tout en haut, le marteau frappe, régulier.
+[Kaël] On s'arrête un peu. On montera mieux après.
+== fo_feu
+[] Ils s'installent autour du feu. Le ciel est tellement grand qu'on parle doucement, sans savoir pourquoi.
+[Léo] On invente chacun une constellation ! Moi : le Grand Sandwich. Là, là, et là.
+[Kaël] C'est une casserole.
+[Léo] C'est un sandwich de profil.
+[Élina] Moi, j'ai la Main ouverte. Regardez, il y a même le pouce.
+[Soren] Le Podium.
+[Kaël] Il n'a qu'une marche.
+[Soren] Elle est large.
+[] Il montre la place, à côté. Il ne précise pas pour qui.
+[Noam] Le Chat. Il est caché. On ne voit que les yeux.
+[] Tout le monde cherche. Tout le monde les voit. Personne ne sera plus jamais tranquille.
+[Chaos] Moi, j'ai le Boulet. C'est Angel.
+[Angel] J'ai le Boulet aussi. C'est Chaos.
+[Elior] J'ai l'Aiguille. Elle est minuscule, mais tout tient grâce à elle.
+[Kaël] La Page blanche. C'est l'endroit où il n'y a rien. On peut encore écrire dessus.
+[] Il ne reste que Seth. Il cherche longtemps, la tête en arrière.
+[Seth] La Fourchette.
+[] Le rire réveille trois étoiles. Elles râlent. Ça ne sert à rien : ça dure un bon moment.
+== fo_feu_encore
+[] Le feu baisse. Le Chat regarde toujours. La Fourchette, officiellement, n'existe pas. On ne voit plus qu'elle.
+
+# --- Le Vestibule, l'éclipse ------------------------------------------------------------------------------------------------------
+== fo_vestibule
+[] Le Vestibule de la Forge. Les murs sont chauds. À chaque coup de marteau, les lampes sautent.
+[Seth] Elle frappe fort, pour quelqu'un qui n'a pas pris de vacances depuis le début du monde.
+== fo_enclume
+[] Une petite enclume, usée jusqu'au milieu. On l'a gardée. On y a posé des fleurs.
+== fo_fresque
+[] Une légende est gravée dans la nuit. Les phrases ont glissé les unes sur les autres.
+[] (Touche une phrase, puis une autre, pour les échanger. « Relire » vérifie l'histoire.)
+== fo_legende
+[] Un métal tomba, le premier matin.
+[] On en forgea une épée, une seule.
+[] Elle servit une fois, puis se tut.
+[] On la brisa en huit éclats.
+[] On les cacha dans huit mondes.
+== fo_legende_fin
+[Kaël] Elle n'a servi qu'une fois. Et après, ils l'ont cassée exprès.
+[Angel] Ils ont bien fait.
+[Kaël] Et nous, on la répare.
+[Angel] …On fera attention.
+[] La porte du fond s'ouvre. Derrière, il n'y a pas de couloir. Il y a un trou rond, tout noir, bordé de violet.
+== fo_fresque_apres
+[] La légende est dans le bon ordre. Tout en bas, la pierre est lisse. Il reste de la place pour une phrase.
+== fo_eclipse
+[] Il n'y a plus d'étoiles. Il n'y a plus de marteau. Juste un disque noir, posé devant tout le reste, comme une main devant une bougie.
+[] Une voix en sort. Ce n'est qu'une ombre, encore. Mais elle est très grande.
+[Nox] Je vous avais dit que le ciel n'était pas si grand.
+== fo_eclipse_2
+[Chaos] Il a mis quelque chose devant la lumière. C'est tout ce qu'il sait faire.
+[] Sa voix tremble. Il l'a dit quand même.
+[Kaël] Élina, la Lanterne est où ?
+[Élina] Derrière nous. À gauche.
+[Kaël] Le Cerf-volant ?
+[Léo] À droite !
+[Kaël] La Clé, le Livre, l'Épée. On sait exactement où elles sont. Il peut les cacher. Il ne peut pas nous faire oublier où regarder.
+[] Au bord du disque, une étoile s'allume. Puis quatre. Le disque ouvre un œil.
+[Angel] Il n'est pas content.
+[Kaël] Tous ensemble !
+== fo_eclipse_vaincue
+[] L'Éclipse se fend comme une vitre. La lumière passe d'abord par un trou d'épingle. Puis par mille.
+[] Quelqu'un, très haut, a repris son marteau. TOC.
+
+# --- Le Grand Lever, les Portes ---------------------------------------------------------------------------------------------------
+== fo_lever
+[] Toutes les étoiles reviennent en même temps. La Lanterne, le Cerf-volant, la Clé, le Grand Livre. L'Épée.
+[] Et une cabane, tout en bas, avec un peu de fumée.
+== fo_lever_2
+[Dame Zénith] Le Grand Lever ! Je n'en avais vu qu'un, et j'étais toute petite. Je m'étais endormie avant la fin. Cette fois, je reste.
+[] Une étoile filante passe. Puis un poney.
+[Léo|surpris] Vous avez vu le PONEY ?
+== fo_l_zenith
+[Dame Zénith] Les portes de la Forge sont au nord. Elle n'ouvre pas à n'importe qui. Elle n'ouvre à personne, d'ailleurs. Mais elle vous a entendus monter.
+== fo_l_azimut
+[Maître Azimut] Une figure de plus au catalogue ! Onze étoiles, un seul fil ! J'ai commencé à l'expliquer à quelqu'un. Il s'est endormi. Je continue quand même.
+== fo_l_nova
+[Petite Nova] La toute petite blanche, à côté du Livre, je lui ai dit bonsoir. Elle m'a répondu pile à l'heure.
+[] Léo renifle. C'est l'altitude.
+== fo_l_cadran
+[Vieux Cadran] Il est bientôt moins tard ! Je l'ai noté. C'est la première fois que j'écris quelque chose de nouveau depuis trente ans.
+== fo_l_nadir
+[Cuistot Nadir] J'ai retrouvé la crème ! Elle était dans la lune ! Je vous l'avais dit ! Non, je ne vous l'avais pas dit. Mais elle y était !
+== fo_l_lyra
+[Pêcheuse Lyra] Une gamine a pris le poney. Je crois que c'était la bonne personne.
+== fo_seuil
+[] Deux portes de métal noir, hautes comme la nuit. Elles sont tièdes. Derrière, le feu respire.
+== fo_ecriteau
+[] « Forge des Étoiles. On ne visite pas. On ne touche pas. On ne dit pas "c'est chaud ?". C'est chaud. »
+== fo_portes_1
+[Kaël] Tout le monde est prêt ?
+[] Angel ouvre la main. Les huit éclats battent au rythme du marteau.
+[] Il frappe à la porte. Trois coups. De l'autre côté, le marteau s'arrête.
+== fo_portes_2
+[] Un silence. Les portes s'entrouvrent. Un trait de lumière tombe sur leurs neuf visages.
+[???] Vous êtes en retard. Entrez, et fermez derrière vous. Il y a des courants d'air.
+== fo_portes_3
+[Seth] Je l'aime déjà.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== fo_portes_encore
+[] Les portes sont entrouvertes. La lumière attend.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== fo_coffre
+[] Un biscuit de lune. Croquant dehors, creux dedans.

@@ -1,0 +1,44 @@
+# Chapitre 4 — La montée — Le Grand Cratère : 16. Le Grand Cratère
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_astre.py.
+# piece: Le Grand Cratère ; 14 ; 19
+# sculptée (outils/sculpter.py) : anneau ; jardin, ruines
+lieu: Forge des Étoiles — Le Grand Cratère
+theme ciel
+teinte 100 94 100
+ambiance poussiere
+au_chargement fo_cratere_ev
+entree face_claire 26 10 gauche
+sortie 27 9 astre_face_claire cratere
+sortie 27 10 astre_face_claire cratere
+entree ciel_cle 14 1 bas
+sortie 13 0 astre_ciel_cle cratere
+sortie 14 0 astre_ciel_cle cratere
+si roc_foroc tuile 13 1 =
+si roc_foroc tuile 13 2 =
+si roc_foroc tuile 14 1 =
+si roc_foroc tuile 14 2 =
+roc foroc 14 7 fo_foroc_ev fo_foroc_fini
+rencontre 8 12 fo_meteores
+panneau 20 8 fo_empreinte
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~.,~~~~,~,,,~~~~~~~~
+~~~~~~~,,,,,,::,,,,f.,~~~~~~
+~~~~~,ffff..,::,,,,,,,,~~~~~
+~~~~,,,.,,,,,,,,a,,,.,,,~~~~
+~~~afa,,,af~~,,,,,,,,,,,,~~~
+~~,faf,,,f~~~,v::::::,a,,,,~
+~~,,,,,,~~~~~,,:~~~:r,A.,,~~
+~~,,,,,G~~~~,,,:~~~:::::,,=,
+~~,,,,,,~~~~,,,,~~~,,,:::==:
+~~,faf,,,,~~~,,~~~~~rrr,,~~~
+~~,afa,,,,~~~~~~~~~~,,,r,~~~
+~~~,,,,,,,,,~~~~~~,G,,,r,,~~
+~~~,,r,,.,,,Aa,r,,,,,,,r,~~~
+~~~~,,,,,,,,a,,,rrr,,rrr~~~~
+~~~~~a,,,.,,,,,,,,,,,,,~~~~~
+~~~~~~~~,,.,,,,,.,,,~~~~~~~~
+~~~~~~~~~~~~,.,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
