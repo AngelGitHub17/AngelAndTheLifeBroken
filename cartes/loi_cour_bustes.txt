@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 1 — La Cour des bustes : 24. La Cour des bustes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Cour des bustes ; 14 ; 19
+# sculptée (outils/sculpter.py) : archipel ; jardin
+lieu: Cité des Balances — La Cour des bustes
+theme balance
+teinte 100 97 96
+ambiance poussiere
+au_chargement cb_bustes_ev
+entree toits_barreau 14 18 haut
+sortie 13 19 loi_toits_barreau cour_bustes
+sortie 14 19 loi_toits_barreau cour_bustes
+entree pas_perdus 14 1 bas
+sortie 13 0 loi_pas_perdus cour_bustes
+sortie 14 0 loi_pas_perdus cour_bustes
+si cb_code_vaincu tuile 13 1 :
+si cb_code_vaincu tuile 13 2 :
+si cb_code_vaincu tuile 14 1 :
+si cb_code_vaincu tuile 14 2 :
+si_pas cb_code_vaincu rencontre 14 9 cb_code cb_apres_code
+panneau 19 9 cb_buste
+
+== grille
+#############,,#############
+############################
+###########,,##,,###########
+###########,,::,,###########
+###########,,::,,###########
+###########,,,,,a###########
+###########,afa,A,##########
+###########,faf,r,faf,######
+###########,,,,,,,,,,,,#####
+###########,f,,,W,,r,,,#####
+###########,,,,,,,,,,,,#####
+###########,faf::,faf,######
+############afa::,afa#######
+#############,,::###########
+##############,::###########
+###############::###########
+###############::###########
+###########,,,:::###########
+#############,:#############
+#############,,#############

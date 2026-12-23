@@ -1,0 +1,49 @@
+# Chapitre 5 — Monde 1 — Le Grand Fléau : 15. Le Grand Fléau
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Grand Fléau ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; cercle de pierres, damier
+lieu: Cité des Balances — Le Grand Fléau
+theme balance
+teinte 100 92 95
+ambiance poussiere
+au_chargement cb_fleau_ev
+entree greffe 15 18 haut
+sortie 14 19 loi_greffe grand_fleau
+sortie 15 19 loi_greffe grand_fleau
+entree quai_poids 1 10 droite
+sortie 0 9 loi_quai_poids grand_fleau
+sortie 0 10 loi_quai_poids grand_fleau
+entree moyenne_chambre 28 10 gauche
+sortie 29 9 loi_moyenne_chambre grand_fleau
+sortie 29 10 loi_moyenne_chambre grand_fleau
+entree plateau_bas 15 1 bas
+sortie 14 0 loi_plateau_bas grand_fleau
+sortie 15 0 loi_plateau_bas grand_fleau
+si cb_poids_2 tuile 14 1 =
+si cb_poids_2 tuile 14 2 =
+si cb_poids_2 tuile 15 1 =
+si cb_poids_2 tuile 15 2 =
+rencontre 21 13 cb_robes
+panneau 17 8 cb_poteau
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,~~,,~~~,,,~~~~~~
+~~~~,,,,,,,,,,::,,,,rrrrr,~~~~
+~~~~,,m,m,m,,,::,,,rr,,,r,,~~~
+~~~~,m,m,m,m,m,,,,,r,,,,,,,~~~
+~~~,,,m,m,m,m,,,,,r,,,G,,,~~~~
+~~~,,m,m,m,m,m,,,,,r,,,,,,~~~~
+~~~,,,m,m,m,m,,,,<,rr,,,rr~~~~
+,=,~,m,m,m,m,m,,,,,,rrrrr,,==,
+,::~,,m,m,m,m,,a,,:::::::::==,
+~,:::::,,,,,,,,.,,:,,.,,f,,,~~
+~,,,,,:,..,...,::::,,,,,f.~f,~
+~,a,,,:,,.,:,,,:,a,f,,,,,,~,~~
+~,.,,,::::::.,,:,,,,,,,f.,,,~~
+~,,,A,,,,,,:::::f,,,,,,f,,,~~~
+~~~,,.,,,,,r,,,:,,.,.f,,,,~~~~
+~~~,.,.,,,,,,,,:,,,,,~~~~~~~~~
+~~~~,a,,,,,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

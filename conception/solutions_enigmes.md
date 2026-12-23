@@ -475,3 +475,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - La Chambre des pistons : jaune (10, 9), bleue (4, 3), jaune (10, 9), rouge (22, 9), jaune (16, 15)
 - **L'air** : après le Grand Soufflet, toucher la grande tuyère. **L'eau** : toucher la Source de l'aube. **Le marteau** : le frapper après l'Enclume fâchée.
 - **Épreuves** : Léo (Grandes Soupapes), Noam (Bassins), Élina (Grotte de la rosée), Soren (Salle des enclumes), Seth (Passerelle haute), Elior (Couronne de feu).
+
+## Chapitre 5 — La Cité des Balances (v0.54)
+- **Commencer le chapitre** : parler à Karia dans le hall de la maison d'Angel.
+- **Au début** : aller au Cabinet de Karia (ouest de la place) pour ouvrir le passage de l'auberge.
+- **La tarte** : phrase 3 (« Le soleil l'éclairait en plein visage ») + « Plan du quartier ».
+- **Le formulaire du greffe** : le vert.
+- **Le Quai des Poids** : Soren brise le bloc. L'Entrepôt n'est pas obligatoire, mais il aide à comprendre le procès.
+- **Le poids volé** : phrase 4 (« d'une seule main ») + « Plaque du socle ».
+- **Haute Chambre** : il faut d'abord prendre les robes au Vestiaire (ouest de la Salle des Pas perdus).
+- **Dame Solange, 1** : phrase 2 (le grand miroir) + « Facture du miroitier ». **Dame Solange, 2** : phrase 4 (« Je n'ai rien oublié ») + « Lettres sans réponse ».

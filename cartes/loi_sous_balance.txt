@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 1 — Sous la Grande Balance : 28. Sous la Grande Balance
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Sous la Grande Balance ; 15 ; 21
+# sculptée (outils/sculpter.py) : lac ; damier, étoile
+lieu: Cité des Balances — Sous la Grande Balance
+theme balance
+teinte 100 100 100
+ambiance poussiere
+au_chargement cb_sous_ev
+entree chambre 15 17 haut
+si_pas cb_parjure_vaincu rencontre 15 9 cb_parjure cb_apres_parjure
+examiner 14 6 cb_remonter_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,,,,~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,,,,,,~~~~~~~~
+~~~~~~~~~,,A,aA.,,.,,,,~~~~~~~
+~~~~~~~~,,,,,,a,,,,f,,.,~~~~~~
+~~~~~~,,,,,,,,,,,,,,,.,,~~~~~~
+~~~~~,,,,,,,,,Z,,,,l,,,.l~~~~~
+~~~~,,,,,,,,,,,,,.,,.,,.,,~~~~
+~,,m,m,m,m,~~~,,,,,,.,.,,,,~~~
+~,m,m,m,m,~~~~,,,...,G,...l~~~
+~,,m,m,m,m~~~~,,,~~~.,.,,,,,~~
+~,m,m,m,m,~~~~~~~~~~,,.,,,,,~~
+~,,m,m,m,m~~~~~~~~~.,,,l,,,~~~
+~~m,m,m,m,m~~~~~~,,,,,,,,,r~~~
+~~~m,m,m,m,,,,~~,,..,::,f,~~~~
+~~~~,,,,,,,,a,,::::::::,,~~~~~
+~~~~~,,,,,,a,,,::,,f,.,,~~~~~~
+~~~~~~~,,,A,,,,::,,,f.,~~~~~~~
+~~~~~~~~,,,r,,,,,,,.~~~~~~~~~~
+~~~~~~~~~~~~~,,,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

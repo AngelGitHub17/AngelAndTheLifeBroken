@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 1 — Les Toits du Barreau : 23. Les Toits du Barreau
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Les Toits du Barreau ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; éboulis, cercle de pierres
+lieu: Cité des Balances — Les Toits du Barreau
+theme balance
+teinte 100 100 97
+ambiance poussiere
+au_chargement cb_toits_ev
+entree tour_delais 15 18 haut
+sortie 14 19 loi_tour_delais toits_barreau
+sortie 15 19 loi_tour_delais toits_barreau
+entree cour_bustes 15 1 bas
+sortie 14 0 loi_cour_bustes toits_barreau
+sortie 15 0 loi_cour_bustes toits_barreau
+si egide_cbeg tuile 14 1 =
+si egide_cbeg tuile 14 2 =
+si egide_cbeg tuile 15 1 =
+si egide_cbeg tuile 15 2 =
+egide cbeg 15 8 cb_cbeg_ev cb_cbeg_fini
+rencontre 22 12 cb_mix
+panneau 9 8 cb_ciel
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~.,,,r.,::,,~~~~~~~~~~~~
+~~~~~,,..,,,,,::,,,~~~~~~~~~~~
+~~~~.,,,,.,,r,,.::,~~~~~~~~~~~
+~~~~ff.,,,,,,,::::,,.,~~~~~~~~
+~~~,,,,,,,,,,:::,,,,S,~~~~~~~~
+~~~r,r,,,,,,:::v,,,,,,,,,,~~~~
+~~~,,,.,,,,,::,,,,r~~~r,,,,~~~
+~~~,,r,r,,r,::,,,rr~~~rr,,.~~~
+~~~,,,,r,,,,::,,,r,,,,,,,,.~~~
+~~~a,,,,,,,,::,,r,,,n,,,r,~~~~
+~~~a,,,,,,,r::,,,r,,,,,,~~~~~~
+~~~r,,,.,,,,::,r,r,,,A,~~~~~~~
+~~~~,,,a,,,,:::,,,,,.,~~~~~~~~
+~~~~~,,a,,,,,:::,~~,,~~~~~~~~~
+~~~~~~~~,,,,,,==~~~,,~~~~~~~~~
+~~~~~~~~~,,,~~==~~~~,~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 1 — La Cellule de papier : 21. La Cellule de papier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Cellule de papier ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; quinconce, éboulis
+lieu: Cité des Balances — La Cellule de papier
+theme balance
+teinte 100 97 100
+ambiance poussiere
+au_chargement cb_cellule_ev
+entree plateau_bas 1 8 droite
+sortie 0 7 loi_plateau_bas cellule_papier
+sortie 0 8 loi_plateau_bas cellule_papier
+panneau 12 6 cb_mur_papier
+coffre cb_c_cellule 17 9 cb_coffre Sandwich du plaideur
+
+== grille
+########################
+#######mmmmmlmmmm#######
+#######mmmrmmmmmm#######
+#######mmrmmrmmmm#######
+#######mmmmrmmmmm#######
+#######mmmmmmmmrm#######
+#######mmmmmnmrmm#######
+mmmmmmmmmmmmmmmmmrmmmmm#
+mmmmmmmmmmmmmmmmmmmmmmm#
+##mmmmmrmamrmamrmcmmmmm#
+##mmm##mmmmmmmmmmmmmmmm#
+#######amrmamrmam#######
+#######mmmmmmmmmm#######
+#######rmamrmamrm#######
+#######mmmmmmmmmm#######
+########################

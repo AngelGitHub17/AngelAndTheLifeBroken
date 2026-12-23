@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 1 — La Haute Chambre : 27. La Haute Chambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Haute Chambre ; 15 ; 21
+# sculptée (outils/sculpter.py) : chapelles ; couronne, ruines
+lieu: Cité des Balances — La Haute Chambre
+theme balance
+teinte 100 95 96
+ambiance poussiere
+au_chargement cb_haute_ev
+entree pas_perdus 15 20 haut
+sortie 14 21 loi_pas_perdus haute_chambre
+sortie 15 21 loi_pas_perdus haute_chambre
+pnj balancine P_ANCIENNE 15 6 bas parler cb_balancine
+pnj solange P_HABITANTE 18 8 gauche parler cb_solange
+examiner 15 9 cb_barre_haute_ev
+
+== grille
+##############################
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmlmAmmmmmmmmmmmmmmmmmmmmmm#
+#lmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmrmmmmmmmmmmm#
+#######mmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmmmmlrmm#######
+#######mmmmmmmmmmmmmmmm#######
+#AmmmmmmmmmmmmmmmmmmAmmmmmmmm#
+#mmrrrrmrrrmmmmZmmmmmmmmmmmmm#
+#mrmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mrmmmmmmmrmmmmmmmmmAAAmmmmmm#
+#mrmmmWmmmrmmmmmmmAAmmmAAmmmm#
+#mrmmmmmmmrmmmmmmAmmmmmmmmmmm#
+#mmmmmmmmmrmmmmmmAmmmmmmmmmmm#
+#mrrrmmrrrmmmmmmmAmmmWmmmmmml#
+#mmmmmmmmmmmmmmmmAmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmAmmmmmmmmmmm#
+#mmmmmmmmmmAmmmmmmAAmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmAAmmmmmmm#
+#mmmmmAmmmAAmmmm##mmmmmmmmmmm#
+##############mm##############

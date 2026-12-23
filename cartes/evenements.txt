@@ -10474,3 +10474,343 @@ tuile 15 1 =
 tuile 15 2 =
 dialogue fg_fgeg_ok
 # === fin du monde 49 (généré) ===
+
+# === Monde 50 : Chapitre 5, la Cité des Balances (généré par outils/construire_loi.py) ===
+== cb_place_ev
+si_pas vu_cb_place
+attendre 10
+dialogue cb_place
+drapeau vu_cb_place
+
+== cb_cabinet_ev
+si_pas vu_cb_cabinet
+attendre 10
+dialogue cb_cabinet
+drapeau vu_cb_cabinet
+
+== cb_bureau_ev
+si_pas vu_cb_bureau
+attendre 10
+dialogue cb_bureau
+drapeau vu_cb_bureau
+
+== cb_dossiers_ev
+si_pas vu_cb_dossiers
+attendre 10
+dialogue cb_dossiers
+drapeau vu_cb_dossiers
+
+== cb_auberge_ev
+si_pas vu_cb_auberge
+attendre 10
+dialogue cb_auberge
+drapeau vu_cb_auberge
+
+== cb_marche_ev
+si_pas vu_cb_marche
+attendre 10
+dialogue cb_marche
+drapeau vu_cb_marche
+
+== cb_ruelle_ev
+si_pas vu_cb_ruelle
+attendre 10
+dialogue cb_ruelle
+drapeau vu_cb_ruelle
+
+== cb_patisserie_ev
+si_pas vu_cb_patisserie
+attendre 10
+dialogue cb_patisserie
+drapeau vu_cb_patisserie
+
+== cb_petite_ev
+si_pas vu_cb_petite
+attendre 10
+dialogue cb_petite
+drapeau vu_cb_petite
+
+== cb_barre_tarte_ev
+dialogue_selon cb_poids_1 cb_proces_1_deja cb_proces_1
+arreter_si cb_poids_1
+temoignage tarte 3 1
+arreter_si_pas temoin_tarte
+drapeau cb_poids_1
+flash
+dialogue cb_proces_1_fin
+objet Poids de la Parole
+sauvegarder
+
+== cb_code_ev
+si_pas vu_cb_code
+attendre 10
+dialogue cb_code
+drapeau vu_cb_code
+
+== cb_greffe_ev
+si_pas vu_cb_greffe
+attendre 10
+dialogue cb_greffe
+drapeau vu_cb_greffe
+
+== cb_archives_ev
+si_pas vu_cb_archives
+attendre 10
+dialogue cb_archives
+drapeau vu_cb_archives
+
+== cb_serments_ev
+si_pas vu_cb_serments
+attendre 10
+dialogue cb_serments
+drapeau vu_cb_serments
+
+== cb_fleau_ev
+si_pas vu_cb_fleau
+attendre 10
+dialogue cb_fleau
+drapeau vu_cb_fleau
+
+== cb_quai_ev
+si_pas vu_cb_quai
+attendre 10
+dialogue cb_quai
+drapeau vu_cb_quai
+
+== cb_entrepot_ev
+si_pas vu_cb_entrepot
+attendre 10
+dialogue cb_entrepot
+drapeau vu_cb_entrepot
+
+== cb_moyenne_ev
+si_pas vu_cb_moyenne
+attendre 10
+dialogue cb_moyenne
+drapeau vu_cb_moyenne
+
+== cb_barre_poids_ev
+dialogue_selon cb_poids_2 cb_proces_2_deja cb_proces_2
+arreter_si cb_poids_2
+temoignage poids 4 1
+arreter_si_pas temoin_poids
+drapeau cb_poids_2
+flash
+dialogue cb_proces_2_fin
+objet Poids de la Preuve
+sauvegarder
+
+== cb_bas_ev
+si_pas vu_cb_bas
+attendre 10
+dialogue cb_bas
+drapeau vu_cb_bas
+
+== cb_amendes_ev
+si_pas vu_cb_amendes
+attendre 10
+dialogue cb_amendes
+drapeau vu_cb_amendes
+
+== cb_cellule_ev
+si_pas vu_cb_cellule
+attendre 10
+dialogue cb_cellule
+drapeau vu_cb_cellule
+
+== cb_delais_ev
+si_pas vu_cb_delais
+attendre 10
+dialogue cb_delais
+drapeau vu_cb_delais
+
+== cb_toits_ev
+si_pas vu_cb_toits
+attendre 10
+dialogue cb_toits
+drapeau vu_cb_toits
+
+== cb_bustes_ev
+si_pas vu_cb_bustes
+attendre 10
+dialogue cb_bustes
+drapeau vu_cb_bustes
+
+== cb_perdus_ev
+si_pas vu_cb_perdus
+attendre 10
+dialogue cb_perdus
+drapeau vu_cb_perdus
+
+== cb_vestiaire_ev
+si_pas vu_cb_vestiaire
+attendre 10
+dialogue cb_vestiaire
+drapeau vu_cb_vestiaire
+
+== cb_haute_ev
+si_pas vu_cb_haute
+attendre 10
+dialogue cb_haute
+drapeau vu_cb_haute
+
+== cb_depart_ev
+si_pas vu_cb_depart
+attendre 10
+dialogue cb_depart
+drapeau vu_cb_depart
+
+== c5_debut_ev
+si_pas chapitre_5
+dialogue c5_avant
+choix c5go 1 On est prêts|Pas encore
+arreter_si_pas choix_c5go
+chapitre 5
+cacher karia
+dialogue c5_table
+groupe_ajouter P_KARIA
+drapeau chapitre_5
+dialogue c5_depart
+sauvegarder
+flash
+secousse 14
+aller loi_parvis porte
+
+== cb_arrivee_ev
+si_pas cb_arrivee_vue
+attendre 20
+cinematique loi_vue
+dialogue cb_arrivee
+fin_cinematique
+dialogue cb_arrivee_2
+drapeau cb_arrivee_vue
+sauvegarder
+
+== cb_borne_ev
+dialogue cb_borne
+
+== cb_virgule_ev
+dialogue_selon cb_mandat cb_virgule_rappel cb_virgule
+arreter_si cb_mandat
+drapeau cb_mandat
+objet Mandat de Karia
+dialogue cb_virgule_2
+sauvegarder
+
+== cb_pas_encore_ev
+dialogue cb_pas_encore
+
+== cb_paraphe_ev
+dialogue_selon choix_cbgr cb_paraphe_rappel cb_paraphe
+arreter_si choix_cbgr
+choix cbgr 2 Le bleu|Le vert|Le rouge
+dialogue_selon choix_cbgr cb_paraphe_ok cb_paraphe_non
+arreter_si_pas choix_cbgr
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+flash
+sauvegarder
+
+== cb_apres_code
+drapeau cb_code_vaincu
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue cb_code_vaincu
+sauvegarder
+
+== cb_robe_ev
+dialogue_selon cb_robe cb_robe_encore cb_robe
+arreter_si cb_robe
+drapeau cb_robe
+flash
+dialogue cb_robe_2
+sauvegarder
+
+== cb_barre_haute_ev
+dialogue_selon cb_poids_3 cb_haute_deja cb_haute_1
+arreter_si cb_poids_3
+temoignage solange 2 1
+arreter_si_pas temoin_solange
+dialogue cb_haute_2
+temoignage solange2 4 2
+arreter_si_pas temoin_solange2
+cinematique loi_objection
+dialogue cb_haute_3
+fin_cinematique
+dialogue cb_haute_4
+drapeau cb_poids_3
+objet Poids du Doute
+secousse 30
+dialogue cb_haute_5
+sauvegarder
+aller loi_sous_balance chambre
+
+== cb_sous_ev
+si_pas vu_cb_sous
+attendre 20
+dialogue cb_sous
+drapeau vu_cb_sous
+
+== cb_remonter_ev
+arreter_si_pas cb_parjure_vaincu
+aller loi_grande_balance sous
+
+== cb_apres_parjure
+drapeau cb_parjure_vaincu
+dialogue cb_parjure_vaincu
+sauvegarder
+aller loi_grande_balance sous
+
+== cb_verdict_ev
+si_pas cb_affaire
+attendre 20
+cinematique loi_balance
+dialogue cb_verdict
+fin_cinematique
+dialogue cb_verdict_2
+drapeau cb_affaire
+sauvegarder
+
+== cb_porte_suivante_ev
+dialogue cb_porte_suivante
+
+== cb_cbsrc_ev
+flash
+dialogue cb_cbsrc_ok
+
+== cb_cbroc_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue cb_cbroc_ok
+
+== cb_cbpv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue cb_cbpv_ok
+
+== cb_cbom_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue cb_cbom_ok
+
+== cb_cbeg_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue cb_cbeg_ok
+# === fin du monde 50 (généré) ===

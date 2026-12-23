@@ -37,7 +37,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_RONCE,                      // v0.50 : chapitre 4, monde 7, le Royaume des Ronces
        THEME_LAME,                       // v0.51 : chapitre 4, monde 8, le Champ des Lames
        THEME_CIEL,                       // v0.52 : chapitre 4, la montée vers la Forge des Étoiles
-       THEME_FORGE };                    // v0.53 : chapitre 4, la Forge des Étoiles
+       THEME_FORGE,                      // v0.53 : chapitre 4, la Forge des Étoiles
+       THEME_BALANCE };                  // v0.54 : chapitre 5, monde 1, la Cité des Balances
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;

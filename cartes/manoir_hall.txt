@@ -50,9 +50,10 @@ panneau 12 4 maison_rampe
 panneau 28 19 maison_armoire_hall
 entree forge 15 17 haut # c4fin
 si fg_retour si_pas c4_fini au_chargement fg_maison_ev # c4fin
-si fg_retour pnj karia P_KARIA 15 14 bas parler fg_apres_karia # c4fin
+si fg_retour si_pas c4_fini pnj karia P_KARIA 15 14 bas parler fg_apres_karia # c4fin
 si fg_retour si_pas c4_fini cacher karia # c4fin
 si fg_retour pnj leofrere P_LEO_FRERE 12 15 droite parler fg_apres_leo # c4fin
+si c4_fini si_pas chapitre_5 pnj karia P_KARIA 15 14 bas evenement c5_debut_ev # c5
 
 == grille
 ################################

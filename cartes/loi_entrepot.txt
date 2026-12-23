@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 1 — L'Entrepôt des pièces à conviction : 17. L'Entrepôt des pièces à conviction
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: L'Entrepôt des pièces à conviction ; 14 ; 19
+# sculptée (outils/sculpter.py) : croix ; trois bassins, éboulis
+lieu: Cité des Balances — L'Entrepôt des pièces à conviction
+theme balance
+teinte 96 94 100
+ambiance poussiere
+au_chargement cb_entrepot_ev
+entree quai_poids 14 18 haut
+sortie 13 19 loi_quai_poids entrepot
+sortie 14 19 loi_quai_poids entrepot
+pnj fulgence P_HOMME 14 8 bas parler cb_fulgence
+panneau 18 7 cb_socle
+coffre cb_c_entrepot 7 11 cb_coffre Sandwich du plaideur
+rencontre 20 13 cb_mix
+
+== grille
+############################
+##########mmmmmmmm##########
+###########rrm##############
+########m{mmmmm{m{##########
+########mmmmm{mmmmmm########
+#########mmmmmmmlmmm{m{#####
+##mm#####mmmmmmmmmmm{mm{m###
+##{mmmmmmmmmmmmmmmGmm{mmmmm#
+###mm{mmmm{mmmmm#mmmmmmrmmm#
+#mmmmm{mmmmmmmmm##mmrmmmmmm#
+#mmmmmmmmmmmmm###mmmmmmmmmm#
+#mmm##mcmmmmmmmmmmmm{mmm{mm#
+#mmmm#mmmm{mmmmmmllmmmmmmmm#
+###mmmmmmmmm###mmmmmmmm#####
+#####mmmm{m#####m{mmmmm#####
+#####mmmmmmm###mmm{mm{######
+#####{mmrmmmmmmmmmmm{#######
+######mmmrmmmmmmmmmm########
+######mmmmm{mmmmmm##########
+#############mm#############

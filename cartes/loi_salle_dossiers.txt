@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 1 — La Salle des dossiers : 5. La Salle des dossiers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Salle des dossiers ; 13 ; 17
+# sculptée (outils/sculpter.py) : ailes ; verger, bassin
+lieu: Cité des Balances — La Salle des dossiers
+theme balance
+teinte 96 100 97
+ambiance poussiere
+au_chargement cb_dossiers_ev
+entree cabinet 24 9 gauche
+sortie 25 8 loi_cabinet salle_dossiers
+sortie 25 9 loi_cabinet salle_dossiers
+panneau 9 7 cb_dossier_1
+panneau 17 7 cb_dossier_2
+rencontre 13 12 cb_papiers
+
+== grille
+##########################
+#mmmmmm############mmmmmm#
+#mmmmmm############mmmmmm#
+#mmmlmr############mmmmmm#
+#mmmmrm############mmmmmm#
+#mm#mml############mmmmmm#
+#ml#{mmmmmmAmmAmmmmmAmmm##
+#mm#mm#mmnmmmmmmmnmmmmmmm#
+#mm#####mmmAmmAmmmmmAmmmmm
+#m#######mmmmmmmmmmmmmmmmm
+#mm###mmmmmm{mAmmAmmmmmmm#
+#mmm#mm{mmmmmmmmmmm{m{mmm#
+#mmmmm{mmmmmmmm###mmmmmmr#
+#mmmm#mmmmmmmmm####mmmmmm#
+#mmmmrm##m{mm######mmmmmm#
+#mmmmmm##mmm#######mmmmmm#
+#mmrmmm############mmmmmm#
+##########################

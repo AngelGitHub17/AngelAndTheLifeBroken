@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 1 — Le Cabinet de Karia : 3. Le Cabinet de Karia
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Cabinet de Karia ; 13 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; alignements, bosquet
+lieu: Cité des Balances — Le Cabinet de Karia
+theme balance
+teinte 99 91 100
+ambiance poussiere
+au_chargement cb_cabinet_ev
+entree deux_plateaux 24 8 gauche
+sortie 25 7 loi_deux_plateaux cabinet
+sortie 25 8 loi_deux_plateaux cabinet
+entree bureau_karia 13 1 bas
+sortie 12 0 loi_bureau_karia cabinet
+sortie 13 0 loi_bureau_karia cabinet
+entree salle_dossiers 1 8 droite
+sortie 0 7 loi_salle_dossiers cabinet
+sortie 0 8 loi_salle_dossiers cabinet
+pnj virgule P_HABITANTE 13 6 bas evenement cb_virgule_ev
+panneau 8 6 cb_bureau_angel
+panneau 18 6 cb_plaque
+
+== grille
+############mm############
+#mmmmmmmmm##mm##mmmmrlmmm#
+#mmmmmm###mmmmmmmmmmmmmmm#
+#mmmmmmm}mmmmmmmmm##mmmmm#
+#mmmmmmmmmmmmmmmmm}#######
+###mm}mmmmmmmmmmmmmmm#####
+###mmmmmnmmmmmmmmm}m}mmmm#
+mmmmmmmmmmmmmmmAmmmmmmmmmm
+mmmmWmWmWmWmWmamAmmmAmmmmm
+###mmmmmmmmmmmmAmAmamammm#
+###mmmmmmmmmmmmmAmmmmmmmm#
+#mmmWmWmm}mmWmmmmamAmmmmm#
+########mmm###m}m###mmmmm#
+##############mmm###mmmmm#
+####################mmmmm#
+##########################

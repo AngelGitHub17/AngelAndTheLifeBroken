@@ -23,6 +23,7 @@
 #include "melodie.h"
 #include "constel.h"
 #include "forger.h"
+#include "temoin.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -135,6 +136,7 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char temoin_id[NOM_MAX];         // v0.54
 static char forge_id[NOM_MAX];          // v0.53
 static char constel_id[NOM_MAX];        // v0.52
 static char melodie_id[NOM_MAX];        // v0.49
@@ -345,7 +347,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -389,6 +391,31 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_BALANCE) {       // v0.54 : la Cité des Balances (chapitre 5, monde 1)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_BA_BORD;
+            return variante(x, y, 3) ? T_BA_VIDE_1 : T_BA_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_BA_SOL_1 : T_BA_SOL_2;
+        case '.': case 'f': return dalle ? T_BA_FLEURS_M : T_BA_FLEURS;
+        case ':': return T_BA_CHEMIN;
+        case '=': return pont_tuile(x, y, T_BA_PONT, T_BA_PONT_V, T_BA_PONT_LH, T_BA_PONT_LV);
+        case 'm': return T_BA_DALLE;
+        case 'I': return T_BA_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_BA_##n##_M : T_BA_##n
+        DEUX('A', ARBRE); DEUX('a', BUISSON); DEUX('r', BUSTE); DEUX('l', LAMPE); DEUX('n', DOSSIERS); DEUX('G', COLONNE);
+        DEUX('{', CAISSE); DEUX('}', TABLE); DEUX('W', BANC); DEUX('Z', BARRE); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_BA_MUR_DESSUS;
+            return x % 6 == 2 ? T_BA_MUR_2 : x % 3 == 1 ? T_BA_MUR_3 : T_BA_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_FORGE) {         // v0.53 : la Forge des Étoiles
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1674,7 +1701,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_FORGE && strchr("~#Z_$*();+CP", ch) && ch)      // v0.53
+    if (carte.theme == THEME_BALANCE && strchr("~#Z", ch) && ch)            // v0.54
+        c = ch == '~' ? COUL(140, 184, 230) : ch == '#' ? COUL(90, 58, 40) : COUL(236, 196, 90);
+    else if (carte.theme == THEME_FORGE && strchr("~#Z_$*();+CP", ch) && ch)      // v0.53
         c = ch == '~' ? COUL(150, 56, 30) : ch == '#' ? COUL(60, 58, 78) : ch == 'Z' ? COUL(255, 200, 90) : ch == '(' || ch == '_' ? COUL(230, 60, 60) : ch == ')' || ch == '$' ? COUL(240, 200, 60) : ch == ';' || ch == '*' ? COUL(80, 130, 230) : COUL(150, 120, 104);
     else if (carte.theme == THEME_CIEL && strchr("~#Z", ch) && ch)               // v0.52
         c = ch == '~' ? COUL(22, 20, 48) : ch == '#' ? COUL(58, 80, 150) : COUL(255, 214, 110);
@@ -2187,6 +2216,10 @@ static void dessiner_panneau(void)
     }
     if (forger_active()) {
         forger_dessiner();
+        return;
+    }
+    if (temoin_actif()) {
+        temoin_dessiner();
         return;
     }
     if (choix.actif) {
@@ -3877,7 +3910,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active()) return;
+        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active() || temoin_actif()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -4075,6 +4108,12 @@ static void script_maj(void)
                     for (int x = 0; x < carte.w; x++)
                         for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) { changer_case(x, y, COL_BAS[k]); mini_case(x, y); }
             }
+        } else if (!strcmp(c, "temoignage")) {
+            // temoignage ID PHRASE PREUVE (v0.54) : trouver la contradiction ; lève temoin_ID
+            snprintf(temoin_id, sizeof(temoin_id), "temoin_%.20s", m[1]);
+            if (drapeau(temoin_id)) continue;     // déjà réfuté : on reprend le procès où on l'avait laissé
+            temoin_lancer(m[1], atoi(m[2]), atoi(m[3]));
+            return;
         } else if (!strcmp(c, "forger")) {
             // forger PIECE (v0.53) : frapper au bon moment ; lève forge_PIECE
             snprintf(forge_id, sizeof(forge_id), "forge_%.20s", m[1]);
@@ -4318,6 +4357,17 @@ ResultatExplo exploration_maj(void)
     if (recit_actif()) {
         int res = dialogue_actif() ? 0 : recit_maj();
         if (res > 0) drapeau_lever(recit_id);
+        if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- un témoignage (v0.54) ---
+    if (temoin_actif()) {
+        int res = dialogue_actif() ? 0 : temoin_maj();
+        if (res > 0) drapeau_lever(temoin_id);
         if (res) dessiner_panneau();
         script_maj();
         mettre_a_jour_camera();

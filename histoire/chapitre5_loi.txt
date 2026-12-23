@@ -1,0 +1,528 @@
+# Chapitre 5 — ouverture, et monde 1 : la Cité des Balances (30 cartes)
+# De DidiKaria (23/12/2026) : Karia devient jouable ; le chapitre raconte le procès de Nox ; les mondes et leur ordre.
+# De ses fiches : Karia est avocat, calme, charismatique, sarcastique ; il dirige son cabinet, il y emploie des humains et des
+#   êtres surnaturels, il travaille trop, il cache sa fatigue, il aime les échecs et la cuisine ; Angel y est avocat aussi, sans
+#   traitement de faveur ; Nox manipule les esprits ; Chaos garde des séquelles de son contrôle.
+# PROPOSITION : le sous-titre, la ville, ses habitants, les trois Poids, les témoignages et toutes les paroles.
+# Jamais dit ici : la suite du chapitre, et tout ce que les fiches gardent secret.
+
+== titre_chapitre_5
+Le Procès de Nox
+
+# --- L'ouverture, dans le hall de la maison d'Angel ---------------------------------------------------------------
+== c5_avant
+[] Le petit déjeuner sent très bon. Karia a cuisiné toute la nuit. Il dit qu'il a dormi. Personne ne le croit.
+[Karia] J'ai une proposition. Elle est légale. Je préfère le préciser, vu l'assemblée.
+== c5_table
+[] Une semaine a passé. Il y a douze chaises autour de la table. Deux restent vides. Personne n'a voulu les ranger.
+[Angel] On a l'épée. On trouve Nox, et on termine ça.
+[Karia] Et ensuite ?
+[Angel] Comment ça, ensuite ?
+[Karia] Il s'évade d'une prison, on l'enferme ailleurs, il recommence. Il ne craint pas les murs, ni les sorts. À ton avis, qu'est-ce qu'il déteste le plus au monde ?
+[Noam] Les règles.
+[Karia] Voilà quelqu'un qui écoute. Il veut vivre sans qu'on puisse jamais lui dire non. Alors on va lui dire non. Officiellement. Devant tout le monde.
+[Soren] Vous voulez lui faire un procès ?
+[Karia] Je veux que chaque personne à qui il a fait du mal puisse le dire à voix haute, et qu'il soit obligé de rester assis pendant ce temps-là.
+[] Un silence. Chaos regarde sa tasse.
+[Chaos] …Chaque personne ?
+[Karia] Seulement celles qui le veulent.
+[Léo] Et on aura le droit de crier « Objection » ?
+[Karia] C'est même recommandé.
+== c5_depart
+[] (Karia rejoint l'équipe ! Dans Menu → Équipe, tu peux le faire combattre. Sa Lame de sang blesse un ennemi et soigne un peu tout le monde.)
+[Karia] Une affaire pareille, il n'y a qu'une ville pour la recevoir. J'y ai mon cabinet. Tenez-vous tous par la main, et ne lâchez pas Léo.
+[Léo] Pourquoi moi ?
+[Karia] On m'a prévenu.
+
+# --- L'arrivée --------------------------------------------------------------------------------------------------------
+== cb_arrivee
+[] Une ville entière, posée sur les deux plateaux d'une balance. Quand il y a trop de monde d'un côté, elle penche, et les gens traversent en s'excusant.
+== cb_arrivee_2
+[Karia] La Cité des Balances. Ici, tout se pèse, tout se plaide, et rien ne se jette.
+[Kaël] C'est penché.
+[Karia] Il y a un mariage, au nord.
+[Élina] Vous arrivez à vous téléporter avec HUIT personnes ?
+[Karia] Sans problème.
+[] Il s'appuie à un réverbère, d'un air très naturel. Angel s'en aperçoit. Il ne dit rien, mais il s'en souviendra.
+== cb_bienvenue
+[] « Bienvenue à la Cité des Balances. En lisant ce panneau, vous acceptez de l'avoir lu. »
+== cb_plaideur
+[Vieux Plaideur] Je fais la queue depuis trente et un ans. C'est pour une histoire de haie. La haie est morte. Moi, je tiens bon.
+== cb_place
+[] La Place des Deux Plateaux. Des robes noires courent dans tous les sens, avec des piles de papiers. Tout le monde salue Karia. Certains changent de trottoir.
+[Chaos] Ils ont peur de toi.
+[Karia] Ils ont perdu contre moi. C'est très différent, et ça se ressemble beaucoup.
+== cb_alinea
+[Petit Alinéa] Quand je serai grand, je serai avocat ! J'ai déjà gagné contre ma sœur ! J'ai cité trois témoins, et le chat !
+[Karia] Le chat a parlé ?
+[Petit Alinéa] Il a cligné des yeux.
+[Karia] C'est recevable.
+== cb_pourtant
+[Marchand Pourtant] Je vends des excuses. « J'étais malade », deux pièces. « Le chien l'a mangé », une pièce. « Je n'ai pas d'excuse », c'est la plus chère. On ne me la demande jamais.
+== cb_statue
+[] La statue de la Justice. Elle a un bandeau sur les yeux, et elle triche un peu : on voit qu'elle regarde ses pieds, à cause des marches.
+== cb_borne
+[] Une borne à deux faces. L'une dit « Oui ». L'autre dit « Ça dépend ».
+
+# --- Le cabinet -------------------------------------------------------------------------------------------------------------
+== cb_cabinet
+[] Le Cabinet de Karia. Des fées, des humains, un fantôme et deux gargouilles tapent à la machine. À l'entrée de Karia, tout s'arrête.
+[Karia] Bonjour. Ne vous levez pas.
+[] Ils sont déjà debout.
+== cb_virgule
+[Maître Virgule] Monsieur ! Vous avez annulé soixante-douze rendez-vous ! Vous n'en aviez jamais annulé un seul ! On a cru que vous étiez mort !
+[Karia] Pas ce mois-ci. Maître Virgule, j'ouvre une affaire. « Tout le monde contre Nox. »
+[] La machine à écrire du fantôme tombe par terre. Elle traverse le plancher.
+[Maître Virgule] …La Haute Juge ne voudra jamais. Pour une affaire de ce poids, il faut que la Grande Balance l'accepte. Et la Grande Balance ne penche que si on lui apporte les trois Poids.
+[Maître Virgule] La Parole. La Preuve. Le Doute. On ne les achète pas. On les gagne, en plaidant.
+[Kaël] Trois procès, donc.
+[Karia] Trois procès. Vous allez plaider avec moi.
+[Soren] Nous ?
+[Karia] Il me faut des assistants. Les miens sont tous sous les bureaux.
+[] C'est vrai. On voit leurs pieds.
+== cb_virgule_2
+[] (Vous obtenez le Mandat de Karia.)
+[Maître Virgule] La première affaire se plaide à la Petite Chambre. Passez par l'Auberge du Sursis, puis par le Marché. Et s'il vous plaît… faites-le dormir.
+== cb_virgule_rappel
+[Maître Virgule] La Petite Chambre est après le Marché, au bout de la Ruelle des témoins. Il a mangé ? Il dit toujours qu'il a mangé.
+== cb_bureau_angel
+[] Un bureau, sous une montagne de dossiers. Une petite plaque : « Maître Angel ». Un dossier est ouvert. Dedans, il y a un sandwich.
+[Karia] Tu as huit affaires en retard.
+[Angel] J'étais mort !
+[Karia] J'ai lu ton mot d'absence. Il n'est pas signé.
+== cb_plaque
+[] Une plaque d'argent : « Ici, on ne perd presque jamais. » Quelqu'un a entouré « presque », et il a ajouté un petit cœur.
+[Karia] C'est ma première cliente. J'avais perdu. Elle m'envoie encore des confitures.
+== cb_bureau
+[] Le bureau de Karia. Tout est noir, bleu et argent. Il n'y a pas un papier qui dépasse. C'est un peu inquiétant.
+== cb_echiquier
+[] Un échiquier, avec une partie en cours. Les blancs jouent dans quatre coups, et ils perdent dans douze.
+[] Une étiquette, d'une écriture bien droite : « Ne touchez à rien, je réfléchis. X. »
+[] Karia essuie la poussière autour des pièces. Il ne déplace rien.
+[Kaël] …Il réfléchissait souvent très longtemps.
+[Karia] Insupportablement longtemps.
+== cb_lit_pliant
+[] Derrière une armoire, un lit pliant, une cafetière, une deuxième cafetière.
+[Angel] KARIA.
+[Karia] C'est une pièce à conviction.
+== cb_dossiers
+[] La Salle des dossiers. Des liasses de papier volent en rond. Elles ont l'air de chercher quelqu'un à accuser.
+== cb_dossier_1
+[] « Affaire du nain contre le jardin. » Classée. Le jardin a présenté ses excuses.
+== cb_dossier_2
+[] « Affaire du fantôme contre lui-même. » En appel.
+
+# --- L'auberge, le marché, la ruelle --------------------------------------------------------------------------------------------
+== cb_auberge
+[] L'Auberge du Sursis. On peut toujours payer plus tard.
+[Léo] C'est notre genre d'auberge.
+== cb_colette
+[Aubergiste Colette] Entrez ! Ici, on ne juge personne. C'est écrit sur la porte. Il a fallu trois avocats pour tourner la phrase.
+[Aubergiste Colette] Oh, Maître Karia. Votre table est prête. Avec une vraie assiette, cette fois. Pas « un café dans une assiette ».
+== cb_menu
+[] « Plat du jour, sous réserve. Dessert, sauf avis contraire. »
+== cb_miroir
+[] Un grand miroir, tout neuf. On sent encore la colle. Dedans, il y a huit personnes et un avocat. On en cherche encore une de plus, par habitude.
+== cb_pas_encore
+[Karia] D'abord le cabinet, à l'ouest de la place. On ne plaide pas les mains vides.
+== cb_marche
+[] Le Marché des arrangements. On n'y achète rien : on s'arrange.
+== cb_etal_1
+[] « Trois pommes contre un service. » « Un service contre deux compliments. » « Compliments : rupture de stock. »
+[] Personne n'a rien dit. Mais tout le monde a pensé à la même blague.
+== cb_etal_2
+[] Un étal de virgules d'occasion. Elles ont très peu servi.
+== cb_ruelle
+[] La Ruelle des témoins. Aux fenêtres, des rideaux bougent. Ici, tout le monde a tout vu, sauf ce qu'on lui demande.
+[Kaël] Pour le procès, il faudra observer avant. Un plan, une odeur, une heure. N'importe quoi peut servir.
+== cb_rumeur
+[] Un mur couvert d'affichettes. « J'ai vu un truc. » « Moi aussi. » « Pas moi, mais ma tante. »
+== cb_patisserie
+[] La Pâtisserie du Coin. Sur le comptoir, une place vide, ronde, très triste.
+== cb_rebord
+[] Le rebord de la fenêtre. La tarte était là. Le mur d'en face est tout sombre : la Tour des Délais est si haute qu'elle prend tout le soleil du midi.
+== cb_niche
+[] Une niche. Le nom est peint au-dessus : « Appel ». Il y a de la compote sur le toit. Personne à l'intérieur n'a l'air coupable.
+
+# --- Premier procès : la tarte ----------------------------------------------------------------------------------------------------
+== cb_petite
+[] La Petite Chambre. Trois bancs, un marteau, et une odeur de cire. Le juge dort. On dit qu'il rend de très bonnes décisions comme ça.
+== cb_quignon
+[Maître Quignon] Ma plus belle tarte ! Aux poires ! Et je connais le coupable ! Un garçon roux !
+[Léo] Je viens d'ARRIVER !
+[Maître Quignon] C'est ce que disent tous les garçons roux !
+== cb_proces_1
+[Karia] Un accusé, un plaignant, une tarte. C'est parfait pour commencer.
+[Léo|inquiet] C'est MOI, l'accusé !
+[Karia] Alors on va s'appliquer. Écoutez bien : un témoin ne ment pas toujours. Souvent, il est seulement trop sûr de lui.
+[] (Lis chaque phrase avec les flèches, et demande des détails. Quand une phrase ne colle pas avec une preuve du dossier : « Objection ! »)
+== cb_proces_1_deja
+[] La barre est vide. Il reste une miette de tarte, versée au dossier.
+== tm_tarte
+[Maître Quignon] À midi pile, j'ai posé ma tarte aux poires sur le rebord de ma fenêtre.
+[Maître Quignon] Je suis allé me laver les mains. Je me lave toujours les mains.
+[Maître Quignon] Quand je suis revenu, j'ai vu un garçon roux s'enfuir ! Le soleil l'éclairait en plein visage !
+[Maître Quignon] Et ma tarte avait disparu, avec le plat.
+== tm_tarte_1
+[Kaël] Vous êtes sûr de l'heure ?
+[Maître Quignon] La Tour des Délais sonnait ! On l'entend très bien, elle est juste en face !
+== tm_tarte_2
+[Élina] C'est très bien, ça.
+[Maître Quignon] Merci. On ne me le dit pas assez.
+== tm_tarte_3
+[Soren] En plein visage ? À midi ? Devant votre fenêtre ?
+[Maître Quignon] Un soleil MAGNIFIQUE ! Je le vois encore !
+== tm_tarte_4
+[Noam] Le plat aussi.
+[Maître Quignon] Un plat en étain ! Avec mes initiales !
+[Noam] …Quelqu'un avait vraiment très faim.
+== tm_tarte_d
+[Plan du quartier] À midi, la Tour des Délais met toute la façade de la pâtisserie à l'ombre.
+[Trace de compote] Une trace de poire, sur les pavés, à vingt centimètres du sol.
+[Carnet de Léo] « Midi : on arrive en ville. Karia dit de ne pas me lâcher. Je ne sais pas pourquoi. »
+== tm_non_1
+[Karia] Non. Mais dites-le avec plus d'assurance la prochaine fois, ça passera presque.
+== tm_non_2
+[Angel] Ça ne se contredit pas vraiment. J'ai déjà essayé, avec d'autres juges.
+== tm_non_3
+[Kaël] Relisons lentement. Une phrase, puis chaque preuve. L'une des deux ment, ou se trompe.
+== tm_non_4
+[Karia] La phrase qui compte est surlignée, maintenant. Je n'ai rien dit. Je ne vous ai jamais aidés.
+== cb_proces_1_fin
+[Kaël] À midi, votre fenêtre est à l'ombre. Il n'y avait pas de soleil. Vous n'avez vu le visage de personne.
+[Maître Quignon] Mais… J'étais sûr… Il était petit, roux, il courait…
+[Noam] Il avait quatre pattes ?
+[] Un silence. Au fond de la salle, un chien roux avale quelque chose. Ça fait un bruit d'étain.
+[] Le juge ouvre un œil. « Non-lieu. Rendez-lui le plat. »
+[Karia] Première règle : croire quelqu'un, et vérifier quand même. On peut faire les deux. Ça s'appelle le respect.
+[] (Vous obtenez le Poids de la Parole. Au nord de la place, l'Escalier du Code est ouvert.)
+
+# --- L'escalier, le greffe, le fléau --------------------------------------------------------------------------------------------------
+== cb_code
+[] L'Escalier du Code. Chaque marche est un article de loi. Il y a mille deux cents marches, et trois qui se contredisent.
+[Élina] Karia, vous êtes tout pâle.
+[Karia] C'est la lumière.
+[Élina] On est à l'ombre.
+[] Karia la regarde, un peu surpris. Puis il sourit, et il s'assoit une minute sur l'article 214.
+== cb_article
+[] « Article 1. Nul ne peut dire qu'il ne savait pas. » Dessous, à la craie : « Je ne savais pas. »
+== cb_greffe
+[] Le Greffe. On y range tout ce qui a été dit, avec l'heure. Le bruit des plumes ressemble à la pluie.
+== cb_paraphe
+[Greffier Paraphe] Halte ! Pour traverser le Grand Fléau, il faut le bon formulaire. Il y en a trois : un bleu, un vert, un rouge. Un seul est le bon.
+[Greffier Paraphe] Le bleu dit : « C'est moi. » Le vert dit : « Ce n'est pas moi. » Le rouge dit : « Ce n'est pas le bleu. » Un seul des trois dit vrai. Lequel prenez-vous ?
+== cb_paraphe_ok
+[Kaël] Le vert. S'il était faux de dire « ce n'est pas moi », alors c'est lui.
+[Greffier Paraphe] Vingt ans que j'attends qu'on me le prenne du premier coup.
+[] Il tamponne le formulaire, les deux mains de Léo, et la porte. Le nord est ouvert.
+== cb_paraphe_non
+[Greffier Paraphe] Alors deux formulaires diraient vrai, ou aucun. Relisez-les. Un seul dit vrai, et ce n'est pas forcément le bon.
+== cb_paraphe_rappel
+[Greffier Paraphe] Le Grand Fléau est au nord. Gardez votre formulaire. On vous le redemandera. On ne sait pas quand. On ne sait pas pourquoi.
+== cb_formulaire
+[] « Formulaire de demande de formulaire. » La file d'attente fait le tour de la pièce, et elle se rejoint. Personne n'est le premier.
+== cb_archives
+[] Les Archives des plaintes. Il y en a depuis le premier voisin.
+== cb_plainte_1
+[] « Plainte contre la pluie. » Refusée. La pluie n'est pas venue à l'audience. Il faisait très beau.
+== cb_plainte_2
+[] Une chemise bien fermée, avec un nom : « Nox ». Dedans, trois plaintes seulement. Les autres pages sont blanches. Quelqu'un les a signées, puis il a oublié pourquoi.
+[Chaos] …C'est comme ça qu'il fait.
+[Karia] Alors on les réécrira. Toutes.
+== cb_serments
+[] Le Jardin des serments. On vient y promettre, et on plante un arbre. S'il pousse droit, c'est bon signe.
+== cb_serment
+[] Un petit arbre tout tordu, plein de fleurs. L'étiquette dit : « Je ferai de mon mieux. »
+== cb_cbsrc_fini
+[] La fontaine coule. Tous les petits arbres se tiennent un peu plus droit.
+== cb_cbsrc_ok
+[] Une croûte d'ombre bouchait la fontaine. Élina pose les mains dessus, et l'eau revient en toussant.
+[Élina] Je lui ai promis qu'on repasserait la voir.
+== cb_fleau
+[] Le Grand Fléau. C'est l'immense poutre qui relie les deux plateaux de la ville. Au milieu, on ne penche d'aucun côté.
+[Soren] Personne ne court. On marche au milieu. En silence.
+[Léo] Pourquoi en silence ?
+[Soren] Parce que je suis en train de ne pas regarder en bas.
+== cb_poteau
+[] « Ouest : le Quai des Poids. Est : la Moyenne Chambre. Nord : le Plateau du bas. (Il est en haut, aujourd'hui.) »
+== cb_quai
+[] Le Quai des Poids. On y charge, on y décharge, et on s'excuse auprès de l'autre plateau. Un bloc violet est tombé devant l'Entrepôt.
+== cb_cbroc_fini
+[] Le bloc est en deux morceaux de même poids. On les a gardés. Ils servent de référence.
+== cb_cbroc_ok
+[] Soren pose la main, il écoute, il frappe. Les deux moitiés tombent de chaque côté, exactement en même temps.
+[Karia] Trente-deux kilos chacune, à la plume près. Vous avez déjà pensé au droit ?
+[Soren] C'est un sport ?
+[Karia] À mon niveau, oui.
+== cb_poids_plume
+[] « Poids plume. » C'est une plume. Elle est vissée au quai.
+== cb_entrepot
+[] L'Entrepôt des pièces à conviction. Des chaussures seules, des clés, un canon, une tarte (preuve). Au milieu, un socle vide.
+== cb_fulgence
+[Gardien Fulgence] On dit que c'est moi ! Le Poids de la Preuve a disparu, et on dit que c'est moi ! Je ne peux même pas ouvrir un bocal !
+[] Il montre ses bras. C'est vrai qu'on a envie de l'aider à porter sa casquette.
+== cb_socle
+[] Le socle est vide. Une plaque : « Poids de la Preuve. Trois cents kilos. Merci de ne pas essayer. »
+
+# --- Deuxième procès : le Poids de la Preuve ---------------------------------------------------------------------------------------------
+== cb_moyenne
+[] La Moyenne Chambre. Elle est plus grande, et le juge est réveillé. C'est moins confortable pour tout le monde.
+== cb_proces_2
+[Karia] Le Gardien Fulgence est accusé d'avoir volé le Poids de la Preuve. Le témoin, c'est un tampon.
+[Kaël] Un tampon ?
+[Karia] Un tampon assermenté. Kaël, Soren, c'est à vous. Moi, je regarde.
+[] Il s'assoit au premier rang. Il ferme les yeux une seconde. Une seule. Il les rouvre au bout de dix.
+== cb_proces_2_deja
+[] La barre est vide. Le tampon a été classé.
+== tm_poids
+[Tampon assermenté] J'étais de service, sur mon étagère. Je n'ai pas fermé l'œil. Je n'en ai pas.
+[Tampon assermenté] À minuit, j'ai entendu grincer la grande porte de l'Entrepôt.
+[Tampon assermenté] Une ombre est entrée. Elle avait la casquette du gardien.
+[Tampon assermenté] Il a soulevé le Poids d'une seule main, et il est parti en sifflant.
+== tm_poids_1
+[Soren] Vous étiez seul ?
+[Tampon assermenté] Avec l'encreur. Mais il est très renfermé.
+== tm_poids_2
+[Kaël] Elle grince toujours ?
+[Tampon assermenté] Depuis cent ans. On a déposé une demande d'huile.
+== tm_poids_3
+[Élina] Vous avez vu son visage ?
+[Tampon assermenté] La casquette, madame. J'ai vu la casquette.
+== tm_poids_4
+[Soren] D'une seule main ? Lui ?
+[Tampon assermenté] En sifflant. C'était un joli air.
+== tm_poids_d
+[Plaque du socle] « Poids de la Preuve. Trois cents kilos. »
+[Casquette] Une casquette de gardien. Il en existe douze pareilles au vestiaire.
+[Demande d'huile] « Pour la porte de l'Entrepôt. » Datée d'il y a cent ans. Pas encore traitée.
+== cb_proces_2_fin
+[Soren] Trois cents kilos. D'une main. Moi, je le ferais. Et encore, je ne sifflerais pas.
+[Kaël] Le gardien ne peut pas ouvrir un bocal. Ce n'est pas lui que vous avez vu. C'est quelque chose qui avait pris sa casquette.
+[] Le tampon tremble. Une fumée violette sort de son encreur. Elle file sous la porte. À sa place, il y a un gros Poids tout rond, qui a l'air content d'être retrouvé.
+[Chaos|inquiet] C'était un morceau de lui. De Nox. Il est déjà passé par ici.
+[Karia] Il sait qu'on prépare quelque chose. Il fait taire les témoins, et il en fabrique d'autres.
+[Soren] Kaël. On a gagné notre premier procès.
+[Kaël] À nous deux.
+[Soren] …Oui, bon. C'est ce que j'ai dit.
+[] (Vous obtenez le Poids de la Preuve. Au nord du Grand Fléau, le passage est ouvert.)
+
+# --- Le Plateau du bas -------------------------------------------------------------------------------------------------------------------------
+== cb_bas
+[] Le Plateau du bas. Les maisons sont petites, et les papiers qu'on y envoie sont très grands. Au nord, une armure d'huissier barre la route, un formulaire dans chaque main.
+[Kaël] Un gardien. Il faudrait quelqu'un pour…
+[] Il ne finit pas. Tout le monde regarde la même place vide.
+== cb_chaine
+[] Une chaîne grosse comme un tronc. Elle monte jusqu'au fléau. C'est elle qui tient ce côté de la ville. Des enfants y ont accroché une balançoire.
+== cb_cbpv_fini
+[] L'armure est partie remplir le formulaire « Vexation, sans gravité ».
+== cb_cbpv_ok
+[] Personne ne bouge. Puis Chaos soupire, il remonte ses manches, et il s'avance.
+[Chaos] Eh, l'huissier. C'est… euh. C'est vrai que ton casque…
+[] L'armure attend. Chaos cherche.
+[Chaos] …C'est vrai que tu apportes toujours des mauvaises nouvelles, et qu'on ne t'a jamais offert un café ?
+[] L'armure baisse ses deux formulaires. Elle réfléchit. Elle part, toute songeuse, en direction de l'auberge.
+[Chaos] C'était nul.
+[Noam] Non.
+[Angel] Il t'aurait donné sept sur dix.
+[Chaos] Six. Il aurait dit que j'ai été trop gentil.
+[] Il sourit un tout petit peu. Il a les oreilles rouges.
+== cb_amendes
+[] La Rue des amendes. Il est interdit de s'arrêter, et il est interdit de circuler.
+== cb_amende_1
+[] « Amende : respiration bruyante. » Léo retient son souffle jusqu'au panneau suivant.
+== cb_amende_2
+[] « Amende : avoir lu l'amende précédente. »
+== cb_amende_3
+[] « Amende : trois panneaux dans la même rue. Payée par la mairie. »
+== cb_cellule
+[] Une cellule dont les murs sont en papier. On pourrait sortir en appuyant un doigt. Personne ne l'a jamais fait : ce serait un aveu.
+== cb_mur_papier
+[] Sur le mur, un détenu a écrit : « Je suis innocent. » Dessous : « Moi aussi. » Dessous : « Moi pas, mais c'est joliment dit. »
+== cb_delais
+[] La Tour des Délais. L'horloge a dix minutes de retard, et on lui a accordé quinze jours pour se justifier. Une ombre dort dans l'escalier.
+== cb_cloche
+[] La grande cloche. Elle sonne midi quand elle a fini de sonner onze heures.
+== cb_cbom_fini
+[] L'ombre s'est réveillée. Elle regarde passer les minutes, assise sur la rambarde.
+== cb_cbom_ok
+[] Noam s'accroupit devant l'ombre endormie. Il lui parle longtemps, très bas.
+[Léo] Elle est à Nox ?
+[Noam] Non. Elle est à quelqu'un d'ici. Il la lui a prise. Je lui ai dit qu'on cherchait à qui la rendre.
+[Karia] Une victime de plus. Notez-la.
+[] Noam la note. Dans la colonne du nom, il écrit : « Elle ne sait plus. »
+== cb_toits
+[] Les Toits du Barreau. C'est ici que les avocats viennent crier après une mauvaise journée. Il pleut des tuiles, et des dossiers.
+== cb_ciel
+[] D'ici, le soir, on verrait la Fourchette. Quelqu'un a laissé une dizaine de coussins sur les tuiles. On dirait que tout le monde a la même idée, dans cette ville.
+== cb_cbeg_fini
+[] Les tuiles rebondissent plus loin. Une plaque a déjà été posée : « Ici, un bouclier. »
+== cb_cbeg_ok
+[] Elior passe devant. Les tuiles, les dossiers et un encrier s'écrasent sur son bouclier.
+[Karia] Tu ne regardes même pas ce qui tombe.
+[Elior] Je regarde qui est derrière.
+[] Karia ne répond pas tout de suite. Il lui pose une main sur l'épaule, une seconde, en passant.
+== cb_bustes
+[] La Cour des bustes. Au milieu, un livre gros comme une charrette. Il s'ouvre. Il a des dents.
+[Karia] Le Grand Code. Dix mille articles. D'habitude, il est assommant. Aujourd'hui, c'est au sens propre.
+== cb_buste
+[] Un buste au nez cassé. « Au juge inconnu. » Il a l'air d'avoir une opinion.
+== cb_code_vaincu
+[] Le Grand Code se referme avec un bruit de tapis qu'on bat. L'ombre s'échappe entre deux pages. Il tousse, et il recrache l'article 7.
+[Karia] « Article 7. Tout le monde a le droit d'être entendu. » Il l'avait avalé.
+[Kaël] Même Nox ?
+[Karia] Surtout Nox. Sinon, ce n'est pas un procès. C'est seulement nous, en colère, avec des perruques.
+
+# --- La Haute Chambre ----------------------------------------------------------------------------------------------------------------------------
+== cb_perdus
+[] La Salle des Pas perdus. On les entend encore, si on tend l'oreille : des milliers de gens qui attendaient.
+[Karia] On n'entre pas à la Haute Chambre habillé en voyageur. Le vestiaire est à l'ouest.
+== cb_banc
+[] Un banc creusé au milieu. Trente et un ans, à peu près.
+== cb_vestiaire
+[] Le Vestiaire des robes. Elles sont toutes noires. Elles sont toutes trop grandes.
+[] On entend Elior respirer un peu plus fort.
+== cb_robe
+[] Des robes d'avocat. Elior a déjà des épingles dans la bouche.
+[Elior] Bougez pas. Personne ne bouge. Léo, tu bouges.
+== cb_robe_2
+[] Un quart d'heure plus tard, tout le monde a une robe à sa taille. Il y a même un petit ourlet rouge sombre, à l'intérieur des manches, que personne ne voit.
+[] Sauf eux. Eux, ils le voient.
+[Karia] Vous avez l'air d'une vraie défense.
+[Angel] On est l'accusation.
+[Karia] Une vraie défense, Angel. Celle des autres.
+== cb_robe_encore
+[] Il reste une robe sur le portant. Elior l'a mise à la taille d'un garçon d'un mètre quatre-vingt-sept. Il ne l'a pas fait exprès.
+== cb_haute
+[] La Haute Chambre. Le plafond est si haut que les mots mettent du temps à redescendre. Au-dessus du siège du juge, une plume et une pierre, en équilibre.
+== cb_balancine
+[Juge Balancine] Maître Karia. Vous me demandez de juger quelqu'un que personne n'ose accuser. Il me faut plus que du courage. Il me faut un doute raisonnable.
+[Juge Balancine] Une habitante de cette ville affirme que Nox n'a jamais fait de mal à personne. Elle s'appelle Solange. Écoutez-la. Si elle a raison, vous rentrez chez vous.
+== cb_solange
+[Dame Solange] Je ne comprends pas pourquoi on en veut à Monsieur Nox. Il est tellement poli.
+[] Elle sourit. Elle a un sourire très bien coiffé. Ses yeux, eux, regardent un peu à côté.
+== cb_haute_1
+[Karia] C'est une personne honnête. Alors on ne l'attaque pas, on l'aide. Doucement.
+[Chaos] Elle ne ment pas. Elle répète.
+[] Il a parlé si bas que seul Karia l'a entendu.
+== cb_haute_deja
+[] La barre des témoins. Quelqu'un y a posé un mouchoir propre.
+== tm_solange
+[Dame Solange] Le soir où l'on dit qu'il s'est évadé, Monsieur Nox dînait à l'Auberge du Sursis, avec moi.
+[Dame Solange] Nous étions à la table du grand miroir. Je nous revois encore dedans, tous les deux.
+[Dame Solange] Il a pris la soupe. Il a dit qu'elle était très bonne.
+[Dame Solange] Il ne peut pas être allé ailleurs. Il ne m'a pas quittée de la soirée.
+== tm_solange_1
+[Kaël] Vous le connaissiez depuis longtemps ?
+[Dame Solange] Depuis toujours. Enfin… Depuis ce soir-là. C'est pareil.
+== tm_solange_2
+[Élina] Vous vous voyiez dans le miroir ?
+[Dame Solange] Comme je vous vois. Le miroir était si brillant. Tout neuf.
+== tm_solange_3
+[Léo] Et vous, vous avez pris quoi ?
+[Dame Solange] Je… La soupe. Il a dit que j'avais pris la soupe.
+== tm_solange_4
+[Soren] Pas une minute ?
+[Dame Solange] Pas une seconde. Il me l'a dit.
+== tm_solange_d
+[Facture du miroitier] « Pose d'un grand miroir à l'Auberge du Sursis. » Trois semaines APRÈS l'évasion de Nox.
+[Menu du soir] « Soupe. » C'est barré. « Pas de soupe le mardi, sauf avis contraire. »
+[Clé de la chambre 3] Dame Solange loge à l'auberge. Elle ne sort presque plus.
+== cb_haute_2
+[Kaël] Le miroir n'était pas encore là, madame. Vous ne pouviez pas vous voir dedans.
+[Dame Solange] Mais… Je nous VOIS. Assis. Je le vois sourire.
+[Karia] Qui vous a raconté cette soirée, Dame Solange ?
+[] Elle ouvre la bouche. Un tout petit fil violet brille dans ses cheveux. Son sourire revient d'un coup, bien droit.
+[Dame Solange] C'est sans importance. Je peux recommencer.
+[Chaos|inquiet] Arrêtez. Elle ne peut pas s'arrêter toute seule.
+[Karia] Une dernière fois, madame. Prenez votre temps.
+== tm_solange2
+[Dame Solange] Ce n'était peut-être pas la table du miroir. Quelle importance ? Il était là.
+[Dame Solange] Il m'a regardée dans les yeux, et j'ai su que je pouvais le croire.
+[Dame Solange] Depuis, je me sens très calme. Je ne m'inquiète plus de rien.
+[Dame Solange] Je n'ai rien oublié. Je pourrais vous raconter chaque jour de cette semaine-là.
+== tm_solange2_1
+[Soren] Ça a quand même de l'importance, une table.
+[Dame Solange] Il a dit que non.
+== tm_solange2_2
+[Chaos] Et quand vous avez voulu regarder ailleurs ?
+[Dame Solange] …Je n'ai pas voulu. Je crois.
+== tm_solange2_3
+[Élina] De rien ? Même pas de votre famille ?
+[Dame Solange] J'ai une famille ?
+== tm_solange2_4
+[Kaël] Chaque jour ?
+[Dame Solange] Bien sûr. Le lundi. Et puis… le lundi. Je vous l'ai dit.
+== tm_solange2_d
+[Livre d'or] La page de ce soir-là a été arrachée.
+[Lettres sans réponse] Onze lettres de sa fille : « Maman, tu ne te souviens pas de ma visite ? Je suis restée toute la semaine. »
+[Fil violet] Trouvé dans ses cheveux. Il est froid. Il bouge un peu.
+== cb_haute_3
+[Karia] Votre fille est venue vous voir. Elle est restée sept jours. Vous ne vous en souvenez pas.
+[Karia] Il ne vous a pas donné un souvenir, madame. Il vous en a pris un, et il a mis le sien à la place.
+== cb_haute_4
+[Dame Solange] …Ma fille ?
+[] Le sourire se défait, tout doucement. En dessous, il y a quelqu'un de très fatigué, et qui a très peur.
+[] Chaos est déjà descendu du banc. Il s'accroupit devant elle.
+[Chaos] Bonjour. Moi, c'est Chaos. Il m'a fait la même chose. Ça s'appelle un fil. On peut l'enlever.
+[Dame Solange] Est-ce que ça fait mal ?
+[Chaos] Oui. Après, on sent que ça fait mal. C'est à ça qu'on voit que c'est parti.
+[] Elle lui tend la main. Il tire, d'un coup, comme on enlève une écharde. Le fil violet se tord entre ses doigts, et il hurle avec toutes ses voix.
+[Juge Balancine] …Je crois que la cour tient son doute.
+== cb_haute_5
+[] (Vous obtenez le Poids du Doute.)
+[] Le fil file entre les lattes du parquet. Sous la Haute Chambre, toute la ville se met à pencher.
+[Karia] Il descend vers la Grande Balance. Il veut la casser. En bas, vite !
+
+# --- Sous la Grande Balance ------------------------------------------------------------------------------------------------------------------------------
+== cb_sous
+[] Sous la ville, il y a l'axe. Tout tient dessus. Et contre l'axe, une grande robe d'ombre, avec trop de bouches. Elles parlent toutes en même temps, et aucune ne dit la même chose.
+[Karia] Le Parjure. Tous les mensonges qu'il a cousus dans les gens, en un seul morceau.
+[Chaos] Je reconnais cette voix-là. Et celle-là. Celle du milieu, c'était la mienne.
+[Angel] Tu veux rester derrière ?
+[Chaos] Non. Je veux qu'elle m'entende, moi.
+[Karia] La parole est à l'accusation !
+== cb_parjure_vaincu
+[] Les bouches se ferment, l'une après l'autre. La dernière essaie encore de dire quelque chose.
+[Chaos] Non. C'est fini. C'est moi qui parle, maintenant.
+[] La robe tombe. Il n'y a jamais eu personne dedans.
+[] Au-dessus de leurs têtes, la ville retrouve l'équilibre. On entend neuf mille personnes dire « ah » en même temps.
+
+# --- La Grande Balance ------------------------------------------------------------------------------------------------------------------------------------
+== cb_verdict
+[] La Parole. La Preuve. Le Doute. Trois Poids, posés l'un après l'autre sur le plateau d'or.
+[] De l'autre côté, il n'y a qu'un dossier, avec un seul nom dessus. La Grande Balance hésite. Toute la ville retient son souffle.
+[] Et elle penche.
+== cb_verdict_2
+[Juge Balancine] La cour accepte l'affaire. « Tout le monde contre Nox. » Le procès aura lieu au Grand Tribunal, quand vous aurez réuni vos témoins.
+[Juge Balancine] Il y sera convoqué. Il pourra se défendre. Et chacun pourra parler.
+[Angel] Et s'il ne vient pas ?
+[Karia] Il viendra. On va parler de lui pendant des heures. Il ne supportera jamais de ne pas entendre.
+[] Un petit rire. Puis Karia vacille. Un tout petit peu. Quatre personnes le rattrapent en même temps.
+[Karia] Je vais très bien.
+[Angel] OBJECTION.
+[] C'est le premier « Objection » d'Angel depuis longtemps. Il est adopté à l'unanimité. Karia dort onze heures.
+== cb_v_balancine
+[Juge Balancine] J'ai jugé des rois, des volcans, et une fois, un mardi. Jamais une affaire pareille. Apportez-moi des voix. Beaucoup de voix.
+== cb_v_solange
+[Dame Solange] Ma fille arrive ce soir. J'ai relu ses lettres. Toutes les onze. Dites au jeune homme aux yeux noirs que ça fait très mal, et que je le remercie.
+[Chaos] …Je suis juste là.
+[Dame Solange] Je sais. C'est plus facile à dire comme ça.
+== cb_v_alinea
+[Petit Alinéa] J'ai changé d'avis ! Je veux être TÉMOIN !
+== cb_v_virgule
+[Maître Virgule] Onze heures. Il a dormi ONZE HEURES. On a fermé les volets de toute la rue. Même les gargouilles pleuraient.
+== cb_v_plaideur
+[Vieux Plaideur] C'est mon tour ! On m'a appelé ! Je… Je ne sais plus du tout ce que je voulais dire. Je crois que je vais planter une haie.
+== cb_v_quignon
+[Maître Quignon] Une tarte pour le garçon roux ! Et une pour l'autre garçon roux. Celui à quatre pattes. Il a été très correct, au procès.
+== cb_depart
+[] L'Embarcadère. Des barques attendent, attachées au ciel. Sur la plus grande, on a peint : « Commissions, enquêtes, et balades. »
+== cb_horaires
+[] « Prochains départs : quand vous serez prêts. » C'est l'horaire le plus honnête de la ville.
+== cb_porte_suivante
+[Karia] Un dossier commence toujours par le début. Et le début, c'est une nuit, une cellule vide, et un gardien qui n'a rien entendu.
+[Kaël] La Prison des âmes.
+[Noam] …J'y ai un souvenir.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+== cb_coffre
+[] Un sandwich du plaideur. Il a attendu très longtemps. Il est encore bon : c'est une question de principe.

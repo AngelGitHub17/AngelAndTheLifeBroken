@@ -1,0 +1,53 @@
+# Chapitre 5 — Monde 1 — Le Plateau du bas : 19. Le Plateau du bas
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Plateau du bas ; 15 ; 21
+# sculptée (outils/sculpter.py) : plaine ; étang, spirale
+lieu: Cité des Balances — Le Plateau du bas
+theme balance
+teinte 98 97 100
+ambiance poussiere
+au_chargement cb_bas_ev
+entree grand_fleau 15 20 haut
+sortie 14 21 loi_grand_fleau plateau_bas
+sortie 15 21 loi_grand_fleau plateau_bas
+entree rue_amendes 1 11 droite
+sortie 0 10 loi_rue_amendes plateau_bas
+sortie 0 11 loi_rue_amendes plateau_bas
+entree cellule_papier 28 11 gauche
+sortie 29 10 loi_cellule_papier plateau_bas
+sortie 29 11 loi_cellule_papier plateau_bas
+entree tour_delais 15 1 bas
+sortie 14 0 loi_tour_delais plateau_bas
+sortie 15 0 loi_tour_delais plateau_bas
+si provoc_cbpv tuile 14 1 =
+si provoc_cbpv tuile 14 2 =
+si provoc_cbpv tuile 15 1 =
+si provoc_cbpv tuile 15 2 =
+provoc cbpv 15 8 cb_cbpv_ev cb_cbpv_fini
+rencontre 8 13 cb_robes
+rencontre 22 14 cb_tampons
+panneau 20 8 cb_chaine
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,A~~~~~~~~~~~~~~~,,,,,,a,,A~~
+~,,a,rA,,,,,~~~~~~,,,,~~~a,a~~
+~,,Ar,aa~~~A,,::,.,,,,,{f~,,~~
+~,,,,,,A~{,,.,::,,,,,,,,{,,~~~
+~~,a,,,,,,,aa,.,,.,,,,,,,{{{~~
+~~,,,,a,,A,.,,,,,,,,,,.{,,.,,~
+~~.,,.a,,,,,,,,,,,,,,,,,,,,,~~
+~.,,,,,,,,,{,,,v,,,,a,.,,,,,~~
+~,,,,,,,,,::::::::::::::::::~~
+,,,,,,a,,::,.,,:,,,,,,a,,,,==,
+,:::::::::l,a,,:,a,,,,,.,r,==,
+~,,,la,,,,,,,,,:a,,,,,,a,a,~~~
+~~,,,,,,,,,,,,a:,~~~,,,,,,,~~~
+~,,a,,,,,,,,,aa:~~~~~,,,,,,,,~
+~,,,a,,,,,,a,a,:~~~~~,,,,,.,,~
+~,a,,,,a,,,,,aa:~~~~~,,,,,,,,~
+~,,,l,,,,,,,,,a:,~~~,,.,,.,,,~
+~.,,,,.,,,,,,,,:,,,,aa,{,a,,,~
+~,,a,,a,a,,,,,,:,,aa,,,~~~~,~~
+~,,,,,r,,,,,,,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

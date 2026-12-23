@@ -4457,6 +4457,98 @@ CINEMATIQUES += [
 ]
 
 
+def cite_plateau(sc, x, y, w, rnd, penche=0.0, nuit=False):
+    """Un plateau de la Cité des Balances : des maisons, des tours, des drapeaux, sur un grand disque de laiton."""
+    t = sc.t; P = lambda a, b: (x + a, y + b + a * penche)                                              # noqa: E731
+    t.forme(lisse_ouvert([P(-w, 0), P(-w * .6, 11), P(0, 15), P(w * .6, 11), P(w, 0)], 10), (196, 146, 70), contour=(96, 60, 30), ep=1.2)
+    t.forme([P(-w, 0), P(w, 0), P(w, -3), P(-w, -3)], (244, 208, 120), contour=(96, 60, 30), ep=.8)
+    for k in range(int(w / 3.4)):
+        a = -w * .9 + k * 6.6 + rnd.uniform(-1, 1); u = 1 - abs(a) / w; h = 7 + 28 * u * rnd.uniform(.5, 1); q = rnd.uniform(3, 4.6); c = rnd.choice(((236, 232, 224), (220, 216, 226), (242, 226, 200)))
+        t.forme([P(a - q, -3), P(a - q, -3 - h), P(a + q, -3 - h), P(a + q, -3)], c, contour=(96, 84, 110), ep=.6)
+        r = rnd.choice(((60, 100, 150), (84, 124, 170), (120, 74, 84))); t.forme([P(a - q - 1, -3 - h), P(a, -3 - h - rnd.uniform(5, 11)), P(a + q + 1, -3 - h)], r, contour=(50, 44, 76), ep=.6)
+        for j in range(int(h / 7)):
+            if rnd.random() < .75: t.forme([P(a - 1.1, -6 - j * 7), P(a - 1.1, -8.6 - j * 7), P(a + 1.1, -8.6 - j * 7), P(a + 1.1, -6 - j * 7)], (255, 220, 130) if nuit else (110, 140, 190), contour=None)
+
+
+def chaines(t, a, b, c=(232, 190, 104)):
+    n = int(math.hypot(b[0] - a[0], b[1] - a[1]) / 4.6)
+    for k in range(n): u = (k + .5) / n; t.trait(ellipse_pts(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 1.3, 2.3, 10), c, .9)
+
+
+def grande_balance(sc, rnd, ty, penche, nuit=False):
+    """La colonne et le fléau ; les deux plateaux de la ville."""
+    t = sc.t; O, B = (226, 178, 92), (96, 60, 30)
+    t.forme([(121, 200), (123, ty), (133, ty), (135, 200)], O, contour=B, ep=1.2); t.forme([(123, 200), (124.4, ty), (126.6, ty), (126, 200)], (255, 232, 160), contour=None)
+    G, D = (52, ty + penche * -76), (204, ty + penche * 76)
+    t.forme(lisse_ouvert([(G[0], G[1] - 2), (90, ty - 8 - penche * 38), (128, ty - 9), (166, ty - 8 + penche * 38), (D[0], D[1] - 2)], 10) + lisse_ouvert([(D[0], D[1] + 2), (166, ty + penche * 38), (128, ty + 5), (90, ty - penche * 38), (G[0], G[1] + 2)], 10), O, contour=B, ep=1.2)
+    t.forme(ellipse_pts(128, ty - 2, 9, 9, 26), (255, 224, 140), contour=B, ep=1.1); t.forme(ellipse_pts(128, ty - 2, 4, 4, 18), (60, 96, 180), contour=B, ep=.8)
+    for (X, Y) in (G, D):
+        for s in (-1, 0, 1): chaines(t, (X, Y), (X + s * 40, Y + 62))
+        cite_plateau(sc, X, Y + 64, 46, rnd, 0, nuit); t.forme(ellipse_pts(X, Y, 3.4, 3.4, 16), (255, 224, 140), contour=B, ep=.8)
+
+
+def loi_vue():
+    """Chapitre 5, monde 1 : une ville posée sur les deux plateaux d'une balance (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(901)
+    degrade(sc, (92, 150, 220), (250, 232, 206)); t.lueur(ellipse_pts(206, 30, 22, 22, 24), (80, 70, 40), 40, 1); t.forme(ellipse_pts(206, 30, 11, 11, 26), (255, 252, 228), contour=None)
+    for (x, y, r) in ((40, 26, 13), (58, 30, 10), (24, 31, 9), (150, 20, 8), (162, 23, 10), (238, 66, 11)): t.forme(ellipse_pts(x, y, r * 1.7, r * .6, 22), (255, 255, 255), contour=None, opacite=.85)
+    crete(t, 160, 18, (170, 190, 214), 91)
+    grande_balance(sc, rnd, 50, .09)
+    nuages_bande(t, 176, 10, (214, 214, 232), (252, 250, 252), rnd); nuages_bande(t, 192, 12, (238, 236, 246), (255, 255, 255), rnd, 28)
+    for _ in range(16): x, y = rnd.uniform(0, 256), rnd.uniform(20, 160); a = rnd.uniform(-.5, .5); t.forme([(x - 2, y - 1.4 + a), (x + 2, y - 1.4 - a), (x + 2, y + 1.4 - a), (x - 2, y + 1.4 + a)], (255, 252, 240), contour=(150, 146, 170), ep=.35)
+    vignette(t, .22)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def loi_objection():
+    """Karia plaide, et le fil violet se voit enfin (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(902)
+    degrade(sc, (40, 24, 30), (118, 74, 52))
+    for x in (30, 92, 164, 226): t.forme([(x - 7, 140), (x - 6, 18), (x + 6, 18), (x + 7, 140)], (210, 204, 212), contour=(80, 60, 70), ep=1); t.forme([(x - 10, 18), (x - 10, 11), (x + 10, 11), (x + 10, 18)], (238, 198, 110), contour=(96, 60, 30), ep=.9)
+    for (x, h) in ((62, 64), (128, 74), (195, 64)): t.forme(lisse_ouvert([(x - 15, 110), (x - 15, 110 - h * .7), (x, 110 - h), (x + 15, 110 - h * .7), (x + 15, 110)], 8), (90, 130, 196), contour=(60, 40, 40), ep=1.2); t.forme([(x - 15, 110), (x - 40, 200), (x + 50, 200), (x + 15, 110)], (255, 236, 190), contour=None, opacite=.12)
+    buste_p(t, PERSO["Karia"], "neutre", 92, 146)
+    N = (18, 18, 30)                                         # le bras, tendu ; la robe
+    t.forme([(110, 206), (128, 166), (164, 144), (176, 158), (152, 184), (144, 206)], N, contour=(60, 90, 180), ep=1.2); t.forme([(164, 145), (172, 140), (183, 154), (175, 160)], (244, 242, 236), contour=(90, 90, 110), ep=.8)
+    t.forme(lisse([(172, 142), (188, 132), (198, 136), (198, 147), (184, 156)], 8), (246, 220, 204), contour=(100, 60, 58), ep=1); capsule(t, (192, 136), (216, 126), 3.6, (246, 220, 204), (100, 60, 58), 1)
+    for k in range(3): capsule(t, (194, 141 + k * 4), (201 - k, 142 + k * 4), 3.2, (246, 220, 204), (100, 60, 58), .8)
+    P = lisse_ouvert([(262, 92), (246, 104), (252, 118), (234, 122), (240, 136), (224, 142), (232, 156), (214, 166), (226, 182), (212, 204)], 8)     # le fil
+    t.lueur(P + P[::-1], (90, 30, 150), 7, 1); t.trait(P, (110, 40, 180), 2.6); t.trait(P, (226, 170, 255), 1)
+    for (x, y) in P[::9]: sc.marquer_lueur(t.forme(ellipse_pts(x, y, 1.5, 1.5, 8), (240, 206, 255), contour=None))
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def loi_balance():
+    """Les trois Poids, et le dossier de Nox : la Grande Balance penche (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(903)
+    degrade(sc, (60, 72, 140), (252, 206, 160)); etoiles(t, 50, 60, 93); t.lueur(ellipse_pts(128, 70, 90, 70, 30), (90, 64, 40), 40, 1)
+    for k in range(16): a = k * math.pi / 8; t.forme([(128, 62), (128 + 220 * math.cos(a - .05), 62 + 220 * math.sin(a - .05)), (128 + 220 * math.cos(a + .05), 62 + 220 * math.sin(a + .05))], (255, 236, 190), contour=None, opacite=.12)
+    O, B, L = (232, 184, 96), (96, 60, 30), (255, 234, 164)
+    t.forme([(119, 200), (123, 40), (133, 40), (137, 200)], O, contour=B, ep=1.4); t.forme([(121, 200), (124.4, 40), (127, 40), (126, 200)], L, contour=None)
+    G, D = (46, 74), (210, 30)
+    t.forme(lisse_ouvert([(46, 71), (90, 52), (128, 42), (168, 33), (210, 27)], 10) + lisse_ouvert([(210, 33), (170, 45), (128, 58), (90, 64), (46, 77)], 10), O, contour=B, ep=1.4)
+    t.forme(ellipse_pts(128, 49, 13, 13, 30), L, contour=B, ep=1.3); sc.marquer_lueur(t.forme(ellipse_pts(128, 49, 6, 6, 20), (90, 150, 240), contour=B, ep=1))
+    for ((X, Y), w) in ((G, 40), (D, 38)):
+        for s in (-1, 1): chaines(t, (X, Y), (X + s * w, Y + 60), L)
+        t.forme(lisse_ouvert([(X - w - 2, Y + 61), (X - w * .6, Y + 74), (X, Y + 78), (X + w * .6, Y + 74), (X + w + 2, Y + 61)], 10), O, contour=B, ep=1.3); t.forme([(X - w - 2, Y + 61), (X + w + 2, Y + 61), (X + w + 2, Y + 57), (X - w - 2, Y + 57)], L, contour=B, ep=1)
+    for (x, r, c) in ((24, 10, (92, 140, 214)), (46, 12, (232, 190, 100)), (69, 10, (206, 110, 120))):     # Parole, Preuve, Doute
+        y = 130 - r * .9; t.forme(ellipse_pts(x, y, r, r, 28), c, contour=(50, 36, 50), ep=1.2); t.forme(ellipse_pts(x - r * .3, y - r * .35, r * .4, r * .3, 16), eclaircir(c, .55), contour=None); t.trait(ellipse_pts(x, y - r - 2.4, 3.4, 3, 16), (60, 46, 60), 1.8)
+    t.forme([(184, 87), (190, 64), (232, 62), (238, 86)], (72, 38, 104), contour=(30, 12, 50), ep=1.3); t.forme([(190, 64), (194, 59), (208, 59), (211, 63)], (96, 56, 132), contour=(30, 12, 50), ep=1); t.forme([(196, 70), (226, 69), (228, 79), (195, 80)], (240, 234, 222), contour=(90, 70, 100), ep=.7)
+    d = ImageDraw.Draw(t.img); d.text((211 * t.k, 74.6 * t.k), "NOX", fill=(60, 26, 92), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", int(8 * t.k)), anchor="mm")
+    for k in range(34):                                      # la foule
+        x = 4 + k * 7.6 + rnd.uniform(-2, 2); y = 190 + rnd.uniform(-4, 5); c = rnd.choice(((44, 40, 70), (60, 44, 66), (50, 60, 96), (84, 56, 66))); t.forme(lisse_ouvert([(x - 6, 206), (x - 5, y + 4), (x, y), (x + 5, y + 4), (x + 6, 206)], 6), c, contour=(24, 16, 34), ep=.6); t.forme(ellipse_pts(x, y - 3, 3.6, 4, 14), c, contour=(24, 16, 34), ep=.6)
+        if rnd.random() < .3: t.trait([(x + 4, y + 5), (x + 7, y - 9)], c, 2)
+    vignette(t, .28)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("loi_vue", loi_vue, "Chapitre 5, monde 1 : la Cité des Balances (PROPOSITION)"),
+    ("loi_objection", loi_objection, "Chapitre 5, monde 1 : Karia plaide (PROPOSITION)"),
+    ("loi_balance", loi_balance, "Chapitre 5, monde 1 : la Grande Balance penche (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

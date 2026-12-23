@@ -1,0 +1,56 @@
+# Chapitre 5 — Monde 1 — La Place des Deux Plateaux : 2. La Place des Deux Plateaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Place des Deux Plateaux ; 16 ; 23
+# sculptée (outils/sculpter.py) : etoile ; haies, bassin
+lieu: Cité des Balances — La Place des Deux Plateaux
+theme balance
+teinte 100 100 92
+ambiance poussiere
+au_chargement cb_place_ev
+entree parvis 16 22 haut
+sortie 15 23 loi_parvis deux_plateaux
+sortie 16 23 loi_parvis deux_plateaux
+entree cabinet 1 12 droite
+sortie 0 11 loi_cabinet deux_plateaux
+sortie 0 12 loi_cabinet deux_plateaux
+entree auberge 30 12 gauche
+sortie 31 11 loi_auberge deux_plateaux
+sortie 31 12 loi_auberge deux_plateaux
+entree escalier_code 16 1 bas
+sortie 15 0 loi_escalier_code deux_plateaux
+sortie 16 0 loi_escalier_code deux_plateaux
+si cb_poids_1 tuile 15 1 =
+si cb_poids_1 tuile 15 2 =
+si cb_poids_1 tuile 16 1 =
+si cb_poids_1 tuile 16 2 =
+examiner 25 15 cb_borne_ev
+entree borne 24 15 gauche
+pnj alinea P_ENFANT 11 14 droite parler cb_alinea
+pnj pourtant P_HOMME 21 10 gauche parler cb_pourtant
+panneau 13 8 cb_statue
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,::,.,,,,~~~~~~~~~
+~~~~~~,~~~~~~,,::,,,,,,~~~~~~~~~
+~~~~~a,,,,,,,~~~~~~,,,,~~~~~~~~~
+~~~~~,,,I,,I,~~~~~~,I,,,,~~~~~~~
+~~~~~,,,,,,,,,,~~~~,,,,I,~~~~~~~
+~~~~~~,,,,,,,r,,~~~~~,,,,~~~~~~~
+~~~~~~~~,.,,,,,,,~~~,,,,,~~~~,~~
+~~~~~~~~,,,,,,,,,,,,,,,,,~~~~,~~
+,==~~~~~~a,,aaaaaaaa,,,,,,,,~,,,
+,==::::~~,,::::::::::::::::::::,
+~~~,.,::::::,aaaa,:,,,,,:..,,,,~
+~~~,,,I,,,,,,,,,,,:S,,,,:,I,,,,~
+~~~,,,,,,a,,,aaaaa:,,,,,:<,,~~~~
+~~~~,,f,,,,,,,,,,,:,,,,,,,,~~~~~
+~~~~,,,,I,aaaaaaa,:,,,,,.,~~~~~~
+~~~~~~~,,,,,,,,,,,:,I,,,I,~~~~~~
+~~~~~~~~a,r,,,,,,::,,,,,,,~~~~~~
+~~~~~~~~~~~,,a,,::,,,,~~~~~~~~~~
+~~~~~~~~~~~,,,,,:~~~~~~~~~~~~~~~
+~~~~~~~~~~~a,,~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

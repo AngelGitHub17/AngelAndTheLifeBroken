@@ -6,7 +6,7 @@
 
 #define MUSIQUES(X) X(titre, TITRE) X(triste, TRISTE) X(espoir, ESPOIR) X(angel, ANGEL) X(ecole, ECOLE) X(maison, MAISON) X(prison, PRISON) X(village, VILLAGE) X(moissons, MOISSONS) \
     X(nuit, NUIT) X(eau, EAU) X(forge, FORGE) X(ciel, CIEL) X(desert, DESERT) X(neige, NEIGE) X(jungle, JUNGLE) X(labo, LABO) X(chateau, CHATEAU) X(masques, MASQUES) \
-    X(livres, LIVRES) X(mine, MINE) X(adieu, ADIEU) X(bambous, BAMBOUS) X(lanternes, LANTERNES) X(echos, ECHOS) X(ronces, RONCES) X(lames, LAMES) X(etoiles, ETOILES) X(enclume, ENCLUME) X(seth, SETH) X(karia, KARIA) X(mystere, MYSTERE) X(combat, COMBAT) X(boss, BOSS) X(victoire, VICTOIRE) X(defaite, DEFAITE)
+    X(livres, LIVRES) X(mine, MINE) X(adieu, ADIEU) X(bambous, BAMBOUS) X(lanternes, LANTERNES) X(echos, ECHOS) X(ronces, RONCES) X(lames, LAMES) X(etoiles, ETOILES) X(enclume, ENCLUME) X(seth, SETH) X(karia, KARIA) X(balances, BALANCES) X(proces, PROCES) X(mystere, MYSTERE) X(combat, COMBAT) X(boss, BOSS) X(victoire, VICTOIRE) X(defaite, DEFAITE)
 enum {
 #define X(a, b) MUS_##b,
     MUSIQUES(X)

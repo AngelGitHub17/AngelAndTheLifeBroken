@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 1 — La Pâtisserie du Coin : 9. La Pâtisserie du Coin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Pâtisserie du Coin ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; verger
+lieu: Cité des Balances — La Pâtisserie du Coin
+theme balance
+teinte 100 92 94
+ambiance poussiere
+au_chargement cb_patisserie_ev
+entree ruelle_temoins 12 14 haut
+sortie 11 15 loi_ruelle_temoins patisserie
+sortie 12 15 loi_ruelle_temoins patisserie
+panneau 12 6 cb_rebord
+panneau 16 8 cb_niche
+
+== grille
+########################
+#mmmmm############mmmmm#
+#mmmmm############mmmmm#
+#mmmmm#mmm#mmm####mmmml#
+#mm#mmmm}m#m}}mmmmmmmmA#
+#mm#{mmmmmmmmmmmm{mmmm##
+#r##}mm}mAmm}m}mmmmmm{m#
+#m#{mm}mmmmmmm}mmmmmmmm#
+#A#mmmmmmAmmAmmm{mmm}mm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmAmmAmmAmmm}mmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmm}mA#
+#mmAmmAmmAmmmmm###m###m#
+#mmmmmmmmmmmmmm###mrrmm#
+#mmmmmmmm{mmm#####mmmmm#
+###########mm###########

@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 1 — Le Bureau de Karia : 4. Le Bureau de Karia
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Bureau de Karia ; 12 ; 15
+# sculptée (outils/sculpter.py) : escalier ; verger, portique
+lieu: Cité des Balances — Le Bureau de Karia
+theme balance
+teinte 96 100 100
+ambiance poussiere
+au_chargement cb_bureau_ev
+entree cabinet 12 14 haut
+sortie 11 15 loi_cabinet bureau_karia
+sortie 12 15 loi_cabinet bureau_karia
+panneau 12 5 cb_echiquier
+panneau 17 6 cb_lit_pliant
+coffre cb_c_bureau 7 9 cb_coffre Sandwich du plaideur
+
+== grille
+########################
+#################mmmmlr#
+#################mmlmmm#
+##############mmmmmmmAm#
+###########mmmmmmmmmmmm#
+##########mm}mmWmmmWm###
+##########mmmmmmm{mmm###
+#######AmmAmmAmmmmm#####
+######mmmmmmmmmlm#######
+###mAmmcmmAmmA##########
+###mmmmmmmmmmm##########
+#mmmAmmAmmAm############
+#mmmmmmmmmmm############
+#mmmmmmmmmmmmmm#########
+#mmmmmm##mmmm###########
+###########mm###########

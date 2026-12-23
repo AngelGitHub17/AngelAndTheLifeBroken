@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 1 — Le Marché des arrangements : 7. Le Marché des arrangements
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Marché des arrangements ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; haies, jardin
+lieu: Cité des Balances — Le Marché des arrangements
+theme balance
+teinte 100 95 96
+ambiance poussiere
+au_chargement cb_marche_ev
+entree auberge 15 18 haut
+sortie 14 19 loi_auberge marche
+sortie 15 19 loi_auberge marche
+entree ruelle_temoins 28 10 gauche
+sortie 29 9 loi_ruelle_temoins marche
+sortie 29 10 loi_ruelle_temoins marche
+panneau 11 8 cb_etal_1
+panneau 19 8 cb_etal_2
+coffre cb_c_marche 22 13 cb_coffre Sandwich du plaideur
+rencontre 9 13 cb_tampons
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,{,~~~~~~~~~~~
+~~~~~~~~~,,.~~~,,,,,,~,,~~~~~~
+~~~~,a,,r.,,,,,,{,a.{,afa,~~~~
+~~~~,A,,,a,,,.,,,,f,,,faf,r~~~
+~~~~a,,,,,,,.f,,,,,,,,,,,,,~~~
+~~~r,,a,{,,ff.,,,,,,n,,,,,~~~~
+~~~,,,,,,,,,,,,,,,,,,,,,,,~~~~
+~~~,,,,aa,,{,,,,fa,{,,{,f,~~~~
+~~~~aa,,,,,,,,,,af,,,,,,a,,,=,
+~~~~,,,,,,,,,,,,,,,,.,,,,,,:::
+~~~~,{,aaaaaaaa,{.:::::::::::~
+~~~,,,,,,,,,,,,,,,::{,,,,a,,~~
+~~~,aaaa,,,a,,a,,,::.,c,,,.{~~
+~~~,,,,,,,,,,,,,,,::,,,,,,,~~~
+~~~~a,,aaaaaaaa,::::,,,,,,{~~~
+~~~~,,,,,,,,,,,::{,,,,,,,,~~~~
+~~~~~aaaaaaa~~==~,,.,~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

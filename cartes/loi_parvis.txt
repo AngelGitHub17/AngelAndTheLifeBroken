@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 1 — Le Parvis des plaideurs : 1. Le Parvis des plaideurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Parvis des plaideurs ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; double cercle, champ
+lieu: Cité des Balances — Le Parvis des plaideurs
+theme balance
+teinte 98 94 100
+ambiance poussiere
+au_chargement cb_arrivee_ev
+entree deux_plateaux 13 1 bas
+sortie 12 0 loi_deux_plateaux parvis
+sortie 13 0 loi_deux_plateaux parvis
+entree porte 13 11 haut
+panneau 17 8 cb_bienvenue
+pnj plaideur P_ANCIEN 9 9 droite parler cb_plaideur
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~,,,,,,,,~~==~~r,,,,,,,,~
+~~..f.f...~~,::,,,,,,,,,.~
+~~f...ff...,,::,,AAAAA,,~~
+~~.f...ff....::AA,,,,,AA~~
+~~...f..ff...::A,,,f,a,A~~
+~~f.f.f..~~~~::~~a,,,a,,~~
+~~,,,,,,,~~~~::,,,,l,,a,~~
+~~,,,r,,,,,~~::,,<,,,a,,~~
+~~,,,,,,,,,~~::,,,,aaa,A~~
+~~,,,,,a,,,~,::~~~~,,,AA~~
+~~,,,,,~~~~~,::~~~~,AA,,~~
+~,,,.,,~~~~~:::~~~~,,,,,~~
+~,,,,a.~~~~~~~~~~~~,A,,,~~
+~,,,,,,~~~~~~~~~~~~,Ar,,~~
+~,,,,,,~~~~~~~~~~~~A,,,,~~
+~,a,aAa~~~~~~~~~~~~,,.a,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

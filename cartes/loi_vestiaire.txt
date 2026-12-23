@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 1 — Le Vestiaire des robes : 26. Le Vestiaire des robes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Le Vestiaire des robes ; 12 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; portique, bassin
+lieu: Cité des Balances — Le Vestiaire des robes
+theme balance
+teinte 100 97 97
+ambiance poussiere
+au_chargement cb_vestiaire_ev
+entree pas_perdus 22 8 gauche
+sortie 23 7 loi_pas_perdus vestiaire
+sortie 23 8 loi_pas_perdus vestiaire
+examiner 12 6 cb_robe_ev
+coffre cb_c_vestiaire 7 9 cb_coffre Sandwich du plaideur
+
+== grille
+########################
+#mmmmm##################
+#m###m##################
+#m###########mmm########
+#m#####mmmAmmm{mmmmlmmm#
+#m####mm{mmmmmmmlmmmm###
+#m###mmmmmmm{mr#########
+#mm#{m{mmmmmmmA######mmm
+###mmmmmmmmmmmmmmmmmmmmm
+##{mmmmcmm{mlmmmlm{mmmm#
+###m{mmmm{mm#####mmmmmm#
+###mmmmmmmmm#####mmmmmm#
+#mmmmm{mmmmmnmlmnmmmmmm#
+#mmmm#mm{mmmmmlmmmmmmmm#
+#mmmmmm#mmmmmmmmmmmmmAA#
+########################

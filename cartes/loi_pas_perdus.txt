@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 1 — La Salle des Pas perdus : 25. La Salle des Pas perdus
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Salle des Pas perdus ; 15 ; 19
+# sculptée (outils/sculpter.py) : galerie ; quinconce, étoile
+lieu: Cité des Balances — La Salle des Pas perdus
+theme balance
+teinte 98 95 100
+ambiance poussiere
+au_chargement cb_perdus_ev
+entree cour_bustes 15 18 haut
+sortie 14 19 loi_cour_bustes pas_perdus
+sortie 15 19 loi_cour_bustes pas_perdus
+entree vestiaire 1 10 droite
+sortie 0 9 loi_vestiaire pas_perdus
+sortie 0 10 loi_vestiaire pas_perdus
+entree haute_chambre 15 1 bas
+sortie 14 0 loi_haute_chambre pas_perdus
+sortie 15 0 loi_haute_chambre pas_perdus
+si cb_robe tuile 14 1 m
+si cb_robe tuile 14 2 m
+si cb_robe tuile 15 1 m
+si cb_robe tuile 15 2 m
+panneau 11 8 cb_banc
+
+== grille
+##############mm##############
+#mmmmlmmmmrm######mmmmmmmrmmm#
+#mmmmmmmmmmmmm##m#mmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmrmamrmamrmm#
+#mmmmmmm##############mmmmmmm#
+#mmmmmmm##############amrmamm#
+###mmmmm##mmm#########mmmmmmm#
+###mmmmm##mWmmmmmmr###rmamrmm#
+mmmmmmmm##mmmAmmmmmmmmmmmmmmm#
+mmmmmmmm###lmmmmmmmmSmlmmmmlm#
+##mmmmmm###mlmmmmmmmmmmmmmmmm#
+##mmrAmm###Ammmmm#####mmmmmmm#
+#mmmmmmm#######mm#####mmGmmmm#
+#mmmrmrm#######mm#####mmmmmmm#
+#mmmmmmAmmmmmmmmmmmmmmmmmmmmm#
+#mrmmmmmmmmmmmmmmmmmmlmmmmlmm#
+#mmmmmAmrmmmmmmmmmmmmmmmmmmmm#
+#mAlmmmmlrmm##mm##mmmmmmmmmmm#
+##############mm##############

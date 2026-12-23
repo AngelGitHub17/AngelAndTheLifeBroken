@@ -122,6 +122,17 @@ def controles():
         for m in ls:
             if "combat" in m and m.index("combat") + 1 < len(m) and m[m.index("combat") + 1] not in groupes:
                 err.append("événement %s : combat inconnu %s" % (e, " ".join(m)))
+    # v0.54 : chaque témoignage a ses phrases, leurs détails et son dossier, et la bonne réponse existe ; rien n'est trop long pour l'écran
+    H = {}
+    for f in glob.glob("histoire/*.txt"):
+        for b in re.split(r"^== ", open(f, encoding="utf-8").read(), flags=re.M)[1:]: H[b.split("\n", 1)[0].strip()] = re.findall(r"^\[([^\]|]*)[^\]]*\] ?(.*)$", b, re.M)
+    for e, ls in EVS.items():
+        for m in ls:
+            if m[0] != "temoignage": continue
+            t, d = H.get("tm_" + m[1], []), H.get("tm_%s_d" % m[1], [])
+            if not (1 <= int(m[2]) <= len(t) <= 6 and 1 <= int(m[3]) <= len(d) <= 4): err.append("témoignage %s : réponse impossible" % m[1])
+            err += ["témoignage %s : pas de détail pour la phrase %d" % (m[1], k + 1) for k in range(len(t)) if "tm_%s_%d" % (m[1], k + 1) not in H]
+            err += ["témoignage %s : trop long : %s" % (m[1], x[:30]) for _, x in t + d if len(x) > 130]
     # v0.52 : une constellation se trace d'un seul geste (au plus deux étoiles impaires, et le départ conseillé est l'une d'elles)
     figures = {}
     for nom, nb, pts, traits, dep in re.findall(r'\{ "(\w+)", "[^"]+", (\d+), \{(.*?)\},\s+"([A-P ]+)", \'(\w)\' \}', open("source/constel.c", encoding="utf-8").read(), re.S):
@@ -157,6 +168,7 @@ def jouer(depart, but, drapeaux=()):
             elif c == "choix": F.add(nom31("choix_" + m[1]))
             elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
             elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
+            elif c == "temoignage": F.add(nom31("temoin_" + m[1][:20]))
             elif c == "forger": F.add(nom31("forge_" + m[1][:20]))
             elif c == "constellation": F.add(nom31("constel_" + m[1][:20]))
             elif c == "ranger": F.add(nom31("recit_" + m[1][:24]))
@@ -352,5 +364,8 @@ if __name__ == "__main__":
     # v0.53 : la Forge des Étoiles et la fin du chapitre 4
     tot = {x for x in CARTES if x.startswith("forge_")}; manque = sorted(tot - c); fin = "c4_fini" in F and "seth_mort" in F; ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, fin du chapitre 4 %s%s" % ("forge", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    # v0.54 : chapitre 5
+    tot = {x for x in CARTES if x.startswith("loi_")}; manque = sorted(tot - c); fin = "cb_affaire" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, affaire %s%s" % ("loi", len(tot) - len(manque), len(tot), "acceptée" if fin else "NON ACCEPTÉE", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

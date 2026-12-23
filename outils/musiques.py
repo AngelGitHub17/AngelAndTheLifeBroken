@@ -323,6 +323,18 @@ def morceaux():
     x.chant("boite", 54, 0, tours=[0]).chant("violonseul", 30, -1, tours=[0]).chant("violon", 52, 0, tours=[1]).chant("clarinette", 40, tours=[1], tierce="alto", vol2=32)
     x.arpege("harpe", "0 2 3 2 4 2", 2, 36, 0).nappe("cordes", 24, 0, voix=2).nappe("choeur", 22, 0, tours=[1]).basse("bassepizz", "0:12", 52).basse("contrebasse", "0:12", 34, tours=[1])
     x.rythme(triangle="x...........", balai="....x...x...").rythme(tours=[1], timbale="x...........")
+    # La Cité des Balances (v0.54) : un clavecin qui a toujours raison, et un basson qui n'est pas d'accord
+    x = m("balances", 116, 60, "majeur", "I V vi iii IV I ii V I V vi iii IV V I I",
+          """5:2 3 1 3 5:4 1' | 7:2 5 2 5 7:4 5 | 6:2 1' 6 3 1:4 3 | 5:2 7 5 3 7,:8 | 4:2 6 1' 6 4:4 6 | 3:2 5 1' 5 3:4 1 | 2:2 4 6 4 2:4 6 | 5:12 r:4
+           | 1':4 7:2 6 5:4 3 | 2':4 1':2 7 5:8 | 6:4 5:2 3 1':4 6 | 5:2 6 7 5 3:8 | 4:4 6:2 1' 4':4 1' | 7:4 2' 5 7 | 1':4 5 3 5 | 1:12 r:4""", souple=.04, salle=(1.8, .3), niveau=.16)
+    x.chant("clavecin", 62, 0, tours=[0]).chant("violon", 50, 0, tours=[1], tierce="hautbois", vol2=40).arpege("clavecin", "0 2 1 2", 2, 38, 0).nappe("cordes", 26, 0, tours=[1])
+    x.basse("basson", "0:4 2:4 0:4 1:4", 48).rythme(tours=[1], triangle="x...............", bois="....x.......x...")
+    # Le procès (v0.54) : on écoute, on réfléchit, et le temps passe
+    x = m("proces", 104, 57, "mineur", "i i VI V+ i iv VII V+ III VII iv i VI iv V+ i",
+          """r:4 1:2 3 5:4 3 | 4:2 3 2 3 1:8 | 6,:4 1 3:2 4 3:4 | 2:4 7#, 2:8 | r:4 1:2 3 5:4 1' | 7:2 6 5 6 4:8 | 7:4 5 2:2 4 5:4 | 7#,:12 r:4
+           | 5:6 7:2 1':4 7 | 2':6 7:2 5:8 | 4:2 6 1' 6 4:4 6 | 5:4 3 1:8 | 6:4 1' 6:2 5 3:4 | 4:6 3:2 1:8 | 2:4 7#, 5 7# | 1:8 r""", souple=.03, salle=(1.6, .25), niveau=.16)
+    x.chant("clarinette", 50, 0, tours=[0]).chant("violonsvifs", 52, 0, tours=[1]).arpege("pizz", "0 . 1 . 2 . 1 .", 2, 46, 0).basse("bassepizz", "0:8 2:8", 56).nappe("alto", 26, 0, tours=[1])
+    x.rythme(claves="x...x...x...x...").rythme(tours=[1], hat="..x...x...x...x.", kick="x.......x.......")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

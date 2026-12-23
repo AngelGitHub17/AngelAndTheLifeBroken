@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 1 — L'Embarcadère : 30. L'Embarcadère
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: L'Embarcadère ; 12 ; 15
+# sculptée (outils/sculpter.py) : trefle ; lampions, portique
+lieu: Cité des Balances — L'Embarcadère
+theme balance
+teinte 96 93 100
+ambiance poussiere
+au_chargement cb_depart_ev
+entree grande_balance 12 14 haut
+sortie 11 15 loi_grande_balance embarcadere
+sortie 12 15 loi_grande_balance embarcadere
+examiner 12 6 cb_porte_suivante_ev
+panneau 16 8 cb_horaires
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~,,,,,,~~~~~~~~~~
+~~~~~~~l,,l,,l,~~~~~~~~~
+~~~~~~,,,,,,,,,l~~~~~~~~
+~~~~~~,,,,,,,,,~~~~~~~~~
+~~~~~~,l,,l:Y:,~~~~~~~~~
+~~~~,,,,,,,:,,,,,,,W~~~~
+~~~,,,,,,,,:,,,,<,,,,~~~
+~~~,,,,l,,l:,l,,,,,,,,~~
+~~~,,,,,,,,:,,,l,,,l,~~~
+~~~~,,,,,,,:~~,,,,,,~~~~
+~~~~~,,,,,,:~~~~~~~~~~~~
+~~~~~~~~~,,::,,~~~~~~~~~
+~~~~~~~~~,,,:,,~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

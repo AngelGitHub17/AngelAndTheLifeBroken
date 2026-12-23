@@ -1,8 +1,10 @@
-# Musiques et bruitages (v0.53)
+# Musiques et bruitages (v0.54)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 36 musiques
+## 38 musiques
+- **Cité des Balances** (v0.54) : une petite marche très sérieuse, qui boite un peu, comme la ville.
+- **Les procès** (v0.54) : ça monte, ça insiste, et ça attend la réponse.
 - **Karia** (v0.53) : un club de jazz, à trois heures du matin (il aime le jazz, d'après sa fiche).
 - **Seth** (v0.53) : une chanson légère, jouée très doucement.
 - **La Forge** (v0.53) : un marteau qui bat la mesure.

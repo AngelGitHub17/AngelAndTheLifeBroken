@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 1 — La Moyenne Chambre : 18. La Moyenne Chambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Moyenne Chambre ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; bosquet, alignements
+lieu: Cité des Balances — La Moyenne Chambre
+theme balance
+teinte 100 100 94
+ambiance poussiere
+au_chargement cb_moyenne_ev
+entree grand_fleau 1 9 droite
+sortie 0 8 loi_grand_fleau moyenne_chambre
+sortie 0 9 loi_grand_fleau moyenne_chambre
+examiner 14 7 cb_barre_poids_ev
+
+== grille
+############################
+############mmmm############
+############mmmm############
+##########mmmmmmmm##########
+#######mmmmmmmGmGmGmG#######
+######mmmmmmmmmmmmmmmm######
+#####mmmmmmmmmmmmmmmmmm#####
+####mmmmmmmmmmZmGmGmGmGm####
+mmmmmmmmmmmmAmmmmmmmmmmmmmm#
+mmmmmmmmmAmmmammmmmmmmmmmmm#
+####mmmmamAmAmAmmmmmmmmm####
+#####mmammmamamammmmmmm#####
+######mmamAmamAmmmmmmm######
+#######mmmmAmmmmmmmmm#######
+##########amammmmm##########
+############mmmm############
+############mmmm############
+############################

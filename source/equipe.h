@@ -16,6 +16,7 @@ typedef enum {
     SORT_AFFAIBLIR,       // l'attaque des ennemis baisse (3 tours)
     SORT_BOUCLIER,        // l'équipe ne prend que la moitié des dégâts (2 tours)
     SORT_PROVOCATION,     // les ennemis visent ce héros (2 tours), défense en hausse
+    SORT_SANG,          // v0.54 : blesse un ennemi, et rend un peu de PV à l'équipe (Karia)
     SORT_AUCUN_
 } EffetSort;
 

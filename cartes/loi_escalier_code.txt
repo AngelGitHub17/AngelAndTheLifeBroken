@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 1 — L'Escalier du Code : 11. L'Escalier du Code
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: L'Escalier du Code ; 14 ; 19
+# sculptée (outils/sculpter.py) : gorge ; champ, place ronde
+lieu: Cité des Balances — L'Escalier du Code
+theme balance
+teinte 100 94 97
+ambiance poussiere
+au_chargement cb_code_ev
+entree deux_plateaux 14 18 haut
+sortie 13 19 loi_deux_plateaux escalier_code
+sortie 14 19 loi_deux_plateaux escalier_code
+entree greffe 14 1 bas
+sortie 13 0 loi_greffe escalier_code
+sortie 14 0 loi_greffe escalier_code
+rencontre 18 11 cb_papiers
+panneau 9 8 cb_article
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,~~~~~~~~~~~
+~,,m~~~~~~~~~,:,~~~~~~~~~~~~
+~,mmm~~~~~~~~~:,~~~~~~~~,,,~
+~,mmmm~~~~~~~~:,~~~~~~aA,,,~
+~,mmAmm~~~~~~~::~~~~~,,,,,,~
+~,mmmmmm,,,~~~,:~~~~~,f,,,.~
+~~mmmmm,,r,~~~,:~~~~,,f,f,~~
+~~~~mm,,,,,~~~,:~~~,,,.,~~~~
+~~~~~,,....~~~f:.,,,,,,~~~~~
+~~~~~~~ff.ff...:f,,,,~~~~~~~
+~~~~~~~~f.fffff:.,,,,~~~~~~~
+~~~~~~~~~..f..f:ff,,~~~~~~~~
+~~~~~~~~~.ff.f.:.f,~~~~~~~~~
+~~~~~~~~~~,,,,,:,,~~~~~~~~~~
+~~~~~~~~~~~,,,,:,~~~~~~~~~~~
+~~~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

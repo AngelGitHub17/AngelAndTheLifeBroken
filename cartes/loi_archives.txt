@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 1 — Les Archives des plaintes : 13. Les Archives des plaintes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: Les Archives des plaintes ; 13 ; 17
+# sculptée (outils/sculpter.py) : octogone ; ruines, double cercle
+lieu: Cité des Balances — Les Archives des plaintes
+theme balance
+teinte 100 94 92
+ambiance poussiere
+au_chargement cb_archives_ev
+entree greffe 24 9 gauche
+sortie 25 8 loi_greffe archives
+sortie 25 9 loi_greffe archives
+panneau 9 7 cb_plainte_1
+panneau 16 7 cb_plainte_2
+coffre cb_c_archives 18 12 cb_coffre Sandwich du plaideur
+rencontre 9 12 cb_mix
+
+== grille
+##########################
+#########mmmmmmmm#########
+######mrrrrmrrmmmmm#######
+#####{mrmmmmmrmmmmmm######
+####{mmmmmmmmrmmAAAAAm####
+####mmmrmmnmmrmAmmmmmAA###
+#mmmmmmrmmmmmmmmmmaaamA###
+#mmmmmmrmnmmmrmmnmmmammm##
+#mmmmmmrmmmrrrmmmmlmmammmm
+#mmmmmmmmmmmmmmm{mmmammmmm
+#mmmAmmmmmmmm{mmmmaaammmm#
+#mmmrm{mmmmmmmmAmmmmmAmmm#
+###mmmmmmmmmmmmmAmcmAmm###
+####mmmmmmmmm{mmmmmmmm####
+######rmmmmmm{mmmmmm######
+#######mAmmmmmmmmmm#######
+#########llmmm{#m#########
+##########################

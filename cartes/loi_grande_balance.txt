@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 1 — La Grande Balance : 29. La Grande Balance
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
+# piece: La Grande Balance ; 15 ; 21
+# sculptée (outils/sculpter.py) : clairieres ; amphithéâtre, étang
+lieu: Cité des Balances — La Grande Balance
+theme balance
+teinte 92 100 92
+ambiance poussiere
+au_chargement cb_verdict_ev
+entree sous 15 11 bas
+entree embarcadere 15 1 bas
+sortie 14 0 loi_embarcadere grande_balance
+sortie 15 0 loi_embarcadere grande_balance
+pnj balancine P_ANCIENNE 12 8 bas parler cb_v_balancine
+pnj solange P_HABITANTE 18 8 bas parler cb_v_solange
+pnj alinea P_ENFANT 9 11 droite parler cb_v_alinea
+pnj virgule P_HABITANTE 21 11 gauche parler cb_v_virgule
+pnj plaideur P_ANCIEN 11 15 droite parler cb_v_plaideur
+pnj quignon P_HOMME 19 15 gauche parler cb_v_quignon
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,~~~~~~~~~~~~~
+~~~~~~.,,,~~~~,:,~~~aaa,~~~~~~
+~~~~~,,,,a,~~~~:,~~a,,,aa,~~~~
+~~~~.,,,,.,~~~~:,~~,~~~,,a~~~~
+~~~~,,,,,.,,~~~:aa,~~~~~,aa~~~
+~~~~~,a,,,,,,,a:a,,,~~~~~,a~~~
+~~~~~~~aa,,,,,,:,,,,~~~~,aa~~~
+~~~~~~~~~~A,,,,:,,,,~~~,,a~~~~
+~~~~~~~~,,,,,,,:,,,,,,,~~~~~~~
+~~~~~~~~,,,.,,,:,,,A,,,~~~~~~~
+~~~~~~~~,,,,.,,:,,,,,,,,,~~~~~
+~~~,,,,,....,,,:,,,r,r,r,,~~~~
+~~..,,,,,,,,,,,,r,,,,,,,r,,~~~
+~~a,.,,,,,,,,~~r,a,,,aaa,rr,~~
+~~,,,ra,a,,,,~~,a,,,,aa,a,,~~~
+~~~ar,,,,,~~~~~~~,a,,,a,,,A~~~
+~~~,,a,,,,~~~~~~~~,,,,,,,,~~~~
+~~~~,,,,~~~~~~~~~~~~G,,r~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
