@@ -1,0 +1,58 @@
+# Chapitre 4 — Monde 4 — La Place des Lampes : 2. La Place des Lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Place des Lampes ; 16 ; 23
+# sculptée (outils/sculpter.py) : lac ; champ, lampions
+lieu: Profonde-Veine — La Place des Lampes
+theme mine
+teinte 98 100 100
+ambiance poussiere
+au_chargement mi_place_ev
+entree descente 16 22 haut
+sortie 15 23 mine_descente place
+sortie 16 23 mine_descente place
+entree lampisterie 1 12 droite
+sortie 0 11 mine_lampisterie place
+sortie 0 12 mine_lampisterie place
+entree auberge 30 12 gauche
+sortie 31 11 mine_auberge place
+sortie 31 12 mine_auberge place
+entree gare_basse 16 1 bas
+sortie 15 0 mine_gare_basse place
+sortie 16 0 mine_gare_basse place
+si mi_jeton tuile 15 1 =
+si mi_jeton tuile 15 2 =
+si mi_jeton tuile 16 1 =
+si mi_jeton tuile 16 2 =
+examiner 25 15 mi_borne_ev
+entree borne 24 15 gauche
+panneau 11 9 mi_colonel
+panneau 21 14 mi_lampes_place
+pnj mineuse P_HABITANTE 9 13 droite parler mi_mineuse
+pnj mineur P_HOMME 21 9 gauche parler mi_mineur
+pnj gamin P_ENFANT 13 15 haut parler mi_gamin
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~,~~~~~~~~~~~~~~
+~~~~~~~,,,,,,,,~~,f~~~~~~~~~~~~~
+~~~~~~...f...,,::,,:::,,f.~~~~~~
+~~~~~~ff.....,,::,,,,::.,,,~~~~~
+~~~~~,..........f,,,,,::,,,.~~~~
+~~~~A,..ff..ff...,,,,,,::f,,~~~~
+~~~,a,f.ff....ff.,,,,,,,:f,,A~~~
+~~~a,,,,,,,,,,~~~~~~,,,,:,,,,~~~
+~~~,,,,,,,,n,A~~~~~~,,,,:,,,,,~~
+~~~,,,,r.,,,,,~~~~~~,,,,:,,,,,~~
+,==,,,,,,,,,.~~~~~~~~~~~:,,,,,=,
+,=:::::::::::~~~~~~~~~~~::::::=,
+~~,,,.,,,,,,:~~~~~~~,,,~:,,,,,,~
+~~~,,,,,,,,,::,,~~~~,l:::,,,,,,~
+~~~,,,l,,l,,,:,.,~~~:::,:<,.,~~~
+~~~,,,,,,,,,,:,f.f,~:.,,,,,.,~~~
+~~~,,,,,,,,,,::,..,,:.,,,,,,~~~~
+~~~~,,l,,l,,l,:::::::.,,,,,~~~~~
+~~~~,,,,,,,,,,.,:,,,,,,,~~~~~~~~
+~~~~~,,,,,,,,,,,:,,,,~~~~~~~~~~~
+~~~~~~l,,l,,l,,==~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

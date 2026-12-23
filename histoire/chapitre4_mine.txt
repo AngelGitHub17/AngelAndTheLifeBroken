@@ -1,0 +1,454 @@
+# Chapitre 4 — monde 4 : Profonde-Veine (30 cartes)
+# De DidiKaria (22/12/2026) : une ville souterraine dans une mine ; au milieu du chapitre, Nox désactive le pacte
+#   qui rend Xavier immortel, et Xavier meurt en sauvant tout le groupe d'un éboulement de pierres.
+# De ses fiches : Xavier a 90 ans et en paraît 35, grâce à un pacte d'Angel ; ailes blanches, 2,15 m ; strict, drôle,
+#   protecteur ; il n'a jamais cessé de croire en Seth ; son grimoire est lié à lui. Nox annule la magie tant qu'il la
+#   touche et reste concentré ; il absorbe les objets ; il agit seul. « Vous êtes désormais dans ma ligne de mire »
+#   et « Bien. Tout le monde est là ? » viennent du prologue et du chapitre 1.
+# PROPOSITION : le nom de la ville, ses habitants, les lampes, la mise en scène de la mort de Xavier et ses mots.
+# Jamais dit ici : la mort de Seth, l'arrivée de Karia, et tout ce que les fiches gardent secret.
+
+== mi_arrivee
+[] Un ascenseur descend. Longtemps. Puis la roche s'ouvre, et il y a une ville.
+[] Des maisons accrochées aux parois, des ponts, des rails, et des centaines de lampes à huile, comme un ciel qu'on aurait rangé sous la terre.
+[Élina] Ils ont leurs propres étoiles.
+== mi_arrivee_2
+[Soren] De la roche. Partout. Au-dessus, en dessous, sur les côtés.
+[Kaël] Ça va ?
+[Soren] C'est le plus bel endroit du monde.
+[Xavier] Restez groupés. Et la main sur la rampe, Léo.
+[Léo] Comment vous savez que c'est moi ?
+[Xavier] Je n'ai pas regardé.
+== mi_bienvenue
+[] « Profonde-Veine. Profondeur : oui. Merci d'éteindre vos lampes en partant. »
+== mi_cage
+[] La cabine de l'ascenseur. Une plaque : « Douze personnes, ou huit mineurs après le repas. »
+
+== mi_place
+[] La Place des Lampes. Trois grands globes de cuivre devraient éclairer toute la ville. Ils sont éteints.
+[] Sous les pavés, on entend des coups. Réguliers. Il n'y a pourtant personne en bas.
+[Noam] Ça creuse.
+== mi_colonel
+[] Une cage dorée. Un canari jaune vous regarde de haut. Sur la plaque : « Le Colonel. Trente-deux alertes, zéro perte. »
+[Seth] Mes respects, Colonel.
+[] Le Colonel accepte.
+== mi_lampes_place
+[] Une lampe à huile. Quelqu'un l'essuie tous les jours, cela se voit.
+== mi_mineuse
+[Mineuse] Les pioches sont parties sans nous. Elles creusent toutes seules, jour et nuit. Elles ne savent même pas ce qu'elles cherchent.
+== mi_mineur
+[Mineur] Le plafond grogne. Avant, il grognait une fois par an, et on lui répondait poliment. Maintenant, c'est toutes les heures.
+== mi_gamin
+[Nino] Vous êtes très grand, monsieur. Vous vous cognez souvent ?
+[Xavier] Une fois par porte.
+
+# --- Lampisterie, bureau ------------------------------------------------------------------------------------
+== mi_lampisterie
+[] Une pièce pleine de lampes. Chacune porte un prénom. Un vieil homme les remplit, une par une.
+== mi_tobin
+[Tobin] Une lampe par personne. On la prend en descendant, on la raccroche en remontant. Le soir, je compte. S'il y a un crochet vide, on va chercher.
+[Tobin] En quarante ans, je n'ai jamais fermé avec un crochet vide.
+[Tobin] Pour prendre le wagonnet, voyez Dame Hourque, au nord. Il faut un jeton.
+== mi_tobin_rappel
+[Tobin] Je vous ai mis dix lampes de côté. Vous me les rendrez.
+== mi_etagere_lampes
+[] Des rangées de lampes, et des prénoms peints à la main. La plus vieille n'a plus de verre. Elle est toujours remplie.
+== mi_hourque
+[] Une femme aux épaules d'armoire étudie un plan grand comme un drap. Le plan a changé pendant la nuit.
+[Dame Hourque] Encore douze galeries. Je n'ai rien demandé. Vous êtes qui ?
+[Xavier] Un professeur, sa classe, et quelques anciens élèves.
+[Dame Hourque] Il ne manquait plus que ça.
+[Dame Hourque] On avait une petite lumière, au cœur de la Veine. Quand elle brillait, la journée commençait. Un coup de pioche, et tout le monde chantait.
+[Dame Hourque] Elle est devenue violette. Depuis, c'est la mine qui commence toute seule, et elle ne finit jamais. Une ville, ça a besoin d'un plafond. Elle est en train de manger le nôtre.
+[Angel] Nous venons pour cette lumière-là.
+== mi_hourque_2
+[Dame Hourque] Le Cœur est derrière le Dernier Étai. La porte ne s'ouvre que si les trois grandes lampes sont allumées. C'est la règle : on ne descend pas là-bas sans voir où on met les pieds.
+[Dame Hourque] Une aux Cristaux, une à la Fonderie, une à la Veine d'or. Prenez un jeton, le wagonnet est au nord de la place.
+[Kaël] Et les aiguillages ?
+[Dame Hourque] Vous m'avez l'air de savoir lire un plan, vous.
+[Soren] Il ne sait faire que ça.
+[] (Vous obtenez un jeton de mineur. Le passage du nord est ouvert.)
+== mi_hourque_rappel
+[Dame Hourque] Trois lampes : les Cristaux, la Fonderie, la Veine d'or. Et regardez où vous marchez. Et où ça grogne.
+== mi_plan
+[] Le plan de la mine. Il y a plus de galeries que de papier.
+
+# --- Auberge, école -----------------------------------------------------------------------------------------
+== mi_auberge
+[] Une auberge construite dans trois vieux wagons. Il y a de la soupe, un accordéon, et beaucoup de monde pour très peu de chaises.
+[Galine] Asseyez-vous, asseyez-vous ! Et vous, le grand blond, attention à la… Voilà. À la poutre.
+[Xavier] Ce n'est rien.
+[Galine] Vous êtes bien jeune, pour un professeur. Trente-cinq ans ?
+[Xavier] Quatre-vingt-dix.
+[Galine] …C'est la soupe de votre école ?
+[Xavier] Un ancien élève m'a fait un cadeau.
+[Angel] C'était un tout petit pacte. Il refusait les chocolats.
+== mi_galine
+[Galine] Quand les lampes seront rallumées, je ferai la grande soupe. Celle des jours de fête. Je vous garde dix bols.
+== mi_client
+[Vieux Mineur] Je suis descendu à quatorze ans. On m'a dit : « Tu verras, on s'habitue au noir. » C'est faux. On s'habitue aux gens.
+== mi_menu
+[] « Soupe du jour. Soupe d'hier. Soupe surprise. » Quelqu'un a barré « surprise », et écrit « navets ».
+== mi_ecole
+[] Une classe minuscule. Six tables, un tableau noir, et deux enfants qui attendent. La maîtresse est partie aider aux étais.
+[Nino] On n'a pas de leçon, aujourd'hui.
+[] Tout le monde regarde Xavier.
+[Xavier] Nous n'avons pas le temps.
+[] Un silence.
+[Xavier] …Cinq minutes.
+[] Il se redresse. Il se cogne. Il ouvre le cahier d'appel.
+[Xavier] Bien. Tout le monde est là ?
+[Petite Brée] Présente !
+[Nino] Présent !
+[Léo] Présent !
+[Xavier] Pas vous, Léo.
+[] Les cinq minutes durent une demi-heure. Personne ne le fait remarquer.
+== mi_nino
+[Nino] Il a dit qu'il corrigerait ma dictée en remontant. Il a dit que j'avais une belle écriture. Personne ne l'avait jamais dit.
+== mi_bree
+[Petite Brée] J'ai appris que la lumière, ça va tout droit, sauf si on lui demande gentiment.
+== mi_bureau_maitre
+[] Le bureau de la maîtresse. Le cahier d'appel est ouvert. Dans la marge, d'une écriture très droite : « Classe agréable. »
+
+# --- Gare basse, galerie, étais -----------------------------------------------------------------------------
+== mi_gare1
+[] La Gare basse. Des rails partent dans le vide, posés sur des étais plus fins que le bras. Un wagonnet attend.
+[Soren] On monte tous dedans ?
+[Kaël] Un peu serrés.
+[] (Mets-toi devant le wagonnet et touche « Agir » pour monter. Les leviers changent les aiguillages. D'un bout de voie, le wagonnet revient toujours au départ.)
+== mi_gare_regle
+[] « Le wagonnet ne se trompe jamais. Il va où vous l'envoyez. Réfléchissez avant. »
+== mi_galerie
+[] La Galerie du Nord. Une pioche passe toute seule, en travaillant, sans dire bonjour.
+[Seth] Très professionnelle.
+== mi_etai_grave
+[] Un étai, couvert de prénoms gravés. Chacun a signé la poutre qu'il a posée.
+== mi_etais
+[] Les Grands Étais. Des troncs entiers, debout, qui portent la montagne depuis cent ans. Au nord, un bloc violet bouche le passage.
+[Soren] Laissez-moi lui parler.
+== mi_miroc_ok
+[] Soren pose la main sur la pierre. Il attend. Puis il frappe, une fois, au bon endroit.
+[Xavier] Vous n'avez pas frappé fort.
+[Soren] Il ne fallait pas. Si je tape trop, le plafond vient avec.
+[Xavier] Excellent, Soren.
+[Soren|surpris] …Excellent ? Kaël, tu as entendu ? Il a dit « excellent » !
+[Kaël] Tout le monde a entendu.
+== mi_miroc_fini
+[] Des morceaux de roche violette, bien rangés sur le côté.
+== mi_etai_ancien
+[] Le plus vieil étai de la mine. Une petite plaque : « Il tient. On ne lui demande rien d'autre. »
+
+# --- Lac, jardin (facultatifs) ------------------------------------------------------------------------------
+== mi_lac
+[] Un lac noir, parfaitement lisse. Les lampes s'y reflètent si bien qu'on ne sait plus laquelle est la vraie.
+[Noam] J'aime bien.
+[Léo] Il fait tout noir, il n'y a pas un bruit, et on ne voit pas le fond.
+[Noam] Oui.
+== mi_lac_cristal
+[] Un cristal bleu pousse au bord de l'eau. Il fait un petit « ting » toutes les heures. Les mineurs règlent leurs montres dessus.
+== mi_champi
+[] Un jardin de champignons bleus qui éclairent. Il fait doux. Ça sent la terre après la pluie, sans la pluie.
+== mi_jardiniere
+[Sauline] Ils ne poussent que là où on parle. Alors je leur raconte ma journée. Le grand, au fond, adore les histoires de voisins.
+[Angel] Il était une fois, chez moi, un voisin et un parapluie…
+[Elior] Non.
+
+# --- Cristaux -------------------------------------------------------------------------------------------------
+== mi_cristaux
+[] La Salle des cristaux. La moindre étincelle s'y promène d'un mur à l'autre avant de se poser.
+== mi_cristal_chant
+[] Un cristal plus haut que Xavier. Quand on passe devant, il répète la fin des phrases.
+[Léo] Allô ?
+[] « … lô … »
+[Léo] C'EST TROP BIEN !
+[] « … bien … bien … bien … »
+[Xavier] Vous êtes contents, tous les deux ?
+== mi_lampe_1
+[] La première grande lampe. Un globe de cuivre, sec et froid.
+[Xavier] Celle-ci, je m'en charge. Reculez un peu.
+[] Il approche une main du verre. Il ne force pas. Il allume, simplement, comme on ouvre une fenêtre.
+== mi_lampe_1_ok
+[] La lumière saute d'un cristal à l'autre. La salle entière devient bleue et or.
+[Élina] Professeur… C'était magnifique.
+[Xavier] C'était le programme de première année.
+[Xavier|sourire] Mais merci.
+== mi_lampe_deja
+[] La grande lampe brûle, droite et tranquille.
+
+# --- Triage, fonderie -----------------------------------------------------------------------------------------
+== mi_triage
+[] La Gare de triage. Trois aiguillages, et des leviers qui en déplacent parfois deux à la fois.
+[Kaël] J'ai un plan.
+[Soren] J'en ai un meilleur.
+[] Ils se penchent sur la même feuille. Ils ont fait exactement le même.
+[Xavier] Voilà un devoir de groupe que je n'aurai pas à surveiller.
+== mi_triage_regle
+[] « Le quai de l'est rouvrira quand la lampe de la Fonderie sera allumée. La direction n'aime pas les départs dans le noir. »
+== mi_fonderie
+[] La Fonderie. Les fours sont froids, mais les marteaux tapent encore, tout seuls, sur rien.
+== mi_moules
+[] Des moules à clous, à rails, à cuillères. Un tout petit, au fond : une médaille. « Au Colonel. »
+== mi_lampe_2
+[] La deuxième grande lampe, au milieu des fours.
+[Léo] Moi ! Moi, moi, moi ! Je peux ?
+[Xavier] Doucement.
+[Léo] Très doucement.
+[Xavier] Léo. Je ne le dis pas pour la lampe. Je le dis pour vous. Vous n'avez pas besoin d'y aller fort. Vous savez faire.
+== mi_lampe_2_ok
+[] Une flamme toute droite, sans une étincelle de trop. Léo la regarde comme s'il l'avait inventée.
+[Léo] …Vous avez vu ?
+[Xavier] J'ai vu.
+[] Au loin, à la Gare de triage, une porte de fer s'ouvre : le quai de l'est.
+== mi_atelier
+[] L'Atelier des wagonnets. Une masse noire souffle au milieu des roues démontées. Elle n'est pas sur des rails. Cela ne la dérange pas.
+[Seth] C'est le moment où quelqu'un dit « elle a déraillé ».
+[Xavier] Personne ne le dira.
+[Angel] Elle a déraillé.
+== mi_loco_vaincue
+[] La Locomotive noire s'arrête, pousse un long soupir, et redevient un tas de vieux charbon.
+[] On retrouve dedans onze pioches, une cloche et le chapeau de quelqu'un.
+
+# --- Viaduc, marché, vieille ville ----------------------------------------------------------------------------
+== mi_viaduc
+[] Le Viaduc. Une seule voie, au-dessus de rien. On ne voit pas le fond. On entend seulement qu'il est loin.
+[Élina] Je ne regarde pas en bas.
+[Xavier] Regardez Noam. Il ne regarde jamais en bas non plus.
+[Noam] Si. C'est joli.
+== mi_marche
+[] Le Marché du bas. On y vend des clous, des bottes, des tartes aux champignons et des chansons.
+== mi_marchande
+[Marchande de clous] Des clous ! Des petits, des grands, des tordus ! Les tordus sont à moitié prix, ils ont vécu !
+== mi_vieux
+[Vieux Mineur] Quand quelqu'un ne remonte pas, toute la ville allume sa lampe, et on les laisse brûler jusqu'au matin. Pour qu'il voie que c'est par ici.
+[Vieux Mineur] On ne l'a pas fait depuis quarante ans. Tobin y veille.
+== mi_etal
+[] Un étal de pierres rares. Une étiquette : « Vraies. » Une autre, plus petite : « Presque toutes. »
+== mi_vieille
+[] La Vieille Ville. Des façades taillées dans la roche, vides depuis longtemps. À l'est, un souffle violet gronde dans le passage, et crache des pierres.
+[Elior] Derrière moi.
+== mi_mieg_ok
+[] Elior lève son bouclier. Les pierres s'y écrasent, l'une après l'autre. Il recule d'un pas. Un seul.
+[] Le souffle s'épuise avant lui.
+[Angel] Tu as reculé.
+[Elior] J'ai pris de l'élan.
+== mi_mieg_fini
+[] Le passage ne gronde plus. Il reste un pas dans la poussière.
+== mi_porte_vieille
+[] Une porte sculptée. Au-dessus, on lit : « Ici vivait celle qui a posé le premier étai. Elle a dit : on va voir si ça tient. »
+== mi_murmures
+[] La Galerie aux murmures. Ce qu'on dit d'un côté s'entend de l'autre, même tout bas.
+[Kaël] … Soren est quand même drôlement fort …
+[] À l'autre bout, Soren tombe assis.
+[Kaël|surpris] Je n'ai rien dit.
+== mi_murmure
+[] Le cristal garde des morceaux de voix. « … bonne nuit … » « … ferme la porte … » « … moi aussi … »
+
+# --- Canaris -------------------------------------------------------------------------------------------------
+== mi_canaris
+[] La Salle des canaris. Quatre cages. Les canaris préviennent quand l'air est mauvais. Mais l'un des quatre est une ombre, et il ment comme il respire. Enfin, il ne respire pas.
+== mi_cage_jaune
+[] La première cage : le jaune. Sa plaque dit : « Moi, je suis un vrai. »
+== mi_cage_vert
+[] La deuxième cage : le vert. Sa plaque dit : « Le faux est quelque part à ma droite. »
+== mi_cage_gris
+[] La troisième cage : le gris. Sa plaque dit : « Le blanc dit la vérité. »
+== mi_cage_blanc
+[] La quatrième cage : le blanc. Sa plaque dit : « Le faux est juste à côté de moi. »
+== mi_cage_question
+[] Sur l'établi : « Quatre cages, un seul faux. Les vrais disent toujours vrai. Le faux dit ce qui l'arrange. Lequel est-ce ? »
+== mi_cage_ok
+[] Le gris se tait. Il gonfle, il gonfle, et il s'en va en fumée, très vexé.
+[Noam] Il disait vrai, pourtant. Le blanc ne ment pas.
+[Kaël] C'est la meilleure façon de mentir.
+[] Au nord, une grille s'ouvre.
+== mi_cage_non
+[] L'oiseau vous regarde, plein de reproches, et il chante, juste, pendant une bonne minute.
+[Xavier] Supposez que l'un d'eux soit le faux, et regardez si les trois autres peuvent dire vrai. Puis recommencez avec le suivant.
+
+# --- Puits, gare profonde, veine ------------------------------------------------------------------------------
+== mi_puits
+[] Le Puits du Vertige. L'autre bord est loin. Une vieille pierre de passage attend de chaque côté.
+[Kaël] Un portail court, tout droit. Je peux le faire les yeux fermés.
+[Xavier] Les yeux ouverts, Kaël. Toujours.
+== mi_gare3
+[] La Gare profonde. Quatre aiguillages, cinq leviers. Quelqu'un a écrit sur le mur : « Bon courage. »
+[Élina] C'est gentil, quand même.
+== mi_veine
+[] La Veine d'or. Elle traverse la paroi comme un éclair qui aurait décidé de rester.
+== mi_or
+[] Une caisse d'or. Sur le couvercle, à la craie : « À réparer d'abord : le toit de l'école. »
+== mi_lampe_3
+[] La troisième grande lampe. Le cuivre est fendu, et l'huile a séché depuis des années.
+[Angel] À nous deux, professeur ?
+[Xavier] Comme pour l'examen de fin d'année ?
+[Angel] J'avais fait exploser l'examen de fin d'année.
+[Xavier] Je m'en souviens. J'ai attendu longtemps qu'on m'explique comment.
+== mi_lampe_3_ok
+[] Deux lumières, l'une dorée, l'une un peu rouge. Elles se tournent autour, puis elles n'en font plus qu'une.
+[] Là-haut, très loin, toute une ville pousse un grand « Ah ! ».
+[Xavier] Vous voyez. Sans explosion.
+[Angel] C'est moins drôle.
+[Xavier|sourire] C'est vrai.
+== mi_gemmes
+[] Une petite cour où les gemmes poussent en rond, comme si elles discutaient.
+== mi_gemme
+[] Une gemme verte. Élina la touche du doigt. Elle est tiède.
+
+# --- Le Dernier Étai, le Cœur ----------------------------------------------------------------------------------
+== mi_dernier_etai
+[] Le Dernier Étai. Un tronc noir, et une porte de roche derrière. Trois petits globes sont incrustés dans la pierre.
+== mi_porte_lire
+[] « Que nul ne descende sans lumière. » Trois globes : les Cristaux, la Fonderie, la Veine d'or.
+== mi_porte_ok
+[] Les trois globes s'allument. La roche s'écarte, sans un bruit.
+[] De l'autre côté, quelque chose d'énorme creuse, creuse, creuse.
+== mi_coeur
+[] Le Cœur de la Veine. Une machine d'ombre mord la paroi. Une lumière violette bat dans son ventre.
+[Soren] Elle ne creuse pas une galerie. Elle creuse tout.
+[Xavier] Alors arrêtons-la. Kaël, à gauche. Soren, à droite. Et personne ne passe devant le foret.
+== mi_foreuse_vaincue
+[] Le foret ralentit. Il fait encore un tour. Puis un demi-tour. Puis plus rien.
+[] Pour la première fois depuis des mois, la mine se tait.
+== mi_eclat
+[] Au milieu de la ferraille, il reste une petite lumière dorée. Angel lève la main, et elle vient s'y poser.
+[] (Vous obtenez un Éclat du Cœur d'Aube.)
+[Xavier] Quatre sur huit. La moitié.
+[Léo] On va avoir une note ?
+[Xavier] Nous verrons cela en remontant. Par la Longue Galerie, c'est plus court.
+
+# --- La Longue Galerie : la mort de Xavier (DidiKaria) ; mots et mise en scène : PROPOSITION -------------------
+== mi_longue
+[] La Longue Galerie. Tout droit, il y a la lumière de la place. On sent déjà la soupe.
+[Léo] Dix bols. Elle a dit dix bols.
+== mi_nox_0
+[] La lampe de Léo s'éteint. Puis celle d'Élina. Puis toutes les autres.
+== mi_nox_1
+[Nox] Bonsoir.
+[] Il est là, au milieu de la galerie, les mains dans le dos. Il n'a pas l'air pressé.
+[Nox] Une épée. J'ai trouvé l'idée intéressante. Une lame n'est pas un sort, n'est-ce pas ? Quelqu'un a bien réfléchi.
+[Nox] Je ne peux pas vous laisser finir.
+[] Il tend la main vers Angel, et vers la petite lumière qu'il tient.
+[] Quelqu'un passe devant.
+== mi_nox_2
+[] Une main pâle s'est refermée. Ce n'est pas sur l'éclat. C'est sur le poignet de Xavier.
+[Nox] Toujours devant vos élèves, professeur.
+[] Autour du poignet, un fil doré apparaît. Il était là depuis des années, et personne ne l'avait jamais vu. Il pâlit.
+[Angel|surpris] Le pacte…
+[Nox] Un homme qui ne vieillit plus, et qui ne peut pas mourir. C'était donc toi, Angel. Comme c'est attentionné.
+[Nox] Mais ce que je touche s'arrête. Il suffit que je ne pense à rien d'autre.
+[] Le fil s'éteint.
+[Xavier] Nox. Vous aviez de bien meilleures notes que cela.
+[] Pendant une seconde, Nox ne sourit plus.
+[Nox] Je vous avais prévenu. Vous êtes dans ma ligne de mire.
+== mi_chute_1
+[] Il recule, sans quitter Xavier des yeux. Sa main, elle, est restée : une main d'ombre, qui serre encore.
+[] De l'autre, il fait un petit geste. Tous les étais de la galerie disparaissent, avalés par le noir.
+[Soren|inquiet] Le plafond. LE PLAFOND !
+[] La montagne descend.
+[] Et puis elle s'arrête.
+== mi_appel
+[] Deux ailes blanches, grandes ouvertes. Xavier est debout sous la roche, et il la porte.
+[Xavier] La sortie est à trente pas. On ne court pas dans les couloirs.
+[Xavier] …Aujourd'hui, vous pouvez courir.
+[Kaël|inquiet] J'ouvre un portail !
+[] Le portail s'ouvre près de lui. Il touche la main d'ombre, et il s'éteint. Le bouclier d'Elior aussi. La petite magie d'Angel aussi.
+[Soren] Je peux la tenir ! Laissez-moi la tenir avec vous !
+[Xavier] Vous la tenez très bien, Soren. C'est grâce à vous que nous avons le temps. Maintenant, sortez.
+[Angel] Je refais le pacte. Une seconde. Donnez-moi une seconde.
+[Xavier] Angel. Vous êtes l'élève le plus doué que j'aie eu. Pour une fois, écoutez.
+[Xavier] Pas de sort interdit. Pas pour moi. Nous savons tous ce que cela coûte.
+[] Il regarde Elior, un instant. Puis Angel.
+[Xavier] Promettez.
+[Angel] …
+[Angel] Je promets.
+[] Elior prend la main d'Angel, et il l'emmène. Angel ne quitte pas Xavier des yeux.
+[Xavier] Seth. On m'a dit, autrefois, que vous finiriez mal. J'ai répondu qu'on verrait bien.
+[Xavier|sourire] J'ai vu.
+[] Pour une fois, Seth ne trouve rien à dire. Il hoche la tête. Il sort.
+[] Dehors, il y a de la lumière. Dedans, on n'entend plus que la pierre. Et une voix calme, la même que tous les matins.
+[Xavier] Kaël ?
+[Kaël] …Présent.
+[Xavier] Soren ?
+[Soren] Présent.
+[Xavier] Élina ?
+[Élina] Présente, professeur.
+[Xavier] Noam ?
+[Noam] Présent.
+[Xavier] Léo ?
+[] Rien.
+[Xavier] Léo.
+[Léo|inquiet] …Présent.
+[Xavier|sourire] Bien.
+[Xavier|sourire] Tout le monde est là.
+== mi_silence
+[] La pierre a fini de tomber.
+
+# --- Après ------------------------------------------------------------------------------------------------------
+== mi_eboulis
+[] Personne ne parle.
+[] (Kaël marche en tête.)
+== mi_rochers
+[] Angel a posé les deux mains sur la roche. Il ne lance aucun sort. Il a promis.
+[Soren] Je peux les enlever. Je peux tous les enlever.
+[] Élina a fermé les yeux depuis longtemps. Elle secoue la tête, tout doucement.
+[] Soren reste là, la main sur la pierre. Il ne frappe pas.
+== mi_grimoire
+[] Un grand livre blanc et or, posé contre le mur. Il a glissé jusque-là au dernier moment. Il n'a pas une égratignure.
+[Kaël] Il l'a poussé vers nous.
+[] Kaël le prend. Le grimoire ne s'ouvre pas. Il est encore tiède.
+[] (Vous obtenez le grimoire de Xavier.)
+== mi_grimoire_2
+[] Noam a rendu sa lampe à Léo. Elle s'est rallumée. Les autres aussi.
+[Noam] On y va.
+[] Léo ne lâche plus la manche de Kaël. Kaël ne dit rien.
+== mi_veillee
+[] La Place des Lampes. Tobin est debout devant ses crochets. Il en a compté neuf. Il recompte.
+[Tobin] …
+[] Dame Hourque enlève son casque. Derrière elle, sans qu'on ait rien demandé, quelqu'un allume une lampe.
+== mi_veillee_2
+[] Puis une autre. Puis toute la ville.
+[] Des fenêtres, des ponts, des galeries. Jusqu'en haut. Pour qu'il voie que c'est par ici.
+[] Sur les genoux de Kaël, le grimoire s'ouvre. Une seule page. C'est une feuille d'appel, datée d'aujourd'hui.
+[] « Kaël, présent. Soren, présent. Élina, présente. Noam, présent. Léo, présent. »
+[] En dessous, de la même écriture bien droite : « En visite : Angel, Elior, Seth, Chaos. Présents aussi. »
+[Léo] Il l'avait écrite avant de la faire.
+[Kaël] Il savait qu'on serait là.
+[] Le livre se referme.
+[Chaos] Est-ce qu'il y a quelqu'un à prévenir ? Une famille ?
+[Angel] Nous.
+[] La lampe de Xavier brûle sur son crochet, jusqu'au matin.
+== mi_v_hourque
+[Dame Hourque] La Longue Galerie n'aura plus d'autre nom que le sien. Et le toit de l'école sera réparé demain. C'est tout ce que je sais faire.
+== mi_v_tobin
+[Tobin] J'ai gravé son prénom sur la lampe. Je la remplirai tous les soirs. Ce crochet-là ne sera jamais vide.
+== mi_v_galine
+[Galine] J'ai fait dix bols. …Je les ai tous servis. Le dixième, je l'ai posé à côté de sa lampe.
+== mi_v_nino
+[Nino] Il devait corriger ma dictée.
+[] Kaël s'accroupit. Il prend la feuille, il sort un crayon rouge, et il lit jusqu'au bout.
+[Kaël] Deux fautes. C'est très bien.
+[Kaël] Et tu as une belle écriture.
+== mi_v_bree
+[Petite Brée] La lumière, ça va tout droit. Alors ça monte jusqu'où, celle-là ?
+[Noam] Loin.
+== mi_v_lampe
+[] Une lampe, plus haute que les autres. On a peint dessus, avec beaucoup de soin : « Xavier, professeur. »
+
+== mi_jour
+[] Le matin. La Porte du jour est au bout du pont. Personne ne s'en approche le premier.
+[Seth] J'avais préparé une blague pour quand on remonterait. Je la garde.
+[Élina] Tu nous la diras ?
+[Seth] Un jour où elle fera rire.
+[Léo] Qu'est-ce qu'on fait, maintenant ?
+[] Tout le monde se tourne vers Angel. Angel, lui, regarde Kaël.
+[Kaël] Il reste quatre éclats.
+[Soren] C'est loin ?
+[Kaël] Je ne sais pas. Restez groupés.
+[] Il serre le grimoire contre lui, et il passe le premier.
+== mi_borne
+[] Une borne en fer. Elle indique le haut. C'est la seule direction utile, ici.
+== mi_porte_suivante
+[] Derrière la porte de lumière, il pleut très doucement sur des feuilles. Du bambou, de la brume, et des lanternes de papier.
+[] (La suite du chapitre 4 arrivera dans une prochaine version.)
+== mi_coffre
+[] Un casse-croûte du mineur. Pain, fromage, et un petit mot : « Mâche, tu as le temps. »

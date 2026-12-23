@@ -1,0 +1,37 @@
+# Chapitre 4 — Monde 4 — Le Cœur de la Veine : 26. Le Cœur de la Veine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Cœur de la Veine ; 15 ; 21
+# sculptée (outils/sculpter.py) : croix ; couronne, cercle de pierres
+lieu: Profonde-Veine — Le Cœur de la Veine
+theme mine
+teinte 90 100 91
+ambiance poussiere
+au_chargement mi_coeur_ev
+entree porte 15 20 haut
+sortie 14 21 mine_dernier_etai coeur
+sortie 15 21 mine_dernier_etai coeur
+si_pas mi_foreuse_vaincue rencontre 15 10 mi_foreuse mi_apres_foreuse
+
+== grille
+##############################
+##########mmmmmmmlmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmlmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmr##########
+##########mmmmmmmmmr##########
+#Ammmmmmmmmmmmmmmmrmmmzmmmrmm#
+#mmmmmmmAAAmmmmmmmmrmmmmmrmmm#
+#mmmmmAAmmmAAmmmmmmrrmmmrrmmm#
+#mmmmmmmmmmmmAmmmmmmrrrrrmmmm#
+#mmmmmmmmmmmmAmmmmmmmmmmmmrrm#
+#mmmmmmmmzmmmAmmmmmmmmmmmmAmm#
+##########mmmAmmmmmm##########
+##########mmmAmmmmmm##########
+##########mAAmmmmmmm##########
+##########Ammmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mm##mm##mm##########
+##############mm##############

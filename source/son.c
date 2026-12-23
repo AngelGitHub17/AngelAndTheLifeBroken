@@ -94,7 +94,7 @@ static void ouvrir(int m, unsigned debut)
 
 static bool effet_du_jeu(int i)
 {
-    static const u8 T[] = { SFX_SFX_AIE, SFX_SFX_ALERTE, SFX_SFX_BLE, SFX_SFX_BOND, SFX_SFX_CLIC, SFX_SFX_COFFRE, SFX_SFX_CRISTAL, SFX_SFX_CURSEUR, SFX_SFX_ECLAIR, SFX_SFX_ELAN, SFX_SFX_ENNEMI_KO, SFX_SFX_ERREUR, SFX_SFX_FRAPPE, SFX_SFX_FUITE, SFX_SFX_GRONDEMENT, SFX_SFX_MASQUE, SFX_SFX_NIVEAU, SFX_SFX_OBJET, SFX_SFX_PAGE, SFX_SFX_PARE, SFX_SFX_PARFAIT, SFX_SFX_PORTAIL, SFX_SFX_PORTE, SFX_SFX_POUSSER, SFX_SFX_RATE, SFX_SFX_RETOUR, SFX_SFX_REUSSI, SFX_SFX_SAUT, SFX_SFX_SOIN, SFX_SFX_SORT, SFX_SFX_SOUVENIR, SFX_SFX_VALIDER, SFX_SFX_VOIX };
+    static const u8 T[] = { SFX_SFX_AIE, SFX_SFX_ALERTE, SFX_SFX_BLE, SFX_SFX_BOND, SFX_SFX_CLIC, SFX_SFX_COFFRE, SFX_SFX_CRISTAL, SFX_SFX_CURSEUR, SFX_SFX_ECLAIR, SFX_SFX_ELAN, SFX_SFX_ENNEMI_KO, SFX_SFX_ERREUR, SFX_SFX_FRAPPE, SFX_SFX_FUITE, SFX_SFX_GRONDEMENT, SFX_SFX_MASQUE, SFX_SFX_NIVEAU, SFX_SFX_OBJET, SFX_SFX_PAGE, SFX_SFX_PARE, SFX_SFX_RAIL, SFX_SFX_PARFAIT, SFX_SFX_PORTAIL, SFX_SFX_PORTE, SFX_SFX_POUSSER, SFX_SFX_RATE, SFX_SFX_RETOUR, SFX_SFX_REUSSI, SFX_SFX_SAUT, SFX_SFX_SOIN, SFX_SFX_SORT, SFX_SFX_SOUVENIR, SFX_SFX_VALIDER, SFX_SFX_VOIX };
     for (unsigned k = 0; k < sizeof(T); k++) if (T[k] == i) return true;
     return false;
 }
@@ -168,15 +168,21 @@ void musique_lieu(int theme, const char *nom)
         [THEME_LABO] = MUS_LABO, [THEME_ARCHIPEL] = MUS_CIEL, [THEME_VERRE] = MUS_NUIT, [THEME_ETOILES] = MUS_NEIGE,
         [THEME_GEANT] = MUS_MAISON, [THEME_SEUIL] = MUS_MYSTERE, [THEME_ABYSSES] = MUS_EAU, [THEME_GLACE] = MUS_NEIGE,
         [THEME_ROUAGES] = MUS_LABO, [THEME_LUCIOLES] = MUS_NUIT, [THEME_JUNGLE] = MUS_JUNGLE, [THEME_CANYON] = MUS_DESERT,
-        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES,
+        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE,
     };
     static const char *const VILLAGES[] = { "village", "auberge", "_maison_", "_camp", "_place", "tentes", "marche", "quartier", "hautefonte", "clairefont",
         "lueurval", "faubourg", "gerbeval", "granges", "taverne", "ville_haute", "ateliers", "artisans", "hutte_", "cabane_", "halle", "infirmerie" };
     int m = theme >= 0 && theme < (int)(sizeof(T) / sizeof(T[0])) ? T[theme] : MUS_VILLAGE;
-    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
+    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
         for (unsigned i = 0; i < sizeof(VILLAGES) / sizeof(VILLAGES[0]); i++)
             if (strstr(nom, VILLAGES[i])) m = MUS_VILLAGE;
     if (!strcmp(nom, "moisson_place_fete") && drapeau("mo_fini")) m = MUS_MOISSONS;
+    if (theme == THEME_MINE) {                                                                  // v0.47
+        if (!strcmp(nom, "mine_place") || !strcmp(nom, "mine_auberge") || !strcmp(nom, "mine_petite_ecole")) m = MUS_VILLAGE;
+        if (!strcmp(nom, "mine_galerie_longue")) m = MUS_MYSTERE;
+        if (!strcmp(nom, "mine_eboulis")) m = -1;                                               // le silence
+        if (!strcmp(nom, "mine_veillee") || !strcmp(nom, "mine_porte_jour")) m = MUS_TRISTE;
+    }
     if (m != du_lieu) reprise = 0;
     du_lieu = m;
     en_combat = false;
@@ -190,10 +196,10 @@ int musique_cinematique(const char *nom)
         { "nox_", MUS_CHATEAU }, { "chateau_nox", MUS_CHATEAU }, { "geole_vue", MUS_CHATEAU }, { "chaos_controle", MUS_CHATEAU },
         { "chaos_apparition", MUS_MYSTERE }, { "seth_cellule", MUS_PRISON }, { "scellement", MUS_MYSTERE }, { "carte_teleportation", MUS_MYSTERE },
         { "angel_sacrifice", MUS_TRISTE }, { "fin_chapitre", MUS_TRISTE }, { "flash_", MUS_TRISTE }, { "leo_cellule", MUS_MYSTERE },
-        { "sort_interdit", MUS_MYSTERE }, { "lien_mental", MUS_MYSTERE }, { "angel_retour", MUS_ESPOIR }, { "oeil_don", MUS_ESPOIR },
-        { "nouvel_oeil", MUS_ESPOIR }, { "chaos_libere", MUS_ESPOIR }, { "aurore", MUS_ESPOIR }, { "cendrelune_aube", MUS_ESPOIR },
+        { "sort_interdit", MUS_MYSTERE }, { "lien_mental", MUS_MYSTERE }, { "angel_retour", MUS_ANGEL }, { "oeil_don", MUS_ESPOIR },
+        { "nouvel_oeil", MUS_ANGEL }, { "chaos_libere", MUS_ESPOIR }, { "aurore", MUS_ESPOIR }, { "cendrelune_aube", MUS_ESPOIR },
         { "sources_renouveau", MUS_ESPOIR }, { "reflets_retour", MUS_ESPOIR }, { "orages_pluie", MUS_ESPOIR }, { "remparts_egide", MUS_ESPOIR },
-        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR },
+        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE },
         { "epee_livre", MUS_TITRE },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++) if (!strncmp(nom, T[i].debut, strlen(T[i].debut))) return T[i].m;

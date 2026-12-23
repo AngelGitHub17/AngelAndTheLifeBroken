@@ -1,0 +1,39 @@
+# Chapitre 4 — Monde 4 — La Fonderie : 14. La Fonderie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Fonderie ; 13 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; alignements, trois bassins
+lieu: Profonde-Veine — La Fonderie
+theme mine
+teinte 100 99 99
+ambiance poussiere
+au_chargement mi_fonderie_ev
+entree atelier_wagons 24 9 gauche
+sortie 25 8 mine_atelier_wagons fonderie
+sortie 25 9 mine_atelier_wagons fonderie
+entree triage 13 16 haut
+sortie 12 17 mine_triage fonderie
+sortie 13 17 mine_triage fonderie
+examiner 13 6 mi_lampe_2_ev
+si mi_lampe_2 tuile 13 6 ^
+rencontre 7 11 mi_gaz
+panneau 18 6 mi_moules
+
+== grille
+##########################
+#mmmmmmmmmmmmmmmWrmmmmmmm#
+#mmmmmmmmmmmmmmmmlmmmmmmm#
+#mmm##m####mWmmr##mmmm####
+#mmm##mm}mmmmmmm##mmmm####
+#mmmm##mmmmmmmmmmmmmmmmmW#
+#mmm#####mmmm{mmWmWmmmm###
+#mmmm###mmmmmmmmmmmmmmm###
+#mml##mmm}mmmmmm##mmmmmmmm
+#mmm##mmmmmmmm}m##mm}mmmmm
+#mm###mmmmmmmmmmlmmmmmmm##
+#m####mmmmmmmmmmmmmmmmmm##
+#mm###mmmmmmmrmZmZm}mZmZm#
+#mmm##mmmm##mmmm##mmmm####
+#mmm##mmmm##mmmm##mmmm####
+#lmmmmmmmm#mmmmmmZmZmZmZm#
+#mmmmmmmmm##mmmmmmmmmmmmm#
+############mm############

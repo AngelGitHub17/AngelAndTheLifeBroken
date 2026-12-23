@@ -1,6 +1,7 @@
 #include <nds.h>
 #include <string.h>
 #include "dialogue.h"
+#include "carte.h"
 #include "son.h"
 #include "ecran.h"
 #include "histoire.h"
@@ -23,6 +24,8 @@ static const Replique *repliques;
 static int nb_repliques, indice;
 static int etiquette;
 static bool actif;
+#define MAX_FILTRE 48
+static Replique filtre[MAX_FILTRE];
 
 // Découpage de la réplique courante en lignes (positions dans le texte exact)
 static int lignes_debut[MAX_LIGNES], lignes_long[MAX_LIGNES], nb_lignes;
@@ -246,6 +249,14 @@ static void commencer_replique(void)
 void dialogue_lancer(const char *scene, int etq)
 {
     nb_repliques = histoire_scene(scene, &repliques);
+    // v0.47 : après la mort de Xavier, il ne parle plus dans les scènes qu'on n'avait pas encore vues
+    // ailleurs (les souvenirs, « sv_ », gardent sa voix)
+    if (nb_repliques > 0 && nb_repliques <= MAX_FILTRE && strncmp(scene, "sv_", 3) && drapeau("xavier_mort")) {
+        int n = 0;
+        for (int i = 0; i < nb_repliques; i++) if (strcmp(repliques[i].nom, "Xavier")) filtre[n++] = repliques[i];
+        repliques = filtre;
+        nb_repliques = n;
+    }
     indice = 0;
     etiquette = etq;
     actif = nb_repliques > 0;

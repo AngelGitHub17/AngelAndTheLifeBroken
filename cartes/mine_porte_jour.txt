@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 4 — La Porte du jour : 30. La Porte du jour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Porte du jour ; 12 ; 15
+# sculptée (outils/sculpter.py) : place ; jardin, verger
+lieu: Profonde-Veine — La Porte du jour
+theme mine
+teinte 100 99 100
+ambiance poussiere
+au_chargement mi_jour_ev
+entree veillee 12 14 haut
+sortie 11 15 mine_veillee jour
+sortie 12 15 mine_veillee jour
+examiner 12 5 mi_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~a~~~afa~~~A,,~~~~~~
+~~~faf,,,faf,,,,,.Aa,~~~
+~~,,,,,,,,,,,,.,,,,,,~~~
+~~,,aa,W,.f,Y,,,,,,,,~~~
+~~~,,,,,,,,,,,,,,,,,,,~~
+~~~faf,,,fa::A,,A,,A,,~~
+~~~afa,,,af::,,,,,,,,,~~
+~~,,,,,,,,,::A,,A,,A,~~~
+~~ra,,,,,,,::,,,,,,,,~~~
+~~,,,,,,,,A::A,,A,,A,~~~
+~~~,,r,a,,,::,,,,,,,,~~~
+~~~~~,~~~,,::,,,,a~~~~~~
+~~~~~~~~~~~==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

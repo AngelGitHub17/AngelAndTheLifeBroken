@@ -215,6 +215,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "tache_encre", "Tache d'encre", 172, 51, 9, 14, 152, 0, COUL(24, 18, 44), COUL(150, 110, 230), M_ONDE | M_ORBE, true },
     { "relieur", "Le Relieur d'ombre", 1440, 59, 16, 22, 900, 20, COUL(40, 30, 60), COUL(200, 210, 230), M_RUEE | M_ORBE | M_PIQUE, true },
     { "rature", "La Grande Rature", 2520, 65, 14, 22, 3000, 35, COUL(20, 14, 34), COUL(180, 100, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // Chapitre 4 — Monde 4, Profonde-Veine (v0.47) : formes d'ombre nées de la magie de Nox
+    { "pioche_ombre", "Pioche folle", 150, 54, 9, 30, 162, 36, COUL(120, 84, 56), COUL(190, 130, 255), M_PIQUE | M_RUEE, true },
+    { "wagon_ombre", "Wagonnet fou", 182, 53, 18, 12, 166, 37, COUL(70, 74, 100), COUL(180, 110, 255), M_RUEE | M_ONDE, true },
+    { "gaz_ombre", "Souffle noir", 170, 54, 8, 18, 160, 0, COUL(30, 24, 52), COUL(160, 100, 240), M_ONDE | M_ORBE, true },
+    { "locomotive", "La Locomotive noire", 1560, 62, 20, 16, 960, 37, COUL(44, 40, 66), COUL(200, 120, 255), M_RUEE | M_ORBE | M_PIQUE, true },
+    { "foreuse", "La Foreuse", 2660, 67, 18, 20, 3200, 38, COUL(58, 52, 84), COUL(190, 110, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -428,6 +434,13 @@ static const Groupe GROUPES[] = {
     { "li_mix", { "livre_mordant", "lettre_ombre", "tache_encre" }, false },
     { "li_relieur", { "livre_mordant", "relieur", "livre_mordant" }, true },
     { "li_rature", { "lettre_ombre", "rature", "lettre_ombre" }, true },
+    // v0.47 : chapitre 4, Profonde-Veine
+    { "mi_pioches", { "pioche_ombre", "pioche_ombre", "pioche_ombre" }, false },
+    { "mi_wagons", { "wagon_ombre", "wagon_ombre", NULL }, false },
+    { "mi_gaz", { "gaz_ombre", "gaz_ombre", NULL }, false },
+    { "mi_mix", { "wagon_ombre", "pioche_ombre", "gaz_ombre" }, false },
+    { "mi_locomotive", { "wagon_ombre", "locomotive", "wagon_ombre" }, true },
+    { "mi_foreuse", { "pioche_ombre", "foreuse", "pioche_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
 
@@ -464,6 +477,7 @@ static const ObjetCombat OBJETS[] = {
     { "Vivres des nomades", 160, 34, false, false }, // v0.43 : Geôle d'Obsidienne
     { "Chocolat du carnaval", 190, 40, false, false },    // v0.45 : Cité des Masques
     { "Biscuit de lecture", 210, 44, false, false },      // v0.46 : Grande Bibliothèque
+    { "Casse-croûte du mineur", 230, 48, false, false },  // v0.47 : Profonde-Veine
     { "Tarte aux pommes", 170, 36, false, false },    // v0.44 : Moissons d'Or
     { "Figue des canyons", 150, 32, false, false }, // v0.41 : Canyons Rouges
 };
@@ -857,9 +871,9 @@ static u16 eclaircir_c(u16 c)
 static int hauteur_vol(const Ennemi *e)
 {
     int f = e->t->forme;
-    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 ? 18 : 0;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38; }
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
 static void dessiner_un_ennemi(Surface *s, int i)
@@ -1146,6 +1160,41 @@ static void dessiner_un_ennemi(Surface *s, int i)
         e_disque(s, x, y - 12, 4, 4, COUL(230, 200, 255));
         break;
     }
+    case 36: { // v0.47 : une pioche qui creuse toute seule
+        int b = (horloge / 5 + i * 3) % 8, d = b < 4 ? b : 8 - b;
+        for (int k = 0; k < 13; k++) e_rect(s, x + 12 - k * 2 + d, y + 14 - k * 2, 4, 3, k % 3 ? c1 : COUL(160, 116, 76));           // le manche
+        for (int k = -9; k <= 9; k++) { int a = k < 0 ? -k : k; e_rect(s, x - 12 + d + k * 3 / 2, y - 13 - k * 3 / 2 + a / 2 + a * a / 14, 4, 5 - a / 3, a > 7 ? c2 : COUL(176, 184, 206)); }
+        e_disque(s, x - 13 + d, y - 13, 4, 4, COUL(24, 14, 40)); e_disque(s, x - 13 + d, y - 13, 2, 2, c2);                              // l'œil
+        break;
+    }
+    case 37: { // un wagonnet (ou une locomotive) qui n'attend plus personne
+        bool loco = e->t->pv > 1000; int L = loco ? 30 : 20, t = (horloge / 4) % 2, yy = y + t;
+        if (loco) {
+            e_rect(s, x - 24, yy - 34, 12, 20, c1); e_rect(s, x - 27, yy - 38, 18, 5, COUL(90, 84, 120));                                 // la cheminée
+            for (int k = 0; k < 4; k++) e_disque(s, x - 18 + k * 7 + horloge / 3 % 7, yy - 44 - k * 5, 4 + k * 2, 3 + k, COUL(60, 34, 92));
+            e_rect(s, x + 6, yy - 32, 24, 20, c1); e_rect(s, x + 10, yy - 28, 15, 10, c2);
+        }
+        for (int k = 0; k < 20; k++) e_rect(s, x - L + k / 3, yy - 14 + k, L * 2 - k / 3 * 2, 1, k < 3 ? COUL(150, 156, 184) : c1);
+        e_rect(s, x - L + 4, yy - 8, 9, 5, COUL(255, 246, 220)); e_rect(s, x - 2, yy - 8, 9, 5, COUL(255, 246, 220));
+        e_rect(s, x - L + 5, yy - 8, 4, 5, COUL(130, 30, 180)); e_rect(s, x - 1, yy - 8, 4, 5, COUL(130, 30, 180));
+        for (int k = 0; k < 6; k++) e_rect(s, x - L + 5 + k * 4, yy + (k & 1), 3, 3, COUL(255, 246, 220));                             // les dents
+        for (int k = -1; k <= 1; k += 2) { e_disque(s, x + k * (L - 9), y + 10, 7, 7, COUL(20, 18, 30)); e_disque(s, x + k * (L - 9), y + 10, 3, 3, c2); }
+        break;
+    }
+    case 38: { // la Foreuse : un grand foret qui tourne, et deux chenilles
+        int v = horloge / (e->rage ? 2 : 4);
+        x -= 12;
+        e_rect(s, x - 8, y - 32, 44, 40, c1); e_rect(s, x - 8, y - 32, 44, 4, COUL(112, 104, 150)); e_rect(s, x + 32, y - 28, 4, 36, COUL(30, 26, 48));
+        for (int k = 0; k < 30; k++) {                                                             // le foret, en spirale
+            int h = 30 - k; e_rect(s, x - 9 - k, y - 12 - h / 2, 1, h, (k + v) % 8 < 3 ? c2 : (k + v) % 8 < 6 ? COUL(150, 154, 180) : COUL(92, 94, 122));
+        }
+        e_rect(s, x + 2, y - 24, 12, 6, COUL(255, 246, 220)); e_rect(s, x + 19, y - 24, 12, 6, COUL(255, 246, 220));
+        e_rect(s, x + 3, y - 24, 4, 6, COUL(130, 30, 180)); e_rect(s, x + 20, y - 24, 4, 6, COUL(130, 30, 180));
+        for (int k = 0; k < 6; k++) e_rect(s, x + 2 + k * 5, y - 10 + (k + v / 2) % 2 * 2, 4, 5, COUL(255, 246, 220));
+        e_rect(s, x - 14, y + 6, 54, 12, COUL(22, 18, 32));
+        for (int k = 0; k < 6; k++) e_disque(s, x - 9 + k * 9, y + 12, 4, 4, (k + v / 2) % 3 ? COUL(110, 104, 140) : c2);
+        break;
+    }
     case 33: { // v0.46 : une lettre qui a perdu son mot (A, E ou K)
         static const u8 L[3][7] = { { 0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11 }, { 0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x1F }, { 0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11 } };
         for (int b = 1; b >= 0; b--)
@@ -1226,7 +1275,7 @@ static void dessiner_un_ennemi(Surface *s, int i)
     int ey = y - ((f == 2 || f == 3) ? 12 : f == 6 ? 6 : f == 7 ? 22 : f == 9 ? 28 : f == 10 ? 8
                   : f == 11 ? -2 : f == 12 ? 4 : f == 13 ? 30 : f == 14 ? 26 : f == 15 ? 32
                   : f == 17 ? -5 : f == 18 ? -8 : f == 20 ? 11 : f == 21 ? 6 : f == 22 ? 14 : f == 23 ? -1
-                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : f == 30 ? 2 : f == 31 ? 18 : f == 32 ? 8 : f == 33 ? 2 : f == 34 ? 14 : f == 35 ? 6 : 2);
+                  : f == 24 ? -4 : f == 26 ? 17 : f == 27 ? 18 : f == 28 ? 13 : f == 29 ? -6 : f == 30 ? 2 : f == 31 ? 18 : f == 32 ? 8 : f == 33 ? 2 : f == 34 ? 14 : f == 35 ? 6 : f == 36 ? 2 : f == 37 ? 16 : f == 38 ? 14 : 2);
     int ex = f == 5 ? x - 18 : f == 13 ? x + 12 : f == 18 ? x - 12 : f == 20 ? x - 2 : f == 21 ? x - 18
              : f == 24 ? x - 13 : f == 26 ? x - 3 : f == 27 ? x - 4 : x;
     u16 oeil = e->rage ? COUL(255, 70, 70) : COUL(255, 230, 120);
@@ -2353,7 +2402,7 @@ int combat_apparence(const char *groupe)
         if (strcmp(GROUPES[i].id, groupe)) continue;
         if (GROUPES[i].boss) return S16_BOSS;
         int f = type_ennemi(GROUPES[i].membres[0])->forme;
-        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33) return S16_AILE;
+        if (f == 1 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36) return S16_AILE;
         if (f == 5 || f == 11 || f == 17 || f == 18 || f == 21 || f == 24) return S16_BETE;
         if (f == 2 || f == 3 || f == 6 || f == 14 || f == 23 || f == 28) return S16_ARMURE;
         return S16_OMBRE;

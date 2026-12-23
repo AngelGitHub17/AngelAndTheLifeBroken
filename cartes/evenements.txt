@@ -7608,8 +7608,10 @@ flash
 sauvegarder
 
 == li_rencontre_ev
+musique angel
 dialogue_selon vu_li_rencontre li_rencontre_encore li_rencontre
 drapeau vu_li_rencontre
+musique lieu
 
 == li_encre_ev
 dialogue_selon li_encre li_encre_deja li_encre_prise
@@ -7677,6 +7679,11 @@ aller livres_salle_matin coupole
 
 == li_porte_suivante_ev
 dialogue li_porte_suivante
+choix lisu 1 Descendre dans la mine|Pas encore
+arreter_si_pas choix_lisu
+flash
+secousse 12
+aller mine_descente porte
 
 == li_lisrc_ev
 flash
@@ -7722,3 +7729,338 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue li_libr_ok
 # === fin du monde 42 (généré) ===
+
+# === Monde 43 : Chapitre 4, Profonde-Veine (généré par outils/construire_mine.py) ===
+== mi_place_ev
+si_pas vu_mi_place
+attendre 10
+dialogue mi_place
+drapeau vu_mi_place
+
+== mi_lampisterie_ev
+si_pas vu_mi_lampisterie
+attendre 10
+dialogue mi_lampisterie
+drapeau vu_mi_lampisterie
+
+== mi_auberge_ev
+si_pas vu_mi_auberge
+attendre 10
+dialogue mi_auberge
+drapeau vu_mi_auberge
+
+== mi_ecole_ev
+si_pas vu_mi_ecole
+attendre 10
+dialogue mi_ecole
+drapeau vu_mi_ecole
+
+== mi_gare1_ev
+si_pas vu_mi_gare1
+attendre 10
+dialogue mi_gare1
+drapeau vu_mi_gare1
+
+== mi_galerie_ev
+si_pas vu_mi_galerie
+attendre 10
+dialogue mi_galerie
+drapeau vu_mi_galerie
+
+== mi_etais_ev
+si_pas vu_mi_etais
+attendre 10
+dialogue mi_etais
+drapeau vu_mi_etais
+
+== mi_lac_ev
+si_pas vu_mi_lac
+attendre 10
+dialogue mi_lac
+drapeau vu_mi_lac
+
+== mi_champi_ev
+si_pas vu_mi_champi
+attendre 10
+dialogue mi_champi
+drapeau vu_mi_champi
+
+== mi_cristaux_ev
+si_pas vu_mi_cristaux
+attendre 10
+dialogue mi_cristaux
+drapeau vu_mi_cristaux
+
+== mi_lampe_1_ev
+dialogue_selon mi_lampe_1 mi_lampe_deja mi_lampe_1
+arreter_si mi_lampe_1
+drapeau mi_lampe_1
+tuile 14 7 ^
+flash
+dialogue mi_lampe_1_ok
+sauvegarder
+
+== mi_triage_ev
+si_pas vu_mi_triage
+attendre 10
+dialogue mi_triage
+drapeau vu_mi_triage
+
+== mi_fonderie_ev
+si_pas vu_mi_fonderie
+attendre 10
+dialogue mi_fonderie
+drapeau vu_mi_fonderie
+
+== mi_lampe_2_ev
+dialogue_selon mi_lampe_2 mi_lampe_deja mi_lampe_2
+arreter_si mi_lampe_2
+drapeau mi_lampe_2
+tuile 13 6 ^
+flash
+dialogue mi_lampe_2_ok
+sauvegarder
+
+== mi_atelier_ev
+si_pas vu_mi_atelier
+attendre 10
+dialogue mi_atelier
+drapeau vu_mi_atelier
+
+== mi_viaduc_ev
+si_pas vu_mi_viaduc
+attendre 10
+dialogue mi_viaduc
+drapeau vu_mi_viaduc
+
+== mi_marche_ev
+si_pas vu_mi_marche
+attendre 10
+dialogue mi_marche
+drapeau vu_mi_marche
+
+== mi_vieille_ev
+si_pas vu_mi_vieille
+attendre 10
+dialogue mi_vieille
+drapeau vu_mi_vieille
+
+== mi_murmures_ev
+si_pas vu_mi_murmures
+attendre 10
+dialogue mi_murmures
+drapeau vu_mi_murmures
+
+== mi_canaris_ev
+si_pas vu_mi_canaris
+attendre 10
+dialogue mi_canaris
+drapeau vu_mi_canaris
+
+== mi_puits_ev
+si_pas vu_mi_puits
+attendre 10
+dialogue mi_puits
+drapeau vu_mi_puits
+
+== mi_gare3_ev
+si_pas vu_mi_gare3
+attendre 10
+dialogue mi_gare3
+drapeau vu_mi_gare3
+
+== mi_veine_ev
+si_pas vu_mi_veine
+attendre 10
+dialogue mi_veine
+drapeau vu_mi_veine
+
+== mi_lampe_3_ev
+dialogue_selon mi_lampe_3 mi_lampe_deja mi_lampe_3
+arreter_si mi_lampe_3
+musique angel
+drapeau mi_lampe_3
+tuile 14 7 ^
+flash
+dialogue mi_lampe_3_ok
+musique lieu
+sauvegarder
+
+== mi_gemmes_ev
+si_pas vu_mi_gemmes
+attendre 10
+dialogue mi_gemmes
+drapeau vu_mi_gemmes
+
+== mi_dernier_etai_ev
+si_pas vu_mi_dernier_etai
+attendre 10
+dialogue mi_dernier_etai
+drapeau vu_mi_dernier_etai
+
+== mi_coeur_ev
+si_pas vu_mi_coeur
+attendre 10
+dialogue mi_coeur
+drapeau vu_mi_coeur
+
+== mi_jour_ev
+si_pas vu_mi_jour
+attendre 10
+dialogue mi_jour
+drapeau vu_mi_jour
+
+== mi_arrivee_ev
+si_pas mi_arrivee_vue
+attendre 20
+cinematique mine_vue
+dialogue mi_arrivee
+fin_cinematique
+dialogue mi_arrivee_2
+drapeau mi_arrivee_vue
+sauvegarder
+
+== mi_tobin_ev
+dialogue_selon mi_jeton mi_tobin_rappel mi_tobin
+
+== mi_bureau_ev
+si_pas mi_jeton
+attendre 10
+dialogue mi_hourque
+drapeau mi_jeton
+objet Jeton de mineur
+dialogue mi_hourque_2
+sauvegarder
+
+== mi_hourque_ev
+dialogue mi_hourque_rappel
+
+== mi_apres_loco
+drapeau mi_wagon_vaincu
+dialogue mi_loco_vaincue
+sauvegarder
+
+== mi_cage_ev
+arreter_si choix_micage
+dialogue mi_cage_question
+choix micage 3 Le jaune|Le vert|Le gris|Le blanc
+dialogue_selon choix_micage mi_cage_ok mi_cage_non
+arreter_si_pas choix_micage
+tuile 11 1 =
+tuile 11 2 =
+tuile 12 1 =
+tuile 12 2 =
+flash
+sauvegarder
+
+== mi_grande_porte_ev
+arreter_si mi_porte_ouverte
+dialogue mi_porte_lire
+arreter_si_pas mi_lampe_1
+arreter_si_pas mi_lampe_2
+arreter_si_pas mi_lampe_3
+drapeau mi_porte_ouverte
+tuile 11 1 m
+tuile 12 1 m
+tuile 11 2 m
+tuile 12 2 m
+secousse 14
+dialogue mi_porte_ok
+sauvegarder
+
+== mi_apres_foreuse
+drapeau mi_foreuse_vaincue
+dialogue mi_foreuse_vaincue
+objet Éclat du Cœur d'Aube
+drapeau eclat_aube_4
+flash
+dialogue mi_eclat
+sauvegarder
+aller mine_galerie_longue coeur
+
+== mi_longue_ev
+si_pas vu_mi_longue
+attendre 20
+dialogue mi_longue
+drapeau vu_mi_longue
+
+== mi_nox_ev
+si_pas xavier_mort
+musique rien
+secousse 20
+dialogue mi_nox_0
+cinematique nox_menace
+dialogue mi_nox_1
+cinematique mine_nox
+dialogue mi_nox_2
+fin_cinematique
+secousse 50
+dialogue mi_chute_1
+cinematique mine_ailes
+dialogue mi_appel
+musique rien
+secousse 60
+cinematique mine_silence
+attendre 90
+dialogue mi_silence
+drapeau xavier_mort
+chef P_KAEL
+fin_cinematique
+sauvegarder
+aller mine_eboulis galerie
+
+== mi_eboulis_ev
+si_pas vu_mi_eboulis
+attendre 70
+dialogue mi_eboulis
+drapeau vu_mi_eboulis
+sauvegarder
+
+== mi_rochers_ev
+dialogue mi_rochers
+
+== mi_grimoire_ev
+arreter_si mi_grimoire
+dialogue mi_grimoire
+drapeau mi_grimoire
+objet Grimoire de Xavier
+tuile 7 7 m
+tuile 26 8 m
+tuile 26 9 m
+tuile 25 8 m
+tuile 25 9 m
+dialogue mi_grimoire_2
+sauvegarder
+
+== mi_veillee_ev
+si_pas mi_fini
+attendre 30
+dialogue mi_veillee
+cinematique mine_veillee
+dialogue mi_veillee_2
+fin_cinematique
+drapeau mi_fini
+sauvegarder
+
+== mi_borne_ev
+dialogue mi_borne
+
+== mi_porte_suivante_ev
+dialogue mi_porte_suivante
+
+== mi_miroc_ev
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue mi_miroc_ok
+
+== mi_mieg_ev
+flash
+tuile 26 9 =
+tuile 25 9 =
+tuile 26 10 =
+tuile 25 10 =
+dialogue mi_mieg_ok
+# === fin du monde 43 (généré) ===

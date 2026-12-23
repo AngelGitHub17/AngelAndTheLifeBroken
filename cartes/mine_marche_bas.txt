@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 4 — Le Marché du bas : 17. Le Marché du bas
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Marché du bas ; 14 ; 19
+# sculptée (outils/sculpter.py) : nef ; haies, bassin
+lieu: Profonde-Veine — Le Marché du bas
+theme mine
+teinte 100 98 99
+ambiance poussiere
+au_chargement mi_marche_ev
+entree vieille_ville 14 1 bas
+sortie 13 0 mine_vieille_ville marche_bas
+sortie 14 0 mine_vieille_ville marche_bas
+entree viaduc 1 10 droite
+sortie 0 9 mine_viaduc marche_bas
+sortie 0 10 mine_viaduc marche_bas
+pnj marchande P_HABITANTE 9 8 bas parler mi_marchande
+pnj vieux P_ANCIEN 19 9 gauche parler mi_vieux
+panneau 14 7 mi_etal
+
+== grille
+#############mm#############
+########rmm##mm##mmm########
+########lrW##mm##mmm########
+########mmmmmmmmm##m########
+########mmllmmm#############
+#m#}}m##mmmmmm#########mmmm#
+#mmmmm##mmmmlmmm#######mmmm#
+#mmmmm##mmmWmmWm###m###mm}m#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+mmmmmmmmmmmmlmmm}mmmmmmmmmm#
+mmmmmmmmmmmmmmmmmmmmmmmmm}##
+###mrmmrrrrrrrrmmmmmmmmmm###
+###mm###mmmmmmmmmmmm}mmmmmm#
+#mmmr###rrrrmmrmmmmmm}mmmmm#
+########mmmmmmmmmmmmmmm#####
+########rrrrrrrmmmmm########
+########mmmmmmmmmmmm########
+########rrrrmmrmmmmm########
+########mmmmmmmmmmmm########
+############################

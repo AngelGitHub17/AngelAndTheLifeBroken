@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 4 — Auberge « Au Dernier Wagon » : 5. Auberge « Au Dernier Wagon »
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Auberge « Au Dernier Wagon » ; 13 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; ruines, bosquet
+lieu: Profonde-Veine — Auberge « Au Dernier Wagon »
+theme mine
+teinte 100 100 100
+ambiance poussiere
+au_chargement mi_auberge_ev
+entree place 1 8 droite
+sortie 0 7 mine_place auberge
+sortie 0 8 mine_place auberge
+entree petite_ecole 13 1 bas
+sortie 12 0 mine_petite_ecole auberge
+sortie 13 0 mine_petite_ecole auberge
+pnj galine P_ANCIENNE 13 6 bas parler mi_galine
+pnj client P_ANCIEN 8 9 droite parler mi_client
+panneau 18 6 mi_menu
+
+== grille
+############mm############
+#mmmmmmmWr##mm##mmmmmmmmm#
+#mmmmmmmmm##mm##mmmrmmmmm#
+#lmmmmmmmmmmmmmmmmmmmmmmm#
+######rrrrmrrrmmmmmm######
+######mmmmmmmmmmmmmm######
+###mmrmmmmmmmmmmmmWmmmmmm#
+mmmmmrmmmGmmmmmmmmmm}mmmm#
+mmmmmrmmmmmmmrmm}mrmmmmmm#
+#mmmmmmmmmmmmrmmmmmmmWmmr#
+##m}mrrmmmrrrmmmWmWmWmWml#
+#m##mmmmmmmmmmmmmWmWmWmmm#
+#mmrmmmmmmmmmmmmWmWmmmmmm#
+#mmmmmmmmmm}mmmmmmmWmrmmm#
+#mmmrmmmmm#mmmmm}mmmmmmmm#
+##########################

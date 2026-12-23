@@ -185,6 +185,10 @@ AUBE = """5,:4 1 2 3 | 2:8 5, | 6,:4 1 3 5 | 4:12 3:4 | 3:4 5 1' 7:2 6 | 5:8 2 |
 AUBE_ACC = "I V vi IV I V IV V vi iii IV I IV I ii V"
 
 
+ECOLE = """1:2 3 5:4 3:2 5 1':4 | 6:4 4 6:2 5 4:4 | 5:4 3 1:2 2 3:4 | 2:12 r:4 | 1:2 3 5:4 3:2 5 1':4 | 6:4 1' 6:2 5 4:4 | 5:2 4 3 2 5:4 7, | 1:12 r:4
+           | 6:3 6:1 5:4 3 1 | 2:4 4 6:8 | 5:3 5:1 4:4 2 7, | 1:4 3 5:8 | 6:4 1' 6 4 | 5:4 3 5:8 | 4:2 3 2 1 7,:4 2 | 1:12 r:4"""
+
+
 def morceaux():
     M = []
     def m(*a, **k): M.append(Morceau(*a, **k)); return M[-1]
@@ -201,10 +205,24 @@ def morceaux():
     x.chant("violon", 58, tours=[0]).chant("flute", 44, tours=[0]).chant("violon", 60, tours=[1]).chant("trompette", 50, tours=[1]).chant("cor", 58, -1, tierce="trombone", vol2=40)
     x.arpege("harpe", "0 2 3 4 5 4 3 2", 2, 46).arpege("violonsvifs", "0 2 3 2 4 2 3 2", 2, 26, 0, tours=[1]).nappe("cordes", 38).nappe("choeur", 38, 0, tours=[1]).nappe("trombone", 26, -1, tours=[1], voix=2)
     x.basse("contrebasse", "0:6 0:2 2:8", 50).basse("tuba", "0:16", 34, tours=[1]).rythme(timbale="x.....o.x.......", cymbale="x" + "." * 127).rythme(tours=[1], caisse="o..oo.o.o..oo.oo").roulement(15, 24, 62).arpege("glock", "6 . 5 . 4 . . .", 2, 22, 0, tours=[1])
+    # Angel (v0.47) : une seule mélodie, comme une seule personne ; trois passages, l'ange, le démon, puis les deux ensemble
+    x = m("angel", 104, 62, "majeur", "I vi IV V I IV V V IV vi ii I IV I V I",
+          """5,:2 1 5:6 4:2 3 2 | 3:6 1:2 5,:8 | 6,:2 1 4:6 3:2 2 1 | 2:12 r:4 | 5,:2 1 5:6 4:2 3 5 | 6:6 5:2 1':8 | 7:4 6:2 5 4:4 3 | 2:8 5,
+           | 1':6 7:2 6:4 5 | 6:6 3:2 3:8 | 4:6 3:2 2:4 4 | 3:8 5, | 6,:2 1 4:6 5:2 6 1' | 1':6 7:2 5:8 | 4:4 3 2 7, | 1:12 r:4""", tours=3, souple=.1, salle=(2.6, .38), niveau=.155)
+    ange, demon = x.acc, [x.accord(a) for a in "vi vi ii III+ vi IV iii V vi vi ii iii IV vi III+ vi".split()]
+    x.chant("flute", 58, tours=[0]).chant("celesta", 30, tours=[0], mesures=range(8, 16)).arpege("harpe", "0 2 3 4 5 4 3 2", 2, 42, tours=[0]).nappe("cordes", 26, tours=[0]).nappe("ouh", 22, tours=[0], voix=2)
+    x.basse("contrebasse", "0:16", 36, tours=[0]).accords_("piano", "x.......x.......", 28, 0, tours=[0])
+    x.acc = demon
+    x.chant("violoncelle", 60, -1, tours=[1]).chant("cor", 48, -1, tours=[1], tierce="trombone", vol2=34).chant("violonseul", 40, tours=[1], mesures=range(8, 16)).arpege("vives", "0 0 2 0 3 0 2 0", 2, 42, -1, tours=[1])
+    x.accords_("clavecin", "..x...x...x...x.", 40, 0, tours=[1]).nappe("tremolo", 24, tours=[1]).nappe("choeur", 24, -1, tours=[1], voix=2).basse("contrebasse", "0:4 0:4 2:4 0:4", 54, tours=[1])
+    x.rythme(tours=[1], timbale="x.......o...x...", taiko="x.....o.........").roulement(31, 16, 60)
+    x.acc = ange[:8] + demon[8:12] + ange[12:]
+    x.chant("violon", 62, tours=[2]).chant("flute", 48, tours=[2]).chant("violoncelle", 50, -1, tours=[2]).chant("cor", 48, -1, tours=[2], tierce="cor", vol2=42).arpege("harpe", "0 2 3 4 5 4 3 2", 2, 40, tours=[2]).arpege("vives", "0 0 2 0 3 0 2 0", 2, 36, -1, tours=[2])
+    x.nappe("cordes", 36, tours=[2]).nappe("choeur", 34, tours=[2]).basse("contrebasse", "0:6 0:2 2:8", 52, tours=[2]).arpege("glock", "6 . . . 5 . . .", 2, 22, tours=[2])
+    x.rythme(tours=[2], timbale="x.......x.......", caisse="....o..o....o.oo", cymbale="x" + "." * 127); x.acc = ange
     # Lieux
     x = m("ecole", 112, 67, "majeur", "I IV I V I IV V I vi ii V I IV I V I",
-          """1:2 3 5:4 3:2 5 1':4 | 6:4 4 6:2 5 4:4 | 5:4 3 1:2 2 3:4 | 2:12 r:4 | 1:2 3 5:4 3:2 5 1':4 | 6:4 1' 6:2 5 4:4 | 5:2 4 3 2 5:4 7, | 1:12 r:4
-           | 6:3 6:1 5:4 3 1 | 2:4 4 6:8 | 5:3 5:1 4:4 2 7, | 1:4 3 5:8 | 6:4 1' 6 4 | 5:4 3 5:8 | 4:2 3 2 1 7,:4 2 | 1:12 r:4""", salle=(1.6, .24))
+          ECOLE, salle=(1.6, .24))
     x.chant("clarinette", 56, tours=[0]).chant("flute", 56, tours=[1], tierce="clarinette", vol2=44).chant("glock", 24, tours=[1]).accords_("pizz", "....x.......x...", 48, 0).accords_("guitare", "..x...x...x...x.", 34, 0)
     x.basse("bassepizz", "0:8 -1:8", 62, -1).basse("basson", "0:3 r:5 -1:3 r:5", 40, -1, tours=[1]).nappe("cordes", 22, 0, tours=[1]).rythme(bois="....x.......x.o.").rythme(tours=[1], balai="..x...x...x...x.", triangle="x...............")
     x = m("maison", 96, 65, "majeur", "I iii IV I ii V I V vi iii IV I ii V I I",
@@ -272,6 +290,15 @@ def morceaux():
           """5:8 1':4 | 1':4 7 6 | 5:6 4:2 3:4 | 4:12 | 3:4 5 7 | 2':8 7:4 | 6:4 1' 4 | 5:12 | 3':8 1':4 | 2':4 1' 6 | 7:6 6:2 5:4 | 4:8 2:4 | 6:4 4 6 | 5:4 3 1 | 2:4 4 7, | 1:12""", mesure=12, souple=.16, salle=(3.0, .44), niveau=.135)
     x.chant("piano", 56, tours=[0]).chant("violoncelle", 58, -1, tours=[1]).chant("flute", 40, tours=[1], tierce="clarinette", vol2=36).arpege("piano", "0 2 3 4 3 2", 2, 38, -1).arpege("harpe", ". 2 . 4 . 3", 2, 34, 0, tours=[1])
     x.basse("piano", "0:12", 40, -2).basse("contrebasse", "0:12", 38, -1, tours=[1]).nappe("cordes", 24, tours=[1]).nappe("ouh", 18, 0, tours=[0], voix=2).arpege("celesta", "6 . . . . . 5 . . . . .", 2, 24, 0)
+    x = m("mine", 96, 57, "dorien", "i i IV i III VII IV i VII IV i III IV VII V i",
+          """1:4 3:2 4 5:6 4:2 | 3:4 1:2 7, 1:8 | 4:4 6:2 5 6:6 1':2 | 5:12 r:4 | 5:4 7:2 6 5:4 3 | 4:6 3:2 2:8 | 4:4 3:2 2 1:4 6, | 1:12 r:4
+           | 2':6 1':2 7:4 4 | 6:6 5:2 4:8 | 5:4 1':2 7 5:4 3 | 5:6 3:2 7:8 | 6:4 5:2 4 6:4 1' | 7:6 6:2 4:8 | 5:4 4 2 7, | 1:12 r:4""", salle=(3.0, .42), niveau=.145)
+    x.chant("cor", 56, 0, tours=[0]).chant("violoncelle", 54, -1, tours=[1]).chant("clarinette", 48, tours=[1], tierce="violons2", vol2=34).arpege("vibraphone", "0 . 2 3 . 2 4 .", 2, 40, 0).arpege("marimba", "0 . . 0 . . 2 .", 2, 40, -1)
+    x.basse("bassepizz", "0:6 0:4 -1:6", 58).basse("contrebasse", "0:16", 34, tours=[1]).nappe("cordes", 24, 0).nappe("ouh", 22, 0, tours=[1], voix=2).rythme(bois="x...o...x..o....", taiko="x.........o.....").rythme(tours=[1], triangle="....x.......x...", claves="..x...x...x.x...")
+    # Xavier (v0.47) : la mélodie de l'École de Magie, celle de sa première leçon, jouée très lentement
+    x = m("adieu", 63, 65, "majeur", "I IV I V vi IV V I vi iii IV V I ii V I", ECOLE, souple=.3, salle=(3.0, .45), niveau=.145)
+    x.chant("piano", 58, tours=[0]).arpege("piano", "0 2 3 2", 4, 32, -1).nappe("cordes", 22, tours=[0], voix=2)
+    x.chant("violon", 58, tours=[1]).chant("cor", 44, -1, tours=[1]).nappe("cordes", 34, tours=[1]).nappe("choeur", 28, tours=[1]).arpege("harpe", "0 2 3 4", 4, 36, tours=[1]).basse("contrebasse", "0:16", 42, tours=[1])
     x = m("mystere", 70, 66, "mineur", "i i bII i VI iv V+ i i bII VII i VI iv V+ i",
           """5:12 4:4 | 3:4 1:12 | 2b:8 4:4 6 | 5:16 | 3:8 6:4 5 | 4:12 1:4 | 2:8 7#, | 1:16 | 1':8 7:4 5 | 6:12 4:4 | 4:4 7 2':8 | 1':16 | 6:8 3 | 4:4 6 1':8 | 7#:12 5:4 | 1:16""", souple=.1, salle=(4.0, .6), niveau=.12)
     x.chant("celesta", 46, tours=[0]).chant("clarinette", 38, -1, tours=[0]).chant("ouh", 48, tours=[1]).chant("violonseul", 32, tours=[1]).arpege("harpe", "0 . 2 . 4 . 5 .", 2, 38).nappe("tremolo", 18, 0).nappe("violoncelle", 26, -1, voix=2)
@@ -350,6 +377,7 @@ def bruitages():
         portail=(.6, plus(balayage(.8, 180, 1400, .35, (1, .3, .2)), souffle(.8, 1500, 7000, .3, .25) * .5)), pousser=(.55, souffle(.28, 80, 700, .11, .03)),
         ble=(.4, souffle(.12, 2200, 7800, .035, .015)), grondement=(.8, souffle(.9, 30, 240, .32, .05)), eclair=(.7, plus(souffle(.6, 200, 7000, .13), balayage(.5, 120, 40, .2))),
         page=(.5, plus(souffle(.22, 1200, 7600, .06, .05), np.pad(souffle(.08, 600, 5000, .02), (2300, 0)) * .7)),
+        rail=(.4, plus(souffle(.05, 300, 2600, .008, .001), np.pad(souffle(.05, 260, 2200, .008, .001), (1500, 0)) * .8)),
         masque=(.55, plus(notes([74, 81, 86], .05, .09, (1, 0, .4), .3), souffle(.15, 3000, 7800, .05) * .4)), clic=(.5, souffle(.03, 900, 5000, .006, .001)),
         elan=(.7, plus(balayage(.7, 200, 1200, .4, (1, .5, .4, .2)), notes([79, 84, 91], .16, .2, fin=.4))), cristal=(0.55, vrai(("celesta", "glock"), [84, 91, 96, 103], .1, .9, notes([84, 91, 96, 103], .1, .3, (1, 0, .25, .1), .7))))
 

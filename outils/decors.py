@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_"}
 
 
 # ---------------------------------------------------------------------------
@@ -6763,7 +6763,271 @@ NOMS += ["BI_" + n for n in ("SOL_1 SOL_2 PAGES PAGES_M TAPIS PARQUET PONT PONT_
 NOMS += ["BI_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET')}
+# ---------------------------------------------------------------------------
+# v0.47 : Profonde-Veine (chapitre 4, monde 4) : roche bleue, étais de bois, lampes à huile, rails
+# ---------------------------------------------------------------------------
+def mi_terre(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (x * 7 + y * 13 + graine * 5 + (x * y) % 5) % 23
+            t.met(x, y, "gres", 0 if v == 0 or v == 11 else 2 if v == 4 else 1)
+    for (x, y) in (((3, 4), (11, 9)) if graine else ((12, 3), (5, 11))): t.met(x, y, "basalte", 4); t.met(x + 1, y, "basalte", 3); t.met(x, y + 1, "basalte", 1)
+    return t
+
+
+def mi_pave(graine):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            r = y // 5; dec = r * 5 + graine * 2
+            joint = y % 5 == 4 or (x + dec) % 8 == 7
+            t.met(x, y, "basalte", 1 if joint else 3 if (x * 3 + r * 7 + graine) % 11 else 4)
+    return t
+
+
+def mi_gravier(fond):
+    t = fond.copie()
+    for (x, y) in ((2, 3), (6, 10), (11, 5), (13, 12), (8, 2), (4, 13)): t.rect(x, y, x + 1, y, "basalte", 4); t.rect(x, y + 1, x + 1, y + 1, "basalte", 1)
+    return t
+
+
+def mi_planches():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "bois", 1 if y % 4 == 3 else 4 if (x * 5 + y // 4 * 7) % 17 else 3)
+    for y in (1, 5, 9, 13): t.met(1, y, "fer", 3); t.met(14, y, "fer", 3)
+    return t
+
+
+def mi_gouffre(graine):
+    """Le vide sous la ville ; tout au fond, une veine brille un peu."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "obsidienne", 0)
+    if graine:
+        for (x, y) in ((3, 12), (4, 11), (5, 11), (6, 10), (9, 5), (10, 4)): t.met(x, y, "obsidienne", 1)
+        t.met(7, 10, "or", 1)
+    return t
+
+
+def mi_bord():
+    t = mi_gouffre(0)
+    t.rect(0, 0, 15, 1, "basalte", 4); t.rect(0, 2, 15, 2, "basalte", 3)
+    for x in range(16):
+        h = 6 + (x * 5 % 7) // 2
+        for y in range(3, h): t.met(x, y, "basalte", 2 if (x + y) % 5 else 1)
+        t.met(x, h, "basalte", 0)
+    return t
+
+
+def mi_pont():
+    t = mi_gouffre(0)
+    for x in range(16): t.rect(x, 3, x, 12, "bois", 1 if x % 4 == 3 else 4 if x % 4 == 0 else 3)
+    t.rect(0, 2, 15, 2, "bois", 5); t.rect(0, 13, 15, 13, "bois", 0)
+    for x in (2, 10): t.met(x, 1, "fer", 3); t.met(x, 12, "fer", 3)
+    return t
+
+
+def mi_rail(dirs, but=False):
+    """Une case de rails posée sur ses étais. dirs : les deux côtés reliés (« HB », « GD », « HD »...)."""
+    t = mi_gouffre(0); C = {"H": (7.5, -1), "B": (7.5, 16), "G": (-1, 7.5), "D": (16, 7.5)}
+    a, b = C[dirs[0]], C[dirs[-1]]
+    droit = set(dirs) in ({"H", "B"}, {"G", "D"}); pts = []
+    if len(set(dirs)) == 1: a, b, droit = C[dirs[0]], (7.5, 7.5), True
+    for k in range(61):
+        u = k / 60
+        if droit: x, y = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u; n = (b[1] - a[1], a[0] - b[0])
+        else:
+            c = (7.5, 7.5); x = (1 - u) ** 2 * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0]; y = (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]
+            n = (2 * (1 - u) * (c[1] - a[1]) + 2 * u * (b[1] - c[1]), -(2 * (1 - u) * (c[0] - a[0]) + 2 * u * (b[0] - c[0])))
+        l = max(1e-6, (n[0] ** 2 + n[1] ** 2) ** .5); pts.append((x, y, n[0] / l, n[1] / l))
+    for k in range(0, 61, 4 if droit else 6):                       # les traverses
+        x, y, u, v = pts[min(60, k + 2)]
+        for q in range(-10, 11):
+            X, Y = round(x + u * q * .55), round(y + v * q * .55)
+            if 0 <= X < 16 and 0 <= Y < 16:
+                t.met(X, Y, "bois", 3)
+    for x, y, u, v in pts:
+        for s in (-3.4, 3.4):
+            X, Y = round(x + u * s), round(y + v * s)
+            if 0 <= X < 16 and 0 <= Y < 16: t.met(X, Y, "fer", 4 if s < 0 else 3)
+    if but:
+        t.rect(3, 6, 12, 9, "rouge", 3); t.rect(3, 6, 12, 6, "rouge", 5); t.rect(3, 9, 12, 9, "rouge", 1); t.met(5, 7, "creme", 5); t.met(10, 7, "creme", 5)
+    return t
+
+
+def mi_levier(fond, cote):
+    t = fond.copie()
+    t.rect(3, 11, 12, 14, "fer", 1); t.rect(3, 11, 12, 11, "fer", 4); t.rect(6, 10, 9, 11, "fer", 2)
+    for k in range(9):
+        x = 7 + (k * 5 // 9) * (1 if cote else -1) + (cote and 1)
+        t.rect(x, 10 - k, x + 1, 10 - k, "bois", 5 if k % 3 else 3)
+    x = 7 + 4 * (1 if cote else -1) + (cote and 1)
+    t.rect(x - 1, 0, x + 2, 3, "rouge" if cote else "feuille", 3); t.rect(x - 1, 0, x + 2, 0, "rouge" if cote else "feuille", 5)
+    return t
+
+
+def mi_cristal(fond):
+    t = fond.copie(); t.rect(2, 14, 13, 14, "basalte", 0)
+    for (x0, h, w, n) in ((3, 6, 2, 1), (10, 8, 2, 1), (6, 12, 3, 2)):
+        for y in range(h):
+            l = w if y > 2 else y
+            for x in range(-l, l + 1): t.met(min(15, max(0, x0 + 1 + x)), 14 - h + y, "cristal", min(3, 3 if x < 0 else n if x else 2))
+    return t
+
+
+def mi_roche(fond):
+    t = fond.copie(); t.rect(3, 14, 13, 14, "basalte", 0)
+    for y in range(6, 14):
+        for x in range(2, 14):
+            d = ((x - 7.5) / 5.6) ** 2 + ((y - 10.5) / 4) ** 2
+            if d < 1: t.met(x, y, "basalte", 4 if x + y < 14 and d > .35 else 3 if x < 9 else 2)
+    t.met(9, 9, "or", 3); t.met(10, 10, "or", 2); t.met(6, 11, "basalte", 1); t.met(7, 11, "basalte", 1)
+    return t
+
+
+def mi_tonneau(fond):
+    t = fond.copie(); t.rect(3, 14, 12, 14, "basalte", 0)
+    for y in range(2, 14):
+        w = 4 if y in (2, 3, 12, 13) else 5
+        for x in range(8 - w, 8 + w): t.met(x, y, "bois", 4 if x < 6 else 3 if x < 10 else 2)
+    for y in (4, 11): t.rect(3, y, 12, y, "fer", 2)
+    t.rect(4, 2, 11, 2, "bois", 5); t.rect(5, 3, 10, 3, "bois", 1)
+    return t
+
+
+def mi_lampe(fond, allumee=True):
+    t = fond.copie(); t.rect(5, 14, 10, 14, "basalte", 0)
+    t.rect(7, 6, 8, 14, "bois", 2); t.rect(5, 14, 10, 14, "bois", 1)
+    t.rect(5, 1, 10, 7, "fer", 1); t.rect(6, 2, 9, 6, "flamme" if allumee else "obsidienne", 2 if allumee else 2)
+    if allumee: t.rect(7, 3, 8, 5, "flamme", 3)
+    t.rect(4, 0, 11, 1, "or", 2); t.rect(5, 7, 10, 7, "or", 2)
+    return t
+
+
+def mi_grande_lampe(fond):
+    """Une des lampes mères, éteinte : un globe de cuivre plus haut qu'un enfant."""
+    t = fond.copie(); t.rect(2, 14, 13, 14, "basalte", 0)
+    t.rect(3, 12, 12, 14, "cuivre", 1); t.rect(3, 12, 12, 12, "cuivre", 3)
+    for y in range(1, 12):
+        for x in range(2, 14):
+            d = ((x - 7.5) ** 2 + (y - 6.3) ** 2) ** .5
+            if d < 3.6: t.met(x, y, "obsidienne", 2 if x + y > 12 else 3)
+            elif d < 5.4: t.met(x, y, "cuivre", 3 if x + y < 12 else 1)
+    t.met(6, 4, "obsidienne", 5); t.met(5, 5, "obsidienne", 5)
+    return t
+
+
+def mi_grande_lampe_on(fond):
+    t = mi_grande_lampe(fond)
+    for y in range(1, 12):
+        for x in range(2, 14):
+            d = ((x - 7.5) ** 2 + (y - 6.3) ** 2) ** .5
+            if d < 3.6: t.met(x, y, "flamme", 3 if d < 1.8 else 2)
+    return t
+
+
+def mi_etai(fond):
+    t = fond.copie(); t.rect(4, 15, 11, 15, "basalte", 0)
+    t.rect(5, 2, 10, 14, "bois", 3); t.rect(5, 2, 6, 14, "bois", 5); t.rect(10, 2, 10, 14, "bois", 1)
+    t.rect(1, 0, 14, 2, "bois", 4); t.rect(1, 2, 14, 2, "bois", 1); t.rect(5, 6, 10, 6, "fer", 2); t.rect(5, 11, 10, 11, "fer", 2)
+    return t
+
+
+def mi_minerai(fond):
+    t = fond.copie(); t.rect(1, 14, 14, 14, "basalte", 0)
+    t.rect(1, 6, 14, 13, "bois", 3); t.rect(1, 9, 14, 9, "bois", 1); t.rect(1, 6, 1, 13, "bois", 5); t.rect(14, 6, 14, 13, "bois", 1)
+    for (x, y, c) in ((2, 5, "basalte"), (4, 4, "or"), (6, 3, "basalte"), (8, 4, "or"), (10, 4, "basalte"), (12, 5, "or")): t.rect(x, y, x + 1, y + 1, c, 3); t.met(x, y, c, 4 if c == "basalte" else 3)
+    return t
+
+
+def mi_wagonnet(fond):
+    t = fond.copie(); t.rect(2, 15, 13, 15, "basalte", 0)
+    for y in range(4, 12):
+        k = (y - 4) // 3
+        t.rect(1 + k, y, 14 - k, y, "fer", 2 if y > 5 else 4)
+    t.rect(3, 6, 4, 10, "fer", 3); t.rect(3, 3, 12, 4, "basalte", 2); t.met(6, 3, "or", 3); t.met(10, 3, "or", 3)
+    for x in (4, 10): t.rect(x, 12, x + 2, 14, "fer", 0); t.met(x + 1, 13, "fer", 4)
+    return t
+
+
+def mi_champi(fond):
+    t = fond.copie()
+    for (x, y, w) in ((5, 5, 4), (11, 9, 3)):
+        t.rect(x - 1, y + 2, x, y + 7 - (w == 3), "creme", 3)
+        for q in range(4): t.rect(x - min(w, 1 + q), y - 2 + q, x + min(w, 1 + q) - 1, y - 2 + q, "cristal", 2 if q < 3 else 1)
+        t.met(x - 1, y, "cristal", 3); t.met(x + 1, y + 1, "cristal", 3)
+    return t
+
+
+def mi_canari(fond):
+    """La cage du canari : la moitié de la ville lui doit la vie, et il le sait."""
+    t = fond.copie(); t.rect(4, 14, 11, 14, "basalte", 0)
+    t.rect(7, 11, 8, 14, "bois", 2); t.rect(3, 10, 12, 11, "or", 2)
+    for x in (3, 6, 9, 12): t.rect(x, 3, x, 10, "or", 3)
+    t.rect(4, 2, 11, 2, "or", 3); t.rect(6, 1, 9, 1, "or", 2); t.rect(7, 6, 8, 8, "flamme", 3); t.met(8, 5, "flamme", 3); t.met(9, 6, "flamme", 1)
+    return t
+
+
+def mi_etabli(fond):
+    t = fond.copie(); t.rect(0, 15, 15, 15, "basalte", 0)
+    t.rect(0, 7, 15, 9, "bois", 4); t.rect(0, 7, 15, 7, "bois", 5); t.rect(1, 10, 3, 14, "bois", 2); t.rect(12, 10, 14, 14, "bois", 2)
+    t.rect(2, 5, 5, 6, "fer", 3); t.rect(3, 3, 3, 5, "bois", 5); t.rect(9, 4, 12, 7, "or", 2); t.rect(10, 5, 11, 6, "flamme", 3)
+    return t
+
+
+def mi_panneau(fond):
+    t = fond.copie(); t.rect(5, 15, 10, 15, "basalte", 0)
+    t.rect(7, 9, 8, 15, "bois", 2); t.rect(1, 2, 14, 9, "bois", 1); t.rect(2, 3, 13, 8, "bois", 5)
+    for y in (4, 6): t.rect(4, y, 11, y, "bois", 2)
+    return t
+
+
+def mi_mur_face(k):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            v = (x // 4 * 3 + y // 5 * 5 + k * 2) % 4
+            t.met(x, y, "basalte", 1 if x % 4 == 3 and (y + x) % 7 or y % 5 == 4 else 2 + (v == 1))
+    t.rect(0, 0, 15, 0, "basalte", 4); t.rect(0, 15, 15, 15, "basalte", 0)
+    if k == 1:                                                      # un étai dans le mur
+        t.rect(0, 0, 15, 2, "bois", 3); t.rect(0, 0, 15, 0, "bois", 5); t.rect(6, 3, 9, 15, "bois", 3); t.rect(6, 3, 6, 15, "bois", 5); t.rect(9, 3, 9, 15, "bois", 1)
+    if k == 2:                                                      # une veine d'or
+        for (x, y) in ((1, 12), (2, 11), (3, 11), (4, 10), (5, 9), (6, 9), (7, 8), (8, 6), (9, 6), (10, 5), (11, 4), (12, 4), (13, 3)): t.rect(x, y, x, y + 1, "or", 3); t.met(x, y + 2, "or", 1)
+    return t
+
+
+def mi_mur_dessus():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "obsidienne", 0 if (x * 3 + y * 7) % 19 else 1)
+    return t
+
+
+MI_DALLE = ("CRISTAL", "ROCHE", "TONNEAU", "LAMPE", "GRANDE_LAMPE", "GRANDE_LAMPE_ON", "ETAI", "MINERAI", "WAGONNET", "CHAMPI", "CANARI", "ETABLI", "PANNEAU", "VIOLET", "LEVIER_1", "LEVIER_2")
+MI_RAILS = ("HB", "GD", "HG", "HD", "BG", "BD")
+
+
+def tuiles_mine(tuiles):
+    S, P = mi_pave(0), mi_terre(0)
+    tuiles.update({"MI_SOL_1": S, "MI_SOL_2": mi_pave(1), "MI_GRAVIER": mi_gravier(S), "MI_GRAVIER_M": mi_gravier(P), "MI_PLANCHES": mi_planches(), "MI_TERRE": P,
+                   "MI_VIDE_1": mi_gouffre(0), "MI_VIDE_2": mi_gouffre(1), "MI_BORD": mi_bord(), "MI_PONT": mi_pont(),
+                   "MI_MUR_1": mi_mur_face(0), "MI_MUR_2": mi_mur_face(1), "MI_MUR_3": mi_mur_face(2), "MI_MUR_DESSUS": mi_mur_dessus(), "MI_VIOLET": sur_sol(tuiles["D_VIOLET"], d_sol(0), S)})
+    for n, f in (("CRISTAL", mi_cristal), ("ROCHE", mi_roche), ("TONNEAU", mi_tonneau), ("LAMPE", mi_lampe), ("GRANDE_LAMPE", mi_grande_lampe), ("GRANDE_LAMPE_ON", mi_grande_lampe_on), ("ETAI", mi_etai),
+                 ("MINERAI", mi_minerai), ("WAGONNET", mi_wagonnet), ("CHAMPI", mi_champi), ("CANARI", mi_canari), ("ETABLI", mi_etabli), ("PANNEAU", mi_panneau),
+                 ("LEVIER_1", lambda b: mi_levier(b, False)), ("LEVIER_2", lambda b: mi_levier(b, True))):
+        tuiles["MI_" + n] = f(S); tuiles["MI_%s_M" % n] = f(P)
+    tuiles["MI_VIOLET_M"] = sur_sol(tuiles["D_VIOLET"], d_sol(0), P)
+    for d in MI_RAILS: tuiles["MI_RAIL_" + d] = mi_rail(d)
+    for d in "HBGD": tuiles["MI_BUTOIR_" + d] = mi_rail(d, True)
+    ponts_derives(tuiles, "MI_PONT")
+
+
+NOMS += ["MI_" + n for n in ("SOL_1 SOL_2 GRAVIER GRAVIER_M PLANCHES TERRE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD MUR_1 MUR_2 MUR_3 MUR_DESSUS").split()]
+NOMS += ["MI_RAIL_" + d for d in MI_RAILS] + ["MI_BUTOIR_" + d for d in "HBGD"] + ["MI_" + n for n in MI_DALLE if n[:3] != "LEV"] + ["MI_%s_M" % n for n in MI_DALLE]
+NOMS += ["MI_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE')}
 
 
 def main():
@@ -7208,6 +7472,7 @@ def main():
         tuiles["P_VENT_" + sens] = sur_sol(v, r, f)
     tuiles_masques(tuiles)                       # v0.45 : la Cité des Masques
     tuiles_livres(tuiles)                        # v0.46 : la Grande Bibliothèque
+    tuiles_mine(tuiles)                          # v0.47 : Profonde-Veine
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

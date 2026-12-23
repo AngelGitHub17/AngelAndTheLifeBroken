@@ -41,6 +41,7 @@
 - **v0.44** : l'ouverture, Angel jouable, et le **monde 1, les Moissons d'Or** (30 cartes, `conception/moisson.md`).
 - **v0.45** : le **monde 2, la Cité des Masques** (30 cartes, `conception/masques.md`) ; musiques et bruitages (`conception/musiques.md`).
 - **v0.46** : le **monde 3, la Grande Bibliothèque** (30 cartes, `conception/livres.md`) ; toutes les musiques refaites avec de vrais instruments.
+- **v0.47** : le **monde 4, Profonde-Veine** (30 cartes, `conception/mine.md`) et la **mort de Xavier** ; Kaël marche en tête ; thème d'Angel.
 
 ## L'arrivée de Karia (proposée par Claude, VALIDÉE par DidiKaria le 22/12/2026)
 - **Avant** : ses frères parlent un peu de lui (ouverture, auberge de Mirevelle, deux souvenirs). Angel n'a pas osé lui écrire : il est en plein procès et ne sait ni que Nox s'est évadé, ni qu'Angel est mort puis revenu.

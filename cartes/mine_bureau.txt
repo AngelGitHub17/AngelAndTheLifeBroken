@@ -1,0 +1,32 @@
+# Chapitre 4 — Monde 4 — Le Bureau du puits : 4. Le Bureau du puits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Bureau du puits ; 12 ; 15
+# sculptée (outils/sculpter.py) : (forme gardée) ; quinconce, éboulis
+lieu: Profonde-Veine — Le Bureau du puits
+theme mine
+teinte 97 100 100
+ambiance poussiere
+au_chargement mi_bureau_ev
+entree lampisterie 12 14 haut
+sortie 11 15 mine_lampisterie bureau
+sortie 12 15 mine_lampisterie bureau
+pnj hourque P_HABITANTE 12 6 bas evenement mi_hourque_ev
+panneau 16 6 mi_plan
+
+== grille
+########################
+########################
+######m}mmmWm###########
+######mmmmmmWmm#########
+#####mWmmmmmmmrmmmr#####
+#####mmmmmmmmmmmmmmr}###
+#####rmrmrmmmmmm}mrmWm##
+####mmmmmmmmmmmmmmrmmm##
+###rmrmrmrmrmrmWlmrmmmm#
+###mmmmmmmmmmmmmmmWmmrm#
+###WmrmrmrmrrrmmmWm}mrm#
+###}mmWmmmmmmmmrmmmmmmm#
+#####mmmmmmmmmWmmmrmm###
+######}mmmmmmm##########
+########mmmmm###########
+###########mm###########

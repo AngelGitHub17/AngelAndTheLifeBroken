@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 4 — L'Atelier des wagonnets : 15. L'Atelier des wagonnets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: L'Atelier des wagonnets ; 13 ; 17
+# sculptée (outils/sculpter.py) : galerie ; amphithéâtre, portique
+lieu: Profonde-Veine — L'Atelier des wagonnets
+theme mine
+teinte 100 91 93
+ambiance poussiere
+au_chargement mi_atelier_ev
+entree fonderie 1 9 droite
+sortie 0 8 mine_fonderie atelier_wagons
+sortie 0 9 mine_fonderie atelier_wagons
+si_pas mi_wagon_vaincu rencontre 15 8 mi_locomotive mi_apres_loco
+coffre mi_c_atelier 20 11 mi_coffre Casse-croûte du mineur
+
+== grille
+##########################
+#mmmmmmmmmmmmmmmmmmWmmmmm#
+#mmmmmm###mmmmmmm##mmmmmm#
+#mmmrmr#}mrmmmmmm}##mmmlm#
+#mmrmmmmmmmrmmmmmm}#mmmmm#
+#mrmrrrmrrrmrrmmrmmmmmmmm#
+###rmrr############GmmmGm#
+###mmrm###mmmmmmm##mmmmmm#
+mmmmmmmmmmmmmmmmm##mmmmmm#
+mmmmmmmGmmmmmmmmm##lmmmlm#
+###mmmm###mmmmmm###mmmmmm#
+###mmmm############mcmmmm#
+#mmmmmm############mmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#lmmm}mmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#WWmmmmmmmmmmmmmmmmmmmmmm#
+##########################

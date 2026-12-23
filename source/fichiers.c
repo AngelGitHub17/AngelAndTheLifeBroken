@@ -15,6 +15,9 @@
 static int etat;   // 0 : pas encore essayé, 1 : monté, -1 : échec
 static int nb_vus, nb_nds;
 static char diag[96];
+// v0.47 : le fichier .nds trouvé par la recherche (vide si le lanceur a donné argv)
+static char chemin[512];
+const char *fichiers_chemin_jeu(void) { return chemin; }
 const char *fichiers_diagnostic(void) { return diag; }
 
 // Certains lanceurs de linkers R4 ne donnent pas le chemin du jeu (argv). On
@@ -102,7 +105,6 @@ bool fichiers_init(void)
             etat = -1;
         }
         if (etat < 0) {
-            static char chemin[512];
             int vus = 0;
             bool fat = fatInitDefault();
             const char *racines[] = { "sd:/", "fat:/" };
@@ -118,6 +120,7 @@ bool fichiers_init(void)
                 if (chercher(chemin, sizeof(chemin), 4, &vus))
                     etat = 1;
             }
+            if (etat < 0) chemin[0] = 0;
             nb_vus = vus;
             snprintf(diag, sizeof(diag), "fat:%d sd:%d fat:/%d · %d entrées · %d .nds · %d autre(s) version(s)",
                      fat, ouvert[0], ouvert[1], nb_vus, nb_nds, anciennes);

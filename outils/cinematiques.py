@@ -3387,6 +3387,188 @@ CINEMATIQUES += [
 ]
 
 
+def roche_bloc(t, x, y, r, rnd, c=(84, 88, 112), contour=(26, 26, 40)):
+    """Un gros rocher à facettes."""
+    n = 9; P = [(x + r * rnd.uniform(.82, 1.08) * math.cos(k * 2 * math.pi / n), y + r * rnd.uniform(.72, .95) * math.sin(k * 2 * math.pi / n)) for k in range(n)]
+    t.forme(P, c, contour=contour, ep=max(.6, r * .05))
+    q = (x + r * rnd.uniform(-.15, .2), y + r * rnd.uniform(-.2, .1))
+    for k in range(n):
+        a, b = P[k], P[(k + 1) % n]; m = (a[1] + b[1]) / 2 - y
+        t.forme([a, b, q], tuple(int(max(0, min(255, v * (1.24 if m < -r * .3 else .72 if m > r * .3 else 1)))) for v in c), contour=None, opacite=.75)
+
+
+def ville_mine(sc, allumees):
+    """Profonde-Veine dans sa grande caverne ; allumees : la ville entière éclairée, le soir de la veillée."""
+    t = sc.t; rnd = random.Random(471)
+    degrade(sc, (20, 22, 44) if not allumees else (44, 34, 54), (52, 56, 92) if not allumees else (120, 78, 66))
+    if allumees: t.lueur(ellipse_pts(128, 150, 90, 60, 30), (120, 70, 24), 40, .8)
+    # les parois
+    for s in (-1, 1):
+        bord = [(128 + s * v, y) for v, y in ((62, -6), (70, 20), (58, 44), (76, 70), (68, 100), (84, 128), (74, 160), (88, 198))]
+        t.forme(bord + [(128 + s * 150, 198), (128 + s * 150, -6)], (46, 48, 72) if not allumees else (70, 56, 66), contour=(18, 18, 32), ep=1.2)
+        for k in range(26):
+            x, y = 128 + s * rnd.uniform(86, 134), rnd.uniform(4, 188); w = rnd.uniform(6, 16)
+            t.forme([(x - w, y), (x - w * .3, y - 4), (x + w, y - 1), (x + w * .4, y + 4)], (62, 66, 94) if not allumees else (94, 72, 76), contour=None, opacite=.6)
+    t.forme([(-6, -6), (262, -6), (262, 12), (206, 24), (176, 14), (150, 30), (128, 18), (104, 32), (78, 16), (46, 26), (-6, 12)], (32, 32, 52) if not allumees else (52, 40, 52), contour=(16, 16, 28), ep=1)
+    # la veine d'or
+    t.trait([(204, 30), (212, 52), (204, 74), (218, 96), (210, 120)], (236, 190, 90), 1.8); t.trait([(212, 52), (224, 60)], (236, 190, 90), 1)
+    lum = []
+
+    def maison(x, y, w, h, toit):
+        t.forme([(x, y), (x, y - h), (x + w, y - h), (x + w, y)], (112, 82, 62), contour=(34, 22, 26), ep=.8)
+        t.forme([(x - 2, y - h), (x + w / 2, y - h - h * .5), (x + w + 2, y - h)], toit, contour=(34, 22, 26), ep=.8)
+        for j in range(int(h // 9)):
+            for i in range(int(w // 8)):
+                on = allumees or rnd.random() < .55
+                b = [(x + 3 + i * 8, y - h + 3 + j * 9), (x + 7 + i * 8, y - h + 3 + j * 9), (x + 7 + i * 8, y - h + 8 + j * 9), (x + 3 + i * 8, y - h + 8 + j * 9)]
+                t.forme(b, (255, 214, 120) if on else (50, 44, 60), contour=(34, 22, 26), ep=.4)
+                if on: lum.append(((x + 5 + i * 8), y - h + 5.5 + j * 9))
+        t.forme([(x - 3, y), (x + w + 3, y), (x + w, y + 3), (x, y + 3)], (84, 58, 42), contour=(34, 22, 26), ep=.6)
+        for q in (x + 2, x + w - 2): t.trait([(q, y + 3), (q, y + 12)], (84, 58, 42), 1.4)
+    T = ((150, 62, 58), (70, 96, 140), (86, 122, 90), (170, 120, 64))
+    for k, (x, y, w, h) in enumerate(((8, 66, 26, 20), (36, 92, 24, 28), (4, 122, 30, 26), (30, 158, 34, 30), (222, 62, 24, 22), (196, 96, 26, 26), (218, 132, 30, 28), (192, 170, 34, 30))): maison(x, y, w, h, T[k % 4])
+    # les ponts
+    for (x0, y0, x1, y1) in ((62, 94, 196, 98), (66, 132, 218, 136), (36, 68, 222, 64)):
+        P = [(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + 10 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 24)]
+        t.trait(P, (52, 34, 30), 3.4); t.trait([(x, y - 1) for x, y in P], (142, 98, 62), 1.8); t.trait([(x, y - 7) for x, y in P], (112, 78, 54), .8)
+        for q in P[1:-1:2]: t.trait([q, (q[0], q[1] - 7)], (112, 78, 54), .7)
+        for q in P[2:-2:4]: lum.append((q[0], q[1] - 9))
+    for _ in range(26 if not allumees else 80): lum.append((128 + rnd.choice((-1, 1)) * rnd.uniform(64, 126), rnd.uniform(14, 186)))
+    if allumees:
+        for _ in range(40): lum.append((rnd.uniform(70, 186), rnd.uniform(30, 190)))
+    for (x, y) in lum:
+        r = rnd.uniform(.9, 1.5); b = ellipse_pts(x, y, r, r, 10); t.lueur(b, (150, 92, 30), 5 if allumees else 4, 1); sc.marquer_lueur(t.forme(b, (255, 236, 170), contour=None))
+    return rnd
+
+
+def mine_vue():
+    """Chapitre 4, monde 4 : Profonde-Veine, vue de l'ascenseur (idée de DidiKaria ; dessin : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t
+    ville_mine(sc, False)
+    for x in (118, 138): t.trait([(x, -4), (x, 150)], (36, 30, 40), 1.2)
+    t.forme([(110, 150), (146, 150), (146, 186), (110, 186)], (70, 50, 42), contour=(24, 16, 22), ep=1.2)                      # l'ascenseur, et ses dix passagers
+    t.forme([(106, 144), (150, 144), (146, 150), (110, 150)], (150, 104, 62), contour=(24, 16, 22), ep=1)
+    C = ((226, 206, 170), (70, 90, 170), (230, 130, 60), (40, 40, 60), (236, 140, 180), (200, 200, 214), (60, 160, 180), (200, 60, 80), (120, 80, 50), (150, 110, 200))
+    for k in range(10):
+        x = 112.5 + k * 3.5; h = 15 if k == 4 else 11 + k % 3
+        c = C[0] if k == 4 else C[k if k else 4]
+        t.forme([(x - 1.8, 184), (x - 1.4, 184 - h), (x + 1.4, 184 - h), (x + 1.8, 184)], (30, 32, 60) if k != 4 else (226, 220, 206), contour=(16, 12, 24), ep=.4)
+        t.forme(ellipse_pts(x, 184 - h - 1.6, 1.7, 2, 12), c, contour=(16, 12, 24), ep=.4)
+    for x in (110, 146): t.trait([(x, 150), (x, 186)], (180, 130, 76), 1.4)
+    t.trait([(110, 174), (146, 174)], (180, 130, 76), 1)
+    vignette(t, .45)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def capsule(t, a, b, r, c, contour=(40, 30, 50), ep=.9):
+    ang = math.atan2(b[1] - a[1], b[0] - a[0]); P = [(b[0] + r * math.cos(ang + v), b[1] + r * math.sin(ang + v)) for v in np.linspace(-math.pi / 2, math.pi / 2, 10)]
+    P += [(a[0] + r * math.cos(ang + v), a[1] + r * math.sin(ang + v)) for v in np.linspace(math.pi / 2, 3 * math.pi / 2, 10)]
+    t.forme(P, c, contour=contour, ep=ep)
+
+
+def mine_nox():
+    """Nox referme la main sur le poignet de Xavier : le fil du pacte s'éteint (événement : DidiKaria)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(12)
+    degrade(sc, (10, 6, 20), (34, 18, 52))
+    for _ in range(30):
+        x, y = rnd.uniform(-10, 266), rnd.uniform(-10, 200); t.forme(meche(x, y, x + rnd.uniform(-60, 60), y + rnd.uniform(-50, 50), rnd.uniform(5, 12), rnd.uniform(-9, 9)), (6, 2, 12), contour=None, opacite=.6)
+    buste(t, "Nox", "neutre", 62, 128)
+    t.forme([(0, 0), (256, 0), (256, H), (0, H)], (12, 6, 24), contour=None, opacite=.34)
+    # l'avant-bras de Xavier, qui vient de la droite
+    t.forme([(262, 84), (212, 94), (212, 145), (262, 158)], (238, 232, 220), contour=(60, 50, 60), ep=1.2)
+    t.forme([(262, 128), (212, 128), (212, 145), (262, 158)], (204, 196, 192), contour=None)
+    t.forme([(222, 92), (208, 94), (208, 144), (222, 148)], (224, 178, 84), contour=(96, 62, 30), ep=1)
+    t.forme([(209, 100), (160, 106), (146, 110), (146, 130), (160, 134), (209, 139)], (244, 212, 188), contour=(92, 56, 52), ep=1.1)
+    t.forme([(209, 127), (160, 125), (146, 124), (146, 130), (160, 134), (209, 139)], (222, 178, 156), contour=None)
+    for k, y in enumerate((106, 113, 120, 127)): capsule(t, (146, y + 1), (116 + (k == 3) * 6 + (k == 0) * 3, y + 2 + k), 4.1, (244, 212, 188), (92, 56, 52))
+    capsule(t, (152, 108), (134, 96), 4.4, (244, 212, 188), (92, 56, 52))
+    # le fil du pacte : doré, il s'éteint là où la main le touche
+    for k in range(3):
+        P = [(191 + k * 6 + 2.4 * math.cos(a), 119.5 + 20 * math.sin(a)) for a in np.linspace(-1.5, 1.5, 24)]
+        t.lueur(ellipse_pts(192 + k * 6, 119, 2, 18, 16), (120, 78, 16), 5, .5); t.trait(P, (196, 130, 40), 2.6); t.trait(P, (255, 226, 130), 1.3)
+    for (x, y) in ((192, 86), (198, 76), (204, 82), (211, 66), (194, 60)): sc.marquer_lueur(t.forme(ellipse_pts(x, y, 1.3, 1.3, 8), (255, 226, 150), contour=None))
+    t.lueur(ellipse_pts(168, 128, 30, 34, 30), (92, 36, 150), 14, .8)
+    # la main de Nox, très pâle
+    t.forme([(150, 200), (142, 168), (150, 148), (184, 144), (192, 164), (190, 200)], (20, 14, 30), contour=(110, 60, 170), ep=1.2)
+    t.forme([(150, 152), (148, 132), (184, 130), (186, 150)], (226, 220, 236), contour=(70, 50, 96), ep=1.1)
+    for k, x in enumerate((152, 161, 170, 179)): capsule(t, (x, 136), (x + 1.5, 103 + abs(k - 1.4) * 2.2), 4.5, (234, 228, 244), (70, 50, 96))
+    for k, x in enumerate((152, 161, 170, 179)): t.forme(ellipse_pts(x + 1.4, 101 + abs(k - 1.4) * 2.2, 2.3, 2.8, 12), (196, 180, 222), contour=(70, 50, 96), ep=.6)
+    vignette(t, .55)
+    return sc, dict(pan=0, particules=PART_OMBRES, pulse=1)
+
+
+def aile_ange(t, sx, bx, by, k=1.0):
+    """Une grande aile blanche, ouverte ; sx = -1 à gauche, 1 à droite."""
+    P = lambda x, y: (bx + sx * x * k, by + y * k)      # noqa: E731
+    for j in range(11):                                 # les grandes plumes, de l'extérieur vers le dos
+        u = j / 10; a0 = P(96 - 78 * u, -46 + 20 * u * u); a1 = P(116 - 84 * u, 26 + 34 * u - 26 * u * u)
+        t.forme(meche(*a0, *a1, 15 * k, sx * 5), (232, 234, 246) if j % 2 else (246, 246, 252), contour=(120, 122, 156), ep=.7)
+    for j in range(9):
+        u = j / 8; a0 = P(90 - 74 * u, -48 + 18 * u * u); a1 = P(98 - 72 * u, -6 + 22 * u)
+        t.forme(meche(*a0, *a1, 12 * k, sx * 3), (255, 255, 255) if j % 2 else (242, 242, 250), contour=(140, 142, 174), ep=.6)
+    t.forme(lisse_ouvert([P(0, 4), P(20, -34), P(60, -58), P(100, -52)], 8) + lisse_ouvert([P(104, -42), P(62, -44), P(28, -20), P(8, 14)], 8), (255, 255, 255), contour=(120, 122, 156), ep=1)
+
+
+def mine_ailes():
+    """Xavier porte la montagne, le temps que tous sortent (événement : DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(5)
+    degrade(sc, (28, 26, 44), (150, 104, 76))
+    t.lueur(ellipse_pts(128, 170, 90, 50, 30), (150, 96, 40), 40, .9)
+    for s in (-1, 1): aile_ange(t, s, 128 + s * 14, 104, 1.08)
+    # le plafond, posé sur ses ailes et ses épaules
+    for k in range(60): roche_bloc(t, rnd.uniform(-8, 264), rnd.uniform(-10, 24), rnd.uniform(10, 20), rnd, (70, 72, 96))
+    for k in range(15): roche_bloc(t, k * 18.5 - 2, 36 + 7 * math.sin(k * 1.9) - 9 * math.exp(-((k - 7) / 2.4) ** 2), rnd.uniform(11, 15), rnd, (90, 92, 118))
+    buste(t, "Xavier", "sourire", 128, 136)
+    for (x, y, r) in ((22, 178, 17), (4, 186, 14), (46, 190, 10), (236, 176, 18), (252, 190, 13), (212, 190, 11)): roche_bloc(t, x, y, r, rnd, (84, 80, 100))
+    for _ in range(18):
+        x, y = rnd.uniform(8, 248), rnd.uniform(50, 150); t.forme(ellipse_pts(x, y, rnd.uniform(.6, 1.6), rnd.uniform(.6, 1.4), 7), (150, 146, 164), contour=None, opacite=.8)
+    b = ellipse_pts(128, 60, 30, 5, 30); t.lueur(b, (150, 110, 50), 10, .7)
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def mine_silence():
+    """La roche, et une plume. Rien d'autre."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(8)
+    degrade(sc, (12, 12, 22), (26, 26, 42))
+    for k in range(90): roche_bloc(t, rnd.uniform(-10, 266), rnd.uniform(-6, 150), rnd.uniform(14, 26), rnd, (34, 36, 52), (12, 12, 22))
+    for k in range(14): roche_bloc(t, k * 20 - 2, 158 + rnd.uniform(-8, 6), rnd.uniform(14, 22), rnd, (46, 48, 68), (14, 14, 26))
+    t.forme([(-4, 170), (260, 170), (260, 200), (-4, 200)], (30, 28, 42), contour=None)
+    t.lueur(ellipse_pts(128, 176, 46, 12, 30), (90, 84, 110), 22, .8)
+    A = lisse_ouvert([(98, 183), (112, 170), (136, 164), (160, 168)], 8); B = lisse_ouvert([(160, 168), (140, 178), (118, 184), (98, 183)], 8)
+    t.forme(A + B, (250, 250, 255), contour=(130, 132, 164), ep=.8); t.trait_effile(lisse_ouvert([(90, 186), (120, 177), (158, 168)], 8), (170, 172, 200), 1.3, .4)
+    for (x, y) in ((116, 177), (128, 173.5), (140, 171)): t.trait([(x, y), (x + 7, y - 5)], (196, 198, 220), .5); t.trait([(x, y), (x + 8, y + 3)], (196, 198, 220), .5)
+    vignette(t, .7)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def mine_veillee():
+    """Toute la ville allume sa lampe, pour qu'il voie que c'est par ici (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t
+    ville_mine(sc, True)
+    # au premier plan, une lampe, sur son crochet
+    t.trait([(128, 70), (128, 84)], (40, 28, 32), 2)
+    t.forme([(112, 98), (144, 98), (148, 150), (108, 150)], (70, 44, 34), contour=(30, 18, 22), ep=1.4)
+    v = [(115, 102), (141, 102), (144, 146), (112, 146)]; t.forme(v, (255, 220, 140), contour=(120, 74, 30), ep=1)
+    t.lueur(v, (170, 106, 30), 26, 1.2)
+    f = lisse_ouvert([(128, 108), (137, 126), (128, 142)], 8) + lisse_ouvert([(128, 142), (119, 126), (128, 108)], 8); sc.marquer_lueur(t.forme(f, (255, 252, 226), contour=(255, 180, 70), ep=1.4))
+    t.forme([(108, 98), (118, 84), (138, 84), (148, 98)], (214, 158, 74), contour=(90, 54, 26), ep=1.2); t.forme([(104, 150), (152, 150), (148, 162), (108, 162)], (214, 158, 74), contour=(90, 54, 26), ep=1.2)
+    for x in (112, 144): t.trait([(x + (2 if x < 128 else -2), 98), (x - (3 if x < 128 else -3), 150)], (150, 100, 48), 1.6)
+    t.trait(ellipse_pts(128, 78, 7, 7, 20), (214, 158, 74), 1.6)
+    d = ImageDraw.Draw(t.img); d.text((128 * t.k, 156 * t.k), "XAVIER", fill=(84, 46, 22), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", int(8 * t.k)), anchor="mm")
+    vignette(t, .35)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("mine_vue", mine_vue, "Chapitre 4, monde 4 : Profonde-Veine (PROPOSITION)"),
+    ("mine_nox", mine_nox, "Chapitre 4, monde 4 : le pacte s'éteint (événement : DidiKaria)"),
+    ("mine_ailes", mine_ailes, "Chapitre 4, monde 4 : Xavier porte la montagne (événement : DidiKaria)"),
+    ("mine_silence", mine_silence, "Chapitre 4, monde 4 : la plume (PROPOSITION)"),
+    ("mine_veillee", mine_veillee, "Chapitre 4, monde 4 : la veillée des lampes (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

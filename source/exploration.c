@@ -90,6 +90,7 @@ static int cam_x, cam_y;
 static int secousse;
 static int banniere;     // durée restante du nom de lieu affiché en haut
 static bool demande_titre;
+static bool sauver_a_l_arrivee;           // v0.47
 
 // ===========================================================================
 // Déplacement automatique au stylet
@@ -188,6 +189,42 @@ static char case_de(int x, int y)
 {
     if (x < 0 || y < 0 || x >= carte.w || y >= carte.h) return '#';
     return carte.grille[y][x];
+}
+
+// --- v0.47 : les rails de Profonde-Veine ------------------------------------------------------------
+static unsigned rail_etats;                  // un bit par aiguillage
+static struct { int x, y; bool roule; Direction dir; int pas; } wagon;
+static const s8 RAIL_D[4][2] = { [BAS] = { 0, 1 }, [HAUT] = { 0, -1 }, [GAUCHE] = { -1, 0 }, [DROITE] = { 1, 0 } };
+static bool rail_vers(int x, int y, Direction d) { return case_de(x + RAIL_D[d][0], y + RAIL_D[d][1]) == 'T'; }
+static Direction rail_oppose(Direction d) { return d == BAS ? HAUT : d == HAUT ? BAS : d == GAUCHE ? DROITE : GAUCHE; }
+
+static int aiguillage_en(int x, int y)
+{
+    for (int k = 0; k < carte.nb_aiguillages; k++) if (carte.aiguillages[k].x == x && carte.aiguillages[k].y == y) return k;
+    return -1;
+}
+
+// Les deux côtés reliés d'une case de rails (un seul : bout de voie)
+static int rail_cotes(int x, int y, Direction out[2])
+{
+    int k = aiguillage_en(x, y), n = 0;
+    if (k >= 0) { out[0] = carte.aiguillages[k].tronc; out[1] = carte.aiguillages[k].d[rail_etats >> k & 1]; return 2; }
+    for (int d = 0; d < 4 && n < 2; d++) if (rail_vers(x, y, (Direction)d)) out[n++] = (Direction)d;
+    return n;
+}
+
+static int rail_tuile(int x, int y)
+{
+    Direction c[2] = { BAS, BAS };
+    int n = rail_cotes(x, y, c);
+    if (n < 2) return c[0] == HAUT ? T_MI_BUTOIR_H : c[0] == GAUCHE ? T_MI_BUTOIR_G : c[0] == DROITE ? T_MI_BUTOIR_D : T_MI_BUTOIR_B;
+    unsigned m = 1u << c[0] | 1u << c[1];
+    if (m == (1u << HAUT | 1u << BAS)) return T_MI_RAIL_HB;
+    if (m == (1u << GAUCHE | 1u << DROITE)) return T_MI_RAIL_GD;
+    if (m == (1u << HAUT | 1u << GAUCHE)) return T_MI_RAIL_HG;
+    if (m == (1u << HAUT | 1u << DROITE)) return T_MI_RAIL_HD;
+    if (m == (1u << BAS | 1u << GAUCHE)) return T_MI_RAIL_BG;
+    return T_MI_RAIL_BD;
 }
 
 // v0.37 : un pont « = » se dessine selon ses voisins : horizontal, vertical, ou large (plusieurs
@@ -297,7 +334,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -341,6 +378,43 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_MINE) {          // v0.47 : Profonde-Veine (chapitre 4, monde 4)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case 'T': return rail_tuile(x, y);
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=' && h != 'T') return T_MI_BORD;
+            return variante(x, y, 7) ? T_MI_VIDE_1 : T_MI_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_MI_SOL_1 : T_MI_SOL_2;
+        case '.': case 'f': return dalle ? T_MI_GRAVIER_M : T_MI_GRAVIER;
+        case ':': return T_MI_PLANCHES;
+        case '=': return pont_tuile(x, y, T_MI_PONT, T_MI_PONT_V, T_MI_PONT_LH, T_MI_PONT_LV);
+        case 'm': return T_MI_TERRE;
+        case 'A': return dalle ? T_MI_CRISTAL_M : T_MI_CRISTAL;
+        case 'a': return dalle ? T_MI_ROCHE_M : T_MI_ROCHE;
+        case 'r': return dalle ? T_MI_TONNEAU_M : T_MI_TONNEAU;
+        case 'l': return dalle ? T_MI_LAMPE_M : T_MI_LAMPE;
+        case '{': return dalle ? T_MI_GRANDE_LAMPE_M : T_MI_GRANDE_LAMPE;
+        case '}': return dalle ? T_MI_ETABLI_M : T_MI_ETABLI;
+        case '^': return dalle ? T_MI_GRANDE_LAMPE_ON_M : T_MI_GRANDE_LAMPE_ON;
+        case 'n': return dalle ? T_MI_CANARI_M : T_MI_CANARI;
+        case 'G': case 'p': return dalle ? T_MI_ETAI_M : T_MI_ETAI;
+        case 'W': return dalle ? T_MI_MINERAI_M : T_MI_MINERAI;
+        case 'Z': return dalle ? T_MI_WAGONNET_M : T_MI_WAGONNET;
+        case 'z': return dalle ? T_MI_CHAMPI_M : T_MI_CHAMPI;
+        case 'v': return dalle ? T_MI_VIOLET_M : T_MI_VIOLET;
+        case '<': return dalle ? T_MI_PANNEAU_M : T_MI_PANNEAU;
+        case 'u': return T_MI_LEVIER_1_M;
+        case 'o': return T_MI_LEVIER_2_M;
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_MI_MUR_DESSUS;
+            return x % 5 == 2 ? T_MI_MUR_2 : variante(x, y, 6) ? T_MI_MUR_1 : T_MI_MUR_3;
+        }
+        }
+    }
     if (carte.theme == THEME_LIVRES) {        // v0.46 : la Grande Bibliothèque (chapitre 4, monde 3)
         if (x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && faisceau[y][x] && strchr(",.f:m", c)) return T_BI_REGARD;
         bool dalle = sur_dalle(x, y);
@@ -1420,7 +1494,8 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_LIVRES && (ch == '~' || ch == '#')) c = ch == '~' ? COUL(40, 26, 66) : COUL(110, 70, 40);   // v0.46
+    if (carte.theme == THEME_MINE && strchr("~#Tuo", ch) && ch) c = ch == '~' ? COUL(14, 12, 28) : ch == '#' ? COUL(56, 58, 76) : ch == 'T' ? COUL(190, 150, 90) : COUL(240, 90, 70);   // v0.47
+    else if (carte.theme == THEME_LIVRES && (ch == '~' || ch == '#')) c = ch == '~' ? COUL(40, 26, 66) : COUL(110, 70, 40);   // v0.46
     else if (carte.theme == THEME_LIVRES && faisceau[y][x]) c = COUL(255, 220, 110);
     else if (carte.theme == THEME_LIVRES && ch == 'u') c = COUL(236, 70, 70);
     else if (carte.theme == THEME_MASQUES && ch == '~') c = COUL(24, 40, 90);                       // v0.45 : les canaux
@@ -2095,6 +2170,10 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (carte.theme == THEME_MINE) {   // v0.47 : la ville s'éclaire avec chaque grande lampe
+        int n = drapeau("mi_lampe_1") + drapeau("mi_lampe_2") + drapeau("mi_lampe_3");
+        if (drapeau("xavier_mort")) lumiere_carte(176, 182, 214);
+        else lumiere_carte(190 + n * 20, 186 + n * 17, 214);
     } else if (carte.theme == THEME_LIVRES && carte.exterieur) {
         if (drapeau("li_fini")) lumiere_carte(256, 244, 220);
         else lumiere_carte(222, 206, 236);                          // v0.46 : une lumière de fin de soirée
@@ -2246,7 +2325,7 @@ static void dessiner_sprites(void)
     emp++;
 
     for (int k = 0; k < nb_groupe; k++) {
-        if (suiveurs_caches) { sprite_cacher(10 + emp); emp++; continue; }
+        if (suiveurs_caches || wagon.roule) { sprite_cacher(10 + emp); emp++; continue; }
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
         perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
@@ -2271,6 +2350,10 @@ static void dessiner_sprites(void)
     if (masque_porte && !chef_cache && joueur.dir != HAUT) {
         int dx = joueur.dir == GAUCHE ? -1 : joueur.dir == DROITE ? 1 : 0, haut = chef == P_XAVIER ? 46 : 39;
         sprite16_devant(8, joueur.px + dx - cam_x, joueur.py + 15 - haut - cam_y, S16_MASQUE + (masque_porte - 1) * 2 + (joueur.dir != BAS), joueur.dir == GAUCHE);
+    } else if (carte.nb_quais) {             // v0.47 : le wagonnet, devant celui qui est dedans
+        bool cote = wagon.dir == GAUCHE || wagon.dir == DROITE;
+        int k = wagon.roule ? wagon.pas : 0;
+        sprite16_devant(8, wagon.x * 16 + RAIL_D[wagon.dir][0] * k - cam_x, wagon.y * 16 + RAIL_D[wagon.dir][1] * k + 2 - (wagon.roule && k % 8 < 4) - cam_y, S16_WAGON + cote, false);
     } else sprite_cacher(8);
 
     // v0.42 : les souvenirs, une étoile qui flotte (sprites 0 et 1)
@@ -2349,6 +2432,18 @@ static void cachette_nouvelle_session(void)
     nb_indices_vus = 0;
 }
 
+// v0.47 : le wagonnet attend au bout de voie le plus proche du groupe
+static void wagon_placer(void)
+{
+    rail_etats = 0;                                    // v0.47 : le wagonnet attend au bout de voie le plus proche
+    wagon.roule = false;
+    wagon.dir = BAS;
+    for (int i = 0, mieux = 9999; i < carte.nb_quais; i++) {
+        int e = abs(carte.quais[i].x - joueur.gx) + abs(carte.quais[i].y - joueur.gy);
+        if (e < mieux) { mieux = e; wagon.x = carte.quais[i].x; wagon.y = carte.quais[i].y; }
+    }
+}
+
 static void charger_carte(const char *nom, const char *entree)
 {
     if (!carte_charger(&carte, nom)) {
@@ -2389,6 +2484,7 @@ static void charger_carte(const char *nom, const char *entree)
         pnj[i].a_parcourir = 0;
         pnj[i].visible = carte.pnj[i].visible;
     }
+    wagon_placer();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -2566,8 +2662,66 @@ static void traverser_portail(ObjetCarte *o)
     exploration_reprendre();
 }
 
+// v0.47 : monter dans le wagonnet, le laisser rouler jusqu'au bout de la voie, descendre
+static bool wagon_monter(int x, int y)
+{
+    Direction c[2];
+    if (!carte.nb_quais || wagon.roule || x != wagon.x || y != wagon.y) return false;
+    if (rail_cotes(x, y, c) < 1) return false;
+    wagon.dir = c[0]; wagon.pas = 0; wagon.roule = true;
+    chemin.actif = false;
+    joueur.gx = x; joueur.gy = y; joueur.px = x * 16; joueur.py = y * 16; joueur.dir = wagon.dir;
+    SON(PORTE);
+    return true;
+}
+
+static bool levier_tirer(int x, int y)
+{
+    for (int k = 0; k < carte.nb_leviers; k++) {
+        if (carte.leviers[k].x != x || carte.leviers[k].y != y) continue;
+        rail_etats ^= carte.leviers[k].masque;
+        changer_case(x, y, case_de(x, y) == 'u' ? 'o' : 'u');
+        for (int i = 0; i < carte.nb_aiguillages; i++)
+            if (carte.leviers[k].masque >> i & 1) changer_case(carte.aiguillages[i].x, carte.aiguillages[i].y, 'T');
+        SON(CLIC);
+        toast(__builtin_popcount(carte.leviers[k].masque) > 1 ? "Deux aiguillages ont bougé" : "Un aiguillage a bougé");
+        return true;
+    }
+    return false;
+}
+
+static bool wagon_maj(void)
+{
+    if (!wagon.roule) return false;
+    wagon.pas += 4;
+    joueur.px = wagon.x * 16 + RAIL_D[wagon.dir][0] * wagon.pas;
+    joueur.py = wagon.y * 16 + RAIL_D[wagon.dir][1] * wagon.pas - 3;
+    if (anim % 9 == 0) SON(RAIL);
+    if (wagon.pas < 16) return true;
+    wagon.pas = 0;
+    wagon.x += RAIL_D[wagon.dir][0]; wagon.y += RAIL_D[wagon.dir][1];
+    Direction venu = rail_oppose(wagon.dir), c[2];
+    int k = aiguillage_en(wagon.x, wagon.y), n = rail_cotes(wagon.x, wagon.y, c);
+    if (k >= 0 && venu != carte.aiguillages[k].tronc) { wagon.dir = joueur.dir = carte.aiguillages[k].tronc; return true; }   // d'une branche, on rejoint toujours le tronc
+    if (n == 2) { wagon.dir = joueur.dir = c[0] == venu ? c[1] : c[0]; return true; }
+    wagon.roule = false;                               // bout de voie : tout le monde descend
+    for (int d = 0; d < 4; d++) {
+        int x = wagon.x + RAIL_D[d][0], y = wagon.y + RAIL_D[d][1];
+        if (bloquant(x, y)) continue;
+        joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;
+        break;
+    }
+    joueur.px = joueur.gx * 16; joueur.py = joueur.gy * 16;
+    joueur.pas = 0; joueur.a_parcourir = 0;
+    historique_remplir();
+    SON(PORTE);
+    dessiner_panneau();
+    return true;
+}
+
 static bool utiliser_objet(int x, int y)
 {
+    if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -3090,7 +3244,8 @@ static void toucher_mini_carte(int tx, int ty)
     char cc = case_de(cx, cy);
     bool interactif = objet_en(cx, cy) || cc == 'S' || cc == 'c'
                       || ((carte.theme == THEME_REFLETS || carte.theme == THEME_ORAGES || carte.theme == THEME_LABO || carte.theme == THEME_VERRE) && (cc == '/' || cc == '\\'))
-                      || (rochers_actifs() && cc == '0');
+                      || (rochers_actifs() && cc == '0')
+                      || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)));   // v0.47
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
     else if (rencontre_en(cx, cy) >= 0)
         chemin.but = BUT_COMBAT;
@@ -3326,7 +3481,7 @@ static void script_maj(void)
             masque_mettre(atoi(m[1]));
             dessiner_sprites();
         } else if (!strcmp(c, "musique")) {           // musique NOM | musique lieu (v0.45)
-            if (!strcmp(m[1], "lieu")) musique_retour_lieu(); else musique(musique_par_nom(m[1]));
+            if (!strcmp(m[1], "lieu")) musique_retour_lieu(); else if (!strcmp(m[1], "rien")) musique(-1); else musique(musique_par_nom(m[1]));
         } else if (!strcmp(c, "flash")) {
             SON(ECLAIR);
             script.flash = 30;
@@ -3351,6 +3506,20 @@ static void script_maj(void)
                     nb_groupe--;
                     break;
                 }
+            dessiner_panneau();
+        } else if (!strcmp(c, "chef")) {               // chef PERSONNAGE : il passe en tête ; l'ancien chef quitte le groupe (v0.47)
+            int p = carte_perso_par_nom(m[1]);
+            if (p >= 0 && chef != (Personnage)p) {
+                int j = 0;
+                for (int k = 0; k < nb_groupe; k++) if (groupe[k] != (Personnage)p) groupe[j++] = groupe[k];
+                nb_groupe = j;
+                int e = 0;
+                for (int k = 0; k < nb_equipe_combat; k++) if (equipe_combat[k] != chef) equipe_combat[e++] = equipe_combat[k];
+                nb_equipe_combat = e;
+                chef = (Personnage)p;
+                groupe_niveler();
+                historique_remplir();
+            }
             dessiner_panneau();
         } else if (!strcmp(c, "groupe_vider")) {      // Xavier seul (début du prologue)
             nb_groupe = 0;
@@ -3386,7 +3555,10 @@ static void script_maj(void)
             toast(msg);
             SON(OBJET);
         } else if (!strcmp(c, "sauvegarder")) {
-            sauvegarder();
+            // v0.47 : si l'on part juste après, on enregistre à l'arrivée (sinon, en reprenant la
+            // partie, on se retrouverait dans un lieu dont l'histoire est déjà passée)
+            if (script.pc < script.nb && !strncmp(script.lignes[script.pc], "aller ", 6)) sauver_a_l_arrivee = true;
+            else sauvegarder();
         } else if (!strcmp(c, "retour_titre")) {
             script.actif = false;
             demande_titre = true;
@@ -3596,9 +3768,10 @@ ResultatExplo exploration_maj(void)
     if (fondu_sortie > 0) {                 // on quitte le lieu : fondu au noir
         fondu_sortie--;
         setBrightness(1, -(16 - fondu_sortie * 16 / FONDU_LIEU));
-        if (fondu_sortie == 0)
+        if (fondu_sortie == 0) {
             charger_carte(prochaine_carte, prochaine_entree);
-        else
+            if (sauver_a_l_arrivee) { sauver_a_l_arrivee = false; sauvegarder(); }
+        } else
             dessiner_sprites();
         return EXPLO_RIEN;
     }
@@ -3799,7 +3972,8 @@ ResultatExplo exploration_maj(void)
         avancer(&pnj[i], false);
 
     bool combat = false;
-    if (joueur.pas > 0 || joueur.a_parcourir > 0) {
+    if (wagon_maj()) {                         // v0.47 : on roule
+    } else if (joueur.pas > 0 || joueur.a_parcourir > 0) {
         if (avancer(&joueur, true) && !script.actif)
             arrivee_sur_case();
     } else if (script.actif) {
@@ -3864,6 +4038,7 @@ static void sauvegarder(void)
 
 bool exploration_charger_sauvegarde(void)
 {
+    sauver_a_l_arrivee = false;
     cachette_nouvelle_session();
     FILE *f = sauvegarde_ouvrir(false);
     if (!f) return false;
@@ -3904,6 +4079,7 @@ bool exploration_charger_sauvegarde(void)
         joueur.gx = x; joueur.gy = y; joueur.dir = (Direction)d;
         if (champ_actif() && case_de(x, y) == 'x') { joueur.gx = x = carte.champ_x; joueur.gy = y = carte.champ_y; }
         joueur.px = x * 16; joueur.py = y * 16;
+        wagon_placer();
         historique_remplir();
         exploration_reprendre();
     }

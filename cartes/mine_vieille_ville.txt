@@ -1,0 +1,48 @@
+# Chapitre 4 — Monde 4 — La Vieille Ville : 18. La Vieille Ville
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Vieille Ville ; 14 ; 19
+# sculptée (outils/sculpter.py) : octogone ; bosquet, haies
+lieu: Profonde-Veine — La Vieille Ville
+theme mine
+teinte 99 93 100
+ambiance poussiere
+au_chargement mi_vieille_ev
+entree marche_bas 14 18 haut
+sortie 13 19 mine_marche_bas vieille_ville
+sortie 14 19 mine_marche_bas vieille_ville
+entree galerie_murmures 1 10 droite
+sortie 0 9 mine_galerie_murmures vieille_ville
+sortie 0 10 mine_galerie_murmures vieille_ville
+entree salle_canaris 26 10 gauche
+sortie 27 9 mine_salle_canaris vieille_ville
+sortie 27 10 mine_salle_canaris vieille_ville
+si egide_mieg tuile 26 9 =
+si egide_mieg tuile 25 9 =
+si egide_mieg tuile 26 10 =
+si egide_mieg tuile 25 10 =
+egide mieg 19 8 mi_mieg_ev mi_mieg_fini
+si egide_mieg tuile 19 8 ,
+rencontre 8 13 mi_wagons
+panneau 8 7 mi_porte_vieille
+
+== grille
+############################
+##########mmmmmmrm##########
+########mmmmmmmmmmmm########
+#######mammaaaaaaaamm#######
+#####mmmmmmmmmmmmmmmmmm#####
+####mmmmaaaaaaaammammmmm####
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmGmmaaaaaammmmmmmmm##
+###mmmmmmmmmmmmmmmmvmmmmmm##
+mmmmmmmmaaaaaammmmmmmmmmm~~m
+mmmmmmmmmmmmmmmAmmmmmmmmm~~m
+###mmmmmmmmmmmAmmmAmmmmmmmm#
+###mmmmmmmmmmmmAmammmmmmmm##
+##mmmmmmmmmmAmmmmmmmAmmmmm##
+###rmmmmmmmmmmmmmAmmmmmA####
+###mmmmmmmmmmmAmamAmmmm#####
+###mmmmmmmmmmmmmmAmmm#######
+####mmmmmmlmmmmmmmmm########
+#####mmmmmmmmmmmmm##########
+#############mm#############

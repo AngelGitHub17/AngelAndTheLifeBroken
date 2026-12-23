@@ -110,7 +110,23 @@ def masque(n, cote):
     return contour(im)
 
 
-bande = Image.new("RGB", (16 * 18, 16), F)
+def wagon(cote):
+    """v0.47 : le wagonnet de Profonde-Veine, vu de face ou de côté."""
+    im = image(); x0, x1 = (0, 15) if cote else (2, 13)
+    for y in range(5, 13):
+        k = (y - 5) // 3
+        for x in range(x0 + k, x1 - k + 1): im.putpixel((x, y), H if y < 7 else G)
+    for x in range(x0 + 1, x1): im.putpixel((x, 5), B)
+    for x in ((3, 11) if cote else (3, 11)):
+        for y in (13, 14):
+            im.putpixel((x, y), N); im.putpixel((x + 1, y), N)
+    for y in range(7, 12): im.putpixel((x0 + 3, y), H); im.putpixel((x1 - 3, y), N)
+    im.putpixel((7, 9), O); im.putpixel((8, 9), O); im.putpixel((7, 8), Y); im.putpixel((8, 8), Y)
+    return contour(im)
+
+
+bande = Image.new("RGB", (16 * 20, 16), F)
+for k in (0, 1): bande.paste(wagon(k), ((18 + k) * 16, 0))
 for k in range(6): bande.paste(masque(k // 2, k % 2), ((12 + k) * 16, 0))
 for k, fn in enumerate((ombre, aile, bete, armure, boss, souvenir)):
     for f in (0, 1): bande.paste(fn(f), ((2 * k + f) * 16, 0))
@@ -120,4 +136,4 @@ p = Image.new("P", bande.size, 0)
 p.putpalette([v for c in couleurs for v in c] + [0] * (768 - 3 * len(couleurs)))
 p.putdata([couleurs.index(bande.getpixel((x, y))) for y in range(16) for x in range(bande.width)])
 p.save(os.path.join(RACINE, "graphismes", "sprites16.png"))
-print("petits sprites : 18")
+print("petits sprites : 20")

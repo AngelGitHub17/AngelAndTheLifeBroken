@@ -398,3 +398,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Encres** : noire, verte, bleue, rouge = dalles **2, 4, 1, 3**.
 - **La grande porte** : les trois mots, l'aiguille et la dernière goutte d'encre (au fond de la réserve).
 - **Épreuves** : Élina (page du milieu du Commandant), Soren (Géant), Léo (Bonhomme de neige), Seth (galerie), Noam (puits), Kaël (passerelle) ; facultative : Élina (jardin).
+
+## Chapitre 4 — Monde 4 : Profonde-Veine (v0.47)
+- **Jeton** : parler à Dame Hourque (place, ouest, puis nord).
+- **Gares** : les leviers sont donnés par leur position (colonne, ligne) :
+  - **Gare basse** : wagonnet, levier (5, 8), wagonnet ×2, levier (23, 8), wagonnet ×2.
+  - **Gare de triage** : wagonnet, levier (3, 5), wagonnet ×2, levier (26, 16), wagonnet ×2, levier (3, 16), wagonnet ×2.
+  - **Gare profonde** : levier (13, 20), wagonnet, levier (3, 18), wagonnet ×2, levier (28, 18), wagonnet ×2, levier (3, 7), wagonnet ×2, levier (3, 18), wagonnet ×2.
+- **Canaris** : le faux est **le gris**.
+- **Grandes lampes** : Cristaux, Fonderie (elle ouvre le quai de l'est au triage), Veine d'or.
+- **Épreuves** : Soren (étais), Elior (Vieille Ville), Kaël (Puits du Vertige).

@@ -1,0 +1,31 @@
+# Chapitre 4 — Monde 4 — La Longue Galerie : 27. La Longue Galerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Longue Galerie ; 15 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Profonde-Veine — La Longue Galerie
+theme mine
+teinte 100 100 97
+ambiance poussiere
+au_chargement mi_longue_ev
+entree coeur 4 8 droite
+declencheur 15 7 mi_nox_ev
+declencheur 15 8 mi_nox_ev
+declencheur 15 9 mi_nox_ev
+
+== grille
+##############################
+##############################
+##############################
+########mmmmGGG#mm############
+#####mGmmmGmmmm#mmmmmmmmGmmm##
+###mGmGmmmmmmmm#mmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm#mGmmmGmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+###mmmGmmmmmmmmmmmGmmmmmmmm###
+######mmmmmmmmm#mmmGmmmmmm####
+#######mmmGmmmm#mmmmmmmmmm####
+#######mmmmmGmm#mmmmmmmmm#####
+########mmmmmmm#mmmmmmm#######
+#########mmmmmm#mm############
+##############################

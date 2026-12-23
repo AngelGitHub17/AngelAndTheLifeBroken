@@ -370,8 +370,10 @@ arreter_si_pas choix_livide
 @@INDEX@@flash
 sauvegarder""")
 ev("""== li_rencontre_ev
+musique angel
 dialogue_selon vu_li_rencontre li_rencontre_encore li_rencontre
-drapeau vu_li_rencontre""")
+drapeau vu_li_rencontre
+musique lieu""")
 ev("""== li_encre_ev
 dialogue_selon li_encre li_encre_deja li_encre_prise
 arreter_si li_encre
@@ -408,7 +410,7 @@ ev("== li_lutrin_ev\ndialogue_selon li_fini li_lutrin_apres li_lutrin")
 ev("== li_matin_ev\nsi_pas vu_li_matin\nattendre 20\ndialogue li_matin\ndrapeau vu_li_matin\nsauvegarder")
 ev("== li_retour_ev\ndialogue li_retour\nchoix lire 1 Redescendre au hall|Rester ici\narreter_si_pas choix_lire\nflash\naller livres_grand_hall borne")
 ev("== li_borne_ev\ndialogue_selon li_fini li_borne li_borne_avant\narreter_si_pas li_fini\nchoix libo 1 Monter à la salle du matin|Rester ici\narreter_si_pas choix_libo\nflash\naller livres_salle_matin coupole")
-ev("== li_porte_suivante_ev\ndialogue li_porte_suivante")
+ev("== li_porte_suivante_ev\ndialogue li_porte_suivante\nchoix lisu 1 Descendre dans la mine|Pas encore\narreter_si_pas choix_lisu\nflash\nsecousse 12\naller mine_descente porte")
 
 if __name__ == "__main__":
     for (ev_id, drapeau, c, sc) in PORTES:

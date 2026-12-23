@@ -11,6 +11,7 @@
 // Monte NitroFS (une seule fois). false si les fichiers sont introuvables.
 bool fichiers_init(void);
 bool fichiers_ok(void);
+const char *fichiers_chemin_jeu(void);   // v0.47 : le .nds trouvé sur la carte SD ("" si inconnu)
 const char *fichiers_diagnostic(void);   // en cas d'échec : ce qui a été essayé
 
 // Lit un fichier entier : tampon alloué (malloc) terminé par un zéro, à libérer

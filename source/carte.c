@@ -232,7 +232,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "geole") ? THEME_GEOLE
                  : !strcmp(m[1], "moisson") ? THEME_MOISSON
                  : !strcmp(m[1], "masques") ? THEME_MASQUES
-                 : !strcmp(m[1], "livres") ? THEME_LIVRES : THEME_PRISON;
+                 : !strcmp(m[1], "livres") ? THEME_LIVRES
+                 : !strcmp(m[1], "mine") ? THEME_MINE : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -243,6 +244,17 @@ static void ligne_objet(Carte *c, char *ligne)
         int k = c->nb_yeux++;
         c->yeux[k].x = atoi(m[1]); c->yeux[k].y = atoi(m[2]); c->yeux[k].periode = atoi(m[3]);
         copier(c->yeux[k].dirs, m[4], sizeof(c->yeux[k].dirs));
+    } else if (!strcmp(m[0], "wagon") && n >= 3 && c->nb_quais < 6) {                 // v0.47
+        c->quais[c->nb_quais].x = atoi(m[1]); c->quais[c->nb_quais++].y = atoi(m[2]);
+    } else if (!strcmp(m[0], "aiguillage") && n >= 6 && c->nb_aiguillages < 8) {
+        int k = c->nb_aiguillages++;
+        c->aiguillages[k].x = atoi(m[1]); c->aiguillages[k].y = atoi(m[2]);
+        direction_lire(m[3], &c->aiguillages[k].tronc);
+        direction_lire(m[4], &c->aiguillages[k].d[0]); direction_lire(m[5], &c->aiguillages[k].d[1]);
+    } else if (!strcmp(m[0], "levier") && n >= 4 && c->nb_leviers < 8) {
+        int k = c->nb_leviers++;
+        c->leviers[k].x = atoi(m[1]); c->leviers[k].y = atoi(m[2]); c->leviers[k].masque = 0;
+        for (int i = 3; i < n; i++) c->leviers[k].masque |= 1u << atoi(m[i]);
     } else if (!strcmp(m[0], "champ") && n >= 5) {          // champ ID X Y EVENEMENT [AIDE] (v0.44)
         copier(c->champ, m[1], sizeof(c->champ));
         c->champ_x = atoi(m[2]); c->champ_y = atoi(m[3]);

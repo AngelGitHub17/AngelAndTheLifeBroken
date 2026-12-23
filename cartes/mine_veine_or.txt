@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 4 — La Veine d'or : 23. La Veine d'or
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Veine d'or ; 14 ; 19
+# sculptée (outils/sculpter.py) : escalier ; quinconce, ruines
+lieu: Profonde-Veine — La Veine d'or
+theme mine
+teinte 96 100 90
+ambiance poussiere
+au_chargement mi_veine_ev
+entree cour_gemmes 1 10 droite
+sortie 0 9 mine_cour_gemmes veine_or
+sortie 0 10 mine_cour_gemmes veine_or
+entree dernier_etai 14 1 bas
+sortie 13 0 mine_dernier_etai veine_or
+sortie 14 0 mine_dernier_etai veine_or
+entree gare_profonde 14 18 haut
+sortie 13 19 mine_gare_profonde veine_or
+sortie 14 19 mine_gare_profonde veine_or
+examiner 14 7 mi_lampe_3_ev
+si mi_lampe_3 tuile 14 7 ^
+rencontre 20 12 mi_mix
+panneau 8 9 mi_or
+
+== grille
+#############mm#############
+#mmmmmmm#####mm#############
+#mmmmmmm###mmmmmm###########
+#mmmmmmmmmmmmm##############
+#mmmmmmmmmmmmm##############
+#mmrrrmrrrrmmmmmm###########
+####mmmmmmmrmmmmm###########
+####mmmZmmmrmm{mm###########
+###mmmmmmmmrmmmmm###########
+mmmmrrrmWmrrmmmmmmmm########
+mmmmmmmmmmmmmmmmmmmm########
+##mmmmmmmmmmrmamrmammmmm####
+##mmmmmmmmmmmmmmmmmmmmmm####
+##mmmmmmmmmmamrmamrmmmmm####
+############mmmmmmmmmmmmmmm#
+############rmamrmamrmmmmmm#
+############mmmmmmmmmmmmmmm#
+###########mmmmmmm##mmmmmmm#
+#############mm#####mmmmlmm#
+#############mm#############

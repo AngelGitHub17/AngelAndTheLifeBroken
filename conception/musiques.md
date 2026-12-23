@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.46)
+# Musiques et bruitages (v0.47)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 24 musiques
+## 27 musiques
+- **Angel** (v0.47) : une seule mélodie, jouée trois fois. L'ange (flûte, harpe), le démon (violoncelle, cor, clavecin), puis les deux ensemble. Elle joue à son retour, pour son nouvel œil, dans la scène de sa rencontre avec Elior et quand il allume une lampe avec Xavier.
+- **L'adieu de Xavier** (v0.47) : la mélodie de l'École de Magie, jouée très lentement.
+- **Profonde-Veine** (v0.47).
 - **Le thème du jeu** (écran titre), avec sa version triste et sa version d'espoir.
 - **Lieux** : école, maison d'Angel, prison et Geôle, villages, moissons, nuit et forêts, eau, forges, ciel, désert, neige, jungle, laboratoires, château de Nox, carnaval, bibliothèque, mystère.
 - **Combats** : combat, boss, victoire, défaite.

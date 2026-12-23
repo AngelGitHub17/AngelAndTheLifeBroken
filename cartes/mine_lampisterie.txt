@@ -1,0 +1,35 @@
+# Chapitre 4 — Monde 4 — La Lampisterie : 3. La Lampisterie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Lampisterie ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; ruines, bosquet
+lieu: Profonde-Veine — La Lampisterie
+theme mine
+teinte 94 97 100
+ambiance poussiere
+au_chargement mi_lampisterie_ev
+entree place 22 8 gauche
+sortie 23 7 mine_place lampisterie
+sortie 23 8 mine_place lampisterie
+entree bureau 12 1 bas
+sortie 11 0 mine_bureau lampisterie
+sortie 12 0 mine_bureau lampisterie
+pnj tobin P_HOMME 12 6 bas evenement mi_tobin_ev
+panneau 8 6 mi_etagere_lampes
+
+== grille
+###########mm###########
+#mmmlm#####mm#####mmmmm#
+#mmmmm#####mm#####mmmmm#
+#mmrrr#####mmm####mmmmm#
+#mrmmm#####mmm####mmmmm#
+#mrmmmmmmmrmmm####mmmmm#
+#mrmmmGm}mrmmmmmWmmmmm##
+#mrmmmmmmmrmmmmWmmmrmmmm
+##mmmmmmmmrmm}mmmmWmmmmm
+##}mrmmrrrmmmmmWmWmrmm##
+####mmmmmmmmmmW###Wmm###
+#lmmmm############mrmmm#
+#mmmmm############Wmmmm#
+#mmmmm############mmmmm#
+#mmmmm############mmmmm#
+########################

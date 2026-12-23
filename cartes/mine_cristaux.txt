@@ -1,0 +1,41 @@
+# Chapitre 4 — Monde 4 — La Salle des cristaux : 12. La Salle des cristaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Salle des cristaux ; 14 ; 19
+# sculptée (outils/sculpter.py) : peigne ; lampions, verger
+lieu: Profonde-Veine — La Salle des cristaux
+theme mine
+teinte 96 98 100
+ambiance poussiere
+au_chargement mi_cristaux_ev
+entree grands_etais 14 18 haut
+sortie 13 19 mine_grands_etais cristaux
+sortie 14 19 mine_grands_etais cristaux
+entree triage 14 1 bas
+sortie 13 0 mine_triage cristaux
+sortie 14 0 mine_triage cristaux
+examiner 14 7 mi_lampe_1_ev
+si mi_lampe_1 tuile 14 7 ^
+rencontre 20 12 mi_pioches
+panneau 7 9 mi_cristal_chant
+
+== grille
+#############mm#############
+#mmmm####mm##mm##mm####mmmm#
+#mmmm####mm##mm##mm####mmmm#
+#rmmr####mmm#mm#mmm####mmmm#
+#mmmm####mmmmmmmmmm####mmmm#
+#mmmA####mmmmmmmmmm####mmmm#
+#mmmm####mmmmmmmmmm####mmmm#
+#mmmA####mmmmm{mmmm####mmmm#
+#mmmm#mmmmmlmmmmmlm####mmmm#
+#mmmm#mAmmmmmmmmmmm####mmmm#
+#mmmm#mmmmmmmmmmmmm####mmmm#
+#mmmm##mmmmlmmlmmlmmmm#mmmm#
+#mmmm###mmmmmmmmmmmmmmAmmAm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmlmmlmmlmAmmAmmAm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmAmmAmmAm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#rmmmmmmmmmmmmmmmmmmmmmmmmm#
+#############mm#############

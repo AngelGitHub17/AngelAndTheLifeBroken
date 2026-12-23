@@ -1,0 +1,36 @@
+# Chapitre 4 — Monde 4 — Le Jardin bleu : 11. Le Jardin bleu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Jardin bleu ; 13 ; 19
+# sculptée (outils/sculpter.py) : rotonde ; éboulis, double cercle
+lieu: Profonde-Veine — Le Jardin bleu
+theme mine
+teinte 92 95 100
+ambiance poussiere
+au_chargement mi_champi_ev
+entree lac_noir 13 18 haut
+sortie 12 19 mine_lac_noir jardin_bleu
+sortie 13 19 mine_lac_noir jardin_bleu
+pnj jardiniere P_HABITANTE 9 9 droite parler mi_jardiniere
+coffre mi_c_champi 18 8 mi_coffre Casse-croûte du mineur
+
+== grille
+##########################
+###########mmmm###########
+###########mmmm###########
+##########mmmmmm##########
+########mmmmmmmmmm########
+######rmmmmmmmmmmmmm######
+#####mmrmmmmmmmmAAAAA#####
+####mmmmmmrrmmAAmmmmmA####
+#mmmmmmmmmmmmmmmamcmamAmm#
+#mmmmmmmmmmmrmrmammmammAm#
+#mmmmmmmmmmmmmrmmmlmmamAm#
+#mmmmmmmmmmmmmmmammmammAm#
+####mmmmmmmmmmAmmmmmmm####
+#####mmmmmmmmmAmrmmmm#####
+######mmmmmmmmmmmmmm######
+########mmmmmmmmmm########
+#########mmmmmmm##########
+##########mmmmmm##########
+###########mmmmm##########
+############mm############

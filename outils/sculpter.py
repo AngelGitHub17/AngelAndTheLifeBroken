@@ -25,7 +25,7 @@ from monde import BLOQUANT  # noqa: E402
 
 D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 MARQUE = "# sculptée (outils/sculpter.py)"
-PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres"]
+PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine"]
 # décor de chaque thème : grand, petit, rocher, lumière, objets marquants, objets qui ont une version sur sol dallé, sol dallé ?
 VOC = {
     "archipel": ("A", "a", "r", "l", "W", "", False), "verre": ("A", "a", "r", "l", "n", "", False),
@@ -37,7 +37,8 @@ VOC = {
     "geole": ("A", "a", "r", "l", "nGWZ", "AarlnGWZ", True),
     "moisson": ("A", "a", "r", "l", "pnWZ", "rlnZ", True),
     "masques": ("A", "a", "r", "l", "nGWZ", "rlnGWZ", True),
-    "livres": ("A", "a", "r", "l", "pnGWZ", "AarlpnGWZ", True)}
+    "livres": ("A", "a", "r", "l", "pnGWZ", "AarlpnGWZ", True),
+    "mine": ("A", "a", "r", "l", "GWZz", "AarlGWZz", True)}
 SOLS = set(",.f:=m")
 SPECIAUX = set("09!NRCP/\\")
 # un mot du nom de la carte -> une forme
@@ -151,6 +152,7 @@ class C:
         self.dedans = self.sol == "m" or self.theme in ("chateau", "geole")
         self.enigme = bool(SPECIAUX & set(plat)) and self.theme not in ("chateau",) or "remplacer" in self.tete or "prisme" in self.tete or "\noeil " in self.tete or "\nportail " in self.tete and self.theme == "geole"
         if self.theme == "chateau": self.enigme = bool(set("09") & set(plat))
+        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
         if self.theme == "masques" and set("uoT") & set(plat): self.enigme = True       # les vestiaires à tentures
         self.decor = set("".join(VOC[self.theme][:5]))
         for y in range(self.h):                            # leviers, coffres, portails… : tout ce qui se touche
@@ -273,11 +275,17 @@ def resculpter(c, nom, rnd):
     return g
 
 
+def vocabulaire(c):
+    """v0.47 : dans les pièces habitées de la mine, des caisses et des tonneaux plutôt que des cristaux."""
+    if c.theme == "mine" and any(k in c.nom for k in ("auberge", "ecole", "bureau", "lampisterie", "fonderie", "atelier", "marche")): return ("W", "r", "r", "l", "GWZ", "rlGWZ", True)
+    return VOC[c.theme]
+
+
 # ---------------------------------------------------------------------------
 # Lieux marquants
 # ---------------------------------------------------------------------------
 def motifs(c, rnd):
-    A, a, r, l, obj, dalle, mok = VOC[c.theme]
+    A, a, r, l, obj, dalle, mok = vocabulaire(c)
     o = rnd.choice(obj)
     dedans = c.sol == "m"
     if dedans:                                         # sur sol dallé, seulement ce qui a une version dallée
@@ -397,7 +405,7 @@ def chemins(c, g, rnd, interdit):
 
 def semer(c, g, sig, rnd, interdit):
     """Le décor de fond : par bouquets (pas éparpillé), plus serré près des bords."""
-    A, a, r, l, obj, dalle, _ = VOC[c.theme]
+    A, a, r, l, obj, dalle, _ = vocabulaire(c)
     b = bruit(rnd, c.w, c.h, 4)
     fond = [A, a, a, r] if c.sol == "," else [z for z in (r, l, A) if z in dalle]
     if c.theme == "chateau": fond = [A, r, a]

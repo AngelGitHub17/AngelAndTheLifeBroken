@@ -1,0 +1,56 @@
+# Chapitre 4 — Monde 4 — La Gare de triage : 13. La Gare de triage
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Gare de triage ; 15 ; 21
+# sculptée (outils/sculpter.py)
+lieu: Profonde-Veine — La Gare de triage
+theme mine
+teinte 91 100 97
+ambiance poussiere
+au_chargement mi_triage_ev
+aiguillage 14 11 bas gauche droite
+aiguillage 5 11 droite haut bas
+aiguillage 24 11 gauche bas haut
+entree cristaux 15 20 haut
+sortie 14 21 mine_cristaux triage
+sortie 15 21 mine_cristaux triage
+entree fonderie 22 1 bas
+sortie 21 0 mine_fonderie triage
+sortie 22 0 mine_fonderie triage
+entree viaduc 28 17 gauche
+sortie 29 16 mine_viaduc triage
+sortie 29 17 mine_viaduc triage
+si mi_lampe_2 tuile 28 16 m
+si mi_lampe_2 tuile 28 17 m
+levier 12 18 1
+levier 26 16 0 2
+levier 3 16 0
+levier 3 5 0 1
+wagon 21 5
+wagon 14 16
+wagon 24 14
+panneau 16 18 mi_triage_regle
+coffre mi_c_triage 4 17 mi_coffre Casse-croûte du mineur
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~mm~~~~~~~
+~~~~~~~~~~~~~~~~~~~mmmmmm~~~~~
+~~~~~~~~~~~~~~~~~~mmmmmmlm~~~~
+~~~mmmm~~~~~~~~~~~mmmmmmmm~~~~
+~~mmmmlm~~~~~~~~~~mmmmmmmm~~~~
+~~mummmm~~~~~~~~~~~mmTmmm~~~~~
+~~mmmmmm~~~~~~~~~~~~~T~~~~~~~~
+~~~mmTm~~~~~~~~~~~~~~T~~~~~~~~
+~~~~~T~~~~~~~~~~~~~~~TTTT~~~~~
+~~~~~T~~~~~~~~~~~~~~~~~~T~~~~~
+~~~~~T~~~~~~~~~~~~~~~~~~T~~~~~
+~~~~~TTTTTTTTTTTTTTTTTTTT~~~~~
+~~~~~T~~~~~~~~T~~~~~~~~~T~~~~~
+~~~~~T~~~~~~~~T~~~~~~~~~T~~~~~
+~~~mmTm~~~~~~~T~~~~~~~~mTmm~~~
+~~mmmmmm~~~~~~T~~~~~~~mmmmmm~~
+~~mummmm~~~~mmTmmm~~~~mmmmum#m
+~~mmcmZm~~~mlmmmmmm~~~mWmmmm#m
+~~~mmmm~~~~mummm<mm~~~~mmmm~~~
+~~~~~~~~~~~mmmmmmmm~~~~~~~~~~~
+~~~~~~~~~~~~mmmmmm~~~~~~~~~~~~
+~~~~~~~~~~~~~~mm~~~~~~~~~~~~~~

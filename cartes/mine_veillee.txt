@@ -1,0 +1,43 @@
+# Chapitre 4 — Monde 4 — La Place des Lampes, le soir : 29. La Place des Lampes, le soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Place des Lampes, le soir ; 15 ; 21
+# sculptée (outils/sculpter.py) : terrasses ; damier, trois bassins
+lieu: Profonde-Veine — La Place des Lampes, le soir
+theme mine
+teinte 100 100 99
+ambiance poussiere
+au_chargement mi_veillee_ev
+entree eboulis 6 11 droite
+pnj hourque P_HABITANTE 14 7 bas parler mi_v_hourque
+pnj tobin P_HOMME 18 8 gauche parler mi_v_tobin
+pnj galine P_ANCIENNE 10 8 droite parler mi_v_galine
+pnj nino P_ENFANT 13 13 haut parler mi_v_nino
+pnj bree P_ENFANT 17 13 haut parler mi_v_bree
+panneau 15 10 mi_v_lampe
+entree jour 15 1 bas
+sortie 14 0 mine_porte_jour veillee
+sortie 15 0 mine_porte_jour veillee
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~ra,,,r,,,,,~~==~~,,,,,,,r,,.~
+~,,,,,a,,,,,,,,::,,,,~~~,,,f.~
+~,,,,,a,,,,,,,,::,,,~~~~~,,.f~
+~~~~~~~a,.,,~~~::,,,,~~~,,,,.~
+~,,a,,,,,,,~~~~::,,,,,,,,,,f.~
+~,,,,,,,A,,,~,:::,,,,,,,,,,,,~
+~r,,,,A,,,,,,:::,,,,~~,,,.,.,~
+~~~~,,,,A,,,:::,,,,,~~~,,.,,.~
+~,,,,,,,,,,,::,,,,,,~~,,....,~
+~r,,,,,,,a,,::,^,,,,,,,..f,f,~
+~,,,,,::::::::,,,,,,,,,,,,,,,~
+~,,,,,,,,A,,::::,,,,m,m,m,m,,~
+~~~~~,,,,,,,,,::,,,m,m,m,m,m,~
+~,,,.,,,a,,,,,,,,,,,m,m,m,m,,~
+~,,..,,,,,,,,,,,..,m,m,m,m,m,~
+~,,,,.,,,,,,,,,..,,,m,m,m,m,,~
+~~~~,,,,,,,,,,,.,,,m,m,m,m,m,~
+~,,,,,,,,,,,,.,..,,,m,m,m,m,,~
+~,,,,,,.,,,,r,,,,.f,,,,,,,,,,~
+~,,,,,,,.,a,,a,,f.,,,,a,,A,a,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

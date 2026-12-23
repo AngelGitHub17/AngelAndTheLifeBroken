@@ -501,6 +501,5 @@
 == li_porte_suivante
 [] Derrière la porte de lumière, une odeur de pierre mouillée et d'huile de lampe. Au loin, des rails, et le bruit régulier d'une pioche.
 [] « Profonde-Veine, ville de la mine. Attention à la marche. »
-[] (La suite du chapitre 4 arrivera dans une prochaine version.)
 == li_coffre
 [] Un Biscuit de lecture. Il ne fait pas de miettes : c'est écrit dessus.

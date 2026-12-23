@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 4 — Derrière l'éboulement : 28. Derrière l'éboulement
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Derrière l'éboulement ; 14 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Profonde-Veine — Derrière l'éboulement
+theme mine
+teinte 100 97 92
+ambiance poussiere
+au_chargement mi_eboulis_ev
+entree galerie 5 8 droite
+examiner 4 8 mi_rochers_ev
+examiner 7 7 mi_grimoire_ev
+si mi_grimoire tuile 7 7 m
+entree eboulis 26 9 gauche
+sortie 27 8 mine_veillee eboulis
+sortie 27 9 mine_veillee eboulis
+si mi_grimoire tuile 26 8 m
+si mi_grimoire tuile 26 9 m
+si mi_grimoire tuile 25 8 m
+si mi_grimoire tuile 25 9 m
+
+== grille
+############################
+############################
+####################mm######
+########mmmmmmmammmmmmmmm###
+##aa#mmmmmmmmmmmmmmmmmmmmm##
+##aammmmammmmmmmmmmmmmmmmm##
+##aammmmmmmmmmmmmmmammmmm###
+#maammm<mmmmmmmmmmmmmmmmm###
+#maaammmmmmmmmmmmmmmmmmmm##m
+#maammmmmmmmmmmmmmmmmmmmm##m
+##aammammmmmmammmmmmmmmmm###
+##aa##mmmmmmmaammmmmmmmmm###
+##aa#####mmmmmmmammmmmm#####
+##########mmmmmmmmmmm#######
+###########mmmmmmmm#########
+############################

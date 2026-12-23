@@ -1,0 +1,44 @@
+# Chapitre 4 — Monde 4 — La Gare basse : 7. La Gare basse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Gare basse ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Profonde-Veine — La Gare basse
+theme mine
+teinte 93 100 92
+ambiance poussiere
+au_chargement mi_gare1_ev
+aiguillage 13 9 bas gauche droite
+aiguillage 17 9 gauche droite haut
+entree place 14 18 haut
+sortie 13 19 mine_place gare_basse
+sortie 14 19 mine_place gare_basse
+entree galerie_nord 19 1 bas
+sortie 18 0 mine_galerie_nord gare_basse
+sortie 19 0 mine_galerie_nord gare_basse
+panneau 11 16 mi_gare_regle
+levier 23 8 1
+levier 5 8 0
+wagon 13 14
+wagon 17 4
+
+== grille
+~~~~~~~~~~~~~~~~~~mm~~~~~~~~
+~~~~~~~~~~~~~~~~mmmmmm~~~~~~
+~~~~~~~~~~~~~~~mmmmmmlm~~~~~
+~~~~~~~~~~~~~~~mmmmmmmm~~~~~
+~~~~~~~~~~~~~~~~mTmmmm~~~~~~
+~~~~~~~~~~~~~~~~~T~~~~~~~~~~
+~~~~mmmm~~~~~~~~~T~~~mmmm~~~
+~~~mmmmmm~~~~~~~~T~~mmmmmm~~
+~~~mmummm~~~~~~~~T~~mmmumm~~
+~~~mmmmmTTTTTTTTTTTTTmmmmm~~
+~~~mWmmmm~~~~T~~~~~~mmmmam~~
+~~~mmmmmm~~~~T~~~~~~mmmmmm~~
+~~~~mmmm~~~~~T~~~~~~~mmmm~~~
+~~~~~~~~~~~~~T~~~~~~~~~~~~~~
+~~~~~~~~~~~mmTmmm~~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~m<mmmmmm~~~~~~~~~~
+~~~~~~~~~~mmmmmmmm~~~~~~~~~~
+~~~~~~~~~~~mmmmmm~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~

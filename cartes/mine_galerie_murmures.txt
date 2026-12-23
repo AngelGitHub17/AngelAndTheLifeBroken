@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 4 — La Galerie aux murmures : 19. La Galerie aux murmures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Galerie aux murmures ; 13 ; 17
+# sculptée (outils/sculpter.py) : escalier ; double cercle, cercle de pierres
+lieu: Profonde-Veine — La Galerie aux murmures
+theme mine
+teinte 100 100 98
+ambiance poussiere
+au_chargement mi_murmures_ev
+entree vieille_ville 24 9 gauche
+sortie 25 8 mine_vieille_ville galerie_murmures
+sortie 25 9 mine_vieille_ville galerie_murmures
+panneau 8 8 mi_murmure
+coffre mi_c_murmures 7 12 mi_coffre Casse-croûte du mineur
+
+== grille
+##########################
+###################mmmmml#
+###################mmmmmr#
+###############Ammmmmmmmm#
+###############mAAmmmmmmm#
+###########aaaaamAmmmmm###
+###########ammmammmmmmm###
+#######mmmmmmlmmamAmmmmm##
+#######mAmmammmmmmAmmmmmmm
+#######mmmmaaammmAmmmmmmmm
+###rmmmmmmAmmmm###########
+###mmmmmmmmAAAA###########
+###mmzmcmrmmmmm###########
+#mrmmmmmmmm###############
+#mrrmmmrrmm###############
+#mmrrrr###################
+#mmmmmm###################
+##########################

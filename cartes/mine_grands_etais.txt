@@ -1,0 +1,45 @@
+# Chapitre 4 — Monde 4 — Les Grands Étais : 9. Les Grands Étais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Les Grands Étais ; 13 ; 19
+# sculptée (outils/sculpter.py) : nef ; étoile, alignements
+lieu: Profonde-Veine — Les Grands Étais
+theme mine
+teinte 100 98 92
+ambiance poussiere
+au_chargement mi_etais_ev
+entree galerie_nord 1 10 droite
+sortie 0 9 mine_galerie_nord grands_etais
+sortie 0 10 mine_galerie_nord grands_etais
+entree cristaux 13 1 bas
+sortie 12 0 mine_cristaux grands_etais
+sortie 13 0 mine_cristaux grands_etais
+si roc_miroc tuile 12 1 =
+si roc_miroc tuile 12 2 =
+si roc_miroc tuile 13 1 =
+si roc_miroc tuile 13 2 =
+roc miroc 12 8 mi_miroc_ev mi_miroc_fini
+si roc_miroc tuile 12 8 ,
+rencontre 7 13 mi_wagons
+panneau 18 9 mi_etai_ancien
+
+== grille
+############mm############
+#######mmm##~~#mmmm#######
+#######mmm##~~mmmmm#######
+#######mmm#mmmmmmmm#######
+#######mmmmmmmmmmmm#######
+#######WmWmWmWmWmmm#######
+#######mmmmmmmmmmmm#######
+#######mmmmmmmmmmmm#######
+###mmmmWmWmmvmmWmmmmmmAmm#
+mmmmmmmmmmmmmmmmmmGmmmmmm#
+mmmmmmmmmmmmmmmmmmmmmmmmm#
+##mmmmmmmmmlmmmmlmmmmmmmm#
+##mmmmmmmmmmmmmmmmr##Ammm#
+#mmmmmmmmmmmmmmmmmm##rmmm#
+######mmmmmmmWmmmml#######
+#######mmmmmmmmmmmm#######
+#######mmmmmmmmmmmm#######
+#######mmmlmmmmlmmm#######
+#######lmmmmmmmmmmm#######
+##########################

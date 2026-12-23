@@ -30,7 +30,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_GEOLE,                      // v0.43 : chapitre 3, la Geôle d'Obsidienne
        THEME_MOISSON,                    // v0.44 : chapitre 4, monde 1, les Moissons d'Or
        THEME_MASQUES,                    // v0.45 : chapitre 4, monde 2, la Cité des Masques
-       THEME_LIVRES };                   // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
+       THEME_LIVRES,                     // v0.46 : chapitre 4, monde 3, la Grande Bibliothèque
+       THEME_MINE };                     // v0.47 : chapitre 4, monde 4, Profonde-Veine
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -136,6 +137,14 @@ typedef struct {
     //                          drapeau plaques_ID + événement
     //   sol_rocher C         : case laissée derrière un rocher poussé (« , » par défaut)
     char plaques_id[16], plaques_evenement[NOM_MAX], sol_rocher;
+    // v0.47 : Profonde-Veine — rails (« T »), wagonnet et aiguillages
+    //   wagon X Y                    : bout de voie où le wagonnet peut attendre (le plus proche de l'arrivée)
+    //   aiguillage X Y TRONC D0 D1   : à la fourche, le wagonnet venu du tronc part vers D0 ou D1
+    //   levier X Y N...              : change les aiguillages N (0, 1, 2... dans l'ordre du fichier)
+    int nb_quais, nb_aiguillages, nb_leviers;
+    struct { int x, y; } quais[6];
+    struct { int x, y; Direction tronc, d[2]; } aiguillages[8];
+    struct { int x, y; unsigned masque; } leviers[8];
 } Carte;
 
 // Charge une carte par son nom. Les lignes « si DRAPEAU ... » ne sont

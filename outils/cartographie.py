@@ -53,9 +53,9 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
          "c": "COFFRE"}
 
 
-SUR_DALLE = {'BI_PILE', 'BI_PETITE_PILE', 'BI_GLOBE', 'BI_LAMPE', 'BI_ECHELLE', 'BI_PUPITRE', 'BI_BUREAU', 'BI_BUSTE', 'BI_COLONNE', 'BI_VITRINE', 'BI_FAUTEUIL', 'BI_PANNEAU', 'BI_LIVRE', 'BI_VIOLET', 'MQ_MALLE', 'MQ_LAMPION', 'MQ_STATUE', 'MQ_COLONNE', 'MQ_MIROIR', 'MQ_MANNEQUIN', 'MQ_SOCLE', 'MQ_ETAL', 'MQ_AFFICHE', 'Z_MEULE', 'Z_LANTERNE', 'Z_SOCLE', 'Z_ETAL', 'Z_CHARRETTE', 'Z_COURGE', 'Z_EPOUVANTAIL', 'Z_STELE', 'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
+SUR_DALLE = {'MI_CRISTAL', 'MI_ROCHE', 'MI_TONNEAU', 'MI_LAMPE', 'MI_GRANDE_LAMPE', 'MI_GRANDE_LAMPE_ON', 'MI_ETAI', 'MI_MINERAI', 'MI_WAGONNET', 'MI_CHAMPI', 'MI_CANARI', 'MI_ETABLI', 'MI_PANNEAU', 'MI_VIOLET', 'BI_PILE', 'BI_PETITE_PILE', 'BI_GLOBE', 'BI_LAMPE', 'BI_ECHELLE', 'BI_PUPITRE', 'BI_BUREAU', 'BI_BUSTE', 'BI_COLONNE', 'BI_VITRINE', 'BI_FAUTEUIL', 'BI_PANNEAU', 'BI_LIVRE', 'BI_VIOLET', 'MQ_MALLE', 'MQ_LAMPION', 'MQ_STATUE', 'MQ_COLONNE', 'MQ_MIROIR', 'MQ_MANNEQUIN', 'MQ_SOCLE', 'MQ_ETAL', 'MQ_AFFICHE', 'Z_MEULE', 'Z_LANTERNE', 'Z_SOCLE', 'Z_ETAL', 'Z_CHARRETTE', 'Z_COURGE', 'Z_EPOUVANTAIL', 'Z_STELE', 'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT", "Z_PONT", "MQ_PONT", "BI_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT", "Z_PONT", "MQ_PONT", "BI_PONT", "MI_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -88,7 +88,7 @@ def pont_forme(g, x, y):
 
 # v0.42 : coins arrondis (mêmes règles que bloc_a() dans source/exploration.c)
 ARRONDIS = {"archipel": ("K", 0), "verre": ("J", 0), "etoiles": ("X", 1), "geant": ("G", 1), "seuil": ("U", 1), "abysses": ("Q", 1),
-            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1), "moisson": ("Z", 1), "masques": ("MQ", 1), "livres": ("BI", 1)}
+            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1), "moisson": ("Z", 1), "masques": ("MQ", 1), "livres": ("BI", 1), "mine": ("MI", 1)}
 
 
 def arrondi(g, theme, x, y):
@@ -123,6 +123,17 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "mine":                           # v0.47 : chapitre 4, monde 4
+        B_ = {".": "GRAVIER", "f": "GRAVIER", ":": "PLANCHES", "=": "PONT", "m": "TERRE", "A": "CRISTAL", "a": "ROCHE", "r": "TONNEAU", "l": "LAMPE", "{": "GRANDE_LAMPE", "^": "GRANDE_LAMPE_ON",
+              "}": "ETABLI", "n": "CANARI", "G": "ETAI", "p": "ETAI", "W": "MINERAI", "Z": "WAGONNET", "z": "CHAMPI", "v": "VIOLET", "<": "PANNEAU", "u": "LEVIER_1_M", "o": "LEVIER_2_M"}
+        if c == "T":
+            at = lambda a, b: 0 <= b < len(g) and 0 <= a < len(g[b]) and g[b][a] == "T"      # noqa: E731
+            d = "".join(k for k, (a, b) in zip("HBGD", ((0, -1), (0, 1), (-1, 0), (1, 0))) if at(x + a, y + b))
+            return "MI_BUTOIR_" + (d or "B") if len(d) < 2 else "MI_RAIL_" + (d if len(d) == 2 else "GD" if "GD" in d else "HB")
+        if c in B_: return "MI_" + B_[c]
+        if c == "~": return "MI_BORD" if (y > 0 and dessus not in "~=T") else ("MI_VIDE_1" if variante(x, y, 7) else "MI_VIDE_2")
+        if c == ",": return "MI_SOL_1" if variante(x, y, 4) else "MI_SOL_2"
+        if c == "#": return "MI_MUR_DESSUS" if dessous == "#" else "MI_MUR_2" if x % 5 == 2 else "MI_MUR_1" if variante(x, y, 6) else "MI_MUR_3"
     if theme == "livres":                         # v0.46 : chapitre 4, monde 3
         B_ = {".": "PAGES", "f": "PAGES", ":": "TAPIS", "=": "PONT", "m": "PARQUET", "A": "PILE", "a": "PETITE_PILE", "r": "GLOBE", "l": "LAMPE", "p": "ECHELLE",
               "{": "PUPITRE", "}": "BUREAU", "n": "BUSTE", "G": "COLONNE", "W": "VITRINE", "Z": "FAUTEUIL", "v": "VIOLET", "<": "PANNEAU", "u": "LIVRE", "?": "CHOUETTE"}
@@ -533,7 +544,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres", "mine"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -661,7 +672,8 @@ def main():
                   "geole": "Chapitre 3 — la Geôle d'Obsidienne (70 cartes)",
                   "moisson": "Chapitre 4 — Monde 1 : les Moissons d'Or (30 cartes)",
                   "masques": "Chapitre 4 — Monde 2 : la Cité des Masques (30 cartes)",
-                  "livres": "Chapitre 4 — Monde 3 : la Grande Bibliothèque (30 cartes)"}.get(prefixe, prefixe)
+                  "livres": "Chapitre 4 — Monde 3 : la Grande Bibliothèque (30 cartes)",
+                  "mine": "Chapitre 4 — Monde 4 : Profonde-Veine (30 cartes)"}.get(prefixe, prefixe)
     titre_long = titre_plan + " — cartographie (PROPOSITION à valider)"
     taille = getattr(p_grand, "size", 0)
     while taille > 18 and d.textlength(titre_long, font=p_grand) > W - 60:      # v0.41 : le titre tient en largeur

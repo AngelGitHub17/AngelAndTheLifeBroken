@@ -1,0 +1,34 @@
+# Chapitre 4 — Monde 4 — La Cour des gemmes : 24. La Cour des gemmes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Cour des gemmes ; 12 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; spirale, étoile
+lieu: Profonde-Veine — La Cour des gemmes
+theme mine
+teinte 100 100 90
+ambiance poussiere
+au_chargement mi_gemmes_ev
+entree veine_or 22 9 gauche
+sortie 23 8 mine_veine_or cour_gemmes
+sortie 23 9 mine_veine_or cour_gemmes
+coffre mi_c_gemmes 7 9 mi_coffre Casse-croûte du mineur
+panneau 13 6 mi_gemme
+
+== grille
+########################
+#mmmmmmmmmmmmmmmmmmmmlm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmA#
+##################mmmmm#
+############mmm###mmmmm#
+############mAm###Amm###
+#mmammmammmmmmmmlmmmmm##
+#mmmmmmmmmmlmmmmmmmmmmmm
+#mmmmlmcmmmmmmmmmmmmmmmm
+#mammmmmm####zmmmmlmmm##
+#mmmammmm###############
+#Ammmammmmmmammmmmmmmmm#
+#lmammmmamlmmmmlmmmmmmm#
+#mmmml##################
+#mmmmm##################
+#lmmmm##################
+########################

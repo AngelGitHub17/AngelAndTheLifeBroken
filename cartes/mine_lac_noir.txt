@@ -1,0 +1,40 @@
+# Chapitre 4 — Monde 4 — Le Lac noir : 10. Le Lac noir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Lac noir ; 14 ; 19
+# sculptée (outils/sculpter.py) : lac ; jardin, étang
+lieu: Profonde-Veine — Le Lac noir
+theme mine
+teinte 91 91 100
+ambiance poussiere
+au_chargement mi_lac_ev
+entree galerie_nord 26 10 gauche
+sortie 27 9 mine_galerie_nord lac_noir
+sortie 27 10 mine_galerie_nord lac_noir
+entree jardin_bleu 14 1 bas
+sortie 13 0 mine_jardin_bleu lac_noir
+sortie 14 0 mine_jardin_bleu lac_noir
+panneau 9 12 mi_lac_cristal
+coffre mi_c_lac 19 13 mi_coffre Casse-croûte du mineur
+rencontre 17 8 mi_gaz
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==,,~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,,~~~~~~~~~~
+~~~~~~,,,,,,,,:,,,,,a~~~~~~~
+~~~~,,,,,,,,,,:,,,,,,,,.~~~~
+~~~afa,,,afa,,:.,,,,,,,,,,~~
+~~~faf,,,faf,,:,,,,,,AA,,,~~
+~~~,,,,,,,,::::::::,,,,,r~~~
+~~a,,,,z,,f:~~,,,,:::,,,,~~~
+~~,,,,,,,,,~~~,,,,,A::::::=,
+~~,faf,,,fa~~~~~,,,,,aA,,,:,
+~~,afa,,,,,a~~~~~a,,,a,,,,,~
+~~,,,,,,,A,,~~~~~,,,,,,A,,,~
+~~~,,a,,,,,~~~,,a,,c,,,,~~~~
+~~~~,a,,,,~~~~~,aa,,,Aa~~~~~
+~~~~~~,,,~~~~~~~,a,a,~~~~~~~
+~~~~~~~aa,~~~~~,aa,~~~~~~~~~
+~~~~~~~~~~,~~~,,a~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

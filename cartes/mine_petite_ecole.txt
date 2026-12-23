@@ -1,0 +1,33 @@
+# Chapitre 4 — Monde 4 — La Petite École : 6. La Petite École
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Petite École ; 12 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; portique, éboulis
+lieu: Profonde-Veine — La Petite École
+theme mine
+teinte 93 99 100
+ambiance poussiere
+au_chargement mi_ecole_ev
+entree auberge 12 14 haut
+sortie 11 15 mine_auberge petite_ecole
+sortie 12 15 mine_auberge petite_ecole
+pnj nino P_ENFANT 9 9 haut parler mi_nino
+pnj petite_bree P_ENFANT 14 9 haut parler mi_bree
+panneau 12 5 mi_bureau_maitre
+
+== grille
+########################
+#mmmml##################
+#mmm####################
+#mmm#}m#######m}m}m#####
+#mmmmmmmmmmmmmmmm}mmm#m#
+#mlmmmlmm}mm}mm}mmmm}mm#
+#mmm}mmmmmmmmmmm}m}mmm##
+#m#}mmmmm}mmmmrmmmmmmm##
+#m#mmmWmmmmm}mmmmrmmmmm#
+#mmm}mmmmmmmmmmmmmmrmmm#
+####mmmmmmmmmmmmm}mmmmm#
+####mmlmmmmmWmmmmmmmrmm#
+#mmmmmmmmmmmmmmmm}#mmmm#
+#mmmmmmmmmmmmmmm}m#mmmm#
+#mmmrmmmm#mmmmmmm#mmmmm#
+###########mm###########

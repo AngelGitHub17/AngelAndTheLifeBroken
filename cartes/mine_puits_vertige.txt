@@ -1,0 +1,47 @@
+# Chapitre 4 — Monde 4 — Le Puits du Vertige : 21. Le Puits du Vertige
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Puits du Vertige ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; étang, champ
+lieu: Profonde-Veine — Le Puits du Vertige
+theme mine
+teinte 94 100 99
+ambiance poussiere
+au_chargement mi_puits_ev
+entree salle_canaris 8 18 haut
+sortie 7 19 mine_salle_canaris puits_vertige
+sortie 8 19 mine_salle_canaris puits_vertige
+entree gare_profonde 22 1 bas
+sortie 21 0 mine_gare_profonde puits_vertige
+sortie 22 0 mine_gare_profonde puits_vertige
+si jamais_mi tuile 12 10 =
+si jamais_mi tuile 13 10 =
+si jamais_mi tuile 14 10 =
+si jamais_mi tuile 15 10 =
+si jamais_mi tuile 16 10 =
+portail mip 8 10
+portail mip 21 10
+si portail_mip tuile 8 10 &
+si portail_mip tuile 21 10 &
+rencontre 23 13 mi_mix
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~==~~~~~~~
+~~~~~~~,~~~~~~~~~~~~~==~~~~~~~
+~~~~a,,~~~~~~~~~~~~,,,::,~~~~~
+~~~~a,~~~~~~~~~~~~.fff.:f..~~~
+~~~a,~~~~~~~~~~~~~.....:..f~~~
+~~~aa,~~~~~,~~~~~~....f:ff.~~~
+~~~~a,,~~~,,~~~~~~....f:...~~~
+~~~~~a,,,,,,~~~~~,,,,::,f~~~~~
+~~~~~~,,,,,,~~~~~,.,,::,~~~~~~
+~~~~~~,:@,,,~~~~~,,,,@:,~~~~~~
+~~~~~~,::,,,~~~~~~,,,,,,,,~~~~
+~~~~~,,::,,,~~~~~~.,,,,,,,,~~~
+~~~~~,,,,,,,A~~~~~,,,,,,,,,~~~
+~~~~,,,,,r,,,~~~~~,,,,,,,.,~~~
+~~~~~,,,,,,,,~~~~~~,,,,,,,~~~~
+~~~~~~,,,,,,~~~~~~~,,,,,,~~~~~
+~~~~~~,,,~~~~~~~~~~~,,,~~~~~~~
+~~~~~~,,=~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~

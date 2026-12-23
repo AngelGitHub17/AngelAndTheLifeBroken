@@ -162,6 +162,39 @@ def jouer(depart, but, drapeaux=()):
                     else: continue
                     if s not in etats: etats.add(s); fe.append(s)
             vus, f = {q for q, _ in etats}, []
+        quais = [(int(m[1]), int(m[2])) for m in L if m[0] == "wagon"]
+        if quais and p0:                                          # v0.47 : aiguillages et place du wagonnet font partie de l'état
+            DN = {"bas": (0, 1), "haut": (0, -1), "gauche": (-1, 0), "droite": (1, 0)}
+            aig = [(int(m[1]), int(m[2]), DN[m[3]], (DN[m[4]], DN[m[5]])) for m in L if m[0] == "aiguillage"]
+            lev = {(int(m[1]), int(m[2])): [int(q) for q in m[3:]] for m in L if m[0] == "levier"}
+            rail = lambda x, y: 0 <= x < W and 0 <= y < H and g[y][x] == "T"   # noqa: E731
+
+            def rouler(x, y, et):
+                d = next(q for q in D4 if rail(x + q[0], y + q[1]))
+                while True:
+                    x, y = x + d[0], y + d[1]; venu = (-d[0], -d[1])
+                    k = next((k for k, a in enumerate(aig) if a[:2] == (x, y)), None)
+                    if k is not None: d = aig[k][3][et >> k & 1] if venu == aig[k][2] else aig[k][2]; continue
+                    s = [q for q in D4 if q != venu and rail(x + q[0], y + q[1])]
+                    if not s: return x, y
+                    d = s[0]
+            w0 = min(quais, key=lambda q: abs(q[0] - p0[0][0]) + abs(q[1] - p0[0][1]))
+            etats, fe = {(p0[0], 0, w0)}, [(p0[0], 0, w0)]
+            while fe:
+                (x, y), et, w = fe.pop()
+                if (x, y) in sorties and (x, y) not in p0: places.add(sorties[x, y]); continue
+                for dx, dy in D4:
+                    a, b = x + dx, y + dy; s = None
+                    if (a, b) == w:
+                        q = rouler(a, b, et); r = next(((q[0] + i, q[1] + j) for i, j in ((0, -1), (0, 1), (-1, 0), (1, 0)) if libre(q[0] + i, q[1] + j)), None)
+                        if r: s = (r, et, q)
+                    elif (a, b) in lev:
+                        n = et
+                        for q in lev[a, b]: n ^= 1 << q
+                        s = ((x, y), n, w)
+                    elif libre(a, b): s = ((a, b), et, w)
+                    if s and s not in etats: etats.add(s); fe.append(s)
+            vus, f = {q for q, _, _ in etats}, []
         while f:
             x, y = f.pop()
             if (x, y) in sorties and (x, y) not in p0:
@@ -229,7 +262,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, fin du chapitre %s%s" % ("geole", len(tot) - len(manque), len(tot), "atteinte" if fin else "NON ATTEINTE",
                                                          " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     # chapitre 4 : la machine du laboratoire ouvre la route des mondes
-    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3)):
+    for w, n in (("moisson", 1), ("masques", 2), ("livres", 3), ("mine", 4)):
         tot = {x for x in CARTES if x.startswith(w + "_")}
         manque = sorted(tot - c)
         ecl = "eclat_aube_%d" % n in F

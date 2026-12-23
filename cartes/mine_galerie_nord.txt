@@ -1,0 +1,42 @@
+# Chapitre 4 — Monde 4 — La Galerie du Nord : 8. La Galerie du Nord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: La Galerie du Nord ; 14 ; 19
+# sculptée (outils/sculpter.py) : octogone ; spirale, couronne
+lieu: Profonde-Veine — La Galerie du Nord
+theme mine
+teinte 93 100 93
+ambiance poussiere
+au_chargement mi_galerie_ev
+entree grands_etais 26 10 gauche
+sortie 27 9 mine_grands_etais galerie_nord
+sortie 27 10 mine_grands_etais galerie_nord
+entree lac_noir 1 10 droite
+sortie 0 9 mine_lac_noir galerie_nord
+sortie 0 10 mine_lac_noir galerie_nord
+entree gare_basse 14 18 haut
+sortie 13 19 mine_gare_basse galerie_nord
+sortie 14 19 mine_gare_basse galerie_nord
+rencontre 18 12 mi_pioches
+panneau 8 8 mi_etai_grave
+
+== grille
+############################
+##########mmmmmmmm##########
+########mmammmammmmm########
+#######mmmmmmmmmmmlmm#######
+#####mmmmmmmlamammmmmAm#####
+####mmmmmammmmmmmmmmmrmm####
+##mmmmmmmmmammmmammmmmmmmm##
+##mmmmmmmmmmammmmmmammmmmmm#
+#mmmmmmmGmammmmammmmmAmmmmm#
+mmmmmmmmmmmmlmmmmAAmmmAAmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmm
+##mmmmmmmmmammmmammmmmmmm###
+###mmmmmmmmmmmmmmmmmGmmmm###
+##mmmmmmmmmmmmmmAmmmmmmmAm##
+####mmmmmmmmmmmmAmmmmmmm####
+#####mmmmmmmmmmmmAAmmmm#####
+#######mmmmmmmmmmmmAA#######
+########mmmmmmmmmmmm########
+##########mmmmmmmm##########
+#############mm#############

@@ -50,7 +50,7 @@ void cinematique_secousse(int images) { secousse = images; }
 bool cinematique_lancer(const char *nom)
 {
     int mus = musique_cinematique(nom);              // v0.45
-    if (mus >= 0) musique(mus);
+    if (mus >= 0) musique(mus); else if (mus == -2) musique(-1);   // -2 : le silence (v0.47)
     for (int i = 0; i < cinematiques_nb; i++) {
         if (strcmp(cinematiques[i].nom, nom))
             continue;

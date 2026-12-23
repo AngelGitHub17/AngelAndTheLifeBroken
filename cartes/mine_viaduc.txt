@@ -1,0 +1,38 @@
+# Chapitre 4 — Monde 4 — Le Viaduc : 16. Le Viaduc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mine.py.
+# piece: Le Viaduc ; 15 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Profonde-Veine — Le Viaduc
+theme mine
+teinte 97 97 100
+ambiance poussiere
+au_chargement mi_viaduc_ev
+entree triage 1 9 droite
+sortie 0 8 mine_triage viaduc
+sortie 0 9 mine_triage viaduc
+entree marche_bas 28 9 gauche
+sortie 29 8 mine_marche_bas viaduc
+sortie 29 9 mine_marche_bas viaduc
+rencontre 25 10 mi_mix
+wagon 7 8
+wagon 22 8
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~TTTTTTTT~~~~~~~~~~~
+~~mmmmm~~~~T~~~~~~T~~~~mmmmm~~
+~mmlmmmm~~~T~~~~~~T~~~mmmmlmm~
+~mmmmmmm~~~T~~~~~~T~~~mmmmmmm~
+mmmmmmmTTTTT~~~~~~TTTTTmmmmmmm
+mmmmmmmm~~~~~~~~~~~~~~mmmmmmmm
+~mmmmmmm~~~~~~~~~~~~~~mmmmmmm~
+~mmrmmmm~~~~~~~~~~~~~~mmmmmmm~
+~~mmmmm~~~~~~~~~~~~~~~~mmmmm~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
