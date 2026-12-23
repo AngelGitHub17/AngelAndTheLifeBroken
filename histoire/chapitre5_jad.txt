@@ -1,0 +1,1108 @@
+# Chapitre 5, monde 5 : l'École de Magie, aujourd'hui et autrefois (60 cartes)
+# De DidiKaria : on joue Seth, avec Angel (forme masculine) et Nox, à l'École de Magie ; on découvre pourquoi Angel est parti
+#   (voyager, et surtout essayer d'échapper à Vitae, le démon « légendaire » qui a contrôlé Angel et Elior) et pourquoi Nox a été
+#   renvoyé avec Seth (le meurtre d'un élève, de sang-froid ; Seth l'a défendu). Seth et Nox ne savent pas, pour Vitae.
+#   Chaos n'est qu'aperçu, de loin. Le meurtre se voit. Tout tient en une version (validé le 23/12/2026).
+# Validé aussi : Côme, son carnet, son « Non » ; pourquoi Seth défend Nox ; Seth n'est pas contrôlé.
+# Déjà dans le jeu : les trois amis inséparables et leurs quatre cents coups, Xavier qui met Seth au premier rang, Nox « irréprochable »,
+#   le départ d'Angel un soir, la surprise de Xavier, « Seth, le méchant » (chapitres 3 et 4).
+# PROPOSITION : les lieux, le personnel de l'école, les bêtises, l'allure, la voix et les pouvoirs de Vitae, et toutes les paroles.
+# Jamais dit ici : pourquoi un élève regarde de loin, la suite de l'histoire d'Angel et de Vitae, et la suite du chapitre.
+
+# =====================================================================================================================
+# AUJOURD'HUI
+# =====================================================================================================================
+== ja_arrivee
+[] La grille de l'École de Magie. Elle est ouverte. Il y a du monde dans la cour, et pourtant on n'entend presque rien.
+[Léo] On est… à la maison.
+[Élina] Notre école. Le premier crime de Nox, c'était ICI ?
+[Karia] C'est écrit au Grand Registre. Une date, un lieu, et une ligne vide à la place du nom.
+[Soren] Et personne ne nous l'a jamais dit.
+[Kaël] Si. Seth nous l'a dit, dans le désert. Il ne nous a pas dit le nom. On ne lui a pas demandé.
+[] Angel s'est arrêté devant la grille. Il a la main sur un barreau. Il connaît ce barreau.
+[Elior] Tu peux nous attendre ici.
+[Angel] La dernière fois que j'ai passé cette grille, c'était dans l'autre sens. Donnez-moi une minute.
+[] Il en prend trois. Personne ne les compte.
+== ja_plaque_grille
+[] « École de Magie. » Dessous, une feuille, tenue par une punaise : « Les cours du professeur Xavier sont suspendus. » Quelqu'un a barré « suspendus », et n'a rien trouvé à écrire à la place.
+== ja_retour
+[] Le chemin du nuage. Il remonte jusqu'à la Maison des Songes.
+== ja_eleve_present
+[Élève] Vous êtes la classe du professeur Xavier ? Il paraît que vous étiez là, quand…
+[Élève|inquiet] …Pardon. Je voulais juste dire : il m'avait mis deux points de plus, une fois. Pour l'effort. Voilà.
+== ja_hall_present
+[] Le grand hall. Les quatre horloges sont à l'heure. C'est agaçant, une horloge à l'heure.
+[Noam] L'aile Nord est derrière cette porte. On n'a jamais eu le droit d'y aller.
+[Léo] Moi j'ai essayé.
+[Noam] Moi aussi.
+[Kaël] Moi aussi.
+[Élina] …Moi aussi.
+[Soren] Elle est fermée à clé. Et la clé, je l'ai toujours vue au même endroit. Dans le tiroir de son bureau.
+== ja_porte_nord
+[] L'aile Nord. Sur la porte, la trace d'un vieux ruban. On l'a retiré il y a très longtemps. Le bois n'a jamais repris la même couleur.
+== ja_classe_present
+[] La salle de classe. Cinq chaises, bien rangées. Personne n'a voulu effacer le tableau.
+[Élina] C'est son écriture.
+[] « Pour demain : rien. Reposez-vous. »
+[Léo] Il l'a écrit avant la sortie scolaire. Il nous avait donné… un jour de vacances.
+[] Léo renifle. Soren lui met une main sur l'épaule, et regarde très fort par la fenêtre.
+== ja_tableau_present
+[] « Pour demain : rien. Reposez-vous. » La craie est encore posée sur le rebord.
+== ja_tiroir
+[] Le tiroir du professeur. Des copies, un livre sans titre, une boîte de pastilles pour la gorge. Et une clé, avec une étiquette : « Aile Nord. Un jour. »
+[Soren] « Un jour. »
+[Karia] Il gardait la clé d'une affaire que personne n'avait rouverte. Il attendait quelqu'un pour le faire.
+[] (Vous obtenez la Clé de l'aile Nord.)
+== ja_tiroir_deja
+[] Le tiroir est vide. Soren a tout refermé avec soin, comme si quelqu'un allait vérifier.
+== ja_chaise
+[] Une place, au premier rang. Sous la table, on a gravé un éclair, tout petit. Il est plus vieux que nous.
+== ja_aile
+[] L'aile Nord. La poussière est épaisse et douce. L'encre des vieux encriers a eu le temps de s'ennuyer.
+[Angel] C'était notre couloir.
+[Elior] « Notre » ?
+[Angel] À nous trois.
+== ja_aile_porte
+[] Des portes, des numéros. Sur la 11, trois encoches, l'une au-dessus de l'autre, pour mesurer qui grandissait le plus vite. Seth trichait : il y a des cheveux coincés dans la troisième.
+== ja_chambre12
+[] La chambre 12. Un lit fait au carré. Des crayons rangés par taille. Personne ne l'a occupée depuis.
+[Karia] Il y a un nom, sur la porte. Il a été gratté. Il en reste la première lettre.
+[Noam] C.
+== ja_lit_come
+[] Le matelas est un peu plus haut d'un côté. Noam glisse la main dessous, sans avoir l'air surpris.
+[Noam] C'est là que je mettrais quelque chose, moi. Si je voulais qu'on le trouve, mais pas tout de suite.
+[] Un carnet. Petit, vert, très propre. Sur la première page : « Côme. Délégué de classe. Si vous trouvez ce carnet, merci de me le rendre. Il y a des choses que je dois vérifier. »
+[Léo] Il s'appelait Côme.
+[] Karia retire ses gants. C'est la première fois qu'on le voit faire ça.
+== ja_ouvrir
+[Karia] Je ne vais pas le lire tout seul. Quelqu'un a noté ces jours-là parce que quelqu'un devait les noter. On lui doit bien d'écouter.
+[Angel] Il y a mon nom, là-dedans. Et celui de Seth.
+[Chaos] Tu n'es pas obligé.
+[Angel] Si.
+== ja_ouvrir_oui
+[] Angel tourne la page lui-même. L'encre est encore bleue.
+== ja_lit_come_deja
+[] Le matelas est vide. Le lit est refait au carré. Léo s'en est chargé. Il s'y est repris plusieurs fois.
+== ja_ouvrir_attendre
+[] Le carnet attend. Il a l'habitude.
+== ja_carnet_cine
+[] « Page 1. Rentrée. Dans ma classe, il y a trois élèves qu'on ne peut pas séparer. J'ai essayé, pour un exposé. Ils ont tous les trois rendu le même. »
+[] « Le premier s'appelle Seth. Il a fait rire tout le monde avant même de s'asseoir. »
+[] « Je crois que l'année va être longue. Je suis assez content. »
+
+# =====================================================================================================================
+# I. LA RENTRÉE
+# =====================================================================================================================
+== ja_vue_cine
+[] L'École de Magie, il y a longtemps. La fin de l'été. Toutes les fenêtres sont ouvertes.
+== ja_dortoir
+[] Un oreiller atterrit sur la figure de Seth.
+[Angel] Debout. On est en retard.
+[Seth|sourire] On n'est pas en retard. On est attendus.
+[Nox] Il est sept heures quarante-deux. Le petit-déjeuner se termine à huit heures. Tu mets onze minutes à trouver ta deuxième chaussure.
+[Seth] Tu as COMPTÉ ?
+[Nox] Je compte tout. C'est reposant.
+[] (Vous jouez Seth. Angel et Nox vous suivent. Il n'y a rien à sauver, ce matin.)
+== ja_chaussure
+[] La deuxième chaussure. Elle est sur l'armoire. Personne n'avoue. Angel sifflote.
+== ja_lits
+[] Trois lits, côte à côte. Celui de Nox est fait. Celui de Seth est une hypothèse. Celui d'Angel est couvert de cartes de pays où il n'est jamais allé.
+== ja_escalier
+[] Le Grand Escalier. La troisième marche grince. Tout le monde la saute, sauf les nouveaux.
+== ja_barnabe_1
+[Petit Barnabé] Bonjour ! Je suis nouveau ! Est-ce que c'est vrai qu'il y a un passage secret dans…
+[] CRIIIC.
+[Petit Barnabé] …Ça veut dire quoi, ce bruit ?
+[Seth|sourire] Ça veut dire « bienvenue ».
+== ja_rampe
+[] « Il est interdit de descendre sur la rampe. » La rampe est la chose la mieux cirée de toute l'école.
+== ja_hall
+[] Le Hall des quatre horloges. Elles ne sont jamais d'accord. Le règlement dit qu'on suit la plus en avance. Les élèves suivent l'autre.
+== ja_come_1
+[Côme] Seth. Angel. Nox. Bonjour. Je suis Côme. Je suis votre délégué. J'ai été élu hier.
+[Seth] Par qui ?
+[Côme] Par moi. J'étais le seul candidat. J'ai quand même compté deux fois.
+[] Il est petit, avec des lunettes rondes, et un carnet vert contre la poitrine. Il sourit comme quelqu'un qui a révisé son sourire.
+[Côme] Je note ce qui se passe. Les bonnes choses aussi. On dit toujours que personne ne note les bonnes choses.
+[Nox] Et si je ne veux pas être noté ?
+[Côme] Alors je note que vous ne voulez pas.
+[] Seth éclate de rire. Nox, non. Il regarde Côme un peu plus longtemps que nécessaire.
+== ja_horloge
+[] Une horloge qui avance de sept minutes. Un petit mot d'Angel est coincé derrière : « Ce n'est pas moi. »
+== ja_hall_porte
+[] La Galerie des portraits, et derrière, la salle de Xavier. Le ventre de Seth n'est pas d'accord. D'abord, manger.
+== ja_refectoire
+[] Le Réfectoire. Trois cents élèves, trois cents cuillères, une seule soupe.
+[Élève|inquiet] Ne la prends pas. Elle a bougé.
+== ja_table_trois
+[] La table du fond, près de la fenêtre. Trois places. Personne d'autre ne s'y assoit. Ce n'est pas écrit. Ça se sait.
+== ja_eleve_soupe
+[Élève] La cuisinière dit que le fourneau est mort. Du coup, la soupe est froide. C'est pire. Froide, on sent vraiment le goût.
+== ja_cuisines
+[] Les Cuisines. Un fourneau grand comme une diligence. Il ne ronronne plus.
+[Cuisinière Louchette] Personne n'entre dans ma cuisine ! Surtout pas vous. Surtout pas lui.
+[Seth] On ne se connaît même pas !
+[Cuisinière Louchette] On m'a prévenue.
+[Angel] Seth peut rallumer votre fourneau. En une seconde.
+[Nox] « En une seconde » est exact. C'est la seconde d'après qui m'inquiète.
+== ja_louchette
+[Cuisinière Louchette] Trente ans de service, et pas une seule explosion. PAS UNE. Je le dis comme ça.
+== ja_louchette_2
+[Cuisinière Louchette] Trente ans. Trente ans, et il a fallu que ce soit un lundi.
+== ja_epices
+[] « Sel. » « Poivre. » « Courage en poudre. » Le bocal de courage est vide.
+== ja_japv_fini
+[] Le fourneau ronronne très fort. Il a l'air fier de lui.
+== ja_soupe_cine
+[] Seth pose deux doigts sur le fourneau. Il fait craquer ses épaules. Il dit : « Regardez bien. »
+[] Tout le monde regarde bien.
+== ja_soupe_apres
+[] Il pleut de la soupe pendant onze secondes.
+[Cuisinière Louchette] …
+[Seth] Elle est chaude, maintenant.
+[Angel] Très chaude.
+[Nox] J'avais ouvert mon parapluie. Je vous connais.
+[] Au fond de la salle, Côme essuie ses lunettes. Il ouvre son carnet. Il note l'heure. Puis il goûte ce qu'il a sur la manche, et il note : « Meilleure que d'habitude. »
+[] La cloche sonne. C'est l'heure du cours. (À l'est du Hall, la Galerie des portraits est ouverte.)
+== ja_portraits
+[] La Galerie des portraits. Deux cents ans de directeurs, qui ont tous mal dormi.
+[] Boum.
+[] Angel s'est arrêté.
+[Angel] Vous avez entendu ?
+[Seth] Quoi ?
+[Angel] …Rien. Un cœur, j'ai cru. Ce devait être le mien.
+[] Dans son cadre, un vieux monsieur a tourné les yeux. Il ne regarde pas les trois amis. Il n'en regarde qu'un.
+== ja_portrait_1
+[] « Directeur Hippolyte. A fondé le club d'échecs. A dissous le club d'échecs. »
+== ja_portrait_2
+[] Un portrait sans nom. La peinture est chaude, sous les doigts. Le soleil, sûrement. Le mur est à l'ombre.
+== ja_cours
+[Xavier] Vous êtes en retard.
+[Seth] De combien ?
+[Xavier] De trois excuses. Je n'en écouterai aucune. Asseyez-vous. Seth, au premier rang.
+[Seth] Mais ma place est au fond !
+[Xavier] Ta place est là où je peux voir tes mains.
+[] Il a de la soupe séchée dans les cheveux. Le professeur Xavier la voit. Il n'en parle pas. Le coin de sa bouche, si.
+[Xavier] Première leçon : les fondamentaux. Trois questions, et je saurai à qui j'ai affaire.
+== ja_q1
+[Xavier] Un démon lance un sort de démon. Ses yeux ont déjà la couleur du sort. Que se passe-t-il ?
+== ja_q1_oui
+[Xavier] Ils brillent. Bien. Quelqu'un a lu le premier chapitre.
+== ja_q1_non
+[Xavier] Non. Quand la couleur est déjà la leur, les yeux brillent. C'est au premier chapitre, juste après le mot « Premier ».
+== ja_q2
+[Xavier] Qu'est-ce qu'un sort interdit coûte à celui qui le lance ?
+== ja_q2_oui
+[Xavier] On ne le sait jamais d'avance. C'est exactement pour cela qu'il est interdit.
+[] Il a dit ça sans regarder personne. Angel, lui, a levé la tête.
+== ja_q2_non
+[Xavier] Non. On ne le sait jamais d'avance. C'est exactement pour cela qu'il est interdit.
+== ja_q3
+[Xavier] Dernière question. Votre ami est en danger. Le règlement vous interdit de sortir. Que faites-vous ?
+== ja_q3_oui
+[Seth] Je sors. Et je prends la punition en rentrant.
+[Xavier] …
+[Xavier] Ce n'est pas la réponse du règlement.
+[Xavier] C'est la bonne. Deux heures de retenue, tout de même. Pour la soupe.
+== ja_q3_non
+[Seth] Je sors quand même.
+[] Il l'a dit avant de réfléchir. Le professeur a posé sa craie.
+[Xavier] C'est la première chose sérieuse que j'entends de toi. Garde-la.
+== ja_cours_fin
+[Xavier] Vous avez du talent, tous les trois. Angel, tu en as plus que tu n'as de prudence. Nox, ta copie est parfaite. Je n'aime pas les copies parfaites.
+[Nox] Je tâcherai d'y mettre une erreur, professeur.
+[Xavier] Tu vois ? Celle-là, je l'ai sentie passer.
+[] La cour est ouverte.
+== ja_xavier_1
+[Xavier] Dehors. Il fait beau, et vous avez l'âge. Profitez-en.
+== ja_tableau_1
+[] « La magie ne fait pas ce qu'on veut. Elle fait ce qu'on est. » Quelqu'un a dessiné un éclair sur le i.
+== ja_pupitre_seth
+[] La place de Seth, au premier rang. Il a déjà commencé à graver quelque chose sous la table.
+== ja_cour
+[] La cour d'honneur. Le banc sous le marronnier a trois places. Ils l'ont choisi le premier jour.
+[Angel] Le terrain de duel est fermé. C'est le jardinier qui a la clé.
+[Nox] Le jardinier est dans la serre. La serre le retient.
+[Seth] Elle le retient… comment ?
+[] Un cri étouffé, à l'ouest. Puis un bruit de mastication.
+== ja_banc_1
+[] Le banc à trois places. S, A, N. Les lettres sont toutes fraîches. Il y a encore des copeaux.
+== ja_fontaine
+[] La fontaine. Au fond, des pièces, une cuillère, et la deuxième chaussure de quelqu'un d'autre.
+== ja_eleve_cour
+[Élève] C'est vous, la soupe ? C'est VOUS ? Je peux vous serrer la main ?
+== ja_serre
+[] La Serre. L'air est vert. Une plante grande comme une armoire tient le jardinier par la bretelle.
+[Jardinier Terreau] Ne faites pas de geste brusque ! Elle est vexée. Je l'ai appelée « mauvaise herbe ».
+== ja_terreau
+[Jardinier Terreau] Merci, les petits. Le terrain est ouvert. Et si vous passez devant elle, dites-lui qu'elle est belle.
+== ja_terreau_0
+[Jardinier Terreau] Elle a les racines sensibles. Il lui faut un sort tout léger. Une caresse. Vous avez ça ?
+== ja_jasc_fini
+[] La plante ronronne. On ne savait pas que ça ronronnait.
+== ja_jasc_ok
+[Angel] Doucement. Regarde-moi. Personne ne va t'arracher.
+[] Trois petits sceaux rouges, à peine plus chauds qu'une main. La plante lâche la bretelle. Elle penche une feuille vers Angel.
+[Seth] Tu pourrais faire sauter la moitié de la colline. Et tu fais des petits sorts pour des plantes.
+[Angel] Les gros sorts, tout le monde les écoute. Les petits, il faut s'approcher.
+[] Le jardinier lance une clé. (À l'est de la cour, le terrain de duel est ouvert.)
+== ja_barnabe_2
+[Petit Barnabé] Je suis allergique au pollen, aux duels, et aux marches qui grincent. À part ça, j'adore l'école.
+== ja_bouture
+[] « Bouture. Ne pas arroser après minuit. Ne pas insulter avant midi. »
+== ja_terrain
+[] Le terrain de duel. Des mannequins de paille attendent, les bras ouverts. Certains ont appris à les refermer.
+[Xavier] Défense et combat magique. Règle unique : on s'arrête quand l'autre le demande.
+[Nox] Et s'il ne demande pas ?
+[Xavier] Alors on s'arrête avant.
+== ja_xavier_duel
+[Xavier] Trois mannequins, pour trois amis. Je les ai réglés sur « contrariés ».
+== ja_duel_fini
+[] Le dernier mannequin s'effondre. Nox a encore la main levée. La paille est noire, par terre, en cercle.
+[Xavier] Nox. Il était déjà tombé.
+[Nox] Il aurait pu se relever.
+[Xavier] C'est de la paille.
+[Nox] …Bien sûr, professeur.
+[Seth|sourire] Hé, il n'aime pas les travaux à moitié faits, c'est tout ! Pas vrai ?
+[] Seth lui donne un coup d'épaule. Nox baisse la main. Il sourit. C'est un beau sourire. Il est arrivé un tout petit peu tard.
+[] « Page 9. Aujourd'hui, ils ont battu les mannequins. S. a remercié les mannequins. A. a ramassé la paille. N. a demandé combien il en restait. »
+
+# =====================================================================================================================
+# II. LES QUATRE CENTS COUPS
+# =====================================================================================================================
+== ja_nuit
+[] « Page 23. Ils préparent quelque chose. S. a dit bonne nuit à tout le monde, y compris au radiateur. »
+[] Minuit. Trois lampes sous une seule couverture.
+[Seth] Mesdames et messieurs : le Plan. Demain, contrôle de contrôle magique, à huit heures.
+[Angel] Un contrôle de contrôle.
+[Seth] Huit heures, c'est la cloche qui le dit. Et une cloche sans battant…
+[Nox] …ne dit rien. On emprunte le battant. C'est élégant.
+[Angel] On le rend après ?
+[Seth] Évidemment. On n'est pas des bandits. On est des… des horlogers.
+[] (La nuit, le Surveillant fait sa ronde. Évitez la lumière de ses lanternes.)
+== ja_dormeurs
+[] Des élèves dorment. L'un d'eux ouvre un œil, voit Seth, et décide qu'il rêve.
+== ja_come_dort
+[] Le lit de Côme est au bout. Il dort sur le dos, les mains croisées, les lunettes pliées à côté de lui, bien droites. Même endormi, il a l'air de lever la main.
+== ja_rondes
+[] Le Couloir des rondes. Les lanternes tournent toutes seules sur leur pied. Quand elles regardent ailleurs, on passe.
+[Seth] Trois, deux…
+[Nox] Tu comptes trop vite.
+[Seth] Un et demi, un et quart…
+== ja_reglement_nuit
+[] « Après vingt et une heures, les couloirs dorment. Vous aussi. »
+== ja_trio_1
+[] Le Passage des balais. Il est plein de vieilles portes, et chacune a son caractère.
+[Angel] On se sépare. Chacun son chemin, et on se retrouve de l'autre côté.
+[] (Touchez un ami, ou le bouton, pour passer de l'un à l'autre. Les étincelles ne gênent pas Seth. Les interdictions n'ont jamais gêné Angel. Le noir ne gêne pas Nox.)
+[] (Une porte reste ouverte tant qu'un ami est sur la dalle de sa couleur.)
+== ja_trio_fin_1
+[Seth] Tous là ?
+[Angel] Tous là.
+[Nox] Il manque un balai. Seth, qu'est-ce que tu caches dans ton dos ?
+== ja_grenier
+[] Le Grenier aux costumes. Un siècle de spectacles de fin d'année. Seth a déjà une couronne.
+[Seth] Inclinez-vous.
+[Nox] Non.
+[Angel] Non.
+[Seth] Ce royaume est très mal tenu.
+== ja_cadenas
+[] La trappe du clocher. Un cadenas gros comme une tête.
+== ja_jaom_fini
+[] La trappe est ouverte. À la place du cadenas, il y a un petit rond de rien.
+== ja_jaom_ok
+[] Nox pose un doigt sur le cadenas. Le noir de sa manche glisse, doucement, comme de l'eau. Puis il n'y a plus de cadenas.
+[Seth] Il est OÙ ?
+[Nox] Il n'est plus.
+[Angel] Tu peux le ramener ?
+[Nox] Pourquoi faire ?
+[] Il l'a demandé pour de vrai. Il ne comprenait pas la question.
+== ja_robe
+[] Une robe de reine, avec dix mille petites perles. Une étiquette : « Rôle principal. Personne n'a osé. »
+[Angel] Dix mille perles. Quelqu'un a cousu ça une par une, et on l'a rangé dans un grenier.
+[Seth] Tu es ému par une ROBE ?
+[Angel] Par quelqu'un de très patient.
+== ja_cloches
+[] La chambre des cloches. Un vieil automate garde la corde. Il ouvre un œil en laiton, et il joue quelques notes. Il attend.
+[Nox] C'est un mot de passe. En musique.
+[Angel] Seth. Tu as l'oreille.
+[Seth] J'en ai même deux.
+== ja_melodie_avant
+[] L'automate joue son mot de passe. Écoutez, puis rejouez-le.
+== ja_melodie_rate
+[] L'automate secoue la tête. Quelque part, une girouette a honte pour vous.
+== ja_melodie_ok
+[] L'automate hoche la tête. Il lâche la corde. Il se rendort aussitôt, avec un petit bruit de ressort.
+[Seth] Je l'ai ! Le battant ! Il pèse… il pèse BEAUCOUP !
+[Nox] Pose-le sur le toit. Demain matin, il fera jour, et personne n'entendra rien.
+[] (La trappe du toit est ouverte.)
+== ja_melodie_deja
+[] L'automate dort. Il fredonne dans son sommeil.
+== ja_graffiti
+[] « Ici ont volé le battant : Gaspard, Lucienne, Hector. » Les dates remontent à cent ans. Seth ajoute trois noms. C'est une tradition.
+== ja_toits
+[] Les Toits. La nuit est immense. En bas, tout le monde dort, et personne ne sait qu'on est là.
+== ja_serment_cine
+[] Ils sont assis sur les tuiles encore chaudes. Seth a volé trois brioches. Il en a donné deux.
+[Seth] Quand j'aurai fini l'école, je serai le plus grand mage de foudre du monde. Et le plus drôle. Surtout le plus drôle.
+[Nox] Moi, je voudrais que personne ne puisse jamais décider à ma place. C'est tout.
+[Seth] C'est tout ?
+[Nox] C'est beaucoup.
+[Angel] Moi, je veux partir. Voir. Il y a des villes où les rues sont de l'eau, et des forêts en verre. Je veux savoir ce qu'il y a derrière. Et derrière ça.
+[Seth] Et tu reviendras nous raconter.
+[Angel] …Je les écrirai.
+== ja_serment_fin
+[Seth] On fait un pacte. Pas un vrai, les vrais font mal aux mains. Un pacte de brioche.
+[] Ils cognent leurs brioches.
+[Seth] Quoi qu'il arrive, on ne laisse pas tomber les deux autres.
+[Angel] Quoi qu'il arrive.
+[Nox] Quoi qu'il arrive.
+[] Ils l'ont dit tous les trois, et tous les trois le pensaient. C'est ça qu'il faudra se rappeler.
+== ja_cheminee
+[] Une cheminée tiède. On peut s'y adosser. Trois dos y ont déjà laissé leur marque.
+== ja_loin_cine
+[] De l'autre côté de la cour, sur le toit d'en face, il y a quelqu'un.
+[] Un élève, tout seul. Il est trop loin pour qu'on voie son visage. Il tient un cerf-volant cassé contre lui. Il regarde de ce côté.
+[] Seth lève la main pour dire bonjour. Quand il la baisse, le toit d'en face est vide.
+== ja_loin_avant
+[] Le toit d'en face. Quelque chose y bouge.
+== ja_loin_deja
+[] Le toit d'en face. Il n'y a plus personne.
+== ja_descendre
+[] Le jour se lève. À huit heures, aucune cloche ne sonne. À neuf heures non plus. À dix heures, on entend quelqu'un crier « SETH ! » dans la cour. C'est la voix du professeur Xavier.
+
+# =====================================================================================================================
+# III. LES CINQ MATIÈRES
+# =====================================================================================================================
+== ja_amphi
+[] « Page 41. Le battant est revenu tout seul, avec un ruban et un mot d'excuse en vers. Le professeur a demandé qui savait rimer. Tout le monde a regardé S. »
+[] L'Amphithéâtre. Histoire de la magie. Le soleil tape sur le troisième rang. Le troisième rang dort.
+[Xavier] Les grands noms, maintenant. On ne vous demande pas de les aimer. On vous demande de ne pas les confondre.
+== ja_xavier_histoire
+[Xavier] Une question, Seth. Puisque tu dessines sur ton voisin.
+== ja_q4
+[Xavier] Qu'est-ce qui fait un démon « légendaire » ?
+== ja_q4_oui
+[Xavier] Qu'on ait cessé d'y croire. Exact. Les plus dangereux ne se cachent pas. Ils attendent d'être devenus des histoires.
+[] Au bout du rang, Angel a arrêté d'écrire.
+== ja_q4_non
+[Xavier] Non. Un démon devient légendaire quand on cesse d'y croire. C'est à ce moment-là qu'il a la paix.
+[] Au bout du rang, Angel a arrêté d'écrire.
+== ja_q4_fin
+[Xavier] La salle de contrôle, à l'ouest. Puis la défense, à l'est. Puis révisions. L'examen est dans trois jours, et non, Seth, on ne peut pas voler un examen. Il est dans ma tête.
+== ja_banc_amphi
+[] Un gradin. « S. dort ici. » « N. confirme. » « A. a payé pour cette place. »
+== ja_controle
+[] La salle de contrôle. Des bocaux, partout. Dans chacun, un tout petit sort qui essaie de rester sage.
+[Xavier] La magie avancée, tout le monde la veut. La magie contrôlée, personne n'a la patience. Seth, tiens-moi une étincelle. Une seule. Une minute.
+== ja_bocal
+[] Le bocal de Seth. Il est noirci. À l'intérieur, une étincelle tourne en rond. Elle boude.
+== ja_jactl_fini
+[] L'étincelle est toujours là. Elle a pris un peu de couleur. On dirait qu'elle l'attend.
+== ja_jactl_ok
+[] Une minute. Rien n'a brûlé. Seth regarde ses mains comme si c'étaient celles d'un autre.
+[Seth|surpris] Je l'ai tenue. Je l'ai TENUE !
+[Xavier] Oui.
+[Seth] Vous n'êtes même pas surpris !
+[Xavier] Je t'ai mis au premier rang. Tu croyais que c'était pour quoi ?
+[] (À l'est de l'amphithéâtre, la salle de défense est ouverte.)
+== ja_nox_bocal
+[] Le bocal de Nox. Il est vide. L'étiquette dit : « Rendu tel quel. » On ne sait pas où est passé le sort.
+== ja_defense
+[] La salle de défense. Les armures du couloir viennent s'y entraîner. Elles n'attendent pas toujours la fin de la récréation.
+== ja_def_fini
+[] La dernière armure s'assoit et lève le pouce.
+[Xavier] Bien. Angel, tu as protégé Seth trois fois. Seth, tu as protégé Nox deux fois. Nox ?
+[Nox] J'ai gagné, professeur.
+[Xavier] Ce n'était pas la question.
+[] (Au nord de l'amphithéâtre, la bibliothèque est ouverte.)
+== ja_ratelier
+[] Un râtelier. Des épées en bois, et une seule vraie, enchaînée. « Quand vous n'en aurez plus envie, venez me voir. X. »
+== ja_biblio
+[] La Grande Bibliothèque. On y entend les pages réfléchir.
+[Bibliothécaire Chut] Chut.
+[Seth] Je n'ai rien dit !
+[Bibliothécaire Chut] Vous alliez.
+== ja_chut
+[Bibliothécaire Chut] La Réserve est interdite aux élèves. Elle est à l'ouest, porte noire, la clé est sous le pot de fougère. INTERDITE.
+== ja_biblio_livre
+[] « Magie générale et fondamentaux », édition originale. Quelqu'un a écrit dans la marge : « Il a raison p. 40. X. a tort p. 41. » Dessous : « Non. X. »
+== ja_reserve
+[] La Réserve enchaînée. Les livres y dorment avec un cadenas chacun. Quelques-uns ronflent.
+[Angel] Juste un. Juste pour voir.
+[Seth] C'est toujours toi qui dis ça.
+[Angel] Et c'est toujours intéressant.
+== ja_livre_vitae
+[] Un livre sans chaîne. C'est le seul. Il s'est ouvert tout seul, à la bonne page. Il est tiède.
+[] « VITAE. Démon légendaire. On dit qu'il ne prend jamais une vie. Il en prête. Il entre dans ce qui est creux, une poupée, une statue, quelqu'un, et il le fait marcher. »
+[] « On l'entend avant de le voir. Il a un cœur. Ce n'est pas le sien. »
+[] « Il choisit rarement. Mais quand il a choisi, »
+[] La page suivante est collée.
+[Seth] « Quand il a choisi » quoi ? C'est nul, cette fin.
+[Nox] Une histoire pour faire peur aux enfants. On ne fait marcher personne. On le convainc.
+[Angel] …
+[Seth] Angel ? Tu es tout blanc.
+[Angel] C'est la poussière.
+== ja_reserve_come
+[] Une petite toux polie.
+[Côme] Je ne vous ai pas vus.
+[Seth] Quoi ?
+[Côme] Je suis délégué. Si je vous vois ici, je dois le noter. Alors je ne vous ai pas vus. J'ai très mal nettoyé mes lunettes, ce matin.
+[] Il les nettoie, justement, avec beaucoup d'application, le temps que tout le monde sorte.
+[Seth|sourire] Il est bien, ce petit.
+[Nox] Il choisit ce qu'il note. C'est intéressant. Ça veut dire qu'il pourrait choisir autre chose.
+[] (Au nord de la bibliothèque, la salle d'examen est ouverte.)
+== ja_livre_vitae_deja
+[] Le livre s'est refermé. Il est froid. On ne retrouve plus la page.
+== ja_livre_ronfle
+[] « Sorts interdits, tome II. » Le tome I n'est plus là. L'étiquette dit : « Emprunté. Ne reviendra pas. »
+== ja_examen
+[] La Salle d'examen. Un grand silence, beaucoup de plumes. Sur le bureau, une copie double. Elle est plus grande que la moyenne. Elle respire.
+[Xavier] Elle se corrige elle-même. On m'a assuré que c'était moderne. Elle a un peu grandi depuis hier.
+[Seth] Combien de questions ?
+[] La Copie double se lève. Elle a huit questions, deux stylos, et très peu de patience.
+== ja_copie_vaincue
+[] La Copie double s'effondre en confettis. L'un d'eux se pose sur le nez de Seth. « 11/20. Peut mieux faire. »
+[Seth] ONZE ! J'AI ONZE !
+[Angel] Dix-neuf.
+[Nox] Vingt.
+[Xavier] Et toute la table du fond a brûlé. Seth. Retenue. Emmène ton public.
+== ja_affiche_examen
+[] « Il est interdit de copier. Il est interdit d'être copié. Il est interdit de battre la copie. » La dernière ligne est toute neuve.
+== ja_retenue
+[] La Retenue. Des bureaux, une horloge qui recule, et cent lignes à écrire : « Je ne ferai plus sauter ce qui ne m'appartient pas. »
+[Seth] Et ce qui m'appartient ?
+[] On gratte. L'après-midi passe. Le soleil tourne sur le mur.
+[] Boum.
+[] Angel écrit vite, sans regarder sa feuille. Il fixe la fenêtre. Sa main, elle, continue.
+[Seth] Angel. C'est quoi, ce que tu écris ?
+[] Il baisse les yeux. Quatre-vingt-dix lignes, d'une écriture qui n'est pas la sienne. Toujours les trois mêmes mots.
+[] « Tu es creux. »
+[Angel] …C'est une blague. Je voulais voir si tu regardais.
+[Seth|sourire] Elle n'est pas drôle ! J'en ai des meilleures !
+[] Angel rit. Il plie la feuille, en deux, en quatre, en huit. Il la garde dans son poing jusqu'au soir.
+== ja_lignes
+[] Les lignes de Seth. À la cinquantième, il a commencé à varier. « Je ne ferai plus sauter les soupes. » « Je ne ferai plus sauter les lignes. »
+== ja_bureau
+[] Le bureau du professeur Xavier. La porte est entrouverte. On ne voulait pas écouter. On écoute.
+[Xavier] Tu es poli, tu es brillant, et tu n'as jamais une remarque. Alors dis-moi, Nox. Quand le mannequin est tombé, qu'as-tu ressenti ?
+[Nox] Qu'il était tombé.
+[Xavier] Et rien d'autre.
+[Nox] Il aurait fallu ?
+[] Un long silence.
+[Xavier] Je ne te punis pas. Je m'inquiète. Ce n'est pas la même chose.
+[Nox] Je vous remercie de décider pour moi que je suis inquiétant, professeur.
+[] Nox sort. Il voit Seth et Angel derrière la porte. Il leur sourit, et il remet le col de Seth droit.
+[Nox] On rentre ?
+== ja_xavier_angel
+[Xavier] Angel, reste une minute.
+[Xavier] Tu dors mal. Tu entends des choses, peut-être. Si c'est le cas, tu peux me le dire. Je ne rirai pas.
+[] Angel ouvre la bouche. On voit qu'il va le dire. On le voit vraiment.
+[] Boum.
+[Angel|sourire] Ce sont les brioches, professeur. J'en mange trop le soir.
+[Xavier] …
+[Xavier] Ma porte est ouverte. Elle l'est toujours.
+[] « Page 58. A. est resté longtemps devant la porte du professeur. Il a levé la main pour frapper. Il ne l'a pas fait. J'ai noté l'heure. Je ne sais pas pourquoi je l'ai notée. »
+== ja_xavier_bureau
+[Xavier] C'est samedi, demain. Allez au Bourg. Mangez du sucre. C'est un ordre.
+== ja_etagere_xavier
+[] Une photo de classe par an. Il n'a jamais l'air plus vieux. Il a l'air un peu plus content, certaines années.
+
+# =====================================================================================================================
+# IV. LE SAMEDI
+# =====================================================================================================================
+== ja_route
+[] « Page 60. Samedi. Sortie au Bourg de la Craie. Ils m'ont proposé de venir. J'ai dit que j'avais des choses à ranger. Je n'avais rien à ranger. La prochaine fois, je dirai oui. »
+[] Le chemin du Bourg. Il fait beau comme dans un souvenir.
+== ja_borne
+[] « Bourg de la Craie, 2 km. École de Magie, 2 km. » Ils sont toujours pile au milieu. Ils l'ont mesuré.
+== ja_bourg
+[] Le Bourg de la Craie. Les maisons sont pointues, les gens sont ronds. Il y a une fête, sur la place, sans raison.
+== ja_praline
+[Confiseuse Praline] Mes trois plus grands clients ! Enfin… mes deux plus grands, et celui qui regarde.
+[Nox] Je n'aime pas le sucre.
+[Confiseuse Praline] Tout le monde aime le sucre.
+[Nox] C'est ce qu'on décide pour moi depuis que je suis petit.
+[] Elle lui donne une réglisse noire, très amère. Il la goûte. Il ne dit rien. Il revient en acheter une deuxième.
+== ja_confiserie
+[] Chez Praline. Ça sent si bon que Seth marche plus lentement, pour que ça dure.
+== ja_bonbons
+[] « Bonbons qui explosent. » Il ne reste qu'une étiquette, et une photo de Seth, barrée.
+== ja_eleve_bourg
+[Élève] Il y a un montreur de marionnettes, à l'est. C'est drôle. Enfin, au début.
+== ja_marionnettes
+[] Un petit théâtre, des bancs d'enfants. Le montreur est très vieux. Ses mains, non.
+[Montreur Ficelin] Approchez, approchez ! L'histoire du bon Vitae, qui donnait la vie comme on prête un manteau !
+[] Une marionnette se lève. Elle danse. Elle a l'air si contente d'être en vie.
+[Montreur Ficelin] « Merci, bon Vitae ! Que puis-je faire pour toi ? » « Oh, presque rien, dit Vitae. Tu marcheras quand je marcherai. Tu dormiras quand je dormirai. »
+[Montreur Ficelin] « Et si je dis non ? » dit la petite marionnette.
+[] Le montreur a l'air de chercher la suite. Il fronce les sourcils. Ses doigts ne bougent plus.
+[] La marionnette, si.
+[] Elle se tourne vers le public. Elle cherche. Elle trouve Angel. Et, très lentement, elle le salue.
+[] Boum.
+[Montreur Ficelin] …Ce n'est pas dans l'histoire, ça.
+[Seth|sourire] Il est FORT ! Vous avez vu ? Il l'a fait sans les fils !
+[] Les enfants applaudissent. Angel est déjà dehors.
+== ja_marionnettes_2
+[Seth] Hé ! Ça va ?
+[Angel] J'avais trop chaud. On marche ? J'ai envie de marcher.
+[Nox] Il y a des ruines, dans le Bois défendu.
+[Seth] « Défendu », c'est un nom, ou un avis ?
+[Angel|sourire] C'est une invitation.
+[] (Au nord du Bourg, le Bois défendu est ouvert.)
+== ja_ficelin
+[Montreur Ficelin] Je la raconte depuis soixante ans, cette histoire. Je ne me rappelle plus qui me l'a apprise. C'est drôle, hein ?
+== ja_marionnette_objet
+[] Une rangée de marionnettes, sur leurs crochets. L'une d'elles se balance un peu. Il n'y a pas de vent.
+== ja_bois
+[] Le Bois défendu. Il y a un panneau tous les dix pas. Au bout de quarante, on a un peu l'impression d'être quelqu'un.
+== ja_panneau_bois
+[] « Défense d'entrer. » « Vraiment. » « Bon, mais ne touchez à rien. »
+== ja_trio_2
+[] Le Cloître en ruine. Personne n'y prie plus depuis longtemps. Les portes, elles, continuent.
+== ja_trio_fin_2
+[Seth] On devient bons, à ça.
+[Nox] À trois, on ouvre n'importe quoi.
+== ja_ronde
+[] Une salle ronde, sous les ruines. Au milieu, il y a une racine. Elle est rouge. Elle est toute seule. Aucun arbre ne la réclame.
+[Seth] Beurk. Elle est chaude.
+[Nox] Elle bat.
+[] Il a raison. Tout doucement. Boum. Boum.
+== ja_racine_scene
+[] Angel s'est agenouillé. Il a posé la main dessus. Personne ne l'a vu décider de le faire.
+[] Ses yeux sont ouverts. Il n'y a personne dedans.
+[] Une seconde. Deux. Trois.
+[Seth] Angel ? ANGEL !
+[] Seth l'attrape par l'épaule. Une étincelle claque. Angel retire sa main d'un coup.
+[Angel] …Quoi ? Pourquoi tu cries ?
+[Seth|inquiet] Tu ne répondais pas.
+[Angel] Je réfléchissais.
+[] Dehors, il s'essuie la main dans l'herbe. Longtemps.
+== ja_racine_deja
+[] Il n'y a plus de racine. Il y a un trou, et il va très profond.
+== ja_lac
+[] Le Lac d'encre. Le soir y tombe avant d'arriver ailleurs. Ils ont jeté leurs vestes dans l'herbe.
+== ja_lac_scene
+[] Un papillon de lune se pose sur la main de Nox. Il y en a un par an, ici. On dit que ça porte chance.
+[Seth] Oh, regarde ! Ne bouge pas !
+[Nox] Je ne lui ai pas dit de venir.
+[] Il ferme la main. Quand il la rouvre, il n'y a rien. Même pas de poussière.
+[Seth|surpris] …
+[Nox] Quoi ?
+[Seth] Rien. C'est… Rien. C'était un papillon.
+[Nox] Oui.
+[] Un moment passe. Seth dit une blague. Elle est assez bonne. Il a mis un peu de temps à la trouver.
+== ja_lac_angel
+[Angel] Seth. Si un jour je n'étais plus moi. Tu le verrais ?
+[Seth] Évidemment. Tu deviendrais ponctuel.
+[Angel|sourire] Je suis sérieux.
+[Seth] Moi aussi. Je le verrais tout de suite. Et je te ramènerais par l'oreille.
+[] Angel regarde l'eau. Il hoche la tête, comme quand on range quelque chose dans une poche.
+[Angel] D'accord. Alors ça va.
+[] « Page 71. Ils sont rentrés mouillés et contents. A. m'a rapporté un caramel. Il a dit : "Merci de noter." Personne ne m'avait jamais dit ça. »
+== ja_lac_barque
+[] Une barque. « S. » « A. » « N. » Elle a trois noms, et une seule rame.
+
+# =====================================================================================================================
+# V. CE QUI BAT
+# =====================================================================================================================
+== ja_miroirs
+[] « Page 88. A. marche la nuit. Je l'ai croisé deux fois. Je lui ai dit bonsoir. Ce n'est pas lui qui a répondu. J'ai dû mal entendre. »
+[] Le lit d'Angel est vide. Seth et Nox suivent la trace de ses pieds nus, dans la poussière de la galerie.
+[Seth] Angel ? Il est trois heures du matin. Même pour nous, c'est tôt.
+[] Il est debout devant le plus grand des miroirs. Il ne bouge pas.
+== ja_miroir_cine
+[] Angel se regarde. Son reflet le regarde aussi.
+[] Puis son reflet sourit. Pas lui.
+[] Boum.
+== ja_miroirs_2
+[Seth] ANGEL !
+[Angel] …Seth ? Qu'est-ce que je fais là ?
+[Nox] Tu te regardais. Depuis un moment.
+[Angel] Il y a un bruit, sous l'école. Vous ne l'entendez pas. Je sais que vous ne l'entendez pas. Je veux savoir ce que c'est.
+[Seth] Alors on y va.
+[Angel] Maintenant ?
+[Seth] « Quoi qu'il arrive. » J'ai cogné ma brioche là-dessus, moi.
+== ja_miroir_objet
+[] Un miroir. Vous voilà, tous les trois. Vous avez l'air si jeunes.
+== ja_miroir_voile
+[] Un miroir sous un drap. Une étiquette : « Se trompe. »
+== ja_sous_sols
+[] Les Sous-sols. On y range ce que l'école ne veut plus voir, et qu'elle n'ose pas jeter.
+== ja_grille_cave
+[] Une grille scellée. Un sceau par-dessus le sceau, et encore un par-dessus.
+== ja_jaom2_fini
+[] Il n'y a plus de grille. Il n'y a même plus la marque de la grille.
+== ja_jaom2_ok
+[Nox] Quelqu'un ne voulait pas qu'on descende.
+[Seth] Ou qu'on remonte.
+[Nox] C'est pareil. Quelqu'un avait décidé.
+[] Il efface la grille d'un geste, comme une phrase sur un tableau.
+== ja_trophee
+[] « Coupe de la bonne camaraderie. » Elle n'a pas été remise depuis trente ans. Seth la met sous son bras.
+== ja_trio_3
+[] Les Anciennes Caves. Les portes y sont plus vieilles que l'école. Elles s'ouvrent, mais à contrecœur.
+== ja_trio_fin_3
+[Angel] Merci. D'être venus.
+[Seth] Tu nous remercieras quand on sera remontés.
+[Nox] Seth a raison. C'est rare. Notez la date.
+== ja_racines
+[] Une galerie. Les murs sont rouges, et ce ne sont pas des murs. Ce sont des racines. Il y en a des milliers. Elles battent toutes ensemble.
+[Seth|inquiet] D'accord. Là, je l'entends.
+== ja_jasc2_fini
+[] Les racines se sont écartées. Elles gardent leurs distances avec Angel. Ou alors elles lui font une haie d'honneur.
+== ja_jasc2_ok
+[] Angel pose ses petits sceaux, un par un. Les racines frissonnent, et s'ouvrent.
+[Nox] Elles t'obéissent.
+[Angel] Non. Elles me laissent passer. Ce n'est pas pareil.
+[] Il n'a pas l'air sûr.
+== ja_mur_racines
+[] Dans les racines, on devine des formes. Une chaise. Une botte. Une poupée, les yeux grands ouverts. Tout ce qui est creux est plein.
+== ja_respire
+[] La Salle qui respire. Une grande statue, au milieu, les mains jointes. Du marbre blanc. Une couronne de racines. Et quelque chose qui bat, derrière la pierre.
+[Seth] C'est une statue. C'est juste une grosse statue moche.
+[] La statue inspire.
+== ja_statue_vaincue
+[] La statue se fend du haut en bas. Le bruit s'arrête. C'est si soudain qu'on a mal aux oreilles.
+[Seth] ON L'A EUE ! Vous avez vu ? À trois ! Une statue géante !
+[Nox] Il reste de la poussière. Je peux enlever la poussière.
+[Seth] Angel, tu as v…
+[] Angel est par terre.
+[] Seth l'a porté jusqu'en haut, sur son dos, sans s'arrêter. Huit étages. Il n'a pas dit une seule blague.
+== ja_infirmerie
+[] L'Infirmerie. Des draps blancs, un matin gris. Angel ouvre les yeux.
+[Infirmière Compresse] Il est épuisé, c'est tout. Qu'est-ce que vous faisiez, à trois heures du matin ?
+[Seth] Du somnambulisme. En groupe.
+[Infirmière Compresse] Cinq minutes. Pas une de plus.
+== ja_inf_scene
+[Seth] C'est fini. On l'a cassée. Tu ne l'entends plus, hein ?
+[] Angel écoute. On voit qu'il écoute.
+[Angel|sourire] Non. Je ne l'entends plus.
+[] Il a bien menti. Seth le connaît par cœur, et Seth n'a rien vu. Seth s'endort sur la chaise, la bouche ouverte.
+[Nox] Moi, tu ne me trompes pas.
+[Angel] …
+[Nox] Je ne poserai pas de question. Tu ne veux pas le dire, tu ne le dis pas. C'est à toi.
+[Nox] Mais si quelque chose essaie de te prendre, dis-moi où il est. Je le ferai disparaître. Je ferai disparaître tout le bâtiment autour, s'il le faut.
+[] C'est la chose la plus gentille qu'il ait jamais dite. Elle fait froid dans le dos.
+[Angel] Je sais. C'est pour ça que je ne te le dirai pas.
+== ja_potions
+[] « Une cuillère par jour. » « Une cuillère par siècle. » On a intérêt à ne pas confondre.
+== ja_compresse
+[Infirmière Compresse] Il a le cœur qui bat deux fois trop fort. Comme s'il en avait deux. J'ai dû mal compter.
+== ja_trois_heures
+[] Ce qui suit n'est écrit dans aucun carnet. Personne ne l'a jamais su.
+[] Trois heures du matin. Seth ronfle. Nox dort sans un bruit. Angel est debout.
+[] (Vous jouez Angel.)
+[] Boum. Boum. Boum.
+== ja_seth_dort
+[] Seth dort en travers. Il sourit. Angel remonte sa couverture. Seth marmonne : « …pas ma soupe… »
+== ja_nox_dort
+[] Nox dort les poings fermés. Même là, il a l'air de tenir une porte.
+== ja_cartes
+[] Les cartes d'Angel, sur son lit. Des villes entourées en rouge. Il y a une petite flèche, et trois bonshommes. L'un d'eux a une couronne.
+== ja_couloir_bat
+[] La Galerie des portraits, la nuit. Les racines ont trouvé un autre chemin. Tous les directeurs ont ouvert les yeux, et leurs yeux sont rouges.
+[] Ils le cherchent. Il vaut mieux qu'ils ne le trouvent pas ici. Pas si près du dortoir.
+== ja_portrait_nuit
+[] « Directeur Hippolyte. » Sa bouche bouge. Il dit : « Il t'attend. » Ce n'est pas sa voix.
+== ja_au_bout
+[] Au bout du couloir, il y a une pièce qui n'existait pas hier.
+== ja_vitae_cine
+[] Il est très grand. Il est très beau. On dirait qu'on l'a sculpté dans quelque chose qui n'avait jamais servi.
+[] Là où devraient être ses yeux, il y a de la lumière. Là où devrait être sa bouche, il n'y a rien. Il parle quand même. Il parle avec les bouches des autres.
+[] Dans sa poitrine, derrière la porcelaine fendue, un cœur bat. Ce n'est pas le sien.
+[Vitae] Bonsoir, Angel. Tu as cassé ma statue. J'en ai d'autres. J'en ai toujours d'autres.
+== ja_vitae_1
+[Vitae] N'aie pas peur. Je ne prends la vie de personne. Je suis le contraire. Je suis celui qui en a trop.
+[Angel] Qu'est-ce que vous voulez ?
+[Vitae] Toi. Pas tout de suite. Je suis patient. Tu es doué, et tu es curieux, et il y a en toi une place vide, tout au fond, bien tiède. Les gens comme toi sont si rares. On dirait que tu as été fait pour être porté.
+== ja_vitae_non
+[Angel] Non.
+[Vitae] Oh, ils disent tous non. C'est un joli mot. Il s'use.
+== ja_vitae_qui
+[Angel] Qui êtes-vous ?
+[Vitae] On m'a donné beaucoup de noms. Le dernier était dans un livre pour enfants. C'est le meilleur endroit du monde pour se cacher.
+== ja_vitae_amis
+[Angel] Laissez mes amis tranquilles.
+[Vitae] Tu vois ? Je n'avais même pas parlé d'eux.
+== ja_vitae_2
+[Vitae] Le garçon qui rit s'inquiète pour toi. Il viendra te chercher. Il te suivrait n'importe où. Alors, si je veux que tu me suives, il me suffit de…
+[] Il ne finit pas. Au bout du couloir, dans le noir, Seth est debout. En pyjama. Les yeux ouverts, et personne dedans.
+[Angel] NON !
+[] Un sort. Un tout petit. Droit dans le cœur de porcelaine. Le cœur rate un battement. Seth s'effondre, et il ronfle avant d'avoir touché le sol.
+[Vitae] …Oh. Tu tapes juste.
+[Vitae] Ça ne m'arrêtera pas. Mais je m'en souviendrai. Je me souviens de tout ce qui bat.
+== ja_vitae_3
+[Angel] C'est moi que vous suivez.
+[Vitae] Oui.
+[Angel] Si je pars, vous me suivrez, moi. Vous n'avez rien à faire d'eux.
+[Vitae] Quelle idée intelligente. Et triste. Tu pourras courir longtemps. J'aime bien quand ils courent. Ça fait battre le cœur.
+[] Il n'y a plus de pièce. Il n'y a qu'un mur, un cadre vide, et Seth qui dort par terre, la joue sur les dalles.
+[] Angel le remet dans son lit. Il s'assoit au bord, jusqu'au matin. Il ne le réveille pas.
+== ja_grille_soir
+[] Le lendemain. Le soir tombe. C'est l'heure où tout le monde mange.
+[] Angel a un sac, un crayon, et les mains qui tremblent. Il a raconté à Seth qu'il allait chercher des brioches.
+== ja_banc_soir
+[] Le banc à trois places. S, A, N. Angel passe le pouce sur les lettres.
+== ja_xavier_fenetre
+[] La fenêtre du professeur est allumée. Sa porte est ouverte. Elle l'est toujours.
+[Angel] S'il sait, il voudra m'aider. S'il m'aide…
+[] Il ne finit pas sa phrase. Il n'y a personne pour l'entendre.
+== ja_mot_ecrire
+[] Il écrit. Il barre. Il recommence. Il n'y a pas de bonne façon de l'écrire, alors il écrit la mauvaise.
+== ja_partir_oui
+[] Le mot est plié dans la poche de Seth. Il le trouvera demain. La grille est ouverte. Elle fait toujours le même bruit.
+== ja_partir_pas
+[] Pas encore. Il reste une lumière au réfectoire. On entend quelqu'un rire. On sait très bien qui c'est.
+== ja_depart_cine
+[] Il ne s'est pas retourné. S'il s'était retourné, il serait resté.
+[] Un jour, il verrait la ville où les rues sont de l'eau. Il l'écrirait. Il mettrait toujours trois personnages.
+
+# =====================================================================================================================
+# VI. À DEUX
+# =====================================================================================================================
+== ja_lit_vide
+[] « Page 90. A. n'était pas au petit-déjeuner. »
+[] « Page 91. A. n'était pas au petit-déjeuner. »
+[] Le Dortoir. Un lit fait au carré. Il ne savait pas les faire. Il a dû s'y reprendre plusieurs fois.
+== ja_mot_lu
+[] « Je pars voir le monde. Je l'avais dit. Ne me cherchez pas, vous me connaissez, je me serai perdu avant vous. »
+[] « Seth, garde ma place au premier rang. Nox, garde Seth. »
+[] « Quoi qu'il arrive. A. »
+[Seth] C'est une blague.
+[Nox] Non.
+[Seth] Il a dit qu'il allait chercher des BRIOCHES !
+[] Il retourne la feuille. Il n'y a rien derrière. Il regarde encore une fois, au cas où.
+[Nox] Il ne nous a pas demandé notre avis. Il a décidé tout seul.
+[] Nox l'a dit très calmement. Il plie le mot. Il le plie une fois de trop, et le papier se déchire.
+== ja_mot_deja
+[] Le lit d'Angel. Seth a mis un oreiller à sa place, « pour garder le lit chaud ». Personne ne lui a dit que ça ne servait à rien.
+== ja_banc
+[] Le banc à trois places. Il y a deux personnes dessus.
+[Xavier] Je peux ?
+[] Il s'assoit au milieu. Il est trop grand pour le banc.
+[Xavier] Je n'ai rien vu venir. Je crois que j'ai vu quelque chose, et que je n'ai pas insisté.
+[Seth] Il va revenir.
+[Xavier] …
+[Seth] Il va revenir, professeur.
+[Xavier] Alors il faudra que tu aies des choses à lui raconter. Viens en cours, demain.
+== ja_xavier_banc
+[Xavier] Je n'ai jamais aimé les chaises vides. On s'y habitue. C'est ça que je n'aime pas.
+== ja_lettres_banc
+[] S, A, N. Quelqu'un a repassé le A au couteau, plus profond, pour qu'il tienne plus longtemps.
+== ja_duo
+[] Le Passage des balais. Ils y reviennent, tous les deux, par habitude.
+[Seth] On n'a qu'à faire comme d'habitude. Moi par ici, toi par là, et…
+[] Il y a des interdictions, sur les dalles. Personne ne les traverse, maintenant.
+== ja_duo_fin
+[Seth] …On y arrive. À deux. C'est juste plus long.
+[Nox] On y arrivera toujours. Je n'ai besoin de personne d'autre.
+[Seth] « On ».
+[Nox] C'est ce que j'ai dit.
+== ja_delegue
+[] Le Bureau du délégué. C'est un placard, avec une table, une lampe, et un rideau très bien repassé.
+[Côme] Seth ! Entrez. Enfin, entrez à moitié, on ne tient pas à trois.
+[Côme] Je voulais vous dire. J'ai gardé toutes les pages où il est. Je vous les ai recopiées. Comme ça, vous avez les bonnes choses.
+[] Il tend un petit paquet, tenu par une ficelle. Seth ne trouve pas de blague. Il cherche, pourtant.
+[Seth] Pourquoi il y a un gâteau, sur ta table ?
+[Côme] Oh. C'est mon anniversaire. J'ai dix-huit ans. Je l'ai noté.
+[Seth] Et tu es TOUT SEUL ?
+[Côme] J'avais mis quatre assiettes. On ne sait jamais.
+== ja_anniversaire
+[] Seth allume la bougie, du bout du doigt. Une étincelle. Une seule, bien tenue. Il chante très faux. Côme rit tellement qu'il doit enlever ses lunettes.
+[Seth] Fais un vœu.
+[Côme] C'est fait.
+[Nox] Il ne va pas le dire. Ça se voit.
+[Côme] Je peux l'écrire. « J'aimerais avoir un peu plus de courage. » Voilà.
+[Seth|sourire] Garde ta place, à la récré. Le banc a trois places.
+[] Côme ne répond pas. Il a l'air de quelqu'un à qui l'on vient de donner quelque chose de très lourd, et de très précieux.
+[Nox] Le banc, c'était la place d'Angel.
+[] Il l'a dit doucement. Seth n'a pas entendu. Côme, si.
+== ja_come_2
+[Côme] « Le banc a trois places. » Je l'ai noté. Je l'ai souligné. Je ne souligne jamais.
+== ja_assiettes
+[] Quatre assiettes. Trois ont servi. Il a lavé la quatrième quand même.
+== ja_lampe_delegue
+[] Une petite lampe à huile, en cuivre. Côme l'emporte partout, le soir. « Dans le noir, on écrit n'importe quoi. »
+== ja_preau
+[] Le Préau des petits. Il pleut. On entend des rires, et ils ne sont pas tous contents.
+[] Des armures font la ronde autour d'un élève. Quelqu'un leur a dit de le faire.
+== ja_armure_finie
+[] La dernière armure se range contre le mur, un peu honteuse.
+[Petit Barnabé|inquiet] Elles ne voulaient plus s'arrêter… Merci, Seth.
+[Seth] Qui a fait ça ?
+[] Barnabé regarde derrière Seth. Il regarde Nox. Puis il regarde ses chaussures.
+[Petit Barnabé] …Je sais pas. Personne.
+[Nox] Il m'a bousculé, tout à l'heure. Je voulais voir combien de tours il ferait.
+[Seth] NOX !
+[Nox] Quoi ? Il n'a rien.
+[Seth] C'est… c'est pas drôle, d'accord ? On fait des blagues. Là, c'est pas une blague.
+[Nox] Quelle est la différence ?
+[Seth] À la fin, tout le monde rit !
+[] Nox réfléchit. Il réfléchit vraiment.
+[Nox] D'accord.
+[] Seth a voulu y croire. Angel aurait su quoi dire. Angel n'était pas là.
+== ja_barnabe_3
+[Petit Barnabé] Je préfère les marches qui grincent.
+== ja_marelle
+[] Une marelle. Quelqu'un a effacé la case « Ciel ».
+== ja_non_avant
+[] « Page 112. Il se passe quelque chose avec N. Les petits ne passent plus par le couloir de l'est. Je l'ai signalé. On m'a demandé si j'étais sûr. »
+[] Le Réfectoire, ce soir-là. Trois cents élèves. Il n'y a pas un bruit.
+[] Barnabé est debout sur une table. Il salue. Il se redresse. Il salue. Il pleure, et il salue. Ses pieds et ses mains ne lui demandent pas son avis.
+[] À la table du fond, Nox boit son thé. Il ne regarde même pas.
+[Seth] Nox. Nox, arrête. Tu m'avais dit…
+[Nox] Il a renversé mon verre. Il s'excuse. Il s'arrêtera quand je l'aurai cru.
+[] Trois cents élèves regardent leur assiette.
+== ja_non_cine
+[] Une chaise recule. C'est un bruit minuscule.
+[] Côme traverse la salle. Il a les jambes qui tremblent. Il monte sur le banc, puis sur la table, et il se met devant Barnabé.
+[Côme] Non.
+== ja_non_apres
+[Nox] Pardon ?
+[Côme] Non. Vous n'avez pas le droit. Il ne vous appartient pas. Arrêtez, s'il vous plaît.
+[] Il a dit « s'il vous plaît ». Sa voix n'a pas tremblé une seule fois.
+[] Et trois cents élèves ont levé la tête.
+[] Nox a posé sa tasse. Le fil a lâché. Barnabé est tombé dans les bras de Côme.
+[Nox] …Très bien.
+[] Il s'est levé. Il est passé devant tout le monde. Il souriait. Ce sourire-là, Seth ne l'avait jamais vu. Il a préféré ne pas y penser.
+[Seth] Côme, c'était… Tu as été incroyable.
+[Côme] J'ai fait un vœu. Il fallait bien que je l'aide un peu.
+
+# =====================================================================================================================
+# VII. VINGT-DEUX HEURES
+# =====================================================================================================================
+== ja_vingt_deux
+[] « Page 113. N. m'a demandé de le retrouver ce soir, à vingt-deux heures, dans la galerie couverte. Il dit qu'il veut s'excuser. J'y vais. S'il s'excuse, je le noterai. Et s'il me demande de retirer mon "non", je lui dirai non. »
+[] « Je laisse le carnet ici. Je ne sais pas pourquoi. Pour une fois, je n'ai pas envie d'écrire en marchant. »
+[] C'est la dernière page.
+[] Les autres sont blanches. Alors la suite, personne ne l'a écrite. Seuls les murs s'en souviennent.
+[] Le Dortoir, vingt-deux heures. Seth se réveille. Le lit de Nox est vide. Celui de Côme aussi.
+[] (Vous jouez Seth. Il est seul.)
+== ja_couloir_22
+[] Une lanterne. Elle éclaire le couloir de l'est. Elle n'éclaire pas la galerie. Quelqu'un l'a tournée contre le mur.
+== ja_lit_nox
+[] Le lit de Nox. Il est fait. Il n'a pas été défait.
+== ja_galerie_cine
+[] La galerie couverte. Une petite lampe de cuivre. Côme est arrivé en avance.
+[] Il attend dix minutes. Il attend un quart d'heure.
+[Côme] Nox ? Vous êtes là ?
+[Nox] Depuis le début.
+[Côme|surpris] Oh. Dans le noir ? Vous auriez dû le dire. J'aurais approché la lampe.
+[Nox] Tu m'as dit non. Devant tout le monde.
+[Côme] Oui.
+[Nox] Si je te laissais une chance de le retirer ?
+[] Il a peur. On le voit bien. Il remet ses lunettes droites.
+[Côme] Non. Je suis désolé. C'était vrai tout à l'heure, et c'est encore vrai.
+[] Nox hoche la tête, comme quand on vérifie une addition.
+[] Il n'est pas en colère. Il n'y a rien du tout sur son visage.
+[] Il souffle la lampe.
+== ja_galerie_apres
+[] …
+[] On n'a pas entendu un cri. On a entendu une paire de lunettes tomber sur les dalles.
+== ja_galerie_seth
+[] Seth est arrivé quatre minutes plus tard.
+[] La lune est revenue entre les colonnes. Côme est allongé sur le côté. On dirait qu'il dort.
+[] Il ne dort pas.
+[Seth] Côme ? Hé. Hé, Côme. C'est… Lève-toi. Le banc a trois places, tu te rappelles ? Lève-toi.
+[Nox] Seth.
+[] Nox est assis par terre, contre le mur. Il a la tête dans les mains.
+[Nox] La lampe s'est éteinte. Il a eu peur, il m'a attrapé le bras. C'est parti tout seul. Je n'ai pas voulu. Seth, je n'ai pas voulu.
+[] Il le regarde. Il a les yeux mouillés.
+[Nox] Tu me crois. Toi, tu me crois. Je n'ai plus que toi.
+[] Seth a ramassé la lampe, sans y penser, pour faire quelque chose de ses mains.
+[] Elle est froide.
+[] On sonne la cloche. Il y a des pas, partout, des cris, des lumières. Seth n'a pas répondu. Il a posé la main sur l'épaule de son ami.
+
+# =====================================================================================================================
+# VIII. LE CONSEIL
+# =====================================================================================================================
+== ja_attente
+[] Trois jours plus tard. La Salle d'attente. Deux chaises. L'une est pour l'accusé. L'autre est pour celui qui parlera pour lui.
+[] Personne d'autre ne s'est proposé.
+== ja_barnabe_4
+[Petit Barnabé] Pourquoi tu vas parler pour LUI ?
+[Seth] Parce que… parce que c'était un accident. C'est mon ami.
+[Petit Barnabé] Côme aussi, c'était ton ami.
+[] Seth ouvre la bouche. Il n'en sort rien.
+== ja_eleve_attente
+[Élève] On a laissé une fleur sur le banc. Il y en a déjà quarante. Personne ne savait qu'on était quarante.
+== ja_lampe_objet
+[] La lampe de Côme, dans le sac de Seth. Il ne l'a donnée à personne. Il ne l'a dit à personne. Il pourrait encore.
+== ja_conseil
+[] La Salle du Conseil. Trois fauteuils, très hauts. Le professeur Xavier est assis dans celui de droite. Il a l'air de ne pas avoir dormi.
+[Directrice Aubépin] Nous allons entendre l'élève Nox. Puis celui qui le défend. Puis nous déciderons, et ce sera fini.
+[Nox] Merci, madame la directrice.
+[] Il est pâle, il est poli, il est parfait.
+[] (Écoutez son récit. Vous avez l'habitude, maintenant.)
+== ja_conseil_avant
+[] Nox attend, debout, les mains croisées. Seth a trois objets sur les genoux.
+== ja_conseil_deja
+[] La barre est vide.
+== tm_silence
+[Nox] Côme m'a retrouvé dans la galerie vers vingt-deux heures. Nous avons parlé calmement, à la lumière de sa lampe.
+[Nox] Elle brûlait depuis le début. Elle s'est éteinte d'un seul coup, juste avant l'accident.
+[Nox] Il a eu peur du noir. Il m'a saisi le bras, et ma magie est partie toute seule.
+[Nox] Seth est arrivé dans la minute. Il a tout vu : j'étais effondré.
+== tm_silence_1
+[Directrice Aubépin] Calmement ? Après ce qui s'était passé au réfectoire ?
+[Nox] Je voulais m'excuser.
+[] Il l'a dit au passé. Personne n'a relevé.
+== tm_silence_2
+[Xavier] D'un seul coup.
+[Nox] Oui, professeur. Un courant d'air, peut-être.
+[] Il n'y avait pas de vent, ce soir-là. Et une lampe qu'on vient d'éteindre…
+== tm_silence_3
+[Directrice Aubépin] Vous ne contrôlez pas votre magie ? Vous avez eu vingt en contrôle.
+[Nox] J'étais triste, madame. Angel était parti.
+[] Seth baisse la tête.
+== tm_silence_4
+[Xavier] Dans la minute, Seth ?
+[Seth] …Dans la minute. Oui.
+[] C'est le premier mensonge. Il est tout petit. Il passe tout seul.
+== tm_silence_d
+[Lampe de Côme] En cuivre. Quand je l'ai ramassée, elle était froide. Toute froide. Une lampe qui vient de s'éteindre brûle les doigts.
+[Lunettes de Côme] Rondes. Un verre est fendu. Je les ai mises dans ma poche. Je ne sais pas à qui les rendre.
+[Mot d'Angel] « Seth, garde ma place. Nox, garde Seth. Quoi qu'il arrive. »
+== tm_jnon_1
+[Seth] …Non. Ce n'est pas ça.
+[] Il cherche. Il a presque peur de trouver.
+== tm_jnon_2
+[Directrice Aubépin] Vous vouliez dire quelque chose, jeune homme ?
+[Seth] Non, madame. Pas encore.
+== tm_jnon_3
+[] Ça ne colle pas. Mais il y a quelque chose qui ne colle pas. Seth le sent dans ses doigts.
+== tm_jnon_4
+[] « Elle brûlait depuis le début. » Dans la main de Seth, la lampe est toujours aussi froide.
+== ja_silence
+[] Vous avez trouvé.
+[] La lampe était froide. Elle était éteinte depuis longtemps. Nox n'a pas parlé à la lumière. Il a attendu dans le noir.
+[] Seth l'a compris. Là, maintenant, tout de suite. On le voit dans ses yeux.
+[Xavier] Seth ? Tu voulais dire quelque chose ?
+[] Il suffit d'un mot. Tout le monde le regarde. Nox aussi.
+[] « Je n'ai plus que toi. »
+[] « Quoi qu'il arrive. »
+[Seth] …
+[Seth] Non. Rien, professeur.
+[] Il remet la lampe dans son sac. J'ai dû mal sentir, se dit-il. Il se le dit très fort.
+[] Il se l'est dit pendant des années.
+== ja_defense_avant
+[Directrice Aubépin] Alors, défendez-le.
+== ja_plaide_1
+[Seth] C'est mon ami. Je le connais. Il ne ferait jamais ça exprès.
+== ja_plaide_2
+[Seth] Il a tout perdu, cette année. Si vous le renvoyez, il n'aura plus personne.
+== ja_plaide_3
+[Seth] Punissez-moi avec lui, alors. Tout ce qu'il a fait, je l'ai fait avec lui.
+== ja_verdict
+[Directrice Aubépin] Ce Conseil ne peut pas prouver que c'était voulu. Il ne peut pas prouver le contraire. Il ne peut pas non plus garder ici un élève qui en a tué un autre.
+[Directrice Aubépin] Nox, vous êtes renvoyé. Seth, vous vous êtes tenu à côté de lui devant trois cents élèves. Vous partirez avec lui.
+[Seth|surpris] Quoi ?
+[Xavier] Madame la directrice, Seth n'a…
+[Directrice Aubépin] La décision est prise, professeur.
+[] Dans le couloir, quelqu'un a dit : « C'est les deux méchants. » Ce n'était pas crié. C'était pire.
+== ja_fauteuil
+[] Un des trois fauteuils. Sur l'accoudoir, il y a des marques d'ongles. C'est celui du professeur Xavier.
+== ja_grille_fermee
+[] La grille. Il fait gris. On leur a laissé dix minutes pour faire leur sac.
+== ja_xavier_adieu
+[Xavier] Seth.
+[Xavier] Regarde-moi, et dis-moi que c'était un accident.
+[] Seth le regarde. Il tient longtemps. Presque assez.
+[Seth] …C'était un accident.
+[Xavier] Bien.
+[] Il ne l'a pas cru. Il ne l'a pas dit non plus. Il lui a remis son col droit.
+[Xavier] Tu avais tenu l'étincelle une minute entière. Je veux que tu te souviennes de ça. Pas d'aujourd'hui. De ça.
+[] Seth s'en souviendrait. Bien plus tard. Un jour où il faudrait tenir beaucoup plus qu'une étincelle.
+== ja_xavier_adieu_2
+[Xavier] Le premier rang restera libre un moment. Ça m'arrange. J'y mets mes livres.
+== ja_exclus_cine
+[] La grille se ferme. Elle fait le même bruit que d'habitude.
+[] De l'autre côté, il y a une cour, un marronnier, et un banc couvert de fleurs.
+== ja_banc_fleurs
+[] De loin, entre les barreaux, on voit le banc. S, A, N. En dessous, quelqu'un a gravé une quatrième lettre, toute petite, bien droite : C.
+== ja_croisee
+[] La croisée des chemins. Bourg de la Craie, deux kilomètres. École de Magie, deux kilomètres. Pour la première fois, ils ne sont pas au milieu.
+[Nox] Merci.
+[Seth] De rien. C'est ce qu'on fait, non ?
+[Nox] Tu as su quoi dire. Et tu as su quoi ne pas dire.
+[] Seth s'arrête de marcher.
+[Seth] …Qu'est-ce que tu veux dire ?
+[] Nox le regarde. Il pourrait répondre. Il réfléchit à ce qui serait le plus simple.
+[Nox] Rien.
+[] Il remonte son col. Le vent est tombé.
+[Nox] Je n'aimais pas cette école. On y décidait trop de choses pour moi.
+== ja_choix_route
+[] Il prend la route de l'ouest. Il ne demande pas si Seth le suit.
+[] Seth regarde la route de l'est. Il regarde la lampe, dans son sac. Il regarde la route de l'ouest.
+[] « Seth, le méchant. » Il essaie le mot, à voix basse. Il ne lui va pas. Il est trop grand. Il se dit qu'il s'y fera.
+[] Le vent se lève. Les pages sont blanches.
+== ja_borne_croisee
+[] Une borne. Trois encoches, à trois hauteurs. Ils se mesuraient même ici.
+
+# =====================================================================================================================
+# AUJOURD'HUI
+# =====================================================================================================================
+== ja_reveil
+[] La chambre 12. Le carnet est refermé. Il fait nuit. Personne n'a allumé.
+[] On ne sait pas très bien ce qu'on a lu, et ce que les murs ont raconté.
+[Léo] Il lui a apporté un GÂTEAU. Enfin, c'est Côme qui… Seth a allumé la bougie, et trois semaines après…
+[] Il ne finit pas. Élina le prend dans ses bras.
+[Noam] La lampe était froide.
+[Soren] Seth le savait.
+[Kaël] Il ne nous l'a pas dit, dans le désert. Il a dit : « j'étais jeune, et bête ». Il a dit : « je ne cherche pas d'excuse ».
+[Karia] C'est la phrase de quelqu'un qui en a une, et qui la garde pour lui.
+== ja_reveil_angel
+[] Angel n'a pas bougé. Il tient la dernière page entre deux doigts.
+[Angel] « Nox, garde Seth. » C'est moi qui ai écrit ça. C'est moi qui les ai laissés tous les deux, avec ça.
+[Chaos] Ce n'est pas toi qui as soufflé la lampe.
+[Angel] Non. Moi, je n'étais pas là.
+[Léo] Angel… Pourquoi tu es parti ?
+[] Angel lève les yeux. Elior aussi, au même moment. Ils se regardent une seconde de trop.
+[Angel] …
+[Angel] Pas ce soir.
+[] Personne n'insiste. Seth avait dit : « On respecte. »
+== ja_reveil_elior
+[] Il y a une page, au milieu du carnet, sur un livre de la Réserve, et un nom que Côme avait souligné. Elior la voit. Il pose la main dessus.
+[Karia] Elle est importante ?
+[Elior] Pas pour Nox.
+[] Sa main tremble. Karia la regarde. Il tourne la page à sa place, et il ne pose pas d'autre question.
+== ja_preuve
+[Karia] Page cent treize. « N. m'a demandé de le retrouver. » Il l'a fait venir. Il a tourné la lanterne, il a attendu dans le noir, il lui a laissé une chance de se dédire. Puis il a soufflé.
+[Karia] Ce n'est pas un accident. Ce n'est pas de la colère. C'est quelqu'un à qui l'on a dit non une fois, et qui a passé le reste de sa vie à s'assurer que ça n'arrive plus.
+[Soren] Côme avait déjà gagné. Au réfectoire. C'est pour ça que Nox l'a tué.
+[Karia] Oui. Et on va le lui dire. En face.
+[] (Vous obtenez le Carnet de Côme.)
+[] (La porte de la cour est ouverte.)
+== ja_cour_present
+[] La cour, aujourd'hui. Le marronnier a beaucoup grandi. Le banc est toujours là.
+== ja_fin_cine
+[] S, A, N. Et une petite lettre, en dessous, bien droite.
+[] Léo a trouvé quatre assiettes au réfectoire. Il les a posées sur le banc. Il a allumé une bougie. Une seule flamme, toute petite, bien tenue.
+[Léo] Bon anniversaire, Côme. On a du retard.
+== ja_fin_apres
+[] Personne ne dit rien pendant un moment. C'est un bon silence. Il n'y a personne à protéger, dedans.
+[] Chaos est resté un peu en arrière. Il regarde le toit, là-haut, de l'autre côté de la cour. Quand Noam lui demande ce qu'il y a, il répond : « Rien. Des tuiles. »
+[Kaël] Il nous reste un témoin à aller voir. Celui qui l'a eu en face de lui, à la fin.
+[Karia] La Montagne des Lampes. Là où le professeur Xavier a tenu.
+[Soren] …On y va.
+== ja_banc_present
+[] Quatre lettres. On s'assoit à côté, pas dessus.
+== ja_eleves_fin
+[Élève] C'était quoi, son nom ? À celui qu'on n'a jamais écrit au tableau ?
+[Élina] Côme.
+[Élève] Côme. D'accord. On va l'écrire.
+== ja_plaque_fin
+[] La plaque des délégués de classe. Il y avait un trou entre deux noms. Il n'y est plus.
+== ja_porte_suivante
+[] La grille. Au loin, une montagne, et une toute petite lumière à l'intérieur.
+[Soren] Il nous avait dit de sortir. On est sortis. On ne lui a jamais dit ce qu'on en avait fait.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+
+== ja_coffre
+[] Une soupe de la cantine, encore chaude. Elle a bougé.
+== ja_trio_attend
+[] On ne part pas sans les autres.
+
+== combat_debut_jadis
+[] Quelque chose, dans cette école, a décidé de se battre. En garde !

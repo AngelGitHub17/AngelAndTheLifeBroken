@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 5 — Le Couloir des rondes : 17. Le Couloir des rondes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Couloir des rondes ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Le Couloir des rondes
+theme jadis
+teinte 96 100 100
+ambiance poussiere
+au_chargement ja_rondes_ev
+entree dortoir_nuit 14 16 haut
+sortie 13 17 jad_dortoir_nuit rondes
+sortie 14 17 jad_dortoir_nuit rondes
+entree passage_balais 14 1 bas
+sortie 13 0 jad_passage_balais rondes
+sortie 14 0 jad_passage_balais rondes
+oeil 8 5 96 B-
+oeil 4 8 90 D-
+oeil 15 9 96 H-
+oeil 20 11 84 H-B-
+oeil 24 5 90 G-
+oeil 9 13 90 G-D-
+panneau 25 14 ja_reglement_nuit
+
+== grille
+#############mm#############
+#############mm#############
+##mmmmmmmmmmmmmmm#mmmmmmmm##
+##mmmmmmmmmmmmmmm#mmmmmmmm##
+##mmmm#mmmmmmmmmm#mmmmmmmm##
+##mmmm#m?mmmmmmmm#mmmmmm?m##
+##mmmm#mmmmmmmmmm#mmmm#mmm##
+##mmmm#mmmm#mmmmm#mmmm#mmm##
+##mm?m#mmmm#mmmmm#mmmm#mmm##
+##mmmm#mmmm#mmm?mmmmmm#mmm##
+##mmmm#mmmm#mmmmmmmmmm#mmm##
+##mmmmmmmmm####mmmmm?m#mmm##
+##mmmmmmmmm#mmmmmmmmmm#mmm##
+##mmmmmmm?m#mmmmmmmmmm#mmm##
+##mmmmmmmmm#mmmmmmmmmmmmm<##
+##mmmmmmmmm#mmmmmmmmmmmmmm##
+#############mm#############
+#############mm#############

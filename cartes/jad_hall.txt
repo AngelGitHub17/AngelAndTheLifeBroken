@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 5 — Le Hall des quatre horloges : 8. Le Hall des quatre horloges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Hall des quatre horloges ; 15 ; 17
+# sculptée (outils/sculpter.py) : escalier ; couronne, ruines
+lieu: École de Magie — Le Hall des quatre horloges
+theme jadis
+teinte 100 91 93
+ambiance poussiere
+au_chargement ja_hall_ev
+entree escalier 15 16 haut
+sortie 14 17 jad_escalier hall
+sortie 15 17 jad_escalier hall
+entree refectoire 1 9 droite
+sortie 0 8 jad_refectoire hall
+sortie 0 9 jad_refectoire hall
+entree portraits 28 9 gauche
+sortie 29 8 jad_portraits hall
+sortie 29 9 jad_portraits hall
+si ja_soupe tuile 28 8 m
+si ja_soupe tuile 27 8 m
+si ja_soupe tuile 28 9 m
+si ja_soupe tuile 27 9 m
+pnj come P_COME 15 7 bas parler ja_come_1
+panneau 10 6 ja_horloge
+panneau 21 7 ja_hall_porte
+
+== grille
+##############################
+######################mmmmmmm#
+######################mrrrmmr#
+#################rmmmmmmmmmmm#
+#################rmmmmmrmrmmm#
+#########mmm#mAAmrmmmnmmmr####
+#########mZm#mmmmrmmmmmmm#####
+#########mmmmmmmmmmmm<mmmm####
+mmm#####mmAAAmmmmrrrmmmrrmm##m
+mmmm####AAmmmAAmmmmmmmm##mm##m
+##mmmmmAmmmmmmmAm########mmmm#
+##mmmmmAmmmmmmmAm########mmm##
+##mmmmmAmSmnmmmAm#############
+#mmmmmmmmmmmmmmAm#############
+#mmmmmmmmmmmmmmmm#############
+#mmmmmmmmmmm##mmmm############
+#mmmmmmm######mm##############
+##############mm##############

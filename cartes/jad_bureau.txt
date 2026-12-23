@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 5 — Le Bureau de Xavier : 29. Le Bureau de Xavier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Bureau de Xavier ; 12 ; 15
+# sculptée (outils/sculpter.py) : croix ; étoile, lampions
+lieu: École de Magie — Le Bureau de Xavier
+theme jadis
+teinte 100 95 96
+ambiance poussiere
+au_chargement ja_bureau_ev
+entree retenue 12 14 haut
+sortie 11 15 jad_retenue bureau
+sortie 12 15 jad_retenue bureau
+pnj xavier4 P_XAVIER 12 5 bas evenement ja_samedi_ev
+panneau 7 7 ja_etagere_xavier
+
+== grille
+########################
+########mmmrmmmm########
+########mmmmmmmm########
+########lmmmmlmm########
+########mmmmmmmm########
+########mmmmmmmm########
+#mmmmlmmmmGmmmmlmmlmmlm#
+#mmmmmmnmmmmmmmmmmmmmmm#
+#rmmmmmmmlmmmmmmmmmmmmm#
+#mmAmmmlmmmmlmmlmmlmmlm#
+#######mmmmmmmmm########
+########mmmmmmmm########
+########mmmmmmml########
+########mmmmmmmm########
+########m##mm##m########
+###########mm###########

@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Le Cloître en ruine : 35. Le Cloître en ruine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Cloître en ruine ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Le Cloître en ruine
+theme jadis
+teinte 93 93 100
+ambiance poussiere
+au_chargement ja_trio_2_ev
+entree bois 14 18 haut
+sortie 13 19 jad_bois cloitre
+sortie 14 19 jad_bois cloitre
+entree salle_ronde 14 1 bas
+si trio_ja2 sortie 13 0 jad_salle_ronde cloitre
+si trio_ja2 sortie 14 0 jad_salle_ronde cloitre
+trio ja2 10 16 8 1 12 5 ja_trio2_ev
+
+== grille
+#############mm#############
+##mmmmG#nmmmmmmmmmm#mmmmm###
+##mmmmm)mmmmm(mmmmm(mmmmm###
+##mmmmm)mmmmm(mmmmm(mmmmm###
+##mmmmm)mmmmm(mmmmm(mmmmm###
+##mmmmr#Gmmmr#mmmmm#lmmmm###
+###EEE###EEE#########)))####
+##mmmmG#mmmmm#lmmmn#mmmml###
+##mmmmmEmmmmmEmmmmmRmmmmm###
+##mm1mmEmmmmmEmm2mmRmmmmm###
+##mmmmmEmmmmmEmmmmmRmmmmm###
+##mmmmm#mmmmm#Gmmmm#Gmmml###
+###NNN###EEE#########(((####
+##rmmmG#mmmmm#mmmmr#mmmmm###
+##mmmmmRmmmmm(mmmmm(mmmmm###
+##mmmmmRmmmmm(mmmmm(mmmmm###
+##mmmmmRmmmmm(mmmmm(mmmmm###
+##lmmml#mmmmmmmmmml#lmmmm###
+#############mm#############
+#############mm#############

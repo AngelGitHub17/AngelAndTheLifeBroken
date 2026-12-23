@@ -516,3 +516,19 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Rêve 3 : le jaune ; le rouge ; le bleu ; puis la sortie.
 - **Chaos, dans le tribunal** : phrase 3 (« Je ne lui ai jamais résisté ») + « Mots dans le sable ».
 - **La Voix** : phrase 3 (« Il n'a jamais rien su garder intact ») + « Cerf-volant ».
+
+## Chapitre 5 — L'École de Magie, autrefois (v0.58)
+- **La clé de l'aile Nord** : le bureau de Xavier, dans la classe d'aujourd'hui. **Le carnet** : sous le matelas de la chambre 12.
+- **Le premier cours** : « Ils brillent » ; « On ne le sait jamais » ; « Je sors ». **L'histoire** : « On n'y croit plus ». (Une erreur ne bloque rien.)
+- **L'automate des cloches** : rejouer 5, 3, 1, 6 (il les joue d'abord).
+- **Les amis séparés** : les pièces sont nommées par rangée (A en haut, B, C en bas) et par colonne (1 à 4).
+  - Passage des balais : Seth B2 ; Angel C3-C4-B4 ; Seth A2 ; Nox B2-A2 ; Angel C4-C3-C2-B2 ; Nox A3-A4-B4 ; Angel A2 ; Nox A4-A3-A2
+    (dalles : rouge=B4)
+  - Cloître en ruine : Seth B2-B1 ; Angel C3-C4-B4 ; Nox C3-C4-B4 ; Seth B2-B3 ; Angel A4 ; Nox A4 ; Seth B2-B1 ; Angel A3-A2 ; Nox A3-A2 ; Seth B2-A2
+    (dalles : rouge=B1 jaune=B3)
+  - Anciennes Caves : Nox B2 ; Seth C3-C4-B4-A4 ; Angel C3-B3 ; Seth B4-C4-C3 ; Angel B4-A4 ; Seth B3-A3-A2-B2-B1-A1 ; Angel B4-B3-B2 ; Seth B1-B2 ; Angel A2-A1 ; Nox A2 ; Seth B3-A3-A2 ; Angel A2
+    (dalles : rouge=A1 jaune=A4 bleue=B2)
+  - Le Passage, à deux : Seth B2 ; Nox C3 ; Seth B3 ; Nox C4 ; Seth B2 ; Nox B4-A4-A3 ; Seth B3 ; Nox A2 ; Seth B2-C2 ; Nox B2 ; Seth C1-B1-A1-A2 ; Nox A2
+    (dalles : rouge=B3 jaune=B2)
+- **Partir** (Angel seul) : s'asseoir d'abord au banc, pour écrire le mot ; puis la grille.
+- **Le Conseil** : phrase 2 (« Elle brûlait depuis le début ») + « Lampe de Côme ».

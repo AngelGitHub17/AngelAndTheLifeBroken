@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — La Grille fermée : 58. La Grille fermée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Grille fermée ; 13 ; 17
+# sculptée (outils/sculpter.py) : gorge ; étoile, place ronde
+lieu: École de Magie — La Grille fermée
+theme jadis
+teinte 97 100 96
+ambiance poussiere
+au_chargement ja_grille_fermee_ev
+entree dehors 13 8 bas
+pnj xavier7 P_XAVIER 11 7 droite parler ja_xavier_adieu_2
+panneau 16 6 ja_banc_fleurs
+examiner 13 13 ja_exclus_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,~~~~~~~~~~~~
+~~~~~~~~,,,,..,,~~~~~~~~~~
+~~~~~~~,,.l,..,,,,~~~~~~~~
+~~~~~~.,,.,,,,,,},~~~~~~~~
+~~~~~,.,.,,,,,,,,,,~~~~~~~
+~~~~..,G,.,,,:::,,mm~~~~~~
+~~~,,,.,~~~,,,,,,mmmm~~~~~
+~,a,,.,~~~~~~,,,mmmmmmm~~~
+~,,,l.~~~~~~~.,~~~mGmmmm,~
+~,,,,~~~~~~~,,,~~~~mmmm,,~
+~,,A~~~~~~~~,Z,~~~~~mm,,,~
+~,a~~~~~~~~~,,,~~~~~~~,rr~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

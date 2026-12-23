@@ -6,3 +6,4 @@ Trame de DidiKaria. Ce document ne raconte que ce qui est déjà dans le jeu.
 - **v0.55** : la **Prison des âmes**, côté magistrats (30 cartes, `conception/ame.md`).
 - **v0.56** : le **Quartier des Ombres volées** (30 cartes, `conception/omb.md`) ; les deux moitiés de la Prison des âmes sont reliées.
 - **v0.57** : la **Maison des Songes** (30 cartes, `conception/sng.md`).
+- **v0.58** : l'**École de Magie**, aujourd'hui et autrefois (60 cartes, `conception/jad.md`).

@@ -135,6 +135,7 @@ void son_voix(int p)
         [P_ANGEL_DEMON] = 860, [P_ANGEL_ANGE] = 1240, [P_ELIOR] = 780, [P_ELIOR_DEMON] = 740, [P_NOX] = 620, [P_SETH] = 900,
         [P_CHAOS] = 800, [P_KARIA] = 720, [P_LEO_FRERE] = 960, [P_ELIOR_OEIL] = 780, [P_ELIOR_BLESSE] = 780, [P_ENFANT] = 1620, [P_OMBRE] = 1240,
         [P_HABITANTE] = 1280, [P_HOMME] = 880, [P_ANCIEN] = 720, [P_ANCIENNE] = 1100,
+        [P_SETH_ELEVE] = 960, [P_ANGEL_ELEVE] = 900, [P_NOX_ELEVE] = 660, [P_COME] = 1140,
     };
     static unsigned n;
     int h = p >= 0 && p < PERSO_NB && H[p] ? H[p] : 1000;
@@ -168,12 +169,12 @@ void musique_lieu(int theme, const char *nom)
         [THEME_LABO] = MUS_LABO, [THEME_ARCHIPEL] = MUS_CIEL, [THEME_VERRE] = MUS_NUIT, [THEME_ETOILES] = MUS_NEIGE,
         [THEME_GEANT] = MUS_MAISON, [THEME_SEUIL] = MUS_MYSTERE, [THEME_ABYSSES] = MUS_EAU, [THEME_GLACE] = MUS_NEIGE,
         [THEME_ROUAGES] = MUS_LABO, [THEME_LUCIOLES] = MUS_NUIT, [THEME_JUNGLE] = MUS_JUNGLE, [THEME_CANYON] = MUS_DESERT,
-        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE, [THEME_BAMBOU] = MUS_BAMBOUS, [THEME_ECHO] = MUS_ECHOS, [THEME_RONCE] = MUS_RONCES, [THEME_LAME] = MUS_LAMES, [THEME_CIEL] = MUS_ETOILES, [THEME_FORGE] = MUS_ENCLUME, [THEME_BALANCE] = MUS_BALANCES, [THEME_AMES] = MUS_AMES, [THEME_MIDI] = MUS_MIDI, [THEME_SONGE] = MUS_CAUCHEMAR,
+        [THEME_GEOLE] = MUS_PRISON, [THEME_MOISSON] = MUS_MOISSONS, [THEME_MASQUES] = MUS_MASQUES, [THEME_LIVRES] = MUS_LIVRES, [THEME_MINE] = MUS_MINE, [THEME_BAMBOU] = MUS_BAMBOUS, [THEME_ECHO] = MUS_ECHOS, [THEME_RONCE] = MUS_RONCES, [THEME_LAME] = MUS_LAMES, [THEME_CIEL] = MUS_ETOILES, [THEME_FORGE] = MUS_ENCLUME, [THEME_BALANCE] = MUS_BALANCES, [THEME_AMES] = MUS_AMES, [THEME_MIDI] = MUS_MIDI, [THEME_SONGE] = MUS_CAUCHEMAR, [THEME_JADIS] = MUS_JADIS,
     };
     static const char *const VILLAGES[] = { "village", "auberge", "_maison_", "_camp", "_place", "tentes", "marche", "quartier", "hautefonte", "clairefont",
         "lueurval", "faubourg", "gerbeval", "granges", "taverne", "ville_haute", "ateliers", "artisans", "hutte_", "cabane_", "halle", "infirmerie" };
     int m = theme >= 0 && theme < (int)(sizeof(T) / sizeof(T[0])) ? T[theme] : MUS_VILLAGE;
-    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_BAMBOU && theme != THEME_ECHO && theme != THEME_RONCE && theme != THEME_LAME && theme != THEME_CIEL && theme != THEME_FORGE && theme != THEME_BALANCE && theme != THEME_AMES && theme != THEME_MIDI && theme != THEME_SONGE && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
+    if (theme != THEME_GEOLE && theme != THEME_CHATEAU && theme != THEME_MASQUES && theme != THEME_LIVRES && theme != THEME_MINE && theme != THEME_BAMBOU && theme != THEME_ECHO && theme != THEME_RONCE && theme != THEME_LAME && theme != THEME_CIEL && theme != THEME_FORGE && theme != THEME_BALANCE && theme != THEME_AMES && theme != THEME_MIDI && theme != THEME_SONGE && theme != THEME_JADIS && theme != THEME_LABO && theme != THEME_MANOIR && theme != THEME_ECOLE)
         for (unsigned i = 0; i < sizeof(VILLAGES) / sizeof(VILLAGES[0]); i++)
             if (strstr(nom, VILLAGES[i])) m = MUS_VILLAGE;
     if (!strcmp(nom, "moisson_place_fete") && drapeau("mo_fini")) m = MUS_MOISSONS;
@@ -187,6 +188,17 @@ void musique_lieu(int theme, const char *nom)
         if (!strcmp(nom, "bambou_foret_noire") || !strcmp(nom, "bambou_grotte_seche") || !strcmp(nom, "bambou_pagode")) m = MUS_MYSTERE;
         if (!strcmp(nom, "bambou_mer_brume")) m = drapeau("bb_brume_vaincue") ? MUS_BAMBOUS : MUS_MYSTERE;
         if (!strcmp(nom, "bambou_veille") || !strcmp(nom, "bambou_belvedere") || !strcmp(nom, "bambou_porte_matin")) m = MUS_LANTERNES;
+    }
+    if (theme == THEME_JADIS) {                                                                 // v0.58
+        static const struct { const char *n; short m; } J_[] = {
+            { "jad_grille", MUS_TRISTE }, { "jad_hall_present", MUS_TRISTE }, { "jad_classe_present", MUS_TRISTE }, { "jad_aile_fermee", MUS_MYSTERE }, { "jad_chambre_12", MUS_TRISTE },
+            { "jad_dortoir_nuit", MUS_COMPLICES }, { "jad_rondes", MUS_COMPLICES }, { "jad_passage_balais", MUS_COMPLICES }, { "jad_grenier", MUS_COMPLICES }, { "jad_cloches", MUS_COMPLICES }, { "jad_toits", MUS_SERMENT },
+            { "jad_retenue", MUS_MYSTERE }, { "jad_reserve", MUS_MYSTERE }, { "jad_bourg", MUS_VILLAGE }, { "jad_confiserie", MUS_VILLAGE }, { "jad_marionnettes", MUS_VITAE }, { "jad_cloitre", MUS_COMPLICES }, { "jad_salle_ronde", MUS_VITAE }, { "jad_lac", MUS_SERMENT },
+            { "jad_miroirs", MUS_MYSTERE }, { "jad_sous_sols", MUS_MYSTERE }, { "jad_caves", MUS_MYSTERE }, { "jad_racines", MUS_VITAE }, { "jad_salle_respire", MUS_VITAE }, { "jad_infirmerie", MUS_SERMENT },
+            { "jad_trois_heures", MUS_VITAE }, { "jad_couloir_bat", MUS_VITAE }, { "jad_au_bout", MUS_VITAE }, { "jad_grille_soir", MUS_SERMENT },
+            { "jad_lit_vide", MUS_TRISTE }, { "jad_banc", MUS_TRISTE }, { "jad_passage_deux", MUS_TRISTE }, { "jad_refectoire_soir", MUS_MYSTERE }, { "jad_vingt_deux", MUS_MYSTERE }, { "jad_galerie", -1 },
+            { "jad_attente", MUS_TRISTE }, { "jad_conseil", MUS_PROCES }, { "jad_grille_fermee", MUS_TRISTE }, { "jad_croisee", MUS_TRISTE }, { "jad_cour_present", MUS_SERMENT } };
+        for (unsigned k = 0; k < sizeof(J_) / sizeof(J_[0]); k++) if (!strcmp(nom, J_[k].n)) m = J_[k].m;
     }
     if (theme == THEME_SONGE) {                                                                 // v0.57
         static const char *const MAISON_[] = { "sng_allee", "sng_hameau", "sng_hall", "sng_cuisine", "sng_salon", "sng_jardin_moutons", "sng_sablerie", "sng_dortoir", "sng_chambre", "sng_matin", "sng_chemin_reveil", "sng_grenier", "sng_ciel_cousu", NULL };
@@ -262,7 +274,8 @@ int musique_cinematique(const char *nom)
         { "sort_interdit", MUS_MYSTERE }, { "lien_mental", MUS_MYSTERE }, { "angel_retour", MUS_ANGEL }, { "oeil_don", MUS_ESPOIR },
         { "nouvel_oeil", MUS_ANGEL }, { "chaos_libere", MUS_ESPOIR }, { "aurore", MUS_ESPOIR }, { "cendrelune_aube", MUS_ESPOIR },
         { "sources_renouveau", MUS_ESPOIR }, { "reflets_retour", MUS_ESPOIR }, { "orages_pluie", MUS_ESPOIR }, { "remparts_egide", MUS_ESPOIR },
-        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE }, { "bambou_voix", MUS_MYSTERE }, { "echo_petite", MUS_MYSTERE }, { "ronce_vue", MUS_RONCES }, { "lame_vue", MUS_LAMES }, { "astre_vue", MUS_ETOILES }, { "forge_vue", MUS_ENCLUME }, { "loi_vue", MUS_BALANCES }, { "omb_vue", MUS_MIDI }, { "sng_vue", MUS_SONGES }, { "sng_porte", MUS_CHATEAU }, { "sng_matin", MUS_ESPOIR }, { "omb_elina", MUS_CHATEAU }, { "omb_soir", MUS_OMBRES }, { "ame_vue", MUS_AMES }, { "ame_xavier", MUS_ADIEU }, { "ame_registre", MUS_ESPOIR }, { "loi_objection", MUS_KARIA }, { "loi_balance", MUS_ESPOIR }, { "forge_main", MUS_CHATEAU }, { "forge_mot", MUS_ESPOIR }, { "forge_foudre", MUS_ESPOIR }, { "forge_adieu", -2 }, { "forge_fourchette", MUS_SETH }, { "maison_nox", MUS_CHATEAU }, { "karia_objection", MUS_KARIA }, { "fin_chapitre_4", MUS_KARIA }, { "astre_nuit", MUS_CHATEAU }, { "astre_lever", MUS_TITRE }, { "astre_portes", MUS_ETOILES }, { "lame_nox", MUS_CHATEAU }, { "lame_eclats", MUS_TITRE }, { "ronce_reine", MUS_TRISTE }, { "ronce_reveil", MUS_ESPOIR }, { "echo_matin", MUS_ESPOIR }, { "bambou_rubans", MUS_LANTERNES }, { "bambou_lanternes", MUS_LANTERNES },
+        { "sablier_temps", MUS_ESPOIR }, { "basalte_feu", MUS_ESPOIR }, { "brumevent_vent", MUS_ESPOIR }, { "eclat_aube", MUS_ESPOIR }, { "masques_tombent", MUS_ESPOIR }, { "livres_mots", MUS_ESPOIR }, { "mine_nox", MUS_CHATEAU }, { "mine_ailes", MUS_ADIEU }, { "mine_silence", -2 }, { "mine_veillee", MUS_TRISTE }, { "bambou_voix", MUS_MYSTERE }, { "echo_petite", MUS_MYSTERE }, { "ronce_vue", MUS_RONCES }, { "lame_vue", MUS_LAMES }, { "astre_vue", MUS_ETOILES }, { "forge_vue", MUS_ENCLUME }, { "loi_vue", MUS_BALANCES }, { "omb_vue", MUS_MIDI }, { "sng_vue", MUS_SONGES }, { "jad_carnet", MUS_TRISTE }, { "jad_vue", MUS_JADIS }, { "jad_soupe", MUS_JADIS }, { "jad_serment", MUS_SERMENT }, { "jad_loin", MUS_SERMENT }, { "jad_miroir", MUS_VITAE }, { "jad_vitae", MUS_VITAE },
+        { "jad_depart", MUS_SERMENT }, { "jad_non", MUS_MYSTERE }, { "jad_lampe", -1 }, { "jad_exclus", MUS_TRISTE }, { "jad_fin", MUS_ESPOIR }, { "sng_porte", MUS_CHATEAU }, { "sng_matin", MUS_ESPOIR }, { "omb_elina", MUS_CHATEAU }, { "omb_soir", MUS_OMBRES }, { "ame_vue", MUS_AMES }, { "ame_xavier", MUS_ADIEU }, { "ame_registre", MUS_ESPOIR }, { "loi_objection", MUS_KARIA }, { "loi_balance", MUS_ESPOIR }, { "forge_main", MUS_CHATEAU }, { "forge_mot", MUS_ESPOIR }, { "forge_foudre", MUS_ESPOIR }, { "forge_adieu", -2 }, { "forge_fourchette", MUS_SETH }, { "maison_nox", MUS_CHATEAU }, { "karia_objection", MUS_KARIA }, { "fin_chapitre_4", MUS_KARIA }, { "astre_nuit", MUS_CHATEAU }, { "astre_lever", MUS_TITRE }, { "astre_portes", MUS_ETOILES }, { "lame_nox", MUS_CHATEAU }, { "lame_eclats", MUS_TITRE }, { "ronce_reine", MUS_TRISTE }, { "ronce_reveil", MUS_ESPOIR }, { "echo_matin", MUS_ESPOIR }, { "bambou_rubans", MUS_LANTERNES }, { "bambou_lanternes", MUS_LANTERNES },
         { "epee_livre", MUS_TITRE },
     };
     for (unsigned i = 0; i < sizeof(T) / sizeof(T[0]); i++) if (!strncmp(nom, T[i].debut, strlen(T[i].debut))) return T[i].m;

@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — Les Cuisines : 10. Les Cuisines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Les Cuisines ; 13 ; 15
+# sculptée (outils/sculpter.py) : peigne ; alignements, portique
+lieu: École de Magie — Les Cuisines
+theme jadis
+teinte 100 96 96
+ambiance poussiere
+au_chargement ja_cuisines_ev
+entree refectoire 13 14 haut
+sortie 12 15 jad_refectoire cuisines
+sortie 13 15 jad_refectoire cuisines
+provoc japv 13 6 ja_japv_ev ja_japv_fini
+si_pas ja_soupe pnj louchette P_HABITANTE 9 7 droite parler ja_louchette
+si ja_soupe pnj louchette2 P_HABITANTE 9 7 droite parler ja_louchette_2
+panneau 18 8 ja_epices
+coffre ja_c_cuisines 7 11 ja_coffre Soupe de la cantine
+
+== grille
+##########################
+#mmmmmmmmmmmmmmmmmmmmmmrl#
+#mmmmmmmmmmmmnmnmnmmmmmmm#
+#mmmmmmmmm}mmmmmmm###mmmm#
+#mmmm##mmmmmmmmmmmm{##mmm#
+#ml###}mmnmnmmm{mnmm}mmmm#
+#mm#{mmmmmmmm{mmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmAmmm#
+#mnmmmnmmmmmmmmmmm{mmmmm##
+#mmm{mmmm}mm{mm{mmmmAmm{##
+#mmm{mmmmmmm{mmmmmmmmmm{##
+#mlmmmmcm{mmmmmm{mmmmmmm##
+#mmmmmmmmmmmmmmm{m{mmmmmm#
+#mmmmm{mmmmmmm##mmmmm{#mm#
+#mmmm###mm##mm##mmmm###mm#
+############mm############

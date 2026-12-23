@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Le Réfectoire, ce soir-là : 53. Le Réfectoire, ce soir-là
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Réfectoire, ce soir-là ; 15 ; 17
+# sculptée (outils/sculpter.py) : galerie ; bosquet, bassin
+lieu: École de Magie — Le Réfectoire, ce soir-là
+theme jadis
+teinte 100 93 94
+ambiance poussiere
+au_chargement ja_non_ev
+entree preau 15 16 haut
+sortie 14 17 jad_preau refectoire_soir
+sortie 15 17 jad_preau refectoire_soir
+pnj muet1 P_ELEVE 9 7 droite parler ja_eleve_soupe
+pnj muet2 P_ELEVE 20 7 gauche parler ja_eleve_soupe
+pnj muet3 P_ELEVE 8 11 droite parler ja_eleve_soupe
+pnj muet4 P_ELEVE 21 11 gauche parler ja_eleve_soupe
+pnj barnabe5 P_ENFANT 15 6 bas parler ja_barnabe_3
+pnj come4 P_COME 11 9 haut parler ja_come_2
+
+== grille
+##############################
+#mmmmmmmmmmmmmm######mmmmmmmm#
+#mmmmmmmmmmm##mm}}m}mmmmmmmmm#
+#mmmmmmmmm##m}mmmmmmmmm##lmmm#
+#mmm###mml#}mmmmmmmmmmm}mmmmm#
+#####}mmmmm}mmmmm}mm}mmmmmmmm#
+##}mmmmlmmmmmmmmmmmmmmlmmmmmm#
+#mmm##mmmmmmmmmmmammmmmmmmmmm#
+#m#####mmmmmmmAmAmammmmm}m}mm#
+#m######mmmmmammmAmAmmmmmmm#m#
+#m#####mmmmmmmamamammmmmmmmmm#
+#mm##mmmmm}mmamam###mmmmlmmmm#
+#mmmmm}mmmmmmmAmA###mmmmmmmmm#
+#mmmm#mmmm}mmmmamAmmm}mmmm#mm#
+#mmmml#}mmmmmmmmmmm}mmmmm}#mm#
+#mmmmm###mmmmmmmmmmmmmmmmm#mm#
+#mmmmmmmmmmm##mm#mmmrmlmmmmmm#
+##############mm##############

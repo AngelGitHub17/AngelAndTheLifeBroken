@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "temoin.h"
+#include "carte.h"
 #include "dialogue.h"
 #include "ecran.h"
 #include "entrees.h"
@@ -13,6 +14,7 @@
 #define MAX_L 6
 #define ETQ_PNJ 100                       // la même étiquette que les dialogues de l'exploration (exploration.c)
 enum { PHRASES, DOSSIER, OBJECTION };
+static bool jadis(void) { return drapeau("jadis"); }
 static struct {
     bool actif;
     int ecran, i, nb, choisie, nb_d, bonne_l, bonne_d, erreurs, t;
@@ -24,6 +26,7 @@ static struct {
 static const Bouton b_avant = { 4, 126, 44, 28, "<", ICONE_AUCUNE }, b_apres = { 208, 126, 44, 28, ">", ICONE_AUCUNE };
 static const Bouton b_detail = { 54, 126, 148, 28, "Demander un détail", ICONE_AUCUNE };
 static const Bouton b_objection = { 100, 160, 152, 28, "Objection !", ICONE_AUCUNE };
+static const Bouton b_minute = { 100, 160, 152, 28, "Minute !", ICONE_AUCUNE };      // v0.58 : le mot de Seth ; « Objection », c'est Karia
 static const Bouton b_retour = { 4, 160, 90, 28, "Retour", ICONE_AUCUNE };
 static const Bouton b_montrer = { 100, 160, 152, 28, "Montrer", ICONE_AUCUNE };
 #define FOND COUL(26, 30, 52)
@@ -65,7 +68,7 @@ static void dessiner_phrases(void)
     paragraphe(s, 16, 52, 222, T.l[T.i], ENCRE, PAPIER);
     for (int k = 0; k < T.nb; k++) ui_rect_arrondi(s, 240 - T.nb * 12 + k * 12, 36, 8, 8, 3, k == T.i ? COUL(230, 150, 60) : COUL(180, 180, 196), k == T.i ? COUL(230, 150, 60) : COUL(160, 160, 180));
     bouton_dessiner(s, &b_avant, false); bouton_dessiner(s, &b_apres, false);
-    bouton_dessiner(s, &b_detail, false); bouton_dessiner(s, &b_objection, true); bouton_dessiner(s, &b_retour, false);
+    bouton_dessiner(s, &b_detail, false); bouton_dessiner(s, (jadis() ? &b_minute : &b_objection), true); bouton_dessiner(s, &b_retour, false);
 }
 
 static void dessiner_dossier(void)
@@ -88,6 +91,11 @@ static void dessiner_dossier(void)
 static void dessiner_objection(void)
 {
     Surface *s = &ecran_bas;
+    if (!strcmp(T.id, "silence")) {                // v0.58 : on a trouvé. Et on ne dit rien.
+        surf_rect(s, 0, 0, 256, 192, COUL(10, 10, 16));
+        for (int k = 0; k < 3; k++) if (T.t > 30 + k * 30) surf_rect(s, 112 + k * 14, 94, 4, 4, COUL(150, 150, 170));
+        return;
+    }
     surf_rect(s, 0, 0, 256, 192, COUL(18, 22, 48));
     for (int k = 0; k < 40; k++) {                 // des rayons
         int a = k * 819, l = 70 + (k * 37 + T.t * 3) % 60;
@@ -95,7 +103,7 @@ static void dessiner_objection(void)
     }
     ui_rect_arrondi(s, 14, 62, 228, 68, 20, COUL(200, 210, 236), COUL(120, 134, 176));
     ui_rect_arrondi(s, 19, 67, 218, 58, 16, COUL(60, 96, 190), COUL(28, 46, 116));
-    ui_texte_contour_centre(s, 128, 80, "OBJECTION !", COUL(255, 255, 255), COUL(14, 20, 60), 2);
+    ui_texte_contour_centre(s, 128, 80, jadis() ? "MINUTE !" : "OBJECTION !", COUL(255, 255, 255), COUL(14, 20, 60), 2);
 }
 
 void temoin_dessiner(void)
@@ -127,8 +135,9 @@ int temoin_maj(void)
     int x = entrees.tx, y = entrees.ty;
     if (T.ecran == OBJECTION) {
         if (T.t % 4 == 0) dessiner_objection();
-        if (++T.t < 70) return 0;
+        if (++T.t < (strcmp(T.id, "silence") ? 70 : 190)) return 0;
         T.actif = false;
+        if (!strcmp(T.id, "silence")) son_doucement(false);
         return 1;
     }
     if (T.ecran == PHRASES) {
@@ -141,15 +150,15 @@ int temoin_maj(void)
             T.entendues |= 1u << T.i; SON(CLIC); dialogue_lancer(n, ETQ_PNJ);
             return 0;
         }
-        if (entrees.appuis & KEY_X || (entrees.touche && bouton_touche(&b_objection, x, y))) { SON(CLIC); T.ecran = DOSSIER; T.choisie = -1; temoin_dessiner(); return 0; }
+        if (entrees.appuis & KEY_X || (entrees.touche && bouton_touche((jadis() ? &b_minute : &b_objection), x, y))) { SON(CLIC); T.ecran = DOSSIER; T.choisie = -1; temoin_dessiner(); return 0; }
         if (entrees.touche && bouton_touche(&b_retour, x, y)) { T.actif = false; return -1; }
         return 0;
     }
     if (entrees.touche && y >= 28 && y < 28 + T.nb_d * 21) { T.choisie = (y - 28) / 21; SON(PAGE); temoin_dessiner(); return 0; }
     if (entrees.appuis & KEY_B || (entrees.touche && bouton_touche(&b_retour, x, y))) { T.ecran = PHRASES; SON(CLIC); temoin_dessiner(); return 0; }
     if (T.choisie >= 0 && (entrees.appuis & KEY_A || (entrees.touche && bouton_touche(&b_montrer, x, y)))) {
-        if (T.i == T.bonne_l && T.choisie == T.bonne_d) { T.ecran = OBJECTION; T.t = 0; SON(ECLAIR); SON(PARFAIT); dessiner_objection(); return 0; }
-        char n[24]; snprintf(n, sizeof(n), "tm_non_%d", T.erreurs % 4 + 1);
+        if (T.i == T.bonne_l && T.choisie == T.bonne_d) { T.ecran = OBJECTION; T.t = 0; if (strcmp(T.id, "silence")) { SON(ECLAIR); SON(PARFAIT); } else son_doucement(true); dessiner_objection(); return 0; }
+        char n[24]; snprintf(n, sizeof(n), jadis() ? "tm_jnon_%d" : "tm_non_%d", T.erreurs % 4 + 1);
         T.erreurs++; T.ecran = PHRASES; SON(ERREUR);
         temoin_dessiner(); dialogue_lancer(n, ETQ_PNJ);
     }

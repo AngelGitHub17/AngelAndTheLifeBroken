@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 5 — L'Aile fermée : 4. L'Aile fermée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: L'Aile fermée ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; portique, trois bassins
+lieu: École de Magie — L'Aile fermée
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_aile_ev
+entree hall_present 14 16 haut
+sortie 13 17 jad_hall_present aile_fermee
+sortie 14 17 jad_hall_present aile_fermee
+entree chambre_12 14 1 bas
+sortie 13 0 jad_chambre_12 aile_fermee
+sortie 14 0 jad_chambre_12 aile_fermee
+panneau 9 7 ja_aile_porte
+rencontre 20 11 ja_encre
+
+== grille
+#############mm#############
+#############mm#############
+#############mmmm###########
+##########mmmmmmmm##########
+#######mmlmmmlmmmmmmm#######
+######mmmmmmmmmmmm###m######
+#####mmmmmmmmmmmm#####m#####
+####mmmmmGm#mnmmmm###mmm####
+#mmmmmmmmmm#mmmmmmmmmmmmrmm#
+#mmmmmmmmmm#mmmmmmmmmmmmmmr#
+####mmmmmlmmmlmm###mmmmm####
+#####mmmmmmmmmm####mmmm#####
+######mmmmmmmmmm###mmm######
+#######mmmmmmmmmmmmmm#######
+#########mmmmmmmmm##########
+##########m##mmmm###########
+#############mm#m###########
+#############mm#############

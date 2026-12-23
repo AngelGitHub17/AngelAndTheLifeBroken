@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 5 — Le Banc à trois places : 49. Le Banc à trois places
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Banc à trois places ; 14 ; 17
+# sculptée (outils/sculpter.py) : trefle ; place ronde, champ
+lieu: École de Magie — Le Banc à trois places
+theme jadis
+teinte 100 92 100
+ambiance poussiere
+au_chargement ja_banc_ev
+entree lit_vide 14 16 haut
+sortie 13 17 jad_lit_vide banc
+sortie 14 17 jad_lit_vide banc
+entree passage_deux 14 1 bas
+sortie 13 0 jad_passage_deux banc
+sortie 14 0 jad_passage_deux banc
+pnj xavier5 P_XAVIER 13 8 bas parler ja_xavier_banc
+panneau 14 8 ja_lettres_banc
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~:,,,mmm,,~~~~~~
+~~~~~~,,,~~~~:,,mmmmm,,~~~~~
+~~~~.f...ff.::,mmmmmmm,,~~~~
+~~~ffff.....:,mmmmammmm,~~~~
+~~.....fff..:,,,mmmmmm,,~~~~
+~~.f.....f..:,},mmmmm,,~~~~~
+~~~.f......::,,,,mmm,,~~~~~~
+~~~~,,,,,,,:,,,,,,,,,~~~~~~~
+~~~~~~~~~..:,,,,r,a,,~~~~~~~
+~~~~~~~~~.,:,,,,,,r,a~~~~~~~
+~~~~~~~~~,,:,,,,,,r,~~~~~~~~
+~~~~~~~~~,,:,,,,,,,~~~~~~~~~
+~~~~~~~~~~,:::,,,.~~~~~~~~~~
+~~~~~~~~~~~,,::,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

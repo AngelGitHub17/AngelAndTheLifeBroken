@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 5 — Le Couloir, vingt-deux heures : 54. Le Couloir, vingt-deux heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Couloir, vingt-deux heures ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Le Couloir, vingt-deux heures
+theme jadis
+teinte 92 100 95
+ambiance poussiere
+au_chargement ja_vingt_deux_ev
+entree galerie 14 1 bas
+sortie 13 0 jad_galerie vingt_deux
+sortie 14 0 jad_galerie vingt_deux
+oeil 4 6 90 B-
+oeil 9 11 84 H-
+oeil 14 4 90 B-
+oeil 19 12 84 H-
+oeil 24 8 90 B-H-
+entree nuit 14 15 haut
+panneau 24 14 ja_couloir_22
+panneau 3 14 ja_lit_nox
+
+== grille
+#############mm#############
+#############mm#############
+##mmmmm#mmmmmmmmm#mmmmmmmm##
+##mmmmm#mmmmmmmmm#mmmmmmmm##
+##mmmmm#mmmmmm?mm#mmmmmmmm##
+##mmmmm#mmmmmmmmm#mmmmmmmm##
+##mm?mm#mmmm#mmmm#mmmmmmmm##
+##mmmmm#mmmm#mmmm#mmm#mmmm##
+##mmmmm#mmmm#mmmm#mmm#mm?m##
+##mmmmm#mmmm#mmmm#mmm#mmmm##
+##mmmmmmmmmm#mmmmmmmm#mmmm##
+##mmmmmmm?mm#mmmmmmmm#mmmm##
+##mmmmmmmmmm#mmmmmm?m#mmmm##
+##mmmmmmmmmm#mmmmmmmm#mmmm##
+##mWmmmmmmmm#mmmmmmmm#mmlm##
+##mmmmmmmmmm#mmmmmmmm#mmmm##
+############################
+############################

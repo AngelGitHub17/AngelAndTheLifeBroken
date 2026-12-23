@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Le Passage des balais : 18. Le Passage des balais
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Passage des balais ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Le Passage des balais
+theme jadis
+teinte 99 99 100
+ambiance poussiere
+au_chargement ja_trio_1_ev
+entree rondes 14 18 haut
+sortie 13 19 jad_rondes passage_balais
+sortie 14 19 jad_rondes passage_balais
+entree grenier 14 1 bas
+si trio_ja1 sortie 13 0 jad_grenier passage_balais
+si trio_ja1 sortie 14 0 jad_grenier passage_balais
+trio ja1 10 16 8 1 12 5 ja_trio1_ev
+
+== grille
+#############mm#############
+##lmmml#nmmmmmmmmmm#mmmmm###
+##mmmmmRmmmmmRmmmmmRmmmmm###
+##mmmmmRmmmmmRmmmmmRmmmmm###
+##mmmmmRmmmmmRmmmmmRmmmmm###
+##mmmmG#lmmmm#mmmmm#nmmmm###
+###(((###(((###NNN###RRR####
+##mmmmn#lmmmr#Gmmmm#Gmmmm###
+##mmmmmEmmmmm#mmmmmEmmmmm###
+##mmmmmEmmmmm#mmmmmEmm1mm###
+##mmmmmEmmmmm#mmmmmEmmmmm###
+##mmmmn#mmmmm#mmmmm#mmmmm###
+###NNN###mmm###(((###NNN####
+##rmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm(mmmmmNmmmmmNmmmmm###
+##mmmmm(mmmmmNmmmmmNmmmmm###
+##mmmmm(mmmmmNmmmmmNmmmmm###
+##nmmml#mmmmmmmmmmG#mmmmm###
+#############mm#############
+#############mm#############

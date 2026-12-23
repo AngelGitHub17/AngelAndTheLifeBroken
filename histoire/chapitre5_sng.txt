@@ -466,6 +466,5 @@
 [Karia] L'évasion, les souvenirs, les ombres, et maintenant Chaos. Il nous manque le premier crime. Celui dont tout le monde parle, et que personne n'a jamais jugé.
 [] Angel s'arrête de marcher.
 [Karia] Ça s'est passé dans une école.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
 == so_coffre
 [] Un lait chaud au miel. Il est encore chaud. On ne cherche pas à comprendre.

@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 5 — Les Toits : 21. Les Toits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Les Toits ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; étang, jardin
+lieu: École de Magie — Les Toits
+theme jadis
+teinte 100 91 90
+ambiance poussiere
+au_chargement ja_toits_ev
+entree cloches 15 18 haut
+sortie 14 19 jad_cloches toits
+sortie 15 19 jad_cloches toits
+panneau 9 9 ja_cheminee
+examiner 22 8 ja_loin_ev
+examiner 15 5 ja_descendre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~arr~~~,,,~~~~~~
+~~~~,,,,,,,,,,,,,,,,,,,,,,~~~~
+~~~~,afa,,,afa,,,.,,,,,,.,,~~~
+~~~~,faf,,,faf,Z,,,,,,,,f,,~~~
+~~~,,,,,,,,,,,,,,,,,,a,,,,~~~~
+~~~,A,,,,n,.,,,,,aaa,,,,,,~~~~
+~~~,,,,,,,,,,,,aa,,,a,<,,,~~~~
+~~~~,faf,l,faf,,,~~~,,,,,,,~~~
+~~~~,afa,,,afa,,~~~~~,aa,,,~~~
+~~~~,,,,,,,,,,,~~~~~~~,a,,,~~~
+~~~Aa,,,,,,,.:::~~~~~,aa,,~~~~
+~~~,,.,.,,,.,,,:,~~~,,a,,.~~~~
+~~~,,,,,,,,f.,,:,,,,aa,,,,~~~~
+~~~~,,,,,,,,,,,:a,,a,,,f.f.~~~
+~~~~,,,.,,,,,,,:,,,,,.f.,,~~~~
+~~~~~~,,,,,,,,,:,,,,.~~~~~~~~~
+~~~~~~~~~~~~~~=:,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

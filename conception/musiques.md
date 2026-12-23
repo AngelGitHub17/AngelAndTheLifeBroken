@@ -1,8 +1,12 @@
-# Musiques et bruitages (v0.57)
+# Musiques et bruitages (v0.58)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 43 musiques
+## 47 musiques
+- **L'École de Magie, autrefois** (v0.58) : la chanson de Seth, du temps où elle courait dans les couloirs.
+- **Les quatre cents coups** (v0.58) : un basson sur la pointe des pieds.
+- **Le serment** (v0.58) : la même chanson que celle de Seth, à la guitare, assise sur un toit.
+- **Vitae** (v0.58) : quelque chose de très patient, et un cœur dessous.
 - **Maison des Songes** (v0.57) : une berceuse que quelqu'un fredonne en faisant la vaisselle.
 - **Le cauchemar** (v0.57) : la même berceuse, et quelqu'un d'autre qui la fredonne.
 - **Quartier de Midi** (v0.56) : une guitare trop polie et un accordéon qui n'ose pas s'arrêter.

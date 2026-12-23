@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 5 — Le Bois défendu : 34. Le Bois défendu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Bois défendu ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; verger, bosquet
+lieu: École de Magie — Le Bois défendu
+theme jadis
+teinte 100 100 96
+ambiance poussiere
+au_chargement ja_bois_ev
+entree bourg 15 18 haut
+sortie 14 19 jad_bourg bois
+sortie 15 19 jad_bourg bois
+entree cloitre 15 1 bas
+sortie 14 0 jad_cloitre bois
+sortie 15 0 jad_cloitre bois
+panneau 17 9 ja_panneau_bois
+rencontre 9 9 ja_encres
+rencontre 21 13 ja_encre
+coffre ja_c_bois 22 7 ja_coffre Soupe de la cantine
+
+== grille
+##############,,##############
+##############,:##############
+##############,:####,,,a,#####
+#####r,,,,,,.,::###,,,,,r,####
+###aa,,,,,f..::###,.,,,,,,,###
+##,,,,,,,,,.,:####,,,,,,,,,###
+###,,,,,,,,,,:####,,,,,,,,,###
+####,,,,,A,,A::A,,A,r,c,,,,###
+#######,,,,,,::,,,,,r,,,,#####
+########,,,,A::A,<,,,,,,######
+########,,,,,::,,,,,,,,,######
+#####,A,,A,,A::A,,A,,,,,,#####
+###,,a,,,,,,,:::,,,,,,,,,a####
+###,,,,,a,,,,,:##,,,,,,,,,,###
+###A,A,A,a,a,a:##,,,,,,,,,,,##
+###,,,A,a,a,,r:##A,,,,,,,,,###
+####,a,a,,,,,,:##,,,,,,,a,.###
+######A,A,A,,,::,,,,,,,,,#####
+###########,,,:::,############
+##############,,##############

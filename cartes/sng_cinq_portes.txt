@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 4 — Le Couloir des cinq portes : 11. Le Couloir des cinq portes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
 # piece: Le Couloir des cinq portes ; 15 ; 17
-# sculptée (outils/sculpter.py) : chapelles ; couronne, cercle de pierres
+# sculptée (outils/sculpter.py) : chapelles ; alignements, couronne
 lieu: Maison des Songes — Le Couloir des cinq portes
 theme songe
 teinte 91 100 90
@@ -34,15 +34,15 @@ rencontre 21 12 so_draps
 #mmArmmmmmmmmmmmmmmmmmmAmmmmm#
 #######mmmmmmmmmmmmmmmm#######
 #######mmmmmmmmmmAmmmmm#######
-#######mmmGmmmmmmmAmGmm#######
-###mAmmmmmmmmmmmlmAmmmmmmmmmm#
-mmmmmmmmmmmmmmnmlmAmmmmmmmmmmm
-mmmmmmmmmmAmmmmmmmAmmrrrrrmmmm
-###mmmmmmmAmmmmmmmAmrrmmmrmmm#
-###mmmmmSmmAAmmmAAmmmmmmmmmmm#
-#mmmmmmmmmmmmAAAmmmrmmmnmmmrm#
+#######mmmGmmmmmrmmmGmm#######
+###mmAmmmmmmmmmmmmmmmmmmmmmmm#
+mmmmmmmmAmmmnmnmnmnmnmmmmmmmmm
+mmmmmmmmmAmmmmmmmmmmmmmmmmmmmm
+###mmmmmmmmmmmmmmmmmmmmmmmmmm#
+###mmnmmSmmmnmnmnmnmmmmmmmmmm#
 #mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmrmrmmmmmmmmmmmmmrrmmmmmmm#
-#mmmAmmmmmAmmmmmmmmmmrrrmmmmm#
-#mmmmmmrlmmm##mm##mmmmmmmmmmm#
+#mmmmmmmmAmmmmmmmmmmmmmmmmmmm#
+#mAAmmmAAmmmmmmmmmmmmmmmmmmmm#
+#mmmAAAmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmllmr##mm##mmmlmmmmmmm#
 ##############mm##############

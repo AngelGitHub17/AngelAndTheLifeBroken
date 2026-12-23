@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 5 — Le Réfectoire : 9. Le Réfectoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Réfectoire ; 15 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; quinconce, couronne
+lieu: École de Magie — Le Réfectoire
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_refectoire_ev
+entree hall 28 9 gauche
+sortie 29 8 jad_hall refectoire
+sortie 29 9 jad_hall refectoire
+entree cuisines 15 1 bas
+sortie 14 0 jad_cuisines refectoire
+sortie 15 0 jad_cuisines refectoire
+panneau 9 11 ja_table_trois
+pnj el3 P_ELEVE 19 8 gauche parler ja_eleve_soupe
+
+== grille
+##############mm##############
+#mmmmmmm###m##mm##mlmmmmmlllm#
+#mmmm##mm}mmmmmm##mmmmmllllmr#
+####lm}mmmmm}mmmm##mmA####mmA#
+####mmmmmm}}mmmmmrlmmmm}##mmm#
+#mmmmmmmm}mmmmm}mmmmmmmmmm#mA#
+#mmmmmmmm}mmmmmmmmGmm}mmm}m###
+#mmmmmmmmmmmmmAmmmmmmmmm}mmm##
+####mmmmm}mm}mAmmmmmmmAmmmmmmm
+####mm}mmm}m}mmAAmmmmAmmmmmmmm
+#AmmmmmmmmmmmmmmmAAAmmm}}mmmm#
+#mmmrmamm}mm}}}mmmmmmm}mmm}mm#
+#Ammmmmmmmmmmmmm}mm}}mmmmmmm}#
+####amrma##mam}m}mmm}mm}mmm###
+####mmmmm##mmm}mmmmm#####mmmm#
+#rmmrmamrmamrmmmlmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmAAmmmmmmmmmmrA#
+##############################

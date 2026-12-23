@@ -11898,6 +11898,11 @@ sauvegarder
 
 == so_porte_suivante_ev
 dialogue so_porte_suivante
+choix soec 1 On y va|Pas encore
+arreter_si_pas choix_soec
+sauvegarder
+flash
+aller jad_grille reveil
 
 == so_soroc_ev
 flash
@@ -11927,3 +11932,767 @@ dialogue so_soeg_ok
 flash
 dialogue so_sopv_ok
 # === fin du monde 53 (généré) ===
+
+# === Monde 54 : Chapitre 5, l'École de Magie, autrefois (généré par outils/construire_jad.py) ===
+== ja_trio1_ev
+dialogue ja_trio_fin_1
+sauvegarder
+
+== ja_trio2_ev
+dialogue ja_trio_fin_2
+sauvegarder
+
+== ja_trio3_ev
+dialogue ja_trio_fin_3
+sauvegarder
+
+== ja_trio4_ev
+dialogue ja_duo_fin
+sauvegarder
+
+== ja_trio_1_ev
+si_pas vu_ja_trio_1
+attendre 10
+dialogue ja_trio_1
+drapeau vu_ja_trio_1
+
+== ja_trio_2_ev
+si_pas vu_ja_trio_2
+attendre 10
+dialogue ja_trio_2
+drapeau vu_ja_trio_2
+
+== ja_trio_3_ev
+si_pas vu_ja_trio_3
+attendre 10
+dialogue ja_trio_3
+drapeau vu_ja_trio_3
+
+== ja_duo_ev
+si_pas vu_ja_duo
+attendre 10
+dialogue ja_duo
+drapeau vu_ja_duo
+
+== ja_hall_present_ev
+si_pas vu_ja_hall_present
+attendre 10
+dialogue ja_hall_present
+drapeau vu_ja_hall_present
+
+== ja_classe_present_ev
+si_pas vu_ja_classe_present
+attendre 10
+dialogue ja_classe_present
+drapeau vu_ja_classe_present
+
+== ja_aile_ev
+si_pas vu_ja_aile
+attendre 10
+dialogue ja_aile
+drapeau vu_ja_aile
+
+== ja_chambre12_ev
+si_pas vu_ja_chambre12
+attendre 10
+dialogue ja_chambre12
+drapeau vu_ja_chambre12
+
+== ja_escalier_ev
+si_pas vu_ja_escalier
+attendre 10
+dialogue ja_escalier
+drapeau vu_ja_escalier
+
+== ja_refectoire_ev
+si_pas vu_ja_refectoire
+attendre 10
+dialogue ja_refectoire
+drapeau vu_ja_refectoire
+
+== ja_cuisines_ev
+si_pas vu_ja_cuisines
+attendre 10
+dialogue ja_cuisines
+drapeau vu_ja_cuisines
+
+== ja_portraits_ev
+si_pas vu_ja_portraits
+attendre 10
+dialogue ja_portraits
+drapeau vu_ja_portraits
+
+== ja_cour_ev
+si_pas vu_ja_cour
+attendre 10
+dialogue ja_cour
+drapeau vu_ja_cour
+
+== ja_serre_ev
+si_pas vu_ja_serre
+attendre 10
+dialogue ja_serre
+drapeau vu_ja_serre
+
+== ja_terrain_ev
+si_pas vu_ja_terrain
+attendre 10
+dialogue ja_terrain
+drapeau vu_ja_terrain
+
+== ja_nuit_ev
+si_pas vu_ja_nuit
+attendre 10
+dialogue ja_nuit
+drapeau vu_ja_nuit
+
+== ja_rondes_ev
+si_pas vu_ja_rondes
+attendre 10
+dialogue ja_rondes
+drapeau vu_ja_rondes
+
+== ja_grenier_ev
+si_pas vu_ja_grenier
+attendre 10
+dialogue ja_grenier
+drapeau vu_ja_grenier
+
+== ja_cloches_ev
+si_pas vu_ja_cloches
+attendre 10
+dialogue ja_cloches
+drapeau vu_ja_cloches
+
+== ja_controle_ev
+si_pas vu_ja_controle
+attendre 10
+dialogue ja_controle
+drapeau vu_ja_controle
+
+== ja_defense_ev
+si_pas vu_ja_defense
+attendre 10
+dialogue ja_defense
+drapeau vu_ja_defense
+
+== ja_biblio_ev
+si_pas vu_ja_biblio
+attendre 10
+dialogue ja_biblio
+drapeau vu_ja_biblio
+
+== ja_reserve_ev
+si_pas vu_ja_reserve
+attendre 10
+dialogue ja_reserve
+drapeau vu_ja_reserve
+
+== ja_examen_ev
+si_pas vu_ja_examen
+attendre 10
+dialogue ja_examen
+drapeau vu_ja_examen
+
+== ja_retenue_ev
+si_pas vu_ja_retenue
+attendre 10
+dialogue ja_retenue
+drapeau vu_ja_retenue
+
+== ja_route_ev
+si_pas vu_ja_route
+attendre 10
+dialogue ja_route
+drapeau vu_ja_route
+
+== ja_bourg_ev
+si_pas vu_ja_bourg
+attendre 10
+dialogue ja_bourg
+drapeau vu_ja_bourg
+
+== ja_confiserie_ev
+si_pas vu_ja_confiserie
+attendre 10
+dialogue ja_confiserie
+drapeau vu_ja_confiserie
+
+== ja_bois_ev
+si_pas vu_ja_bois
+attendre 10
+dialogue ja_bois
+drapeau vu_ja_bois
+
+== ja_ronde_ev
+si_pas vu_ja_ronde
+attendre 10
+dialogue ja_ronde
+drapeau vu_ja_ronde
+
+== ja_lac_ev
+si_pas vu_ja_lac
+attendre 10
+dialogue ja_lac
+drapeau vu_ja_lac
+
+== ja_sous_sols_ev
+si_pas vu_ja_sous_sols
+attendre 10
+dialogue ja_sous_sols
+drapeau vu_ja_sous_sols
+
+== ja_racines_ev
+si_pas vu_ja_racines
+attendre 10
+dialogue ja_racines
+drapeau vu_ja_racines
+
+== ja_respire_ev
+si_pas vu_ja_respire
+attendre 10
+dialogue ja_respire
+drapeau vu_ja_respire
+
+== ja_infirmerie_ev
+si_pas vu_ja_infirmerie
+attendre 10
+dialogue ja_infirmerie
+drapeau vu_ja_infirmerie
+
+== ja_couloir_bat_ev
+si_pas vu_ja_couloir_bat
+attendre 10
+dialogue ja_couloir_bat
+drapeau vu_ja_couloir_bat
+
+== ja_au_bout_ev
+si_pas vu_ja_au_bout
+attendre 10
+dialogue ja_au_bout
+drapeau vu_ja_au_bout
+
+== ja_lit_vide_ev
+si_pas vu_ja_lit_vide
+attendre 10
+dialogue ja_lit_vide
+drapeau vu_ja_lit_vide
+
+== ja_banc_ev
+si_pas vu_ja_banc
+attendre 10
+dialogue ja_banc
+drapeau vu_ja_banc
+
+== ja_preau_ev
+si_pas vu_ja_preau
+attendre 10
+dialogue ja_preau
+drapeau vu_ja_preau
+
+== ja_conseil_ev
+si_pas vu_ja_conseil
+attendre 10
+dialogue ja_conseil
+drapeau vu_ja_conseil
+
+== ja_croisee_ev
+si_pas vu_ja_croisee
+attendre 10
+dialogue ja_croisee
+drapeau vu_ja_croisee
+
+== ja_arrivee_ev
+si_pas ja_arrivee_vue
+attendre 20
+dialogue ja_arrivee
+drapeau ja_arrivee_vue
+sauvegarder
+
+== ja_retour_ev
+dialogue ja_retour
+choix jaret 1 Remonter|Rester
+arreter_si_pas choix_jaret
+flash
+aller sng_chemin_reveil ecole
+
+== ja_tiroir_ev
+dialogue_selon ja_cle ja_tiroir_deja ja_tiroir
+arreter_si ja_cle
+drapeau ja_cle
+objet Clé de l'aile Nord
+sauvegarder
+
+== ja_carnet_ev
+dialogue_selon ja_carnet ja_lit_come_deja ja_lit_come
+arreter_si ja_carnet
+dialogue ja_ouvrir
+choix jaouv 1 Ouvrir le carnet|Attendre
+dialogue_selon choix_jaouv ja_ouvrir_oui ja_ouvrir_attendre
+arreter_si_pas choix_jaouv
+sauvegarder
+cinematique jad_carnet
+dialogue ja_carnet_cine
+fin_cinematique
+drapeau ja_carnet
+jadis_entrer
+flash
+aller jad_dortoir reveil
+
+== ja_dortoir_ev
+si_pas vu_ja_dortoir
+attendre 10
+cinematique jad_vue
+dialogue ja_vue_cine
+fin_cinematique
+dialogue ja_dortoir
+drapeau vu_ja_dortoir
+sauvegarder
+
+== ja_hall_ev
+si_pas vu_ja_hall
+attendre 10
+dialogue ja_hall
+dialogue ja_come_1
+drapeau vu_ja_hall
+sauvegarder
+
+== ja_japv_ev
+flash
+secousse 20
+cinematique jad_soupe
+dialogue ja_soupe_cine
+fin_cinematique
+secousse 40
+drapeau ja_soupe
+dialogue ja_soupe_apres
+sauvegarder
+
+== ja_cours_ev
+si_pas ja_cours1
+attendre 20
+dialogue ja_cours
+dialogue ja_q1
+choix jaq1 2 Ils se ferment|Ils brillent|Ils deviennent noirs
+dialogue_selon choix_jaq1 ja_q1_oui ja_q1_non
+dialogue ja_q2
+choix jaq2 3 De l'argent|Du sommeil|On ne le sait jamais
+dialogue_selon choix_jaq2 ja_q2_oui ja_q2_non
+dialogue ja_q3
+choix jaq3 1 Je sors|J'obéis|J'appelle le professeur
+dialogue_selon choix_jaq3 ja_q3_oui ja_q3_non
+dialogue ja_cours_fin
+drapeau ja_cours1
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+sauvegarder
+
+== ja_apres_duel
+drapeau ja_duel
+dialogue ja_duel_fini
+sauvegarder
+flash
+aller jad_dortoir_nuit nuit
+
+== ja_melodie_ev
+dialogue_selon melodie_jam ja_melodie_deja ja_melodie_avant
+arreter_si melodie_jam
+melodie jam 5316
+dialogue_selon melodie_jam ja_melodie_ok ja_melodie_rate
+arreter_si_pas melodie_jam
+flash
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+sauvegarder
+
+== ja_toits_ev
+si_pas vu_ja_toits
+attendre 10
+dialogue ja_toits
+cinematique jad_serment
+dialogue ja_serment_cine
+fin_cinematique
+dialogue ja_serment_fin
+drapeau vu_ja_toits
+sauvegarder
+
+== ja_loin_ev
+dialogue_selon ja_loin ja_loin_deja ja_loin_avant
+arreter_si ja_loin
+drapeau ja_loin
+cinematique jad_loin
+dialogue ja_loin_cine
+fin_cinematique
+sauvegarder
+
+== ja_descendre_ev
+choix jadesc 1 Attendre le matin|Rester encore
+arreter_si_pas choix_jadesc
+dialogue ja_descendre
+sauvegarder
+flash
+aller jad_amphi matin
+
+== ja_amphi_ev
+si_pas ja_histoire
+attendre 10
+dialogue ja_amphi
+dialogue ja_xavier_histoire
+dialogue ja_q4
+choix jaq4 3 Il est très vieux|Il est très grand|On n'y croit plus
+dialogue_selon choix_jaq4 ja_q4_oui ja_q4_non
+dialogue ja_q4_fin
+drapeau ja_histoire
+tuile 1 8 m
+tuile 2 8 m
+tuile 1 9 m
+tuile 2 9 m
+sauvegarder
+
+== ja_apres_def
+drapeau ja_def
+dialogue ja_def_fini
+sauvegarder
+
+== ja_livre_ev
+dialogue_selon ja_reserve ja_livre_vitae_deja ja_livre_vitae
+arreter_si ja_reserve
+attendre 10
+dialogue ja_reserve_come
+drapeau ja_reserve
+sauvegarder
+
+== ja_apres_copie
+drapeau ja_examen
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ja_copie_vaincue
+sauvegarder
+
+== ja_bureau_ev
+si_pas vu_ja_bureau
+attendre 10
+dialogue ja_bureau
+dialogue ja_xavier_angel
+drapeau vu_ja_bureau
+sauvegarder
+
+== ja_samedi_ev
+dialogue ja_xavier_bureau
+choix jasam 1 Aller au Bourg|Pas encore
+arreter_si_pas choix_jasam
+sauvegarder
+flash
+aller jad_route ecole
+
+== ja_marionnettes_ev
+si_pas ja_vu_marionnettes
+attendre 10
+dialogue ja_marionnettes
+secousse 10
+dialogue ja_marionnettes_2
+drapeau ja_vu_marionnettes
+sauvegarder
+
+== ja_racine_ev
+dialogue_selon ja_racine ja_racine_deja ja_racine_scene
+arreter_si ja_racine
+flash
+drapeau ja_racine
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+sauvegarder
+
+== ja_bord_lac_ev
+dialogue ja_lac_scene
+attendre 20
+dialogue ja_lac_angel
+choix jalac 1 Rentrer|Rester encore un peu
+arreter_si_pas choix_jalac
+sauvegarder
+flash
+aller jad_miroirs nuit
+
+== ja_miroirs_ev
+si_pas ja_miroirs
+attendre 20
+dialogue ja_miroirs
+cinematique jad_miroir
+dialogue ja_miroir_cine
+fin_cinematique
+flash
+dialogue ja_miroirs_2
+drapeau ja_miroirs
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+sauvegarder
+
+== ja_apres_statue
+drapeau ja_statue
+secousse 40
+dialogue ja_statue_vaincue
+sauvegarder
+flash
+aller jad_infirmerie matin
+
+== ja_inf_ev
+dialogue ja_inf_scene
+sauvegarder
+flash
+aller jad_trois_heures nuit
+
+== ja_trois_heures_ev
+si_pas vu_ja_trois_heures
+chef P_ANGEL_ELEVE
+groupe_vider
+attendre 20
+dialogue ja_trois_heures
+drapeau vu_ja_trois_heures
+sauvegarder
+
+== ja_vitae_ev
+secousse 20
+cinematique jad_vitae
+dialogue ja_vitae_cine
+fin_cinematique
+dialogue ja_vitae_1
+choix javit 1 Non.|Qui êtes-vous ?
+dialogue_selon choix_javit ja_vitae_non ja_vitae_qui
+dialogue ja_vitae_amis
+dialogue ja_vitae_2
+flash
+dialogue ja_vitae_3
+drapeau ja_vitae
+sauvegarder
+flash
+aller jad_grille_soir soir
+
+== ja_grille_soir_ev
+si_pas vu_ja_grille_soir
+attendre 20
+dialogue ja_grille_soir
+drapeau vu_ja_grille_soir
+sauvegarder
+
+== ja_banc_soir_ev
+dialogue ja_banc_soir
+arreter_si ja_mot_ecrit
+dialogue ja_mot_ecrire
+drapeau ja_mot_ecrit
+
+== ja_fenetre_ev
+dialogue ja_xavier_fenetre
+
+== ja_partir_ev
+dialogue_selon ja_mot_ecrit ja_partir_oui ja_partir_pas
+arreter_si_pas ja_mot_ecrit
+choix japart 1 Partir|Pas encore
+arreter_si_pas choix_japart
+cinematique jad_depart
+dialogue ja_depart_cine
+fin_cinematique
+chef P_SETH_ELEVE
+groupe_vider
+groupe_ajouter P_NOX_ELEVE
+sauvegarder
+flash
+aller jad_lit_vide matin
+
+== ja_mot_ev
+dialogue_selon ja_mot ja_mot_deja ja_mot_lu
+arreter_si ja_mot
+drapeau ja_mot
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+sauvegarder
+
+== ja_delegue_ev
+si_pas ja_anniversaire
+attendre 10
+dialogue ja_delegue
+flash
+dialogue ja_anniversaire
+drapeau ja_anniversaire
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+sauvegarder
+
+== ja_apres_armure
+drapeau ja_preau
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ja_armure_finie
+sauvegarder
+
+== ja_non_ev
+si_pas ja_non
+attendre 20
+dialogue ja_non_avant
+cinematique jad_non
+dialogue ja_non_cine
+fin_cinematique
+dialogue ja_non_apres
+drapeau ja_non
+sauvegarder
+flash
+aller jad_vingt_deux nuit
+
+== ja_vingt_deux_ev
+si_pas vu_ja_vingt_deux
+groupe_vider
+attendre 20
+dialogue ja_vingt_deux
+drapeau vu_ja_vingt_deux
+sauvegarder
+
+== ja_galerie_ev
+si_pas ja_galerie
+attendre 10
+cinematique jad_lampe
+dialogue ja_galerie_cine
+fin_cinematique
+attendre 40
+dialogue ja_galerie_apres
+attendre 60
+dialogue ja_galerie_seth
+drapeau ja_galerie
+drapeau ja_plus_de_rondes
+sauvegarder
+flash
+aller jad_attente conseil
+
+== ja_attente_ev
+si_pas vu_ja_attente
+attendre 20
+dialogue ja_attente
+drapeau vu_ja_attente
+
+== ja_barnabe_ev
+dialogue ja_barnabe_4
+arreter_si ja_attente
+drapeau ja_attente
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+sauvegarder
+
+== ja_silence_ev
+dialogue ja_conseil_avant
+temoignage silence 2 1
+arreter_si_pas temoin_silence
+dialogue ja_silence
+attendre 30
+dialogue ja_defense_avant
+choix japl 1 C'est mon ami|Il n'a plus personne
+dialogue_selon choix_japl ja_plaide_1 ja_plaide_2
+dialogue ja_plaide_3
+attendre 20
+dialogue ja_verdict
+drapeau ja_verdict
+sauvegarder
+flash
+aller jad_grille_fermee dehors
+
+== ja_grille_fermee_ev
+si_pas vu_ja_grille_fermee
+groupe_ajouter P_NOX_ELEVE
+attendre 20
+dialogue ja_grille_fermee
+dialogue ja_xavier_adieu
+drapeau vu_ja_grille_fermee
+sauvegarder
+
+== ja_exclus_ev
+choix jaex 1 Partir|Pas encore
+arreter_si_pas choix_jaex
+cinematique jad_exclus
+dialogue ja_exclus_cine
+fin_cinematique
+sauvegarder
+aller jad_croisee ecole
+
+== ja_choix_route_ev
+groupe_vider
+dialogue ja_choix_route
+flash
+attendre 40
+jadis_sortir
+aller jad_chambre_12 carnet
+
+== ja_reveil_ev
+attendre 30
+dialogue ja_reveil
+dialogue ja_reveil_angel
+dialogue ja_reveil_elior
+dialogue ja_preuve
+drapeau ja_fini
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+objet Carnet de Côme
+sauvegarder
+
+== ja_cour_present_ev
+si_pas vu_ja_cour_present
+attendre 10
+dialogue ja_cour_present
+cinematique jad_fin
+dialogue ja_fin_cine
+fin_cinematique
+dialogue ja_fin_apres
+drapeau vu_ja_cour_present
+sauvegarder
+
+== ja_porte_suivante_ev
+dialogue ja_porte_suivante
+
+== ja_jasc_ev
+flash
+dialogue ja_jasc_ok
+
+== ja_jaom_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue ja_jaom_ok
+
+== ja_jactl_ev
+flash
+dialogue ja_jactl_ok
+
+== ja_jaom2_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ja_jaom2_ok
+
+== ja_jasc2_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue ja_jasc2_ok
+# === fin du monde 54 (généré) ===

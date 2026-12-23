@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — Chez Praline : 32. Chez Praline
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Chez Praline ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; portique, éboulis
+lieu: École de Magie — Chez Praline
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_confiserie_ev
+entree bourg 22 8 gauche
+sortie 23 7 jad_bourg confiserie
+sortie 23 8 jad_bourg confiserie
+pnj praline P_HABITANTE 12 6 bas parler ja_praline
+panneau 16 7 ja_bonbons
+coffre ja_c_confiserie 7 10 ja_coffre Soupe de la cantine
+
+== grille
+########################
+#######mmm###m##########
+#######mmmm{mmm{########
+#######mm{{m{mmmm#######
+#####mmmmmmmm{mmm#######
+#####{mm{m{mmmmlm#######
+#####mmmm}mmmmmmmm######
+#mr#{mmmmmmmmmmm{mmmmmmm
+#mmmmmrmmmmm{mmmmmmnmmmm
+#mmmmrmmmmmmmmmm{mmmmmm#
+#mmmmmmcm}mmm{mmm{mmmmm#
+##mm}mmmmmmmm{mlmmmlm}m#
+#mmmm{mrmmmmmmmmm##mm###
+#######mmrm{mm{mm#######
+#######mmm######m#######
+########################

@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 5 — La Serre : 14. La Serre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Serre ; 13 ; 15
+# sculptée (outils/sculpter.py) : ailes ; couronne, ruines
+lieu: École de Magie — La Serre
+theme jadis
+teinte 100 97 99
+ambiance poussiere
+au_chargement ja_serre_ev
+entree cour 24 8 gauche
+sortie 25 7 jad_cour serre
+sortie 25 8 jad_cour serre
+sceau jasc 12 6 ja_jasc_ev ja_jasc_fini
+si_pas sceau_jasc pnj terreau P_HOMME 10 6 droite parler ja_terreau_0
+si sceau_jasc pnj terreau2 P_HOMME 10 6 droite parler ja_terreau
+pnj barnabe2 P_ENFANT 17 10 gauche parler ja_barnabe_2
+panneau 18 6 ja_bouture
+coffre ja_c_serre 7 11 ja_coffre Soupe de la cantine
+
+== grille
+##########################
+#rmmmmm############mmmmmm#
+#mmmmmA############lmmmmm#
+#mmmAAm############mmmmmm#
+#mmAmmm############lmmmmm#
+#mmAmmm##mmmmm###mmmmmmmm#
+#mmAmmmGmmmmammrrmamrrmmm#
+#mmAmmmmmmmmmmmmmmmmmrmmmm
+#mmAmmmmmmmmmmmrmmGmmrmmmm
+#AmmAAmmmAAmmmmrmmmmmmm###
+#mmmmmmmm#######mmmmrrm###
+#mmmmmmcm#######mmmmmmmAl#
+#mmmAmmmm##########mmmmml#
+#mmmmmm############mmmmml#
+#mmmmmm############mmmmmm#
+##########################

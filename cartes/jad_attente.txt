@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — La Salle d'attente : 56. La Salle d'attente
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle d'attente ; 12 ; 15
+# sculptée (outils/sculpter.py) : galerie ; alignements
+lieu: École de Magie — La Salle d'attente
+theme jadis
+teinte 95 96 100
+ambiance poussiere
+au_chargement ja_attente_ev
+entree conseil 12 1 bas
+sortie 11 0 jad_conseil attente
+sortie 12 0 jad_conseil attente
+si ja_attente tuile 11 1 m
+si ja_attente tuile 11 2 m
+si ja_attente tuile 12 1 m
+si ja_attente tuile 12 2 m
+entree conseil 12 11 haut
+pnj barnabe6 P_ENFANT 9 7 droite evenement ja_barnabe_ev
+pnj el6 P_ELEVE 16 8 gauche parler ja_eleve_attente
+panneau 13 7 ja_lampe_objet
+
+== grille
+###########mm###########
+#mmlmArmm######mmmmmmmm#
+#mmmm##mmmm####nmnmnmnm#
+#mmm##}mmmmmmmmmmmmmmmm#
+#mmm#}mmmmmmmmm###mmmmm#
+#mmm#mmmmm}mmnm###mnmnm#
+#mmmmm}mmmmmmmm###mmmmm#
+#mmmmmmmmmmmm}mmmmlmmmm#
+#m#mmmmmmmmmmmmmmmmmm}m#
+#m#}mmmmmmmmmmmmmmmmmmm#
+#m#mmmmSmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm}m}mAm#
+#mmm#}mmmm}mmm}mmmmmmAm#
+#mmm#mmmmmmmm}##rmrmmmm#
+#mmmrmmmm}mm###mmmmmmmm#
+########################

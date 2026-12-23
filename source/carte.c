@@ -98,6 +98,7 @@ int carte_perso_par_nom(const char *nom)
         "P_ANGEL_ANGE", "P_ELIOR", "P_ELIOR_DEMON", "P_NOX", "P_SETH", "P_GARDIEN",
         "P_DETENU", "P_ELEVE", "P_HABITANT", "P_CHAOS", "P_LEO_FRERE", "P_ELIOR_OEIL", "P_HABITANTE", "P_HOMME",
         "P_ANCIEN", "P_ANCIENNE", "P_ENFANT", "P_ELIOR_BLESSE", "P_KARIA", "P_OMBRE",
+        "P_SETH_ELEVE", "P_ANGEL_ELEVE", "P_NOX_ELEVE", "P_COME",
     };
     _Static_assert(sizeof(NOMS) / sizeof(NOMS[0]) == PERSO_NB,
                    "liste des noms de personnages à mettre à jour");
@@ -243,7 +244,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "balance") ? THEME_BALANCE
                  : !strcmp(m[1], "ames") ? THEME_AMES
                  : !strcmp(m[1], "midi") ? THEME_MIDI
-                 : !strcmp(m[1], "songe") ? THEME_SONGE : THEME_PRISON;
+                 : !strcmp(m[1], "songe") ? THEME_SONGE
+                 : !strcmp(m[1], "jadis") ? THEME_JADIS : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -271,6 +273,10 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
     } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
         copier(c->epoques_id, m[1], sizeof(c->epoques_id));
+    } else if (!strcmp(m[0], "trio") && n >= 9) {                                     // v0.58
+        copier(c->trio_id, m[1], sizeof(c->trio_id));
+        c->trio_x = atoi(m[2]); c->trio_y = atoi(m[3]); c->trio_x0 = atoi(m[4]); c->trio_y0 = atoi(m[5]); c->trio_x1 = atoi(m[6]); c->trio_y1 = atoi(m[7]);
+        copier(c->trio_ev, m[8], sizeof(c->trio_ev));
     } else if (!strcmp(m[0], "reves") && n >= 5) {                                    // v0.57
         copier(c->reves_id, m[1], sizeof(c->reves_id));
         c->reves_max = atoi(m[2]); c->reves_x = atoi(m[3]); c->reves_y = atoi(m[4]);

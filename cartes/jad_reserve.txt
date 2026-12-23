@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — La Réserve enchaînée : 26. La Réserve enchaînée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Réserve enchaînée ; 12 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; double cercle, étoile
+lieu: École de Magie — La Réserve enchaînée
+theme jadis
+teinte 100 98 98
+ambiance poussiere
+au_chargement ja_reserve_ev
+entree bibliotheque 22 8 gauche
+sortie 23 7 jad_bibliotheque reserve
+sortie 23 8 jad_bibliotheque reserve
+examiner 11 6 ja_livre_ev
+panneau 7 8 ja_livre_ronfle
+si ja_reserve pnj come2 P_COME 17 8 gauche parler ja_reserve_come
+
+== grille
+########################
+#mmmAmmmmmmmmmmArmmmlml#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmAmmlmmmmlmm#
+#mmmAmaaaaamAmmmmmmmmmm#
+#mmAmmammmmmmAmmmmmmmm##
+#mmAmammlmmnmAmmmGmmmm##
+#mmAmmmmmmmmmAmmmmmmmmmm
+#mmmAmmnmmmmAmmmmmmmmmmm
+#mmmAAmmmmmAAmlmmmmlmmm#
+#####mAAAAAmmmmmmmm##m##
+#####mmmmmmmmmmmmmm#####
+#mmmmmmmmmmmrmmAmmmmmlm#
+#mmmmmmmmmmmrmmmAmmmmmm#
+#lmmmmmmmmmmmmlmmlmmmmr#
+########################

@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — Au bout du couloir : 46. Au bout du couloir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Au bout du couloir ; 13 ; 17
+# sculptée (outils/sculpter.py) : octogone ; amphithéâtre
+lieu: École de Magie — Au bout du couloir
+theme jadis
+teinte 100 98 100
+ambiance poussiere
+au_chargement ja_au_bout_ev
+entree couloir_bat 13 16 haut
+sortie 12 17 jad_couloir_bat au_bout
+sortie 13 17 jad_couloir_bat au_bout
+examiner 13 6 ja_vitae_ev
+
+== grille
+##########################
+#########mmmmmmmm#########
+#######mmmmmm###r#########
+######mmmmmmmm*#mm**mm####
+####mrmrmrmm**mmmmmmm**m##
+###mmmmmmmrmmmmmmm*mmmm*m#
+#mmaaamaaamrm*m*m*mmmmmm*#
+#mamaamammmmmmmmm*mmmmmm##
+#mmmammmm*mmmmmm*mmmmmmmm#
+#*mmmmmmmmmmmmmmm*mmm*m#m#
+##mmmmnmmmmmmmmmmmmmmm*#m#
+#mm#*mmmmmm*mmmmmmmmmm*#m#
+######m*mmm*mmm*mmmmmm*###
+#######mmmmmmmmmmmmmmm####
+######mmm*mmmmm*mmmm*#####
+#######mmmmmmmmmm*m*######
+#######mmm*mmmmmm#########
+############mm############

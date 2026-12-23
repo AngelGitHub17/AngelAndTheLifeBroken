@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_"}
 
 
 # ---------------------------------------------------------------------------
@@ -9477,7 +9477,280 @@ NOMS += ["SG_" + n for n in SG_DALLE] + ["SG_%s_M" % n for n in SG_DALLE]
 NOMS += ["SG_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
+# ---------------------------------------------------------------------------
+# v0.58 : l'École de Magie, autrefois (chapitre 5, monde 5) : du bois qui sent la cire, de la craie, et une fin d'été
+# ---------------------------------------------------------------------------
+def ja_sol(k):
+    """La pelouse de l'école, tondue en damier."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "herbe", (3 if k else 2) if (x * 5 + y * 3) % 9 else (4 if k else 3))
+    for (x, y) in (((3, 5), (11, 10), (7, 13)) if k else ((5, 3), (12, 7), (2, 12))): t.met(x, y, "herbe", 5); t.met(x, y - 1, "herbe", 4)
+    return t
+
+
+def ja_chemin():
+    """Des pavés clairs, usés par les récréations."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "gres", 2)
+    for j in range(4):
+        for i in range(-1, 3): x = i * 8 + (j % 2) * 4; t.rect(max(0, x), j * 4, min(15, x + 6), j * 4 + 2, "gres", 4); t.rect(max(0, x), j * 4, min(15, x + 6), j * 4, "gres", 5) if x + 6 >= 0 else None
+    return t
+
+
+def ja_dalle():
+    """Le grand damier de l'école : crème et bleu, ciré tous les samedis."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            a = (x // 8 + y // 8) % 2; t.met(x, y, "ciel" if a else "creme", (2 if a else 5) if (x + y) % 8 else (3 if a else 4))
+    for q in (7, 15): t.rect(0, q, 15, q, "creme", 3); t.rect(q, 0, q, 15, "creme", 3)
+    return t
+
+
+def ja_vide(k):
+    """Les douves, vertes, avec des nénuphars."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "bleu", 1 if (x + y * 5 + k * 3) % 13 else 2)
+    if k: t.rect(4, 7, 9, 9, "herbe", 3); t.rect(5, 6, 8, 10, "herbe", 3); t.met(7, 7, "fleur_rose", 2); t.met(8, 7, "neige", 4); t.met(5, 9, "herbe", 1)
+    else: t.rect(2, 4, 6, 4, "bleu", 3); t.rect(9, 11, 13, 11, "bleu", 3)
+    return t
+
+
+def ja_bord():
+    t = ja_vide(0); t.rect(0, 0, 15, 5, "gres", 3); t.rect(0, 0, 15, 0, "gres", 5); t.rect(0, 5, 15, 5, "gres", 1)
+    for x in (3, 9, 14): t.rect(x, 1, x, 4, "gres", 1)
+    t.rect(0, 6, 15, 7, "bleu", 0); return t
+
+
+def ja_pont():
+    t = ja_vide(0); t.rect(0, 2, 15, 13, "bois", 4)
+    for x in range(0, 16, 4): t.rect(x, 3, x, 12, "bois", 2)
+    for y in (2, 13): t.rect(0, y, 15, y, "bois", 6)
+    return t
+
+
+def ja_mur(k):
+    """Boiseries et papier vert ; une grande fenêtre ; un portrait qui regarde ailleurs."""
+    t = Tuile(); t.rect(0, 0, 15, 9, "herbe", 1)
+    for x in range(1, 16, 4): t.rect(x, 1, x, 9, "herbe", 2); t.met(x + 1, 4, "or", 2)
+    t.rect(0, 0, 15, 1, "bois", 5); t.rect(0, 0, 15, 0, "bois", 6); t.rect(0, 10, 15, 15, "bois", 3); t.rect(0, 10, 15, 10, "bois", 6); t.rect(0, 15, 15, 15, "bois", 1)
+    for x in (1, 9): t.rect(x, 11, x + 5, 14, "bois", 4); t.rect(x, 14, x + 5, 14, "bois", 2)
+    if k == 1:
+        t.rect(2, 1, 13, 10, "bois", 6); t.rect(3, 2, 12, 9, "ciel", 3); t.rect(3, 6, 12, 9, "ciel", 4); t.rect(7, 2, 8, 9, "bois", 5); t.rect(3, 5, 12, 5, "bois", 5); t.met(4, 3, "neige", 4); t.met(5, 3, "neige", 4)
+    if k == 2:
+        t.rect(3, 1, 12, 9, "or", 3); t.rect(3, 1, 12, 1, "or", 4); t.rect(4, 2, 11, 8, "violet", 1); t.rect(6, 3, 9, 5, "creme", 4); t.rect(6, 2, 9, 3, "bois", 2); t.met(8, 4, "noir", 0); t.met(6, 4, "noir", 0); t.rect(5, 6, 10, 8, "rouge", 2)
+    return t
+
+
+def ja_mur_dessus():
+    t = Tuile(); t.rect(0, 0, 15, 15, "toit", 1)
+    for j in range(4):
+        for i in range(4): t.rect(i * 4 + (j % 2) * 2, j * 4 + 3, min(15, i * 4 + 2 + (j % 2) * 2), j * 4 + 3, "toit", 0); t.met(min(15, i * 4 + 1 + (j % 2) * 2), j * 4 + 1, "toit", 2)
+    return t
+
+
+JA_COULEURS = (("rouge", 3, 4), ("or", 3, 4), ("ciel", 2, 3))
+
+
+def ja_plaque(k):
+    """Une dalle qui s'enfonce : tant qu'un ami est dessus, la porte de sa couleur reste ouverte."""
+    t = ja_dalle(); c, a, b = JA_COULEURS[k]; t.rect(1, 1, 14, 14, "gres", 1); t.rect(2, 2, 13, 12, c, a); t.rect(2, 2, 13, 2, c, b); t.rect(2, 12, 13, 13, c, a - 1)
+    [t.rect(x, 5, x + 1, 9, "creme", 5) for x in (((7,), (5, 9), (4, 7, 10))[k])]; return t
+
+
+def ja_porte(k, ferme):
+    t = ja_dalle(); c, a, b = JA_COULEURS[k]; t.rect(0, 0, 15, 1, "bois", 6)
+    if ferme:
+        t.rect(0, 2, 15, 15, "bois", 2)
+        for x in (1, 8): t.rect(x, 3, x + 6, 13, c, a); t.rect(x, 3, x + 6, 3, c, b); t.rect(x + 1, 5, x + 5, 8, c, a - 1); t.rect(x + 1, 10, x + 5, 12, c, a - 1)
+        t.met(6, 9, "or", 4); t.met(9, 9, "or", 4)
+    else:
+        for x in (0, 13): t.rect(x, 2, x + 2, 15, c, a - 1); t.rect(x + 1, 3, x + 1, 13, c, a)
+    return t
+
+
+def ja_zone(k):
+    """Ce qu'un seul des trois peut traverser : les étincelles (Seth), l'interdiction (Angel), le noir (Nox)."""
+    t = ja_dalle()
+    if k == 0:
+        t.rect(0, 0, 15, 15, "fer", 2); t.rect(0, 0, 15, 0, "fer", 3); t.rect(0, 15, 15, 15, "fer", 1)
+        for (p) in (((2, 1), (4, 4), (3, 6), (6, 9), (4, 11), (7, 14)), ((12, 1), (9, 4), (12, 7), (9, 10), (13, 14))):
+            for (x0, y0), (x1, y1) in zip(p, p[1:]):
+                for q in range(5): x, y = round(x0 + (x1 - x0) * q / 4), round(y0 + (y1 - y0) * q / 4); t.met(x, y, "flamme", 4); t.met(min(15, x + 1), y, "or", 3)
+    elif k == 1:
+        t.rect(0, 0, 15, 15, "rouge", 2)
+        for y in range(16):
+            for x in range(16):
+                if (x + y) % 8 < 3: t.met(x, y, "creme", 5)
+        for y in range(3, 13):
+            for x in range(3, 13):
+                d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+                if d < 24: t.met(x, y, "rouge", 3 if d > 13 else 4)
+        t.rect(5, 7, 10, 8, "neige", 4)
+    else:
+        t.rect(0, 0, 15, 15, "violet", 0)
+        for (x, y) in ((3, 3), (10, 2), (6, 8), (13, 10), (2, 13), (9, 13)): t.rect(x, y, x + 1, y, "violet", 2); t.met(x, y - 1, "violet", 1)
+        t.rect(6, 5, 6, 5, "violet", 5); t.rect(9, 5, 9, 5, "violet", 5)
+    return t
+
+
+def ja_ombre(t, x0, x1, y=15): t.rect(x0, y, x1, y, "herbe", 0)
+
+
+def ja_fleurs(f):
+    """Des feuilles d'automne et des boulettes de papier."""
+    t = f.copie()
+    for (x, y, c, n) in ((3, 4, "flamme", 2), (11, 6, "cuivre", 2), (6, 12, "neige", 3), (12, 13, "flamme", 1)): t.rect(x, y, x + 1, y + 1, c, n); t.met(x + 2, y, c, max(0, n - 1))
+    return t
+
+
+def ja_arbre(f):
+    """Un marronnier : on y grave des initiales."""
+    t = f.copie(); ja_ombre(t, 3, 12); t.rect(6, 9, 9, 15, "bois", 3); t.rect(6, 9, 6, 15, "bois", 5); t.met(8, 12, "creme", 5)
+    for y in range(0, 11):
+        for x in range(0, 16):
+            d = ((x - 7.5) / 7.6) ** 2 + ((y - 5) / 5.6) ** 2
+            if d < 1: t.met(x, y, "cuivre" if (x * 3 + y * 5) % 7 < 2 else "flamme" if (x + y * 2) % 11 == 0 else "herbe", 3 if y < 4 else 2 if y < 8 else 1)
+    return t
+
+
+def ja_buisson(f):
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(1, 5, 14, 14, "herbe", 2); t.rect(1, 5, 14, 6, "herbe", 4); t.rect(1, 13, 14, 14, "herbe", 1)
+    for (x, y) in ((4, 8), (10, 10), (7, 12), (12, 7)): t.met(x, y, "herbe", 4); t.met(x + 1, y + 1, "herbe", 1)
+    return t
+
+
+def ja_malle(f):
+    """Un tas de cartables."""
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(1, 8, 9, 14, "cuivre", 2); t.rect(1, 8, 9, 10, "cuivre", 3); t.rect(4, 10, 6, 11, "or", 4); t.rect(7, 3, 14, 9, "bleu", 2); t.rect(7, 3, 14, 5, "bleu", 3); t.rect(10, 5, 11, 6, "or", 4); t.rect(10, 10, 14, 14, "rouge", 2); t.rect(10, 10, 14, 11, "rouge", 3); t.rect(3, 6, 6, 7, "bois", 2); return t
+
+
+def ja_lampe(f):
+    t = f.copie(); ja_ombre(t, 5, 10); t.rect(7, 7, 8, 14, "fer", 1); t.rect(5, 14, 10, 14, "fer", 2); t.rect(5, 1, 10, 7, "fer", 1); t.rect(6, 2, 9, 6, "flamme", 4); t.rect(7, 3, 8, 5, "neige", 4); t.rect(6, 0, 9, 0, "or", 3); return t
+
+
+def ja_livres(f):
+    """Une bibliothèque, un peu trop pleine."""
+    t = f.copie(); t.rect(0, 0, 15, 15, "bois", 3); t.rect(0, 0, 15, 0, "bois", 6); r = random.Random(5)
+    for y in (2, 9):
+        x = 1
+        while x < 14: w = r.choice((1, 2, 2)); h = r.randrange(2); t.rect(x, y + h, min(14, x + w - 1), y + 4, "livre", r.randrange(5)); x += w
+        t.rect(0, y + 5, 15, y + 5, "bois", 5); t.rect(0, y + 6, 15, y + 6, "bois", 1)
+    return t
+
+
+def ja_armure(f):
+    """Une armure de couloir, une plume au casque."""
+    t = f.copie(); ja_ombre(t, 3, 12); t.rect(4, 14, 11, 15, "bois", 3); t.rect(5, 5, 10, 10, "fer", 3); t.rect(5, 5, 6, 10, "fer", 4); t.rect(3, 5, 4, 10, "fer", 2); t.rect(11, 5, 12, 10, "fer", 2); t.rect(5, 11, 6, 13, "fer", 2); t.rect(9, 11, 10, 13, "fer", 2)
+    t.rect(5, 1, 10, 4, "fer", 3); t.rect(6, 3, 9, 3, "noir", 0); t.rect(7, 0, 9, 0, "rouge", 3); t.met(10, 0, "rouge", 4); t.rect(13, 1, 13, 14, "bois", 4); t.met(13, 0, "fer", 4); return t
+
+
+def ja_coffre(f):
+    """Un bocal, un crâne en plâtre, un globe : le bazar d'une salle de cours."""
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(1, 9, 14, 14, "bois", 4); t.rect(0, 8, 15, 9, "bois", 6); t.rect(2, 11, 13, 11, "bois", 2)
+    for y in range(1, 8):
+        for x in range(1, 8):
+            if (x - 4) ** 2 + (y - 4) ** 2 < 10: t.met(x, y, "bleu" if (x + y * 2) % 5 else "herbe", 3)
+    t.rect(4, 7, 4, 8, "or", 3); t.rect(10, 3, 13, 7, "glace", 3); t.rect(10, 5, 13, 7, "herbe", 4); t.rect(10, 2, 13, 2, "bois", 5); return t
+
+
+def ja_table(f):
+    """Un pupitre, un encrier, un devoir pas fini."""
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(1, 5, 14, 10, "bois", 5); t.rect(1, 5, 14, 5, "bois", 6); t.rect(1, 10, 14, 11, "bois", 3); t.rect(2, 12, 3, 14, "bois", 3); t.rect(12, 12, 13, 14, "bois", 3)
+    t.rect(4, 6, 8, 9, "neige", 4); t.rect(5, 7, 7, 7, "bleu", 2); t.met(5, 8, "bleu", 2); t.rect(11, 4, 12, 6, "noir", 1); t.met(12, 2, "neige", 4); t.met(12, 3, "neige", 3); return t
+
+
+def ja_lit(f):
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(1, 0, 14, 14, "bois", 4); t.rect(1, 0, 14, 1, "bois", 6); t.rect(2, 2, 13, 5, "neige", 3); t.rect(3, 2, 12, 4, "neige", 4); t.rect(2, 6, 13, 13, "rouge", 2); t.rect(2, 6, 13, 7, "neige", 3)
+    for y in (9, 12): t.rect(2, y, 13, y, "or", 3)
+    return t
+
+
+def ja_tableau(f):
+    """Le tableau noir. Il reste toujours un mot mal effacé."""
+    t = f.copie(); ja_ombre(t, 1, 14); t.rect(0, 1, 15, 11, "bois", 5); t.rect(1, 2, 14, 10, "herbe", 0); t.rect(2, 4, 8, 4, "neige", 3); t.rect(2, 6, 11, 6, "neige", 2); t.rect(2, 8, 6, 8, "neige", 3); t.met(12, 8, "neige", 2); t.met(13, 7, "neige", 2); t.rect(1, 11, 14, 11, "bois", 6); t.rect(4, 11, 5, 11, "neige", 4)
+    for x in (2, 13): t.rect(x, 12, x, 15, "bois", 3)
+    return t
+
+
+def ja_maison(f):
+    """Une maison du bourg : colombages et toit pointu."""
+    t = f.copie(); ja_ombre(t, 0, 15); t.rect(1, 7, 14, 14, "creme", 5); t.rect(13, 7, 14, 14, "creme", 3)
+    for y in range(0, 8): t.rect(max(0, 7 - y), y, min(15, 8 + y), y, "toit", 3 if y % 2 else 2)
+    t.rect(1, 7, 14, 7, "bois", 3); t.rect(1, 11, 14, 11, "bois", 3); t.rect(1, 7, 1, 14, "bois", 3); t.rect(14, 7, 14, 14, "bois", 2); t.rect(6, 10, 9, 14, "bois", 4); t.met(9, 12, "or", 4); t.rect(3, 9, 4, 10, "flamme", 3); t.rect(11, 9, 12, 10, "flamme", 3); return t
+
+
+def ja_panneau(f):
+    t = f.copie(); ja_ombre(t, 5, 10); t.rect(7, 9, 8, 15, "bois", 4); t.rect(1, 1, 14, 9, "bois", 5); t.rect(1, 1, 14, 1, "bois", 6); t.rect(2, 2, 13, 8, "creme", 5)
+    for y in (3, 5, 7): t.rect(4, y, 11 - (y == 5) * 4, y, "bleu", 1)
+    t.met(12, 3, "rouge", 3); return t
+
+
+def ja_racine(f):
+    """Une racine rouge, tiède. Elle bat, tout doucement."""
+    t = f.copie()
+    for (p, c) in ((((0, 13), (3, 10), (6, 11), (8, 7), (12, 6), (15, 2)), 3), (((3, 10), (2, 5), (5, 1)), 2), (((8, 7), (10, 12), (14, 14)), 3), (((8, 7), (7, 3), (10, 0)), 2)):
+        for (x0, y0), (x1, y1) in zip(p, p[1:]):
+            for q in range(9): x, y = round(x0 + (x1 - x0) * q / 8), round(y0 + (y1 - y0) * q / 8); t.met(x, min(15, y + 1), "rouge", 0); t.met(min(15, x + 1), y, "rouge", 1); t.met(x, y, "rouge", c)
+    t.rect(7, 6, 9, 8, "rouge", 4); t.met(8, 7, "flamme", 4); return t
+
+
+def ja_veille(f):
+    """La lanterne d'une ronde : elle tourne toute seule sur son pied."""
+    t = f.copie(); ja_ombre(t, 4, 11); t.rect(6, 10, 9, 14, "cuivre", 2); t.rect(4, 14, 11, 14, "cuivre", 1); t.rect(4, 2, 11, 10, "cuivre", 3); t.rect(5, 4, 10, 8, "flamme", 4); t.rect(7, 5, 8, 7, "noir", 0); t.rect(6, 1, 9, 1, "cuivre", 4); t.met(7, 0, "or", 4); return t
+
+
+def ja_regard(f):
+    t = f.copie()
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 2 == 0: t.met(x, y, "flamme", 3)
+    return t
+
+
+def ja_pot(f):
+    """À l'intérieur : une plante en pot, que quelqu'un arrose trop."""
+    t = f.copie(); ja_ombre(t, 4, 11); t.rect(4, 10, 11, 14, "cuivre", 2); t.rect(3, 9, 12, 10, "cuivre", 3); t.rect(10, 11, 11, 14, "cuivre", 1)
+    for (x, y, w, h, n) in ((6, 1, 3, 8, 3), (2, 3, 4, 3, 2), (10, 2, 4, 3, 2), (1, 6, 5, 2, 3), (10, 6, 5, 2, 3), (4, 0, 2, 4, 4), (9, 0, 2, 3, 4)): t.rect(x, y, x + w - 1, y + h - 1, "herbe", n)
+    for (x, y) in ((7, 3), (3, 4), (12, 3), (3, 7), (12, 7)): t.met(x, y, "herbe", 5)
+    return t
+
+
+def ja_banc(f):
+    """À l'intérieur : un banc de bois ciré."""
+    t = f.copie(); ja_ombre(t, 0, 15); t.rect(0, 5, 15, 9, "bois", 5); t.rect(0, 5, 15, 5, "bois", 6); t.rect(0, 9, 15, 10, "bois", 3); t.rect(1, 11, 3, 14, "bois", 3); t.rect(12, 11, 14, 14, "bois", 3); t.rect(3, 7, 5, 7, "bois", 4); t.rect(9, 6, 12, 6, "bois", 4); return t
+
+
+def ja_grille(f):
+    """Dehors : un portillon de fer, entrouvert."""
+    t = f.copie(); ja_ombre(t, 0, 15)
+    for x in (0, 13): t.rect(x, 2, x + 2, 15, "gres", 3); t.rect(x, 2, x, 15, "gres", 4); t.rect(x, 1, x + 2, 1, "gres", 5); t.met(x + 1, 0, "gres", 4)
+    for x in (4, 6, 8, 10): t.rect(x, 3, x, 14, "noir", 1); t.met(x, 2, "or", 4)
+    for y in (5, 12): t.rect(3, y, 11, y, "noir", 1)
+    t.met(10, 9, "or", 4); return t
+
+
+JA_DALLE = ("FLEURS", "ARBRE", "BUISSON", "MALLE", "LAMPE", "LIVRES", "ARMURE", "COFFRE", "TABLE", "LIT", "TABLEAU", "PANNEAU", "RACINE")
+
+
+def tuiles_jadis(tuiles):
+    S, P = ja_sol(0), ja_dalle()
+    tuiles.update({"JA_SOL_1": S, "JA_SOL_2": ja_sol(1), "JA_CHEMIN": ja_chemin(), "JA_DALLE": P, "JA_VIDE_1": ja_vide(1), "JA_VIDE_2": ja_vide(0), "JA_BORD": ja_bord(), "JA_PONT": ja_pont(), "JA_MAISON": ja_maison(S),
+                   "JA_MUR_1": ja_mur(0), "JA_MUR_2": ja_mur(1), "JA_MUR_3": ja_mur(2), "JA_MUR_DESSUS": ja_mur_dessus(), "JA_VEILLE": ja_veille(P), "JA_REGARD": ja_regard(P), "JA_VIOLET": sur_sol(tuiles["D_VIOLET"], d_sol(0), P)})
+    for k in range(3): tuiles["JA_PLAQUE_%d" % (k + 1)] = ja_plaque(k); tuiles["JA_PORTE_%d" % (k + 1)] = ja_porte(k, True); tuiles["JA_OUVERT_%d" % (k + 1)] = ja_porte(k, False); tuiles["JA_ZONE_%d" % (k + 1)] = ja_zone(k)
+    F = dict(FLEURS=ja_fleurs, ARBRE=ja_arbre, BUISSON=ja_buisson, MALLE=ja_malle, LAMPE=ja_lampe, LIVRES=ja_livres, ARMURE=ja_armure, COFFRE=ja_coffre, TABLE=ja_table, LIT=ja_lit, TABLEAU=ja_tableau, PANNEAU=ja_panneau, RACINE=ja_racine)
+    for n in JA_DALLE: tuiles["JA_" + n] = F[n](S); tuiles["JA_%s_M" % n] = F[n](P)
+    tuiles["JA_ARBRE_M"] = ja_pot(P); tuiles["JA_BUISSON_M"] = ja_banc(P); tuiles["JA_TABLEAU"] = ja_grille(S)
+    ponts_derives(tuiles, "JA_PONT")
+
+
+NOMS += ["JA_" + n for n in ("SOL_1 SOL_2 CHEMIN DALLE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD MAISON MUR_1 MUR_2 MUR_3 MUR_DESSUS VEILLE REGARD VIOLET PLAQUE_1 PLAQUE_2 PLAQUE_3 PORTE_1 PORTE_2 PORTE_3 OUVERT_1 OUVERT_2 OUVERT_3 ZONE_1 ZONE_2 ZONE_3").split()]
+NOMS += ["JA_" + n for n in JA_DALLE] + ["JA_%s_M" % n for n in JA_DALLE]
+NOMS += ["JA_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
 def main():
@@ -9933,6 +10206,7 @@ def main():
     tuiles_ames(tuiles)                          # v0.55 : la Prison des âmes
     tuiles_midi(tuiles)                          # v0.56 : le Quartier des Ombres volées
     tuiles_songe(tuiles)                         # v0.57 : la Maison des Songes
+    tuiles_jadis(tuiles)                         # v0.58 : l'École de Magie, autrefois
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

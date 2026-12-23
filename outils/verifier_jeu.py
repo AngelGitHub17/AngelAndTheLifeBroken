@@ -264,6 +264,44 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        tr = next((m for m in L if m[0] == "trio"), None)
+        if tr:                                                    # v0.58 : les amis séparés ; on peut toujours se retrouver, d'où que l'on soit
+            if nom31("trio_" + tr[1]) in F: g = [["m" if c in "();" else c for c in l] for l in g]
+            elif p0:
+                comp, D_ = {}, {}
+                nu = lambda q: 0 <= q[0] < W and 0 <= q[1] < H and q not in pnj and g[q[1]][q[0]] not in "ENR();" and g[q[1]][q[0]] not in BLOQUANT      # noqa: E731
+                for y in range(H):
+                    for x in range(W):
+                        if nu((x, y)) and (x, y) not in comp:
+                            k = len(D_); D_[k] = set(); comp[x, y] = k; fe = [(x, y)]
+                            while fe:
+                                a = fe.pop()
+                                if g[a[1]][a[0]] in "123": D_[k].add(g[a[1]][a[0]])
+                                for d in D4:
+                                    b = (a[0] + d[0], a[1] + d[1])
+                                    if nu(b) and b not in comp: comp[b] = k; fe.append(b)
+                AR = collections.defaultdict(set)
+                for y in range(H):
+                    for x in range(W):
+                        if g[y][x] in "ENR();":
+                            for (a, b) in (((x - 1, y), (x + 1, y)), ((x, y - 1), (x, y + 1))):
+                                if a in comp and b in comp: AR[comp[a]].add((comp[b], g[y][x])); AR[comp[b]].add((comp[a], g[y][x]))
+                qui = "ER" if nom.endswith("passage_deux") else "ENR"
+                d0, but = comp[int(tr[2]), int(tr[3])], comp[(int(tr[4]) + int(tr[6])) // 2, (int(tr[5]) + int(tr[7])) // 2]
+                S0 = (d0,) * len(qui); pr = collections.defaultdict(list); et = {S0}; fe = [S0]
+                while fe:
+                    e = fe.pop()
+                    for i, c in enumerate(qui):
+                        for q, t in AR[e[i]]:
+                            if t == c or t in "();" and any("123"["();".index(t)] in D_[e[j]] for j in range(len(qui)) if j != i):
+                                s = e[:i] + (q,) + e[i + 1:]; pr[s].append(e)
+                                if s not in et: et.add(s); fe.append(s)
+                fin_ = (but,) * len(qui); bon, fe = {fin_}, [fin_]
+                while fe:
+                    for q in pr[fe.pop()]:
+                        if q not in bon: bon.add(q); fe.append(q)
+                if fin_ not in et or bon != et: COINCES.add(nom)
+                if fin_ in et: F.add(nom31("trio_" + tr[1])); lancer(tr[8])
         ju = next((m for m in L if m[0] == "jumelle"), None)
         if ju and p0 and nom31("jumelle_" + ju[1]) not in F:       # v0.56 : l'ombre fait les mêmes pas, en miroir
             j0 = (int(ju[2]), int(ju[3])); vu_, fe = {(p0[0], j0)}, [(p0[0], j0)]; gagne = False
@@ -441,5 +479,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, ombres %s%s" % ("omb", len(tot) - len(manque), len(tot), "rendues" if fin else "NON RENDUES", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     tot = {x for x in CARTES if x.startswith("sng_")}; manque = sorted(tot - c); fin = "so_fini" in F; ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, Chaos %s%s" % ("sng", len(tot) - len(manque), len(tot), "réveillé" if fin else "NON RÉVEILLÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    tot = {x for x in CARTES if x.startswith("jad_")}; manque = sorted(tot - c); fin = "ja_fini" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, carnet %s%s ; %d drapeaux en tout (2048 au plus)" % ("jad", len(tot) - len(manque), len(tot), "lu" if fin else "NON LU", " ; jamais atteintes : " + ", ".join(manque) if manque else "", len(F)))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 5 — Le Préau des petits : 52. Le Préau des petits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Préau des petits ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; verger, cercle de pierres
+lieu: École de Magie — Le Préau des petits
+theme jadis
+teinte 100 92 100
+ambiance poussiere
+au_chargement ja_preau_ev
+entree delegue 14 16 haut
+sortie 13 17 jad_delegue preau
+sortie 14 17 jad_delegue preau
+entree refectoire_soir 14 1 bas
+sortie 13 0 jad_refectoire_soir preau
+sortie 14 0 jad_refectoire_soir preau
+si ja_preau tuile 13 1 m
+si ja_preau tuile 13 2 m
+si ja_preau tuile 14 1 m
+si ja_preau tuile 14 2 m
+si_pas ja_preau rencontre 14 8 ja_armure ja_apres_armure
+pnj barnabe4 P_ENFANT 14 5 bas parler ja_barnabe_3
+panneau 20 10 ja_marelle
+
+== grille
+#############mm#############
+#mlmmmmmmmm######mmmmmmmmmm#
+#mmmrrrrrmm####mmmmmmmmmmmm#
+#mmrrmmmrrmmmmmmmmmmmmmmmmm#
+#mmmmmmmmrmmmmmmmmmmmmmmmmm#
+#mmmmmnmmmrmmmmmmmmmmmmmmmm#
+#mmmm####mmmmmmmmmm####mmmm#
+#mmmr####AmmAmmmmmA####mmmm#
+#mmmr####mmmmmmmmmm####mmmm#
+#mmmm####AmmAmmmmmAmmm#mrmm#
+#mmmm####mmm##mmmmmmmm#mmmm#
+#mmmm####Amm##mAmmAmmm#mmmm#
+#lmmm####mmm####mmm####mmmm#
+#lmmm####mmm####mmm####mmmm#
+#mmmm####mmm####mmm####mmmm#
+#mmml####mm##mmmmmm####mmmm#
+#mmml####mm##mm##mm####mmmm#
+#############mm#############

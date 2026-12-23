@@ -271,7 +271,7 @@ fond.debut.append("au_chargement so_fond_ev"); fond.l("si_pas so_fils_vaincu ren
 # --- le matin ---
 matin.entree("reve", 15, 11, "bas"); matin.depart = (15, 11); matin.debut.append("au_chargement so_matin_ev")
 for (i, x, y, d, sc) in (("plumeau", 11, 8, "droite", "so_m_plumeau"), ("sable", 20, 9, "gauche", "so_m_sable"), ("ninon", 9, 11, "droite", "so_m_ninon"), ("gustave", 21, 12, "gauche", "so_m_gustave"), ("insomnie", 17, 7, "bas", "so_m_insomnie")): pnj(matin, i, x, y, d, sc)
-une_fois(chemin, "chemin"); examiner(chemin, 13, 6, "Y", "so_porte_suivante_ev"); panneau(chemin, 17, 8, "<", "so_plaque_reveil")
+chemin.entree("ecole", 13, 8, "bas"); une_fois(chemin, "chemin"); examiner(chemin, 13, 6, "Y", "so_porte_suivante_ev"); panneau(chemin, 17, 8, "<", "so_plaque_reveil")
 
 # =============================================================================
 # Événements
@@ -336,7 +336,7 @@ ev("== so_fond_ev\nsi_pas vu_so_fond\nattendre 20\ndialogue so_fond\ndrapeau vu_
 ev("== so_reveiller_ev\narreter_si_pas so_fils_vaincu\naller sng_matin reve")
 ev("== so_apres_fils\ndrapeau so_fils_vaincu\ndialogue so_fils_vaincu\nsauvegarder\naller sng_matin reve")
 ev("== so_matin_ev\nsi_pas so_fini\nattendre 20\ncinematique sng_matin\ndialogue so_matin\nfin_cinematique\ndialogue so_matin_2\ngroupe_ajouter P_KAEL\ngroupe_ajouter P_ELINA\ndrapeau so_fini\ndialogue so_matin_3\nsauvegarder")
-ev("== so_porte_suivante_ev\ndialogue so_porte_suivante")
+ev("== so_porte_suivante_ev\ndialogue so_porte_suivante\nchoix soec 1 On y va|Pas encore\narreter_si_pas choix_soec\nsauvegarder\nflash\naller jad_grille reveil")
 
 
 if __name__ == "__main__":

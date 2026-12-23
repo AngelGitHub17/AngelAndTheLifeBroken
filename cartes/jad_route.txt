@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — Le Chemin du Bourg : 30. Le Chemin du Bourg
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Chemin du Bourg ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; place ronde, portique
+lieu: École de Magie — Le Chemin du Bourg
+theme jadis
+teinte 100 97 100
+ambiance poussiere
+au_chargement ja_route_ev
+entree bourg 14 1 bas
+sortie 13 0 jad_bourg route
+sortie 14 0 jad_bourg route
+entree ecole 14 14 haut
+panneau 17 8 ja_borne
+rencontre 9 9 ja_encres
+
+== grille
+#############,,#############
+#############,:#############
+#############,:#############
+##############::,,,,,#######
+#####mmmmm####::l,,,l,######
+####mmmmmmm###::,,,,,,######
+####mmmnmmm###::::,,,,######
+#####mmmmmm,:###::,,n#######
+#######m,,,,::##:<,#########
+########,,,.::::::,#########
+########,,,,,::,l###########
+########a,,,.::,############
+########a,,A,::,############
+#########aA,,:::############
+###########,,,::############
+#############,,,############
+############################
+############################

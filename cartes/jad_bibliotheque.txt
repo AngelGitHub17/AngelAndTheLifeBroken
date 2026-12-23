@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 5 — La Grande Bibliothèque : 25. La Grande Bibliothèque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Grande Bibliothèque ; 15 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; quinconce, haies
+lieu: École de Magie — La Grande Bibliothèque
+theme jadis
+teinte 94 94 100
+ambiance poussiere
+au_chargement ja_biblio_ev
+entree amphi 15 16 haut
+sortie 14 17 jad_amphi bibliotheque
+sortie 15 17 jad_amphi bibliotheque
+entree reserve 1 9 droite
+sortie 0 8 jad_reserve bibliotheque
+sortie 0 9 jad_reserve bibliotheque
+entree examen 15 1 bas
+sortie 14 0 jad_examen bibliotheque
+sortie 15 0 jad_examen bibliotheque
+si ja_reserve tuile 14 1 m
+si ja_reserve tuile 14 2 m
+si ja_reserve tuile 15 1 m
+si ja_reserve tuile 15 2 m
+pnj chut P_ANCIEN 12 7 bas parler ja_chut
+panneau 20 7 ja_biblio_livre
+rencontre 9 12 ja_encre
+
+== grille
+##############mm##############
+#mmmmmmmmmlm######rmmmmmmmmmm#
+#mmmmmmmmmmr######mmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmaaaaaaaaml#
+#######mmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmaaaaaaa#######
+#######mmmmmmmmmmmmmmmm#######
+###mmmmmmmmmmmmmammmnmaaaaamm#
+mmmmmmmmmmmmmmmmmmmmmmmmmmmm}#
+mmmmmmmmmmrmamrmamrmaaaammamm#
+###mm}mmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmmmmmrmamrmammmmmmlmrl#
+#m#}mmmmmmmmmmmmmmmmmSmmmmmmm#
+#m##mmmmmmmmamrmamrmmmmmmmmmm#
+#mmmAmmmmmmmmmmmmmmmmmmmrmmrm#
+#mmmmlmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmlmmmm#
+##############mm##############

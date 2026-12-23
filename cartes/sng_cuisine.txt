@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 4 — La Cuisine de minuit : 4. La Cuisine de minuit
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
 # piece: La Cuisine de minuit ; 13 ; 15
-# sculptée (outils/sculpter.py) : galerie ; bassin, spirale
+# sculptée (outils/sculpter.py) : galerie ; haies, bassin
 lieu: Maison des Songes — La Cuisine de minuit
 theme songe
 teinte 98 100 90
@@ -16,18 +16,18 @@ coffre so_c_cuisine 7 10 so_coffre Lait chaud au miel
 
 == grille
 ##########################
-#mmmmmmmmmmlmmmmmmmmmmmmm#
-#mmmmm###ammmammmmmmmmmmm#
-#mmmmmm}mmmmmmmmml###mmmm#
-#A###mmmmm{mamammmm}mmmmm#
+#mmmAmmmmmmmmmmmmmmmmmmmm#
+#mmmmm###mammaaaaaaaammmm#
+#mmmmmm}mmmmmmmmmm###mmmm#
+#m###mmmmm{maaaaaam}mmmmm#
 ###}mmmmmmmmmmmmmmmmmmmmm#
 ##}mmmmm}mammmmm}mm}}mmmm#
-##mmmmmmmmmammmmmmmmmmmmmm
-#mmmmmmm}mmmmmammm}mmmmmmm
-#mm###mmm}mlmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm
+#m###mmm}mmaaaaaam}mammmmm
+#m####mmm}mmmmmmmmmmmmmm##
 #m####mcmmmm######mmmmm###
-#m####mmmmammmmmmmmmmmmmm#
-#m#####{mmmmmm{mmm}mmmmmm#
-#mm####{}mm}mmmmm}##mmmmm#
-#mmmmm##mm}mmlrm###mmmmmm#
+#m####mmmmmmmmmmmmmmmmmmm#
+#m###m#{mmmmmm{mmm}mmmmmm#
+#mmmmm#{}mm}mmmmm}##mmmmm#
+#mmmmm##mm}mmmmm###mmmmmm#
 ##########################

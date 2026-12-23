@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — La Salle qui respire : 42. La Salle qui respire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle qui respire ; 15 ; 19
+# sculptée (outils/sculpter.py) : octogone ; haies, bosquet
+lieu: École de Magie — La Salle qui respire
+theme jadis
+teinte 98 99 100
+ambiance poussiere
+au_chargement ja_respire_ev
+entree racines 15 18 haut
+sortie 14 19 jad_racines salle_respire
+sortie 15 19 jad_racines salle_respire
+si_pas ja_statue rencontre 15 8 ja_statue ja_apres_statue
+
+== grille
+##############################
+##########mmmmmmmmmm##########
+#########mmmmmmmmm#mm#########
+#######mmmmmm*mmm*mmmmm#######
+#######mmmmmmmmmmmmmmmmm######
+####mA#**mmmmmmmmm*mmmmmmm####
+##mmmm#mmmmmmm*mmmmmmmmmm##m##
+#mmmAmmmmmmmmmmmmmmmmmmm**#mm#
+#mmrmlmmmmammammmaaaammmmm#mm#
+#r##mmmmmmmmmmmmmmmmmmmmmmmmm#
+#mm*mmmmAmaaaaaaaammammmmmmmm#
+#mmmmAmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmamAmAmammaaaaaaaammmmmlm*#
+##mmmAmAmmmmmmmmmmmmmm*mmmlmm#
+###mAmamAmam*maaaammammmmm####
+####mamAmmmmmmmmmmmmmmm*m#####
+######ammmm*mmmmmm*mmmmmm#####
+#######mmmmmmmmmm###m#########
+#######mmmmr##mm##############
+##############mm##############

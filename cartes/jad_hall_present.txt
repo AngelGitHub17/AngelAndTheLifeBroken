@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 5 — Le Hall, aujourd'hui : 2. Le Hall, aujourd'hui
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Hall, aujourd'hui ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; verger, trois bassins
+lieu: École de Magie — Le Hall, aujourd'hui
+theme jadis
+teinte 97 100 100
+ambiance poussiere
+au_chargement ja_hall_present_ev
+entree grille 14 16 haut
+sortie 13 17 jad_grille hall_present
+sortie 14 17 jad_grille hall_present
+entree classe_present 1 9 droite
+sortie 0 8 jad_classe_present hall_present
+sortie 0 9 jad_classe_present hall_present
+entree aile_fermee 14 1 bas
+sortie 13 0 jad_aile_fermee hall_present
+sortie 14 0 jad_aile_fermee hall_present
+si ja_cle tuile 13 1 m
+si ja_cle tuile 13 2 m
+si ja_cle tuile 14 1 m
+si ja_cle tuile 14 2 m
+panneau 10 7 ja_porte_nord
+
+== grille
+#############mm#############
+###########mm###############
+###########mm##m############
+##########mmmmmmmm##########
+#######mmmmmmmmmmmmmm#######
+######mmmmmmm###mmmmmm######
+#####mmmmmmm#####mmmmmm#####
+####AmmmmmGmm###mmmmmmmm####
+mmmmmmmmmmmmmmmmmmmm###mmmm#
+mmmmmmmmAmmAmmAmmAm#####mmm#
+##mmmmmmmmmmmmmmmmmmm##m####
+##mmmmmmAmmAmmAmmAmSmmm#####
+##mmmmmmmmmmmmmmmmmmmA######
+####mmmmAmmAmmAmmAmmm#######
+#####mmmmmmmmmmmmm##########
+######mmmmmmmmm#############
+#######mmmmm#mm#############
+#############mm#############

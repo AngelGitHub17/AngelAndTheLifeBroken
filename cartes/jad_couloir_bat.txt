@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 5 — La Galerie, la nuit : 45. La Galerie, la nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Galerie, la nuit ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — La Galerie, la nuit
+theme jadis
+teinte 100 96 98
+ambiance poussiere
+au_chargement ja_couloir_bat_ev
+entree trois_heures 14 16 haut
+sortie 13 17 jad_trois_heures couloir_bat
+sortie 14 17 jad_trois_heures couloir_bat
+entree au_bout 14 1 bas
+sortie 13 0 jad_au_bout couloir_bat
+sortie 14 0 jad_au_bout couloir_bat
+oeil 3 3 84 B-
+oeil 24 3 84 B-
+oeil 7 8 80 D-G-
+oeil 20 8 80 G-D-
+oeil 13 5 90 B-
+oeil 12 13 84 G-
+oeil 15 12 84 D-
+panneau 3 14 ja_portrait_nuit
+
+== grille
+#############mm#############
+#############mm#############
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##m?mmmmmmmmmmmmmmmmmmmm?m##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmm#####mmm?mmmm#####mmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmm?mmmm####mmmm?mmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmm#####mmmmmmmm#####mmm##
+##mmmmmmmmmmmmm?mmmmmmmmmm##
+##mmmmmmmmmm?mmmmmmmmmmmmm##
+##mGmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+#############mm#############
+#############mm#############

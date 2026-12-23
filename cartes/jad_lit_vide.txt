@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Le Lit vide : 48. Le Lit vide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Lit vide ; 14 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; alignements
+lieu: École de Magie — Le Lit vide
+theme jadis
+teinte 97 100 100
+ambiance poussiere
+au_chargement ja_lit_vide_ev
+entree banc 14 1 bas
+sortie 13 0 jad_banc lit_vide
+sortie 14 0 jad_banc lit_vide
+si ja_mot tuile 13 1 m
+si ja_mot tuile 13 2 m
+si ja_mot tuile 14 1 m
+si ja_mot tuile 14 2 m
+entree matin 14 11 haut
+examiner 14 7 ja_mot_ev
+
+== grille
+#############mm#############
+#mmrmAmmmmm#m####mmmmmrmmmm#
+#mmmmmmmmmmmm##mmmmmmmmmmmm#
+#mGmGmGmGmmmmmmmmm##mmmmmmm#
+#mmmmmmmmmmmmmmmmmW#########
+#mmmmmmmWWm####mmWmmmW######
+#mG#mmGmmmm##mmmmmmmmWmWmW##
+#mm#WmmmWmmmmmWmmmmmWWmmmmm#
+#mmmmmAmmmmmmmmmmmmmmmmmmWm#
+##############mmWmmmmmmWmmm#
+#######mmm#mmmmmmmmWmmWmmmr#
+#######mWmmmWmmmmmmmmmWmmmm#
+#AmmmmAmSmmmmmmmmmWmmWmWmW##
+#Almmmlmmmrmmmmmmmmmmmmmm###
+#########mmm###mWm####mmmmm#
+#########mWm##########mmmml#
+#########mm###########mmmmm#
+############################

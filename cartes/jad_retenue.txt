@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 5 — La Retenue : 28. La Retenue
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Retenue ; 12 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; quinconce
+lieu: École de Magie — La Retenue
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_retenue_ev
+entree examen 12 14 haut
+sortie 11 15 jad_examen retenue
+sortie 12 15 jad_examen retenue
+entree bureau 12 1 bas
+sortie 11 0 jad_bureau retenue
+sortie 12 0 jad_bureau retenue
+panneau 11 8 ja_lignes
+
+== grille
+###########mm###########
+###########mm###########
+###########mm#m#########
+##########mmmmmm########
+#####m}mm}mmmmZmmm######
+####}mmmmmmmmmmmmmm#####
+###mmmmmmmmmm}mZmmmm####
+##Z}mmmmmmmmmmmmmmmmmmm#
+##mmmamrmam}mmmmm}mmmmm#
+#mmmmmmmmmmmmmmmmmmm####
+#}mamrmamZmam}mmmm}m####
+###mmmmmmmmmmmmmmmmmm###
+####mamrmammmmmmmmmZ####
+####mmmmm#mmmmm###m#####
+###########mmmm#########
+###########mm###########

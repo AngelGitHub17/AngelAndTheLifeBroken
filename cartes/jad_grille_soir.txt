@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — La Grille au crépuscule : 47. La Grille au crépuscule
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Grille au crépuscule ; 14 ; 19
+# sculptée (outils/sculpter.py) : terrasses ; champ, damier
+lieu: École de Magie — La Grille au crépuscule
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_grille_soir_ev
+entree soir 14 16 haut
+examiner 9 9 ja_banc_soir_ev
+examiner 19 10 ja_fenetre_ev
+examiner 14 4 ja_partir_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~a,,,,,,A,,,,,,,,,,,,,rA,a,~
+~,,,.,,,,,,,,,,,,,,,,,,,,,,~
+~a,,,,,.,,,.,,,,.....fffff,~
+~~~~~~~~~~~~,,Z,f.ff..ff..,~
+~,,,,,,,,,,,,,,,...f......,~
+~r,,,,,,,,,,,,,...ff..f...,~
+~a,,,,,,,,,,,,,.ff.f.f.f..,~
+~~~~,,,,,,,,,,,,,,,,,,,,,,,~
+~,A,,,,,,},::::.f.,,,.,,,,,~
+~,a,,,,,,,,,,,:,,,,l,,,,,,,~
+~~~~~~~~r.,,,,:,,m,,,m,m,,,~
+~,,,.,,a,,,.,f:,m,m,m,m,m,,~
+~r,f,.,,,,,,,,:,,m,m,m,m,,,~
+~a,,,,,,,,,,,,:,,,m,m,m,m,,~
+~~~~,,,,,,A,,,:,,m,m,m,m,,,~
+~,,,,,,,,,,,,,:,,,m,m,m,m,,~
+~,,,,,,a,r,,,,,,,m,m,m,m,,.~
+~,,,,a,,,,,.,,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

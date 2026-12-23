@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — La Classe de Xavier, aujourd'hui : 3. La Classe de Xavier, aujourd'hui
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Classe de Xavier, aujourd'hui ; 13 ; 15
+# sculptée (outils/sculpter.py) : losange ; couronne, éboulis
+lieu: École de Magie — La Classe de Xavier, aujourd'hui
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_classe_present_ev
+entree hall_present 24 8 gauche
+sortie 25 7 jad_hall_present classe_present
+sortie 25 8 jad_hall_present classe_present
+panneau 12 4 ja_tableau_present
+examiner 12 7 ja_tiroir_ev
+panneau 9 10 ja_chaise
+
+== grille
+##########################
+#mmlmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmrmmmmm#mmmmm#
+#mmm####mmmmmmmrmm}m##mmm#
+#mmm###mmmmmZmmmrmmm##mmm#
+#mmm##m}mm}mmmmmmmmmrmm###
+#mmmmmmmmmmmmm}mAm}mmrm###
+#mmmmmmmmmmm}mmmmmmmmrmmmm
+#mmm}mmmAmmmmmmmmAmmmmmmmm
+#mmm}mmmmmmmmGm}mAmmmmmmm#
+#mmmmmmmm}m}mmmmmAmm##mm##
+#mmmmmmmmmmmmmmmmAm###mmm#
+#m#}m}mrmmAAmmmAAmm###lmm#
+#m#####mmmmmAAAmmmlmmrmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+##########################

@@ -1,0 +1,53 @@
+# Chapitre 5 — Monde 5 — L'Amphithéâtre : 22. L'Amphithéâtre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: L'Amphithéâtre ; 15 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; bassin
+lieu: École de Magie — L'Amphithéâtre
+theme jadis
+teinte 96 98 100
+ambiance poussiere
+au_chargement ja_amphi_ev
+entree controle 1 9 droite
+sortie 0 8 jad_controle amphi
+sortie 0 9 jad_controle amphi
+entree defense 28 9 gauche
+sortie 29 8 jad_defense amphi
+sortie 29 9 jad_defense amphi
+entree bibliotheque 15 1 bas
+sortie 14 0 jad_bibliotheque amphi
+sortie 15 0 jad_bibliotheque amphi
+si ja_histoire tuile 1 8 m
+si ja_histoire tuile 2 8 m
+si ja_histoire tuile 1 9 m
+si ja_histoire tuile 2 9 m
+si provoc_jactl tuile 28 8 m
+si provoc_jactl tuile 27 8 m
+si provoc_jactl tuile 28 9 m
+si provoc_jactl tuile 27 9 m
+si ja_def tuile 14 1 m
+si ja_def tuile 14 2 m
+si ja_def tuile 15 1 m
+si ja_def tuile 15 2 m
+entree matin 15 14 haut
+pnj xavier3 P_XAVIER 15 5 bas parler ja_q4_fin
+panneau 20 11 ja_banc_amphi
+
+== grille
+##############mm##############
+#mmmmmm#######################
+#m###mm#####}m##mm############
+#m####m#}mm}mmmmmm############
+#m#####mmmmmmmmmmmmmmmmmmmmml#
+#m####mmmmmmmmmmmmmm}mmmmmmlm#
+#####mmmmmmmm}mmm}mmmm}m######
+#####mmmm}mmmmmmmm}mmmm}}#####
+m##mm}mmmmmmmmm}mmmmmmmm}mm##m
+m##mmmmm}mm}mmm}mmm}mmmmmmm##m
+##mmmm}mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm###mmmmmm}mmmmmmmm#
+#######mmSm###m}mm}mmmmm}}mmm#
+#####mmmmmm###mmmmmmmm}mmmmmm#
+#mmmmm}mmmmmmmmmmmmm}mmmmmmmm#
+#mmmm###mmmmmmmmmmmmm#mmmmmmm#
+#mmmAmmmmmmmmmmmmmmmmmmmmmmll#
+##############################

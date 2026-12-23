@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Le Passage, à deux : 50. Le Passage, à deux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Passage, à deux ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Le Passage, à deux
+theme jadis
+teinte 100 100 93
+ambiance poussiere
+au_chargement ja_duo_ev
+entree banc 14 18 haut
+sortie 13 19 jad_banc passage_deux
+sortie 14 19 jad_banc passage_deux
+entree delegue 14 1 bas
+si trio_ja4 sortie 13 0 jad_delegue passage_deux
+si trio_ja4 sortie 14 0 jad_delegue passage_deux
+trio ja4 10 16 8 1 12 5 ja_trio4_ev
+
+== grille
+#############mm#############
+##mmmmn#mmmmmmmmmmr#mmmmm###
+##mmmmmEmmmmm(mmmmm)mmmmm###
+##mmmmmEmmmmm(mmmmm)mmmmm###
+##mmmmmEmmmmm(mmmmm)mmmmm###
+##GmmmG#lmmmn#rmmml#Gmmmm###
+###mmm###RRR###mmm###RRR####
+##Gmmmm#mmmmm#rmmmm#rmmmm###
+##mmmmmNmmmmmEmmmmmNmmmmm###
+##mmmmmNmm2mmEmm1mmNmmmmm###
+##mmmmmNmmmmmEmmmmmNmmmmm###
+##mmmml#mmmmr#lmmmm#Gmmmn###
+###)))###EEE#########)))####
+##Gmmmm#mmmmm#rmmmm#nmmmr###
+##mmmmm)mmmmm)mmmmm(mmmmm###
+##mmmmm)mmmmm)mmmmm(mmmmm###
+##mmmmm)mmmmm)mmmmm(mmmmm###
+##mmmmm#mmmmmmmmmmm#mmmmG###
+#############mm#############
+#############mm#############

@@ -829,6 +829,19 @@ PERSOS = [
     dict(nom="Ombre", info="1,75 m · une ombre*", taille_px=taille_px(1.75),
          peau=(52, 38, 84), peau_ombre=(38, 26, 66), cheveux=(30, 20, 54), reflet=(84, 60, 134), style="decoiffe",
          yeux=(214, 176, 255), haut=(36, 24, 62), ceinture=(66, 46, 108), pantalon=(28, 18, 50), chaussures=(22, 14, 42)),
+    # v0.58 : l'École de Magie, autrefois : Seth, Angel et Nox en uniforme (cinématique du prologue) ; Côme (validé ; son allure : PROPOSITION)
+    dict(nom="Seth élève", info="1,87 m · uniforme", taille_px=taille_px(1.87),
+         peau=PEAU_HALEE, peau_ombre=PEAU_HALEE_OMBRE, cheveux=(72, 42, 26), reflet=(184, 104, 52), style="decoiffe", yeux=(172, 20, 32),
+         haut=U_VESTE, lisere=OR, chemise=U_CHEMISE, cravate=(172, 40, 44), pantalon=U_PANTALON, sourire=True),
+    dict(nom="Angel élève", info="1,95 m · uniforme", taille_px=taille_px(1.95),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(196, 36, 52), meche=(140, 62, 186), style="court", yeux=(224, 30, 30), lunettes=True,
+         haut=U_VESTE, lisere=OR, chemise=U_CHEMISE, cravate=(140, 62, 186), pantalon=U_PANTALON),
+    dict(nom="Nox élève", info="1,93 m · uniforme", taille_px=taille_px(1.93),
+         peau=PEAU_TRES_PALE, peau_ombre=PEAU_TRES_PALE_OMBRE, cheveux=(228, 228, 238), reflet=(255, 255, 255), longueur="long", ondule=True, yeux=(62, 20, 74),
+         haut=U_VESTE, lisere=OR, chemise=U_CHEMISE, cravate=(62, 40, 86), pantalon=U_PANTALON),
+    dict(nom="Côme", info="1,63 m* · délégué", taille_px=taille_px(1.63), joues=(240, 180, 160),
+         peau=PEAU_CLAIRE, peau_ombre=PEAU_CLAIRE_OMBRE, cheveux=(176, 128, 74), reflet=(226, 184, 120), style="soigne", yeux=(96, 128, 86), lunettes=True,
+         haut=U_VESTE, lisere=OR, chemise=U_CHEMISE, cravate=(70, 130, 110), pantalon=U_PANTALON),
 ]
 
 

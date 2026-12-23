@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 5 — Le Lac d'encre : 37. Le Lac d'encre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Lac d'encre ; 15 ; 19
+# sculptée (outils/sculpter.py) : lac ; étang, jardin
+lieu: École de Magie — Le Lac d'encre
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_lac_ev
+entree salle_ronde 15 18 haut
+sortie 14 19 jad_salle_ronde lac
+sortie 15 19 jad_salle_ronde lac
+examiner 15 6 ja_bord_lac_ev
+panneau 21 9 ja_lac_barque
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~f..,,,,,,~~~~~~~~~
+~~~~~~~,f,,,..,,,,,.,,,,~~~~~~
+~~~~~~,f,,.,,.,,,,,,,,,,,,~~~~
+~~~~,a,,.,...,,,,,,,,..,,,,.~~
+~~,,,,,,ff,,,,,Z,~~~~,,,,,,,,~
+~,,,,,,,,,,,.,,,,~~~~fa,,,af,~
+~,,,a,,,,,a,,~~~~~~~,,,,,,fa,~
+~,,,,,~~~,,a,~~~~~~~,r,,,,,,,~
+~,,,,~~~~~,aa~~~~~~~,,,,G,,AA~
+~,,,~~~~~~~,a~~~~~~~,,,,,,,,,~
+~~aa,~~~~~,aa,~~~~~,faf,,,fa,~
+~~~a,,~~~,,a,,,,,r,:afa,,,af~~
+~~~,aa,,,aa,,,,,,,,:,,,,,,,~~~
+~~~~,,aaa,,,.,f,,,::,r,,,A,~~~
+~~~~~~,,,,,,.,,,,::,,aA,,~~~~~
+~~~~~~~~a,,f,,,,::,aA~~~~~~~~~
+~~~~~~~~~~~,~~,::~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

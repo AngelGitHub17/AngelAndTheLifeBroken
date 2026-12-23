@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 4 — Le Grenier : 20. Le Grenier
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
 # piece: Le Grenier ; 13 ; 17
-# sculptée (outils/sculpter.py) : croix ; éboulis, portique
+# sculptée (outils/sculpter.py) : croix ; éboulis, cercle de pierres
 lieu: Maison des Songes — Le Grenier
 theme songe
 teinte 96 100 91
@@ -30,13 +30,13 @@ panneau 9 8 so_ficelle
 #########mmmrmmmmmmmmmm###
 ##mmmmmmmmmmmmmmmmmmmm{mm#
 #m{mmmmmmmmmm{mmmmm{mmmmm#
-#mmmmmlmmrmmmmmmmrmmmmmmm#
+#mmmrrrrmrmmmmmmmrmmmmmmm#
 #mmmmmmmmmmmm{mmmmmmrmmmm#
 #mmm{mmmmm{m{{mmmmmmmmmmm#
-#mmmmmWmmmm{mmmmmmcm{mrmm#
+#mrmmmWmmmm{mmmmmmcm{mrmm#
 ##m#{mmmmmmmmmmmmmmmmm####
-#####mmmrmmmmmmmmmmmmm####
-#mmmmmlmmmlmmmmmmmm{mmmmm#
-#mmmm####m##mmmmmmmmmmmmm#
-#mmmm####m##mmmmmm{mmmmAm#
+#####mmmrrmmmmmmmmmmmm####
+#mmmrrrrrmmmmmmmmmm{mmmmm#
+#mmmm####m##mmmmmmmmmmmAm#
+#mmmm####m##mmmmmm{mmmmmm#
 ############mm############

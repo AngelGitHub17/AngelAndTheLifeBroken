@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 5 — La Croisée des chemins : 59. La Croisée des chemins
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Croisée des chemins ; 15 ; 17
+# sculptée (outils/sculpter.py) : etoile ; spirale, amphithéâtre
+lieu: École de Magie — La Croisée des chemins
+theme jadis
+teinte 100 93 100
+ambiance poussiere
+au_chargement ja_croisee_ev
+entree ecole 15 14 haut
+panneau 11 9 ja_borne_croisee
+examiner 15 7 ja_choix_route_ev
+
+== grille
+##############################
+##############################
+##########,,,,################
+#########,,,,,,###############
+#########,,,,,.,#######,,,####
+##########,,,,,,###,,,,,,l####
+##########,,,,,,,,,la,a,,#####
+######,,,r,r,r,Z,,,,,,,#######
+###,,,,,r,,,,,,,,,a,,#########
+###,,,rr,a,<,aaa,,,a,#########
+#####,,,a,,,,aa,,a,,,,a#######
+##########a,,,a,,,,l,,,,,#####
+##########,,,:::,##,,,,,,#####
+##########,,G,,:,#####,a,#####
+##########,,,,,:,#############
+###########,,,,,,#############
+##############################
+##############################

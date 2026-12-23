@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 5 — La Salle d'examen : 27. La Salle d'examen
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle d'examen ; 14 ; 17
+# sculptée (outils/sculpter.py) : octogone ; quinconce, éboulis
+lieu: École de Magie — La Salle d'examen
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_examen_ev
+entree bibliotheque 14 16 haut
+sortie 13 17 jad_bibliotheque examen
+sortie 14 17 jad_bibliotheque examen
+entree retenue 14 1 bas
+sortie 13 0 jad_retenue examen
+sortie 14 0 jad_retenue examen
+si ja_examen tuile 13 1 m
+si ja_examen tuile 13 2 m
+si ja_examen tuile 14 1 m
+si ja_examen tuile 14 2 m
+si_pas ja_examen rencontre 14 8 ja_copie ja_apres_copie
+panneau 20 7 ja_affiche_examen
+
+== grille
+#############mm#############
+##########m######m##########
+########mmmm#####mmm########
+######mmmmrmmmm##mrmmm######
+#####mmmmmmmmmmmmmmmmmmmm###
+####}mrm}mamrmamrmam}mm}m}m#
+#lmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmrmmmrmmrmammmmmrm<mmmmmm#
+##mmmmmmmmmmmmmm}mmmmm}mm}m#
+##}}mmmmmrm}mmmmmm}mmmmmmm##
+###m}}mmmmm}mrmmmmmmmmmmm}##
+#####mmmm}mmmmmmmmm}mmmmm###
+###mmmmmSmmmmrmmmmmmm}mmm###
+#####mmmmmmmmmrm}mmmmmm#####
+#####mmmmmm}mmmmmmmmmm######
+######mmmmmmmmmmmmrl########
+######mmmmmmmmmm#r##########
+#############mm#############

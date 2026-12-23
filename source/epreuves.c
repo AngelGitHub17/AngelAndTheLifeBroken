@@ -1,4 +1,5 @@
 // Mini-jeux tactiles (v0.14) : voir epreuves.h
+#include "carte.h"
 #include "epreuves.h"
 #include "son.h"
 #include "ecran.h"
@@ -224,7 +225,7 @@ static void dessiner_ombre_cadre(void)
 {
     Surface *s = &ecran_bas;
     ui_fond(s);
-    ui_entete(s, "Noam apaise une ombre", COUL(40, 50, 110), COUL(16, 20, 50), false);
+    ui_entete(s, drapeau("jadis") ? "Nox et le noir" : "Noam apaise une ombre", COUL(40, 50, 110), COUL(16, 20, 50), false);
     texte_centre(s, 128, 28, "Garde le stylet sur l'ombre (ou rejoins-la", UI_TEXTE, UI_FOND_HAUT, 1);
     texte_centre(s, 128, 42, "avec la croix) : elle se calme peu à peu.", UI_TEXTE, UI_FOND_HAUT, 1);
     bouton_dessiner(s, &b_annuler, false);
@@ -425,7 +426,7 @@ static void dessiner_esquive_cadre(void)
 {
     Surface *s = &ecran_bas;
     ui_fond(s);
-    ui_entete(s, "Seth provoque la sentinelle", COUL(70, 70, 120), COUL(24, 24, 50), false);
+    ui_entete(s, drapeau("jadis") ? "Seth joue avec la foudre" : "Seth provoque la sentinelle", COUL(70, 70, 120), COUL(24, 24, 50), false);
     texte_centre(s, 128, 28, "Change de couloir avant que l'éclair", UI_TEXTE, UI_FOND_HAUT, 1);
     texte_centre(s, 128, 42, "tombe (toucher, ou gauche/droite).", UI_TEXTE, UI_FOND_HAUT, 1);
     bouton_dessiner(s, &b_annuler, false);

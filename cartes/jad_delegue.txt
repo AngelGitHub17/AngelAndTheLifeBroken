@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 5 — Le Bureau du délégué : 51. Le Bureau du délégué
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Bureau du délégué ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; cercle de pierres, bassin
+lieu: École de Magie — Le Bureau du délégué
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_delegue_ev
+entree passage_deux 12 14 haut
+sortie 11 15 jad_passage_deux delegue
+sortie 12 15 jad_passage_deux delegue
+entree preau 12 1 bas
+sortie 11 0 jad_preau delegue
+sortie 12 0 jad_preau delegue
+si ja_anniversaire tuile 11 1 m
+si ja_anniversaire tuile 11 2 m
+si ja_anniversaire tuile 12 1 m
+si ja_anniversaire tuile 12 2 m
+pnj come3 P_COME 12 6 bas parler ja_come_2
+panneau 8 8 ja_assiettes
+panneau 16 7 ja_lampe_delegue
+
+== grille
+###########mm###########
+#######mm####mmrm#######
+#######mm#m##mmmm#######
+#######mmmmmmmmmA#######
+#######mmmmmmmmlm#######
+#mmmm##mmrrmmmmmm#####m#
+#mmmm##mrrmmmmrmmm####m#
+#mmmmmmmmmmmmmrmlm####m#
+#mmmmmmm}mmGmmmmmmm###m#
+######mmmmmmmmrmm#######
+######mSmmmmmrrmm#######
+######mmmmmmrrmmm#######
+#######mmmmmmmmmm#######
+#######mm##mmmmmm#######
+#######mm##mm##mm#######
+###########mm###########

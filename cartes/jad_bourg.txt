@@ -1,0 +1,50 @@
+# Chapitre 5 — Monde 5 — Le Bourg de la Craie : 31. Le Bourg de la Craie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Bourg de la Craie ; 16 ; 21
+# sculptée (outils/sculpter.py) : sablier ; éboulis, ruines
+lieu: École de Magie — Le Bourg de la Craie
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_bourg_ev
+entree route 16 20 haut
+sortie 15 21 jad_route bourg
+sortie 16 21 jad_route bourg
+entree confiserie 1 11 droite
+sortie 0 10 jad_confiserie bourg
+sortie 0 11 jad_confiserie bourg
+entree marionnettes 30 11 gauche
+sortie 31 10 jad_marionnettes bourg
+sortie 31 11 jad_marionnettes bourg
+entree bois 16 1 bas
+sortie 15 0 jad_bois bourg
+sortie 16 0 jad_bois bourg
+si ja_vu_marionnettes tuile 15 1 =
+si ja_vu_marionnettes tuile 15 2 =
+si ja_vu_marionnettes tuile 16 1 =
+si ja_vu_marionnettes tuile 16 2 =
+pnj el5 P_ELEVE 20 10 gauche parler ja_eleve_bourg
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,~~~~~~~~~~f,~~~~~~~~~~~~~~,~~
+~~,,,~~~~~~~~.,::,,~~~~~~~~,,,~~
+~~,,,A,,~~~,,,,::,f,.~~~~,f.,,~~
+~~,,,,,.,.,,I,~~~~~,I,,,...,,,~~
+~~,,,,,,I,,,,,~~~~~,,,,...,,,a~~
+~~,,,f,,,,,r,,~~~~,.,,,,I,,,,a~~
+~~,,f,,r,,,,,a,a,,,..,,,,,,,a,,~
+~~,,..,,,,,,,,a,a,,,,,,,,,,,,,,~
+,==,::::::::::::::::::::::::,,,,
+,==::.f...,,,:r,,r,,,,,,aa,::::,
+~~~,,,,,,,,S,:.,,,,r,,,,,,,,,,,~
+~~~,,rrrr,,,,:,,,r,,,,A,,,.,,~~~
+~~,,,,,,,r,,,:,,,,,,.,,,,I,,,,~~
+~~,,,n,I,r,,,:,,,,,r,,,.,,,,,,~~
+~~,,,,,,,r,,I:,.ff~~,I,,,,.,r,~~
+~~rrr,,rrr,,,:,,f,~~,,,~~,,,,,~~
+~~,,,,,,,,,,,:,,,,~~~~~~~~~,a,~~
+~~,,~~~,,,,,.:,,,,,~~~~~~~~~ra~~
+~~~~~~~~,ra,,::::~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

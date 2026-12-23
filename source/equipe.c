@@ -26,6 +26,10 @@ static const Fiche FICHES[PERSO_NB] = {
     // Chaos (chapitre 2) : sa magie du Chaos dérègle les sorts (PROPOSITION)
     [P_CHAOS]       = { { 30, 18, 8, 4, 8 }, { "Désordre", SORT_DEGATS_TOUS, 4, 110, -1 } },
     // Karia (chapitre 5) : la magie du Sang ; une lame, et une part revient à toute l'équipe (PROPOSITION)
+    // v0.58 : autrefois. La foudre de Seth n'était pas scellée (sa fiche) ; les petits sorts d'Angel ; la magie de Nox (PROPOSITION : valeurs)
+    [P_SETH_ELEVE]  = { { 32, 18, 8, 5, 6 }, { "Foudre", SORT_DEGATS_TOUS, 4, 110, SORT_DEMONIAQUE } },
+    [P_ANGEL_ELEVE] = { { 28, 20, 9, 4, 7 }, { "Petit sort", SORT_DEGATS, 1, 125, SORT_DEMONIAQUE } },
+    [P_NOX_ELEVE]   = { { 30, 18, 8, 4, 8 }, { "Main d'ombre", SORT_DEGATS, 4, 190, SORT_NOX } },
     [P_KARIA]       = { { 34, 18, 8, 4, 7 }, { "Lame de sang", SORT_SANG, 4, 170, SORT_DEMONIAQUE } },
 };
 
@@ -34,7 +38,7 @@ const char *perso_nom(Personnage p)
     static const char *const N[PERSO_NB] = {
         "Xavier", "Kaël", "Léo", "Noam", "Élina", "Soren", "Angel", "Angel", "Elior", "Elior",
         "Nox", "Seth", "Gardien", "Détenu", "Élève", "Habitant", "Chaos", "Léo", "Elior", "Habitante",
-        "Habitant", "Ancien", "Ancienne", "Enfant", "Elior", "Karia", "Ombre" };
+        "Habitant", "Ancien", "Ancienne", "Enfant", "Elior", "Karia", "Ombre", "Seth", "Angel", "Nox", "Côme" };
     return (p >= 0 && p < PERSO_NB) ? N[p] : "?";
 }
 

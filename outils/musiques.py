@@ -362,6 +362,28 @@ def morceaux():
           """5:6 3:6 r:4 | 5:6 3:6 r:4 | 6:4 5:2 4:4 3:6 | 2:12 r:4 | 1':6 6:6 r:4 | 4:4 5:2 6:4 4:6 | 7#,:12 r:4 | 2:6 5:6 r:4
            | 5:4 6:2 5:10 | 7:4 1':2 7:10 | 6:4 1':2 6:4 4:6 | 4:6 3:6 r:4 | 5:4 3:2 1:10 | 2:4 3:2 2:4 7#,:6 | 1:12 r:4 | r:16""", souple=.09, salle=(3.4, .5), niveau=.17)
     x.chant("boite", 50, 0, tours=[0]).chant("ouh", 50, -1, tours=[1]).nappe("tremolo", 24, 0).arpege("vibraphone", "0 . 2 . 1 . 2 .", 2, 28, 0, tours=[1]).basse("contrebasse", "0:16", 44).rythme(timbale="x...............")
+    # L'École de Magie, autrefois (v0.58) : la chanson de Seth, du temps où elle courait dans les couloirs
+    x = m("jadis", 126, 62, "majeur", "I vi IV V I iii IV V vi IV I V IV V I I",
+          """5:2 5 3:4 1':2 7 6:4 | 5:4 6:2 5 3:2 2 1:4 | 4:2 4 6:4 1':2 7 6:4 | 5:4 6:2 7 5:8 | 5:2 5 1':4 3':2 2' 1':4 | 7:4 6:2 5 3:8 | 6:2 1' 6 5 4:4 2 | 5:4 2:2 4 5:8
+           | 1':4 7:2 1' 6:4 3 | 4:2 5 6 7 1':8 | 3':4 2':2 3' 1':4 5 | 2':8 7:4 5 | 1':2 6 4 6 1':4 6 | 5:2 4 2 3 4:4 7 | 3:2 5 1' 5 3':4 1' | 1':4 5 1:8""", souple=.03, salle=(1.2, .2), niveau=.16)
+    x.chant("clarinette", 52, 0, tours=[0]).chant("violonsvifs", 52, 0, tours=[1], tierce="flute", vol2=40).arpege("piano", "0 . 2 1 . 2 1 .", 2, 42, 0).basse("bassepizz", "0:4 2:4 0:4 2:4", 54).nappe("alto", 22, 0, tours=[1])
+    x.rythme(bois="....x.......x.x.", triangle="x.......x.......").rythme(tours=[1], tambourin="..x...x...x...x.", shaker="x.x.x.x.x.x.x.x.")
+    # Les quatre cents coups (v0.58) : trois amis qui marchent sur la pointe des pieds
+    x = m("complices", 98, 57, "dorien", "i i IV i i VII IV V i III IV i VII IV V i",
+          """1:2 r 3 r 5 r 4 3 | 1:2 r 7,:2 1 r:8 | 4:2 r 6 r 1' r 7 6 | 5:4 r:12 | 1:2 r 3 r 5 r 7 r | 6:2 5 4 2 7,:4 r | 4:2 6 5 4 2:4 r | 5,:2 7, 2 4 5:4 r
+           | 1':2 r 7 r 5 r 3 r | 5:2 r 7 5 3:4 r | 6:2 r 4 r 1' r 6 r | 5:2 3 1 3 5:4 r | 7:2 r 5 r 2' r 7 r | 6:2 4 1' 6 4:4 r | 2:2 r 4 r 5 r 7 r | 1':2 r 5 r 1:4 r""", souple=.03, salle=(1.4, .24), niveau=.17)
+    x.chant("basson", 54, 0, tours=[0]).chant("clarinette", 50, 0, tours=[1]).arpege("pizz", ". . 0 . . . 2 .", 2, 44, 0).basse("bassepizz", "0:4 0:4 2:4 1:4", 54).arpege("vibraphone", "0 . . 2", 4, 26, 0, tours=[1])
+    x.rythme(claves="....x.......x..x", balai="..x...x...x...x.")
+    # Le serment (v0.58) : la même chanson, assise sur un toit
+    x = m("serment", 72, 62, "majeur", "I vi IV V I iii IV V vi IV I V IV V I I",
+          """5:4 3 1' 6 | 5:6 3:2 1:8 | 4:4 6 1' 6 | 5:12 r:4 | 5:4 1' 3' 1' | 7:6 5:2 3:8 | 6:4 5 4 2 | 5:12 r:4
+           | 1':6 7:2 6:4 3 | 4:4 6 1':8 | 3':6 2':2 1':4 5 | 2':12 r:4 | 1':4 6 4 6 | 5:4 2:2 3 4:8 | 3:4 r 5 r | 1:16""", souple=.14, salle=(2.6, .4), niveau=.16)
+    x.chant("guitare", 58, 0, tours=[0]).chant("flute", 48, 0, tours=[1]).arpege("guitare", "0 2 1 2 3 2 1 2", 2, 34, 0).nappe("cordes", 26, 0, tours=[1]).nappe("violoncelle", 24, -1, tours=[0]).basse("contrebasse", "0:16", 36)
+    # Vitae (v0.58) : quelque chose de très patient ; dessous, un cœur, qui n'est pas pressé
+    x = m("vitae", 56, 54, "mineur", "i VI i V+ iv i VI V+ i VI iv i VII VI V+ i",
+          """r:8 5:4 6 | 5:12 r:4 | r:8 3:4 4 | 2:12 r:4 | 4:6 5:2 6:4 1' | 5:12 r:4 | 6,:4 1 3 4 | 7#,:12 r:4
+           | 1':8 7:4 5 | 6:12 r:4 | 4:4 6 5 4 | 3:12 r:4 | 7,:4 2 4 5 | 6:8 5:4 3 | 2:4 4 2 7#, | 1:12 r:4""", souple=.12, salle=(4.0, .55), niveau=.17)
+    x.chant("violoncelle", 54, 0, tours=[0]).chant("ouh", 50, 0, tours=[1]).nappe("choeur", 28, 0).arpege("celesta", "0 . . . 2 . . .", 2, 26, 1, tours=[1]).basse("contrebasse", "0:16", 42).rythme(grossecaisse="x.o.....x.o.....")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

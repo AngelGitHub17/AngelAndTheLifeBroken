@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 5 — La Chambre des cloches : 20. La Chambre des cloches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Chambre des cloches ; 12 ; 15
+# sculptée (outils/sculpter.py) : peigne ; quinconce, verger
+lieu: École de Magie — La Chambre des cloches
+theme jadis
+teinte 100 100 99
+ambiance poussiere
+au_chargement ja_cloches_ev
+entree grenier 12 14 haut
+sortie 11 15 jad_grenier cloches
+sortie 12 15 jad_grenier cloches
+entree toits 12 1 bas
+sortie 11 0 jad_toits cloches
+sortie 12 0 jad_toits cloches
+si melodie_jam tuile 11 1 m
+si melodie_jam tuile 11 2 m
+si melodie_jam tuile 12 1 m
+si melodie_jam tuile 12 2 m
+examiner 12 6 ja_melodie_ev
+panneau 7 8 ja_graffiti
+
+== grille
+###########mm###########
+#mmmmmmmm######mmmAmmmm#
+#mamrmamr######mmmmmmmm#
+#mmmmmmmm##mmmmmmmmmmmm#
+#mrmamrmammmmmmmmmmmmmm#
+#mmmm###mmmmmmmmm###mmm#
+#mamr###rmmmZmAmm###Amm#
+#mmmm#mmmmmmmmmmm###mmm#
+#mmmr#mrmmmA##Ammmm#Amm#
+#mmmm#mmmmmm##mmmSm#mmm#
+#mmml##mmmmA##Ammmm#Amm#
+#mmmm###mmmm##mmm###mmm#
+#mmmm###mmmm##mAl###mmm#
+#mmmm###mmmmmmmmm###mmm#
+#mmmm###m#mmmmmmm###mmm#
+###########mm###########

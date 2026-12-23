@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 5 — Le Grenier aux costumes : 19. Le Grenier aux costumes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Grenier aux costumes ; 13 ; 17
+# sculptée (outils/sculpter.py) : (forme gardée) ; trois bassins
+lieu: École de Magie — Le Grenier aux costumes
+theme jadis
+teinte 99 99 100
+ambiance poussiere
+au_chargement ja_grenier_ev
+entree passage_balais 13 16 haut
+sortie 12 17 jad_passage_balais grenier
+sortie 13 17 jad_passage_balais grenier
+entree cloches 13 1 bas
+sortie 12 0 jad_cloches grenier
+sortie 13 0 jad_cloches grenier
+si ombre_jaom tuile 12 1 m
+si ombre_jaom tuile 12 2 m
+si ombre_jaom tuile 13 1 m
+si ombre_jaom tuile 13 2 m
+ombre jaom 13 6 ja_jaom_ev ja_jaom_fini
+panneau 9 8 ja_robe
+coffre ja_c_grenier 18 11 ja_coffre Soupe de la cantine
+rencontre 18 7 ja_lecon
+
+== grille
+############mm############
+##########################
+##########################
+#########rmmmmmmmmmm{r####
+########Ammmmmmmmmmmmrm###
+######AAmmmmmmmrmmmmmmmA##
+###mmrmrmmmmmvmmmmmmm{mr##
+#mmmmmm{mmm{mmmmmmmmmm{m##
+#mmmmmmmm{mmmmmmmmmm#rm###
+#mmrmm{mmmmm{m{rmm########
+#{mmmmmmmm#mmmmmmmmm#m####
+##mmmmrm{m###mmmmmcmmr{###
+#####mrmmm###r{rmmmmmmr###
+#######rrmmmmmmmm##m{mm###
+########mmmmmmmm###mmmm###
+#########mmmmmmmm###mm####
+############mmm###########
+############mm############

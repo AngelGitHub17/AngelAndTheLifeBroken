@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 5 — La Salle du Conseil : 57. La Salle du Conseil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle du Conseil ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; double cercle, spirale
+lieu: École de Magie — La Salle du Conseil
+theme jadis
+teinte 91 100 94
+ambiance poussiere
+au_chargement ja_conseil_ev
+entree attente 14 16 haut
+sortie 13 17 jad_attente conseil
+sortie 14 17 jad_attente conseil
+examiner 14 8 ja_silence_ev
+pnj aubepin P_ANCIENNE 14 4 bas parler ja_fauteuil
+pnj xavier6 P_XAVIER 17 4 bas parler ja_fauteuil
+pnj nox P_NOX_ELEVE 11 7 droite parler ja_conseil_avant
+
+== grille
+############################
+#mmmmmm##############mmmmmm#
+#mmmmmm##############mmmmmm#
+#Ammmmm######mmmmmm##mmmmmm#
+#mmAAAA######mmmmmm##ammmmm#
+#mAmmmm######mmmmmm##mmmmlm#
+#mmmmmmamAmmmmmmmmmlamammmm#
+#mmammmammmmmmmmammmmmmmmmm#
+#mammlmmammmmmZmmmammAmammm#
+#mmammmammAmmmmmmmmammmmmmm#
+#mmaaaaamAmmmmmmmammmmammmm#
+#mAmmmmmAAmmmmmmmmmlmmmmmmm#
+#mmAAAA####lmmmm#####mmmmmm#
+#mmmmmm######mmm#####mmammm#
+#mmmmmm######mmm#####mmmmmm#
+#AAmmmm######mmmm####mmmmmm#
+#mmlrmm######mm######mmmmmm#
+#############mm#############

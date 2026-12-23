@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 4 — Le Hall aux cent lits : 3. Le Hall aux cent lits
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
 # piece: Le Hall aux cent lits ; 15 ; 17
-# sculptée (outils/sculpter.py) : octogone ; verger, alignements
+# sculptée (outils/sculpter.py) : octogone ; lampions, verger
 lieu: Maison des Songes — Le Hall aux cent lits
 theme songe
 teinte 100 94 90
@@ -30,19 +30,19 @@ panneau 9 7 so_lit_libre
 == grille
 ##############mm##############
 ##########mm######mm##########
-########mmmmmm##mmmmmm########
-#######mmmmmmmmmmmmmmmm#######
-#####mmmmmmmmmmmmmmmmmmmm#####
-###Ammmmmmmmmmmmmmmmmmmmmrm###
-###mmlmmmmmmmmmmmmmmmmmmmmmm##
-###mmrmmmWmmmmmmmmmmZmmmmmmmm#
+########mlrrmm##mmmmmm########
+#######Ammmmmmmmmmmmmmm#######
+#####mAmmmmAmmmmmmmmmmmmm#####
+###mmmmmmmmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmmmmmmmmm##
+###mmmmmmWmmmmmmmmmmZmmmAmmmm#
 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-mmmmmrmmmmmmAmmAmmAmmAmmmmmmmm
-###mmmmmmmmmmmmmmmmmmmmmmmmmm#
+mmmmmmlmmlmmmmmmmmmmmmmmmmmmmm
 ###mmmmmmmmmAmmAmmAmmAmmmmmmm#
-###mGmGmGmGmmmmmmmmmmmmmmmm###
-###mmmmmmmmmAmmAmmAmmAmmm#####
-###mmmmmmmmmmmmmmmmmmmm#######
-###mGmGmGmGmmmmmmmmmmm########
+###mmmmmmmmmmmmmmmmmmmmmmlmmm#
+###lmmlmmlmmAmmAmmAmmAmmmmm###
+###mmmmmmmmmmmmmmmmmmmmmm#####
+###mmmmmmmmmAmmmmmAmmAm#######
+###lmmlmmlmmmmmmmmmmmm########
 #####mmmmmmm##mm##mm##########
 ##############mm##############

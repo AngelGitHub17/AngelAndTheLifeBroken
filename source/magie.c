@@ -17,7 +17,7 @@ static CategorieSort naturelle(Personnage p)
 {
     switch (p) {
     case P_XAVIER: case P_ANGEL_ANGE: return SORT_ANGELIQUE;            // yeux orange
-    case P_SOREN: case P_ANGEL_DEMON: case P_SETH: return SORT_DEMONIAQUE; // yeux rouges
+    case P_SOREN: case P_ANGEL_DEMON: case P_SETH: case P_SETH_ELEVE: case P_ANGEL_ELEVE: return SORT_DEMONIAQUE; // yeux rouges
     case P_ELINA: return SORT_SOIN;                                       // yeux verts
     default: return SORT_AUCUN;   // bleus, dorés, violets, jaunes, gris...
     }

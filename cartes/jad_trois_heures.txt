@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 5 — Trois heures du matin : 44. Trois heures du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Trois heures du matin ; 14 ; 17
+# sculptée (outils/sculpter.py) : galerie ; trois bassins, verger
+lieu: École de Magie — Trois heures du matin
+theme jadis
+teinte 100 95 98
+ambiance poussiere
+au_chargement ja_trois_heures_ev
+entree couloir_bat 14 1 bas
+sortie 13 0 jad_couloir_bat trois_heures
+sortie 14 0 jad_couloir_bat trois_heures
+entree nuit 14 9 bas
+panneau 18 8 ja_seth_dort
+panneau 10 8 ja_nox_dort
+panneau 14 7 ja_cartes
+
+== grille
+#############mm#############
+#mmmmmmmmmm##mm##mmlAmmmmmm#
+#mAmmAmmAmm##mm##mmmmmm###m#
+#mmmmm###mmmmmmmm#m###mm##m#
+#mAmmAmWmmmAmm#####mWmmmmmm#
+#mmmmmmmmmmmmmm###mmmmmmmmm#
+#mAmmAmmmmmAmmmmmmmmmm###mm#
+#mmmmmmmWmmmmmWmmmmmm#####m#
+#mmmmWWmmmWmmmmmmmWmmm###mm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmWmmmmmmmm####mmmmmm#
+#mmmm#WmmmWm#########mmAmmm#
+#lmmm#mmmmmm######mmmmm#mAm#
+#rmmm#WmmmrmrlmmmmmWmmW#Amm#
+#mmmm#mmmmmlrmmmmmmmmm##mmm#
+#mmmmmmmmWmAmmmmmmmmmmmmmmm#
+#lmmmAAm#mmmAmmmmmmrmAmmmmm#
+############################

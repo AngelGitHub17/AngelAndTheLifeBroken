@@ -41,7 +41,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_BALANCE,                    // v0.54 : chapitre 5, monde 1, la Cité des Balances
        THEME_AMES,                       // v0.55 : chapitre 5, monde 2, la Prison des âmes
        THEME_MIDI,                       // v0.56 : chapitre 5, monde 3, le Quartier des Ombres volées
-       THEME_SONGE };                    // v0.57 : chapitre 5, monde 4, la Maison des Songes
+       THEME_SONGE,                      // v0.57 : chapitre 5, monde 4, la Maison des Songes
+       THEME_JADIS };                    // v0.58 : chapitre 5, monde 5, l'École de Magie, autrefois
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -172,6 +173,9 @@ typedef struct {
     // v0.57 : la Maison des Songes — reves ID NOMBRE X Y : « Se rendormir » ramène en X Y, et celui qu'on était refait ses pas
     //   (NOMBRE fois au plus). Coussins « 1 2 3 » ; rideaux « ( ) ; » fermés, « + C P » ouverts. Drapeau reves_ID : tout reste ouvert.
     char reves_id[16]; int reves_max, reves_x, reves_y;
+    // v0.58 : l'École de Magie, autrefois — trio ID X Y X0 Y0 X1 Y1 EVENEMENT : les amis se séparent (départ X Y) et doivent se
+    //   retrouver tous dans le rectangle. Dalles « 1 2 3 », portes « ( ) ; » / « + C P » ; « E » Seth, « N » Angel, « R » Nox. Drapeau trio_ID.
+    char trio_id[16], trio_ev[NOM_MAX]; int trio_x, trio_y, trio_x0, trio_y0, trio_x1, trio_y1;
     char jumelle_id[16], jumelle_evenement[NOM_MAX]; int jumelle_x, jumelle_y;
     // v0.48 : Monts des Bambous — une flamme à porter sous la pluie
     //   flamme ID PAS EVENEMENT : la flamme tient PAS cases (pas de perte sur « m », à l'abri) ; quand toutes

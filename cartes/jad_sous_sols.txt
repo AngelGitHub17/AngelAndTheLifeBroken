@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 5 — Les Sous-sols : 39. Les Sous-sols
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Les Sous-sols ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; cercle de pierres, haies
+lieu: École de Magie — Les Sous-sols
+theme jadis
+teinte 100 100 100
+ambiance poussiere
+au_chargement ja_sous_sols_ev
+entree miroirs 14 16 haut
+sortie 13 17 jad_miroirs sous_sols
+sortie 14 17 jad_miroirs sous_sols
+entree caves 14 1 bas
+sortie 13 0 jad_caves sous_sols
+sortie 14 0 jad_caves sous_sols
+si ombre_jaom2 tuile 13 1 m
+si ombre_jaom2 tuile 13 2 m
+si ombre_jaom2 tuile 14 1 m
+si ombre_jaom2 tuile 14 2 m
+ombre jaom2 14 6 ja_jaom2_ev ja_jaom2_fini
+panneau 9 8 ja_trophee
+rencontre 20 11 ja_armures
+coffre ja_c_sous_sols 8 12 ja_coffre Soupe de la cantine
+
+== grille
+#############mm#############
+#Amrmml####mm########mmmmmm#
+#mmmmmm####mm##mm####mmmmmm#
+#mmrrmm####mmmmmmm###aaaaam#
+#mrrmmm####mmmmmmm{##mmmmmm#
+#mrmmmm#####mmmmmmmmaaaaaam#
+#mmmmGmmmrmmmmvmmmmmmmmmmmm#
+#mrmmmmmmmmmmmmmmmammaaaaam#
+#mrrmmmrm{mmmmmmmmmmmmmmmmm#
+#mmrrrrrmmmlmmmmmmaaaaaaaam#
+#lmmmmmmmmmmmmmmmmmmmmmmmmm#
+#lmlmmmmmmm{mmmmmmmmmmmmmmm#
+#rmmmm{mcmmmmmmmmlmmmmmmmmm#
+#mmmmmmmmmmmmmmm#####lmmmmm#
+#mmmmmmmmmmmmmmm#####Ammmmm#
+#mmmmmm##mmmmmm######mmmmrm#
+#mmmmmm######mm######rmmlmr#
+#############mm#############

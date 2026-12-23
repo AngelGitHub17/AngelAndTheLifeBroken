@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — Le Terrain de duel : 15. Le Terrain de duel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Terrain de duel ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; champ, damier
+lieu: École de Magie — Le Terrain de duel
+theme jadis
+teinte 90 100 90
+ambiance poussiere
+au_chargement ja_terrain_ev
+entree cour 1 9 droite
+sortie 0 8 jad_cour terrain
+sortie 0 9 jad_cour terrain
+pnj xavier2 P_XAVIER 14 5 bas parler ja_xavier_duel
+rencontre 9 11 ja_lecon
+si_pas ja_duel rencontre 14 8 ja_duel ja_apres_duel
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,~~~~~~~~~~,,,,~~~~~~~,,,~
+~,,,,,,,,,,,,,,,,,.~~~~,,,~~
+~,,,,m,m,m,m,,,.,.,ra,,f,~~~
+~~,,m,m,m,m,m,,,.,,,,,,,,~~~
+~~,,,m,m,m,m,,,,.f,,,,,f.~~~
+~~~,m,m,m,m,m,,,ff.,,,,,,~~~
+~~~,,m,m,m,m,,,,..f,,,.,,~~~
+,==,m,m,m,m,m,,,,.,,,,,,,,~~
+,==::::::::::::::,,,.,..,,~~
+~~~,,,,,,,,,,,,,,,,,,,,,,,~~
+~~~,,,,a,,,,,....ff..f.f,,~~
+~~A,,.,,,,,,,.f...ff.f..,a~~
+~~,,,,,,,,,,,...f..ff...,,~~
+~~,.,.,.,,,,,f..fff.....,,~~
+~~,,,,,,,,,a,.....f..ff.,,~~
+~~~~~~~~~~~~~~~~~,,,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

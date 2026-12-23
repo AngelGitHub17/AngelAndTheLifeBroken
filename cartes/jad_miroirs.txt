@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 5 — La Galerie des miroirs : 38. La Galerie des miroirs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Galerie des miroirs ; 14 ; 17
+# sculptée (outils/sculpter.py) : losange ; double cercle, spirale
+lieu: École de Magie — La Galerie des miroirs
+theme jadis
+teinte 100 94 95
+ambiance poussiere
+au_chargement ja_miroirs_ev
+entree sous_sols 14 1 bas
+sortie 13 0 jad_sous_sols miroirs
+sortie 14 0 jad_sous_sols miroirs
+si ja_miroirs tuile 13 1 m
+si ja_miroirs tuile 13 2 m
+si ja_miroirs tuile 14 1 m
+si ja_miroirs tuile 14 2 m
+entree nuit 14 14 haut
+panneau 9 7 ja_miroir_objet
+panneau 19 7 ja_miroir_voile
+
+== grille
+#############mm#############
+#mmmlmmmmml######lmmmmmmmmm#
+#mmmmAmmmmA####mmmmmmmmmmmm#
+#mmm#####mm#mmmmmmm#####mmm#
+#mam#####mmmmmmmmmm#####mmm#
+#mmm###mmmlmmmmmmAAAA###mmm#
+#mmmlamammmmmmmAAmmmmmAmmmm#
+#mmmmmmmmGmmmmmAmmm{mammmmm#
+#mmammmmmmmmmmAmmammmammmmm#
+#mmmammmmmmammAmammlmmammmm#
+#mammmmammmmmmAmmammmammmmm#
+#mmmlmmmmmmmmmmAmaaaaammmmm#
+#mmm###mSmmmmmmmmmmmm###mmm#
+#mma###mmmmmmmmmmAA#####mmm#
+#mmm#####mmmmmmmmmm#####mmm#
+#mmmmmmAlmmmmmmmmmmmmmmmmmm#
+#lmmmmmmmrrmmmmmmmmmmmmmmmm#
+############################

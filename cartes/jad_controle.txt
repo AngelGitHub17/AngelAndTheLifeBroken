@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 5 — La Salle de contrôle : 23. La Salle de contrôle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle de contrôle ; 13 ; 15
+# sculptée (outils/sculpter.py) : galerie ; trois bassins, bosquet
+lieu: École de Magie — La Salle de contrôle
+theme jadis
+teinte 96 99 100
+ambiance poussiere
+au_chargement ja_controle_ev
+entree amphi 24 8 gauche
+sortie 25 7 jad_amphi controle
+sortie 25 8 jad_amphi controle
+provoc jactl 13 6 ja_jactl_ev ja_jactl_fini
+panneau 8 8 ja_nox_bocal
+panneau 18 9 ja_bocal
+
+== grille
+##########################
+#mmmmmmmm###mm###mmmmmmmm#
+#mmmmmmmmm{mmmm{mmmAmamam#
+#mmmm#mmmmmm##mmmmAmAmamm#
+#mmmmm{mmm{m###mmAmm#Amam#
+#m###mmmmmmmmmmmmmm{mmA###
+#m####mmmmmmm{mmmm{mmmm###
+#m###mmmmmmmmmm{mmmmmlmmmm
+#m##mmmm{m##mmmmmmmmmmmmmm
+#mm{mmmmmm###mmmlm{mmmmmm#
+#mmmmmmmm#mmmmmmlmmmmm{mm#
+#lmmmmmmmmm{mmmmmm{mm{mmm#
+#mmmmmm{mmmmmm{mmmmmm##mm#
+#mmmmm#{mmmmmmm{{#mmmmmmm#
+#mmmmm###mmmmm####mmmmmmm#
+##########################

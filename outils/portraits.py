@@ -63,6 +63,10 @@ RETOUCHES = {
     "Enfant": dict(tenue="detenu", visage="doux", coiffure="decoiffe", epaules=24),
     "Karia": dict(tenue="nox", visage="mature", coiffure="milong", regard="froid"),
     "Ombre": dict(tenue="detenu", visage="doux", coiffure="decoiffe"),
+    "Seth élève": dict(tenue="uniforme", visage="jeune", coiffure="decoiffe_court", sourire_neutre=True),      # v0.58
+    "Angel élève": dict(tenue="uniforme", visage="fin", coiffure="court", epaules=14),
+    "Nox élève": dict(tenue="uniforme", visage="fin", coiffure="long_ondule", regard="froid", sourire_neutre=True),
+    "Côme": dict(tenue="uniforme", visage="doux", coiffure="soigne", epaules=20),
     "Chaos": dict(tenue="nox", visage="mature", coiffure="epaules", regard="froid", sourire_neutre=True),
 }
 

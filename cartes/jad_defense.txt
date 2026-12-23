@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 5 — La Salle de défense : 24. La Salle de défense
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Salle de défense ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; haies, lampions
+lieu: École de Magie — La Salle de défense
+theme jadis
+teinte 100 93 93
+ambiance poussiere
+au_chargement ja_defense_ev
+entree amphi 1 9 droite
+sortie 0 8 jad_amphi defense
+sortie 0 9 jad_amphi defense
+rencontre 9 12 ja_lecon
+si_pas ja_def rencontre 14 8 ja_armures ja_apres_def
+panneau 20 7 ja_ratelier
+coffre ja_c_defense 21 12 ja_coffre Soupe de la cantine
+
+== grille
+############################
+#rmrmmm##############mmmmml#
+#mmmmmm##############mmmmml#
+#lmmmmm##############mmmmmA#
+#mmmmmm##############mmmmmm#
+#mmmmmm##############mmmmmm#
+###mmmammaaaaaaaammmmmlmmlm#
+###mmmmmmmmmmmmmmmmmGmmmmmm#
+mmmmmmaaaaaaammmammmmmmmmmm#
+mmmmmmmmmmmmmmmmmmmlmmlmmlm#
+###mmmammaaaaaaaammmmmmmmmm#
+##mmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmaammmaaammammlmcmmmlm#
+#mmmmmmmmmm#########mmmmmmm#
+#mmmmmm##############mmmmmm#
+#mmmmmm##############mmmmmm#
+#mmmmmr##############mmmAmm#
+############################

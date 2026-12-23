@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 5 — La Galerie des portraits : 11. La Galerie des portraits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Galerie des portraits ; 14 ; 15
+# sculptée (outils/sculpter.py) : croix ; spirale, alignements
+lieu: École de Magie — La Galerie des portraits
+theme jadis
+teinte 95 98 100
+ambiance poussiere
+au_chargement ja_portraits_ev
+entree hall 1 8 droite
+sortie 0 7 jad_hall portraits
+sortie 0 8 jad_hall portraits
+entree classe 26 8 gauche
+sortie 27 7 jad_classe portraits
+sortie 27 8 jad_classe portraits
+panneau 10 5 ja_portrait_1
+panneau 18 5 ja_portrait_2
+
+== grille
+############################
+##########mmmmmmmr##########
+##########mammmamm##########
+##########mmmmmmmm##########
+#########mmmmlamammm########
+#########mGmmmmmmmGm#####mm#
+###mGmGmGmmmammmmmmmmmmlmmm#
+mmmmmmmmmmmmmammmmmmammmmmmm
+mmmmmmmmmmmammmmammmmmmmmmmm
+###mGmGmGmmmmlmmmmmmlrmmmm##
+##########mmmmmmmm#######m##
+##########mmammmma##########
+##########mmmmmlmm##########
+##########mmmmmmmm##########
+##########mmmmmmmm##########
+############################

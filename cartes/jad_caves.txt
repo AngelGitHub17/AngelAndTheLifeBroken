@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 5 — Les Anciennes Caves : 40. Les Anciennes Caves
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Les Anciennes Caves ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: École de Magie — Les Anciennes Caves
+theme jadis
+teinte 99 100 90
+ambiance poussiere
+au_chargement ja_trio_3_ev
+entree sous_sols 14 18 haut
+sortie 13 19 jad_sous_sols caves
+sortie 14 19 jad_sous_sols caves
+entree racines 14 1 bas
+si trio_ja3 sortie 13 0 jad_racines caves
+si trio_ja3 sortie 14 0 jad_racines caves
+trio ja3 10 16 8 1 12 5 ja_trio3_ev
+
+== grille
+#############mm#############
+##mmmmm#nmmmmmmmmmG#mmmmG###
+##mmmmmNmmmmmEmmmmm(mmmmm###
+##mm1mmNmmmmmEmmmmm(mm2mm###
+##mmmmmNmmmmmEmmmmm(mmmmm###
+##Gmmmm#lmmml#lmmmm#mmmmm###
+###;;;###;;;###EEE###mmm####
+##mmmmm#nmmmm#rmmmG#rmmml###
+##mmmmmEmmmmm(mmmmmNmmmmm###
+##mmmmmEmm3mm(mmmmmNmmmmm###
+##mmmmmEmmmmm(mmmmmNmmmmm###
+##mmmmm#rmmml#nmmmm#mmmmn###
+###mmm###RRR###)))###EEE####
+##lmmmm#mmmmm#mmmmm#mmmmm###
+##mmmmm#mmmmm;mmmmmEmmmmm###
+##mmmmm#mmmmm;mmmmmEmmmmm###
+##mmmmm#mmmmm;mmmmmEmmmmm###
+##lmmmr#mmmmmmmmmmr#Gmmmm###
+#############mm#############
+#############mm#############

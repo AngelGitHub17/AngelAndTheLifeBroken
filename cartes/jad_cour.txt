@@ -1,0 +1,49 @@
+# Chapitre 5 — Monde 5 — La Cour d'honneur : 13. La Cour d'honneur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Cour d'honneur ; 16 ; 21
+# sculptée (outils/sculpter.py) : grotte ; étang, damier
+lieu: École de Magie — La Cour d'honneur
+theme jadis
+teinte 99 100 92
+ambiance poussiere
+au_chargement ja_cour_ev
+entree classe 16 20 haut
+sortie 15 21 jad_classe cour
+sortie 16 21 jad_classe cour
+entree serre 1 11 droite
+sortie 0 10 jad_serre cour
+sortie 0 11 jad_serre cour
+entree terrain 30 11 gauche
+sortie 31 10 jad_terrain cour
+sortie 31 11 jad_terrain cour
+si sceau_jasc tuile 30 10 =
+si sceau_jasc tuile 29 10 =
+si sceau_jasc tuile 30 11 =
+si sceau_jasc tuile 29 11 =
+panneau 16 8 ja_banc_1
+panneau 11 13 ja_fontaine
+pnj el4 P_ELEVE 21 13 gauche parler ja_eleve_cour
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,,,,~~~~~~~~~~~~~~~
+~~~~~~~~~,,m,m,m,m~~~~~~~~~~~~~~
+~~~~~~~,.,m,m,m,m,m~~~~~~~~~~~~~
+~~~~~,,f.,,m,m,m,m,~~~~~~~~~~~~~
+~~~~,,.f,,m,m,m,m,m,~~~~~~~~~~~~
+~~~,,,,,,f.m,m,m,m,,,~~~~~~~~a~~
+~~,,.,,,,S,,m,m,,,m,,,,,,,aA,,a~
+~~,,,,,,,,,m,m,,},,,f.,,,,,,,~~~
+~~,,,,,a,,,,,,,,,,,,,,,,,,,,,,~~
+,=,,,,,,,,,,,,,,,.,,,,,,,r,::~~,
+,=::::::::::::::::,,,,,,A,,::~~,
+~~,,f,,,,,,,,.,,,:,,,,,a,a,,,,~~
+~~,,,,a,,~,l,,,,,:,,,,,.,,,,,~~~
+~~a,,aa,~~,,,,,,,:,,,,,aa,,a~~~~
+~~A,,a,~~~~~~~,a,:,,,,,,a,a~~~~~
+~~,,,aa,~~~~~,aa,:,,,,A,a,,~~~~~
+~~~,,,a,,~~~,,a,,:,,,,,,,~~~~~~~
+~~~~r,,aa,,,aa,,,:,,,,,~~~~~~~~~
+~~~~~~,,,aaa,,,,,:,,,,a~~~~~~~~~
+~~~~~~~~,,,,,~,,::,,aa~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

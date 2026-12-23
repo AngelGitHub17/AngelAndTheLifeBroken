@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 5 — Le Grand Escalier : 7. Le Grand Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: Le Grand Escalier ; 13 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; double cercle, cercle de pierres
+lieu: École de Magie — Le Grand Escalier
+theme jadis
+teinte 100 97 99
+ambiance poussiere
+au_chargement ja_escalier_ev
+entree dortoir 13 16 haut
+sortie 12 17 jad_dortoir escalier
+sortie 13 17 jad_dortoir escalier
+entree hall 13 1 bas
+sortie 12 0 jad_hall escalier
+sortie 13 0 jad_hall escalier
+pnj barnabe P_ENFANT 11 9 droite parler ja_barnabe_1
+panneau 17 8 ja_rampe
+
+== grille
+############mm############
+#mmmmmmmmm##mm##mrmmmmmmm#
+#mmmmmmmmm#mmmmmrmmmmmmmm#
+####mmmm##mmmmmmmmml##mmm#
+####mmmm##mmmmmmmmlm##mmm#
+#mmmmmmmmmmrrlmmmmlmmmmmm#
+#mmmmmmmmmmmrmmmmmmmrmmmm#
+#mmmmmmmmmmmmmmAmmmmmlmmm#
+####mmmm##mmmmmmm<mm##mmm#
+####mrrr##mmmmmAmmmA##mmr#
+#mmmrrmmmrmmmAAmmmmmAAmmm#
+#mmmrmmmmmrmmAmaaaaamAmmm#
+#mmrmmmGmmmmAmmmmmmammAmm#
+####rmmm##mmAmmmmlmm##Amr#
+####rrmm##mmmmmmmmma##Amm#
+#mmmmrrrmm##mmmmaaaamAmmr#
+#mmmmmmmmm##mm##mmmmmmmrm#
+############mm############

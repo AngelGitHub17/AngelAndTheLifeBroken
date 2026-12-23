@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 4 — Le Grand Dortoir : 8. Le Grand Dortoir
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
 # piece: Le Grand Dortoir ; 14 ; 17
-# sculptée (outils/sculpter.py) : zigzag ; cercle de pierres, lampions
+# sculptée (outils/sculpter.py) : zigzag ; cercle de pierres, spirale
 lieu: Maison des Songes — Le Grand Dortoir
 theme songe
 teinte 100 100 90
@@ -20,18 +20,18 @@ rencontre 20 11 so_draps
 #############mm#############
 #mmmmmmmmmm##mm##mmmmmmmmmm#
 #mmmmmmmmmm##mm##mmmmmmmmmm#
-#mmmmmrmrmmmmmmmmmmmmmmmmmm#
-#Armmm####mmmm##############
-#mmlmA####mmm###############
-#mmmmm##mmmmm###############
-#mmmmmmmmWmmmmmmmmmmmmrrrmm#
-#mlmmmmmmmmmmmmmmmmmmmmmrrm#
-########mlmml########mmmmrm#
+#mmammmammmmmmmmmmmmmmmmmmm#
+#mmmmm####mlmm##############
+#mmmml####mmm###############
+#mammm##mmmmm###############
+#mmmammmmWmmmmmmmmmmmmrrrmm#
+#mmmmammmmmmammmmmmmmmmmrrm#
+########ammmm########mmmmrm#
 ########mmmmm######mmmGmmmm#
 ######mmmmmmm######mmmmmmrm#
-#mmmmmmSmlmmlmmlmmmmmmmmrrm#
+#mmmammSmammmmmmmmmmmmmmrrm#
 #mmmmmmmmmmmmmmmmmmmrrrrrmm#
 #######mmmmmmmmmm#####mmmmm#
-########mlmmmmmmm#####mmmmm#
+########mmmmmmmmm#####mmmmm#
 #########mm##mmmm#####mmmmm#
 #############mm#############

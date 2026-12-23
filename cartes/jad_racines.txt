@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 5 — La Galerie des racines : 41. La Galerie des racines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Galerie des racines ; 15 ; 17
+# sculptée (outils/sculpter.py) : escalier ; ruines, lampions
+lieu: École de Magie — La Galerie des racines
+theme jadis
+teinte 90 96 100
+ambiance poussiere
+au_chargement ja_racines_ev
+entree caves 15 16 haut
+sortie 14 17 jad_caves racines
+sortie 15 17 jad_caves racines
+entree salle_respire 15 1 bas
+sortie 14 0 jad_salle_respire racines
+sortie 15 0 jad_salle_respire racines
+si sceau_jasc2 tuile 14 1 m
+si sceau_jasc2 tuile 14 2 m
+si sceau_jasc2 tuile 15 1 m
+si sceau_jasc2 tuile 15 2 m
+sceau jasc2 15 6 ja_jasc2_ev ja_jasc2_fini
+rencontre 9 11 ja_racines
+rencontre 21 10 ja_racines_3
+panneau 20 6 ja_mur_racines
+
+== grille
+##############mm##############
+#mmmmmmm########mm############
+#mmmlmml####mm##mm#mm#########
+#mmmmmmmmmmmmmmmmm#m**########
+#mmmmmmmmmmmmmmmmm#m*m*#######
+####lmmlmmlmmmmmmm#mmmmm######
+####mmmmmmmmmmm*mm#m*mmmm#####
+####mmmmmmmSmrmmmmrmmmm*mmm###
+####lm*mm*mmmrmmmmmmmmm*mm**##
+##mmmmmmmmmmmmmmmm*mmmmmmmmm##
+##*mmmmmmmmmmrmmGmmmmmmmmmmm##
+##mm##Ammmm*mrmmmmmmmmm*mmm###
+#######Ammmmmrmmmmmrmmmmmm*###
+#######mmmmmmrrmmrrrmm*mmmm#m#
+#######m*mmmmmmmmmmmm*mmmm*#m#
+##########mm##mm#mmmmmmmmm##l#
+##############mm##mlm#*#mmrmm#
+##############mm##############

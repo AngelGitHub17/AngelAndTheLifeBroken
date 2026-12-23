@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 5 — La Cour, aujourd'hui : 60. La Cour, aujourd'hui
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_jad.py.
+# piece: La Cour, aujourd'hui ; 16 ; 21
+# sculptée (outils/sculpter.py) : delta ; jardin, ruines
+lieu: École de Magie — La Cour, aujourd'hui
+theme jadis
+teinte 100 95 100
+ambiance poussiere
+au_chargement ja_cour_present_ev
+entree chambre_12 16 20 haut
+sortie 15 21 jad_chambre_12 cour_present
+sortie 16 21 jad_chambre_12 cour_present
+panneau 16 9 ja_banc_present
+pnj el2 P_ELEVE 10 12 droite parler ja_eleves_fin
+panneau 22 8 ja_plaque_fin
+examiner 16 5 ja_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~..,~
+~~~~~~~~~~~~~~~,,,~~~~~~~~,,,,,~
+~~~~~~~~~~~~,,,,Z,,,afa,,,afa,~~
+~~~~~~~~~rr,rr,,,,,,faf,,,fa~~~~
+~~~~~~~~,,,,,r,,,,,,,,,,,,~~~~~~
+~~~~~~,,,,,,,r,,,:,.,,<,n~~~~~~~
+~~~~~.,r,,n,,r,,}:.,,,,,,~~,,,a~
+~,,,,,,r,,,,,,,,,:,,faf,,,faf,,~
+~,,,,,,r,,,,,r,,,:,,afa,,,afa,~~
+~,a,r,,rr,,,rr,,,:,,,,,,r,,,~~~~
+~,,~~~~~~,,,,,,,,:,,,,,,,~~~~~~~
+~~~~~~~~~~,,,A,,,:,,,S,~~~~~~~~~
+~~~~~~~~~~~~~~,,,:,,,,,~~~~,,,,~
+~~~~~~~~~~~~~~~~,:,,,,.,Aa,,,f,~
+~~~~~~~~~~~~~~~~~:,ar,,,,,,,.,,~
+~~~~~~~~~~~~~~~~~:,~~r,,a,,,,,~~
+~~~~~~~~~~~~~,,,,:,~~~~~~~~~~~~~
+~~~~~~~~~~~~~.,,::,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
