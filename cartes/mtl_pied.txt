@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 6 — Le Pied de la montagne : 1. Le Pied de la montagne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Pied de la montagne ; 13 ; 17
+# sculptée (outils/sculpter.py) : trefle ; amphithéâtre, éboulis
+lieu: Montagne des Lampes — Le Pied de la montagne
+theme lampes
+teinte 92 94 100
+ambiance poussiere
+au_chargement mt_arrivee_ev
+entree refuge 13 1 bas
+sortie 12 0 mtl_refuge pied
+sortie 13 0 mtl_refuge pied
+entree ecole 13 11 haut
+panneau 17 8 mt_plaque
+examiner 9 9 mt_retour_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~,,::~~~~~~~~~~~
+~~~~~~~~~r,,,::,~~~~~~~~~~
+~~~~~~~,r,,,:::,r~~~~~~~~~
+~~~~~~~r,aaa::aa,~~~~~~~~~
+~~~~~~~,a,aa::a,a~~~~~~~~~
+~~~~~~~,,,a,::a,,~~~~~~~~~
+~~~~~~~,,,,,::,,,,,,,,~~~~
+~~~~~A,,,,,,::..,<,,,,,~~~
+~~~~,,,,,Z,:::,,,,,,,,,~~~
+~~~,r,,,,,,,:::,.,ff,,,a~~
+~~~r,.,,,,,,,::,,,,,,,,~~~
+~~~~,,.,,,,,,,,,.,,,,,~~~~
+~~~~,,,,r.,,,,~~,,..~~~~~~
+~~~~~~,r,,,.~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

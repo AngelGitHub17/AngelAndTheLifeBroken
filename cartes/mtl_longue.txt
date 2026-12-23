@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 6 — La Longue Galerie : 20. La Longue Galerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Longue Galerie ; 13 ; 19
+# sculptée (outils/sculpter.py) : zigzag ; verger, bosquet
+lieu: Montagne des Lampes — La Longue Galerie
+theme lampes
+teinte 98 99 100
+ambiance poussiere
+au_chargement mt_longue_ev
+entree eboulis 13 18 haut
+sortie 12 19 mtl_eboulis longue
+sortie 13 19 mtl_eboulis longue
+entree rochers 13 1 bas
+sortie 12 0 mtl_rochers longue
+sortie 13 0 mtl_rochers longue
+panneau 17 10 mt_nom
+
+== grille
+############mm############
+#mmAlm#####mmmm###########
+#mmmmm####mmmmmm##########
+#mmmmm#####mmmmm##########
+#mmmmmmmmmAmmAmmAmmAmmmmm#
+#mmAmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmAmmAmmAmmAmmmmm#
+#lmmml######mmmmmmmm######
+#mmmmm#######AmmAmmA######
+#mmmmm#######mmmmmmm######
+#mmmmmmmmmmmmmmmmZmmmmmml#
+#mmmmmmmmmmmrAmmmmmAmammm#
+#mmmmmmmmmmmlrmmmmAmAmamm#
+################mamAmAmmm#
+#################mmmmmAmm#
+#################ammmmmam#
+#mmmmmmAmmmmmmmmmmamamAmm#
+#mmmmmmmmmm#mm##mmmammmmm#
+#mmmmmmmAm##mm##mmmmmmmmm#
+############mm############

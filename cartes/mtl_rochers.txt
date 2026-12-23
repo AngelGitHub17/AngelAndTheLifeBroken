@@ -1,0 +1,30 @@
+# Chapitre 5 — Monde 6 — Les Rochers : 21. Les Rochers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Les Rochers ; 13 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; lampions, couronne
+lieu: Montagne des Lampes — Les Rochers
+theme lampes
+teinte 97 100 97
+ambiance poussiere
+au_chargement mt_rochers_ev
+entree longue 13 14 haut
+sortie 12 15 mtl_longue rochers
+sortie 13 15 mtl_longue rochers
+
+== grille
+##########################
+#mmmmm####################
+#mmmml####################
+#mmmmm####################
+#mmmmmmmmmmmmmmmmAAAmmmAm#
+#mmmmlmmlmmlmmmAAmmmAAmmm#
+#mmlmm####################
+#mmmmm####################
+#mmmmlmmlmmlmmmmmmnmmmAmm#
+#mmmmmmmmmmmmmmmmmmmmmAmm#
+####################mmAmm#
+####################AAmmm#
+#mmmmmmmmmmmmmmmlmmAmmmrm#
+#mmmmmmmmmmmmmm#mmmmmmmmm#
+#mmmmmmmmmmmmm##llmmmmArm#
+############mm############

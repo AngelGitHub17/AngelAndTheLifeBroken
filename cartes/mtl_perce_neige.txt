@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 6 — Le Champ des perce-neige : 27. Le Champ des perce-neige
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Champ des perce-neige ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; cercle de pierres
+lieu: Montagne des Lampes — Le Champ des perce-neige
+theme lampes
+teinte 99 100 100
+ambiance poussiere
+au_chargement mt_perce_ev
+entree montee 14 16 haut
+sortie 13 17 mtl_montee perce_neige
+sortie 14 17 mtl_montee perce_neige
+entree couronne 14 1 bas
+sortie 13 0 mtl_couronne perce_neige
+sortie 14 0 mtl_couronne perce_neige
+panneau 13 8 mt_perce_2
+coffre mt_c_perce 20 11 mt_coffre Chocolat des veilleurs
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~,,,:,~~~~~~~~~~~~
+~~~~~~~~~~~,,,:,,~~~~~~~~~~~
+~~~~~~~~~~~~~,::~~~~~~~~~~~~
+~~~~~a,,~~~~~,,:~~~~~~~~~~~~
+~~~,,.,,rrrrr,,:~~~~~~~~~~~~
+~~~,,,,rr,,,r,.:~~~~~~~~~~~~
+~~Aar,,r,,,,,,,::~~~~~~~~~~~
+~~r,a,r,,,G,,,,,:,a~~~~~~~~~
+~~~,A,,r~~~,,,,,:,,A~~~~~~~~
+~~~~~~~~~~~~~r,,:,,,,,~~~~~~
+~~~~~~~~~~~~~~,::,r,c,~~~~~~
+~~~~~~~~~~~~~~::aa,,,,~~~~~~
+~~~~~~~~~~~~~~:,~~~~~~~~~~~~
+~~~~~~~~~~~~~~:,~~~~~~~~~~~~
+~~~~~~~~~~~,,==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

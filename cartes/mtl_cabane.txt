@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 6 — La Cabane du veilleur : 8. La Cabane du veilleur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Cabane du veilleur ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; -
+lieu: Montagne des Lampes — La Cabane du veilleur
+theme lampes
+teinte 93 100 100
+ambiance poussiere
+au_chargement mt_cabane_ev
+entree cairns 22 8 gauche
+sortie 23 7 mtl_cairns cabane
+sortie 23 8 mtl_cairns cabane
+pnj anselme P_ANCIEN 11 6 bas parler mt_anselme
+panneau 16 7 mt_poele
+coffre mt_c_cabane 7 10 mt_coffre Chocolat des veilleurs
+
+== grille
+########################
+#######mmmmmmmmmm#######
+##########mmmmmmm#######
+########}mmmmmmmmm######
+#######mWmm{mmmmmW######
+#mmmm##mmmmmmm{mmmmmm###
+#m#mm##mmmmmm}mmmmmmm###
+#m#{mmmmmmmmmmmm{mmmmmmm
+#m#mmmmmm}m}mmmmmmmmmmmm
+######mmmmm}mmmmm}mmmm##
+###mmmmcmmmmm{mmmmmm{m##
+###}mmmmmmmWmmmmmmmmmmm#
+###mmmmWmmmmmmmWmmmmmmm#
+#lmmmmmmmmmmmm{{mm}mmmm#
+#mmmm##mmmmmm#######lrm#
+########################

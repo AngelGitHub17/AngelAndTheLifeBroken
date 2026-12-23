@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 6 — La Salle bouchée : 19. La Salle bouchée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Salle bouchée ; 14 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; alignements, verger
+lieu: Montagne des Lampes — La Salle bouchée
+theme lampes
+teinte 94 97 100
+ambiance poussiere
+au_chargement mt_salle_eboulis_ev
+entree plafond 14 16 haut
+sortie 13 17 mtl_plafond eboulis
+sortie 14 17 mtl_plafond eboulis
+entree longue 14 1 bas
+sortie 13 0 mtl_longue eboulis
+sortie 14 0 mtl_longue eboulis
+si mt_eboulis_vaincu tuile 13 1 m
+si mt_eboulis_vaincu tuile 13 2 m
+si mt_eboulis_vaincu tuile 14 1 m
+si mt_eboulis_vaincu tuile 14 2 m
+si_pas mt_eboulis_vaincu rencontre 14 8 mt_eboulis mt_apres_eboulis
+
+== grille
+#############mm#############
+#mmmmmmmmmm######mmmmmmmmmm#
+#mmmmmmmmmm######nmnmnmnmnm#
+####mmmm###mmmm##mmmmm##mmm#
+####mmmm###mmmmmmmmmmm##mmm#
+#mmmmmmmmmmmmmmmmnmnmnmnmnm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmAmmmmmAmmAmmAmm#
+####mmmm###mmmmmmmmmmm##mmm#
+####mmmm###mmmmmmmAmmA##Amm#
+#mmmmmmmmmmmmAmmmmmmmmmmmmm#
+#mmmmmmmmmmmmrmAmmAmmAmmAmm#
+#mmmmmmmSmmmAmmmmmmmmmmmmml#
+####mmmmmmmmmmmmmmmmmm##mmm#
+####mmmmmmmmmmmmmmmmmm##mmr#
+#rmmmmmmmmmmmmmmmmmmmmmmmmA#
+#rmmmmmmrmmmmmmmmmmmmmmmmmm#
+#############mm#############

@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 6 — Le Puits : 16. Le Puits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Puits ; 13 ; 17
+# sculptée (outils/sculpter.py) : peigne ; haies, double cercle
+lieu: Montagne des Lampes — Le Puits
+theme lampes
+teinte 100 93 95
+ambiance poussiere
+au_chargement mt_puits_ev
+entree glaces 13 16 haut
+sortie 12 17 mtl_glaces puits
+sortie 13 17 mtl_glaces puits
+entree crochet 13 1 bas
+sortie 12 0 mtl_crochet puits
+sortie 13 0 mtl_crochet puits
+si ombre_mtom tuile 12 1 m
+si ombre_mtom tuile 12 2 m
+si ombre_mtom tuile 13 1 m
+si ombre_mtom tuile 13 2 m
+ombre mtom 13 6 mt_mtom_ev mt_mtom_fini
+rencontre 8 11 mt_mortes
+coffre mt_c_puits 19 11 mt_coffre Chocolat des veilleurs
+
+== grille
+############mm############
+#mmmm###mm######mm###mmmm#
+#lmmm###mmmm##mmmm###mmmm#
+#lmmm###mmmmmmmmmm###mmmm#
+#mmmm###mmmmmmmmmm###mmmm#
+#rmmm###mmmmmmmmmm###mmmm#
+#mmmm###mmmmmvmmmm###mmmm#
+#mmmm###rmmmmmmmmm###AAAm#
+#mmmm###mmm##mmmmA###mmmm#
+#mmaa###aaa####mmA###aaam#
+#mmmm##mmmm####mAmmmmmmam#
+#maaa##mmma####mAmmcmlmmm#
+#mmmmmmmmmmmmmmmAmmmmmmam#
+#mmaaaaaaaammmmmmAmaaaaam#
+#mmmmmmmmmmmmmmmmAAmmmmmm#
+#maaaaaammmmmmmmmmmAAAmmm#
+#mmmmmmmmm##mm##mmmmmmmmr#
+############mm############

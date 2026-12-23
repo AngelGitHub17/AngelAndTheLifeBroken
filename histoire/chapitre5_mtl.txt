@@ -1,0 +1,437 @@
+# Chapitre 5, monde 6 : la Montagne des Lampes (30 cartes)
+# De DidiKaria : Léo (l'élève) manque de mourir et survit ; Élina guérit et revient au combat pour l'aider (validé le 23/12/2026) ;
+#   la mort de Xavier dans la Longue Galerie (chapitre 4), le pacte éteint par Nox ; ce monde et sa place.
+# Déjà dans le jeu : l'appel de Xavier, la main d'ombre qui « serre encore », les étais « avalés par le noir », la lampe de Léo éteinte puis
+#   rallumée toute seule, Tobin et ses crochets, la soupe et le dixième bol (chapitre 4).
+# PROPOSITION : la montagne vue du dehors, ses veilleurs, l'enquête, la Main restée, la façon dont Léo est touché et sauvé, et toutes les paroles.
+# Jamais dit ici : la suite du chapitre.
+
+== mt_arrivee
+[] Il fait nuit. La montagne est couverte de petites lumières. Il y en a tellement qu'on ne sait plus où finissent les lampes, et où commencent les étoiles.
+== mt_arrivee_2
+[Noam] C'est Profonde-Veine. C'est la même montagne. On était dedans.
+[Élina] Il n'y avait pas de lampes, dehors.
+[Karia] Il y en a depuis quelques semaines. Chaque soir, quelqu'un monte, et en accroche une. On ne leur a rien demandé.
+[Léo] C'est… pour lui ? Tout ça ?
+[] Personne ne répond. Soren s'est retourné. Il a une poussière dans l'œil. Dans les deux.
+[Soren] On avance.
+== mt_plaque
+[] « Montagne des Lampes. » C'est écrit à la main, par-dessus un autre nom. Personne ne l'a effacé.
+== mt_retour
+[] Le chemin de l'école. Deux jours de marche. Avec Karia, une demi-seconde, et un peu mal au cœur.
+== mt_refuge
+[] Le Refuge des veilleurs. Des rondins, de la neige, et des gens qui parlent bas en se passant des gants.
+== mt_neve
+[Mère Névé] Vous montez ? Prenez une lampe. On ne monte pas les mains vides.
+== mt_nino
+[Nino] Kaël ! J'ai fait une dictée ! Y a ZÉRO faute ! …Bon, y a que quatre mots.
+[Kaël] Zéro faute, c'est zéro faute. Lis-la-moi.
+[Nino] « Bonsoir professeur. On monte. »
+== mt_tobin_atelier
+[] L'Atelier des lampes. Tobin a l'air de ne pas avoir dormi depuis que la galerie s'est écroulée.
+[Tobin] Je vous ai gardé les vôtres. Elles sont remplies. Je les ai vérifiées. Je les ai vérifiées neuf fois.
+[] Il les tend une par une. Quand il arrive à celle de Léo, il ne la lâche pas tout de suite.
+[Tobin] …Fais attention à celle-là.
+[] (Vous obtenez les Lampes des veilleurs. Le Sentier est ouvert, au nord du Refuge.)
+== mt_tobin_deja
+[Tobin] Je les revérifie ? Donnez. Je les revérifie.
+== mt_atelier_
+[] Des lampes au plafond, des lampes au mur, des lampes dans l'évier. On marche en baissant la tête, par politesse.
+== mt_etabli
+[] Une lampe démontée, remontée, démontée. Il cherche quelque chose. Il ne trouve pas.
+== mt_soupe
+[] Chez Galine. Elle a installé sa marmite dehors, et un toit autour de la marmite.
+== mt_galine
+[Galine] Onze bols. J'en fais toujours un de plus. On me dit que c'est du gâchis. Il est vide tous les matins.
+[] Elle hausse les épaules.
+[Galine] C'est sûrement le renard. Je n'ai jamais surveillé.
+== mt_bol
+[] Un bol, sur le rebord de la fenêtre. Il fume. Il y a des traces de pattes dans la neige, toutes petites.
+== mt_sentier
+[] Le Sentier des mille lampes. Sur chacune, un mot. « Merci pour la barrière. » « Pour ma fille. » « Il m'a rendu ma copie. »
+== mt_mots
+[] « Il m'a mis à la porte, un jour. Il avait raison. »
+[Soren|sourire] Celui-là, je l'aime bien.
+== mt_mots_2
+[] Une lampe sans mot. Juste un petit papier plié, et dedans, le dessin d'un monsieur très grand qui porte une montagne. Il sourit.
+== mt_soeurs_1
+[] Trois rangées de grandes lampes. Léo en touche une. Elle change d'avis, et ses voisines aussi.
+[Guide Rosalie] Les lampes sœurs ! Quand on en touche une, celles d'à côté répondent. Il faut qu'elles soient toutes d'accord en même temps.
+[Léo] Comme nous, quoi.
+[Guide Rosalie] Exactement comme vous. Bon courage.
+[] (Toucher une lampe la change, et change aussi ses voisines. Allumez-les toutes.)
+== mt_soeurs_ok_1
+[] Toutes. En même temps. La paroi s'écarte en grommelant, et de la neige tombe dans le col de Chaos.
+== mt_cairns
+[] Le Champ des cairns. Chaque pierre a été posée par quelqu'un qui avait besoin de poser quelque chose.
+== mt_rosalie
+[Guide Rosalie] À l'ouest, la cabane d'Anselme. À l'est, le bureau de l'inspecteur. Au nord, la corniche. Je vous déconseille les trois, mais l'inspecteur surtout.
+== mt_cairn
+[] Un petit tas de six pierres. Sur celle du dessus, un gant noir en a posé une septième. Karia ne dit rien. Il ne la reprend pas.
+== mt_cabane
+[] La Cabane du veilleur. Une fenêtre, un poêle, une chaise. Il ne manque rien.
+== mt_anselme
+[Veilleur Anselme] Je compte les lampes, la nuit. Hier, quatre mille deux cent sept. Il y en a une qui s'éteint, toujours la même, en bas, du côté de la vieille galerie. Je la rallume. Elle s'éteint.
+[Veilleur Anselme] Comme si quelqu'un soufflait dessus. De l'intérieur.
+== mt_poele
+[] Le poêle. Une bouilloire dessus. Elle a un prénom. On ne demande pas.
+== mt_inspecteur
+[] Le Bureau de l'inspecteur. Il y fait froid. Il a mis des gants pour tamponner.
+[Inspecteur Tampon] L'accident de la Longue Galerie ? Classé. Bonjour. Au revoir.
+[Karia] « L'accident ».
+[Inspecteur Tampon] C'est écrit. C'est tamponné. Si c'est tamponné, c'est arrivé.
+== mt_formulaire
+[] « Formulaire de contestation. Joindre un formulaire de contestation. »
+== mt_rapport_0
+[Inspecteur Tampon] Il me faut une preuve. Une vraie. Quelque chose qui vienne de là-dessous.
+[] (La galerie des étais est à l'ouest de la Croisée des lampes, dans la montagne.)
+== mt_rapport_1
+[Kaël] On en vient. Il y avait quatre-vingts étais. Noam a tout noté.
+[Inspecteur Tampon] Moi aussi, j'ai tout noté. Je vous lis.
+== mt_rapport_vide
+[] Le comptoir de l'inspecteur. Un tampon, un encrier, et une clochette marquée « Ne pas sonner ».
+== mt_rapport_deja
+[] « Affaire rouverte. » Le tampon est tout neuf. Il l'a passé trois fois, pour être sûr.
+== tm_rapport
+[Inspecteur Tampon] J'ai examiné la galerie le lendemain, à neuf heures. J'étais à l'heure.
+[Inspecteur Tampon] Les étais étaient vieux. Ils ont cassé sous le poids, l'un après l'autre.
+[Inspecteur Tampon] Le professeur passait dessous. C'est de la malchance.
+[Inspecteur Tampon] Il n'y a donc pas de coupable. Dossier classé.
+== tm_rapport_1
+[Élina] Vous êtes entré ?
+[Inspecteur Tampon] J'ai regardé de l'entrée. Il faisait sombre, au fond.
+== tm_rapport_2
+[Soren] Cassé. Comme du bois qui casse.
+[Inspecteur Tampon] Évidemment. Du bois cassé, ça fait des morceaux. C'est dans le manuel.
+== tm_rapport_3
+[Léo] C'était PAS de la malchance !
+[Karia] Doucement. Laisse-le finir. Il fait ça très bien tout seul.
+== tm_rapport_4
+[Noam] Vous n'avez noté le nom de personne d'autre ?
+[Inspecteur Tampon] Quelqu'un d'autre était là ? Ce n'est pas tamponné.
+== tm_rapport_d
+[Relevé de Noam] « Galerie des étais. Quatre-vingts étais disparus. Pas un morceau. Pas une écharde. Pas de sciure. Rien. »
+[Lampe de veilleur] Remplie par Tobin. Elle éclaire à dix pas. L'inspecteur n'en avait pas pris.
+[Règlement de la mine] « On ne court pas dans les galeries. »
+== mt_rapport_fin
+[Soren] Vous l'avez dit vous-même. Du bois qui casse, ça fait des morceaux. Alors ils sont où ?
+[] L'inspecteur ouvre la bouche. Il regarde le relevé. Il regarde son tampon. Il a l'air d'un homme qui vient de marcher sur la dernière marche, et il n'y avait pas de dernière marche.
+[Inspecteur Tampon] …Pas une écharde.
+[Karia] Quatre-vingts étais ne cassent pas sans laisser d'écharde. On les a fait disparaître. Et je connais une seule magie qui fasse ça.
+[Inspecteur Tampon] Donc. Ce n'est pas un accident.
+[Inspecteur Tampon] Il a porté tout ça ? Le professeur ? Sans les étais ?
+[Kaël] Le temps de faire l'appel.
+[] L'inspecteur retire ses gants. Il prend le dossier. Il le retamponne, à la main, très proprement.
+[] (Vous obtenez le Rapport corrigé. Au nord de la Croisée des lampes, le passage est ouvert.)
+== mt_corniche
+[] La Corniche. À gauche, la paroi. À droite, tout le reste.
+== mt_mteg_fini
+[] Le vent passe au-dessus. Il a compris.
+== mt_mteg_ok
+[] Une rafale chargée de glace. Elior ouvre son bouclier, et marche devant, comme on tient un parapluie pour quelqu'un.
+[Léo] Vous n'avez pas froid ?
+[Elior] J'ai froid pour nous tous. C'est très bien organisé.
+== mt_vue
+[] De là, on voit l'école. Elle est toute petite. Il y a de la lumière dans une classe.
+== mt_tunnel
+[] L'entrée de la montagne. L'air sent la pierre et l'huile. Personne n'a envie d'entrer le premier.
+[Soren] …Restez groupés.
+[] Il s'est entendu le dire. Il entre.
+== mt_casque_mur
+[] « Ici, on baisse la tête. » Une encoche, à deux mètres quinze. Quelqu'un ne l'avait pas baissée.
+== mt_croisee
+[] La Croisée des lampes. Quatre galeries, douze lampes, et aucune ne veut la même chose.
+== mt_soeurs_ok_2
+[] La dernière lampe s'allume. On voit enfin où l'on est. C'est moins grand que le noir.
+[Noam] À l'ouest, les étais. À l'est, il y a des casques.
+== mt_etais
+[] La Galerie des étais. Il n'y a plus d'étais.
+== mt_bois
+[] Noam s'accroupit. Il passe la main par terre. Il la retourne. Elle est propre.
+[Noam] Pas une écharde.
+[Léo] C'est bien, non ?
+[Noam] Il y avait quatre-vingts poteaux ici. Quand du bois casse, il en reste. Là, il n'a pas cassé. Il n'est plus.
+[Angel] …« Il n'est plus. » C'est comme ça qu'il disait, pour le cadenas.
+[] Noam écrit tout. Son écriture est toute petite, et parfaitement droite.
+[] (Vous obtenez le Relevé de Noam. L'inspecteur l'attend.)
+== mt_bois_deja
+[] Des trous dans le sol, à intervalles réguliers. Quatre-vingts. Il n'y a rien dedans.
+== mt_casques
+[] La Chapelle des casques. Un par mineur parti à la retraite. Un seul n'est pas un casque : c'est une paire de lunettes de lecture, très propres.
+== mt_lunettes
+[] « Oubliées sur un bureau. On n'a pas osé les rendre à une salle vide. »
+[Élina] Il les cherchait partout. Elles étaient sur sa tête, une fois sur deux.
+== mt_glaces
+[] La Salle des glaces. C'est très beau, et ça bouche tout.
+== mt_mtbr_fini
+[] Une flaque, et un trou bien rond. Il reste un peu de vapeur.
+== mt_mtbr_ok
+[Léo] Regardez bien ! Une flamme TOUTE petite. Précise. Contrôlée.
+[] Elle est toute petite, précise, contrôlée. La glace fond en faisant un trou parfaitement rond.
+[Kaël] …C'était très bien.
+[Léo|surpris] Tu peux répéter ? Devant témoins ?
+[Kaël] Non.
+[] Mais il a souri. Léo a grandi d'au moins trois centimètres.
+== mt_reflet
+[] Dans la glace, dix reflets. On se compte, sans le faire exprès.
+== mt_puits
+[] Le Puits. Autrefois, on y descendait. Aujourd'hui, quelque chose y remonte, un peu.
+== mt_mtom_fini
+[] L'ombre s'est couchée au fond, en rond, comme un chat.
+== mt_mtom_ok
+[Noam] Ce n'est pas une des miennes. Elle a peur.
+[] Il s'assoit au bord. Il attend. L'ombre finit par poser la tête sur son genou.
+[Noam] Elle dit qu'il y a une main, là-bas. Qu'elle n'a jamais lâché.
+[Soren] Une main de QUI ?
+[Noam] Il est parti sans elle.
+== mt_crochet
+[] Au bout de la galerie, un seul crochet, une seule lampe. « Xavier, professeur. » Tobin est là. Il est arrivé avant tout le monde. Il vient tous les soirs.
+== mt_tobin_avant
+[Tobin] Vous rouvrez l'enquête. C'est bien. Alors notez ce que j'ai à dire, moi. Je veux que ce soit écrit.
+== mt_tobin_avant_deja
+[] La lampe de Xavier. Elle brûle très droit.
+== tm_lampiste
+[Tobin] C'est moi qui remplis les lampes. Toutes. Depuis trente ans.
+[Tobin] Ce jour-là, celle de Léo s'est éteinte la première. Je l'avais mal remplie.
+[Tobin] Dans le noir, vous n'avez pas vu venir l'autre. S'il avait fait clair, il serait vivant.
+[Tobin] Alors ce n'est pas lui, le coupable. Pas seulement lui. C'est moi.
+== tm_lampiste_1
+[Kaël] Combien se sont éteintes, en trente ans ?
+[Tobin] Aucune. C'est bien ça, le pire.
+== tm_lampiste_2
+[Léo] Monsieur Tobin… vous m'avez dit que vous l'aviez vérifiée.
+[Tobin] J'ai dû mal vérifier. Il n'y a pas d'autre explication.
+== tm_lampiste_3
+[Élina] Elles se sont éteintes toutes à la fois, juste après.
+[Tobin] La première entraîne les autres. Je le savais.
+== tm_lampiste_4
+[Karia] Vous demandez à être condamné ?
+[Tobin] Je demande à être puni. Je ne sais pas comment on fait, sinon.
+== tm_lampiste_d
+[Lampe de Léo] Ce soir-là, elle s'est rallumée toute seule, une heure plus tard. Elle n'avait pas perdu une goutte. Elle était pleine.
+[Rapport corrigé] « Quatre-vingts étais disparus. Ce n'est pas un accident. »
+[Bol de soupe] Le dixième. Il est encore tiède.
+== mt_tobin_fin
+[Léo] Elle s'est rallumée toute seule.
+[Tobin] …Quoi ?
+[Léo] Ma lampe. Après. Noam me l'a rendue, et elle s'est rallumée. Une lampe vide, ça ne se rallume pas. Vous l'aviez remplie. Vous l'aviez TRÈS bien remplie.
+[Soren] C'est Nox qui les a éteintes. Il éteint tout ce qu'il touche. Même vous, il a failli vous éteindre, et il n'est même plus là.
+[] Tobin regarde la lampe de Léo. Il la secoue, tout près de son oreille. Ça clapote.
+[] Il s'assoit par terre. Il pleure comme quelqu'un qui avait oublié qu'on avait le droit.
+[Tobin] Trente ans. Pas une seule.
+[Karia] Je note : aucune.
+[] (Vous obtenez la Déposition de Tobin. La suite de la galerie est ouverte.)
+== mt_tobin_apres
+[Tobin] Allez-y. Je reste avec lui un moment. J'ai des choses plus gaies à lui raconter, ce soir.
+== mt_plafond
+[] Le Plafond étoilé. Des mineurs y ont planté des éclats de verre, un par enfant né dans l'année. On dirait le ciel, en mieux rangé.
+== mt_soeurs_ok_3
+[] Tous les éclats s'allument. Pendant une seconde, on n'est plus sous une montagne.
+[Chaos] J'aurais aimé montrer ça à quelqu'un.
+[Angel] Tu nous le montres à nous.
+== mt_eclat
+[] Un éclat un peu de travers. « Brée. Née en avance. »
+== mt_salle_eboulis
+[] Le passage est bouché. Le bouchon ouvre un œil.
+== mt_eboulis_vaincu
+[] L'Éboulis se défait, pierre par pierre, l'air plutôt soulagé. Derrière lui, il n'y a plus de lumière du tout.
+[Élina] C'est là.
+== mt_longue
+[] La Longue Galerie. Maintenant, elle porte son nom. Quelqu'un l'a gravé sur la pierre, avec un pinceau d'or, sans dépasser.
+[] Trente pas. On les compte tous. Personne ne le dit.
+== mt_nom
+[] « Galerie Xavier. On ne court pas. »
+== mt_rochers
+[] Les rochers. Ils n'ont pas bougé. Il y a des dessins d'enfants, des fleurs de papier, et une copie corrigée au crayon rouge.
+[Léo] Bonsoir, professeur.
+[] Il accroche sa lampe. Il la redresse. Il recule d'un pas, pour voir si elle est droite.
+[Léo] On a fait nos devoirs. Enfin, Kaël les a faits. Moi, j'ai fait fondre une porte. Vous auriez dit…
+[] La lampe s'éteint.
+[] Celle d'à côté aussi. Puis celle d'après.
+[Noam] Elle est là.
+== mt_main_1
+[] Entre deux pierres, quelque chose de noir se déplie. Cinq doigts. Elle est restée. Elle serrait encore. Il n'y avait plus personne à serrer, alors elle a attendu.
+[Karia] RECULEZ !
+[] Elle se jette sur le plus proche. C'est Kaël. Il a un bras dans le plâtre, et le dos au mur. Il ouvre un portail. Le portail s'éteint.
+[] Quelqu'un passe devant.
+== mt_flamme_cine
+[] Il n'a pas réfléchi. Il ne réfléchit jamais.
+[] Pour une fois, ça tombait juste.
+== mt_main_2
+[] La main s'est refermée sur Léo. Il brûlait de partout, il hurlait des bêtises. Et puis il a arrêté.
+[] Il n'y a pas eu de cri. Il y a eu une petite flamme, au milieu de sa poitrine, et la main l'a prise. Comme on cueille quelque chose.
+[] Elle repart dans le noir avec.
+[Kaël] …Léo ?
+[Kaël] Léo. C'est bon. Tu peux arrêter. Léo.
+== mt_tenu
+[] Ils l'ont porté jusqu'à l'endroit où Xavier a tenu. Karia est à genoux. Il a pris la main de Léo. Il ne sourit plus du tout.
+[Karia] Son cœur ne bat pas. Ce qu'il touche s'arrête.
+[Soren] Alors faites-le REBATTRE !
+[Karia] C'est ce que je fais.
+[] Boum. C'est faible. Ce n'est pas le sien, c'est celui de Karia, qui le lui prête.
+[Karia] Je fais circuler son sang. Je peux le faire longtemps. Pas toujours. Et il se refroidit. Il lui manque sa flamme.
+[] Élina pose ses deux mains sur Léo. Elle appelle sa lumière. Rien. Une étincelle verte. Rien.
+[Élina] Pas maintenant. S'il te plaît. Pas MAINTENANT.
+[Angel] Il y a des sorts. Pour ça. Je sais lesquels.
+[] Elior lui prend le poignet. Angel regarde la pierre, au-dessus d'eux.
+[Angel] …J'ai promis. Je sais. J'ai promis.
+[Noam] Sa flamme n'est pas éteinte. La main l'a emportée. Je la sens. Elle est toute petite.
+== mt_depart_elina
+[Élina] J'y vais.
+[Soren] Tu ne peux pas te battre !
+[Élina] Justement. Elle éteint tout ce qui l'attaque. Moi, je n'ai plus rien à éteindre.
+[Kaël] Élina…
+[Élina] Je la connais, sa flamme. Je lui ai soigné les doigts trois cents fois. Je la reconnaîtrais dans le noir.
+[] Personne ne trouve d'argument. Kaël non plus. Kaël surtout.
+[Karia] Je compte. Prends le temps qu'il faut. Mais ne le prends pas tout.
+[] (Vous jouez Élina. Elle est seule.)
+== mt_noir
+[] Le noir. Ce n'est pas l'absence de lumière. C'est quelque chose, et ça respire.
+[] Boum, fait le cœur de Karia, loin derrière. Tant qu'elle l'entend, elle sait où est le chemin du retour.
+== mt_noir_1
+[] Par terre, un étai. Entier. Puis un autre. C'est donc là que ça va, ce qu'il fait disparaître.
+== mt_noir_2
+[] Un bout de fil doré. Il est froid. Élina le met dans sa poche, sans trop savoir pourquoi. On ne laisse pas ça par terre.
+== mt_noir_3
+[Élina] « Présente, professeur. »
+[] Elle l'a dit tout bas, pour voir. Le noir a reculé d'un pas.
+== mt_flamme
+[] Là. Entre les doigts de la main, une lueur orange, grande comme un ongle. Elle fait des grimaces. Même là, elle fait des grimaces.
+[] Élina s'approche. Elle n'a pas de bouclier, pas de lumière, rien. Elle s'agenouille.
+[Élina] Tu sais ce qu'il disait, sur les soins ? « On ne répare pas les gens. On leur tient compagnie pendant qu'ils se réparent. »
+[Élina] J'ai eu peur de ne plus servir à rien. Je me suis dit : une soigneuse qui ne soigne plus, c'est quoi ?
+[] Elle tend les mains en coupe, autour de la petite flamme. Elle ne tire pas. Elle attend.
+[Élina] C'est quelqu'un qui vient quand même.
+[] La flamme hésite. Et puis elle saute dans ses mains, comme un chat dans un panier.
+[] Et ses mains s'allument. En vert. D'abord un peu. Puis tellement que le noir se met à crier.
+[Élina|surpris] …Oh.
+[Élina|sourire] Te revoilà, toi.
+[] Elle court. On ne court pas dans les galeries. Aujourd'hui, elle peut courir.
+== mt_retour_elina
+[] Karia n'a pas bougé. Il est gris. Ses lèvres comptent sans bruit.
+[Karia] …Quatre cent douze… Quatre cent treize… Tu es en avance.
+[Élina] Je l'ai. Continue. Ne t'arrête pas.
+[] Elle pose la flamme sur la poitrine de Léo, et ses mains par-dessus. La flamme ne rentre pas. Elle ne sait plus le rythme.
+[Karia] Il faut lui montrer. Tous ensemble. Je bats, tu tiens, et vous, appelez-le.
+[Kaël] Comment ?
+[] Le grimoire est contre le mur. Il s'est ouvert tout seul. Une feuille d'appel. Cinq noms. Il manque une croix.
+[] (Touchez l'écran chaque fois que les deux cercles se rejoignent.)
+== mt_coeur_cine
+[] « Kaël ? » « Présent. » « Soren ? » « Présent. » « Élina ? » « Présente. » « Noam ? » « Présent. »
+[] « Léo ? »
+[] Rien.
+[] « Léo. »
+== mt_coeur_fin
+[] …
+[Léo] …Présent.
+[] Il a ouvert un œil. Il a l'air d'avoir couru très loin.
+[Léo] J'ai rêvé que j'étais une bougie. C'est super ennuyeux.
+[] Kaël ne dit rien. Il le serre contre lui, avec son bras valide, et avec l'autre aussi, et ça doit faire très mal, et il s'en fiche.
+[Léo] Kaël. Kaël, tu pleures sur ma cravate.
+[Kaël] Tais-toi.
+[Léo] D'accord.
+[Kaël] …Non. Parle. Parle encore.
+[] Soren s'est assis par terre d'un coup, comme si on lui avait coupé les ficelles. Noam coche la case. Sa main tremble tellement que la croix ressemble à une étoile.
+[Élina] Tu as été idiot.
+[Léo] Il avait le bras cassé !
+[Élina] …Tu as été idiot, et très bien.
+[] Karia lâche enfin la main de Léo. Il se lève. Il tombe. Chaos et Angel l'attrapent chacun d'un côté.
+[Karia] Je vais parfaitement bien.
+[Chaos] Bien sûr.
+[Angel] Assieds-toi, Maître.
+[] (Élina est guérie : elle peut de nouveau combattre. Léo marche avec vous, mais il doit se reposer.)
+== mt_tenu_apres
+[] L'endroit où il a tenu. Il y a deux empreintes dans la pierre, à l'endroit des talons. Elles n'ont pas glissé.
+== mt_grimoire
+[] La feuille d'appel. Cinq noms, cinq croix. En bas, d'une écriture bien droite, qui n'y était pas tout à l'heure : « Bien. Tout le monde est là. »
+[Soren] …C'est toi qui as écrit ça ?
+[Noam] Non.
+[] Ils ne posent pas la question à voix haute. Ils referment le livre doucement.
+== mt_main_avant
+[] Au bout du noir, la Main se redresse. Elle est furieuse. Il lui manque quelque chose, et c'est la première fois de sa vie.
+[Élina] Tout le monde reste derrière moi.
+[Soren] C'est moi qui dis ça, d'habitude.
+[Élina] Eh bien, repose-toi.
+== mt_main_vaincue
+[] La Main s'ouvre. Un doigt, puis l'autre. Elle ne serre plus rien.
+[] Un peu de noir s'en va, comme de la fumée. Il reste, par terre, quatre-vingts étais, une odeur de craie, et un long fil doré, cassé net.
+[Angel] C'était le mien. Le pacte.
+[] Élina sort de sa poche le petit morceau qu'elle a ramassé. Les deux bouts vont ensemble.
+[Karia] « Ce que je touche s'arrête. » Il l'a dit devant neuf témoins. Et voilà ce qu'il a arrêté. Ce n'est plus un accident, ce n'est plus une rumeur. C'est une pièce à conviction.
+[Kaël] Pour lui, on pourra prouver.
+[Karia] Pour lui, on pourra prouver.
+[] (Vous obtenez le Fil du pacte.)
+== mt_jour
+[] Une sortie. De la neige, et le ciel qui commence à pâlir. Léo est sur le dos de Soren. Soren prétend que c'est pour s'entraîner.
+== mt_leo_dos
+[Léo] Plus à gauche. Non, l'autre gauche. Tu conduis super mal.
+[Soren] Je peux te poser.
+[Léo] Tu peux pas. Je suis convalescent.
+== mt_montee
+[] La Montée. Tous les veilleurs sont réveillés. Ils ont vu la lumière verte sortir de la montagne.
+== mt_mtsr_fini
+[] Le ruisseau coule. Il fume un peu, dans le froid.
+== mt_mtsr_ok
+[] La source est gelée jusqu'au cœur. Élina hésite. Elle a perdu l'habitude. Elle pose les mains.
+[] Ça revient tout de suite. Ça n'était jamais parti très loin.
+[Élina] Tu avais raison, Léo.
+[Léo] Sur quoi ?
+[Élina] Je ne sais pas encore. Je voulais te le dire une fois.
+== mt_anselme_2
+[] « Lampe du bas : ne s'éteint plus. » C'est accroché au piquet du veilleur. Il a souligné « plus » deux fois.
+== mt_perce
+[] Le Champ des perce-neige. Hier, il n'y en avait pas.
+== mt_perce_2
+[] Il y en a une au milieu du chemin. Dix personnes en font le tour, l'une après l'autre. Karia aussi. Il soulève même son manteau.
+== mt_rosalie_2
+[Guide Rosalie] Quinze lampes. Je les vois se disputer depuis que je suis née.
+== mt_couronne
+[] La Grande Couronne. Quinze lampes, tout en haut. On ne les a jamais vues allumées toutes ensemble.
+[Guide Rosalie] Il faudrait être très têtu.
+[Kaël] Combien de temps on a ?
+== mt_soeurs_ok_4
+[] Quinze. Et, juste après, comme si elles n'attendaient que ça, toutes les autres.
+== mt_sommet_cine
+[] Quatre mille deux cent sept lampes. Et une, au milieu, un peu plus haute.
+[] Pour qu'il voie que c'est par ici.
+== mt_sommet
+[Karia] Il me manquait un témoin, pour lui. Je crois que je viens d'en trouver quatre mille.
+[Tobin] Je viendrai. Je dirai pour les lampes.
+[Inspecteur Tampon] Moi aussi. J'ai le rapport. Le bon. J'en ai fait trois copies, et je les ai lues.
+[] Soren sort le carnet de Kaël, et il le lui tend. Kaël le repousse, doucement.
+[Kaël] Garde-le encore un peu. Tu tiens bien la page de gauche.
+[Léo] Il manque quelque chose. Il manque… une blague.
+[] Silence.
+[Angel] J'en ai une de Seth. De l'école. Elle est très mauvaise.
+[] Il la raconte. Elle est très mauvaise. Ils ont ri jusqu'à ce que le soleil se lève.
+== mt_remonter
+[] Un raccourci, taillé dans la neige. Il monte tout droit jusqu'au Sommet.
+== mt_pierre
+[] Une pierre levée. Derrière elle, la pente est bien trop raide pour le moment.
+== mt_lampe_haute
+[] « Xavier, professeur. » On y a accroché dix petits papiers. Sur l'un, il y a écrit : « Présent. »
+== mt_veillee
+[] Le Refuge, au matin. Il y a une fête. On ne l'a pas décidée. Elle s'est faite toute seule autour d'une marmite.
+== mt_v_tobin
+[Tobin] J'ai dormi ! Sept heures ! Ma femme m'a cru mort !
+== mt_v_galine
+[Galine] Onze bols. Et le onzième… Venez voir. Doucement.
+[] Dans la neige, un petit renard roux lèche le fond du bol. Il lève la tête. Il a l'air très digne. Il finit, et il s'en va sans courir.
+== mt_v_nino
+[Nino] « Bonjour professeur. On est redescendus. » Six mots ! Zéro faute !
+== mt_v_tampon
+[Inspecteur Tampon] J'ai jeté le tampon « Classé ». J'en ai commandé un autre. Il dit « À vérifier ».
+== mt_v_neve
+[Mère Névé] Le petit roux doit manger trois bols. Ce n'est pas un conseil.
+== mt_porte
+[] Le Col. De l'autre côté, il n'y a plus de neige, plus de lampes, et plus de routes. Des nuages bas, et des drapeaux que personne ne reconnaît.
+== mt_borne_col
+[] « Fin des lois. » Dessous, un autre panneau, plus petit : « Bonne chance. »
+== mt_porte_suivante
+[Karia] Les Terres sans Loi. Aucun tribunal n'y a jamais rendu un jugement. C'est là qu'il se cache le mieux. Et c'est là qu'il manque notre dernière pièce.
+[Soren] Il y a des règles, là-bas ?
+[Karia] Une seule. « Personne ne te dira non. »
+[] Noam regarde Soren. Soren regarde Kaël. On sait tous qui a dû adorer cette phrase.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+== mt_coffre
+[] Un chocolat des veilleurs, dans une gourde de laine. Il est encore brûlant.

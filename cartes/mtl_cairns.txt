@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 6 — Le Champ des cairns : 7. Le Champ des cairns
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Champ des cairns ; 15 ; 19
+# sculptée (outils/sculpter.py) : croissant ; cercle de pierres, damier
+lieu: Montagne des Lampes — Le Champ des cairns
+theme lampes
+teinte 94 100 96
+ambiance poussiere
+au_chargement mt_cairns_ev
+entree soeurs_1 15 18 haut
+sortie 14 19 mtl_soeurs_1 cairns
+sortie 15 19 mtl_soeurs_1 cairns
+entree cabane 1 10 droite
+sortie 0 9 mtl_cabane cairns
+sortie 0 10 mtl_cabane cairns
+entree inspecteur 28 10 gauche
+sortie 29 9 mtl_inspecteur cairns
+sortie 29 10 mtl_inspecteur cairns
+entree corniche 15 1 bas
+sortie 14 0 mtl_corniche cairns
+sortie 15 0 mtl_corniche cairns
+pnj rosalie2 P_HABITANTE 17 9 gauche parler mt_rosalie
+panneau 11 12 mt_cairn
+rencontre 9 7 mt_neiges
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~==~~,~~~~~~~~~~~
+~~~~rrrrr,,,.,,::,,,,,,.ff~~~~
+~~~rr,,,rr,ar,,::..f,...f.,,~~
+~~,r,,,,,r,,a,,::,..,.,,,,..,~
+~~r,,,n,,,,,,,,::f,.,,,f..,,,~
+~~.r,,,,,,,,A,,::::::::::::::~
+~~~,r,,,,,,,a.,::,,~~~~~~~,,:~
+,==,rrr,aA,,,,,::,,~~~~~~~~,::
+,==::::::::::::::,,.,~~~~~~,::
+~~~,,m,m,m,,,,,::,,,,,~~~~~,,~
+~~~,m,m,m,,a,,,::~~,S,~~~~~,~~
+~~~,,m,m,m,,,,,::~~,,,~~~~~~~~
+~~~,m,m,m,m,m,,::~~~~~~~~~~~~~
+~~~,,m,m,m,m,,,::~~~~~~~~~~~~~
+~~~~m,m,m,m,m,,::,a~~~~~~~~~~~
+~~~~~m,m,m,m.,,::,,,A,~~~~~~~~
+~~~~~~,,,,,,,,,::,r~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

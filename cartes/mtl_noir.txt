@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 6 — Le Noir : 23. Le Noir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Noir ; 15 ; 21
+# sculptée (outils/sculpter.py) : croix ; portique, trois bassins
+lieu: Montagne des Lampes — Le Noir
+theme lampes
+teinte 98 100 90
+ambiance poussiere
+au_chargement mt_noir_ev
+entree tenu 15 19 haut
+panneau 9 15 mt_noir_1
+panneau 21 13 mt_noir_2
+panneau 10 8 mt_noir_3
+examiner 15 4 mt_flamme_ev
+
+== grille
+##############################
+##########mmmmAmlmmm##########
+##########mmmmmmmmAA##########
+##########mmmmmmmmmm##########
+##########mmmmmlmmmm##########
+##########mmmmmmmmmm##########
+##########m##mlmmmlm##########
+#########mmm#mmmmmmm##########
+#m###mmmmmrm#mmmmmmmmmmrmmmAm#
+#m####mmmmmmmmGmmmGmmmmmmmmml#
+#m###mmmmmmmmmmmrmmmmmmmmmmmm#
+#mmmmmmmm###mmmmlmmmmmmmmmmmm#
+#mmmmmmm#####mlmmmlmmmmmmmmmm#
+#mmmmmmmm###mmmmrmmmmZmmmmmmm#
+########mmmmmmmmmmmmmmm#######
+########mrmmmmmmmmmm##########
+########mmmmmmmmmmmm##########
+#########mmmmmmmmmmm##########
+##########rmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmlmmmmmmm##########
+##############################

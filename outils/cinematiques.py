@@ -5056,6 +5056,86 @@ CINEMATIQUES += [
 ]
 
 
+def montagne_lampes(sc, rnd, x, y0, base, larg, n, aube=False):
+    """La montagne, et ses lampes : elles suivent les sentiers."""
+    t = sc.t; O = (30, 30, 62) if not aube else (110, 80, 110); R = (54, 62, 104) if not aube else (150, 124, 150); N_ = (150, 168, 214) if not aube else (255, 226, 214)
+    G = [(x - larg, base), (x - larg * .62, base - (base - y0) * .42), (x - larg * .4, base - (base - y0) * .5), (x - larg * .16, y0 + 18), (x, y0), (x + larg * .14, y0 + 14), (x + larg * .34, base - (base - y0) * .56), (x + larg * .6, base - (base - y0) * .36), (x + larg, base)]
+    t.forme(G, R, contour=O, ep=1.6); t.forme([G[4], G[5], (x + larg * .2, base - (base - y0) * .4), (x + larg * .5, base), G[8], G[7], G[6]], tuple(int(v * .78) for v in R), contour=None, opacite=.7)
+    t.forme([G[3], G[4], G[5], (x + larg * .2, y0 + 40), (x + larg * .08, y0 + 30), (x, y0 + 46), (x - larg * .08, y0 + 32), (x - larg * .22, y0 + 44)], N_, contour=O, ep=1)
+    for k in range(n):
+        u = k / n; y = base - 4 - u * (base - y0 - 10); w = larg * (1 - u) * .8; X = x + w * math.sin(u * 23) + rnd.uniform(-5, 5); r = 1.5 - u * .7
+        v = ellipse_pts(X, y + rnd.uniform(-2, 2), r, r, 10); t.lueur(v, (150, 96, 34), 3.4, .9); sc.marquer_lueur(t.forme(v, (255, 224, 140), contour=None))
+
+
+def mtl_vue():
+    """La Montagne des Lampes, la nuit (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(961)
+    degrade(sc, (12, 16, 48), (58, 62, 116)); etoiles(t, 130, 120, 111); t.forme([(-4, 150), (40, 104), (76, 138), (110, 112), (150, 150)], (36, 42, 82), contour=None); t.forme([(120, 156), (186, 100), (222, 132), (260, 110), (260, 160)], (36, 42, 82), contour=None)
+    montagne_lampes(sc, rnd, 128, 24, 172, 112, 150); t.forme(lisse_ouvert([(-4, 172), (60, 162), (140, 170), (260, 160)], 9) + [(260, 206), (-4, 206)], (186, 200, 232), contour=(60, 70, 120), ep=1.2)
+    for (x, h) in ((16, 30), (36, 22), (232, 34), (214, 20)):
+        for j in range(3): t.forme([(x - h * (.18 + j * .09), 178 - h * (.62 - j * .26)), (x, 178 - h * (1.1 - j * .3)), (x + h * (.18 + j * .09), 178 - h * (.62 - j * .26))], (30, 48, 70), contour=(18, 26, 48), ep=.7)
+    G = ((96, 30, JA_V, (222, 226, 236), 0), (108, 29, JA_V, (238, 126, 48), 0), (120, 29, JA_V, (36, 34, 46), .5), (131, 29, JA_V, (240, 152, 192), .9), (142, 30, JA_V, (40, 60, 130), 0), (156, 35, (30, 30, 42), (24, 24, 34), 0), (169, 34, (90, 90, 110), (152, 164, 152), .4), (181, 31, (240, 234, 244), (204, 40, 56), 1), (194, 37, (22, 24, 40), (28, 32, 58), .4))
+    for (x, h, v, c, l) in G: pt(t, x, 194, h, v, c, long=l); L_ = ellipse_pts(x + 5, 184, 1.4, 1.8, 10); t.lueur(L_, (150, 100, 40), 4, 1); sc.marquer_lueur(t.forme(L_, (255, 230, 150), contour=None))
+    vignette(t, .28); return sc, dict(pan=0, particules=PART_NEIGE if "PART_NEIGE" in globals() else PART_POUSSIERE, pulse=1)
+
+
+def mtl_flamme():
+    """Léo passe devant (événement : DidiKaria ; mise en scène : PROPOSITION). On ne montre pas de blessure."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(962)
+    degrade(sc, (10, 6, 20), (52, 24, 60)); t.lueur(ellipse_pts(96, 112, 74, 74, 36), (170, 74, 20), 46, 1.4)
+    for k in range(5):                                                                                   # les doigts, qui viennent de la droite
+        y = 14 + k * 37; p = lisse_ouvert([(276, y + (k - 2) * 8), (214, y - 6 + (2 - k) * 5), (176, 30 + k * 32), (152 - 10 * math.sin(k * .8), 52 + k * 25)], 10); t.trait_effile(p, (110, 60, 180), 25, 5); t.trait_effile(p, (14, 8, 28), 21, 3.4)
+    for k in range(22):
+        a = k * .2856; r = rnd.uniform(58, 84); x, y = 96 + math.cos(a) * r * .8, 108 + math.sin(a) * r * .9; t.forme(lisse([(96 + math.cos(a - .16) * 40, 112 + math.sin(a - .16) * 48), (x, y - 8), (96 + math.cos(a + .16) * 40, 112 + math.sin(a + .16) * 48)], 7), rnd.choice([(255, 150, 40), (252, 110, 30), (255, 200, 80)]), contour=None, opacite=.85)
+    buste_p(t, PERSO["Léo"], "colere", 96, 128); VE, VO, PE = JA_V, (18, 18, 42), (250, 222, 204)
+    capsule(t, (128, 186), (160, 142), 9, VE, VO, 1.3); t.forme(ellipse_pts(166, 134, 6.4, 7, 18), PE, contour=(110, 66, 66), ep=1); [capsule(t, (166 + q * 1.4, 131), (171 + q * 3.6, 121 + q * 2.6), 1.9, PE, (110, 66, 66), .8) for q in range(4)]
+    F = lisse([(96, 150), (104, 164), (100, 176), (92, 176), (88, 164)], 8); t.lueur(F, (255, 170, 60), 14, 1.8); sc.marquer_lueur(t.forme(F, (255, 246, 190), contour=None))
+    t.forme(lisse_ouvert([(-6, 206), (-4, 150), (8, 138), (22, 146), (32, 170), (36, 206)], 8), (20, 22, 50), contour=(60, 66, 120), ep=1); t.forme(ellipse_pts(6, 124, 15, 17, 28), (30, 44, 104), contour=(60, 66, 120), ep=1)                          # Kaël, derrière lui
+    for _ in range(40): x, y = rnd.uniform(20, 210), rnd.uniform(6, 186); sc.marquer_lueur(t.forme(ellipse_pts(x, y, 1, 1, 8), (255, 210, 110), contour=None))
+    vignette(t, .42); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def mtl_coeur():
+    """L'appel (l'idée vient du chapitre 4) : Karia bat, Élina tient, les autres appellent (sauvetage : validé ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(963)
+    degrade(sc, (18, 18, 40), (44, 42, 74)); V = ellipse_pts(128, 134, 72, 50, 40); t.lueur(V, (40, 150, 80), 46, 1.3)
+    for k in range(13): roche_bloc(t, k * 22 - 4, 6 + 6 * math.sin(k * 1.7), rnd.uniform(12, 18), rnd, (66, 70, 98))
+    buste_p(t, PERSO["Karia"], "inquiet", 46, 122, couleur_sort=(230, 40, 60)); buste_p(t, PERSO["Élina"], "neutre", 208, 114, couleur_sort=(80, 240, 130))
+    t.forme([(-4, 164), (260, 164), (260, 206), (-4, 206)], (52, 54, 84), contour=(26, 26, 50), ep=1.3); O, PE = (34, 24, 44), (238, 214, 206)
+    t.forme(lisse([(74, 178), (96, 164), (150, 160), (196, 166), (204, 182), (150, 192), (96, 192)], 9), JA_V, contour=O, ep=1.4); t.trait([(110, 166), (128, 178), (146, 164)], (226, 186, 90), 1.6)          # Léo, allongé
+    t.forme(ellipse_pts(82, 166, 15, 14, 28), PE, contour=(110, 70, 70), ep=1.2); t.forme(lisse([(66, 170), (62, 158), (70, 150), (76, 142), (82, 149), (92, 143), (92, 152), (100, 156), (92, 158), (82, 156), (74, 160), (71, 172)], 6), (238, 122, 40), contour=(110, 50, 20), ep=1.2)
+    for x in (84, 93): t.trait(lisse_ouvert([(x - 3, 167), (x, 169), (x + 3, 167)], 5), (90, 50, 50), 1.2)
+    capsule(t, (70, 196), (108, 184), 6, (22, 22, 34), O, 1.1); t.forme(ellipse_pts(113, 182, 5, 4.6, 16), (250, 224, 208), contour=(110, 70, 70), ep=1)
+    for s in (0, 1): capsule(t, (196 - s * 8, 196 - s * 8), (150 - s * 6, 172 - s * 3), 5.4, JA_V, O, 1.1); t.forme(ellipse_pts(145 - s * 7, 169 - s * 2, 5, 4.4, 16), (250, 224, 208), contour=(110, 70, 70), ep=1)
+    F = lisse([(140, 132), (149, 148), (145, 162), (135, 162), (131, 148)], 8); t.lueur(F, (255, 160, 60), 18, 1.8); sc.marquer_lueur(t.forme(F, (255, 210, 110), contour=(240, 120, 40), ep=1)); sc.marquer_lueur(t.forme(lisse([(140, 144), (144, 153), (142, 160), (137, 160), (136, 153)], 7), (255, 252, 220), contour=None))
+    p = [(84, 120), (92, 120), (100, 112), (106, 132), (114, 94), (122, 136), (128, 120), (172, 120)]; t.trait(p, (230, 60, 70), 1.3)
+    for _ in range(26): x, y = rnd.uniform(80, 200), rnd.uniform(96, 164); sc.marquer_lueur(t.forme(ellipse_pts(x, y, .9, .9, 8), (170, 255, 200), contour=None))
+    vignette(t, .38); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def mtl_sommet():
+    """Toutes les lampes, et le jour qui vient (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(964)
+    degrade(sc, (70, 74, 150), (255, 196, 150)); etoiles(t, 50, 60, 112); S_ = ellipse_pts(214, 128, 18, 18, 34); t.lueur(S_, (140, 90, 40), 46, 1.3); sc.marquer_lueur(t.forme(S_, (255, 244, 206), contour=None))
+    nuages_bande(t, 142, 12, (226, 180, 190), (255, 224, 210), rnd); t.forme(lisse_ouvert([(-4, 168), (60, 150), (128, 140), (200, 152), (260, 170)], 10) + [(260, 206), (-4, 206)], (240, 236, 250), contour=(130, 110, 160), ep=1.4)
+    for k in range(90):
+        x = rnd.uniform(-2, 258); y = 158 + abs(x - 128) * .1 + rnd.uniform(0, 34); v = ellipse_pts(x, y, 1.3, 1.6, 10); t.lueur(v, (150, 90, 30), 3.6, .9); sc.marquer_lueur(t.forme(v, (255, 226, 130), contour=(180, 110, 50), ep=.4))
+    t.forme([(122, 144), (124, 74), (132, 74), (134, 144)], (120, 84, 60), contour=(56, 36, 44), ep=1.2); t.forme([(108, 40), (113, 32), (143, 32), (148, 40)], (170, 104, 60), contour=(56, 36, 44), ep=1.2); t.forme([(112, 74), (110, 40), (146, 40), (144, 74)], (130, 78, 48), contour=(56, 36, 44), ep=1.2)
+    v = [(116, 70), (114, 44), (142, 44), (140, 70)]; t.lueur(v, (170, 120, 50), 34, 1.6); sc.marquer_lueur(t.forme(v, (255, 240, 170), contour=(120, 70, 40), ep=1)); sc.marquer_lueur(t.forme(lisse([(128, 46), (134, 58), (131, 67), (125, 67), (122, 58)], 7), (255, 255, 240), contour=None)); t.trait(ellipse_pts(128, 27, 6, 6, 18), (120, 84, 60), 2)
+    G = ((56, 40, (30, 30, 42), (24, 24, 34), 0), (70, 36, (240, 234, 244), (204, 40, 56), 1), (83, 39, (90, 90, 110), (152, 164, 152), .4), (96, 34, JA_V, (40, 60, 130), 0), (158, 34, JA_V, (222, 226, 236), 0), (171, 33, JA_V, (36, 34, 46), .5), (184, 33, JA_V, (240, 152, 192), .9), (198, 43, (22, 24, 40), (28, 32, 58), .4))
+    for (x, h, c, ch, l) in G: pt(t, x, 176 + abs(x - 128) * .06, h * 1.2, c, ch, long=l)
+    pt(t, 157, 160, 26, JA_V, (238, 126, 48), assis=True)                                                 # Léo, sur le dos de Soren
+    vignette(t, .18); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("mtl_vue", mtl_vue, "Chapitre 5, monde 6 : la Montagne des Lampes (PROPOSITION)"),
+    ("mtl_flamme", mtl_flamme, "Chapitre 5, monde 6 : Léo passe devant (événement : DidiKaria)"),
+    ("mtl_coeur", mtl_coeur, "Chapitre 5, monde 6 : l'appel (sauvetage : validé)"),
+    ("mtl_sommet", mtl_sommet, "Chapitre 5, monde 6 : toutes les lampes (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

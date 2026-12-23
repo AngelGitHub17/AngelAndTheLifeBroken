@@ -384,6 +384,16 @@ def morceaux():
           """r:8 5:4 6 | 5:12 r:4 | r:8 3:4 4 | 2:12 r:4 | 4:6 5:2 6:4 1' | 5:12 r:4 | 6,:4 1 3 4 | 7#,:12 r:4
            | 1':8 7:4 5 | 6:12 r:4 | 4:4 6 5 4 | 3:12 r:4 | 7,:4 2 4 5 | 6:8 5:4 3 | 2:4 4 2 7#, | 1:12 r:4""", souple=.12, salle=(4.0, .55), niveau=.17)
     x.chant("violoncelle", 54, 0, tours=[0]).chant("ouh", 50, 0, tours=[1]).nappe("choeur", 28, 0).arpege("celesta", "0 . . . 2 . . .", 2, 26, 1, tours=[1]).basse("contrebasse", "0:16", 42).rythme(grossecaisse="x.o.....x.o.....")
+    # La Montagne des Lampes (v0.59) : quelqu'un monte, une lampe à la main, et il n'est pas pressé
+    x = m("lampes", 80, 64, "dorien", "i VII IV i i III IV V i VII IV i III IV V i",
+          """1:6 2:2 3:4 5 | 4:6 2:2 7,:8 | 6:4 5:2 4 6:4 1' | 5:12 r:4 | 5:6 4:2 3:4 1 | 3:4 5 7:8 | 6:4 4 5 6 | 5:12 r:4
+           | 1':6 7:2 5:8 | 2':4 7 4:8 | 6:4 1' 7 6 | 5:12 r:4 | 7:4 5 3:8 | 4:4 6 1':4 6 | 5:6 4:2 2:8 | 1:12 r:4""", souple=.08, salle=(3.0, .45), niveau=.17)
+    x.chant("cor", 48, 0, tours=[0]).chant("violoncelle", 54, 0, tours=[1], tierce="alto", vol2=38).arpege("harpe", "0 2 3 2", 4, 34, 0).nappe("cordes", 26, 0, tours=[1]).basse("contrebasse", "0:16", 42).arpege("glock", "0 . . . 2 . . .", 2, 22, 1, tours=[1])
+    # Le cœur (v0.59) : il y a un battement, et tout le monde l'attend
+    x = m("coeur", 60, 57, "mineur", "i i VI VI iv iv V i VI VII III i iv V i i",
+          """r:16 | 5:8 4:4 3 | 1:12 r:4 | r:8 3:4 4 | 6:8 5:4 4 | 4:12 r:4 | 2:4 4 7#,:8 | 1:12 r:4
+           | 3':8 1':4 6 | 2':8 7:4 4 | 5:12 r:4 | 1':4 7 5 3 | 4:4 6 5 4 | 5:8 7#,:8 | 1:12 r:4 | r:16""", souple=.12, salle=(3.6, .5), niveau=.16)
+    x.chant("piano", 46, 0, tours=[0]).chant("violonseul", 44, 0, tours=[1]).nappe("cordes", 22, 0).basse("contrebasse", "0:16", 36).rythme(grossecaisse="x.o.............")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 6 — L'Atelier des lampes : 3. L'Atelier des lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: L'Atelier des lampes ; 12 ; 15
+# sculptée (outils/sculpter.py) : ailes ; double cercle, couronne
+lieu: Montagne des Lampes — L'Atelier des lampes
+theme lampes
+teinte 100 95 91
+ambiance poussiere
+au_chargement mt_atelier__ev
+entree refuge 22 8 gauche
+sortie 23 7 mtl_refuge atelier
+sortie 23 8 mtl_refuge atelier
+si_pas mt_fini pnj tobin P_HOMME 12 6 bas evenement mt_lampes_ev
+panneau 16 8 mt_etabli
+
+== grille
+########################
+#mmmmm############mmmmm#
+#mmmmm#######m{m##mmmmm#
+#mmmmm#######mmm##Ammmm#
+#mmmmm############mAmmm#
+#mmmAA#####mmm####mAm###
+#mmmmmmAAmmmmmmnmmmAm###
+#maaaaamAmmmmmmmmmmAmmmm
+#mmmmmmmmmmAmmmm}mmAmmmm
+##mmlmmamAmmAAmmmmmmmmm#
+##{mmmammAmmmmAAm{mmmmm#
+##mmaa##########mmmmmmm#
+#mmmmm##########m{mmmmm#
+#mAAAA##########m##mmmm#
+#mmmmm############mmmmm#
+########################

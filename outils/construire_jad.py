@@ -354,7 +354,7 @@ une_fois(hall_p, "hall_present"); panneau(hall_p, 10, 7, "G", "ja_porte_nord"); 
 une_fois(classe_p, "classe_present"); panneau(classe_p, 12, 4, "Z", "ja_tableau_present"); examiner(classe_p, 12, 7, "}", "ja_tiroir_ev"); panneau(classe_p, 9, 10, "}", "ja_chaise")
 une_fois(aile, "aile"); panneau(aile, 9, 7, "G", "ja_aile_porte"); aile.l("rencontre 20 11 ja_encre")
 une_fois(chambre, "chambre12"); chambre.entree("carnet", 12, 9, "haut"); chambre.debut.append("si ja_carnet si_pas ja_fini au_chargement ja_reveil_ev"); examiner(chambre, 12, 6, "W", "ja_carnet_ev"); cristal(chambre, 17, 9)
-cour_p.debut.append("au_chargement ja_cour_present_ev"); panneau(cour_p, 16, 9, "}", "ja_banc_present"); quelquun(cour_p, "el2", "P_ELEVE", 10, 12, "droite", "ja_eleves_fin"); panneau(cour_p, 22, 8, "<", "ja_plaque_fin"); examiner(cour_p, 16, 5, "Z", "ja_porte_suivante_ev"); cristal(cour_p, 21, 14)
+cour_p.entree("montagne", 16, 7, "bas"); cour_p.debut.append("au_chargement ja_cour_present_ev"); panneau(cour_p, 16, 9, "}", "ja_banc_present"); quelquun(cour_p, "el2", "P_ELEVE", 10, 12, "droite", "ja_eleves_fin"); panneau(cour_p, 22, 8, "<", "ja_plaque_fin"); examiner(cour_p, 16, 5, "Z", "ja_porte_suivante_ev"); cristal(cour_p, 21, 14)
 # --- I
 dortoir.entree("reveil", 14, 9, "bas"); dortoir.depart = (14, 9); dortoir.debut.append("au_chargement ja_dortoir_ev"); panneau(dortoir, 9, 7, "{", "ja_chaussure"); panneau(dortoir, 19, 8, "W", "ja_lits"); cristal(dortoir, 8, 12)
 une_fois(escalier, "escalier"); pnj(escalier, "barnabe", 11, 9, "droite", "ja_barnabe_1"); panneau(escalier, 17, 8, "<", "ja_rampe")
@@ -598,7 +598,7 @@ drapeau ja_fini
 @@CHAMBRE@@objet Carnet de Côme
 sauvegarder""")
 ev("== ja_cour_present_ev\nsi_pas vu_ja_cour_present\nattendre 10\ndialogue ja_cour_present\ncinematique jad_fin\ndialogue ja_fin_cine\nfin_cinematique\ndialogue ja_fin_apres\ndrapeau vu_ja_cour_present\nsauvegarder")
-ev("== ja_porte_suivante_ev\ndialogue ja_porte_suivante")
+ev("== ja_porte_suivante_ev\ndialogue ja_porte_suivante\nchoix jamt 1 On y va|Pas encore\narreter_si_pas choix_jamt\nsauvegarder\nflash\naller mtl_pied ecole")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 6 — Le Plafond étoilé : 18. Le Plafond étoilé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Plafond étoilé ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Montagne des Lampes — Le Plafond étoilé
+theme lampes
+teinte 93 90 100
+ambiance poussiere
+au_chargement mt_plafond_ev
+entree crochet 14 18 haut
+sortie 13 19 mtl_crochet plafond
+sortie 14 19 mtl_crochet plafond
+entree eboulis 14 1 bas
+sortie 13 0 mtl_eboulis plafond
+sortie 14 0 mtl_eboulis plafond
+si lampes_mt3 tuile 13 1 m
+si lampes_mt3 tuile 13 2 m
+si lampes_mt3 tuile 14 1 m
+si lampes_mt3 tuile 14 2 m
+lampes mt3 mt_soeurs3_ev
+panneau 24 16 mt_eclat
+
+== grille
+#############mm#############
+#############mm#############
+#####mmmmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmummummummummmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmommummummommmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmommummummommmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmummummummummmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmmmr#G###
+#####mmmmmmmmmmmmmmmmmm#####
+#############mm#############
+#############mm#############

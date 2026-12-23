@@ -171,6 +171,7 @@ def jouer(depart, but, drapeaux=()):
             elif c == "choix": F.add(nom31("choix_" + m[1]))
             elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
             elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
+            elif c == "coeur": F.add(nom31("coeur_" + m[1][:20]))
             elif c == "temoignage": F.add(nom31("temoin_" + m[1][:20]))
             elif c == "forger": F.add(nom31("forge_" + m[1][:20]))
             elif c == "constellation": F.add(nom31("constel_" + m[1][:20]))
@@ -264,6 +265,23 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        lp = next((m for m in L if m[0] == "lampes"), None)
+        if lp and p0 and nom31("lampes_" + lp[1]) not in F:       # v0.59 : les lampes sœurs ; on peut toujours tout allumer, et toutes se touchent
+            LP = [(x, y) for y in range(H) for x in range(W) if g[y][x] in "uo"]; IX = {q: 1 << k for k, q in enumerate(LP)}
+            V_ = [IX[q] | sum(IX.get((q[0] + a, q[1] + b), 0) for a, b in ((3, 0), (-3, 0), (0, 3), (0, -3))) for q in LP]
+            dep_ = sum(IX[q] for q in LP if g[q[1]][q[0]] == "u"); at, fe = set(p0), list(p0)
+            while fe:
+                x, y = fe.pop()
+                for d in D4:
+                    q = (x + d[0], y + d[1])
+                    if libre(*q) and q not in at: at.add(q); fe.append(q)
+            touche = all(any((q[0] + d[0], q[1] + d[1]) in at for d in D4) for q in LP); base = []
+            for v in V_:
+                for b in base: v = min(v, v ^ b)
+                if v: base.append(v)
+            for b in sorted(base, reverse=True): dep_ = min(dep_, dep_ ^ b)
+            if touche and dep_ == 0: F.add(nom31("lampes_" + lp[1])); lancer(lp[2])
+            else: COINCES.add(nom)
         tr = next((m for m in L if m[0] == "trio"), None)
         if tr:                                                    # v0.58 : les amis séparés ; on peut toujours se retrouver, d'où que l'on soit
             if nom31("trio_" + tr[1]) in F: g = [["m" if c in "();" else c for c in l] for l in g]
@@ -481,5 +499,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, Chaos %s%s" % ("sng", len(tot) - len(manque), len(tot), "réveillé" if fin else "NON RÉVEILLÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     tot = {x for x in CARTES if x.startswith("jad_")}; manque = sorted(tot - c); fin = "ja_fini" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, carnet %s%s ; %d drapeaux en tout (2048 au plus)" % ("jad", len(tot) - len(manque), len(tot), "lu" if fin else "NON LU", " ; jamais atteintes : " + ", ".join(manque) if manque else "", len(F)))
+    tot = {x for x in CARTES if x.startswith("mtl_")}; manque = sorted(tot - c); fin = "mt_fini" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, lampes %s%s%s" % ("mtl", len(tot) - len(manque), len(tot), "allumées" if fin else "NON ALLUMÉES", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

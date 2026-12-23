@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 6 — Le Sommet : 29. Le Sommet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Sommet ; 15 ; 19
+# sculptée (outils/sculpter.py) : lac ; jardin, champ
+lieu: Montagne des Lampes — Le Sommet
+theme lampes
+teinte 100 92 91
+ambiance poussiere
+au_chargement mt_sommet_ev
+entree couronne 15 18 haut
+sortie 14 19 mtl_couronne sommet
+sortie 15 19 mtl_couronne sommet
+entree col 15 1 bas
+sortie 14 0 mtl_col sommet
+sortie 15 0 mtl_col sommet
+panneau 15 7 mt_lampe_haute
+examiner 20 10 mt_descendre_ev
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,:~~,,,a~~~~~~~~
+~~~~~,,,a,Aa,,,::::,,.,,~~~~~~
+~~~~,,,,,,,,,,,,,.:,,.,,,~~~~~
+~~~afa,,,afa,r,,f.:...,,,,,~~~
+~~~faf,,,faf,,,,,,:,,,,,,,,,~~
+~~,,,,,,,,,,~~,l,f:a,,,,,,,.~~
+~,,,.f,G,,~~~~,,,f:,a,,,,,,~~~
+~,,,,,~~~~~~~~~,.,:,,,,,,,,~~~
+~r,faf~~~~~~~~~~,,:,Z,,,,,,~~~
+~,,afa,.,a~~~~~~..:,,,.fff,~~~
+~~,,,,,,,,,,~~~~~.:.ff...f~~~~
+~~~,,.,.f,,,:,~~.f:..ff..f~~~~
+~~~~,.,.,.,,:::...:f..ff.~~~~~
+~~~~,,,...,,,,:::::f..f..~~~~~
+~~~~~,,,,,,,.,,:,,,,,,,,~~~~~~
+~~~~~~~~~~~,,,,:,,,,,,~~~~~~~~
+~~~~~~~~~~~~,,==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

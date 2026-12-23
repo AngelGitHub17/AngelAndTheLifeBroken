@@ -532,3 +532,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
     (dalles : rouge=B3 jaune=B2)
 - **Partir** (Angel seul) : s'asseoir d'abord au banc, pour écrire le mot ; puis la grille.
 - **Le Conseil** : phrase 2 (« Elle brûlait depuis le début ») + « Lampe de Côme ».
+
+## Chapitre 5 — La Montagne des Lampes (v0.59)
+- **Les lampes sœurs** (rangée-colonne, à partir d'en haut à gauche ; l'ordre ne compte pas) :
+  - Les Lampes sœurs : 2-2, 2-3, 3-1
+  - La Croisée des lampes : 1-2, 1-4, 2-1, 3-1
+  - Le Plafond étoilé : 1-2, 2-4, 3-4, 4-2
+  - La Grande Couronne : 1-1, 2-3, 2-4, 2-5, 3-2, 3-5
+  - Si une lampe a déjà été touchée par erreur, la toucher à nouveau.
+- **L'inspecteur** : d'abord la Galerie des étais (à l'ouest de la Croisée). Puis phrase 2 (« ils ont cassé sous le poids ») + « Relevé de Noam ».
+- **Tobin** : phrase 2 (« je l'avais mal remplie ») + « Lampe de Léo ».
+- **Le noir** (Élina seule) : la flamme est tout au nord.

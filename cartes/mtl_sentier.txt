@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 6 — Le Sentier des mille lampes : 5. Le Sentier des mille lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Sentier des mille lampes ; 14 ; 19
+# sculptée (outils/sculpter.py) : gorge ; damier, ruines
+lieu: Montagne des Lampes — Le Sentier des mille lampes
+theme lampes
+teinte 90 100 100
+ambiance poussiere
+au_chargement mt_sentier_ev
+entree refuge 14 18 haut
+sortie 13 19 mtl_refuge sentier
+sortie 14 19 mtl_refuge sentier
+entree soeurs_1 14 1 bas
+sortie 13 0 mtl_soeurs_1 sentier
+sortie 14 0 mtl_soeurs_1 sentier
+panneau 17 9 mt_mots
+panneau 9 11 mt_mots_2
+rencontre 20 13 mt_neiges
+
+== grille
+#############,,#############
+#############,:#############
+#############,:#############
+#############,:,#####,######
+##############:,##,,,,,,####
+##############:rr,rrrr,,r###
+##############:,,,,,,r,,,,##
+#,############:r,,n,,r,a,,A#
+#,,###########:r,,,#####,a,#
+#,,,#########,:r,l,######a,#
+#,,,,###,,,,,,:,,,,#######,#
+##,,,,##,l,,m,:A############
+###,,m,m,,,m,m:a###,,,######
+####,,m,m,m,m,:,,,,,,,######
+#####m,m,m,m,m:,,,,,,,######
+######m,m,m,m,:,############
+########,m,m,,:,############
+#########,m,,,:,,###########
+###########,,,:,,###########
+#############,,#############

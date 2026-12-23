@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 6 — L'Entrée de la montagne : 11. L'Entrée de la montagne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: L'Entrée de la montagne ; 13 ; 17
+# sculptée (outils/sculpter.py) : peigne ; cercle de pierres, éboulis
+lieu: Montagne des Lampes — L'Entrée de la montagne
+theme lampes
+teinte 94 93 100
+ambiance poussiere
+au_chargement mt_tunnel_ev
+entree corniche 13 16 haut
+sortie 12 17 mtl_corniche tunnel
+sortie 13 17 mtl_corniche tunnel
+entree croisee 13 1 bas
+sortie 12 0 mtl_croisee tunnel
+sortie 13 0 mtl_croisee tunnel
+panneau 17 7 mt_casque_mur
+rencontre 18 11 mt_suies
+
+== grille
+############mm############
+#Amml###ml##mm##mm###mmmm#
+#mmmm###mm##mm##mr###mmmm#
+#lmmm###mmA#mmmmmm###mmmr#
+#mmmm##mmmm##mmmAm#mm#mmm#
+#mmmm##m{mm##mmmmmmm{mmlm#
+#mmmm##mmmm##rmmmmmmmmmmm#
+#mmmm###mmm###mmm<mmmmmmA#
+#mmmm###mmm##mmmmmmm{mmmm#
+#mrrr###mmm##m{mmrmmmmm{m#
+#mrmm##mmmmmmmmmmmmmrmmm##
+#mmmm##mSmmm{mm{{mmmrmmmm#
+#mmmGmmmmmmmmmmmmmmmmmrmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mrmmmrrmmmmmmmmmmmmmmmmm#
+#mrrrrrmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmAmmmmmmm{#mmrmmm#
+############mm############

@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 6 — Le Bureau de l'inspecteur : 9. Le Bureau de l'inspecteur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Bureau de l'inspecteur ; 12 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; amphithéâtre
+lieu: Montagne des Lampes — Le Bureau de l'inspecteur
+theme lampes
+teinte 92 94 100
+ambiance poussiere
+au_chargement mt_inspecteur_ev
+entree cairns 1 8 droite
+sortie 0 7 mtl_cairns inspecteur
+sortie 0 8 mtl_cairns inspecteur
+si_pas mt_rapport pnj tampon P_HOMME 12 5 bas parler mt_rapport_0
+si mt_rapport pnj tampon3 P_HABITANT 12 5 bas parler mt_rapport_deja
+examiner 12 7 mt_barre_rapport_ev
+panneau 17 7 mt_formulaire
+
+== grille
+########################
+########################
+########m}mm}###########
+######mmmmmmmmm#########
+######m{mmmmmm}m{m######
+#####mmmmm{mmmmmmmmm{m##
+####mmmmmmmmmmmmmmmmmm##
+mmmmmmrmm{mmZmmmmnmmmmm#
+mmmmmrmmmmmmmmmmmmmmmm{#
+###mrmaaamaaamrrmmmmmmm#
+###mmamaamammmmmmmmmm}m#
+###mmmmammmm{mmmmmmmmm##
+####mmmmmmmmmmmm###m}###
+#####m}mmnmm}m##########
+#######m##mm############
+########################

@@ -7,7 +7,8 @@
 # Déjà dans le jeu : les trois amis inséparables et leurs quatre cents coups, Xavier qui met Seth au premier rang, Nox « irréprochable »,
 #   le départ d'Angel un soir, la surprise de Xavier, « Seth, le méchant » (chapitres 3 et 4).
 # PROPOSITION : les lieux, le personnel de l'école, les bêtises, l'allure, la voix et les pouvoirs de Vitae, et toutes les paroles.
-# Jamais dit ici : pourquoi un élève regarde de loin, la suite de l'histoire d'Angel et de Vitae, et la suite du chapitre.
+# Angel dit la vérité sur Vitae au groupe, à la fin (DidiKaria : « Non » au secret gardé pour plus tard, 23/12/2026) ; mots : PROPOSITION.
+# Jamais dit ici : pourquoi un élève regarde de loin, ce qu'Angel a fait sous contrôle, et la suite du chapitre.
 
 # =====================================================================================================================
 # AUJOURD'HUI
@@ -1058,15 +1059,25 @@
 [Chaos] Ce n'est pas toi qui as soufflé la lampe.
 [Angel] Non. Moi, je n'étais pas là.
 [Léo] Angel… Pourquoi tu es parti ?
-[] Angel lève les yeux. Elior aussi, au même moment. Ils se regardent une seconde de trop.
-[Angel] …
-[Angel] Pas ce soir.
-[] Personne n'insiste. Seth avait dit : « On respecte. »
+[] Angel lève les yeux. Elior aussi, au même moment.
 == ja_reveil_elior
 [] Il y a une page, au milieu du carnet, sur un livre de la Réserve, et un nom que Côme avait souligné. Elior la voit. Il pose la main dessus.
-[Karia] Elle est importante ?
-[Elior] Pas pour Nox.
-[] Sa main tremble. Karia la regarde. Il tourne la page à sa place, et il ne pose pas d'autre question.
+[Angel] Laisse. Ils ont le droit de lire.
+[Elior] Tu n'es pas obligé.
+[Angel] Seth a gardé la lampe pour lui pendant des années. On vient de voir ce que ça donne.
+[] Il retire doucement la main d'Elior. Le mot souligné, c'est « Vitae ».
+[Angel] C'est un démon. Une légende, d'après les livres. Il entre dans ce qui est creux, et il le fait marcher. À l'école, il a décidé que ce serait moi.
+[Angel] Je voulais voyager, ça c'est vrai. Mais je suis parti ce soir-là pour qu'il me suive, moi. Pour qu'il laisse Seth et Nox tranquilles.
+[Soren] Et vous ne l'avez dit à personne ?
+[Angel] À personne. J'ai trouvé ça très courageux. C'était surtout très bête.
+[Noam] …Il vous a rattrapé.
+[Angel] Oui. Longtemps après. Il m'a fait marcher, moi aussi. Ce que mes mains ont fait, à ce moment-là, je m'en souviens. Je ne vous le raconterai pas ce soir.
+[Elior] Il m'a pris aussi. C'est de lui que je vous parlais. On voit tout, et on ne peut rien arrêter.
+[Chaos] « Un démon bien plus puissant. »
+[Elior] Il a été éliminé. Il s'appelait Vitae, et je n'aime toujours pas dire son nom.
+[Léo] Seth ne l'a jamais su ?
+[Angel] Non. Il a cru toute sa vie que j'avais eu envie de partir. Je comptais lui dire. J'attendais le bon moment.
+[] Personne ne trouve quoi répondre. Alors Léo ne dit rien, et il s'assoit à côté de lui, tout contre.
 == ja_preuve
 [Karia] Page cent treize. « N. m'a demandé de le retrouver. » Il l'a fait venir. Il a tourné la lanterne, il a attendu dans le noir, il lui a laissé une chance de se dédire. Puis il a soufflé.
 [Karia] Ce n'est pas un accident. Ce n'est pas de la colère. C'est quelqu'un à qui l'on a dit non une fois, et qui a passé le reste de sa vie à s'assurer que ça n'arrive plus.
@@ -1097,7 +1108,6 @@
 == ja_porte_suivante
 [] La grille. Au loin, une montagne, et une toute petite lumière à l'intérieur.
 [Soren] Il nous avait dit de sortir. On est sortis. On ne lui a jamais dit ce qu'on en avait fait.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
 
 == ja_coffre
 [] Une soupe de la cantine, encore chaude. Elle a bougé.

@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 6 — Chez Galine : 4. Chez Galine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Chez Galine ; 12 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; étoile, bassin
+lieu: Montagne des Lampes — Chez Galine
+theme lampes
+teinte 95 99 100
+ambiance poussiere
+au_chargement mt_soupe_ev
+entree refuge 1 8 droite
+sortie 0 7 mtl_refuge soupe
+sortie 0 8 mtl_refuge soupe
+si_pas mt_fini pnj galine P_ANCIENNE 12 6 bas parler mt_galine
+panneau 17 7 mt_bol
+coffre mt_c_soupe 7 10 mt_coffre Chocolat des veilleurs
+
+== grille
+########################
+#mmmmmmlAm###mmmmmmmAmm#
+#mmmmmmmmmm}mmmm##mmmmm#
+#mmmmmm##mmmm{mm{mm##mm#
+#####mm#}mmmm}mmmmm}m###
+#####mmmmmmmmmmmmmmm{m##
+##mmm}mmmm}mmmmmmmmmmmm#
+mmmmmmmmmmmmmmlmm}mlmmm#
+mmmmm}mmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+###mm#mcm}{mmm{mGmmmmlm#
+#mmm##mmmmmmmmmmmmmmmmm#
+#mm######mmmm{mmmmmmmmm#
+#mmm#####m}mmmmmmmlmmmm#
+#mmmmmmmm###mmmmmmmmmmm#
+########################

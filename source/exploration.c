@@ -24,6 +24,7 @@
 #include "constel.h"
 #include "forger.h"
 #include "temoin.h"
+#include "coeur.h"
 #include "sauvegarde.h"
 #include "cinematique.h"
 #include "magie.h"
@@ -72,6 +73,7 @@ static u16 trio_couleur(int k);
 static void trio_passer(int k);
 static bool membre_present(Personnage p);
 static void trio_ranger(void);
+static void lampes_charger(void);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
 
@@ -150,6 +152,8 @@ static struct {
     char rep[4][40];
 } choix;
 
+static char coeur_id[NOM_MAX];          // v0.59
+static bool lampes_ici(void);
 static char temoin_id[NOM_MAX];         // v0.54
 static char forge_id[NOM_MAX];          // v0.53
 static char constel_id[NOM_MAX];        // v0.52
@@ -367,7 +371,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -411,6 +415,31 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_LAMPES) {        // v0.59 : la Montagne des Lampes (chapitre 5, monde 6)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_MT_BORD;
+            return !variante(x, y, 7) ? T_MT_VIDE_1 : T_MT_VIDE_2;
+        }
+        case ',': return variante(x, y, 3) ? T_MT_SOL_1 : T_MT_SOL_2;
+        case '.': case 'f': return dalle ? T_MT_FLEURS_M : T_MT_FLEURS;
+        case ':': return T_MT_CHEMIN;
+        case '=': return pont_tuile(x, y, T_MT_PONT, T_MT_PONT_V, T_MT_PONT_LH, T_MT_PONT_LV);
+        case 'm': return T_MT_DALLE;
+        case 'I': return T_MT_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_MT_##n##_M : T_MT_##n
+        DEUX('A', SAPIN); DEUX('a', CAIRN); DEUX('r', ROCHE); DEUX('l', LAMPE); DEUX('n', CROCHETS); DEUX('G', GLACE); DEUX('{', CAISSE);
+        DEUX('}', TABLE); DEUX('W', LIT); DEUX('Z', STELE); DEUX('v', VIOLET); DEUX('<', PANNEAU); DEUX('u', ETEINTE); DEUX('o', ALLUMEE);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_MT_MUR_DESSUS;
+            return x % 6 == 2 ? T_MT_MUR_2 : x % 6 == 5 ? T_MT_MUR_3 : T_MT_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_JADIS) {         // v0.58 : l'École de Magie, autrefois (chapitre 5, monde 5)
         bool dalle = sur_dalle(x, y);
         if (!strcmp(carte.nom, "jad_toits")) {                 // des tuiles, et des pans d'ardoise
@@ -1838,7 +1867,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_JADIS && faisceau[y][x] && ch == 'm') c = COUL(255, 224, 110);      // v0.58
+    if (carte.theme == THEME_LAMPES && strchr("~#Zuo", ch) && ch)           // v0.59
+        c = ch == '~' ? COUL(22, 28, 62) : ch == '#' ? COUL(70, 80, 112) : ch == 'o' ? COUL(255, 214, 90) : ch == 'u' ? COUL(96, 70, 60) : COUL(150, 190, 230);
+    else if (carte.theme == THEME_JADIS && faisceau[y][x] && ch == 'm') c = COUL(255, 224, 110);      // v0.58
     else if (carte.theme == THEME_JADIS && strchr("~#Z*?123();+CPENR", ch) && ch)
         c = ch == '~' ? COUL(40, 60, 130) : ch == '#' ? COUL(60, 78, 62) : ch == 'Z' ? COUL(30, 70, 50) : ch == '?' ? COUL(255, 200, 60) : ch == '*' ? COUL(200, 30, 50) : ch == 'E' ? COUL(250, 220, 60) : ch == 'N' ? COUL(230, 60, 70) : ch == 'R' ? COUL(50, 24, 80)
           : strchr("1(", ch) ? COUL(214, 60, 70) : strchr("2)", ch) ? COUL(240, 190, 60) : strchr("3;", ch) ? COUL(130, 190, 240) : COUL(210, 200, 180);
@@ -2083,7 +2114,7 @@ static int rang_equipe(Personnage p)
 }
 
 // v0.56 : Élina est blessée : elle nous accompagne, mais elle ne combat pas
-static bool se_repose(Personnage p) { return (p == P_ELINA && drapeau("elina_blessee")) || (p == P_KAEL && drapeau("kael_blesse")); }      // v0.57 : Kaël aussi
+static bool se_repose(Personnage p) { return (p == P_LEO && drapeau("leo_faible") && !drapeau("leo_gueri")) || (p == P_ELINA && drapeau("elina_blessee") && !drapeau("elina_guerie")) || (p == P_KAEL && drapeau("kael_blesse")); }      // v0.57 : Kaël aussi
 
 static int angel_du_groupe(void)
 {
@@ -2377,6 +2408,7 @@ static void dessiner_panneau(void)
         temoin_dessiner();
         return;
     }
+    if (coeur_actif()) { coeur_dessiner(); return; }
     if (choix.actif) {
         dessiner_choix();
         return;
@@ -2586,6 +2618,16 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_LAMPES) { // v0.59 : la nuit de la montagne ; dedans, le noir ; puis toutes les lampes
+        static const char *const DEDANS[] = { "mtl_tunnel", "mtl_croisee", "mtl_etais", "mtl_casques", "mtl_glaces", "mtl_plafond", "mtl_puits", "mtl_longue", "mtl_eboulis", "mtl_crochet", "mtl_rochers", "mtl_tenu", NULL };
+        static const char *const NOIR[] = { "mtl_noir", "mtl_main", NULL };
+        bool d = false, n = false;
+        for (int k = 0; DEDANS[k]; k++) d |= !strcmp(carte.nom, DEDANS[k]);
+        for (int k = 0; NOIR[k]; k++) n |= !strcmp(carte.nom, NOIR[k]);
+        if (drapeau("mt_fini")) lumiere_carte(256, 232, 196);
+        else if (n) lumiere_carte(118, 104, 176);
+        else if (d) lumiere_carte(196, 176, 190);
+        else lumiere_carte(176, 190, 236);
     } else if (carte.theme == THEME_JADIS) {  // v0.58 : hier est doré ; aujourd'hui est un peu gris ; la nuit est bleue
         static const struct { const char *n; u8 c; } J_[] = {
             { "jad_grille", 1 }, { "jad_hall_present", 1 }, { "jad_classe_present", 1 }, { "jad_aile_fermee", 2 }, { "jad_chambre_12", 1 },
@@ -3215,10 +3257,9 @@ static void jadis_entrer(void)
     equipe_soigner_tout();
 }
 
-static void jadis_sortir(void)
+static void groupe_rendre(int niv)
 {
-    if (!drapeau("jadis")) return;
-    char f[NOM_MAX]; int niv = equipe_niveau(P_SETH_ELEVE);
+    char f[NOM_MAX];
     nb_groupe = 0; nb_equipe_combat = 0; chef = P_SOREN;
     for (int r = 0; r <= MAX_GROUPE; r++)
         for (int p = 0; p < PERSO_NB; p++) {
@@ -3228,8 +3269,14 @@ static void jadis_sortir(void)
             equipe_rattraper((Personnage)p, niv);                        // l'expérience d'autrefois n'est pas perdue
             if (r == 0) chef = (Personnage)p; else if (nb_groupe < MAX_GROUPE) groupe[nb_groupe++] = (Personnage)p;
         }
-    drapeau_baisser("jadis");
     equipe_soigner_tout();
+}
+
+static void jadis_sortir(void)
+{
+    if (!drapeau("jadis")) return;
+    groupe_rendre(equipe_niveau(P_SETH_ELEVE));
+    drapeau_baisser("jadis");
 }
 
 // ---------------------------------------------------------------------------
@@ -3509,6 +3556,7 @@ static void charger_carte(const char *nom, const char *entree)
     jumelle_charger();
     reves_charger();
     trio_charger();
+    lampes_charger();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -3743,12 +3791,47 @@ static bool wagon_maj(void)
     return true;
 }
 
+// v0.59 : les lampes sœurs : en toucher une change aussi celles qui sont à trois cases, sur la même ligne ou la même colonne
+static bool lampes_ici(void)
+{
+    if (!carte.lampes_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "lampes_%s", carte.lampes_id);
+    return !drapeau(f);
+}
+
+static void lampes_charger(void)
+{
+    if (!carte.lampes_id[0] || lampes_ici()) return;
+    for (int y = 0; y < carte.h; y++) for (int x = 0; x < carte.w; x++) if (carte.grille[y][x] == 'u') carte.grille[y][x] = 'o';
+}
+
+static bool lampe_toucher(int x, int y)
+{
+    char c = case_de(x, y);
+    if (!carte.lampes_id[0] || (c != 'u' && c != 'o')) return false;
+    if (!lampes_ici()) return true;
+    static const s8 D[5][2] = { { 0, 0 }, { 3, 0 }, { -3, 0 }, { 0, 3 }, { 0, -3 } };
+    for (int k = 0; k < 5; k++) {
+        int a = x + D[k][0], b = y + D[k][1]; char q = case_de(a, b);
+        if (q == 'u' || q == 'o') { changer_case(a, b, q == 'u' ? 'o' : 'u'); mini_case(a, b); }
+    }
+    SON(CRISTAL);
+    for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) if (carte.grille[b][a] == 'u') return true;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "lampes_%s", carte.lampes_id);
+    drapeau_lever(f);
+    chemin.actif = false;
+    SON(PARFAIT);
+    script_lancer(carte.lampes_ev);
+    return true;
+}
+
 static bool utiliser_objet(int x, int y)
 {
     if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
     if (flamme_toucher(x, y)) return true;
     if (carte.egare_id[0] && case_de(x, y) == '*') { egare_annoncer(); return true; }
     if (pierre_sonner(x, y)) return true;
+    if (lampe_toucher(x, y)) return true;      // v0.59
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -4308,6 +4391,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
                       || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
+                      || (carte.lampes_id[0] && (cc == 'u' || cc == 'o'))                                                                      // v0.59
                       || (carte.egare_id[0] && cc == '*')                                                                                      // v0.51
                       || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
     if (pnj_en(cx, cy, &i) || interactif) chemin.but = BUT_PARLER;
@@ -4464,7 +4548,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active() || temoin_actif()) return;
+        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active() || temoin_actif() || coeur_actif()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -4600,6 +4684,10 @@ static void script_maj(void)
                 historique_remplir();
             }
             dessiner_panneau();
+        } else if (!strcmp(c, "groupe_garder")) {      // v0.59 : quelqu'un part seul ; les autres attendent (drapeaux jg_RANG_PERSO)
+            char f[NOM_MAX]; snprintf(f, sizeof(f), "jg_0_%d", (int)chef); drapeau_lever(f);
+            for (int k = 0; k < nb_groupe; k++) { snprintf(f, sizeof(f), "jg_%d_%d", k + 1, (int)groupe[k]); drapeau_lever(f); }
+        } else if (!strcmp(c, "groupe_rendre")) { groupe_rendre(equipe_niveau(chef)); historique_remplir(); dessiner_panneau();
         } else if (!strcmp(c, "jadis_entrer")) { jadis_entrer(); dessiner_panneau();      // v0.58
         } else if (!strcmp(c, "jadis_sortir")) { jadis_sortir(); dessiner_panneau();
         } else if (!strcmp(c, "groupe_vider")) {      // Xavier seul (début du prologue)
@@ -4665,6 +4753,11 @@ static void script_maj(void)
                     for (int x = 0; x < carte.w; x++)
                         for (int k = 0; k < 3; k++) if (carte.grille[y][x] == COL_HAUT[k]) { changer_case(x, y, COL_BAS[k]); mini_case(x, y); }
             }
+        } else if (!strcmp(c, "coeur")) {              // coeur ID (v0.59) ; lève coeur_ID
+            snprintf(coeur_id, sizeof(coeur_id), "coeur_%.20s", m[1]);
+            if (drapeau(coeur_id)) continue;
+            coeur_lancer();
+            return;
         } else if (!strcmp(c, "temoignage")) {
             // temoignage ID PHRASE PREUVE (v0.54) : trouver la contradiction ; lève temoin_ID
             snprintf(temoin_id, sizeof(temoin_id), "temoin_%.20s", m[1]);
@@ -4915,6 +5008,15 @@ ResultatExplo exploration_maj(void)
         int res = dialogue_actif() ? 0 : recit_maj();
         if (res > 0) drapeau_lever(recit_id);
         if (res) dessiner_panneau();
+        script_maj();
+        mettre_a_jour_camera();
+        dessiner_sprites();
+        return EXPLO_RIEN;
+    }
+
+    // --- un cœur à tenir (v0.59) ---
+    if (coeur_actif()) {
+        if (coeur_maj()) { drapeau_lever(coeur_id); dessiner_panneau(); }
         script_maj();
         mettre_a_jour_camera();
         dessiner_sprites();

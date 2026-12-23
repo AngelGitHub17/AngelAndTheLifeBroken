@@ -1,0 +1,54 @@
+# Chapitre 5 — Monde 6 — La Croisée des lampes : 12. La Croisée des lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Croisée des lampes ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Montagne des Lampes — La Croisée des lampes
+theme lampes
+teinte 100 90 100
+ambiance poussiere
+au_chargement mt_croisee_ev
+entree tunnel 14 16 haut
+sortie 13 17 mtl_tunnel croisee
+sortie 14 17 mtl_tunnel croisee
+entree etais 1 9 droite
+sortie 0 8 mtl_etais croisee
+sortie 0 9 mtl_etais croisee
+entree casques 26 9 gauche
+sortie 27 8 mtl_casques croisee
+sortie 27 9 mtl_casques croisee
+entree glaces 14 1 bas
+sortie 13 0 mtl_glaces croisee
+sortie 14 0 mtl_glaces croisee
+si lampes_mt2 tuile 1 8 m
+si lampes_mt2 tuile 2 8 m
+si lampes_mt2 tuile 1 9 m
+si lampes_mt2 tuile 2 9 m
+si lampes_mt2 tuile 26 8 m
+si lampes_mt2 tuile 25 8 m
+si lampes_mt2 tuile 26 9 m
+si lampes_mt2 tuile 25 9 m
+si mt_rapport tuile 13 1 m
+si mt_rapport tuile 13 2 m
+si mt_rapport tuile 14 1 m
+si mt_rapport tuile 14 2 m
+lampes mt2 mt_soeurs2_ev
+
+== grille
+#############mm#############
+#############mm#############
+#####mmmmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmommummommummmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+mmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmommommommummmmmmmmm
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmommummommommmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmmmm#####
+#############mm#############
+#############mm#############

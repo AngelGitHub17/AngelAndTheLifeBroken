@@ -1,8 +1,10 @@
-# Musiques et bruitages (v0.58)
+# Musiques et bruitages (v0.59)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 47 musiques
+## 49 musiques
+- **La Montagne des Lampes** (v0.59) : quelqu'un monte, une lampe à la main, et il n'est pas pressé.
+- **Le cœur** (v0.59) : un piano, un violon, et un battement que tout le monde attend.
 - **L'École de Magie, autrefois** (v0.58) : la chanson de Seth, du temps où elle courait dans les couloirs.
 - **Les quatre cents coups** (v0.58) : un basson sur la pointe des pieds.
 - **Le serment** (v0.58) : la même chanson que celle de Seth, à la guitare, assise sur un toit.

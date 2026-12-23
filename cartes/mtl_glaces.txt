@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 6 — La Salle des glaces : 15. La Salle des glaces
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Salle des glaces ; 14 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; haies, trois bassins
+lieu: Montagne des Lampes — La Salle des glaces
+theme lampes
+teinte 98 100 100
+ambiance poussiere
+au_chargement mt_glaces_ev
+entree croisee 14 16 haut
+sortie 13 17 mtl_croisee glaces
+sortie 14 17 mtl_croisee glaces
+entree puits 14 1 bas
+sortie 13 0 mtl_puits glaces
+sortie 14 0 mtl_puits glaces
+si brasero_mtbr tuile 13 1 m
+si brasero_mtbr tuile 13 2 m
+si brasero_mtbr tuile 14 1 m
+si brasero_mtbr tuile 14 2 m
+brasero mtbr 14 6 mt_mtbr_ev mt_mtbr_fini
+panneau 9 8 mt_reflet
+rencontre 20 11 mt_mix
+
+== grille
+#############mm#############
+#lmmmmmmmmm######mmmmmmmmmm#
+#mmmmmmmmmmmm##mmmmm###mmmm#
+#mmmmmmmmmmmmmmmmmm#####mml#
+#mmmmmmmmmmmmmmmmmmm###mmAm#
+#mmmmmmmmm###mmmmmmmmmmmmmm#
+#rmmmmmmmmm##mGmmmmmmmmmmml#
+#mmmmmmmmmmmmmmmmmm##mmmmmm#
+#mAmmmmamGmaaaaaaam###mmmmm#
+#rmmmmmmmmmmmmmmmmm##mmmmmm#
+#mrmmmmaaaaaaaammammmmmmmmm#
+######mmmmmmmmmmmmmmmm######
+######mammaaaaaaaammmm######
+######mmmmmmmmmmmmmmmm######
+#mmmAmmaaaaammmmmammmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmm##mm##mmmmmmmmmm#
+#############mm#############

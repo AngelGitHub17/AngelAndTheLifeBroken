@@ -1,0 +1,59 @@
+# Chapitre 5 — Monde 6 — Le Refuge des veilleurs : 2. Le Refuge des veilleurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: Le Refuge des veilleurs ; 16 ; 21
+# sculptée (outils/sculpter.py) : etoile ; alignements, portique
+lieu: Montagne des Lampes — Le Refuge des veilleurs
+theme lampes
+teinte 100 100 99
+ambiance poussiere
+au_chargement mt_refuge_ev
+si mt_fini au_chargement mt_veillee_ev
+entree pied 16 20 haut
+sortie 15 21 mtl_pied refuge
+sortie 16 21 mtl_pied refuge
+entree atelier 1 11 droite
+sortie 0 10 mtl_atelier refuge
+sortie 0 11 mtl_atelier refuge
+entree soupe 30 11 gauche
+sortie 31 10 mtl_soupe refuge
+sortie 31 11 mtl_soupe refuge
+entree sentier 16 1 bas
+sortie 15 0 mtl_sentier refuge
+sortie 16 0 mtl_sentier refuge
+si mt_lampes tuile 15 1 =
+si mt_lampes tuile 15 2 =
+si mt_lampes tuile 16 1 =
+si mt_lampes tuile 16 2 =
+si_pas mt_fini pnj neve P_ANCIENNE 12 11 droite parler mt_neve
+si_pas mt_fini pnj nino P_ENFANT 20 9 gauche parler mt_nino
+si mt_fini pnj tobin3 P_HOMME 12 9 droite parler mt_v_tobin
+si mt_fini pnj galine2 P_ANCIENNE 19 8 gauche parler mt_v_galine
+si mt_fini pnj nino2 P_ENFANT 21 12 gauche parler mt_v_nino
+si mt_fini pnj tampon2 P_HOMME 11 13 droite parler mt_v_tampon
+si mt_fini pnj neve2 P_ANCIENNE 17 7 bas parler mt_v_neve
+entree matin 17 11 haut
+examiner 24 11 mt_remonter_ev
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~~
+~~~~~~~~Aa,,,,,::,,~~~~~~~~~~~~~
+~~~~~~~,,,,,,,,::,,,,,~~~~~~~~~~
+~~~~~~~~~~l,I::,a,,,I,~~~~~~~~~~
+~~~~~~~~I,,,,:,,,,,,,,~f,,~~~~~~
+~~~~~~~,,,,,,:,,,,,,,,,,I,~~~~~~
+~~~~~~~~f,n,,:n,,,,,,,.,,,,~~~~~
+~~,~~~~~,,,,,:,,,,,,,,,,,,,,,~~~
+,,,~~~~~~,,,,:,,,,,,,,,,,,,.,==,
+,:,~~~~~~,l,,:::::,,,,,,Z,.::==,
+~:::~~~~~,,,,:,,,,,,,,,,,,,:,~~~
+~~,::::::::::::,,,S,,,,,,,::,~~~
+~~,,,.,,,,,,,,:,,,,,,,,r,I:~~~~~
+~~,,,,,I,,,,,,::,,,,,.:::::~~~~~
+~~,n,n,,,n,,I,,::,,,,I:~~~~~~~~~
+~~~~~~,,,,,,,,,r:::::::~~~~~~~~~
+~~~~~~,,,,,,,,,,:,,,,~~~~~~~~~~~
+~~~~~~,n,n,n,~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

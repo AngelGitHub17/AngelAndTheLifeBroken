@@ -12663,6 +12663,11 @@ sauvegarder
 
 == ja_porte_suivante_ev
 dialogue ja_porte_suivante
+choix jamt 1 On y va|Pas encore
+arreter_si_pas choix_jamt
+sauvegarder
+flash
+aller mtl_pied ecole
 
 == ja_jasc_ev
 flash
@@ -12696,3 +12701,399 @@ tuile 15 1 m
 tuile 15 2 m
 dialogue ja_jasc2_ok
 # === fin du monde 54 (généré) ===
+
+# === Monde 55 : Chapitre 5, la Montagne des Lampes (généré par outils/construire_mtl.py) ===
+== mt_refuge_ev
+si_pas vu_mt_refuge
+attendre 10
+dialogue mt_refuge
+drapeau vu_mt_refuge
+
+== mt_atelier__ev
+si_pas vu_mt_atelier_
+attendre 10
+dialogue mt_atelier_
+drapeau vu_mt_atelier_
+
+== mt_soupe_ev
+si_pas vu_mt_soupe
+attendre 10
+dialogue mt_soupe
+drapeau vu_mt_soupe
+
+== mt_sentier_ev
+si_pas vu_mt_sentier
+attendre 10
+dialogue mt_sentier
+drapeau vu_mt_sentier
+
+== mt_soeurs_1_ev
+si_pas vu_mt_soeurs_1
+attendre 10
+dialogue mt_soeurs_1
+drapeau vu_mt_soeurs_1
+
+== mt_cairns_ev
+si_pas vu_mt_cairns
+attendre 10
+dialogue mt_cairns
+drapeau vu_mt_cairns
+
+== mt_cabane_ev
+si_pas vu_mt_cabane
+attendre 10
+dialogue mt_cabane
+drapeau vu_mt_cabane
+
+== mt_inspecteur_ev
+si_pas vu_mt_inspecteur
+attendre 10
+dialogue mt_inspecteur
+drapeau vu_mt_inspecteur
+
+== mt_corniche_ev
+si_pas vu_mt_corniche
+attendre 10
+dialogue mt_corniche
+drapeau vu_mt_corniche
+
+== mt_tunnel_ev
+si_pas vu_mt_tunnel
+attendre 10
+dialogue mt_tunnel
+drapeau vu_mt_tunnel
+
+== mt_croisee_ev
+si_pas vu_mt_croisee
+attendre 10
+dialogue mt_croisee
+drapeau vu_mt_croisee
+
+== mt_etais_ev
+si_pas vu_mt_etais
+attendre 10
+dialogue mt_etais
+drapeau vu_mt_etais
+
+== mt_casques_ev
+si_pas vu_mt_casques
+attendre 10
+dialogue mt_casques
+drapeau vu_mt_casques
+
+== mt_glaces_ev
+si_pas vu_mt_glaces
+attendre 10
+dialogue mt_glaces
+drapeau vu_mt_glaces
+
+== mt_puits_ev
+si_pas vu_mt_puits
+attendre 10
+dialogue mt_puits
+drapeau vu_mt_puits
+
+== mt_crochet_ev
+si_pas vu_mt_crochet
+attendre 10
+dialogue mt_crochet
+drapeau vu_mt_crochet
+
+== mt_plafond_ev
+si_pas vu_mt_plafond
+attendre 10
+dialogue mt_plafond
+drapeau vu_mt_plafond
+
+== mt_salle_eboulis_ev
+si_pas vu_mt_salle_eboulis
+attendre 10
+dialogue mt_salle_eboulis
+drapeau vu_mt_salle_eboulis
+
+== mt_longue_ev
+si_pas vu_mt_longue
+attendre 10
+dialogue mt_longue
+drapeau vu_mt_longue
+
+== mt_main_avant_ev
+si_pas vu_mt_main_avant
+attendre 10
+dialogue mt_main_avant
+drapeau vu_mt_main_avant
+
+== mt_jour_ev
+si_pas vu_mt_jour
+attendre 10
+dialogue mt_jour
+drapeau vu_mt_jour
+
+== mt_montee_ev
+si_pas vu_mt_montee
+attendre 10
+dialogue mt_montee
+drapeau vu_mt_montee
+
+== mt_perce_ev
+si_pas vu_mt_perce
+attendre 10
+dialogue mt_perce
+drapeau vu_mt_perce
+
+== mt_couronne_ev
+si_pas vu_mt_couronne
+attendre 10
+dialogue mt_couronne
+drapeau vu_mt_couronne
+
+== mt_porte_ev
+si_pas vu_mt_porte
+attendre 10
+dialogue mt_porte
+drapeau vu_mt_porte
+
+== mt_arrivee_ev
+si_pas mt_arrivee_vue
+attendre 20
+cinematique mtl_vue
+dialogue mt_arrivee
+fin_cinematique
+dialogue mt_arrivee_2
+drapeau mt_arrivee_vue
+sauvegarder
+
+== mt_retour_ev
+dialogue mt_retour
+choix mtret 1 Retourner à l'école|Rester
+arreter_si_pas choix_mtret
+flash
+aller jad_cour_present montagne
+
+== mt_lampes_ev
+dialogue_selon mt_lampes mt_tobin_deja mt_tobin_atelier
+arreter_si mt_lampes
+drapeau mt_lampes
+objet Lampes des veilleurs
+sauvegarder
+
+== mt_soeurs1_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue mt_soeurs_ok_1
+sauvegarder
+
+== mt_soeurs2_ev
+flash
+tuile 1 8 m
+tuile 2 8 m
+tuile 1 9 m
+tuile 2 9 m
+tuile 26 8 m
+tuile 25 8 m
+tuile 26 9 m
+tuile 25 9 m
+dialogue mt_soeurs_ok_2
+sauvegarder
+
+== mt_soeurs3_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue mt_soeurs_ok_3
+sauvegarder
+
+== mt_soeurs4_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue mt_soeurs_ok_4
+sauvegarder
+
+== mt_bois_ev
+dialogue_selon mt_bois mt_bois_deja mt_bois
+arreter_si mt_bois
+drapeau mt_bois
+objet Relevé de Noam
+sauvegarder
+
+== mt_barre_rapport_ev
+dialogue_selon mt_rapport mt_rapport_deja mt_rapport_vide
+arreter_si mt_rapport
+dialogue_selon mt_bois mt_rapport_1 mt_rapport_0
+arreter_si_pas mt_bois
+temoignage rapport 2 1
+arreter_si_pas temoin_rapport
+drapeau mt_rapport
+flash
+dialogue mt_rapport_fin
+objet Rapport corrigé
+sauvegarder
+
+== mt_barre_tobin_ev
+dialogue mt_tobin_avant
+temoignage lampiste 2 1
+arreter_si_pas temoin_lampiste
+drapeau mt_tobin
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue mt_tobin_fin
+objet Déposition de Tobin
+sauvegarder
+
+== mt_apres_eboulis
+drapeau mt_eboulis_vaincu
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue mt_eboulis_vaincu
+sauvegarder
+
+== mt_rochers_ev
+si_pas mt_leo_touche
+attendre 30
+dialogue mt_rochers
+secousse 20
+dialogue mt_main_1
+flash
+cinematique mtl_flamme
+dialogue mt_flamme_cine
+fin_cinematique
+groupe_retirer P_LEO
+dialogue mt_main_2
+drapeau mt_leo_touche
+drapeau leo_faible
+sauvegarder
+flash
+aller mtl_tenu porte
+
+== mt_tenu_ev
+si mt_leo_touche
+si_pas mt_flamme
+attendre 20
+dialogue mt_tenu
+dialogue mt_depart_elina
+groupe_garder
+chef P_ELINA
+groupe_vider
+sauvegarder
+flash
+aller mtl_noir tenu
+
+== mt_noir_ev
+si_pas vu_mt_noir
+attendre 20
+dialogue mt_noir
+drapeau vu_mt_noir
+sauvegarder
+
+== mt_flamme_ev
+arreter_si mt_flamme
+dialogue mt_flamme
+flash
+drapeau mt_flamme
+sauvegarder
+aller mtl_tenu porte
+
+== mt_coeur_ev
+attendre 20
+dialogue mt_retour_elina
+cinematique mtl_coeur
+dialogue mt_coeur_cine
+coeur leo
+flash
+attendre 30
+dialogue mt_coeur_fin
+fin_cinematique
+drapeau elina_guerie
+groupe_rendre
+groupe_ajouter P_LEO
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+sauvegarder
+
+== mt_apres_main
+drapeau mt_main
+secousse 30
+dialogue mt_main_vaincue
+objet Fil du pacte
+sauvegarder
+flash
+aller mtl_jour dehors
+
+== mt_sommet_ev
+si_pas mt_fini
+attendre 20
+cinematique mtl_sommet
+dialogue mt_sommet_cine
+fin_cinematique
+dialogue mt_sommet
+drapeau mt_fini
+sauvegarder
+
+== mt_descendre_ev
+choix mtdes 1 Redescendre au Refuge|Rester
+arreter_si_pas choix_mtdes
+flash
+aller mtl_refuge matin
+
+== mt_remonter_ev
+dialogue_selon mt_fini mt_remonter mt_pierre
+arreter_si_pas mt_fini
+flash
+aller mtl_sommet couronne
+
+== mt_veillee_ev
+si_pas vu_mt_veillee
+attendre 10
+dialogue mt_veillee
+drapeau vu_mt_veillee
+
+== mt_porte_suivante_ev
+dialogue mt_porte_suivante
+
+== mt_mteg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue mt_mteg_ok
+
+== mt_mtbr_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue mt_mtbr_ok
+
+== mt_mtom_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue mt_mtom_ok
+
+== mt_mtsr_ev
+flash
+tuile 13 1 :
+tuile 13 2 :
+tuile 14 1 :
+tuile 14 2 :
+dialogue mt_mtsr_ok
+# === fin du monde 55 (généré) ===

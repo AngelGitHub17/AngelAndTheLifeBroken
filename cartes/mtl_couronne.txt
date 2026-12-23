@@ -1,0 +1,43 @@
+# Chapitre 5 — Monde 6 — La Grande Couronne : 28. La Grande Couronne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Grande Couronne ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Montagne des Lampes — La Grande Couronne
+theme lampes
+teinte 98 100 98
+ambiance poussiere
+au_chargement mt_couronne_ev
+entree perce_neige 14 18 haut
+sortie 13 19 mtl_perce_neige couronne
+sortie 14 19 mtl_perce_neige couronne
+entree sommet 14 1 bas
+sortie 13 0 mtl_sommet couronne
+sortie 14 0 mtl_sommet couronne
+si lampes_mt4 tuile 13 1 m
+si lampes_mt4 tuile 13 2 m
+si lampes_mt4 tuile 14 1 m
+si lampes_mt4 tuile 14 2 m
+lampes mt4 mt_soeurs4_ev
+pnj rosalie3 P_HABITANTE 9 17 droite parler mt_rosalie_2
+
+== grille
+#############mm#############
+#############mm#############
+#####mmmmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummummummummummmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummommommummummmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummummommommommmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmmmm#####
+#############mm#############
+#############mm#############

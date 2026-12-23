@@ -1,0 +1,31 @@
+# Chapitre 5 — Monde 6 — La Chapelle des casques : 14. La Chapelle des casques
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Chapelle des casques ; 12 ; 15
+# sculptée (outils/sculpter.py) : escalier ; spirale, éboulis
+lieu: Montagne des Lampes — La Chapelle des casques
+theme lampes
+teinte 92 97 100
+ambiance poussiere
+au_chargement mt_casques_ev
+entree croisee 1 8 droite
+sortie 0 7 mtl_croisee casques
+sortie 0 8 mtl_croisee casques
+panneau 12 6 mt_lunettes
+
+== grille
+########################
+#mmmmmm#################
+#mmmmmm#################
+#mmmmmlama##############
+#mmammmmmm##############
+###mmammmmammm##########
+###mmmammmmmnm##########
+mmmmammmmammmmmmm#######
+mmmmmmlmmmmmrmmmmm######
+#######mmmmmmmrmSmmmm###
+##########ammmmmmmmmm###
+##############mmrmmmmmm#
+##############mmmmrmmmm#
+#################mrrmmm#
+#################mmmmmm#
+########################

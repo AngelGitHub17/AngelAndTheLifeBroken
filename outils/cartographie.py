@@ -53,9 +53,9 @@ FIXES = {"Y": "ESCALIER", "L": "LIT_HAUT", "l": "LIT_BAS", "T": "TABLE", "n": "C
          "c": "COFFRE"}
 
 
-SUR_DALLE = {'JA_' + n for n in 'FLEURS ARBRE BUISSON MALLE LAMPE LIVRES ARMURE COFFRE TABLE LIT TABLEAU PANNEAU RACINE'.split()} | {'SG_' + n for n in 'FLEURS ARBRE OREILLERS LAINE VEILLEUSE CONTES PARAVENT JOUETS TABLE LIT REVEIL VIOLET PANNEAU'.split()} | {'QO_' + n for n in 'FLEURS ARBRE BUISSON JARRE LAMPE LINGE PARASOL CAISSE TABLE BANC CADRAN VIOLET PANNEAU'.split()} | {'AM_' + n for n in 'FLEURS ARBRE BUISSON STATUE LAMPE REGISTRES COLONNE CAISSE TABLE LIT LUTRIN VIOLET PANNEAU'.split()} | {'BA_' + n for n in 'FLEURS ARBRE BUISSON BUSTE LAMPE DOSSIERS COLONNE CAISSE TABLE BANC BARRE VIOLET PANNEAU'.split()} | {'FG_' + n for n in 'ETINCELLES CREUSET BARRE ROCHE LAMPE ENCLUME RATELIER CAISSE TABLE LIT FOYER VIOLET PANNEAU'.split()} | {'CI_' + n for n in 'FLEURS ARBRE POUSSE ROCHE LAMPE LUNETTE SPHERE CAISSE TABLE COUSSIN PUPITRE VIOLET PANNEAU'.split()} | {'LM_' + n for n in 'COQUELICOT EPEES EPEE ROCHE FEU CAISSE TABLE BOUCLIER ETENDARD CHOUX STELE VIOLET PANNEAU'.split()} | {'RO_' + n for n in 'PETALES ROSIER BUIS STATUE LAMPE LIT TABLE MANNEQUIN ARMURE TAPISSERIE GRAND_ROSIER VIOLET PANNEAU'.split()} | {'EC_' + n for n in 'FLEURS ORGUE BUISSON ROCHE LAMPE GONG PUPITRE DIAPASON COLONNE TAMBOUR CLOCHETTES CORNE VIOLET PANNEAU'.split()} | {'BB_' + n for n in 'FOUGERE BAMBOU POUSSE ROCHE LAMPION FOYER TABLE STELE POTEAU JARRE CARILLON VIOLET PANNEAU LANTERNE LANTERNE_ON PARAVENT'.split()} | {'MI_CRISTAL', 'MI_ROCHE', 'MI_TONNEAU', 'MI_LAMPE', 'MI_GRANDE_LAMPE', 'MI_GRANDE_LAMPE_ON', 'MI_ETAI', 'MI_MINERAI', 'MI_WAGONNET', 'MI_CHAMPI', 'MI_CANARI', 'MI_ETABLI', 'MI_PANNEAU', 'MI_VIOLET', 'BI_PILE', 'BI_PETITE_PILE', 'BI_GLOBE', 'BI_LAMPE', 'BI_ECHELLE', 'BI_PUPITRE', 'BI_BUREAU', 'BI_BUSTE', 'BI_COLONNE', 'BI_VITRINE', 'BI_FAUTEUIL', 'BI_PANNEAU', 'BI_LIVRE', 'BI_VIOLET', 'MQ_MALLE', 'MQ_LAMPION', 'MQ_STATUE', 'MQ_COLONNE', 'MQ_MIROIR', 'MQ_MANNEQUIN', 'MQ_SOCLE', 'MQ_ETAL', 'MQ_AFFICHE', 'Z_MEULE', 'Z_LANTERNE', 'Z_SOCLE', 'Z_ETAL', 'Z_CHARRETTE', 'Z_COURGE', 'Z_EPOUVANTAIL', 'Z_STELE', 'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
+SUR_DALLE = {'MT_' + n for n in 'FLEURS SAPIN CAIRN ROCHE LAMPE CROCHETS GLACE CAISSE TABLE LIT STELE VIOLET PANNEAU ETEINTE ALLUMEE'.split()} | {'JA_' + n for n in 'FLEURS ARBRE BUISSON MALLE LAMPE LIVRES ARMURE COFFRE TABLE LIT TABLEAU PANNEAU RACINE'.split()} | {'SG_' + n for n in 'FLEURS ARBRE OREILLERS LAINE VEILLEUSE CONTES PARAVENT JOUETS TABLE LIT REVEIL VIOLET PANNEAU'.split()} | {'QO_' + n for n in 'FLEURS ARBRE BUISSON JARRE LAMPE LINGE PARASOL CAISSE TABLE BANC CADRAN VIOLET PANNEAU'.split()} | {'AM_' + n for n in 'FLEURS ARBRE BUISSON STATUE LAMPE REGISTRES COLONNE CAISSE TABLE LIT LUTRIN VIOLET PANNEAU'.split()} | {'BA_' + n for n in 'FLEURS ARBRE BUISSON BUSTE LAMPE DOSSIERS COLONNE CAISSE TABLE BANC BARRE VIOLET PANNEAU'.split()} | {'FG_' + n for n in 'ETINCELLES CREUSET BARRE ROCHE LAMPE ENCLUME RATELIER CAISSE TABLE LIT FOYER VIOLET PANNEAU'.split()} | {'CI_' + n for n in 'FLEURS ARBRE POUSSE ROCHE LAMPE LUNETTE SPHERE CAISSE TABLE COUSSIN PUPITRE VIOLET PANNEAU'.split()} | {'LM_' + n for n in 'COQUELICOT EPEES EPEE ROCHE FEU CAISSE TABLE BOUCLIER ETENDARD CHOUX STELE VIOLET PANNEAU'.split()} | {'RO_' + n for n in 'PETALES ROSIER BUIS STATUE LAMPE LIT TABLE MANNEQUIN ARMURE TAPISSERIE GRAND_ROSIER VIOLET PANNEAU'.split()} | {'EC_' + n for n in 'FLEURS ORGUE BUISSON ROCHE LAMPE GONG PUPITRE DIAPASON COLONNE TAMBOUR CLOCHETTES CORNE VIOLET PANNEAU'.split()} | {'BB_' + n for n in 'FOUGERE BAMBOU POUSSE ROCHE LAMPION FOYER TABLE STELE POTEAU JARRE CARILLON VIOLET PANNEAU LANTERNE LANTERNE_ON PARAVENT'.split()} | {'MI_CRISTAL', 'MI_ROCHE', 'MI_TONNEAU', 'MI_LAMPE', 'MI_GRANDE_LAMPE', 'MI_GRANDE_LAMPE_ON', 'MI_ETAI', 'MI_MINERAI', 'MI_WAGONNET', 'MI_CHAMPI', 'MI_CANARI', 'MI_ETABLI', 'MI_PANNEAU', 'MI_VIOLET', 'BI_PILE', 'BI_PETITE_PILE', 'BI_GLOBE', 'BI_LAMPE', 'BI_ECHELLE', 'BI_PUPITRE', 'BI_BUREAU', 'BI_BUSTE', 'BI_COLONNE', 'BI_VITRINE', 'BI_FAUTEUIL', 'BI_PANNEAU', 'BI_LIVRE', 'BI_VIOLET', 'MQ_MALLE', 'MQ_LAMPION', 'MQ_STATUE', 'MQ_COLONNE', 'MQ_MIROIR', 'MQ_MANNEQUIN', 'MQ_SOCLE', 'MQ_ETAL', 'MQ_AFFICHE', 'Z_MEULE', 'Z_LANTERNE', 'Z_SOCLE', 'Z_ETAL', 'Z_CHARRETTE', 'Z_COURGE', 'Z_EPOUVANTAIL', 'Z_STELE', 'D_GIROUETTE', 'H_LAMPADAIRE', 'I_COLONNE', 'Q_STATUE', 'D_TOTEM', 'W_LANTERNE', 'D_CERF_VOLANT', 'L_CHAMPI', 'D_SOCLE', 'H_PENDULE', 'Q_MEDUSE', 'D_CHARIOT', 'H_STATUE', 'W_GLACON', 'L_TOTEM', 'W_STATUE', 'I_TORCHE', 'D_ROCHER', 'L_LANTERNE', 'D_FANION', 'D_ETAL', 'H_ENGRENAGE', 'I_STATUE', 'Q_CORAIL', 'D_OS'}
 PONTS_BASES = {"PONT_H": ("PONT_H", "PONT_V", "PONT_LH", "PONT_LV")}
-for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT", "Z_PONT", "MQ_PONT", "BI_PONT", "MI_PONT", "BB_PONT", "EC_PONT", "RO_PONT", "LM_PONT", "CI_PONT", "FG_PONT", "BA_PONT", "AM_PONT", "QO_PONT", "SG_PONT", "JA_PONT"):
+for _b in ("K_PONT_NUAGE", "J_PASSAGE", "X_PASSAGE", "G_PONT", "U_PONT", "Q_PONT", "W_PONT", "H_PASSERELLE", "L_PONT", "I_PONT", "D_PONT", "P_PONT", "Z_PONT", "MQ_PONT", "BI_PONT", "MI_PONT", "BB_PONT", "EC_PONT", "RO_PONT", "LM_PONT", "CI_PONT", "FG_PONT", "BA_PONT", "AM_PONT", "QO_PONT", "SG_PONT", "JA_PONT", "MT_PONT"):
     PONTS_BASES[_b] = (_b, _b + "_V", _b + "_LH", _b + "_LV")
 
 
@@ -88,7 +88,7 @@ def pont_forme(g, x, y):
 
 # v0.42 : coins arrondis (mêmes règles que bloc_a() dans source/exploration.c)
 ARRONDIS = {"archipel": ("K", 0), "verre": ("J", 0), "etoiles": ("X", 1), "geant": ("G", 1), "seuil": ("U", 1), "abysses": ("Q", 1),
-            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1), "moisson": ("Z", 1), "masques": ("MQ", 1), "livres": ("BI", 1), "mine": ("MI", 1), "bambou": ("BB", 1), "echo": ("EC", 1), "ronce": ("RO", 1), "lame": ("LM", 1), "ciel": ("CI", 1), "forge": ("FG", 1), "balance": ("BA", 1), "ames": ("AM", 1), "midi": ("QO", 1), "songe": ("SG", 1), "jadis": ("JA", 1)}
+            "glace": ("W", 1), "rouages": ("H", 1), "lucioles": ("L", 1), "jungle": ("I", 1), "canyon": ("D", 1), "geole": ("P", 1), "moisson": ("Z", 1), "masques": ("MQ", 1), "livres": ("BI", 1), "mine": ("MI", 1), "bambou": ("BB", 1), "echo": ("EC", 1), "ronce": ("RO", 1), "lame": ("LM", 1), "ciel": ("CI", 1), "forge": ("FG", 1), "balance": ("BA", 1), "ames": ("AM", 1), "midi": ("QO", 1), "songe": ("SG", 1), "jadis": ("JA", 1), "lampes": ("MT", 1)}
 
 
 def arrondi(g, theme, x, y):
@@ -123,6 +123,13 @@ def _bloc_a(g, theme, x, y):
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
     nuit = theme == "cendrelune"
+    if theme == "lampes":                         # v0.59 : la Montagne des Lampes
+        B_ = {".": "FLEURS", "f": "FLEURS", ":": "CHEMIN", "=": "PONT", "m": "DALLE", "A": "SAPIN", "a": "CAIRN", "r": "ROCHE", "l": "LAMPE", "n": "CROCHETS", "G": "GLACE", "{": "CAISSE", "}": "TABLE",
+              "W": "LIT", "Z": "STELE", "v": "VIOLET", "<": "PANNEAU", "I": "MAISON", "u": "ETEINTE", "o": "ALLUMEE"}
+        if c in B_: return "MT_" + B_[c]
+        if c == "~": return "MT_BORD" if (y > 0 and dessus not in "~=") else ("MT_VIDE_1" if not variante(x, y, 7) else "MT_VIDE_2")
+        if c == ",": return "MT_SOL_1" if variante(x, y, 3) else "MT_SOL_2"
+        if c == "#": return "MT_MUR_DESSUS" if dessous == "#" else "MT_MUR_2" if x % 6 == 2 else "MT_MUR_3" if x % 6 == 5 else "MT_MUR_1"
     if theme == "jadis":                          # v0.58 : l'École de Magie, autrefois
         B_ = {".": "FLEURS", "f": "FLEURS", ":": "CHEMIN", "=": "PONT", "m": "DALLE", "A": "ARBRE", "a": "BUISSON", "r": "MALLE", "l": "LAMPE", "n": "LIVRES", "G": "ARMURE", "{": "COFFRE", "}": "TABLE",
               "W": "LIT", "Z": "TABLEAU", "v": "VIOLET", "<": "PANNEAU", "I": "MAISON", "*": "RACINE", "?": "VEILLE", "1": "PLAQUE_1", "2": "PLAQUE_2", "3": "PLAQUE_3", "(": "PORTE_1", ")": "PORTE_2", ";": "PORTE_3", "E": "ZONE_1", "N": "ZONE_2", "R": "ZONE_3"}
@@ -626,7 +633,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -766,6 +773,7 @@ def main():
                   "ame": "Chapitre 5 — Monde 2 : la Prison des âmes (30 cartes)",
                   "omb": "Chapitre 5 — Monde 3 : le Quartier des Ombres volées (30 cartes)",
                   "sng": "Chapitre 5 — Monde 4 : la Maison des Songes (30 cartes)",
+                  "mtl": "Chapitre 5 — Monde 6 : la Montagne des Lampes (30 cartes)",
                   "jad": "Chapitre 5 — Monde 5 : l'École de Magie, aujourd'hui et autrefois (60 cartes)"}.get(prefixe, prefixe)
     titre_long = titre_plan + " — cartographie (PROPOSITION à valider)"
     taille = getattr(p_grand, "size", 0)

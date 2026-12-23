@@ -22,7 +22,7 @@
 |---|---|
 | Seth, Nox, Xavier | Angel est parti « voir le monde ». Rien d'autre. |
 | Côme | Il a noté qu'Angel dormait mal et marchait la nuit. |
-| Le groupe d'aujourd'hui | Ce qui est dans le carnet, jusqu'à la page 113. Angel répond : « Pas ce soir. » |
+| Le groupe d'aujourd'hui | Le carnet, jusqu'à la page 113. Puis Angel leur dit tout, pour Vitae (décision de DidiKaria, v0.59). |
 | Le joueur | Tout, Vitae compris. |
 
 ## Vitae (allure, voix et pouvoirs : PROPOSITION, « Fait ce que tu veux »)

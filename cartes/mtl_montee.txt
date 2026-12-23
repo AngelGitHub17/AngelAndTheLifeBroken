@@ -1,0 +1,44 @@
+# Chapitre 5 — Monde 6 — La Montée : 26. La Montée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_mtl.py.
+# piece: La Montée ; 14 ; 19
+# sculptée (outils/sculpter.py) : fer ; jardin, quinconce
+lieu: Montagne des Lampes — La Montée
+theme lampes
+teinte 94 100 97
+ambiance poussiere
+au_chargement mt_montee_ev
+entree jour 14 18 haut
+sortie 13 19 mtl_jour montee
+sortie 14 19 mtl_jour montee
+entree perce_neige 14 1 bas
+sortie 13 0 mtl_perce_neige montee
+sortie 14 0 mtl_perce_neige montee
+si source_mtsr tuile 13 1 :
+si source_mtsr tuile 13 2 :
+si source_mtsr tuile 14 1 :
+si source_mtsr tuile 14 2 :
+source mtsr 14 7 mt_mtsr_ev mt_mtsr_fini
+panneau 9 11 mt_anselme_2
+rencontre 20 12 mt_neiges
+
+== grille
+#############,,#############
+#,a,,,aa,,a######,,,,,,,,,##
+#,,,,,,,,,,######,r,a,r,a,##
+#,afa,a,afaf,::##,,,,,,,,,##
+#,faf,,,faf,,::,,,a,r,a,r,##
+#,,,,,,,,,,,,a,,,,,,,,,,,,##
+#,,,,,n,,,aa,,,,##r,a,r,a,##
+##,,,,,,,####,G,###,,,,,,,##
+##faf,a,f####,,,###,,.,,,,a#
+##afa,,,a##########,,,.,,,a#
+##,,,,.,,,,########,,,,,,,,#
+##.,,,,,,<:########,,,,,,.,#
+##..,f,,:::########,,,,,,,,#
+##,,,,,,:##########,,,,,,,,#
+##.,,,,,:###########,,,,,,##
+#A.,,,,,:###########,,,,,,##
+#a,r,,,a:###########,.,,,,##
+#A,,,,,,:##,,,,,,###,,,,,,##
+##r,Aa,A::::::::,,,,,,,,,,,#
+#############,,#############
