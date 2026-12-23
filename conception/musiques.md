@@ -1,8 +1,9 @@
-# Musiques et bruitages (v0.54)
+# Musiques et bruitages (v0.55)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 38 musiques
+## 39 musiques
+- **Prison des âmes** (v0.55) : un célesta compte les pas, et un violoncelle répond de l'autre côté du mur.
 - **Cité des Balances** (v0.54) : une petite marche très sérieuse, qui boite un peu, comme la ville.
 - **Les procès** (v0.54) : ça monte, ça insiste, et ça attend la réponse.
 - **Karia** (v0.53) : un club de jazz, à trois heures du matin (il aime le jazz, d'après sa fiche).

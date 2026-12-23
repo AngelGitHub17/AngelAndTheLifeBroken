@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 2 — Le Couloir muet : 26. Le Couloir muet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Couloir muet ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; alignements, étoile
+lieu: Prison des âmes — Le Couloir muet
+theme ames
+teinte 95 93 100
+ambiance poussiere
+au_chargement pa_muet_ev
+entree ronde_3 13 16 haut
+sortie 12 17 ame_ronde_3 couloir_muet
+sortie 13 17 ame_ronde_3 couloir_muet
+entree cellule_nox 13 1 bas
+sortie 12 0 ame_cellule_nox couloir_muet
+sortie 13 0 ame_cellule_nox couloir_muet
+si ombre_paom tuile 12 1 m
+si ombre_paom tuile 12 2 m
+si ombre_paom tuile 13 1 m
+si ombre_paom tuile 13 2 m
+ombre paom 13 7 pa_paom_ev pa_paom_fini
+panneau 9 9 pa_silence
+rencontre 18 11 pa_mix
+
+== grille
+############mm############
+#mAAmAmlml######mmmllmmmA#
+#mmmmmmmmm######mmmlmmmmm#
+#mmm#####mmmmmmmmm####mmm#
+#mmm####mmmmmmmmmm####mmm#
+#mmm###mmmmmmmmmmmm###mmm#
+#mmGmGmGmGmGmmmmmmmmrAmmm#
+#mmmmmmmmmmmmvmmmmSmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmlm#
+#mmGmGmGmGmGmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmlmmmmGmmmm#
+#mmm###mmmmmmmmmmmmm##mmm#
+#mmm####mmmmmmmmmm####mmm#
+#mmm####mmmmmmmmml####lmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmm##mmmmmmmmmmmmm#
+############mm############

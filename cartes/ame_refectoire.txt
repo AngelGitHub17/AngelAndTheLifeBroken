@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 2 — Le Réfectoire : 7. Le Réfectoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Réfectoire ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; bassin, éboulis
+lieu: Prison des âmes — Le Réfectoire
+theme ames
+teinte 96 100 100
+ambiance poussiere
+au_chargement pa_refectoire_ev
+entree bourg 14 16 haut
+sortie 13 17 ame_bourg refectoire
+sortie 14 17 ame_bourg refectoire
+pnj marmite P_HOMME 14 6 bas parler pa_marmite
+panneau 9 8 pa_gamelle
+coffre pa_c_refectoire 21 12 pa_coffre Pain de la veille
+
+== grille
+############################
+########mmmmmmmmmmmm########
+########mlmmm###mmm#########
+###########mmm}}mmm{m#######
+#######m}}mmmmmmmmmmmm######
+##m####mmmmmmmmmmmm}{m######
+#}mmm###mmmm{mmmmmmmmmmmmml#
+#mmmm###mmmmmmmmmmmmmm}mmmm#
+#mmmmmmmm}m}mmmmmmmmmmmmm{m#
+#mm}mmmmmmmmm#mmmmmmmmmm{m##
+###mmrm{}m#####mmm}mmm}mm###
+###mrmmmmm####mm}}mmmmmmm###
+#mAmmrrmmm####m}mmmmmcmmmmm#
+######mmrmm###mmmmmmmmm#####
+#######mmmmmmmmmmmm}mm}#####
+########l#}mmmmmmmmmmmm#####
+########m####mmmmmmm}m######
+#############mm#############

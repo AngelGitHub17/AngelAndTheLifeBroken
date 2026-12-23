@@ -1,0 +1,52 @@
+# Chapitre 5 — Monde 2 — La Galerie des barrières : 10. La Galerie des barrières
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Galerie des barrières ; 15 ; 19
+# sculptée (outils/sculpter.py) : escalier ; cercle de pierres, verger
+lieu: Prison des âmes — La Galerie des barrières
+theme ames
+teinte 98 100 100
+ambiance poussiere
+au_chargement pa_galerie_ev
+entree guichet 15 18 haut
+sortie 14 19 ame_guichet galerie
+sortie 15 19 ame_guichet galerie
+entree petites_peines 1 10 droite
+sortie 0 9 ame_petites_peines galerie
+sortie 0 10 ame_petites_peines galerie
+entree bibliotheque 28 10 gauche
+sortie 29 9 ame_bibliotheque galerie
+sortie 29 10 ame_bibliotheque galerie
+entree puits 15 1 bas
+sortie 14 0 ame_puits galerie
+sortie 15 0 ame_puits galerie
+si pa_lanterne tuile 14 1 m
+si pa_lanterne tuile 14 2 m
+si pa_lanterne tuile 15 1 m
+si pa_lanterne tuile 15 2 m
+panneau 10 7 pa_barriere
+epoques galerie
+pnj ec_garde P_GARDIEN 18 7 bas parler pa_ec_garde
+pnj ec_garde2 P_GARDIEN 9 12 droite parler pa_ec_garde2
+rencontre 21 14 pa_lampes
+
+== grille
+##############mm##############
+######################mmmmmmm#
+############mm##mm####mmmmmmm#
+############mmmmmmmmmmmmmmmmm#
+############mmmmmmmmmmmmmmmlm#
+################AmmAmmAmmAmmr#
+#########mmm#mmmmmmmmmmmmm####
+#########mGm#mmmAmmmmmAmmA####
+#########mmmmmmmmmmmmmmmmmm###
+mmm#####mrrrrrmmAmmAmmAmmAmmmm
+mmm#####rrmmmrrmmmmmmmmmmmmmmm
+#mmmmmmmmmmmmmrmmmmmSmmAmlmmm#
+#mmmmAmrmmmGmmmrmlmmmmm####mm#
+#mmmrmmmmmmmmmrmm##mmmm#######
+#mmmmmmmmmmmmrrml###mmm#######
+#mmmmmmmmmmmrrmmm###mmm#######
+#mmmmmmmmmmmmmmmm#############
+#mmmmmmmmmmmmmmmmm############
+#mllAmmmmmmm##mm##############
+##############mm##############

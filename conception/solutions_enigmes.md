@@ -485,3 +485,14 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Le poids volé** : phrase 4 (« d'une seule main ») + « Plaque du socle ».
 - **Haute Chambre** : il faut d'abord prendre les robes au Vestiaire (ouest de la Salle des Pas perdus).
 - **Dame Solange, 1** : phrase 2 (le grand miroir) + « Facture du miroitier ». **Dame Solange, 2** : phrase 4 (« Je n'ai rien oublié ») + « Lettres sans réponse ».
+
+## Chapitre 5 — La Prison des âmes (v0.55)
+- **La directrice** : phrase 3 (« Personne n'est jamais sorti ») + « Ordre de libération ».
+- **La lanterne** : Quartier des petites peines, puis Atelier des lampes. Réponse : six.
+- **Les rondes**, pièce par pièce, depuis l'entrée du sud (LANTERNE : changer d'époque) :
+  - Ronde 1 : est, est, LANTERNE, nord, nord, LANTERNE, ouest, sud, ouest, ouest, nord, LANTERNE, est
+  - Ronde 2 : nord, est, LANTERNE, sud, est, LANTERNE, nord, LANTERNE, nord, LANTERNE, ouest, ouest
+  - Ronde 3 : LANTERNE, est, nord, LANTERNE, ouest, LANTERNE, ouest, LANTERNE, nord, LANTERNE, est
+- **Le gardien** : il faut d'abord le Dessin de Clavette (Bourg des gardiens). Phrase 3 (la clé et la serrure) + « Plan de la cellule ».
+- **Le Vestibule** : allumer la lanterne et parler à Xavier.
+- **La voix dans la cellule** : il faut les Pages arrachées (Bibliothèque des peines, au nord, avec la lanterne). Phrase 3 (la fenêtre) + « Règlement ».

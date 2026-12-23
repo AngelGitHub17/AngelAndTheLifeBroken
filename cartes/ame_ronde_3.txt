@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 2 — La Troisième Ronde : 25. La Troisième Ronde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Troisième Ronde ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Prison des âmes — La Troisième Ronde
+theme ames
+teinte 100 100 91
+ambiance poussiere
+au_chargement pa_ronde_3_ev
+entree vestibule 14 18 haut
+sortie 13 19 ame_vestibule ronde_3
+sortie 14 19 ame_vestibule ronde_3
+entree couloir_muet 14 1 bas
+sortie 13 0 ame_couloir_muet ronde_3
+sortie 14 0 ame_couloir_muet ronde_3
+epoques ronde3
+si_pas epoques_ronde3 declencheur 9 3 pa_ronde3_ev
+si_pas epoques_ronde3 declencheur 10 3 pa_ronde3_ev
+si_pas epoques_ronde3 declencheur 11 3 pa_ronde3_ev
+
+== grille
+#############mm#############
+##mmmmm#mmmmmmPPPPP#PPPPP###
+##mmmmm(mmmmmmPPPPP#PPPPP###
+##mmmmm(mmmmmmPPPPP#PPPPP###
+##mmmmm(mmmmmmPPPPP#PPPPP###
+##mmmmm#mmmmlmPPPPP#PPPPP###
+###CCC#######m#CCC###(((####
+##mmmmm#mmmmmmmmmmm#PPPPP###
+##mmmmm(mmmmmCmmmmm#PPPPP###
+##mmmmm(mmmmmCmmmmm#PPPPP###
+##mmmmm(mmmmmCmmmmm#PPPPP###
+##mmmmm#mmmmm#mmmmm#PPPPP###
+###(((#########(((###(((####
+##PPPPP#Gmmmr#PPPPP#mmmmm###
+##PPPPP#mmmmmmPPPPP(mmmmm###
+##PPPPP#mmmmmmPPPPP(mmmmm###
+##PPPPP#mmmmmmPPPPP(mmmmm###
+##PPPPP#lmmmmmPPPPP#mmmmm###
+#############mm#############
+#############mm#############

@@ -1,0 +1,48 @@
+# Chapitre 5 — Monde 2 — Le Quartier d'isolement : 17. Le Quartier d'isolement
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Quartier d'isolement ; 15 ; 17
+# sculptée (outils/sculpter.py) : ailes ; trois bassins, couronne
+lieu: Prison des âmes — Le Quartier d'isolement
+theme ames
+teinte 95 94 100
+ambiance poussiere
+au_chargement pa_isolement_ev
+entree ronde_1 15 16 haut
+sortie 14 17 ame_ronde_1 isolement
+sortie 15 17 ame_ronde_1 isolement
+entree cellule_seth 1 9 droite
+sortie 0 8 ame_cellule_seth isolement
+sortie 0 9 ame_cellule_seth isolement
+entree promenoir 28 9 gauche
+sortie 29 8 ame_promenoir isolement
+sortie 29 9 ame_promenoir isolement
+entree ronde_2 15 1 bas
+sortie 14 0 ame_ronde_2 isolement
+sortie 15 0 ame_ronde_2 isolement
+si roc_paroc tuile 14 1 m
+si roc_paroc tuile 14 2 m
+si roc_paroc tuile 15 1 m
+si roc_paroc tuile 15 2 m
+roc paroc 15 7 pa_paroc_ev pa_paroc_fini
+panneau 10 7 pa_isole
+rencontre 22 7 pa_lampes
+
+== grille
+##############mm##############
+#Ammmmmm##############mmmmmAr#
+#mmmmmmm####mm##mm####mmmmmmr#
+#mmmmmmm####mmmmmm####mmmmmmm#
+#mmmmmml####mmmmmm####mmmmmmm#
+#mmmmmmr####mWmmmm####mmmmmmm#
+###m#mmmmmmmmmmmmmrlmmmmm#####
+###m#WmmAmGmWmmvmmmmmmmm##m###
+mmmmmmmmmmmmmmmmm##mmmmmm#mmmm
+mmmmmmmmmmmmAmm#####mAmmmmmmmm
+##mmmmWmmmmmAmmm###mmmmmmmmmm#
+##mmmmmmrmmmAmWmmmmmSmm###mmm#
+#rmmmmmmmmmmAmmmmrmmmm#####mm#
+#lmWmmmmmmmmAmAmA#####m###mmm#
+#m#mmAAmmmAAmmmmm#####mmmmmmm#
+#mmmmmmAAAmm##mmmm####mmmmmmm#
+#lmmmmmm######mm######mmmmmmm#
+##############mm##############

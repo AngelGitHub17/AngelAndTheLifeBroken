@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 2 — La Porte des magistrats : 1. La Porte des magistrats
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Porte des magistrats ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; étang, quinconce
+lieu: Prison des âmes — La Porte des magistrats
+theme ames
+teinte 100 95 97
+ambiance poussiere
+au_chargement pa_arrivee_ev
+entree cour 13 1 bas
+sortie 12 0 ame_cour porte
+sortie 13 0 ame_cour porte
+entree porte 13 11 haut
+panneau 17 8 pa_plaque
+examiner 9 9 pa_retour_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,,,,,.,,,~~==~~,,,,,,,,,~
+~,aaa,,,,,~~==~,,a,r,a,r~~
+~,,,,aa,,::::::,,,,,,,,,~~
+~,~~~,,a,::,a,,a,r,a,r,a~~
+~,~~~~,aa::aA,,,,,,,,,,,~~
+~,~~~~~,a:~~~,,r,a,r,a,r~~
+~~~~~~,aa:~~~~~~,,,,,,,,~~
+~~~~~,,a,::~~~~~,<,.,,,,,~
+~~,,,aa,,Y:~~~~~,,,r,,,,,~
+~~,,a,,,,:::::,~~~~r,,,,,~
+~~,,,,,,,,,,:::~~~~rr,,,,~
+~~,,,,,~~~~~::,~~~~,aa,,.~
+~,,,,,,~~~~~~~~~~~~,.,,a~~
+~,,,,.,~~~~~~~~~~~~,,,aa~~
+~,.,.,.~~~~~~~~~~~~,,,,,~~
+~,,....~~~~~~~~~~~~,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_"}
 
 
 # ---------------------------------------------------------------------------
@@ -8789,7 +8789,260 @@ NOMS += ["BA_" + n for n in BA_DALLE] + ["BA_%s_M" % n for n in BA_DALLE]
 NOMS += ["BA_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
+# ---------------------------------------------------------------------------
+# v0.55 : la Prison des âmes (chapitre 5, monde 2) : pierre bleu nuit, fer, et de petites lumières
+# ---------------------------------------------------------------------------
+def am_sol(graine):
+    """De grosses dalles bleu nuit, usées au milieu."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "obsidienne", 3 if (x * 7 + y * 3 + graine * 5) % 11 else 2)
+    t.rect(0, 0, 15, 0, "obsidienne", 4); t.rect(0, 0, 0, 15, "obsidienne", 4); t.rect(0, 15, 15, 15, "obsidienne", 1); t.rect(15, 0, 15, 15, "obsidienne", 1)
+    if graine: t.rect(0, 7, 15, 7, "obsidienne", 1); t.rect(1, 8, 14, 8, "obsidienne", 4); t.rect(5, 1, 5, 6, "obsidienne", 1); t.rect(10, 9, 10, 14, "obsidienne", 1)
+    return t
+
+
+def am_chemin():
+    """Des pierres claires, et une ligne de lumière que les visiteurs doivent suivre."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "marbre", 1 if (x // 8 + y // 8) % 2 else 0)
+    for q in (0, 8): t.rect(q, 0, q, 15, "fer", 3); t.rect(0, q, 15, q, "fer", 3)
+    for (x, y) in ((4, 4), (12, 12)): t.rect(x - 1, y, x + 1, y, "rune", 1); t.rect(x, y - 1, x, y + 1, "rune", 1); t.met(x, y, "rune", 3)
+    return t
+
+
+def am_dalle():
+    """Un carrelage de couloir, bien récuré."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "basalte", (4 if (x + y) % 9 else 3) if (x // 8 + y // 8) % 2 else (3 if (x * 3 + y) % 11 else 2))
+    for q in (7, 15): t.rect(q, 0, q, 15, "basalte", 1); t.rect(0, q, 15, q, "basalte", 1)
+    return t
+
+
+def am_muet():
+    """Le sol muet : un cachet de plomb, rien ne passe."""
+    t = am_dalle()
+    for y in range(1, 15):
+        for x in range(1, 15): t.met(x, y, "fer", 2 if (x + y) % 5 else 1)
+    t.rect(1, 1, 14, 1, "fer", 3); t.rect(1, 1, 1, 14, "fer", 3); t.rect(1, 14, 14, 14, "fer", 0); t.rect(14, 1, 14, 14, "fer", 0)
+    for (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)): t.met(x, y, "fer", 4)
+    return t
+
+
+def am_vide(graine):
+    """L'abîme sous la prison : des âmes y dérivent, très loin."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "obsidienne", 0 if (x * 3 + y * 5 + graine) % 17 else 1)
+    for (x, y, k) in (((4, 6, 3), (12, 12, 1)) if graine else ((9, 3, 1),)):
+        t.met(x, y, "cristal", k); t.met(x, y - 1, "cristal", max(0, k - 1)); t.met(x, y + 1, "cristal", 0)
+    return t
+
+
+def am_bord():
+    t = am_vide(0); t.rect(0, 0, 15, 3, "obsidienne", 2); t.rect(0, 0, 15, 0, "obsidienne", 5); t.rect(0, 4, 15, 8, "obsidienne", 1)
+    for x in (2, 7, 12): t.rect(x, 1, x, 7, "obsidienne", 0); t.rect(x + 1, 8, x + 2, 10, "obsidienne", 1)
+    for x in (4, 10): t.met(x, 5, "rune", 1)
+    return t
+
+
+def am_pont():
+    """Une passerelle de fer, ajourée."""
+    t = am_vide(0); t.rect(0, 3, 15, 12, "fer", 2)
+    for x in range(0, 16, 4): t.rect(x, 3, x, 12, "fer", 1); t.rect(x + 1, 3, x + 1, 12, "fer", 3)
+    for x in range(2, 16, 4): t.rect(x, 5, x, 6, "obsidienne", 0); t.rect(x, 9, x, 10, "obsidienne", 0)
+    for y in (2, 13): t.rect(0, y, 15, y, "fer", 4); t.rect(0, y + (1 if y < 8 else -1), 15, y + (1 if y < 8 else -1), "fer", 0)
+    return t
+
+
+def am_mur(k):
+    """La muraille ; une cellule et sa barrière ; une petite lampe."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "obsidienne", 2)
+    for (y, d) in ((0, 0), (5, 6), (10, 3)):
+        t.rect(0, y, 15, y, "obsidienne", 4); t.rect(0, y + 4, 15, y + 4, "obsidienne", 1)
+        for x in (d, d + 9): t.rect(x % 16, y, x % 16, y + 4, "obsidienne", 1)
+    t.rect(0, 14, 15, 15, "obsidienne", 0); t.rect(0, 0, 15, 0, "obsidienne", 5)
+    if k == 1:
+        t.rect(2, 2, 13, 13, "fer", 1); t.rect(2, 2, 13, 2, "fer", 4); t.rect(2, 2, 2, 13, "fer", 3); t.rect(3, 3, 12, 13, "noir", 0)
+        for x in (4, 7, 10): t.rect(x, 3, x, 13, "barriere", 1); t.rect(x + 1, 4, x + 1, 12, "barriere", 3)
+        t.rect(3, 8, 12, 8, "barriere", 2)
+    if k == 2:
+        t.rect(6, 4, 9, 5, "fer", 3); t.rect(6, 6, 9, 10, "rune", 2); t.rect(7, 7, 8, 9, "rune", 3); t.rect(6, 11, 9, 11, "fer", 3)
+        for (x, y) in ((4, 7), (11, 7), (4, 10), (11, 10)): t.met(x, y, "rune", 0)
+    return t
+
+
+def am_mur_dessus():
+    t = Tuile(); t.rect(0, 0, 15, 15, "obsidienne", 0); t.rect(0, 5, 15, 5, "obsidienne", 1); t.rect(0, 12, 15, 12, "obsidienne", 1); t.rect(4, 6, 4, 11, "obsidienne", 1); t.rect(11, 0, 11, 4, "obsidienne", 1)
+    return t
+
+
+def am_barriere(haut):
+    """Aujourd'hui : une barrière allumée. Ce jour-là : seulement la trace de son cadre."""
+    t = am_dalle(); t.rect(0, 13, 15, 15, "fer", 1); t.rect(0, 13, 15, 13, "fer", 3)
+    if not haut:
+        for x in (1, 5, 9, 13): t.met(x, 14, "barriere", 2)
+        return t
+    t.rect(0, 0, 15, 12, "barriere", 0)
+    for y in range(0, 13):
+        for x in range(16):
+            k = (x * 2 + y * 3) % 12; t.met(x, y, "barriere", 4 if k == 0 else 2 if k < 4 else 1)
+    for x in (0, 5, 10, 15): t.rect(x, 0, x, 12, "barriere", 5 if x % 10 else 3)
+    t.rect(0, 0, 15, 0, "barriere", 5); return t
+
+
+def am_grille(haut):
+    """Ce jour-là : une grille de fer et une caisse. Aujourd'hui : quatre trous dans le sol."""
+    t = am_dalle()
+    if not haut:
+        for (x, y) in ((2, 11), (6, 11), (10, 11), (13, 11)): t.rect(x, y, x + 1, y + 1, "noir", 0); t.met(x, y + 1, "basalte", 4)
+        t.rect(3, 4, 11, 4, "basalte", 2); t.rect(5, 7, 13, 7, "basalte", 2); return t
+    t.rect(0, 13, 15, 14, "noir", 0); t.rect(0, 1, 15, 2, "cuivre", 2); t.rect(0, 1, 15, 1, "cuivre", 3); t.rect(0, 9, 15, 10, "cuivre", 1)
+    for x in (1, 5, 9, 13): t.rect(x, 0, x + 1, 13, "cuivre", 2); t.rect(x, 0, x, 13, "cuivre", 3); t.met(x, 0, "cuivre", 3)
+    return t
+
+
+def am_ombre(t, x0, x1, y=14): t.rect(x0, y, x1, y, "obsidienne", 0)
+
+
+def am_fleurs(f):
+    """Des lueurs : elles poussent dans les joints."""
+    t = f.copie()
+    for (x, y) in ((3, 4), (11, 6), (6, 12)): t.met(x, y, "cristal", 4); t.met(x - 1, y, "cristal", 2); t.met(x + 1, y, "cristal", 2); t.met(x, y - 1, "cristal", 3); t.met(x, y + 1, "herbe_nuit", 4); t.met(x, y + 2, "herbe_nuit", 3)
+    return t
+
+
+def am_arbre(f):
+    """Un cyprès maigre, qui n'a jamais vu l'autre côté du mur."""
+    t = f.copie(); am_ombre(t, 4, 11, 15); t.rect(7, 12, 8, 15, "bois", 1)
+    for y in range(0, 13):
+        w = min(4, 1 + y // 2)
+        for x in range(8 - w, 8 + w): t.met(x, y, "herbe_nuit", 6 if x < 7 and (x + y) % 3 else 4 if x < 9 else 3)
+    return t
+
+
+def am_buisson(f):
+    t = f.copie(); am_ombre(t, 3, 12)
+    for y in range(4, 14):
+        for x in range(2, 14):
+            d = ((x - 7.5) / 5.6) ** 2 + ((y - 9) / 4.8) ** 2
+            if d < 1: t.met(x, y, "herbe_nuit", 6 if x + y < 13 else 5 if x + y < 19 else 3)
+    for (x, y) in ((5, 7), (9, 6), (10, 10)): t.met(x, y, "cristal", 3)
+    return t
+
+
+def am_statue(f):
+    """Une statue ailée, comme celles du parvis."""
+    t = f.copie(); am_ombre(t, 2, 13, 15); t.rect(4, 12, 11, 14, "obsidienne", 3); t.rect(4, 12, 11, 12, "obsidienne", 5)
+    for k in range(5): t.rect(1 + k // 2, 3 + k, 5, 4 + k, "marbre", 1); t.rect(10, 3 + k, 14 - k // 2, 4 + k, "marbre", 0)
+    t.rect(6, 4, 9, 11, "marbre", 2); t.rect(6, 4, 6, 11, "marbre", 3); t.rect(6, 0, 9, 3, "marbre", 3); t.rect(9, 0, 9, 3, "marbre", 1); t.met(7, 2, "rune", 2); t.met(8, 2, "rune", 2)
+    return t
+
+
+def am_lampe(f):
+    """Une lampe des âmes, sur son pied de fer."""
+    t = f.copie(); am_ombre(t, 5, 10, 15); t.rect(7, 7, 8, 14, "fer", 1); t.rect(7, 7, 7, 14, "fer", 3); t.rect(5, 14, 10, 14, "fer", 2); t.rect(4, 0, 11, 0, "fer", 4); t.rect(4, 7, 11, 7, "fer", 3)
+    t.rect(4, 1, 11, 6, "cristal", 1); t.rect(6, 2, 9, 5, "cristal", 3); t.rect(7, 3, 8, 4, "cristal", 4)
+    return t
+
+
+def am_registres(f):
+    """Une étagère de registres, tous du même noir."""
+    t = f.copie(); am_ombre(t, 0, 15, 15); t.rect(0, 0, 15, 14, "bois", 1); t.rect(0, 0, 15, 0, "bois", 4)
+    for y in (2, 8):
+        t.rect(1, y, 14, y + 4, "noir", 1)
+        for i, x in enumerate(range(1, 14, 2)): t.rect(x, y + (i % 4 == 2), x + 1, y + 4, "livre", (i * 3 + y) % 5); t.met(x, y + 2, "marbre", 3)
+        t.rect(0, y + 5, 15, y + 5, "bois", 3)
+    return t
+
+
+def am_colonne(f):
+    t = f.copie(); am_ombre(t, 3, 12, 15); t.rect(4, 2, 11, 13, "obsidienne", 3); t.rect(4, 2, 5, 13, "obsidienne", 5); t.rect(10, 2, 11, 13, "obsidienne", 1); t.rect(3, 0, 12, 1, "obsidienne", 4); t.rect(3, 13, 12, 14, "obsidienne", 2)
+    t.rect(4, 5, 11, 5, "fer", 4); t.rect(4, 10, 11, 10, "fer", 4); t.met(7, 7, "rune", 2); t.met(8, 8, "rune", 1)
+    return t
+
+
+def am_caisse(f):
+    """Les affaires qu'on laisse à l'entrée."""
+    t = f.copie(); am_ombre(t, 1, 14, 15); t.rect(1, 5, 14, 14, "bois", 3); t.rect(1, 5, 14, 5, "bois", 5); t.rect(1, 9, 14, 9, "bois", 1); t.rect(1, 14, 14, 14, "bois", 1)
+    for x in (3, 12): t.rect(x, 5, x, 14, "fer", 3)
+    t.rect(6, 2, 10, 4, "marbre", 2); t.rect(6, 2, 10, 2, "marbre", 4); t.rect(7, 10, 8, 12, "or", 3)
+    return t
+
+
+def am_table(f):
+    t = f.copie(); am_ombre(t, 1, 14, 15); t.rect(0, 6, 15, 10, "fer", 3); t.rect(0, 6, 15, 6, "fer", 4); t.rect(0, 10, 15, 10, "fer", 1); t.rect(1, 11, 2, 14, "fer", 2); t.rect(13, 11, 14, 14, "fer", 2)
+    t.rect(3, 7, 6, 8, "marbre", 4); t.rect(4, 7, 5, 7, "cuivre", 3); t.rect(10, 5, 11, 8, "cuivre", 2); t.met(10, 5, "marbre", 4)
+    return t
+
+
+def am_lit(f):
+    """Un lit au carré. On ne choisit pas la couverture."""
+    t = f.copie(); am_ombre(t, 1, 14, 15); t.rect(1, 2, 14, 13, "fer", 2); t.rect(1, 2, 14, 2, "fer", 4); t.rect(2, 3, 13, 12, "draps", 1); t.rect(2, 3, 6, 6, "draps", 3); t.rect(2, 7, 13, 12, "bleu", 1); t.rect(2, 7, 13, 7, "bleu", 3); t.rect(2, 12, 13, 12, "bleu", 0)
+    return t
+
+
+def am_lutrin(f):
+    """Un grand registre ouvert, et la plume qui attend."""
+    t = f.copie(); am_ombre(t, 3, 12, 15); t.rect(7, 9, 8, 14, "or", 1); t.rect(4, 14, 11, 14, "or", 2); t.rect(0, 3, 15, 9, "livre", 0); t.rect(1, 2, 7, 8, "creme", 5); t.rect(8, 2, 14, 8, "creme", 4); t.rect(7, 2, 7, 8, "creme", 2)
+    for y in (4, 6): t.rect(2, y, 5, y, "fer", 3); t.rect(9, y, 12, y, "fer", 3)
+    t.met(14, 0, "neige", 4); t.met(13, 1, "neige", 4); t.met(12, 2, "neige", 3); t.met(11, 3, "fer", 1)
+    return t
+
+
+def am_maison(f):
+    """Une petite maison de gardien, avec sa lampe allumée."""
+    t = f.copie(); am_ombre(t, 0, 15, 15)
+    for y in range(0, 7): t.rect(max(0, 7 - y - 1), y, min(15, 8 + y + 1), y, "toit", 2 if y % 2 else 1)
+    t.rect(1, 7, 14, 14, "obsidienne", 4); t.rect(14, 7, 14, 14, "obsidienne", 2); t.rect(6, 9, 9, 14, "bois", 3); t.met(9, 12, "or", 4)
+    for x in (3, 11): t.rect(x, 9, x + 1, 11, "flamme", 3)
+    t.rect(11, 0, 12, 3, "obsidienne", 3); return t
+
+
+def am_panneau(f):
+    t = f.copie(); am_ombre(t, 5, 10, 15); t.rect(7, 9, 8, 15, "fer", 1); t.rect(1, 1, 14, 9, "fer", 2); t.rect(1, 1, 14, 1, "fer", 4); t.rect(2, 2, 13, 8, "marbre", 3)
+    for y in (3, 5, 7): t.rect(4, y, 11 - (y == 5) * 3, y, "obsidienne", 1)
+    return t
+
+
+def am_armure(f):
+    """Dans les salles, à la place des cyprès : une vieille armure de gardien."""
+    t = f.copie(); am_ombre(t, 3, 12, 15); t.rect(5, 0, 10, 4, "fer", 3); t.rect(5, 0, 6, 4, "fer", 4); t.rect(5, 2, 10, 2, "noir", 0); t.met(6, 2, "rune", 2); t.met(9, 2, "rune", 2)
+    t.rect(4, 5, 11, 10, "fer", 3); t.rect(4, 5, 5, 10, "fer", 4); t.rect(10, 5, 11, 10, "fer", 1); t.rect(2, 5, 3, 10, "fer", 2); t.rect(12, 5, 13, 10, "fer", 1); t.rect(7, 6, 8, 8, "bleu", 2)
+    t.rect(5, 11, 6, 14, "fer", 2); t.rect(9, 11, 10, 14, "fer", 1); t.rect(14, 0, 14, 14, "bois", 3); t.rect(13, 0, 15, 1, "fer", 4)
+    return t
+
+
+def am_tonneau(f):
+    """Dans les salles, à la place des buissons : un tonneau d'eau."""
+    t = f.copie(); am_ombre(t, 3, 12, 15); t.rect(3, 4, 12, 14, "bois", 3); t.rect(3, 4, 4, 14, "bois", 5); t.rect(11, 4, 12, 14, "bois", 1); t.rect(3, 6, 12, 6, "fer", 3); t.rect(3, 11, 12, 11, "fer", 3)
+    t.rect(4, 2, 11, 4, "bois", 5); t.rect(5, 3, 10, 3, "cristal", 1); t.met(6, 3, "cristal", 3)
+    return t
+
+
+AM_DALLE = ("FLEURS", "ARBRE", "BUISSON", "STATUE", "LAMPE", "REGISTRES", "COLONNE", "CAISSE", "TABLE", "LIT", "LUTRIN", "VIOLET", "PANNEAU")
+
+
+def tuiles_ames(tuiles):
+    S, P = am_sol(0), am_dalle()
+    tuiles.update({"AM_SOL_1": am_sol(1), "AM_SOL_2": S, "AM_CHEMIN": am_chemin(), "AM_DALLE": P, "AM_VIDE_1": am_vide(1), "AM_VIDE_2": am_vide(0), "AM_BORD": am_bord(), "AM_PONT": am_pont(), "AM_MAISON": am_maison(S),
+                   "AM_MUR_1": am_mur(0), "AM_MUR_2": am_mur(1), "AM_MUR_3": am_mur(2), "AM_MUR_DESSUS": am_mur_dessus(), "AM_BARRIERE": am_barriere(True), "AM_BARRIERE_B": am_barriere(False),
+                   "AM_GRILLE": am_grille(True), "AM_GRILLE_B": am_grille(False), "AM_MUET": am_muet()})
+    F = dict(FLEURS=am_fleurs, ARBRE=am_arbre, BUISSON=am_buisson, STATUE=am_statue, LAMPE=am_lampe, REGISTRES=am_registres, COLONNE=am_colonne, CAISSE=am_caisse, TABLE=am_table, LIT=am_lit, LUTRIN=am_lutrin, PANNEAU=am_panneau,
+             VIOLET=lambda b: sur_sol(tuiles["D_VIOLET"], d_sol(0), b))
+    for n in AM_DALLE: tuiles["AM_" + n] = F[n](S); tuiles["AM_%s_M" % n] = F[n](P)
+    tuiles["AM_ARBRE_M"], tuiles["AM_BUISSON_M"] = am_armure(P), am_tonneau(P)
+    ponts_derives(tuiles, "AM_PONT")
+
+
+NOMS += ["AM_" + n for n in ("SOL_1 SOL_2 CHEMIN DALLE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD MAISON MUR_1 MUR_2 MUR_3 MUR_DESSUS BARRIERE BARRIERE_B GRILLE GRILLE_B MUET").split()]
+NOMS += ["AM_" + n for n in AM_DALLE] + ["AM_%s_M" % n for n in AM_DALLE]
+NOMS += ["AM_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
 def main():
@@ -9242,6 +9495,7 @@ def main():
     tuiles_ciel(tuiles)                          # v0.52 : la montée vers la Forge
     tuiles_forge(tuiles)                         # v0.53 : la Forge des Étoiles
     tuiles_balance(tuiles)                       # v0.54 : la Cité des Balances
+    tuiles_ames(tuiles)                          # v0.55 : la Prison des âmes
     tuiles_moisson(tuiles)                       # v0.44 : les Moissons d'Or
     # v0.42 : coins arrondis
     for pre, (vide_, sol_, chemin_, dalle_) in ARRONDIS.items():

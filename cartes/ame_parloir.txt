@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 2 — Le Parloir : 4. Le Parloir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Parloir ; 12 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; éboulis
+lieu: Prison des âmes — Le Parloir
+theme ames
+teinte 100 99 99
+ambiance poussiere
+au_chargement pa_parloir_ev
+entree guichet 22 8 gauche
+sortie 23 7 ame_guichet parloir
+sortie 23 8 ame_guichet parloir
+pnj goupil P_HOMME 11 6 bas parler pa_goupil
+panneau 15 7 pa_table_parloir
+coffre pa_c_parloir 7 10 pa_coffre Pain de la veille
+
+== grille
+########################
+##########mmmm##########
+#########mmmmmmm########
+########m}mmm}mm}#######
+######mmmmmmmmmmmm######
+#####m}mmmmmmmm}m}m#####
+####m}mmmmmmmmmmmmmmmm##
+#mmm}mmmmmmmmmm}mmmmmmmm
+#mmmmmmmmm}}mmmmmmmmmmmm
+####mmmmmmmmmrmmmm}mmmm#
+#####mmcmm}mmrrmmmmmmm##
+######mmmmmmmmmrrr######
+#######mmmm}mmmm########
+#######m}mm##m##########
+##########mmmm##########
+########################

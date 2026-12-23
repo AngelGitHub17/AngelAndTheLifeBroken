@@ -1,0 +1,49 @@
+# Chapitre 5 — Monde 2 — Le Chemin de ronde : 22. Le Chemin de ronde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Chemin de ronde ; 15 ; 17
+# sculptée (outils/sculpter.py) : gorge ; place ronde, quinconce
+lieu: Prison des âmes — Le Chemin de ronde
+theme ames
+teinte 100 96 100
+ambiance poussiere
+au_chargement pa_chemin_ev
+entree tour_guet 15 16 haut
+sortie 14 17 ame_tour_guet chemin_ronde
+sortie 15 17 ame_tour_guet chemin_ronde
+entree cellule_gardien 1 9 droite
+sortie 0 8 ame_cellule_gardien chemin_ronde
+sortie 0 9 ame_cellule_gardien chemin_ronde
+entree vestibule 15 1 bas
+sortie 14 0 ame_vestibule chemin_ronde
+sortie 15 0 ame_vestibule chemin_ronde
+si provoc_papv tuile 1 8 =
+si provoc_papv tuile 2 8 =
+si provoc_papv tuile 1 9 =
+si provoc_papv tuile 2 9 =
+si pa_confession tuile 14 1 =
+si pa_confession tuile 14 2 =
+si pa_confession tuile 15 1 =
+si pa_confession tuile 15 2 =
+provoc papv 10 7 pa_papv_ev pa_papv_fini
+rencontre 21 12 pa_mix
+panneau 18 8 pa_vue
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~~~~,mf,::,,~~~~~~~~~~~~
+~~~~~~~~~,mm,,::,,~~~~~~~~~~~~
+~~~~~~~,,mmmmmmm,,~~~~~~~~~~~~
+~~~~~~,,m,,,ammmm,~~~~~~~~~~~~
+~~~,,,,,,,v,mmm:::::~~~~~~~~~~
+,~~::,,,,,,,mmm::,r,,~~,,,~~~~
+,~~::,::::::mm,::,,,,,,,S,~~~~
+~,,,,::~~~:::,,::,,r,a,,,,,r,~
+~,,,,~~~~~~::,,::,,,,,,,,,,,,~
+~r,,~~~~~~~:::::~~~a,,,a,r,a,~
+~,a~~~~~~~~~,,,:~~~~,,,,,,,,,~
+~~~~~~~~~~~~.,,:~~~~~~~r,a,r~~
+~~~~~~~~~~~~,,,::,~~~~~~,,,~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -240,7 +240,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "lame") ? THEME_LAME
                  : !strcmp(m[1], "ciel") ? THEME_CIEL
                  : !strcmp(m[1], "forge") ? THEME_FORGE
-                 : !strcmp(m[1], "balance") ? THEME_BALANCE : THEME_PRISON;
+                 : !strcmp(m[1], "balance") ? THEME_BALANCE
+                 : !strcmp(m[1], "ames") ? THEME_AMES : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -266,6 +267,8 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->egare_id, m[1], sizeof(c->egare_id)); copier(c->egare_suite, m[2], sizeof(c->egare_suite)); copier(c->egare_evenement, m[3], sizeof(c->egare_evenement));
     } else if (!strcmp(m[0], "colonnes") && n >= 2) {                                 // v0.49
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
+    } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
+        copier(c->epoques_id, m[1], sizeof(c->epoques_id));
     } else if (!strcmp(m[0], "flamme") && n >= 4) {                                   // v0.48
         copier(c->flamme_id, m[1], sizeof(c->flamme_id)); c->flamme_pas = atoi(m[2]);
         copier(c->flamme_evenement, m[3], sizeof(c->flamme_evenement));

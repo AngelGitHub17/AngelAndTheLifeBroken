@@ -176,6 +176,9 @@ static int mini_case_px, mini_x, mini_y;   // taille d'une case et origine
 
 static const Bouton b_agir = { 150, 30, 100, 46, "Agir", ICONE_BULLE };
 static const Bouton b_infos = { 150, 84, 100, 46, "Menu", ICONE_INFO };
+static const Bouton b_agir3 = { 150, 30, 100, 31, "Agir", ICONE_BULLE }, b_infos3 = { 150, 99, 100, 31, "Menu", ICONE_INFO };      // v0.55 : trois boutons
+static const Bouton b_epoque_1 = { 150, 64, 100, 32, "Ce jour-là", ICONE_AUCUNE }, b_epoque_2 = { 150, 64, 100, 32, "Aujourd'hui", ICONE_AUCUNE };
+static bool epoques_ici(void);
 static bool panneau_infos;       // le menu est ouvert
 static bool menu_console;        // le menu montre les infos console
 
@@ -347,7 +350,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -391,6 +394,32 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_AMES) {          // v0.55 : la Prison des âmes (chapitre 5, monde 2)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_AM_BORD;
+            return variante(x, y, 5) ? T_AM_VIDE_1 : T_AM_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_AM_SOL_1 : T_AM_SOL_2;
+        case '.': case 'f': return dalle ? T_AM_FLEURS_M : T_AM_FLEURS;
+        case ':': return T_AM_CHEMIN;
+        case '=': return pont_tuile(x, y, T_AM_PONT, T_AM_PONT_V, T_AM_PONT_LH, T_AM_PONT_LV);
+        case 'm': return T_AM_DALLE;
+        case 'I': return T_AM_MAISON;
+        case '(': return T_AM_BARRIERE; case '+': return T_AM_BARRIERE_B; case ')': return T_AM_GRILLE; case 'C': return T_AM_GRILLE_B; case 'P': return T_AM_MUET;
+#define DEUX(c, n) case c: return dalle ? T_AM_##n##_M : T_AM_##n
+        DEUX('A', ARBRE); DEUX('a', BUISSON); DEUX('r', STATUE); DEUX('l', LAMPE); DEUX('n', REGISTRES); DEUX('G', COLONNE);
+        DEUX('{', CAISSE); DEUX('}', TABLE); DEUX('W', LIT); DEUX('Z', LUTRIN); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_AM_MUR_DESSUS;
+            return x % 6 == 2 ? T_AM_MUR_2 : x % 6 == 5 ? T_AM_MUR_3 : T_AM_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_BALANCE) {       // v0.54 : la Cité des Balances (chapitre 5, monde 1)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1701,7 +1730,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_BALANCE && strchr("~#Z", ch) && ch)            // v0.54
+    if (carte.theme == THEME_AMES && strchr("~#Z()+CP", ch) && ch)          // v0.55
+        c = ch == '~' ? COUL(20, 22, 44) : ch == '#' ? COUL(60, 64, 88) : ch == 'Z' ? COUL(255, 214, 110) : ch == '(' ? COUL(150, 110, 250) : ch == ')' ? COUL(200, 140, 80) : ch == 'P' ? COUL(74, 74, 92) : COUL(130, 160, 176);
+    else if (carte.theme == THEME_BALANCE && strchr("~#Z", ch) && ch)            // v0.54
         c = ch == '~' ? COUL(140, 184, 230) : ch == '#' ? COUL(90, 58, 40) : COUL(236, 196, 90);
     else if (carte.theme == THEME_FORGE && strchr("~#Z_$*();+CP", ch) && ch)      // v0.53
         c = ch == '~' ? COUL(150, 56, 30) : ch == '#' ? COUL(60, 58, 78) : ch == 'Z' ? COUL(255, 200, 90) : ch == '(' || ch == '_' ? COUL(230, 60, 60) : ch == ')' || ch == '$' ? COUL(240, 200, 60) : ch == ';' || ch == '*' ? COUL(80, 130, 230) : COUL(150, 120, 104);
@@ -2237,8 +2268,14 @@ static void dessiner_panneau(void)
     ui_fond(s);
     ui_entete(s, "Exploration", COUL(70, 88, 176), COUL(36, 44, 104), true);
     dessiner_mini_carte();
-    bouton_dessiner(s, &b_agir, false);
-    bouton_dessiner(s, &b_infos, false);
+    if (epoques_ici()) {                       // v0.55
+        bouton_dessiner(s, &b_agir3, false);
+        bouton_dessiner(s, drapeau("epoque_passe") ? &b_epoque_2 : &b_epoque_1, true);
+        bouton_dessiner(s, &b_infos3, false);
+    } else {
+        bouton_dessiner(s, &b_agir, false);
+        bouton_dessiner(s, &b_infos, false);
+    }
     dessiner_groupe();
     if (flamme.pas > 0) flamme_afficher();
 }
@@ -2411,6 +2448,10 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_AMES) {   // v0.55 : ce jour-là, tout est bleu, comme un vieux rêve
+        if (carte.epoques_id[0] && drapeau("epoque_passe")) lumiere_carte(140, 190, 256);
+        else if (drapeau("pa_registre")) lumiere_carte(256, 246, 236);
+        else lumiere_carte(226, 228, 250);
     } else if (carte.theme == THEME_FORGE) {  // v0.53 : le feu ; puis plus de feu ; puis le matin
         if (drapeau("seth_mort")) lumiere_carte(142, 158, 212);
         else lumiere_carte(256, 244, 226);
@@ -2871,6 +2912,64 @@ static bool pierre_sonner(int x, int y)
 }
 
 // ---------------------------------------------------------------------------
+// v0.55 : la Lanterne des âmes : la même salle, aujourd'hui ou le jour de l'évasion.
+// L'époque est un drapeau (epoque_passe) : elle est gardée dans la sauvegarde, et oubliée en changeant de salle.
+// ---------------------------------------------------------------------------
+static bool epoques_ici(void) { return carte.epoques_id[0] && drapeau("pa_lanterne"); }
+
+static char epoque_case(char c, bool passe)
+{
+    if (passe) return c == '(' ? '+' : c == 'C' ? ')' : c;
+    return c == '+' ? '(' : c == ')' ? 'C' : c;
+}
+
+static void epoque_gens(bool passe)
+{
+    for (int i = 0; i < carte.nb_pnj; i++)
+        if (!strncmp(carte.pnj[i].id, "ec_", 3)) pnj[i].visible = passe && carte.pnj[i].visible;
+}
+
+static void epoques_charger(void)
+{
+    if (!carte.epoques_id[0]) return;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "epoques_%s", carte.epoques_id);
+    bool passe = drapeau("epoque_passe"), fini = drapeau(f);
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++) {
+            char *c = &carte.grille[y][x];
+            if (fini && strchr("()+C", *c) && *c) *c = 'm';
+            else if (passe) *c = epoque_case(*c, true);
+        }
+    epoque_gens(passe);
+}
+
+static void epoque_changer(void)
+{
+    if (!epoques_ici() || joueur.pas > 0) return;
+    bool passe = !drapeau("epoque_passe");
+    char ici = case_de(joueur.gx, joueur.gy);
+    if (ici == 'P') { SON(RATE); toast("Ici, les murs ne se souviennent de rien"); return; }
+    char futur = epoque_case(ici, passe); int g;
+    bool quelquun = false;
+    for (g = 0; g < carte.nb_pnj; g++)
+        if (passe && !strncmp(carte.pnj[g].id, "ec_", 3) && pnj[g].gx == joueur.gx && pnj[g].gy == joueur.gy) quelquun = true;
+    if (futur == '(' || futur == ')' || quelquun) { SON(RATE); toast("La place est prise, à l'autre époque"); return; }
+    chemin.actif = false;
+    if (passe) drapeau_lever("epoque_passe"); else drapeau_baisser("epoque_passe");
+    SON(ECLAIR);
+    epoque_gens(passe);
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++) {
+            char n = epoque_case(carte.grille[y][x], passe);
+            if (n != carte.grille[y][x]) changer_case(x, y, n);
+        }
+    ambiance_choisir();
+    fondu_entree = 10;
+    dessiner_panneau();
+    toast(passe ? "Le jour de l'évasion" : "Aujourd'hui");
+}
+
+// ---------------------------------------------------------------------------
 // v0.51 : la plaine sans fin du Champ des Lames : à chaque bord, on lit l'épée du milieu
 // ---------------------------------------------------------------------------
 static const char SENS[] = "HDBG";            // dans l'ordre des aiguilles d'une montre
@@ -2963,6 +3062,8 @@ static void charger_carte(const char *nom, const char *entree)
     wagon_placer();
     flamme_charger();
     colonnes_charger();
+    if (entree[0]) drapeau_baisser("epoque_passe");      // v0.55
+    epoques_charger();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -4537,12 +4638,14 @@ ResultatExplo exploration_maj(void)
                 page_sac = (page_sac + 1) % sac_pages;
             }
             dessiner_panneau();
-        } else if (bouton_touche(&b_infos, entrees.tx, entrees.ty)) {
+        } else if (epoques_ici() && bouton_touche(&b_epoque_1, entrees.tx, entrees.ty)) {      // v0.55
+            epoque_changer();
+        } else if (bouton_touche(epoques_ici() ? &b_infos3 : &b_infos, entrees.tx, entrees.ty)) {
             panneau_infos = true;
             menu_console = page_infos = false; menu_equipe = false; menu_journal = false;
             chemin.actif = false;
             dessiner_panneau();
-        } else if (bouton_touche(&b_agir, entrees.tx, entrees.ty)) {
+        } else if (bouton_touche(epoques_ici() ? &b_agir3 : &b_agir, entrees.tx, entrees.ty)) {
             chemin.actif = false;
             if (joueur.pas == 0) agir();
         } else {
@@ -4580,6 +4683,7 @@ ResultatExplo exploration_maj(void)
         u32 k = entrees.maintenues;
         if (vent_porte()) ;                    // v0.41 : le vent décide
         else if (entrees.appuis & KEY_A) agir();
+        else if ((entrees.appuis & KEY_B) && epoques_ici()) epoque_changer();      // v0.55
         else if (k & KEY_UP) combat = essayer_pas(HAUT);
         else if (k & KEY_DOWN) combat = essayer_pas(BAS);
         else if (k & KEY_LEFT) combat = essayer_pas(GAUCHE);

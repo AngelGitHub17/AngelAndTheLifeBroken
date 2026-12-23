@@ -1,0 +1,37 @@
+# Chapitre 5 — Monde 2 — La Cellule de haute sécurité : 27. La Cellule de haute sécurité
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Cellule de haute sécurité ; 14 ; 17
+# sculptée (outils/sculpter.py) : colonnade ; double cercle, cercle de pierres
+lieu: Prison des âmes — La Cellule de haute sécurité
+theme ames
+teinte 100 91 100
+ambiance poussiere
+au_chargement pa_nox_ev
+entree couloir_muet 14 16 haut
+sortie 13 17 ame_couloir_muet cellule_nox
+sortie 14 17 ame_couloir_muet cellule_nox
+examiner 14 8 pa_barre_voix_ev
+epoques nox
+panneau 13 5 pa_forme
+pnj ec_nox P_NOX 15 5 bas parler pa_ec_nox
+panneau 19 7 pa_reglement
+
+== grille
+############################
+#mmmmmmmlmmmmmmmmmmmrmlmmmm#
+#mmmmmmmAmmmmmmmmmmmmmlrmmm#
+####mmmm###rmmmmmmmmmm##mmm#
+####mmmm###mmmmmmmmmmm##Amm#
+#mmAAAAAmmmlmvmmmmmmmmlmmmm#
+#mAmmmmmAAmlmmmmmmmmmmmmmmm#
+#mmaaaaamAmmmmmmrrm<mmmrmml#
+####mmma###mmmZmmrmmmm##mlm#
+####mlmm###mmmmmmmrmmm##mmm#
+#mmmmmmammAmmmmGmmmrmAlAmmm#
+#mmaaaaamAmmrmmmmmrmmmmmmmr#
+#mAmmmmmAAmmrrmmmrrmmmmmmmm#
+####AAAA###mmrrrrrmmmm##mmm#
+####mmmm###mmmmmmmmmmm##mmm#
+#mmmmmmmmmm#mmmmmmmmmmmmmmm#
+#mmmmmmmAmm##mmmmmmmmmmmmmm#
+#############mm#############

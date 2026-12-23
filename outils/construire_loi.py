@@ -264,7 +264,7 @@ ev("== cb_sous_ev\nsi_pas vu_cb_sous\nattendre 20\ndialogue cb_sous\ndrapeau vu_
 ev("== cb_remonter_ev\narreter_si_pas cb_parjure_vaincu\naller loi_grande_balance sous")
 ev("== cb_apres_parjure\ndrapeau cb_parjure_vaincu\ndialogue cb_parjure_vaincu\nsauvegarder\naller loi_grande_balance sous")
 ev("== cb_verdict_ev\nsi_pas cb_affaire\nattendre 20\ncinematique loi_balance\ndialogue cb_verdict\nfin_cinematique\ndialogue cb_verdict_2\ndrapeau cb_affaire\nsauvegarder")
-ev("== cb_porte_suivante_ev\ndialogue cb_porte_suivante")
+ev("== cb_porte_suivante_ev\ndialogue cb_porte_suivante\nchoix pago 1 On y va|Pas encore\narreter_si_pas choix_pago\nsauvegarder\nflash\naller ame_porte porte")
 
 
 def preparer_maison():

@@ -10777,6 +10777,11 @@ sauvegarder
 
 == cb_porte_suivante_ev
 dialogue cb_porte_suivante
+choix pago 1 On y va|Pas encore
+arreter_si_pas choix_pago
+sauvegarder
+flash
+aller ame_porte porte
 
 == cb_cbsrc_ev
 flash
@@ -10814,3 +10819,360 @@ tuile 15 1 =
 tuile 15 2 =
 dialogue cb_cbeg_ok
 # === fin du monde 50 (généré) ===
+
+# === Monde 51 : Chapitre 5, la Prison des âmes (généré par outils/construire_ame.py) ===
+== pa_ronde1_ev
+arreter_si epoques_ronde1
+drapeau epoques_ronde1
+dialogue pa_ronde_fin_1
+sauvegarder
+
+== pa_ronde2_ev
+arreter_si epoques_ronde2
+drapeau epoques_ronde2
+dialogue pa_ronde_fin_2
+sauvegarder
+
+== pa_ronde3_ev
+arreter_si epoques_ronde3
+drapeau epoques_ronde3
+dialogue pa_ronde_fin_3
+sauvegarder
+
+== pa_ronde_1_ev
+si_pas vu_pa_ronde_1
+attendre 10
+dialogue pa_ronde_1
+drapeau vu_pa_ronde_1
+
+== pa_ronde_2_ev
+si_pas vu_pa_ronde_2
+attendre 10
+dialogue pa_ronde_2
+drapeau vu_pa_ronde_2
+
+== pa_ronde_3_ev
+si_pas vu_pa_ronde_3
+attendre 10
+dialogue pa_ronde_3
+drapeau vu_pa_ronde_3
+
+== pa_cour_ev
+si_pas vu_pa_cour
+attendre 10
+dialogue pa_cour
+drapeau vu_pa_cour
+
+== pa_guichet_ev
+si_pas vu_pa_guichet
+attendre 10
+dialogue pa_guichet
+drapeau vu_pa_guichet
+
+== pa_parloir_ev
+si_pas vu_pa_parloir
+attendre 10
+dialogue pa_parloir
+drapeau vu_pa_parloir
+
+== pa_directrice_ev
+si_pas vu_pa_directrice
+attendre 10
+dialogue pa_directrice
+drapeau vu_pa_directrice
+
+== pa_barre_directrice_ev
+dialogue_selon pa_permis pa_proces_1_deja pa_proces_1
+arreter_si pa_permis
+temoignage directrice 3 1
+arreter_si_pas temoin_directrice
+drapeau pa_permis
+flash
+dialogue pa_proces_1_fin
+objet Permis de la directrice
+sauvegarder
+
+== pa_bourg_ev
+si_pas vu_pa_bourg
+attendre 10
+dialogue pa_bourg
+drapeau vu_pa_bourg
+
+== pa_refectoire_ev
+si_pas vu_pa_refectoire
+attendre 10
+dialogue pa_refectoire
+drapeau vu_pa_refectoire
+
+== pa_blanchisserie_ev
+si_pas vu_pa_blanchisserie
+attendre 10
+dialogue pa_blanchisserie
+drapeau vu_pa_blanchisserie
+
+== pa_potager_ev
+si_pas vu_pa_potager
+attendre 10
+dialogue pa_potager
+drapeau vu_pa_potager
+
+== pa_galerie_ev
+si_pas vu_pa_galerie
+attendre 10
+dialogue pa_galerie
+drapeau vu_pa_galerie
+
+== pa_peines_ev
+si_pas vu_pa_peines
+attendre 10
+dialogue pa_peines
+drapeau vu_pa_peines
+
+== pa_atelier_ev
+si_pas vu_pa_atelier
+attendre 10
+dialogue pa_atelier
+drapeau vu_pa_atelier
+
+== pa_biblio_ev
+si_pas vu_pa_biblio
+attendre 10
+dialogue pa_biblio
+drapeau vu_pa_biblio
+
+== pa_reserve_ev
+si_pas vu_pa_reserve
+attendre 10
+dialogue pa_reserve
+drapeau vu_pa_reserve
+
+== pa_puits_ev
+si_pas vu_pa_puits
+attendre 10
+dialogue pa_puits
+drapeau vu_pa_puits
+
+== pa_isolement_ev
+si_pas vu_pa_isolement
+attendre 10
+dialogue pa_isolement
+drapeau vu_pa_isolement
+
+== pa_seth_ev
+si_pas vu_pa_seth
+attendre 10
+dialogue pa_seth
+drapeau vu_pa_seth
+
+== pa_promenoir_ev
+si_pas vu_pa_promenoir
+attendre 10
+dialogue pa_promenoir
+drapeau vu_pa_promenoir
+
+== pa_tour_ev
+si_pas vu_pa_tour
+attendre 10
+dialogue pa_tour
+drapeau vu_pa_tour
+
+== pa_chemin_ev
+si_pas vu_pa_chemin
+attendre 10
+dialogue pa_chemin
+drapeau vu_pa_chemin
+
+== pa_gardien_ev
+si_pas vu_pa_gardien
+attendre 10
+dialogue pa_gardien
+drapeau vu_pa_gardien
+
+== pa_vestibule_ev
+si_pas vu_pa_vestibule
+attendre 10
+dialogue pa_vestibule
+drapeau vu_pa_vestibule
+
+== pa_muet_ev
+si_pas vu_pa_muet
+attendre 10
+dialogue pa_muet
+drapeau vu_pa_muet
+
+== pa_nox_ev
+si_pas vu_pa_nox
+attendre 10
+dialogue pa_nox
+drapeau vu_pa_nox
+
+== pa_sortie_ev
+si_pas vu_pa_sortie
+attendre 10
+dialogue pa_sortie
+drapeau vu_pa_sortie
+
+== pa_arrivee_ev
+si_pas pa_arrivee_vue
+attendre 20
+cinematique ame_vue
+dialogue pa_arrivee
+fin_cinematique
+dialogue pa_arrivee_2
+drapeau pa_arrivee_vue
+sauvegarder
+
+== pa_retour_ev
+dialogue pa_retour
+choix paret 1 Retourner à la Cité|Rester
+arreter_si_pas choix_paret
+flash
+aller loi_embarcadere grande_balance
+
+== pa_borne_ev
+dialogue pa_borne
+
+== pa_clavette_ev
+dialogue_selon pa_dessin pa_clavette_rappel pa_clavette
+arreter_si pa_dessin
+drapeau pa_dessin
+objet Dessin de Clavette
+sauvegarder
+
+== pa_sixcoups_ev
+dialogue_selon pa_lanterne pa_sixcoups_rappel pa_sixcoups
+arreter_si pa_lanterne
+choix pasix 2 Cinq|Six|Sept
+dialogue_selon choix_pasix pa_sixcoups_oui pa_sixcoups_non
+arreter_si_pas choix_pasix
+drapeau pa_lanterne
+objet Lanterne des âmes
+flash
+dialogue pa_lanterne_mode
+sauvegarder
+
+== pa_pages_ev
+dialogue_selon pa_pages pa_pages_encore pa_pages
+arreter_si pa_pages
+drapeau pa_pages
+objet Pages arrachées
+sauvegarder
+
+== pa_ec_seth_ev
+dialogue pa_ec_seth
+drapeau pa_vu_seth
+
+== pa_apres_ronde
+drapeau pa_ronde_vaincue
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue pa_ronde_vaincue
+sauvegarder
+
+== pa_barre_gardien_ev
+dialogue_selon pa_confession pa_gardien_deja pa_gardien_avant
+arreter_si pa_confession
+dialogue_selon pa_dessin pa_gardien_dessin pa_gardien_sourd
+arreter_si_pas pa_dessin
+temoignage gardien 3 1
+arreter_si_pas temoin_gardien
+drapeau pa_confession
+flash
+dialogue pa_gardien_fin
+objet Parole de Théodule
+sauvegarder
+
+== pa_ec_xavier_ev
+dialogue_selon pa_xavier pa_ec_xavier pa_ec_xavier_0
+arreter_si pa_xavier
+cinematique ame_xavier
+dialogue pa_xavier_cine
+fin_cinematique
+drapeau pa_xavier
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue pa_xavier_apres
+sauvegarder
+
+== pa_barre_voix_ev
+dialogue_selon pa_effigie_vaincue pa_voix_deja pa_voix_avant
+arreter_si pa_effigie_vaincue
+dialogue_selon pa_pages pa_voix_pages pa_voix_manque
+arreter_si_pas pa_pages
+temoignage voix 3 1
+arreter_si_pas temoin_voix
+secousse 20
+dialogue pa_voix_fin
+sauvegarder
+aller ame_derriere cellule
+
+== pa_derriere_ev
+si_pas vu_pa_derriere
+attendre 20
+dialogue pa_derriere
+drapeau vu_pa_derriere
+
+== pa_revenir_ev
+arreter_si_pas pa_effigie_vaincue
+aller ame_grand_registre cellule
+
+== pa_apres_effigie
+drapeau pa_effigie_vaincue
+dialogue pa_effigie_vaincue
+sauvegarder
+aller ame_grand_registre cellule
+
+== pa_registre_ev
+si_pas pa_registre
+attendre 20
+dialogue pa_registre_avant
+cinematique ame_registre
+dialogue pa_registre_cine
+fin_cinematique
+dialogue pa_registre_apres
+drapeau pa_registre
+sauvegarder
+
+== pa_porte_suivante_ev
+dialogue pa_porte_suivante
+
+== pa_paeg_ev
+flash
+dialogue pa_paeg_ok
+
+== pa_pasrc_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue pa_pasrc_ok
+
+== pa_paroc_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue pa_paroc_ok
+
+== pa_papv_ev
+flash
+tuile 1 8 =
+tuile 2 8 =
+tuile 1 9 =
+tuile 2 9 =
+dialogue pa_papv_ok
+
+== pa_paom_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue pa_paom_ok
+# === fin du monde 51 (généré) ===

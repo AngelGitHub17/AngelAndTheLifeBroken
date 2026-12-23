@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 2 — La Cour d'honneur : 2. La Cour d'honneur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Cour d'honneur ; 15 ; 19
+# sculptée (outils/sculpter.py) : terrasses ; jardin, champ
+lieu: Prison des âmes — La Cour d'honneur
+theme ames
+teinte 100 100 97
+ambiance poussiere
+au_chargement pa_cour_ev
+entree porte 15 18 haut
+sortie 14 19 ame_porte cour
+sortie 15 19 ame_porte cour
+entree bourg 1 10 droite
+sortie 0 9 ame_bourg cour
+sortie 0 10 ame_bourg cour
+entree potager 28 10 gauche
+sortie 29 9 ame_potager cour
+sortie 29 10 ame_potager cour
+entree guichet 15 1 bas
+sortie 14 0 ame_guichet cour
+sortie 15 0 ame_guichet cour
+panneau 11 8 pa_statue
+panneau 19 8 pa_directions
+rencontre 9 13 pa_cles
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,,,,,~~==~~,,,.,,,,,,,~
+~,,..f.f.fff~~=:,,,,,,,,,,,,,~
+~,,........f.,,:,,a,,,afa,,,.~
+~~~~f.f.......,:faf,,,faf,,,,~
+~,,fff.f.f....,:,,,,,,,,,,,,,~
+~,,..fff..fff.,:,,,,n,,,,,,f,~
+~,,,,,,,,,,,,,,:,,,,,,,,,,,,,~
+~,,,fff,,,,r,,,:fa,<,,faf,,,~~
+,,,,f.,,,,,,,,,:af,,,,afa,,,=,
+,:::::::::,,A,,:,,,,,,,,,::==,
+~~,,,,.,,:::::::::::::::::,~~~
+~~~,,,,,,,,,,.r:,,,,,S,,,r,~~~
+~r,,a,,,,,,.,.,:,,,,,,,,,,,AA~
+~,,,,,.,,,,a,,,:,,,,.,,,.,,,,~
+~~,,a,,,a,,,,,,:..,,,,,,,,,,a~
+~,,,a,,,,,,,r,,:,,.,,,,A,a,,,~
+~,,,,,,r,,.a,,,:,,,,,,,.,,.,A~
+~,,,,r,,,,,,~~==,,,,,,,,,a,,.~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

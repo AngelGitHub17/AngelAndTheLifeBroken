@@ -407,7 +407,7 @@ Le Procès de Nox
 == cb_haute_deja
 [] La barre des témoins. Quelqu'un y a posé un mouchoir propre.
 == tm_solange
-[Dame Solange] Le soir où l'on dit qu'il s'est évadé, Monsieur Nox dînait à l'Auberge du Sursis, avec moi.
+[Dame Solange] Le soir où l'on dit qu'il a enlevé le frère de Maître Angel, Monsieur Nox dînait à l'Auberge du Sursis, avec moi.
 [Dame Solange] Nous étions à la table du grand miroir. Je nous revois encore dedans, tous les deux.
 [Dame Solange] Il a pris la soupe. Il a dit qu'elle était très bonne.
 [Dame Solange] Il ne peut pas être allé ailleurs. Il ne m'a pas quittée de la soirée.
@@ -424,7 +424,7 @@ Le Procès de Nox
 [Soren] Pas une minute ?
 [Dame Solange] Pas une seconde. Il me l'a dit.
 == tm_solange_d
-[Facture du miroitier] « Pose d'un grand miroir à l'Auberge du Sursis. » Trois semaines APRÈS l'évasion de Nox.
+[Facture du miroitier] « Pose d'un grand miroir à l'Auberge du Sursis. » Trois semaines APRÈS ce fameux soir.
 [Menu du soir] « Soupe. » C'est barré. « Pas de soupe le mardi, sauf avis contraire. »
 [Clé de la chambre 3] Dame Solange loge à l'auberge. Elle ne sort presque plus.
 == cb_haute_2
@@ -520,9 +520,8 @@ Le Procès de Nox
 == cb_horaires
 [] « Prochains départs : quand vous serez prêts. » C'est l'horaire le plus honnête de la ville.
 == cb_porte_suivante
-[Karia] Un dossier commence toujours par le début. Et le début, c'est une nuit, une cellule vide, et un gardien qui n'a rien entendu.
+[Karia] Un dossier commence toujours par le début. Et le début, c'est une barrière intacte, une cellule vide, et un gardien qui jure que tout va bien.
 [Kaël] La Prison des âmes.
-[Noam] …J'y ai un souvenir.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+[Noam] C'est là que j'ai scellé Seth.
 == cb_coffre
 [] Un sandwich du plaideur. Il a attendu très longtemps. Il est encore bon : c'est une question de principe.

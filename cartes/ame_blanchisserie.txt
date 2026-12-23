@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 2 — La Blanchisserie : 8. La Blanchisserie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Blanchisserie ; 13 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; trois bassins
+lieu: Prison des âmes — La Blanchisserie
+theme ames
+teinte 98 100 99
+ambiance poussiere
+au_chargement pa_blanchisserie_ev
+entree bourg 24 8 gauche
+sortie 25 7 ame_bourg blanchisserie
+sortie 25 8 ame_bourg blanchisserie
+pnj savine P_HABITANTE 13 6 bas parler pa_savine
+panneau 8 8 pa_linge
+
+== grille
+##########################
+###########lmmm###########
+###########mm#############
+######mmmmmmmm{##m########
+#####mWmmmmmmmm{mmml######
+#####mmmWmmmmmm{mmmmm##mm#
+####mmmmmmmmmmmmmWmmmmmmm#
+#Arlmmmmmmmmmmm#mmmmmmmmmm
+#mmmm##m{mmmmWm##mmm{mmmmm
+#######mmmmmmmmmmmmmmmmm##
+########mmmmmmmmmmm{mm####
+#####mmmmmmm###mmmmmm#####
+#####m{mmmm#####mm########
+######{mmmmm##############
+#######mm{mmmmm###########
+##########################

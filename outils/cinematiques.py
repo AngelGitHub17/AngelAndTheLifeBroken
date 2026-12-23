@@ -4549,6 +4549,84 @@ CINEMATIQUES += [
 ]
 
 
+def lueur_ame(sc, x, y, r, rnd=None):
+    """Une petite âme bleue : un halo, un cœur clair, une traîne."""
+    t = sc.t; t.lueur(ellipse_pts(x, y, r * 2.2, r * 2.2, 16), (30, 70, 120), 8, .9)
+    t.forme(lisse_ouvert([(x - r * .6, y), (x, y - r * 3.2), (x + r * .6, y)], 6), (90, 170, 235), contour=None, opacite=.55); sc.marquer_lueur(t.forme(ellipse_pts(x, y, r, r, 14), (214, 242, 255), contour=None))
+
+
+def ame_vue():
+    """Chapitre 5, monde 2 : une forteresse au-dessus de rien, et des âmes en dessous (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(911)
+    degrade(sc, (16, 16, 44), (52, 74, 134)); etoiles(t, 70, 90, 95); t.lueur(ellipse_pts(196, 34, 22, 22, 24), (70, 80, 110), 30, 1); t.forme(ellipse_pts(196, 34, 10, 10, 26), (232, 238, 255), contour=None)
+    for k in range(9): x = 14 + k * 30 + rnd.uniform(-8, 8); lueur_ame(sc, x, rnd.uniform(160, 188), rnd.uniform(1.2, 2.6))
+    R1, R2, L = (44, 40, 78), (62, 56, 104), (126, 118, 176)                              # le rocher
+    t.forme(lisse_ouvert([(44, 116), (60, 140), (86, 150), (104, 178), (124, 190), (136, 172), (164, 158), (180, 138), (212, 118)], 8) + [(212, 112), (44, 112)], R1, contour=(18, 16, 38), ep=1.4)
+    for (a, b, c) in ((70, 118, 146), (104, 118, 172), (140, 118, 168), (172, 118, 148)): t.forme([(a, b), (a + 12, b), (a + 14, c - 12), (a + 7, c)], R2, contour=None, opacite=.8)
+    P, O = (92, 86, 140), (20, 18, 42)                                                   # la muraille et ses tours
+    t.forme([(48, 114), (48, 84), (208, 84), (208, 114)], P, contour=O, ep=1.3)
+    for x in range(50, 206, 9): t.forme([(x, 84), (x, 79), (x + 5, 79), (x + 5, 84)], P, contour=O, ep=.7)
+    for (x, w, h) in ((48, 10, 62), (84, 8, 74), (128, 15, 96), (172, 8, 74), (208, 10, 62)):
+        t.forme([(x - w, 114), (x - w, 114 - h), (x + w, 114 - h), (x + w, 114)], (104, 98, 154), contour=O, ep=1.3); t.forme([(x - w, 114), (x - w, 114 - h), (x - w * .5, 114 - h), (x - w * .5, 114)], L, contour=None, opacite=.7)
+        t.forme([(x - w - 3, 114 - h), (x, 114 - h - w * 2.1), (x + w + 3, 114 - h)], (40, 60, 110), contour=O, ep=1.2)
+        for j in range(int(h / 17)):
+            v = [(x - 2.4, 106 - j * 16), (x - 2.4, 100 - j * 16), (x + 2.4, 100 - j * 16), (x + 2.4, 106 - j * 16)]; t.lueur(v, (30, 80, 130), 5, .8); sc.marquer_lueur(t.forme(v, (150, 216, 255), contour=None))
+    for k in range(7): x = 60 + k * 21; t.forme([(x, 110), (x, 96), (x + 8, 96), (x + 8, 110)], (24, 16, 52), contour=O, ep=.7); [t.trait([(x + 2 + q * 2, 97), (x + 2 + q * 2, 109)], (170, 130, 250), .8) for q in range(3)]
+    t.forme([(120, 114), (120, 98), (128, 91), (136, 98), (136, 114)], (250, 206, 120), contour=O, ep=1.1)
+    t.trait(lisse_ouvert([(136, 116), (190, 128), (262, 120)], 10), (150, 146, 190), 2.2)    # la passerelle
+    for k in range(8): x = 148 + k * 15; t.trait([(x, 118 + 6 * math.sin(k * .4)), (x, 126)], (110, 106, 150), .8)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def ame_xavier():
+    """Ce que les murs avaient gardé : Xavier compte ses élèves (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(912)
+    degrade(sc, (14, 26, 62), (62, 112, 172))
+    for x in (26, 230): t.forme([(x - 13, 200), (x - 11, -4), (x + 11, -4), (x + 13, 200)], (50, 84, 140), contour=(18, 34, 74), ep=1.2); t.forme([(x - 9, 200), (x - 7, -4), (x - 3, -4), (x - 4, 200)], (92, 138, 194), contour=None, opacite=.7)
+    for k in range(6): x = 58 + k * 28; t.trait([(x, 0), (x, 130)], (130, 170, 240), 1.6)
+    t.lueur(ellipse_pts(128, 84, 74, 74, 30), (50, 90, 130), 40, 1)
+    buste(t, "Xavier", "sourire", 128, 150)
+    t.forme([(-4, -4), (260, -4), (260, 200), (-4, 200)], (80, 150, 230), contour=None, opacite=.3)               # tout est bleu, comme un vieux rêve
+    for (x, h) in ((22, 34), (72, 42), (128, 30), (184, 40), (234, 36)):                                          # cinq élèves, de dos
+        c = (18, 30, 66); t.forme(lisse_ouvert([(x - 21, 206), (x - 18, 198 - h * .32), (x, 194 - h * .45), (x + 18, 198 - h * .32), (x + 21, 206)], 8), c, contour=(120, 190, 250), ep=1); t.forme(ellipse_pts(x, 188 - h * .55, 11, 12, 22), c, contour=(120, 190, 250), ep=1)
+    for _ in range(16): lueur_ame(sc, rnd.uniform(6, 250), rnd.uniform(12, 150), rnd.uniform(.7, 1.5))
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def ame_registre():
+    """Une colonne toute neuve, dans un registre qui a cent ans (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t
+    degrade(sc, (44, 28, 40), (150, 96, 62)); t.lueur(ellipse_pts(128, 90, 110, 70, 30), (90, 66, 36), 40, 1)
+    t.forme([(6, 184), (22, 34), (234, 34), (250, 184)], (84, 30, 40), contour=(34, 12, 20), ep=1.6)
+    for s in (-1, 1):
+        X = lambda u: 128 + s * u                                                                                 # noqa: E731
+        t.forme([(X(0), 40)] + lisse_ouvert([(X(4), 34), (X(50), 30), (X(98), 38)], 8) + lisse_ouvert([(X(112), 178), (X(56), 170), (X(3), 176)], 8), (250, 242, 220) if s < 0 else (244, 234, 208), contour=(120, 90, 60), ep=1.2)
+        t.forme([(X(0), 40), (X(9), 34), (X(10), 173), (X(0), 178)], (206, 188, 156), contour=None, opacite=.8)
+    F = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif%s.ttf" % ("-Bold" if n > 8 else ""), int(n * t.k)); d = ImageDraw.Draw(t.img)       # noqa: E731
+    E, Bl = (52, 40, 60), (40, 80, 170)
+    for k in range(9): y = 62 + k * 13; t.trait([(30 - k * .7, y), (120, y + 1)], (196, 178, 150), .5); t.trait([(136, y + 1), (226 + k * .7, y)], (196, 178, 150), .5)
+    t.trait([(184, 40), (190, 172)], (180, 60, 60), 1)
+    d.text((76 * t.k, 50 * t.k), "Entrée", fill=E, font=F(10), anchor="mm"); d.text((206 * t.k, 50 * t.k), "Sortie", fill=Bl, font=F(10), anchor="mm")
+    for k in range(9):
+        if k in (3, 6): continue
+        r = random.Random(k); t.trait(lisse_ouvert([(38 + j * 6, 59 + k * 13 - r.uniform(0, 4)) for j in range(9 + r.randrange(4))], 5), (110, 96, 110), .8)
+    d.text((62 * t.k, 96 * t.k), "Nox", fill=E, font=F(11), anchor="mm"); d.text((62 * t.k, 135 * t.k), "Seth", fill=E, font=F(11), anchor="mm")
+    for y in (96, 135): sc.marquer_lueur(t.trait(lisse_ouvert([(196, y + 1), (201, y + 5), (212, y - 6)], 6), Bl, 2.2) or t.forme(ellipse_pts(212, y - 6, .8, .8, 8), Bl, contour=None))
+    A = lisse_ouvert([(214, 128), (222, 100), (238, 66), (252, 44)], 10); B = lisse_ouvert([(252, 44), (246, 78), (230, 110), (216, 129)], 10)                          # la plume
+    t.forme(A + B, (250, 250, 255), contour=(120, 126, 160), ep=1); t.trait(lisse_ouvert([(211, 133), (226, 104), (250, 48)], 10), (170, 176, 204), 1.2); t.trait([(210, 135), (216, 126)], (40, 40, 60), 2)
+    vignette(t, .3)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("ame_vue", ame_vue, "Chapitre 5, monde 2 : la Prison des âmes (PROPOSITION)"),
+    ("ame_xavier", ame_xavier, "Chapitre 5, monde 2 : ce que les murs avaient gardé (PROPOSITION)"),
+    ("ame_registre", ame_registre, "Chapitre 5, monde 2 : une colonne toute neuve (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

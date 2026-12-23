@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 2 — Le Bourg des gardiens : 6. Le Bourg des gardiens
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Bourg des gardiens ; 16 ; 21
+# sculptée (outils/sculpter.py) : anneau ; ruines, spirale
+lieu: Prison des âmes — Le Bourg des gardiens
+theme ames
+teinte 96 94 100
+ambiance poussiere
+au_chargement pa_bourg_ev
+entree cour 30 11 gauche
+sortie 31 10 ame_cour bourg
+sortie 31 11 ame_cour bourg
+entree refectoire 16 1 bas
+sortie 15 0 ame_refectoire bourg
+sortie 16 0 ame_refectoire bourg
+entree blanchisserie 1 11 droite
+sortie 0 10 ame_blanchisserie bourg
+sortie 0 11 ame_blanchisserie bourg
+pnj clavette P_ENFANT 17 9 bas evenement pa_clavette_ev
+panneau 10 12 pa_bourg_panneau
+examiner 23 12 pa_borne_ev
+entree borne 22 12 gauche
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~,,,,,~~==~~a,,,~~~~~~~~~
+~~~~~~~f,.f,,.,,:,,,,,,l,~~~~~~~
+~~~~~~,,,,f,,,,,:la,a,,,,,~~~~~~
+~~~~,,,,,,,,,,a,:,,,,,,,,ra,~~~~
+~~~a,,,,I,,,I,,,:,,,I,,,,,,,,~~~
+~~r,,,,,,::::::::a,,,,,,I,,,,,~~
+~~,,,ra,,:~~~~~a:,,,a,,,,,,,,,,~
+~~,:::::::~~~~,,:,,,,,a,,a,,,,,~
+,=,:,,,,,a~~~A,,:::::::::::::,,,
+,=::,,,,.,,,,,,,a,,,,,:,,,,,::=,
+~~~,.,,,,,<,,,A,,,,,,,:<,,,,,~~~
+~~~,,,,a,,,,~~~~~~~~,,,,,,,,,~~~
+~~~,f,,,,a,A~~~~~~~,,,,,,I,,,a~~
+~~~~f,~I,r,,,,,rrr,r,,,,,,,a,~~~
+~~~~~,~,,,,,I,,r,,,,,I,r,,,a~~~~
+~~~~~~.,a,,,,,,r,.,n,,,r,,,~~~~~
+~~~~~~~~A,,,,,,r,,,,,,,r,,~~~~~~
+~~~~~~~~~~~,,,,,rrr,,rrr~~~~~~~~
+~~~~~~~~~~~~~~,,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,50 @@
+# Chapitre 5 — Monde 2 — Le Vestibule de haute sécurité : 24. Le Vestibule de haute sécurité
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Vestibule de haute sécurité ; 15 ; 19
+# sculptée (outils/sculpter.py) : croix ; amphithéâtre, cercle de pierres
+lieu: Prison des âmes — Le Vestibule de haute sécurité
+theme ames
+teinte 100 94 99
+ambiance poussiere
+au_chargement pa_vestibule_ev
+entree chemin_ronde 15 18 haut
+sortie 14 19 ame_chemin_ronde vestibule
+sortie 15 19 ame_chemin_ronde vestibule
+entree ronde_3 15 1 bas
+sortie 14 0 ame_ronde_3 vestibule
+sortie 15 0 ame_ronde_3 vestibule
+si pa_xavier tuile 14 1 m
+si pa_xavier tuile 14 2 m
+si pa_xavier tuile 15 1 m
+si pa_xavier tuile 15 2 m
+epoques vest
+panneau 20 8 pa_consigne_vest
+pnj ec_kael P_KAEL 13 11 haut parler pa_ec_kael
+pnj ec_leo P_LEO 16 11 haut parler pa_ec_leo
+pnj ec_noam P_NOAM 12 12 haut parler pa_ec_noam
+pnj ec_elina P_ELINA 17 12 haut parler pa_ec_elina
+pnj ec_soren P_SOREN 18 11 haut parler pa_ec_soren
+pnj ec_xavier P_XAVIER 14 9 bas evenement pa_ec_xavier_ev
+pnj ec_theo P_GARDIEN 10 8 droite parler pa_ec_theo
+
+== grille
+##############mm##############
+##########mmmm####mm##########
+##########mmmm##mmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########rmrmmmmmmm##########
+##########mmmrmmmmmm##########
+#mmrrmaaammmamrrmmmmmmmmmmmmm#
+#mmmmamaammmmmmmmmmm<mmmmmmmm#
+#mmmmmmammmmmmmmmmmmmmrrrrrmm#
+#mmmmmmmmmmmmmmmmmmmmrrmmmrrm#
+#mmmmmmmmrmmmmmmmmmmmrmmmmmrm#
+#mmmmmmmmmmmmmmmmmmmrmmmrmmmm#
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmmmmmm##########
+##########mmmmmm##mm##########
+##########mm##mm##mm##########
+##############mm##############

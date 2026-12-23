@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 2 — L'Atelier des lampes : 12. L'Atelier des lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: L'Atelier des lampes ; 13 ; 17
+# sculptée (outils/sculpter.py) : galerie ; haies, éboulis
+lieu: Prison des âmes — L'Atelier des lampes
+theme ames
+teinte 100 97 91
+ambiance poussiere
+au_chargement pa_atelier_ev
+entree petites_peines 13 16 haut
+sortie 12 17 ame_petites_peines atelier
+sortie 13 17 ame_petites_peines atelier
+pnj sixcoups P_ANCIEN 13 7 bas evenement pa_sixcoups_ev
+panneau 18 8 pa_lampes_texte
+coffre pa_c_atelier 7 12 pa_coffre Pain de la veille
+
+== grille
+##########################
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmm###mammaaaaaaam#
+#mmm###mmmm{mmmmmmmmmmmmm#
+#mmm#{mmmmmmmmaaaaaaaammm#
+##mAmm{m###mmmmm###mmmmmm#
+#}mmmmmm###mmmmm###aaaaam#
+#mmmmmmr##mmmmmmmmmmmmmmm#
+#mmmmmmr##mmmmmaamlmaammm#
+#mmmmmmm##m}mmmmmmmmmmm{##
+#mmmmmmm##mmmrmmmmmmmmm###
+#mmrrrmmm##mmmmmm##Ammmmm#
+#mmAmmmcm###mrm{m##mmmmmm#
+#mmmrAmmmmmmmmmmmmrmlmmmm#
+#mmmmmmmmmmmmmmmmmrmmmmmm#
+#mmmmmmmm}}mmmmmmmmmmmmmm#
+#mlmmmmm##mmmmmmmmmmmmmmm#
+############mm############

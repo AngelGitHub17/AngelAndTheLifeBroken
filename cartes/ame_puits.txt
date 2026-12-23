@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 2 — Le Puits des soupirs : 15. Le Puits des soupirs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Puits des soupirs ; 14 ; 19
+# sculptée (outils/sculpter.py) : place ; ruines, haies
+lieu: Prison des âmes — Le Puits des soupirs
+theme ames
+teinte 92 100 100
+ambiance poussiere
+au_chargement pa_puits_ev
+entree galerie 14 18 haut
+sortie 13 19 ame_galerie puits
+sortie 14 19 ame_galerie puits
+entree ronde_1 14 1 bas
+sortie 13 0 ame_ronde_1 puits
+sortie 14 0 ame_ronde_1 puits
+panneau 18 9 pa_puits_panneau
+epoques puits
+pnj ec_visiteur P_HOMME 10 9 droite parler pa_ec_visiteur
+rencontre 18 14 pa_boulets
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~,,~~((~.,~~~A~~~~~~
+~~~~,,,,,f,,,,,,,,,,,,,,~~~~
+~~~~,.,...f.f,,,,,,,,,,,,~~~
+~~~~,,,,,,,,,,,,,,,,,,,,,,~~
+~~~,,rrrr,rrr,,,,,,,,,,,~~~~
+~~~,r,,,,,,,,,,:a,,aaaaa~~~~
+~~~,r,,,,,,,r,,:,,,,,,,,~~~~
+~~~~r,,,n,,,r,.:a,<,aaaa,,~~
+~~~~r,,,,,,,r,.:,,,,,,,,,,~~
+~~~~,,,,,,,,r,.:a,,aaaaaaa~~
+~~~,rrr,,rrr,:::,,,,,,,,~~~~
+~~~,,,,,,,,,,:,,a,,,aaaa~~~~
+~~~a,,,,,,,,,:.,,,,,,,,,~~~~
+~~~~a,,,,,,.,:,,,,,,,,,a,~~~
+~~~~,A,,,,,,,:,,,,,,,,,,~~~~
+~~~~~~,,r,,~~:,,,,,,,~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

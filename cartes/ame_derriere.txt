@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 2 — Derrière la barrière : 28. Derrière la barrière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Derrière la barrière ; 15 ; 21
+# sculptée (outils/sculpter.py) : etoile ; damier, bassin
+lieu: Prison des âmes — Derrière la barrière
+theme ames
+teinte 100 98 97
+ambiance poussiere
+au_chargement pa_derriere_ev
+entree cellule 15 17 haut
+si_pas pa_effigie_vaincue rencontre 15 9 pa_effigie pa_apres_effigie
+examiner 14 6 pa_revenir_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~,~~~,,,v.~~~~~~~~~~~~~~~
+~~~~~,,~v,,,,,,,~~~~,,,~~~~~~~
+~~~~~,,,..,,,,Z,~~~~,v,~~~~~~~
+~~~~~~a,,,v.,,,,~~,,,,,,~~~~~~
+~~~~~~,,,v,,,,,,,,,,,,,~~~~~~~
+~~,,~~~,f,.,,m,,,m,m,,~~~~~~~~
+~~v,~~~~,,,,m,,,,,m,m,,~~~~~~~
+~~,,,~~~,,,,,m,m,m:m,,,f,~~~~~
+~~ra,,.,,,,,,,m,m,:,.v,v.~~~~~
+~~~,,r,v,,,v,m,m,m:m,v,,,~~~~~
+~~~~~~,.,,,,,,m,m,:,,,,,~~~~~~
+~~~~~~,,a,,,,,,,,,:m,v,,~~~~~~
+~~~~~~~,,,,,f,,,,,:,,,,,,.~~~~
+~~~~~~~~A,,,v,,::::,A,,,v,~~~~
+~~~~~~~~~,a~~,,,,,,~~~~,,~~~~~
+~~~~~~~~~~~~~~~,,v,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

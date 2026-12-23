@@ -38,7 +38,8 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LAME,                       // v0.51 : chapitre 4, monde 8, le Champ des Lames
        THEME_CIEL,                       // v0.52 : chapitre 4, la montée vers la Forge des Étoiles
        THEME_FORGE,                      // v0.53 : chapitre 4, la Forge des Étoiles
-       THEME_BALANCE };                  // v0.54 : chapitre 5, monde 1, la Cité des Balances
+       THEME_BALANCE,                    // v0.54 : chapitre 5, monde 1, la Cité des Balances
+       THEME_AMES };                     // v0.55 : chapitre 5, monde 2, la Prison des âmes
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -159,6 +160,11 @@ typedef struct {
     // v0.49 : Vallon des Échos — colonnes ID : tant que colonnes_ID n'est pas levé, les pierres « _ $ * »
     //   font monter ou descendre les colonnes de leur couleur (« ( ) ; » levées, « + C P » baissées)
     char colonnes_id[16];
+    // v0.55 : la Prison des âmes — epoques ID : la Lanterne des âmes montre la salle le jour de l'évasion.
+    //   « ( » fermé aujourd'hui (« + » : ouvert ce jour-là), « ) » fermé ce jour-là (« C » : ouvert aujourd'hui),
+    //   « P » : un sol muet, la lanterne n'y marche pas. Drapeau epoques_ID : tout reste ouvert.
+    //   Les personnages dont le nom commence par « ec_ » ne se voient que ce jour-là.
+    char epoques_id[16];
     // v0.48 : Monts des Bambous — une flamme à porter sous la pluie
     //   flamme ID PAS EVENEMENT : la flamme tient PAS cases (pas de perte sur « m », à l'abri) ; quand toutes
     //                             les lanternes brûlent, drapeau flamme_ID + événement

@@ -1,0 +1,543 @@
+# Chapitre 5, monde 2 : la Prison des âmes, côté magistrats (30 cartes)
+# De DidiKaria : la prison, l'évasion de Nox devant la classe de Xavier, Seth libéré sous conditions et scellé par Noam,
+#   Angel qui avait envoyé Nox et Seth ici, l'idée du procès, ce monde et sa place.
+# Du chapitre 1 (déjà dans le jeu) : les registres sans date de sortie, les pages arrachées, les cloches et leurs six coups,
+#   « les détenus ne voient jamais le ciel », Nox qui traverse la barrière comme si elle n'existait pas.
+# PROPOSITION : ces ailes de la prison, leurs habitants, la Lanterne des âmes, les témoignages et toutes les paroles.
+# Jamais dit ici : ce qui lie Angel et Nox, l'âge de Nox, le passé de Noam, ce que Seth avait fait, et la suite du chapitre.
+
+# --- L'arrivée --------------------------------------------------------------------------------------------------------
+== pa_arrivee
+[] Une forteresse, posée au-dessus de rien. En dessous, très loin, des lumières bleues dérivent. Personne n'a jamais su lesquelles étaient des étoiles.
+== pa_arrivee_2
+[Léo] On n'était pas entrés par là, la première fois.
+[Karia] C'était la porte des visiteurs. Ici, c'est la porte des magistrats. Elle grince plus, et on y est moins bien reçu.
+[Kaël] Je ne comprends pas. On était là, quand Nox s'est évadé. On l'a vu, tous les cinq. Pourquoi enquêter ?
+[Karia] Parce que d'après cette prison, il ne s'est rien passé. J'ai reçu son rapport : « Effectif complet. »
+[Soren] QUOI ?
+[Karia] Et on ne convoque pas au tribunal quelqu'un qui est déjà en prison. C'est l'article 12. Il est idiot, et il est bien écrit.
+[Élina] Alors il faut leur faire admettre qu'il est sorti.
+[Karia] Il faut le faire écrire. Ici, ce qui n'est pas écrit n'est pas arrivé.
+== pa_plaque
+[] « Magistrats, avocats, et livraisons. » Dessous, une petite fente : « Réclamations. » Elle est bouchée.
+== pa_retour
+[] La barque de la Cité des Balances. Le passeur dort, sa casquette sur le nez.
+
+# --- La cour, le guichet ------------------------------------------------------------------------------------------------
+== pa_cour
+[] La Cour d'honneur. Tout est droit, tout est propre. Même les cyprès ont l'air d'attendre une autorisation.
+[Elior] Il fait froid.
+[] Il a déjà retiré sa veste. Elle est déjà sur les épaules d'Angel.
+== pa_statue
+[] Une statue ailée. Elle regarde le portail, comme sa sœur, de l'autre côté. On a posé une fleur séchée à ses pieds.
+[Élina] Il y en avait une dans le hall, aussi. C'est la même fleur.
+== pa_directions
+[] « Ouest : le Bourg des gardiens. Est : le Potager. Nord : le Guichet. Sud : la sortie, sur présentation d'une raison. »
+== pa_guichet
+[] Le Guichet. Une vitre, une petite cloche, et un sourire de l'autre côté.
+== pa_isaure
+[Gardienne Isaure] Bonjour ! Prison des âmes, effectif complet, bienvenue !
+[Karia] Maître Karia. Je viens pour un détenu qui n'est plus là.
+[Gardienne Isaure] C'est impossible, l'effectif est complet !
+[Karia] Vous l'avez compté ?
+[Gardienne Isaure] Je l'ai lu ! Pour les galeries, il faut le permis de la directrice. Son bureau est à l'est. Bon courage. Elle est très… complète.
+== pa_consigne
+[] « Consigne. » Des boîtes, avec un nom sur chacune. Dans l'une d'elles, un jeu de cartes. Il manque l'as de pique, et quelqu'un l'a redessiné sur un ticket de cantine.
+[Soren] …C'est l'écriture de Seth.
+[] Il referme la boîte, très doucement. Il garde le ticket.
+== pa_parloir
+[] Le Parloir. Des tables, des chaises, et une horloge qui a l'air de compter les visites. Elle n'a pas beaucoup de travail.
+== pa_goupil
+[Détenu Goupil] Une visite ? Pour MOI ?
+[Léo] Euh… Oui. Pour vous. Bonjour !
+[Détenu Goupil] En six ans, c'est la première ! Asseyez-vous ! Vous voulez que je vous raconte ma vie ? Elle est courte. J'ai volé une cloche. On m'a entendu.
+== pa_table_parloir
+[] Sur la table, quelqu'un a gravé une partie de morpion. Elle est nulle. Dessous : « Revanche mardi. »
+
+# --- La directrice : premier témoignage --------------------------------------------------------------------------------------
+== pa_directrice
+[] Le Bureau de la directrice. Aux murs, cent années de rapports, tous encadrés. Ils disent tous la même chose.
+== pa_ferrane
+[Directrice Ferrane] Maître Karia. Je vous préviens, je n'ai rien à dire, et je vais le dire très clairement.
+== pa_tableau
+[] « Rapport du jour de la visite scolaire. Effectif complet. Rien à signaler. Une vitre du hall est un peu sale. »
+[Kaël] C'est la date de l'évasion.
+== pa_proces_1
+[Karia] Elle n'est pas méchante. Elle a peur, et elle a un beau stylo. C'est un mélange redoutable.
+[Karia] Trouvez-moi une phrase qu'elle a elle-même contredite. Par écrit, si possible.
+== pa_proces_1_deja
+[] Le bureau est en désordre. C'est la première fois en cent ans. Il a l'air de respirer.
+== tm_directrice
+[Directrice Ferrane] Cette prison a cent ans. Elle est parfaite. Les barrières ne s'éteignent jamais.
+[Directrice Ferrane] Chaque soir, on compte les barrières allumées. Hier encore, le compte était juste.
+[Directrice Ferrane] Et personne n'est jamais sorti d'ici. Personne. Pas un seul détenu, en cent ans.
+[Directrice Ferrane] Donc Nox est dans sa cellule. C'est de la logique, Maître. Vous devriez essayer.
+== tm_directrice_1
+[Noam] Jamais ?
+[Directrice Ferrane] Jamais. Celle de Nox brille encore. Allez voir. Enfin, non, n'allez pas voir.
+== tm_directrice_2
+[Élina] Vous comptez les barrières ? Pas les gens ?
+[Directrice Ferrane] C'est… C'est la même chose.
+== tm_directrice_3
+[Soren] Pas un seul ? Vous êtes sûre ?
+[Directrice Ferrane] Je signe toutes les sorties moi-même. Je m'en souviendrais.
+== tm_directrice_4
+[Karia] J'essaie tous les jours. Ça use.
+[Directrice Ferrane] Alors nous sommes d'accord.
+== tm_directrice_d
+[Ordre de libération] « Détenu Seth, libéré sous conditions. » Signé : Ferrane.
+[Compte du soir] « Barrières allumées : toutes. Effectif : complet. » Le même tous les soirs.
+[Vitre du hall] Un peu sale. Il y a la trace d'un nez. Léo dit que ce n'est pas lui.
+== pa_proces_1_fin
+[Soren] Il s'appelait Seth. Il est sorti par la grande porte, avec nous. Et c'est vous qui avez signé.
+[Directrice Ferrane] …Seth. Oui. Celui qui riait.
+[] Elle regarde sa propre signature, longtemps.
+[Directrice Ferrane] Je ne l'ai jamais noté dans le Grand Registre. Il n'y a pas de colonne pour les sorties. On n'en avait jamais eu besoin.
+[Karia] Alors il y a deux absents, et aucune colonne. Laissez-nous passer, madame. On vous en ramènera la preuve.
+[Directrice Ferrane] Si vous dites vrai, cent ans de rapports sont faux.
+[Karia] Non. Seulement les derniers. C'est déjà beaucoup plus facile à réparer.
+[] (Vous obtenez le Permis de la directrice. Le nord du Guichet est ouvert.)
+
+# --- Le bourg, le réfectoire, la blanchisserie, le potager ----------------------------------------------------------------------
+== pa_bourg
+[] Le Bourg des gardiens. Des petites maisons, des lampes allumées, du linge aux fenêtres. On oublierait presque le mur, derrière.
+[Chaos] Des gens vivent là exprès ?
+[Karia] Des gens vivent là parce que quelqu'un doit veiller. Ce n'est pas la même chose.
+== pa_bourg_panneau
+[] « Fête du Bourg : reportée. » « Fête du Bourg : reportée encore. » « Fête du Bourg : on n'ose plus fixer de date. »
+== pa_borne
+[] Une borne, avec un trousseau gravé dessus. Il y manque une clé. On l'a remplacée par une fourchette.
+== pa_clavette
+[Petite Clavette] Mon papa est en prison.
+[Élina] Oh… Je suis désolée.
+[Petite Clavette] C'est normal, il est gardien. Mais avant, il rentrait le soir.
+[Petite Clavette] Il s'appelle Théodule. Depuis le jour où le monsieur est parti, il s'est mis dans une cellule, tout seul. Il dit qu'il l'a mérité. Il ne veut voir personne.
+[Petite Clavette] Je lui ai fait un dessin. C'est nous deux, et le chat. On n'a pas de chat. C'est pour qu'il ait une bonne raison de rentrer.
+[] (Vous obtenez le Dessin de Clavette.)
+[Élina] On le lui donnera. En mains propres. Je te le promets.
+== pa_clavette_rappel
+[Petite Clavette] Vous lui direz que la soupe est prête ? Elle est prête tous les soirs.
+== pa_refectoire
+[] Le Réfectoire. Gardiens et détenus y mangent la même chose, à dix minutes d'écart. Personne n'a jamais osé le leur dire.
+== pa_marmite
+[Cuistot Marmite] Vous êtes ses amis ! Au Seth ! Il me renvoyait mon assiette avec une note ! « Sept sur dix, manque de sel. » Tous les jours !
+[Cuistot Marmite] Le dernier matin, il a écrit « dix sur dix ». J'ai pleuré dans la soupe. Du coup, elle était bien salée.
+[Soren] …Il ne m'a jamais mis plus de huit.
+== pa_gamelle
+[] Une gamelle, avec un nom gratté dessous. On ne lit plus que la fin : « …et j'aimais bien le pain. »
+== pa_blanchisserie
+[] La Blanchisserie. Des draps blancs, partout, qui sèchent en gonflant doucement. Ça ressemble à des ailes.
+[] Personne ne dit rien. Kaël redresse un drap qui était de travers, et il s'en va.
+== pa_savine
+[Blanchisseuse Savine] La cellule du fond ne m'envoie plus rien. Avant, il me rendait ses chemises pliées, avec un petit mot. « Merci, madame. » Très belle écriture.
+[Blanchisseuse Savine] C'est après que j'ai eu froid dans le dos. Il écrivait mon prénom. Je ne le lui avais jamais dit.
+== pa_linge
+[] Une corbeille de chaussettes seules. Une étiquette : « En attente de jugement. »
+== pa_potager
+[] Le Potager sous cloche. Une grande verrière protège les salades. Elle a cent ans, elle aussi, et elle perd ses carreaux.
+== pa_salade
+[] Une salade énorme. Un petit panneau : « Raymonde. Ne pas récolter. »
+== pa_paeg_fini
+[] Plus rien ne tombe. Raymonde n'a pas une égratignure.
+== pa_paeg_ok
+[] Les carreaux tombent, un par un. Elior est déjà dessous, le bouclier levé. Il en profite pour regarder l'ourlet de son manteau.
+[Léo] Tu protèges des SALADES !
+[Elior] Quelqu'un les a plantées.
+
+# --- La galerie, les petites peines, l'atelier ---------------------------------------------------------------------------------------
+== pa_galerie
+[] La Galerie des barrières. Elles brillent toutes, à perte de vue. Au nord, une grille ancienne : elle ne s'ouvre qu'à la lumière d'une Lanterne des âmes.
+[Noam] …C'est plus calme que la dernière fois.
+[Kaël] Ça te dérange ?
+[Noam] Non. Avant, je croyais que tous les silences se ressemblaient.
+== pa_barriere
+[] Une barrière magique. Elle chante, très bas, toujours la même note. Derrière, un lit au carré, et personne.
+== pa_ec_garde
+[] Un gardien de ce jour-là. Il bâille. Il ne sait pas encore que c'est le dernier jour tranquille.
+== pa_ec_garde2
+[] Un gardien de ce jour-là. Il compte les barrières, et il coche une feuille. Il n'a regardé dans aucune.
+== pa_peines
+[] Le Quartier des petites peines. Les barrières y sont toutes petites aussi. On pourrait les enjamber. Tout le monde reste, par politesse.
+== pa_celestine
+[Détenue Célestine] J'ai jeté un sort à mon voisin. Il parle en rimes depuis trois ans. Il ne s'est jamais plaint, mais très joliment.
+== pa_ragot
+[Détenu Ragot] Vous cherchez à comprendre, pour la haute sécurité ? Allez voir le vieux Sixcoups, à l'Atelier, au nord. C'est lui qui tient les lampes.
+[Détenu Ragot] Avant, les cloches le rendaient fou. Alors on lui a donné la corde. Maintenant, c'est lui qui les sonne. Il va beaucoup mieux.
+== pa_pasrc_fini
+[] L'eau coule. Les détenus font la queue pour y tremper leurs plantes en pot.
+== pa_pasrc_ok
+[] Une croûte d'ombre bouche la fontaine, et elle bloque le passage du nord. Élina s'agenouille, et l'eau revient.
+[Détenue Célestine] Oh ! Mademoiselle ! On n'avait plus d'eau depuis qu'il est… Depuis que RIEN. L'effectif est complet.
+[Élina] Vous pouvez le dire, vous savez.
+[Détenue Célestine] …Depuis qu'il est parti. Oh, que ça fait du bien.
+== pa_atelier
+[] L'Atelier des lampes. Il y en a des centaines, toutes bleues. Elles se penchent un peu quand on passe, comme des fleurs.
+== pa_lampes_texte
+[] Une petite lampe. Quand on s'approche, on entend quelqu'un rire, très loin, il y a très longtemps. Puis plus rien.
+== pa_sixcoups
+[Vieux Sixcoups] Je vous connais, vous. La classe ! Je vous avais parlé des cloches, à travers la barrière !
+[Vieux Sixcoups] Les murs d'ici ont de la mémoire. Une Lanterne des âmes, ça la réveille. On voit la pièce comme elle était, un jour précis.
+[Vieux Sixcoups] J'en ai une réglée sur le jour de l'évasion. Je la prête à qui écoute vraiment. Alors : combien de coups, le soir ?
+== pa_sixcoups_oui
+[Kaël] Six. Toujours six.
+[Vieux Sixcoups] AH ! Quelqu'un qui écoute ! Tenez. Et faites attention. On n'y voit que ce qui a été.
+== pa_sixcoups_non
+[Vieux Sixcoups] Vous n'écoutiez pas. C'est dans mon NOM, tout de même !
+== pa_lanterne_mode
+[] (Vous obtenez la Lanterne des âmes !)
+[] (Dans certaines salles, touche « Ce jour-là », ou le bouton B : tu vois la salle comme elle était le jour de l'évasion. Touche « Aujourd'hui » pour revenir.)
+[] (Ce qui est fermé aujourd'hui était parfois ouvert, ce jour-là. Et l'inverse. Sur un sol de plomb, la lanterne ne marche pas.)
+[Karia] Un mur qui témoigne. Voilà enfin quelqu'un qui n'a aucune raison de mentir.
+== pa_sixcoups_rappel
+[Vieux Sixcoups] Dans la galerie, la vieille grille du nord s'est ouverte. J'ai entendu. J'entends tout, maintenant, et ça ne me rend plus fou du tout.
+
+# --- La bibliothèque et la réserve -----------------------------------------------------------------------------------------------------
+== pa_biblio
+[] La Bibliothèque des peines. Les livres y sont rangés par durée. Au nord, une barrière neuve, posée en travers d'un couloir. Elle n'a pas l'air d'être là depuis longtemps.
+== pa_ombrine
+[Bibliothécaire Ombrine] Il n'y a rien derrière cette barrière. On l'a posée le lendemain de l'évasi… de la visite scolaire.
+[Bibliothécaire Ombrine] On m'a demandé de ranger. J'ai rangé. Je n'ai pas demandé pourquoi. J'aurais dû. Une bibliothécaire qui ne pose pas de questions, c'est une étagère.
+== pa_livre
+[] « Traité des barrières magiques. » Il manque des pages. Celles sur la haute sécurité.
+[Noam] On avait trouvé le même, la première fois. Je m'étais dit que quelqu'un ne voulait pas qu'on les lise.
+== pa_reserve
+[] La Réserve murée. Il n'y a presque rien dedans. Un lutrin, et des feuilles pliées en quatre, puis en huit, comme si on avait voulu les rendre toutes petites.
+== pa_pages
+[] Les pages arrachées. Une écriture d'ingénieur, il y a cent ans :
+[] « Contre un être capable d'annuler la magie, cette barrière n'est qu'un rideau. Il restera tant qu'il aura envie de rester. »
+[Kaël] Ils le savaient.
+[Karia] Quelqu'un l'a su, un jour. Il l'a écrit. Et quelqu'un d'autre a préféré plier la feuille.
+[Angel] …Je l'ai enfermé ici parce qu'on m'avait dit que c'était solide.
+[Karia] Je sais. Ce n'est pas toi qui as plié la feuille.
+[] (Vous obtenez les Pages arrachées.)
+== pa_pages_encore
+[] Le lutrin est vide. C'est mieux comme ça.
+
+# --- Le puits, la première ronde, l'isolement --------------------------------------------------------------------------------------------
+== pa_puits
+[] Le Puits des soupirs. On dit que tous les soupirs de la prison descendent ici. Il est très profond, et presque plein.
+[] Au nord, une barrière. Elle est allumée. Aujourd'hui.
+[Vieux Sixcoups] (Une voix, de très loin.) LA LANTERNE !
+== pa_puits_panneau
+[] « Merci de ne pas soupirer au bord. »
+== pa_ec_visiteur
+[] Un visiteur de ce jour-là. Il tient un bouquet. Il cherche le parloir depuis une heure.
+== pa_ronde_1
+[] La Première Ronde. Des pièces, des barrières, des grilles. Un gardien devait connaître les portes de chaque heure.
+[Kaël] Les barrières violettes sont d'aujourd'hui. Les grilles de cuivre sont de ce jour-là. Il faut passer par les deux.
+== pa_ronde_fin_1
+[Kaël] C'est la bonne route. Je la note : on pourra repasser tout droit.
+== pa_ronde_2
+[] La Deuxième Ronde. Il y a plus de sols de plomb. Sur ceux-là, les murs ne se souviennent de rien.
+[Soren] Donc on choisit avant d'entrer.
+[Kaël] Exactement.
+[Soren] …J'aime pas quand c'est moi qui le dis.
+== pa_ronde_fin_2
+[Soren] C'était pas si dur.
+[Léo] Tu as foncé dans une barrière qui n'existait plus.
+[Soren] Elle avait qu'à le dire.
+== pa_ronde_3
+[] La Troisième Ronde. C'est celle qui menait à lui. On y entend encore des pas, très réguliers. Ce sont peut-être les nôtres.
+== pa_ronde_fin_3
+[Karia] Joli travail. Il existe des avocats qui ont renoncé dans ce couloir.
+[Elior] On les a retrouvés ?
+[Karia] L'un d'eux tient la cantine.
+== pa_isolement
+[] Le Quartier d'isolement. Il n'y a qu'une seule cellule habitée, d'habitude. Elle est à l'ouest. La barrière est éteinte.
+[] Tout le monde ralentit en même temps.
+== pa_isole
+[] Une colonne. Quelqu'un y a dessiné un éclair, tout petit, à hauteur de menottes.
+== pa_paroc_fini
+[] Le bloc est ouvert en deux. Le passage du nord est libre.
+== pa_paroc_ok
+[] Un bloc d'ombre a poussé devant le nord. Soren pose la main dessus.
+[Soren] Celui-là, il est lourd. Il est vraiment lourd.
+[] Il frappe. Il n'y a presque rien dedans : seulement un an de silence, tassé très fort.
+== pa_promenoir
+[] Le Promenoir. Un cercle parfait, usé par les pas. Au-dessus, un plafond peint en bleu, avec des nuages. Quelqu'un a fait de son mieux.
+[Léo] Alors ils ne voient vraiment jamais le ciel.
+== pa_cercle
+[] Au milieu du cercle, une statue. Elle est usée à un seul endroit : la main. Tout le monde la serrait en passant.
+
+# --- La cellule de Seth ------------------------------------------------------------------------------------------------------------------------
+== pa_seth
+[] La Cellule de Seth. Un lit au carré. Une couverture trop courte pour un garçon d'un mètre quatre-vingt-sept.
+[Angel] C'est moi qui l'ai mis là.
+[] Personne ne sait quoi répondre. Chaos s'assoit par terre, le dos contre le mur, comme s'il tenait compagnie à quelqu'un.
+[Chaos] Il t'en voulait ?
+[Angel] Il m'a dit merci. Le jour où on s'est retrouvés. Je n'ai pas su quoi faire de ce merci. Je l'ai toujours.
+== pa_lit_seth
+[] Sous l'oreiller, une feuille : « Ce que je ferai dehors. 1. M'excuser. 2. Manger quelque chose de bon. 3. M'excuser encore, mais avec la bouche vide. »
+[Élina] Il a tout fait. Dans l'ordre.
+== pa_mur_seth
+[] Sur le mur, des centaines de petits traits. Ce ne sont pas des jours. Un titre, au-dessus : « Blagues trouvées. »
+[] La dernière ligne est entourée. « Tout le monde peut changer. Même les chaussettes. » À côté : « À travailler. »
+[Noam] …Elle est bien.
+[Soren] Elle est nulle.
+[Noam] Oui.
+== pa_ec_seth
+[] Seth. Celui de ce jour-là. Il est assis par terre. Il fait des ombres chinoises sur le mur, avec ses deux mains menottées. Un canard. Il rit tout seul.
+[Soren] …
+[] Personne n'approche. On ne peut pas toucher ce qui a été. Alors tout le monde regarde le canard.
+[] Le canard salue. Puis Seth lève la tête, comme s'il avait entendu quelqu'un arriver, au bout du couloir.
+[Kaël] C'est nous. C'est le moment où on arrive.
+[Noam] Il a l'air content.
+
+# --- La tour, le chemin de ronde ------------------------------------------------------------------------------------------------------------------
+== pa_tour
+[] La Tour du guet. Une lanterne grande comme une maison se retourne. Elle fait sa ronde depuis cent ans. L'ombre de Nox s'est glissée dans la mèche.
+[Karia] Madame, nous avons un permis.
+[] La Grande Lanterne regarde le permis. Il prend feu.
+[Karia] C'est noté au dossier.
+== pa_guet
+[] Une petite lampe de guet. Une étiquette : « En cas d'évasion, allumer. » Elle est neuve. Personne ne l'a jamais allumée.
+== pa_ronde_vaincue
+[] La flamme redevient bleue. La Grande Lanterne cligne, elle regarde autour d'elle, et elle a l'air très gênée.
+[Élina] Ce n'est pas grave. Vous avez beaucoup travaillé.
+[] Elle s'incline, dans un grand bruit de chaînes. Puis elle éclaire le nord, bien soigneusement, pour qu'on ne trébuche pas.
+== pa_chemin
+[] Le Chemin de ronde. À l'ouest, un gardien d'ombre fait les cent pas devant une petite cellule. Il en est à quatre-vingt-dix-neuf.
+== pa_vue
+[] D'ici, on voit le Bourg. Une fenêtre est restée allumée. C'est celle de la petite.
+== pa_papv_fini
+[] Le gardien d'ombre est reparti, vexé, compter ses pas ailleurs.
+== pa_papv_ok
+[] Chaos s'avance. Il se racle la gorge.
+[Chaos] Eh ! Quatre-vingt-dix-neuf ! Tu as sauté le quarante-deux !
+[] Le gardien d'ombre s'arrête net. Il regarde ses pieds. Il recommence, depuis le début, en partant à l'autre bout.
+[Léo] C'était PARFAIT !
+[Chaos] Huit ?
+[Angel] Huit et demi.
+[] Chaos lève les yeux vers le faux ciel, une seconde. Il a l'air de vérifier la note avec quelqu'un.
+
+# --- Le gardien : deuxième témoignage ------------------------------------------------------------------------------------------------------------------
+== pa_gardien
+[] Une cellule très simple. Il n'y a pas de barrière. Un homme est assis au bord du lit, en uniforme, et il se tient très droit.
+== pa_theodule
+[Gardien Théodule] Je n'ai rien à dire. J'attends ma peine. On ne me l'a pas encore donnée, alors j'ai commencé sans.
+== pa_theodule_2
+[Gardien Théodule] Je rentre ce soir. Je voulais seulement plier la couverture.
+== pa_gardien_avant
+[Karia] Il est innocent, et il va jurer le contraire. C'est le client le plus difficile qui existe.
+[Karia] Cette fois, on ne cherche pas un mensonge. On cherche ce qu'il s'est raconté, tout seul, la nuit.
+== pa_gardien_sourd
+[] Le gardien tourne le dos. Il ne répond à personne. Il faudrait lui apporter quelque chose de dehors. Il a peut-être de la famille, au Bourg.
+== pa_gardien_dessin
+[] Élina lui tend le dessin. Il le regarde. Il regarde le chat.
+[Gardien Théodule] …On n'a pas de chat.
+[Élina] C'est pour que vous ayez une bonne raison de rentrer.
+[] Il met longtemps avant de pouvoir parler.
+== pa_gardien_deja
+[] Le lutrin est vide. Sur le lit, la couverture est pliée en quatre, très proprement.
+== tm_gardien
+[Gardien Théodule] Ce jour-là, j'étais de garde devant la haute sécurité. Tout seul. C'est écrit au tableau.
+[Gardien Théodule] Il me parlait, le soir. Il était poli. Je lui ai dit qu'une classe allait venir. Je lui ai dit le jour.
+[Gardien Théodule] Alors j'ai dû tourner ma clé dans la serrure de sa cellule, et le laisser sortir.
+[Gardien Théodule] Je ne m'en souviens pas. Mais il n'y avait que moi. Ça ne peut être que moi.
+== tm_gardien_1
+[Kaël] Et vous n'avez rien entendu ?
+[Gardien Théodule] Rien. Une cellule qui s'ouvre, ça devrait faire un bruit, non ?
+== tm_gardien_2
+[Chaos] Il vous posait des questions ? Sur vous ?
+[Gardien Théodule] Sur ma fille. Il se souvenait de tout. Je trouvais ça gentil.
+[Chaos] …Oui. C'est ce qu'on se dit.
+== tm_gardien_3
+[Soren] Votre clé ? Elle ouvre sa cellule ?
+[Gardien Théodule] Je suis gardien. J'ai une clé. Une clé, ça ouvre. Enfin, je crois.
+== tm_gardien_4
+[Noam] Vous ne vous en souvenez pas. Et ça vous semble une preuve.
+[Gardien Théodule] …Dit comme ça.
+== tm_gardien_d
+[Plan de la cellule] « Haute sécurité : barrière magique. Ni porte, ni serrure, ni clé. »
+[Tableau de garde] « Haute sécurité : Théodule, seul. » C'est bien ce qui était prévu.
+[Dessin de Clavette] Un grand monsieur, une petite fille, un chat. Tout le monde sourit, surtout le chat.
+[Clé de Théodule] Une petite clé en fer. L'étiquette dit : « Placard à balais. »
+== pa_gardien_fin
+[Kaël] Il n'y a pas de serrure sur sa cellule. Vous n'avez rien pu ouvrir. Votre clé, c'est celle du placard à balais.
+[Gardien Théodule] Mais… Alors qui l'a laissé sortir ?
+[Kaël] Personne. On était là. Il a traversé la barrière comme on traverse un rideau. Il aurait pu le faire n'importe quand.
+[Gardien Théodule] …N'importe quand ?
+[Karia] Il a attendu d'avoir un public. Ce n'est pas votre faute. C'est son caractère.
+[] Les épaules de l'homme descendent, tout doucement. On dirait qu'il repose quelque chose de très lourd.
+[Gardien Théodule] Votre professeur… Il s'était mis devant vous. J'ai vu ça, de loin. Je voudrais lui demander pardon. Il est avec vous ?
+[] Personne ne bouge. Puis Kaël avance d'un pas.
+[Kaël] Il est mort, monsieur. Il y a quelques semaines. Il s'est mis devant nous.
+[Gardien Théodule] …Encore ?
+[Kaël] Toujours.
+[] Théodule se lève. Il remet sa casquette. Il la retire aussitôt, et il la garde contre lui, un long moment.
+[Gardien Théodule] Je viendrai à votre procès. Je dirai ce que j'ai fait, et ce que je n'ai pas fait. Pour lui.
+[] (Vous obtenez la Parole de Théodule. Le nord du Chemin de ronde est ouvert.)
+
+# --- Le vestibule -------------------------------------------------------------------------------------------------------------------------------------------
+== pa_vestibule
+[] Le Vestibule de haute sécurité. C'est ici qu'ils avaient senti le sol trembler. Au nord, tout est fermé.
+[Kaël] La lanterne. Il faut voir ce qui s'est passé.
+[] Il a la main sur le bouton. Il ne l'allume pas tout de suite.
+[Léo] Kaël… Il va y être.
+[Kaël] Je sais.
+== pa_consigne_vest
+[] « Visiteurs : restez groupés. » Dessous, la buée de cinq respirations.
+== pa_ec_theo
+[] Théodule, ce jour-là. Il se tient très droit. Il a l'air fier de sa casquette.
+== pa_ec_kael
+[] Kaël, ce jour-là. Il prend des notes. Il croit encore que tout est écrit quelque part.
+== pa_ec_leo
+[] Léo, ce jour-là. Il est en train de toucher quelque chose.
+[Léo] J'étais SI petit.
+[Soren] C'était cette année.
+== pa_ec_noam
+[] Noam, ce jour-là. Il se tient à deux pas des autres. Aujourd'hui, il est au milieu.
+== pa_ec_elina
+[] Élina, ce jour-là. Elle regarde si tout le monde va bien. C'est la seule qui n'a pas changé de place.
+== pa_ec_soren
+[] Soren, ce jour-là. Il fait semblant de s'ennuyer.
+[Soren] Je m'ennuyais pour de vrai.
+[Élina] Tu tenais Léo par la manche.
+== pa_ec_xavier_0
+[] Il est là. De dos, le bras à moitié levé, entre la cellule et eux.
+== pa_ec_xavier
+[] Xavier, ce jour-là. Il a le bras levé, entre la cellule et vous. Il n'a pas bougé. Il n'a jamais bougé.
+== pa_xavier_cine
+[] « Restez groupés, et ne touchez à rien. Léo, ça vaut surtout pour toi. »
+[] C'est une phrase de ce matin-là. Les murs l'avaient gardée.
+[] Il se retourne. Il les compte, du regard, un par un. Un, deux, trois, quatre, cinq.
+[] Et il sourit, comme chaque fois que le compte était bon.
+== pa_xavier_apres
+[Léo|inquiet] …On n'a rien touché, professeur.
+[] La lumière tremble un peu. Personne ne pleure vraiment. Personne ne fait vraiment semblant non plus.
+[Kaël] Il nous comptait. À chaque porte. Je croyais que c'était le règlement.
+[Angel] Il faisait pareil avec nous. On était toujours trois. Il comptait quand même.
+[] Kaël se retourne. Il regarde le groupe. Il ne dit rien, mais on voit ses lèvres bouger. Il va jusqu'à neuf.
+[Kaël] Le compte est bon. On continue.
+[] (Le nord du Vestibule est ouvert.)
+
+# --- Le couloir muet, la cellule de Nox : troisième témoignage ----------------------------------------------------------------------------------------------
+== pa_muet
+[] Le Couloir muet. On parle, et on n'entend rien. On marche, et on n'entend rien.
+[] Karia dit quelque chose. Léo répond avec les mains. Il a l'air très content de sa réponse. Personne ne saura jamais.
+== pa_silence
+[] Une colonne. Une oreille y est gravée, et elle est barrée.
+== pa_paom_fini
+[] L'ombre est partie devant. On la voit agiter la main, au bout du couloir, sans un bruit.
+== pa_paom_ok
+[] Une ombre est assise devant la porte du nord. Elle ne dort pas. Elle attend que quelqu'un lui demande.
+[] Noam s'assoit à côté d'elle. Ils ne disent rien, tous les deux. Ça dure un moment.
+[] Puis l'ombre se lève, et elle ouvre la porte. Et le son revient d'un seul coup, comme après une plongée.
+[Léo] …ET C'EST POUR ÇA QUE LES CHÈVRES… Oh. Pardon.
+== pa_nox
+[] La Cellule de haute sécurité. La barrière est là. Elle brille. Elle est parfaite.
+[] Et derrière, dans le noir, quelqu'un est assis.
+[Soren] C'est PAS possible.
+[Voix dans la cellule] Bonsoir. Je me demandais quand vous viendriez.
+[] Chaos a reculé d'un pas. Karia se place à côté de lui, l'air de rien, juste assez près pour que leurs épaules se touchent.
+[Chaos] Ce n'est pas lui.
+[Karia] Tu es sûr ?
+[Chaos] Lui, il aurait déjà trouvé ce qui me fait mal.
+== pa_forme
+[] Une forme assise, dans le noir. Elle ne respire pas. Elle fait seulement semblant, quand on la regarde.
+== pa_reglement
+[] « Règlement. Article 1 : aucune cellule n'a de fenêtre. Article 2 : ne pas demander pourquoi. »
+== pa_ec_nox
+[] Nox, ce jour-là. Il est debout, les mains dans le dos. Il attend.
+[] Il ne peut pas vous voir. Il regarde pourtant exactement l'endroit où vous êtes, et il sourit.
+[Élina|inquiet] Éteins. S'il te plaît, éteins.
+== pa_voix_avant
+[Karia] Chaque soir, on compte une barrière allumée, et une forme assise derrière. Voilà l'effectif complet.
+== pa_voix_manque
+[Karia] Il nous manque quelque chose. Les pages arrachées du Traité. On a posé une barrière devant, à la Bibliothèque des peines, à l'est de la galerie. La lanterne devrait suffire.
+== pa_voix_pages
+[Karia] On a les pages, on a le règlement. Demandons-lui qui il est. Poliment. Les menteurs adorent la politesse.
+== pa_voix_deja
+[] La barrière est éteinte. Derrière, il n'y a qu'une chaise.
+== tm_voix
+[Voix dans la cellule] Je suis Nox. Je n'ai jamais quitté cette cellule. Demandez à la directrice.
+[Voix dans la cellule] J'ai vu passer une classe, un jour. Cinq élèves, et leur professeur. Ils avaient l'air fatigués.
+[Voix dans la cellule] Depuis, je compte les lunes, par ma fenêtre. Il y en a eu beaucoup. C'est très reposant.
+[Voix dans la cellule] Vous n'avez rien à faire ici. Rentrez chez vous, et dites que tout va bien.
+== tm_voix_1
+[Kaël] Pourquoi rester, si la barrière ne vous retient pas ?
+[Voix dans la cellule] Je suis Nox. Je n'ai jamais quitté cette cellule.
+[Kaël] …Il répète.
+== tm_voix_2
+[Soren] Et après, il s'est passé quoi ?
+[Voix dans la cellule] Rien. Il ne s'est rien passé. C'est écrit dans le rapport.
+== tm_voix_3
+[Élina] Et elle était comment, la dernière ?
+[Voix dans la cellule] Ronde. Très ronde. Elle entrait par la fenêtre, et elle se posait là, sur mon lit.
+== tm_voix_4
+[Chaos] Dis mon nom.
+[Voix dans la cellule] …
+[Chaos] Il l'aurait dit. Il l'aurait fait exprès.
+== tm_voix_d
+[Règlement] « Aucune cellule n'a de fenêtre. » Ici, les détenus ne voient jamais le ciel.
+[Pages arrachées] « Cette barrière n'est qu'un rideau. Il restera tant qu'il aura envie de rester. »
+[Compte du soir] « Une barrière allumée, une forme assise : un détenu. »
+[Notes de Kaël] « Jour de l'évasion : cinq élèves, un professeur. » C'est exact.
+== pa_voix_fin
+[Kaël] Il n'y a pas de fenêtre, ici. Il n'y en a jamais eu. Vous récitez la vie de quelqu'un qui n'a jamais vécu là.
+[] Un long silence. La forme assise penche la tête, trop loin sur le côté.
+[Voix dans la cellule] …On m'a dit de dire que je suis Nox. On ne m'a rien dit pour la suite.
+[Noam] Il a laissé une ombre à sa place. Pour que personne ne le cherche.
+[] La barrière s'ouvre comme un rideau. Derrière, il y a beaucoup plus de noir qu'il ne devrait y en avoir.
+
+# --- Derrière la barrière ----------------------------------------------------------------------------------------------------------------------------------------------
+== pa_derriere
+[] Derrière la barrière, la cellule n'a plus de murs. Au milieu, l'Effigie se lève. Elle a ses cheveux, son manteau, ses chaînes. Elle n'a pas de visage. Seulement son sourire.
+[Voix dans la cellule] L'effectif est complet. L'effectif est complet. L'EFFECTIF EST COMPLET.
+[Karia] Objection.
+== pa_effigie_vaincue
+[] L'Effigie se défait, un fil après l'autre. Le sourire reste en l'air une seconde de plus, tout seul. Puis il tombe, et il se casse.
+[Noam] Elle n'était pas méchante. Elle faisait ce qu'on lui avait dit.
+[] Il ramasse un petit morceau d'ombre, encore tiède. Il ouvre la main, et il le laisse partir.
+[] Et dans toute la prison, pour la première fois depuis des mois, une barrière s'éteint.
+
+# --- Le Grand Registre -------------------------------------------------------------------------------------------------------------------------------------------------------
+== pa_registre_avant
+[] La Salle du Grand Registre. Cent ans de noms. À côté de chacun, une date d'entrée.
+[] La directrice est déjà là. Théodule aussi, avec une petite fille accrochée à sa manche.
+[Directrice Ferrane] J'ai vu la barrière s'éteindre. Alors je suis montée. J'ai apporté une règle.
+[] Elle ouvre le Grand Registre. D'une main qui tremble un peu, elle trace une colonne. En haut, elle écrit un mot qu'on n'avait jamais écrit ici.
+== pa_registre_cine
+[] « Sortie. »
+[] En face de « Nox », elle écrit la vraie date. L'encre est à peine sèche que toutes les cloches se mettent à sonner, à une heure où elles ne sonnent jamais.
+== pa_registre_apres
+[Directrice Ferrane] Il y a l'autre. Celui qui riait. Je crois que ce n'est pas à moi de le faire.
+[] Elle tend la plume. Tout le monde regarde Noam.
+[Noam] …J'ai une écriture minuscule.
+[Angel] C'est très bien, minuscule.
+[] Noam s'applique. En face de « Seth », il écrit la date. Il hésite. Puis il ajoute trois mots, dans la marge.
+[] « Conditions toutes remplies. »
+[] Angel prend la plume à son tour, et il signe à côté. Il y a un petit gâteau dessiné dans sa signature. Il ne l'a pas fait exprès.
+[Karia] Bien. Maintenant que Nox est officiellement dehors, je peux officiellement le convoquer.
+[] Il sort une feuille, il écrit deux lignes, il la plie. Elle prend feu dans sa main. Le feu est violet.
+[] Quand il s'éteint, il reste une carte, très élégante, à l'écriture parfaite : « Avec plaisir, Maître. N. »
+[Soren] Il accepte ?!
+[Karia] Il croit qu'il est invité à un spectacle.
+[Chaos] Et ce n'est pas le cas ?
+[Karia] Si. Mais pas au sien.
+== pa_grand_registre
+[] Le Grand Registre. Deux noms, dans une colonne toute neuve. Il reste beaucoup de place.
+== pa_r_ferrane
+[Directrice Ferrane] J'ai refait le compte. Les gens, cette fois, pas les barrières. Il y en a onze qui auraient dû sortir depuis longtemps. J'ai du travail. Merci. C'est désagréable.
+== pa_r_theodule
+[Gardien Théodule] On va prendre un chat. Je ne vois pas d'autre solution.
+== pa_r_clavette
+[Petite Clavette] IL VA S'APPELER PREUVE !
+== pa_r_isaure
+[Gardienne Isaure] Bonjour ! Prison des âmes, effectif… incomplet ! Bienvenue ! Oh, c'est beaucoup plus gai !
+== pa_r_sixcoups
+[Vieux Sixcoups] J'en ai sonné douze ! DOUZE ! Je ne savais même pas que c'était permis ! Gardez la lanterne. Moi, j'ai assez regardé derrière.
+== pa_r_ombrine
+[Bibliothécaire Ombrine] J'ai recollé les pages. J'ai aussi posé une question à la directrice. Une seule. On va y aller doucement.
+== pa_sortie
+[] La Porte de sortie. Elle est toute petite, et comme neuve. On a dû l'huiler pour l'occasion.
+[Élina] Il est passé par là, lui aussi. En riant.
+== pa_plaque_sortie
+[] Une plaque, posée ce matin : « Ici, on peut sortir. »
+== pa_porte_suivante
+[Karia] Théodule parlera de l'évasion. Dame Solange, des souvenirs volés. Il nous faut ceux à qui il a pris autre chose.
+[Noam] Les ombres.
+[Karia] Il y a un quartier entier, à ce qu'on raconte, où plus personne n'en a.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+== pa_coffre
+[] Un pain de la veille. C'était la veille de quoi, on ne sait pas. Il est encore très bon.

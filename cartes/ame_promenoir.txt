@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 2 — Le Promenoir : 19. Le Promenoir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Promenoir ; 13 ; 17
+# sculptée (outils/sculpter.py) : croissant ; jardin, alignements
+lieu: Prison des âmes — Le Promenoir
+theme ames
+teinte 100 99 97
+ambiance poussiere
+au_chargement pa_promenoir_ev
+entree isolement 1 9 droite
+sortie 0 8 ame_isolement promenoir
+sortie 0 9 ame_isolement promenoir
+panneau 13 8 pa_cercle
+coffre pa_c_promenoir 19 11 pa_coffre Pain de la veille
+rencontre 9 12 pa_cles
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~r,,,,,~~~~~~~~~~~~~
+~~~~~~,,,,,,,,,,,,,,,~~~~~
+~~~~~~,r,a,,,,,,,,,,,,~~~~
+~~~~~~,~~~~A,afa,,,afa~~~~
+~~~~~~~~~~~~,faf,,,faf,~~~
+~~~~~~~~~~~~,,,,,,,,,,,~~~
+~~~~~~~~~~~~,,,,,r,,,ra,~~
+,==~~~~~~~~~,r::::,,,,,,~~
+,==:.~~~~~~~,::f,,,faf,r~~
+~~~:,~~~~~~~~:fa,,,,,a,,~~
+~~~:,~~~,:::::,,,,,c,,,,~~
+~~~::~~~::,r,r,r,r,,,,,~~~
+~~~,:::::,,,,,,,,,,,,,.~~~
+~~~,.,,,,,,,,,,,,,,,,,~~~~
+~~~~~~~,,r,r,r,r,r,,,~~~~~
+~~~~~~~~~~~~,,,,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

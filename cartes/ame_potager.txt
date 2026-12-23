@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 2 — Le Potager sous cloche : 9. Le Potager sous cloche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Potager sous cloche ; 14 ; 17
+# sculptée (outils/sculpter.py) : trefle ; champ, damier
+lieu: Prison des âmes — Le Potager sous cloche
+theme ames
+teinte 91 97 100
+ambiance poussiere
+au_chargement pa_potager_ev
+entree cour 1 9 droite
+sortie 0 8 ame_cour potager
+sortie 0 9 ame_cour potager
+egide paeg 15 7 pa_paeg_ev pa_paeg_fini
+coffre pa_c_potager 22 11 pa_coffre Pain de la veille
+panneau 10 10 pa_salade
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~..f.ff.~~~~~~~~~~~
+~~~~~~~~~......ff..~~~~~~~~~
+~~~~~~~~~.ffff..f.f.~~~~~~~~
+~~~~~~~~~.....f...f.~~~~~~~~
+~.,~~~~~~.ff.f,,,f..~~~~~~~~
+~,,~~~~~~,,,,,,v,,,,,,~~~~~~
+,,,~~,,,,,,m,m,,,m,,,,,,~~~~
+,=::::::::::m,m,m,m,.,,.,~~~
+~~~,,,,,,,a,,m,m,m,,,,,,,~~~
+~~~,f,,,A,,,m,m,m,m,,,c~,~~~
+~~~..,,,,,,m,m,m,m,,,,,~~~~~
+~~~~~~,,A,m,m~~~m,m,a,A~~~~~
+~~~~~~~~~,,~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

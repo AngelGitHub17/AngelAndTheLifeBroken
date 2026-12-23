@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 2 — La Cellule du gardien : 23. La Cellule du gardien
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Cellule du gardien ; 12 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; portique, bosquet
+lieu: Prison des âmes — La Cellule du gardien
+theme ames
+teinte 100 100 100
+ambiance poussiere
+au_chargement pa_gardien_ev
+entree chemin_ronde 22 8 gauche
+sortie 23 7 ame_chemin_ronde cellule_gardien
+sortie 23 8 ame_chemin_ronde cellule_gardien
+si_pas pa_confession pnj theodule P_HOMME 12 6 bas parler pa_theodule
+si pa_confession pnj theodule2 P_HOMME 12 6 bas parler pa_theodule_2
+examiner 11 8 pa_barre_gardien_ev
+
+== grille
+########################
+#Ammmmmmmmmmmmmmmmmllmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmlmmmlmrlm#
+#mmmmmmmmmmmlmmmmmmmmmA#
+#rmmmmmmmmmmmmmmmmmmmm##
+#m#mmmmWmmmmmmWWmmrmmmm#
+#r#WmWmmmmmmmmmmmmmmmmmm
+#A##mmmAmmmZmmmmmmmmmmmm
+#mmmammmAmmmmmlmrmlmmmm#
+#####AmamAmmmmmmmmmmmm##
+#####mAmmmAmmmmmmmW#####
+#mmammmAmammmmmmmm##mmm#
+#mmmmmamammmWmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+########################

@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 2 — La Première Ronde : 16. La Première Ronde
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Première Ronde ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Prison des âmes — La Première Ronde
+theme ames
+teinte 99 95 100
+ambiance poussiere
+au_chargement pa_ronde_1_ev
+entree puits 14 18 haut
+sortie 13 19 ame_puits ronde_1
+sortie 14 19 ame_puits ronde_1
+entree isolement 14 1 bas
+sortie 13 0 ame_isolement ronde_1
+sortie 14 0 ame_isolement ronde_1
+epoques ronde1
+si_pas epoques_ronde1 declencheur 9 3 pa_ronde1_ev
+si_pas epoques_ronde1 declencheur 10 3 pa_ronde1_ev
+si_pas epoques_ronde1 declencheur 11 3 pa_ronde1_ev
+
+== grille
+#############mm#############
+##Gmmmm#PPPPPmPPPPP#mmmmW###
+##mmmmm(PPPPPmPPPPPCmmmmm###
+##mmmmm(PPPPPmPPPPPCmmmmm###
+##mmmmm(PPPPPmPPPPPCmmmmm###
+##mmmmm#PPPPPmPPPPP#mmmmm###
+###CCC#######m#mmm###(((####
+##PPPPP#PPPPPmPPPPP#PPPPP###
+##PPPPPCPPPPPmPPPPP#PPPPP###
+##PPPPPCPPPPPmPPPPP#PPPPP###
+##PPPPPCPPPPPmPPPPP#PPPPP###
+##PPPPP#PPPPP#PPPPP#PPPPP###
+#########(((#########(((####
+##PPPPP#mmmmm#mmmmm#mmmmm###
+##PPPPPCmmmmmCmmmmmCmmmmm###
+##PPPPPCmmmmmCmmmmmCmmmmm###
+##PPPPPCmmmmmCmmmmmCmmmmm###
+##PPPPP#mmmmmmmmmmm#mmmmm###
+#############mm#############
+#############mm#############

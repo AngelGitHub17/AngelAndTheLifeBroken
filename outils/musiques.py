@@ -335,6 +335,12 @@ def morceaux():
            | 5:6 7:2 1':4 7 | 2':6 7:2 5:8 | 4:2 6 1' 6 4:4 6 | 5:4 3 1:8 | 6:4 1' 6:2 5 3:4 | 4:6 3:2 1:8 | 2:4 7#, 5 7# | 1:8 r""", souple=.03, salle=(1.6, .25), niveau=.16)
     x.chant("clarinette", 50, 0, tours=[0]).chant("violonsvifs", 52, 0, tours=[1]).arpege("pizz", "0 . 1 . 2 . 1 .", 2, 46, 0).basse("bassepizz", "0:8 2:8", 56).nappe("alto", 26, 0, tours=[1])
     x.rythme(claves="x...x...x...x...").rythme(tours=[1], hat="..x...x...x...x.", kick="x.......x.......")
+    # La Prison des âmes (v0.55) : un célesta compte les pas, et une voix très grave répond de l'autre côté du mur
+    x = m("ames", 76, 57, "dorien", "i i VII i iv i VII V III VII iv i iv III V i",
+          """1:6 3:2 5:8 | 4:4 3 2 1 | 7,:6 2:2 4:8 | 3:12 r:4 | 6:6 5:2 4:4 6 | 5:4 3 1:8 | 2:4 4 3 2 | 5,:12 r:4
+           | 5:6 7:2 1':8 | 7:4 6 5 4 | 6:4 1' 7 6 | 5:12 r:4 | 4:4 6 5 4 | 3:4 5 7,:8 | 2:4 3 2 7, | 1:12 r:4""", souple=.05, salle=(3.0, .45), niveau=.17)
+    x.chant("celesta", 48, 0, tours=[0]).chant("violoncelle", 54, -1, tours=[1]).nappe("choeur", 26, 0).arpege("harpe", "0 . 2 . 1 . 2 .", 2, 32, 0, tours=[1]).basse("contrebasse", "0:16", 40)
+    x.rythme(triangle="x...............").rythme(tours=[1], timbale="x.......x.......")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

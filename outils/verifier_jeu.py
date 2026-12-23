@@ -154,6 +154,9 @@ def controles():
 
 
 # ---------------------------------------------------------------------------
+COINCES = set()                                  # v0.55
+
+
 def jouer(depart, but, drapeaux=()):
     F, places, faits = set(map(nom31, drapeaux)), {depart}, set()
 
@@ -235,6 +238,34 @@ def jouer(depart, but, drapeaux=()):
                             s = ((x, y), rose(e, *ROSES[c])) if c in ROSES else ((a, b), e) if ouvert(a, b, e) else None
                         else: s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
                         if s and s not in etats: etats.add(s); fe.append(s)
+                vus, f = {q for q, _ in etats}, []
+        ep = next((m[1] for m in L if m[0] == "epoques"), None)
+        if ep:                                                    # v0.55 : aujourd'hui, ou le jour de l'évasion ; on ne reste jamais coincé
+            if nom31("epoques_" + ep) in F: g = [["m" if c in "()+C" else c for c in l] for l in g]
+            elif "pa_lanterne" in F and p0:
+                def ouv(x, y, t):
+                    if not (0 <= x < W and 0 <= y < H) or (x, y) in pnj: return False
+                    c = g[y][x]
+                    return t == 1 if c == "(" else t == 0 if c == "C" else c not in BLOQUANT
+                S0 = [(q, 0) for q in p0]; suiv = {}; fe = list(S0); etats = set(S0)
+                while fe:
+                    e = fe.pop(); (x, y), t = e
+                    if (x, y) in sorties and (x, y) not in p0: suiv[e] = []; continue
+                    v = [((x + dx, y + dy), t) for dx, dy in D4 if ouv(x + dx, y + dy, t)]
+                    if g[y][x] != "P" and ouv(x, y, 1 - t): v.append(((x, y), 1 - t))
+                    suiv[e] = v
+                    for s in v:
+                        if s not in etats: etats.add(s); fe.append(s)
+                for q, _ in etats:
+                    if q in sorties: places.add(sorties[q])
+                prec = {}
+                for e, v in suiv.items():
+                    for s in v: prec.setdefault(s, []).append(e)
+                ok_, fe = {e for e in etats if e[0] in sorties}, [e for e in etats if e[0] in sorties]
+                while fe:
+                    for q in prec.get(fe.pop(), []):
+                        if q not in ok_: ok_.add(q); fe.append(q)
+                if ok_ and len(ok_) != len(etats): COINCES.add(nom)
                 vus, f = {q for q, _ in etats}, []
         eg = next((m for m in L if m[0] == "egarement"), None)
         if eg and p0:                                             # v0.51 : suivre les épées mène toujours au bout (les quatre bords sont ouverts)
@@ -367,5 +398,7 @@ if __name__ == "__main__":
     # v0.54 : chapitre 5
     tot = {x for x in CARTES if x.startswith("loi_")}; manque = sorted(tot - c); fin = "cb_affaire" in F; ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, affaire %s%s" % ("loi", len(tot) - len(manque), len(tot), "acceptée" if fin else "NON ACCEPTÉE", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    tot = {x for x in CARTES if x.startswith("ame_")}; manque = sorted(tot - c); fin = "pa_registre" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, registre %s%s%s" % ("ame", len(tot) - len(manque), len(tot), "corrigé" if fin else "NON CORRIGÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; ON PEUT RESTER COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

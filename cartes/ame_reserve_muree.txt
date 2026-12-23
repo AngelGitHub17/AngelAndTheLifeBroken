@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 2 — La Réserve murée : 14. La Réserve murée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Réserve murée ; 12 ; 15
+# sculptée (outils/sculpter.py) : octogone ; étoile, spirale
+lieu: Prison des âmes — La Réserve murée
+theme ames
+teinte 96 100 95
+ambiance poussiere
+au_chargement pa_reserve_ev
+entree bibliotheque 12 14 haut
+sortie 11 15 ame_bibliotheque reserve_muree
+sortie 12 15 ame_bibliotheque reserve_muree
+examiner 12 6 pa_pages_ev
+coffre pa_c_reserve 17 9 pa_coffre Pain de la veille
+
+== grille
+########################
+########mmmmmmmm########
+#######mmmmmmmmmm#######
+#####ammmammmmmmmmm#####
+###mmmmmmmmmmlmmmmmmm###
+##mmmlmlamlmmmmmmmmAmm##
+#mmmmmmmmmmmZmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mlmmmmnmmmmlmammmmmmmm#
+#mmmmammmmammmmmmcmmmmm#
+##mmmmmlmmmmmmmmmmmmmm##
+###mlmmmmlmmmmmmmmmmm###
+#####mammmmmmmmmm{m#####
+#######mmmmmmmmmmm######
+########l#mmmmmm########
+###########mm###########

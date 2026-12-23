@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 2 — Le Bureau de la directrice : 5. Le Bureau de la directrice
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: Le Bureau de la directrice ; 13 ; 15
+# sculptée (outils/sculpter.py) : peigne ; lampions, bassin
+lieu: Prison des âmes — Le Bureau de la directrice
+theme ames
+teinte 100 96 97
+ambiance poussiere
+au_chargement pa_directrice_ev
+entree guichet 1 8 droite
+sortie 0 7 ame_guichet bureau_directrice
+sortie 0 8 ame_guichet bureau_directrice
+pnj ferrane P_HABITANTE 15 6 bas parler pa_ferrane
+examiner 13 7 pa_barre_directrice_ev
+panneau 19 7 pa_tableau
+
+== grille
+##########################
+#mmmm###mAA####mmm###mmmm#
+#mmmm###mmm####mmm###mmmm#
+#mmmm###mmm####mmm###AmmA#
+#mmmm###mmm####lmm###mmmm#
+###mm###mmm###mmmm###mmmm#
+##mmm###mmm#mmmmmmmmmmmmm#
+mmmmm###lmmlmZmmmmmnmmmmm#
+mmmmm###mmmmmmmmrmmmmmmmm#
+##mmm###mmmmmmmmmm###mmmm#
+##mmm###lmmlmmlmmm####mmm#
+#lmmmmmmmmmmmmmmmm#####mm#
+#mmmmmmmmmmmmmmmm#######m#
+#rmmmmmmlmmlmmlmmm#####mm#
+#mmmmmmmmmmmmmmmlmmmmmmmm#
+##########################

@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 2 — La Salle du Grand Registre : 29. La Salle du Grand Registre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Salle du Grand Registre ; 15 ; 19
+# sculptée (outils/sculpter.py) : octogone ; lampions, amphithéâtre
+lieu: Prison des âmes — La Salle du Grand Registre
+theme ames
+teinte 97 100 95
+ambiance poussiere
+au_chargement pa_registre_ev
+entree sortie 15 1 bas
+sortie 14 0 ame_sortie grand_registre
+sortie 15 0 ame_sortie grand_registre
+entree cellule 15 13 haut
+panneau 15 8 pa_grand_registre
+pnj ferrane P_HABITANTE 12 8 droite parler pa_r_ferrane
+pnj theodule P_HOMME 19 9 gauche parler pa_r_theodule
+pnj clavette P_ENFANT 20 9 gauche parler pa_r_clavette
+pnj isaure P_HABITANTE 10 12 droite parler pa_r_isaure
+pnj sixcoups P_ANCIEN 21 13 gauche parler pa_r_sixcoups
+pnj ombrine P_HABITANTE 9 8 bas parler pa_r_ombrine
+
+== grille
+##############mm##############
+##########mm##mm##mm##########
+#########rmr##mm##mmm#########
+#######mrmmmmmmmmmmmmrm#######
+######rrmaaamaaamrrmmmmm######
+####mmmmamaamaamammmmmmmmm####
+##mmmmmmmmammmammmmmmmmmmmAm##
+#mmmmmmmmmmmmmmmmmmmmmmmmmmml#
+#mmmmmmmmmmmmmmZmmmmmmmmmmmml#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mlmmlmmlmmmmmmmmmmmmmmmmmmlA#
+#mmmmmmmmmmmmmmmmmmmmmmmmlmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+##lmmlmmlmmmmmmmmmmmmmmmmAmA##
+####mmmmmmmmmmmmmmmmmmmmmm####
+######mmmmmmmmmmmmmmmmml######
+#######mlmmmmmmmlmmmmmm#######
+#########mmmmmmAmmmmm#########
+##########mmmmmmmmmm##########
+##############################

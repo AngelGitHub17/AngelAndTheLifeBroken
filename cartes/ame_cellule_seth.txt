@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 2 — La Cellule de Seth : 18. La Cellule de Seth
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Cellule de Seth ; 12 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; verger, bosquet
+lieu: Prison des âmes — La Cellule de Seth
+theme ames
+teinte 95 100 93
+ambiance poussiere
+au_chargement pa_seth_ev
+entree isolement 22 8 gauche
+sortie 23 7 ame_isolement cellule_seth
+sortie 23 8 ame_isolement cellule_seth
+panneau 11 5 pa_lit_seth
+panneau 15 6 pa_mur_seth
+epoques seth
+pnj ec_seth P_SETH 9 8 gauche evenement pa_ec_seth_ev
+
+== grille
+########################
+#mmmmm##################
+#mmmmm#mW###############
+#mmmmmmmmWmmmW.#########
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmAmmAmmmWmAmmmmmmm###
+#rmmmm##mmmmmmmGm####m##
+#mmmAm##mmmmmAmmm####mmm
+#mmmmmmmmmmmmmmmmAmammmm
+#mmmAmmAmmmmmAmmmmmmmmm#
+###m.##########AmWmammm#
+###Wm########mmmmmmmAmm#
+#m##mmmmmmmmAmWmmamAmAm#
+#mmmmmmmmmmmmm.mmmmmmmm#
+#mmmmmmmmmWmmmmmmmmmmmm#
+########################

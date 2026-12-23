@@ -1,0 +1,39 @@
+# Chapitre 5 — Monde 2 — La Bibliothèque des peines : 13. La Bibliothèque des peines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_ame.py.
+# piece: La Bibliothèque des peines ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; couronne, amphithéâtre
+lieu: Prison des âmes — La Bibliothèque des peines
+theme ames
+teinte 100 96 100
+ambiance poussiere
+au_chargement pa_biblio_ev
+entree galerie 1 9 droite
+sortie 0 8 ame_galerie bibliotheque
+sortie 0 9 ame_galerie bibliotheque
+entree reserve_muree 14 1 bas
+sortie 13 0 ame_reserve_muree bibliotheque
+sortie 14 0 ame_reserve_muree bibliotheque
+pnj ombrine P_HABITANTE 11 7 bas parler pa_ombrine
+panneau 18 8 pa_livre
+epoques biblio
+rencontre 20 13 pa_cles
+
+== grille
+#############mm#############
+########mmmmmmm##mmm########
+########mmmm#((##rmm########
+########mmrmmmmmmmrm########
+########rrmaaamm}mmr########
+########mmamaammmmam##m}####
+########mmmmmmmmammm##m}mmm#
+########Ammmmmmmmmmmmmmmmlm#
+mmmmmmmmmmmmmmnmmmnmmm}mmAm#
+mmmmmmmmAmmmnmmmAmmmlmmmmmm#
+##mmmmmmAmmmmmmmAmmm########
+##mmlmmmAmmmmmmmAmmm########
+#mmml###mAAmmmAAmmmmmm######
+########mmmAAAmmmmmmmm######
+########mmmmmmmmm}mmmm######
+########mmmmmAmm###m########
+########mmmmmmlmmmmr########
+############################

@@ -10,7 +10,7 @@
 2. **La ville** est posée sur les deux plateaux d'une balance. La Grande Balance n'accepte une affaire que contre trois Poids.
 3. **Le Poids de la Parole** (Petite Chambre) : une tarte a disparu, et on accuse Léo.
 4. **Le Poids de la Preuve** (Moyenne Chambre) : un gardien aurait volé un poids de trois cents kilos.
-5. **Le Poids du Doute** (Haute Chambre) : Dame Solange jure que Nox dînait avec elle. Elle ne ment pas : il a remplacé un de ses souvenirs. Chaos l'aide à enlever le fil.
+5. **Le Poids du Doute** (Haute Chambre) : Dame Solange jure que Nox dînait avec elle, le soir où il a enlevé Léo, le frère d'Angel. Elle ne ment pas : il a remplacé un de ses souvenirs. Chaos l'aide à enlever le fil.
 6. **Sous la Grande Balance** : le Parjure. Puis l'affaire est acceptée.
 
 ## Cohérence avec les fiches
