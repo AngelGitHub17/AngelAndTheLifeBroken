@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 4 — Le Seuil du rêve : 10. Le Seuil du rêve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Seuil du rêve ; 13 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; champ, place ronde
+lieu: Maison des Songes — Le Seuil du rêve
+theme songe
+teinte 95 100 100
+ambiance poussiere
+au_chargement so_seuil_ev
+entree cinq_portes 13 1 bas
+sortie 12 0 sng_cinq_portes seuil
+sortie 13 0 sng_cinq_portes seuil
+entree lit 13 11 haut
+panneau 17 8 so_seuil_mot
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,a,~~~~~~~~==~~~~~,,,,,,~
+~a,,.,~~~vf,==~~~,,,,,,,,~
+~~,.,,a,,,,,,::,,,~~~,.,,~
+~~~~,,,,f.f.f.:ff.,v.,~~,~
+~~~~,,,,,.....:f..f,,,v,~~
+~~~,,v,fv,.f..:..ff,,f,,~~
+~~,v,,,,,f.f..:f,,,,.~~~~~
+~~,.,~~,f...f.:f,<,,~~~~~~
+~~~~~~~,,,,,,,:,,,,,~~~~~~
+~~~~~~mmm,,,,,:,.,,~~~~~~~
+~~~~~mmmmm,,,::,ff,~~~~~~~
+~~~mmmWmmmm,,,,,,.f,,~~~~~
+~,,mmmmmmm,,,,,,,,,,,,~~~~
+~,,,mm,,,,,,f,v,~~~,,,,,~~
+~,,,,m,v,,,v,.,,~~~~,.,,r~
+~,.,,,~,fv,,,~~~~~~~~~,Aa~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

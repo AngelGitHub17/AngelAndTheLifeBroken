@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 4 — La Chambre trop grande : 16. La Chambre trop grande
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Chambre trop grande ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; quinconce, étoile
+lieu: Maison des Songes — La Chambre trop grande
+theme songe
+teinte 100 100 100
+ambiance poussiere
+au_chargement so_geant_ev
+entree plage 26 9 gauche
+sortie 27 8 sng_plage chambre_geante
+sortie 27 9 sng_plage chambre_geante
+panneau 13 7 so_geante
+coffre so_c_geant 8 12 so_coffre Lait chaud au miel
+rencontre 19 11 so_moutons
+
+== grille
+############################
+########mmmmmmmmmmmm########
+########mamrmamr###m########
+########mmmmmmmmm{mm########
+########mrmamrmammmm########
+#####mm#mmmmmmmmmmmm###mmmm#
+####m{mrmamrmmmrmmmA#####mm#
+#mmmmmmmmmmmm{mmmmmm#####m##
+#{mmmmm{mm{mmmmmmmmmmmmmmmmm
+#mmmmmmmmm{{mlmmmmlm{mmlmmmm
+#mmmmmmmmmmmmmmmmmmmmmmmm###
+#mmmm##mmmmmmmmmm{mmmmmmm###
+#######mcmlmmmmnmmmmm#######
+#######mmmmmmmmmmmmmm#######
+########mmmm{mmmmmmmmm######
+########mmmmm{m{mlmm{m######
+########mmmm{mmmmmm#########
+############################

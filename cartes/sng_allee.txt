@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 4 — L'Allée des oreillers : 1. L'Allée des oreillers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: L'Allée des oreillers ; 13 ; 17
+# sculptée (outils/sculpter.py) : gorge ; portique
+lieu: Maison des Songes — L'Allée des oreillers
+theme songe
+teinte 100 100 99
+ambiance poussiere
+au_chargement so_arrivee_ev
+entree hameau 13 1 bas
+sortie 12 0 sng_hameau allee
+sortie 13 0 sng_hameau allee
+entree allee 13 11 haut
+panneau 17 8 so_plaque
+examiner 9 9 so_retour_ev
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,::~~~~~~~~~~~
+~~~~~~~~~~,,,,:~~~~~~~~~~~
+~~~~~~~~~,,,,,::,~~~~~~~~~
+~~~~~~~~,,,ara,:,,,~~~~~~~
+~~~~~~~,a,,~~A,:,,,,~~~~~~
+~~~~~,l,,,,~~rr:,<,,~~~~~~
+~~~~.,,,,Y,~~:::,,,,,~~~~~
+~,,,.,,,,,,~,:,~~~,,,,a~~~
+~,n,,,n~~~~~,:,~~~~~,,,,,~
+~,,,,,~~~~~~,,,~~~~~~,,.,~
+~,,,~~~~~~~~~~~~~~~~~~,,,~
+~,l~~~~~~~~~~~~~~~~~~~~,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

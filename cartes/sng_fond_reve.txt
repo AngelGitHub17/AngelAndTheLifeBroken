@@ -1,0 +1,36 @@
+# Chapitre 5 — Monde 4 — Le Fond du rêve : 28. Le Fond du rêve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Fond du rêve ; 15 ; 21
+# sculptée (outils/sculpter.py) : archipel ; jardin, place ronde
+lieu: Maison des Songes — Le Fond du rêve
+theme songe
+teinte 97 100 100
+ambiance poussiere
+au_chargement so_fond_ev
+entree fil 15 17 haut
+si_pas so_fils_vaincu rencontre 15 9 so_fils so_apres_fils
+examiner 14 6 so_reveiller_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~.,,,~~~~~~~~~~
+~~~~~~~~~~~~~~~~,vv,~~,,,~~~~~
+~~~~~,,,~~.,.,~~.,f,,,,f.f~~~~
+~~~~,,m,f,,,.,,,,,,vv.,,,,,~~~
+~~~,,mm,v.,,f,Z,,a,,.,,afa,~~~
+~~~,mmm,.,m,,,,,,faf,,,faf,~~~
+~~~mmmmammmm,,,,,~~,,,,,,,~~~~
+~~~~mmmmmmm,,,,,,~~r,G,,,,~~~~
+~~~~~mmmmm,,,.,,,~~,,,,,,,~~~~
+~~~~~~~~~~,v,,,,,faf,,.,,f~,,~
+~~~~~~~~~~,,v,,,,afa,,,v,a,,v~
+~~~~~~~,,,,:::,f,,,,,,,,,,,,,~
+~~,,....v,,,::,,f.,,,,,,,v,,v~
+~f,vv,v,,,,,::,,,.,,,,,,,,,,,~
+~~v,,,,,,v,,:::,,,v,,,,,,,,v,~
+~~~,,a,,,,,,,::::,,.,,,,,~~~~~
+~~~,r,,,v,,,,,,,,,v,,,.,r~~~~~
+~~~~~~~~~~~v.,,,,,.~.,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

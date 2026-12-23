@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 4 — La Porte qui se ferme : 23. La Porte qui se ferme
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Porte qui se ferme ; 14 ; 17
+# sculptée (outils/sculpter.py) : trefle ; quinconce, couronne
+lieu: Maison des Songes — La Porte qui se ferme
+theme songe
+teinte 98 97 100
+ambiance poussiere
+au_chargement so_porte_ev
+entree horloge 14 16 haut
+sortie 13 17 sng_horloge porte_ferme
+sortie 14 17 sng_horloge porte_ferme
+entree reve_3 14 1 bas
+sortie 13 0 sng_reve_3 porte_ferme
+sortie 14 0 sng_reve_3 porte_ferme
+si kael_blesse tuile 13 1 =
+si kael_blesse tuile 13 2 =
+si kael_blesse tuile 14 1 =
+si kael_blesse tuile 14 2 =
+panneau 18 8 so_porte_reste
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~,~~~~~~~~~~
+~~~~~~~~~~~,~==~~,,,,~~~~~~~
+~~~~~,~~~~~,,::,,,,,,,A~~~~~
+~~~~v,~~~~~,,,,,,,,,,,,~~~~~
+~~~,,,,,,,,,r,a,r,a,r,,~~~~~
+~~~AAA,,,,f,,,,,,,,,,,~~~~~~
+~~A,,,AA,,,,a,:,a,v,a~~~~~~~
+~~,,,,,,A,v,,,:,,,,,,~~,,,~~
+~~A,,,,,A,,,r,:,r,a,r.,,v,~~
+~~~,W,,,Afv,,,:,,,,,,fv,.~~~
+~~~~,,,,A,.,.,:,,,,,,,.f~~~~
+~~~~~~~~~,,.,f:,,v,.v,~~~~~~
+~~~~~~~~~~,.,,:,,,,.,~~~~~~~
+~~~~~~~~~~~,,,:,,,,~~~~~~~~~
+~~~~~~~~~~~.,,:,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

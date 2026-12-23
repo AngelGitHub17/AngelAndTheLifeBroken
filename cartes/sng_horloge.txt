@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 4 — La Salle du Grand Réveil : 22. La Salle du Grand Réveil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Salle du Grand Réveil ; 14 ; 17
+# sculptée (outils/sculpter.py) : escalier ; étoile, bosquet
+lieu: Maison des Songes — La Salle du Grand Réveil
+theme songe
+teinte 100 100 91
+ambiance poussiere
+au_chargement so_horloge_ev
+entree escalier 14 16 haut
+sortie 13 17 sng_escalier horloge
+sortie 14 17 sng_escalier horloge
+entree porte_ferme 14 1 bas
+sortie 13 0 sng_porte_ferme horloge
+sortie 14 0 sng_porte_ferme horloge
+si so_reveil_vaincu tuile 13 1 m
+si so_reveil_vaincu tuile 13 2 m
+si so_reveil_vaincu tuile 14 1 m
+si so_reveil_vaincu tuile 14 2 m
+si_pas so_reveil_vaincu rencontre 14 8 so_reveil so_apres_reveil
+panneau 20 8 so_heure
+
+== grille
+#############mm#############
+####################lmmmmmm#
+####################mmmmmmm#
+#######mmm#mmmm##mmamAmmmmm#
+#######mZm#mmmmmmmAmamAmmmm#
+#######mmm##mmmZmAmmmAmAmm##
+###mmmmmmm##mmmmmmamAmammm##
+##ZmZmmZmmmmmmmmmAmmmmmmZm##
+##mmmmmmmmZmmmmmmmAmZmAmmm##
+##mmmmmlmmmmmmmmmmmmmm######
+####mZmmmmmZmmmmmmmmmm######
+#####mmSmmmmmmmmmmmmZm######
+####lmmmmWmmZmlmmmmmmmmm####
+#mAmmmmmmmmmmmmm###mZmZm####
+#mmmmmmmmmmmmmmm###mmm######
+#Ammmmlmmmmmmmmmm###########
+#mmmmmmmmZmmmmmmm###########
+#############mm#############

@@ -1,0 +1,47 @@
+# Chapitre 5 — Monde 4 — La Plage des mots effacés : 15. La Plage des mots effacés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Plage des mots effacés ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; champ, place ronde
+lieu: Maison des Songes — La Plage des mots effacés
+theme songe
+teinte 100 91 96
+ambiance poussiere
+au_chargement so_plage_ev
+entree reve_1 15 18 haut
+sortie 14 19 sng_reve_1 plage
+sortie 15 19 sng_reve_1 plage
+entree chambre_geante 1 10 droite
+sortie 0 9 sng_chambre_geante plage
+sortie 0 10 sng_chambre_geante plage
+entree tribunal 15 1 bas
+sortie 14 0 sng_tribunal plage
+sortie 15 0 sng_tribunal plage
+si so_mots tuile 14 1 =
+si so_mots tuile 14 2 =
+si so_mots tuile 15 1 =
+si so_mots tuile 15 2 =
+examiner 15 8 so_mots_ev
+rencontre 21 13 so_traversins
+panneau 9 13 so_vague
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,,~~,,~~~mmm~~~~~~
+~~~~a,,,,a.,,,::,,,,mmmmm,~~~~
+~~~~,,,,,,.,,,::,,,mmmmmmm,~~~
+~~~~,,,a,,,,,,,a,,mmmmWmmmm~~~
+~~~,,,,,,,,,,,,,,,,mmmmmmm~~~~
+~~~,.fff.ff..f,,,,,,mmmmm,~~~~
+~~~,f...f..f..,<,,,,,mmm,,~~~~
+,==~.f........,,,,,,,,,,,,r~~~
+,=:~...f.f.....,,,,:::,,,,.~~~
+~::,f...f.ff..f,,,,,::,,,.,~~~
+~::,,,,,,,,,,,,,,,,,::,,,a~~~~
+~::,,,,,,r,.,f,,,,,,::,,,A~~~~
+~:::,,,.,,,f,.,,,,,,::,,,,~~~~
+~,::::::::::::::::::::,,.,,~~~
+~~~,.f,a,a,,,,,::,,,,,Aa,,~~~~
+~~~,,,,,,,,,,,,::,,,.~~~~~~~~~
+~~~~,,,,,,,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

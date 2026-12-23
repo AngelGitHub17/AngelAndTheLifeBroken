@@ -4715,6 +4715,82 @@ CINEMATIQUES += [
 ]
 
 
+def sng_vue():
+    """Chapitre 5, monde 4 : une maison sur un nuage, toutes fenêtres allumées (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(931)
+    degrade(sc, (28, 22, 66), (122, 92, 160)); etoiles(t, 90, 120, 98); L = ellipse_pts(206, 40, 22, 22, 34); t.lueur(L, (90, 84, 60), 34, 1.1); t.forme(L, (255, 244, 206), contour=None); t.forme(ellipse_pts(214, 35, 19, 19, 34), (52, 42, 96), contour=None)
+    nuages_bande(t, 150, 15, (150, 128, 190), (190, 168, 222), rnd)
+    O, M, M2, TO = (54, 36, 70), (240, 222, 196), (208, 184, 172), (74, 88, 160)
+    def corps(x0, x1, y0, y1): t.forme([(x0, y1), (x0, y0), (x1, y0), (x1, y1)], M, contour=O, ep=1.2); t.forme([(x1 - (x1 - x0) * .2, y1), (x1 - (x1 - x0) * .2, y0), (x1, y0), (x1, y1)], M2, contour=None); t.trait([(x0, y1), (x0, y0), (x1, y0), (x1, y1)], O, 1.2)
+    def toit(x0, x1, y, h):
+        t.forme(lisse_ouvert([(x0 - 6, y + 2), ((x0 * 3 + x1) / 4, y - h * .55), ((x0 + x1) / 2 + 3, y - h)], 8) + lisse_ouvert([((x0 + x1) / 2 + 3, y - h), ((x0 + x1 * 3) / 4, y - h * .5), (x1 + 6, y + 2)], 8), TO, contour=O, ep=1.3)
+        for k in range(1, 4): t.trait([(x0 + (x1 - x0) * k * .11, y - h * k * .2), (x1 - (x1 - x0) * k * .11, y - h * k * .2)], (110, 126, 200), .8)
+        t.forme(ellipse_pts((x0 + x1) / 2 + 4, y - h - 2, 4.4, 4.4, 16), (250, 248, 255), contour=O, ep=.9)
+    for a in ((36, 78, 104, 160, 30), (178, 220, 104, 160, 30), (78, 178, 82, 164, 44), (106, 150, 54, 84, 30)): corps(a[0], a[1], a[2], a[3]); toit(a[0], a[1], a[2], a[4])
+    F = [(x, y) for x in (46, 62) for y in (116, 136)] + [(x, y) for x in (188, 206) for y in (116, 136)] + [(x, y) for x in (92, 110, 146, 164) for y in (96, 118, 140)] + [(120, 66), (136, 66)]
+    for (x, y) in F: v = [(x - 4.6, y + 7), (x - 4.6, y), (x, y - 4), (x + 4.6, y), (x + 4.6, y + 7)]; t.lueur(v, (110, 70, 20), 8, .8); sc.marquer_lueur(t.forme(v, (255, 222, 130), contour=O, ep=.8)); t.trait([(x, y - 3), (x, y + 7)], (170, 110, 60), .7)
+    t.forme([(120, 164), (120, 142), (128, 134), (136, 142), (136, 164)], (150, 92, 60), contour=O, ep=1.1); t.forme(ellipse_pts(133, 153, 1.2, 1.2, 8), (255, 220, 120), contour=None)
+    nuages_bande(t, 170, 13, (196, 176, 226), (232, 218, 244), rnd, 30); nuages_bande(t, 190, 14, (224, 208, 240), (250, 242, 252), rnd, 34)
+    for (x, y, r) in ((30, 60, 4), (22, 48, 3), (16, 38, 2.2)): t.trait([(x - r, y - r), (x + r, y - r), (x - r, y + r), (x + r, y + r)], (214, 200, 244), 1.2)
+    vignette(t, .25)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def sng_porte():
+    """Kaël tient la porte (événement : DidiKaria ; mise en scène : PROPOSITION). On ne montre pas la blessure."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(932)
+    degrade(sc, (24, 10, 46), (74, 34, 108))
+    for k in range(15): x = k * 19 - 6; t.forme(lisse_ouvert([(x, -4), (x + rnd.uniform(-8, 8), 50), (x + rnd.uniform(-4, 14), 110), (x + 6, 200)], 8) + [(x + 12, 200), (x + 14, -4)], (50, 22, 80) if k % 2 else (94, 46, 134), contour=None, opacite=.55)          # le rêve qui se replie
+    A = ellipse_pts(128, 86, 92, 84, 60); t.lueur(A, (40, 90, 190), 30, 1.4); t.forme(A, (18, 34, 92), contour=(150, 210, 255), ep=3)
+    for k in range(4): t.trait(ellipse_pts(128, 86, 82 - k * 13, 75 - k * 12, 50), (60 + k * 20, 120 + k * 22, 220), 1)
+    for a in (.5, 1.1, 2.1, 2.7, 3.7, 5.4):                                                                       # il se fend
+        p = [(128 + 92 * math.cos(a), 86 + 84 * math.sin(a))]
+        for q in range(4): p.append((p[-1][0] - 11 * math.cos(a + rnd.uniform(-.8, .8)), p[-1][1] - 11 * math.sin(a + rnd.uniform(-.8, .8))))
+        t.trait(p, (240, 250, 255), 1.6)
+    buste_p(t, PERSO["Kaël"], "colere", 128, 128)
+    VE, VO, PE = (42, 46, 84), (18, 18, 42), (244, 214, 200)
+    for s in (-1, 1):
+        capsule(t, (128 + s * 46, 184), (128 + s * 74, 150), 10, VE, VO, 1.3); capsule(t, (128 + s * 74, 150), (128 + s * 88, 112), 8, VE, VO, 1.3); t.forme(ellipse_pts(128 + s * 90, 103, 6.4, 7, 18), PE, contour=(110, 66, 66), ep=1)
+        for k in range(4): capsule(t, (128 + s * (86 + k * 3), 99), (128 + s * (84 + k * 4.4), 89 + abs(k - 1.5)), 1.9, PE, (110, 66, 66), .8)
+        H_ = ellipse_pts(128 + s * 91, 94, 13, 13, 24); t.lueur(H_, (60, 130, 220), 12, 1.3)
+    for _ in range(30): x, y = rnd.uniform(10, 246), rnd.uniform(6, 150); sc.marquer_lueur(t.forme(ellipse_pts(x, y, .9, .9, 8), (190, 230, 255), contour=None))
+    vignette(t, .4)
+    return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def sng_matin():
+    """Une fenêtre ouverte, et le douzième cerf-volant (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(933)
+    degrade(sc, (250, 214, 178), (232, 180, 160)); O = (110, 64, 60)
+    C = [(52, 164), (52, 16), (204, 16), (204, 164)]
+    for y in range(16, 164, 2): u = (y - 16) / 148; t.forme([(52, y), (204, y), (204, y + 2.4), (52, y + 2.4)], tuple(int(a + (b - a) * u) for a, b in zip((112, 182, 240), (255, 232, 196))), contour=None)
+    S = ellipse_pts(78, 128, 15, 15, 30); t.lueur(S, (120, 90, 40), 34, 1.2); sc.marquer_lueur(t.forme(S, (255, 246, 206), contour=None))
+    for (x, y, r) in ((92, 58, 11), (108, 62, 8), (80, 63, 8), (176, 112, 10), (190, 116, 8), (162, 117, 8)): t.forme(ellipse_pts(x, y, r * 1.7, r * .62, 22), (255, 252, 246), contour=None, opacite=.9)
+    t.forme(lisse_ouvert([(52, 150), (96, 140), (150, 148), (204, 138)], 8) + [(204, 164), (52, 164)], (126, 176, 120), contour=None)
+    K = [(150, 30), (174, 52), (154, 90), (132, 54)]; t.forme(K, (226, 50, 62), contour=(110, 20, 40), ep=1.4); t.forme([(150, 30), (153, 52), (132, 54)], (248, 110, 104), contour=None); t.forme([(153, 52), (174, 52), (154, 90)], (190, 34, 54), contour=None); t.trait([(150, 30), (154, 90)], (110, 20, 40), 1); t.trait([(132, 54), (174, 52)], (110, 20, 40), 1)
+    Q = lisse_ouvert([(154, 90), (164, 104), (150, 116), (162, 130)], 8); t.trait(Q, (120, 60, 60), .9)
+    for (x, y) in ((161, 100), (154, 112), (157, 124)): t.forme([(x - 5, y - 3), (x, y), (x - 5, y + 3)], (250, 210, 90), contour=(130, 80, 40), ep=.6); t.forme([(x + 5, y - 3), (x, y), (x + 5, y + 3)], (250, 210, 90), contour=(130, 80, 40), ep=.6)
+    t.trait(lisse_ouvert([(153, 53), (130, 92), (112, 140), (108, 164)], 10), (130, 90, 90), .7)
+    B = (176, 112, 74)
+    for (a, b, c, d) in ((44, 8, 212, 17), (44, 8, 54, 172), (202, 8, 212, 172), (125, 16, 131, 164), (36, 162, 220, 174)): t.forme([(a, b), (c, b), (c, d), (a, d)], B, contour=O, ep=1.1)
+    for s in (0, 1):                                                                                              # les rideaux, soulevés par le vent
+        X = (lambda u: 40 + u) if not s else (lambda u: 216 - u)                                                    # noqa: E731
+        t.forme(lisse_ouvert([(X(-26), 4), (X(30), 4), (X(20), 50), (X(34 + 8 * s), 104), (X(16), 158), (X(-24), 168)], 8), (252, 244, 236), contour=(196, 160, 150), ep=1)
+        for u in (-12, 2, 14): t.trait_effile(lisse_ouvert([(X(u), 6), (X(u - 4), 60), (X(u + 5), 110), (X(u - 6), 158)], 8), (222, 196, 190), 1.6, .6)
+    t.forme([(-4, 174), (260, 174), (260, 206), (-4, 206)], (150, 92, 64), contour=O, ep=1)
+    t.forme(lisse_ouvert([(166, 160), (168, 178), (178, 183), (190, 178), (192, 160)], 7), (250, 250, 255), contour=(90, 80, 110), ep=1.1); t.trait(ellipse_pts(195, 168, 4.6, 5, 16), (90, 80, 110), 1.6); t.forme(ellipse_pts(179, 160, 13, 3.2, 24), (246, 226, 190), contour=(90, 80, 110), ep=1)
+    for (x, d) in ((174, 0), (184, 3)): t.trait(lisse_ouvert([(x, 156), (x + 4, 146 - d), (x - 3, 137 - d), (x + 2, 126 - d)], 8), (255, 255, 255), 1.6)
+    vignette(t, .15)
+    return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+CINEMATIQUES += [
+    ("sng_vue", sng_vue, "Chapitre 5, monde 4 : la Maison des Songes (PROPOSITION)"),
+    ("sng_porte", sng_porte, "Chapitre 5, monde 4 : Kaël tient la porte (événement : DidiKaria)"),
+    ("sng_matin", sng_matin, "Chapitre 5, monde 4 : le douzième cerf-volant (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

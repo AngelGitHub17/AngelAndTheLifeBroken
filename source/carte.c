@@ -242,7 +242,8 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "forge") ? THEME_FORGE
                  : !strcmp(m[1], "balance") ? THEME_BALANCE
                  : !strcmp(m[1], "ames") ? THEME_AMES
-                 : !strcmp(m[1], "midi") ? THEME_MIDI : THEME_PRISON;
+                 : !strcmp(m[1], "midi") ? THEME_MIDI
+                 : !strcmp(m[1], "songe") ? THEME_SONGE : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -270,6 +271,9 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
     } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
         copier(c->epoques_id, m[1], sizeof(c->epoques_id));
+    } else if (!strcmp(m[0], "reves") && n >= 5) {                                    // v0.57
+        copier(c->reves_id, m[1], sizeof(c->reves_id));
+        c->reves_max = atoi(m[2]); c->reves_x = atoi(m[3]); c->reves_y = atoi(m[4]);
     } else if (!strcmp(m[0], "jumelle") && n >= 5) {                                  // v0.56
         copier(c->jumelle_id, m[1], sizeof(c->jumelle_id));
         c->jumelle_x = atoi(m[2]); c->jumelle_y = atoi(m[3]);

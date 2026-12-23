@@ -11512,6 +11512,11 @@ sauvegarder
 
 == qo_porte_suivante_ev
 dialogue qo_porte_suivante
+choix qoso 1 On y va|Pas encore
+arreter_si_pas choix_qoso
+sauvegarder
+flash
+aller sng_allee allee
 
 == qo_qosrc_ev
 flash
@@ -11549,3 +11554,376 @@ dialogue qo_qoeg_ok
 flash
 dialogue qo_qoom_ok
 # === fin du monde 52 (généré) ===
+
+# === Monde 53 : Chapitre 5, la Maison des Songes (généré par outils/construire_sng.py) ===
+== so_reve1_ev
+arreter_si reves_so1
+drapeau reves_so1
+dialogue so_reve_fin_1
+sauvegarder
+
+== so_reve2_ev
+arreter_si reves_so2
+drapeau reves_so2
+dialogue so_reve_fin_2
+sauvegarder
+
+== so_reve3_ev
+arreter_si reves_so3
+drapeau reves_so3
+dialogue so_reve_fin_3
+sauvegarder
+
+== so_reve_1_ev
+si_pas vu_so_reve_1
+attendre 10
+dialogue so_reve_1
+drapeau vu_so_reve_1
+
+== so_reve_2_ev
+si_pas vu_so_reve_2
+attendre 10
+dialogue so_reve_2
+drapeau vu_so_reve_2
+
+== so_reve_3_ev
+si_pas vu_so_reve_3
+attendre 10
+dialogue so_reve_3
+drapeau vu_so_reve_3
+
+== so_hameau_ev
+si_pas vu_so_hameau
+attendre 10
+dialogue so_hameau
+drapeau vu_so_hameau
+
+== so_cuisine_ev
+si_pas vu_so_cuisine
+attendre 10
+dialogue so_cuisine
+drapeau vu_so_cuisine
+
+== so_salon_ev
+si_pas vu_so_salon
+attendre 10
+dialogue so_salon
+drapeau vu_so_salon
+
+== so_moutons_ev
+si_pas vu_so_moutons
+attendre 10
+dialogue so_moutons
+drapeau vu_so_moutons
+
+== so_sablerie_ev
+si_pas vu_so_sablerie
+attendre 10
+dialogue so_sablerie
+drapeau vu_so_sablerie
+
+== so_dortoir_ev
+si_pas vu_so_dortoir
+attendre 10
+dialogue so_dortoir
+drapeau vu_so_dortoir
+
+== so_chambre_ev
+si_pas vu_so_chambre
+attendre 10
+dialogue so_chambre
+drapeau vu_so_chambre
+
+== so_seuil_ev
+si_pas vu_so_seuil
+attendre 10
+dialogue so_seuil
+drapeau vu_so_seuil
+
+== so_couloir_ev
+si_pas vu_so_couloir
+attendre 10
+dialogue so_couloir
+drapeau vu_so_couloir
+
+== so_ile_ev
+si_pas vu_so_ile
+attendre 10
+dialogue so_ile
+drapeau vu_so_ile
+
+== so_verre_ev
+si_pas vu_so_verre
+attendre 10
+dialogue so_verre
+drapeau vu_so_verre
+
+== so_plage_ev
+si_pas vu_so_plage
+attendre 10
+dialogue so_plage
+drapeau vu_so_plage
+
+== so_geant_ev
+si_pas vu_so_geant
+attendre 10
+dialogue so_geant
+drapeau vu_so_geant
+
+== so_tribunal_ev
+si_pas vu_so_tribunal
+attendre 10
+dialogue so_tribunal
+drapeau vu_so_tribunal
+
+== so_barre_chaos_ev
+dialogue_selon so_innocent so_proces_1_deja so_proces_1
+arreter_si so_innocent
+temoignage chaos 3 1
+arreter_si_pas temoin_chaos
+drapeau so_innocent
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+cacher reve_chaos
+dialogue so_proces_1_fin
+sauvegarder
+
+== so_blanc_ev
+si_pas vu_so_blanc
+attendre 10
+dialogue so_blanc
+drapeau vu_so_blanc
+
+== so_grenier_ev
+si_pas vu_so_grenier
+attendre 10
+dialogue so_grenier
+drapeau vu_so_grenier
+
+== so_escalier_ev
+si_pas vu_so_escalier
+attendre 10
+dialogue so_escalier
+drapeau vu_so_escalier
+
+== so_horloge_ev
+si_pas vu_so_horloge
+attendre 10
+dialogue so_horloge
+drapeau vu_so_horloge
+
+== so_voix_ev
+si_pas vu_so_voix
+attendre 10
+dialogue so_voix
+drapeau vu_so_voix
+
+== so_ciel_ev
+si_pas vu_so_ciel
+attendre 10
+dialogue so_ciel
+drapeau vu_so_ciel
+
+== so_fil_ev
+si_pas vu_so_fil
+attendre 10
+dialogue so_fil
+drapeau vu_so_fil
+
+== so_chemin_ev
+si_pas vu_so_chemin
+attendre 10
+dialogue so_chemin
+drapeau vu_so_chemin
+
+== so_arrivee_ev
+si_pas so_arrivee_vue
+attendre 20
+cinematique sng_vue
+dialogue so_arrivee
+fin_cinematique
+dialogue so_arrivee_2
+drapeau so_arrivee_vue
+sauvegarder
+
+== so_retour_ev
+dialogue so_retour
+choix soret 1 Retourner au Quartier|Rester
+arreter_si_pas choix_soret
+flash
+aller omb_passerelle place_soir
+
+== so_borne_ev
+dialogue so_borne
+
+== so_hall_ev
+si_pas so_nuit
+attendre 10
+dialogue so_hall
+groupe_retirer P_CHAOS
+flash
+attendre 40
+secousse 20
+dialogue so_nuit
+drapeau so_nuit
+sauvegarder
+
+== so_sable_ev
+dialogue_selon so_sable so_sable_rappel so_sable
+arreter_si so_sable
+drapeau so_sable
+objet Sable de minuit
+sauvegarder
+
+== so_lit_ev
+arreter_si so_fini
+dialogue so_lit
+choix sodo 1 Entrer dans le rêve|Attendre
+arreter_si_pas choix_sodo
+dialogue so_lit_2
+groupe_retirer P_ELINA
+sauvegarder
+flash
+aller sng_seuil lit
+
+== so_bague_ev
+dialogue_selon so_bague so_bague_deja so_bague
+arreter_si so_bague
+drapeau so_bague
+sauvegarder
+
+== so_mots_ev
+dialogue_selon so_mots so_mots_deja so_mots
+arreter_si so_mots
+drapeau so_mots
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+objet Mots dans le sable
+sauvegarder
+
+== so_cerf_ev
+dialogue_selon so_cerf so_cerf_deja so_cerf
+arreter_si so_cerf
+drapeau so_cerf
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+objet Cerf-volant de Chaos
+sauvegarder
+
+== so_apres_reveil
+drapeau so_reveil_vaincu
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue so_reveil_vaincu
+sauvegarder
+
+== so_porte_ev
+si_pas kael_blesse
+attendre 20
+secousse 30
+dialogue so_porte_1
+cinematique sng_porte
+dialogue so_porte_cine
+fin_cinematique
+secousse 40
+chef P_SOREN
+drapeau kael_blesse
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue so_porte_2
+sauvegarder
+
+== so_lavoix_ev
+dialogue_selon so_voix_tue so_voix_deja so_voix_avant
+arreter_si so_voix_tue
+temoignage lavoix 3 1
+arreter_si_pas temoin_lavoix
+drapeau so_voix_tue
+flash
+secousse 30
+cacher reve_chaos
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue so_voix_fin
+groupe_ajouter P_CHAOS
+dialogue so_voix_fin_2
+sauvegarder
+
+== so_descendre_ev
+dialogue_selon provoc_sopv so_descendre so_descendre_non
+arreter_si_pas provoc_sopv
+aller sng_fond_reve fil
+
+== so_fond_ev
+si_pas vu_so_fond
+attendre 20
+dialogue so_fond
+drapeau vu_so_fond
+
+== so_reveiller_ev
+arreter_si_pas so_fils_vaincu
+aller sng_matin reve
+
+== so_apres_fils
+drapeau so_fils_vaincu
+dialogue so_fils_vaincu
+sauvegarder
+aller sng_matin reve
+
+== so_matin_ev
+si_pas so_fini
+attendre 20
+cinematique sng_matin
+dialogue so_matin
+fin_cinematique
+dialogue so_matin_2
+groupe_ajouter P_KAEL
+groupe_ajouter P_ELINA
+drapeau so_fini
+dialogue so_matin_3
+sauvegarder
+
+== so_porte_suivante_ev
+dialogue so_porte_suivante
+
+== so_soroc_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue so_soroc_ok
+
+== so_soom_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue so_soom_ok
+
+== so_soeg_ev
+flash
+tuile 12 1 :
+tuile 12 2 :
+tuile 13 1 :
+tuile 13 2 :
+dialogue so_soeg_ok
+
+== so_sopv_ev
+flash
+dialogue so_sopv_ok
+# === fin du monde 53 (généré) ===

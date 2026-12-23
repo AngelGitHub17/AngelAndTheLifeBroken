@@ -1,0 +1,40 @@
+# Chapitre 5 — Monde 4 — Le Ciel cousu : 26. Le Ciel cousu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Ciel cousu ; 15 ; 19
+# sculptée (outils/sculpter.py) : delta ; trois bassins, damier
+lieu: Maison des Songes — Le Ciel cousu
+theme songe
+teinte 92 100 97
+ambiance poussiere
+au_chargement so_ciel_ev
+entree chambre_voix 15 18 haut
+sortie 14 19 sng_chambre_voix ciel_cousu
+sortie 15 19 sng_chambre_voix ciel_cousu
+entree grand_fil 15 1 bas
+sortie 14 0 sng_grand_fil ciel_cousu
+sortie 15 0 sng_grand_fil ciel_cousu
+panneau 15 8 so_couture
+rencontre 21 13 so_mix
+coffre so_c_ciel 8 13 so_coffre Lait chaud au miel
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~,,~~~~~~~~~~~==~~~~~~~~~~~~~~
+~,,,,~~~~~~~~~,:~~~~~~~~~~~~~~
+~,,,,,,~~~~~~~,:~~~~~~~~~~~~~~
+~~~.,,,,,~~~,r,::~~~~~~~~~~~~~
+~~~~r,,,,~~~,,,,:,~~~,~~~~~~~~
+~~~~~~,,~~~~~,,,:,,,,,ar~~~~~~
+~,,,~~~~~~~~~~,A::,,,,,,,~~~~~
+~,,,,,,,~~~,,,,::~~,,,,,,,,,,~
+~~,A,,,m,m,m,m,:~~~~,,,,,,,,,~
+~~~~,,m,m,m,~~,:~~~,,,,,ff,,,~
+~~~~~~~,,,~~~~,:,,,,,,,~~~~,,~
+~,~~~~~,c,m,m,m:,~~~,,,~~~~~~~
+~,,,a,,,,,,m,m,:,~~~,,,~~~~~~~
+~,,,,,m,m,m,m,m:,~~~~~~~~~~~~~
+~,,~~~,m,m,m,,,:,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,.~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

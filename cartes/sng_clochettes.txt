@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 4 — Le Jardin des clochettes : 14. Le Jardin des clochettes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Jardin des clochettes ; 13 ; 17
+# sculptée (outils/sculpter.py) : fer ; champ, verger
+lieu: Maison des Songes — Le Jardin des clochettes
+theme songe
+teinte 95 90 100
+ambiance poussiere
+au_chargement so_verre_ev
+entree cinq_portes 1 9 droite
+sortie 0 8 sng_cinq_portes clochettes
+sortie 0 9 sng_cinq_portes clochettes
+examiner 13 7 so_bague_ev
+rencontre 18 12 so_draps
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,,,,,,,,,,,,,,,,,~~
+~,,A,,A,,A,,ff...f.f.ff,~~
+~,,,,,,,,,,,..f...ff...,~~
+~,,A,,A,,A,,.......f...,~~
+~,,,,,,,,,,,f.f..ff..f.,~~
+~~~A,,A::::::,,ffff.ff.,~~
+~~~,,,,:~~~~:l,~~~,,,,,,~~
+,=,,,,::~~~~:::~~~,.,ff.f~
+,=:::::,~~~~~~~~~~,f.,.f.~
+~~,,,,,~~~~~~~~~~~,,,.,,,~
+~~,,,.,~~~~~~~~~~,,,,.,,,~
+~~a..,,~~~~~~~~~~,,,,,,,a~
+~~,,,f,~~~~~~~~~~,,,.,,.,~
+~,,,f,,~~~~~~~~~~~~,,,,,,~
+~,.,..,~~~~~~~~~~~~,,.,,,~
+~.,,,,,~~~~~~~~~~~~,,,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

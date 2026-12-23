@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 4 — La Chambre de la Voix : 25. La Chambre de la Voix
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Chambre de la Voix ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; bosquet, amphithéâtre
+lieu: Maison des Songes — La Chambre de la Voix
+theme songe
+teinte 100 100 95
+ambiance poussiere
+au_chargement so_voix_ev
+entree reve_3 14 16 haut
+sortie 13 17 sng_reve_3 chambre_voix
+sortie 14 17 sng_reve_3 chambre_voix
+entree ciel_cousu 14 1 bas
+sortie 13 0 sng_ciel_cousu chambre_voix
+sortie 14 0 sng_ciel_cousu chambre_voix
+si so_voix_tue tuile 13 1 m
+si so_voix_tue tuile 13 2 m
+si so_voix_tue tuile 14 1 m
+si so_voix_tue tuile 14 2 m
+examiner 14 7 so_lavoix_ev
+si_pas so_voix_tue pnj reve_chaos P_CHAOS 14 5 bas parler so_chaos_fils
+
+== grille
+#############mm#############
+#mmmmmm###############rlmmm#
+#mmmmmm##########mmvvmAmmmm#
+#mmmmmm######mmmmvmmmmmmmrm#
+#mmmmmm####mmmmmmmmrmmmmrml#
+#mmmmmm#####rmmmmmmmrmmmmrm#
+#mmmmmmmmmrrmmmmmaaamrmmm###
+#mmmmmmvmmmmamZmmaamammvmv##
+#mmmmmmmvmmmmmmmmmammmmmmm##
+#mmmmmvmmmmvmmmmmmmmmmmmvmm#
+#mmmmmmmmmmmmAmmWmmmSmmmvmm#
+#m#vmmmmAmmvmmAmmmvmmmmmm#m#
+#m#mmvmAmAmmmAmammmmmmmmmmm#
+#mmm##mmmmmmmmAmmmmrmvmmmmm#
+#mmmmmmmmAmammmmvm##mm#mmmm#
+#mmmmmmmmmAmmmmmmm###mmmmmm#
+#mmmmmm###m#mmmmm####mmmmmm#
+#############mm#############

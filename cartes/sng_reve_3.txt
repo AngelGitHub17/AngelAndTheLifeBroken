@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 4 — Le Rêve le plus profond : 24. Le Rêve le plus profond
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Rêve le plus profond ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Maison des Songes — Le Rêve le plus profond
+theme songe
+teinte 100 96 90
+ambiance poussiere
+au_chargement so_reve_3_ev
+entree porte_ferme 14 18 haut
+sortie 13 19 sng_porte_ferme reve_3
+sortie 14 19 sng_porte_ferme reve_3
+entree chambre_voix 14 1 bas
+sortie 13 0 sng_chambre_voix reve_3
+sortie 14 0 sng_chambre_voix reve_3
+reves so3 3 14 18
+si_pas reves_so3 declencheur 9 3 so_reve3_ev
+si_pas reves_so3 declencheur 10 3 so_reve3_ev
+si_pas reves_so3 declencheur 11 3 so_reve3_ev
+
+== grille
+#############mm#############
+##rmmmm#mmmmmmmmmma#ammmm###
+##mmmmm;mmmmm;mmmmm;mmmmm###
+##mmmmm;mmmmm;mmmmm;mmmmm###
+##mmmmm;mmmmm;mmmmm;mmmmm###
+##ammmn#mmmma#mmmma#Wmmmr###
+###)))###;;;###(((###(((####
+##mmmmm#nmmmn#mmmmW#mmmmW###
+##mmmmm(mmmmm#mmmmm(mmmmm###
+##mm1mm(mmmmm#mmmmm(mmmmm###
+##mmmmm(mmmmm#mmmmm(mmmmm###
+##mmmmm#mmmmm#mmmmm#mmmml###
+###)))#########(((###mmm####
+##mmmmm#mmmma#Wmmml#mmmmn###
+##mmmmmmmmmmm)mmmmm;mmmmm###
+##mm2mmmmmmmm)mmmmm;mm3mm###
+##mmmmmmmmmmm)mmmmm;mmmmm###
+##mmmma#mmmmmmmmmmn#mmmmr###
+#############mm#############
+#############mm#############

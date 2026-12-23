@@ -1,0 +1,471 @@
+# Chapitre 5, monde 4 : la Maison des Songes (30 cartes)
+# De DidiKaria : Kaël est blessé dans ce chapitre, dans le cauchemar de Chaos, et Soren prend la tête du groupe (validé le
+#   23/12/2026) ; l'idée du procès, ce monde et sa place ; le contrôle total du corps de Chaos par Nox au chapitre 2, sa conscience
+#   restée intacte, et les séquelles (sa fiche) ; les onze cerfs-volants cassés de son enfance (validés).
+# Déjà dans le jeu : la bague confiée à Elior, les mots dans le sable, « il n'entend pas quand je pense à mon frère » (chapitre 2),
+#   le douzième cerf-volant laissé dans sa boîte (chapitre 4).
+# PROPOSITION : la maison, ses habitants, le rêve, les témoignages et toutes les paroles.
+# Jamais dit ici : le passage de Chaos par l'école, la séparation des frères, et la suite du chapitre.
+
+# --- L'arrivée --------------------------------------------------------------------------------------------------------
+== so_arrivee
+[] Une maison immense, posée sur un nuage. Toutes les fenêtres sont allumées. De loin, on dirait que quelqu'un a laissé une lampe pour ceux qui rentrent tard.
+== so_arrivee_2
+[Karia] La Maison des Songes. On y vient quand on ne dort plus. On ne vous y demande jamais pourquoi.
+[Léo] C'est… c'est de la COUVERTURE, par terre ?
+[Élina] Léo. Enlève tes chaussures.
+[Chaos] Je n'ai pas besoin de dormir. J'ai besoin qu'on arrête de me regarder comme si j'allais tomber.
+[] Il trébuche sur un oreiller. Angel le rattrape. Personne n'a rien vu. Tout le monde a tout vu.
+[Angel] Une nuit. Une seule. Et demain, tu décides.
+[Chaos] …Une.
+== so_plaque
+[] « Maison des Songes. Ouverte la nuit. Ouverte le jour, si vous avez des rideaux. »
+== so_retour
+[] Une barque avec un matelas dedans. Elle retourne au Quartier du Soir.
+
+# --- Le hameau, le hall --------------------------------------------------------------------------------------------------
+== so_hameau
+[] Le Hameau des dormeurs. Les maisons ont des bonnets. Tout le monde chuchote, même les portes.
+== so_insomnie
+[Petite Insomnie] Moi, je ne dors JAMAIS. J'ai sept ans, et j'ai vu toutes les heures. La plus belle, c'est quatre heures onze.
+== so_placide
+[Rêveur Placide] J'ai rêvé que je dormais. En me réveillant, j'étais fatigué. J'ai déposé une réclamation.
+== so_borne
+[] Une borne, avec un oreiller gravé dessus. On a très envie d'y poser la tête.
+== so_hall
+[] Le Hall aux cent lits. Il y fait chaud. Ça sent la cannelle et le linge propre.
+[Dame Plumeau] Bienvenue, mes petits. On marche doucement, on parle bas, et on ne réveille personne qui sourit.
+[] Elle regarde le groupe. Elle s'arrête sur Chaos. Elle ne lui pose aucune question.
+[Dame Plumeau] La chambre du fond est calme. Il y a une bougie. Vous pouvez la laisser allumée. Beaucoup de gens la laissent allumée.
+[Chaos] …Merci.
+[Karia] Je reste devant la porte.
+[Chaos] Tu vas t'endormir debout.
+[Karia] Je ne m'endors jamais debout.
+[Angel] En plaidant, une fois.
+[Karia] C'était une STRATÉGIE.
+[] Chaos sourit un peu. Il ferme la porte derrière lui. Il la rouvre d'un doigt, et il la laisse entrouverte.
+== so_nuit
+[] Quatre heures onze du matin. Un cri.
+[] Quand ils arrivent, Karia est déjà à genoux à côté du lit. Chaos dort. Ses yeux bougent très vite, derrière ses paupières. Il ne se réveille pas.
+[Karia] Je l'ai appelé. Je l'ai secoué. Rien. Je peux faire battre un cœur. Je ne sais pas aller chercher quelqu'un là-dedans.
+[Dame Plumeau] Son rêve a refermé la porte. Ça arrive, quand on a très peur d'un souvenir. Il tourne dedans, et il ne trouve plus la sortie.
+[Élina] On peut y entrer ?
+[Dame Plumeau] Avec du sable de minuit, oui. Seul le Marchand en a. Sa Sablerie est à l'ouest du hameau, après les moutons.
+[] (Chaos quitte le groupe pour l'instant.)
+== so_plumeau
+[Dame Plumeau] Votre ami n'est pas seul, mes petits. Le grand monsieur lui lit le code civil. C'est très efficace, pour le calme. Moi, j'ai dormi.
+== so_reveils
+[] Des dizaines de réveils. Tous arrêtés. Une étiquette : « Vous sonnerez quand on vous le demandera. »
+== so_lit_libre
+[] Un lit libre. Sur l'oreiller : « Pour celui qui en a besoin, et qui dit que non. »
+== so_cuisine
+[] La Cuisine de minuit. C'est la pièce la plus fréquentée de la maison. On y croise tous ceux qui « avaient juste soif ».
+== so_ninon
+[Dormeuse Ninon] Quand j'ai fait un cauchemar, je le raconte à quelqu'un. À voix haute, il devient tout petit. Il a presque honte.
+[Dormeuse Ninon] Le plus dur, c'est la première phrase.
+== so_tasses
+[] Des tasses, avec des prénoms. L'une dit : « Encore debout ? » C'est la plus usée.
+== so_salon
+[] Le Salon des somnambules. Trois personnes y jouent aux cartes, les yeux fermés. L'une d'elles triche.
+== so_gustave
+[Somnambule Gustave] Rrrr… Je coupe à cœur… Rrrr… C'est vous, maman ?
+[Elior] Non, monsieur. Mais vous avez un bouton qui part. Ne bougez pas.
+[] Le bouton est recousu en onze secondes. Gustave n'a pas ouvert un œil. Il gagne la partie.
+== so_livre
+[] « Clé des songes. Tomber : vous êtes dans un lit. Voler : vous êtes dans un bon lit. »
+== so_moutons
+[] Le Jardin des moutons. Ils sautent une barrière, l'un après l'autre, avec beaucoup de sérieux. Quelques-uns ont changé de couleur.
+== so_berger
+[Berger Traversin] Cent quarante-deux… Cent quarante-trois… Bonsoir… Zut.
+[Léo] Pardon ! C'était cent quarante-quatre !
+[Berger Traversin] Vous êtes SÛR ?
+[Léo] …Non.
+[Berger Traversin] Un… Deux…
+== so_compte
+[] « Merci de ne pas dire de nombres à voix haute. » Dessous, une liste de nombres qu'on a dits quand même.
+== so_soroc_fini
+[] Le tas de rêves lourds est rangé sur le côté. La Sablerie est ouverte.
+== so_soroc_ok
+[] Un tas de mauvais rêves a durci devant la porte. Soren pose la main dessus. Il fait une grimace.
+[Soren] C'est plein de contrôles où on n'a pas révisé.
+[] Il en brise un. Il hésite. Il en brise un deuxième, beaucoup plus fort, sans dire pourquoi.
+== so_sablerie
+[] La Sablerie. Des sabliers, des tamis, des bocaux. Un très vieux monsieur éternue du sable doré.
+== so_sable
+[Marchand de sable] Du sable de minuit ? Ce n'est pas pour dormir, ça. C'est pour descendre.
+[Marchand de sable] Alors écoutez-moi bien. Dans un rêve, on peut toujours se rendormir. On se retrouve au début. Et celui qu'on était, juste avant, refait ce qu'il a fait. Sans vous.
+[Kaël] Donc on peut être deux.
+[Marchand de sable] Ou trois. Ou quatre. C'est comme ça qu'on passe les portes, là-dessous.
+[Marchand de sable] Et ce qui casse en bas reste cassé en haut. Faites attention à vos doigts, et à vos mots.
+[] (Vous obtenez le Sable de minuit. Le nord du Hall est ouvert.)
+== so_sable_rappel
+[Marchand de sable] La chambre de votre ami est au fond du Grand Dortoir. Un petit peu de sable sur les paupières. Un PETIT peu.
+== so_sables
+[] « Sable de sieste. » « Sable du dimanche. » « Sable de réunion » : c'est le plus gros bocal.
+== so_dortoir
+[] Le Grand Dortoir. Des draps se promènent entre les lits. Certains ont l'air de mauvaise humeur.
+== so_dormeur
+[] Un dormeur sourit. On fait un détour, sur la pointe des pieds.
+== so_chambre
+[] La Chambre de Chaos. La bougie brûle encore. Angel est assis au bord du lit. Il tient la main de son frère, et il lui raconte n'importe quoi, d'une voix très normale.
+== so_bougie
+[] La bougie. Quelqu'un l'a remplacée trois fois cette nuit, pour qu'elle ne s'éteigne pas.
+== so_lit
+[] Chaos dort. Ses lèvres bougent. Il dit « non », sans arrêt, sans aucun bruit.
+[Karia] Je l'ai déjà dit : il n'est pas obligé de témoigner. Là, on n'y va pas pour le procès. On y va pour lui.
+[Élina] Je reste ici. Je ne peux pas me battre, mais je peux lui tenir la main. Il saura où est la sortie.
+== so_lit_2
+[] Kaël ouvre la boîte. Un peu de sable sur chaque paupière.
+[Léo] Et si on tombe sur un rêve embarrassant ?
+[Angel] On ne lui en parlera jamais.
+[Karia] Au moins jusqu'à Noël.
+[] Les murs s'éloignent. Le plancher devient mou. Tout le monde tombe, très lentement.
+[] (Élina veille sur Chaos. Elle quitte le groupe pour l'instant.)
+
+# --- Le seuil, le couloir ----------------------------------------------------------------------------------------------------
+== so_seuil
+[] Le Seuil du rêve. Tout y est violet. On reconnaît des choses, mais elles ne sont pas à la bonne place.
+[Noam] C'est la couleur de Nox.
+[Karia] C'est la couleur de ce que Chaos a retenu de Nox. Ce n'est pas pareil. Celui-là, on peut le battre.
+== so_seuil_mot
+[] Un panneau. L'écriture est celle de Chaos : « Demi-tour. Il n'y a rien à voir. » Dessous, beaucoup plus petit : « S'il vous plaît. »
+[Angel] Il parle du panneau, ou de nous ?
+[Kaël] Je crois qu'il ne sait pas.
+== so_couloir
+[] Un couloir, cinq portes. Une île. Des clochettes. Une plage. Une chambre trop grande. Du blanc.
+[Elior] Les cinq dimensions. On les a toutes traversées pour le rattraper.
+[Kaël] Lui, il les retraverse chaque nuit.
+== so_porte_noire
+[] Une porte. On y a compté des jours, avec un ongle. On a arrêté de compter.
+== so_porte_geante
+[] Une poignée trop haute. Dans ses rêves, Chaos est petit.
+== so_ile
+[] L'Île qu'on connaît. Les moulins sont arrêtés. Le vent ne souffle que sur les souvenirs.
+== so_ile_souvenir
+[] Une image, posée là comme une lampe : cinq élèves essoufflés, sur un pont de nuages. Ils courent. Ils courent vers lui.
+[Léo] C'est nous. Vus de l'autre côté.
+[Angel] Il nous a regardés courir. Il s'en souvient très bien.
+== so_verre
+[] Le Jardin des clochettes. Elles tintent dès qu'on respire. C'est ici qu'un jour, une seconde, il était revenu.
+== so_bague
+[] Au milieu, une lumière. Dedans, une main tremblante, qui lance une bague d'argent.
+[Elior] Il m'a dit : « Si un jour je ne me reconnais plus, montre-la-moi. »
+[Soren] Il était contrôlé. Totalement.
+[Elior] Et il a quand même réussi à lever une main.
+[Kaël] Je note.
+[] (Au fond du Couloir, la porte du nord s'est ouverte.)
+== so_bague_deja
+[] La lumière tinte encore un peu. La bague est rentrée chez elle, depuis longtemps.
+== so_reve_1
+[] Une pièce. Des rideaux de couleur. Des coussins. Tout a l'air d'attendre qu'on s'y reprenne à deux fois.
+[Kaël] Le Marchand l'a dit : on peut se rendormir. Celui qu'on était refait les mêmes pas.
+[] (Un rideau reste ouvert tant que quelqu'un est sur le coussin de sa couleur. Va sur le coussin, puis touche « Se rendormir », ou le bouton B. Celui d'avant y retournera pendant que tu passes.)
+== so_reve_fin_1
+[Léo] C'était bizarre, de se voir de dos.
+[Kaël] Tu as un épi.
+[Léo] DEPUIS QUAND ?
+== so_plage
+[] La Plage des mots effacés. Une mer noire efface tout ce qu'on écrit dans le sable. Sauf une ligne.
+== so_mots
+[] « NE LÂCHEZ PAS. GARDEZ LA BAGUE. IL N'ENTEND PAS QUAND JE PENSE À MON FRÈRE. »
+[] Les lettres tremblent. On voit la trace d'un doigt, qui a recommencé trois fois.
+[Angel] …
+[] Angel s'accroupit. Il pose la main à plat sur le sable, juste à côté. Il reste comme ça un moment.
+[Kaël] Je la recopie. Mot pour mot.
+[] (Vous obtenez les Mots dans le sable. Le nord de la plage est ouvert.)
+== so_mots_deja
+[] La mer n'a jamais réussi à les effacer.
+== so_vague
+[] Une vague arrive, elle regarde les mots, et elle repart.
+== so_geant
+[] La Chambre trop grande. Les cubes sont hauts comme des maisons. Quelque part, quelqu'un d'énorme fait semblant de dormir.
+== so_geante
+[] Un coffre à jouets. Dedans, un petit mot plié : « Pardon pour la veilleuse. C. »
+
+# --- Le tribunal sans juge : premier témoignage --------------------------------------------------------------------------------------
+== so_tribunal
+[] Un tribunal. Il n'y a pas de juge, pas d'avocat, pas de public. Il y a seulement un accusé. Il est assis sur le banc, et il tient aussi le marteau.
+[Karia] Oh, Chaos…
+[Chaos (dans le rêve)] La séance est ouverte. Encore.
+== so_reve_chaos
+[Chaos (dans le rêve)] Coupable. On recommence. Coupable. On recommence.
+== so_bancs
+[] Les bancs sont vides. Sur chacun, un nom, gravé très proprement : Kaël. Léo. Noam. Élina. Soren. Elior. Il leur avait gardé des places.
+== so_proces_1
+[Karia] Il s'accuse, il se juge, et il se condamne. Chaque nuit. C'est le tribunal le plus injuste que j'aie jamais vu.
+[Karia] Je suis son frère. Je ne serais pas objectif. Kaël, à toi.
+== so_proces_1_deja
+[] Le marteau est posé par terre. Personne ne l'a ramassé.
+== tm_chaos
+[Chaos (dans le rêve)] Je me souviens de tout. J'étais là, derrière mes propres yeux. J'ai tout vu.
+[Chaos (dans le rêve)] Ce sont mes mains qui vous ont fait du mal. Pas les siennes. Les miennes.
+[Chaos (dans le rêve)] Et je ne lui ai jamais résisté. Pas une seule fois. J'ai regardé, c'est tout.
+[Chaos (dans le rêve)] Alors ne me demandez pas d'aller à la barre, à côté des autres. Je n'en ai pas le droit.
+== tm_chaos_1
+[Noam] Ça devait être très long.
+[Chaos (dans le rêve)] …Personne ne me l'avait jamais dit comme ça.
+== tm_chaos_2
+[Léo] On cicatrise vite. Et tu ratais exprès, non ?
+[Chaos (dans le rêve)] Non. Je ne sais pas. Peut-être une fois.
+== tm_chaos_3
+[Soren] Jamais ? Tu en es sûr ?
+[Chaos (dans le rêve)] Si j'avais résisté, je m'en souviendrais.
+[Soren] Moi, je m'en souviens.
+== tm_chaos_4
+[Karia] Qui a décidé ça ?
+[Chaos (dans le rêve)] Moi. J'ai le marteau.
+== tm_chaos_d
+[Mots dans le sable] « Ne lâchez pas. Gardez la bague. Il n'entend pas quand je pense à mon frère. » Écrits par Chaos, sous contrôle.
+[Liste des portes] Archipel, Forêt, Désert, Pays Géant, Seuil Blanc. Il les a toutes traversées avec nous.
+[Marteau de rêve] Il est très lourd. Il n'a pas de tête. On ne peut rien décider avec.
+== so_proces_1_fin
+[Kaël] Tu as écrit ça pendant qu'il te tenait. Tu as donné ta bague pendant qu'il te tenait. Tu nous as dit de partir, trois fois, pendant qu'il te tenait.
+[Kaël] J'ai compté. J'ai arrêté à onze.
+[] Le Chaos du rêve regarde ses mains. Il les ouvre. Il les referme.
+[Chaos (dans le rêve)] …Onze ?
+[Elior] Et la douzième, tu l'as dite à voix haute, devant lui. « Je pense à mon frère. Et toi, tu ne peux pas entendre ça. »
+[] Il pose le marteau par terre. Il a l'air très étonné que ce soit permis. Puis il s'efface, comme de la buée.
+[Angel] Ce n'était pas lui ?
+[Noam] C'était la partie de lui qui fait le ménage. Lui, il est plus bas. Quelqu'un le tient.
+[] (Le nord du Tribunal est ouvert.)
+
+# --- Le rêve dans le rêve, le couloir blanc, le grenier --------------------------------------------------------------------------------
+== so_reve_2
+[] Un rêve dans le rêve. Trois couleurs, cette fois. Et on a le droit de se rendormir deux fois.
+[Kaël] Le deuxième pourra passer là où le premier tient la porte.
+[Soren] Je sais. J'allais le dire.
+[Kaël] Je sais. C'est pour ça que je l'ai dit.
+== so_reve_fin_2
+[Karia] Trois Kaël dans la même pièce. J'ai rarement vu une réunion aussi bien organisée.
+== so_blanc
+[] Le Couloir blanc. Il n'y a rien. Pas un bruit, pas une ombre. Enfin, si : une seule, endormie en plein milieu.
+== so_blanc_mur
+[] Sur le blanc, un prénom, écrit des centaines de fois au crayon : « Angel. Angel. Angel. »
+[Angel] C'est ce qu'il se répétait. Pour que l'autre n'entende rien.
+== so_soom_fini
+[] L'ombre s'est assise au bord du blanc. Elle dessine une fenêtre.
+== so_soom_ok
+[] Noam s'accroupit devant l'ombre.
+[Noam] C'est l'ombre d'un petit garçon. Elle garde le grenier. Elle dit qu'il ne faut pas toucher aux affaires de son frère.
+[Angel] Dis-lui que c'est moi.
+[] L'ombre lève la tête. Elle regarde Angel très longtemps. Puis elle se pousse.
+== so_grenier
+[] Le Grenier. C'est la seule pièce du rêve où il fait doux. Au mur, onze cerfs-volants. Ils sont tous cassés. Ils sont tous rangés par ordre.
+[Léo] Ses onze cerfs-volants…
+== so_cerf
+[] Au fond, une boîte en carton, avec une ficelle. Sur le couvercle, une écriture d'enfant : « N°12. NE PAS OUVRIR. JE LE CASSERAIS. »
+[Angel] Il en avait parlé, sur le quai des étoiles. Il a dit : « On ne casse pas ce qu'on ne sort pas. »
+[] Angel défait le nœud. Dedans, il y a un cerf-volant rouge. Il est intact. Il est magnifique.
+[Angel] Il l'a gardé tout ce temps. Même ici. Même avec l'autre dans la tête.
+[] (Vous obtenez le Cerf-volant de Chaos. Le nord du Grenier est ouvert.)
+== so_cerf_deja
+[] La boîte est vide. Le couvercle est posé à côté, bien droit.
+== so_ficelle
+[] Une bobine de ficelle. Elle est presque finie. Il a dû courir très longtemps.
+
+# --- L'escalier, le Grand Réveil, la porte : Kaël ------------------------------------------------------------------------------------------
+== so_escalier
+[] L'Escalier qui recule. On monte trois marches, on en descend deux. Des réveils tombent du plafond, un peu partout.
+== so_marche
+[] Un réveil arrêté sur quatre heures onze.
+== so_soeg_fini
+[] Les réveils rebondissent plus loin, en sonnant pour rien.
+== so_soeg_ok
+[] Une pluie de réveils. Elior passe devant, son bouclier levé. DRING. DRING. DRING.
+[Elior] QUOI ?
+[Karia] JE N'AI RIEN DIT !
+[Elior] QUOI ?
+== so_horloge
+[] La Salle du Grand Réveil. Il est énorme. Il a deux cloches, un marteau, et il est toujours l'heure.
+[Kaël] S'il sonne, le rêve se referme. Et Chaos reste dedans.
+[Soren] Alors il ne sonnera pas.
+== so_heure
+[] Toutes les horloges d'ici indiquent la même heure. C'est celle du cri.
+== so_reveil_vaincu
+[] Le Grand Réveil s'effondre dans un bruit de casseroles. Silence.
+[Léo] On a réussi ! Il n'a pas sonné !
+[] Quelque part dans le tas, un tout petit ressort se détend.
+[] Dring.
+[Kaël] …Courez.
+== so_porte_1
+[] Le rêve se replie comme un drap. Le sol disparaît derrière eux. Devant, il n'y a qu'une porte. Elle se ferme.
+[Soren] ON N'Y ARRIVERA PAS !
+[Kaël] Si.
+[] Il ne court plus. Il s'est arrêté. Il a levé les deux mains.
+== so_porte_cine
+[] Un portail s'ouvre dans l'encadrement, juste assez grand. Le rêve entier appuie dessus pour le refermer.
+[Kaël] Passez. Ne discutez pas. Un par un. Léo d'abord.
+[] Ses bras tremblent. Il les compte à voix basse, à mesure qu'ils passent. Un, deux, trois, quatre, cinq.
+== so_porte_2
+[Soren] KAËL ! À TOI !
+[Kaël] Si je lâche, il se referme. C'est de la géométrie.
+[Soren] JE M'EN FICHE, DE LA GÉOMÉTRIE !
+[] Soren attrape sa manche. Il tire de toutes ses forces. Kaël passe. Presque.
+[] Le portail claque.
+[] Il ne crie pas. Il devient seulement très blanc. Son bras droit pend, d'une façon qui n'est pas la bonne.
+[Karia] Cassé. À deux endroits. Et il a tout donné, il est vidé. Il faut le remonter. Maintenant.
+[Kaël] …Soren. Mon carnet. Page de gauche : ce qu'on sait. Page de droite : ce qu'on ne sait pas.
+[Soren] Arrête de parler.
+[Kaël] Tu voulais savoir lequel de nous deux est le meilleur chef. Ça tombe bien. Moi aussi.
+[] Il s'efface doucement, comme quelqu'un qui se réveille. Il ne reste que le carnet, dans la main de Soren.
+[] Pendant un moment, personne n'ose le regarder. Il ouvre le carnet. À la dernière page, une ligne, en tout petit.
+[] « Si je ne suis pas là : Soren. (Ne pas lui dire que je l'ai écrit.) »
+[Soren] …Quel idiot.
+[] Il referme le carnet. Il se racle la gorge. Sa voix ne tremble presque pas.
+[Soren] Bon. On marche au milieu. Personne ne court. Et on ramène Chaos.
+[] (Soren prend la tête du groupe. Kaël est soigné là-haut, à côté d'Élina.)
+== so_porte_reste
+[] Il ne reste de la porte qu'un trait de lumière bleue, très fin. Il tient encore un peu.
+
+# --- Le plus profond, la Voix : deuxième témoignage --------------------------------------------------------------------------------------------
+== so_reve_3
+[] Le Rêve le plus profond. On peut s'y rendormir trois fois.
+[Soren] Kaël aurait dessiné un plan.
+[Noam] Dessine-le.
+[Soren] Je dessine très mal.
+[Noam] On regardera les couleurs.
+== so_reve_fin_3
+[] Soren regarde son plan. Il est affreux. Il est juste.
+[Léo] Je le garde. Je l'encadre.
+[Soren] Donne-moi ça.
+== so_voix
+[] La Chambre de la Voix. Des fils violets descendent du plafond. Au bout, assis sur une petite chaise, il y a Chaos. Le vrai.
+[Chaos (dans le rêve)] Vous n'auriez pas dû venir. Il est là. Il est encore là.
+[La Voix] Allons. Ne sois pas impoli. Nous avons des invités.
+[Angel] Lâche mon frère.
+[La Voix] Mais je ne le tiens pas, cher Angel. Il me garde.
+== so_chaos_fils
+[Chaos (dans le rêve)] Je pense à mon frère. Je pense à mon frère. Je pense à…
+[] Il lève les yeux.
+[Chaos (dans le rêve)] …Oh. Tu es vraiment là.
+== so_voix_avant
+[Karia] Ce n'est pas Nox. C'est l'écho que Nox a laissé. Il ne sait qu'une seule chose : répéter ce qui fait mal.
+[Soren] Donc c'est un menteur qui récite. On en a déjà eu un.
+[Karia] Celui-ci récite beaucoup mieux. Trouvez la phrase que Chaos croit. C'est celle-là qu'il faut casser.
+== so_voix_deja
+[] Il n'y a plus de voix. Seulement une petite chaise, et des bouts de fil.
+== tm_lavoix
+[La Voix] Je ne suis qu'un souvenir. Je ne lui dis que la vérité. C'est tout ce qui me reste à faire.
+[La Voix] Quand il ferme les yeux, c'est moi qu'il entend. Chaque nuit. C'est presque de la fidélité.
+[La Voix] Tout ce qu'il touche, il le casse. Il n'a jamais rien su garder intact. Rien. Pas une seule chose.
+[La Voix] Alors qu'il parle, à votre tribunal. Qu'il ouvre la bouche. C'est ma voix qui sortira.
+== tm_lavoix_1
+[Léo] La vérité, elle est rarement aussi contente d'elle.
+[La Voix] Le petit qui brûle tout. Je te reconnais.
+== tm_lavoix_2
+[Noam] Chaos. Quand il parle, à quoi tu penses ?
+[Chaos (dans le rêve)] …À mon frère.
+[Noam] Et là, il t'entend ?
+[] La Voix se tait une seconde. C'est la première fois.
+== tm_lavoix_3
+[Soren] Rien ? Tu es sûr de toi ?
+[La Voix] Onze jouets, quand il était enfant. Onze. Demandez-lui.
+[Soren] Onze. D'accord. C'est noté.
+== tm_lavoix_4
+[Angel] Alors pourquoi tu as si peur qu'il parle ?
+[La Voix] …
+== tm_lavoix_d
+[Cerf-volant] Le douzième. Il l'a gardé dans sa boîte depuis l'enfance. Il n'a pas une seule déchirure.
+[Fil violet] Il est coupé d'un côté. Personne ne tire plus dessus.
+[Carnet de Kaël] « Page de gauche : ce qu'on sait. Il y a toujours quelque chose sur la page de gauche. »
+== so_voix_fin
+[Soren] Il y en avait douze.
+[] Il lève le cerf-volant. Il est rouge. C'est la seule chose rouge de tout le rêve.
+[Soren] Il l'a gardé. Des années. Il ne l'a pas cassé, il ne l'a pas perdu. Tu as oublié d'en parler. Pourquoi ?
+[La Voix] …
+[Soren] Parce que tu ne le savais pas. Il y a des choses à lui que tu n'as jamais trouvées. Il te les a CACHÉES. Tu étais dans sa tête, et il t'a eu !
+[] Les fils se détendent. L'un après l'autre, ils tombent par terre, comme de la vieille laine.
+[Chaos] …Tu l'as sorti de sa boîte.
+[Angel] Oui.
+[Chaos] Il n'est pas cassé.
+[Angel] Non.
+[] Chaos se lève de la petite chaise. Il est beaucoup trop grand pour elle. Il s'en rend compte, et il rit. C'est un rire un peu mouillé.
+== so_voix_fin_2
+[] (Chaos est de retour dans le groupe !)
+[Chaos] Il est où, le petit génie ?
+[Soren] Il s'est cassé le bras pour toi. Il va bien. Il est insupportable. Il m'a laissé son carnet.
+[Chaos] …On y va. J'ai deux mots à dire à celui qui tenait les fils.
+
+# --- Le ciel cousu, le Grand Fil, le fond ----------------------------------------------------------------------------------------------------------
+== so_ciel
+[] Le Ciel cousu. Chaos lève le nez. Le ciel est en morceaux, mais quelqu'un est en train de le recoudre. Les points sont énormes.
+[Elior] Ce n'est pas très droit.
+[Chaos] C'est moi qui couds.
+[Elior] C'est très bien.
+== so_couture
+[] Une couture. Le fil est rouge. Il vient du cerf-volant.
+== so_fil
+[] Le Grand Fil. Il est épais comme un tronc. Il descend dans le noir. Devant, il y a quelqu'un : un Chaos aux yeux violets, qui sourit très mal.
+[Chaos] Ah. Celui-là. Je le croise souvent dans les miroirs.
+== so_sopv_fini
+[] L'autre Chaos est parti bouder dans un miroir. Il y est très à l'étroit.
+== so_sopv_ok
+[] Chaos s'avance. Il fait le tour de l'autre, les mains dans le dos.
+[Chaos] Tu sais que ce sourire ne nous va pas du tout ?
+[] L'autre arrête de sourire.
+[Chaos] Et tu te tiens mal. Et le manteau, c'est du premier prix. Il ne nous connaissait vraiment pas bien.
+[] L'autre regarde son manteau. Il croise les bras. Il s'en va, terriblement vexé.
+[Léo] Neuf !
+[Chaos] Neuf ?!
+[Soren] …Neuf. Mais c'est parce que tu te connaissais.
+== so_descendre
+[] Le Grand Fil tremble. Tout en bas, quelqu'un tire dessus.
+== so_descendre_non
+[] L'autre Chaos barre la route. Il a l'air de trouver ça drôle.
+== so_fond
+[] Le Fond du rêve. Il est là. Une grande robe d'ombre, des mains blanches, des fils à chaque doigt. Au bout des fils, des marionnettes. Elles ont toutes la même silhouette.
+[Chaos] Alors c'est toi. Je t'imaginais plus grand.
+[] Le Tireur de fils ouvre la bouche. Aucun son n'en sort. Il n'a plus de voix.
+[Chaos] Ça fait drôle, hein ?
+[Soren] Tous derrière Chaos. C'est un ordre.
+[Karia] Il est très bien, ce nouveau chef.
+== so_fils_vaincu
+[] Les fils cassent, tous à la fois. Les marionnettes tombent. Elles n'ont pas l'air tristes. Elles ont l'air de se reposer.
+[] Chaos en ramasse une. Il lui remet son petit manteau droit. Il l'assoit contre une pierre.
+[Chaos] Voilà. Toi aussi, tu peux dormir.
+[] Très haut, quelqu'un ouvre des rideaux.
+
+# --- Le matin --------------------------------------------------------------------------------------------------------------------------------------------
+== so_matin
+[] Un rayon de soleil. Une tasse qui fume. Une fenêtre ouverte.
+[] Dehors, au bout d'une ficelle, un cerf-volant rouge. Il vole.
+== so_matin_2
+[] Kaël est assis dans un lit, le bras dans le plâtre. Élina a déjà dessiné un lapin dessus. Léo aussi. Celui de Léo est en feu.
+[Kaël] Quatre heures et douze minutes. J'ai chronométré.
+[Soren] On ne chronomètre pas les gens qui te sauvent la vie.
+[Kaël] C'est moi qui t'ai sauvé la vie.
+[Soren] EN MÊME TEMPS. C'était en même temps.
+[] Il lui tend le carnet. Kaël ne le prend pas.
+[Kaël] Garde-le encore un peu. Je ne peux pas écrire. Et ton plan est affreux, mais il est juste. J'ai regardé.
+[Soren] …Qui te l'a montré ?
+[] Léo regarde le plafond.
+== so_matin_3
+[] (Kaël et Élina sont de retour ! Ils marchent avec vous, mais ils ne peuvent pas encore combattre. Soren reste en tête.)
+[] Chaos entre. Il a dormi. Ça se voit tellement que Karia oublie de faire une remarque.
+[Chaos] Je vais témoigner.
+[Karia] Tu n'es pas ob…
+[Chaos] Je sais. Avant, j'avais peur que ce soit lui qui parle, si j'ouvrais la bouche. Cette nuit, j'ai ouvert la bouche. C'était moi.
+[] Karia ne trouve rien à répondre. C'est très rare. Il le prend dans ses bras, une seconde, maladroitement, comme on range un dossier fragile.
+[Chaos] Tu es en train de me froisser.
+[Karia] C'est noté.
+== so_m_plumeau
+[Dame Plumeau] Il a souri en dormant, la dernière demi-heure. On n'a laissé entrer personne. Même pas le soleil. On l'a fait attendre.
+== so_m_sable
+[Marchand de sable] Il vous reste du sable ? Gardez-le. On a toujours quelqu'un à aller chercher.
+== so_m_ninon
+[Dormeuse Ninon] Il est descendu à la cuisine. Il m'a tout raconté. La première phrase a pris vingt minutes. Après, on a fait des crêpes.
+== so_m_gustave
+[Somnambule Gustave] Rrrr… Carré d'as… Rrrr… Merci pour le bouton…
+== so_m_insomnie
+[Petite Insomnie] J'ai dormi ! SANS FAIRE EXPRÈS ! J'ai raté quatre heures onze !
+== so_chemin
+[] Le Chemin du réveil. L'herbe est mouillée. Un cerf-volant passe au-dessus d'eux. Chaos tient la ficelle. Personne ne lui dit d'arrêter.
+== so_plaque_reveil
+[] « Vous partez ? Bien dormi ? Répondez franchement. »
+== so_porte_suivante
+[Karia] L'évasion, les souvenirs, les ombres, et maintenant Chaos. Il nous manque le premier crime. Celui dont tout le monde parle, et que personne n'a jamais jugé.
+[] Angel s'arrête de marcher.
+[Karia] Ça s'est passé dans une école.
+[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+== so_coffre
+[] Un lait chaud au miel. Il est encore chaud. On ne cherche pas à comprendre.

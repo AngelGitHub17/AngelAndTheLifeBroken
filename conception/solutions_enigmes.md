@@ -506,3 +506,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - Salle 3 : 1 haut, 1 gauche, 4 haut, 1 droite, 6 haut, 1 droite, 1 haut, 4 gauche, 2 bas, 1 droite, 5 haut, 1 gauche, 1 haut
 - **L'ombre de Lazare** : phrase 3 (« pour que je ne revienne plus ») + « Cahier de Lazare ».
 - **La Lampe de midi** : toucher la roue et choisir « L'éteindre ». Puis la rue noyée, à l'ouest, et le puits.
+
+## Chapitre 5 — La Maison des Songes (v0.57)
+- **Entrer dans le rêve** : le Marchand de sable (Sablerie, après le Jardin des moutons), puis la Chambre de Chaos.
+- **La porte du nord du Couloir** : toucher la lumière du Jardin des clochettes, à l'est.
+- **Les rêves** : aller sur le coussin, « Se rendormir », attendre que celui d'avant y soit revenu, puis passer.
+  - Rêve 1 : le rouge, puis la sortie.
+  - Rêve 2 : le rouge ; le bleu ; puis la sortie. (Le jaune ne sert à rien.)
+  - Rêve 3 : le jaune ; le rouge ; le bleu ; puis la sortie.
+- **Chaos, dans le tribunal** : phrase 3 (« Je ne lui ai jamais résisté ») + « Mots dans le sable ».
+- **La Voix** : phrase 3 (« Il n'a jamais rien su garder intact ») + « Cerf-volant ».

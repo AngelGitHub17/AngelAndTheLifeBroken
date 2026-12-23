@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 4 — Le Tribunal sans juge : 17. Le Tribunal sans juge
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Tribunal sans juge ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; haies, alignements
+lieu: Maison des Songes — Le Tribunal sans juge
+theme songe
+teinte 91 100 96
+ambiance poussiere
+au_chargement so_tribunal_ev
+entree plage 14 16 haut
+sortie 13 17 sng_plage tribunal
+sortie 14 17 sng_plage tribunal
+entree reve_2 14 1 bas
+sortie 13 0 sng_reve_2 tribunal
+sortie 14 0 sng_reve_2 tribunal
+si so_innocent tuile 13 1 m
+si so_innocent tuile 13 2 m
+si so_innocent tuile 14 1 m
+si so_innocent tuile 14 2 m
+si_pas so_innocent pnj reve_chaos P_CHAOS 16 7 gauche parler so_reve_chaos
+examiner 13 7 so_barre_chaos_ev
+panneau 9 7 so_bancs
+
+== grille
+#############mm#############
+########mmm######mmm########
+########WmWmm##mmmlm########
+########mmmmmmmmmmmm########
+########mmmmmmmmmmmm########
+########WmWmWmWmWmmm########
+########mmmmmmmmmmmm########
+########mWmmmZmmmmlr########
+#mmmAmmmmmmmmmmmmmmmrmmmmmA#
+#mmmmmmmammaaaaaaaammmrmmmm#
+########mmmmmmmmmmmm########
+########aaaaaaaammam########
+########mmmmmmmmmmmm########
+########ammaaaaaaaam########
+########mmmmmmmmmmmm########
+########aaammmmmmmam########
+########mmm##mm##mmm########
+#############mm#############

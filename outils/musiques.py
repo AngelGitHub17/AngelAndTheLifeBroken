@@ -352,6 +352,16 @@ def morceaux():
           """3:6 5:2 5:8 | 7:4 5 3:8 | 6:6 5:2 3:4 1 | 4:12 r:4 | 3:6 5:2 1':8 | 7:4 6 5:8 | 4:4 3 2 6, | 5,:12 r:4
            | 1':6 7:2 6:8 | 5:4 7 5:8 | 6:4 5 4 3 | 3:12 r:4 | 2:4 4 6:8 | 4:4 3 2:8 | 5:4 4 2 7, | 1:12 r:4""", souple=.07, salle=(2.8, .42), niveau=.17)
     x.chant("vibraphone", 54, 0, tours=[0]).chant("clarinette", 48, -1, tours=[1]).nappe("cordes", 26, 0).arpege("harpe", "0 2 3 4", 4, 32, 0, tours=[1]).basse("contrebasse", "0:16", 40).rythme(balai="....x.......x...")
+    # La Maison des Songes (v0.57) : une berceuse que quelqu'un fredonne en faisant la vaisselle
+    x = m("songes", 78, 65, "majeur", "I iii IV I vi ii V V I iii IV iv I V I I",
+          """5:6 3:6 r:4 | 5:6 3:6 r:4 | 6:4 5:2 4:4 3:6 | 3:12 r:4 | 1':6 6:6 r:4 | 4:4 5:2 6:4 4:6 | 5:12 r:4 | 2:6 5:6 r:4
+           | 5:4 6:2 5:10 | 7:4 1':2 7:10 | 6:4 1':2 6:4 4:6 | 4:6 3:6 r:4 | 5:4 3:2 1:10 | 2:4 3:2 2:4 7,:6 | 1:12 r:4 | 1:12 r:4""", souple=.07, salle=(2.0, .34), niveau=.17)
+    x.chant("celesta", 50, 0, tours=[0]).chant("flute", 48, 0, tours=[1]).arpege("harpe", "0 2 1 2", 4, 34, 0).nappe("cordes", 24, 0, tours=[1]).basse("bassepizz", "0:8 2:8", 42)
+    # Le cauchemar (v0.57) : la même berceuse, et quelqu'un d'autre qui la fredonne
+    x = m("cauchemar", 66, 61, "mineur", "i i VI V+ i iv V+ V+ i iii VI iv i V+ i i",
+          """5:6 3:6 r:4 | 5:6 3:6 r:4 | 6:4 5:2 4:4 3:6 | 2:12 r:4 | 1':6 6:6 r:4 | 4:4 5:2 6:4 4:6 | 7#,:12 r:4 | 2:6 5:6 r:4
+           | 5:4 6:2 5:10 | 7:4 1':2 7:10 | 6:4 1':2 6:4 4:6 | 4:6 3:6 r:4 | 5:4 3:2 1:10 | 2:4 3:2 2:4 7#,:6 | 1:12 r:4 | r:16""", souple=.09, salle=(3.4, .5), niveau=.17)
+    x.chant("boite", 50, 0, tours=[0]).chant("ouh", 50, -1, tours=[1]).nappe("tremolo", 24, 0).arpege("vibraphone", "0 . 2 . 1 . 2 .", 2, 28, 0, tours=[1]).basse("contrebasse", "0:16", 44).rythme(timbale="x...............")
     # La Forge des Étoiles (v0.53) : un marteau qui bat la mesure, et une chanson de métier par-dessus
     x = m("enclume", 96, 50, "dorien", "i i IV i VII IV i V i III IV VII i IV V i",
           """1:4 1 5 4 | 3:6 4:2 5:8 | 6:4 6 5 4 | 5:12 r:4 | 7:4 7 1' 7 | 6:6 5:2 4:8 | 3:4 4 5 3 | 2:12 r:4

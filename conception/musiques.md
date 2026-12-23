@@ -1,8 +1,10 @@
-# Musiques et bruitages (v0.56)
+# Musiques et bruitages (v0.57)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 41 musiques
+## 43 musiques
+- **Maison des Songes** (v0.57) : une berceuse que quelqu'un fredonne en faisant la vaisselle.
+- **Le cauchemar** (v0.57) : la même berceuse, et quelqu'un d'autre qui la fredonne.
 - **Quartier de Midi** (v0.56) : une guitare trop polie et un accordéon qui n'ose pas s'arrêter.
 - **Les ombres** (v0.56) : la même idée, à voix basse, et enfin le soir.
 - **Prison des âmes** (v0.55) : un célesta compte les pas, et un violoncelle répond de l'autre côté du mur.

@@ -319,7 +319,7 @@ ev("== qo_fond_ev\nsi_pas vu_qo_fond\nattendre 20\ndialogue qo_fond\ndrapeau vu_
 ev("== qo_remonter_ev\narreter_si_pas qo_trop_vaincu\naller omb_place_soir fond")
 ev("== qo_apres_trop\ndrapeau qo_trop_vaincu\ndialogue qo_trop_vaincu\nsauvegarder\naller omb_place_soir fond")
 ev("== qo_soir_ev\nsi_pas qo_fini\nattendre 20\ncinematique omb_soir\ndialogue qo_soir\nfin_cinematique\ndrapeau qo_fini\ndialogue qo_soir_2\ngroupe_ajouter P_ELINA\ndialogue qo_soir_3\nsauvegarder")
-ev("== qo_porte_suivante_ev\ndialogue qo_porte_suivante")
+ev("== qo_porte_suivante_ev\ndialogue qo_porte_suivante\nchoix qoso 1 On y va|Pas encore\narreter_si_pas choix_qoso\nsauvegarder\nflash\naller sng_allee allee")
 
 
 if __name__ == "__main__":

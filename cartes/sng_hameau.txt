@@ -1,0 +1,46 @@
+# Chapitre 5 — Monde 4 — Le Hameau des dormeurs : 2. Le Hameau des dormeurs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Hameau des dormeurs ; 16 ; 21
+# sculptée (outils/sculpter.py) : croissant ; jardin, haies
+lieu: Maison des Songes — Le Hameau des dormeurs
+theme songe
+teinte 97 100 97
+ambiance poussiere
+au_chargement so_hameau_ev
+entree allee 16 20 haut
+sortie 15 21 sng_allee hameau
+sortie 16 21 sng_allee hameau
+entree hall 16 1 bas
+sortie 15 0 sng_hall hameau
+sortie 16 0 sng_hall hameau
+entree jardin_moutons 1 11 droite
+sortie 0 10 sng_jardin_moutons hameau
+sortie 0 11 sng_jardin_moutons hameau
+pnj insomnie P_ENFANT 12 11 droite parler so_insomnie
+pnj placide P_HOMME 21 9 gauche parler so_placide
+examiner 23 12 so_borne_ev
+entree borne 22 12 gauche
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~,,,,~~==~~,,,,,~~~~~~~~
+~~~~~~~~aaaaaa,,::,f,.,,,,~~~~~~
+~~~~~~~,,,,,,,,,::,,.,~~~~~~~~~~
+~~~~~~~.,,a,I,a,::,,I,~~~~~~~~~~
+~~~~~,,,I,,,,,,,::,,,,~,,,~~~~~~
+~~~,a,,,,,aaaaa,::~~~~~,I,~~~~~~
+~~~,,,,,,,,,,,,,::~~,,,,,,~~~~~~
+~~~,aaaaaaaa,,a,::~~,,,,~~~~~~~~
+,==,,,,,,,,,,,,,::~~,,,,~~~~~~~~
+,==:::::::::::::::~~,,,,,~~~~~~~
+~~~,,,,,,,,,,,,,::,,,,:<,~~~~~~~
+~~~,,afa,,,afa,.::S,,,::,,,~~~~~
+~a,,,f,,,.,faf,,::,,,,::,I,~~~~~
+~,,f,,,I,,,,,,,,::::::::,,,,,~~~
+~~,,,f,,,W,,I,,.::,,,I,r,,,,~~~~
+~~~,,,,,,,,,,,,f::,,,,,A,,,~~~~~
+~~~,,faf,,,faf,,::,,,,,a,a~~~~~~
+~~~,,afa,,,af,,,::,,a.A~~~~~~~~~
+~~~.,,,,,,,,,,,,::f~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

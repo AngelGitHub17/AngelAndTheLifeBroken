@@ -1,0 +1,34 @@
+# Chapitre 5 — Monde 4 — Le Chemin du réveil : 30. Le Chemin du réveil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Chemin du réveil ; 13 ; 17
+# sculptée (outils/sculpter.py) : gorge ; haies, alignements
+lieu: Maison des Songes — Le Chemin du réveil
+theme songe
+teinte 91 91 100
+ambiance poussiere
+au_chargement so_chemin_ev
+entree matin 13 16 haut
+sortie 12 17 sng_matin chemin_reveil
+sortie 13 17 sng_matin chemin_reveil
+examiner 13 6 so_porte_suivante_ev
+panneau 17 8 so_plaque_reveil
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~W,W,W~~~
+~,~~~~~~~~~~~~~~~,,,,,,,,~
+~,a~~~~~~~~~,,,,,,,,,,,,,~
+~,,,~~~~~~~~,Y,,W,W,W,W,,~
+~,a,,~~~~~~~,,,,,,,,,,,,,~
+~,.,a,~~~~~~aaa,,<,~~~~~A~
+~,,,,,,~~~~~,,,,,,,~~~~~~~
+~~r,aaaaaaaa,,a,,~~~~~~~~~
+~~~,,,,,,,,,,:,,~~~~~~~~~~
+~~~~a,,aaaaaa:a~~~~~~~~~~~
+~~~~~,,,,,,,,:,~~~~~~~~~~~
+~~~~~~aaaaa,,:,~~~~~~~~~~~
+~~~~~~~~~~~~,:,,~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

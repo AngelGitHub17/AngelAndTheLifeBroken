@@ -1,0 +1,32 @@
+# Chapitre 5 — Monde 4 — La Sablerie : 7. La Sablerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Sablerie ; 13 ; 15
+# sculptée (outils/sculpter.py) : losange ; étoile, verger
+lieu: Maison des Songes — La Sablerie
+theme songe
+teinte 100 95 99
+ambiance poussiere
+au_chargement so_sablerie_ev
+entree jardin_moutons 13 14 haut
+sortie 12 15 sng_jardin_moutons sablerie
+sortie 13 15 sng_jardin_moutons sablerie
+pnj sable P_ANCIEN 13 6 bas evenement so_sable_ev
+panneau 18 7 so_sables
+
+== grille
+##########################
+#mmmmmmmmmmm###mmmmmmmmmm#
+#mAmmAmmAmmAm{mm###mmrmmm#
+#mmmmmmmmmmmmmmlm{####mmm#
+#mA#mmm{m{mAmmmmm{m###lmm#
+#mm#{mmmmmmmmmmmmmmr##Amm#
+#mA#mmmmAmmmmmmmmmmmmrllm#
+#mmmmlmmmmlmmmmmmm{mmmAmm#
+#mmmmmmmmmmmAmmmmmmm{mrmm#
+#mm#mmmmmmmmmmmmmmmmmmlmm#
+#mlm{mmGmmmmlmmm{mml##Amm#
+#mmmmmmmmmmmmmmmmmm###mmr#
+#mmmmm{mmmmmmmmmmmm###Amm#
+#mmmlmmm{mmmmmmmm{#mmlmmm#
+#mmmmmm#####mm#####mmmmmm#
+############mm############

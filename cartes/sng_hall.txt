@@ -1,0 +1,48 @@
+# Chapitre 5 — Monde 4 — Le Hall aux cent lits : 3. Le Hall aux cent lits
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Hall aux cent lits ; 15 ; 17
+# sculptée (outils/sculpter.py) : octogone ; verger, alignements
+lieu: Maison des Songes — Le Hall aux cent lits
+theme songe
+teinte 100 94 90
+ambiance poussiere
+au_chargement so_hall_ev
+entree hameau 15 16 haut
+sortie 14 17 sng_hameau hall
+sortie 15 17 sng_hameau hall
+entree cuisine 1 9 droite
+sortie 0 8 sng_cuisine hall
+sortie 0 9 sng_cuisine hall
+entree salon 28 9 gauche
+sortie 29 8 sng_salon hall
+sortie 29 9 sng_salon hall
+entree dortoir 15 1 bas
+sortie 14 0 sng_dortoir hall
+sortie 15 0 sng_dortoir hall
+si so_sable tuile 14 1 m
+si so_sable tuile 14 2 m
+si so_sable tuile 15 1 m
+si so_sable tuile 15 2 m
+pnj plumeau P_HABITANTE 15 6 bas parler so_plumeau
+panneau 20 7 so_reveils
+panneau 9 7 so_lit_libre
+
+== grille
+##############mm##############
+##########mm######mm##########
+########mmmmmm##mmmmmm########
+#######mmmmmmmmmmmmmmmm#######
+#####mmmmmmmmmmmmmmmmmmmm#####
+###Ammmmmmmmmmmmmmmmmmmmmrm###
+###mmlmmmmmmmmmmmmmmmmmmmmmm##
+###mmrmmmWmmmmmmmmmmZmmmmmmmm#
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmrmmmmmmAmmAmmAmmAmmmmmmmm
+###mmmmmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmmmmmAmmAmmAmmAmmmmmmm#
+###mGmGmGmGmmmmmmmmmmmmmmmm###
+###mmmmmmmmmAmmAmmAmmAmmm#####
+###mmmmmmmmmmmmmmmmmmmm#######
+###mGmGmGmGmmmmmmmmmmm########
+#####mmmmmmm##mm##mm##########
+##############mm##############

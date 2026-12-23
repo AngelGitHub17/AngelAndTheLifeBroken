@@ -1,0 +1,45 @@
+# Chapitre 5 — Monde 4 — Le Jardin des moutons : 6. Le Jardin des moutons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Jardin des moutons ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; double cercle, amphithéâtre
+lieu: Maison des Songes — Le Jardin des moutons
+theme songe
+teinte 100 98 93
+ambiance poussiere
+au_chargement so_moutons_ev
+entree hameau 28 10 gauche
+sortie 29 9 sng_hameau jardin_moutons
+sortie 29 10 sng_hameau jardin_moutons
+entree sablerie 15 1 bas
+sortie 14 0 sng_sablerie jardin_moutons
+sortie 15 0 sng_sablerie jardin_moutons
+si roc_soroc tuile 14 1 =
+si roc_soroc tuile 14 2 =
+si roc_soroc tuile 15 1 =
+si roc_soroc tuile 15 2 =
+roc soroc 15 7 so_soroc_ev so_soroc_fini
+pnj traversin P_HOMME 9 9 droite parler so_berger
+rencontre 21 13 so_moutons
+panneau 20 7 so_compte
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~.,~~~~~~~~~~~~~~~~~~~
+~~~~~~~,.,.,~~~~~~~~,,,,,,~~~~
+~~~~~~,,,,,,,,::,~~~r,r,r,r,~~
+~~~~~,,,,AAA,,::,,,r,,,,,,,r~~
+~~~~.,,AA,,,,,A,,rr,aaa,aaa,~~
+~~~~.,,A,aaaaa,,,,,,,,a,aa,a~~
+~~~~~,A,,a,,,a,v,,,,<,,,,a,,,~
+~~~~~~~~,,,l,,,,,,,,,,,,,,,,~~
+~~~~~~~~,,,,,a,,,,,.,.,W,,,,=,
+~~~~~~~~,,,aaa,,,,,f.,,,,,:==:
+~~~~~~,AA,,,,,AA,,:::::::::~~~
+~~~~,,,,,AAAAA,,,,::,,,,,,~~~~
+~~~~,,,,,,,,~~~a,,,,,,,,,,~~~~
+~~~~,,,,,,,a~~~~~,,,,,,Aa,~~~~
+~~~~~~,a,,r~~~~~~~a,r,,,,,~~~~
+~~~~~~~~~~~~~~~~~~~~~,a,a~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

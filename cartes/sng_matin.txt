@@ -1,0 +1,38 @@
+# Chapitre 5 — Monde 4 — Le Matin : 29. Le Matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Matin ; 15 ; 17
+# sculptée (outils/sculpter.py) : peigne ; trois bassins, ruines
+lieu: Maison des Songes — Le Matin
+theme songe
+teinte 100 92 100
+ambiance poussiere
+au_chargement so_matin_ev
+entree chemin_reveil 15 1 bas
+sortie 14 0 sng_chemin_reveil matin
+sortie 15 0 sng_chemin_reveil matin
+entree reve 15 11 bas
+pnj plumeau P_HABITANTE 11 8 droite parler so_m_plumeau
+pnj sable P_ANCIEN 20 9 gauche parler so_m_sable
+pnj ninon P_HABITANTE 9 11 droite parler so_m_ninon
+pnj gustave P_HOMME 21 12 gauche parler so_m_gustave
+pnj insomnie P_ENFANT 17 7 bas parler so_m_insomnie
+
+== grille
+##############mm##############
+#Armm####mmm##mm##mmm####mmlA#
+#mmmm####mmm##mm##m######mmmm#
+#mmmm####mmmmmmmmm#######mmmm#
+#mmmm####m###mmmmmm######mmmm#
+#mmmm#########mmmmmmm####mmmm#
+#rmmm####m###mmmmmmmm####mmmm#
+#mmml####mmmmm##mmm#m####mmmm#
+#mmmm####mmmmm##mmmmmm###mmmm#
+#mmrr####rmmmm##mm#mmm###mmmm#
+#mmrm###mmmmmmmmmmmmmm###mmmm#
+#mmmm###mmmmmmmmmmmmmmm##mmmm#
+#mmrmmnmmmmmmmmmmmmmmmmrmmmmm#
+#mmrmmmmmmmmmmmmmmmmmmmmlmmmm#
+#mmrmmmmmrmmmmmmmmmmmmmmAmmmm#
+#mmrrmmrrrmmrmmmmmmmmmmmrmlmm#
+#mmmmmmmmmmmmAmmmmmmmmmmmmlmm#
+##############################

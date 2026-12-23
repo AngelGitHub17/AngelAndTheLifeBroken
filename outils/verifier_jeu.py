@@ -239,6 +239,31 @@ def jouer(depart, but, drapeaux=()):
                         else: s = ((x, y), e ^ 1 << S_.index(c)) if c in S_ else ((a, b), e) if ouvert(a, b, e) else None
                         if s and s not in etats: etats.add(s); fe.append(s)
                 vus, f = {q for q, _ in etats}, []
+        rv = next((m for m in L if m[0] == "reves"), None)
+        if rv:                                                    # v0.57 : celui d'avant reste sur son coussin ; au plus NOMBRE rêveurs
+            if nom31("reves_" + rv[1]) in F: g = [["m" if c in "();" else c for c in l] for l in g]
+            elif p0:
+                dep = (int(rv[3]), int(rv[4]))
+                def tenus(H):
+                    v, fe = {dep}, [dep]
+                    while fe:
+                        x, y = fe.pop()
+                        for dx, dy in D4:
+                            q = (x + dx, y + dy)
+                            if q in v or not (0 <= q[0] < W and 0 <= q[1] < H_) or q in pnj: continue
+                            c = g[q[1]][q[0]]
+                            if c in "();" and "();".index(c) + 1 in H or c not in BLOQUANT: v.add(q); fe.append(q)
+                    return v
+                H_ = H; essais, vus_h, reste = [()], {()}, set()
+                for h in essais:
+                    v = tenus(set(h)); reste |= v
+                    if len(h) < int(rv[2]):
+                        for k in {int(g[y][x]) for x, y in v if g[y][x] in "123"} - set(h):
+                            n = tuple(sorted(h + (k,)))
+                            if n not in vus_h: vus_h.add(n); essais.append(n)
+                vus, f = reste | {q for q in p0}, []
+                for q in reste:
+                    if q in sorties and q not in p0: places.add(sorties[q])
         ju = next((m for m in L if m[0] == "jumelle"), None)
         if ju and p0 and nom31("jumelle_" + ju[1]) not in F:       # v0.56 : l'ombre fait les mêmes pas, en miroir
             j0 = (int(ju[2]), int(ju[3])); vu_, fe = {(p0[0], j0)}, [(p0[0], j0)]; gagne = False
@@ -414,5 +439,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, registre %s%s%s" % ("ame", len(tot) - len(manque), len(tot), "corrigé" if fin else "NON CORRIGÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; ON PEUT RESTER COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("omb_")}; manque = sorted(tot - c); fin = "qo_fini" in F; ok = ok and fin and not manque
     print("  %-11s %d/%d cartes, ombres %s%s" % ("omb", len(tot) - len(manque), len(tot), "rendues" if fin else "NON RENDUES", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
+    tot = {x for x in CARTES if x.startswith("sng_")}; manque = sorted(tot - c); fin = "so_fini" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, Chaos %s%s" % ("sng", len(tot) - len(manque), len(tot), "réveillé" if fin else "NON RÉVEILLÉ", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

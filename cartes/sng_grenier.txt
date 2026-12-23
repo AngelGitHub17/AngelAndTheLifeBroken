@@ -1,0 +1,42 @@
+# Chapitre 5 — Monde 4 — Le Grenier : 20. Le Grenier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Grenier ; 13 ; 17
+# sculptée (outils/sculpter.py) : croix ; éboulis, portique
+lieu: Maison des Songes — Le Grenier
+theme songe
+teinte 96 100 91
+ambiance poussiere
+au_chargement so_grenier_ev
+entree couloir_blanc 13 16 haut
+sortie 12 17 sng_couloir_blanc grenier
+sortie 13 17 sng_couloir_blanc grenier
+entree escalier 13 1 bas
+sortie 12 0 sng_escalier grenier
+sortie 13 0 sng_escalier grenier
+si so_cerf tuile 12 1 m
+si so_cerf tuile 12 2 m
+si so_cerf tuile 13 1 m
+si so_cerf tuile 13 2 m
+examiner 13 7 so_cerf_ev
+coffre so_c_grenier 18 11 so_coffre Lait chaud au miel
+panneau 9 8 so_ficelle
+
+== grille
+############mm############
+#########m################
+#########l####m{{mm#######
+#########m#mmmmmmmm{######
+#########mmmmmmmmmmm{m####
+#########mmmrmmmmmmmmmm###
+##mmmmmmmmmmmmmmmmmmmm{mm#
+#m{mmmmmmmmmm{mmmmm{mmmmm#
+#mmmmmlmmrmmmmmmmrmmmmmmm#
+#mmmmmmmmmmmm{mmmmmmrmmmm#
+#mmm{mmmmm{m{{mmmmmmmmmmm#
+#mmmmmWmmmm{mmmmmmcm{mrmm#
+##m#{mmmmmmmmmmmmmmmmm####
+#####mmmrmmmmmmmmmmmmm####
+#mmmmmlmmmlmmmmmmmm{mmmmm#
+#mmmm####m##mmmmmmmmmmmmm#
+#mmmm####m##mmmmmm{mmmmAm#
+############mm############

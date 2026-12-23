@@ -472,6 +472,6 @@
 [Chaos] Je sais.
 [Karia] Tu n'es pas obligé.
 [Chaos] Je sais. C'est ça qui me fait peur.
-[] (La suite du chapitre 5 arrivera dans une prochaine version.)
+[Karia] Alors on ne va pas au tribunal. On va dormir. Il y a une maison pour ça.
 == qo_coffre
 [] Une limonade bien fraîche. Dans ce quartier, c'est un trésor.

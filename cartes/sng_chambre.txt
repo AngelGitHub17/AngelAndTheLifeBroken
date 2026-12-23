@@ -1,0 +1,33 @@
+# Chapitre 5 — Monde 4 — La Chambre de Chaos : 9. La Chambre de Chaos
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: La Chambre de Chaos ; 12 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; double cercle, ruines
+lieu: Maison des Songes — La Chambre de Chaos
+theme songe
+teinte 100 98 100
+ambiance poussiere
+au_chargement so_chambre_ev
+entree dortoir 12 14 haut
+sortie 11 15 sng_dortoir chambre
+sortie 12 15 sng_dortoir chambre
+si_pas so_fini pnj chaos P_CHAOS 12 4 bas evenement so_lit_ev
+examiner 12 5 so_lit_ev
+panneau 16 7 so_bougie
+
+== grille
+########################
+#rAmmmmmmmmmmmmmmmmmmmm#
+#mlmm###mmmmmmmmmmmmmml#
+##mmm#}mmmmmmmmmmmmmmml#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mmmAAmmmmmmWmmmmmmmmmr#
+#mmmAmaaammmmmmmmmmmmmm#
+###Ammammmmmmmmm}mm##m}#
+###AmammlmmamAmmmmm##mm#
+#mmAmmammmmmmAmrrmrrrrm#
+#mmmAmaaam}mAmmmmmmmmrm#
+#mmmAAmmmmmmAmmrmmGmmrm#
+##mmmmAAAAmmmmmrmmmmmmm#
+#mmmmmmmmmmmmmmrrrmmrrm#
+#mmmmmmmm##mm##mmmmmmmm#
+###########mm###########

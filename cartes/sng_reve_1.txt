@@ -1,0 +1,41 @@
+# Chapitre 5 — Monde 4 — Le Rêve qui recommence : 12. Le Rêve qui recommence
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Rêve qui recommence ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Maison des Songes — Le Rêve qui recommence
+theme songe
+teinte 100 99 100
+ambiance poussiere
+au_chargement so_reve_1_ev
+entree cinq_portes 14 18 haut
+sortie 13 19 sng_cinq_portes reve_1
+sortie 14 19 sng_cinq_portes reve_1
+entree plage 14 1 bas
+sortie 13 0 sng_plage reve_1
+sortie 14 0 sng_plage reve_1
+reves so1 1 14 18
+si_pas reves_so1 declencheur 9 3 so_reve1_ev
+si_pas reves_so1 declencheur 10 3 so_reve1_ev
+si_pas reves_so1 declencheur 11 3 so_reve1_ev
+
+== grille
+#############mm#############
+##rmmmm#lmmmmmmmmmm#ammmn###
+##mmmmm(mmmmm(mmmmm)mmmmm###
+##mmmmm(mmmmm(mmmmm)mm2mm###
+##mmmmm(mmmmm(mmmmm)mmmmm###
+##mmmml#mmmmm#mmmml#mmmmW###
+###(((###)))###)))##########
+##mmmmW#Wmmml#ammmm#mmmmm###
+##mmmmm(mmmmm)mmmmmmmmmmm###
+##mmmmm(mm1mm)mmmmmmmmmmm###
+##mmmmm(mmmmm)mmmmmmmmmmm###
+##rmmmm#mmmml#ammmr#mmmmm###
+###(((###mmm###(((###)))####
+##mmmmr#mmmma#ammmn#rmmmm###
+##mmmmm)mmmmm)mmmmmmmmmmm###
+##mmmmm)mmmmm)mmmmmmmmmmm###
+##mmmmm)mmmmm)mmmmmmmmmmm###
+##mmmmm#rmmmmmmmmmm#mmmmm###
+#############mm#############
+#############mm#############

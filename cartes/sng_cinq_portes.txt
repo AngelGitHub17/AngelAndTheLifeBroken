@@ -1,0 +1,48 @@
+# Chapitre 5 — Monde 4 — Le Couloir des cinq portes : 11. Le Couloir des cinq portes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: Le Couloir des cinq portes ; 15 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; couronne, cercle de pierres
+lieu: Maison des Songes — Le Couloir des cinq portes
+theme songe
+teinte 91 100 90
+ambiance poussiere
+au_chargement so_couloir_ev
+entree seuil 15 16 haut
+sortie 14 17 sng_seuil cinq_portes
+sortie 15 17 sng_seuil cinq_portes
+entree ile 1 9 droite
+sortie 0 8 sng_ile cinq_portes
+sortie 0 9 sng_ile cinq_portes
+entree clochettes 28 9 gauche
+sortie 29 8 sng_clochettes cinq_portes
+sortie 29 9 sng_clochettes cinq_portes
+entree reve_1 15 1 bas
+sortie 14 0 sng_reve_1 cinq_portes
+sortie 15 0 sng_reve_1 cinq_portes
+si so_bague tuile 14 1 m
+si so_bague tuile 14 2 m
+si so_bague tuile 15 1 m
+si so_bague tuile 15 2 m
+panneau 10 6 so_porte_noire
+panneau 20 6 so_porte_geante
+rencontre 21 12 so_draps
+
+== grille
+##############mm##############
+#mmmmmmmrrrm######mmmmlmmmmmm#
+#mmmmmmmmmmmmm##mmmmmmmmmmmmm#
+#mmArmmmmmmmmmmmmmmmmmmAmmmmm#
+#######mmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmmAmmmmm#######
+#######mmmGmmmmmmmAmGmm#######
+###mAmmmmmmmmmmmlmAmmmmmmmmmm#
+mmmmmmmmmmmmmmnmlmAmmmmmmmmmmm
+mmmmmmmmmmAmmmmmmmAmmrrrrrmmmm
+###mmmmmmmAmmmmmmmAmrrmmmrmmm#
+###mmmmmSmmAAmmmAAmmmmmmmmmmm#
+#mmmmmmmmmmmmAAAmmmrmmmnmmmrm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmrmrmmmmmmmmmmmmmrrmmmmmmm#
+#mmmAmmmmmAmmmmmmmmmmrrrmmmmm#
+#mmmmmmrlmmm##mm##mmmmmmmmmmm#
+##############mm##############

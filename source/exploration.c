@@ -61,6 +61,10 @@ static Acteur joueur;
 static Acteur pnj[CARTE_MAX_PNJ];
 static Acteur jumeau;                     // v0.56 : l'ombre qui nous imite
 static bool jumelle_ici(void);
+#define REVE_PAS 400
+static struct { s8 pas[3][REVE_PAS], cours[REVE_PAS]; int n[3], nb, nc, t; Acteur a[3]; } reve;      // v0.57 : ceux qu'on était
+static bool reves_ici(void);
+static bool reve_en(int x, int y);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
 
@@ -181,7 +185,9 @@ static const Bouton b_agir = { 150, 30, 100, 46, "Agir", ICONE_BULLE };
 static const Bouton b_infos = { 150, 84, 100, 46, "Menu", ICONE_INFO };
 static const Bouton b_agir3 = { 150, 30, 100, 31, "Agir", ICONE_BULLE }, b_infos3 = { 150, 99, 100, 31, "Menu", ICONE_INFO };      // v0.55 : trois boutons
 static const Bouton b_epoque_1 = { 150, 64, 100, 32, "Ce jour-là", ICONE_AUCUNE }, b_epoque_2 = { 150, 64, 100, 32, "Aujourd'hui", ICONE_AUCUNE };
+static const Bouton b_reve_1 = { 150, 64, 100, 32, "Se rendormir", ICONE_AUCUNE }, b_reve_2 = { 150, 64, 100, 32, "Tout oublier", ICONE_AUCUNE };      // v0.57
 static bool epoques_ici(void);
+static bool trois_boutons(void);
 static bool panneau_infos;       // le menu est ouvert
 static bool menu_console;        // le menu montre les infos console
 
@@ -353,7 +359,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -397,6 +403,34 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_SONGE) {         // v0.57 : la Maison des Songes (chapitre 5, monde 4)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_SG_BORD;
+            return variante(x, y, 4) ? T_SG_VIDE_1 : T_SG_VIDE_2;
+        }
+        case ',': return (x + y) % 2 ? T_SG_SOL_1 : T_SG_SOL_2;
+        case '.': case 'f': return dalle ? T_SG_FLEURS_M : T_SG_FLEURS;
+        case ':': return T_SG_CHEMIN;
+        case '=': return pont_tuile(x, y, T_SG_PONT, T_SG_PONT_V, T_SG_PONT_LH, T_SG_PONT_LV);
+        case 'm': return T_SG_DALLE;
+        case 'I': return T_SG_MAISON;
+        case '1': return T_SG_COUSSIN_1; case '2': return T_SG_COUSSIN_2; case '3': return T_SG_COUSSIN_3;
+        case '(': return T_SG_RIDEAU_1; case ')': return T_SG_RIDEAU_2; case ';': return T_SG_RIDEAU_3;
+        case '+': return T_SG_OUVERT_1; case 'C': return T_SG_OUVERT_2; case 'P': return T_SG_OUVERT_3;
+#define DEUX(c, n) case c: return dalle ? T_SG_##n##_M : T_SG_##n
+        DEUX('A', ARBRE); DEUX('a', OREILLERS); DEUX('r', LAINE); DEUX('l', VEILLEUSE); DEUX('n', CONTES); DEUX('G', PARAVENT);
+        DEUX('{', JOUETS); DEUX('}', TABLE); DEUX('W', LIT); DEUX('Z', REVEIL); DEUX('v', VIOLET); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_SG_MUR_DESSUS;
+            return x % 6 == 2 ? T_SG_MUR_2 : x % 6 == 5 ? T_SG_MUR_3 : T_SG_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_MIDI) {          // v0.56 : le Quartier des Ombres volées (chapitre 5, monde 3)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1759,7 +1793,9 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_MIDI && strchr("~#ZPC", ch) && ch)             // v0.56
+    if (carte.theme == THEME_SONGE && strchr("~#Z123();+CP", ch) && ch)     // v0.57
+        c = ch == '~' ? COUL(34, 28, 70) : ch == '#' ? COUL(110, 84, 130) : ch == 'Z' ? COUL(255, 224, 130) : strchr("1(", ch) ? COUL(230, 70, 90) : strchr("2)", ch) ? COUL(240, 200, 60) : strchr("3;", ch) ? COUL(80, 130, 230) : COUL(190, 170, 200);
+    else if (carte.theme == THEME_MIDI && strchr("~#ZPC", ch) && ch)             // v0.56
         c = ch == '~' ? COUL(110, 190, 214) : ch == '#' ? COUL(196, 132, 84) : ch == 'P' ? COUL(255, 200, 60) : ch == 'C' ? COUL(110, 90, 220) : COUL(240, 210, 120);
     else if (carte.theme == THEME_AMES && strchr("~#Z()+CP", ch) && ch)          // v0.55
         c = ch == '~' ? COUL(20, 22, 44) : ch == '#' ? COUL(60, 64, 88) : ch == 'Z' ? COUL(255, 214, 110) : ch == '(' ? COUL(150, 110, 250) : ch == ')' ? COUL(200, 140, 80) : ch == 'P' ? COUL(74, 74, 92) : COUL(130, 160, 176);
@@ -1896,6 +1932,7 @@ static void mini_case(int x, int y)
     int i;
     if (x == joueur.gx && y == joueur.gy) point = COUL(64, 120, 240);
     else if (jumelle_ici() && x == jumeau.gx && y == jumeau.gy) point = COUL(70, 30, 130);      // v0.56
+    else if (reve_en(x, y)) point = COUL(140, 220, 255);                                             // v0.57
     else if (pnj_en(x, y, &i)) point = COUL(250, 220, 60);
     else if (rencontre_en(x, y) >= 0)
         point = COUL(200, 80, 220);
@@ -1996,7 +2033,7 @@ static int rang_equipe(Personnage p)
 }
 
 // v0.56 : Élina est blessée : elle nous accompagne, mais elle ne combat pas
-static bool se_repose(Personnage p) { return p == P_ELINA && drapeau("elina_blessee"); }
+static bool se_repose(Personnage p) { return (p == P_ELINA && drapeau("elina_blessee")) || (p == P_KAEL && drapeau("kael_blesse")); }      // v0.57 : Kaël aussi
 
 static int angel_du_groupe(void)
 {
@@ -2032,7 +2069,7 @@ static void dessiner_menu_equipe(void)
         ui_panneau(s, b.x, b.y, b.w, b.h, st);
         u16 fond = ui_couleur_panneau(st);
         char buf[16];
-        if (se_repose(tous[i])) snprintf(buf, sizeof(buf), "Blessée"); else      // v0.56
+        if (se_repose(tous[i])) snprintf(buf, sizeof(buf), tous[i] == P_ELINA ? "Blessée" : "Blessé"); else      // v0.56
         snprintf(buf, sizeof(buf), "Nv %d", equipe_niveau(tous[i]));
         int lx = b.x + 60, ly = b.y + 18;
         if (n > 9) {
@@ -2305,7 +2342,11 @@ static void dessiner_panneau(void)
     ui_fond(s);
     ui_entete(s, "Exploration", COUL(70, 88, 176), COUL(36, 44, 104), true);
     dessiner_mini_carte();
-    if (epoques_ici()) {                       // v0.55
+    if (reves_ici()) {                         // v0.57
+        bouton_dessiner(s, &b_agir3, false);
+        bouton_dessiner(s, reve.nb >= carte.reves_max ? &b_reve_2 : &b_reve_1, true);
+        bouton_dessiner(s, &b_infos3, false);
+    } else if (epoques_ici()) {                // v0.55
         bouton_dessiner(s, &b_agir3, false);
         bouton_dessiner(s, drapeau("epoque_passe") ? &b_epoque_2 : &b_epoque_1, true);
         bouton_dessiner(s, &b_infos3, false);
@@ -2490,6 +2531,13 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_SONGE) {  // v0.57 : la maison est chaude ; le rêve est violet
+        static const char *const MAISON_[] = { "sng_allee", "sng_hameau", "sng_hall", "sng_cuisine", "sng_salon", "sng_jardin_moutons", "sng_sablerie", "sng_dortoir", "sng_chambre", "sng_matin", "sng_chemin_reveil", NULL };
+        bool maison = false;
+        for (int k = 0; MAISON_[k]; k++) maison |= !strcmp(carte.nom, MAISON_[k]);
+        if (!maison) { if (!strcmp(carte.nom, "sng_grenier") || !strcmp(carte.nom, "sng_ciel_cousu")) lumiere_carte(230, 220, 256); else lumiere_carte(186, 146, 236); }
+        else if (drapeau("so_fini") || !strcmp(carte.nom, "sng_matin")) lumiere_carte(256, 244, 224);
+        else lumiere_carte(206, 194, 232);
     } else if (carte.theme == THEME_MIDI) {   // v0.56 : trop de lumière ; puis enfin un soir
         static const char *const BAS_[] = { "omb_puits_clair", "omb_dessous", "omb_jumelle_1", "omb_talons", "omb_garde_robe", "omb_refuge", "omb_theatre", "omb_jumelle_2", "omb_gouffre", "omb_remontee", "omb_fond_du_puits", NULL };
         bool dessous = false;
@@ -2707,6 +2755,13 @@ static void dessiner_sprites(void)
     if (jumelle_ici() && emp < PERSO_EMPLACEMENTS) {                     // v0.56
         img = image_de(jumeau.dir, jumeau.pas > 0, 3, &miroir);
         perso_ajouter(emp++, P_OMBRE, img, jumeau.px + 8 - cam_x, jumeau.py + 15 - cam_y, miroir);
+    }
+    if (reves_ici()) {                                                   // v0.57 : ils n'ont pas d'ombre : ce sont des rêves
+        persos_ombre(false);
+        for (int k = 0; k < reve.nb && emp < PERSO_EMPLACEMENTS; k++) {
+            img = image_de(reve.a[k].dir, reve.a[k].pas > 0, 4 + k, &miroir);
+            perso_ajouter(emp++, chef, img, reve.a[k].px + 8 - cam_x, reve.a[k].py + 15 - cam_y, miroir);
+        }
     }
     persos_ombre(carte.theme != THEME_MIDI || drapeau("qo_fini"));       // v0.56 : les gens d'ici n'ont plus d'ombre
     for (int i = 0; i < carte.nb_pnj && emp < PERSO_EMPLACEMENTS; i++) {
@@ -2968,6 +3023,87 @@ static bool pierre_sonner(int x, int y)
 }
 
 // ---------------------------------------------------------------------------
+// v0.57 : « Se rendormir » : on repart du début du rêve, et celui qu'on était refait les mêmes pas, en même temps que nous.
+// Un rideau s'ouvre tant que quelqu'un est sur le coussin de sa couleur.
+// ---------------------------------------------------------------------------
+static bool reves_ici(void)
+{
+    if (!carte.reves_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "reves_%s", carte.reves_id);
+    return !drapeau(f);
+}
+
+static bool reve_en(int x, int y)
+{
+    if (!reves_ici()) return false;
+    for (int k = 0; k < reve.nb; k++) if (reve.a[k].gx == x && reve.a[k].gy == y) return true;
+    return false;
+}
+
+static void reve_rideaux(void)
+{
+    static const char FERME[] = "();", OUVERT[] = "+CP";
+    bool on[3] = { false, false, false };
+    char c = case_de(joueur.gx, joueur.gy);
+    if (c >= '1' && c <= '3') on[c - '1'] = true;
+    for (int k = 0; k < reve.nb; k++) { c = case_de(reve.a[k].gx, reve.a[k].gy); if (c >= '1' && c <= '3') on[c - '1'] = true; }
+    bool bouge = false;
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++)
+            for (int k = 0; k < 3; k++) {
+                char q = carte.grille[y][x];
+                if (q == FERME[k] && on[k]) { changer_case(x, y, OUVERT[k]); mini_case(x, y); bouge = true; }
+                else if (q == OUVERT[k] && !on[k] && !(x == joueur.gx && y == joueur.gy)) { changer_case(x, y, FERME[k]); mini_case(x, y); bouge = true; }
+            }
+    if (bouge) SON(PORTE);
+}
+
+static void reves_charger(void)
+{
+    memset(&reve, 0, sizeof(reve));
+    if (!carte.reves_id[0] || reves_ici()) return;
+    for (int y = 0; y < carte.h; y++)
+        for (int x = 0; x < carte.w; x++) if (strchr("();", carte.grille[y][x]) && carte.grille[y][x]) carte.grille[y][x] = 'm';
+}
+
+static void reve_pas(Direction d)
+{
+    if (!reves_ici()) return;
+    if (reve.nc < REVE_PAS) reve.cours[reve.nc++] = d;
+    for (int k = 0; k < reve.nb; k++) {
+        if (reve.t >= reve.n[k]) continue;
+        Acteur *a = &reve.a[k]; int ax = a->gx, ay = a->gy, x, y;
+        a->dir = (Direction)reve.pas[k][reve.t];
+        voisin(ax, ay, a->dir, &x, &y);
+        a->gx = x; a->gy = y; a->pas = 16;
+        mini_case(ax, ay); mini_case(x, y);
+    }
+    reve.t++;
+}
+
+static void reve_rendormir(void)
+{
+    if (!reves_ici() || joueur.pas > 0) return;
+    chemin.actif = false;
+    if (reve.nb >= carte.reves_max) reve.nb = 0;                    // on oublie tout
+    else if (reve.nc == 0) { SON(RATE); toast("Marche d'abord un peu"); return; }
+    else { memcpy(reve.pas[reve.nb], reve.cours, sizeof(reve.cours)); reve.n[reve.nb++] = reve.nc; }
+    reve.nc = reve.t = 0;
+    for (int k = 0; k < reve.nb; k++) {
+        Acteur *a = &reve.a[k]; memset(a, 0, sizeof(*a));
+        a->gx = carte.reves_x; a->gy = carte.reves_y; a->px = a->gx * 16; a->py = a->gy * 16; a->dir = HAUT;
+    }
+    joueur.gx = carte.reves_x; joueur.gy = carte.reves_y; joueur.px = joueur.gx * 16; joueur.py = joueur.gy * 16; joueur.dir = HAUT; joueur.a_parcourir = 0;
+    historique_remplir();
+    reve_rideaux();
+    SON(SOUVENIR);
+    fondu_entree = 14;
+    dessiner_panneau();
+    char m[48];
+    if (reve.nb) { snprintf(m, sizeof(m), "Celui d'avant refait ses pas (%d / %d)", reve.nb, carte.reves_max); toast(m); } else toast("Le rêve recommence à zéro");
+}
+
+// ---------------------------------------------------------------------------
 // v0.56 : l'ombre jumelle : elle fait les mêmes pas que nous, en miroir ; un mur l'arrête, pas nous.
 // ---------------------------------------------------------------------------
 static bool jumelle_ici(void)
@@ -3010,6 +3146,7 @@ static bool jumelle_arrivee(void)
 // v0.55 : la Lanterne des âmes : la même salle, aujourd'hui ou le jour de l'évasion.
 // L'époque est un drapeau (epoque_passe) : elle est gardée dans la sauvegarde, et oubliée en changeant de salle.
 // ---------------------------------------------------------------------------
+static bool trois_boutons(void) { return epoques_ici() || reves_ici(); }
 static bool epoques_ici(void) { return carte.epoques_id[0] && drapeau("pa_lanterne"); }
 
 static char epoque_case(char c, bool passe)
@@ -3160,6 +3297,7 @@ static void charger_carte(const char *nom, const char *entree)
     if (entree[0]) drapeau_baisser("epoque_passe");      // v0.55
     epoques_charger();
     jumelle_charger();
+    reves_charger();
     nb_sequence = 0;
     porte_enigme_ouverte = false;
     // l'ancien « ennemi X Y [PV NOM] » devient une rencontre comme les autres
@@ -3614,6 +3752,7 @@ static void arrivee_sur_case(void)
 {
     if (egare_bord()) return;
     if (jumelle_arrivee()) return;      // v0.56
+    if (reves_ici()) reve_rideaux();    // v0.57
     flamme_avancer();
     if (champ_maj()) return;
     if (case_de(joueur.gx, joueur.gy) == 'w') {
@@ -3815,6 +3954,7 @@ static bool essayer_pas(Direction d)
         joueur.gy = y;
         joueur.pas = 16;
         jumelle_pas(d);                // v0.56
+        reve_pas(d);                   // v0.57
         if (carte.theme == THEME_MOISSON && case_de(x, y) == 'x') { changer_case(x, y, 'k'); SON(BLE); }   // v0.44 : la faucille
         mini_case(ax, ay);
         mini_case(x, y);
@@ -4739,14 +4879,16 @@ ResultatExplo exploration_maj(void)
                 page_sac = (page_sac + 1) % sac_pages;
             }
             dessiner_panneau();
+        } else if (reves_ici() && bouton_touche(&b_reve_1, entrees.tx, entrees.ty)) {          // v0.57
+            reve_rendormir();
         } else if (epoques_ici() && bouton_touche(&b_epoque_1, entrees.tx, entrees.ty)) {      // v0.55
             epoque_changer();
-        } else if (bouton_touche(epoques_ici() ? &b_infos3 : &b_infos, entrees.tx, entrees.ty)) {
+        } else if (bouton_touche(trois_boutons() ? &b_infos3 : &b_infos, entrees.tx, entrees.ty)) {
             panneau_infos = true;
             menu_console = page_infos = false; menu_equipe = false; menu_journal = false;
             chemin.actif = false;
             dessiner_panneau();
-        } else if (bouton_touche(epoques_ici() ? &b_agir3 : &b_agir, entrees.tx, entrees.ty)) {
+        } else if (bouton_touche(trois_boutons() ? &b_agir3 : &b_agir, entrees.tx, entrees.ty)) {
             chemin.actif = false;
             if (joueur.pas == 0) agir();
         } else {
@@ -4773,6 +4915,7 @@ ResultatExplo exploration_maj(void)
     for (int i = 0; i < carte.nb_pnj; i++)
         avancer(&pnj[i], false);
     if (jumelle_ici()) avancer(&jumeau, false);      // v0.56
+    if (reves_ici()) for (int k = 0; k < reve.nb; k++) avancer(&reve.a[k], false);      // v0.57
 
     bool combat = false;
     if (wagon_maj()) {                         // v0.47 : on roule
@@ -4786,6 +4929,7 @@ ResultatExplo exploration_maj(void)
         if (vent_porte()) ;                    // v0.41 : le vent décide
         else if (entrees.appuis & KEY_A) agir();
         else if ((entrees.appuis & KEY_B) && epoques_ici()) epoque_changer();      // v0.55
+        else if ((entrees.appuis & KEY_B) && reves_ici()) reve_rendormir();        // v0.57
         else if (k & KEY_UP) combat = essayer_pas(HAUT);
         else if (k & KEY_DOWN) combat = essayer_pas(BAS);
         else if (k & KEY_LEFT) combat = essayer_pas(GAUCHE);

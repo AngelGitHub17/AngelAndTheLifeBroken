@@ -1,0 +1,35 @@
+# Chapitre 5 — Monde 4 — L'Île qu'on connaît : 13. L'Île qu'on connaît
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_sng.py.
+# piece: L'Île qu'on connaît ; 13 ; 17
+# sculptée (outils/sculpter.py) : plaine ; étang, damier
+lieu: Maison des Songes — L'Île qu'on connaît
+theme songe
+teinte 95 99 100
+ambiance poussiere
+au_chargement so_ile_ev
+entree cinq_portes 24 9 gauche
+sortie 25 8 sng_cinq_portes ile
+sortie 25 9 sng_cinq_portes ile
+panneau 13 8 so_ile_souvenir
+coffre so_c_ile 8 11 so_coffre Lait chaud au miel
+rencontre 18 11 so_moutons
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~,r,,,,,,,~~~~~~~~~~~~~
+~~,,,,,~~~,,a,,m,m,m,m,,~~
+~~,,,,~~~~~,aa,,m,m,m,m~~~
+~f,,,~~~~~~~,a,m,m,m,m,~~~
+~,,,,,~~~~~,aa,,m,m,m,m~~~
+~,,,,,,~~~,,a,,m,m,m,m,~~~
+~,,,,aa,,,aa,,,,m,m,m,,~~~
+~~.,,,,aaa,,,l,m,m,m,m,,=,
+~~,,,,,,,:::::::::::::::::
+~~A,,,,,,::,.,.,f,,,,,,,,~
+~~,,,,,,c,,,,,f,,,,,,,,,,~
+~~,,r.,,,,,,,,,.f,,,.,,,,~
+~~,,,,,,,,,,,,,,,,,,,,,,,~
+~~,,,,,,,,,,,,,,,,,r,,.A~~
+~~,,,,,,,,,,~~~~~.,,,,,,~~
+~~~~~~~~~~~~~~~~~~~,,,,,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
