@@ -1,0 +1,38 @@
+# Chapitre 6 — La Fosse d'orchestre : 23. La Fosse d'orchestre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: La Fosse d'orchestre ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; ruines, bosquet
+lieu: Théâtre du Ciel — La Fosse d'orchestre
+theme theatre
+teinte 100 98 94
+ambiance poussiere
+au_chargement th_fosse_ev
+entree dessous 14 16 haut
+sortie 13 17 thc_dessous fosse
+sortie 14 17 thc_dessous fosse
+entree trappe 14 1 bas
+sortie 13 0 thc_trappe fosse
+sortie 14 0 thc_trappe fosse
+pnj kael_f P_KAEL 13 7 bas parler th_carnet
+panneau 17 8 th_pupitre
+rencontre 20 12 th_mix
+
+== grille
+#############mm#############
+#mAmmmmrmAl##mm##AAlmmmmmmm#
+#Ammmmmmmmmm#mm##lmmrmmmmmm#
+#mmrrmrrrrmmmmmmmmmmmmmmmmm#
+#rmmmmmmmrmmmmmmmmmmmmmmmmA#
+#mmrmmWmmrmmmmmmmmrlmmmmmml#
+#mmrm####mmmmmmmmml####mmmm#
+#mmrr####rmmmmmmmmm####mmmm#
+#lmmm####mmmmmmAm}m####mmmm#
+#mmmm####mmmAmAmmmm####mmmm#
+#mmmm####mmamAmAmAm####mmmm#
+#mmmm##mmmAmAmmmAmAmmm#mmmm#
+#mmmm##mSmmAmAmmmmmmmm#mmmm#
+#mmmm##mmmmmAmmmAmmmmm#mmmm#
+#mmmm###mmmmmmmmmmm####mmmm#
+#mmmm####mmmmmmmmmm####mmmm#
+#rmmm####mmmmmmm#mm####AAmm#
+#############mm#############

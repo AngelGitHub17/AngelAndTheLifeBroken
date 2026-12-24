@@ -1,0 +1,36 @@
+# Chapitre 6 — L'Atelier des costumes : 11. L'Atelier des costumes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: L'Atelier des costumes ; 14 ; 15
+# sculptée (outils/sculpter.py) : escalier ; bassin
+lieu: Théâtre du Ciel — L'Atelier des costumes
+theme theatre
+teinte 99 98 100
+ambiance poussiere
+au_chargement th_costumes_ev
+entree cintres 14 14 haut
+sortie 13 15 thc_cintres costumes
+sortie 14 15 thc_cintres costumes
+entree accessoires 14 1 bas
+sortie 13 0 thc_accessoires costumes
+sortie 14 0 thc_accessoires costumes
+pnj paillette P_HABITANTE 11 6 droite parler th_paillette
+panneau 17 6 th_neuvieme
+coffre th_c_costumes 21 10 th_coffre Chocolats glacés
+
+== grille
+#############mm#############
+#############mm#####mmmmmmm#
+#############mm###########m#
+#############mm####m{m####m#
+#############mmmn{mmmm####m#
+####mm####mmmmmnmmmmnm######
+###m{m####mmmmmmm{mmmmmm####
+###mmm##mmmmm{m{mmmmmm{m####
+##mmmmmmlmmmmmmmmmmmmmmm####
+###{mm{mmmmmmmmmmm##mmmmm###
+####m{mmSmmmmmmmmm##mcm{m###
+#mmm##mmmmmnmmmm{mmmmmmm####
+#mmmmmmmmmmmmmmmmm{mmrl#####
+#mmmmmmmmmmnmmmmmmn#########
+#mmmmmmmmmmmmmmmmm##########
+#############mm#############

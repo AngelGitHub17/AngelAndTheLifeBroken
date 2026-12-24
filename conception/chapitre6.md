@@ -4,5 +4,6 @@ Trame de DidiKaria. Ce document ne raconte que ce qui est déjà dans le jeu.
 
 - **v0.62** : l'ouverture dans la maison d'Angel (une vieille liste de cinq endroits à voir), et le **Pays des Mille Fêtes** (30 cartes, `conception/fet.md`).
 - **v0.63** : le **Paquebot des Nuages** (30 cartes, `conception/pqt.md`).
+- **v0.64** : le **Théâtre du Ciel** (30 cartes, `conception/thc.md`).
 
 **Pour commencer** : à la fin du chapitre 5, parler à Angel dans sa maison.

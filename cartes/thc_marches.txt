@@ -1,0 +1,39 @@
+# Chapitre 6 — Le Grand Escalier : 14. Le Grand Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Grand Escalier ; 14 ; 19
+# sculptée (outils/sculpter.py) : galerie ; étoile, lampions
+lieu: Théâtre du Ciel — Le Grand Escalier
+theme theatre
+teinte 100 100 100
+ambiance poussiere
+au_chargement th_marches_ev
+entree foyer 14 18 haut
+sortie 13 19 thc_foyer marches
+sortie 14 19 thc_foyer marches
+entree coulisses 14 1 bas
+sortie 13 0 thc_coulisses marches
+sortie 14 0 thc_coulisses marches
+panneau 17 9 th_vase
+rencontre 9 7 th_mix
+
+== grille
+#############mm#############
+#mmmmmmmmmmmmmm##mrmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#Ammmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmrmmmmmmmmmmmmm#
+#mmlmmmmlmm##########mmmmmm#
+#mmmmmmmmmm##########mmmmmm#
+#mmmmmmmmmm##########mmmmmm#
+#mmmmWmmmmmmmrmmmmm##mmmmmm#
+#mmmmmmmmmmmmmmmmam##mlmmlm#
+#mmmmmmmmmmmmmmmmmm##mmmmmm#
+#mlmmmmlmmmmmmmmm####mmmmmm#
+#mmmmmmmmmm##########mlmmlm#
+#mmmmmmmSmm##########mmmmmm#
+#mmmmmmmmmm##########mmmmmm#
+#mmmmmmmmmmmmmmmmmmlmmlmmlm#
+#mAmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmm##mmmmmmmmmm#
+#mmmmmmmmmm##mm##mmmmmmmAmm#
+#############mm#############

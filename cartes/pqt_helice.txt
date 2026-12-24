@@ -1,7 +1,7 @@
 # Chapitre 6 — Port-Dimanche : 26. Port-Dimanche
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
 # piece: Port-Dimanche ; 15 ; 19
-# sculptée (outils/sculpter.py) : (forme gardée) ; double cercle, couronne
+# sculptée (outils/sculpter.py) : (forme gardée) ; double cercle, alignements
 lieu: Paquebot des Nuages — Port-Dimanche
 theme paquebot
 teinte 97 91 100
@@ -15,20 +15,20 @@ si_pas soren_tient rencontre 14 8 pq_port pq_apres_port
 == grille
 ##############################
 ##########mmm#################
-########Amvmmmmm##############
-#######mlmvmmmmmmmm###########
-#######mmmmmmmmmmmmvmlm#######
-######mmmmvmmmmmmmmmmmrmm#####
+########mmvmmmmm##############
+#######mlmvmmmmmmrm###########
+#######mmmmmmmmmmlmvmmm#######
+######mmmmvmmmmmmmmmmmmmm#####
 ######mmmmmmAAAAAmmvmmmmvv####
 ######mmmmAAmmmmmmmmmvmmvmm###
 #####mmvmmAmmmmmvmmvmmmmmmm###
-####rmlmmAmmammmmmmmmvmmmmml##
+####mmlmmAmmammmmmmmmvmmmmml##
 ###mmmmmmAmmmmlmvmmmmlmmmmlvm#
-##mmlmmmmAmvmmmmmmmlAmmmWmmlm#
-##mmmmmmmmmmmaaaammmAmmmmlmmv#
-###mmmvmmvmAmmmmlmmmAlmmmmmmm#
-###vvvmvmSmmAAAmmmvmmAAmmmAAm#
-#####mmmmmmmmmmmmmmmmmmAAAmm##
+##mmlmmmmAmvmmmmmmmlWmWmWmmlm#
+##mmmmmmmmmmmaaaammmmmmmmlmmv#
+###mmmvmmvmAmmmmlmmmmlmmmmmmm#
+###vvvmvmSmmAAAmmmvmWmWmWmWmm#
+#####mmmmmmmmmmmmmmmmmmmmmmm##
 ######mmmmmmmmmmmmm###########
 #######vmmmmmmmmm#############
 ##########mvmmmm##############

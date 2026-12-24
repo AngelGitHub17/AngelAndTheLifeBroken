@@ -1,7 +1,7 @@
 # Chapitre 6 — La Dernière Porte : 24. La Dernière Porte
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
 # piece: La Dernière Porte ; 13 ; 15
-# sculptée (outils/sculpter.py) : chapelles ; alignements, bassin
+# sculptée (outils/sculpter.py) : chapelles ; alignements, quinconce
 lieu: Paquebot des Nuages — La Dernière Porte
 theme paquebot
 teinte 91 100 100
@@ -23,17 +23,17 @@ rencontre 7 9 pq_mix
 == grille
 ############mm############
 #mmmmmmmmm######mmmmmmmmm#
-#mWmWmWmWm#m##m#mmmm####m#
-#mmmmmmmmmmmmmmmmmm#####m#
-#mm#mmmmmmmmmmmm*mmm####m#
-#mW#*mWmWmmm#mmmm*mmm###m#
+#mmmmmmmmm#m##m#mmmmmmmmm#
+#mrmamrmammmmmmmmmmmmmmmm#
+#mm#mmmmmmmmmmmm*mmmmmmmm#
+#ma#*mamrmam#mmmm*mmm#Arm#
 #mm#mmmmmmmmmm*mmmmm*mmm##
-#AmA#mvmmmmmmmmmmmmmmmmvm#
-#Amm#*mmmmmvmmmmmmmmmmmmm#
-#mrAmmmmmmmm*mmmmSmmvmlmm#
-###mmmmmmmmmmmmlmmmmmm####
-###mvmmmm*mmmmmlmmmvmm####
-#mmmmmmmmmmmmmmmmmmv#Ammm#
-#mmr#*mmmmmmmmmmmm###lmmm#
-#mmm###mmm##mm##mrmmlAmmm#
+#mrm#mvmmmmmmmmmmmmmmmmvm#
+#mmm#*mmmWmvmmmWmmmmmmmmm#
+#mmmmmmmmmmm*mmmmSmmvmmmm#
+###mmmmmmmmmmmmmmmmmmm####
+###mvmmmm*mWmWmWmWmvmm####
+#mmmmmmlmmmmmmmmmmmv#AAmm#
+#mmm#*mmmrmmmmmmmm###llrm#
+#mmm###mmm##mm##mrmArmmml#
 ############mm############

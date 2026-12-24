@@ -1,0 +1,42 @@
+# Chapitre 6 — Le Paradis : 7. Le Paradis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Paradis ; 15 ; 17
+# sculptée (outils/sculpter.py) : croix ; double cercle, amphithéâtre
+lieu: Théâtre du Ciel — Le Paradis
+theme theatre
+teinte 91 100 90
+ambiance poussiere
+au_chargement th_paradis_ev
+entree poursuite_1 15 16 haut
+sortie 14 17 thc_poursuite_1 paradis
+sortie 15 17 thc_poursuite_1 paradis
+entree grenier 15 1 bas
+sortie 14 0 thc_grenier paradis
+sortie 15 0 thc_grenier paradis
+si ombre_thom tuile 14 1 m
+si ombre_thom tuile 14 2 m
+si ombre_thom tuile 15 1 m
+si ombre_thom tuile 15 2 m
+ombre thom 14 6 th_thom_ev th_thom_fini
+panneau 18 9 th_banc
+rencontre 20 12 th_projecteurs
+
+== grille
+##############mm##############
+##########mm#m##mmmm##########
+##########mmmm##mmmm##########
+##########mmmmmmmmmm##########
+##########Ammmmmmmmm##########
+##########mmmmmmmmmm##########
+#mmmmmmAmaaammvmmmmrmrmrmrmmm#
+#mmmmmAmmammmmmmmmrmmmmmmmrmm#
+#mmmmmAmammlmmamAmmmaamaaamrm#
+#mmmmmAmmammmammAmWmaamaamamm#
+#mmmmmmAmaaaaamAmmmmammmammmm#
+#mmmmmmAmmmmmmAAmmmmmmmmmmmmm#
+########mSmAAAmmmmmmmm########
+########mmmmmmmmmmmmmm########
+#########mmmAmmmmmmm##########
+##########mmm#mm##mm##########
+##########mm##mm##mm##########
+##############mm##############

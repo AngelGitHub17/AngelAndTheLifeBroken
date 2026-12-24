@@ -1,0 +1,53 @@
+# Chapitre 6 — Le Grand Foyer : 3. Le Grand Foyer
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Grand Foyer ; 16 ; 23
+# sculptée (outils/sculpter.py) : rotonde ; trois bassins, amphithéâtre
+lieu: Théâtre du Ciel — Le Grand Foyer
+theme theatre
+teinte 90 100 100
+ambiance poussiere
+au_chargement th_foyer_ev
+entree parvis 16 22 haut
+sortie 15 23 thc_parvis foyer
+sortie 16 23 thc_parvis foyer
+entree marches 16 1 bas
+sortie 15 0 thc_marches foyer
+sortie 16 0 thc_marches foyer
+entree loges 1 12 droite
+sortie 0 11 thc_loges foyer
+sortie 0 12 thc_loges foyer
+entree decors 30 12 gauche
+sortie 31 11 thc_decors foyer
+sortie 31 12 thc_decors foyer
+si th_nord tuile 15 1 m
+si th_nord tuile 15 2 m
+si th_nord tuile 16 1 m
+si th_nord tuile 16 2 m
+pnj rideau P_HABITANTE 16 9 bas evenement th_rideau_ev
+panneau 12 7 th_miroir
+
+== grille
+###############mm###############
+#############mm#################
+#############mm##mm#############
+#############mmmmmm#############
+###########llmmmmmmrm###########
+#########mmmmmmmmmmlmAm#########
+#######rmmmmmmmmmmmmmmmmm#######
+######mlmmmm}mmmmmmmmmmmmm######
+#####AAmmmmmmmmmmmm###mmmmm#####
+#####mmmmmmmmmmmmm#####mmmm#####
+###mmmmmmm###mmmmmm###mmmmmmm###
+mmmmmmmmm#####mmmmmmmmmmmmmmmmmm
+mmmmmmmmmm###mmmmmmmmmmmmmmmmmmm
+#mmmmmmmmmmmmmmmm###mmmmmmmmmm##
+#mmmmmrmrmrmrmmm####mSmmmmm##mm#
+#Ammmrmmmmmmmrmmm###mmmmmmm#####
+#mmrrmaaamaaamrrmmmmmmmmmm######
+#####amaamaamammmmmmmmmmm#######
+#####mmammmammmmmmmmmmm#########
+######mmmmmmmmmlmmmmm###########
+#######AmWmmmmmmmm##############
+#########mmmmmmmm###############
+###########Am##mm###############
+###############mm###############

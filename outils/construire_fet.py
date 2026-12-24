@@ -359,7 +359,7 @@ def maison_c6():
     ligne = next((l for l in tete.split("\n") if "pnj m_angel " in l), "pnj m_angel P_ANGEL_DEMON 16 6 bas"); m = ligne[ligne.index("pnj m_angel "):].split()
     tete = "\n".join(l for l in tete.split("\n") if "pnj m_angel " not in l)
     leo = next(l for l in tete.split("\n") if "pnj m_leo " in l); q = leo[leo.index("pnj m_leo "):]; tete = tete.replace(leo, "si_pas soren_mort " + q)
-    for cond, k in (("si chapitre_6 si_pas pq_arrivee_vue", 1), ("si pq_arrivee_vue si_pas pq_fini", 2), ("si pq_fini", 3)):      # pour repartir de la maison
+    for cond, k in (("si chapitre_6 si_pas pq_arrivee_vue", 1), ("si pq_arrivee_vue si_pas pq_fini", 2), ("si pq_fini si_pas th_arrivee_vue", 3), ("si th_arrivee_vue si_pas th_fini", 4), ("si th_fini", 5)):      # pour repartir de la maison
         tete += "\n%s pnj m_angel %s evenement c6_repartir_%d_ev # c6" % (cond, " ".join(m[2:6]), k)
     tete += "\nsi soren_mort %s # c6" % q.replace("gt_m_leo", "c6_leo_soren")
     tete += "\nentree fete 13 14 haut # c6\nsi c5_fini si_pas chapitre_6 pnj m_angel %s evenement c6_debut_ev # c6\n" % " ".join(m[2:6])

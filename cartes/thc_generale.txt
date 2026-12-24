@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Plateau, la nuit : 16. Le Plateau, la nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Plateau, la nuit ; 13 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Théâtre du Ciel — Le Plateau, la nuit
+theme theatre
+teinte 93 100 91
+ambiance poussiere
+au_chargement th_generale_ev
+entree coulisses 13 16 haut
+sortie 12 17 thc_coulisses generale
+sortie 13 17 thc_coulisses generale
+entree scene 13 1 bas
+sortie 12 0 thc_scene generale
+sortie 13 0 thc_scene generale
+si poursuite_th2 tuile 12 1 m
+si poursuite_th2 tuile 12 2 m
+si poursuite_th2 tuile 13 1 m
+si poursuite_th2 tuile 13 2 m
+poursuite th2 th_poursuite2_ev 22 30
+
+== grille
+############mm############
+##########################
+##########################
+####GmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmZmmmmmmmmZmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####Gmmmmmmm+mmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmZmmmmmmmmZmmmG####
+####GmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmG####
+############mm############
+############mm############
+############mm############

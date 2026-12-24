@@ -1,0 +1,35 @@
+# Chapitre 6 — La Route des affiches : 1. La Route des affiches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: La Route des affiches ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; verger, bassin
+lieu: Théâtre du Ciel — La Route des affiches
+theme theatre
+teinte 94 100 93
+ambiance poussiere
+au_chargement th_arrivee_ev
+entree parvis 14 1 bas
+sortie 13 0 thc_parvis route
+sortie 14 0 thc_parvis route
+entree escale 13 14 haut
+panneau 17 9 th_affiche
+examiner 9 13 th_retour_ev
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~,,,,,,,,,,,=~~,.aA,,.~~~~
+~~~,,,,,,,,,,,::::,,,,,,,~~~
+~~~a,A,,,.,,A,,A,:A,,A,,,,~~
+~~~r,,,,<,,,,,,,,:,,,,,,,,~~
+~~~,,,,,,,.,A,,A,:,,,A,,,,~~
+~~,f,,,,,,.,,,,,,:<,,,,,,~~~
+~,,f,,.,,,,,A,,A,::,,A,,,~~~
+~,,f..,,<<,,,,,,,<:,,,,,,~~~
+~,.,,,,,,,,,,,,,,::,,,,,,~~~
+~~,,~~~,,,<,,,r,::,,<,,,a~~~
+~~<,~~~~,,,,,,,::,S,,,,,r~~~
+~~~,~~~~,<,,,,,:,,,,,,,,r~~~
+~~,~~~~~,,,,,:::.r,,,,A,,~~~
+~~,,~~~,,<<,,,,,,,,,,,,,~~~~
+~~~~~,,,~~~~~~~~~~,,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

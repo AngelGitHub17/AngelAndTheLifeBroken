@@ -453,7 +453,6 @@ Le Paquebot des Nuages
 [Karia] On peut rentrer. Personne ne dira rien.
 [] Un long silence. C'est Kaël qui a répondu, et sa voix tenait à peine.
 [Kaël] Il en reste trois, des trous. Il n'a pas tenu celui-là pour qu'on laisse les autres.
-[] (La suite du chapitre 6 arrivera dans une prochaine version.)
 == pq_coffre
 [] Un sachet de caramels au beurre salé. « Avec les compliments du deuxième jour. »
 == c6_repartir

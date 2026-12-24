@@ -1,7 +1,7 @@
 # Chapitre 6 — Le Pont, la nuit : 19. Le Pont, la nuit
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
 # piece: Le Pont, la nuit ; 14 ; 17
-# sculptée (outils/sculpter.py) : archipel ; place ronde, bassin
+# sculptée (outils/sculpter.py) : archipel ; place ronde, portique
 lieu: Paquebot des Nuages — Le Pont, la nuit
 theme paquebot
 teinte 100 98 100
@@ -14,17 +14,17 @@ sortie 14 17 pqt_gala pont_nuit
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~mmmmmm~~~~~~~~,~~~~~
-~~~~~~~mmmAmmmm,,,~~~~~,~~~~
-~~~~~~~mmmmm,.,f,,~~~~~~~~~~
-~~~~~~~,mmmm,I,.I,~~~~~~~~~~
+~~~~~~~~mmmmmm~~~~~,a,,~~~~~
+~~~~~~~mmmAmmmm,,,,,,,,,~~~~
+~~~~~~~mmmmm,.,f,,,,,,,,~~~~
+~~~~~~~,mmmm,I,.I,l,,,l~~~~~
 ~~~~~~~~,mmm,,,,,.,~~~~~~~~~
 ~f.~~~,,,~~,,,:I,,,~~~~~~~~~
-~I,,,,,I,~~~~A:,,,,,,,,~~~~~
+~I,a,,,I,~~~~,:,,,,,,,,~~~~~
 ~~,,,,I,,~~~~~:::,I,,I,~~~~~
-~~,,,,,,,~~~~~~,:.,,,,,,~~~~
-~~~~~,,,,~~~~~~~:,,,.,,,,~~~
-~~~~~~,,.~~~~~~::,,,,,,,,~~~
+~~,a,,,,,~~~~~~,:.,,,,,,~~~~
+~~~~~,,.,~~~~~~~:,l,,,l,r~~~
+~~~~~~A,,~~~~~~::,,,,,,,,~~~
 ~~~~~~~a,,,,~~~:I,~~,,,,A~~~
 ~~~~~~~a,I,,~~~:,,~~~~~~~~~~
 ~~~~~~~~.I,,,,,:,~~~~~~~~~~~

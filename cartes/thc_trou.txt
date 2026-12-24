@@ -1,0 +1,35 @@
+# Chapitre 6 — Le Trou du souffleur : 28. Le Trou du souffleur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Trou du souffleur ; 15 ; 19
+# sculptée (outils/sculpter.py) : croix ; cercle de pierres, couronne
+lieu: Théâtre du Ciel — Le Trou du souffleur
+theme theatre
+teinte 98 95 100
+ambiance poussiere
+au_chargement th_trou_ev
+entree plateau 15 18 haut
+sortie 14 19 thc_plateau trou
+sortie 15 19 thc_plateau trou
+si_pas th_fini rencontre 14 8 th_rideau th_apres_rideau
+
+== grille
+##############################
+##########mAmmmAmmmm##########
+##########mmmmmmlmmm##########
+##########mmmmmmmmmmm#########
+##########mAmmmmmvmmmvm#######
+##########mmAmmmmmmmmmm#######
+##########mmAmvmmrrmmmm#######
+#mmmmmmmGmmmAmmmrrmmmmmmmmmmA#
+#mmmmvmmmmmmAmmmrmmmmmmmmmmmm#
+#mmmmmmmmmmmAmmmmmmGmmmrmmmmm#
+#mmmmAAmmmAAmmmmrmmmmmrmmvmmm#
+#mmmmmmAAAmmmmmmrrmmmrrmmmmmm#
+#mmmmmmmmmmmmvmmmrrrrrmmmmmmm#
+######mmmmmmmmmmmmmm##########
+######vmmSmmmmmmmmmm##########
+#######mmmmmmmmmmmmm##########
+#######mmmmmmmmmmmmm##########
+#######Ammmmmmmmmmmm##########
+#########mmmmmmmmmmm##########
+##############mm##############

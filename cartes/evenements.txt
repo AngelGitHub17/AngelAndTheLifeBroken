@@ -15065,6 +15065,10 @@ aller gtr_maison fete
 
 == pq_porte_suivante_ev
 dialogue pq_porte_suivante
+choix pqthe 1 Prendre la route|Pas encore
+arreter_si_pas choix_pqthe
+flash
+aller thc_route escale
 
 == c6_repartir_2_ev
 dialogue c6_repartir
@@ -15120,3 +15124,378 @@ tuile 13 1 m
 tuile 13 2 m
 dialogue pq_pqro_ok
 # === fin du monde 59 (généré) ===
+
+# === Monde 60 : Chapitre 6, le Théâtre du Ciel (généré par outils/construire_thc.py) ===
+== th_poursuite_1_ev
+si_pas vu_th_poursuite_1
+attendre 10
+dialogue th_poursuite_1
+drapeau vu_th_poursuite_1
+
+== th_poursuite1_ev
+flash
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+dialogue th_poursuite_ok_1
+sauvegarder
+
+== th_generale_ev
+si_pas vu_th_generale
+attendre 10
+dialogue th_generale
+drapeau vu_th_generale
+
+== th_poursuite2_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue th_poursuite_ok_2
+sauvegarder
+
+== th_plateau_ev
+si_pas vu_th_plateau
+attendre 10
+dialogue th_plateau
+drapeau vu_th_plateau
+
+== th_poursuite3_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue th_poursuite_ok_3
+sauvegarder
+
+== th_parvis_ev
+si_pas vu_th_parvis
+attendre 10
+dialogue th_parvis
+drapeau vu_th_parvis
+
+== th_foyer_ev
+si_pas vu_th_foyer
+attendre 10
+dialogue th_foyer
+drapeau vu_th_foyer
+
+== th_loges_ev
+si_pas vu_th_loges
+attendre 10
+dialogue th_loges
+drapeau vu_th_loges
+
+== th_troupe_ev
+si_pas vu_th_troupe
+attendre 10
+dialogue th_troupe
+drapeau vu_th_troupe
+
+== th_paradis_ev
+si_pas vu_th_paradis
+attendre 10
+dialogue th_paradis
+drapeau vu_th_paradis
+
+== th_decors_ev
+si_pas vu_th_decors
+attendre 10
+dialogue th_decors
+drapeau vu_th_decors
+
+== th_cintres_ev
+si_pas vu_th_cintres
+attendre 10
+dialogue th_cintres
+drapeau vu_th_cintres
+
+== th_costumes_ev
+si_pas vu_th_costumes
+attendre 10
+dialogue th_costumes
+drapeau vu_th_costumes
+
+== th_accessoires_ev
+si_pas vu_th_accessoires
+attendre 10
+dialogue th_accessoires
+drapeau vu_th_accessoires
+
+== th_reserve_ev
+si_pas vu_th_reserve
+attendre 10
+dialogue th_reserve
+drapeau vu_th_reserve
+
+== th_marches_ev
+si_pas vu_th_marches
+attendre 10
+dialogue th_marches
+drapeau vu_th_marches
+
+== th_coulisses_ev
+si_pas vu_th_coulisses
+attendre 10
+dialogue th_coulisses
+drapeau vu_th_coulisses
+
+== th_loge_ev
+si_pas vu_th_loge
+attendre 10
+dialogue th_loge
+drapeau vu_th_loge
+
+== th_couloir_nuit_ev
+si_pas vu_th_couloir_nuit
+attendre 10
+dialogue th_couloir_nuit
+drapeau vu_th_couloir_nuit
+
+== th_infirmerie_ev
+si_pas vu_th_infirmerie
+attendre 10
+dialogue th_infirmerie
+drapeau vu_th_infirmerie
+
+== th_couture_ev
+si_pas vu_th_couture
+attendre 10
+dialogue th_couture
+drapeau vu_th_couture
+
+== th_dessous_ev
+si_pas vu_th_dessous
+attendre 10
+dialogue th_dessous
+drapeau vu_th_dessous
+
+== th_fosse_ev
+si_pas vu_th_fosse
+attendre 10
+dialogue th_fosse
+drapeau vu_th_fosse
+
+== th_trappe_ev
+si_pas vu_th_trappe
+attendre 10
+dialogue th_trappe
+drapeau vu_th_trappe
+
+== th_soir_ev
+si_pas vu_th_soir
+attendre 10
+dialogue th_soir
+sauvegarder
+drapeau vu_th_soir
+
+== th_salle_ev
+si_pas vu_th_salle
+attendre 10
+dialogue th_salle
+sauvegarder
+drapeau vu_th_salle
+
+== th_perron_ev
+si_pas vu_th_perron
+attendre 10
+dialogue th_perron
+sauvegarder
+drapeau vu_th_perron
+
+== th_arrivee_ev
+si_pas th_arrivee_vue
+attendre 20
+cinematique thc_vue
+dialogue th_arrivee
+fin_cinematique
+dialogue th_arrivee_2
+drapeau th_arrivee_vue
+sauvegarder
+
+== th_retour_ev
+dialogue th_retour
+choix thret 1 Redescendre|Rester
+arreter_si_pas choix_thret
+flash
+aller pqt_escale theatre
+
+== th_rideau_ev
+arreter_si th_nord
+dialogue_selon th_directrice th_rideau_rappel th_rideau
+drapeau th_directrice
+arreter_si_pas th_manuscrit
+arreter_si_pas th_toile
+flash
+dialogue th_rideau_ok
+drapeau th_nord
+tuile 15 1 m
+tuile 15 2 m
+tuile 16 1 m
+tuile 16 2 m
+sauvegarder
+
+== th_grenier_ev
+si_pas th_manuscrit
+attendre 20
+dialogue th_grenier
+attendre 20
+dialogue th_texte
+drapeau th_manuscrit
+objet Manuscrit
+sauvegarder
+
+== th_apres_decor
+dialogue th_decor_vaincu
+drapeau th_toile
+objet Toile de fond
+sauvegarder
+
+== th_scene_ev
+attendre 20
+dialogue th_premiere
+cinematique thc_scene
+dialogue th_scene_cine
+musique rien
+attendre 40
+cinematique thc_chute
+dialogue th_chute_cine
+attendre 30
+angel_bloquer
+perdre P_ANGEL_ANGE P_KAEL
+fin_cinematique
+aller thc_loge scene
+
+== th_soeurs_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue th_soeurs_ok
+sauvegarder
+
+== th_karia_ev
+dialogue_selon th_sang th_karia_apres th_karia
+arreter_si th_sang
+cinematique thc_sang
+dialogue th_sang_cine
+fin_cinematique
+dialogue th_karia_apres
+drapeau th_sang
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+sauvegarder
+
+== th_elior_ev
+dialogue th_ourlet
+
+== th_toit_ev
+si_pas th_debout
+attendre 20
+dialogue th_toit
+cinematique thc_toit
+dialogue th_toit_cine
+attendre 30
+fin_cinematique
+dialogue th_conseil
+groupe_ajouter P_ANGEL_ANGE
+drapeau th_debout
+sauvegarder
+
+== th_descendre_ev
+arreter_si_pas th_debout
+choix thdes 1 Aller dormir|Rester un peu
+arreter_si_pas choix_thdes
+sauvegarder
+flash
+attendre 30
+aller thc_soir toit
+
+== th_trou_ev
+si_pas vu_th_trou
+attendre 20
+dialogue th_trou
+drapeau vu_th_trou
+
+== th_apres_rideau
+musique rien
+dialogue th_rideau_vaincu
+flash
+cinematique thc_acte
+dialogue th_acte5
+cinematique thc_couture
+dialogue th_couture_cine
+cinematique thc_salut
+dialogue th_salut_cine
+attendre 60
+drapeau th_fini
+fin_cinematique
+aller thc_salle trou
+
+== th_ruelle_ev
+dialogue pq_ruelle
+choix thrue 1 Rentrer à la maison|Rester ici
+arreter_si_pas choix_thrue
+flash
+aller gtr_maison fete
+
+== th_porte_suivante_ev
+dialogue th_porte_suivante
+
+== c6_repartir_4_ev
+dialogue c6_repartir
+choix c6rep 1 On repart|On reste un peu
+arreter_si_pas choix_c6rep
+flash
+aller thc_route escale
+
+== c6_repartir_5_ev
+dialogue c6_repartir
+choix c6rep 1 On repart|On reste un peu
+arreter_si_pas choix_c6rep
+flash
+aller thc_perron maison
+
+== th_thom_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue th_thom_ok
+
+== th_theg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue th_theg_ok
+
+== th_thpv_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue th_thpv_ok
+
+== th_thsrc_ev
+dialogue th_thsrc_ok
+cinematique thc_soin
+dialogue th_soin_cine
+attendre 40
+fin_cinematique
+dialogue th_reveil
+tuile 9 1 m
+tuile 9 2 m
+tuile 10 1 m
+tuile 10 2 m
+sauvegarder
+# === fin du monde 60 (généré) ===

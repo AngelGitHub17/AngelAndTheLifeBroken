@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Couloir des loges : 4. Le Couloir des loges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Couloir des loges ; 15 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; bosquet, trois bassins
+lieu: Théâtre du Ciel — Le Couloir des loges
+theme theatre
+teinte 100 100 100
+ambiance poussiere
+au_chargement th_loges_ev
+entree foyer 28 8 gauche
+sortie 29 7 thc_foyer loges
+sortie 29 8 thc_foyer loges
+entree troupe 15 1 bas
+sortie 14 0 thc_troupe loges
+sortie 15 0 thc_troupe loges
+pnj tirade P_HABITANTE 12 6 bas parler th_tirade
+panneau 18 6 th_etoile
+coffre th_c_loges 7 9 th_coffre Chocolats glacés
+rencontre 20 10 th_costumes
+
+== grille
+##############mm##############
+#mmlmllmmmmm##mm##mmmmlmmmmmm#
+#mmmmmmmmmmmmmmmm#mmmmmm###mm#
+#mmmmmmmmmmmmmmmmmmmmmm#####m#
+#mmmmmlmmmmmmmm###mmmmmm###mm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm###
+#mmmmmmmmmmmmmmamm<mmmmmmmm###
+#lmm##mmmmmmmmAmammmmm###mmmmm
+#Amm##mmmmmmmAmmmmmamm####mmmm
+#mmmmmmcmmmmmmAmAmAmmm###mmmm#
+#mmmmmmmmmmmmAmmmAmmmmmmmmmmm#
+#mmmmmmmmmmmmmamAmammmmmmmmmm#
+#mmmmmmmmmmmmmmamAmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+##############################

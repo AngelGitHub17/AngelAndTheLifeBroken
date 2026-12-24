@@ -1,0 +1,36 @@
+# Chapitre 6 — Le Toit : 25. Le Toit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Toit ; 14 ; 19
+# sculptée (outils/sculpter.py) : etoile ; damier, bassin
+lieu: Théâtre du Ciel — Le Toit
+theme theatre
+teinte 100 100 97
+ambiance poussiere
+au_chargement th_toit_ev
+entree trappe 14 18 haut
+sortie 13 19 thc_trappe toit
+sortie 14 19 thc_trappe toit
+panneau 17 8 th_girouette
+examiner 13 5 th_descendre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,,,,,~~~~~~~
+~~~~,I,,,I,,,,,I,.,,,,~~~~~~
+~~~~,,,,,I,,,l,,,I,,I,~~~~~~
+~~~~,,,,,,,,,,,,f,,,,,~~~~~~
+~~~~.,,m,m,I,m,,,,,.I,,~~~~~
+~~~~~,m,m,,,,,m,,I,,,I,~~~~~
+~~~~~,,m,m,m,m,,,,,,,,,,~~~~
+~~~,,,,,m,m,m,m,I,,~~,I,~~~~
+~~~IIII.,m,m,m,,,,~~~,,,~~~~
+~~~,.,,.m,m:::::,~~~~,I,~~~~
+~~~,,I,,,m,m,m:I,,~~~,,~~~~~
+~~~~~,,If,,,,,::,~~~~~,,~~~~
+~~~~~,,,f,,,,,::~~~~~~~~~~~~
+~~~~~~,,,,,,,,::~~~~~~~~~~~~
+~~~~~~,,,.,,,,::.~,.,~~~~~~~
+~~~~~~,,,,a~,,::,,,I~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

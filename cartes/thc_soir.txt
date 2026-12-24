@@ -1,0 +1,37 @@
+# Chapitre 6 — Les Coulisses, le lendemain : 26. Les Coulisses, le lendemain
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Les Coulisses, le lendemain ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; amphithéâtre, alignements
+lieu: Théâtre du Ciel — Les Coulisses, le lendemain
+theme theatre
+teinte 98 100 91
+ambiance poussiere
+au_chargement th_soir_ev
+entree plateau 14 1 bas
+sortie 13 0 thc_plateau soir
+sortie 14 0 thc_plateau soir
+entree toit 13 14 haut
+pnj grandiloque_s P_HOMME 9 8 droite parler th_grandiloque
+pnj paillette_s P_HABITANTE 18 7 gauche parler th_s_paillette
+pnj chaos_s P_CHAOS 11 6 bas parler th_s_chaos
+panneau 17 11 th_s_marque
+
+== grille
+#############mm#############
+#############mm#############
+#############mm#############
+##########mmmmmmmm##########
+#######mmmmmmmmmmmmmmmmm####
+######mmmmmmmmGmGmGmGm*m####
+##mmmmmmmmmmmmmmmmmmmmmm####
+##***mmrmmmmmrmmmmmmmmmm####
+##mmmmrmmmmmmmrmmmmmGmGmlrm#
+#mmmrrmammmaaamrrmmmmmmmmmm#
+####mmmmaamaamammmm*mmmm*m##
+####m*mmmmmmammmm<m*mmmm####
+####mmmmmSmmmmmmmmmmmmm#####
+#######mmmmmmmmmmmmmm*######
+##########mmmmmmmmmmm*######
+###########*mmmmmmmmm#######
+############mmmm############
+############################

@@ -1,7 +1,7 @@
 # Chapitre 6 — La Coursive penchée : 20. La Coursive penchée
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
 # piece: La Coursive penchée ; 15 ; 15
-# sculptée (outils/sculpter.py) : croix ; haies, portique
+# sculptée (outils/sculpter.py) : croix ; étoile, haies
 lieu: Paquebot des Nuages — La Coursive penchée
 theme paquebot
 teinte 90 100 93
@@ -21,13 +21,13 @@ rencontre 9 8 pq_mix
 ######mmmmmmmmmmmmmm##########
 ######mvmvmmaaaaaaaa##########
 ######mmmmmmmmmmmmmm##########
-#mmlmmmmvmmmmvmaamvmaaammmmrm#
-#mmmmmmmmmmmmmmmmmmmmmmmmvmmm#
-#mmmmvmmmmmmaaaaaaaammammmmmm#
-#mmWmmmWmmmmmmmmmmmmmmmmmmmmA#
+#mmmmlmmvmlmmvmaamvmaaammmmmm#
+#mlrmmmmmmmmmmmmmmmmmmmmmvmmm#
+#mmmmvmmmmmmmmaaaaaammammmmmm#
+#mlmmmmWmmmmlmmmmmmmmmmmmmmmm#
 #####mmm##mmmmmmmvmm##########
 #####mvm##mmmmmmmmmm##########
-#mmlmmmm##mmmmmmmvmm##########
+#mmmlmmm##mmmmmmmvmm##########
 #mmmm#####mmmmmmmm#m##########
-#lAmm#####mmmmmmmlmm##########
+#mmmm#####mmmmmmmmmm##########
 ##############################

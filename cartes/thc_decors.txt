@@ -1,0 +1,38 @@
+# Chapitre 6 — L'Atelier des décors : 9. L'Atelier des décors
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: L'Atelier des décors ; 15 ; 17
+# sculptée (outils/sculpter.py) : octogone ; lampions, alignements
+lieu: Théâtre du Ciel — L'Atelier des décors
+theme theatre
+teinte 100 100 100
+ambiance poussiere
+au_chargement th_decors_ev
+entree foyer 1 9 droite
+sortie 0 8 thc_foyer decors
+sortie 0 9 thc_foyer decors
+entree cintres 15 1 bas
+sortie 14 0 thc_cintres decors
+sortie 15 0 thc_cintres decors
+pnj poulie P_HOMME 13 7 bas parler th_poulie
+panneau 18 8 th_foret
+rencontre 21 12 th_marionnettes
+
+== grille
+##############mm##############
+##############mm##mm##########
+########mmZmmmmm##mmmm########
+#######mmmmmmmmmmmmmm#########
+######Zmmmmm*mmmmmmmmm*#m#####
+###mm#mmZmmmmmmmmmmmmmmmmmm###
+###mmmmmmZmZmmmmmmmmmmmmmmmmm#
+###mmmmmmm*mmmmmmmmmWmZmWmWmm#
+mmmmmmmmmmmmmmmmmmZmmmmmmmmmm#
+mmmmmmlmmlmmmmmmmmmmmmmmmmmmm#
+##mmmmmmmmmmmmmmmmmmWmWmWmWmm#
+##mmmmmmmmmmZmmmZ*mmmmmmmmmm*#
+##mlmmlmSmmmmmmmZmmmmmmmmmmmm#
+##mmmmmmmmmmm*mmmmmmmmmmm#####
+##mmmmmmmmmmmmmmmmmmmmm*m#####
+##mlmmlmmm*mmmmZmmmmmm########
+########m#mZmm###mmm##########
+##############################

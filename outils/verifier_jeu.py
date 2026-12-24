@@ -169,6 +169,7 @@ def jouer(depart, but, drapeaux=()):
             if c in ("si", "arreter_si_pas") and nom31(m[1]) not in F: break
             if c == "arreter_si_moins" and sum(f.startswith(m[1]) for f in F) < int(m[2]): break
             if c == "drapeau": F.add(nom31(m[1]))
+            if c == "angel_bloquer": F.add("angel_bloque")      # v0.64
             elif c == "choix": F.add(nom31("choix_" + m[1]))
             elif c == "colonnes_baisser": F.add(nom31("colonnes_" + m[1]))
             elif c == "melodie": F.add(nom31("melodie_" + m[1][:20]))
@@ -266,7 +267,7 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
-        ici, fe_ = set(p0), list(p0)                               # v0.63 : les cases où l'on marche, depuis l'entrée
+        ici, fe_ = set(p0), list(p0) if any(m[0] in ("danse", "roulis", "poursuite") for m in L) else []                               # v0.63 : les cases où l'on marche, depuis l'entrée
         while fe_:
             x, y = fe_.pop()
             for dx, dy in D4:
@@ -275,6 +276,10 @@ def jouer(depart, but, drapeaux=()):
         dn = next((m for m in L if m[0] == "danse"), None)
         if dn and p0 and nom31("danse_" + dn[1]) not in F:        # v0.62 : la rosace et les quatre dalles sont à portée
             if {"+", "1", "2", "3", "4"} <= {g[y][x] for x, y in ici} and 1 < int(dn[3]) <= int(dn[4]) <= 9: F.add(nom31("danse_" + dn[1])); lancer(dn[2])
+        sv = next((m for m in L if m[0] == "poursuite"), None)
+        if sv and p0 and nom31("poursuite_" + sv[1]) not in F:    # v0.64 : la marque est à portée, et la lumière a de la place autour d'elle
+            M_ = {q for q in ici if g[q[1]][q[0]] in "m+"}
+            if sum(g[y][x] == "+" for x, y in ici) == 1 and len(M_) >= 60 and 5 <= int(sv[3]) and int(sv[4]) >= 18: F.add(nom31("poursuite_" + sv[1])); lancer(sv[2])
         rl = next((m for m in L if m[0] == "roulis"), None)
         if rl and p0 and nom31("roulis_" + rl[1]) not in F:       # v0.63 : tous les leviers sont à portée, et la fosse a une solution
             Q_ = {c_: [(x, y) for y in range(len(g)) for x in range(len(g[y])) if g[y][x] == c_] for c_ in "^_()!yxbB"}
@@ -548,5 +553,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, %s%s%s" % ("fet", len(tot) - len(manque), len(tot), "Grand Bal" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("pqt_")}; manque = sorted(tot - c); fin = "pq_fini" in F and "soren_mort" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, %s%s%s" % ("pqt", len(tot) - len(manque), len(tot), "troisième jour" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("thc_")}; manque = sorted(tot - c); fin = "th_fini" in F and "angel_bloque" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, %s%s%s ; %d drapeaux" % ("thc", len(tot) - len(manque), len(tot), "la pièce est finie" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else "", len(F)))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

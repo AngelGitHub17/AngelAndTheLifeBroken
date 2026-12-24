@@ -583,3 +583,10 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - La Grande Cale : gauche, bas, gauche, haut, gauche, bas, gauche, bas
 - **Les ponts supérieurs** : rapporter au steward Plumeau le Carton d'invitation (ouest) et la Clef de l'ascenseur (est).
 - **Le Troisième Jour** : regarder l'échiquier, la couchette et l'étagère ; la porte s'ouvre ensuite.
+
+## Chapitre 6 — Le Théâtre du Ciel (v0.64)
+- **La poursuite** : marcher sur la croix, puis rester dans le carré de lumière. Le trajet change à chaque fois. Si on en sort trop longtemps, il faut revenir sur la croix.
+- **Le nord du Grand Foyer** : rapporter à la directrice Rideau le Manuscrit (ouest) et la Toile de fond (est).
+- **Lampes sœurs : les Dessous** : 2-1, 2-3, 3-2, 3-3, 4-4
+- **L'Infirmerie** : parler à Karia pour ouvrir la porte.
+- **Descendre du Toit** : toucher le chandelier, au nord.

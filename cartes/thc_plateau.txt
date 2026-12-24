@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Plateau : 27. Le Plateau
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Plateau ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Théâtre du Ciel — Le Plateau
+theme theatre
+teinte 98 100 100
+ambiance poussiere
+au_chargement th_plateau_ev
+entree soir 14 16 haut
+sortie 13 17 thc_soir plateau
+sortie 14 17 thc_soir plateau
+entree trou 14 1 bas
+sortie 13 0 thc_trou plateau
+sortie 14 0 thc_trou plateau
+si poursuite_th3 tuile 13 1 m
+si poursuite_th3 tuile 13 2 m
+si poursuite_th3 tuile 14 1 m
+si poursuite_th3 tuile 14 2 m
+poursuite th3 th_poursuite3_ev 26 28
+
+== grille
+#############mm#############
+############################
+############################
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmZmmmmZmmmmmZmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####Gmmmmmmmm+mmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmZmmmmmmmmZmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+####GmmmmmmmmmmmmmmmmmmG####
+#############mm#############
+#############mm#############
+#############mm#############

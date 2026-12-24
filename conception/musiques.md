@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.63)
+# Musiques et bruitages (v0.64)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 61 musiques
+## 64 musiques
+- **Le Théâtre du Ciel** (v0.64) : les trois coups, et tout le monde cherche son chapeau.
+- **La veille** (v0.64) : une lampe, une chaise, et quelqu'un qui ne dort pas.
+- **Cinquième acte** (v0.64) : il commence assis, et il finit debout.
 - **Le Paquebot des Nuages** (v0.63) : un petit orchestre de croisière, jamais pressé d'arriver.
 - **La dérive** (v0.63) : le pont, la nuit.
 - **Soren** (v0.63) : une valse lente, au piano.

@@ -1,0 +1,34 @@
+# Chapitre 6 — La Loge à l'étoile : 18. La Loge à l'étoile
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: La Loge à l'étoile ; 10 ; 13
+# sculptée (outils/sculpter.py)
+lieu: Théâtre du Ciel — La Loge à l'étoile
+theme theatre
+teinte 100 100 92
+ambiance poussiere
+au_chargement th_loge_ev
+entree couloir_nuit 10 1 bas
+sortie 9 0 thc_couloir_nuit loge
+sortie 10 0 thc_couloir_nuit loge
+si source_thsrc tuile 9 1 m
+si source_thsrc tuile 9 2 m
+si source_thsrc tuile 10 1 m
+si source_thsrc tuile 10 2 m
+entree scene 9 9 haut
+source thsrc 12 6 th_thsrc_ev th_angel_lit
+
+== grille
+#########mm#########
+####################
+####################
+#########mm#########
+#####anmmmmmmla#####
+#####mmmmmmmmmm#####
+#####mmm::::Vmm#####
+#####mmm::::mmm#####
+#####mmm::::mmm#####
+#####Wmm::::mS{#####
+#####rmmmmmmmmm#####
+####################
+####################
+####################

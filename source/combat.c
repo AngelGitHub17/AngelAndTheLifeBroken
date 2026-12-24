@@ -323,6 +323,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "bouee_vide", "Bouée percée", 249, 80, 13, 20, 330, 122, COUL(224, 70, 66), COUL(250, 246, 236), M_ONDE | M_ORBE, true },
     { "chaudiere", "La Chaudière creuse", 2248, 93, 24, 18, 2500, 123, COUL(176, 104, 62), COUL(236, 186, 96), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "faux_port", "Le Port qui n'existe pas", 3910, 102, 23, 22, 4400, 124, COUL(52, 74, 124), COUL(255, 220, 130), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // v0.64 : le Vide, en costume de scène
+    { "marionnette", "Marionnette sans fils", 250, 81, 13, 26, 340, 125, COUL(222, 176, 130), COUL(200, 60, 80), M_RUEE | M_PIQUE, true },
+    { "projecteur", "Projecteur aveugle", 254, 81, 13, 20, 340, 126, COUL(70, 76, 100), COUL(255, 236, 160), M_ORBE | M_ONDE, true },
+    { "costume_creux", "Costume sans personne", 248, 81, 13, 24, 340, 127, COUL(120, 60, 130), COUL(240, 196, 90), M_RUEE | M_ONDE, true },
+    { "decor_mord", "Le Décor qui mord", 2296, 95, 25, 18, 2600, 128, COUL(214, 176, 130), COUL(196, 92, 70), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "rideau_rien", "Le Rideau qui ne tombe pas", 3994, 104, 23, 22, 4600, 129, COUL(180, 34, 52), COUL(240, 196, 90), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -660,6 +666,12 @@ static const Groupe GROUPES[] = {
     { "pq_mix", { "mouette", "bouee_vide", "valise" }, false },
     { "pq_chaudiere", { "valise", "chaudiere", "valise" }, true },
     { "pq_port", { "mouette", "faux_port", "bouee_vide" }, true },
+    { "th_marionnettes", { "marionnette", "marionnette", NULL }, false },      // v0.64
+    { "th_projecteurs", { "projecteur", "marionnette", NULL }, false },
+    { "th_costumes", { "costume_creux", "costume_creux", NULL }, false },
+    { "th_mix", { "marionnette", "costume_creux", "projecteur" }, false },
+    { "th_decor", { "marionnette", "decor_mord", "marionnette" }, true },
+    { "th_rideau", { "projecteur", "rideau_rien", "costume_creux" }, true },
     { "fg_nuit", { "eteignoir_ombre", "nuit_vivante", "eteignoir_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
@@ -702,6 +714,7 @@ static const ObjetCombat OBJETS[] = {
     { "Sandwich de la Buvette", 500, 92, false, false },    // v0.61 : le Grand Tribunal
     { "Dragées de fête", 520, 96, false, false },    // v0.62 : le Pays des Mille Fêtes
     { "Caramels au beurre salé", 540, 100, false, false },    // v0.63 : le Paquebot des Nuages
+    { "Chocolats glacés", 560, 104, false, false },    // v0.64 : le Théâtre du Ciel
     { "Chocolat des veilleurs", 470, 84, false, false },    // v0.59 : la Montagne des Lampes
     { "Soupe de la cantine", 450, 80, false, false },       // v0.58 : l'École de Magie
     { "Lait chaud au miel", 430, 76, false, false },        // v0.57 : la Maison des Songes
@@ -1112,7 +1125,7 @@ static int hauteur_vol(const Ennemi *e)
     int f = e->t->forme;
     return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 || f == 44 || f == 46 || f == 50 || f == 54 || f == 59 || f == 60 || f == 65 || f == 72 || f == 75 || f == 80 || f == 87 || f == 96 || f == 110 || f == 117 || f == 121 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43 || f == 47 || f == 48 || f == 52 || f == 53 || f == 57 || f == 58 || f == 62 || f == 63 || f == 67 || f == 68 || f == 69 || f == 73 || f == 74 || f == 78 || f == 79 || f == 83 || f == 84 || f == 88 || f == 89 || f == 94 || f == 95 || f == 99 || f == 100 || f == 104 || f == 105 || (f >= 111 && f <= 114) || f == 118 || f == 119 || f == 123 || f == 124; }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43 || f == 47 || f == 48 || f == 52 || f == 53 || f == 57 || f == 58 || f == 62 || f == 63 || f == 67 || f == 68 || f == 69 || f == 73 || f == 74 || f == 78 || f == 79 || f == 83 || f == 84 || f == 88 || f == 89 || f == 94 || f == 95 || f == 99 || f == 100 || f == 104 || f == 105 || (f >= 111 && f <= 114) || f == 118 || f == 119 || f == 123 || f == 124 || f == 128 || f == 129; }
 static bool est_nox(const Ennemi *e) { return e->t->forme == 113 || e->t->forme == 114; }      // v0.61
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
@@ -1667,6 +1680,65 @@ static void dessiner_un_ennemi(Surface *s, int i)
         e_disque(s, x - 20, y - 6, 27, g + 7, no); for (int k = 0; k < 9; k++) { int X = x - 43 + k * 6, d = (k - 4) * (k - 4) / 3; e_rect(s, X, y - 12 - g + d, 3, 7 + (k & 1) * 3, bl); e_rect(s, X + 2, y - 3 + g - d - (k & 1) * 3, 3, 6 + (k & 1) * 3, bl); }
         e_disque(s, x - 20, y - 5, 9, g / 2, bl);                                                                                                                       // au fond, c'est blanc
         e_disque(s, x + 12, y - 28, 8, 8, bl); e_disque(s, x + 9, y - 28, 3, 5, no); for (int k = 0; k < 14; k++) e_rect(s, x + 14 + k, y - 14 + k / 2, 2, 14 - k / 2, fo);
+        break;
+    }
+    case 125: { // v0.64 : une marionnette ; quelqu'un a coupé les fils, et elle bouge quand même
+        int o = (sinLerp((horloge * 280 + i * 7000) & 32767) * 5) >> 12, a = (sinLerp((horloge * 420 + i * 9000) & 32767) * 7) >> 12; u16 bo = COUL(170, 122, 84), no = COUL(40, 26, 40), bl = COUL(252, 248, 240);
+        for (int q = -1; q <= 1; q += 2) for (int k = 0; k < 9 + q * 2; k++) e_rect(s, x + q * 14 + (k * q) / 4, y - 46 - k + o, 1, 1, bl);                            // des bouts de ficelle
+        for (int q = -1; q <= 1; q += 2) { int l = q * a; e_rect(s, x + q * 5 - 2, y + 6, 4, 9, bo); e_disque(s, x + q * 5, y + 15, 3, 3, c1); e_rect(s, x + q * 5 - 2 + l / 4, y + 16, 4, 8, bo); e_rect(s, x + q * 5 - 4 + l / 4, y + 23, 9, 4, no); }
+        e_rect(s, x - 11, y - 17 + o / 2, 22, 25, c2); e_rect(s, x - 11, y - 17 + o / 2, 22, 4, COUL(250, 220, 120)); for (int k = 0; k < 3; k++) e_disque(s, x, y - 9 + k * 6 + o / 2, 2, 2, COUL(250, 220, 120));
+        for (int q = -1; q <= 1; q += 2) { int Y = y - 14 + o / 2; e_disque(s, x + q * 14, Y, 4, 4, c1); e_rect(s, x + q * 16 - 2, Y + 2, 4, 9, bo); e_disque(s, x + q * 17, Y + 12, 3, 3, c1); e_rect(s, x + q * (18 + (q > 0 ? a : -a) / 3) - 2, Y + (a * q > 0 ? 1 : 13), 4, 10, bo); }
+        e_disque(s, x, y - 30 + o, 14, 14, c1); e_rect(s, x - 14, y - 43 + o, 28, 7, no); e_disque(s, x, y - 44 + o, 13, 5, no);
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + q * 6, y - 31 + o, 4, 4, bl); e_disque(s, x + q * 6 + a / 4, y - 31 + o, 2, 2, no); e_disque(s, x + q * 9, y - 25 + o, 2, 2, COUL(240, 120, 120)); e_rect(s, x + q * 5, y - 24 + o, 1, 9, no); }
+        e_rect(s, x - 4, y - 23 + o, 9, 6 + (o > 0 ? 2 : 0), no); e_rect(s, x - 3, y - 23 + o, 7, 2, bl); e_disque(s, x, y - 28 + o, 2, 2, COUL(230, 70, 70));
+        break;
+    }
+    case 126: { // un projecteur : il éclaire tout le monde, et il ne voit personne
+        int a = (sinLerp((horloge * 170 + i * 8000) & 32767) * 6) >> 12; u16 me = COUL(112, 120, 148), no = COUL(26, 28, 42);
+        for (int k = 0; k < 40; k++) if ((k + horloge / 3) % 3) { int h = 8 + k * 2 / 3; e_rect(s, x - 26 - k, y - 20 + a + k / 5 - h / 2, 1, h, k % 2 ? c2 : COUL(240, 210, 120)); }     // le faisceau
+        for (int q = -1; q <= 1; q++) for (int k = 0; k < 28; k++) e_rect(s, x + 2 + q * k / 2 - 1, y - 6 + k, 3, 1, me); e_rect(s, x - 14, y + 21, 33, 3, no);
+        e_rect(s, x - 13, y - 36 + a, 34, 30, c1); e_rect(s, x - 13, y - 36 + a, 34, 4, me); for (int k = 0; k < 4; k++) e_rect(s, x + 4 + k * 4, y - 28 + a, 2, 15, no); e_rect(s, x + 19, y - 30 + a, 5, 18, me);
+        e_disque(s, x - 14, y - 21 + a, 9, 17, me); e_disque(s, x - 16, y - 21 + a, 8, 15, c2); e_disque(s, x - 17, y - 21 + a, 5, 10, COUL(255, 255, 240)); e_rect(s, x - 21, y - 26 + a, 9, 2, no); e_rect(s, x - 21, y - 17 + a, 9, 2, no);      // l'œil barré
+        e_rect(s, x - 22, y - 40 + a, 12, 5, no); e_rect(s, x - 22, y - 5 + a, 12, 4, no);
+        break;
+    }
+    case 127: { // un costume : dedans, il n'y a personne ; il salue quand même
+        int o = (sinLerp((horloge * 210 + i * 6000) & 32767) * 4) >> 12; u16 so = COUL(78, 36, 92), bl = COUL(250, 246, 240), no = COUL(26, 20, 36);
+        for (int j = 0; j < 46; j++) { int w = 13 + j * 14 / 46 + ((sinLerp((j * 900 + horloge * 260) & 32767) * 2) >> 12); e_rect(s, x - w, y - 24 + o + j, 2 * w, 1, j > 43 ? c2 : c1); e_rect(s, x - w + 3, y - 24 + o + j, 3, 1, so); e_rect(s, x + w - 6, y - 24 + o + j, 3, 1, so); }
+        e_rect(s, x - 2, y - 22 + o, 4, 40, c2); for (int k = 0; k < 4; k++) e_disque(s, x, y - 16 + k * 10 + o, 2, 2, bl);
+        for (int q = -1; q <= 1; q += 2) { for (int k = 0; k < 20; k++) e_disque(s, x + q * (13 + k), y - 19 + o + (q > 0 ? k / 2 : -k / 2 + o), 5, 5, k > 16 ? bl : c1); e_disque(s, x + q * 35, y - 18 + o + (q > 0 ? 11 : -11 + o), 4, 4, bl); }
+        e_disque(s, x, y - 25 + o, 13, 5, bl); e_disque(s, x, y - 25 + o, 9, 3, no);                                                                                  // la collerette, et rien
+        { int Y = y - 48 + 2 * o; e_disque(s, x, Y + 5, 25, 5, no); e_rect(s, x - 12, Y - 10, 24, 15, no); e_rect(s, x - 12, Y + 1, 24, 3, c2); for (int k = 0; k < 14; k++) e_disque(s, x + 10 + k, Y - 6 - ((sinLerp((k * 1100) & 32767) * 9) >> 12), 3, 3, COUL(240, 90, 110)); }
+        for (int q = -1; q <= 1; q += 2) e_disque(s, x + q * 5, y - 35 + o, 3, 4, bl);                                                                               // deux yeux, dans le vide
+        break;
+    }
+    case 128: { // le décor qui mord : une ville peinte, avec des fenêtres, avec des dents
+        x -= 16; int g = 9 + ((sinLerp((horloge * 240) & 32767) * 6) >> 12), p = (sinLerp((horloge * 150) & 32767) * 3) >> 12; u16 bo = COUL(132, 92, 62), ci = COUL(150, 200, 230), no = COUL(34, 20, 32), bl = COUL(252, 248, 238), jo = COUL(255, 222, 120);
+        for (int q = -1; q <= 1; q += 2) { for (int k = 0; k < 44; k++) e_rect(s, x + q * (44 + k / 5), y - 20 + k, 4, 1, bo); e_rect(s, x + q * 54 - 7, y + 22, 14, 4, bo); }
+        e_rect(s, x - 52, y - 88 + p, 104, 78, bo); e_rect(s, x - 48, y - 84 + p, 96, 72, ci); e_disque(s, x + 30, y - 70 + p, 8, 8, bl); e_disque(s, x + 34, y - 72 + p, 7, 7, ci);
+        static const s8 MA[6][3] = { { -46, 17, 34 }, { -31, 14, 48 }, { -18, 16, 38 }, { -1, 15, 54 }, { 15, 16, 36 }, { 32, 14, 44 } }; static const u16 MC[6] = { COUL(214, 140, 110), COUL(236, 206, 150), COUL(170, 120, 150), COUL(226, 170, 120), COUL(150, 170, 140), COUL(210, 120, 100) };
+        for (int k = 0; k < 6; k++) { int X = x + MA[k][0], w = MA[k][1], h = MA[k][2], Y = y - 12 - h + p; e_rect(s, X, Y, w, h, MC[k]); for (int j = 0; j < 9; j++) e_rect(s, X - 1 + j * w / 18, Y - j, w + 2 - 2 * (j * w / 18), 1, c2); for (int j = 0; j < h / 13 - 1; j++) for (int u = 0; u < 2; u++) e_rect(s, X + 2 + u * 7, Y + 5 + j * 11, 4, 6, (k * 3 + j + u + horloge / 30) % 5 ? jo : no); }
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + q * 22, y - 52 + p, 11, 10, bl); e_disque(s, x + q * 22 - 3, y - 50 + p, 4, 5, no); for (int k = 0; k < 16; k++) e_rect(s, x + q * (12 + k), y - 66 + p + k / 3, 2, 3, no); }
+        e_rect(s, x - 40, y - 22 - g + p, 80, 14 + 2 * g, no); for (int k = 0; k < 11; k++) for (int j = 0; j < 9; j++) { int w = 7 - j * 7 / 9; e_rect(s, x - 36 + k * 7 - w / 2, y - 22 - g + j + p, w + 1, 1, bl); e_rect(s, x - 33 + k * 7 - w / 2, y - 9 + g - j + p, w + 1, 1, bl); }
+        e_rect(s, x - 52, y - 90 + p, 104, 4, COUL(170, 126, 86)); for (int q = -1; q <= 1; q += 2) for (int k = 0; k < 16; k++) e_rect(s, x + q * 40, y - 106 + k + p, 1, 1, bl);
+        break;
+    }
+    case 129: { // le rideau qui ne tombe pas : deux masques, l'un rit, l'autre pleure, et c'est la même bouche
+        x -= 18; int p = (sinLerp((horloge * 130) & 32767) * 4) >> 12; u16 ro = c1, rs = COUL(120, 18, 38), rc = COUL(224, 70, 84), or_ = c2, no = COUL(20, 12, 24), bl = COUL(250, 246, 238);
+        e_rect(s, x - 58, y - 100, 118, 5, COUL(130, 90, 50)); for (int q = -1; q <= 1; q += 2) e_disque(s, x + q * 59, y - 98, 5, 5, or_);
+        for (int k = 0; k < 57; k++) {                                                                                                                                // les plis
+            int X = x - 57 + k * 2, on = (sinLerp((k * 2300 + horloge * 240) & 32767) * 3) >> 12, b = y + 18 + ((sinLerp((k * 1150 + horloge * 300) & 32767) * 5) >> 12), v = k % 8; u16 c = v < 2 ? rs : v == 4 ? rc : ro;
+            int d = abs(k - 28), ou = d < 11 ? 20 - d * d / 7 + p : 0;                                                                                                // la bouche, au milieu
+            e_rect(s, X + on / 2, y - 95, 2, 65 - (ou > 0 ? ou / 2 : 0), c); if (ou > 0) { e_rect(s, X, y - 30 - ou / 2, 2, ou + 8, no); if (k % 3 == 0) { e_rect(s, X, y - 30 - ou / 2, 2, 5, bl); e_rect(s, X, y - 27 + ou / 2, 2, 5, bl); } }
+            e_rect(s, X + on, y - 30 + (ou > 0 ? ou / 2 + 7 : 0), 2, b - y + 30 - (ou > 0 ? ou / 2 + 7 : 0), c); e_rect(s, X + on, b - 3, 2, 5, or_);
+        }
+        for (int k = 0; k < 6; k++) for (int j = -9; j <= 9; j++) e_rect(s, x - 48 + k * 19 + j, y - 95 + 8 - j * j / 11, 1, 4, or_);
+        for (int q = -1; q <= 1; q += 2) {                                                                                                                            // les masques
+            int X = x + q * 27, Y = y - 66 + q * p; u16 m = q < 0 ? bl : COUL(206, 214, 236); e_disque(s, X, Y, 16, 18, or_); e_disque(s, X, Y, 14, 16, m);
+            for (int e = -1; e <= 1; e += 2) { e_disque(s, X + e * 6, Y - 4, 4, 3, no); e_rect(s, X + e * 6 - 1, Y - 5, 2, 2, COUL(255, 80, 80)); } for (int j = -7; j <= 7; j++) e_rect(s, X + j, Y + 7 - q * (6 - j * j / 8) / 2 * -1, 1, 3, no);
+            if (q > 0) for (int k = 0; k < 3; k++) e_disque(s, X - 6, Y + 1 + (k * 7 + horloge / 4) % 20, 2, 3, COUL(90, 150, 230));
+        }
+        for (int q = -1; q <= 1; q += 2) for (int k = 0; k < 18; k++) e_rect(s, x + q * (58 + k / 3), y - 40 + k * 2 + q * p, 4, 3, or_);                              // les embrasses
         break;
     }
     case 106: { // v0.61 : un dossier qui n'a pas mangé depuis l'affaire de la Limace

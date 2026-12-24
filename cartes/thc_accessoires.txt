@@ -1,0 +1,38 @@
+# Chapitre 6 — Les Accessoires : 12. Les Accessoires
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Les Accessoires ; 14 ; 17
+# sculptée (outils/sculpter.py) : (forme gardée) ; étoile, quinconce
+lieu: Théâtre du Ciel — Les Accessoires
+theme theatre
+teinte 100 93 100
+ambiance poussiere
+au_chargement th_accessoires_ev
+entree costumes 14 16 haut
+sortie 13 17 thc_costumes accessoires
+sortie 14 17 thc_costumes accessoires
+entree reserve 14 1 bas
+sortie 13 0 thc_reserve accessoires
+sortie 14 0 thc_reserve accessoires
+pnj babiole P_HOMME 12 7 bas parler th_babiole
+panneau 17 8 th_pommes
+rencontre 20 11 th_mix
+
+== grille
+#############mm#############
+#############mm#############
+#############mm#############
+####mmrmmrmmmmmmmmmm########
+###amrmamrmmlmmmmlmmm}}#####
+###mmmmmmmmmmmmmmmm}}mrm####
+###rramrmmmmmmmmmmmmmmmmmm##
+####mmmmmlmmmmGmmmmmmmmmmmr#
+####mrmammmmmmmmm}mm}mmmmmA#
+####rmmmmmmmmmmmmmmmmmmmmmm#
+####lmmmmmmlmmmmlmmmmmmmmmm#
+####mmmm}mmmmmmmmmmmmmmmmmm#
+####}mm}mmmmmmrmmmmmmmmm####
+#####mm}mmmmmmmm}mmmm#######
+######mmmm}mmmmmm}mm########
+########mmmmmmmmmmm#########
+##########mmmmmmm}##########
+#############mm#############

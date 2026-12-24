@@ -1,0 +1,36 @@
+# Chapitre 6 — La Réserve : 13. La Réserve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: La Réserve ; 15 ; 19
+# sculptée (outils/sculpter.py) : chapelles ; alignements, portique
+lieu: Théâtre du Ciel — La Réserve
+theme theatre
+teinte 100 100 93
+ambiance poussiere
+au_chargement th_reserve_ev
+entree accessoires 15 18 haut
+sortie 14 19 thc_accessoires reserve
+sortie 15 19 thc_accessoires reserve
+si_pas th_toile rencontre 14 8 th_decor th_apres_decor
+coffre th_c_reserve 8 13 th_coffre Chocolats glacés
+
+== grille
+##############################
+#mmmrmAmmmmmmmmmmmmmlmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmm##mmmmml#
+#rmmWmWmWmWmW#mmmmmmmZmmmmmmm#
+#mmmmmmmmmmmmmZmlmmZmmmmmmmAm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmZmmmWmWmWmmmmmZmmmZmmmmm##
+#mmmmZmmmmmmmmmmmmmmmmmmmmmZm#
+#mmrmmmmmmlmmmmmmmmmAmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmZmmmm#
+#AmmmmmmmmmmZmmmmmmmmmmmmmmmm#
+#AmmmmZmmmWmmmWmmmmmmmmZmmmmm#
+#Am#ZmmmmmmmZmmmmmmmmmmmmmmmm#
+#####mmmcmmmmmmmmmmmSmm#######
+#####mmmmmlmmmlmmmmmmmm#######
+#####mmmmmmmmmmmmmmmmmm#######
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmm##mmmmmmmmrmmmmmm#
+##############mm##############

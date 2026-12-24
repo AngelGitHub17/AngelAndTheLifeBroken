@@ -1,0 +1,42 @@
+# Chapitre 6 — La Salle : 29. La Salle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: La Salle ; 16 ; 21
+# sculptée (outils/sculpter.py) : losange ; spirale, haies
+lieu: Théâtre du Ciel — La Salle
+theme theatre
+teinte 96 100 93
+ambiance poussiere
+au_chargement th_salle_ev
+entree perron 16 1 bas
+sortie 15 0 thc_perron salle
+sortie 16 0 thc_perron salle
+entree trou 15 18 haut
+panneau 12 9 th_programme
+pnj rappel_a P_ENFANT 11 12 droite parler th_a_rappel
+pnj murmure_a P_ANCIEN 15 6 bas parler th_a_murmure
+pnj rideau_a P_HABITANTE 20 8 gauche parler th_a_rideau
+pnj tirade_a P_HABITANTE 20 13 gauche parler th_a_tirade
+
+== grille
+###############mm###############
+#mmmmllmrmmmm##mm##mmmmmmmmmmmm#
+#lmmmmmmrmmmm##mm##mmmmmmmmmmmm#
+#mmm########mmmmmmmml#######mmm#
+#mmm#######mmmmmAmlmm#######mmm#
+#mmm######Ammmmmmmmmlm######mmm#
+#mmm####ammmmmmmmmmmmmmm####mmm#
+#mmm###mmmmmlmmmmmmmmmmmm###mmm#
+#mmmmmlamammmmmmmmmmmmmmmmmmmmm#
+#mmammmmmmmmWmmmmmammmaaaaaaamm#
+#mmmmammmmammmmmmmmmmmmmmmmmmmm#
+#mmmmmammmmmmamllmaaaaaaaammamm#
+#mmmammmmammmmmmmmmmmmmmmmmmmmm#
+#mmmmmlmmmmmmmmmmmammmaaaaaaamm#
+#mmA###mmmmmmmmmmmmmmmmmm###mmm#
+#mmm####rmammmmmmmaaamSm####amm#
+#mmm######mmmmmmmmmmmmmm####mmm#
+#mmm#######mmmmmmmmmm#######mmm#
+#mmm########mmmmmmmmm#######mmr#
+#mmrmmmlmmmmmmmmmmmmmmmmmlmmmmA#
+#mmmlmmAmmmmmmmmmmmmmmmllmmmlmm#
+################################

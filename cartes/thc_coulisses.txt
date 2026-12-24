@@ -1,0 +1,38 @@
+# Chapitre 6 — Les Coulisses : 15. Les Coulisses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Les Coulisses ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; double cercle, éboulis
+lieu: Théâtre du Ciel — Les Coulisses
+theme theatre
+teinte 99 98 100
+ambiance poussiere
+au_chargement th_coulisses_ev
+entree marches 14 16 haut
+sortie 13 17 thc_marches coulisses
+sortie 14 17 thc_marches coulisses
+entree generale 14 1 bas
+sortie 13 0 thc_generale coulisses
+sortie 14 0 thc_generale coulisses
+pnj karia_c P_KARIA 11 7 droite parler th_c_karia
+pnj angel_c P_ANGEL_DEMON 17 8 gauche parler th_c_angel
+panneau 10 11 th_c_marque
+
+== grille
+#############mm#############
+########mm#*mmm##mmm########
+########mmmmmmmmmmmm########
+########mmmmmmmmmmmm########
+########mmmmmmmmmmmm########
+#####mm#mmmmmmmmrmrm########
+####m*m#mmmmmmAmrmmm########
+####mmmmmammmmAmmmmm########
+#mmmmAmmammmmmmAmmmmrmmmmmm#
+#mmAmAmammlmmamAmmmrmmrmmmm#
+#####AmmammmammAmmmmm#######
+########am<mmmAmmmmmm#######
+########mmmmmAAmmmmSm#######
+####mm##AAAAAmmmmmmmm#######
+####*mmmmmmmmmmmmmmm########
+#####mmmmmmmmmm##mmm########
+#####mmmmmm##mm##Amm########
+#############mm#############

@@ -1,0 +1,429 @@
+# Chapitre 6, monde 3 : le Théâtre du Ciel (30 cartes)
+# De DidiKaria (24/12/2026) : le Théâtre ; Angel s'effondre sur scène ; Élina essaie de le soigner ; les autres l'apprennent peu à peu, jusqu'au monde 4 ;
+#   Angel n'a plus assez d'énergie pour repasser de sa forme féminine à sa forme masculine (validés). Il reste « il » : une seule personne, deux formes.
+# De ses fiches : magie de soin d'Élina, magie du Sang de Karia, Elior costumier, Noam et les ombres, Kaël et ses carnets.
+# PROPOSITION : le théâtre, la troupe, la pièce, l'ordre dans lequel chacun comprend, les combats et toutes les paroles.
+
+== titre_thc
+Le Théâtre du Ciel
+
+# =====================================================================================================================
+# I. LES TROIS COUPS
+# =====================================================================================================================
+== th_arrivee
+[] La route monte dans les nuages. Au bout, il y a un théâtre, tout seul, posé sur le ciel comme une couronne sur un coussin.
+[] Des colonnes blanches, un dôme d'or, et une rangée de lumières au-dessus de la porte. Une sur trois est éteinte.
+== th_arrivee_2
+[Élina] « Ce soir, et tous les soirs. »
+[Léo] Soren aurait dit que c'est trop haut.
+[Kaël] Il aurait dit qu'il avait vu plus haut.
+[] C'est la première fois que quelqu'un dit son nom depuis Port-Dimanche. Ça fait mal. Ça fait un peu de bien, aussi.
+[Angel] À l'école, j'avais collé la photo de ce théâtre dans mon casier. Je voulais jouer un roi. N'importe lequel. Même un très court.
+== th_affiche
+[] « CE SOIR : » Le titre a coulé. En dessous, il reste une couronne dessinée, et la mer, au loin.
+== th_retour
+[] La route qui redescend vers Port-Dimanche. D'ici, on voit encore les quatre cheminées du paquebot.
+== th_parvis
+[] Le parvis. Des gens font la queue, en habit de soirée. Ils ont tous le même billet à la main, et il est tout blanc.
+== th_entracte
+[Monsieur Entracte] Caramels, bonbons, chocolats glacés ! C'est l'entracte ! C'est toujours l'entracte. Ça fait six semaines que c'est l'entracte.
+== th_rappel
+[Petite Rappel] Moi, je crie « ENCORE ! » à la fin. C'est mon métier. Mais il n'y a plus de fin. Alors je m'entraîne tout bas. Encore.
+== th_guichet
+[] Le guichet. Un écriteau : « Complet. » Un deuxième, plus petit : « Hélas. »
+== th_foyer
+[] Le Grand Foyer. Du velours, des miroirs, un escalier de marbre. Des acteurs en costume marchent de long en large. Ils remuent les lèvres. Aucun son ne sort.
+== th_rideau
+[Directrice Rideau] Vous venez pour la pièce ? Mes pauvres amis. Il n'y a plus de pièce.
+[Directrice Rideau] D'abord, c'est la dernière page qui a disparu. Puis les dernières répliques. Puis nos dernières répliques sont montées dans le texte, comme l'humidité. Mes acteurs connaissent le début de tout, et la fin de rien.
+[Kaël] Il y a un trou. Où est-il ?
+[Directrice Rideau] Mais… là où il a toujours été. Sous la scène. Le trou du souffleur.
+[] Un silence.
+[Léo] Le trou du… Ça s'appelle COMME ÇA ?!
+[Directrice Rideau] C'est une petite niche, au ras des planches. Monsieur Murmure s'y assoit, et il souffle leur texte aux acteurs. Un soir, il n'a plus rien soufflé. J'ai regardé. Il n'y avait plus de niche. Il n'y avait plus de fond.
+[Angel] Un trou, ça se remplit. Et un théâtre, ça se remplit avec une pièce. Une vraie, jusqu'au bout.
+[Directrice Rideau] Mes acteurs n'y arriveront pas.
+[Angel] Alors ce sera nous.
+[] Il a dit ça en souriant jusqu'aux oreilles. Il est très pâle. C'est l'éclairage, sans doute.
+[Directrice Rideau] Il vous faut un texte, au grenier, côté loges. Et une toile de fond, à la réserve, côté ateliers. Et beaucoup, beaucoup de courage.
+== th_rideau_rappel
+[Directrice Rideau] Le texte, au grenier, à l'ouest. La toile de fond, à la réserve, à l'est. Moi, je vais essayer de me rappeler comment on lève un rideau.
+== th_rideau_ok
+[Directrice Rideau] Un texte. Une toile. Huit fous. On a déjà joué avec moins que ça.
+[] Elle frappe le sol avec un gros bâton. Une fois. Deux fois. Trois fois. Au nord, la porte des coulisses s'ouvre.
+== th_miroir
+[] Un grand miroir. Ils s'y voient tous les huit. Léo se décale d'un pas, sans y penser, pour laisser une place.
+== th_loges
+[] Le couloir des loges. Sur chaque porte, une étoile et un nom. Les noms commencent bien, et ils s'arrêtent au milieu.
+== th_tirade
+[Comédienne Tirade] « Ô toi qui, par-delà les flots, m'attends encore, sache que jamais je ne… » Jamais je ne QUOI ? Je suis restée le bras en l'air pendant deux jours !
+== th_etoile
+[] Une porte sans nom. Il y a juste l'étoile. Angel la regarde un peu plus longtemps que les autres.
+== th_troupe
+[] La loge de la troupe. Des perruques, des fards, et des acteurs qui se démaquillent d'un rôle qu'ils n'ont pas fini.
+== th_grandiloque
+[Grandiloque] J'ai joué quarante rois ! Quarante ! Ils mouraient TOUS au cinquième acte ! Et maintenant, ils ne meurent plus. Ils restent là, debout, et ils ont l'air très embêtés.
+== th_perruque
+[] Une perruque de roi, avec la couronne cousue dessus. Elle est plus lourde qu'elle n'en a l'air.
+== th_poursuite_1
+[] La salle de répétition. Il y fait noir. Un seul projecteur est allumé, et il a l'air de chercher quelqu'un.
+[Machiniste Poulie] C'est une « poursuite » ! La lumière bouge, et l'acteur reste DEDANS ! Si vous en sortez, plus personne ne vous voit, et il faut tout recommencer !
+[] (Va sur la marque, au milieu. Le projecteur se met à bouger. Reste dans la lumière jusqu'au bout.)
+== th_poursuite_ok_1
+[] Le projecteur s'arrête, satisfait. Quelque part dans le noir, quelqu'un applaudit. Une seule paire de mains, qui n'est pas là.
+[Karia] J'ai plaidé dans des salles moins exigeantes.
+== th_paradis
+[] Tout en haut de la salle, il y a une dernière rangée de bancs, juste sous le plafond peint. C'est la moins chère. On l'appelle le Paradis.
+== th_banc
+[] Un banc de bois. Des générations d'amoureux y ont gravé leurs noms. Un seul nom est tout seul. Il a l'air très content quand même.
+== th_thom_fini
+[] L'ombre est assise au premier rang du Paradis. Elle a gardé une place à côté d'elle, pour une autre ombre.
+== th_thom_ok
+[] Une ombre bloque l'escalier du grenier. C'est une spectatrice. Elle a un billet, elle attend la fin, et elle refuse de partir avant.
+[Noam] Elle a raison. Moi non plus, je n'aime pas partir avant la fin.
+[] Il s'assoit à côté d'elle. Il lui promet quelque chose, tout bas. L'ombre se pousse un peu, et elle laisse passer.
+== th_grenier
+[] Le grenier aux pièces. Des montagnes de textes, noués avec des ficelles. On en ouvre un : la dernière page est blanche. On en ouvre dix. Dix pages blanches.
+== th_texte
+[] Kaël a trouvé celui de l'affiche. « Le Roi qui voulait voir la mer. »
+[Kaël] « Il était une fois un roi, au milieu des terres, qui n'avait jamais vu la mer. Alors il s'est mis en route. » Il y a quatre actes. Le cinquième est blanc.
+[Élina] Combien de rôles ?
+[Kaël] Neuf.
+[] Personne n'a compté. Tout le monde a compté.
+[Kaël] « Le Rival du roi. Il se dispute avec tout le monde, et il porte les bagages. »
+[Noam] …On lui garde sa place.
+[Angel] Oui. On ne joue pas son rôle. On le garde.
+[] (Vous obtenez le Manuscrit.)
+== th_pages
+[] Des pages blanches, bien rangées. Quelqu'un a écrit au crayon, sur la première : « Pardon. J'ai cherché. M. »
+
+# =====================================================================================================================
+# II. LES ATELIERS
+# =====================================================================================================================
+== th_decors
+[] L'atelier des décors. Une forêt attend contre un mur. Un château sèche. Une tempête est rangée dans un tiroir.
+== th_poulie
+[Machiniste Poulie] Tout tient avec des cordes et de la mauvaise foi. Si quelqu'un vous demande si c'est solide, dites OUI, et marchez vite.
+== th_foret
+[] Une forêt en carton. Quelqu'un a peint un écureuil, tout en haut, où personne ne le verra jamais.
+== th_cintres
+[] Les cintres. C'est comme ça qu'on appelle les passerelles, tout là-haut, au-dessus de la scène. On marche sur des planches étroites, entre la lune et une douzaine de nuages pliés.
+[] Angel est resté en bas. Il a dit que quelqu'un devait garder les sacs.
+== th_lune
+[] La lune. Elle est en tôle. Il y a une bosse, là où elle est tombée sur un ténor.
+== th_theg_fini
+[] La barrière d'Elior est restée sous le décor. On dirait une vitre.
+== th_theg_ok
+[] Une corde claque. Un château de quatre cents kilos descend beaucoup trop vite.
+[Elior] Ne courez pas.
+[] Il lève un bras. Le château s'arrête à un mètre du sol, sur une barrière fine comme du verre, et il s'y pose sans une éraflure.
+[Machiniste Poulie] Vous… vous cherchez du travail ?
+[Elior] J'en ai déjà un. Je couds.
+== th_costumes
+[] L'atelier des costumes. Elior y est entré à neuf heures. Il en est ressorti à midi, avec huit costumes, des épingles plein la bouche, et l'air heureux. Il avait oublié d'être triste pendant trois heures, et il s'en est voulu.
+== th_paillette
+[Habilleuse Paillette] Le costume du roi est taillé pour un homme d'un mètre quatre-vingt-quinze. Votre ami est entré dedans du premier coup. On aurait dit qu'il l'attendait !
+== th_neuvieme
+[] Un neuvième cintre. Elior l'a laissé vide. Il a quand même repassé la housse.
+== th_accessoires
+[] Les accessoires. Des rayons entiers de choses fausses. Une pancarte prévient : « Ne pas manger les pommes. Ne pas boire les poisons. Ne pas croire les lettres. »
+== th_pommes
+[] Une corbeille de pommes en cire. Il y a une trace de dents dans l'une d'elles. Léo regarde ailleurs.
+== th_babiole
+[Babiole] Épées en bois, couronnes en carton, trésor en chocolat. Tout est faux, ici ! C'est très reposant.
+== th_reserve
+[] La réserve. Cent toiles de fond, enroulées debout, comme une foule qui attend dans le noir.
+[] L'une d'elles se déroule toute seule. Il y a une ville peinte dessus. Avec des fenêtres. Avec des dents.
+== th_decor_vaincu
+[] La toile se rembobine en claquant. Derrière, il y en a une autre, toute simple : du sable, du ciel, et une grande ligne bleue.
+[Léo] C'est la mer.
+[Angel] Elle est très bien peinte.
+[] Il pose la main sur la toile, là où c'est bleu. Il la laisse un moment.
+[] (Vous obtenez la Toile de fond.)
+
+# =====================================================================================================================
+# III. LA PREMIÈRE
+# =====================================================================================================================
+== th_marches
+[] Le Grand Escalier. Quatre-vingt-dix-neuf marches. Angel en monte trente, et il s'arrête pour admirer un vase.
+[Chaos] C'est un vase, Angel.
+[Angel] C'est un TRÈS beau vase.
+== th_vase
+[] Un vase. Il est tout à fait ordinaire.
+== th_coulisses
+[] Les coulisses. Il y fait sombre, il y fait chaud, et tout le monde a mal au ventre. Il paraît que c'est normal. Il paraît même que c'est bon signe.
+[Chaos] J'ai UNE réplique. UNE SEULE. C'est « Sire, le pont est cassé ». Je l'ai oubliée quatorze fois.
+== th_c_karia
+[Karia] Je joue le Conseiller. Trois pages. J'ai négocié : au départ, il y en avait neuf.
+== th_c_angel
+[] Angel fait les cent pas, dans son costume de roi. Il s'appuie sur le mur en passant. Puis sur la malle. Puis sur le mur.
+[Angel] Le trac ! C'est merveilleux ! Je n'avais pas eu le trac depuis l'école !
+== th_c_marque
+[] Une croix de craie, par terre. « LE RIVAL ». Personne ne marche dessus.
+== th_generale
+[] Le plateau, la nuit. La générale. La lumière va plus vite, cette fois. Elle n'attend personne.
+== th_poursuite_ok_2
+[Directrice Rideau] C'était… C'était presque bien ! Vite ! Le public entre ! Il ENTRE !
+== th_premiere
+[] Mille personnes. On ne les voit pas. On les entend respirer.
+[Directrice Rideau] Trois coups, et je lève. Bonne chance. On ne dit pas « bonne chance », ça porte malheur. Tant pis. Bonne chance.
+== th_scene_cine
+[] « Il était une fois un roi, au milieu des terres, qui n'avait jamais vu la mer. »
+[] Premier acte. Le roi quitte son château. Il est immense, il est ridicule, il fait rire toute la salle avec un seul sourcil.
+[] Deuxième acte. Chaos s'avance. « Sire… le CHÂTEAU est cassé. » Le public adore. Troisième acte. Pour échapper aux gardes, le roi se déguise.
+[] C'est l'idée d'Angel. Pas de costume, pas de rideau. Juste un tour sur lui-même, et le voilà dans son autre forme, les cheveux jusqu'à la taille. Mille personnes font « OH ! ».
+[Angel] « Allons ! Qui reconnaîtrait un roi, sous si peu de couronne ? »
+[] Quatrième acte. Le roi doit redevenir le roi. Angel tourne sur lui-même.
+[] Rien.
+== th_chute_cine
+[] Il tourne encore. Une petite étincelle rouge, au bout de ses doigts. Elle s'éteint. Il regarde sa main. Il a l'air surpris, comme quand on cherche une marche dans le noir et qu'elle n'est pas là.
+[Angel] « Je… »
+[] Et le roi tombe.
+[] Il n'a pas fait de bruit. La couronne, si. Elle a roulé jusqu'au bord de la scène.
+[] Il y a eu une seconde de silence. Puis quelqu'un a applaudi. Puis dix. Puis mille. Toute la salle, debout. Ils n'avaient jamais vu quelqu'un tomber aussi bien.
+[] Élina est la seule à ne pas avoir attendu la fin des applaudissements. Elle courait déjà.
+
+# =====================================================================================================================
+# IV. LA LOGE
+# =====================================================================================================================
+== th_loge
+[] La porte avec l'étoile. On l'a allongé là. Karia a porté tout le monde dehors, y compris ceux qui ne voulaient pas. Élina est restée.
+[] Angel respire. Il dort, on dirait. On entend encore le public, à travers les murs. Ils en redemandent.
+[Élina] C'est de la fatigue. C'est juste de la fatigue. Je sais soigner la fatigue.
+== th_thsrc_fini
+[] Élina a posé sa main sur la sienne. La lumière verte est tout à fait partie.
+== th_thsrc_ok
+[] La lumière verte est belle. Elle est pleine, elle est ronde. C'est le meilleur soin de toute sa vie. Il entre par la main d'Angel, il monte jusqu'au coude…
+[] Et il s'éteint.
+[] Elle recommence. Il s'éteint. Elle recommence.
+== th_soin_cine
+[] Elle a recommencé onze fois. À la douzième, elle a arrêté de regarder son visage. Elle a regardé sa main.
+[] Il y a une coupure, sur le dos. Toute petite. Un trait de plume. Elle devrait être refermée depuis des semaines.
+[] Autour, sous la peau, il y a un fil. Un seul. Fin comme un cheveu. Il est noir, et il monte sous la manche.
+[Élina] …Oh.
+== th_reveil
+[Angel] Ne fais pas cette tête. On a eu un RAPPEL.
+[Élina] Depuis quand ?
+[Angel] Depuis quand quoi ?
+[Élina] Monsieur.
+[] Il regarde sa main. Il la tourne vers la lampe. Il a vraiment l'air de la découvrir.
+[Angel] Ça ? C'est une égratignure. Je ne sais même pas où je me suis… Ah.
+[] Il ne finit pas sa phrase. Tout le monde, ici, a perdu la fin de ses phrases.
+[Élina] La grande roue. La vigie. Le portail. Vous n'étiez pas triste. Vous étiez fatigué. Et moi, j'ai apporté des BISCUITS.
+[Angel] Ils étaient très bons.
+[] Il essaie de se redresser. Il ferme les yeux, il se concentre, pour reprendre son autre forme. Il attend. Il rouvre les yeux. Ses cheveux tombent toujours sur la couverture.
+[Angel] Bon. Je vais rester comme ça, je crois. Ce n'est pas grave. Celle-là aussi, c'est moi.
+[Élina] Il faut le dire aux autres.
+[Angel] Demain. S'il te plaît. Ils viennent de perdre…
+[Élina] Je ne mentirai pas. Si on me demande, je dirai la vérité. Mais je vous laisse la nuit.
+[] (Angel est trop faible pour vous suivre. Il se repose dans la loge.)
+== th_angel_lit
+[] Angel dort. Quelqu'un a posé la couronne en carton sur la table de nuit, bien droite.
+
+# =====================================================================================================================
+# V. LA NUIT
+# =====================================================================================================================
+== th_couloir_nuit
+[] Dans le couloir, tout le monde attend. Élina referme la porte derrière elle.
+[Kaël] Alors ?
+[Élina] Il dort.
+[] C'est vrai. C'est la vérité. Elle marche très vite, et elle ne regarde personne.
+[Kaël] Bon. La pièce n'est pas finie, donc le trou est toujours ouvert. Il nous faut le souffleur. On descend sous la scène.
+== th_noam
+[] Noam est resté près de la porte. Il attend que les autres soient loin.
+[Noam] Son ombre n'est pas tombée avec lui.
+[Élina] Quoi ?
+[Noam] Sur scène. Il est tombé, et son ombre est restée debout. Une seconde. Elle ne savait pas quoi faire.
+[] Élina ouvre la bouche. Rien ne vient. Alors Noam fait une chose qu'il n'a jamais faite. Il la prend dans ses bras, très mal, comme on tient un parapluie.
+[Noam] D'accord. On est deux.
+== th_fard
+[] Un pot de fard. « Teint de pêche. » Il est presque vide. L'étiquette est neuve. Quelqu'un en a mis beaucoup, ces derniers jours.
+== th_infirmerie
+[] L'infirmerie du théâtre. On y soigne les entorses, les extinctions de voix, et les chagrins d'amour entre deux actes.
+== th_tisane
+[Docteur Tisane] J'ai vu mille malades imaginaires. Celui-là fait l'inverse. Il se croit bien portant. C'est beaucoup plus grave, et beaucoup plus poli.
+== th_karia
+[] Karia est assis au fond, les bras croisés. Il était là avant eux. Il a un mouchoir à la main. Il y a une goutte de sang dessus.
+[Karia] Sa main saignait, quand je l'ai porté. Un tout petit peu. Une coupure vieille de six semaines, Élina.
+[] Il ouvre la main. Ses yeux deviennent très rouges. La goutte se lève du tissu, et elle tourne sur elle-même, dans la lumière.
+== th_sang_cine
+[] À l'intérieur, il y a une ligne noire. Elle ne se mélange pas. Elle attend.
+[Karia] Ma magie, c'est le sang. Je sais lire ça mieux qu'un contrat. Ce n'est pas une maladie. Quelqu'un l'a mis là.
+[Élina] …Qui ?
+[Karia] Il portait des bagues. À la fin, au Tribunal. Il a attrapé la main d'Angel, sur la garde de l'épée. J'étais juste à côté. Je lui tenais l'autre poignet.
+[] Il referme les doigts, très lentement. On n'entend plus que la pendule.
+[Karia] Du poison. J'étais JUSTE à côté.
+== th_karia_apres
+[Karia] J'ai gagné ce procès. Je l'ai gagné. Laissez-moi une minute. Une seule. Ensuite, je redeviens utile.
+== th_bocaux
+[] Des bocaux bien étiquetés. « Contre la toux. » « Contre le trac. » « Contre les critiques. » Il n'y a rien contre ça.
+== th_couture
+[] L'atelier des costumes, la nuit. Une seule lampe. Elior est assis à sa table, devant le costume du roi. Il défait une couture.
+[Elior] Il mesure un mètre soixante-quatre, sous cette forme. Je reprends les manches. Et l'ourlet.
+[Élina] Elior…
+[Elior] Il a essayé, tout à l'heure. J'étais derrière la porte. Il a essayé cinq fois. Je l'ai entendu compter.
+[] L'aiguille entre, l'aiguille sort. Ses mains ne tremblent pas du tout. C'est justement ce qui fait peur.
+[Elior] Quand on ne peut pas réparer quelqu'un, on peut toujours reprendre ses manches. Dites-moi tout.
+[] Élina et Noam lui ont tout dit.
+== th_ourlet
+[] Le costume du roi. À l'intérieur de la manche, là où personne ne regarde, il y a une toute petite vague, brodée en bleu.
+== th_dessous
+[] Les Dessous. On est sous la scène. Des piliers, des trappes, des engrenages. Au-dessus, on entend les pas de personne.
+== th_soeurs_ok
+[] Toute la rampe s'allume, d'un bout à l'autre. Dans la lumière, au fond, une feuille de papier traverse le couloir en courant.
+[Chaos] Le papier COURT. D'accord. Très bien. Je note.
+== th_rampe
+[] Les feux de la rampe. Ce sont les petites lampes, au bord de la scène. Chacune est reliée à ses voisines. Évidemment.
+== th_fosse
+[] La fosse d'orchestre. Des chaises, des pupitres, et trente partitions qui s'arrêtent avant la dernière mesure.
+[] Kaël s'est assis à la place du premier violon. Il a ouvert son carnet. À droite, il y a ce qu'il ne comprend pas. Il écrit depuis un moment.
+== th_carnet
+[Kaël] « Grande roue : quatorze tours, puis assis. Bal : assis. Vigie : s'arrête à vingt barreaux du haut. » Vingt. J'ai compté les barreaux, et je n'ai pas compté LUI.
+[Kaël] « Gala : dort. Portail : une pièce de monnaie. Gâteau : pas faim. Sac : porté par Chaos. Cintres : garde les sacs. »
+[] Il tourne la page. Il n'y a plus de place à droite. Il a continué à gauche.
+[Kaël] « Scène : ne peut plus changer de forme. » Tout était là. J'ai tout noté. Je n'ai rien LU.
+[Élina] Kaël…
+[Kaël] C'est grave comment ?
+[] Elle ne ment pas. Elle l'a promis. Elle dit : « Je ne sais pas le soigner. »
+[] Kaël a refermé le carnet. Il s'est levé. Il a remis la chaise bien droite, devant son pupitre. C'est la seule chose qu'il ait trouvé à faire.
+== th_pupitre
+[] Une partition. La dernière mesure est vide. Quelqu'un y a dessiné un petit point d'interrogation.
+== th_trappe
+[] Une trappe. Chaos est assis dessus. Il a la tête dans les mains. Autour de lui, il y a trois murs de carton, réduits en confettis.
+[Chaos] Personne ne me dit rien. Vous chuchotez. Vous vous arrêtez quand j'arrive. Je suis PEUT-ÊTRE bruyant. Je ne suis pas idiot.
+[Karia] Chaos.
+[Chaos] C'est mon frère. Je me suis battu contre lui, avec la voix de l'autre dans la tête, et il m'a ramené à la maison. Alors vous allez me le dire. Maintenant.
+[] C'est Karia qui le lui a dit. Il s'est mis à genoux pour ça, pour être à la même hauteur.
+[] On s'attendait à ce qu'il crie. Il n'a pas crié. Il a demandé, tout petit :
+[Chaos] …Est-ce qu'il a mal ?
+== th_confettis
+[] Des confettis de carton. On reconnaît un bout de montagne, et une moitié de vache.
+== th_thpv_fini
+[] La grande trappe est ouverte. Une échelle monte, tout droit, jusqu'au toit.
+== th_thpv_ok
+[] Le vieux monte-charge ne veut laisser passer personne. Il claque des portes. Il grogne.
+[Chaos] Pas ce soir. S'il te plaît.
+[] Il s'est assis devant. Il n'a pas sauté, il n'a pas crié. Il a attendu. Le monte-charge a grogné encore un peu, puis il a ouvert ses portes, tout doucement.
+[Machiniste Poulie] Il fait ça avec les gens qui ont de la peine. C'est une bonne machine.
+== th_toit
+[] Le toit. Le dôme d'or, le ciel, et la lune. La vraie. Quelqu'un est assis au bord, avec une couverture sur les épaules. Deux personnes.
+[] Angel ne dort pas. Il est monté regarder les étoiles. Et à côté de lui, la bouche pleine, il y a Léo.
+[Élina] Léo. Il faut qu'on te dise quelque chose. Assieds-toi.
+[Léo] Je suis assis.
+[Élina] C'est… Monsieur Angel, il…
+[Léo] Il est malade. Je sais.
+== th_toit_cine
+[Kaël] Depuis QUAND ?
+[Léo] Depuis le gâteau. Il m'a donné sa part. Un gâteau de Soren. Il ne l'aurait donné à personne, s'il avait pu en manger.
+[] Il parle doucement. On ne l'avait jamais entendu parler doucement.
+[Léo] Depuis, je mange à côté de lui à tous les repas. Je fais du bruit. Comme ça, personne ne regarde son assiette.
+[Angel] …Je croyais que tu avais juste faim.
+[Léo] Ben, un peu, aussi.
+[] Angel a ri. Puis il n'a plus ri du tout, et il a pris Léo par l'épaule, et ils sont restés là.
+[Angel] Vous savez tous. Bon. Alors je peux arrêter de me tenir droit. C'est ÉPUISANT.
+== th_conseil
+[] Ils se sont tous assis sur le toit, en rond. Il a raconté ce qu'il savait. Ce n'était pas beaucoup. Une bague, une seconde, une égratignure.
+[Kaël] Il y a un remède. Il y a forcément un remède.
+[Karia] C'est un poison de Nox. Il n'a jamais rien fait qui se défasse.
+[Noam] « Quatre. La Forêt Blanche. »
+[Kaël] Quoi ?
+[Noam] La liste. Pourquoi vous l'aviez mise, celle-là ?
+[] Angel a cherché. Loin. Longtemps.
+[Angel] Parce qu'on disait qu'on y guérissait de tout. J'étais petit. J'avais un rhume.
+[] Personne n'a parlé. Mais quelque chose s'est rallumé, sur huit visages à la fois.
+[Élina] Alors on finit la pièce, on ferme ce trou, et on y va. Demain. Et vous DORMEZ, jusque-là.
+[Angel] Oui, docteur. Mais je joue le cinquième acte.
+[Élina] Vous ne tenez pas debout.
+[Angel] Un roi, ça peut s'asseoir. J'ai vérifié. C'est même tout l'intérêt.
+[] (Angel revient dans le groupe. Il est trop faible pour combattre, et il ne peut plus changer de forme.)
+== th_girouette
+[] Une girouette en forme de masque. D'un côté, il rit. De l'autre, il pleure. Il n'y a pas de vent. Elle hésite.
+
+# =====================================================================================================================
+# VI. LA DERNIÈRE
+# =====================================================================================================================
+== th_soir
+[] Le lendemain soir. Les coulisses. Personne n'a plus le trac. Ils ont d'autres soucis, et ça aide beaucoup.
+[] Elior passe devant chacun. Il redresse un col, il rentre une étiquette. Devant Angel, il s'arrête. Le costume du roi tombe parfaitement.
+[Grandiloque] Quarante rois ! Et je n'en ai pas porté un seul comme ça !
+== th_s_paillette
+[Habilleuse Paillette] J'ai dit : « C'est un rôle d'homme. » Votre ami le costumier m'a répondu : « C'est un rôle de roi. » J'ai repris mon aiguille.
+== th_s_chaos
+[Chaos] « Sire, le pont est cassé. » « Sire, le pont est cassé. » Je l'ai. JE L'AI. Je porte la chaise, aussi. Personne d'autre ne porte la chaise.
+== th_s_marque
+[] La croix de craie. « LE RIVAL ». Quelqu'un y a posé un pion blanc.
+== th_plateau
+[] Le plateau. Mille personnes, de l'autre côté du rideau. La lumière s'allume. Il faut la suivre ensemble, cette fois, et ne laisser personne derrière.
+== th_poursuite_ok_3
+[] Ils n'ont pas quitté la lumière une seule fois. Au bord de la scène, juste devant la rampe, il y a une petite niche. Il n'y a rien dedans.
+[] Et puis si. Une main en sort. Elle tient une feuille blanche.
+== th_trou
+[Souffleur Murmure] …la fin… il manque la fin… donnez-moi… la fin…
+[] C'est la voix du souffleur. Mais il n'est pas tout seul, là-dedans. Le grand rideau rouge se met à trembler. Il se gonfle. Il se penche sur eux.
+[] Il ne veut pas tomber. Il n'a plus jamais voulu tomber.
+== th_rideau_vaincu
+[] Le rideau se déchire de haut en bas, et il redevient un rideau. Dans la niche, un tout petit monsieur cligne des yeux.
+[Souffleur Murmure] J'ai tout gardé. Toutes les fins. Je les ai apprises par cœur, pour qu'il ne les mange pas. Mais celle-là… Celle-là, elle n'a jamais été écrite.
+[Kaël] Alors on va l'écrire.
+[Directrice Rideau] LE PUBLIC ATTEND !
+[Kaël] Alors on va l'écrire VITE.
+== th_acte5
+[] Cinquième acte. Le roi est assis sur une chaise, au milieu de la scène. Derrière lui, il y a la mer peinte. Il ne la voit pas. Il lui tourne le dos.
+[Angel] « Je suis fatigué, mes amis. Je crois que je n'irai pas plus loin. »
+[] Ce n'est pas dans le texte. Il n'y a plus de texte.
+[] Dans la niche, le souffleur regarde Kaël. Kaël regarde sa page. Il s'avance.
+[Kaël] « Sire. On a fait tout ce chemin. »
+[Léo] « Il reste à peine trois pas ! Moi, je les fais en DEUX ! »
+[Chaos] « Sire… le pont est cassé. »
+[] Un temps.
+[Chaos] « Mais on s'en FICHE. »
+[Noam] « Si vous ne pouvez plus marcher, on marchera autour de vous. »
+[] C'est au tour du Rival. Il y a une croix de craie, et un pion blanc. Un long silence. Et puis, tout bas, depuis la niche, le souffleur a dit la réplique.
+[Souffleur Murmure] « Je prends les bagages. Comme d'habitude. »
+[] Kaël a dû se retourner une seconde.
+[Élina] « Vous n'y arriverez pas tout seul, Sire. C'est tout. Ce n'est pas la même chose que de ne pas y arriver. »
+[] Alors, tous ensemble, ils ont pris la chaise. Et ils l'ont tournée.
+== th_couture_cine
+[] La mer peinte était en face de lui. Sous la scène, le trou s'est ouvert une dernière fois. Et il n'a rien trouvé à avaler. C'était une fin. Une vraie.
+[] Angel a tendu la main. Un fil rouge. Un fil orange. Ils étaient si fins qu'on les voyait à peine.
+[Elior] Donnez. Coudre, c'est mon métier.
+[] Il a pris le fil. Il l'a passé à Karia, qui l'a passé à Chaos. Kaël, Léo, Noam, Élina. Huit paires de mains. Angel donnait le fil, et eux, ils tiraient.
+[] Clic.
+[Angel] Trois sur cinq.
+== th_salut_cine
+[] Ils ont salué. En ligne, en se tenant la main. Entre Kaël et Léo, il y avait une place, et ils ont tenu la main de la place.
+[] La salle était debout. Cette fois, le roi n'est pas tombé. Il était assis.
+[Petite Rappel] ENCORE ! ENCORE ! ENCOOOORE !
+== th_salle
+[] La salle, après. On a rallumé les lustres. Il reste des programmes sur les sièges, et cette odeur de poussière chaude qu'on n'oublie pas.
+== th_a_rappel
+[Petite Rappel] J'ai crié tellement fort que je n'ai plus de voix ! C'est le plus beau jour de ma VIE !
+== th_a_murmure
+[Souffleur Murmure] Soixante ans que je souffle. Ce soir, c'est la première fois que j'ai eu envie de monter sur scène. Je n'ai dit qu'une ligne. Je crois que c'était la bonne.
+== th_a_rideau
+[Directrice Rideau] J'ai écrit vos noms sur le mur des coulisses. Les neuf. C'est la tradition. Le neuvième, votre ami aux cheveux bleus me l'a épelé deux fois, pour être sûr.
+== th_a_tirade
+[Comédienne Tirade] « …sache que jamais je ne t'ai oublié. » VOILÀ ! C'était ÇA ! C'était tout bête !
+== th_programme
+[] Un programme. « Dans le rôle du Roi : Angel. » Il l'a plié en quatre, et il l'a mis dans sa poche, contre la vieille liste.
+== th_perron
+[] Le perron, au petit matin. Il a neigé, un peu, dans la nuit. Ou bien c'est la Forêt Blanche, là-bas, qui commence déjà.
+[] Chaos s'est accroupi, le dos tourné, sans un mot. Angel l'a regardé.
+[Angel] Je peux marcher.
+[Chaos] Je sais. Monte.
+[] Il a hésité. Puis il a passé les bras autour de son cou. Il était si léger que Chaos a dû faire semblant du contraire.
+[Chaos] Ouf ! Tu pèses une TONNE !
+== th_karia_fin
+[Karia] Nox voulait partir avec quelque chose à moi. Il est parti sans rien. Je plaiderai devant les arbres, s'il le faut.
+== th_elina_fin
+[Élina] J'ai pris des notes toute la nuit. Le fil noir avance d'un ongle tous les trois jours. Donc on a des jours. Donc on se DÉPÊCHE.
+== th_liste
+[] La vieille liste. La troisième ligne est rayée. C'est Élina qui a tenu la règle, pour que le trait soit droit.
+== th_porte_suivante
+[] Le chemin de la Forêt Blanche. Des arbres clairs, à perte de vue. Aucun oiseau ne chante.
+[Kaël] Page de gauche : « On va le guérir. » C'est noté. Donc c'est vrai.
+[] (La suite du chapitre 6 arrivera dans une prochaine version.)
+== th_coffre
+[] Une boîte de chocolats glacés. Ils n'ont pas fondu depuis six semaines. C'est toujours l'entracte.
+== combat_debut_thc
+[] Le Vide entre en scène. En garde !

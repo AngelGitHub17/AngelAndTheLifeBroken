@@ -1,0 +1,34 @@
+# Chapitre 6 — Le Grenier aux pièces : 8. Le Grenier aux pièces
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Le Grenier aux pièces ; 14 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; verger, quinconce
+lieu: Théâtre du Ciel — Le Grenier aux pièces
+theme theatre
+teinte 100 98 99
+ambiance poussiere
+au_chargement th_grenier_ev
+entree paradis 14 16 haut
+sortie 13 17 thc_paradis grenier
+sortie 14 17 thc_paradis grenier
+panneau 10 7 th_pages
+coffre th_c_grenier 20 11 th_coffre Chocolats glacés
+
+== grille
+############################
+#mmmlA######################
+#mmmmm######################
+#mrmmm######################
+#mmmmmmmmmlmlrmlmmmmAmmrmmA#
+#mAmmAmmAmmmmmmmmmmmmmmmrlm#
+#mmmmm###mmm################
+#mAmmA###mrm################
+#mmmmm###mmm################
+#mAmmAmmAmmmmmmmmmmrmamrmam#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#######mSmm########mcmmamrm#
+#######mmmm########mmmmmmmm#
+#######mmmm########rmamrmam#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmr#
+#mmmmmmmmmmmmmmmmmmmmmmlmmm#
+#############mm#############

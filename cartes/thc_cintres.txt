@@ -1,0 +1,44 @@
+# Chapitre 6 — Les Cintres : 10. Les Cintres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
+# piece: Les Cintres ; 14 ; 19
+# sculptée (outils/sculpter.py) : grotte ; étang, spirale
+lieu: Théâtre du Ciel — Les Cintres
+theme theatre
+teinte 100 100 100
+ambiance poussiere
+au_chargement th_cintres_ev
+entree decors 14 18 haut
+sortie 13 19 thc_decors cintres
+sortie 14 19 thc_decors cintres
+entree costumes 14 1 bas
+sortie 13 0 thc_costumes cintres
+sortie 14 0 thc_costumes cintres
+si egide_theg tuile 13 1 =
+si egide_theg tuile 13 2 =
+si egide_theg tuile 14 1 =
+si egide_theg tuile 14 2 =
+egide theg 13 7 th_theg_ev th_theg_fini
+panneau 18 9 th_lune
+rencontre 8 13 th_projecteurs
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~,,~~~~~~~~~~~
+~~~~~~~~~,,,,::,,a,,,~~~~~~~
+~~~~~~~~,Aa,,::,,,,,,,,~~~~~
+~~~~~~~,r,,,,,,,,,,,,a,~~~~~
+~~~~~~~,,,,r,,,,,,,a,,,a~~~~
+~~~,,,,,,,,,,A,,,,,,,,,,,~~~
+~~,,,,a,,~~~,,,f,,,,,la,a,~~
+~~,,,aa,~~~~~,,,,,l,,,,,,,~~
+~~,,,a,~~~~~~~,a,::,a,,.,a,~
+~~,,,aa,~~~~~,aa,::,,a,,,,~~
+~~,,,,a,,,~~,,a,,::a,,,,a~~~
+~~~,,,,,,,,,aa,,,::,,l,,~~~~
+~~~a,,,,,,aa,,,,,::,,,,~~~~~
+~~~,,,,,,,,,,A:::::,a,~~~~~~
+~~~~,,,,,,a,,,::~~~~~~~~~~~~
+~~~~~~~,,,r,,,::.~~~~~~~~~~~
+~~~~~~~~.,,~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
