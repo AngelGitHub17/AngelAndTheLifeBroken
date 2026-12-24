@@ -1,0 +1,35 @@
+# Chapitre 6 — L'Orée : 1. L'Orée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: L'Orée ; 14 ; 17
+# sculptée (outils/sculpter.py) : etoile ; trois bassins, bassin
+lieu: Forêt Blanche — L'Orée
+theme blanche
+teinte 94 100 94
+ambiance poussiere
+au_chargement bl_arrivee_ev
+entree chemin 14 1 bas
+sortie 13 0 bla_chemin oree
+sortie 14 0 bla_chemin oree
+entree perron 13 14 haut
+panneau 17 9 bl_ecriteau
+examiner 9 13 bl_retour_ev
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~,~~~~~~~~~~
+~~~~~~~~~~~~~~::,~,~~~~~~~~~
+~~~~~,,~~~~~~:::~~~~~~~~~~~~
+~~~~,,~~~,~~~::~~~~~~~~~~~~~
+~~~~,~~~~~,,a::,,,~~~~~~~~~~
+~~~~~~~~~,,,,::,,a,,~~~,~~~~
+~~~~~~~~,,.,,::~,,,~~~~~,,,~
+~~~~~~~~.,,,~::~,<,~~~~~~,~~
+~~~~~~,..,,,,::~,,,~~~~~~~~~
+~~~~~,...,,,,::,,,,f~~~~~~~~
+~~~~,,,,,,,~,::,,,S,~~~~~~~~
+~~~~~,,,,<,~,::,,,,,~~~~~~~~
+~~~~~~~~,,,~,::,,,,~~~~~~~~~
+~~~~~~~~~~~~,,,,aa,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

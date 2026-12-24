@@ -1,0 +1,36 @@
+# Chapitre 6 — Le Feu : 29. Le Feu
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Feu ; 13 ; 17
+# sculptée (outils/sculpter.py) : grotte ; double cercle, bassin
+lieu: Forêt Blanche — Le Feu
+theme blanche
+teinte 100 93 95
+ambiance poussiere
+au_chargement bl_soir_ev
+entree hameau_soir 13 16 haut
+sortie 12 17 bla_hameau_soir soir
+sortie 13 17 bla_hameau_soir soir
+entree sortie 13 1 bas
+sortie 12 0 bla_sortie soir
+sortie 13 0 bla_sortie soir
+panneau 12 8 bl_s_feu
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~=:,,~~~~~~~~~~
+~~~~~~~~~,,,,:,,,~~~~~~~~~
+~~~~~~~,,,.,,:AAAAA,,~~~~~
+~~~~~~~,,,f,A:,,,,,AA~~~~~
+~~~~~~~,,,,,A:aaaaa,A,~~~~
+~~~~~~~~,,,,,:,,,,a,,A~~~~
+~~~~~~~~~~~,{:,,l,,a,,~~~~
+~~~~~~~~~~~,,:,,,,a,,,~~~~
+~~~~~~~~~~~~A:aaaaa,,,~~~~
+~~~~~~~,,,~~A:,,,,,,~~~~~~
+~~~~~,a,S,~~,:AAA,~~~~~~~~
+~~~~~,,,,,,,,:,,,,~~~~~~~~
+~~~~~,,,,,,,,:,,,,~~~~~~~~
+~~~~~,,,.,.,,:,.~~,~~~~~~~
+~~~~~~~~,,~~==,,~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

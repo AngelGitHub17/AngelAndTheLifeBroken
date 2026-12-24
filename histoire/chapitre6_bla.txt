@@ -1,0 +1,424 @@
+# Chapitre 6, monde 4 : la Forêt Blanche (30 cartes)
+# De DidiKaria (24/12/2026) : la Forêt Blanche ; elle gardait un vrai remède, déjà mangé par le Vide ; Noam entre dans l'ombre pour aller le chercher ;
+#   il ferme le trou de l'intérieur ; il n'y avait plus de remède (validés).
+# De ses fiches : Noam est calme, discret, il sait parfois des choses sans dire comment ; il parle peu de son passé (on n'en dit rien ici non plus).
+# PROPOSITION : la forêt sans ombres, ses habitants, les ingrédients, le fil, la chaussette, les ombres qui rentrent, les combats et toutes les paroles.
+
+== titre_bla
+La Forêt Blanche
+
+# =====================================================================================================================
+# I. LA LISIÈRE
+# =====================================================================================================================
+== bl_arrivee
+[] Des bouleaux. Des milliers de bouleaux, droits comme des bougies, et de la neige qui n'a pas l'air froide.
+[] Chaos marche devant, avec Angel sur son dos. Il fait très attention où il met les pieds. Ça ne lui ressemble pas du tout.
+== bl_arrivee_2
+[Angel] « On y guérit de tout. » C'était écrit dans un livre de la bibliothèque. Avec une gravure. Il y avait un hérisson.
+[Léo] S'il y a un hérisson, c'est du SÉRIEUX.
+[Élina] On cherche quelqu'un qui connaisse les plantes d'ici. On ne perd pas une minute.
+[] Noam ne dit rien. Il regarde par terre. Il regarde encore. Il marche sur le côté, et il se retourne très vite, comme pour surprendre quelqu'un.
+[Kaël] Noam ?
+[Noam] On n'en a pas.
+[Kaël] Pas de quoi ?
+[Noam] D'ombre.
+== bl_ecriteau
+[] « FORÊT BLANCHE. Entrez doucement. Quelqu'un se repose. »
+== bl_retour
+[] Le chemin qui redescend vers le théâtre. On entend encore, très loin, quelqu'un qui crie « Encore ! »
+== bl_chemin
+[] Il fait grand jour. Les arbres n'ont pas d'ombre. Les pierres n'ont pas d'ombre. Eux non plus.
+[Élina] C'est la lumière. La neige la renvoie de partout. Enfin… je crois.
+[Noam] Non. Elles étaient là. On voit encore les endroits où elles se posaient.
+[Kaël] Ça te gêne ? Pour ta magie ?
+[Noam] C'est comme si tout le monde s'était tu. Même moi.
+== bl_borne
+[] Une borne de pierre. Une flèche, et un dessin : une fleur à cinq pétales. En dessous, on a gravé : « Chacun son tour. »
+== bl_perce
+[Garde Perce-Neige] Halte. Qui va là ? Ne répondez pas trop fort, il y a des migraines.
+[Garde Perce-Neige] Vous portez un malade. Alors le chemin est à vous. C'est la seule loi, ici.
+== bl_hameau
+[] Le Hameau des Convalescents. Des cabanes de rondins, des couvertures sur les balustrades. Des gens en robe de chambre boivent des tisanes, assis au soleil, et ils toussent très poliment.
+== bl_achillee
+[Herboriste Achillée] Posez-le là. Doucement. Donnez-moi sa main. L'autre.
+[] C'est une très vieille dame, toute petite, avec des doigts tachés de vert. Elle regarde le fil noir. Elle le regarde longtemps. Elle ne fait pas « tss ». Ce serait mieux si elle faisait « tss ».
+[Herboriste Achillée] J'ai soigné des poisons de serpent, d'araignée, et de belle-mère. Celui-là, on l'a fait avec de l'intelligence. C'est ce qu'il y a de pire.
+[Élina] Mais il y a un remède.
+[Herboriste Achillée] Il y en a un.
+[] Personne n'ose bouger. Léo a attrapé la manche de Noam.
+[Herboriste Achillée] La Fleur blanche. Elle pousse au cœur de la forêt. Une seule fleur, une seule fois par hiver. Elle guérit de tout. Mais il lui faut deux compagnes, pour que le corps l'accepte : l'eau de la Source tiède, à l'ouest. Et l'écorce d'argent, à l'est.
+[Kaël] Et personne n'est allé la cueillir, cet hiver ?
+[Herboriste Achillée] La forêt est devenue étrange. Depuis deux mois, plus personne ne guérit. Personne ne va plus mal, non plus. Et ceux qui partent vers le cœur reviennent sans se rappeler pourquoi ils y allaient.
+[Angel] J'ai l'habitude. Ça m'arrive dans la cuisine.
+[Herboriste Achillée] Rapportez-moi l'eau et l'écorce. Je vous ouvrirai la grille du nord.
+== bl_achillee_rappel
+[Herboriste Achillée] L'eau de la Source tiède, à l'ouest. L'écorce d'argent, à l'est. Je garde votre ami. Il me raconte la grande roue. Quatorze tours. J'en suis au neuvième.
+== bl_achillee_ok
+[] Elle verse l'eau. Elle y jette l'écorce. Ça sent la pluie et la menthe. Elle referme le flacon à moitié plein, et elle le met dans les mains d'Élina.
+[Herboriste Achillée] Il ne manque que la fleur. Un pétale suffit. Un seul.
+[Élina] Un seul.
+[] Elle a dit ça comme on dit « demain ». C'est la première fois qu'elle sourit depuis le théâtre.
+[] (Vous obtenez le Flacon. La grille du nord est ouverte.)
+== bl_puits
+[] Un puits. On y descend un seau, on remonte de la lumière. L'eau est tellement claire qu'on ne la voit pas.
+
+# =====================================================================================================================
+# II. L'OUEST : L'EAU
+# =====================================================================================================================
+== bl_dortoir
+[] La Maison des Rhumes. Douze lits, douze édredons. Un infirmier passe avec un plateau, et il se trompe de tisane avec beaucoup de dignité.
+== bl_atchoum
+[Monsieur Atchoum] Ça fait deux mois que je vais éternuer. Deux mois ! C'est là, juste là ! Ça vient… Ça vient… Non.
+== bl_tilleul
+[Infirmier Tilleul] Rien n'avance. Les fièvres ne montent pas, elles ne descendent pas. Je lis la même température tous les matins. Au début, c'était reposant.
+== bl_lit
+[] Un lit vide. Quelqu'un a retourné l'oreiller du côté frais, exprès, pour le suivant.
+== bl_ombres_1
+[] Le bois s'arrête au bord d'une grande tache blanche. Ce n'est pas de la neige. Une branche y tombe, et elle n'arrive nulle part.
+[Kaël] On ne passera pas.
+[] Noam s'approche d'une grosse pierre plate. C'est un cadran solaire. Il pose la main sur l'aiguille, et il la tourne, doucement.
+[] Et les arbres se souviennent. Une par une, leurs ombres reviennent. Elles s'allongent sur le blanc, comme des planches.
+[Noam] Elles veulent bien. Mais seulement dans le sens où on le leur demande.
+[] (Touche un cadran pour tourner la lumière. On peut marcher sur l'ombre des arbres.)
+== bl_ombres_ok_1
+[] De l'autre côté, Noam s'est retourné. Il a remercié les arbres. Personne ne s'est moqué.
+[Léo] Tu leur dis QUOI, aux ombres ?
+[Noam] « Bonjour. » En général, personne ne leur dit bonjour.
+== bl_source
+[] La Source tiède. La neige y fume. Autour, la mousse est verte, et ça fait presque mal aux yeux, après tout ce blanc.
+== bl_blsrc_fini
+[] La source chante. C'est une toute petite chanson, avec deux notes et beaucoup de bonne volonté.
+== bl_blsrc_ok
+[] La source ne coule plus. Elle est figée au milieu d'une goutte.
+[Élina] Toi aussi, tu attends.
+[] La lumière verte descend dans la pierre. Elle entre. Et cette fois, elle reste. La goutte tombe. Puis une autre. Puis toute l'eau se souvient d'un coup.
+[] Élina a gardé les mains dans l'eau un peu plus longtemps que nécessaire. Ça marchait. Ça marchait encore.
+[] (Vous obtenez l'Eau tiède.)
+== bl_mousse
+[] De la mousse. Un tout petit escargot y monte, très décidé. Il a une coquille blanche. Lui non plus n'a pas d'ombre.
+== bl_etang
+[] L'étang gelé. On y voit le fond, les herbes, et un poisson rouge qui les regarde passer. Léo lui fait coucou. Le poisson réfléchit.
+== bl_hoquet
+[Petit Hoquet] Hic ! Moi, j'ai… hic ! …le hoquet depuis deux MOIS ! On m'a fait peur onze… hic ! …fois ! Le monsieur en noir m'a dit « bouh ». Il l'a dit gentiment. Ça n'a pas marché, mais ça m'a fait plaisir.
+== bl_glace
+[] Sous la glace, une botte. À côté, sa jumelle. Quelqu'un est rentré pieds nus.
+
+# =====================================================================================================================
+# III. L'EST : L'ÉCORCE
+# =====================================================================================================================
+== bl_serre
+[] La serre d'Achillée. Des pots, des étiquettes, des poêles qui ronflent. Il y fait si chaud que les lunettes d'Angel se couvriraient de buée. Mais il n'est pas là. On a tous pensé la même chose en même temps.
+== bl_migraine
+[Madame Migraine] CHUT ! …Pardon. Chut. C'est la réplique que je préfère, et je ne peux pas la dire fort.
+== bl_pots
+[] « Souci. » « Pensée. » « Immortelle. » Le dernier pot est vide. Kaël repose l'étiquette à l'envers.
+== bl_blbr_fini
+[] Le grand poêle ronfle. Un chat, sorti de nulle part, s'est installé dessus.
+== bl_blbr_ok
+[] Le grand poêle s'est éteint. Les plantes du fond baissent la tête.
+[Léo] Je fais tout petit. Promis.
+[] Il a fait tout petit. Il a soufflé sur la braise comme sur une cuillère de soupe. Une par une, les feuilles se sont redressées.
+[Léo] Soren aurait dit : « Tu n'as rien fait brûler ? Tu es malade ? »
+[Élina] Et tu aurais répondu ?
+[Léo] Je sais pas. Il me manque la réplique.
+== bl_ruches
+[] Des ruches, sous la neige. Les abeilles dorment. On a mis un petit bonnet de laine sur chaque ruche. Quelqu'un les a tricotés un par un.
+== bl_ruche
+[] On colle son oreille contre la ruche. Ça bourdonne, tout au fond. Ce n'est pas du silence. C'est de la patience.
+== bl_bouleaux
+[] Le bois des Bouleaux. Ils se ressemblent tous. On a déjà croisé celui-là trois fois. Il a l'air de trouver ça drôle.
+== bl_bucheron
+[Bûcheron Copeau] Je ne coupe rien. Je suis bûcheron, mais je ne coupe que le bois mort. Le reste, je lui parle, en attendant.
+== bl_coeurs
+[] Un cœur, gravé dans un tronc. « B + C ». Quelqu'un a ajouté, juste en dessous : « Bouleau et Copeau. C'est une blague. »
+== bl_taniere
+[] Une clairière. Au milieu, un vieux bouleau à l'écorce d'argent. Et devant, un bonhomme de neige. Il a une carotte, une écharpe, et une bouche beaucoup trop grande.
+[Chaos] Il a bougé.
+[Karia] Les bonshommes de neige ne bougent pas.
+[] Il a rebougé.
+== bl_bonhomme_vaincu
+[] Le bonhomme redevient de la neige, une écharpe et une carotte. Angel n'est pas là pour recoudre. Alors c'est Elior qui a tiré l'aiguille, avec un bout de fil qu'on lui avait laissé.
+[Elior] Ce n'est qu'un petit trou. J'ai fait un point de surjet.
+[] Karia a demandé la permission à l'arbre. En trois paragraphes. L'écorce est tombée toute seule dans sa main.
+[] (Vous obtenez l'Écorce d'argent.)
+== bl_echarpe
+[] Une écharpe rouge. Elle est tricotée très serré. Il y a une étiquette : « Pour quand tu auras froid. »
+
+# =====================================================================================================================
+# IV. LE GRAND BLANC
+# =====================================================================================================================
+== bl_lisiere
+[] Passé la grille, il n'y a plus de cabanes. Il n'y a plus de traces, non plus. On se retourne, et la neige est lisse, comme si on n'était jamais venus.
+[Angel] Chaos. Pose-moi une minute.
+[Chaos] Non.
+[Angel] Chaos.
+[Chaos] Je te pose si tu dis que tu es fatigué. Je ne te pose pas si tu dis que tu admires la vue.
+[] Un temps.
+[Angel] …Je suis fatigué.
+[] Chaos l'a posé tout de suite. Il s'est assis derrière lui, le dos contre son dos, pour faire dossier.
+== bl_traces
+[] Une trace de pas. Une seule. Elle est toute fraîche, et il n'y en a pas d'autre avant, ni après.
+== bl_ombres_2
+[] Encore une tache. Celle-là est grande comme un lac. De l'autre côté, on voit un arbre très noir, tout seul.
+[Noam] Il a gardé la sienne. Il doit la tenir très fort.
+== bl_ombres_ok_2
+[Élina] Tu es tout blanc.
+[Noam] Je n'ai plus l'habitude d'être le seul à parler.
+[] Elle lui a donné la moitié de son écharpe. Il a mis un moment à comprendre qu'il fallait marcher à côté d'elle, pour que ça fonctionne.
+== bl_pont
+[] Un pont de givre. On dirait de la dentelle. Le vent le fait sonner.
+== bl_blpv_fini
+[] La congère dort. Elle a la forme d'un gros chien.
+== bl_blpv_ok
+[] Une énorme congère roule en travers du chemin. Elle grogne. Elle voudrait jouer, ou mordre. Elle hésite encore.
+[Chaos] Deux minutes ! Je joue DEUX MINUTES ! J'ai quelqu'un à porter, après !
+[] Ça a duré un quart d'heure. Elle s'est endormie la première.
+== bl_bleg_fini
+[] Le pont a deux rambardes, maintenant. L'une est en givre. L'autre brille un peu.
+== bl_bleg_ok
+[] Le givre craque sous le poids de Chaos et d'Angel. Une arche tombe, sans bruit.
+[] Elior était déjà dessous. Sa barrière a pris la forme de l'arche, et elle a tenu.
+[Angel] Tu fais ça de plus en plus vite.
+[Elior] J'ai de plus en plus peur. Ça aide.
+== bl_combe
+[] Une combe, bien abritée. Kaël marche en tête. De temps en temps, il se retourne, et ses lèvres remuent.
+[Karia] Vous nous comptez.
+[Kaël] …Oui.
+[Karia] Depuis le bateau ?
+[Kaël] Toutes les dix minutes.
+[Karia] Alors comptez à voix haute. Comme ça, on pourra vous répondre.
+== bl_banc
+[] Un banc, sous la neige. Une petite plaque : « Pour ceux qui portent quelqu'un. » Chaos s'y est assis. Il a dit que c'était un très bon banc.
+== bl_cabane
+[] Une cabane vide, au milieu du blanc. Il y a du bois, une table, et une cheminée. La nuit tombe d'un coup. On s'arrête là.
+== bl_veillee
+[] Élina veut repartir. Elle dit qu'un ongle, c'est trois jours, et que trois jours, ce n'est rien. Karia lui a pris son sac, et il s'est assis dessus.
+[Karia] Vous dormez, ou je fais un procès à ce sac.
+[] Alors on a fait du feu. Léo a retiré ses chaussures pour se chauffer les pieds. Noam aussi.
+== bl_veillee_cine
+[] Il y avait une chaussette violette, avec des étoiles, au pied gauche de Léo. Et l'autre, la même, au pied droit de Noam.
+[Léo] Tu l'as GARDÉE !
+[Noam] « Comme ça, on est obligés de se revoir. »
+[] Léo n'a rien trouvé à répondre. Il a poussé son pied contre celui de Noam. Les deux étoiles se touchaient presque.
+[Léo] Numéro cinq, c'est la mer. T'as déjà vu la mer, toi ?
+[Noam] Non.
+[Léo] JAMAIS ? Alors je te montre ! C'est comme le ciel, mais ça mouille !
+[Noam] …D'accord.
+[] Il a dit « d'accord » comme on range quelque chose de précieux dans une poche.
+== bl_nuit
+[] Plus tard. Tout le monde dort. Angel est réveillé, près du feu. Noam aussi. Ils ont l'habitude, tous les deux, des heures où il n'y a personne.
+[Noam] Est-ce que ça fait peur ?
+[] Angel a réfléchi. Il aurait pu dire non. Il n'a pas voulu lui faire ça.
+[Angel] Oui. Beaucoup. Et puis il y a quelqu'un qui ronfle, ou quelqu'un qui fait du bruit en mangeant, et on pense à autre chose. Ça revient. Ça repart.
+[Noam] Moi, le noir, ça ne m'a jamais fait peur. C'est le blanc.
+[Angel] Alors on laisse le feu allumé.
+[] Ils sont restés là, sans parler. C'était une très bonne conversation.
+== bl_feu
+[] Le feu. Il projette huit ombres sur le mur. Les premières depuis trois jours. Noam les regarde comme on regarde une photo de classe.
+== bl_l_leo
+[Léo] Zzz… mouille… mais c'est… zzz… grand…
+== bl_l_elina
+[] Élina s'est endormie sur ses notes. La dernière ligne dit : « Un pétale suffit. » Elle l'a soulignée deux fois.
+== bl_muet
+[] Le Bois muet. On marche, et on n'entend pas ses pas. Léo a crié pour essayer. On a seulement vu sa bouche s'ouvrir.
+== bl_ruban
+[] Un ruban rouge, noué à une branche. Il y en a un autre, plus loin. Quelqu'un avait marqué le chemin du cœur. Le dernier ruban flotte au-dessus de rien.
+== bl_crete
+[] La crête. D'ici, on voit toute la forêt. Il y a des taches, un peu partout. Et au milieu, elles se touchent.
+[Angel] On dirait une page qu'on a trop gommée.
+== bl_vue
+[] Très loin, derrière les derniers arbres, il y a une ligne. Elle est trop droite pour être une colline. Noam l'a regardée longtemps.
+== bl_ombres_3
+[] La dernière tache. Le cadran est fendu. Les arbres sont très loin les uns des autres, et leurs ombres tremblent.
+[Noam] Elles ont peur. Elles disent que c'est là.
+== bl_ombres_ok_3
+[Kaël] Page de gauche. « Sans Noam, on n'aurait pas passé le premier arbre. »
+[Noam] Tu n'es pas obligé de l'écrire.
+[Kaël] C'est déjà écrit.
+== bl_ronces
+[] Une haie de ronces blanches. Il y a une arche au milieu, et une grille en fer forgé. Cinq pétales, sur la grille.
+[Élina] C'est ici. C'est ICI.
+[] Elle a couru. Personne ne l'avait jamais vue courir comme ça.
+== bl_grille
+[] « Une fleur par hiver. Ne la cueillez pas pour vous. » Le fer est encore tiède, comme si quelqu'un venait d'y poser la main.
+
+# =====================================================================================================================
+# V. LE CŒUR
+# =====================================================================================================================
+== bl_clairiere
+[] Le cœur de la forêt. Une clairière toute ronde. Un socle de pierre, au milieu, avec de la mousse. Et sur la mousse, la marque d'une racine.
+[] Il n'y a pas de fleur.
+== bl_clairiere_cine
+[] Il n'y a pas de fleur. Il y a un trou, juste derrière le socle. Il a dû commencer par elle.
+[] Élina s'est agenouillée. Elle a cherché dans la mousse, avec les doigts. Elle a cherché sous la neige. Elle a dit : « Un pétale. Il doit rester un pétale. Un seul. »
+[] Elle a cherché longtemps. Personne n'a osé lui dire d'arrêter.
+[] C'est Angel qui s'est assis à côté d'elle. Il a refermé sa main sur le flacon.
+[Angel] Elle est très jolie, cette clairière. Je suis content de l'avoir vue.
+[Élina] Ne faites pas ça. Ne soyez pas GENTIL. Pas maintenant.
+== bl_socle
+[] Le socle. La marque de la racine est toute petite. Elle a la forme d'une main ouverte.
+== bl_harfang_avant
+[] Le trou s'agrandit d'un coup. Quelque chose s'en décolle, sans un bruit. C'est immense, c'est blanc, et ça a des ailes.
+[] Un hibou des neiges. À la place du visage, il n'y a qu'un rond parfaitement lisse.
+== bl_harfang_vaincu
+[] Le grand hibou se défait, plume par plume. Les plumes fondent avant de toucher le sol.
+[] Derrière, le trou est toujours là. Et pour la première fois, on voit dedans. Loin, très loin au fond, il y a des formes sombres. Des centaines. Elles sont assises. Elles attendent.
+[Noam] Ce sont elles. Les ombres de la forêt.
+[Kaël] Il les a gardées ? Il ne les a pas mangées ?
+[Noam] On ne peut pas manger une ombre. Ça n'a pas de goût. Elles sont tombées, c'est tout. Et si elles sont encore là…
+[] Il n'a pas fini sa phrase. Élina l'a finie pour lui, dans un souffle.
+[Élina] …La fleur aussi, peut-être.
+
+# =====================================================================================================================
+# VI. LE BORD
+# =====================================================================================================================
+== bl_bord
+[] Le bord du trou. Il ne fait pas de vent, et tout le monde se tient comme s'il y en avait.
+[Chaos] J'y vais.
+[Noam] Tu serais blanc avant d'avoir fait trois pas. Il efface ce qui est plein. Moi, je peux marcher sur mon ombre. Elle est la seule à connaître le chemin.
+[Léo] Ton ombre ? T'en as PLUS, d'ombre !
+[Noam] Si. Je l'ai gardée. Depuis l'entrée de la forêt. Je la tiens dans ma poche.
+[] Il ouvre la main. Elle est là, toute petite, roulée en boule, comme un chat.
+[Kaël] C'est trop dangereux.
+[Noam] Oui.
+[Kaël] Donc c'est non.
+[Noam] Kaël. Il y a peut-être une fleur.
+[] Personne n'a rien trouvé à répondre à ça. Angel a ouvert la bouche. Noam a secoué la tête, très doucement.
+[Noam] Vous l'avez fait pour Elior. Vous ne lui avez pas demandé la permission.
+== bl_fil
+[] Alors on a fait les choses bien. Angel a donné tout le fil qu'il lui restait. Elior l'a noué au poignet de Noam, avec un nœud de marin. Karia a vérifié le nœud. Chaos tenait l'autre bout, enroulé trois fois autour du bras.
+[Karia] Deux coups, on te remonte. Un coup, tout va bien.
+[Élina] Tu regardes. Si elle est là, tu la prends. Si elle n'est pas là, tu REVIENS.
+[Noam] Oui.
+[Léo] Attends ! Attends. Tiens. Prends l'autre.
+[] Il a retiré sa chaussette violette. Il la lui a tendue. Noam l'a regardée. Il a regardé Léo.
+[Noam] Garde-la. Sinon, on n'est pas obligés de se revoir.
+== bl_bord_cine
+[] Il a déroulé son ombre devant lui, comme un tapis. Il a posé un pied dessus. Ça a tenu.
+[] Il s'est retourné une fois. Il souriait. Pas à moitié.
+[Noam] Je n'aime pas partir avant la fin.
+[] Un coup sur le fil. Tout va bien.
+
+# =====================================================================================================================
+# VII. DEDANS (on joue Noam)
+# =====================================================================================================================
+== bl_dedans_1
+[] Il n'y a pas de haut. Il n'y a pas de bruit. Il n'y a que son ombre, sous ses pieds, qui avance un peu avant lui.
+== bl_porte_perdue
+[] Une petite porte de bois, toute seule, debout dans le blanc. « Fête du Premier Jour de neige. » Elle est entrouverte. De l'autre côté, il y a encore du blanc.
+== bl_ballon
+[] Un ballon rouge. Il ne monte pas, il ne descend pas. Noam a pris la ficelle, et il l'a posée sur quelque chose de dur, pour qu'il ne se sente plus perdu.
+== bl_un_coup
+[] Un coup sur le fil. Tout va bien.
+== bl_dedans_2
+[] Des ombres sont assises de chaque côté du chemin. Des ombres d'arbres, des ombres d'oiseaux, des ombres de gens. Elles se poussent un peu, pour le laisser passer.
+[Noam] Bonjour. Bonjour. Bonjour.
+== bl_page_perdue
+[] Une dernière page. Elle vient d'une pièce que personne n'a finie. Il n'y a qu'un mot, et il est presque effacé : « rideau ».
+== bl_horloge
+[] La grande horloge de Port-Dimanche. Elle est arrêtée. Noam a remis l'aiguille droite, par politesse.
+== bl_d_herisson
+[] L'ombre d'un hérisson. Elle se met en boule. Puis elle change d'avis.
+== bl_dedans_3
+[] Le fond. On le reconnaît parce qu'il n'y a plus rien après. Il y a une petite marche, un peu de mousse. Et une tige.
+== bl_dedans_cine
+[] Une tige. Elle est grise. Quand il l'a touchée, elle est devenue de la poussière, et la poussière est devenue du blanc.
+[] Il a cherché un pétale. Un seul. Il a cherché aussi longtemps qu'Élina.
+[Noam] …Pardon.
+[] Il s'est relevé. Il allait tirer deux fois sur le fil. Et il a vu que le fil bougeait.
+[] Le blanc avait trouvé le fil. Il le remontait. Tranquillement, comme une goutte d'eau remonte un mouchoir. Là-haut, au bout, il y avait le bras de Chaos.
+== bl_choix
+[] Il a réfléchi. Pas longtemps. Il savait souvent les choses un peu avant les autres. Il ne l'avait jamais expliqué.
+[] Un trou, ça se remplit, et ensuite ça se recoud. Mais celui-là, il fallait bien que quelqu'un tire la porte. Et la poignée était de ce côté.
+[Noam] Levez-vous. S'il vous plaît. C'est l'heure de rentrer.
+[] Alors les ombres se sont levées. Toutes. Il leur a montré le fil. Elles sont montées une par une, très sages, en se tenant la main. Le blanc ne savait pas quoi en faire. On ne peut pas manger une ombre.
+[] Il les a comptées. Il a pensé que Kaël serait content.
+[] Quand la dernière est passée, il a défait le nœud. C'était un très bon nœud. Il a attaché autre chose à la place.
+== bl_sienne
+[] Il ne restait que la sienne. Elle était assise à ses pieds. Elle attendait qu'il se lève.
+[Noam] Toi aussi. Vas-y.
+[] Elle n'a pas bougé.
+[Noam] Il a promis de me montrer la mer. Tu me raconteras.
+== bl_ferme_cine
+[] Elle est partie à reculons. Elle ne l'a pas quitté des yeux. Il lui a fait un petit signe, celui qu'on fait sur les quais.
+[] Il n'y avait plus rien sous ses pieds. Il n'est pas tombé. Il a tendu le bras, et il a trouvé le bord du blanc, comme on trouve le bord d'un drap.
+[] Il avait un peu peur. Puis il a pensé à quelqu'un qui ronfle.
+[] Il a tiré.
+
+# =====================================================================================================================
+# VIII. LA PREMIÈRE OMBRE
+# =====================================================================================================================
+== bl_apres
+[] D'abord, il y a eu les ombres. Elles sont sorties par dizaines, elles ont filé entre leurs jambes, chacune vers son arbre. Léo riait. Il criait : « IL A RÉUSSI ! IL A RÉUSSI ! »
+[] Puis le trou a fait un tout petit bruit. Clic.
+[] Chaos a tiré sur le fil. Il est venu tout seul. Il ne pesait rien.
+== bl_papier_cine
+[] Au bout du fil, il y avait une chaussette violette, avec des étoiles. Et dedans, un petit papier plié.
+[] « Il n'y avait plus de fleur. J'ai bien cherché. Je suis désolé. »
+[] « Le trou est fermé. La poignée était de mon côté. »
+[] « Merci de m'avoir emmené. N. »
+== bl_apres_2
+[] Léo a remis la chaussette à l'endroit. Il l'a tenue contre lui. Il n'a pas crié. Il n'a rien dit. C'est à ça qu'on a compris.
+[] Élina a frappé la neige avec ses deux poings, jusqu'à ce que Karia lui prenne les mains.
+[] Angel regardait le socle vide. Il ne pleurait pas. Il avait l'air de quelqu'un qui fait un compte, et qui le refait, et qui n'est pas d'accord avec le total.
+[Angel] Pour une fleur. Pour MOI.
+[Kaël] Non.
+[] Sa voix tremblait. Il l'a tenue quand même.
+[Kaël] Pour nous tous. Il l'a écrit. « Merci de m'avoir emmené. » Vous n'avez pas le droit de le corriger.
+== bl_neige
+[] Le chemin du retour. La forêt a retrouvé ses ombres. Elles sont longues, bleues, bien couchées sur la neige. On marche dessus en faisant attention.
+== bl_socle_2
+[] Quelqu'un a déposé un pion blanc sur le socle. À côté, il y a maintenant un petit papier plié en forme d'étoile.
+== bl_hameau_soir
+[] Le hameau. Il y a du bruit. Monsieur Atchoum a éternué si fort que trois volets se sont ouverts. Les fièvres tombent. Les gens s'embrassent.
+[] Ils ont vu le groupe arriver. Ils ont compté, eux aussi. Et ils se sont tus, un par un, en enlevant leurs bonnets.
+== bl_h_achillee
+[Herboriste Achillée] La fleur ?
+[] Élina lui a rendu le flacon. La vieille dame l'a refermé à deux mains. Elle n'a pas dit qu'elle était désolée. Elle a dit la vérité, et c'était mieux.
+[Herboriste Achillée] J'ai de quoi lui enlever la douleur. Pas le reste. Il aura les idées claires, et il pourra dormir. Ce n'est pas rien. Je sais que ce n'est pas assez.
+[] (Vous obtenez la Tisane d'Achillée.)
+== bl_h_atchoum
+[Monsieur Atchoum] J'ai éternué ! J'ai… Pardon. Pardon, les enfants. Je ne savais pas.
+== bl_h_hoquet
+[Petit Hoquet] Je n'ai plus le hoquet. C'est arrivé d'un coup, dans la clairière. J'ai vu passer une ombre, et elle m'a dit « bouh ». Tout doucement.
+== bl_h_perce
+[Garde Perce-Neige] J'ai écrit son nom sur la borne. Sous « Chacun son tour ». J'ai ajouté : « Il a pris celui des autres. »
+== bl_soir
+[] Le soir. On a fait un feu, dehors, sur la neige. Personne n'avait envie d'un toit. Le feu projette leurs ombres, derrière eux, sur le grand mur blanc de la forêt.
+== bl_soir_cine
+[Léo] Kaël.
+[Kaël] Oui ?
+[Léo] On est combien ?
+[] Kaël a compté. Léo, Élina, Elior, Karia, Chaos, Angel, et lui.
+[Kaël] …Sept.
+[Léo] Regarde le mur.
+[] Sur le mur, il y avait huit ombres. La huitième était assise à côté de celle de Léo. Elle était un peu plus longue que les autres, et elle ne bougeait presque pas.
+[] Elle avait les cheveux longs.
+[] Personne n'a parlé. Léo s'est décalé, tout doucement, jusqu'à ce que les deux ombres se touchent.
+[Léo] …Je te montre demain. Promis. C'est comme le ciel. Mais ça mouille.
+[] Au matin, le feu était éteint, et elle n'était plus là. Mais il n'a jamais voulu mettre l'autre chaussette dans le sac. Il l'a mise à son pied.
+== bl_s_feu
+[] Des braises. Quelqu'un a laissé une place, près du feu, du côté où il n'y a pas de fumée.
+== bl_sortie
+[] L'autre lisière. Les bouleaux s'écartent. La neige s'arrête d'un coup, comme une page. Il y a de l'herbe, du vent, et une odeur que personne ne reconnaît tout de suite.
+[Kaël] C'est du sel.
+[Élina] Je vais continuer à chercher. Je lirai tous les livres. Je ne…
+[Angel] Élina.
+[] Il n'a pas fini sa phrase, lui non plus. Il a posé la main sur ses cheveux.
+[Karia] On peut rentrer à la maison. Tout de suite. Tu n'as qu'un mot à dire.
+[] Angel a sorti la vieille feuille. Il ne reste qu'une ligne.
+[Angel] J'aimerais bien voir la mer.
+[] Léo a remonté sa chaussette.
+[Léo] Moi aussi. J'ai promis.
+== bl_liste
+[] La vieille liste. La quatrième ligne est rayée. À côté, il y a une fleur à cinq pétales. Et en dessous, d'une autre écriture, toute petite : « C'était ma liste aussi. »
+== bl_ruelle
+[] Un sentier rentre vers la maison, à travers champs.
+== bl_porte_suivante
+[] Un chemin de sable descend entre les herbes. On entend quelque chose, au bout. Ça respire.
+[] (La suite du chapitre 6 arrivera dans une prochaine version.)
+== bl_coffre
+[] Un pot de miel de sapin. « À prendre le soir. Ou le matin. Ou quand personne ne regarde. »
+
+== combat_debut_bla
+[] Le Vide a pris la couleur de la neige. En garde !

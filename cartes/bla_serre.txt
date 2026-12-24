@@ -1,0 +1,40 @@
+# Chapitre 6 — La Serre d'Achillée : 8. La Serre d'Achillée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Serre d'Achillée ; 14 ; 15
+# sculptée (outils/sculpter.py) : nef ; ruines, bosquet
+lieu: Forêt Blanche — La Serre d'Achillée
+theme blanche
+teinte 92 100 100
+ambiance poussiere
+au_chargement bl_serre_ev
+entree hameau 1 8 droite
+sortie 0 7 bla_hameau serre
+sortie 0 8 bla_hameau serre
+entree ruches 14 1 bas
+sortie 13 0 bla_ruches serre
+sortie 14 0 bla_ruches serre
+si brasero_blbr tuile 13 1 m
+si brasero_blbr tuile 13 2 m
+si brasero_blbr tuile 14 1 m
+si brasero_blbr tuile 14 2 m
+brasero blbr 13 5 bl_blbr_ev bl_blbr_fini
+pnj migraine P_HABITANTE 17 8 gauche parler bl_migraine
+panneau 9 7 bl_pots
+
+== grille
+#############mm#############
+########mmm######mmm########
+########mml######mmm########
+########mmmmmmmmmrrr########
+#mmmm###mmmmmmmmmmmrmmmrmmm#
+##m#####mmmmm{mmAmmrmnmmmmm#
+#mm#####mmmmmmmmmmmmmmmmmmn#
+mmmmmmmmmnmnmrrrmmmrmnnmmmm#
+mmmmmmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmmmmmmmmammmAmmmmmmm#
+###mm#mmSmmnmmAmamAm###mmmm#
+######nmmmmmmAmAmAmA########
+#######mmmmmmmmmammmm#######
+#######mmmnmmrmAmmmnm#######
+########m#nnmmmmmmmm########
+############################

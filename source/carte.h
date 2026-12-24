@@ -46,6 +46,7 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LAMPES,                     // v0.59 : chapitre 5, monde 6, la Montagne des Lampes
        THEME_SANSLOI,                    // v0.60 : chapitre 5, monde 7, les Terres sans Loi
        THEME_TRIBUNAL,                   // v0.61 : chapitre 5, lieu final, le Grand Tribunal
+       THEME_BLANCHE,                    // v0.65 : chapitre 6, monde 4, la Forêt Blanche
        THEME_THEATRE,                    // v0.64 : chapitre 6, monde 3, le Théâtre du Ciel
        THEME_PAQUEBOT,                   // v0.63 : chapitre 6, monde 2, le Paquebot des Nuages
        THEME_FETE,                       // v0.62 : chapitre 6, monde 1, le Pays des Mille Fêtes
@@ -193,6 +194,9 @@ typedef struct {
     //   Toutes les caisses glissent ensemble jusqu'au bout. Une caisse sur chaque croix : drapeau roulis_ID, puis l'événement.
     // v0.64 : la poursuite — poursuite ID EVENEMENT PAS RYTHME : marque « + », planches « m » ; le projecteur éclaire 3 x 3 cases, il part quand on
     //   marche sur la marque, et il avance d'une case toutes les RYTHME images ; il faut rester dedans pendant PAS pas. Puis drapeau poursuite_ID, et l'événement.
+    // v0.65 : les ombres — ombres ID EVENEMENT SENS LONGUEUR : arbres « A », blanc « v », cadrans « * », arrivée « + ». La lumière vient d'un côté (SENS : où
+    //   vont les ombres, 0 haut, 1 droite, 2 bas, 3 gauche) ; un cadran la tourne d'un quart de tour ; on marche sur le blanc là où il y a une ombre.
+    char ombres_id[16], ombres_ev[NOM_MAX]; int ombres_sens, ombres_long;
     char suivre_id[16], suivre_ev[NOM_MAX]; int suivre_pas, suivre_rythme;
     char roulis_id[16], roulis_ev[NOM_MAX];
     char danse_id[16], danse_ev[NOM_MAX]; int danse_min, danse_max;

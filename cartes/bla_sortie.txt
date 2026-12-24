@@ -1,0 +1,36 @@
+# Chapitre 6 — L'Autre Lisière : 30. L'Autre Lisière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: L'Autre Lisière ; 16 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; amphithéâtre, lampions
+lieu: Forêt Blanche — L'Autre Lisière
+theme blanche
+teinte 97 96 100
+ambiance poussiere
+au_chargement bl_sortie_ev
+entree soir 16 16 haut
+sortie 15 17 bla_soir sortie
+sortie 16 17 bla_soir sortie
+entree maison 15 12 bas
+panneau 18 8 bl_liste
+examiner 9 12 bl_ruelle_ev
+examiner 15 5 bl_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,,~~~~~~~~~~~~~~~~~~~,,,,~
+~,,,,,,.,a,~~~~~~~~~~~~~~,,,,,,~
+~,,,,,,,,,,a,~~~~~~~~~~,,.,,,,~~
+~,a,,,,,,,,,,,,,,~~~~~af,f,.~~~~
+~~,,,,,r,r,r,r,G,~~~Aa,,,,~~~~~~
+~~~,,,r,,,,,,,,,,,r,,aa,~~~~~~~~
+~~~~~r,aaa,aaa,rr,,,,a~~~~~~~~~~
+~~~~~~a,aa,aa,a,,,<,,,~~~~~~~~~~
+~~~~~~~~~~,,a,,,,,,,l,,l~~~~~~~~
+~~~~~~~~~~,,,,,,,,,,,,,,,,~~~~~~
+~~~~~~~~,,,,,,,,,,,,:,,,,,,,~~~~
+~~~~~~,,,<,,a,,::::::S,l,,l,.~~~
+~~~~,,,,,,,~~~,,:,,,,,,,,,,,,,,~
+~~,,,,,,,~~~~~,,:,,,,,,,,,,,f.,~
+~,,,a,,~~~~~~,,,:,,,l,,l,,l,..,~
+~,a,a~~~~~~~~,,,:,~~~,,,,,,,f,,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

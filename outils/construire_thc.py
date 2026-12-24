@@ -284,7 +284,8 @@ ev("== th_descendre_ev\narreter_si_pas th_debout\nchoix thdes 1 Aller dormir|Res
 ev("== th_trou_ev\nsi_pas vu_th_trou\nattendre 20\ndialogue th_trou\ndrapeau vu_th_trou")
 ev("== th_apres_rideau\nmusique rien\ndialogue th_rideau_vaincu\nflash\ncinematique thc_acte\ndialogue th_acte5\ncinematique thc_couture\ndialogue th_couture_cine\ncinematique thc_salut\ndialogue th_salut_cine\nattendre 60\ndrapeau th_fini\nfin_cinematique\naller thc_salle trou")
 ev("== th_ruelle_ev\ndialogue pq_ruelle\nchoix thrue 1 Rentrer à la maison|Rester ici\narreter_si_pas choix_thrue\nflash\naller gtr_maison fete")
-ev("== th_porte_suivante_ev\ndialogue th_porte_suivante")
+perron.entree("foret", 15, 7, "bas")
+ev("== th_porte_suivante_ev\ndialogue th_porte_suivante\nchoix thfor 1 Entrer dans la forêt|Pas encore\narreter_si_pas choix_thfor\nflash\naller bla_oree perron")
 for k, ou in ((4, "thc_route escale"), (5, "thc_perron maison")): ev("== c6_repartir_%d_ev\ndialogue c6_repartir\nchoix c6rep 1 On repart|On reste un peu\narreter_si_pas choix_c6rep\nflash\naller %s" % (k, ou))
 
 

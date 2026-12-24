@@ -1,0 +1,38 @@
+# Chapitre 6 — Le Chemin sans ombre : 2. Le Chemin sans ombre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Chemin sans ombre ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; place ronde, cercle de pierres
+lieu: Forêt Blanche — Le Chemin sans ombre
+theme blanche
+teinte 100 99 100
+ambiance poussiere
+au_chargement bl_chemin_ev
+entree oree 14 16 haut
+sortie 13 17 bla_oree chemin
+sortie 14 17 bla_oree chemin
+entree hameau 14 1 bas
+sortie 13 0 bla_hameau chemin
+sortie 14 0 bla_hameau chemin
+pnj perce P_HOMME 15 6 bas parler bl_perce
+panneau 10 8 bl_borne
+rencontre 20 11 bl_lievres
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,~~~~~~~~~~~
+~~~~~~~~~~~,,,:,,~~~~~~~~~~~
+~,~~~~~~~~~~~,:,~~~~~~~~r,,~
+~,,,~~~~~~~~~~:,~~~~~A,,,r,~
+~,,,,~~~~~~~~~:,,~~~,,,,r,,~
+~,,,.,~~~~~~~~:,,~~r,,,rr,,~
+~A,,,,,,m,,,~~:,,,,rrrrr~~~~
+~~.,,,,mm,V,~~::r,,,,,~~~~~~
+~~~~,,mmm,,,~~,:,.,,,,~~~~~~
+~~~~~mmmmAmmmm,:aa,,,,~~~~~~
+~~~~~~mmmmmmm,,::,,,,,~~~~~~
+~~~~~~~mmmmm,,,:,,,,,,~~~~~~
+~~~~~~~~~mm,,,,:~~~~~~~~~~~~
+~~~~~~~~~~,,,,::~~~~~~~~~~~~
+~~~~~~~~~~~,~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

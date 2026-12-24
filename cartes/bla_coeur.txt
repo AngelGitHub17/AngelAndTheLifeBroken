@@ -1,0 +1,42 @@
+# Chapitre 6 — Le Cœur : 22. Le Cœur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Cœur ; 15 ; 19
+# sculptée (outils/sculpter.py) : anneau ; bosquet, portique
+lieu: Forêt Blanche — Le Cœur
+theme blanche
+teinte 93 100 100
+ambiance poussiere
+au_chargement bl_harfang_ev
+entree clairiere 15 18 haut
+sortie 14 19 bla_clairiere coeur
+sortie 15 19 bla_clairiere coeur
+entree bord 15 1 bas
+sortie 14 0 bla_bord coeur
+sortie 15 0 bla_bord coeur
+si bl_harfang tuile 14 1 =
+si bl_harfang tuile 14 2 =
+si bl_harfang tuile 15 1 =
+si bl_harfang tuile 15 2 =
+si_pas bl_harfang rencontre 14 8 bl_harfang bl_apres_harfang
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~,,~~~~~~~~~~
+~~~~~~~~ra,,~~~~~~,,l,~~~~~~~~
+~~~~~~v,,a,f,,::,,,,,,,,~~~~~~
+~~~~~,,,,,,,,,::,,,,,,,,,,~~~~
+~~~~A,,,a,v,f,,,A,,,A,,...,~~~
+~~,,,,.,,,,,.f.,,f,,,,,,,,,~~~
+~~~v,,,,,,,,,,,,v,,,,,,.v,,,~~
+~~~,,,,,,,.v,,,,,,v,l,,v,,.,.~
+~A,,a,,,,v,,,,,,,,.,~,,,,,,,,~
+~,,,~,,,,f,,,,,.,,v,~,,A,,,a,~
+~,A,~v,,,,,,,A,,,,,,~,A,a,a,,~
+~~,,~,,,r,v,,,:,,~~~~,,a,,,A~~
+~~,,,,a.,,,,,,:,a~~rr,A,,,A~~~
+~~~,,,,,,S,,,v:,,,,,,,,A,a~~~~
+~~~,...,,,,,,,:,,,,,..,,A~~~~~
+~~~~,.,..,,,a,:,,,,,,.,,~~~~~~
+~~~~~,,,,,v,,,:,,,,,,,~~~~~~~~
+~~~~~~~~~~~,f,::,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

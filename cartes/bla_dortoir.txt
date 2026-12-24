@@ -1,0 +1,37 @@
+# Chapitre 6 — La Maison des Rhumes : 4. La Maison des Rhumes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Maison des Rhumes ; 14 ; 15
+# sculptée (outils/sculpter.py) : galerie ; éboulis, alignements
+lieu: Forêt Blanche — La Maison des Rhumes
+theme blanche
+teinte 92 100 100
+ambiance poussiere
+au_chargement bl_dortoir_ev
+entree hameau 26 8 gauche
+sortie 27 7 bla_hameau dortoir
+sortie 27 8 bla_hameau dortoir
+entree etang 14 1 bas
+sortie 13 0 bla_etang dortoir
+sortie 14 0 bla_etang dortoir
+pnj atchoum P_HOMME 11 6 droite parler bl_atchoum
+pnj tilleul P_HOMME 17 7 gauche parler bl_tilleul
+panneau 14 5 bl_lit
+coffre bl_c_dortoir 8 10 bl_coffre Miel de sapin
+
+== grille
+#############mm#############
+#mmmmmmmmmm##mm##Ammrmmmmmm#
+#mrmmmmmm###mmmmmmmmmmmmmmA#
+#mmmmmmrm#Zmmmmmmmmmmmmmmmm#
+#mmmmmm##mmmmmmmm###mmmmmmm#
+####mmm##rmmmmZmm###mZmmm###
+##Zmmmmmmmmmmmmmmmmmmmmmm###
+#mmmm}mZmmmmmmmmmmmZmmmmmmmm
+#mmZmmmmmmmmmrmmmmmmmZmmmmmm
+##Zmmmmmmmmmmmmmmmmmm}mmm###
+###mAmAmcmAmAmm}mmmZmmmmm###
+#mmmmmmmmmmmmmmmmmmmmmmmZ#m#
+#mmmmmmZmmZmmmmmZmmmmmmmm#r#
+#mmmAm##mmm#Ammmmmmmm}mmmmm#
+#mmmmmmmmmmmmmmmmmmmmm#mmAm#
+############################

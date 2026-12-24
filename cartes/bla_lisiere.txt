@@ -1,0 +1,42 @@
+# Chapitre 6 — Le Grand Blanc : 12. Le Grand Blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Grand Blanc ; 15 ; 17
+# sculptée (outils/sculpter.py) : fer ; lampions, haies
+lieu: Forêt Blanche — Le Grand Blanc
+theme blanche
+teinte 99 96 100
+ambiance poussiere
+au_chargement bl_lisiere_ev
+entree hameau 15 16 haut
+sortie 14 17 bla_hameau lisiere
+sortie 15 17 bla_hameau lisiere
+entree ombres_2 15 1 bas
+sortie 14 0 bla_ombres_2 lisiere
+sortie 15 0 bla_ombres_2 lisiere
+si provoc_blpv tuile 14 1 =
+si provoc_blpv tuile 14 2 =
+si provoc_blpv tuile 15 1 =
+si provoc_blpv tuile 15 2 =
+provoc blpv 14 5 bl_blpv_ev bl_blpv_fini
+panneau 18 10 bl_traces
+rencontre 8 11 bl_flocons
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,ar,r~~~~,,:::,,,,,ara~
+~,,,,,,,,.,,f,~~,,r:::,,f,,,,~
+~,,,,,,,,,,,,,::,,aa:::,,.,,~~
+~~,,,,,a,,,,,,::,,,,,::.,,ff~~
+~~,,,r,,,,,,,,V,a,r~~::,,,.,~~
+~~,,,,,,,,,,,,,,~~~~~::,,,,,~~
+~,l,,l,,l,,~~~~~~~~~~::,,,,,~~
+~,,,,,,,,,r~~~~~~~~~~::aaaaa~~
+~,,,,,,,,,,~~~~~~,,::::,,,,,,~
+~,l,,l,,,,,~~~~~~,V::aaaaaaa,~
+~,,,,,,,,,,~~~~~~,:::,,,,,,,,~
+~,,,,,,,,,,,,,~~~:::,S,aaaaa,~
+~,l,,l,,l,,,.,~~~::,,,,,,,,,,~
+~,,,,,,,,,,,,,,::::~~~aaaaaa,~
+~~,...,,a,A,~~==:,a~~~,,,,,,,~
+~~..,,,a~~~~~~==~~~~~~r,,,,,.~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 6 — La Crête : 18. La Crête
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Crête ; 15 ; 17
+# sculptée (outils/sculpter.py) : croissant ; quinconce, bassin
+lieu: Forêt Blanche — La Crête
+theme blanche
+teinte 100 94 91
+ambiance poussiere
+au_chargement bl_crete_ev
+entree muet 15 16 haut
+sortie 14 17 bla_muet crete
+sortie 15 17 bla_muet crete
+entree ombres_3 15 1 bas
+sortie 14 0 bla_ombres_3 crete
+sortie 15 0 bla_ombres_3 crete
+panneau 18 7 bl_vue
+rencontre 9 10 bl_mix
+coffre bl_c_crete 21 11 bl_coffre Miel de sapin
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,==~~a,,,~~~~~~~~
+~~~~~,,,,,,,,,,:,,,,aa,.~~~~~~
+~~~~r,fv,,a,r,,:r,a~~~~,.,,~~~
+~~~,,,,,.,,,,,,:,,,~~~~~~~~~~~
+~~,,a,r,a,r,a,::,,,,~~~~~~~~~~
+~~,,,,,,,,,,,,:,,,V,~~,,,~~~~~
+~,,,r,a,r,v,r,:f,,,,~f,v,,,,,~
+~.,~~,,,,,,,,,:f.~~~~,v,,,.v,~
+~,f,v,,,,,,.,,:f.~~~,,,,,,f,f~
+~.,,,,~~,,,,,.:..~~~,c,,~~~~~~
+~~~,,~~~~~,,,f::,~~,,,,~~~~~~~
+~~~~~~~~~~~,.,.:,~~,v,~~~~~~~~
+~~~~~~~~~f,,,,,:,,.,v~~~~~~~~~
+~~~~~~~~~,vv,,,:,,f~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,~,f,~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

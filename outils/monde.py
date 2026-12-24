@@ -201,6 +201,7 @@ class Carte:
     def _accessible(self):
         v = Grille(self.w, self.h)
         v.g = [l[:] for l in self.gr.g]
+        if any(l.startswith("ombres ") for l in self.L): v.g = [["," if t == "v" else t for t in l] for l in v.g]      # v0.65 : les ombres feront le chemin
         for (x, y, c) in self.ouvrir:
             v[x, y] = c
         acc = atteignables(v, self.depart)
@@ -226,6 +227,7 @@ class Carte:
         assert self.w <= 32 and self.h <= 32, (self.nom, "trop grande")
         v = Grille(self.w, self.h)
         v.g = [l[:] for l in self.gr.g]
+        if any(l.startswith("ombres ") for l in self.L): v.g = [["," if t == "v" else t for t in l] for l in v.g]      # v0.65 : les ombres feront le chemin
         for (x, y, c) in self.ouvrir:
             v[x, y] = c
         acc = atteignables(v, self.depart)

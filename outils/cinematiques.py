@@ -5953,6 +5953,162 @@ def thc_salut():
 CINEMATIQUES += [("thc_" + n, globals()["thc_" + n], "Chapitre 6, monde 3 : %s (PROPOSITION)" % d) for n, d in (("vue", "le théâtre"), ("scene", "le roi"), ("chute", "les applaudissements"), ("soin", "la lumière verte"), ("sang", "une goutte"), ("toit", "sur le toit"), ("acte", "cinquième acte"), ("couture", "huit paires de mains"), ("salut", "le salut"))]
 
 
+BL_G = [q for i, q in enumerate(GT_G) if i != 1]            # Kaël, Léo, Noam, Élina, Karia, Elior, Angel, Chaos
+
+
+def bl_bouleau_c(t, x, sol, h, w=9, fond=0):
+    """Un bouleau. fond : 0 devant, 1 au loin (plus clair)."""
+    c, o, m = ((250, 250, 252), (120, 126, 150), (52, 52, 70)) if not fond else ((232, 238, 248), None, (170, 180, 204)); rnd = random.Random(int(x * 7 + sol)); t.forme([(x - w / 2, sol), (x - w * .38, sol - h), (x + w * .38, sol - h), (x + w / 2, sol)], c, contour=o, ep=1)
+    if not fond: t.forme([(x + w * .12, sol), (x + w * .1, sol - h), (x + w * .38, sol - h), (x + w / 2, sol)], (218, 224, 238), contour=None)
+    for k in range(int(h / 13)): y = sol - 6 - k * 13 - rnd.uniform(0, 5); s = rnd.choice((-1, 1)); t.trait([(x + s * w * .4, y), (x + s * w * rnd.uniform(-.1, .15), y + 1)], m, 1.6 if not fond else 1)
+
+
+def bl_neige_c(sc, y, tons=((240, 246, 254), (226, 236, 250), (250, 252, 255)), graine=1):
+    t = sc.t; rnd = random.Random(graine)
+    for k, c in enumerate(tons): Y = y + k * 22; t.forme(lisse_ouvert([(-6, Y + rnd.uniform(-4, 4)), (60, Y - rnd.uniform(0, 7)), (130, Y + rnd.uniform(-3, 5)), (200, Y - rnd.uniform(0, 6)), (262, Y + 2)], 9) + [(262, 210), (-6, 210)], c, contour=None)
+
+
+def bl_noam(t, x, sol, h, face=True):
+    pt(t, x, sol, h, JA_V, (36, 34, 46), long=.6, peau=(240, 222, 214) if face else None)
+
+
+def bla_vue():
+    """La Forêt Blanche (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1301); degrade(sc, (206, 224, 246), (250, 250, 252)); t.lueur(ellipse_pts(128, 60, 30, 30, 40), (255, 250, 230), 60, .8)
+    for k in range(26): bl_bouleau_c(t, 4 + k * 10 + rnd.uniform(-3, 3), 126 + rnd.uniform(-4, 6), 140, 4.4, 1)
+    bl_neige_c(sc, 124, graine=1302)
+    for x, s, w in ((14, 168, 13), (44, 148, 9), (212, 150, 10), (240, 172, 14), (82, 136, 7), (182, 138, 7)): bl_bouleau_c(t, x, s, 190, w)
+    for k, (x, g) in enumerate(((96, BL_G[0]), (110, BL_G[1]), (170, BL_G[3]), (184, BL_G[4]), (198, BL_G[5]))): gt_un(t, x, 178, 38, g)
+    x = 146; pt(t, x, 184, 50, (22, 24, 40), (28, 32, 58), long=.4); t.forme(lisse([(x - 9, 146), (x + 9, 146), (x + 10, 166), (x - 10, 166)], 6), (240, 234, 244), contour=(60, 40, 60), ep=1); t.forme(lisse([(x - 6, 136), (x + 6, 136), (x + 8, 150), (x + 6, 172), (x, 175), (x - 6, 172), (x - 8, 150)], 7), (204, 40, 56), contour=(60, 20, 30), ep=1)      # Chaos porte Angel
+    x = 66; bl_noam(t, x, 190, 40, True); t.trait([(x - 4, 194), (x + 6, 194)], (196, 210, 232), 1)                         # Noam regarde par terre
+    for _ in range(60): a, b = rnd.uniform(0, 256), rnd.uniform(0, 190); t.forme(ellipse_pts(a, b, 1.2, 1.2, 6), (255, 255, 255), contour=None)
+    vignette(t, .1); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bla_veillee():
+    """Deux chaussettes (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; O = (50, 28, 34); degrade(sc, (64, 38, 40), (112, 64, 52)); X = 128
+    [t.trait([(-4, y), (260, y)], (52, 30, 34), 1.4) for y in range(14, 140, 22)]; t.forme([(62, -4), (194, -4), (194, 128), (62, 128)], (146, 136, 142), contour=O, ep=1.6)
+    rnd = random.Random(1303); [t.forme(lisse([(x - 9, y - 6), (x + 9, y - 6), (x + 10, y + 6), (x - 9, y + 6)], 4), rnd.choice(((166, 156, 162), (128, 118, 126), (154, 142, 148))), contour=(92, 80, 90), ep=.8) for y in range(4, 128, 15) for x in range(72 + (y // 15 % 2) * 8, 192, 21)]
+    t.forme(lisse_ouvert([(84, 128), (84, 72), (128, 52), (172, 72), (172, 128)], 9), (34, 20, 26), contour=O, ep=1.6)
+    F = lisse([(98, 128), (104, 98), (116, 106), (126, 72), (138, 102), (150, 92), (158, 128)], 8); t.lueur(F, (255, 150, 60), 70, 1.6); sc.marquer_lueur(t.forme(F, (246, 120, 40), contour=None)); t.forme(lisse([(108, 128), (114, 108), (126, 90), (138, 110), (148, 128)], 7), (255, 190, 70), contour=None); t.forme(lisse([(118, 128), (126, 106), (136, 128)], 6), (255, 240, 180), contour=None); capsule(t, (100, 130), (156, 126), 5, (110, 70, 48), contour=O)
+    t.forme([(-4, 136), (260, 136), (260, 206), (-4, 206)], (134, 86, 62), contour=O, ep=1.6); [t.trait([(128 + a * .7, 136), (128 + a, 206)], (106, 66, 50), 1.2) for a in range(-190, 191, 30)]
+    def jambe(a, b, etoile, c):
+        capsule(t, a, b, 13, (44, 52, 92), contour=O, ep=1.6); d = math.hypot(b[0] - a[0], b[1] - a[1]); e = ((b[0] - a[0]) / d, (b[1] - a[1]) / d); u = (b[0] + e[0] * 9, b[1] + e[1] * 9); capsule(t, b, (b[0] + e[0] * 24, b[1] + e[1] * 24), 11, c, contour=O, ep=1.6); q = (b[0] + e[0] * 24, b[1] + e[1] * 24); t.forme(ellipse_pts(q[0], q[1] - 7, 11, 16, 26), c, contour=O, ep=1.6)
+        if etoile:
+            for (x, y, r) in ((q[0], q[1] - 12, 5), (q[0] - 2, q[1] + 2, 3.6), (u[0] - 2, u[1] + 2, 3.4)): t.forme([(x + math.cos(k * .628 - 1.57) * (r if k % 2 == 0 else r * .45), y + math.sin(k * .628 - 1.57) * (r if k % 2 == 0 else r * .45)) for k in range(10)], (255, 220, 110), contour=None)
+    V = (140, 90, 200); jambe((16, 212), (52, 182), 0, (236, 226, 214)); jambe((58, 214), (92, 178), 1, V); jambe((240, 212), (206, 182), 0, (90, 96, 116)); jambe((198, 214), (164, 178), 1, V)
+    vignette(t, .34); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def bla_clairiere():
+    """Un socle (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1304); O = (96, 100, 124); degrade(sc, (196, 212, 236), (240, 244, 252))
+    for k in range(24): bl_bouleau_c(t, 6 + k * 11 + rnd.uniform(-3, 3), 100 + rnd.uniform(-3, 5), 120, 4.6, 1)
+    bl_neige_c(sc, 100, graine=1305)
+    for r, c in ((50, (232, 236, 246)), (43, (246, 248, 253)), (36, (255, 255, 255))): t.forme(lisse([(176 + math.cos(a * .524) * (r + (a % 3) * 4), 86 + math.sin(a * .524) * (r + ((a + 1) % 3) * 4)) for a in range(12)], 8), c, contour=(190, 200, 222) if r == 50 else None, ep=1)
+    for x, s, w in ((12, 150, 13), (244, 156, 14), (38, 124, 8), (228, 124, 8)): bl_bouleau_c(t, x, s, 180, w)
+    t.forme([(98, 138), (158, 138), (164, 166), (92, 166)], (176, 180, 196), contour=O, ep=1.5); t.forme(ellipse_pts(128, 137, 31, 8, 36), (200, 204, 218), contour=O, ep=1.4); t.forme(lisse([(106, 137), (116, 132), (130, 131), (146, 133), (151, 138), (134, 142), (114, 141)], 7), (104, 156, 104), contour=None); [t.trait(lisse_ouvert([(128, 137), (128 + a, 136 + b), (128 + a * 1.7, 136 + b * 1.6)], 5), (72, 92, 76), 1.4) for a, b in ((-8, 1), (-5, 3), (0, 3), (6, 2), (9, 0))]
+    x = 84; t.forme(lisse([(x - 15, 196), (x - 14, 170), (x - 8, 156), (x + 8, 156), (x + 15, 172), (x + 18, 196)], 7), (44, 56, 112), contour=(30, 26, 50), ep=1.4); t.trait(lisse_ouvert([(x + 8, 164), (x + 22, 158), (x + 34, 146)], 6), (44, 56, 112), 6); t.forme(ellipse_pts(x + 36, 144, 3.6, 3.4, 12), (248, 226, 212), contour=(30, 26, 50), ep=1); t.forme(lisse([(x - 10, 150), (x - 13, 172), (x - 10, 188), (x, 191), (x + 9, 186), (x + 11, 168), (x + 10, 148), (x, 138)], 8), (240, 152, 192), contour=(120, 60, 96), ep=1.4)      # Élina, à genoux
+    for k, (x, g) in enumerate(((196, BL_G[0]), (208, BL_G[1]), (220, BL_G[2]), (232, BL_G[5]))): gt_un(t, x, 188, 40, g)
+    t.forme([(48, 190), (58, 190), (58, 178), (55, 174), (51, 174), (48, 178)], (190, 226, 236), contour=O, ep=1); t.forme([(48.8, 189), (57.2, 189), (57.2, 183), (48.8, 183)], (150, 206, 190), contour=None)      # le flacon, à moitié plein
+    vignette(t, .16); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bl_tapis(t, P, l, c=(66, 60, 110)):
+    """Son ombre, déroulée devant lui comme un tapis."""
+    L = lisse_ouvert(P, 9); n = len(L); a, b = [], []
+    for k, (x, y) in enumerate(L):
+        u, v = L[min(k + 1, n - 1)], L[max(k - 1, 0)]; d = math.hypot(u[0] - v[0], u[1] - v[1]) or 1; w = l[0] + (l[1] - l[0]) * k / (n - 1); e = (-(u[1] - v[1]) / d * w, (u[0] - v[0]) / d * w * .5); a.append((x + e[0], y + e[1])); b.append((x - e[0], y - e[1]))
+    t.forme(a + b[::-1], c, contour=None)
+
+
+def bla_bord():
+    """Il n'aime pas partir avant la fin (idée de DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1306); O = (70, 76, 104); degrade(sc, (202, 216, 238), (238, 243, 251))
+    for k in range(13): bl_bouleau_c(t, 2 + k * 9 + rnd.uniform(-3, 3), 118 + rnd.uniform(-3, 5), 130, 4.6, 1)
+    t.forme([(-4, 116), (120, 118), (140, 206), (-4, 206)], (232, 240, 251), contour=None)
+    t.forme(lisse_ouvert([(262, -6), (150, 4), (118, 60), (124, 120), (112, 160), (130, 210)], 9) + [(262, 210)], (255, 255, 255), contour=(196, 206, 228), ep=2); [t.trait(lisse_ouvert([(150 + k * 9, 6 + k), (124 + k * 7, 62), (130 + k * 7, 122), (120 + k * 8, 162), (136 + k * 8, 208)], 8), (240 - k * 0, 244, 252), 1.6) for k in range(1, 5)]
+    bl_tapis(t, [(116, 166), (142, 160), (166, 146), (184, 120), (198, 92), (206, 70)], (11, 1.6))
+    bl_noam(t, 144, 162, 58); x = 144
+    for a, b, c in (((133, 128), (102, 136), (255, 100, 84)), ((102, 136), (74, 138), (255, 160, 80))): t.lueur([a, (a[0], a[1] + 1), (b[0], b[1] + 1), b], c, 8, 1.2); t.trait([a, b], c, 1.6)
+    pt(t, 66, 180, 66, (22, 24, 40), (28, 32, 58), long=.4); t.trait(lisse_ouvert([(72, 140), (80, 136), (84, 140)], 4), (22, 24, 40), 6)
+    for k, (x, g, h) in enumerate(((14, BL_G[0], 52), (32, BL_G[3], 50), (48, BL_G[4], 58))): gt_un(t, x, 176, h, g)
+    gt_un(t, 92, 190, 50, BL_G[1]); t.forme(lisse([(98, 160), (103, 159), (104, 168), (109, 172), (107, 176), (98, 173)], 4), (140, 90, 200), contour=(60, 34, 90), ep=1); t.forme(ellipse_pts(101.5, 165, 1.3, 1.3, 8), (255, 220, 110), contour=None)      # la chaussette
+    bl_neige_c(sc, 192, ((244, 248, 254),), 1307) if False else None
+    vignette(t, .12); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bl_assise(t, x, sol, k, c=(150, 156, 196)):
+    t.forme(lisse([(x - 9 * k, sol), (x - 8 * k, sol - 12 * k), (x - 4 * k, sol - 18 * k), (x + 4 * k, sol - 18 * k), (x + 8 * k, sol - 12 * k), (x + 9 * k, sol)], 6), c, contour=None); t.forme(ellipse_pts(x, sol - 23 * k, 5 * k, 5.6 * k, 16), c, contour=None)
+
+
+def bla_dedans():
+    """Le fond (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1308); degrade(sc, (255, 255, 255), (236, 240, 250))
+    for r in range(4):
+        for k in range(9 - r): bl_assise(t, 14 + r * 14 + k * 31 + rnd.uniform(-4, 4), 78 + r * 20, .55 + r * .16, tuple(int(222 - r * 15 + d) for d in (0, 4, 20))) if abs(14 + r * 14 + k * 31 - 128) > 20 + r * 6 else None
+    bl_tapis(t, [(40, 212), (70, 186), (112, 172), (128, 156)], (26, 9)); t.forme(ellipse_pts(128, 160, 34, 9, 36), (66, 60, 110), contour=None)
+    t.forme([(112, 146), (168, 146), (172, 158), (108, 158)], (206, 210, 226), contour=(150, 156, 184), ep=1.4); t.forme(lisse([(122, 146), (132, 142), (150, 141), (160, 146)], 6), (150, 186, 156), contour=None); t.trait(lisse_ouvert([(143, 142), (142, 126), (146, 112), (144, 104)], 7), (150, 150, 164), 2); t.trait(lisse_ouvert([(142, 126), (134, 120), (130, 122)], 4), (150, 150, 164), 1.4)
+    [t.forme(ellipse_pts(144 + rnd.uniform(-10, 14), 100 - k * 5 + rnd.uniform(-2, 2), 1.6 - k * .1, 1.6 - k * .1, 8), (190, 192, 206), contour=None) for k in range(9)]
+    O = (30, 26, 50); x = 104; t.forme(lisse([(x - 16, 186), (x - 14, 164), (x - 8, 150), (x + 8, 150), (x + 16, 166), (x + 18, 186)], 7), (44, 56, 112), contour=O, ep=1.5); t.trait(lisse_ouvert([(x + 9, 158), (x + 24, 152), (x + 37, 142)], 6), (44, 56, 112), 6.6); t.forme(ellipse_pts(x + 39, 139, 4, 3.6, 14), (240, 222, 214), contour=O, ep=1); t.forme(lisse([(x - 11, 146), (x - 13, 164), (x - 9, 178), (x, 181), (x + 9, 176), (x + 12, 160), (x + 10, 144), (x, 133)], 8), (36, 34, 46), contour=O, ep=1.4)
+    vignette(t, .06); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bla_choix():
+    """L'heure de rentrer (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1309); degrade(sc, (255, 255, 255), (238, 242, 251)); P = [(128 + math.sin(k * .5) * (54 - k * 2.6), 178 - k * 9.4) for k in range(19)]
+    L = lisse_ouvert(P[2:], 6); t.lueur(L, (255, 150, 90), 7, 1); t.trait(L, (255, 110, 86), 1.6)
+    for k in range(17, 1, -1): x, y = P[k]; s = 1.5 - k * .068; c = tuple(int(74 + k * 7 + d) for d in (0, 0, 44)); t.forme(lisse([(x - 7 * s, y + 14 * s), (x - 7 * s, y - 2 * s), (x, y - 7 * s), (x + 7 * s, y - 2 * s), (x + 7 * s, y + 14 * s)], 6), c, contour=None); t.forme(ellipse_pts(x, y - 12 * s, 5.4 * s, 6 * s, 16), c, contour=None); t.trait([(x + 6 * s, y), (P[k - 1][0] - 4, P[k - 1][1] - 2)], c, 2.2 * s)
+    t.forme(ellipse_pts(P[18][0], P[18][1] + 4, 9, 6, 22), (206, 220, 244), contour=(170, 184, 214), ep=1); t.forme(ellipse_pts(60, 192, 40, 8, 36), (66, 60, 110), contour=None); bl_noam(t, 60, 190, 76); t.trait(lisse_ouvert([(70, 142), (84, 132), (96, 120)], 6), (50, 62, 124), 7); t.forme(ellipse_pts(98, 118, 3.8, 4, 14), (240, 222, 214), contour=(30, 26, 50), ep=1)
+    vignette(t, .06); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bla_ferme():
+    """La poignée était de ce côté (idée de DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; O = (30, 26, 50); degrade(sc, (255, 255, 255), (242, 245, 252)); X = 176
+    t.forme(lisse([(X - 12, 24), (X + 26, 14), (X + 48, 60), (X + 50, 130), (X + 28, 176), (X - 8, 168), (X - 20, 100)], 9), (150, 178, 218), contour=(196, 206, 230), ep=2); t.forme([(X - 14, 118), (X + 48, 118), (X + 44, 142), (X + 26, 174), (X - 8, 166)], (232, 240, 252), contour=None); [bl_bouleau_c(t, X + a, 130, 100, 4) for a in (-6, 12, 30, 40)]
+    for k, (g, x) in enumerate(zip([BL_G[0], BL_G[1], BL_G[3], BL_G[7]], (X, X + 10, X + 20, X + 33))): gt_un(t, x, 148, 24, g)
+    x = X + 4; t.forme(lisse([(x - 7, 166), (x - 6, 146), (x, 141), (x + 6, 146), (x + 7, 166)], 6), (84, 78, 136), contour=None); t.forme(lisse([(x - 6, 128), (x - 8, 142), (x, 150), (x + 8, 142), (x + 6, 128), (x, 124)], 7), (84, 78, 136), contour=None)      # son ombre s'en va, à reculons
+    t.forme(lisse([(X - 30, 4), (X - 2, 14), (X + 4, 62), (X - 2, 130), (X - 12, 182), (X - 46, 200), (X - 52, 100)], 9), (255, 255, 255), contour=(202, 210, 232), ep=1.8); [t.trait(lisse_ouvert([(X - 26 + k * 9, 12 + k * 2), (X - 18 + k * 7, 70), (X - 24 + k * 6, 140), (X - 38 + k * 8, 192 - k * 5)], 7), (228, 234, 246), 1.6) for k in range(3)]
+    bl_noam(t, 92, 188, 108); capsule(t, (106, 120), (134, 108), 5.6, (50, 62, 124), contour=O, ep=1.3); capsule(t, (138, 106), (150, 102), 4, (240, 222, 214), contour=O, ep=1.1)
+    [t.forme(ellipse_pts(92 + s * 4.4, 188 - 108 * .865, 1.3, 1.9, 10), (120, 70, 180), contour=None) for s in (-1, 1)]; t.trait(lisse_ouvert([(88.6, 188 - 108 * .825), (92, 188 - 108 * .81), (95.8, 188 - 108 * .828)], 4), (130, 70, 80), 1.2)
+    vignette(t, .05); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bla_papier():
+    """Ce qu'il y avait au bout du fil (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1312); O = (60, 34, 90); degrade(sc, (232, 240, 252), (214, 226, 246)); [t.forme(lisse([(x, y), (x + 40, y - 6), (x + 80, y + 2), (x + 40, y + 5)], 6), (246, 249, 254), contour=None) for x, y in ((4, 40), (150, 26), (60, 90), (170, 170), (10, 176))]
+    for a, b in (((40, 206), (196, 110)), ((92, 210), (244, 70))): bl_tapis(t, [a, ((a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2), b], (7, 5), (184, 200, 230))      # les ombres sont revenues
+    L = lisse_ouvert([(262, 40), (226, 58), (204, 44), (180, 66), (160, 62)], 8); t.lueur(L, (255, 150, 90), 7, 1); t.trait(L, (255, 110, 86), 2)
+    V = (140, 90, 200); t.forme(lisse([(112, 34), (156, 46), (150, 84), (142, 108), (152, 122), (178, 136), (184, 152), (172, 166), (146, 162), (112, 142), (98, 118), (104, 78)], 9), V, contour=O, ep=2); t.forme(lisse([(110, 32), (158, 45), (154, 60), (106, 47)], 5), (170, 124, 224), contour=O, ep=1.8); [t.trait([(116 + k * 9, 36 + k * 2.6), (113 + k * 9, 47 + k * 2.6)], (124, 76, 184), 1.4) for k in range(5)]
+    for x, y, r in ((124, 72, 8), (138, 92, 5.6), (118, 108, 7), (138, 130, 6), (164, 150, 7), (110, 90, 4)): t.forme([(x + math.cos(k * .628 - 1.4) * (r if k % 2 == 0 else r * .45), y + math.sin(k * .628 - 1.4) * (r if k % 2 == 0 else r * .45)) for k in range(10)], (255, 220, 110), contour=(200, 150, 60), ep=.8)
+    t.forme([(36, 88), (92, 76), (102, 124), (46, 138)], (254, 252, 244), contour=(140, 140, 160), ep=1.4); t.trait([(64, 82), (74, 131)], (222, 220, 214), 1.4); [t.trait(lisse_ouvert([(45 + k * 1.6 + q * 6, 98 + k * 7.6 - q * 1.3 + rnd.uniform(-.7, .7)) for q in range(7 if k not in (2, 4) else 4)], 3), (70, 74, 120), 1.2) for k in range(5)]
+    vignette(t, .12); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def bla_soir():
+    """Huit ombres (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; O = (40, 28, 50); degrade(sc, (60, 66, 130), (120, 104, 160)); etoiles(t, 60, 40, 71); X = 128
+    t.forme([(-4, 34), (260, 34), (260, 146), (-4, 146)], (246, 214, 176), contour=None); [t.forme([(x - 5, 146), (x - 4, 30), (x + 4, 30), (x + 5, 146)], (255, 230, 196), contour=None) for x in range(6, 262, 17)]; [t.trait([(x + (y % 3) - 3, y), (x + 1, y)], (190, 150, 130), 1.2) for x in range(6, 262, 17) for y in range(40 + x % 11, 144, 19)]
+    t.forme(lisse_ouvert([(-6, 36), (60, 30), (128, 35), (200, 29), (262, 36)], 8) + [(262, 20), (-6, 20)], (232, 238, 250), contour=None)
+    G = [(BL_G[0], 40, 1), (BL_G[3], 66, .94), (BL_G[5], 160, 1.06), (BL_G[4], 186, 1.1), (BL_G[6], 210, 1), (BL_G[7], 234, 1.12)]; S = (120, 84, 116)
+    def ombre_(x, h, long=0, c=S):                                                                                            # une ombre assise, sur le mur
+        t.forme(lisse_ouvert([(x - 17 * h, 147), (x - 15 * h, 112), (x - 7 * h, 98), (x + 7 * h, 98), (x + 15 * h, 112), (x + 17 * h, 147)], 8), c, contour=None); t.forme(ellipse_pts(x, 86 - (h - 1) * 40, 9.6 * h, 11.4 * h, 26), c, contour=None)
+        if long: t.forme(lisse([(x - 10.6 * h, 86), (x - 13 * h, 86 + 34 * long), (x - 5 * h, 92 + 36 * long), (x + 5 * h, 92 + 36 * long), (x + 13 * h, 86 + 34 * long), (x + 10.6 * h, 86), (x, 73)], 8), c, contour=None)
+    for g, x, h in G: ombre_(x, h, g[2])
+    ombre_(120, 1.1, .62, (104, 72, 112)); ombre_(92, .94); t.forme([(83, 80), (80, 70), (87, 72), (90, 64), (95, 71), (102, 66), (102, 78)], S, contour=None)      # la huitième, à côté de celle de Léo
+    t.forme([(-4, 146), (260, 146), (260, 206), (-4, 206)], (214, 206, 232), contour=None); t.forme(ellipse_pts(X, 190, 96, 22, 50), (250, 216, 176), contour=None)
+    for g, x, h in G + [(BL_G[1], 92, .94)]:
+        v, c, l, e = g; t.forme(lisse_ouvert([(x - 11 * h, 180), (x - 9.6 * h, 160), (x - 4 * h, 152), (x + 4 * h, 152), (x + 9.6 * h, 160), (x + 11 * h, 180)], 8), v, contour=O, ep=1.2); t.forme(ellipse_pts(x, 145, 6.4 * h, 7.4 * h, 22), c, contour=O, ep=1.1)
+        if l: t.forme(lisse([(x - 7 * h, 145), (x - 8.4 * h, 145 + 24 * l), (x, 150 + 25 * l), (x + 8.4 * h, 145 + 24 * l), (x + 7 * h, 145), (x, 137)], 8), c, contour=O, ep=1.1)
+    F = lisse([(X - 15, 203), (X - 9, 186), (X - 3, 192), (X + 2, 172), (X + 8, 190), (X + 14, 184), (X + 17, 203)], 7); t.lueur(F, (255, 160, 70), 52, 1.4); sc.marquer_lueur(t.forme(F, (250, 140, 50), contour=None)); t.forme(lisse([(X - 6, 203), (X + 1, 185), (X + 9, 203)], 6), (255, 226, 140), contour=None); capsule(t, (X - 18, 203), (X + 18, 200), 3, (110, 70, 48), contour=O)
+    vignette(t, .26); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [("bla_" + n, globals()["bla_" + n], "Chapitre 6, monde 4 : %s (PROPOSITION)" % d) for n, d in (("vue", "la forêt"), ("veillee", "deux chaussettes"), ("clairiere", "un socle"), ("bord", "le bord"), ("dedans", "le fond"), ("choix", "l'heure de rentrer"), ("ferme", "la poignée"), ("papier", "au bout du fil"), ("soir", "huit ombres"))]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

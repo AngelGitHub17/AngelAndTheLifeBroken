@@ -405,6 +405,21 @@ def morceaux():
           """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
            | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
     x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
+    # La Forêt Blanche (v0.65) : de la neige, et rien qui bouge
+    x = m("blanche", 72, 64, "majeur", "I iii IV I vi IV ii V I iii vi IV ii V I I",
+          """5:4 r r 3 | 7:8 5:4 r | 6:4 r 4 r | 5:12 r:4 | 1':4 r r 6 | 4:8 6:4 r | 2:4 r 4 6 | 5:12 r:4
+           | 3':4 r r 1' | 7:8 5:4 r | 6:4 1' 6 r | 4:12 r:4 | 2:4 4 6 1' | 7:8 5:4 r | 1':16 | r:16""", souple=.12, salle=(4.4, .5), niveau=.15)
+    x.chant("celesta", 42, 0, tours=[0]).chant("flute", 44, 0, tours=[1], tierce="celesta", vol2=26).nappe("cordes", 18, 0).arpege("harpe", "0 . 2 . 1 . 3 .", 2, 24, 0).basse("contrebasse", "0:16", 26).rythme(tours=[1], triangle="x...............")
+    # Dedans (v0.65) : il n'y a pas de haut, il n'y a pas de bruit
+    x = m("dedans", 50, 57, "mineur", "i i VI VI iv iv i i VI VI iv iv i VII i i",
+          """5:8 r | r:16 | 6:8 5:4 r | r:16 | 4:8 r | 3:4 1 r:8 | 5:8 r | r:16
+           | 1':8 r | 7:4 5 r:8 | 6:8 r | r:8 4:4 3 | 5:8 r | 7:8 r | 1':16 | r:16""", souple=.2, salle=(7.0, .65), niveau=.13)
+    x.chant("celesta", 34, 0).nappe("choeur", 20, 0).nappe("cordes", 14, -1, tours=[1]).basse("contrebasse", "0:16", 26)
+    # Noam (v0.65) : une clarinette, très bas ; elle dit bonjour à tout le monde
+    x = m("noam", 64, 58, "mineur", "i VI III VII iv i VI V VI VII III i iv V I I",
+          """5:6 6:2 5:4 3 | 1:12 r:4 | 3:6 4:2 5:4 7 | 7:8 5:8 | 6:6 5:2 4:4 6 | 5:12 r:4 | 4:4 3 1:8 | 2:12 r:4
+           | 1':8 6:4 1' | 2':8 7:8 | 3':6 2':2 1':4 7 | 5:12 r:4 | 6:4 4 1':8 | 7:8 5:8 | 3#:16 | r:16""", souple=.18, salle=(4.0, .5), niveau=.15)
+    x.chant("clarinette", 46, -1, tours=[0]).chant("violoncelle", 48, 0, tours=[1], tierce="clarinette", vol2=30).nappe("cordes", 20, 0, tours=[1]).arpege("piano", "0 . . 1 . . 2 .", 2, 24, -1).basse("contrebasse", "0:16", 30)
     # Le Théâtre du Ciel (v0.64) : les trois coups, et tout le monde cherche son chapeau
     x = m("theatre", 118, 67, "mineur", "i i V V i i V i VI III iv i ii V i V",
           """1:4 r:2 1 3:4 r:2 3 | 5:6 4:2 3:4 1 | 7#:4 r:2 7# 2:4 r:2 2 | 5:12 r:4 | 1:4 r:2 1 3:4 r:2 5 | 1':6 7:2 6:4 5 | 4:4 2 7#,:4 2 | 1:12 r:4

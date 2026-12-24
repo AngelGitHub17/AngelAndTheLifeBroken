@@ -1,0 +1,43 @@
+# Chapitre 6 — Le Hameau, le soir : 28. Le Hameau, le soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Hameau, le soir ; 16 ; 21
+# sculptée (outils/sculpter.py) : archipel ; quinconce
+lieu: Forêt Blanche — Le Hameau, le soir
+theme blanche
+teinte 92 100 91
+ambiance poussiere
+au_chargement bl_hameau_soir_ev
+entree neige 16 20 haut
+sortie 15 21 bla_neige hameau_soir
+sortie 16 21 bla_neige hameau_soir
+entree soir 16 1 bas
+sortie 15 0 bla_soir hameau_soir
+sortie 16 0 bla_soir hameau_soir
+pnj achillee_s P_ANCIEN 16 9 bas evenement bl_tisane_ev
+pnj atchoum_s P_HOMME 11 11 droite parler bl_h_atchoum
+pnj hoquet_s P_ENFANT 20 12 gauche parler bl_h_hoquet
+pnj perce_s P_HOMME 20 6 bas parler bl_h_perce
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,,:,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,:,,,,,,,I.~~~~~~
+~~~~~~~~~~~~~~~~:,.,,,.,,I,~~~~~
+~~~~~~~~~~~~~~~~:,,,,,,,,,,~~~~~
+~~~~~~~~~~,,,,~~:,,,,,.G,~~~~~~~
+~~~~~~~~~,,,,,,,:..,,,,,,~~~~~~~
+~~~~~~~~~,,,,,I,:,..~~~~~,,~~~~~
+~~~~,~~~~,,,,,,,:,,,~~~~~,I~~~~~
+~~II,~~~~,,,,,,,:,I,~~~~~,,,~~~~
+~,,,,,.,,,,,,,,,:,G,,,~f,,,~~~~~
+~~,,I,I,,,,,,,r,:,,,,,r,G,~~~~~~
+~~a,G,,,,,,,G,,,::,,,,,,,,~~~~~~
+~~a,.,,,,,,,I,a,r:a,r,a,,~~~~~~~
+~~A.,f,,f,S,,,,,,:,,,,,,,~~~,,,~
+~~~,G,,..,,,,,r,a:r,a,r,,~~~,G,~
+~~~~~~,,.,,,,,,,,:,,,,,,,,,,,,~~
+~~~~~~,,,,,G,I,,,:~A,,I,,I,,,~~~
+~~~~~~~~~~~~~,,,::f,,I~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~a~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

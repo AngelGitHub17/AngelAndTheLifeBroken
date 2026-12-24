@@ -1,0 +1,38 @@
+# Chapitre 6 — Les Ruches : 9. Les Ruches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Les Ruches ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; étoile, portique
+lieu: Forêt Blanche — Les Ruches
+theme blanche
+teinte 98 100 93
+ambiance poussiere
+au_chargement bl_ruches_ev
+entree serre 14 16 haut
+sortie 13 17 bla_serre ruches
+sortie 14 17 bla_serre ruches
+entree bouleaux 14 1 bas
+sortie 13 0 bla_bouleaux ruches
+sortie 14 0 bla_bouleaux ruches
+panneau 17 8 bl_ruche
+rencontre 9 11 bl_lievres
+coffre bl_c_ruches 20 12 bl_coffre Miel de sapin
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~r,,,:,,a,,~~~~~~~~
+~~~~~~~~,,,,,,:,a,,,,a~~~~~~
+~~~~~~~a,,aa,,:,~~,A,,,A~~~~
+~~a~~~a,,,~~~,:,~~~~,,,,,~~~
+~,A~~,,,,~~~,f:,,,,~~,,,,~~~
+~,a~~a,,a~~,,.::,V,l~~,l,,~~
+~,,~~a,,,~~~,,,:,,,,~~,,,.~~
+~a,,~~,l,,,~l,,:,,,a~~,,,,~~
+~~aa~~~,,,,.,,.:.,,,,,,,,~~~
+~~~,,~~~,,,,,,,:,~~,c,,,,~~~
+~~~~l..~,A,...l:.~~,,,,,~~~~
+~~~~~,,,.,.,,,,:,,,,.,,~~~~~
+~~~~~~~.,,.,,,,:,,,,a~~~~~~~
+~~~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

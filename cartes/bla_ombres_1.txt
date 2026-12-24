@@ -1,0 +1,40 @@
+# Chapitre 6 — La Première Tache : 6. La Première Tache
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Première Tache ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Forêt Blanche — La Première Tache
+theme blanche
+teinte 96 91 100
+ambiance poussiere
+au_chargement bl_ombres_1_ev
+entree etang 12 16 haut
+sortie 11 17 bla_etang ombres_1
+sortie 12 17 bla_etang ombres_1
+entree source 12 1 bas
+sortie 11 0 bla_source ombres_1
+sortie 12 0 bla_source ombres_1
+si ombres_bl1 tuile 11 1 =
+si ombres_bl1 tuile 11 2 =
+si ombres_bl1 tuile 12 1 =
+si ombres_bl1 tuile 12 2 =
+ombres bl1 bl_ombres1_ev 0 4
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~vvvvvv,,+,,vvvvv~~~~
+~~~~vvvvvv,,,,,vvvvv~~~~
+~~~~vvAAvvvvvvvvvvvv~~~~
+~~~~vv,Avvvvvvvvvvvv~~~~
+~~~~vv,,vvvvvvvvvvvv~~~~
+~~~~vvvv,,,vvvvvvvvv~~~~
+~~~~vvvv,AA,Avvvvvvv~~~~
+~~~~vvvv,,,,,vvvvvvv~~~~
+~~~~vvvvv,A*,vvvvvvv~~~~
+~~~~vvvvvvvvvvvvvvvv~~~~
+~~~~vvvvvv,,,,,vvvvv~~~~
+~~~~vvvvvv,*,,,vvvvv~~~~
+~~~~~~~~~~~::~~~~~~~~~~~
+~~~~~~~~~~~::~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

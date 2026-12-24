@@ -14335,378 +14335,6 @@ tuile 14 2 =
 dialogue gt_gtoa_ok
 # === fin du monde 57 (généré) ===
 
-# === Monde 58 : Chapitre 6, le Pays des Mille Fêtes (généré par outils/construire_fet.py) ===
-== ft_piste_1_ev
-si_pas vu_ft_piste_1
-attendre 10
-dialogue ft_piste_1
-drapeau vu_ft_piste_1
-
-== ft_danse1_ev
-flash
-tuile 12 1 m
-tuile 12 2 m
-tuile 13 1 m
-tuile 13 2 m
-dialogue ft_danse_ok_1
-sauvegarder
-
-== ft_piste_2_ev
-si_pas vu_ft_piste_2
-attendre 10
-dialogue ft_piste_2
-drapeau vu_ft_piste_2
-
-== ft_danse2_ev
-flash
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-dialogue ft_danse_ok_2
-sauvegarder
-
-== ft_piste_3_ev
-si_pas vu_ft_piste_3
-attendre 10
-dialogue ft_piste_3
-drapeau vu_ft_piste_3
-
-== ft_danse3_ev
-flash
-tuile 12 1 =
-tuile 12 2 =
-tuile 13 1 =
-tuile 13 2 =
-dialogue ft_danse_ok_3
-sauvegarder
-
-== ft_porte_ev
-si_pas vu_ft_porte
-attendre 10
-dialogue ft_porte
-drapeau vu_ft_porte
-
-== ft_place_ev
-si_pas vu_ft_place
-attendre 10
-dialogue ft_place
-drapeau vu_ft_place
-
-== ft_pain_ev
-si_pas vu_ft_pain
-attendre 10
-dialogue ft_pain
-drapeau vu_ft_pain
-
-== ft_chaussettes_ev
-si_pas vu_ft_chaussettes
-attendre 10
-dialogue ft_chaussettes
-drapeau vu_ft_chaussettes
-
-== ft_atelier_ev
-si_pas vu_ft_atelier
-attendre 10
-dialogue ft_atelier
-drapeau vu_ft_atelier
-
-== ft_lampions_ev
-si_pas vu_ft_lampions
-attendre 10
-dialogue ft_lampions
-drapeau vu_ft_lampions
-
-== ft_pont_ev
-si_pas vu_ft_pont
-attendre 10
-dialogue ft_pont
-drapeau vu_ft_pont
-
-== ft_excuses_ev
-si_pas vu_ft_excuses
-attendre 10
-dialogue ft_excuses
-drapeau vu_ft_excuses
-
-== ft_perdues_ev
-si_pas vu_ft_perdues
-attendre 10
-dialogue ft_perdues
-drapeau vu_ft_perdues
-
-== ft_silence_ev
-si_pas vu_ft_silence
-attendre 10
-dialogue ft_silence
-drapeau vu_ft_silence
-
-== ft_trou_avant_ev
-si_pas vu_ft_trou_avant
-attendre 10
-dialogue ft_trou_avant
-drapeau vu_ft_trou_avant
-
-== ft_pluie_ev
-si_pas vu_ft_pluie
-attendre 10
-dialogue ft_pluie
-drapeau vu_ft_pluie
-
-== ft_manege_ev
-si_pas vu_ft_manege
-attendre 10
-dialogue ft_manege
-drapeau vu_ft_manege
-
-== ft_roue_ev
-si_pas vu_ft_roue
-attendre 10
-dialogue ft_roue
-drapeau vu_ft_roue
-
-== ft_ombres_ev
-si_pas vu_ft_ombres
-attendre 10
-dialogue ft_ombres
-drapeau vu_ft_ombres
-
-== ft_stands_ev
-si_pas vu_ft_stands
-attendre 10
-dialogue ft_stands
-drapeau vu_ft_stands
-
-== ft_feux_ev
-si_pas vu_ft_feux
-attendre 10
-dialogue ft_feux
-drapeau vu_ft_feux
-
-== ft_calendrier_in_ev
-si_pas vu_ft_calendrier_in
-attendre 10
-dialogue ft_calendrier_in
-drapeau vu_ft_calendrier_in
-
-== ft_mois_ev
-si_pas vu_ft_mois
-attendre 10
-dialogue ft_mois
-drapeau vu_ft_mois
-
-== ft_semaine_ev
-si_pas vu_ft_semaine
-attendre 10
-dialogue ft_semaine
-drapeau vu_ft_semaine
-
-== ft_parade_ev
-si_pas vu_ft_parade
-attendre 10
-dialogue ft_parade
-drapeau vu_ft_parade
-
-== ft_quai_nuit_ev
-si_pas vu_ft_quai_nuit
-attendre 10
-dialogue ft_quai_nuit
-drapeau vu_ft_quai_nuit
-
-== c6_debut_ev
-si_pas chapitre_6
-dialogue c6_avant
-choix c6go 1 On regarde ensemble|Plus tard
-arreter_si_pas choix_c6go
-chapitre 6
-dialogue c6_table
-drapeau chapitre_6
-dialogue c6_depart
-sauvegarder
-flash
-aller fet_quai maison
-
-== ft_arrivee_ev
-si_pas ft_arrivee_vue
-attendre 20
-cinematique fet_vue
-dialogue ft_arrivee
-fin_cinematique
-dialogue ft_arrivee_2
-drapeau ft_arrivee_vue
-sauvegarder
-
-== ft_retour_ev
-dialogue ft_retour
-choix ftret 1 Rentrer à la maison|Rester
-arreter_si_pas choix_ftret
-flash
-aller gtr_maison fete
-
-== ft_guirlande_ev
-arreter_si ft_nord
-dialogue_selon ft_mairesse ft_guirlande_rappel ft_guirlande
-drapeau ft_mairesse
-arreter_si_pas ft_lampe_ouest
-arreter_si_pas ft_lampe_est
-flash
-dialogue ft_guirlande_ok
-drapeau ft_nord
-tuile 15 1 =
-tuile 15 2 =
-tuile 16 1 =
-tuile 16 2 =
-sauvegarder
-
-== ft_popeline_ev
-dialogue_selon ft_lampe_ouest ft_popeline_rappel ft_popeline
-arreter_si ft_lampe_ouest
-drapeau ft_lampe_ouest
-objet Lanterne de l'ouest
-sauvegarder
-
-== ft_soeurs_ev
-flash
-tuile 12 1 m
-tuile 12 2 m
-tuile 13 1 m
-tuile 13 2 m
-dialogue ft_lampions_ok
-sauvegarder
-
-== ft_apres_manege
-dialogue ft_manege_vaincu
-drapeau ft_lampe_est
-objet Lanterne de l'est
-sauvegarder
-
-== ft_anniv_ev
-si_pas ft_anniv
-attendre 20
-dialogue ft_anniv
-cinematique fet_anniv
-dialogue ft_anniv_cine
-fin_cinematique
-dialogue ft_anniv_apres
-drapeau ft_anniv
-tuile 13 1 m
-tuile 13 2 m
-tuile 14 1 m
-tuile 14 2 m
-sauvegarder
-
-== ft_almanach_ev
-dialogue ft_almanach
-drapeau ft_almanach
-tuile 14 1 m
-tuile 14 2 m
-tuile 15 1 m
-tuile 15 2 m
-sauvegarder
-
-== ft_jour_ev
-si_pas vu_ft_jour
-attendre 20
-cinematique fet_vide
-dialogue ft_jour_avant
-fin_cinematique
-drapeau vu_ft_jour
-sauvegarder
-
-== ft_apres_jour
-musique rien
-dialogue ft_jour_vaincu
-flash
-secousse 20
-dialogue ft_couture
-drapeau ft_fini
-sauvegarder
-flash
-aller fet_grand_bal calendrier
-
-== ft_bal_ev
-si_pas vu_ft_bal
-attendre 20
-dialogue ft_bal
-cinematique fet_bal
-dialogue ft_bal_cine
-fin_cinematique
-drapeau vu_ft_bal
-sauvegarder
-
-== ft_lapin_ev
-dialogue_selon ft_lapin ft_g_lapins_deja ft_g_lapins
-arreter_si ft_lapin
-drapeau ft_lapin
-objet Lapin de Kaël
-sauvegarder
-
-== ft_balcon_ev
-si_pas vu_ft_balcon
-attendre 20
-dialogue ft_balcon
-cinematique fet_assis
-dialogue ft_assis
-attendre 30
-fin_cinematique
-drapeau vu_ft_balcon
-sauvegarder
-
-== ft_descendre_ev
-choix ftdes 1 Aller dormir|Rester encore un peu
-arreter_si_pas choix_ftdes
-sauvegarder
-flash
-attendre 30
-aller fet_parade bal
-
-== ft_porte_suivante_ev
-dialogue ft_porte_suivante
-choix ftpaq 1 Monter à bord|Pas encore
-arreter_si_pas choix_ftpaq
-flash
-aller pqt_quai fetes
-
-== c6_repartir_1_ev
-dialogue c6_repartir
-choix c6rep 1 On repart|On reste un peu
-arreter_si_pas choix_c6rep
-flash
-aller fet_quai maison
-
-== ft_fteg_ev
-flash
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-dialogue ft_fteg_ok
-
-== ft_ftro_ev
-flash
-tuile 14 1 =
-tuile 14 2 =
-tuile 15 1 =
-tuile 15 2 =
-dialogue ft_ftro_ok
-
-== ft_ftom_ev
-flash
-tuile 13 1 m
-tuile 13 2 m
-tuile 14 1 m
-tuile 14 2 m
-dialogue ft_ftom_ok
-
-== ft_ftbr_ev
-flash
-tuile 14 1 =
-tuile 14 2 =
-tuile 15 1 =
-tuile 15 2 =
-dialogue ft_ftbr_ok
-# === fin du monde 58 (généré) ===
-
 # === Monde 59 : Chapitre 6, le Paquebot des Nuages (généré par outils/construire_pqt.py) ===
 == pq_cale_1_ev
 si_pas vu_pq_cale_1
@@ -15125,6 +14753,378 @@ tuile 13 2 m
 dialogue pq_pqro_ok
 # === fin du monde 59 (généré) ===
 
+# === Monde 58 : Chapitre 6, le Pays des Mille Fêtes (généré par outils/construire_fet.py) ===
+== ft_piste_1_ev
+si_pas vu_ft_piste_1
+attendre 10
+dialogue ft_piste_1
+drapeau vu_ft_piste_1
+
+== ft_danse1_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue ft_danse_ok_1
+sauvegarder
+
+== ft_piste_2_ev
+si_pas vu_ft_piste_2
+attendre 10
+dialogue ft_piste_2
+drapeau vu_ft_piste_2
+
+== ft_danse2_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ft_danse_ok_2
+sauvegarder
+
+== ft_piste_3_ev
+si_pas vu_ft_piste_3
+attendre 10
+dialogue ft_piste_3
+drapeau vu_ft_piste_3
+
+== ft_danse3_ev
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue ft_danse_ok_3
+sauvegarder
+
+== ft_porte_ev
+si_pas vu_ft_porte
+attendre 10
+dialogue ft_porte
+drapeau vu_ft_porte
+
+== ft_place_ev
+si_pas vu_ft_place
+attendre 10
+dialogue ft_place
+drapeau vu_ft_place
+
+== ft_pain_ev
+si_pas vu_ft_pain
+attendre 10
+dialogue ft_pain
+drapeau vu_ft_pain
+
+== ft_chaussettes_ev
+si_pas vu_ft_chaussettes
+attendre 10
+dialogue ft_chaussettes
+drapeau vu_ft_chaussettes
+
+== ft_atelier_ev
+si_pas vu_ft_atelier
+attendre 10
+dialogue ft_atelier
+drapeau vu_ft_atelier
+
+== ft_lampions_ev
+si_pas vu_ft_lampions
+attendre 10
+dialogue ft_lampions
+drapeau vu_ft_lampions
+
+== ft_pont_ev
+si_pas vu_ft_pont
+attendre 10
+dialogue ft_pont
+drapeau vu_ft_pont
+
+== ft_excuses_ev
+si_pas vu_ft_excuses
+attendre 10
+dialogue ft_excuses
+drapeau vu_ft_excuses
+
+== ft_perdues_ev
+si_pas vu_ft_perdues
+attendre 10
+dialogue ft_perdues
+drapeau vu_ft_perdues
+
+== ft_silence_ev
+si_pas vu_ft_silence
+attendre 10
+dialogue ft_silence
+drapeau vu_ft_silence
+
+== ft_trou_avant_ev
+si_pas vu_ft_trou_avant
+attendre 10
+dialogue ft_trou_avant
+drapeau vu_ft_trou_avant
+
+== ft_pluie_ev
+si_pas vu_ft_pluie
+attendre 10
+dialogue ft_pluie
+drapeau vu_ft_pluie
+
+== ft_manege_ev
+si_pas vu_ft_manege
+attendre 10
+dialogue ft_manege
+drapeau vu_ft_manege
+
+== ft_roue_ev
+si_pas vu_ft_roue
+attendre 10
+dialogue ft_roue
+drapeau vu_ft_roue
+
+== ft_ombres_ev
+si_pas vu_ft_ombres
+attendre 10
+dialogue ft_ombres
+drapeau vu_ft_ombres
+
+== ft_stands_ev
+si_pas vu_ft_stands
+attendre 10
+dialogue ft_stands
+drapeau vu_ft_stands
+
+== ft_feux_ev
+si_pas vu_ft_feux
+attendre 10
+dialogue ft_feux
+drapeau vu_ft_feux
+
+== ft_calendrier_in_ev
+si_pas vu_ft_calendrier_in
+attendre 10
+dialogue ft_calendrier_in
+drapeau vu_ft_calendrier_in
+
+== ft_mois_ev
+si_pas vu_ft_mois
+attendre 10
+dialogue ft_mois
+drapeau vu_ft_mois
+
+== ft_semaine_ev
+si_pas vu_ft_semaine
+attendre 10
+dialogue ft_semaine
+drapeau vu_ft_semaine
+
+== ft_parade_ev
+si_pas vu_ft_parade
+attendre 10
+dialogue ft_parade
+drapeau vu_ft_parade
+
+== ft_quai_nuit_ev
+si_pas vu_ft_quai_nuit
+attendre 10
+dialogue ft_quai_nuit
+drapeau vu_ft_quai_nuit
+
+== c6_debut_ev
+si_pas chapitre_6
+dialogue c6_avant
+choix c6go 1 On regarde ensemble|Plus tard
+arreter_si_pas choix_c6go
+chapitre 6
+dialogue c6_table
+drapeau chapitre_6
+dialogue c6_depart
+sauvegarder
+flash
+aller fet_quai maison
+
+== ft_arrivee_ev
+si_pas ft_arrivee_vue
+attendre 20
+cinematique fet_vue
+dialogue ft_arrivee
+fin_cinematique
+dialogue ft_arrivee_2
+drapeau ft_arrivee_vue
+sauvegarder
+
+== ft_retour_ev
+dialogue ft_retour
+choix ftret 1 Rentrer à la maison|Rester
+arreter_si_pas choix_ftret
+flash
+aller gtr_maison fete
+
+== ft_guirlande_ev
+arreter_si ft_nord
+dialogue_selon ft_mairesse ft_guirlande_rappel ft_guirlande
+drapeau ft_mairesse
+arreter_si_pas ft_lampe_ouest
+arreter_si_pas ft_lampe_est
+flash
+dialogue ft_guirlande_ok
+drapeau ft_nord
+tuile 15 1 =
+tuile 15 2 =
+tuile 16 1 =
+tuile 16 2 =
+sauvegarder
+
+== ft_popeline_ev
+dialogue_selon ft_lampe_ouest ft_popeline_rappel ft_popeline
+arreter_si ft_lampe_ouest
+drapeau ft_lampe_ouest
+objet Lanterne de l'ouest
+sauvegarder
+
+== ft_soeurs_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue ft_lampions_ok
+sauvegarder
+
+== ft_apres_manege
+dialogue ft_manege_vaincu
+drapeau ft_lampe_est
+objet Lanterne de l'est
+sauvegarder
+
+== ft_anniv_ev
+si_pas ft_anniv
+attendre 20
+dialogue ft_anniv
+cinematique fet_anniv
+dialogue ft_anniv_cine
+fin_cinematique
+dialogue ft_anniv_apres
+drapeau ft_anniv
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+sauvegarder
+
+== ft_almanach_ev
+dialogue ft_almanach
+drapeau ft_almanach
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+sauvegarder
+
+== ft_jour_ev
+si_pas vu_ft_jour
+attendre 20
+cinematique fet_vide
+dialogue ft_jour_avant
+fin_cinematique
+drapeau vu_ft_jour
+sauvegarder
+
+== ft_apres_jour
+musique rien
+dialogue ft_jour_vaincu
+flash
+secousse 20
+dialogue ft_couture
+drapeau ft_fini
+sauvegarder
+flash
+aller fet_grand_bal calendrier
+
+== ft_bal_ev
+si_pas vu_ft_bal
+attendre 20
+dialogue ft_bal
+cinematique fet_bal
+dialogue ft_bal_cine
+fin_cinematique
+drapeau vu_ft_bal
+sauvegarder
+
+== ft_lapin_ev
+dialogue_selon ft_lapin ft_g_lapins_deja ft_g_lapins
+arreter_si ft_lapin
+drapeau ft_lapin
+objet Lapin de Kaël
+sauvegarder
+
+== ft_balcon_ev
+si_pas vu_ft_balcon
+attendre 20
+dialogue ft_balcon
+cinematique fet_assis
+dialogue ft_assis
+attendre 30
+fin_cinematique
+drapeau vu_ft_balcon
+sauvegarder
+
+== ft_descendre_ev
+choix ftdes 1 Aller dormir|Rester encore un peu
+arreter_si_pas choix_ftdes
+sauvegarder
+flash
+attendre 30
+aller fet_parade bal
+
+== ft_porte_suivante_ev
+dialogue ft_porte_suivante
+choix ftpaq 1 Monter à bord|Pas encore
+arreter_si_pas choix_ftpaq
+flash
+aller pqt_quai fetes
+
+== c6_repartir_1_ev
+dialogue c6_repartir
+choix c6rep 1 On repart|On reste un peu
+arreter_si_pas choix_c6rep
+flash
+aller fet_quai maison
+
+== ft_fteg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ft_fteg_ok
+
+== ft_ftro_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ft_ftro_ok
+
+== ft_ftom_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ft_ftom_ok
+
+== ft_ftbr_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ft_ftbr_ok
+# === fin du monde 58 (généré) ===
+
 # === Monde 60 : Chapitre 6, le Théâtre du Ciel (généré par outils/construire_thc.py) ===
 == th_poursuite_1_ev
 si_pas vu_th_poursuite_1
@@ -15447,6 +15447,10 @@ aller gtr_maison fete
 
 == th_porte_suivante_ev
 dialogue th_porte_suivante
+choix thfor 1 Entrer dans la forêt|Pas encore
+arreter_si_pas choix_thfor
+flash
+aller bla_oree perron
 
 == c6_repartir_4_ev
 dialogue c6_repartir
@@ -15499,3 +15503,396 @@ tuile 10 1 m
 tuile 10 2 m
 sauvegarder
 # === fin du monde 60 (généré) ===
+
+# === Monde 61 : Chapitre 6, la Forêt Blanche (généré par outils/construire_bla.py) ===
+== bl_ombres_1_ev
+si_pas vu_bl_ombres_1
+attendre 10
+dialogue bl_ombres_1
+drapeau vu_bl_ombres_1
+
+== bl_ombres1_ev
+flash
+tuile 11 1 =
+tuile 11 2 =
+tuile 12 1 =
+tuile 12 2 =
+dialogue bl_ombres_ok_1
+sauvegarder
+
+== bl_ombres_2_ev
+si_pas vu_bl_ombres_2
+attendre 10
+dialogue bl_ombres_2
+drapeau vu_bl_ombres_2
+
+== bl_ombres2_ev
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue bl_ombres_ok_2
+sauvegarder
+
+== bl_ombres_3_ev
+si_pas vu_bl_ombres_3
+attendre 10
+dialogue bl_ombres_3
+drapeau vu_bl_ombres_3
+
+== bl_ombres3_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue bl_ombres_ok_3
+sauvegarder
+
+== bl_chemin_ev
+si_pas vu_bl_chemin
+attendre 10
+dialogue bl_chemin
+drapeau vu_bl_chemin
+
+== bl_hameau_ev
+si_pas vu_bl_hameau
+attendre 10
+dialogue bl_hameau
+drapeau vu_bl_hameau
+
+== bl_dortoir_ev
+si_pas vu_bl_dortoir
+attendre 10
+dialogue bl_dortoir
+drapeau vu_bl_dortoir
+
+== bl_etang_ev
+si_pas vu_bl_etang
+attendre 10
+dialogue bl_etang
+drapeau vu_bl_etang
+
+== bl_serre_ev
+si_pas vu_bl_serre
+attendre 10
+dialogue bl_serre
+drapeau vu_bl_serre
+
+== bl_ruches_ev
+si_pas vu_bl_ruches
+attendre 10
+dialogue bl_ruches
+drapeau vu_bl_ruches
+
+== bl_bouleaux_ev
+si_pas vu_bl_bouleaux
+attendre 10
+dialogue bl_bouleaux
+drapeau vu_bl_bouleaux
+
+== bl_taniere_ev
+si_pas vu_bl_taniere
+attendre 10
+dialogue bl_taniere
+drapeau vu_bl_taniere
+
+== bl_lisiere_ev
+si_pas vu_bl_lisiere
+attendre 10
+dialogue bl_lisiere
+drapeau vu_bl_lisiere
+
+== bl_pont_ev
+si_pas vu_bl_pont
+attendre 10
+dialogue bl_pont
+drapeau vu_bl_pont
+
+== bl_combe_ev
+si_pas vu_bl_combe
+attendre 10
+dialogue bl_combe
+drapeau vu_bl_combe
+
+== bl_muet_ev
+si_pas vu_bl_muet
+attendre 10
+dialogue bl_muet
+drapeau vu_bl_muet
+
+== bl_crete_ev
+si_pas vu_bl_crete
+attendre 10
+dialogue bl_crete
+drapeau vu_bl_crete
+
+== bl_ronces_ev
+si_pas vu_bl_ronces
+attendre 10
+dialogue bl_ronces
+drapeau vu_bl_ronces
+
+== bl_dedans_1_ev
+si_pas vu_bl_dedans_1
+attendre 10
+dialogue bl_dedans_1
+sauvegarder
+drapeau vu_bl_dedans_1
+
+== bl_dedans_2_ev
+si_pas vu_bl_dedans_2
+attendre 10
+dialogue bl_dedans_2
+drapeau vu_bl_dedans_2
+
+== bl_dedans_3_ev
+si_pas vu_bl_dedans_3
+attendre 10
+dialogue bl_dedans_3
+drapeau vu_bl_dedans_3
+
+== bl_neige_ev
+si_pas vu_bl_neige
+attendre 10
+dialogue bl_neige
+drapeau vu_bl_neige
+
+== bl_hameau_soir_ev
+si_pas vu_bl_hameau_soir
+attendre 10
+dialogue bl_hameau_soir
+drapeau vu_bl_hameau_soir
+
+== bl_sortie_ev
+si_pas vu_bl_sortie
+attendre 10
+dialogue bl_sortie
+drapeau bl_fini
+sauvegarder
+drapeau vu_bl_sortie
+
+== bl_arrivee_ev
+si_pas bl_arrivee_vue
+attendre 20
+cinematique bla_vue
+dialogue bl_arrivee
+fin_cinematique
+dialogue bl_arrivee_2
+drapeau bl_arrivee_vue
+sauvegarder
+
+== bl_retour_ev
+dialogue bl_retour
+choix blret 1 Redescendre|Rester
+arreter_si_pas choix_blret
+flash
+aller thc_perron foret
+
+== bl_achillee_ev
+arreter_si bl_nord
+dialogue_selon bl_garde bl_achillee_rappel bl_achillee
+si_pas bl_garde
+flash
+perdre P_ANGEL_ANGE P_KAEL
+drapeau bl_garde
+sauvegarder
+
+== bl_achillee_ok_ev
+arreter_si bl_nord
+arreter_si_pas bl_eau
+arreter_si_pas bl_ecorce
+attendre 10
+dialogue bl_achillee_ok
+objet Flacon
+groupe_ajouter P_ANGEL_ANGE
+drapeau bl_nord
+tuile 15 1 =
+tuile 15 2 =
+tuile 16 1 =
+tuile 16 2 =
+sauvegarder
+
+== bl_source_ev
+si_pas vu_bl_source
+attendre 10
+dialogue bl_source
+drapeau vu_bl_source
+
+== bl_apres_bonhomme
+dialogue bl_bonhomme_vaincu
+drapeau bl_ecorce
+objet Écorce d'argent
+sauvegarder
+
+== bl_cabane_ev
+si_pas vu_bl_cabane
+attendre 20
+dialogue bl_cabane
+dialogue bl_veillee
+cinematique bla_veillee
+dialogue bl_veillee_cine
+attendre 40
+dialogue bl_nuit
+attendre 40
+fin_cinematique
+drapeau vu_bl_cabane
+sauvegarder
+
+== bl_clairiere_ev
+si_pas vu_bl_clairiere
+attendre 20
+dialogue bl_clairiere
+cinematique bla_clairiere
+dialogue bl_clairiere_cine
+attendre 30
+fin_cinematique
+drapeau vu_bl_clairiere
+sauvegarder
+
+== bl_harfang_ev
+si_pas vu_bl_harfang
+attendre 20
+secousse 30
+dialogue bl_harfang_avant
+drapeau vu_bl_harfang
+
+== bl_apres_harfang
+musique rien
+dialogue bl_harfang_vaincu
+drapeau bl_harfang
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+sauvegarder
+
+== bl_bord_ev
+attendre 20
+dialogue bl_bord
+dialogue bl_fil
+cinematique bla_bord
+dialogue bl_bord_cine
+attendre 40
+drapeau noam_dedans
+seul P_NOAM
+fin_cinematique
+aller bla_dedans_1 bord
+
+== bl_un_coup_ev
+si_pas vu_bl_un_coup
+dialogue bl_un_coup
+drapeau vu_bl_un_coup
+
+== bl_fond_ev
+musique rien
+cinematique bla_dedans
+dialogue bl_dedans_cine
+cinematique bla_choix
+dialogue bl_choix
+attendre 20
+dialogue bl_sienne
+cinematique bla_ferme
+dialogue bl_ferme_cine
+attendre 80
+drapeau noam_mort
+seul P_KAEL
+groupe_ajouter P_LEO
+groupe_ajouter P_CHAOS
+groupe_ajouter P_ELIOR
+groupe_ajouter P_KARIA
+groupe_ajouter P_ELINA
+groupe_ajouter P_ANGEL_ANGE
+perdre P_NOAM P_KAEL
+fin_cinematique
+aller bla_bord dedans
+
+== bl_apres_ev
+attendre 30
+dialogue bl_apres
+cinematique bla_papier
+dialogue bl_papier_cine
+attendre 60
+fin_cinematique
+dialogue bl_apres_2
+drapeau bl_apres
+tuile 11 1 =
+tuile 11 2 =
+tuile 12 1 =
+tuile 12 2 =
+sauvegarder
+
+== bl_tisane_ev
+dialogue bl_h_achillee
+arreter_si bl_tisane
+drapeau bl_tisane
+objet Tisane d'Achillée
+sauvegarder
+
+== bl_soir_ev
+si_pas vu_bl_soir
+attendre 20
+dialogue bl_soir
+cinematique bla_soir
+dialogue bl_soir_cine
+attendre 60
+fin_cinematique
+drapeau vu_bl_soir
+sauvegarder
+
+== bl_ruelle_ev
+dialogue bl_ruelle
+choix blrue 1 Rentrer à la maison|Rester ici
+arreter_si_pas choix_blrue
+flash
+aller gtr_maison fete
+
+== bl_porte_suivante_ev
+dialogue bl_porte_suivante
+
+== c6_repartir_6_ev
+dialogue c6_repartir
+choix c6rep 1 On repart|On reste un peu
+arreter_si_pas choix_c6rep
+flash
+aller bla_oree perron
+
+== c6_repartir_7_ev
+dialogue c6_repartir
+choix c6rep 1 On repart|On reste un peu
+arreter_si_pas choix_c6rep
+flash
+aller bla_sortie maison
+
+== bl_blsrc_ev
+flash
+dialogue bl_blsrc_ok
+drapeau bl_eau
+objet Eau tiède
+sauvegarder
+
+== bl_blbr_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue bl_blbr_ok
+
+== bl_blpv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue bl_blpv_ok
+
+== bl_bleg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue bl_bleg_ok
+# === fin du monde 61 (généré) ===

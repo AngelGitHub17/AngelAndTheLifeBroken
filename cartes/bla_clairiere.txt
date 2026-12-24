@@ -1,0 +1,36 @@
+# Chapitre 6 — La Clairière : 21. La Clairière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Clairière ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; ruines, amphithéâtre
+lieu: Forêt Blanche — La Clairière
+theme blanche
+teinte 100 96 95
+ambiance poussiere
+au_chargement bl_clairiere_ev
+entree ronces 13 16 haut
+sortie 12 17 bla_ronces clairiere
+sortie 13 17 bla_ronces clairiere
+entree coeur 13 1 bas
+sortie 12 0 bla_coeur clairiere
+sortie 13 0 bla_coeur clairiere
+panneau 13 7 bl_socle
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~=::,~~~~~~~~~~
+~~~~~~,,a,,,,:~~~~~~~~~~~~
+~~~~~~,,,,,,.:~~~~~~~~~~~~
+~~~~~,,,,,,,,:~~~~~~~~~~~~
+~~~~~~,.,,,,:::~~~~~~~~~~~
+~~~~~~~,,,,,:V,,~~~~~~~~~~
+~~~~~~~~~,,,::,,,~~~~~~~~~
+~~~~~~,,,,,,::r,r~~~~~~~~~
+~~~rr,rrrr,,::,,,,,,,r~~~~
+~~,,,,,,.,,r::aaa,aaa,r~~~
+~~,r,,A,S,,,::,aa,aa,a,~~~
+~~,r,,,,,,,,::,a,,,a,,,~~~
+~~~rrr,,rr,,::,,,,,,~~~~~~
+~~~~,,,,,,,,::,,,A~~~~~~~~
+~~~~~~~~,,~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

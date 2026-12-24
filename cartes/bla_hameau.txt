@@ -1,0 +1,55 @@
+# Chapitre 6 — Le Hameau des Convalescents : 3. Le Hameau des Convalescents
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Hameau des Convalescents ; 16 ; 23
+# sculptée (outils/sculpter.py) : terrasses ; étoile, double cercle
+lieu: Forêt Blanche — Le Hameau des Convalescents
+theme blanche
+teinte 90 91 100
+ambiance poussiere
+au_chargement bl_hameau_ev
+si bl_eau si bl_ecorce si_pas bl_nord au_chargement bl_achillee_ok_ev
+entree chemin 16 22 haut
+sortie 15 23 bla_chemin hameau
+sortie 16 23 bla_chemin hameau
+entree lisiere 16 1 bas
+sortie 15 0 bla_lisiere hameau
+sortie 16 0 bla_lisiere hameau
+entree dortoir 1 12 droite
+sortie 0 11 bla_dortoir hameau
+sortie 0 12 bla_dortoir hameau
+entree serre 30 12 gauche
+sortie 31 11 bla_serre hameau
+sortie 31 12 bla_serre hameau
+si bl_nord tuile 15 1 =
+si bl_nord tuile 15 2 =
+si bl_nord tuile 16 1 =
+si bl_nord tuile 16 2 =
+pnj achillee P_ANCIEN 16 9 bas evenement bl_achillee_ev
+panneau 12 7 bl_puits
+si bl_garde si_pas bl_nord pnj angel_h P_ANGEL_ANGE 18 9 gauche parler bl_achillee_rappel
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,..,,,,,,,,~~~~~~,,,,,,,,,,a,~
+~,f..,,a,,,,,~~~~~~~~,,,,,,,.,,~
+~.,,,,,,a,,,,~,::,,G~~,,,a,,f,,~
+~~~~~~~~~~,,f.,::,,GG,,~~~,.,.,~
+~,,,,,,,,II,f,,,,If,,G,,G,,,...~
+~,.,,,f,.,,,,,..,,,,,,,.,,,f.f,~
+~,,,,,I,f,I,I,,,,,,,,aA,,,,,..,~
+~..,f,,,.,,,,,,,,,,,,,,,,,,,,,,~
+~,I,,I,.,,G,,,,,,,,,,,,,G,,,G,,~
+~,,,,,,G,,,,,.,,,,,,,,,,,,,,,,,~
+,=,,,,,,,,,,Aa,,,,,,,,,AA,,,,,,,
+,==::::::::::::::::::::::::::::,
+~~~,,,I,,l,,,.l,:,,,.,,aaa,,,,~~
+~~~,,,,G,,.,,.,,:,,,,S,a,,fI~~~~
+~,,.f,,,,,.,.,,,:,,,,,,,,l,~~,,~
+~,.,,,l...,A,...:,,,,,,a,,,a,,,~
+~,..,,,,,,.,.,,,:,,,G,,aaaaa,A,~
+~.,.,.,,,.,,.,,,:,,,,,,,,,,,AA,~
+~~,..,,,l,,,,l,,:,,,,G,AAAAA,,,~
+~..,.,,,,,G,,,,,:,,,.G,,,,,,,,,~
+~...,,,,,,,,,,,,:,,,,,,,,,,,,,.~
+~,.,,,,,ra,,,,,,:,,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

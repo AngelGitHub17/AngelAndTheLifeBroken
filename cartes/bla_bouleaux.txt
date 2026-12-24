@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Bois des Bouleaux : 10. Le Bois des Bouleaux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Bois des Bouleaux ; 15 ; 19
+# sculptée (outils/sculpter.py) : lac ; étang, champ
+lieu: Forêt Blanche — Le Bois des Bouleaux
+theme blanche
+teinte 97 100 97
+ambiance poussiere
+au_chargement bl_bouleaux_ev
+entree ruches 15 18 haut
+sortie 14 19 bla_ruches bouleaux
+sortie 15 19 bla_ruches bouleaux
+entree taniere 15 1 bas
+sortie 14 0 bla_taniere bouleaux
+sortie 15 0 bla_taniere bouleaux
+pnj copeau P_HOMME 12 8 droite parler bl_bucheron
+panneau 18 7 bl_coeurs
+rencontre 21 13 bl_souches
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~=::,~~~~~~~~~~~~
+~~~~~~~~~~~~,,,::,,,~~~~~~~~~~
+~~~~~~~~f....,,::,r,A,,,~~~~~~
+~~~~~~~f..f....::,,,a,,,,~~~~~
+~~~~~~...f.f...::,a,,,,,,,,~~~
+~~~~~.....f..f.::,,,,,,aaa,~~~
+~~~~,f.f..f,,,f::,A,,aa,,,aa~~
+~~~,,,,,,,,,,,,::,,,a,,~~~,,~~
+~~~,,,,r~~~,,,r::,,aa,~~~~~,~~
+~~~a,,,,~~~~~~~::,,a,~~~~~~~~~
+~~~,,,,a,~~~~~~:::,,,,~~~~~,~~
+~~~,,,,,,,~~~~~~::,,,,,~~~,,~~
+~~~,,,,,S,,,a~~,::,,,,,,,,,~~~
+~~~,,,,,,,,a,A,,::,,,,,,a,~~~~
+~~~~~.,,,,,a,,A:::,,,.,,~~~~~~
+~~~~~~~,,,,,,,,::,,,~~~~~~~~~~
+~~~~~~~~,,,a~~==:.,~~~~~~~~~~~
+~~~~~~~~~~,a~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

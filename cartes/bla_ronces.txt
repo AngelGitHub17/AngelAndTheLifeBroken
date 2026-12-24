@@ -1,0 +1,36 @@
+# Chapitre 6 — La Grille aux cinq pétales : 20. La Grille aux cinq pétales
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Grille aux cinq pétales ; 14 ; 17
+# sculptée (outils/sculpter.py) : place ; damier, haies
+lieu: Forêt Blanche — La Grille aux cinq pétales
+theme blanche
+teinte 100 100 98
+ambiance poussiere
+au_chargement bl_ronces_ev
+entree ombres_3 14 16 haut
+sortie 13 17 bla_ombres_3 ronces
+sortie 14 17 bla_ombres_3 ronces
+entree clairiere 14 1 bas
+sortie 13 0 bla_clairiere ronces
+sortie 14 0 bla_clairiere ronces
+panneau 16 6 bl_grille
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~,~~~,,~~==~~,~~~,,~~~~~
+~~~~,,,,,,,,,::,,,f~~r,,~~~~
+~~~~,aaaaaaaa::,,,,G,,,,,r~~
+~~~~,,,,,,,,,::,,,,,,,,,,r~~
+~~~aaaaaaa,,:::,G,,,,,,,,~~~
+~~~,,,,,,,,:::,,,,,,,,,,G,~~
+~~~,,a,G,aa::,,,,,m,m,m,,,,~
+~~~~,,,,,,:::,,G,m,m,m,m,,G~
+~~~~aaaa,.::a,,G,,m,m,m,m.,~
+~~~~,,,,,S::,,,.,m,m,m,m,,G~
+~~~,,,,A,,::,,,,,,m,,,m,m.~~
+~~~~G,,,,,::.,,.,m,,G,,m~~~~
+~~~~,,,,,,::,,,,,,m,~~m,~~~~
+~~~~a,,,.f::,,,,,,,,,~~~~~~~
+~~~~~~~,,f::::::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,40 @@
+# Chapitre 6 — L'Étang gelé : 5. L'Étang gelé
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: L'Étang gelé ; 15 ; 19
+# sculptée (outils/sculpter.py) : lac ; trois bassins, couronne
+lieu: Forêt Blanche — L'Étang gelé
+theme blanche
+teinte 97 100 94
+ambiance poussiere
+au_chargement bl_etang_ev
+entree dortoir 15 18 haut
+sortie 14 19 bla_dortoir etang
+sortie 15 19 bla_dortoir etang
+entree ombres_1 15 1 bas
+sortie 14 0 bla_ombres_1 etang
+sortie 15 0 bla_ombres_1 etang
+pnj hoquet P_ENFANT 12 8 droite parler bl_hoquet
+panneau 18 9 bl_glace
+rencontre 21 13 bl_flocons
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:::,,~~~~~~~~~~
+~~~~~~,,Ar,,,,,,,:.,,,,~~~~~~~
+~~~~~.,,r,,,,,,,,:,,,,,,,~~~~~
+~~~~..,,,,,,,,,,,:,,f,,,,,,~~~
+~~~,,,,,,,,,.,,,,:,,.f,,,,,~~~
+~~~,,,,f,,.,,,,,,:,,.,,,,,,,~~
+~~,,,,,,~~~,,,,,,:,,,.,,,,,,~~
+~.,A,,,~~~~,,,.,,:V,.,,~~~,,~~
+~a,A,,,~~~~~,,,,::,,,,~~~~~,~~
+~,,A,,,V~~~~,,~~:,,,,,,~~~,,~~
+~~,A,,,.,,~~,~~~:~,,,,,,,,,,~~
+~~~A,,,,S,,A,,~~:,,,,,,,,,r~~~
+~~~~AA,,,,A,,,,,:,,,,,,~,,~~~~
+~~~~~,AAA,,,,,,::,,,~~~~~~~~~~
+~~~~~~,,,,.,.,,:,,,,,~~~~~~~~~
+~~~~~~~~,,,,~,,:,,A,,,~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

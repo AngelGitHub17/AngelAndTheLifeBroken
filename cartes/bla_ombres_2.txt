@@ -1,0 +1,41 @@
+# Chapitre 6 — Le Lac de blanc : 13. Le Lac de blanc
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Lac de blanc ; 13 ; 18
+# sculptée (outils/sculpter.py)
+lieu: Forêt Blanche — Le Lac de blanc
+theme blanche
+teinte 94 97 100
+ambiance poussiere
+au_chargement bl_ombres_2_ev
+entree lisiere 13 17 haut
+sortie 12 18 bla_lisiere ombres_2
+sortie 13 18 bla_lisiere ombres_2
+entree pont 13 1 bas
+sortie 12 0 bla_pont ombres_2
+sortie 13 0 bla_pont ombres_2
+si ombres_bl2 tuile 12 1 =
+si ombres_bl2 tuile 12 2 =
+si ombres_bl2 tuile 13 1 =
+si ombres_bl2 tuile 13 2 =
+ombres bl2 bl_ombres2_ev 2 4
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~vvvvvvv,,+,,vvvvvv~~~~
+~~~~vvvvvvv,,,,,vvvvvv~~~~
+~~~~vvvvvvvvvvvvvvv,,v~~~~
+~~~~v,,,,vvvvvvvvvv,,v~~~~
+~~~~vA,,,vvvvvvvvvvvvv~~~~
+~~~~v,,,,vvvvvvvvvvvvv~~~~
+~~~~vvvvvvvvv,,AAvvvvv~~~~
+~~~~vvvvvvvvv,**,vvvvv~~~~
+~~~~vvvvv,A,,,,vv,A,vv~~~~
+~~~~vvvvv,A,,vvvvA,,vv~~~~
+~~~~vvvvvvvvvvvvvvvvvv~~~~
+~~~~vvvvvvv*,,,,vvvvvv~~~~
+~~~~vvvvvvv,,,A,vvvvvv~~~~
+~~~~~~~~~~~~::~~~~~~~~~~~~
+~~~~~~~~~~~~::~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

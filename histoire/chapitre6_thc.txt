@@ -422,7 +422,6 @@ Le Théâtre du Ciel
 == th_porte_suivante
 [] Le chemin de la Forêt Blanche. Des arbres clairs, à perte de vue. Aucun oiseau ne chante.
 [Kaël] Page de gauche : « On va le guérir. » C'est noté. Donc c'est vrai.
-[] (La suite du chapitre 6 arrivera dans une prochaine version.)
 == th_coffre
 [] Une boîte de chocolats glacés. Ils n'ont pas fondu depuis six semaines. C'est toujours l'entracte.
 == combat_debut_thc

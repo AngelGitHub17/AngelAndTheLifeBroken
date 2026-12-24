@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.64)
+# Musiques et bruitages (v0.65)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 64 musiques
+## 67 musiques
+- **La Forêt Blanche** (v0.65) : de la neige, et rien qui bouge.
+- **Dedans** (v0.65) : il n'y a pas de haut, il n'y a pas de bruit.
+- **Noam** (v0.65) : une clarinette, très bas, qui dit bonjour à tout le monde.
 - **Le Théâtre du Ciel** (v0.64) : les trois coups, et tout le monde cherche son chapeau.
 - **La veille** (v0.64) : une lampe, une chaise, et quelqu'un qui ne dort pas.
 - **Cinquième acte** (v0.64) : il commence assis, et il finit debout.

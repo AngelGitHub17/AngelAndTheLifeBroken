@@ -1,0 +1,40 @@
+# Chapitre 6 — Dedans : 25. Dedans
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Dedans ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Forêt Blanche — Dedans
+theme blanche
+teinte 90 100 100
+ambiance poussiere
+au_chargement bl_dedans_2_ev
+entree dedans_1 14 18 haut
+sortie 13 19 bla_dedans_1 dedans_2
+sortie 14 19 bla_dedans_1 dedans_2
+entree dedans_3 14 1 bas
+sortie 13 0 bla_dedans_3 dedans_2
+sortie 14 0 bla_dedans_3 dedans_2
+panneau 12 16 bl_page_perdue
+panneau 24 11 bl_horloge
+panneau 6 10 bl_d_herisson
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~a~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~mm~a~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~a~~~a~~~~~mm~~~~~~~~~~~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~~~mmmmmmmmmmmmmmmmmmmma~~~
+~~~~mma~~a~~a~~a~~~a~~mm~~~~
+~~~~mm~~~~~~~~~~~~~~~~mmZ~~~
+~~~amm~~~~~~~~~~~~~~~~mm~~~~
+~~~~mm~~~a~~~~~~~a~~~~mma~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~~~mmmmmmmmmmmmmmmmmmmm~~~~
+~~~~~~~~a~~~Zmm~~~~~a~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~mm~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

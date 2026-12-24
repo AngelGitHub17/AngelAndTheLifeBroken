@@ -1,0 +1,43 @@
+# Chapitre 6 — Le Pont de givre : 14. Le Pont de givre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Pont de givre ; 14 ; 19
+# sculptée (outils/sculpter.py) : archipel ; bosquet, éboulis
+lieu: Forêt Blanche — Le Pont de givre
+theme blanche
+teinte 100 92 100
+ambiance poussiere
+au_chargement bl_pont_ev
+entree ombres_2 14 18 haut
+sortie 13 19 bla_ombres_2 pont
+sortie 14 19 bla_ombres_2 pont
+entree combe 14 1 bas
+sortie 13 0 bla_combe pont
+sortie 14 0 bla_combe pont
+si egide_bleg tuile 13 1 =
+si egide_bleg tuile 13 2 =
+si egide_bleg tuile 14 1 =
+si egide_bleg tuile 14 2 =
+egide bleg 13 7 bl_bleg_ev bl_bleg_fini
+rencontre 20 12 bl_lievres
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,~~~~~~,~~~~~~~~~~
+~~~~~~~~~~,,,:=~~,,~~~~~~~~~
+~~~~~~~~~~,,,::,,,,,~~~~~~~~
+~~~~~~~~~~,,a,r,.,,,~~~~~~~~
+~~~~~~~~~~,r,,,,,,,a~~~~~~~~
+~~~~~~~~~~~~,l,,A,,,,~~~~~~~
+~~~~~~~~~~~~,,,a,,,a,~~~~~~~
+~~~~~~~~~~~~~~~~A,A,,,~~~~~~
+~~~~~~~~~~~~~~~~,A,A,a,,~~~~
+~~~~~~~~~~..,,~~,,A,,,,f,~~~
+~~~~~~~,,,,,::r.,,,,,,,f.~~~
+~~~~~~~,S,,,::,.,r,,,,.,~~~~
+~~~~~~~,,,,.::,,r,.,,,,~~~~~
+~~~~~~~~,,,,::,,,,r~~~~~~~~~
+~~~~~~~~~~,,::,,,,,~~~~~~~~~
+~~~~~~~~~~~,::,,,,,~~~~~~~~~
+~~~~~~~~~~~.::::.~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

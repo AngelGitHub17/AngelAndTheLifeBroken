@@ -1,0 +1,36 @@
+# Chapitre 6 — La Neige, avec des ombres : 27. La Neige, avec des ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Neige, avec des ombres ; 15 ; 17
+# sculptée (outils/sculpter.py) : delta ; jardin, place ronde
+lieu: Forêt Blanche — La Neige, avec des ombres
+theme blanche
+teinte 91 90 100
+ambiance poussiere
+au_chargement bl_neige_ev
+entree bord 15 16 haut
+sortie 14 17 bla_bord neige
+sortie 15 17 bla_bord neige
+entree hameau_soir 15 1 bas
+sortie 14 0 bla_hameau_soir neige
+sortie 15 0 bla_hameau_soir neige
+rencontre 21 11 bl_souches
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~=:~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,::,~~~~~~~~~,,~
+~~~~~~~~~~~~~,,:~~~~~~~~~~,,,~
+~~~~~~~~~~~~~,a:~~~~~~,,.,,,~~
+~~~~~~~~~,,,,,,::,,,,,,.,.~~~~
+~~~~~~mmm,,afa,::afa,a,,~~~~~~
+~~~~~mmmmm,faf,::faf~~~~~~~,,~
+~~~,mmmmmm,,,,,:::,,~~~~,.,,,~
+~,,mmmmAmmmm,,,A::r,A,,,,,,,~~
+~,,,mm~~,,,,,,,,:~~,,,,,,~~~~~
+~~~~~~~~,S,faf,,:~~f,,,~~~~~~~
+~~~~~~~~,,,afa,,::fa,,,~~~,,,~
+~~~~~~~~~~~~,,,,::,,,,,,aa,,,~
+~~~~~~~~~~~~~,,,::,,,,,ar,,~~~
+~~~~~~~~~~~~.,,=::~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

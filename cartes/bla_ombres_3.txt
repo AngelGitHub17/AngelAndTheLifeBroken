@@ -1,0 +1,41 @@
+# Chapitre 6 — La Dernière Tache : 19. La Dernière Tache
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Dernière Tache ; 14 ; 18
+# sculptée (outils/sculpter.py)
+lieu: Forêt Blanche — La Dernière Tache
+theme blanche
+teinte 100 95 100
+ambiance poussiere
+au_chargement bl_ombres_3_ev
+entree crete 14 17 haut
+sortie 13 18 bla_crete ombres_3
+sortie 14 18 bla_crete ombres_3
+entree ronces 14 1 bas
+sortie 13 0 bla_ronces ombres_3
+sortie 14 0 bla_ronces ombres_3
+si ombres_bl3 tuile 13 1 =
+si ombres_bl3 tuile 13 2 =
+si ombres_bl3 tuile 14 1 =
+si ombres_bl3 tuile 14 2 =
+ombres bl3 bl_ombres3_ev 0 4
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~vvvvvvvv,,+,,vvvvvvv~~~~
+~~~~vvvvvvvv,,,*,vvvvvvv~~~~
+~~~~vvvvvvvvvvvvv,,,,,vv~~~~
+~~~~vvvvv,A,,v,,,,,,A,vv~~~~
+~~~~vvvvv,*,Av,,,,v,,,vv~~~~
+~~~~vvvvv,A,Avvvvvvvvvvv~~~~
+~~~~vvvvvvvvvvvv,,vvvvvv~~~~
+~~~~vvvvvvvvvvv,,,Avvvvv~~~~
+~~~~vvvvvvvvvvv,,,,,vvvv~~~~
+~~~~vvvvvvvvvvvvv,,*vvvv~~~~
+~~~~vvvvvvvvvvvvv,AAvvvv~~~~
+~~~~vvvvvvvv,*,,,vvvvvvv~~~~
+~~~~vvvvvvvv,,,,,vvvvvvv~~~~
+~~~~~~~~~~~~~::~~~~~~~~~~~~~
+~~~~~~~~~~~~~::~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

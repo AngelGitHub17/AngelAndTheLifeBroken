@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Bois muet : 17. Le Bois muet
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Bois muet ; 15 ; 19
+# sculptée (outils/sculpter.py) : sablier ; spirale, étang
+lieu: Forêt Blanche — Le Bois muet
+theme blanche
+teinte 91 100 97
+ambiance poussiere
+au_chargement bl_muet_ev
+entree cabane 15 18 haut
+sortie 14 19 bla_cabane muet
+sortie 15 19 bla_cabane muet
+entree crete 15 1 bas
+sortie 14 0 bla_crete muet
+sortie 15 0 bla_crete muet
+panneau 18 8 bl_ruban
+rencontre 9 12 bl_souches
+rencontre 21 13 bl_flocons
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~,~~~~~~~~~~~==~~~~~~~~~~~,~~
+~~,,,~~~~~~,,,,::~~~~~~~~,,.~~
+~~,,,,,,r~~,v,,::~~~~~,,,,,,~~
+~~a,,,a,,,,,,,,::~~aA,,,,a,v,~
+~~,,,,,,,.l,.,,::,,,,,,aa,,,,~
+~~,,la,,S,,,,,,::,,,,,a,,~~~~~
+~~,,,,,,,,a,,,,::,A,,aa,~~~~~~
+~~,a,,.,a,,,,v,:::,,,a,~~~~~~~
+~~,,a,,,,,,a,,,,::,,,,,,~~~~~~
+~~a,,,,a,,,,,.,,::,f,.,,,~~~~~
+~~,,l,,,,,,,,,rA::,.,,,,,,,,~~
+~~,,,,,,,,,,,,,,::,.,,,,v,,,~~
+~~,a,,,,a,,,,,.,::,a,,,,,,,,~~
+~~,,,,,,,,,,,,a::~~~~~~,,Aa,~~
+~~.,,,~~~~~~,,,::~~~~~~~~,,a~~
+~~,,~~~~~~~~,,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~,,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -590,3 +590,11 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Lampes sœurs : les Dessous** : 2-1, 2-3, 3-2, 3-3, 4-4
 - **L'Infirmerie** : parler à Karia pour ouvrir la porte.
 - **Descendre du Toit** : toucher le chandelier, au nord.
+
+## Chapitre 6 — La Forêt Blanche (v0.65)
+- **Marcher sur les ombres** : toucher un cadran tourne la lumière d'un quart de tour (vers la droite). L'aiguille montre où vont les ombres. On ne peut pas toucher un cadran depuis une ombre. Il faut arriver sur le cercle vert.
+  - La Première Tache : le cadran du bas 2 fois (ombres en bas), monter ; l'autre cadran 2 fois (ombres en haut), monter.
+  - Le Lac de blanc : le cadran du bas 2 fois (ombres en haut) ; le deuxième 3 fois (à gauche) ; celui d'à côté 1 fois (en haut).
+  - La Dernière Tache : le cadran du bas 3 fois (à gauche) ; celui de droite 2 fois (à droite) ; celui de gauche 3 fois (en haut).
+- **Le nord du hameau** : rapporter l'Eau tiède (ouest) et l'Écorce d'argent (est), puis revenir au hameau.
+- **Le Fond** : toucher la tige.

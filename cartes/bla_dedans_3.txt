@@ -1,0 +1,33 @@
+# Chapitre 6 — Le Fond : 26. Le Fond
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: Le Fond ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Forêt Blanche — Le Fond
+theme blanche
+teinte 100 97 100
+ambiance poussiere
+au_chargement bl_dedans_3_ev
+entree dedans_2 12 16 haut
+sortie 11 17 bla_dedans_2 dedans_3
+sortie 12 17 bla_dedans_2 dedans_3
+examiner 11 5 bl_fond_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmmWmmmma~~~~~~~
+~~~~~~~ammmmmmmm~~~~~~~~
+~~~~~~~~mmmmmmmma~~~~~~~
+~~~~~~~ammmmmmmm~~~~~~~~
+~~~~~~~~mmmmmmmm~~~~~~~~
+~~~~~~~~~a~mm~a~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~mm~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

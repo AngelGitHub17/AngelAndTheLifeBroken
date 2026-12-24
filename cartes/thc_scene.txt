@@ -1,7 +1,7 @@
 # Chapitre 6 — La Première : 17. La Première
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_thc.py.
 # piece: La Première ; 15 ; 17
-# sculptée (outils/sculpter.py) : octogone ; couronne, cercle de pierres
+# sculptée (outils/sculpter.py) : octogone ; cercle de pierres, verger
 lieu: Théâtre du Ciel — La Première
 theme theatre
 teinte 99 100 96
@@ -15,18 +15,18 @@ sortie 15 17 thc_generale scene
 ##############################
 ##########mmmmmmmmmm##########
 ########mmmmmmmmmmmmmm########
-#####ZmAmmmmmmmmmmmmmmm#######
-###mmmmmmmmmmmmmZmmmmmmmm#####
+#####ZmAmmmmmmmmmmrrmmm#######
+###mmmmmmmmmmmmmZmrmmmmmm#####
 ###mZmmmmmmmmmmmmmmmmmmmmmm###
-#mmmmmmmmZmmmmmmmmZmmmmmmmmmm#
-#mmmmZmmmmmmAAAmmmmmmrrmmlmmr#
-#mmmmmmmmmAAmmmAAmmmrrmmmmmmm#
-#mmmmmmZmAmmmmmmmAmmrmmmmZmmm#
-#mmmmmmmmAmZmmmZmmmrmmmGmmmrm#
-#mmmlmmmmAmmmGmmZmmmrmmmmmrmm#
-###mmmmZmAmmmmmmmmmmrrmmmrr###
-####mmmmmAmmmmArmZmmmrrrr#####
-#####mZmmmAmmmmmmmmmmmm#######
-#######mmmmmmmmmmmmmmm########
+#mmmmmmmmZmmmmmmrmZmGmmmrmmmm#
+#mmmmZmmmmmmmmmmmmmmmmmrmmmmm#
+#mmmmmmmmmmmmmmmmrrmmmrrmmmlA#
+#mmmmmmZmmmmmmmmmmrrrrrmmZmmA#
+#mmmmmmmmmmZmmmZmmmmmmmmmmmmm#
+#mmmlmmmmmmmmmmmZmAmmAmmAmmmm#
+###mmrmZmmmmAmmmmmmmmmmmmmm###
+####mmmmmmmmmmmAmZmmmAmmA#####
+#####mZmmmmmmmmmmmmmmmm#######
+#######mmmmmmmmmmmAmmA########
 #######mmmmmmmmmmmmm##########
 ##############mm##############

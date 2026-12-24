@@ -1,0 +1,35 @@
+# Chapitre 6 — La Source tiède : 7. La Source tiède
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
+# piece: La Source tiède ; 13 ; 17
+# sculptée (outils/sculpter.py) : lac ; spirale, champ
+lieu: Forêt Blanche — La Source tiède
+theme blanche
+teinte 100 100 92
+ambiance poussiere
+au_chargement bl_source_ev
+entree ombres_1 13 16 haut
+sortie 12 17 bla_ombres_1 source
+sortie 13 17 bla_ombres_1 source
+source blsrc 12 6 bl_blsrc_ev bl_blsrc_fini
+panneau 16 9 bl_mousse
+coffre bl_c_source 8 11 bl_coffre Miel de sapin
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~,,,,,,.,,,~~~~~~~~~~
+~~~~,,,A,,a,,,,,la,a,~~~~~
+~~~~,r,,,,A,,a,,,,,,,,,~~~
+~~~a,,,,r~~,,,,a,,,,a,,,,~
+~~~,,,a~~~~,V,,,a,,,,,,a,~
+~~,,,,~~~~~,,,a,:,,a,,,,,~
+~~,,,~~~~~~~~~~::,,,,,,,,~
+~,.,,~~~~~~~~~~:a,,,,,.,~~
+~,,,,~~,,,~~~~~:,,,,a,,~~~
+~,,,f..,c,.f..,:,,,,,,,~~~
+~~,,.ff,,,f.f..:,S,..~~~~~
+~~~,f.ff.....f.:,,,,~~~~~~
+~~~~..f....,,,,:,,~~~~~~~~
+~~~~~~~~f.,~==::~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~
