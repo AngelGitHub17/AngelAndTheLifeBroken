@@ -1,0 +1,55 @@
+# Épilogue — La Cuisine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Cuisine ; 16 ; 22
+lieu: Épilogue — La Cuisine
+theme manoir
+panneau 29 14 maison_cachette_cuisine
+entree hall 1 11 droite
+entree serre 30 17 gauche
+entree bal 3 2 bas
+entree service 20 22 haut
+sortie 20 23 epi_service cuisine
+sortie 21 23 epi_service cuisine
+sortie 0 11 epi_hall est
+sortie 0 12 epi_hall est
+sortie 31 17 epi_serre maison
+sortie 31 18 epi_serre maison
+panneau 20 1 maison_cheminee_salle
+panneau 14 6 ep_x_table
+panneau 26 7 ep_x_table
+panneau 30 5 ep_x_buffet
+panneau 22 12 maison_four
+panneau 12 14 maison_plan_travail
+panneau 28 14 maison_tonneaux_cuisine
+panneau 30 20 maison_epices
+panneau 16 18 ep_x_miettes
+panneau 2 1 ep_x_maison
+panneau 7 16 maison_galerie_est_statue
+si ep_compte si_pas ep_t_leo examiner 30 8 ep_t_leo_ev
+tiede 30 8 ep_t_leo
+
+== grille
+################################
+##Q###Q#####j#Q#j###i###j#Q#j###
+#mmkkmmmm#vmmmmmmmmmmmmmmmmmmmv#
+#mmkkmmmm#mmmmommmmommmmmmmmmmm#
+#mmkkmmmm#mmmmmmmmmmmmmommmmmmm#
+#mmkkmmmm#mmmmmmmmmmmmmmmmmmmmr#
+#mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
+#mmkkmmmmmmmmTTTTTTTTTTTTTTTmmm#
+#smkkmmsm#mmmmmmmmmmmmmmmmmmmmr#
+#mmkkmmmm#mmmmmmmmvmmmmmmmmmmmm#
+#mmkkmmmm#vmmmmmmmmmommmommmmmv#
+kmmkkmmmm#mmmmmmmmmmmmmmmmmmmmm#
+kmmkkmmmm#############i#########
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+#mmkkmmmm#,XXXXXXXXX,,,,,,,ooo,#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+#smkkmmsm#,,,,,,v,,,,,,,,,,,,,e#
+#mmkkmmmmm,v,o,,,,,,,,,,,,,v,,,,
+#mmkkmmmmm,,,,,TTTT,,,,,,,,,,,,,
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,o,e#
+#mmkkmmmm#,,,,,,,o,,,,,,,v,,,,e#
+#vmkkmmvm#,,,,,,,,,,,,,o,,,,,,e#
+#mmkkmmmm#,,,,,,,,,,,,,,,,,,,,,#
+####################OO##########

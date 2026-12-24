@@ -1,0 +1,53 @@
+# Épilogue — Onze bols
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Onze bols ; 16 ; 26
+lieu: Épilogue — Onze bols
+theme manoir
+exterieur
+entree table 15 17 haut
+au_chargement ep_diner_ev
+pnj d_mere P_ANCIENNE 21 14 gauche parler ep_di_mere
+pnj d_leo P_LEO 13 15 haut parler ep_di_leo
+pnj d_elina P_ELINA 18 15 haut parler ep_di_elina
+pnj d_chaos P_CHAOS 14 13 bas parler ep_di_chaos
+pnj d_elior P_ELIOR 17 13 bas parler ep_di_elior
+pnj d_leo_f P_LEO_FRERE 10 14 droite parler ep_di_leo_f
+pnj d_karia P_KARIA 23 12 gauche parler ep_di_karia
+panneau 15 14 ep_di_bols
+panneau 16 14 ep_di_bols
+panneau 12 12 ep_di_lanterne
+panneau 17 20 ep_d_chaise
+declencheur 15 2 ep_rentrer_ev
+declencheur 16 2 ep_rentrer_ev
+declencheur 14 2 ep_rentrer_ev
+declencheur 17 2 ep_rentrer_ev
+
+== grille
+################################
+###j##j##j##j##OO##j##j##j##j###
+#.............,,,,.............#
+#.bbbbbbbbbb..,,,,..bbbbbbbbbb.#
+#.............,,,,.............#
+#........f.,,,,,,,,,,..........#
+#..a...a...,s,,,,,,s,...a...a..#
+#..A...A...,,,,FF,,,,...A...A..#
+#..........,,,,FF,,,,..........#
+#...ffffff.,s,,,,,,s,.ffffff...#
+#...ffffff.,,,,,,,,,,.ffffff...#
+#.............,,,,.............#
+#...........*.,,,,.*...........#
+###.......,,,,,,,,,,,,.......###
+###.......,,{{{{{{{{,,.......###
+#........*..,,,,,,,,..*........#
+#...ffffff....,,,,....ffffff...#
+#...ffffff....,,,,....ffffff...#
+#..a..........,,,,..........a..#
+#..A.......b..,,,,.......b..A..#
+#....b..a.....,,,W.....a.......#
+#.......A.b...,,,,.....A.......#
+#.............,,,,.............#
+#....a........,,,,......b.a....#
+#....A.....f..,,,,...f....A....#
+#.............,,,,.............#
+#GGGGGGGGGGGGGG,,GGGGGGGGGGGGGG#
+################################

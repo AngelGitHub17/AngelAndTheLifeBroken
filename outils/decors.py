@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_", "THEME_TRIBUNAL": "GT_", "THEME_PESEE": "GP_", "THEME_FETE": "FE_", "THEME_PAQUEBOT": "PB_", "THEME_THEATRE": "TH_", "THEME_BLANCHE": "BL_", "THEME_RIVAGE": "RI_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_", "THEME_TRIBUNAL": "GT_", "THEME_PESEE": "GP_", "THEME_FETE": "FE_", "THEME_PAQUEBOT": "PB_", "THEME_THEATRE": "TH_", "THEME_BLANCHE": "BL_", "THEME_RIVAGE": "RI_", "THEME_MANOIR": "EP_"}
 
 
 # ---------------------------------------------------------------------------
@@ -11485,6 +11485,34 @@ NOMS += ["RI_" + n for n in RI_DEUX] + ["RI_%s_M" % n for n in RI_DEUX]
 NOMS += ["RI_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
+def ep_coussin(f):
+    """Un coussin (v0.67)."""
+    t = f.copie(); t.rect(2, 13, 14, 14, "bois", 1); t.rect(2, 5, 13, 12, "violet", 3); t.rect(3, 4, 12, 13, "violet", 3); t.rect(4, 5, 10, 7, "violet", 4); t.rect(3, 12, 12, 13, "violet", 1); [t.met(x, y, "or", 3) for x, y in ((2, 5), (13, 5), (2, 12), (13, 12), (7, 9), (8, 9))]; return t
+
+
+def ep_boite(f):
+    """Une boîte à biscuits."""
+    t = f.copie(); t.rect(2, 14, 14, 15, "bois", 1); t.rect(2, 6, 13, 14, "rouge", 3); t.rect(2, 4, 13, 6, "rouge", 4); t.rect(2, 4, 13, 4, "or", 3); t.rect(6, 2, 9, 3, "or", 4); t.rect(2, 12, 13, 13, "rouge", 1); t.rect(5, 8, 10, 11, "neige", 4); t.rect(6, 9, 9, 10, "or", 2); return t
+
+
+def ep_mur(k):
+    """Le bois de la vingt-neuvième cachette : la fenêtre ronde ; la petite porte ; les traits au crayon."""
+    t = Tuile()
+    for x in range(16): t.rect(x, 0, x, 15, "bois", 2 if x % 4 == 3 else 4 if x % 4 == 0 else 3)
+    t.rect(0, 0, 15, 1, "bois", 5); t.rect(0, 14, 15, 15, "bois", 1)
+    if k == 0:
+        for y in range(16):
+            for x in range(16):
+                d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+                if d < 26: t.met(x, y, "ciel" if y < 9 else "herbe", 3 if y < 9 else 2)
+                elif d < 40: t.met(x, y, "or", 3 if x + y < 15 else 2)
+        t.rect(7, 9, 8, 12, "creme", 3)
+    if k == 1: t.rect(3, 4, 12, 15, "bois", 1); t.rect(4, 5, 11, 15, "creme", 2); t.rect(4, 5, 4, 15, "creme", 4); t.rect(6, 7, 9, 9, "creme", 1); t.met(10, 11, "or", 4); t.met(10, 12, "or", 2)
+    if k == 2: [t.rect(2 + (q % 5) * 2, 3 + (q // 5) * 4, 2 + (q % 5) * 2, 5 + (q // 5) * 4, "neige", 4) for q in (0, 1, 3, 5, 9)]; [t.rect(1 + q * 2, 11, 1 + q * 2, 13, "neige", 4) for q in range(7)]
+    return t
+
+
+NOMS += ["EP_" + n for n in "TRANSAT NAPPE LANTERNE COUSSIN BOITE HUBLOT PORTILLON TRAITS".split()]
 ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'MT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TS': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'GT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'FE': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'PB': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TH': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'BL': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'RI': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
@@ -11535,6 +11563,7 @@ def main():
     tuiles["ARBRE_HAUT"] = arbre_haut(H[0])
     tuiles["ARBRE_BAS"] = arbre_bas(H[3])
     tuiles["BANC"] = banc(H[2])
+    HERBE_EP = H[2]                              # v0.67
     tuiles["GRILLE"] = grille(H[0])
     for q in ("HG", "HD", "BG", "BD"):
         tuiles["FONTAINE_" + q] = fontaine(q, S[(len(q) + ord(q[0])) % 3])
@@ -11941,6 +11970,8 @@ def main():
     tuiles_ames(tuiles)                          # v0.55 : la Prison des âmes
     tuiles_midi(tuiles)                          # v0.56 : le Quartier des Ombres volées
     tuiles_songe(tuiles)                         # v0.57 : la Maison des Songes
+    M_ = tuiles["M_PARQUET_1"] if "M_PARQUET_1" in tuiles else tuiles["PARQUET_1"]                                                   # v0.67 : l'épilogue (la maison d'Angel)
+    tuiles.update({"EP_TRANSAT": ri_transat(HERBE_EP), "EP_NAPPE": ri_table(HERBE_EP), "EP_LANTERNE": ri_fanal(HERBE_EP), "EP_COUSSIN": ep_coussin(M_), "EP_BOITE": ep_boite(M_), "EP_HUBLOT": ep_mur(0), "EP_PORTILLON": ep_mur(1), "EP_TRAITS": ep_mur(2)})
     tuiles_rivage(tuiles)                        # v0.66 : le Rivage
     tuiles_blanche(tuiles)                       # v0.65 : la Forêt Blanche
     tuiles_theatre(tuiles)                       # v0.64 : le Théâtre du Ciel

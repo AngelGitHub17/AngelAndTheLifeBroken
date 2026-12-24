@@ -20,6 +20,7 @@
 #include "cloches.h"
 #include "son.h"
 #include "recit.h"
+#include "generique.h"
 #include "melodie.h"
 #include "constel.h"
 #include "forger.h"
@@ -91,6 +92,7 @@ static void suivre_marque(void);
 static void ombres_calculer(void);
 static struct { int sens; unsigned char o[CARTE_MAX][CARTE_MAX]; } soleil;      // v0.65 : le côté où vont les ombres
 static bool ombres_ici(void);
+static int tiede_niveau;                      // v0.67
 static int maree;                             // v0.66 : 1 basse mer, 2 mi-marée, 3 pleine mer
 static bool marees_ici(void);
 static bool ombre_la(int x, int y) { return x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && soleil.o[y][x]; }
@@ -438,6 +440,16 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (manoir) switch (c) {                  // v0.67 : l'épilogue
+        case 'W': return T_EP_TRANSAT;
+        case '{': return T_EP_NAPPE;
+        case '*': return T_EP_LANTERNE;
+        case '(': return T_EP_COUSSIN;
+        case ')': return T_EP_BOITE;
+        case '>': return T_EP_HUBLOT;
+        case '<': return T_EP_PORTILLON;
+        case ']': return T_EP_TRAITS;
+    }
     if (carte.theme == THEME_RIVAGE) {        // v0.66 : le Rivage (chapitre 6, monde 5)
         bool dalle = sur_dalle(x, y), fond = !strncmp(carte.nom, "riv_f_", 6), mer = drapeau("ri_mer") && !fond;
         if (carte.marees_id[0]) {
@@ -2696,6 +2708,10 @@ static void dessiner_clavier(void)
 static void dessiner_panneau(void)
 {
     Surface *s = &ecran_bas;
+    if (generique_actif()) {
+        generique_dessiner();
+        return;
+    }
     if (recit_actif()) {
         recit_dessiner();
         return;
@@ -2930,6 +2946,14 @@ static void ambiance_choisir(void)
     amb_heure = h;
     if (carte.theme == THEME_CENDRELUNE && !drapeau("ancre_2")) {
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
+    } else if (!strncmp(carte.nom, "epi_", 4)) {                     // v0.67 : l'épilogue
+        const char *q = carte.nom + 4;
+        if (!strcmp(q, "rue")) lumiere_carte(206, 210, 226);
+        else if (!strcmp(q, "mere")) lumiere_carte(214, 206, 206);
+        else if (!strcmp(q, "diner")) lumiere_carte(150, 140, 196);
+        else if (!strcmp(q, "nuit")) lumiere_carte(150, 132, 158);
+        else if (!strcmp(q, "cachette")) lumiere_carte(256, 226, 180);
+        else lumiere_carte(256, 246, 224);
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
     } else if (carte.theme == THEME_RIVAGE) {     // v0.66 : le soleil, le fond de la mer, la nuit, et le matin
@@ -3936,6 +3960,7 @@ static void charger_carte(const char *nom, const char *entree)
     memset(&suivre, 0, sizeof(suivre)); suivre_marque();     // v0.64
     soleil.sens = carte.ombres_sens; ombres_calculer();      // v0.65
     maree = carte.marees_niveau;                             // v0.66
+    tiede_niveau = -1;                                       // v0.67
     for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) roulis.init[b][a] = carte.grille[b][a];
     wagon_placer();
     flamme_charger();
@@ -4248,6 +4273,17 @@ static void marees_maj(void)
     chemin.actif = false;
     drapeau_lever(f); marees_redessiner();
     SON(PARFAIT); script_lancer(carte.marees_ev);
+}
+
+// v0.67 : le cache-cache : froid, tiède, chaud, brûlant
+static void tiede_maj(void)
+{
+    if (!carte.tiede_f[0] || !drapeau("ep_compte") || drapeau(carte.tiede_f) || joueur.pas > 0) return;
+    int d = abs(joueur.gx - carte.tiede_x) + abs(joueur.gy - carte.tiede_y), k = d <= 2 ? 3 : d <= 6 ? 2 : d <= 12 ? 1 : 0;
+    if (k == tiede_niveau) return;
+    static const char *const MOT[] = { "Froid…", "Tiède.", "Chaud !", "BRÛLANT !" };
+    if (k > tiede_niveau && k) son_jouer_ex(SFX_SFX_CRISTAL, 700 + k * 200, 160);
+    tiede_niveau = k; toast(MOT[k]);
 }
 
 // v0.65 : les ombres : on tourne la lumière, et on marche sur l'ombre des arbres
@@ -5331,7 +5367,7 @@ static void script_maj(void)
             if (dialogue_actif()) return;
             script.attend_dialogue = false;
         }
-        if (choix.actif || recit_actif() || melodie_active() || constel_active() || forger_active() || temoin_actif() || coeur_actif()) return;
+        if (choix.actif || generique_actif() || recit_actif() || melodie_active() || constel_active() || forger_active() || temoin_actif() || coeur_actif()) return;
         if (script.attend_acteur) {
             if (script.attend_acteur->pas > 0 || script.attend_acteur->a_parcourir > 0)
                 return;
@@ -5403,6 +5439,11 @@ static void script_maj(void)
             snprintf(id, sizeof(id), "titre_chapitre_%d", chapitre_courant);
             cinematique_titre(exploration_nom_chapitre(chapitre_courant),
                               histoire_premiere_ligne(id));
+            return;
+        } else if (!strcmp(c, "carton")) {            // carton SCENE (v0.67) : une carte de titre (le nom, puis le texte de la première réplique)
+            const Replique *r; if (histoire_scene(m[1], &r) > 0) { cinematique_titre(r->nom, r->texte); return; }
+        } else if (!strcmp(c, "generique")) {         // generique SCENE (v0.67)
+            generique_lancer(m[1]);
             return;
         } else if (!strcmp(c, "cinematique")) {
             cinematique_lancer(m[1]);
@@ -5808,6 +5849,13 @@ ResultatExplo exploration_maj(void)
         return EXPLO_RIEN;
     }
 
+    // --- le générique (v0.67) ---
+    if (generique_actif()) {
+        if (generique_maj()) dessiner_panneau();
+        script_maj();
+        return EXPLO_RIEN;
+    }
+
     // --- une histoire à remettre dans l'ordre (v0.46) ---
     if (recit_actif()) {
         int res = dialogue_actif() ? 0 : recit_maj();
@@ -6043,7 +6091,7 @@ ResultatExplo exploration_maj(void)
     if (jumelle_ici()) avancer(&jumeau, false);      // v0.56
     if (reves_ici()) for (int k = 0; k < reve.nb; k++) avancer(&reve.a[k], false);      // v0.57
 
-    if (!script.actif && !dialogue_actif() && !panneau_infos) { suivre_maj(); ombres_maj(); marees_maj(); }      // v0.64 : la lumière avance, même pendant qu'on marche
+    if (!script.actif && !dialogue_actif() && !panneau_infos) { suivre_maj(); ombres_maj(); marees_maj(); tiede_maj(); }      // v0.64 : la lumière avance, même pendant qu'on marche
     bool combat = false;
     if (wagon_maj()) {                         // v0.47 : on roule
     } else if (joueur.pas > 0 || joueur.a_parcourir > 0) {

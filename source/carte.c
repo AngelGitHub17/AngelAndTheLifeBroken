@@ -275,6 +275,8 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
     } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
         copier(c->epoques_id, m[1], sizeof(c->epoques_id));
+    } else if (!strcmp(m[0], "tiede") && n >= 4) {                                    // v0.67
+        c->tiede_x = atoi(m[1]); c->tiede_y = atoi(m[2]); copier(c->tiede_f, m[3], sizeof(c->tiede_f));
     } else if (!strcmp(m[0], "marees") && n >= 4) {                                   // v0.66
         copier(c->marees_id, m[1], sizeof(c->marees_id)); copier(c->marees_ev, m[2], sizeof(c->marees_ev)); c->marees_niveau = atoi(m[3]);
     } else if (!strcmp(m[0], "ombres") && n >= 5) {                                   // v0.65

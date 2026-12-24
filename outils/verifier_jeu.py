@@ -572,5 +572,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, %s%s%s" % ("bla", len(tot) - len(manque), len(tot), "l'autre lisière" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("riv_")}; manque = sorted(tot - c); fin = "ri_fini" in F and "angel_mort" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, %s%s%s" % ("riv", len(tot) - len(manque), len(tot), "la mer est revenue" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("epi_")}; manque = sorted(tot - c); fin = "ep_fini" in F; ok = ok and fin and not manque
+    print("  %-11s %d/%d cartes, %s%s" % ("epi", len(tot) - len(manque), len(tot), "FIN DU JEU" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

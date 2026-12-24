@@ -635,7 +635,6 @@ Le Rivage
 [Karia] On rentre à la maison.
 == ri_porte_suivante
 [] Le chemin de la maison. Il est long. On est plusieurs.
-[] (L'épilogue arrivera dans une prochaine version.)
 == ri_coffre
 [] Une boîte de sardines à l'huile. Dessus, on a écrit : « Pleine mer. »
 

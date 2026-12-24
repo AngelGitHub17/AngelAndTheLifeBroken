@@ -16482,6 +16482,11 @@ dialogue ri_leo_aube
 
 == ri_porte_suivante_ev
 dialogue ri_porte_suivante
+choix rifin 1 Rentrer|Regarder encore
+arreter_si_pas choix_rifin
+flash
+seul P_KARIA
+aller epi_rue arrivee
 
 == c6_repartir_8_ev
 dialogue c6_repartir
@@ -16520,3 +16525,248 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue ri_risrc_ok
 # === fin du monde 62 (généré) ===
+
+# === Monde 63 : Chapitre 6, l'épilogue (généré par outils/construire_epi.py) ===
+== ep_t_leo_ev
+arreter_si ep_t_leo
+flash
+dialogue ep_t_leo
+groupe_ajouter P_LEO
+drapeau ep_t_leo
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_t_elina_ev
+arreter_si ep_t_elina
+flash
+dialogue ep_t_elina
+groupe_ajouter P_ELINA
+drapeau ep_t_elina
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_t_karia_ev
+arreter_si ep_t_karia
+flash
+dialogue ep_t_karia
+groupe_ajouter P_KARIA
+drapeau ep_t_karia
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_t_elior_ev
+arreter_si ep_t_elior
+flash
+dialogue ep_t_elior
+groupe_ajouter P_ELIOR
+drapeau ep_t_elior
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_t_leo_frere_ev
+arreter_si ep_t_leo_frere
+flash
+dialogue ep_t_leo_frere
+groupe_ajouter P_LEO_FRERE
+drapeau ep_t_leo_frere
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_t_chaos_ev
+arreter_si ep_t_chaos
+flash
+dialogue ep_t_chaos
+groupe_ajouter P_CHAOS
+drapeau ep_t_chaos
+sauvegarder
+arreter_si_pas ep_t_leo
+arreter_si_pas ep_t_elina
+arreter_si_pas ep_t_karia
+arreter_si_pas ep_t_elior
+arreter_si_pas ep_t_leo_frere
+arreter_si_pas ep_t_chaos
+dialogue ep_tous
+drapeau ep_tous
+sauvegarder
+
+== ep_rue_ev
+si_pas vu_ep_rue
+attendre 10
+dialogue ep_rue
+drapeau vu_ep_rue
+sauvegarder
+
+== ep_mere_ev
+si_pas vu_ep_mere
+attendre 20
+deplacer joueur haut 4
+attendre 10
+dialogue ep_mere
+cinematique epi_danse
+dialogue ep_danse
+attendre 60
+fin_cinematique
+dialogue ep_mere_apres
+drapeau vu_ep_mere
+sauvegarder
+attendre 30
+seul P_KAEL
+carton ep_carton
+aller epi_route arrivee
+
+== ep_route_ev
+si_pas vu_ep_route
+attendre 10
+cinematique epi_route
+dialogue ep_route
+attendre 30
+fin_cinematique
+drapeau vu_ep_route
+sauvegarder
+
+== ep_domaine_ev
+si_pas ep_fini
+si_pas vu_ep_domaine
+attendre 10
+dialogue ep_domaine
+drapeau vu_ep_domaine
+sauvegarder
+
+== ep_matin_ev
+si ep_fini
+si_pas vu_ep_matin
+attendre 40
+dialogue ep_matin
+drapeau vu_ep_matin
+sauvegarder
+
+== ep_hall_ev
+si_pas ep_compte
+attendre 20
+dialogue ep_hall
+choix epc 2 Compter jusqu'à vingt|Faire semblant de repartir
+dialogue_selon choix_epc ep_hall_semblant ep_hall_sac
+dialogue ep_hall_compte
+drapeau ep_compte
+sauvegarder
+
+== ep_obs_ev
+si_pas vu_ep_obs
+attendre 10
+dialogue ep_obs
+drapeau vu_ep_obs
+sauvegarder
+
+== ep_29_ev
+dialogue_selon ep_tous ep_29 ep_obs_avant
+arreter_si_pas ep_tous
+seul P_KAEL
+flash
+aller epi_cachette entree
+
+== ep_cachette_ev
+si_pas vu_ep_cachette
+attendre 10
+dialogue ep_cachette
+drapeau vu_ep_cachette
+sauvegarder
+
+== ep_boite_ev
+dialogue ep_ca_boite
+cinematique epi_cachette
+dialogue ep_ca_mot
+attendre 60
+dialogue ep_ca_apres
+attendre 20
+fin_cinematique
+flash
+aller epi_diner table
+
+== ep_diner_ev
+si_pas vu_ep_diner
+attendre 30
+dialogue ep_diner
+cinematique epi_diner
+dialogue ep_diner_cine
+attendre 60
+fin_cinematique
+drapeau vu_ep_diner
+sauvegarder
+
+== ep_rentrer_ev
+si vu_ep_diner
+dialogue ep_di_rentrer
+choix eprent 1 Rentrer|Rester encore un peu
+arreter_si_pas choix_eprent
+flash
+aller epi_nuit porte
+
+== ep_nuit_ev
+si_pas vu_ep_nuit
+attendre 10
+dialogue ep_nuit
+drapeau vu_ep_nuit
+sauvegarder
+
+== ep_fin_ev
+si_pas ep_fini
+dialogue ep_n_porte
+choix epfin 1 Sortir un moment|Rester là
+arreter_si_pas choix_epfin
+musique rien
+cinematique epi_porte
+attendre 60
+dialogue ep_fin
+attendre 90
+generique ep_generique
+attendre 60
+drapeau ep_fini
+fin_cinematique
+groupe_ajouter P_LEO
+groupe_ajouter P_ELINA
+groupe_ajouter P_KARIA
+groupe_ajouter P_ELIOR
+groupe_ajouter P_LEO_FRERE
+groupe_ajouter P_CHAOS
+aller epi_domaine matin
+# === fin du monde 63 (généré) ===

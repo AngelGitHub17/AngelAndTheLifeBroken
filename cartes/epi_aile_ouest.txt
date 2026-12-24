@@ -1,0 +1,56 @@
+# Épilogue — Le Salon et la Musique
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Le Salon et la Musique ; 16 ; 22
+lieu: Épilogue — Le Salon et la Musique
+theme manoir
+panneau 6 1 maison_cachette_rideaux
+panneau 19 6 maison_cachette_armoire_salon
+entree salon 10 3 bas
+entree hall 30 11 gauche
+entree bureau 26 2 bas
+entree bibliotheque 26 22 haut
+sortie 26 23 epi_bibliotheque galerie
+sortie 27 23 epi_bibliotheque galerie
+sortie 31 11 epi_hall ouest
+sortie 31 12 epi_hall ouest
+panneau 10 1 ep_x_coupe
+panneau 13 1 ep_x_tableau_salon
+panneau 3 1 maison_rideaux
+panneau 10 5 ep_x_the
+panneau 10 8 maison_canape
+panneau 5 15 ep_x_piano
+panneau 1 16 maison_partitions
+panneau 24 1 ep_x_porte_murs
+panneau 29 1 maison_galerie_tableau_2
+panneau 24 7 maison_galerie_statue
+panneau 29 15 maison_galerie_statue_2
+si ep_compte si_pas ep_t_leo_frere examiner 6 15 ep_t_leo_frere_ev
+tiede 6 15 ep_t_leo_frere
+panneau 26 1 ep_x_bureau
+panneau 27 1 ep_x_bureau
+
+== grille
+################################
+###j##j###i##Q#j##j#####Q####Q##
+#mvmmmmmmmmmmmmmmmmmvm#mmmkkmmm#
+#mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
+#mmmmmmkkkkkkkmmmmmmmm#mmmkkmmm#
+#mmmmmmkkTTTkkmmmmmmmm#mmmkkmmm#
+#mmmmmmnkkkkknmmmmmrmmmmmmkkmmm#
+#mmmmomkkkkkkkmmmmmmmmmmsmkkmsm#
+#mmmmmmknnnnnkmmmmmmmm#mmmkkmmm#
+#mmmmmmkkkkkkkmmmmmmmm#mmmkkmmm#
+#mvmmvmmmmmmmmmmmmmmvm#mmmkkmmm#
+#mmmmmmmmmmmmmmmmmmmmm#mmmkkmmmk
+#####Q##########j######mmmkkmmmk
+#mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
+#emmmmmmmmmmmmmmmommvm#mmmkkmmm#
+#emmmzzmvmmmmmvmmmmmmm#msmkkmsm#
+#emmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
+#emmmmmmmmmmmmmmvmmmmmmmmmkkmmm#
+#emmmmmmmmmmmmmmmmmmommmmmkkmmm#
+#emmmmmmmmnnnnmmmmommm#mmmkkmmm#
+#mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
+#mmvmmmmmvmmommmmsmmvm#vmmkkmmv#
+#mmmmmmmmmmmmmmmmmmmmm#mmmkkmmm#
+##########################OO####

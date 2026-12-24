@@ -325,7 +325,7 @@ ev("== ri_salon_soir_ev\nsi_pas vu_ri_salon_soir\nattendre 20\ndialogue ri_salon
 ev("== ri_porte_ev\ndialogue ri_porte_choix\nchoix riporte 1 S'approcher|Attendre encore\narreter_si_pas choix_riporte\ndialogue ri_porte\nmusique rien\ncinematique riv_chambre\ndialogue ri_chambre_1\ndialogue ri_chambre_2\ncinematique riv_pose\ndialogue ri_chambre_3\ndialogue ri_chambre_4\ncinematique riv_fenetre\nattendre 60\ndialogue ri_chambre_5\nattendre 150\ndialogue ri_chambre_6\nattendre 150\ndrapeau angel_mort\nfin_cinematique\naller riv_aube nuit")
 ev("== ri_aube_cine_ev\nsi_pas vu_ri_greve_aube\nattendre 20\ndialogue ri_greve_aube\ncinematique riv_aube\ndialogue ri_aube_cine\nattendre 90\nfin_cinematique\ndrapeau vu_ri_greve_aube\nsauvegarder")
 ev("== ri_leo_aube_ev\ndialogue ri_leo_aube")
-ev("== ri_porte_suivante_ev\ndialogue ri_porte_suivante")
+ev("== ri_porte_suivante_ev\ndialogue ri_porte_suivante\nchoix rifin 1 Rentrer|Regarder encore\narreter_si_pas choix_rifin\nflash\nseul P_KARIA\naller epi_rue arrivee")
 ev("== c6_repartir_8_ev\ndialogue c6_repartir\nchoix c6rep 1 On repart|On reste un peu\narreter_si_pas choix_c6rep\nflash\naller riv_dune perron")
 
 

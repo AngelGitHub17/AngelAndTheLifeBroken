@@ -1,0 +1,26 @@
+# Épilogue — La Vingt-Neuvième
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Vingt-Neuvième ; 8 ; 10
+lieu: Épilogue — La Vingt-Neuvième
+theme manoir
+entree entree 6 8 haut
+au_chargement ep_cachette_ev
+panneau 7 4 ep_ca_fenetre
+panneau 4 4 ep_ca_traits
+panneau 5 6 ep_ca_coussins
+panneau 10 6 ep_ca_coussins
+examiner 11 5 ep_boite_ev
+
+== grille
+################
+################
+################
+################
+####]##>########
+####mmmmmmm)####
+####m(mmmm(m####
+####mmmmmmmm####
+####lmmmmmmm####
+######<#########
+################
+################

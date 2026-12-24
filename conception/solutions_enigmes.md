@@ -608,3 +608,8 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **La petite liste** : la glace (du sel à la conserverie, puis le glacier, à l'ouest) ; les coquillages (la grotte, à l'est) ; le phare (par la jetée) ; le bateau (le chantier, à l'ouest de la grève). Puis parler à Angel, sur la terrasse.
 - **La Ville basse** : sonner la cloche du clocher, à l'est, pour ouvrir le nord.
 - **La Porte** : toucher la porte, quand on est prêt.
+
+## Chapitre 6 — L'épilogue (v0.67)
+- **Le cache-cache** : Léo (le buffet de la salle à manger, aile est) ; Élina (les grandes plantes de la serre) ; Karia (sous la table de lecture de droite, bibliothèque) ; Elior (les armoires de la lingerie, aile de service) ; Léo, le frère (derrière le piano, aile ouest) ; Chaos (sous le drap, au grenier).
+- **La vingt-neuvième cachette** : quand les six sont trouvés, monter au grenier, puis à l'observatoire, et toucher le télescope. Dedans, ouvrir la boîte à biscuits.
+- **La fin** : après le repas, rentrer par la porte de la maison, puis revenir à la grande porte du hall.

@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.66)
+# Musiques et bruitages (v0.67)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 71 musiques
+## 74 musiques
+- **La valse** (v0.67) : un, deux, trois, les pieds un peu trop en dehors.
+- **Le cache-cache** (v0.67) : sur la pointe des pieds.
+- **La porte ouverte** (v0.67) : le générique, sur la mélodie d'Angel.
 - **Le Rivage** (v0.66) : un accordéon, des bancs, et tout le monde regarde du même côté.
 - **Les marées** (v0.66) : une cloche, au fond de la mer, et une autre qui répond.
 - **La pleine mer** (v0.66) : elle est revenue.

@@ -1,0 +1,39 @@
+# Épilogue — La Serre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Serre ; 13 ; 18
+lieu: Épilogue — La Serre
+theme manoir
+exterieur
+entree maison 1 9 droite
+sortie 0 9 epi_aile_est serre
+sortie 0 10 epi_aile_est serre
+panneau 12 4 maison_fontaine_serre
+panneau 13 5 maison_fontaine_serre
+panneau 5 6 maison_plantes_rares
+panneau 19 17 maison_plantes_rares_2
+panneau 10 9 maison_banc_serre
+panneau 8 1 maison_verriere
+si ep_compte si_pas ep_t_elina examiner 20 6 ep_t_elina_ev
+tiede 20 6 ep_t_elina
+
+== grille
+##########################
+##j##j##j##j##j##j##j##j##
+#..........,,,,..........#
+#..a...a...,,,,...a...a..#
+#..A...A...,FF,...A.f.A..#
+#..........,FF,..........#
+#.ff.vv....,,,,....vv....#
+#.ff.....v.,,,,.v........#
+#..........,v,,..........#
+,,,,,,,,,,g,,,,,,,,,,,,,,#
+,,,,,,,,,,,,,,,g,,,,,,,,,#
+#..........,,,,..........#
+#....ff..v.,,,,.v....ff..#
+#..a.ff....,,,,...a..ff..#
+#..A.......,,,,...A......#
+#.......a..,,,,.ff....a..#
+#....v..A..,,,,.ff....A..#
+#.v........,,,,....v...v.#
+#..........,,,,..........#
+##########################

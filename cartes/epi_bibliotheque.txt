@@ -1,0 +1,46 @@
+# Épilogue — La Bibliothèque
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Bibliothèque ; 15 ; 22
+lieu: Épilogue — La Bibliothèque
+theme manoir
+panneau 10 13 maison_cachette_biblio
+entree galerie 14 2 bas
+sortie 14 1 epi_aile_ouest bibliotheque
+sortie 15 1 epi_aile_ouest bibliotheque
+panneau 4 5 maison_biblio_histoire
+panneau 20 9 maison_biblio_contes
+panneau 25 17 maison_biblio_atlas
+panneau 4 17 maison_biblio_langues
+panneau 1 10 maison_biblio_registres
+panneau 3 21 maison_biblio_globe
+panneau 6 20 maison_biblio_table
+panneau 28 1 maison_biblio_cheminee
+panneau 10 1 maison_biblio_tableau
+si ep_compte si_pas ep_t_karia examiner 22 20 ep_t_karia_ev
+tiede 22 20 ep_t_karia
+
+== grille
+##############################
+###j###j##Q#t#OO#t#Q##j###j#i#
+#mmmmmmmmmmmmkkkkmmmmmmmmmmmm#
+#emmmommmmmmmkkkkmmmmmmvmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emvmmmmmmommkkkkmmommmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmvmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emeeeeeeeemmkkkkmmeeeeeeeeme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#emmmmmmmmmmmkkkkmmmmmmmmmmme#
+#mmmmTTTTmmmmkkkkmmmmTTTTmmmm#
+#mmsmmmmmmmvmkkkkmvmmmmmmmvmm#
+#mmmmmmmmmmmmkkkkmmmmmmmmmmmm#
+##############################

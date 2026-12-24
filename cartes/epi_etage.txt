@@ -1,0 +1,59 @@
+# Épilogue — L'Étage
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: L'Étage ; 16 ; 26
+lieu: Épilogue — L'Étage
+theme manoir
+panneau 27 6 maison_cachette_dressing
+panneau 12 16 maison_cachette_chambre_amis
+panneau 4 4 maison_cachette_baignoire
+entree hall 15 24 haut
+entree grenier 27 24 gauche
+entree armes 1 13 droite
+entree terrasse 30 13 gauche
+sortie 15 26 epi_hall escalier
+sortie 16 26 epi_hall escalier
+sortie 29 25 epi_grenier etage
+panneau 3 4 maison_baignoire
+panneau 5 1 maison_miroir_sdb
+panneau 15 4 ep_x_lit
+panneau 16 5 ep_x_lit
+panneau 16 1 maison_cheminee_chambre
+panneau 14 1 maison_tableau_chambre
+panneau 11 2 maison_armoire_chambre
+panneau 25 3 maison_dressing
+panneau 28 6 maison_dressing_2
+panneau 3 16 ep_x_amis
+panneau 28 17 ep_x_amis_2
+panneau 1 23 maison_petit_salon_livres
+panneau 11 22 maison_piano_etage
+panneau 6 24 maison_petit_salon_canape
+
+== grille
+################################
+##j##y##t###j#Q#i#t#j#####j#####
+#mmmmmmmmm#rmmmmmmmmmr#mmmmmmmm#
+#mmmmmmmvm#mmmmmmmmmmm#mrrrrrrm#
+#mmuummmmm#mmXmLLmXmmm#mmmmmmmm#
+#mmmmmmmmm#mmmmllmmmmm#mmmmmmmm#
+#mmmmmmmmm#mmmmmmmmmmm#mrrrrrrm#
+#mmmmmmmmm#mmkkkkkkmmm#mmmmmmmm#
+#mmmvmmmmm#mmkkkkkkmmm#mmmmmmmm#
+#mrmmmmmmm#mmkkkkkkmmm#mrrrrrrm#
+#mmmmmmmmm#vmmmmmmmmmv#mmmmmmmm#
+#mmmmmmmmm#mmmmmmmmmmm#mmmmmmmm#
+#####m#########mm#########m#####
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+######m########kk#######m#######
+#mmLmmmmmmmmrm#kk#mrmmmmmmmmLmm#
+#mmlmmmmmmmmmm#kk#mmmmmmmmomlmm#
+#mmmmmmmmvmmmm#kk#mvmmvmmmmmmmm#
+#mmmmmmmmmmmmm#kk#mmmmmmmmmmmmm#
+###############kk###############
+#emmmmmmmmmmmm#kk#mXXmmmmmmmmmm#
+#emmmmmmmmmzzm#kk#mmmmmmmmmvmmm#
+#emmmmmmmmmmmmmkkmmmmmmmmmmmmmm#
+#emomnnnnmmmmm#kk#mvmmmmmmmmYYm#
+#emmmmmmmmvmmm#YY#mmmmmvmmmmYYm#
+#emmmmmmmmmmmm#YY#mmmmmmmmmmmmm#
+################################

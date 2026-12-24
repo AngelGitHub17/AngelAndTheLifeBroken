@@ -1,0 +1,38 @@
+# Épilogue — Un an après
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Un an après ; 13 ; 20
+lieu: Épilogue — Un an après
+theme manoir
+exterieur
+entree arrivee 12 19 haut
+entree maison 12 2 bas
+sortie 12 0 epi_domaine grille
+sortie 13 0 epi_domaine grille
+au_chargement ep_route_ev
+panneau 17 15 ep_route_borne
+panneau 6 8 ep_route_banc
+panneau 4 9 ep_route_fleurs
+
+== grille
+############,,############
+#...........,,...........#
+#...........,,.a.........#
+#..a..b....,,,.A.........#
+#..A......,,,....a.......#
+#........,,,.f...A.......#
+#....f..,,,........b.....#
+#......,,,...............#
+#.....g,,...a........a...#
+#...b..,,...A........A...#
+#......,,,...............#
+#..a....,,,.........f....#
+#..A.....,,,f............#
+#..........,,,,...a...b..#
+#............,,,..A......#
+#.f......a....,,,s.......#
+#........A.b...,,........#
+#....a.........,,f....a..#
+#....A....f...,,,.....A..#
+#............,,,.........#
+#...........,,,..........#
+##########################

@@ -122,6 +122,8 @@ def _bloc_a(g, theme, x, y):
     c = case(x, y)
     dessous, dessus = case(x, y + 1), case(x, y - 1) if y > 0 else "."
     ecole, manoir, brume = theme == "ecole", theme == "manoir", theme == "brumevent"
+    if manoir and c in "W{*()><]":                 # v0.67 : l'épilogue
+        return "EP_" + dict(zip("W{*()><]", ("TRANSAT", "NAPPE", "LANTERNE", "COUSSIN", "BOITE", "HUBLOT", "PORTILLON", "TRAITS")))[c]
     nuit = theme == "cendrelune"
     if theme == "rivage":                         # v0.66 : le Rivage
         B_ = {".": "FLEURS", "f": "FLEURS", ":": "CHEMIN", "=": "PONT", "m": "DALLE", "A": "OYATS", "a": "BOUEE", "r": "CASIERS", "l": "FANAL", "}": "TABLE", "W": "TRANSAT", "v": "BLANC", "<": "PANNEAU", "I": "MAISON",
@@ -685,7 +687,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RACINE, "cartes", prefixe + "_*.txt"))):
         i = lire(f)
         cartes[i["nom"][len(prefixe) + 1:]] = i
-    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl", "tsl", "gtr", "fet", "pqt", "thc", "bla", "riv"):
+    if prefixe in ("remparts", "sablier", "chateau", "labo1", "labo2", "labo3", "labo4", "labo5", "dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl", "tsl", "gtr", "fet", "pqt", "thc", "bla", "riv", "epi"):
         ordre = sorted(cartes, key=lambda k: cartes[k].get("num", 99))
     if prefixe == "orages":
         ordre = ["cercle", "haut_tonnerre", "guetteurs", "atelier", "auberge", "champs", "canyon", "mesa",
@@ -825,6 +827,7 @@ def main():
                   "ame": "Chapitre 5 — Monde 2 : la Prison des âmes (30 cartes)",
                   "omb": "Chapitre 5 — Monde 3 : le Quartier des Ombres volées (30 cartes)",
                   "sng": "Chapitre 5 — Monde 4 : la Maison des Songes (30 cartes)",
+                  "epi": "Chapitre 6 — Épilogue : la maison d'Angel (16 cartes)",
                   "riv": "Chapitre 6 — Monde 5 : le Rivage (60 cartes)",
                   "bla": "Chapitre 6 — Monde 4 : la Forêt Blanche (30 cartes)",
                   "thc": "Chapitre 6 — Monde 3 : le Théâtre du Ciel (30 cartes)",

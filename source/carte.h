@@ -199,6 +199,8 @@ typedef struct {
     //   vont les ombres, 0 haut, 1 droite, 2 bas, 3 gauche) ; un cadran la tourne d'un quart de tour ; on marche sur le blanc là où il y a une ombre.
     // v0.66 : les marées — marees ID EVENEMENT NIVEAU : cloches « * », arrivée « + » ; « 1 » se passe à basse mer (sable), « 2 » à mi-marée (barques),
     //   « 3 » à pleine mer (pontons). Une cloche fait passer au niveau suivant (1, 2, 3, 1…).
+    // v0.67 : le cache-cache — tiede X Y DRAPEAU : quelqu'un est caché là ; le jeu dit froid, tiède, chaud, brûlant, tant que DRAPEAU n'est pas levé
+    char tiede_f[NOM_MAX]; int tiede_x, tiede_y;
     char marees_id[16], marees_ev[NOM_MAX]; int marees_niveau;
     char ombres_id[16], ombres_ev[NOM_MAX]; int ombres_sens, ombres_long;
     char suivre_id[16], suivre_ev[NOM_MAX]; int suivre_pas, suivre_rythme;

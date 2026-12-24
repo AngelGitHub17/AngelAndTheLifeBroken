@@ -1,0 +1,39 @@
+# Épilogue — La Maison grise
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Maison grise ; 13 ; 18
+lieu: Épilogue — La Maison grise
+theme manoir
+exterieur
+entree arrivee 12 16 haut
+entree maison 12 3 bas
+sortie 12 1 epi_mere entree
+sortie 13 1 epi_mere entree
+au_chargement ep_rue_ev
+panneau 6 8 ep_rue_buis
+panneau 19 8 ep_rue_buis
+panneau 12 9 ep_rue_fontaine
+panneau 13 9 ep_rue_fontaine
+panneau 10 5 ep_rue_banc
+panneau 11 1 ep_rue_porte
+
+== grille
+##########################
+##j##j##j###OO###j##j##j##
+#..........,,,,..........#
+#..........,,,,..........#
+#..b..b....,,,,....b..b..#
+#.........g,,,,..........#
+#........f.,,,,.f........#
+#.......,,,,,,,,,,.......#
+#..b..b.,,,,FF,,,,.b..b..#
+#.......,,,,FF,,,,.......#
+#.......,,,,,,,,,,.......#
+#.......,,,,,,,,,,.......#
+#..b..b....,,,,....b..b..#
+#........f.,,,,.f........#
+#..........,,,,..........#
+#..........,,,,..........#
+#..b..b....,,,,....b..b..#
+#..........,,,,..........#
+#..........,,,,..........#
+##########################

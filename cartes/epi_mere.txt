@@ -1,0 +1,31 @@
+# Épilogue — Trente-six coupes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Trente-six coupes ; 12 ; 13
+lieu: Épilogue — Trente-six coupes
+theme manoir
+entree entree 11 12 haut
+si vu_ep_mere sortie 11 14 epi_rue maison
+si vu_ep_mere sortie 12 14 epi_rue maison
+au_chargement ep_mere_ev
+pnj mere_s P_ANCIENNE 12 6 bas parler ep_mere_parle
+panneau 10 1 ep_mere_coupes
+panneau 17 6 ep_mere_registre
+panneau 18 6 ep_mere_registre
+panneau 2 7 ep_mere_horloge
+
+== grille
+########################
+##j##j###Qi#Q###j##j####
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMsMMMMMMMMMMMMMMMMsMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMMMMMMkkkkkkkkMMMMMMM#
+#MMMMnMMkkkkkkkkMTTMMMM#
+#MeMMMMMkkkkkkkkMnMMMeM#
+#MeMMMMMkkkkkkkkMMMMMeM#
+#MMMMMMMkkkkkkkkMMMMMMM#
+#MMMMMMMkkkkkkkkMMMMMMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+#MMpMMMMMMMMMMMMMMMMpMM#
+#MMMMMMMMMMMMMMMMMMMMMM#
+###########OO###########

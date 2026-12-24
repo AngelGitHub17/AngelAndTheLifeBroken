@@ -1,0 +1,45 @@
+# Épilogue — Minuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Minuit ; 16 ; 22
+lieu: Épilogue — Minuit
+theme manoir
+entree porte 15 17 bas
+au_chargement ep_nuit_ev
+pnj n_elior P_ELIOR 18 21 gauche parler ep_n_elior
+panneau 28 19 ep_x_herisson
+panneau 11 1 ep_x_horloge
+panneau 2 3 ep_x_plante
+declencheur 12 22 ep_fin_ev
+declencheur 13 22 ep_fin_ev
+declencheur 14 22 ep_fin_ev
+declencheur 15 22 ep_fin_ev
+declencheur 16 22 ep_fin_ev
+declencheur 17 22 ep_fin_ev
+declencheur 18 22 ep_fin_ev
+declencheur 19 22 ep_fin_ev
+
+== grille
+################################
+##j##j#t#Q#h########y#Q#t#j##j##
+#MMMMMMMMMMMMYYYYYYMMMMMMMMMMMM#
+#MvMMMvMMMvMMYYYYYYMMMMMMMMMMvM#
+#MMMMMMMMMMMsYYYYYYsMMMMMvMvMMM#
+#MMMMMMMMMMMMMMkkMMMMvMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMvMMMMMMM#
+#MMMMMsMMMMMMMMkkMMMMMMMMsMvMMM#
+#MMMMMMMMMpMMMMkkMMMMpMMMMMMMMM#
+#MMMvMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+#MMMMMMMvMvMMMMkkMMMMMMMMMMMMMM#
+#MvMMMMMMMMMMMMkkMMMMMMMMMMMMvM#
+#MMMvMMMMMpMMMMkkMMMMpMMMMMvMMM#
+#MMMMMsMMMMMMMMkkMMMMMMMMsMMMMM#
+#MMMvMMMMMvMMMMkkMMMvMMvMMMMMMM#
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMrMM#
+#MMMMMMMMSMMMMMkkMMMMMMMMMMMMYY#
+#MvMMMMMMMMMMMMkkMMMMMMMMMMMrY##
+#MMMMMMMMMMMMMMkkMMMMMMMMMMMMMM#
+###############OO###############

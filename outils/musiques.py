@@ -405,6 +405,21 @@ def morceaux():
           """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
            | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
     x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
+    # La valse (v0.67) : un, deux, trois ; les pieds un peu trop en dehors
+    x = m("valse", 104, 62, "majeur", "I V vi iii IV I ii V I V vi iii IV V I I",
+          """5:4 3 1 | 7,:8 5:4 | 6:4 5 1 | 3:12 | 4:4 6 1' | 5:8 3:4 | 4:4 3 2 | 5:8 r:4 | 1':8 5:4 | 7:4 5 2' | 1':8 6:4 | 5:8 3:4 | 6:4 4 6 | 5:4 4 2 | 1:12 | r:12""", mesure=12, souple=.2, salle=(2.8, .4), niveau=.15)
+    x.chant("piano", 50, tours=[0]).chant("violonseul", 52, tours=[1], tierce="clarinette", vol2=34).accords_("piano", "....x...x...", 28).basse("contrebasse", "0:12", 40).nappe("cordes", 26, 0, tours=[1])
+    # Le cache-cache (v0.67) : sur la pointe des pieds
+    x = m("cachecache", 112, 65, "majeur", "I I IV V I vi ii V IV iii ii I IV V I I",
+          """1:2 r 3 r 5:4 3:2 r | 1':2 r 5 r 3:4 r:4 | 4:2 r 6 r 1':4 6:2 r | 5:2 4 3 2 5:4 r | 1:2 r 3 r 5:4 1':2 r | 6:2 r 1' r 3':4 r | 2':2 1' 6 4 2:4 4 | 5:8 r:8
+           | 6:4 4:2 6 1':4 r | 5:4 3:2 5 7:4 r | 4:2 3 2 4 6:4 4 | 3:2 5 1' 5 3:4 r | 6:2 r 6 r 1':4 6 | 7:2 r 5 r 2':4 r | 1':2 r 5 r 1:4 r | r:16""", souple=.06, salle=(1.6, .24), niveau=.15)
+    x.chant("clarinette", 50, tours=[0]).chant("flute", 50, tours=[1], tierce="clarinette", vol2=36).arpege("harpe", "0 . 2 . 1 . 2 .", 2, 34, 0).basse("bassepizz", "0:4 2:4 0:4 2:4", 54).rythme(tours=[1], triangle="x.......x.......")
+    # La porte ouverte (v0.67) : la maison, puis la mélodie d'Angel, et tout le monde la connaît ; c'est le générique
+    x = m("porte", 88, 62, "majeur", "I vi IV V I IV V V IV vi ii I IV I V I",
+          """5,:2 1 5:6 4:2 3 2 | 3:6 1:2 5,:8 | 6,:2 1 4:6 3:2 2 1 | 2:12 r:4 | 5,:2 1 5:6 4:2 3 5 | 6:6 5:2 1':8 | 7:4 6:2 5 4:4 3 | 2:8 5,
+           | 1':6 7:2 6:4 5 | 6:6 3:2 3:8 | 4:6 3:2 2:4 4 | 3:8 5, | 6,:2 1 4:6 5:2 6 1' | 1':6 7:2 5:8 | 4:4 3 2 7, | 1:12 r:4""", tours=3, souple=.16, salle=(3.6, .46), niveau=.16)
+    x.chant("piano", 50, tours=[0]).arpege("piano", "0 . 2 . 1 . 2 .", 2, 24, -1, tours=[0]).chant("violonseul", 52, tours=[1], tierce="violoncelle", vol2=40).arpege("harpe", "0 2 3 4 5 4 3 2", 2, 38, tours=[1, 2]).nappe("cordes", 26, tours=[1])
+    x.chant("violon", 60, tours=[2]).chant("flute", 44, tours=[2]).chant("cor", 46, -1, tours=[2], tierce="cor", vol2=38).nappe("cordes", 36, tours=[2]).nappe("choeur", 32, tours=[2]).basse("contrebasse", "0:8 2:8", 44, tours=[1, 2]).arpege("glock", "6 . . . 5 . . .", 2, 20, tours=[2]).rythme(tours=[2], timbale="x.......o.......", cymbale="x" + "." * 127)
     # Le Rivage (v0.66) : un accordéon, des bancs, et tout le monde regarde du même côté
     x = m("rivage", 88, 65, "majeur", "I vi IV V I iii IV V vi iii IV I ii V I I",
           """5:6 6:2 5:4 3 | 1':8 6:8 | 4:6 5:2 6:4 1' | 5:12 r:4 | 5:6 6:2 5:4 3 | 7:8 5:8 | 6:4 5 4 6 | 5:12 r:4

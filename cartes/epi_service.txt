@@ -1,0 +1,40 @@
+# Épilogue — La Lingerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: La Lingerie ; 14 ; 18
+lieu: Épilogue — La Lingerie
+theme manoir
+panneau 3 8 maison_cachette_buanderie
+entree cuisine 13 2 bas
+sortie 13 1 epi_aile_est service
+sortie 14 1 epi_aile_est service
+panneau 2 4 maison_service_bacs
+panneau 2 8 maison_service_paniers
+panneau 4 13 maison_service_reserve
+panneau 12 7 maison_service_table
+panneau 21 4 maison_service_linge
+panneau 24 13 maison_service_lit
+panneau 7 4 maison_service_caisses
+si ep_compte si_pas ep_t_elior examiner 22 8 ep_t_elior_ev
+tiede 22 8 ep_t_elior
+
+== grille
+############################
+####j######t#OO#t######j####
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,#,,,,,,v,#,,,,,,,,#
+#,uu,,,X,#,,,,,,,,#,,rrrrr,#
+#,,,,,,X,#,,,,,,,,#,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,v,,#
+#,,,,,,,,#,,TTTT,,#,,,,,,,,#
+#,oo,,,,,#,,,,,,,,#,rrrrr,,#
+#,,,,,,,,#,,,v,,,,#,,,,,,,,#
+#,,,,,,,,#,v,,,,,,#,,,,,,,,#
+##########,,,,,,,,##########
+#,,,,,,,,#,v,,,,,,#,,,,,,,,#
+#,eeeeee,#,,,,,,,,#,r,,,L,,#
+#,,,,,,,,#,,,,,o,,#,,,,,l,,#
+#,v,,,,,,,,o,,,,,,,,,,,,,,,#
+#,,,,,,,,#,,,,,,,,#,,,,,,,,#
+#,XX,,,o,#,,,,,,,,#,X,,,,,v#
+#,,,,,,,,#,,,v,,,,#,,,,,,,,#
+############################

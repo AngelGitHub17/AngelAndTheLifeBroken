@@ -1,0 +1,40 @@
+# Épilogue — Le Grenier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_epi.py.
+# piece: Le Grenier ; 16 ; 16
+lieu: Épilogue — Le Grenier
+theme manoir
+panneau 29 12 maison_cachette_grenier
+entree etage 3 15 droite
+entree observatoire 30 14 gauche
+sortie 31 14 epi_observatoire grenier
+sortie 31 15 epi_observatoire grenier
+sortie 1 16 epi_etage grenier
+sortie 2 16 epi_etage grenier
+panneau 4 3 maison_caisses_grenier
+panneau 8 6 maison_armoire_grenier
+panneau 26 4 maison_tonneau_grenier
+panneau 1 4 maison_livres_grenier
+panneau 30 9 ep_x_cadres
+panneau 6 1 ep_x_lucarne
+si ep_compte si_pas ep_t_chaos examiner 18 7 ep_t_chaos_ev
+tiede 18 7 ep_t_chaos
+
+== grille
+################################
+######j#########j#########j#####
+#mmmmmmmmXXmmmmmrrmmmmmmrmmmmmm#
+#emmXXmmmmmmommmmmmmXXmmmmmmmrm#
+#emmXmmvmmmmmmmmmmmmmXmmmmommmm#
+#emmmmmmmmmmmXXmmmmmmmmmmmmmmmm#
+#mmommmmrrmmmmmmmmmmmommmmmmmmm#
+#mmmmmvmmmmmmommmmsmmmmmmomXXmm#
+#mmrmmmmmvmmmmmmmmmmmmmmmmmmmme#
+#mmmmmmommmmrmmmmmmmmmrmmmmmmme#
+#mmvmmmmmmmmmmmmmmmmmmmmmmmmmme#
+#mmmmmXXmmmmmmmmmmmmmvmmmmmmmmm#
+#mmmmmmmmmmmvmmommmmmmmmXXmmmrm#
+#mmmommmmmmmmmmmmmXXmmmmmmmmmmm#
+#mmmmmmmsmmmmmmmmmmmmmmmmmmmmmmm
+#YYmmmmmmmmXmmmmmmmmmmmvmmmommmm
+#YYmmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+################################

@@ -1,0 +1,325 @@
+# Chapitre 6, l'épilogue (16 cartes)
+# De DidiKaria (24/12/2026) : un épilogue après les cinq mondes, dans la maison d'Angel, un an après ; Karia porte la lettre de Soren à sa mère (validés).
+# PROPOSITION (il a dit « Propose ») : ce que chacun est devenu, la partie de cache-cache, la vingt-neuvième cachette, la dernière image, et toutes les paroles.
+
+== titre_epi
+La Maison d'Angel
+
+# =====================================================================================================================
+# I. LA LETTRE
+# =====================================================================================================================
+== ep_rue
+[] Trois semaines après la mer. Une ville très propre, une grande maison grise. Les buis sont taillés à la règle.
+[] Karia tient une enveloppe. Il l'a tenue pendant tout le voyage. Elle n'a pas pris un seul pli.
+== ep_rue_buis
+[] Un buis en forme de boule. À côté, il y en a un autre, exactement pareil. Le jardinier a dû mesurer.
+== ep_rue_banc
+[] Un banc, face à la porte. Karia s'y est assis. Il s'est relevé. Il s'est rassis. Ça ne lui était jamais arrivé avant une audience.
+== ep_rue_fontaine
+[] Une fontaine. L'eau tombe à heures fixes.
+== ep_rue_porte
+[] Une porte noire. La sonnette a été astiquée ce matin.
+== ep_mere
+[] Un salon immense. Sur la cheminée, trente-six coupes, de la plus grande à la plus petite. Elle l'attendait debout.
+[Mère de Soren] Vous êtes l'avocat. Asseyez-vous. Non, restez debout. …Je ne sais pas.
+[Karia] Madame. J'ai une lettre. Elle est pour vous.
+[] Elle l'a lue. Puis elle l'a relue. Au milieu, elle a cherché un fauteuil derrière elle, de la main, sans regarder.
+[Mère de Soren] « Je n'ai rien gagné. »
+[] Un très long silence.
+[Mère de Soren] A-t-il réussi ?
+[] C'était la question. Kaël l'avait dit. Karia a posé un gros registre sur la table.
+[Karia] Huit cent douze personnes, Madame. Elles sont toutes rentrées chez elles. Elles ont toutes signé. Il y a aussi un petit garçon qui ne sait pas écrire. Il a dessiné un cheval.
+[] Elle a tourné les pages, une par une. Ça a pris une heure. Karia n'a pas bougé.
+[Mère de Soren] Il dansait comment ?
+[Karia] …Pardon ?
+[Mère de Soren] Il écrit qu'il a dansé. J'ai payé six ans de cours. Je recevais les notes. Je ne suis jamais venue regarder.
+[] Karia a retiré ses gants.
+[Karia] Je ne sais pas danser, Madame. Mais je l'ai observé très attentivement. C'est mon métier.
+== ep_danse
+[] Il n'y avait pas de musique. Elle a compté tout haut. Un, deux, trois. Un, deux, trois.
+[Mère de Soren] Vos pieds. Ils sont trop en dehors.
+[Karia] Il les mettait comme ça.
+[Mère de Soren] Je sais. C'était écrit sur tous les bulletins.
+[] Karia s'est trompé, elle l'a repris. Il s'est trompé encore, et elle l'a repris plus doucement. À la fin, elle ne le reprenait plus. Elle avait mis ses pieds en dehors, elle aussi.
+[] Elle a ri. Un tout petit rire, qui n'avait pas l'air de servir souvent. Et elle a posé son front sur l'épaule d'un avocat qu'elle ne connaissait pas.
+== ep_mere_apres
+[Mère de Soren] Vous êtes très mauvais. …Revenez vendredi.
+[Karia] Vendredi, j'ai une audience.
+[] Un temps.
+[Karia] Je la déplacerai.
+== ep_mere_coupes
+[] Trente-six coupes. Elle a poussé la plus grande. À sa place, il y a la lettre, ouverte, et bien droite.
+== ep_mere_registre
+[] Huit cent douze signatures, et un cheval. Il a cinq pattes. Il a l'air très rapide.
+== ep_mere_horloge
+[] L'horloge avance de cinq minutes. « Pour ne jamais être en retard. » Elle l'a arrêtée.
+== ep_mere_parle
+[Mère de Soren] « C'était une très bonne semaine. » Il ne m'avait jamais écrit ça. Je n'avais jamais posé la question.
+
+# =====================================================================================================================
+# II. UN AN APRÈS
+# =====================================================================================================================
+== ep_carton
+[Épilogue] Un an après
+== ep_route
+[] Le chemin monte. Kaël a un sac, des chaussures neuves qui sont déjà vieilles, et une feuille pliée en huit.
+[] Derrière, il y avait toute la place. Il n'en reste plus beaucoup.
+[Kaël] C'est après le prochain virage. …Non. C'est après celui d'après.
+[] Il est en retard. Il s'est trompé de chemin. Il souriait.
+== ep_route_borne
+[] « Maison d'Angel : tout droit. » Quelqu'un a ajouté, à la craie : « C'est ouvert. »
+== ep_route_banc
+[] Kaël s'est assis deux minutes. Il a relu la page de droite de son carnet, celle des choses qu'il ne comprend pas. Elle est pleine. Il a dû en commencer une autre.
+== ep_route_fleurs
+[] Des fleurs. Il y a un an, on ne les avait pas vues. On regardait nos pieds.
+== ep_domaine
+[] La grille est ouverte. Le brouillard s'est levé, on ne sait pas quand. La porte, tout en haut, est ouverte aussi.
+[] Il y a des feuilles mortes dans l'entrée. Un petit balai est posé contre le mur. Il a visiblement renoncé.
+[Kaël] Il y a quelqu'un ?
+== ep_d_chaise
+[] Une chaise. Elle n'est pas tournée vers la vue. Elle est tournée vers la maison. Une toile à rayures rouges et blanches est posée sur le dossier.
+[] Un papier est épinglé dessus, d'une écriture très droite : « On entend mieux dans ce sens. E. »
+== ep_x_grille
+[] La grille n'est plus fermée. Une plante grimpante a poussé dedans. On ne pourrait plus la fermer, même en le voulant.
+== ep_hall
+[] La grande maison retient son souffle. Au milieu du tapis, il y a une feuille, avec une trace de confiture.
+[Kaël] « KAËL !!! Tu es en RETARD. On s'est cachés. C'est la règle : ce jour-là, tous les ans, on se cache. C'est lui qui l'aurait voulu. »
+[Kaël] « Bon, c'est faux, c'est moi qui ai eu l'idée. Mais il l'aurait voulu. On est SIX. Compte jusqu'à vingt. FORT. Signé : L. »
+== ep_hall_semblant
+[Kaël] Bon. Il n'y a personne. Je repars.
+[] Quelque part, très loin, quelqu'un a crié : « NON ! »
+[] Puis : « …Chut. »
+== ep_hall_sac
+[] Kaël a posé son sac. Il a mis les mains devant ses yeux. Il a pris une grande inspiration.
+== ep_hall_compte
+[Kaël] Un. Deux. Trois…
+[] À sept, une porte a grincé. À douze, quelqu'un a éternué. À dix-neuf, quelqu'un a chuchoté : « Pousse-toi, c'est MON piano. »
+[Kaël] …Vingt ! J'arrive !
+[] (Six personnes sont cachées dans la maison. Quand tu t'approches, le jeu te dit : froid, tiède, chaud, brûlant. Touche les meubles !)
+
+== ep_t_leo
+[] Le buffet mâche.
+[Kaël] Léo.
+[] Le buffet arrête de mâcher.
+[Léo] …Y a personne.
+[] Il est sorti à quatre pattes, une tartine dans la bouche, avec une chaussette de chaque couleur. Il a grandi de trois centimètres. Il l'a dit tout de suite.
+[Léo] TROIS ! Et j'ai fini l'école ! Enfin non, j'y suis resté ! Je m'occupe des nouveaux. Ceux qui s'assoient tout au fond et qui parlent pas. Je m'assois à côté, et je parle pour deux.
+[Kaël] Et ça marche ?
+[Léo] Au bout d'un moment, ils me disent de me TAIRE. Et voilà ! Ils ont parlé !
+[] (Léo te suit.)
+== ep_t_elina
+[] Au milieu des grandes plantes, il y en a une qui a les cheveux roses.
+[Élina] Comment tu m'as trouvée ?
+[Kaël] Tu as arrosé tes chaussures.
+[Élina] Je travaillais ! Achillée m'a donné ses graines. Et j'ai ouvert une infirmerie. Enfin, une pièce. Avec trois lits, et quatorze chaises.
+[Kaël] Quatorze chaises ?
+[Élina] Des fois, on ne peut pas soigner. Mais on peut toujours s'asseoir à côté. Chez moi, personne n'a peur tout seul. C'est la seule règle.
+[] Elle a une tresse. Elle est de travers. Elle la refait tous les matins, et elle la rate exprès.
+[] (Élina te suit.)
+== ep_t_karia
+[] Sous la table de lecture, il y a une lampe, une pile de dossiers, une tasse de thé, et un avocat.
+[Karia] Je ne me cache pas. Je consulte. À l'abri.
+[Kaël] Vous avez un bureau, pourtant.
+[Karia] Il est ici, maintenant. C'est provisoire. Depuis onze mois. Je défends des gens qui ont fait une erreur, et qui le savent. Ils ne paient pas beaucoup. L'un d'eux m'a donné une chèvre.
+[Kaël] Une chèvre ?
+[Karia] Elle s'appelle Maître. Je travaille tous les jours. Sauf le vendredi. Le vendredi, je suis occupé.
+[] Il a des chaussures à semelles lisses. Des chaussures de danse. Il a vu que Kaël les regardait. Il a trouvé son dossier absolument passionnant.
+[] (Karia te suit.)
+== ep_t_elior
+[] Des draps, des manteaux, des mannequins. L'un des mannequins a une aiguille entre les dents.
+[Kaël] Elior ?
+[Elior] Non.
+[] Un temps.
+[Elior] …J'ai répondu. C'était une erreur.
+[] Il fait les costumes du Théâtre du Ciel, maintenant. Toutes les pièces ont une fin, et tous les rois ont un ourlet. À l'intérieur de chaque manche, là où personne ne regarde, il coud une petite vague bleue.
+[Kaël] Elle sert à quoi ?
+[Elior] À rien. C'est pour que personne ne monte sur scène tout seul.
+[] (Elior te suit.)
+== ep_t_leo_frere
+[] Derrière le piano, quelqu'un sourit. On l'entend presque.
+[Léo (frère)] Tu en as mis, du temps. Je te sens depuis la grille. Tu es content. C'est extrêmement bruyant.
+[Kaël] Vous n'êtes pas très bien caché.
+[Léo (frère)] Non. Je cache beaucoup moins de choses, en ce moment. En mars, j'ai pleuré dans la soupe. Chaos m'a dit qu'elle n'avait jamais été aussi bonne.
+[] On vient de loin pour lui parler. Il fait du thé, il s'assoit, et il écoute. Il a vingt-six théières. Il sourit encore. Mais maintenant, c'est quand il en a envie.
+[] (Léo, le frère, te suit.)
+== ep_t_chaos
+[] Un drap blanc. Dessous, une statue. La statue a deux très grands pieds nus.
+[Chaos] Ouh. Je suis un fantôme.
+[Kaël] Les fantômes ne le disent pas.
+[Chaos] C'est mon premier jour.
+[] Il a soulevé le drap, et il a serré Kaël si fort que le sac a craqué. C'est lui qui tient la maison. Il répare le toit. Il fait les crêpes. Il ne sait toujours pas quoi faire de ses bras, alors il porte : des bûches, des valises, des enfants, une chèvre.
+[Chaos] Tu es fatigué ?
+[Kaël] Non, non. J'admire la vue.
+[] On est dans un grenier. Chaos a levé un sourcil.
+[Kaël] …Oui. Un peu. La route était longue.
+[Chaos] Alors pose ton sac. C'est moi qui le prends.
+[] (Chaos te suit.)
+== ep_tous
+[Léo] SIX ! Tu nous as TOUS trouvés ! Bon, l'an prochain, je prends la baignoire.
+[Karia] Il en reste une.
+[Léo] Une quoi ?
+[] Karia a sorti une feuille d'un dossier. Elle était dans le bureau d'Angel, rangée entre deux siècles.
+[Karia] « Cachettes de la maison, par ordre de qualité. » Il y en a vingt-huit. Je les ai toutes vérifiées. C'est un travail considérable. Et au numéro vingt-neuf, il a écrit ceci.
+[Kaël] « Celle-là, personne ne la trouvera jamais. (On voit très bien, de là-haut.) »
+[Chaos] On a cherché tout l'hiver.
+[] (Là-haut… D'où est-ce qu'on voit très bien ?)
+== ep_tous_rappel
+[Karia] « On voit très bien, de là-haut. » Il ne ment jamais, dans ses inventaires.
+
+# --- La maison, un an après (ce qui a changé) ---
+== ep_x_table
+[] Une table si longue qu'on pourrait y asseoir trente personnes. Il y a sept assiettes sales, une carte du monde, une chaussette, et une chèvre dessous.
+== ep_x_buffet
+[] Le buffet. Il est vide. On a dû le vider pour y entrer.
+== ep_x_the
+[] La table basse. Il y avait un service à thé pour deux personnes. Il y a maintenant onze tasses, et aucune ne va avec les autres.
+== ep_x_herisson
+[] L'armoire n'est plus fermée à clé. Un hérisson est entré par la porte, l'hiver dernier. Il s'est installé dans une écharpe. Il a une étiquette : « NE PAS DÉRANGER. Il hiberne. Merci. C. »
+== ep_x_amis
+[] La chambre d'amis. Le lit n'avait pas servi depuis longtemps. Maintenant, il y a un petit panneau sur la porte : « Kaël ». La peinture est violette.
+== ep_x_amis_2
+[] L'autre chambre d'amis. Deux lits, une montagne de coussins. « Élina. Léo. (Léo ne mange pas dans le lit.) » La dernière phrase a été rayée.
+== ep_x_lucarne
+[] Une lucarne. Avant, il y avait du brouillard. Maintenant, il y a des collines. Elles étaient là tout le temps.
+== ep_x_lit
+[] Le grand lit. L'oreiller est retourné du côté frais. La porte de la chambre est ouverte, la fenêtre aussi, et sur le rebord, il y a un coquillage.
+== ep_x_cadres
+[] Des cadres vides, empilés contre le mur. Il y en a neuf de moins.
+== ep_x_plante
+[] La plante du hall. Chaos lui parle. Elle a doublé.
+== ep_x_miettes
+[] Des miettes. Partout. Quelqu'un a mangé ici récemment. Quelqu'un mange ici TOUT LE TEMPS.
+== ep_x_maison
+[] Un tableau de la maison, avec beaucoup moins de pièces. Dans un coin, quelqu'un a ajouté sept bonshommes au crayon.
+== ep_x_horloge
+[] L'horloge de grand-père. Le balancier bouge. Personne ne l'a réparé. Il s'y est remis tout seul, au printemps.
+== ep_x_bureau
+[] Le bureau d'Angel. La porte est ouverte. L'encrier est plein. Karia vient le remplir tous les lundis. Il n'a jamais dit pourquoi, et personne ne lui a demandé.
+== ep_x_piano
+[] Le piano. La partition est toujours à la même page. Autour, il y a des traces de tasses.
+== ep_x_tableau_salon
+[] Un cadre. Une carte postale : la mer, toute bleue. Dessous, d'une écriture qui penche : « Elle est comme ça. Mais en VRAI. »
+== ep_x_coupe
+[] Sur la cheminée, il y a un pion blanc. Il a la place d'honneur. À côté, un roi noir est couché. Kaël l'a couché lui-même.
+== ep_x_porte_murs
+[] Neuf cadres, en ligne, dans la galerie. Il y a tout le monde. Sur la dernière photo, il y en a un qui regarde ailleurs, il y en a un qui parle, il y en a un qui est flou. Angel a les yeux fermés. C'est la meilleure.
+
+== ep_obs
+[] L'observatoire, tout en haut de la tour. Le grand télescope est pointé vers les étoiles. Il fait jour.
+[] Le plancher est usé, en rond, tout autour du télescope. Quelqu'un l'a beaucoup tourné. Mais pas pour regarder en l'air.
+== ep_obs_journal
+[] « Le ciel d'il y a mille ans. » « Le ciel dans mille ans. » Et sur la dernière page, sans date : « Aujourd'hui, pas de ciel. Des visiteurs. »
+== ep_obs_avant
+[] Le télescope. Il n'y a personne derrière. Il n'y a pas de poussière dessus non plus. C'est le seul endroit du grenier à la cave.
+== ep_29
+[] Kaël a poussé le télescope, tout doucement. Il tourne sans grincer. Quelqu'un l'a huilé, très souvent. Il ne regarde plus le ciel. Il regarde le chemin.
+[] Clic.
+[] Dans le mur, entre deux étagères, il y a une porte. Elle n'est pas plus haute qu'un enfant.
+[Léo] OH. OH !
+[Chaos] …Tout l'hiver. J'ai démonté le TOIT.
+[Karia] Vas-y, toi. On ne tiendra jamais tous là-dedans.
+[Léo (frère)] Tu nous raconteras.
+
+# =====================================================================================================================
+# III. LA VINGT-NEUVIÈME CACHETTE
+# =====================================================================================================================
+== ep_cachette
+[] C'est tout petit. Il y a deux coussins, dont un très usé. Une couverture. Une boîte à biscuits. Et une fenêtre ronde, pas plus grande qu'une assiette.
+== ep_ca_fenetre
+[] La fenêtre ronde. On voit la grille, et tout le chemin. On voit arriver les gens bien avant qu'ils ne frappent.
+[Kaël] Il ne faisait pas que se cacher. Il guettait.
+== ep_ca_traits
+[] Sur le bois, au crayon, il y a des petits traits, avec des dates. Des visites. Il n'y en a pas beaucoup. Il y a des années entières sans un seul trait.
+[] Et puis, tout en bas, il y en a sept d'un coup. À côté, il a écrit : « !!! »
+[Kaël] C'était nous.
+== ep_ca_coussins
+[] Deux coussins. L'un est très usé. L'autre est presque neuf. Il en avait mis deux quand même.
+== ep_ca_boite
+[] La boîte à biscuits. Il reste un biscuit, dur comme une pierre, et un papier plié. L'encre est vieille. Il l'a écrit il y a des années, bien avant eux, sans savoir pour qui.
+== ep_ca_mot
+[] « Perdu ! »
+[] « Celle-ci, c'était ma meilleure. Si tu lis ça, c'est que tu as cherché absolument partout. On ne cherche pas partout quelqu'un dont on se moque. Alors, merci. »
+[] « Maintenant, c'est ton tour. Va te cacher. Moi, je compte. »
+== ep_ca_apres
+[] Kaël est resté un moment. Il a mangé le biscuit. Il était vraiment très mauvais.
+[] Puis il a pris le crayon. En bas, sous les sept traits, il en a fait un de plus. Avec la date.
+[] De très loin, tout en bas, une voix est montée. Elle a traversé trois étages, une tour et un télescope.
+[] « À TABLE !!! »
+
+# =====================================================================================================================
+# IV. LA TABLE
+# =====================================================================================================================
+== ep_diner
+[] On a sorti la grande table dans le jardin. Il y a des lanternes dans les arbres, et onze bols. Neuf qui vont ensemble, et deux tout neufs.
+[] Au bout, très droite, il y a une dame en gris. Elle a apporté un gâteau. C'est elle qui l'a fait. Il est affaissé d'un côté. Elle l'a laissé comme ça.
+[Mère de Soren] Il n'est pas réussi.
+[Léo] Il est ÉNORME !
+== ep_diner_cine
+[] Kaël a déplié la vieille feuille. Au dos, il y a quarante endroits. Il les a lus tous. Ça a pris tout le repas.
+[Kaël] « Une ville sans lundis. Un pont où les gens se disent bonjour deux fois, une fois de chaque côté. Une gare où le dernier train attend toujours un peu. »
+[Kaël] Et je me suis trompé onze fois de chemin.
+[Élina] Et alors ?
+[Kaël] Alors j'ai vu onze endroits de plus.
+[] Léo a posé une lanterne derrière lui, un peu à gauche. Il fait ça tous les soirs. Sur la nappe, il y a son ombre. À côté, il y en a une autre, un peu plus longue. De temps en temps, elle prend une crêpe à l'ombre de Kaël.
+[Léo] On est allés voir la mer, cet été. Tous les deux. Il aime TOUJOURS pas quand ça mouille. Et il veut JAMAIS sortir.
+[] Karia s'est levé. Il s'est incliné, très bas, devant la dame en gris.
+[Karia] Nous sommes vendredi, Madame.
+[] Ils ont dansé entre les arbres. Au début, elle comptait. À la fin, elle ne comptait plus.
+== ep_di_mere
+[Mère de Soren] Un petit garçon m'a écrit, du paquebot. Il voulait savoir où était la place du cavalier. Je lui ai répondu qu'il y avait une chaise. Ici.
+== ep_di_leo
+[Léo] J'ai mis onze crêpes. C'est mon record. L'ombre, elle, en a eu douze. Elle TRICHE.
+== ep_di_chaos
+[Chaos] Assieds-toi. Mange. Après, tu diras que tu es fatigué, et je te monterai ton sac.
+== ep_di_elina
+[Élina] Tu as vu ? Personne ne fait semblant d'aller bien. Il y en a qui vont bien. Il y en a un qui pleure dans la salade. C'est exactement ce qu'il faut.
+== ep_di_elior
+[Elior] J'ai refait la nappe. Il y a neuf vagues. Ne les cherche pas. …Il y en a une sous ton coude.
+== ep_di_karia
+[Karia] Un, deux, trois. Un, deux… Ne me parle pas. Je compte.
+== ep_di_leo_f
+[Léo (frère)] C'est la salade. Il y a des oignons. …Non, il n'y a pas d'oignons.
+== ep_di_bols
+[] Onze bols. Trois n'ont personne devant. On y met une crêpe quand même. Le matin, il n'y en a plus jamais. Chaos accuse la chèvre.
+== ep_di_lanterne
+[] Une lanterne. Elle éclaire dans le bon sens.
+== ep_di_rentrer
+[] Il est tard. Les lanternes baissent, une par une.
+== ep_nuit
+[] Minuit. Il y a quelqu'un dans chaque chambre. Ça chuchote, ça ronfle, ça grince. Quelqu'un mâche encore.
+[] Elior fait le tour des lampes. Kaël l'a trouvé devant la grande porte.
+[Kaël] Je la ferme ?
+[Elior] Non.
+[] Il a dit ça très simplement.
+[Elior] On ne l'a pas fermée depuis un an. Il a plu dans l'entrée. Il a neigé dans l'entrée. Il y a un hérisson.
+[Kaël] Et ça ne vous dérange pas ?
+[Elior] Il a dit de la laisser ouverte. Il n'a pas dit jusqu'à quand.
+== ep_n_elior
+[Elior] Va dormir. Ou n'y va pas. Il reste du gâteau.
+== ep_n_porte
+[] La grande porte. Dehors, il y a le jardin, et la chaise, et la nuit.
+== ep_fin
+[] La porte est restée ouverte.
+[] La lumière descend les marches, elle traverse le jardin, et elle s'arrête juste au pied de la chaise.
+[] De là, on entend tout. Chaos qui rit. Karia qui compte ses pas. Élina qui gronde quelqu'un. Elior qui range ses aiguilles. Kaël qui tourne une page.
+[] Et Léo. Énormément.
+== ep_generique
+[Angel and The Life Broken] FIN
+[Histoire, univers et personnages] DidiKaria
+[Avec] Angel / Elior / Chaos / Karia / Léo
+[Les cinq élèves] Kaël / Léo / Noam / Élina / Soren
+[Et] Xavier / Seth / Nox
+[Programme, images, musiques et textes] réalisés avec l'aide de Claude / sur les idées et les choix de DidiKaria
+[Fait avec] BlocksDS / MuseScore General / FluidSynth
+[Un jeu] NounoursCorp / didikaria.fr/logiciel
+[Pour Soren] Ce n'était pas réussi. C'était très bien.
+[Pour Noam] Merci de nous avoir emmenés.
+[Pour Angel] On a laissé la porte ouverte.
+[Et pour toi] Merci d'avoir cherché partout.
+== ep_matin
+[] Le matin. Kaël a remis son sac. La vieille feuille est pleine, devant et derrière. Alors Élina lui en a donné une autre, toute blanche. Il y a déjà une tache de confiture dessus.
+[Léo] Tu reviens quand ?
+[Kaël] Dans un an. Même jour.
+[Léo] Et si t'es en retard ?
+[Kaël] Alors cachez-vous.
+[] (Fin du jeu. La maison est ouverte : tu peux rester aussi longtemps que tu veux.)
