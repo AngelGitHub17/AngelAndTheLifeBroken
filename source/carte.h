@@ -46,6 +46,7 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_LAMPES,                     // v0.59 : chapitre 5, monde 6, la Montagne des Lampes
        THEME_SANSLOI,                    // v0.60 : chapitre 5, monde 7, les Terres sans Loi
        THEME_TRIBUNAL,                   // v0.61 : chapitre 5, lieu final, le Grand Tribunal
+       THEME_PAQUEBOT,                   // v0.63 : chapitre 6, monde 2, le Paquebot des Nuages
        THEME_FETE,                       // v0.62 : chapitre 6, monde 1, le Pays des Mille Fêtes
        THEME_PESEE };                    // v0.61 : ses salles de pesée (une banque de tuiles pour les nombres)
 #define TRIBUNAL(t) ((t) == THEME_TRIBUNAL || (t) == THEME_PESEE)
@@ -187,6 +188,9 @@ typedef struct {
     //   côté (sauf s'il est scellé). Les deux côtés égaux : drapeau pesee_ID, puis l'événement.
     // v0.62 : la piste de danse — danse ID EVENEMENT MIN MAX : dalles « 1 » à « 4 », rosace « + » au milieu ; la piste montre une suite, on la refait
     //   en s'arrêtant sur chaque dalle ; elle s'allonge d'un pas à chaque fois, de MIN à MAX. Puis drapeau danse_ID, et l'événement.
+    // v0.63 : le roulis — roulis ID EVENEMENT : leviers « ^ _ ( ) » et cloche « ! » ; caisses « b » (« B » sur une croix), croix « x », fond « y ».
+    //   Toutes les caisses glissent ensemble jusqu'au bout. Une caisse sur chaque croix : drapeau roulis_ID, puis l'événement.
+    char roulis_id[16], roulis_ev[NOM_MAX];
     char danse_id[16], danse_ev[NOM_MAX]; int danse_min, danse_max;
     char pesee_id[16], pesee_ev[NOM_MAX]; int nb_poids; struct { unsigned char x, y, n, scelle; } poids[10];
     char regle_id[16], regle_type; int regle_x, regle_y, regle_h, regle_b;

@@ -263,6 +263,12 @@ void dialogue_lancer(const char *scene, int etq)
         repliques = filtre;
         nb_repliques = n;
     }
+    if (nb_repliques > 0 && nb_repliques <= MAX_FILTRE && strncmp(scene, "sv_", 3) && drapeau("soren_mort") && !drapeau("jadis")) {      // v0.63
+        int n = 0;
+        for (int i = 0; i < nb_repliques; i++) if (strcmp(repliques[i].nom, "Soren")) filtre[n++] = repliques[i];
+        repliques = filtre;
+        nb_repliques = n;
+    }
     indice = 0;
     etiquette = etq;
     actif = nb_repliques > 0;

@@ -575,3 +575,11 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Lampes sœurs : la Rue des Lampions** : 1-3, 1-4, 2-1, 2-4, 3-1
 - **Le nord de la Grand-Place** : rapporter les deux lanternes (l'Atelier à l'ouest, la fête qui manque à l'est) à la mairesse Guirlande.
 - **Descendre du Balcon** : toucher la petite maison, à droite.
+
+## Chapitre 6 — Le Paquebot des Nuages (v0.63)
+- **Les cales** : toucher un levier fait glisser toutes les caisses. La cloche remet tout au départ.
+  - La Petite Cale : droite, haut, droite, bas
+  - La Cale du Courrier : haut, droite, haut, gauche, haut, gauche
+  - La Grande Cale : gauche, bas, gauche, haut, gauche, bas, gauche, bas
+- **Les ponts supérieurs** : rapporter au steward Plumeau le Carton d'invitation (ouest) et la Clef de l'ascenseur (est).
+- **Le Troisième Jour** : regarder l'échiquier, la couchette et l'étagère ; la porte s'ouvre ensuite.

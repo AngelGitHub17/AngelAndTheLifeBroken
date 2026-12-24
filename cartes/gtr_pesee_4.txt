@@ -29,8 +29,8 @@ poids 19 11 3
 
 == grille
 #############mm#############
-#############mm#############
-##mlmmmmmmmmmmmmmmmmmmmmlm##
+############################
+##mlmmmmmmmmm##mmmmmmmmmlm##
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##ammmmmmmmmmmmmmmmmmmmmma##

@@ -1,0 +1,40 @@
+# Chapitre 6 — Port-Dimanche : 30. Port-Dimanche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Port-Dimanche ; 16 ; 19
+# sculptée (outils/sculpter.py) : archipel ; spirale, étoile
+lieu: Paquebot des Nuages — Port-Dimanche
+theme paquebot
+teinte 100 96 96
+ambiance poussiere
+au_chargement pq_escale_ev
+entree adieu 16 18 haut
+sortie 15 19 pqt_adieu escale
+sortie 16 19 pqt_adieu escale
+entree maison 15 13 bas
+pnj plumeau_f P_HOMME 11 9 droite parler pq_plumeau_fin
+pnj boussole_f P_HABITANTE 20 9 gauche parler pq_boussole_fin
+panneau 18 7 pq_liste
+examiner 9 13 pq_ruelle_ev
+examiner 15 5 pq_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~.,~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~,,.,,,~~~~~~~
+~~~~~~~~~l~~~~,,,~~,.,,,,,~~~~~~
+~~~~~~~,,,.,,.,G,~~,,,,,,,~~~~~~
+~~~~~~~,,,.,.,,,,,,,,,,,,.~~~~~~
+~~~~~~~...,G,...l,<,,,,,~~~~~~~~
+~~~~~~~,,,,,,,,,,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,:::,,,,,,~~~~~~~~~~
+~~~~~~~~~~,,,l,:,,,,,,~~~~~~~~~~
+~~~~~,~~~~,,,,,:,,~~~~~~~~~~~~~~
+~~~,,,,,,,,l,,,:,,~~,.,~~~~~~~~~
+~~,,,la,,<,,,,,:,,,,,S,~~~~~~~~~
+~~a,,,,,,,,,,,,:,,,,,,,~~~~~~~~~
+~~,,a,,,,a,,,,,:,,~~~~~~~~~~~~~~
+~~~,,a,,,,,,a,,:,,~~~~~~~~~~~~~~
+~~~a,,,,a,~~~~~==,,~~~~~~~~~~~~~
+~~~~~,,,,~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -1,0 +1,465 @@
+# Chapitre 6, monde 2 : le Paquebot des Nuages (30 cartes)
+# De DidiKaria (24/12/2026) : le Paquebot ; Soren reste pour retenir le trou pendant que les autres sortent, par choix, sans grand discours (validés).
+# De ses fiches : Soren est fier, déteste perdre, cache sa sensibilité, et vient d'une famille exigeante ; rivalité avec Kaël, tension avec Noam.
+# PROPOSITION : le bateau, son équipage, ses passagers, la partie d'échecs, la lettre, les combats et toutes les paroles.
+
+== titre_pqt
+Le Paquebot des Nuages
+
+# =====================================================================================================================
+# I. L'EMBARQUEMENT
+# =====================================================================================================================
+== pq_arrivee
+[] Il est plus long qu'une rue et plus haut qu'une église. Quatre cheminées, mille hublots, et pas une goutte d'eau dessous. Rien que des nuages, à perte de vue.
+[] Sur la coque, en lettres d'or : « LA BONNE TRAVERSÉE ».
+== pq_arrivee_2
+[Léo] ON EST SUR UN BATEAU QUI VOLE !
+[Soren] Un bateau ne vole pas. Il navigue. Sur des nuages. …D'accord, il vole.
+[Kaël] « Croisière de sept jours. Escales : le Phare de Craie, les Îles Paresseuses, Port-Dimanche. Douze repas par jour. »
+[Karia] Douze.
+[Angel] J'avais souligné ce mot trois fois, sur ma liste.
+== pq_affiche
+[] « Prochaine escale : » suivi d'un petit panneau qui tourne tout seul. Il tourne. Il tourne. Il ne s'arrête sur rien.
+== pq_retour
+[] La passerelle descend vers les toits de toile. D'ici, le Pays des Mille Fêtes tiendrait dans une main.
+== pq_promenade
+[] Le Pont-Promenade. Des chaises longues, à l'ombre des cheminées. Karia en choisit une. Il s'y allonge comme on signe un traité de paix.
+[Chaos] Trois minutes. Je parie qu'il tient trois minutes sans dossier.
+[Soren] Quatre.
+[] Il a tenu tout l'après-midi. Personne n'avait prévu ça.
+== pq_karia
+[Karia] Je ne dors pas. Je plaide la cause de cette chaise. Très longuement. Revenez ce soir.
+== pq_terminus
+[Monsieur Terminus] Je descends à la prochaine. Port-Dimanche. Ma sœur m'attend sur le quai. Ça doit bien faire deux jours que je suis prêt.
+[] Sa valise est couverte de poussière. Il l'essuie avec sa manche, et il a l'air surpris, comme si c'était la première fois.
+== pq_transat
+[] Une chaise longue. Un livre y est ouvert à la page 12. Le vent tourne la page. Une main distraite la remet à la page 12.
+== pq_hall
+[] Le Grand Hall. Un escalier pour quarante personnes, un lustre pour quatre cents, et un monsieur en gants blancs qui s'incline avant même qu'on l'ait vu.
+== pq_tableau
+[] Le tableau des arrivées. « Phare de Craie : retardé. » « Îles Paresseuses : retardé. » « Port-Dimanche : » Rien. Pas même « retardé ».
+== pq_plumeau
+[Steward Plumeau] Soyez les bienvenus à bord ! Neuf voyageurs, deux cabines, un chat en moins. Tout est en ordre.
+[Kaël] Monsieur, quel jour de croisière sommes-nous ?
+[Steward Plumeau] Le deuxième, monsieur !
+[Kaël] Et hier ?
+[Steward Plumeau] Le deuxième, monsieur ! …Tiens.
+[] Il compte sur ses gants. Il recommence. Son sourire ne bouge pas, mais ses yeux cherchent la sortie.
+[Élina] Je voudrais parler au commandant, s'il vous plaît.
+[Steward Plumeau] À la commandante. Pour monter, il faut un carton d'invitation. On en gagne un au salon de jeux, côté ouest. Et il faut l'ascenseur. Il est en panne. La clef est aux machines, côté est, tout en bas.
+[Soren] Le salon de jeux. Je m'en occupe.
+[Kaël] ON s'en occupe.
+== pq_plumeau_rappel
+[Steward Plumeau] Le carton, au salon de jeux, à l'ouest. La clef de l'ascenseur, aux machines, à l'est. Et surtout, bon deuxième jour !
+== pq_plumeau_ok
+[Steward Plumeau] Le carton. La clef. Parfait. Les ponts supérieurs vous sont ouverts.
+[Steward Plumeau] Dites-lui… Dites à la commandante que j'ai compté mes chemises propres. Il m'en reste zéro. J'en avais emporté vingt et une.
+
+# =====================================================================================================================
+# II. L'OUEST : LES CABINES
+# =====================================================================================================================
+== pq_coursive
+[] La coursive des cabines. Un tapis bleu, cent portes, cent plateaux de petit-déjeuner. Sur chaque plateau, le même croissant, à moitié mangé.
+== pq_valse
+[Madame Valse] Vous êtes jeune, vous. Vous dansez ?
+[Soren] Non.
+[Madame Valse] Dommage. J'ai pris deux billets pour le gala, il y a cinquante ans. Un pour lui, un pour moi. Il est mort avant l'été. J'ai mis très longtemps à venir quand même.
+[] Soren ne répond rien. Il regarde ses chaussures. Il les a cirées ce matin.
+== pq_porte
+[] « NE PAS DÉRANGER. » En dessous, quelqu'un a écrit au crayon : « Enfin si, un peu. »
+== pq_cabine
+[] La cabine des garçons. Quatre couchettes. Léo a sauté sur les quatre, pour comparer.
+[Léo] Celle-là couine en DO !
+[Noam] Je prends celle du bas. Sous Soren.
+[Soren] Pourquoi sous moi ?
+[Noam] Tu ne ronfles pas. Tu parles.
+[Soren|surpris] …Je dis quoi ?
+[Noam] Des notes. Tu dis tes notes. Dix-neuf. Dix-huit et demi. Pardon.
+[] Il y a un silence. Puis Noam ajoute, en tirant son rideau :
+[Noam] Hier, tu n'as rien dit. Tu as juste dormi.
+== pq_lit
+[] La couchette de Soren. Le lit est fait au carré. Sous l'oreiller, il y a une petite boîte en carton, avec un ruban du Pays des Mille Fêtes.
+[Soren] On ne touche pas.
+== pq_sac
+[] Neuf sacs, dans le même coin. Celui de Léo ne bouge plus. Élina vérifie quand même.
+== pq_jeux
+[] Le salon de jeux. Des tapis verts, des lampes basses. Toutes les parties s'arrêtent au même coup, et recommencent.
+[] Au fond, un échiquier libre. Kaël et Soren l'ont vu en même temps. Ils se sont assis en même temps.
+[Soren] On en était où ?
+[Kaël] Trente et une partout.
+[Léo] Vous COMPTEZ depuis quand ?!
+[Kaël] Depuis la première année.
+== pq_partie
+[] Ils ont joué deux heures. Personne n'a parlé. Autour d'eux, peu à peu, les autres tables ont cessé de recommencer leur coup, et elles sont venues regarder.
+[Soren] À toi.
+[Kaël] Je réfléchis.
+[Soren] Tu réfléchis depuis onze minutes.
+[Kaël] C'est parce que tu joues bien.
+[] Soren a ouvert la bouche pour répondre. Rien n'est venu. Il a redressé un pion qui était déjà droit.
+[] La cloche du dîner a sonné. Ils ont laissé le plateau tel quel, avec un mot dessus : « PARTIE EN COURS. »
+[] Les joueurs leur ont offert le carton d'invitation. Il paraît que c'était la plus belle partie de la croisière. C'était aussi la seule qui avait avancé.
+[] (Vous obtenez le Carton d'invitation.)
+== pq_echiquier
+[] La partie en cours. Trente et une partout. C'est à Kaël de jouer. Il a une idée. Il en a même deux, et c'est bien le problème.
+== pq_biblio
+[] La bibliothèque du bord. Des récits de voyage. Dans chacun, il manque l'arrivée.
+[Noam] « Enfin, après bien des tempêtes, ils aperçurent le port, et… »
+[Élina] Et ?
+[Noam] Et c'est la page suivante du chapitre un.
+== pq_livre
+[] « Guide des belles escales. » Les pages sont blanches. Elles ne sont pas effacées. Elles sont blanches comme si on n'avait jamais rien eu à y mettre.
+== pq_noam
+[Noam] Soren m'a demandé si je croyais qu'on pouvait changer. Je lui ai dit : « Tu viens de me le demander à MOI. » Il a réfléchi. Il a dit : « Ah. Oui. »
+
+# =====================================================================================================================
+# III. L'EST : LES SERVICES
+# =====================================================================================================================
+== pq_cuisines
+[] Les cuisines. Douze repas par jour, huit cents couverts. Le chef dirige tout ça avec une louche, comme un orchestre.
+== pq_louche
+[Chef Louche] On a mis de la soupe à cuire il y a trois semaines. Elle est toujours à DEUX MINUTES d'être prête. J'en rêve la nuit !
+== pq_marmite
+[] Une marmite grande comme une baignoire. La soupe frémit. Elle va bouillir. Elle va bouillir. Elle va bouillir.
+== pq_pqbr_fini
+[] Le grand fourneau ronfle. Ça sent la soupe, la vraie, celle qui finit par cuire.
+== pq_pqbr_ok
+[] Le grand fourneau est froid. Le feu y est dessiné, comme sur une image, et il ne chauffe rien.
+[Léo] Il attend quelqu'un.
+[] Il ouvre la petite porte de fonte. Il souffle, sans se presser. Le feu dessiné frissonne, s'étire, et se souvient de ce qu'il est.
+[Chef Louche] ELLE BOUT ! ELLE BOUT ! À TABLE, TOUT LE MONDE !
+== pq_cale_1
+[] La Petite Cale. De grosses caisses, au fond d'une fosse. Le bateau penche dès qu'on touche aux leviers, et tout glisse d'un coup, jusqu'au bout.
+[Kaël] Les caisses ferment les conduites. Il faut en poser une sur chaque croix.
+[] (Touche un levier : le bateau penche, et toutes les caisses glissent ensemble. La cloche remet tout en place.)
+== pq_cale_ok_1
+[] Clac. Clac. Les caisses sont en place. Au fond, une porte s'ouvre toute seule, en soupirant de la vapeur.
+[Chaos] J'ai le mal de mer. Il n'y a même pas de mer.
+== pq_buanderie
+[] La buanderie. Vingt et une chemises de steward attendent, sales, bien pliées. Un drap se promène. Ce n'est pas le vent.
+== pq_savonnette
+[Lingère Savonnette] Je lave, je repasse, je plie. Le lendemain, c'est la même pile. Je me disais bien que je n'étais pas SI lente que ça.
+== pq_linge
+[] Un panier de chaussettes. Toutes par paires. Après le dernier pays, ça fait presque de la peine.
+== pq_machines
+[] La salle des machines. Des bielles hautes comme des maisons. Elles tournent à toute vitesse, et le bateau n'avance pas d'un mètre.
+[Mécanicienne Bielle] N'approchez pas ! La grande chaudière est vide depuis trois semaines ! Et elle a FAIM !
+[] La chaudière tourne vers eux son gros œil de verre. À l'intérieur, ce n'est pas du feu. C'est blanc.
+== pq_chaudiere_vaincue
+[] La chaudière crache un dernier nuage, et elle se tait. Angel recoud l'accroc, au fond, d'un seul geste.
+[Mécanicienne Bielle] Bon. Tenez, la clef de l'ascenseur. Mais je vous préviens. Ça, ce n'était pas le trou. C'était une miette du trou.
+[Élina] Et le vrai, il est où ?
+[Mécanicienne Bielle] À l'arrière. Derrière l'hélice. Personne n'y va plus. Même le bruit n'en revient pas.
+[] (Vous obtenez la Clef de l'ascenseur.)
+== pq_bielle
+[Mécanicienne Bielle] Un bateau, ça se soude par tranches. Vingt tranches, vingt soudures. Coupez au bon endroit, et le reste flotte encore. C'est fait exprès. C'est même la première chose qu'on apprend.
+[Soren] …Au bon endroit.
+[Mécanicienne Bielle] Oui, mon grand. Pas à côté.
+
+# =====================================================================================================================
+# IV. LES PONTS SUPÉRIEURS
+# =====================================================================================================================
+== pq_superieur
+[] Le Pont Supérieur. On est au-dessus des nuages, et au-dessus des oiseaux. Une mouette les regarde passer. Elle a l'air vexée.
+== pq_hublot
+[Petit Hublot] Moi, je suis passager clandestin ! Mais je suis POLI, alors j'ai prévenu tout le monde !
+[Soren] Tu devrais apprendre à te taire.
+[Petit Hublot] Tu m'apprends ?
+[Soren] …À te taire ?
+[Petit Hublot] À jouer aux échecs ! Je t'ai VU !
+[] Il lui a appris le cavalier. Il a dit : « Il saute par-dessus les autres, mais il retombe toujours à sa place. » Le petit a dit que c'était son préféré.
+== pq_bouee
+[] « LA BONNE TRAVERSÉE ». La bouée est neuve. On ne s'en est jamais servi.
+== pq_piscine
+[] La piscine. On ne l'a pas remplie d'eau, mais du nuage du jour. Aujourd'hui, c'est un cumulus tiède.
+[Léo] DERNIER ARRIVÉ, C'EST UNE ENCLUME !
+[] Chaos est arrivé le premier. Il a plongé. Le nuage s'est rendu sans combattre, et il a plu un peu, quelque part en dessous.
+== pq_plongeoir
+[] Le règlement de la piscine. « Interdit de courir. Interdit de crier. Interdit de manger le bassin. »
+== pq_vigie
+[] La vigie. Deux cent douze barreaux. Kaël est arrivé en haut, puis Soren, à égalité, et ils discutent encore de l'égalité.
+== pq_longuevue
+[Guetteur Longue-Vue] Je devrais voir Port-Dimanche depuis trois semaines. Il était là, je vous jure. Un jour, j'ai cligné des yeux.
+== pq_angel_vigie
+[] Angel est assis sur le dernier palier, juste avant le sommet. Il regarde l'horizon entre les barreaux.
+[Angel] Allez-y, allez-y. J'admire la vue. Elle est très bien, d'ici. On n'a pas besoin des vingt derniers.
+== pq_cartes
+[] La salle des cartes. Elles couvrent les murs, le plafond et la table. La mer de nuages y est dessinée dans ses moindres plis. Les ports, eux, ont disparu.
+== pq_pqom_fini
+[] L'ombre de l'aiguille montre l'arrière du bateau, sans trembler.
+== pq_pqom_ok
+[] Le grand compas n'indique plus rien. Son aiguille tourne, molle. Mais son ombre, elle, essaie de s'en aller.
+[Noam] Elle sait où il est. Elle a peur, c'est tout.
+[] Il pose un doigt à côté d'elle, sans la toucher. Il attend. L'ombre tremble, puis elle se tend, bien droite. Vers l'arrière.
+[Soren] Comment tu fais ?
+[Noam] Je ne lui demande pas d'être courageuse. Je lui demande juste de montrer.
+== pq_cale_2
+[] La Cale du Courrier. Trois semaines de lettres, et aucun port où les déposer. Les sacs sont dans des caisses, et les caisses n'en font qu'à leur tête.
+== pq_cale_ok_2
+[] Les trois caisses s'emboîtent. Une lettre s'échappe. « Je serai bientôt là. » Kaël la remet dans le sac, sur le dessus.
+== pq_commandement
+[] La passerelle de commandement. Une grande femme, très droite, tient la barre. Le journal de bord est ouvert à côté d'elle. Il est écrit serré, jusque dans les marges.
+== pq_boussole
+[Commandante Boussole] Enfin quelqu'un qui a l'air inquiet. Vous n'imaginez pas comme ça repose.
+[Commandante Boussole] Deuxième jour. J'écris « deuxième jour » tous les soirs, et le matin, l'encre est sèche depuis longtemps. J'en suis à vingt-deux.
+[Kaël] Les ports ont été avalés. Un par un.
+[Commandante Boussole] Et un voyage sans arrivée, ce n'est plus un voyage. C'est une boucle. Le trou est à la poupe. Il grandit. J'ai calculé la vitesse. J'ai recalculé.
+[Angel] Combien de temps ?
+[Commandante Boussole] Une nuit. J'ai huit cent douze personnes à bord. Je les réunis toutes au gala, ce soir, dans la grande salle, à l'avant. Elles croiront que c'est pour danser.
+[Karia] Ne leur dites rien avant qu'il y ait quelque chose à faire. Ensuite, dites-leur tout.
+[Commandante Boussole] C'est exactement ce que j'aurais voulu entendre il y a trois semaines. Allez au gala. Faites comme eux. À minuit, on descend.
+== pq_boussole_rappel
+[Commandante Boussole] À minuit. En attendant, mangez quelque chose. C'est un ordre, et je suis très forte pour ça.
+== pq_journal
+[] Le journal de bord. « Deuxième jour. » « Deuxième jour. » « Deuxième jour. Je le note quand même. Quelqu'un doit le noter. »
+[] Kaël l'a lu en entier. Il a refermé son carnet contre lui.
+
+# =====================================================================================================================
+# V. LE GALA
+# =====================================================================================================================
+== pq_gala
+[] Le gala du deuxième jour. Huit cent douze personnes en habit. Elior a repassé tout le monde, y compris le steward.
+[] Près de l'orchestre, une vieille dame est assise toute seule. Elle a une robe bleue, et deux billets sur les genoux.
+[Élina] Soren.
+[Soren] Non.
+[Élina] Je n'ai rien dit.
+[Soren] Tu l'as pensé TRÈS fort.
+[] Il tire sur ses manches. Il traverse la salle. Il s'arrête devant elle, il s'incline, et il lui tend la main.
+[Soren] Madame. Je crois que vous avez un billet de trop.
+== pq_gala_cine
+[] Ils ont ouvert le bal. Une valse. Les gens se sont écartés, un par un, sans qu'on leur demande.
+[] Elle avait quatre-vingt-quatre ans. Il la tenait comme on tient quelque chose qu'on a décidé de ne pas casser.
+[Madame Valse] Vous m'aviez dit que vous ne dansiez pas.
+[Soren] Je ne danse pas. J'ai six ans de cours.
+[Madame Valse] Et ça vous plaisait ?
+[] Il a compté trois mesures avant de répondre.
+[Soren] Beaucoup. Je ne l'ai jamais dit à personne.
+== pq_g_valse
+[Madame Valse] Il a de très bonnes épaules, ce garçon. On sent qu'il porte beaucoup de choses, et qu'il les a posées pour danser.
+== pq_g_leo
+[Léo] J'ai mangé onze desserts. Le douzième me regarde. JE NE RECULERAI PAS.
+== pq_g_karia
+[Karia] La commandante a sorti toutes les chaloupes. Elle a dit que c'était « pour décorer ». J'aime beaucoup cette femme.
+== pq_g_chaos
+[] Angel s'est endormi sur sa chaise, au milieu du bruit, avant même le dessert. Chaos a posé sa veste sur lui.
+[Chaos] Trop de tours de grande roue. Je monte la garde. Le premier qui le réveille, je le mets dans la soupière.
+== pq_g_buffet
+[] Le buffet. Douze repas le même soir, alignés comme une flotte.
+== pq_nuit
+[] Le pont, la nuit. On entend encore l'orchestre, à travers le plancher. Soren est accoudé au bastingage. Kaël s'accoude à côté.
+== pq_nuit_cine
+[Kaël] Tu veux faire quoi, après l'école ?
+[Soren] Être le meilleur.
+[Kaël] Non mais… pour de vrai.
+[] Les nuages passent dessous, tout blancs. Soren les a regardés longtemps.
+[Soren] Si tu ris, je te détruis.
+[Kaël] D'accord.
+[Soren] Ouvrir une école de danse.
+[] Kaël n'a pas ri. Il a sorti son carnet, et il a écrit quelque chose.
+[Soren] Tu notes QUOI ?
+[Kaël] Que je m'inscris. Le premier. Pour une fois, tu ne pourras rien dire.
+[] Soren a tourné la tête de l'autre côté. Ses épaules bougeaient un peu. C'était un rire. Un vrai, tout bête, qui n'avait gagné contre personne.
+== pq_alarme
+[] Minuit n'a pas sonné. Le plancher s'est penché d'un seul coup, comme une assiette qu'on vide.
+[] Toutes les lumières de l'arrière se sont éteintes. Pas l'une après l'autre. Ensemble.
+[Commandante Boussole] TOUT LE MONDE À L'AVANT ! CECI N'EST PAS UN EXERCICE, ET CE N'EST PAS LE DEUXIÈME JOUR !
+
+# =====================================================================================================================
+# VI. LA NUIT
+# =====================================================================================================================
+== pq_penchee
+[] La coursive est de travers. On marche à moitié sur le mur. Les plateaux de petit-déjeuner glissent, tous, vers l'arrière.
+[Kaël] Élina, Karia, les passagers. Léo, la lumière. Les autres, avec moi. On descend.
+[Soren] Page de gauche.
+[Kaël] Quoi ?
+[Soren] Tu devrais le noter. C'était un bon ordre.
+== pq_cabine_13
+[] La porte de la cabine 13 est ouverte. Il n'y a plus de cabine derrière.
+== pq_chaloupes
+[] Le pont des chaloupes. Huit cent douze personnes, en habit de gala, qui essaient très fort de ne pas courir.
+== pq_plumeau_nuit
+[Steward Plumeau] Par ici, madame, monsieur ! Attention à la marche ! Troisième jour ! Bienvenue au TROISIÈME JOUR !
+== pq_chaloupe
+[] Une chaloupe. Sur le banc, quelqu'un a laissé une place, avec une couverture pliée.
+== pq_pqeg_fini
+[] La barrière d'Elior tient toujours, par-dessus les chaloupes, comme un second bastingage.
+== pq_pqeg_ok
+[] Le bastingage se tord et s'arrache. Derrière, il y a une file d'enfants, et le vide.
+[] Elior n'a rien dit. Il a ouvert les bras. Un mur de verre est monté, d'un bout du pont à l'autre.
+[Elior] Il tiendra. Allez-y. Je vous rattrape.
+== pq_bagages
+[] La soute aux bagages. Huit cents valises, et elles ont toutes compris que l'on partait. Elles veulent venir.
+== pq_malle
+[] Une malle. L'étiquette dit : « Port-Dimanche. Merci de me réveiller à l'arrivée. »
+== pq_pqpv_fini
+[] La grosse malle ronfle. Chaos l'a bordée.
+== pq_pqpv_ok
+[] Une malle énorme barre le passage. Elle claque du couvercle. Elle a peur, et elle le montre très mal.
+[Chaos] HÉ ! LA GROSSE ! PAR ICI !
+[] Elle charge. Il saute. Elle charge. Il saute. Au dixième tour, elle s'arrête, essoufflée, et elle pose son couvercle sur son genou.
+[Chaos] Oui. Moi aussi, quand j'ai peur, je tape. On en parle beaucoup à la maison.
+== pq_cale_3
+[] La Grande Cale. Tout le bateau gémit. Les caisses glissent d'un bout à l'autre, comme les dés dans un gobelet.
+== pq_cale_ok_3
+[] La dernière caisse tombe à sa place. Le bateau se redresse un peu. Pas beaucoup. Un peu.
+== pq_tordue
+[] La dernière porte avant l'arrière. Elle est pliée dans son cadre. Derrière, on entend quelqu'un qui tape. Des petits coups. Trois, puis trois.
+== pq_pqro_fini
+[] La porte est posée contre le mur, entière. On pourrait la remettre.
+== pq_pqro_ok
+[Petit Hublot] Y A QUELQU'UN ? JE SUIS CLANDESTIN MAIS JE SUIS COINCÉ !
+[Kaël] Si on la fait sauter, tout le couloir vient avec.
+[] Soren s'accroupit. Il pose sa main à plat sur le métal. Il écoute. Il cherche. Il s'arrête sur un tout petit endroit, près du gond.
+[Soren] Recule, le cavalier.
+[] Un bruit d'ongle. La porte tombe dans ses bras, tout entière. Le petit aussi.
+[Petit Hublot] T'as rien CASSÉ !
+[Soren] Je sais. C'est très énervant.
+== pq_arbre
+[] Le tunnel de l'hélice. Le grand arbre d'acier tourne encore, sans bruit. Au bout, il n'y a pas d'hélice. Il y a des lumières.
+[Léo] C'est un port ! REGARDEZ ! Il y a un phare !
+[Noam] Il n'a pas d'ombre.
+[] Kaël a renvoyé le petit vers l'avant, avec le carnet dans les bras, « pour le mettre à l'abri ». Le petit a couru comme si c'était un trésor.
+== pq_acier
+[] L'arbre de l'hélice. Tous les vingt pas, il y a une ligne dans la coque. Une soudure. Soren pose la main sur la dernière. Il ne dit pas pourquoi.
+== pq_port_avant
+[] Un quai. Un phare. Des petites maisons, avec de la lumière aux fenêtres. Une voix douce annonce : « Port-Dimanche. Terminus. »
+[] Et puis le quai ouvre la bouche.
+
+# =====================================================================================================================
+# VII. LA POUPE
+# =====================================================================================================================
+== pq_port_vaincu
+[] Le phare s'éteint. Les maisons se replient l'une dans l'autre, comme du papier. Il ne reste que ce qu'il y avait derrière.
+[] Le trou. Il est aussi haut que le bateau. Il ne fait pas de bruit. Il mange la poupe, tranquillement, une rangée de planches après l'autre.
+[] Angel a posé les deux mains dessus. Du rouge. De l'orange. Les fils ont tenu trois secondes, et ils ont claqué.
+[Angel] Il est trop grand. Il faudrait… Il faudrait qu'il reste tranquille. Juste le temps de…
+[] Le trou avance d'un coup. Soren lève la main, sans réfléchir. Un éclair rouge. Et le trou recule.
+[Kaël] Recommence.
+[] Il recommence. Le trou recule encore, et il se tient là, comme un chien devant un bâton.
+[Soren] Il avale tout. Le bois, les ports, les jours. Mais ça, il n'aime pas. On n'avale pas quelque chose qui casse.
+[Élina] Tu peux tenir combien de temps ?
+[Soren] Le temps que vous montiez.
+[Angel] Non. C'est moi qui reste.
+[Soren] Vos fils ne tiennent pas, monsieur. Il y a huit cent douze personnes là-haut, et des chaloupes à descendre. Kaël sait compter. Élina sait soigner. Moi, je sais faire ça.
+[Noam] Et après ?
+[Soren] Après, je remonte. Évidemment.
+[] Il l'a dit très vite, en regardant le trou. Il n'y a que Noam qui a baissé les yeux.
+== pq_poupe
+[] (La porte est au nord. Il faut sortir.)
+== pq_soren_tient
+[Soren] Tu es encore là, toi ?
+[Kaël] Tu es sûr de toi ?
+[Soren] Je suis TOUJOURS sûr de moi. C'est mon plus gros défaut, tu me l'as dit en première année.
+[] Il a les bras tendus et les pieds bien plantés. Il tremble un peu. Il fait comme si ce n'était pas lui.
+[Soren] Allez. Compte-les bien.
+== pq_seuil
+[] Ils sont passés un par un. Léo. Élina. Noam. Chaos, avec Karia. Elior. Angel en dernier. Kaël s'est arrêté sur le seuil, et il s'est retourné.
+[Kaël] C'est bon ! On y est tous ! VIENS !
+== pq_tient
+[] Soren n'a pas bougé.
+[] Le trou est toujours là. Dès qu'il baissera les bras, il repartira. Il l'a compris tout de suite, bien sûr. Il a toujours compris plus vite que les autres.
+[Soren] Kaël ! Trente-deux à trente et un !
+[Kaël] QUOI ? On n'a pas FINI !
+[Soren] Vérifie le plateau.
+[Angel] SOREN ! NE BOUGE PAS ! JE T'OUVRE UN PASSAGE !
+[] Angel tend la main. Le portail s'ouvre, grand comme une pièce de monnaie. Il se referme. Il recommence. Ses doigts tremblent. Il recommence.
+[] Soren regarde la ligne, sur la coque. La dernière soudure. Il y pose un seul doigt.
+[Soren] Pas fort.
+[Soren] Juste.
+== pq_coupe
+[] Il n'y a pas eu d'explosion. Une ligne rouge a fait le tour du bateau, droite comme un trait de règle. Et la poupe s'est détachée, doucement, comme une barque qu'on pousse du pied.
+[] La déchirure est parfaitement nette. Pas une planche n'a bougé, de ce côté-ci.
+[] Il s'est éloigné. Il ne criait pas. Il s'est tenu très droit, face à eux. Il a tiré sur ses manches.
+[] Et il a salué. Les pointes de pied ouvertes.
+== pq_lumiere
+[] Un trou, ça se remplit. Il avait beaucoup de choses en lui. Il a tout donné d'un coup.
+[] Très loin, il y a eu une lumière rouge, puis blanche. Elle n'a pas fait de bruit. Elle était très belle, et il n'y avait plus de trou derrière.
+[] Il n'y avait plus que le ciel.
+== pq_compte
+[] On a compté les passagers. Huit cent douze. Kaël a recompté. Huit cent douze. Il a recompté.
+[] Au matin, la commandante a écrit : « Troisième jour. »
+
+# =====================================================================================================================
+# VIII. LE TROISIÈME JOUR
+# =====================================================================================================================
+== pq_matin
+[] La cabine des garçons. Il y a du soleil. La couchette du haut est faite au carré.
+[] Personne n'a dormi. Personne n'a parlé. Sur la table, Plumeau a fait apporter l'échiquier du salon. Il l'a porté lui-même, tout droit, sans faire bouger une seule pièce.
+== pq_plateau
+[] Un petit papier est glissé sous le roi. L'écriture est nerveuse, très droite. « À toi de jouer. S. »
+[] Kaël regarde le plateau. Il regarde longtemps. Soren a laissé sa dame en prise. Une faute énorme. Une faute de débutant.
+[Kaël] Il ne fait jamais de faute.
+[] Mat en trois coups. Pour Kaël. Trente-deux à trente et un.
+[Kaël] …Il a perdu exprès.
+[] Il n'a pas joué le coup. Il a remis le petit papier à sa place. La partie est toujours en cours.
+== pq_boite
+[] La petite boîte, avec le ruban. Dedans, il y a une part de gâteau, et une étiquette : « Pour plus tard. S. » Derrière, il y a une autre ligne, plus récente : « Pour nous. »
+[] Élina l'a coupée en huit. Ça faisait des morceaux minuscules. Léo a mangé le sien en pleurant, et il a dit qu'il était très bon.
+[] Angel a donné le sien à Léo. Il a dit qu'il n'avait pas faim.
+== pq_lettre
+[] Une enveloppe, dans un livre. Elle est ouverte. Elle est adressée à sa mère.
+== pq_lettre_cine
+[] « Mère. Cette semaine, je n'ai rien gagné. »
+[] « J'ai remis un cygne sur ses rails. J'ai dansé devant des gens. On m'a chanté une chanson, très faux, et personne ne m'avait demandé ce que j'avais fait pour la mériter. »
+[] « Je voulais que vous le sachiez. C'était une très bonne semaine. Soren. »
+== pq_lettre_apres
+[Karia] Je la porterai moi-même.
+[Kaël] Elle va demander s'il a réussi.
+[Karia] Alors je répondrai. J'ai huit cent douze témoins.
+== pq_couchette
+[] La couchette du haut. Noam est assis dessous. Il a laissé son rideau ouvert.
+[Noam] Cette nuit, j'ai écouté. Par habitude.
+== pq_adieu
+[] Le Pont-Promenade. Ils sont tous venus. Huit cent douze personnes, l'équipage, et un petit garçon avec un cavalier blanc serré dans la main.
+[] La commandante n'a pas fait de discours. Elle a dit son prénom, bien fort. Et tout le monde l'a répété.
+[] Puis l'orchestre a joué une valse. Personne n'a dansé. On a laissé la place, au milieu.
+[Madame Valse] Il m'a dit qu'il aimait ça.
+== pq_adieu_cine
+[] On avait envoyé une carte, tout en bas, au Pays des Mille Fêtes. Une carte avec un timbre. Il n'y avait qu'une ligne dessus.
+[] Ils ont répondu comme ils savent faire. Les mille fusées. Toutes. Pour lui tout seul.
+[Léo] Il aurait dit que c'était trop.
+[Élina] Il aurait compté.
+[Noam] …Mille. Il aurait été content.
+== pq_a_valse
+[Madame Valse] Cinquante ans que je gardais ce billet. Je suis contente de ne pas l'avoir jeté.
+== pq_a_hublot
+[Petit Hublot] Le cavalier, il saute par-dessus les autres, et il retombe toujours à sa place. C'est lui qui me l'a dit. Alors il est où, sa place ?
+[] Kaël s'est agenouillé. Il a cherché une bonne réponse. Il n'en a pas trouvé. Il a dit : « On va te montrer la fin des règles. » Et ils ont joué.
+== pq_a_bielle
+[Mécanicienne Bielle] J'ai regardé la coupe. Trente ans de métier. Je n'aurais pas eu besoin de la poncer.
+== pq_a_angel
+[] Angel est assis sur une caisse, un peu à l'écart. Il regarde sa main. Il l'ouvre, il la ferme.
+[Angel] Un portail. J'en ai ouvert dix mille. J'en ai ouvert en éternuant.
+[] Elior s'est assis à côté. Il n'a pas cherché de phrase.
+== pq_couronne
+[] Un seul siège vide, au premier rang. On y a posé une paire de chaussures de danse. Personne ne sait qui les a trouvées, ni comment elles sont à sa taille.
+== pq_escale
+[] Port-Dimanche. Le vrai. Il a une ombre. Il a du linge aux fenêtres, des chats sur les murs, et une dame, sur le quai, qui attend depuis trois semaines.
+[Monsieur Terminus] C'est ma sœur ! C'est elle ! …Merci. Dites-lui merci. Au jeune homme.
+[] On a descendu les sacs. Il y en avait neuf. Personne n'a voulu poser le neuvième. Léo le porte sur son dos, avec le sien.
+[] Celui d'Angel, c'est Chaos qui le porte. D'habitude, Angel ne laisse jamais faire. Ce jour-là, il n'a rien dit.
+== pq_plumeau_fin
+[Steward Plumeau] Quatrième jour, messieurs-dames. J'ai une chemise propre. Je… Je ne sais pas pourquoi je vous dis ça. Bonne route.
+== pq_boussole_fin
+[Commandante Boussole] J'ai gardé la page. « Soren, dix-huit ans. A tenu. » Je n'ai rien trouvé de mieux. J'ai cherché toute la nuit.
+[Kaël] Il aurait trouvé ça un peu court.
+[Commandante Boussole] Et ?
+[Kaël] Et il l'aurait encadré.
+== pq_liste
+[] La vieille liste. La deuxième ligne est rayée, mais le trait n'est pas droit. À côté, il y a neuf bonshommes. L'un d'eux a les pieds en dehors.
+== pq_ruelle
+[] Le chemin qui rentre à la maison. Il est long, à pied. Léo, le frère, a sûrement déjà mis l'eau à chauffer.
+== pq_porte_suivante
+[] La route du Théâtre du Ciel. Une affiche décollée claque au vent : « CE SOIR. »
+[Karia] On peut rentrer. Personne ne dira rien.
+[] Un long silence. C'est Kaël qui a répondu, et sa voix tenait à peine.
+[Kaël] Il en reste trois, des trous. Il n'a pas tenu celui-là pour qu'on laisse les autres.
+[] (La suite du chapitre 6 arrivera dans une prochaine version.)
+== pq_coffre
+[] Un sachet de caramels au beurre salé. « Avec les compliments du deuxième jour. »
+== c6_repartir
+[Angel] On repart ? J'ai refait mon sac. Enfin, quelqu'un l'a refait.
+== c6_leo_soren
+[Léo (frère)] J'ai reçu votre carte. J'avais déjà mis neuf bols. …Je les ai laissés.
+
+== combat_debut_pqt
+[] Le Vide a mis un uniforme. En garde !

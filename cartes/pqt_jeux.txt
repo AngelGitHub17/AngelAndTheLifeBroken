@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Salon de jeux : 6. Le Salon de jeux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Salon de jeux ; 14 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; alignements, bassin
+lieu: Paquebot des Nuages — Le Salon de jeux
+theme paquebot
+teinte 91 96 100
+ambiance poussiere
+au_chargement pq_jeux_ev
+entree cabine 14 16 haut
+sortie 13 17 pqt_cabine jeux
+sortie 14 17 pqt_cabine jeux
+entree biblio 14 1 bas
+sortie 13 0 pqt_biblio jeux
+sortie 14 0 pqt_biblio jeux
+panneau 13 8 pq_echiquier
+coffre pq_c_jeux 20 11 pq_coffre Caramels au beurre salé
+
+== grille
+#############mm#############
+#mmmmlmllAl##mm##Ammmmmmmmm#
+#mmmmmmmm##mmmmmmmmm##mmmmm#
+#mmmmmm#mm}mmmmmmmmm}mmmmmm#
+######mm}mmmmmmmmmmmmm######
+######mmmmmmmmmmmmmmmm######
+#####mmmmWmm}mmWmWmmm}m#####
+#mmm#}m}mmmmmmmmmmmmmmmmAmm#
+#mmmmm}mmmmmm}mmmmmlmm}mmmm#
+#mmmmmmmmWmWmmmWmWmmmm}mmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mm}mmmmmmmm}m}mmmmmcmmmAAm#
+#mmmmmm###mmmmmmmmmmmmmmmmm#
+#mmm}m#####mmmmmmmmmmmmm}mm#
+#mm#}m######mmmmmmmmmmm###m#
+#mm#########mmmmm}m}#mmmmmm#
+#mmmmmmmmmm##mm######mmmmmm#
+#############mm#############

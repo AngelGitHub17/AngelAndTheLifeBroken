@@ -1,0 +1,42 @@
+# Chapitre 6 — Le Pont-Promenade : 29. Le Pont-Promenade
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Pont-Promenade ; 16 ; 19
+# sculptée (outils/sculpter.py) : diagonale ; portique, place ronde
+lieu: Paquebot des Nuages — Le Pont-Promenade
+theme paquebot
+teinte 100 100 100
+ambiance poussiere
+au_chargement pq_adieu_ev
+entree matin 16 18 haut
+sortie 15 19 pqt_matin adieu
+sortie 16 19 pqt_matin adieu
+entree escale 16 1 bas
+sortie 15 0 pqt_escale adieu
+sortie 16 0 pqt_escale adieu
+pnj valse_a P_ANCIEN 11 8 droite parler pq_a_valse
+pnj hublot_a P_ENFANT 20 8 gauche parler pq_a_hublot
+pnj bielle_a P_HABITANTE 10 13 droite parler pq_a_bielle
+pnj angel_a P_ANGEL_DEMON 21 13 gauche parler pq_a_angel
+panneau 17 7 pq_couronne
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,.,,,,,~~~~~~~==~~~~~~~~~~,,,,~
+~.,,mmm,,,~~~~~==~~~~~~~~~,,,,A~
+~,,mmmmm,,,,,~~,:,~~~~~~,,,,ar~~
+~,mmmmmm,l,,,l,,:,~~~~,.,.,,,~~~
+~,mmmGmm,,,,,,,,:,~~,,A,,,,~~~~~
+~,mmmmmm,,,,,,,,:,,,,,,A,~~~~~~~
+~~~mmmmm,W,,,W,,:W,,,,,~~~~~~~~~
+~~~~~mm,,,,,,,,,:::,,,a~~~~~~~~~
+~~~~~~~,,,,,,,,,:,,,,,a~~~~~~~~~
+~~~~~~~~~l,,,l,,:.,.f,,~~~~~~~~~
+~~~~~~~~~,,,,,,.:.,,,.,,~~~~~~~~
+~~~~~~~~~,,,,,.,:.,.,,,,,~~~~~~~
+~~~~~~~,,,,,,,,f:,.,,,,,a,,,~~~~
+~~~~~,,,,,,,,,,.:,,.,,,,,,..,,,~
+~~~,.,,,,,~~~~~,:,~~,.,,,,,.,,.~
+~~,.,.,,~~~~~~~~:,~~~,.,,,..f,,~
+~,,.f,~~~~~~~,,,:,,~~~,,,,,..f,~
+~,,,,~~~~~~~~~~,:,,~~~~,,,,.,,,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

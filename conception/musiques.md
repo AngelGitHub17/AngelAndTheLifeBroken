@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.62)
+# Musiques et bruitages (v0.63)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 58 musiques
+## 61 musiques
+- **Le Paquebot des Nuages** (v0.63) : un petit orchestre de croisière, jamais pressé d'arriver.
+- **La dérive** (v0.63) : le pont, la nuit.
+- **Soren** (v0.63) : une valse lente, au piano.
 - **Le Pays des Mille Fêtes** (v0.62) : une fanfare en vacances.
 - **Le Grand Bal** (v0.62) : une valse, sous les lampions.
 - **Le Vide** (v0.62) : presque rien. Un air de fête, auquel il manque des notes.

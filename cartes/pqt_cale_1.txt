@@ -1,0 +1,37 @@
+# Chapitre 6 — La Petite Cale : 9. La Petite Cale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Petite Cale ; 9 ; 14
+# sculptée (outils/sculpter.py)
+lieu: Paquebot des Nuages — La Petite Cale
+theme paquebot
+teinte 100 100 100
+ambiance poussiere
+au_chargement pq_cale_1_ev
+entree cuisines 9 13 haut
+sortie 8 14 pqt_cuisines cale_1
+sortie 9 14 pqt_cuisines cale_1
+entree buanderie 9 1 bas
+sortie 8 0 pqt_buanderie cale_1
+sortie 9 0 pqt_buanderie cale_1
+si roulis_pq1 tuile 8 1 m
+si roulis_pq1 tuile 8 2 m
+si roulis_pq1 tuile 9 1 m
+si roulis_pq1 tuile 9 2 m
+roulis pq1 pq_roulis1_ev
+
+== grille
+########mm########
+##################
+##rmmmmm##mmmmmr##
+##mmmppppppppmmm##
+##lmmpypyyyypmmm##
+##mmmpybyyxypmmm##
+##mmmppybypypmm!##
+##mmmpyyyyyxpmmm##
+##lmmppppppppmmm##
+##mmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmm##
+##mm(m^mmmm_m)mm##
+##rmmmmmmmmmmmmr##
+########mm########
+########mm########

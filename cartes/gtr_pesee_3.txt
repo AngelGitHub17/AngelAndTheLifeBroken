@@ -28,8 +28,8 @@ poids 17 11 3 scelle
 
 == grille
 #############mm#############
-#############mm#############
-##mlmmmmmmmmmmmmmmmmmmmmlm##
+############################
+##mlmmmmmmmmm##mmmmmmmmmlm##
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##ammmmmmmmmmmmmmmmmmmmmma##

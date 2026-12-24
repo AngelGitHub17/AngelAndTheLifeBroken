@@ -1,0 +1,39 @@
+# Chapitre 6 — Le Troisième Jour : 28. Le Troisième Jour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Troisième Jour ; 12 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Paquebot des Nuages — Le Troisième Jour
+theme paquebot
+teinte 95 96 100
+ambiance poussiere
+au_chargement pq_matin_ev
+entree adieu 12 1 bas
+sortie 11 0 pqt_adieu matin
+sortie 12 0 pqt_adieu matin
+si pq_lu tuile 11 1 m
+si pq_lu tuile 11 2 m
+si pq_lu tuile 12 1 m
+si pq_lu tuile 12 2 m
+entree nuit 11 11 haut
+examiner 13 7 pq_plateau_ev
+examiner 8 4 pq_boite_ev
+examiner 18 7 pq_lettre_ev
+pnj noam_m P_NOAM 6 6 droite parler pq_couchette
+
+== grille
+###########mm###########
+########################
+########################
+###########mm###########
+#####VlmVmmmmmmVmlV#####
+#####mmmmmmmmmmmmmm#####
+#####mmmm::::::mmmm#####
+#####mmmm::::}:mmmZ#####
+#####mmmm::::::mmmZ#####
+#####mmmm::::::mmmm#####
+#####rmmmmmmmmmmSmA#####
+#####rrmmmmmmmmmmmm#####
+########################
+########################
+########################
+########################

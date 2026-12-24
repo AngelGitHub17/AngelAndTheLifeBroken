@@ -1,0 +1,41 @@
+# Chapitre 6 — La Passerelle de commandement : 17. La Passerelle de commandement
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Passerelle de commandement ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; couronne, bosquet
+lieu: Paquebot des Nuages — La Passerelle de commandement
+theme paquebot
+teinte 100 99 100
+ambiance poussiere
+au_chargement pq_commandement_ev
+entree cale_2 14 16 haut
+sortie 13 17 pqt_cale_2 commandement
+sortie 14 17 pqt_cale_2 commandement
+entree gala 14 1 bas
+sortie 13 0 pqt_gala commandement
+sortie 14 0 pqt_gala commandement
+si pq_minuit tuile 13 1 m
+si pq_minuit tuile 13 2 m
+si pq_minuit tuile 14 1 m
+si pq_minuit tuile 14 2 m
+pnj boussole P_HABITANTE 13 6 bas evenement pq_boussole_ev
+panneau 17 7 pq_journal
+
+== grille
+#############mm#############
+#mmmmmm##############mmmmmm#
+#mmmmmm####mm########mmmmmm#
+#mmmmmm#m*mmmmmmm*###mmmmmm#
+#mmmmmm#mmmmmmmmm*m##mmmmmm#
+#mmmmmm#Ammmmmmmmmm##mmmmmm#
+#mmmmmmmmmmmmmmmmmmmAAAmmmm#
+#mmmmmmmmmmAmmmmm}mAmmmAAmm#
+#mmmmmmmmmmmAmAmmmmmmmmmmAm#
+#mmmmmmmmmmAmamammmmmmmmmAm#
+#mmmmmm*mmamAmAmammmmWmmmAm#
+#mmmmmmmSmmAmamammlAmmmmmAm#
+#mmmmmAmmmmmam#######lmmmAm#
+#mmmmmmrmmmAma#######mmAAmm#
+#mmmmmmmmmmmmm#######mAmmmm#
+#mmmmmmmmmmmmmmmm####mmmmmm#
+#mmmmmmm*mmmmmm######mmmmmm#
+#############mm#############

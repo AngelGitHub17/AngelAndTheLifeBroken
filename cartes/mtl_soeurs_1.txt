@@ -22,8 +22,8 @@ pnj rosalie P_HABITANTE 18 15 gauche parler mt_soeurs_1
 
 == grille
 ############mm############
-############mm############
-#####mmmmmmmmmmmmmmmm#####
+##########################
+#####mmmmmmm##mmmmmmm#####
 #####rmmmmmmmmmmmmmmr#####
 ##mmmmmmmmmmmmmmmmmmmmmm##
 ##mmmmmmmmmmmmmmmmmmmmmm##

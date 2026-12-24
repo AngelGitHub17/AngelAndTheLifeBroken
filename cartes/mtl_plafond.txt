@@ -22,8 +22,8 @@ panneau 24 16 mt_eclat
 
 == grille
 #############mm#############
-#############mm#############
-#####mmmmmmmmmmmmmmmmmm#####
+############################
+#####mmmmmmmm##mmmmmmmm#####
 #####rmmmmmmmmmmmmmmmmr#####
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##mmmmmmmummummummummmmmmm##

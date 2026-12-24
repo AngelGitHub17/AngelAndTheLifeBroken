@@ -286,6 +286,9 @@ def tout_ecrire(prefixe):
     n = 0
     for c in Carte.TOUTES.values():
         if c.nom.startswith(prefixe):
+            for cases, *_ in getattr(c, "ponts_cond", []):             # v0.63 : une porte à ouvrir est fermée au départ, même dans les salles faites à la main
+                for x, y in cases:
+                    if c[x, y] not in BLOQUANT: c[x, y] = "#" if getattr(c, "genre", "") in ("maison", "foret") else "~"
             c.ecrire()
             n += 1
     return n

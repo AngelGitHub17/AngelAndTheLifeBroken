@@ -5591,6 +5591,182 @@ CINEMATIQUES += [
 ]
 
 
+def gt_un(t, x, sol, h, g):
+    v, c, l, e = g; pt(t, x, sol, h * e, v, c, long=l)
+
+
+def pq_huit(t, x0, sol, h, pas):
+    """Le groupe, sans lui (GT_G : Soren est le deuxième)."""
+    for k, g in enumerate(q for i, q in enumerate(GT_G) if i != 1): gt_un(t, x0 + k * pas, sol, h, g)
+
+
+def pq_nuage(t, x, y, r, c, rnd):
+    for dx, dy, q in ((-1.3, .25, .62), (-.55, -.12, .86), (.35, -.3, 1), (1.15, .1, .74), (1.8, .35, .5)): t.forme(ellipse_pts(x + dx * r, y + dy * r, q * r, q * r * .8, 22), c, contour=None)
+    t.forme([(x - 1.9 * r, y + .3 * r), (x + 2.3 * r, y + .3 * r), (x + 2 * r, y + .85 * r), (x - 1.6 * r, y + .85 * r)], c, contour=None)
+
+
+def pq_mer(sc, y, tons, graine):
+    t = sc.t; rnd = random.Random(graine)
+    for k, c in enumerate(tons):
+        Y = y + k * (200 - y) / len(tons)
+        for x in range(-20, 290, 34): pq_nuage(t, x + rnd.uniform(-9, 9) + k * 13, Y + rnd.uniform(-3, 3), rnd.uniform(13, 18) + k * 2, c, rnd)
+        t.forme([(-4, Y + 8), (260, Y + 8), (260, 206), (-4, 206)], c, contour=None)
+
+
+def pq_bateau(sc, X, Y, k, coupe=False):
+    """La Bonne Traversée, de profil ; X, Y : l'avant de la ligne de flottaison. coupe : il lui manque la poupe."""
+    t = sc.t; O = (24, 28, 58); P = lambda *q: [(X + a * k, Y + b * k) for a, b in q]                                  # noqa: E731
+    f = 150 if coupe else 190
+    for q, a in enumerate((58, 86, 114) + (() if coupe else (142,))): t.forme(P((a, -52), (a + 13, -52), (a + 17, -82), (a + 4, -82)), (214, 74, 62), contour=O, ep=1); t.forme(P((a + 3, -76), (a + 16.4, -76), (a + 17, -84), (a + 4, -84)), (40, 40, 60), contour=O, ep=.8)
+    for (a, b, y, h) in ((30, f - 6, -34, 12), (38, f - 12, -46, 12), (46, f - 18, -56, 10)): t.forme(P((a, y), (b, y), (b, y + h), (a - 4, y + h)), (250, 246, 236), contour=O, ep=.9)
+    t.forme(lisse_ouvert(P((-14, -32), (2, 0), (12, 12)), 6) + P((f - 8, 12), (f, 0), (f + (0 if coupe else 6), -24)), (44, 62, 118), contour=O, ep=1.3); t.trait(P((-13, -30), (f + (0 if coupe else 5), -23)), (246, 206, 110), 1.6 * k); t.trait(P((6, 6), (f - 3, 6)), (190, 60, 56), 2 * k)
+    for (a, b, y) in ((38, f - 10, -28), (46, f - 16, -40), (54, f - 22, -51), (12, f - 6, -14)):
+        for x in range(a, b, 8): sc.marquer_lueur(t.forme(ellipse_pts(X + x * k, Y + y * k, 1.5 * k, 1.5 * k, 8), (255, 226, 140), contour=None))
+
+
+def pqt_vue():
+    """La Bonne Traversée (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1101)
+    degrade(sc, (86, 150, 226), (252, 226, 196)); t.lueur(ellipse_pts(214, 118, 16, 16, 30), (255, 220, 150), 50, 1.3); t.forme(ellipse_pts(214, 118, 15, 15, 30), (255, 246, 214), contour=None)
+    for x, y, r in ((40, 40, 9), (170, 30, 11), (232, 62, 8), (96, 66, 7)): pq_nuage(t, x, y, r, (246, 240, 240), rnd)
+    pq_mer(sc, 128, [(250, 226, 214)], 1102); pq_bateau(sc, 34, 138, 1)
+    for q, a in enumerate((104, 132, 160, 188)):
+        for j in range(4): t.forme(ellipse_pts(a - 8 + j * 9, 48 - j * 6, 5 + j * 2, 4 + j * 1.6, 18), (250, 246, 244), contour=None, opacite=.75 - j * .13)
+    pq_mer(sc, 152, [(255, 240, 230), (238, 226, 238), (214, 214, 238)], 1103)
+    t.forme(lisse_ouvert([(-4, 176), (40, 172), (96, 182), (120, 206)], 9) + [(-4, 206)], (92, 60, 86), contour=(54, 32, 60), ep=1.2); gt_groupe(t, 9, 196, 30, 10)
+    vignette(t, .14); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def pqt_gala():
+    """Une valse, avec un billet de trop (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1104); O = (92, 52, 50)
+    degrade(sc, (74, 40, 58), (190, 110, 80)); t.forme([(-4, 118), (260, 118), (260, 206), (-4, 206)], (176, 108, 72), contour=None)
+    for x in (22, 78, 178, 234): t.forme([(x - 15, 24), (x + 15, 24), (x + 15, 112), (x - 15, 112)], (40, 50, 104), contour=O, ep=1.6); [t.forme(ellipse_pts(x + rnd.uniform(-12, 12), rnd.uniform(30, 90), .9, .9, 6), (250, 246, 230), contour=None) for _ in range(9)]; pq_nuage(t, x - 3, 104, 6, (150, 160, 210), rnd); [t.trait([(x + a, 24), (x + a, 112)], (214, 170, 100), 1.4) for a in (-15, 0, 15)]
+    t.trait([(128, -4), (128, 18)], (214, 170, 90), 2)
+    for r, y, n in ((40, 20, 11), (27, 32, 8), (13, 42, 5)):
+        t.trait(lisse_ouvert([(128 - r, y), (128, y + r * .22), (128 + r, y)], 8), (230, 186, 100), 2)
+        for k in range(n): x = 128 - r + 2 * r * k / (n - 1); v = lisse([(x, y - 7), (x + 1.8, y - 3), (x, y), (x - 1.8, y - 3)], 5); t.lueur(v, (230, 160, 80), 8, 1.4); sc.marquer_lueur(t.forme(v, (255, 240, 190), contour=None))
+    for k in range(9): t.trait([(128 + (k - 4) * 14, 118), (128 + (k - 4) * 52, 206)], (150, 88, 60), 1)
+    for k in range(17):
+        x = 6 + k * 15.4
+        if abs(x - 128) > 44: pt(t, x, 138 + (k % 3) * 3, 34, rnd.choice([(60, 60, 90), (150, 60, 80), (90, 120, 110), (196, 160, 110)]), rnd.choice([(70, 46, 40), (210, 180, 130), (150, 150, 160), (40, 36, 50)]), long=rnd.choice((0, .6)))
+    t.forme(ellipse_pts(128, 178, 54, 12, 40), (206, 146, 96), contour=None)
+    pt(t, 142, 178, 74, (54, 74, 136), (222, 226, 236))                                                                      # lui
+    t.forme(lisse([(106, 122), (120, 122), (125, 144), (138, 182), (112, 188), (86, 182), (102, 144)], 7), (92, 140, 214), contour=O, ep=1.3); t.forme(ellipse_pts(113, 111, 8.4, 9, 24), (244, 218, 200), contour=O, ep=1.1); t.forme(lisse([(104, 112), (104, 101), (113, 97), (122, 101), (122, 108), (113, 105)], 7), (236, 236, 242), contour=O, ep=1.1); t.forme(ellipse_pts(108, 99, 5, 4.6, 16), (236, 236, 242), contour=O, ep=1)
+    t.trait(lisse_ouvert([(104, 130), (88, 124), (76, 112)], 6), (244, 218, 200), 4.4); t.trait(lisse_ouvert([(134, 130), (100, 126), (77, 112)], 6), (54, 74, 136), 4.6); t.forme(ellipse_pts(76, 111, 3.4, 3.4, 12), (244, 218, 200), contour=O, ep=.8)
+    for k in range(4): t.trait(lisse_ouvert([(92 + k * 9, 178), (100 + k * 7, 160), (109 + k * 4, 146)], 5), (70, 112, 186), 1)
+    vignette(t, .3); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def pqt_nuit():
+    """Deux garçons, un bastingage (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; O = (20, 20, 44)
+    degrade(sc, (18, 24, 66), (92, 104, 172)); etoiles(t, 110, 100, 51); t.lueur(ellipse_pts(182, 48, 20, 20, 36), (150, 160, 220), 46, 1.2); t.forme(ellipse_pts(182, 48, 19, 19, 36), (250, 246, 226), contour=None); [t.forme(ellipse_pts(182 + a, 48 + b, r, r, 14), (228, 222, 210), contour=None) for a, b, r in ((-6, -4, 4), (6, 5, 3), (3, -9, 2.4))]
+    pq_mer(sc, 122, [(150, 160, 214), (176, 186, 230), (128, 140, 200)], 1105)
+    t.forme([(-4, 172), (260, 172), (260, 206), (-4, 206)], (66, 48, 62), contour=O, ep=1.3); [t.trait([(-4, y), (260, y)], (50, 36, 50), 1) for y in (180, 188, 197)]
+    for x, v, c in ((102, (44, 56, 112), (64, 98, 190)), (150, (44, 56, 112), (226, 230, 240))):
+        t.forme(lisse_ouvert([(x - 18, 206), (x - 19, 152), (x - 12, 138), (x + 12, 138), (x + 19, 152), (x + 18, 206)], 8), v, contour=O, ep=1.5)
+        t.forme(ellipse_pts(x, 119, 13, 14.5, 30), (240, 214, 200), contour=O, ep=1.3)
+        pic = [(x - 16, 130), (x - 19, 118), (x - 15, 108), (x - 16, 99), (x - 8, 101), (x - 3, 94), (x + 3, 100), (x + 11, 95), (x + 12, 104), (x + 19, 108), (x + 16, 118), (x + 17, 130), (x + 9, 134), (x, 131), (x - 9, 134)]
+        t.forme(pic if c[0] > 100 else lisse(pic, 5), c, contour=O, ep=1.4); [t.trait([(x + a, 106), (x + a * 1.2, 126)], tuple(int(q * .8) for q in c), 1) for a in (-8, 0, 8)]
+        t.trait(lisse_ouvert([(x - 17, 152), (x - 23, 162), (x - 8, 165)], 6), v, 8); t.trait(lisse_ouvert([(x + 17, 152), (x + 23, 162), (x + 8, 165)], 6), v, 8)
+    for x in range(-2, 262, 26): t.trait([(x, 164), (x, 206)], (232, 232, 240), 2.4)
+    for y in (166, 184): t.trait([(-4, y), (260, y)], (240, 240, 246), 4 if y == 166 else 2)
+    t.forme([(118, 156), (130, 154), (132, 163), (120, 165)], (226, 196, 140), contour=O, ep=1); t.trait([(121, 158), (129, 157)], (120, 90, 60), .8)                    # le carnet
+    vignette(t, .3); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def pqt_tient():
+    """Il tient (idée de DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1106); O = (40, 20, 44); X, Y = 128, 92
+    degrade(sc, (86, 60, 92), (120, 84, 110))
+    for r, c in ((112, (150, 140, 168)), (98, (196, 192, 212)), (84, (232, 234, 244)), (72, (250, 251, 255))): t.forme(lisse([(X + math.cos(a * .393) * (r + (a % 3) * 4), Y + math.sin(a * .393) * (r * .92 + ((a + 1) % 3) * 4)) for a in range(16)], 7), c, contour=None)
+    for k in range(34): a = rnd.uniform(0, 6.28); r = rnd.uniform(60, 128); x, y = X + math.cos(a) * r, Y + math.sin(a) * r; w = rnd.uniform(4, 11); t.forme([(x, y), (x + math.cos(a) * w, y + math.sin(a) * w), (x + math.cos(a) * w - 3, y + math.sin(a) * w + 3), (x - 3, y + 3)], rnd.choice([(150, 100, 70), (112, 72, 60), (44, 62, 118), (246, 206, 110)]), contour=O, ep=.6)
+    t.forme([(-4, 164), (260, 164), (260, 206), (-4, 206)], (122, 78, 66), contour=O, ep=1.4); [t.trait([(X + a * .5, 164), (X + a, 206)], (90, 54, 52), 1) for a in range(-160, 161, 26)]
+    for s in (-1, 1):                                                                                                        # le rouge : ce que le trou n'aime pas
+        for q in range(4): P = [(X + s * 32, 104), (X + s * (44 + q * 5), 84 - q * 11), (X + s * (36 + q * 11), 66 - q * 13), (X + s * (52 + q * 16), 46 - q * 12)]; f = lisse_ouvert(P, 6); t.trait(f, (255, 90, 80), 4.4 - q * .8); t.trait(f, (255, 226, 214), 1.6)
+        t.lueur(ellipse_pts(X + s * 32, 103, 7, 7, 18), (255, 90, 80), 26, 1.7); sc.marquer_lueur(t.forme(ellipse_pts(X + s * 32, 103, 6, 6, 18), (255, 236, 226), contour=None))
+    t.forme(ellipse_pts(X, 190, 34, 6, 30), (80, 46, 48), contour=None)
+    for s in (-1, 1): t.forme(lisse([(X + s * 2, 154), (X + s * 13, 154), (X + s * 17, 186), (X + s * 23, 192), (X + s * 7, 192), (X + s * 6, 180)], 5), (36, 40, 78), contour=O, ep=1.4)
+    for s in (-1, 1): t.trait(lisse_ouvert([(X + s * 13, 124), (X + s * 26, 118), (X + s * 32, 104)], 6), O, 10.6); t.trait(lisse_ouvert([(X + s * 13, 124), (X + s * 26, 118), (X + s * 32, 104)], 6), (50, 62, 124), 8)
+    t.forme(lisse([(X - 16, 118), (X + 16, 118), (X + 13, 158), (X - 13, 158)], 6), (50, 62, 124), contour=O, ep=1.5); t.trait([(X, 120), (X, 156)], (36, 46, 96), 1.4)
+    c = (232, 234, 244); t.forme([(X - 14, 112), (X - 19, 102), (X - 14, 96), (X - 17, 86), (X - 8, 89), (X - 4, 80), (X + 2, 87), (X + 10, 81), (X + 11, 90), (X + 19, 93), (X + 14, 101), (X + 17, 111), (X + 8, 115), (X, 112), (X - 8, 116)], c, contour=O, ep=1.5); [t.trait([(X + a, 92), (X + a * 1.2, 109)], (190, 194, 214), 1) for a in (-8, 0, 8)]
+    vignette(t, .2); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=1)
+
+
+def pqt_coupe():
+    """Juste (idée de DidiKaria ; mise en scène : PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1107); O = (26, 22, 48)
+    degrade(sc, (34, 38, 92), (170, 130, 170)); etoiles(t, 60, 70, 53); pq_mer(sc, 146, [(150, 140, 190), (190, 172, 206), (132, 124, 180)], 1108)
+    for r, c in ((40, (206, 206, 226)), (33, (240, 242, 250)), (26, (255, 255, 255))): t.forme(lisse([(226 + math.cos(a * .524) * (r + (a % 3) * 3), 92 + math.sin(a * .524) * (r + ((a + 1) % 3) * 3)) for a in range(12)], 7), c, contour=None)
+    def coque(x0, x1, dy):                                                                                                   # un morceau de bateau, vu de trois quarts
+        t.forme([(x0, 122 + dy), (x1, 122 + dy), (x1, 170 + dy), (x0, 170 + dy)], (44, 62, 118), contour=O, ep=1.5); t.forme([(x0, 112 + dy), (x1, 112 + dy), (x1, 122 + dy), (x0, 122 + dy)], (176, 122, 84), contour=O, ep=1.3); t.trait([(x0, 128 + dy), (x1, 128 + dy)], (246, 206, 110), 1.8); t.trait([(x0, 160 + dy), (x1, 160 + dy)], (190, 60, 56), 3)
+    coque(-6, 84, 0); [sc.marquer_lueur(t.forme(ellipse_pts(x, 143, 3.2, 3.2, 14), (255, 226, 140), contour=O, ep=.8)) for x in range(6, 80, 15)]
+    coque(138, 212, 4); [t.forme(ellipse_pts(x, 147, 3.2, 3.2, 14), (60, 64, 90), contour=O, ep=.8) for x in range(150, 206, 15)]
+    for x, dy in ((84, 0), (138, 4)): f = [(x, 110 + dy), (x, 172 + dy)]; t.lueur([(x - 1, 110 + dy), (x + 1, 110 + dy), (x + 1, 172 + dy), (x - 1, 172 + dy)], (255, 80, 70), 18, 1.6); t.trait(f, (255, 90, 80), 3.4); t.trait(f, (255, 236, 226), 1.2)
+    G = [q for i, q in enumerate(GT_G) if i != 1]; [gt_un(t, 7 + k * 9.4, 113, 32, g) for k, g in enumerate(G[:6] + [G[7], G[6]])]; t.trait([(74, 92), (84, 89)], (244, 220, 204), 1.8); t.forme(ellipse_pts(90, 88, 2.6, 2.6, 12), (255, 130, 70), contour=None)      # un portail, grand comme une pièce
+    x, y = 166, 117; pt(t, x, y, 46, (50, 62, 124), (232, 234, 244)); t.forme(ellipse_pts(x, y - 35, 5, 5.4, 18), (244, 220, 204), contour=O, ep=1); t.forme([(x - 6, y - 35), (x - 7, y - 42), (x - 3, y - 41), (x, y - 46), (x + 3, y - 41), (x + 7, y - 42), (x + 6, y - 35), (x + 3, y - 38), (x, y - 36), (x - 3, y - 38)], (232, 234, 244), contour=O, ep=1); [t.forme(ellipse_pts(x + s * 2, y - 33.6, .9, 1.2, 8), (214, 40, 50), contour=None) for s in (-1, 1)]
+    for s in (-1, 1): t.trait([(x + s * 3, y), (x + s * 9, y + 1)], O, 2.6)                                                  # les pointes de pied ouvertes
+    vignette(t, .24); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def pqt_lumiere():
+    """Très loin (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; X, Y = 182, 74
+    degrade(sc, (20, 22, 62), (110, 78, 124)); etoiles(t, 90, 100, 57)
+    for r, c, o in ((74, (190, 50, 70), .22), (54, (230, 80, 80), .3), (36, (255, 140, 120), .45), (22, (255, 206, 190), .7)): t.forme(ellipse_pts(X, Y, r, r, 48), c, contour=None, opacite=o)
+    t.lueur(ellipse_pts(X, Y, 14, 14, 30), (255, 130, 110), 60, 1.5)
+    for k in range(16): a = k * math.pi / 8; l = 88 if k % 4 == 0 else 52 if k % 2 == 0 else 34; t.forme([(X + math.cos(a + 1.57) * 2, Y + math.sin(a + 1.57) * 2), (X + math.cos(a) * l, Y + math.sin(a) * l), (X - math.cos(a + 1.57) * 2, Y - math.sin(a + 1.57) * 2)], (255, 226, 214), contour=None, opacite=.8)
+    sc.marquer_lueur(t.forme(ellipse_pts(X, Y, 11, 11, 30), (255, 255, 252), contour=None))
+    pq_mer(sc, 140, [(150, 96, 130), (190, 124, 146), (112, 84, 134)], 1109)
+    O = (20, 16, 36); t.forme([(-4, 176), (132, 176), (132, 206), (-4, 206)], (38, 30, 58), contour=O, ep=1.4); f = [(132, 172), (132, 206)]; t.trait(f, (255, 110, 96), 1.6)
+    for k, g in enumerate(q for i, q in enumerate(GT_G) if i != 1): pt(t, 14 + k * 14, 177, 34, (34, 28, 54), tuple(int(v * .42 + 20) for v in g[1]), long=g[2])
+    vignette(t, .2); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def pqt_lettre():
+    """La partie est toujours en cours (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1110); O = (70, 46, 44)
+    degrade(sc, (222, 196, 170), (170, 124, 100)); t.forme(ellipse_pts(206, 46, 30, 30, 44), (214, 160, 80), contour=O, ep=1.6); t.forme(ellipse_pts(206, 46, 25, 25, 44), (170, 214, 246), contour=O, ep=1.2); pq_nuage(t, 200, 56, 8, (252, 250, 250), rnd)
+    t.forme([(182, 34), (228, 34), (150, 206), (-4, 206), (-4, 160)], (255, 240, 196), contour=None, opacite=.3)
+    t.forme([(-4, 112), (260, 112), (260, 206), (-4, 206)], (150, 98, 70), contour=O, ep=1.5); [t.trait([(-4, y), (260, y)], (130, 82, 60), 1) for y in (128, 150, 176)]
+    Q = lambda i, j: (24 + i * 13.4 + (8 - j) * 3.2, 122 + j * 9)                                                            # noqa: E731
+    t.forme([Q(-.4, -.4), Q(8.4, -.4), Q(8.4, 8.4), Q(-.4, 8.4)], (96, 58, 44), contour=O, ep=1.5)
+    for j in range(8):
+        for i in range(8): t.forme([Q(i, j), Q(i + 1, j), Q(i + 1, j + 1), Q(i, j + 1)], (240, 222, 190) if (i + j) % 2 else (150, 96, 70), contour=None)
+    def piece(i, j, c, h, tete):
+        x, y = Q(i + .5, j + .7); d = tuple(int(v * .7) for v in c); t.forme(ellipse_pts(x, y, 5, 2.4, 16), c, contour=O, ep=.8); t.forme([(x - 3.6, y - 1), (x + 3.6, y - 1), (x + 1.8, y - h * .7), (x - 1.8, y - h * .7)], c, contour=O, ep=.8); t.trait([(x + 1.4, y - 2), (x + .8, y - h * .66)], d, 1)
+        if tete == "p": t.forme(ellipse_pts(x, y - h * .84, 2.8, 2.8, 14), c, contour=O, ep=.8)
+        else: t.forme([(x - 3.6, y - h * .7), (x - 4.4, y - h), (x - 1.6, y - h * .88), (x, y - h * 1.08), (x + 1.6, y - h * .88), (x + 4.4, y - h), (x + 3.6, y - h * .7)] if tete == "d" else [(x - 3.4, y - h * .7), (x - 3.4, y - h), (x + 3.4, y - h), (x + 3.4, y - h * .7)], c, contour=O, ep=.8)
+        if tete == "r": t.trait([(x, y - h * 1.24), (x, y - h)], O, 1.4); t.trait([(x - 2, y - h * 1.14), (x + 2, y - h * 1.14)], O, 1.4)
+    B, N = (250, 244, 232), (64, 58, 84)
+    for i, j, c, h, q in ((1, 0, N, 15, "t"), (4, 0, N, 21, "r"), (0, 1, N, 11, "p"), (3, 1, N, 11, "p"), (6, 1, N, 11, "p"), (5, 2, N, 14, "t"), (4, 3, B, 19, "d"), (2, 4, N, 11, "p"), (1, 5, B, 11, "p"), (6, 5, B, 11, "p"), (3, 6, B, 11, "p"), (7, 6, B, 11, "p"), (5, 7, B, 21, "r"), (0, 7, B, 15, "t")): piece(i, j, c, h, q)
+    t.forme([(162, 134), (238, 128), (248, 184), (172, 192)], (254, 250, 240), contour=O, ep=1.4)                             # la lettre
+    for k in range(8): y = 142 + k * 5.4; t.trait(lisse_ouvert([(171 + k * .9 + q * 6.4, y - q * .5 + rnd.uniform(-.8, .8)) for q in range(9 if k not in (0, 7) else 4)], 3), (84, 92, 140), 1)
+    t.forme(lisse([(176, 104), (184, 96), (200, 95), (206, 102), (203, 110), (182, 112)], 5), (200, 160, 110), contour=O, ep=1.2); t.trait([(191, 95), (192, 111)], (214, 60, 80), 2.4); t.trait([(178, 104), (205, 102)], (214, 60, 80), 2.4)     # la boîte, son ruban
+    vignette(t, .2); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def pqt_feux():
+    """Mille fusées, tout en bas (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1111); O = (22, 20, 44)
+    degrade(sc, (16, 20, 58), (62, 56, 118)); etoiles(t, 70, 90, 59); pq_mer(sc, 84, [(70, 74, 136), (92, 92, 156)], 1112)
+    t.forme(lisse([(52, 124), (90, 98), (170, 96), (214, 122), (190, 158), (90, 162)], 9), (20, 24, 60), contour=None); t.forme(ellipse_pts(132, 144, 42, 7, 36), (92, 60, 86), contour=O, ep=1)
+    for k in range(9): x = 98 + k * 8.6; t.forme([(x - 3.4, 143), (x, 136), (x + 3.4, 143)], FT_C[k % 5], contour=O, ep=.5)
+    for x, y, r, c in ((132, 88, 34, FT_C[0]), (88, 104, 22, FT_C[1]), (178, 104, 23, (250, 244, 240)), (108, 66, 20, (250, 244, 240)), (164, 62, 22, FT_C[0]), (60, 86, 13, FT_C[4]), (206, 82, 14, FT_C[2]), (134, 40, 17, FT_C[1])):
+        t.lueur(ellipse_pts(x, y, r * .4, r * .4, 20), c, r * .9, .9)
+        for a in range(18):
+            q = a * math.pi / 9; f = lisse_ouvert([(x + math.cos(q) * r * .25, y + math.sin(q) * r * .25), (x + math.cos(q) * r * .7, y + math.sin(q) * r * .7), (x + math.cos(q) * r, y + math.sin(q) * r + r * .14)], 4); t.trait(f, c, 1.2); sc.marquer_lueur(t.forme(ellipse_pts(f[-1][0], f[-1][1], 1.2, 1.2, 8), (255, 250, 236), contour=None))
+    for x, y in ((118, 88), (146, 90), (132, 104)): t.trait([(132, 137), (x, y + 24)], (150, 120, 130), .7)
+    t.forme([(-4, 182), (260, 182), (260, 206), (-4, 206)], (46, 34, 56), contour=O, ep=1.4)
+    for k, g in enumerate(q for i, q in enumerate(GT_G) if i != 1): gt_un(t, 58 + k * 16 + (18 if k > 0 else 0), 198, 52, g)      # huit, et une place
+    for x in range(-2, 262, 24): t.trait([(x, 168), (x, 206)], (190, 190, 214), 1.8)
+    t.trait([(-4, 170), (260, 170)], (214, 214, 232), 3); vignette(t, .24); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [("pqt_" + n, globals()["pqt_" + n], "Chapitre 6, monde 2 : %s (PROPOSITION)" % d) for n, d in (("vue", "la Bonne Traversée"), ("gala", "une valse"), ("nuit", "le bastingage"), ("tient", "la poupe"), ("coupe", "juste"), ("lumiere", "très loin"), ("lettre", "la partie en cours"), ("feux", "les mille fusées"))]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Pont Supérieur : 12. Le Pont Supérieur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Pont Supérieur ; 16 ; 19
+# sculptée (outils/sculpter.py) : fer ; étang, quinconce
+lieu: Paquebot des Nuages — Le Pont Supérieur
+theme paquebot
+teinte 95 100 95
+ambiance poussiere
+au_chargement pq_superieur_ev
+entree hall 16 18 haut
+sortie 15 19 pqt_hall superieur
+sortie 16 19 pqt_hall superieur
+entree piscine 16 1 bas
+sortie 15 0 pqt_piscine superieur
+sortie 16 0 pqt_piscine superieur
+pnj hublot P_ENFANT 13 9 bas parler pq_hublot
+panneau 19 8 pq_bouee
+rencontre 9 13 pq_mouettes
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~,,,,,,,~~~~~~==~~~~~~,,,,,,,,~
+~,,,,,,,,~~~~~~==~~~~~~,ar,,,,,~
+~,,,,,,.,~~~~~~,:~~~~~~,,,~,,,,~
+~,,,,,,,,~~~~~~,:~~~~~~a,I.,,,.~
+~a,,.,,,,,,~~~~A:~~~~~~,,I,,,,a~
+~,,,f...,I,~~~~::~~~~~~,,,,,,,.~
+~,,,,.,ff,,~~~~:,~,,,~~,,,,,,,,~
+~,~,,.,.,,,.,,,:,~,a,~~,,,,,,,,~
+~~~I.,,,,I,.,,::~~,,,.,,,,,,,,,~
+~~~,,,aaf,,,,,:~~~,I,a,A,,,,,,,~
+~~,,,,,,aa,,,::~~~,,,,,,,r,a,,,~
+~~,,,~~~,,,,,:,~~~a,,,I,,,.,,,A~
+~~,,~~~~,,,a,:,,,,,,,S,.r,I,r,,~
+~~,~~~~~,,,a,:,,,,,,,,,,,,,~,,,~
+~~,,~~~~~,aa,:.,,,,,a,r,a,r,a,~~
+~~,,,~~~,,a,,::,,,,,,,,,,,,,,,~~
+~,,aa,,,aa,,,,::,,.,r,a,r,a,r,~~
+~,,,,,,,,,,,.,,::,,,,,,,,,,,,,~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

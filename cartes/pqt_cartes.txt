@@ -1,0 +1,42 @@
+# Chapitre 6 — La Salle des cartes : 15. La Salle des cartes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Salle des cartes ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; amphithéâtre
+lieu: Paquebot des Nuages — La Salle des cartes
+theme paquebot
+teinte 98 100 100
+ambiance poussiere
+au_chargement pq_cartes_ev
+entree vigie 14 16 haut
+sortie 13 17 pqt_vigie cartes
+sortie 14 17 pqt_vigie cartes
+entree cale_2 14 1 bas
+sortie 13 0 pqt_cale_2 cartes
+sortie 14 0 pqt_cale_2 cartes
+si ombre_pqom tuile 13 1 m
+si ombre_pqom tuile 13 2 m
+si ombre_pqom tuile 14 1 m
+si ombre_pqom tuile 14 2 m
+ombre pqom 13 6 pq_pqom_ev pq_pqom_fini
+rencontre 19 11 pq_bouees
+coffre pq_c_cartes 8 11 pq_coffre Caramels au beurre salé
+
+== grille
+#############mm#############
+########mmm#m##m#mmm########
+########m#mmm##mmmmm########
+########mmZmmmmmmmmm########
+########mmmmmmmmmmmm########
+#Ammm###mmrmmmmmrmmm########
+####mm##mrmmmvmmmrmm##mZm###
+####Zmmrrmaammmaamrrmmmmm###
+#Am#mZmmmmmmmmaammmmmZmmmmm#
+#lmmmmmmmZZmZmmammZmmmmmZmm#
+###mmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmcmmmmGmmmmmmm##mmmm#
+#######mmmmmmmmmmmmmm#######
+#######mmmmmmmAmmmmmmmm#####
+#######mmmmmmmmmmmmmmZmmmmm#
+########lmZmmmm##mmmm#######
+########m####mm##mmm########
+#############mm#############

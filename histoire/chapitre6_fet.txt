@@ -401,7 +401,6 @@ Le Pays des Mille Fêtes
 [] « Endroits à voir absolument. » La première ligne est rayée. À côté, il y a un nouveau dessin : neuf bonshommes, avec des chapeaux.
 == ft_porte_suivante
 [] La passerelle est descendue. Quelqu'un, là-haut, agite un mouchoir.
-[] (La suite du chapitre 6 arrivera dans une prochaine version.)
 == ft_coffre
 [] Une boîte de dragées. Elle est emballée comme un cadeau pour quelqu'un d'autre.
 

@@ -1,0 +1,37 @@
+# Chapitre 6 — La Vigie : 14. La Vigie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Vigie ; 12 ; 17
+# sculptée (outils/sculpter.py) : plaine ; champ, spirale
+lieu: Paquebot des Nuages — La Vigie
+theme paquebot
+teinte 100 100 100
+ambiance poussiere
+au_chargement pq_vigie_ev
+entree piscine 12 16 haut
+sortie 11 17 pqt_piscine vigie
+sortie 12 17 pqt_piscine vigie
+entree cartes 12 1 bas
+sortie 11 0 pqt_cartes vigie
+sortie 12 0 pqt_cartes vigie
+pnj longuevue P_HOMME 13 5 bas parler pq_longuevue
+pnj angel_v P_ANGEL_DEMON 9 10 droite parler pq_angel_vigie
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~,~~==~,,,,~~~~~~
+~~~,,,,,,~~=::,a,,,a,,~~
+~~,,,,,,,,,,::,,,,,,,,~~
+~~ff..f..ff,::,,,la,a,~~
+~,.f.f..fff,::,,,,,,,,,~
+~,f..ff..ff,::,,a,,,,a~~
+~,...ff.f..,::,,,a,,,,~~
+~,...f..f.::::,a,,,,a,~~
+~,,,,,,,,,,,::,,,l,,,,~~
+~,,...,,,,,,::.,,,,,,,~~
+~,,.,,f,,,,.::,S,,,,,a~~
+~,,,,,,f.,,,::,,,,,A,,~~
+~,,,.,...ff.::,,,,,,a~~~
+~~,,.,..f,,,::,,,,,,,~~~
+~~,,,f..,~~=::,,f,,r~~~~
+~~~~~~~~~~~==:,,,f~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

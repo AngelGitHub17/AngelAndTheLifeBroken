@@ -82,6 +82,8 @@ static bool regle_chemin(int cx, int cy, bool adjacent);
 static bool pesee_ici(void);                // v0.61
 static struct { int tour, pos, montre, t, allume, x, y, fixe; u8 suite[10]; } danse;      // v0.62 : montre = pas en train d'être montré (-1 : à toi)
 static bool danse_ici(void);
+static struct { signed char dx, dy; int t, coups; bool pret; char init[CARTE_MAX][CARTE_MAX]; } roulis;      // v0.63 : les caisses qui glissent
+static bool roulis_ici(void);
 static void pesee_afficher(void);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
@@ -381,7 +383,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT), T3(FETE, FE)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT), T3(FETE, FE), T3(PAQUEBOT, PB)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -425,6 +427,47 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_PAQUEBOT) {      // v0.63 : le Paquebot des Nuages (chapitre 6, monde 2)
+        bool dalle = sur_dalle(x, y);
+        if (carte.roulis_id[0]) switch (c) {
+        case 'y': return T_PB_FOSSE;
+        case 'x': return T_PB_CROIX;
+        case 'b': return T_PB_CAISSE;
+        case 'B': return T_PB_CAISSE_OK;
+        case 'p': return T_PB_PILIER;
+        case '^': return T_PB_LEV_H;
+        case '_': return T_PB_LEV_B;
+        case '(': return T_PB_LEV_G;
+        case ')': return T_PB_LEV_D;
+        case '!': return T_PB_CLOCHE;
+        }
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_PB_BORD;
+            return !variante(x, y, 4) ? T_PB_VIDE_1 : T_PB_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_PB_SOL_1 : T_PB_SOL_2;
+        case '.': case 'f': return dalle ? T_PB_FLEURS_M : T_PB_FLEURS;
+        case ':': return T_PB_CHEMIN;
+        case '=': return pont_tuile(x, y, T_PB_PONT, T_PB_PONT_V, T_PB_PONT_LH, T_PB_PONT_LV);
+        case 'm': return T_PB_DALLE;
+        case 'I': return T_PB_CHALOUPE;
+        case 'V': return T_PB_COUCHETTE_M;
+        case 'n': return T_PB_COMPTOIR_M;
+        case 'Z': return T_PB_ARMOIRE_M;
+        case '*': return T_PB_MACHINE_M;
+#define DEUX(c, n) case c: return dalle ? T_PB_##n##_M : T_PB_##n
+        DEUX('A', PALMIER); DEUX('a', BOUEE); DEUX('r', VALISES); DEUX('l', LAMPE); DEUX('G', PAVOIS); DEUX('{', FOURNEAU);
+        DEUX('}', TABLE); DEUX('W', TRANSAT); DEUX('v', BLANC); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_PB_MUR_DESSUS;
+            return x % 4 == 1 ? T_PB_MUR_2 : x % 12 == 7 ? T_PB_MUR_3 : T_PB_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_FETE) {          // v0.62 : le Pays des Mille Fêtes (chapitre 6, monde 1)
         bool dalle = sur_dalle(x, y);
         if (carte.danse_id[0] && c >= '1' && c <= '4') return (danse.allume == c - '0' ? T_FE_PAS_A1 : T_FE_PAS_E1) + c - '1';
@@ -1981,7 +2024,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_FETE && ((strchr("~#Z+*uo", ch) && ch) || (carte.danse_id[0] && ch >= '1' && ch <= '4')))      // v0.62
+    if (carte.theme == THEME_PAQUEBOT && ((strchr("~#ZnV*I", ch) && ch) || (carte.roulis_id[0] && ch && strchr("yxbBp^_()!", ch))))      // v0.63
+        c = carte.roulis_id[0] && strchr("yxbBp^_()!", ch) ? (ch == 'y' ? COUL(40, 48, 62) : ch == 'x' ? COUL(240, 90, 80) : ch == 'b' ? COUL(214, 160, 90) : ch == 'B' ? COUL(110, 220, 130) : ch == 'p' ? COUL(120, 130, 150) : ch == '!' ? COUL(250, 214, 90) : COUL(110, 190, 250))
+          : ch == '~' ? COUL(150, 186, 226) : ch == '#' ? COUL(36, 58, 104) : ch == 'I' ? COUL(250, 240, 220) : ch == '*' ? COUL(200, 150, 80) : COUL(150, 104, 70);
+    else if (carte.theme == THEME_FETE && ((strchr("~#Z+*uo", ch) && ch) || (carte.danse_id[0] && ch >= '1' && ch <= '4')))      // v0.62
         c = ch == '~' ? COUL(24, 34, 70) : ch == '#' ? COUL(150, 60, 70) : ch == 'Z' ? COUL(255, 206, 90) : ch == '+' ? COUL(250, 246, 236) : ch == 'o' ? COUL(255, 226, 120) : ch == 'u' ? COUL(110, 70, 60)
           : ch == '1' ? COUL(236, 74, 84) : ch == '2' ? COUL(70, 150, 240) : ch == '3' ? COUL(246, 196, 60) : ch == '4' ? COUL(90, 200, 120) : COUL(190, 130, 150);
     else if (TRIBUNAL(carte.theme) && strchr("~#Z+*_$%uo", ch) && ch)     // v0.61
@@ -2745,6 +2791,14 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_PAQUEBOT) {   // v0.63 : un jour sans fin, une nuit, puis le troisième jour
+        if (strstr("|pqt_penchee|pqt_chaloupes|pqt_bagages|pqt_cale_3|pqt_tordue|pqt_arbre|pqt_helice|", carte.nom)) lumiere_carte(150, 150, 206);
+        else if (!strcmp(carte.nom, "pqt_poupe")) lumiere_carte(206, 196, 222);
+        else if (!strcmp(carte.nom, "pqt_pont_nuit") || !strcmp(carte.nom, "pqt_adieu")) lumiere_carte(158, 170, 228);
+        else if (!strcmp(carte.nom, "pqt_gala")) lumiere_carte(256, 232, 196);
+        else if (!strcmp(carte.nom, "pqt_machines") || !strcmp(carte.nom, "pqt_cale_1") || !strcmp(carte.nom, "pqt_cale_2")) lumiere_carte(224, 204, 192);
+        else if (!strcmp(carte.nom, "pqt_matin") || !strcmp(carte.nom, "pqt_escale")) lumiere_carte(248, 240, 232);
+        else lumiere_carte(256, 250, 240);
     } else if (carte.theme == THEME_FETE) {   // v0.62 : un soir qui n'en finit pas, puis le bal, puis le matin
         if (strstr("|fet_mois_vide|fet_semaine_vide|fet_piste_3|fet_jour_sans_nom|fet_trou|", carte.nom) && !drapeau("ft_fini")) lumiere_carte(206, 210, 226);
         else if (!strcmp(carte.nom, "fet_silence") || !strcmp(carte.nom, "fet_ombres") || !strcmp(carte.nom, "fet_balcon")) lumiere_carte(166, 172, 226);
@@ -3015,7 +3069,7 @@ static void dessiner_sprites(void)
             emp++;
             continue;
         }
-        if (suiveurs_caches || wagon.roule || danse_ici()) { sprite_cacher(10 + emp); emp++; continue; }
+        if (suiveurs_caches || wagon.roule || danse_ici() || roulis_ici()) { sprite_cacher(10 + emp); emp++; continue; }
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
         perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
@@ -3687,6 +3741,11 @@ static void charger_carte(const char *nom, const char *entree)
             joueur.gy = carte.entrees[i].y;
             joueur.dir = carte.entrees[i].dir;
         }
+    // v0.63 : on arrive par une porte encore fermée (vieille sauvegarde) : on la rouvre, pour ne pas rester dans le mur
+    for (int k = 0, x = joueur.gx, y = joueur.gy; k < 5 && x >= 0 && y >= 0 && x < carte.w && y < carte.h && (carte.grille[y][x] == '#' || carte.grille[y][x] == '~'); k++) {
+        carte.grille[y][x] = 'm';
+        voisin(x, y, joueur.dir, &x, &y);
+    }
     joueur.px = joueur.gx * 16;
     joueur.py = joueur.gy * 16;
     joueur.pas = 0;
@@ -3702,7 +3761,10 @@ static void charger_carte(const char *nom, const char *entree)
         pnj[i].pas = 0;
         pnj[i].a_parcourir = 0;
         pnj[i].visible = carte.pnj[i].visible;
+        if (carte.pnj[i].perso == P_SOREN && drapeau("soren_mort") && !drapeau("jadis")) pnj[i].visible = false;      // v0.63
     }
+    memset(&roulis, 0, sizeof(roulis));                      // v0.63
+    for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) roulis.init[b][a] = carte.grille[b][a];
     wagon_placer();
     flamme_charger();
     colonnes_charger();
@@ -3981,6 +4043,56 @@ static bool lampe_toucher(int x, int y)
     return true;
 }
 
+// v0.63 : le roulis : on touche un levier, le bateau penche, et toutes les caisses glissent
+static bool roulis_ici(void)
+{
+    if (!carte.roulis_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "roulis_%s", carte.roulis_id);
+    return !drapeau(f);
+}
+
+static bool roulis_croix(int x, int y) { return roulis.init[y][x] == 'x' || roulis.init[y][x] == 'B'; }
+
+static bool roulis_toucher(int x, int y)
+{
+    char c = case_de(x, y);
+    if (!carte.roulis_id[0] || !c || !strchr("^_()!", c)) return false;
+    if (!roulis_ici() || roulis.dx || roulis.dy) return true;
+    chemin.actif = false;
+    if (c == '!') {                                         // la cloche : tout revient à sa place
+        SON(CLIC); roulis.coups = 0;
+        for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) if (strchr("yxbB", case_de(a, b)) && case_de(a, b) != roulis.init[b][a]) { changer_case(a, b, roulis.init[b][a]); mini_case(a, b); }
+        toast("Tout est revenu à sa place");
+        return true;
+    }
+    roulis.dx = c == '(' ? -1 : c == ')' ? 1 : 0; roulis.dy = c == '^' ? -1 : c == '_' ? 1 : 0; roulis.t = 6; roulis.coups++;
+    secousse = 10; SON(CLIC);
+    return true;
+}
+
+static bool roulis_maj(void)                                // vrai pendant que les caisses glissent
+{
+    if (!roulis.dx && !roulis.dy) return false;
+    chemin.actif = false;
+    if (--roulis.t > 0) return true;
+    roulis.t = 3;
+    bool bouge = false;
+    for (int j = 0; j < carte.h; j++) for (int i = 0; i < carte.w; i++) {      // celles de devant d'abord
+        int a = roulis.dx > 0 ? carte.w - 1 - i : i, b = roulis.dy > 0 ? carte.h - 1 - j : j; char c = case_de(a, b);
+        if (c != 'b' && c != 'B') continue;
+        int u = a + roulis.dx, v = b + roulis.dy; char d = case_de(u, v);
+        if (d != 'y' && d != 'x') continue;
+        changer_case(a, b, roulis_croix(a, b) ? 'x' : 'y'); changer_case(u, v, roulis_croix(u, v) ? 'B' : 'b'); mini_case(a, b); mini_case(u, v);
+        bouge = true;
+    }
+    if (bouge) return true;
+    roulis.dx = roulis.dy = 0;
+    for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) if (case_de(a, b) == 'x') { SON(CLIC); return true; }
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "roulis_%s", carte.roulis_id);
+    drapeau_lever(f); SON(PARFAIT); script_lancer(carte.roulis_ev);
+    return true;
+}
+
 // v0.62 : la piste de danse
 static bool danse_ici(void)
 {
@@ -4089,6 +4201,7 @@ static bool utiliser_objet(int x, int y)
     if (pierre_sonner(x, y)) return true;
     if (lampe_toucher(x, y)) return true;      // v0.59
     if (poids_toucher(x, y)) return true;      // v0.61
+    if (roulis_toucher(x, y)) return true;     // v0.63
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -4210,6 +4323,7 @@ static void agir(void)
             if (p && p->action != PNJ_RIEN) { joueur.dir = (Direction)d; break; }
             p = NULL;
             if (objet_en(x, y)) { joueur.dir = (Direction)d; if (utiliser_objet(x, y)) return; }
+            if (lampe_toucher(x, y) || poids_toucher(x, y) || roulis_toucher(x, y)) { joueur.dir = (Direction)d; dessiner_sprites(); return; }      // v0.63
         }
         if (!p) return;
     }
@@ -4724,6 +4838,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
                       || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
+                      || (carte.roulis_id[0] && cc && strchr("^_()!", cc))                                                                      // v0.63
                       || (carte.pesee_id[0] && (cc == '_' || cc == '$'))                                                                       // v0.61
                       || (carte.lampes_id[0] && (cc == 'u' || cc == 'o'))                                                                      // v0.59
                       || (carte.egare_id[0] && cc == '*')                                                                                      // v0.51
@@ -4983,6 +5098,19 @@ static void script_maj(void)
             suiveurs_caches = chef_cache = false;
             historique_remplir();
             dessiner_sprites();
+        } else if (!strcmp(c, "perdre")) {             // perdre PERSONNAGE CHEF : il quitte le groupe, qui que ce soit devant ; CHEF passe en tête, l'ancien chef reste (v0.63)
+            int p = carte_perso_par_nom(m[1]), q = carte_perso_par_nom(m[2]);
+            if (p >= 0 && q >= 0) {
+                Personnage tous[MAX_GROUPE + 1]; int nt = 0;
+                if (chef != (Personnage)p && chef != (Personnage)q) tous[nt++] = chef;
+                for (int k = 0; k < nb_groupe; k++) if (groupe[k] != (Personnage)p && groupe[k] != (Personnage)q) tous[nt++] = groupe[k];
+                chef = (Personnage)q; nb_groupe = 0;
+                for (int k = 0; k < nt && nb_groupe < MAX_GROUPE; k++) groupe[nb_groupe++] = tous[k];
+                nb_equipe_combat = 1; equipe_combat[0] = chef;
+                for (int k = 0; k < nb_groupe && nb_equipe_combat < 3; k++) if (!se_repose(groupe[k])) equipe_combat[nb_equipe_combat++] = groupe[k];
+                groupe_niveler();
+                historique_remplir(); dessiner_sprites();
+            }
         } else if (!strcmp(c, "groupe_retirer")) {    // groupe_retirer PERSONNAGE
             int p = carte_perso_par_nom(m[1]);
             for (int k = 0; k < nb_groupe; k++)
@@ -5582,6 +5710,7 @@ ResultatExplo exploration_maj(void)
     } else if (!dialogue_actif() && !panneau_infos) {
         u32 k = entrees.maintenues;
         if (vent_porte()) ;                    // v0.41 : le vent décide
+        else if (roulis_maj()) ;               // v0.63 : les caisses glissent
         else if (danse_maj()) ;                // v0.62 : la piste montre la suite
         else if (entrees.appuis & KEY_A) agir();
         else if ((entrees.appuis & KEY_B) && epoques_ici()) epoque_changer();      // v0.55
@@ -5699,6 +5828,7 @@ const char *exploration_debut_combat(void)
 {
     if (!strcmp(carte.nom, "gtr_pretoire")) return "combat_debut_nox";
     if (!strcmp(carte.nom, "gtr_coupole")) return "combat_debut_devoreur";
+    if (carte.theme == THEME_PAQUEBOT) return "combat_debut_pqt";  // v0.63
     if (carte.theme == THEME_FETE) return "combat_debut_fet";      // v0.62
     return drapeau("jadis") ? "combat_debut_jadis" : TRIBUNAL(carte.theme) && !drapeau("gt_souffle") ? "combat_debut_gtr" : "combat_debut";
 }

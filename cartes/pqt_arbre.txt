@@ -1,0 +1,39 @@
+# Chapitre 6 — Le Tunnel de l'hélice : 25. Le Tunnel de l'hélice
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Tunnel de l'hélice ; 14 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; trois bassins, cercle de pierres
+lieu: Paquebot des Nuages — Le Tunnel de l'hélice
+theme paquebot
+teinte 91 100 95
+ambiance poussiere
+au_chargement pq_arbre_ev
+entree tordue 14 18 haut
+sortie 13 19 pqt_tordue arbre
+sortie 14 19 pqt_tordue arbre
+entree helice 14 1 bas
+sortie 13 0 pqt_helice arbre
+sortie 14 0 pqt_helice arbre
+panneau 17 8 pq_acier
+rencontre 9 13 pq_mix
+
+== grille
+#############mm#############
+#mmmmmmmmmm##mm##mmmmmmmmmm#
+#mmm###mm####mm##rmmmmmrmmm#
+#####*mmmmvmmmmm#rmmmm##mmm#
+###*vmmmmm*mmmmmrmmmGm##rmm#
+#r#mmmmmmmvmmmmmmm*mmmmrmmm#
+#lmmmmmmmmmmmmm*mmvmmmrrm###
+#AmrmAmmv*mm*mmmmmmmrrrmm*m#
+#Ammmlmmmmmmmmmmm*mmmmmmmm*#
+####mmmmmmmmmmmmmmmmmmm*mmm#
+####*mmmmmmmmmmmmmmm##mmm*m#
+#mm#m*mmmmmvmmmmmmm#####mmm#
+#mmrmmmmmmmmm#mmmmmmm##mmmm#
+#mmmmlmmmmm###mvmmm*mmmmmmm#
+#mmmmmmmmmm###mmmmSmmmmmmmm#
+####mmmmmmmmmmmmmmmm#m##mmm#
+####mmmmmmmmmmmmm#######mmm#
+#mmmmmmmmmmmmmmmmm###mmmmmm#
+#mmmmmmmmm#*mmmmmmmmmmmmmmm#
+#############mm#############

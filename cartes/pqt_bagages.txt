@@ -1,0 +1,45 @@
+# Chapitre 6 — La Soute aux bagages : 22. La Soute aux bagages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Soute aux bagages ; 15 ; 19
+# sculptée (outils/sculpter.py) : octogone ; quinconce, ruines
+lieu: Paquebot des Nuages — La Soute aux bagages
+theme paquebot
+teinte 98 100 99
+ambiance poussiere
+au_chargement pq_bagages_ev
+entree chaloupes 15 18 haut
+sortie 14 19 pqt_chaloupes bagages
+sortie 15 19 pqt_chaloupes bagages
+entree cale_3 15 1 bas
+sortie 14 0 pqt_cale_3 bagages
+sortie 15 0 pqt_cale_3 bagages
+si provoc_pqpv tuile 14 1 m
+si provoc_pqpv tuile 14 2 m
+si provoc_pqpv tuile 15 1 m
+si provoc_pqpv tuile 15 2 m
+provoc pqpv 14 6 pq_pqpv_ev pq_pqpv_fini
+panneau 19 9 pq_malle
+rencontre 9 12 pq_valises
+coffre pq_c_bagages 21 14 pq_coffre Caramels au beurre salé
+
+== grille
+##############mm##############
+##########mmmm##m#mm##########
+#########Ammmm##mmmml#########
+#######mmmmmmmmmmmmAmmm#######
+######mmmmmAmmmmmmmmmmmm######
+####mmmmmmmmmmmmmmmlmAmmmm####
+##rmamrmamrmmmrmmmmlmmmmmmmm##
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mamrmamrmammmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmrmmmmmmmmm#
+#mrmamrmamrmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmrrmrrrrmmmmmmmmmm#
+#mmmmmmAmmmmmmmmmmrmmmmmmmmml#
+##mmmmmmmmmmrmmWmmrmmmmmmmlA##
+####mmmmmmmmrmmmmmmmmcmmml####
+######mmmlmmrrrmmrrmmmmm######
+#######Ammmmmmmmmmmmmmm#######
+#########mmmmmmm##mmm#########
+#########mmA##mm##mm##########
+##############mm##############

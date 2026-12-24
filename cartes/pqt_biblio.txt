@@ -1,0 +1,35 @@
+# Chapitre 6 — La Bibliothèque du bord : 7. La Bibliothèque du bord
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Bibliothèque du bord ; 14 ; 17
+# sculptée (outils/sculpter.py) : escalier ; bassin, verger
+lieu: Paquebot des Nuages — La Bibliothèque du bord
+theme paquebot
+teinte 92 96 100
+ambiance poussiere
+au_chargement pq_biblio_ev
+entree jeux 14 16 haut
+sortie 13 17 pqt_jeux biblio
+sortie 14 17 pqt_jeux biblio
+panneau 10 7 pq_livre
+pnj noam_l P_NOAM 17 8 gauche parler pq_noam
+coffre pq_c_biblio 20 12 pq_coffre Caramels au beurre salé
+
+== grille
+############################
+####################mmmlmmm#
+####################mmmmmmm#
+################mmZmmm###mm#
+###mZmZm##mmmmmmmmmZm#####m#
+###mmmmmmmmZmmmZmmmmm#######
+####rmmmmmmmmmmmmmmmm#######
+######mmmmZmmmmlmmmZmm######
+######mZmmmmmmmmmmmmZmmmmmm#
+######mmmAmmAmZmmmmmmmmmZmm#
+####mmmmmmmmmmmmmmmmmmmmZZ##
+####mmmmSmmmAmmmZmAmmmmm####
+#####mmmmmmmmmmmmmmmcm######
+#####ZmmmAmmAmmA##Ammm######
+#######Zmmmmmmmm##mmmm######
+#########lmmmmmmmmmZZZ######
+#########mm#mmmmmmmmm#######
+#############mm#############

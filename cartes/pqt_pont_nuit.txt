@@ -1,0 +1,32 @@
+# Chapitre 6 — Le Pont, la nuit : 19. Le Pont, la nuit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Pont, la nuit ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; place ronde, bassin
+lieu: Paquebot des Nuages — Le Pont, la nuit
+theme paquebot
+teinte 100 98 100
+ambiance poussiere
+au_chargement pq_nuit_ev
+entree gala 14 16 haut
+sortie 13 17 pqt_gala pont_nuit
+sortie 14 17 pqt_gala pont_nuit
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~mmmmmm~~~~~~~~,~~~~~
+~~~~~~~mmmAmmmm,,,~~~~~,~~~~
+~~~~~~~mmmmm,.,f,,~~~~~~~~~~
+~~~~~~~,mmmm,I,.I,~~~~~~~~~~
+~~~~~~~~,mmm,,,,,.,~~~~~~~~~
+~f.~~~,,,~~,,,:I,,,~~~~~~~~~
+~I,,,,,I,~~~~A:,,,,,,,,~~~~~
+~~,,,,I,,~~~~~:::,I,,I,~~~~~
+~~,,,,,,,~~~~~~,:.,,,,,,~~~~
+~~~~~,,,,~~~~~~~:,,,.,,,,~~~
+~~~~~~,,.~~~~~~::,,,,,,,,~~~
+~~~~~~~a,,,,~~~:I,~~,,,,A~~~
+~~~~~~~a,I,,~~~:,,~~~~~~~~~~
+~~~~~~~~.I,,,,,:,~~~~~~~~~~~
+~~~~~~~~~~,.,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

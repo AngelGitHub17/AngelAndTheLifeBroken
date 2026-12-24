@@ -1,0 +1,37 @@
+# Chapitre 6 — La Grande Cale : 23. La Grande Cale
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Grande Cale ; 9 ; 14
+# sculptée (outils/sculpter.py)
+lieu: Paquebot des Nuages — La Grande Cale
+theme paquebot
+teinte 100 98 99
+ambiance poussiere
+au_chargement pq_cale_3_ev
+entree bagages 9 13 haut
+sortie 8 14 pqt_bagages cale_3
+sortie 9 14 pqt_bagages cale_3
+entree tordue 9 1 bas
+sortie 8 0 pqt_tordue cale_3
+sortie 9 0 pqt_tordue cale_3
+si roulis_pq3 tuile 8 1 m
+si roulis_pq3 tuile 8 2 m
+si roulis_pq3 tuile 9 1 m
+si roulis_pq3 tuile 9 2 m
+roulis pq3 pq_roulis3_ev
+
+== grille
+########mm########
+##################
+##rmmmmm##mmmmmr##
+##mmppppppppppmm##
+##lmppyyyyyybpmm##
+##mmpyypyybyypmm##
+##mmpyxypyyyypm!##
+##mmpxpyypyybpmm##
+##lmpxyyyypyypmm##
+##mmppppppppppmm##
+##mmmmmmmmmmmmmm##
+##mm(m^mmmm_m)mm##
+##rmmmmmmmmmmmmr##
+########mm########
+########mm########

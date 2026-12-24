@@ -1,0 +1,38 @@
+# Chapitre 6 — La Buanderie : 10. La Buanderie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Buanderie ; 14 ; 17
+# sculptée (outils/sculpter.py) : zigzag ; lampions, alignements
+lieu: Paquebot des Nuages — La Buanderie
+theme paquebot
+teinte 92 90 100
+ambiance poussiere
+au_chargement pq_buanderie_ev
+entree cale_1 14 16 haut
+sortie 13 17 pqt_cale_1 buanderie
+sortie 14 17 pqt_cale_1 buanderie
+entree machines 14 1 bas
+sortie 13 0 pqt_machines buanderie
+sortie 14 0 pqt_machines buanderie
+pnj savonnette P_HABITANTE 11 7 droite parler pq_savonnette
+panneau 17 7 pq_linge
+rencontre 19 11 pq_bouees
+
+== grille
+#############mm#############
+#lmlAmmmmmm##mm##mmmmmmmmmm#
+#Amlmmmmmmm##mmmmmmmmmmmmmm#
+#mmmAAmmlmmmmmmmmmmmmmmmmmm#
+###########mmmm#######mmmmm#
+###########mmmm#######mmmmm#
+########mmmmmmmmmmm###mmmmm#
+##mmAAmlmnmmmmmlmrmmmmmmmmm#
+##nmmmmmmmmmmmmmmmmmmmmmmm##
+##mmWm##WmWmmmmmmmmmmmmmmn##
+#mmmmm#mmmmmlmml##mmmmmmmm##
+#mmmmmmmSmmmmmmm##mmmmmmmm##
+#mmmWmWmmmWmmmmmmmmmmnmmmmm#
+#mmmmmmmmmmmlmmlmmlmmmmmmmm#
+#mmmmmmm#nmmmmmmmmmmmnm#####
+#Ammmm######mmmmm###mmm#####
+#mmmmm#######mmmm###########
+#############mm#############

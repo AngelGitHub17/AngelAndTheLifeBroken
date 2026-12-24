@@ -22,8 +22,8 @@ pnj rosalie3 P_HABITANTE 9 17 droite parler mt_rosalie_2
 
 == grille
 #############mm#############
-#############mm#############
-#####mmmmmmmmmmmmmmmmmm#####
+############################
+#####mmmmmmmm##mmmmmmmm#####
 #####rmmmmmmmmmmmmmmmmr#####
 ##mmmmmmmmmmmmmmmmmmmmmmmm##
 ##mmmmmmmmmmmmmmmmmmmmmmmm##

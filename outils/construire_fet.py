@@ -345,7 +345,9 @@ ev("== ft_bal_ev\nsi_pas vu_ft_bal\nattendre 20\ndialogue ft_bal\ncinematique fe
 ev("== ft_lapin_ev\ndialogue_selon ft_lapin ft_g_lapins_deja ft_g_lapins\narreter_si ft_lapin\ndrapeau ft_lapin\nobjet Lapin de Kaël\nsauvegarder")
 ev("== ft_balcon_ev\nsi_pas vu_ft_balcon\nattendre 20\ndialogue ft_balcon\ncinematique fet_assis\ndialogue ft_assis\nattendre 30\nfin_cinematique\ndrapeau vu_ft_balcon\nsauvegarder")
 ev("== ft_descendre_ev\nchoix ftdes 1 Aller dormir|Rester encore un peu\narreter_si_pas choix_ftdes\nsauvegarder\nflash\nattendre 30\naller fet_parade bal")
-ev("== ft_porte_suivante_ev\ndialogue ft_porte_suivante")
+quai_nuit.entree("paquebot", 13, 7, "bas")
+ev("== ft_porte_suivante_ev\ndialogue ft_porte_suivante\nchoix ftpaq 1 Monter à bord|Pas encore\narreter_si_pas choix_ftpaq\nflash\naller pqt_quai fetes")
+ev("== c6_repartir_1_ev\ndialogue c6_repartir\nchoix c6rep 1 On repart|On reste un peu\narreter_si_pas choix_c6rep\nflash\naller fet_quai maison")
 
 
 def maison_c6():
@@ -354,8 +356,12 @@ def maison_c6():
     s = open(p, encoding="utf-8").read(); tete, grille = s.split("== grille", 1) if "== grille" in s else (s, None)
     assert grille is not None, "gtr_maison : format inattendu"
     tete = "\n".join(l for l in tete.split("\n") if not l.endswith("# c6")).rstrip("\n")
-    ligne = next(l for l in tete.split("\n") if "pnj m_angel " in l); m = ligne[ligne.index("pnj m_angel "):].split()
-    tete = tete.replace(ligne, "si chapitre_6 " + ligne[ligne.index("pnj m_angel "):])
+    ligne = next((l for l in tete.split("\n") if "pnj m_angel " in l), "pnj m_angel P_ANGEL_DEMON 16 6 bas"); m = ligne[ligne.index("pnj m_angel "):].split()
+    tete = "\n".join(l for l in tete.split("\n") if "pnj m_angel " not in l)
+    leo = next(l for l in tete.split("\n") if "pnj m_leo " in l); q = leo[leo.index("pnj m_leo "):]; tete = tete.replace(leo, "si_pas soren_mort " + q)
+    for cond, k in (("si chapitre_6 si_pas pq_arrivee_vue", 1), ("si pq_arrivee_vue si_pas pq_fini", 2), ("si pq_fini", 3)):      # pour repartir de la maison
+        tete += "\n%s pnj m_angel %s evenement c6_repartir_%d_ev # c6" % (cond, " ".join(m[2:6]), k)
+    tete += "\nsi soren_mort %s # c6" % q.replace("gt_m_leo", "c6_leo_soren")
     tete += "\nentree fete 13 14 haut # c6\nsi c5_fini si_pas chapitre_6 pnj m_angel %s evenement c6_debut_ev # c6\n" % " ".join(m[2:6])
     open(p, "w", encoding="utf-8").write(tete + "== grille" + grille)
 

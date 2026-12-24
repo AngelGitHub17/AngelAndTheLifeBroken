@@ -1,0 +1,53 @@
+# Chapitre 6 — Le Grand Hall : 3. Le Grand Hall
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Grand Hall ; 16 ; 23
+# sculptée (outils/sculpter.py) : galerie ; lampions, bosquet
+lieu: Paquebot des Nuages — Le Grand Hall
+theme paquebot
+teinte 90 100 95
+ambiance poussiere
+au_chargement pq_hall_ev
+entree promenade 16 22 haut
+sortie 15 23 pqt_promenade hall
+sortie 16 23 pqt_promenade hall
+entree superieur 16 1 bas
+sortie 15 0 pqt_superieur hall
+sortie 16 0 pqt_superieur hall
+entree coursive 1 12 droite
+sortie 0 11 pqt_coursive hall
+sortie 0 12 pqt_coursive hall
+entree cuisines 30 12 gauche
+sortie 31 11 pqt_cuisines hall
+sortie 31 12 pqt_cuisines hall
+si pq_nord tuile 15 1 m
+si pq_nord tuile 15 2 m
+si pq_nord tuile 16 1 m
+si pq_nord tuile 16 2 m
+pnj plumeau P_HOMME 16 9 bas evenement pq_plumeau_ev
+panneau 12 7 pq_tableau
+
+== grille
+###############mm###############
+#mlmmmmmmmmmm######Ammmmmmmmmmm#
+#Ammmmmmmmmmm######mmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmm##mmmmlmmAmAmm#
+#Ammmmmmmmmmmmmmm##mmmmmmmmamAm#
+#mmmmmmmmmmmmmmmmmmmmmmmAmmmmmm#
+#mmmmmmm###mmm##########mmmlmmm#
+#mmmmmmm###m<m##########Ammmmmm#
+#rlmmmmm###mmmmmmm######mAmAmam#
+###mmmmm####mmmmmmmr####mmamamm#
+###mmmmm####mmmmmmmm####mmmmmmm#
+mmmmmmmm####mmmmmmmm####mmmmmmmm
+mmmmmmmm####mmmmmmml####mmmmmmmm
+###mmmmm####mmmmmmmmmmm#mmmmmmm#
+###mmmmm####mmmmmmmmmSm#mmmmmm##
+#mlmmlmm####mmmmmmmmmmm#mmmmmmm#
+#mmmmmmm####mmmm########mmmmmmm#
+#mmmmmmm####mmmm########mmmmmmm#
+#mlmmlmmlmmmmmmmlmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmrmmmmmmmmmmmmmmmmm#
+#mlmmlmmlmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmlmmmmmmmmmmmmmmmmmm#
+###############mm###############

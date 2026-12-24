@@ -405,6 +405,22 @@ def morceaux():
           """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
            | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
     x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
+    # Le Paquebot des Nuages (v0.63) : un petit orchestre de croisière, qui n'est jamais pressé d'arriver
+    x = m("paquebot", 104, 65, "majeur", "I vi ii V I vi ii V IV IV iii vi ii V I I",
+          """5:4 6 1':6 6:2 | 5:8 3:4 r | 2:4 4 6:6 4:2 | 5:12 r:4 | 5:4 6 1':4 3' | 2':6 1':2 6:8 | 4:4 6 2':4 1' | 7:12 r:4
+           | 1':6 6:2 4:4 6 | 1':4 2' 1':8 | 7:6 5:2 3:4 5 | 6:12 r:4 | 4:4 3 2:4 6 | 5:6 4:2 2:4 7 | 1':12 r:4 | r:16""", souple=.08, salle=(1.8, .3), niveau=.17)
+    x.chant("clarinette", 54, 0, tours=[0]).chant("violonseul", 50, 0, tours=[1], tierce="clarinette", vol2=38).basse("contrebasse", "0:4 2:4 0:4 1:4", 50).arpege("pizz", ". 2 . 1 . 2 . 1", 2, 34, 0).nappe("accordeon", 18, 0, tours=[1])
+    x.rythme(triangle="....x.......x...").rythme(tours=[1], tambourin="....x..x....x...")
+    # La dérive (v0.63) : le pont, la nuit ; quelqu'un s'accoude à côté de toi
+    x = m("derive", 66, 57, "mineur", "i VI III VII i iv VI V VI III iv i VI VII i i",
+          """1:8 5:8 | 6:12 5:4 | 3:8 5:4 7 | 7:8 2:8 | 1':8 7:4 5 | 4:12 r:4 | 6:8 1':4 6 | 5:12 r:4
+           | 6:8 3':4 1' | 5:12 3:4 | 4:8 6:4 4 | 5:12 r:4 | 1':8 6:8 | 7:8 2':4 7 | 1':16 | r:16""", souple=.12, salle=(4.0, .5), niveau=.15)
+    x.chant("violoncelle", 50, 0, tours=[0]).chant("clarinette", 46, 0, tours=[1], tierce="violoncelle", vol2=36).nappe("cordes", 24, 0).arpege("harpe", "0 . 1 . 2 . 1 .", 2, 26, 0).basse("contrebasse", "0:16", 34)
+    # Soren (v0.63) : la valse du gala, jouée au piano, lentement, par quelqu'un qui la connaissait par cœur et ne l'avait dit à personne
+    x = m("soren", 63, 62, "majeur", "I iii vi IV I V IV I vi iii IV I ii V I I",
+          """5:12 3:4 | 5:16 | 6:12 5:4 | 1':8 6:8 | 5:12 6:4 | 7:12 5:4 | 6:8 4:8 | 5:16
+           | 1':12 7:4 | 5:8 3:8 | 4:8 6:4 1' | 5:16 | 6:8 4:8 | 2:12 7:4 | 1':16 | r:16""", souple=.2, salle=(4.4, .55), niveau=.15)
+    x.chant("piano", 50, 0).chant("violonseul", 34, 0, tours=[1]).nappe("cordes", 20, 0, tours=[1]).arpege("piano", "0 . . 1 . . 2 .", 1, 26, -1).basse("violoncelle", "0:16", 28, tours=[1])
     # Le Pays des Mille Fêtes (v0.62) : une fanfare de village, un accordéon, et tout le monde un peu en avance
     x = m("fete", 126, 60, "majeur", "I I V V V V I I IV IV I vi ii V I I",
           """1:2 3 5 3 6:4 5 | 3:2 5 1' 5 3:8 | 2:2 4 5 4 7:4 6 | 5:2 4 3 2 5:8 | 2:2 4 5 7 2':4 7 | 6:2 5 4 3 2:8 | 1:2 3 5 1' 3':4 1' | 5:4 3 1:8

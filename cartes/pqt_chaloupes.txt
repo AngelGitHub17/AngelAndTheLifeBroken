@@ -1,0 +1,44 @@
+# Chapitre 6 — Le Pont des Chaloupes : 21. Le Pont des Chaloupes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Pont des Chaloupes ; 16 ; 19
+# sculptée (outils/sculpter.py) : delta ; jardin, damier
+lieu: Paquebot des Nuages — Le Pont des Chaloupes
+theme paquebot
+teinte 100 93 100
+ambiance poussiere
+au_chargement pq_chaloupes_ev
+entree penchee 16 18 haut
+sortie 15 19 pqt_penchee chaloupes
+sortie 16 19 pqt_penchee chaloupes
+entree bagages 16 1 bas
+sortie 15 0 pqt_bagages chaloupes
+sortie 16 0 pqt_bagages chaloupes
+si egide_pqeg tuile 15 1 =
+si egide_pqeg tuile 15 2 =
+si egide_pqeg tuile 16 1 =
+si egide_pqeg tuile 16 2 =
+egide pqeg 15 6 pq_pqeg_ev pq_pqeg_fini
+pnj plumeau_n P_HOMME 11 9 droite parler pq_plumeau_nuit
+panneau 20 9 pq_chaloupe
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~,.~~~~~~~~~~,,~
+~~~~~~~~~~,,,,,::,,,~~~~~~~~,,,~
+~~~~~~~~,f,I,,,::,.I,~~~~~,,,,~~
+~~~~~~,Iff,.,a,,,,,,,,,,~r,r,~~~
+~~~~~~,,,,,I,,,G,,,,,,,I,a~~~~~~
+~~~~~~,,,,I,I,,,,I,f,f,,,~~~~~~~
+~~~~,,a,,,,,,,f,,,,,,,~~~~~~~,,~
+~~,.,,,,,,,,,,,,,,.,I,~~~~,,,,,~
+~,,~I,,,af,,,,a~~,,,,,,,,,,,a,~~
+~,,~,,,,faf,.,f~~,,m,m,m,m,~~~~~
+~,,A,,,.,,,,,,,:,,m,m~~~~~~~~~~~
+~~~~~,I,,S,,G,,:.,,m,~~~~~~,,,~~
+~~~~~,,,,,,,,,,:,,m,m,m,m,m,I~~~
+~~~~~~,,faf,,,f:f,,m,m,,,,,,~~~~
+~~~~~,,,afa,,,,:,,,,m,m,I,m,,~~~
+~~~~~fI,~~,,,,,:=~~m,m,~~~~~~~~~
+~~~~~~~,~~~,,~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

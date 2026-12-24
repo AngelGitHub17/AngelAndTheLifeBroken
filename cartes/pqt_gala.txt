@@ -1,0 +1,46 @@
+# Chapitre 6 — Le Gala : 18. Le Gala
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Le Gala ; 16 ; 23
+# sculptée (outils/sculpter.py) : rotonde ; éboulis, portique
+lieu: Paquebot des Nuages — Le Gala
+theme paquebot
+teinte 100 100 97
+ambiance poussiere
+au_chargement pq_gala_ev
+entree commandement 16 22 haut
+sortie 15 23 pqt_commandement gala
+sortie 16 23 pqt_commandement gala
+entree pont_nuit 16 1 bas
+sortie 15 0 pqt_pont_nuit gala
+sortie 16 0 pqt_pont_nuit gala
+panneau 20 8 pq_g_buffet
+pnj valse_g P_ANCIEN 11 9 droite parler pq_g_valse
+pnj leo_g P_LEO 20 10 haut parler pq_g_leo
+pnj karia_g P_KARIA 12 14 droite parler pq_g_karia
+pnj chaos_g P_CHAOS 18 14 gauche parler pq_g_chaos
+
+== grille
+###############mm###############
+###############mm###############
+###############mm###############
+##############mmmm##############
+###########mmmrmmmmmm###########
+#########mmmmmmmmmrmmrm#########
+#######mmmmmmmmmmmmrmmmmm#######
+###mmlmmmlmmmmmmmmmmmmrmrm######
+##m}mmmmmmmmmmmmmmmmnmmmrml#####
+##mmmmmmmmmmmm}mmmmmmmmmmml#####
+#mmmmGmmmGmmmmm}m}mmmm}mmmmmmmm#
+#m}mmmmmmmmmmmmmmmmmmmmmmmrm}#m#
+#mmmmm}mmmmmlmm}mmmmmmlmmmmmm#l#
+#mmmmmmmmlmmmmmmmmmmmmmmmrrlmAm#
+##mmmmmmmmmmmmmmmmmmmmmllml#####
+###mmmmmmmmmmmmm}mmmmmmmmlm#####
+#####mmmmmmmmm}mmmmmmmmSml######
+#####mmmmmmmmmmm}mmmmmmmm#######
+######mmmmmmmmmmmmmmmmm#########
+######mmmmm}mmmmmmmm}m##########
+#######mmmmmmmmmmmmmmm##########
+#########mmmmmmmmmm#############
+##########mmmmmmmmm#############
+###############mm###############

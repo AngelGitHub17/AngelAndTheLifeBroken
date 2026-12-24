@@ -13,6 +13,7 @@ Usage : verifier_jeu.py [carte entree but [drapeau...]]
 """
 import collections
 import flamme
+import roulis
 import glob
 import os
 import re
@@ -265,9 +266,21 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        ici, fe_ = set(p0), list(p0)                               # v0.63 : les cases où l'on marche, depuis l'entrée
+        while fe_:
+            x, y = fe_.pop()
+            for dx, dy in D4:
+                q = (x + dx, y + dy)
+                if q not in ici and 0 <= q[1] < len(g) and 0 <= q[0] < len(g[q[1]]) and g[q[1]][q[0]] not in BLOQUANT: ici.add(q); fe_.append(q)
         dn = next((m for m in L if m[0] == "danse"), None)
         if dn and p0 and nom31("danse_" + dn[1]) not in F:        # v0.62 : la rosace et les quatre dalles sont à portée
-            if {"+", "1", "2", "3", "4"} <= {g[y][x] for x, y in p0} and 1 < int(dn[3]) <= int(dn[4]) <= 9: F.add(nom31("danse_" + dn[1])); lancer(dn[2])
+            if {"+", "1", "2", "3", "4"} <= {g[y][x] for x, y in ici} and 1 < int(dn[3]) <= int(dn[4]) <= 9: F.add(nom31("danse_" + dn[1])); lancer(dn[2])
+        rl = next((m for m in L if m[0] == "roulis"), None)
+        if rl and p0 and nom31("roulis_" + rl[1]) not in F:       # v0.63 : tous les leviers sont à portée, et la fosse a une solution
+            Q_ = {c_: [(x, y) for y in range(len(g)) for x in range(len(g[y])) if g[y][x] == c_] for c_ in "^_()!yxbB"}
+            pres = lambda q: any((q[0] + a, q[1] + b) in ici for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))                          # noqa: E731
+            if all(Q_[c_] and all(pres(q) for q in Q_[c_]) for c_ in "^_()!") and not any(q in ici for q in Q_["y"] + Q_["x"]) and roulis.resoudre(Q_["b"] + Q_["B"], Q_["x"] + Q_["B"], Q_["y"] + Q_["x"] + Q_["b"] + Q_["B"]):
+                F.add(nom31("roulis_" + rl[1])); lancer(rl[2])
         ps = next((m for m in L if m[0] == "pesee"), None)
         if ps and nom31("pesee_" + ps[1]) not in F:               # v0.61 : on peut équilibrer les poids, sans toucher à ceux qui sont scellés
             P_ = [(int(m[3]), g[int(m[2])][int(m[1])], len(m) > 4) for m in L if m[0] == "poids"]; atteints = {0}
@@ -533,5 +546,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, chapitre 5 %s%s%s" % ("gtr", len(tot) - len(manque), len(tot), "terminé" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("fet_")}; manque = sorted(tot - c); fin = "ft_fini" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, %s%s%s" % ("fet", len(tot) - len(manque), len(tot), "Grand Bal" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("pqt_")}; manque = sorted(tot - c); fin = "pq_fini" in F and "soren_mort" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, %s%s%s" % ("pqt", len(tot) - len(manque), len(tot), "troisième jour" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

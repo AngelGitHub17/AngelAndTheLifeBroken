@@ -1,0 +1,35 @@
+# Chapitre 6 — La Passerelle : 1. La Passerelle
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Passerelle ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; cercle de pierres, jardin
+lieu: Paquebot des Nuages — La Passerelle
+theme paquebot
+teinte 95 92 100
+ambiance poussiere
+au_chargement pq_arrivee_ev
+entree promenade 14 1 bas
+sortie 13 0 pqt_promenade quai
+sortie 14 0 pqt_promenade quai
+entree fetes 13 14 haut
+panneau 17 9 pq_affiche
+examiner 9 13 pq_retour_ev
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~,~~~~~~~~~~
+~~~~~~~~,,rr,:,,,,afa,~~~~~~
+~~~~~~~,,rr,,:rr,,faf,a,~~~~
+~~~~~,,,,r~~~:,r,,~~,,,,,~~~
+~~~~~,,,r~~~W:,,r,~~~~W,,r~~
+~~~~,f,,,~,,,::r,,,,~~,,,,~~
+~~~~.f,,a~,,,,:r,,,af~~,fa,~
+~~~~,,,,,~~,,r:,,<,fa~~,af,~
+~~~~~..,,~~~~~:,,,,,,~~,,,,~
+~~~~~~,,.,f~~~:.,,,,~~~,,a~~
+~~~~~~~f,,,,,,:,,,S,~~a,,~~~
+~~~~~~~,,<,,,,:,f,,,,,,a~~~~
+~~~~~,,,,,,,,::,,,,,,A,~~~~~
+~~~~~~~a,a,,,,,,,,,a,~~~~~~~
+~~~~~~~~~~~,,,,,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

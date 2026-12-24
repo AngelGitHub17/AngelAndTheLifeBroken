@@ -1,0 +1,43 @@
+# Chapitre 6 — Les Cuisines : 8. Les Cuisines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: Les Cuisines ; 15 ; 17
+# sculptée (outils/sculpter.py) : croix ; étoile, éboulis
+lieu: Paquebot des Nuages — Les Cuisines
+theme paquebot
+teinte 100 100 92
+ambiance poussiere
+au_chargement pq_cuisines_ev
+entree hall 1 9 droite
+sortie 0 8 pqt_hall cuisines
+sortie 0 9 pqt_hall cuisines
+entree cale_1 15 1 bas
+sortie 14 0 pqt_cale_1 cuisines
+sortie 15 0 pqt_cale_1 cuisines
+si brasero_pqbr tuile 14 1 m
+si brasero_pqbr tuile 14 2 m
+si brasero_pqbr tuile 15 1 m
+si brasero_pqbr tuile 15 2 m
+brasero pqbr 14 6 pq_pqbr_ev pq_pqbr_fini
+pnj louche P_HOMME 18 8 gauche parler pq_louche
+panneau 10 8 pq_marmite
+rencontre 21 12 pq_valises
+
+== grille
+##############mm##############
+##################mm##########
+#######}mmnm######mm##########
+######mnmmmmmmmm###m##########
+######mmmrmmmmmmmnmm#mnmm}####
+#####mmmrmmnmmmmmmmmmmmmmmm###
+###lmm}mmmmmmm{mm}mmmmm}mmmmm#
+###mmmmmmmmmmmmmmmmmmmmmmm}mm#
+mmmmmmmmlmnmmlmmmmmmmmmmmnmmm#
+mmmmmmmmmmmmmmmrmmmmmmmmmmmnm#
+###mmmmmmmmmmmmmmmmmmm}mmmm}m#
+####nmmmmmWmmmmlmmmmmmmmmmnmm#
+#####}mmSmmmmmmmmrmrmmmmmmmm##
+######mmmmmmmmmmmmrmmmm#######
+######mlmmmmlmmmmmmm##########
+######mmmmmmmmmmnnmA##########
+##########mmmmmmmm#l##########
+##############################

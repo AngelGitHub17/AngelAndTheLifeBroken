@@ -1,0 +1,35 @@
+# Chapitre 6 — La Cabine des garçons : 5. La Cabine des garçons
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Cabine des garçons ; 12 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Paquebot des Nuages — La Cabine des garçons
+theme paquebot
+teinte 100 99 100
+ambiance poussiere
+au_chargement pq_cabine_ev
+entree coursive 12 14 haut
+sortie 11 15 pqt_coursive cabine
+sortie 12 15 pqt_coursive cabine
+entree jeux 12 1 bas
+sortie 11 0 pqt_jeux cabine
+sortie 12 0 pqt_jeux cabine
+panneau 8 4 pq_lit
+panneau 5 10 pq_sac
+
+== grille
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########
+#####VlmVmmmmmmVmlV#####
+#####mmmmmmmmmmmmmm#####
+#####mmmm::::::mmmm#####
+#####mmmm::::::mmmZ#####
+#####mmmm::::::mmmZ#####
+#####mmmm::::::mmmm#####
+#####rmmmmmmmmmmSmA#####
+#####rrmmmmmmmmmmmm#####
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########

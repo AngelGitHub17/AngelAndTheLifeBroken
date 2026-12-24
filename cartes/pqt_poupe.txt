@@ -1,0 +1,43 @@
+# Chapitre 6 — La Poupe : 27. La Poupe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Poupe ; 12 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Paquebot des Nuages — La Poupe
+theme paquebot
+teinte 100 100 100
+ambiance poussiere
+au_chargement pq_poupe_ev
+entree helice 12 10 haut
+pnj soren_t P_SOREN 11 13 bas parler pq_soren_tient
+si_pas soren_mort declencheur 6 1 pq_seuil_ev
+si_pas soren_mort declencheur 7 1 pq_seuil_ev
+si_pas soren_mort declencheur 8 1 pq_seuil_ev
+si_pas soren_mort declencheur 9 1 pq_seuil_ev
+si_pas soren_mort declencheur 10 1 pq_seuil_ev
+si_pas soren_mort declencheur 11 1 pq_seuil_ev
+si_pas soren_mort declencheur 12 1 pq_seuil_ev
+si_pas soren_mort declencheur 13 1 pq_seuil_ev
+si_pas soren_mort declencheur 14 1 pq_seuil_ev
+si_pas soren_mort declencheur 15 1 pq_seuil_ev
+si_pas soren_mort declencheur 16 1 pq_seuil_ev
+si_pas soren_mort declencheur 17 1 pq_seuil_ev
+
+== grille
+~~~~~######ZZ######~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,r,,,::,,,a,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,I,,,::,,,I,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,,,,~~~~~~
+~~~~~~,,.,,::,,,,,~~~~~~
+~~~~~~,,,,,::,,r,,~~~~~~
+~~~~vv,,,,,,,,,,,,vv~~~~
+~~~~vvvvvvvvvvvvvvvv~~~~
+~~~~vvvvvvvvvvvvvvvv~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~

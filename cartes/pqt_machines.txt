@@ -1,0 +1,37 @@
+# Chapitre 6 — La Salle des machines : 11. La Salle des machines
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_pqt.py.
+# piece: La Salle des machines ; 15 ; 19
+# sculptée (outils/sculpter.py) : peigne ; trois bassins, bassin
+lieu: Paquebot des Nuages — La Salle des machines
+theme paquebot
+teinte 100 100 99
+ambiance poussiere
+au_chargement pq_machines_ev
+entree buanderie 15 18 haut
+sortie 14 19 pqt_buanderie machines
+sortie 15 19 pqt_buanderie machines
+si_pas pq_clef rencontre 14 8 pq_chaudiere pq_apres_chaudiere
+pnj bielle P_HABITANTE 20 12 gauche parler pq_bielle
+coffre pq_c_machines 8 13 pq_coffre Caramels au beurre salé
+
+== grille
+##############################
+#mmmm####mmmm####mmmm####mmmm#
+#mmmm###mmmmm#######m####mmmm#
+#mmmm###m*mmm############mmmm#
+#mmmm###mmmmA#############lAm#
+#mmm#mm##mmmmmm########m*mmmm#
+#mmm#*m##m*mm*m#####m##mmmmmm#
+#rm##mm##mmmmmmmmmmmmmmmmmmm##
+#mm#*mm##mAAmmmmmmmmmm*mmmmm*#
+#m##mmml#Ammrmmm*mmmmmmm###mm#
+#m#*m*mm#mmmmmmmmmmmmm##mmmmm#
+#m#mmmmmmmmm*mm###mmmm##m**mm#
+#m#*mmmmmmmmmm#####mmm##mmmmA#
+#m##*m*mcmmm*mmmm#mmmmmmmmmmr#
+#mm##mmmmmmmmmm*mmmmmm###mmmm#
+#mmmA#*mmmmmmmmmmmmmm#####mmm#
+#mmmm#mmmmmmrmmmm*mmmm###mmmm#
+#mmmmmmmm*mmmmmmmm#lmmmmmmmmm#
+#mmmmmmmmmmmmmmm##mmmmmmmmmmm#
+##############mm##############
