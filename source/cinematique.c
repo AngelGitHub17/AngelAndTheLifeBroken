@@ -54,7 +54,11 @@ bool cinematique_lancer(const char *nom)
     for (int i = 0; i < cinematiques_nb; i++) {
         if (strcmp(cinematiques[i].nom, nom))
             continue;
+#ifdef __3DS__
+        u8 *nouvelle = malloc(4);                     // (l'image en grand est lue par la 3DS)
+#else
         u8 *nouvelle = (u8 *)fichier_lire(cinematiques[i].fichier, NULL);
+#endif
         if (!nouvelle)
             return false;
         free(image);
@@ -202,6 +206,13 @@ static void dessiner_particules(u16 *ecr)
         int x = p->x >> 8, y = p->y >> 8;
         if (x < 1 || x > 254 || y < 1 || y > 190)
             continue;
+#ifdef __3DS__
+        {
+            int v = p->age < 12 ? p->age : p->vie - p->age < 20 ? (p->vie - p->age) * 12 / 20 : 12;
+            vue_particule(x * 400 / 256.0f, y * 1.25f, p->r * 8 * v / 12, p->g * 8 * v / 12, p->b * 8 * v / 12, cine->particules == PART_PLUIE);
+            continue;
+        }
+#endif
         // apparition et disparition en douceur
         int f = 8;
         if (p->age < 12) f = p->age * 8 / 12;
@@ -228,10 +239,20 @@ static int choc_x, choc_y;   // décalage de la secousse (en pixels)
 static void dessiner_image(void)
 {
     if (!cine) {             // carte de chapitre : dessinée une seule fois
-        if (temps <= 1)
+        if (temps <= 1) {
             dessiner_titre();
+#ifdef __3DS__
+            vue_cinematique(NULL);
+#endif
+        }
         return;
     }
+#ifdef __3DS__           // l'image est affichée en grand par la 3DS ; ici, seulement ce qui vole devant
+    vue_particule(-1, 0, 0, 0, 0, false);      // on recommence
+    surf_effacer(&ecran_haut, TRANSPARENT);
+    dessiner_particules(ecran_haut.pixels);
+    return;
+#endif
     // lueurs magiques (couleurs 224 à 255) : elles pulsent doucement
     u16 pal[256];
     memcpy(pal, cine->palette, 224 * 2);
@@ -287,6 +308,9 @@ void cinematique_maj(void)
         if (compteur >= FONDU) {
             sprites_tout_cacher();
             temps = 0;
+#ifdef __3DS__
+            vue_cinematique(cine ? cine->nom : NULL);
+#endif
             for (int i = 0; i < 30; i++) {          // l'image démarre déjà animée
                 maj_particules();
             }
@@ -308,6 +332,9 @@ void cinematique_maj(void)
             choc_x = choc_y = 0;
             phase = C_SORTIE_LUMIERE;
             compteur = 0;
+#ifdef __3DS__
+            vue_cinematique(NULL);
+#endif
             if (a_restaurer)
                 a_restaurer();
         }

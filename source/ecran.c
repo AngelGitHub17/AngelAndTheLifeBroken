@@ -4,6 +4,7 @@
 #include "gen/police.h"
 #include "ui.h"
 
+#ifndef __3DS__          // (version 3DS : voir 3ds/source/systeme3ds.c)
 Surface ecran_haut;
 Surface ecran_bas;
 
@@ -31,6 +32,8 @@ void ecran_init(void)
     surf_effacer(&ecran_haut, TRANSPARENT);
     surf_effacer(&ecran_bas, COUL(0, 0, 0));
 }
+
+#endif
 
 void surf_effacer(Surface *s, u16 coul)
 {

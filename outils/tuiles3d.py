@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Version 3DS : donne du volume aux tuiles de la version DS.
+
+Chaque tuile 16x16 de graphismes/decors.png est classée d'après son nom : sol, eau (plus basse), mur (élevé), dessus de mur,
+objet à redresser, bloc... Pour un objet, on retire le sol sur lequel il est dessiné (outils/decors.py part toujours d'une copie du sol) :
+ce qui reste est l'objet, sur fond transparent. Les tuiles sont doublées (32x32) avec Scale2x, qui garde les traits nets.
+Écrit 3ds/romfs/tuiles.bin et 3ds/source/gen/tuiles3d.[ch].
+"""
+import os
+import re
+import sys
+
+import numpy as np
+from PIL import Image
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CL = ["SOL", "BAS", "BORD", "MUR", "DESSUS", "OBJET", "BLOC", "PLAT", "HAUT", "PORTE", "MEUBLE", "RIEN"]
+SOL = r"SOL|DALLES?|CHEMIN|HERBE|HERBES|PAVE|SABLE|TAPIS|PARQUET|MARBRE|PLANCHER|PLANCHES|CARRELAGE|GRAVIER|NEIGE|GLACE|MOUSSE|TERRE|ARENE|PONT|PASSERELLE|PASSAGE|R[VCM]_[HB][GD]|MARQUE|PLAQUE$|RUNE|INTER|RAIL|ZONE|FLEURS?$|FISSURE|OMBRE$|VENT|COURANT|VIOLET|BLANC$|CELLULE|PISTE|ALLEE|PAS_[EA]|PAS|CROIX|ESCALIER|TUYAU_SOL|PLEIN|SOMBRE|LUMIERE|NOIR$|REGARD|PETALES|CONFETTIS|CAILLOUX|ECLATS|MOUVANT|RAYON|LASER|ARC_|FELURE|DUNE|DAMIER$|FEUILLES|PRE$|CANAL_|PASSE$|PONTON$|TRAITS_|BULLES|TOILE|TOLE|LUCIOLES|ETINCELLES|CIBLE|FROID|LIGNE|LEV_|MUET|PAGES|OS$|FRESQUE|TRACES|TETE|BARQUE_OK|CABLES|ASSISE|MARAIS|FOSSE_|NID|ALLUMEE|ETEINTE|MIROIR_SOL|SOL_"
+BAS = r"VIDE|EAU|MER|NUAGES?$|CIEL|LAVE|COULEE|ABIME|RAVIN|BRUME|FOSSE|CANAL|CASCADE|SOURCE_VIVE|PONTON_BAS|BARQUE_SEC|FALAISE_BAS|NENUPHAR"
+MUR = r"MUR(?!_DESSUS)|FACE|BOIS$|BOIS_FENETRE|FENETRE|CRENEAU|HUBLOT|PORTILLON|TRAITS|TABLEAU_PEINT|CHEMINEE|HERSE|BRECHE|FRAGMENT_MUR|MAISON_FEN"
+PORTE = r"PORTE(?!_)|PORTE_|PORTES|PORTAIL"
+BLOC = r"CAISSE|CAISSES|BLOC|CASIERS|MALLE|COFFRE|ENCLUME|BAC$|CARTON|GLACON|BALLOT|DE_JEU|SUCRE"
+MEUBLE = r"ETAGERE|ARMOIRE|LIVRES|VITRINE|BUFFET|REGISTRES|DOSSIERS|RATELIER|FOYER|FOUR$|FOURNEAU|COIFFEUSE|PORTANT|ORGUE|MACHINE|CONSOLE|FIOLES|PILE$|ETABLI|COMPTOIR|CHAUDIERE|PAILLASSE|DECOR$|HORLOGE|PENDULE"
+PLAT = r"LIT|COUCHETTE|BAIGNOIRE|FONTAINE|COUSSIN|NAPPE|LIT_SOIN|PUITS_|DIVAN_|BASSIN|HAMAC|TISSU|POIDS"
+
+
+# les noms trompeurs (vérifiés sur toutes les cartes : on marche dessus, ou au contraire c'est de l'eau)
+FORCE = {**{x: "SOL" for x in "G_BOIS_1 G_BOIS_2 I_TEMPLE Y_GRILLE G_TISSU H_GRILLE L_VASE F_LAVE_FIGEE S_EAU_GRISE C_NENUPHAR BB_BRUME_1 BB_BRUME_2 C_BRUME".split()}, "C_MARAIS": "BAS", "RO_TAPISSERIE_M": "OBJET"}
+
+
+def classe(nom):
+    if nom in FORCE: return FORCE[nom], re.sub(r"^[A-Z]{1,2}_", "", nom)
+    m = re.match(r"^([A-Z][A-Z0-9]{0,2})_(.+)$", nom)
+    r = m[2] if m and not re.match(r"^(SOL|MUR|LIT|PONT|PAS|LEV|ARC|POIDS|BAC|OS|DE)_", nom) else nom
+    r = re.sub(r"_(M|N|\d+)$", "", r); r = re.sub(r"_(M|N|\d+)$", "", r)
+    if r in ("VIDE",) and nom == "VIDE": return "RIEN", r
+    if re.match(r"MUR_DESSUS$|DESSUS$|TOIT", r): return "DESSUS", r
+    if re.match(r"(BORD|FALAISE)", r): return "BORD", r
+    if re.match(r"(%s)" % BAS, r) and not re.match(r"CIEL_CARTE|VIDE_", r): return "BAS", r
+    if re.search(r"_HAUT$|^HAUT$|MOULIN_H|MOULIN_T_H|_GH$|_DH$", r): return "HAUT", r
+    if re.match(r"(%s)" % PORTE, r): return "PORTE", r
+    if re.match(r"(%s)" % MUR, r): return "MUR", r
+    if re.match(r"(%s)" % BLOC, r): return "BLOC", r
+    if re.match(r"(%s)" % MEUBLE, r): return "MEUBLE", r
+    if re.match(r"(%s)(_|$)" % PLAT, r): return "PLAT", r
+    if re.match(r"(%s)" % SOL, r): return "SOL", r
+    return "OBJET", r
+
+
+LUEUR = r"TORCHE|LANTERNE|LAMPE|FANAL|LAMPION|BRASERO|FEU$|FOYER|FOUR|CRISTAL|BOUGIE|VEILLEUSE|LAMPADAIRE|REVERBERE|CHANDELIER|TORCHERE|FOURNEAU|FORGE|CHEMINEE|LAVE|LUCIOLES|CREUSET|MUR_TORCHE|MUR_LANTERNE|MUR_APPLIQUE|PORTAIL_ACTIF|ORBE|TESLA|ON$|ALLUME|GRANDE_LAMPE|COULEE|ETOILE_TOMBEE|MEDUSE"
+
+
+def scale2x(a):
+    """a : (h, w, 4) ; EPX."""
+    h, w = a.shape[:2]; p = np.pad(a, ((1, 1), (1, 1), (0, 0)), "edge"); C = p[1:-1, 1:-1]; A, B, L, D = p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2], p[2:, 1:-1]
+    e = lambda x, y: (x == y).all(-1)                                              # noqa: E731
+    o = np.zeros((h * 2, w * 2, 4), a.dtype)
+    for (j, i), c, s in (((0, 0), e(L, A) & ~e(L, D) & ~e(A, B), A), ((0, 1), e(A, B) & ~e(A, L) & ~e(B, D), B), ((1, 0), e(D, L) & ~e(D, B) & ~e(L, A), L), ((1, 1), e(B, D) & ~e(B, A) & ~e(D, L), D)):
+        o[j::2, i::2] = np.where(c[..., None], s, C)
+    return o
+
+
+def morton(n):
+    r = [0] * 64
+    for y in range(8):
+        for x in range(8): r[sum(((x >> b & 1) << (2 * b)) | ((y >> b & 1) << (2 * b + 1)) for b in range(3))] = y * n + x
+    return r
+
+
+def main():
+    noms = [l.strip()[2:] for l in open(R + "/graphismes/decors.txt") if l.strip()]
+    im = np.array(Image.open(R + "/graphismes/decors.png").convert("RGB")); T = [im[:, 16 * i:16 * i + 16] for i in range(len(noms))]
+    # l'ordre de la version 3DS : les tuiles communes, puis chaque banque à la suite (comme les numéros du jeu : 155 + rang dans la banque)
+    B = [l.split() for l in open(R + "/graphismes/decors_banques.txt") if l.strip()]; de = {x[2:] for l in B for x in l[1:]}
+    ordre_ = [i for i, x in enumerate(noms) if x not in de]; communes = len(ordre_); ou = {x: i for i, x in enumerate(noms)}; debuts = []
+    for l in B: debuts.append(len(ordre_)); ordre_ += [ou[x[2:]] for x in l[1:]]
+    noms = [noms[i] for i in ordre_]; T = [T[i] for i in ordre_]
+    n = len(noms); C = [classe(x) for x in noms]; pre = [(re.match(r"^([A-Z][A-Z0-9]{0,2})_", x) or [None, ""])[1] for x in noms]
+    vrai = {p for p in pre if sum(q == p for q in pre) >= 6}; pre = [p if p in vrai else "" for p in pre]
+    sols = [i for i in range(n) if C[i][0] == "SOL" and re.match(r"SOL|DALLE|HERBE|PAVE|PARQUET|MARBRE|SABLE|CARRELAGE|NEIGE|TERRE|PLANCHER|GRAVIER|MOUSSE|GLACE|PRE|CHEMIN|EAU|TOLE", C[i][1])]
+    bas = [i for i in range(n) if C[i][0] == "BAS"]; tops = {pre[i]: i for i in reversed(range(n)) if C[i][0] == "DESSUS"}
+    out, info = [], []
+    for i in range(n):
+        c, r = C[i]; t = T[i]; a = np.dstack([t, np.full((16, 16), 255, np.uint8)]).copy(); comp = -1
+        if c in ("OBJET", "HAUT", "PORTE", "BLOC", "MEUBLE", "PLAT", "BORD", "MUR", "DESSUS"):
+            cand = [k for k in (sols + bas) if pre[k] in (pre[i], "") and k != i]; best = (0, -1)
+            for k in cand:
+                e = (T[k] == t).all(-1); s = int(e.sum()) + (3 if pre[k] == pre[i] else 0)
+                if s > best[0]: best = (s, k)
+            if c in ("OBJET", "HAUT", "PLAT", "BLOC", "MEUBLE", "PORTE") and best[0] >= 26:
+                comp = best[1]; e = (T[comp] == t).all(-1)
+                # le sol : ce qui touche le bord de la tuile par le sol, plus les trous à l'intérieur
+                a[e] = (0, 0, 0, 0)
+                for q in range(4):                     # les restes du bord de la dalle : un trait d'un pixel qui ne touche rien
+                    v = np.rot90(a, q); v[(v[:, 0, 3] > 0) & (v[:, 1, 3] == 0), 0] = 0
+            elif best[1] >= 0: comp = best[1]
+            if c == "OBJET" and (a[..., 3] == 0).sum() < 26: c = "MEUBLE"
+        if c in ("MUR", "DESSUS"): comp = tops.get(pre[i], tops.get("", -1)) if c == "MUR" else i
+        if c == "BORD": comp = next((k for k in bas if pre[k] == pre[i]), next((k for k in bas if pre[k] == ""), -1))
+        big = scale2x(a); info.append((c, comp, r)); out.append(big)
+    # sommet des objets : première ligne pleine (pour ne pas flotter) et couleur de lueur
+    ordre = morton(32); data = bytearray(); lignes = []
+    for i, b in enumerate(out):
+        v = ((b[..., 0].astype(np.uint16) >> 3) << 11) | ((b[..., 1].astype(np.uint16) >> 3) << 6) | ((b[..., 2].astype(np.uint16) >> 3) << 1) | (b[..., 3] > 127)
+        for by in range(4):
+            for bx in range(4): data += v[by * 8:by * 8 + 8, bx * 8:bx * 8 + 8].reshape(-1)[morton(8)].astype("<u2").tobytes()
+        c, comp, r = info[i]; al = b[..., 3] > 0; pied = int(np.nonzero(al.any(1))[0].max()) + 1 if al.any() else 32
+        px = b[al][:, :3].astype(int) if al.any() else np.zeros((1, 3), int); moy = px.mean(0).astype(int); lum = 0
+        if re.search(LUEUR, r) and not re.search(r"ETEINTE|OFF", r):
+            q = px[px.sum(1).argsort()[-max(8, len(px) // 12):]].mean(0); lum = (int(q[0]) >> 3) | (int(q[1]) >> 3) << 5 | (int(q[2]) >> 3) << 10 | 0x8000
+        lignes.append("{%d,%d,%d,0x%04X,{%d,%d,%d}}" % (CL.index(c), comp, pied, lum, *moy))
+    os.makedirs(R + "/3ds/romfs", exist_ok=True); os.makedirs(R + "/3ds/source/gen", exist_ok=True)
+    open(R + "/3ds/romfs/tuiles.bin", "wb").write(data)
+    open(R + "/3ds/source/gen/tuiles3d.h", "w").write("// Généré par outils/tuiles3d.py — ne pas modifier\n#pragma once\nenum { " + ", ".join("V_" + c for c in CL) + " };\ntypedef struct { unsigned char classe; short sous; unsigned char pied; unsigned short lueur; unsigned char moy[3]; } Tuile3D;\n#define TUILES3D_NB %d\nextern const Tuile3D tuiles3d[TUILES3D_NB];\n#define TUILES3D_COMMUNES %d\nextern const unsigned short banque_debut[%d];   // première tuile de chaque banque\n" % (n, communes, len(debuts)))
+    open(R + "/3ds/source/gen/tuiles3d.c", "w").write('#include "tuiles3d.h"\nconst Tuile3D tuiles3d[TUILES3D_NB] = {\n' + ",\n".join(lignes) + "\n};\nconst unsigned short banque_debut[] = { %s };\n" % ", ".join(map(str, debuts)))
+    import collections
+    print("tuiles 3D :", n, dict(collections.Counter(c for c, _, _ in info)))
+    if "planche" in sys.argv:
+        q = sys.argv[sys.argv.index("planche") + 1]; L = [i for i in range(n) if info[i][0] == q]; W = 30; P = Image.new("RGB", (W * 34, (len(L) + W - 1) // W * 34), (255, 0, 255))
+        for k, i in enumerate(L): m = Image.fromarray(out[i]); P.paste(m, (k % W * 34 + 1, k // W * 34 + 1), m)
+        P.save("/tmp/r.png"); print(" ".join(sorted({info[i][2] for i in L})))
+
+
+if __name__ == "__main__": main()

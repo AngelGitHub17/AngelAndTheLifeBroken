@@ -1,0 +1,29 @@
+; Le sommet d'une case : position, texture, couleur. « coupe » : les murs s'abaissent devant le joueur.
+.fvec projection[4]
+.fvec coupe            ; x : rangée du joueur, y : hauteur basse, z : pente, w : 1
+.constf un(0.0, 1.0, 0.5, 0.00392157)
+.out pos position
+.out tex texcoord0
+.out col color
+.alias ipos v0         ; x, y, z, rangée du mur + 1 (0 : ce n'est pas un mur)
+.alias itex v1
+.alias icol v2
+.proc main
+    mov r0, ipos
+    ; f = borne((joueur - rangee) * pente + 0.5, bas, 1)
+    add r1.x, coupe.xxxx, -ipos.wwww
+    mul r1.x, coupe.zzzz, r1.xxxx
+    max r1.x, coupe.yyyy, r1.xxxx
+    min r1.x, un.yyyy, r1.xxxx
+    sge r2.x, un.xxxx, ipos.wwww       ; 1 si ce n'est pas un mur
+    max r1.x, r2.xxxx, r1.xxxx
+    mul r0.y, r1.xxxx, r0.yyyy
+    mov r0.w, un.yyyy
+    dp4 pos.x, projection[0], r0
+    dp4 pos.y, projection[1], r0
+    dp4 pos.z, projection[2], r0
+    dp4 pos.w, projection[3], r0
+    mov tex, itex
+    mul col, un.wwww, icol
+    end
+.end

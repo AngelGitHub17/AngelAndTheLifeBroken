@@ -2824,6 +2824,14 @@ static void mettre_a_jour_camera(void)
         sy = (secousse % 6 < 3) ? 1 : -1;
     }
     camera(cam_x + sx, cam_y + sy);
+#ifdef __3DS__
+    vue_joueur(joueur.px, joueur.py);         // les murs s'abaissent devant lui
+    switch (carte.theme) {                    // dehors, le ciel suit la lumière ; sous la mer, sous la terre ou dans l'espace, il n'y en a pas
+    case THEME_ABYSSES: case THEME_MINE: case THEME_GEOLE: case THEME_LABO: case THEME_ROUAGES: case THEME_ETOILES: case THEME_AMES: case THEME_FORGE: case THEME_CIEL: case THEME_CHATEAU: vue_ciel(0); break;
+    case THEME_BLANCHE: case THEME_SEUIL: vue_ciel(2); break;
+    default: vue_ciel(carte.exterieur ? 1 : 0);
+    }
+#endif
 }
 
 // ---------------------------------------------------------------------------
@@ -5803,6 +5811,13 @@ static bool yeux_reperer(void)
     return true;
 }
 
+void exploration_eclaircir(void)               // on arrive : retour de la lumière (v0.70 : même si un dialogue s'ouvre aussitôt)
+{
+    if (fondu_entree <= 0 || cinematique_active()) return;
+    fondu_entree--;
+    setBrightness(1, -(fondu_entree * 16 / FONDU_LIEU));
+}
+
 ResultatExplo exploration_maj(void)
 {
     anim++;
@@ -5825,10 +5840,7 @@ ResultatExplo exploration_maj(void)
             dessiner_sprites();
         return EXPLO_RIEN;
     }
-    if (fondu_entree > 0 && !cinematique_active()) {   // on arrive : retour de la lumière
-        fondu_entree--;
-        setBrightness(1, -(fondu_entree * 16 / FONDU_LIEU));
-    }
+    exploration_eclaircir();
     bool cine = cinematique_active();
     if (banniere > 0 && --banniere == 0 && !cine)
         surf_rect(&ecran_haut, 0, 150, ECRAN_L, 36, TRANSPARENT);

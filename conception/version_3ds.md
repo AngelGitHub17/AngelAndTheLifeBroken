@@ -1,0 +1,45 @@
+# La version 3DS (v0.70)
+
+Le même jeu, avec la même histoire, les mêmes cartes, les mêmes énigmes et la même sauvegarde que sur DS.
+Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, avec le relief de la console.
+
+**PROPOSITION de Claude** : tous les choix de cette page (caméra, hauteurs, lumières, ciel) sont à valider par DidiKaria.
+
+## Installer
+
+1. Copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD.
+2. Le lancer depuis le Homebrew Launcher.
+3. Pour avoir le son, il faut une fois pour toutes extraire le micrologiciel sonore de la console : menu Rosalina
+   (L + bas + SELECT), « Miscellaneous options », « Dump DSP firmware ». Sans lui, le jeu marche mais reste muet,
+   et l'écran titre l'indique.
+4. Pour continuer une partie commencée sur DS : copier `angel_life_broken.sav` dans `3ds/AngelAndTheLifeBroken/`
+   sur la carte SD. Le format est le même dans les deux sens.
+
+## Commandes en plus
+
+- **R et L**, en exploration : changer la vue (normale, de près, de haut).
+- Le **pad circulaire** déplace le héros, comme la croix.
+- Le **curseur 3D** règle le relief. Le héros est à la profondeur de l'écran, le fond recule et l'avant ressort.
+
+## Comment ça marche
+
+- Le code du jeu (`source/`) est compilé sans changement. Le dossier `3ds/` remplace seulement ce qui touche à la console :
+  affichage, fichiers, sauvegarde, son, boutons et micro.
+- `outils/tuiles3d.py` classe les 2301 tuiles d'après leur nom : sol, eau, mur, objet à redresser, caisse, meuble...
+  Il retire le sol dessiné sous les objets et double leur taille.
+- `3ds/source/rendu.c` fabrique le décor à partir de la carte : les murs montent, l'eau descend et ondule, les objets et
+  les personnages se tiennent debout avec leur ombre, et les lampes éclairent.
+- Un mur qui cacherait un passage reste bas, et ceux qui sont devant le héros s'abaissent.
+- Dehors, le ciel suit la lumière du lieu, donc l'heure réelle.
+- `outils/cine3ds.py` recalcule les cinématiques en 400x240. Les plus anciennes, plus étroites, ont des bords flous.
+- Les combats utilisent une caméra basse. Les barres de vie et les cercles de parade restent alignés avec les personnages.
+
+## Compiler
+
+    python3 outils/romfs3ds.py      # après avoir compilé la version DS, qui prépare nitrofs/
+    make -C 3ds                     # avec devkitARM (image Docker devkitpro/devkitarm)
+
+## Vérifié et pas vérifié
+
+Vérifié dans l'émulateur Azahar : exploration, combats, dialogues, cinématiques, sauvegarde, son, relief.
+Pas vérifié : la fluidité, le relief et le micro sur une vraie console.

@@ -12,6 +12,7 @@ typedef enum {
 
 // Nouvelle partie : vide le groupe et les drapeaux, puis charge la carte.
 void exploration_nouvelle_partie(const char *carte, const char *entree);
+void exploration_eclaircir(void);
 void exploration_reprendre(void);  // redessine après un dialogue ou un combat
 ResultatExplo exploration_maj(void);
 void exploration_fin_dialogue(int etiquette);

@@ -19,6 +19,10 @@ void bloc_poser(int bx, int by, int bloc);
 void carte_tout_remplir(int bloc);
 // Position de la caméra (défilement de la carte), en pixels
 void camera(int x, int y);
+#ifdef __3DS__
+void vue_ciel(int ciel);                  // version 3DS : 0, rien ; 1, le ciel ; 2, tout blanc
+void vue_joueur(int px, int py);
+#endif
 void carte_remplir(int bloc);
 void carte_remplir_damier(int bloc_a, int bloc_b);
 

@@ -64,9 +64,15 @@ static void dessiner_menu_titre(void)
     bouton_dessiner(s, &b_test, false);
     ui_panneau(s, 8, 154, 240, 32, PANNEAU_SOMBRE);
     char buf[64];
+#ifdef __3DS__
+    extern bool son_dsp_absent;
+    if (son_dsp_absent) snprintf(buf, sizeof(buf), "Pas de son : voir le LISEZMOI (DSP)");
+    else snprintf(buf, sizeof(buf), "Version 3DS · L et R : changer la vue");
+#else
     snprintf(buf, sizeof(buf), "Mode %s · %s · fichiers %s", console_infos.mode_dsi ? "DSi" : "DS",
              sauvegarde_disponible() ? "SD prête" : "pas de SD",
              console_fichiers_ok ? "OK" : "illisibles");
+#endif
     texte_centre(s, 128, 162, buf, UI_TEXTE_DOUX, ui_couleur_panneau(PANNEAU_SOMBRE), 1);
 }
 
@@ -268,6 +274,7 @@ int main(int argc, char **argv)
         }
 
         if (dialogue_actif()) {
+            exploration_eclaircir();
             int etq = dialogue_maj();
             if (etq >= 0)
                 fin_dialogue(etq);
