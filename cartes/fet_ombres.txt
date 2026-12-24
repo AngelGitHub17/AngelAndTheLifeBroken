@@ -1,0 +1,41 @@
+# Chapitre 6 — La Fête des Ombres : 19. La Fête des Ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête des Ombres ; 14 ; 17
+# sculptée (outils/sculpter.py) : rotonde ; bosquet, étoile
+lieu: Pays des Mille Fêtes — La Fête des Ombres
+theme fete
+teinte 100 99 93
+ambiance poussiere
+au_chargement ft_ombres_ev
+entree piste_2 14 16 haut
+sortie 13 17 fet_piste_2 ombres
+sortie 14 17 fet_piste_2 ombres
+entree stands 14 1 bas
+sortie 13 0 fet_stands ombres
+sortie 14 0 fet_stands ombres
+si ombre_ftom tuile 13 1 m
+si ombre_ftom tuile 13 2 m
+si ombre_ftom tuile 14 1 m
+si ombre_ftom tuile 14 2 m
+ombre ftom 13 6 ft_ftom_ev ft_ftom_fini
+rencontre 20 11 ft_ballons
+
+== grille
+#############mm#############
+############################
+##########mmm##mm###########
+##########mvmmmmmmmm########
+#######mmmmmmmmmmmmW########
+######lmmmvmmmmmmmmvm#######
+####mmmmmmmmmvmmmmmmvmm#####
+####mvmmmmmmmmmvmAmmmmmm####
+#mmlmmmmGmmWmlmmmmAmAmmmmmm#
+#mmmmmvmmmWmmmmmmAmAmAmvmml#
+####mmmmvWmmmvWvmmammmmmm###
+#####lmmmmmmmmmmmAmmmmm#####
+#####mmmmmmmmmmmammmmm######
+######mvmWWmmmmmmmmAm#######
+######mmWmmmmmmmmmmm########
+#######mmmmvmmmmmmvm########
+#############mm#############
+#############mm#############

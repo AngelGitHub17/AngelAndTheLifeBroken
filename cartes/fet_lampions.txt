@@ -1,0 +1,42 @@
+# Chapitre 6 — La Rue des Lampions : 8. La Rue des Lampions
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Rue des Lampions ; 13 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Pays des Mille Fêtes — La Rue des Lampions
+theme fete
+teinte 100 100 93
+ambiance poussiere
+au_chargement ft_lampions_ev
+entree place 1 10 droite
+sortie 0 9 fet_place lampions
+sortie 0 10 fet_place lampions
+entree pont_rubans 13 1 bas
+sortie 12 0 fet_pont_rubans lampions
+sortie 13 0 fet_pont_rubans lampions
+si lampes_ft1 tuile 12 1 m
+si lampes_ft1 tuile 12 2 m
+si lampes_ft1 tuile 13 1 m
+si lampes_ft1 tuile 13 2 m
+lampes ft1 ft_soeurs_ev
+
+== grille
+############mm############
+############mm############
+#####mmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummummommummmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+mmmmmmmmmmmmmmmmmmmmmmmm##
+mmmmmmmmommummommommmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmommummommummmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmm#####
+##########################
+##########################

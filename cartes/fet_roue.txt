@@ -1,0 +1,41 @@
+# Chapitre 6 — La Grande Roue : 16. La Grande Roue
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Grande Roue ; 14 ; 19
+# sculptée (outils/sculpter.py) : place ; damier, champ
+lieu: Pays des Mille Fêtes — La Grande Roue
+theme fete
+teinte 96 100 100
+ambiance poussiere
+au_chargement ft_roue_ev
+entree manege 14 18 haut
+sortie 13 19 fet_manege roue
+sortie 14 19 fet_manege roue
+entree anniversaires 14 1 bas
+sortie 13 0 fet_anniversaires roue
+sortie 14 0 fet_anniversaires roue
+pnj tourniquet P_HOMME 11 8 droite parler ft_forain
+pnj angel_r P_ANGEL_DEMON 17 9 gauche parler ft_angel_roue
+coffre ft_c_roue 21 14 ft_coffre Dragées de fête
+rencontre 7 14 ft_lampions
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~,,:::~~~~~~~~~~~~
+~~~~~~~~~,,,:::,,,~~~,~~~~~~
+~~~~..f....f::,,,m,m,m,,~~~~
+~~~~..ff....::m,m,m,m,m,,~~~
+~~~~ffff.f.f::,m,m,m,m,,,a~~
+~~~.f..ff...::m,m,m,m,m,~~~~
+~~~.f....f,,::,m,m,m,m,,~~~~
+~~~,,,,,,,,,::m,,,,,m,m,~~~~
+~~~~,.r,a,,,::,m,,,m,m,,aA~~
+~~~~.r,,,,,,::,,,,,,,,,,,,~~
+~~~~,,,,,,,,::,,,,,.,,..,,~~
+~~~r,,A,A,,,::,,,,,,f,.,~~~~
+~~~,,,,,,,,,:::,,,,,,,,,~~~~
+~~~,,a,,,,,,,::,,,,,,c,,~~~~
+~~~~a,,,,,,,,:::,,,,,,,,.~~~
+~~~~,,,,.,,a,,::,,,,aa,,~~~~
+~~~~~~r,,,,,,==~~~,A,~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

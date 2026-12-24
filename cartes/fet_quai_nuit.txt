@@ -1,0 +1,34 @@
+# Chapitre 6 — L'Embarcadère du ciel : 30. L'Embarcadère du ciel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: L'Embarcadère du ciel ; 14 ; 17
+# sculptée (outils/sculpter.py) : sablier ; couronne, jardin
+lieu: Pays des Mille Fêtes — L'Embarcadère du ciel
+theme fete
+teinte 100 100 100
+ambiance poussiere
+au_chargement ft_quai_nuit_ev
+entree parade 14 16 haut
+sortie 13 17 fet_parade quai_nuit
+sortie 14 17 fet_parade quai_nuit
+panneau 17 8 ft_liste
+examiner 13 5 ft_porte_suivante_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,~~~~~~~~~~~~~~~~~~~~,A~~
+~~a,,~~~~~~~~~~~~~~~~~aa,,~~
+~~,,,,,,~~~~,,,~~~~~,,,,,,~~
+~~,.,,,,,a~~,I,~~~afa,,,af~~
+~~,,,,,,,,,,,,,f,,faf,,,fa~~
+~~,..,.,,,,,,A,.,,,,,,,,,,~~
+~~,,..f,,,,,,A,,:<,,a,n,,,~~
+~~,,,,,,,n,,,A,.:,,,,,,,,,~~
+~~r,,A,,,,,,,A,.:,faf,,,fa~~
+~~,,,A,,,S,,,A,f:,afa,,,af~~
+~~,,,,AA,,,AA,:::,,,,,,,,,~~
+~~aa,,,,AAA,,,:~~~~~,rr,,a~~
+~~,,,,~~~~~,,,:~~~~~~~~.,,~~
+~~,~~~~~~~~,,==~~~~~~~~~~,~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

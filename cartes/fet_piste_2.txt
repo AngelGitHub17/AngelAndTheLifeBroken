@@ -1,0 +1,40 @@
+# Chapitre 6 — La Piste des Reflets : 18. La Piste des Reflets
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Piste des Reflets ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Pays des Mille Fêtes — La Piste des Reflets
+theme fete
+teinte 98 100 100
+ambiance poussiere
+au_chargement ft_piste_2_ev
+entree anniversaires 14 16 haut
+sortie 13 17 fet_anniversaires piste_2
+sortie 14 17 fet_anniversaires piste_2
+entree ombres 14 1 bas
+sortie 13 0 fet_ombres piste_2
+sortie 14 0 fet_ombres piste_2
+si danse_ft2 tuile 13 1 =
+si danse_ft2 tuile 13 2 =
+si danse_ft2 tuile 14 1 =
+si danse_ft2 tuile 14 2 =
+danse ft2 ft_danse2_ev 3 5
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~::~~~~~~~~~~~~~
+~~~~~~~~~~~~~::~~~~~~~~~~~~~
+~~~~~,,,,,,,,,,,,,,,,,,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,mlmmmmmmmmmmmmlm,~~~~~
+~~~~~,mmmmmmm1mmmmmmmm,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,mWm4mmm+mmm2mmWm,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,mmmmmmm3mmmmmmmm,~~~~~
+~~~~~,mlmmmmmmmmmmmmlm,~~~~~
+~~~~~,mmmmmmmmmmmmmmmm,~~~~~
+~~~~~,,,,,,,,,,,,,,,,,,~~~~~
+~~~~~~~~~~~~~::~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

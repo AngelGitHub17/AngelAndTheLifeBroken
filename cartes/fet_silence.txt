@@ -1,0 +1,39 @@
+# Chapitre 6 — La Fête du Silence : 12. La Fête du Silence
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête du Silence ; 15 ; 19
+# sculptée (outils/sculpter.py) : diagonale ; éboulis, bosquet
+lieu: Pays des Mille Fêtes — La Fête du Silence
+theme fete
+teinte 100 97 100
+ambiance poussiere
+au_chargement ft_silence_ev
+entree perdues 15 18 haut
+sortie 14 19 fet_perdues silence
+sortie 15 19 fet_perdues silence
+entree trou 15 1 bas
+sortie 14 0 fet_trou silence
+sortie 15 0 fet_trou silence
+pnj chut P_HABITANT 17 7 gauche parler ft_chut
+pnj noam_s P_NOAM 11 9 bas parler ft_noam_chut
+
+== grille
+##############,,##############
+#,,,,,,,,###,,,:##########,,.#
+#,,f,,r,,a##,,,:,.######,A,,,#
+#,,,,r,,,,,###::,#####,,.,,f##
+#,,,,,,,r,,###:,.####,,,,,,###
+#,ff,,,r,r,,.f:f,##,,.,,,#####
+##,,,,,,,,r,,,:,,,,,,,,,######
+#####,,,,,,r,r:,,,,,,,########
+#######,..,,,r:,,,,,,r########
+#########,,,,,:.,,,,r,########
+##########,,,,:,rr,,,,,#######
+##########,,,,:,,,,,,,,,######
+########,,,,,,::,,,.,,,,a#####
+######,a,,,,,,,:,,,,S,,,,,####
+#####,,,,,,###,:,,.,,,,,A,A,##
+###,a,,,,#####.:,,,.,,,A,a,,,#
+##.,A,,,#######:,,,f,,A,A,a,A#
+#aA.,,######,,,:###.,A,A,A,,a#
+#,a,##########,:####,,,,,,,,a#
+##############,,##############

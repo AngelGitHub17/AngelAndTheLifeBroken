@@ -247,7 +247,7 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "songe") ? THEME_SONGE
                  : !strcmp(m[1], "jadis") ? THEME_JADIS
                  : !strcmp(m[1], "lampes") ? THEME_LAMPES
-                 : !strcmp(m[1], "sansloi") ? THEME_SANSLOI : !strcmp(m[1], "tribunal") ? THEME_TRIBUNAL : !strcmp(m[1], "pesee") ? THEME_PESEE : THEME_PRISON;
+                 : !strcmp(m[1], "sansloi") ? THEME_SANSLOI : !strcmp(m[1], "fete") ? THEME_FETE : !strcmp(m[1], "tribunal") ? THEME_TRIBUNAL : !strcmp(m[1], "pesee") ? THEME_PESEE : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -275,6 +275,8 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
     } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
         copier(c->epoques_id, m[1], sizeof(c->epoques_id));
+    } else if (!strcmp(m[0], "danse") && n >= 5) {                                    // v0.62
+        copier(c->danse_id, m[1], sizeof(c->danse_id)); copier(c->danse_ev, m[2], sizeof(c->danse_ev)); c->danse_min = atoi(m[3]); c->danse_max = atoi(m[4]);
     } else if (!strcmp(m[0], "pesee") && n >= 3) {                                    // v0.61
         copier(c->pesee_id, m[1], sizeof(c->pesee_id)); copier(c->pesee_ev, m[2], sizeof(c->pesee_ev));
     } else if (!strcmp(m[0], "poids") && n >= 4 && c->nb_poids < 10) {

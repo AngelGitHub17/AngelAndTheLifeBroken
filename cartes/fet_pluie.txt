@@ -1,0 +1,40 @@
+# Chapitre 6 — La Fête de la Pluie : 14. La Fête de la Pluie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête de la Pluie ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; verger, étang
+lieu: Pays des Mille Fêtes — La Fête de la Pluie
+theme fete
+teinte 100 98 96
+ambiance poussiere
+au_chargement ft_pluie_ev
+entree place 15 18 haut
+sortie 14 19 fet_place pluie
+sortie 15 19 fet_place pluie
+entree manege 15 1 bas
+sortie 14 0 fet_manege pluie
+sortie 15 0 fet_manege pluie
+pnj goutte P_HOMME 13 7 bas parler ft_goutte
+panneau 18 9 ft_arrosoir
+rencontre 8 12 ft_mix
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~,,,,,~~~~~~~
+~~~~,aaa,~~~~~,:,,,,,,,,~~~~~~
+~~~aa,,,aa~~~~~:,,,,,,,,,~~~~~
+~~~,,~~~,,a~~~~:,,,,,,,,,~~~~~
+~~~,~~~~~,a~,,,:,,,,aaa,.~~~~~
+~~~~~~~~~~~~,,,:,r,r,.,a,~~~~~
+~~~,~~~~~~~a,,,:,,,,,,rA~~~~~~
+~~~~,~~~~~~::::::,a,,,,a~~~~~~
+~~~~,,,,~~~,,,,,::,,,,,,,~~~~~
+~~~,,,,,,,,,a,,,A::A,,A,,A,~~~
+~~,,,,,,,,,,,,,,,,:,,,,,,,,,~~
+~~,,,,,,,,,,,,,,A,:A,S,,,A,,~~
+~~,,,,,,,,,,,,,,,,:,,,,,,,,,~~
+~~a,,,,,,,,,~~~,A,:A,,A,,A,~~~
+~~~r,,r,,,r~~~~,,,:,,,,,,,,~~~
+~~~~~a,,,~~~,,,,,::,,,,,~~~~~~
+~~~~~~~~~~~~,,,:::~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

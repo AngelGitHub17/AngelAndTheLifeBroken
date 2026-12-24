@@ -1,8 +1,11 @@
-# Musiques et bruitages (v0.61)
+# Musiques et bruitages (v0.62)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 55 musiques
+## 58 musiques
+- **Le Pays des Mille Fêtes** (v0.62) : une fanfare en vacances.
+- **Le Grand Bal** (v0.62) : une valse, sous les lampions.
+- **Le Vide** (v0.62) : presque rien. Un air de fête, auquel il manque des notes.
 - **Le Grand Tribunal** (v0.61) : un choral, dans un bâtiment beaucoup plus vieux que tout le monde.
 - **L'audience** (v0.61) : une pendule, des pas sur du bois, et quelqu'un qui pose une question.
 - **Le Dévoreur** (v0.61) : le dernier combat ; le thème monte, et ne redescend plus.

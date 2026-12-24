@@ -1,0 +1,43 @@
+# Chapitre 6 — Dans le Calendrier : 22. Dans le Calendrier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Dans le Calendrier ; 15 ; 19
+# sculptée (outils/sculpter.py) : losange ; portique, bosquet
+lieu: Pays des Mille Fêtes — Dans le Calendrier
+theme fete
+teinte 96 98 100
+ambiance poussiere
+au_chargement ft_calendrier_in_ev
+entree feux 15 18 haut
+sortie 14 19 fet_feux calendrier
+sortie 15 19 fet_feux calendrier
+entree mois_vide 15 1 bas
+sortie 14 0 fet_mois_vide calendrier
+sortie 15 0 fet_mois_vide calendrier
+si ft_almanach tuile 14 1 m
+si ft_almanach tuile 14 2 m
+si ft_almanach tuile 15 1 m
+si ft_almanach tuile 15 2 m
+pnj almanach P_ANCIEN 14 7 bas evenement ft_almanach_ev
+panneau 19 8 ft_portes
+
+== grille
+##############mm##############
+#mmmmmmmmlmm######mm###rmmmmm#
+#mmmmmmlmmml######mmmZmmmmmmm#
+#lmm##########mmmZmmmmm###mmm#
+#mmm###mZZmmmmmmmmZmmm####mmm#
+#Amm###mmmmGmmmmmZmmmm####mmm#
+###m###mmmmmmmmmmmmZmmm###mmm#
+##Zmmmmmmmmmmmmmmmmmmmmmmmm###
+##mmmmmlmmmlmmmmmmmZmmmmmmZZ##
+##ZmmammmmmmmmmmmmmmmZmmmZmm##
+##mmmmAmmmmZmZmmmmmmmmmmmmmmm#
+#mmAmAmammmZmmmmmmmZmmmlmmmmm#
+#mammmAmmSmmmZmmmmmmmmmmmmmmm#
+#mmAmamAmmmmmmmmmZmmmmmlmZ#mm#
+#mAmmmammmmmmmmmmmZmmm##m##mm#
+#mmm###mmmmmmAmmmmmm######mmm#
+#mmm###mmm#Zmmmmmmmm######mmm#
+#mmmmmmmmA##mmmmmmmmmmmmmmmmm#
+#mmmmmmmrmmr##mmmmmmmZ#mmmmmm#
+##############mm##############

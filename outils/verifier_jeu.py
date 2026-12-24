@@ -265,6 +265,9 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        dn = next((m for m in L if m[0] == "danse"), None)
+        if dn and p0 and nom31("danse_" + dn[1]) not in F:        # v0.62 : la rosace et les quatre dalles sont à portée
+            if {"+", "1", "2", "3", "4"} <= {g[y][x] for x, y in p0} and 1 < int(dn[3]) <= int(dn[4]) <= 9: F.add(nom31("danse_" + dn[1])); lancer(dn[2])
         ps = next((m for m in L if m[0] == "pesee"), None)
         if ps and nom31("pesee_" + ps[1]) not in F:               # v0.61 : on peut équilibrer les poids, sans toucher à ceux qui sont scellés
             P_ = [(int(m[3]), g[int(m[2])][int(m[1])], len(m) > 4) for m in L if m[0] == "poids"]; atteints = {0}
@@ -528,5 +531,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, jury %s%s%s" % ("tsl", len(tot) - len(manque), len(tot), "au complet" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("gtr_")}; manque = sorted(tot - c); fin = "c5_fini" in F; ok = ok and fin and len(tot) == 70 and not manque and not COINCES
     print("  %-11s %d/%d cartes, chapitre 5 %s%s%s" % ("gtr", len(tot) - len(manque), len(tot), "terminé" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("fet_")}; manque = sorted(tot - c); fin = "ft_fini" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, %s%s%s" % ("fet", len(tot) - len(manque), len(tot), "Grand Bal" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

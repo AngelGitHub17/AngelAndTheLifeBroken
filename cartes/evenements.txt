@@ -13103,412 +13103,6 @@ tuile 14 2 :
 dialogue mt_mtsr_ok
 # === fin du monde 55 (généré) ===
 
-# === Monde 56 : Chapitre 5, les Terres sans Loi (généré par outils/construire_tsl.py) ===
-== ts_regle1_ev
-arreter_si regle_ts1
-drapeau regle_ts1
-dialogue ts_regle_fin_1
-sauvegarder
-
-== ts_regle2_ev
-arreter_si regle_ts2
-drapeau regle_ts2
-dialogue ts_regle_fin_2
-sauvegarder
-
-== ts_regle3_ev
-arreter_si regle_ts3
-drapeau regle_ts3
-dialogue ts_regle_fin_3
-sauvegarder
-
-== ts_regle_1_ev
-si_pas vu_ts_regle_1
-attendre 10
-dialogue ts_regle_1
-drapeau vu_ts_regle_1
-
-== ts_regle_2_ev
-si_pas vu_ts_regle_2
-attendre 10
-dialogue ts_regle_2
-drapeau vu_ts_regle_2
-
-== ts_regle_3_ev
-si_pas vu_ts_regle_3
-attendre 10
-dialogue ts_regle_3
-drapeau vu_ts_regle_3
-
-== ts_camp_ev
-si_pas vu_ts_camp
-attendre 10
-dialogue ts_camp
-drapeau vu_ts_camp
-
-== ts_taverne_ev
-si_pas vu_ts_taverne
-attendre 10
-dialogue ts_taverne
-drapeau vu_ts_taverne
-
-== ts_marche_ev
-si_pas vu_ts_marche
-attendre 10
-dialogue ts_marche
-drapeau vu_ts_marche
-
-== ts_piste_ev
-si_pas vu_ts_piste
-attendre 10
-dialogue ts_piste
-drapeau vu_ts_piste
-
-== ts_ferme_ev
-si_pas vu_ts_ferme
-attendre 10
-dialogue ts_ferme
-drapeau vu_ts_ferme
-
-== ts_ravin_ev
-si_pas vu_ts_ravin
-attendre 10
-dialogue ts_ravin
-drapeau vu_ts_ravin
-
-== ts_dispensaire_ev
-si_pas vu_ts_dispensaire
-attendre 10
-dialogue ts_dispensaire
-drapeau vu_ts_dispensaire
-
-== ts_moulin_ev
-si_pas vu_ts_moulin
-attendre 10
-dialogue ts_moulin
-drapeau vu_ts_moulin
-
-== ts_pancartes_ev
-si_pas vu_ts_pancartes
-attendre 10
-dialogue ts_pancartes
-drapeau vu_ts_pancartes
-
-== ts_urnes_ev
-si_pas vu_ts_urnes
-attendre 10
-dialogue ts_urnes
-drapeau vu_ts_urnes
-
-== ts_prison_ev
-si_pas vu_ts_prison
-attendre 10
-dialogue ts_prison
-drapeau vu_ts_prison
-
-== ts_pont_ev
-si_pas vu_ts_pont
-attendre 10
-dialogue ts_pont
-drapeau vu_ts_pont
-
-== ts_champ_ev
-si_pas vu_ts_champ
-attendre 10
-dialogue ts_champ
-drapeau vu_ts_champ
-
-== ts_puits__ev
-si_pas vu_ts_puits_
-attendre 10
-dialogue ts_puits_
-drapeau vu_ts_puits_
-
-== ts_tempete_ev
-si_pas vu_ts_tempete
-attendre 10
-dialogue ts_tempete
-drapeau vu_ts_tempete
-
-== ts_porte_ev
-si_pas vu_ts_porte
-attendre 10
-dialogue ts_porte
-drapeau vu_ts_porte
-
-== ts_cour_ev
-si_pas vu_ts_cour
-attendre 10
-dialogue ts_cour
-drapeau vu_ts_cour
-
-== ts_salon_ev
-si_pas vu_ts_salon
-attendre 10
-dialogue ts_salon
-drapeau vu_ts_salon
-
-== ts_cuisines_ev
-si_pas vu_ts_cuisines
-attendre 10
-dialogue ts_cuisines
-drapeau vu_ts_cuisines
-
-== ts_regle_4_ev
-si_pas vu_ts_regle_4
-attendre 10
-dialogue ts_regle_4
-drapeau vu_ts_regle_4
-
-== ts_trone_ev
-si_pas vu_ts_trone
-attendre 10
-dialogue ts_trone
-drapeau vu_ts_trone
-
-== ts_bon_plaisir_ev
-si_pas vu_ts_bon_plaisir
-attendre 10
-dialogue ts_bon_plaisir
-drapeau vu_ts_bon_plaisir
-
-== ts_matin_ev
-si_pas vu_ts_matin
-attendre 10
-dialogue ts_matin
-drapeau vu_ts_matin
-
-== ts_carrefour_ev
-si_pas vu_ts_carrefour
-attendre 10
-dialogue ts_carrefour
-drapeau vu_ts_carrefour
-
-== ts_arrivee_ev
-si_pas ts_arrivee_vue
-attendre 20
-cinematique tsl_vue
-dialogue ts_arrivee
-fin_cinematique
-dialogue ts_arrivee_2
-drapeau ts_arrivee_vue
-sauvegarder
-
-== ts_retour_ev
-dialogue ts_retour
-choix tsret 1 Remonter au Col|Rester
-arreter_si_pas choix_tsret
-flash
-aller mtl_col terres
-
-== ts_zoe_ev
-dialogue_selon ts_j_zoe ts_zoe_rappel ts_zoe
-arreter_si ts_j_zoe
-drapeau ts_j_zoe
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-objet Chou de Zoé
-sauvegarder
-
-== ts_soins_ev
-dialogue_selon ts_j_taillefer ts_taillefer_rappel ts_taillefer
-arreter_si ts_j_taillefer
-flash
-cinematique tsl_carnet
-dialogue ts_carnet
-fin_cinematique
-drapeau kael_gueri
-drapeau leo_gueri
-chef P_KAEL
-groupe_ajouter P_SOREN
-dialogue ts_taillefer_jure
-drapeau ts_j_taillefer
-objet Vieux plâtre
-tuile 12 1 m
-tuile 12 2 m
-tuile 13 1 m
-tuile 13 2 m
-sauvegarder
-
-== ts_peutetre_ev
-dialogue_selon ts_j_peutetre ts_peutetre_rappel ts_peutetre
-arreter_si ts_j_peutetre
-drapeau ts_j_peutetre
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-sauvegarder
-
-== ts_bulletins_ev
-dialogue_selon ts_bulletins ts_bulletins_deja ts_bulletins
-arreter_si ts_bulletins
-drapeau ts_bulletins
-objet Bulletins de vote
-sauvegarder
-
-== ts_crieur_ev
-dialogue_selon ts_j_crieur ts_crieur_rappel ts_crieur_0
-arreter_si ts_j_crieur
-arreter_si_pas ts_bulletins
-temoignage crieur 2 1
-arreter_si_pas temoin_crieur
-flash
-dialogue ts_crieur_fin
-drapeau ts_j_crieur
-tuile 14 1 =
-tuile 14 2 =
-tuile 15 1 =
-tuile 15 2 =
-sauvegarder
-
-== ts_sanprix_ev
-dialogue_selon ts_j_sanprix ts_sanprix_rappel ts_sanprix_1
-arreter_si ts_j_sanprix
-drapeau ts_j_sanprix
-tuile 14 1 =
-tuile 14 2 =
-tuile 15 1 =
-tuile 15 2 =
-sauvegarder
-
-== ts_apres_percepteur
-drapeau ts_percepteur
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-dialogue ts_percepteur_vaincu
-sauvegarder
-
-== ts_motus_ev
-arreter_si ts_motus
-dialogue ts_motus_2
-drapeau ts_motus
-cacher motus2
-tuile 12 1 m
-tuile 12 2 m
-tuile 13 1 m
-tuile 13 2 m
-sauvegarder
-
-== ts_panneau_ev
-dialogue_selon ts_non_panneau ts_panneau_deja ts_panneau_or
-arreter_si ts_non_panneau
-choix tsnon 1 Non.|D'accord
-dialogue_selon choix_tsnon ts_panneau_non ts_panneau_attendre
-arreter_si_pas choix_tsnon
-secousse 14
-drapeau ts_non_panneau
-tuile 11 1 m
-tuile 11 2 m
-tuile 12 1 m
-tuile 12 2 m
-objet Panneau d'or
-sauvegarder
-
-== ts_barre_ev
-dialogue_selon ts_baronne ts_barre_baronne_deja ts_barre_baronne
-arreter_si ts_baronne
-temoignage baronne 3 1
-arreter_si_pas temoin_baronne
-flash
-dialogue ts_baronne_fin
-secousse 30
-drapeau ts_baronne
-tuile 13 1 m
-tuile 13 2 m
-tuile 14 1 m
-tuile 14 2 m
-sauvegarder
-
-== ts_baronne_ev
-dialogue ts_barre_baronne
-
-== ts_apres_plaisir
-dialogue ts_plaisir_vaincu
-cinematique tsl_non
-dialogue ts_non_cine
-fin_cinematique
-flash
-secousse 40
-dialogue ts_non_apres
-drapeau ts_fini
-sauvegarder
-flash
-aller tsl_matin palais
-
-== ts_cercle_ev
-si_pas vu_ts_cercle
-attendre 10
-dialogue ts_m_partir
-dialogue ts_cercle
-dialogue ts_cercle_scene
-drapeau vu_ts_cercle
-sauvegarder
-
-== ts_carte_ev
-dialogue_selon ts_carte ts_carte_deja ts_carte_nox
-arreter_si ts_carte
-drapeau ts_carte
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-sauvegarder
-
-== ts_porte_tribunal_ev
-si_pas vu_ts_porte_tribunal
-attendre 20
-cinematique tsl_porte
-dialogue ts_porte_tribunal
-fin_cinematique
-drapeau vu_ts_porte_tribunal
-sauvegarder
-
-== ts_porte_suivante_ev
-dialogue ts_porte_suivante
-choix tsgt 1 Entrer|Pas encore
-arreter_si_pas choix_tsgt
-sauvegarder
-flash
-aller gtr_parvis terres
-
-== ts_tsro_ev
-flash
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-dialogue ts_tsro_ok
-
-== ts_tseg_ev
-flash
-tuile 13 1 =
-tuile 13 2 =
-tuile 14 1 =
-tuile 14 2 =
-dialogue ts_tseg_ok
-
-== ts_tspv_ev
-flash
-tuile 14 1 =
-tuile 14 2 =
-tuile 15 1 =
-tuile 15 2 =
-dialogue ts_tspv_ok
-
-== ts_tsom_ev
-flash
-tuile 13 1 m
-tuile 13 2 m
-tuile 14 1 m
-tuile 14 2 m
-dialogue ts_tsom_ok
-# === fin du monde 56 (généré) ===
-
 # === Monde 57 : Chapitre 5, le Grand Tribunal (généré par outils/construire_gtr.py) ===
 == gt_pesee_1_ev
 si_pas vu_gt_pesee_1
@@ -14291,6 +13885,8 @@ cinematique fin_chapitre_5
 dialogue gt_fin_chapitre
 fin_cinematique
 sauvegarder
+flash
+aller gtr_maison fete
 
 == gt_gtro_ev
 flash
@@ -14332,3 +13928,770 @@ tuile 14 1 =
 tuile 14 2 =
 dialogue gt_gtoa_ok
 # === fin du monde 57 (généré) ===
+
+# === Monde 56 : Chapitre 5, les Terres sans Loi (généré par outils/construire_tsl.py) ===
+== ts_regle1_ev
+arreter_si regle_ts1
+drapeau regle_ts1
+dialogue ts_regle_fin_1
+sauvegarder
+
+== ts_regle2_ev
+arreter_si regle_ts2
+drapeau regle_ts2
+dialogue ts_regle_fin_2
+sauvegarder
+
+== ts_regle3_ev
+arreter_si regle_ts3
+drapeau regle_ts3
+dialogue ts_regle_fin_3
+sauvegarder
+
+== ts_regle_1_ev
+si_pas vu_ts_regle_1
+attendre 10
+dialogue ts_regle_1
+drapeau vu_ts_regle_1
+
+== ts_regle_2_ev
+si_pas vu_ts_regle_2
+attendre 10
+dialogue ts_regle_2
+drapeau vu_ts_regle_2
+
+== ts_regle_3_ev
+si_pas vu_ts_regle_3
+attendre 10
+dialogue ts_regle_3
+drapeau vu_ts_regle_3
+
+== ts_camp_ev
+si_pas vu_ts_camp
+attendre 10
+dialogue ts_camp
+drapeau vu_ts_camp
+
+== ts_taverne_ev
+si_pas vu_ts_taverne
+attendre 10
+dialogue ts_taverne
+drapeau vu_ts_taverne
+
+== ts_marche_ev
+si_pas vu_ts_marche
+attendre 10
+dialogue ts_marche
+drapeau vu_ts_marche
+
+== ts_piste_ev
+si_pas vu_ts_piste
+attendre 10
+dialogue ts_piste
+drapeau vu_ts_piste
+
+== ts_ferme_ev
+si_pas vu_ts_ferme
+attendre 10
+dialogue ts_ferme
+drapeau vu_ts_ferme
+
+== ts_ravin_ev
+si_pas vu_ts_ravin
+attendre 10
+dialogue ts_ravin
+drapeau vu_ts_ravin
+
+== ts_dispensaire_ev
+si_pas vu_ts_dispensaire
+attendre 10
+dialogue ts_dispensaire
+drapeau vu_ts_dispensaire
+
+== ts_moulin_ev
+si_pas vu_ts_moulin
+attendre 10
+dialogue ts_moulin
+drapeau vu_ts_moulin
+
+== ts_pancartes_ev
+si_pas vu_ts_pancartes
+attendre 10
+dialogue ts_pancartes
+drapeau vu_ts_pancartes
+
+== ts_urnes_ev
+si_pas vu_ts_urnes
+attendre 10
+dialogue ts_urnes
+drapeau vu_ts_urnes
+
+== ts_prison_ev
+si_pas vu_ts_prison
+attendre 10
+dialogue ts_prison
+drapeau vu_ts_prison
+
+== ts_pont_ev
+si_pas vu_ts_pont
+attendre 10
+dialogue ts_pont
+drapeau vu_ts_pont
+
+== ts_champ_ev
+si_pas vu_ts_champ
+attendre 10
+dialogue ts_champ
+drapeau vu_ts_champ
+
+== ts_puits__ev
+si_pas vu_ts_puits_
+attendre 10
+dialogue ts_puits_
+drapeau vu_ts_puits_
+
+== ts_tempete_ev
+si_pas vu_ts_tempete
+attendre 10
+dialogue ts_tempete
+drapeau vu_ts_tempete
+
+== ts_porte_ev
+si_pas vu_ts_porte
+attendre 10
+dialogue ts_porte
+drapeau vu_ts_porte
+
+== ts_cour_ev
+si_pas vu_ts_cour
+attendre 10
+dialogue ts_cour
+drapeau vu_ts_cour
+
+== ts_salon_ev
+si_pas vu_ts_salon
+attendre 10
+dialogue ts_salon
+drapeau vu_ts_salon
+
+== ts_cuisines_ev
+si_pas vu_ts_cuisines
+attendre 10
+dialogue ts_cuisines
+drapeau vu_ts_cuisines
+
+== ts_regle_4_ev
+si_pas vu_ts_regle_4
+attendre 10
+dialogue ts_regle_4
+drapeau vu_ts_regle_4
+
+== ts_trone_ev
+si_pas vu_ts_trone
+attendre 10
+dialogue ts_trone
+drapeau vu_ts_trone
+
+== ts_bon_plaisir_ev
+si_pas vu_ts_bon_plaisir
+attendre 10
+dialogue ts_bon_plaisir
+drapeau vu_ts_bon_plaisir
+
+== ts_matin_ev
+si_pas vu_ts_matin
+attendre 10
+dialogue ts_matin
+drapeau vu_ts_matin
+
+== ts_carrefour_ev
+si_pas vu_ts_carrefour
+attendre 10
+dialogue ts_carrefour
+drapeau vu_ts_carrefour
+
+== ts_arrivee_ev
+si_pas ts_arrivee_vue
+attendre 20
+cinematique tsl_vue
+dialogue ts_arrivee
+fin_cinematique
+dialogue ts_arrivee_2
+drapeau ts_arrivee_vue
+sauvegarder
+
+== ts_retour_ev
+dialogue ts_retour
+choix tsret 1 Remonter au Col|Rester
+arreter_si_pas choix_tsret
+flash
+aller mtl_col terres
+
+== ts_zoe_ev
+dialogue_selon ts_j_zoe ts_zoe_rappel ts_zoe
+arreter_si ts_j_zoe
+drapeau ts_j_zoe
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+objet Chou de Zoé
+sauvegarder
+
+== ts_soins_ev
+dialogue_selon ts_j_taillefer ts_taillefer_rappel ts_taillefer
+arreter_si ts_j_taillefer
+flash
+cinematique tsl_carnet
+dialogue ts_carnet
+fin_cinematique
+drapeau kael_gueri
+drapeau leo_gueri
+chef P_KAEL
+groupe_ajouter P_SOREN
+dialogue ts_taillefer_jure
+drapeau ts_j_taillefer
+objet Vieux plâtre
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+sauvegarder
+
+== ts_peutetre_ev
+dialogue_selon ts_j_peutetre ts_peutetre_rappel ts_peutetre
+arreter_si ts_j_peutetre
+drapeau ts_j_peutetre
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+sauvegarder
+
+== ts_bulletins_ev
+dialogue_selon ts_bulletins ts_bulletins_deja ts_bulletins
+arreter_si ts_bulletins
+drapeau ts_bulletins
+objet Bulletins de vote
+sauvegarder
+
+== ts_crieur_ev
+dialogue_selon ts_j_crieur ts_crieur_rappel ts_crieur_0
+arreter_si ts_j_crieur
+arreter_si_pas ts_bulletins
+temoignage crieur 2 1
+arreter_si_pas temoin_crieur
+flash
+dialogue ts_crieur_fin
+drapeau ts_j_crieur
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+sauvegarder
+
+== ts_sanprix_ev
+dialogue_selon ts_j_sanprix ts_sanprix_rappel ts_sanprix_1
+arreter_si ts_j_sanprix
+drapeau ts_j_sanprix
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+sauvegarder
+
+== ts_apres_percepteur
+drapeau ts_percepteur
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ts_percepteur_vaincu
+sauvegarder
+
+== ts_motus_ev
+arreter_si ts_motus
+dialogue ts_motus_2
+drapeau ts_motus
+cacher motus2
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+sauvegarder
+
+== ts_panneau_ev
+dialogue_selon ts_non_panneau ts_panneau_deja ts_panneau_or
+arreter_si ts_non_panneau
+choix tsnon 1 Non.|D'accord
+dialogue_selon choix_tsnon ts_panneau_non ts_panneau_attendre
+arreter_si_pas choix_tsnon
+secousse 14
+drapeau ts_non_panneau
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+objet Panneau d'or
+sauvegarder
+
+== ts_barre_ev
+dialogue_selon ts_baronne ts_barre_baronne_deja ts_barre_baronne
+arreter_si ts_baronne
+temoignage baronne 3 1
+arreter_si_pas temoin_baronne
+flash
+dialogue ts_baronne_fin
+secousse 30
+drapeau ts_baronne
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+sauvegarder
+
+== ts_baronne_ev
+dialogue ts_barre_baronne
+
+== ts_apres_plaisir
+dialogue ts_plaisir_vaincu
+cinematique tsl_non
+dialogue ts_non_cine
+fin_cinematique
+flash
+secousse 40
+dialogue ts_non_apres
+drapeau ts_fini
+sauvegarder
+flash
+aller tsl_matin palais
+
+== ts_cercle_ev
+si_pas vu_ts_cercle
+attendre 10
+dialogue ts_m_partir
+dialogue ts_cercle
+dialogue ts_cercle_scene
+drapeau vu_ts_cercle
+sauvegarder
+
+== ts_carte_ev
+dialogue_selon ts_carte ts_carte_deja ts_carte_nox
+arreter_si ts_carte
+drapeau ts_carte
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+sauvegarder
+
+== ts_porte_tribunal_ev
+si_pas vu_ts_porte_tribunal
+attendre 20
+cinematique tsl_porte
+dialogue ts_porte_tribunal
+fin_cinematique
+drapeau vu_ts_porte_tribunal
+sauvegarder
+
+== ts_porte_suivante_ev
+dialogue ts_porte_suivante
+choix tsgt 1 Entrer|Pas encore
+arreter_si_pas choix_tsgt
+sauvegarder
+flash
+aller gtr_parvis terres
+
+== ts_tsro_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ts_tsro_ok
+
+== ts_tseg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ts_tseg_ok
+
+== ts_tspv_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ts_tspv_ok
+
+== ts_tsom_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ts_tsom_ok
+# === fin du monde 56 (généré) ===
+
+# === Monde 58 : Chapitre 6, le Pays des Mille Fêtes (généré par outils/construire_fet.py) ===
+== ft_piste_1_ev
+si_pas vu_ft_piste_1
+attendre 10
+dialogue ft_piste_1
+drapeau vu_ft_piste_1
+
+== ft_danse1_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue ft_danse_ok_1
+sauvegarder
+
+== ft_piste_2_ev
+si_pas vu_ft_piste_2
+attendre 10
+dialogue ft_piste_2
+drapeau vu_ft_piste_2
+
+== ft_danse2_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ft_danse_ok_2
+sauvegarder
+
+== ft_piste_3_ev
+si_pas vu_ft_piste_3
+attendre 10
+dialogue ft_piste_3
+drapeau vu_ft_piste_3
+
+== ft_danse3_ev
+flash
+tuile 12 1 =
+tuile 12 2 =
+tuile 13 1 =
+tuile 13 2 =
+dialogue ft_danse_ok_3
+sauvegarder
+
+== ft_porte_ev
+si_pas vu_ft_porte
+attendre 10
+dialogue ft_porte
+drapeau vu_ft_porte
+
+== ft_place_ev
+si_pas vu_ft_place
+attendre 10
+dialogue ft_place
+drapeau vu_ft_place
+
+== ft_pain_ev
+si_pas vu_ft_pain
+attendre 10
+dialogue ft_pain
+drapeau vu_ft_pain
+
+== ft_chaussettes_ev
+si_pas vu_ft_chaussettes
+attendre 10
+dialogue ft_chaussettes
+drapeau vu_ft_chaussettes
+
+== ft_atelier_ev
+si_pas vu_ft_atelier
+attendre 10
+dialogue ft_atelier
+drapeau vu_ft_atelier
+
+== ft_lampions_ev
+si_pas vu_ft_lampions
+attendre 10
+dialogue ft_lampions
+drapeau vu_ft_lampions
+
+== ft_pont_ev
+si_pas vu_ft_pont
+attendre 10
+dialogue ft_pont
+drapeau vu_ft_pont
+
+== ft_excuses_ev
+si_pas vu_ft_excuses
+attendre 10
+dialogue ft_excuses
+drapeau vu_ft_excuses
+
+== ft_perdues_ev
+si_pas vu_ft_perdues
+attendre 10
+dialogue ft_perdues
+drapeau vu_ft_perdues
+
+== ft_silence_ev
+si_pas vu_ft_silence
+attendre 10
+dialogue ft_silence
+drapeau vu_ft_silence
+
+== ft_trou_avant_ev
+si_pas vu_ft_trou_avant
+attendre 10
+dialogue ft_trou_avant
+drapeau vu_ft_trou_avant
+
+== ft_pluie_ev
+si_pas vu_ft_pluie
+attendre 10
+dialogue ft_pluie
+drapeau vu_ft_pluie
+
+== ft_manege_ev
+si_pas vu_ft_manege
+attendre 10
+dialogue ft_manege
+drapeau vu_ft_manege
+
+== ft_roue_ev
+si_pas vu_ft_roue
+attendre 10
+dialogue ft_roue
+drapeau vu_ft_roue
+
+== ft_ombres_ev
+si_pas vu_ft_ombres
+attendre 10
+dialogue ft_ombres
+drapeau vu_ft_ombres
+
+== ft_stands_ev
+si_pas vu_ft_stands
+attendre 10
+dialogue ft_stands
+drapeau vu_ft_stands
+
+== ft_feux_ev
+si_pas vu_ft_feux
+attendre 10
+dialogue ft_feux
+drapeau vu_ft_feux
+
+== ft_calendrier_in_ev
+si_pas vu_ft_calendrier_in
+attendre 10
+dialogue ft_calendrier_in
+drapeau vu_ft_calendrier_in
+
+== ft_mois_ev
+si_pas vu_ft_mois
+attendre 10
+dialogue ft_mois
+drapeau vu_ft_mois
+
+== ft_semaine_ev
+si_pas vu_ft_semaine
+attendre 10
+dialogue ft_semaine
+drapeau vu_ft_semaine
+
+== ft_parade_ev
+si_pas vu_ft_parade
+attendre 10
+dialogue ft_parade
+drapeau vu_ft_parade
+
+== ft_quai_nuit_ev
+si_pas vu_ft_quai_nuit
+attendre 10
+dialogue ft_quai_nuit
+drapeau vu_ft_quai_nuit
+
+== c6_debut_ev
+si_pas chapitre_6
+dialogue c6_avant
+choix c6go 1 On regarde ensemble|Plus tard
+arreter_si_pas choix_c6go
+chapitre 6
+dialogue c6_table
+drapeau chapitre_6
+dialogue c6_depart
+sauvegarder
+flash
+aller fet_quai maison
+
+== ft_arrivee_ev
+si_pas ft_arrivee_vue
+attendre 20
+cinematique fet_vue
+dialogue ft_arrivee
+fin_cinematique
+dialogue ft_arrivee_2
+drapeau ft_arrivee_vue
+sauvegarder
+
+== ft_retour_ev
+dialogue ft_retour
+choix ftret 1 Rentrer à la maison|Rester
+arreter_si_pas choix_ftret
+flash
+aller gtr_maison fete
+
+== ft_guirlande_ev
+arreter_si ft_nord
+dialogue_selon ft_mairesse ft_guirlande_rappel ft_guirlande
+drapeau ft_mairesse
+arreter_si_pas ft_lampe_ouest
+arreter_si_pas ft_lampe_est
+flash
+dialogue ft_guirlande_ok
+drapeau ft_nord
+tuile 15 1 =
+tuile 15 2 =
+tuile 16 1 =
+tuile 16 2 =
+sauvegarder
+
+== ft_popeline_ev
+dialogue_selon ft_lampe_ouest ft_popeline_rappel ft_popeline
+arreter_si ft_lampe_ouest
+drapeau ft_lampe_ouest
+objet Lanterne de l'ouest
+sauvegarder
+
+== ft_soeurs_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue ft_lampions_ok
+sauvegarder
+
+== ft_apres_manege
+dialogue ft_manege_vaincu
+drapeau ft_lampe_est
+objet Lanterne de l'est
+sauvegarder
+
+== ft_anniv_ev
+si_pas ft_anniv
+attendre 20
+dialogue ft_anniv
+cinematique fet_anniv
+dialogue ft_anniv_cine
+fin_cinematique
+dialogue ft_anniv_apres
+drapeau ft_anniv
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+sauvegarder
+
+== ft_almanach_ev
+dialogue ft_almanach
+drapeau ft_almanach
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+sauvegarder
+
+== ft_jour_ev
+si_pas vu_ft_jour
+attendre 20
+cinematique fet_vide
+dialogue ft_jour_avant
+fin_cinematique
+drapeau vu_ft_jour
+sauvegarder
+
+== ft_apres_jour
+musique rien
+dialogue ft_jour_vaincu
+flash
+secousse 20
+dialogue ft_couture
+drapeau ft_fini
+sauvegarder
+flash
+aller fet_grand_bal calendrier
+
+== ft_bal_ev
+si_pas vu_ft_bal
+attendre 20
+dialogue ft_bal
+cinematique fet_bal
+dialogue ft_bal_cine
+fin_cinematique
+drapeau vu_ft_bal
+sauvegarder
+
+== ft_lapin_ev
+dialogue_selon ft_lapin ft_g_lapins_deja ft_g_lapins
+arreter_si ft_lapin
+drapeau ft_lapin
+objet Lapin de Kaël
+sauvegarder
+
+== ft_balcon_ev
+si_pas vu_ft_balcon
+attendre 20
+dialogue ft_balcon
+cinematique fet_assis
+dialogue ft_assis
+attendre 30
+fin_cinematique
+drapeau vu_ft_balcon
+sauvegarder
+
+== ft_descendre_ev
+choix ftdes 1 Aller dormir|Rester encore un peu
+arreter_si_pas choix_ftdes
+sauvegarder
+flash
+attendre 30
+aller fet_parade bal
+
+== ft_porte_suivante_ev
+dialogue ft_porte_suivante
+
+== ft_fteg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue ft_fteg_ok
+
+== ft_ftro_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ft_ftro_ok
+
+== ft_ftom_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue ft_ftom_ok
+
+== ft_ftbr_ev
+flash
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue ft_ftbr_ok
+# === fin du monde 58 (généré) ===

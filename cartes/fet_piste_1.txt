@@ -1,0 +1,41 @@
+# Chapitre 6 — La Piste de l'Ouest : 6. La Piste de l'Ouest
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Piste de l'Ouest ; 13 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Pays des Mille Fêtes — La Piste de l'Ouest
+theme fete
+teinte 100 100 95
+ambiance poussiere
+au_chargement ft_piste_1_ev
+entree chaussettes 13 16 haut
+sortie 12 17 fet_chaussettes piste_1
+sortie 13 17 fet_chaussettes piste_1
+entree atelier 13 1 bas
+sortie 12 0 fet_atelier piste_1
+sortie 13 0 fet_atelier piste_1
+si danse_ft1 tuile 12 1 m
+si danse_ft1 tuile 12 2 m
+si danse_ft1 tuile 13 1 m
+si danse_ft1 tuile 13 2 m
+danse ft1 ft_danse1_ev 2 4
+pnj tralala P_HOMME 17 5 bas parler ft_tralala
+
+== grille
+############mm############
+############::############
+############::############
+############::############
+#####mmmmmmmmmmmmmmmm#####
+#####mlmmmmmmmmmmmmlm#####
+#####mmmmmmm1mmmmmmmm#####
+#####mmmmmmmmmmmmmmmm#####
+#####mmmmmmmmmmmmmmmm#####
+#####mWm4mmm+mmm2mmWm#####
+#####mmmmmmmmmmmmmmmm#####
+#####mmmmmmmmmmmmmmmm#####
+#####mmmmmmm3mmmmmmmm#####
+#####mlmmmmmmmmmmmmlm#####
+#####mmmmmmmmmmmmmmmm#####
+############::############
+############::############
+############mm############

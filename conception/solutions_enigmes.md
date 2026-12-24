@@ -568,3 +568,10 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - Flamme : la Galerie sans murs : foyer (15, 13) ; (6, 6) depuis (15, 13) ; (4, 12) depuis (6, 6) ; (14, 4) depuis (6, 6) ; (23, 3) depuis (14, 4) ; (21, 11) depuis (23, 3) ; (27, 12) depuis (21, 11)
 - **Audiences** : 1re, phrase 3 + « Compte du soir » ; 2e, phrase 3 + « Parole de l'ombre » ; 3e, phrase 3 + « Cerf-volant » ; 4e, phrase 2 + « Fil du pacte » ; 5e, phrase 2 + « Déclaration de Seth ».
 - **La lampe froide** : après la 4e audience, passer par la loge des avocats, puis le Dépôt, jusqu'au casier sept.
+
+## Chapitre 6 — Le Pays des Mille Fêtes (v0.62)
+- **Commencer le chapitre** : dans la maison d'Angel, après la fin du chapitre 5, parler à Angel.
+- **Pistes de danse** : marcher sur la rosace du milieu, regarder, puis marcher sur les dalles dans le même ordre et s'arrêter sur chacune. La suite est tirée au hasard. Revenir sur la rosace la remontre.
+- **Lampes sœurs : la Rue des Lampions** : 1-3, 1-4, 2-1, 2-4, 3-1
+- **Le nord de la Grand-Place** : rapporter les deux lanternes (l'Atelier à l'ouest, la fête qui manque à l'est) à la mairesse Guirlande.
+- **Descendre du Balcon** : toucher la petite maison, à droite.

@@ -1,0 +1,37 @@
+# Chapitre 6 — La Semaine Vide : 24. La Semaine Vide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Semaine Vide ; 14 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; trois bassins, place ronde
+lieu: Pays des Mille Fêtes — La Semaine Vide
+theme fete
+teinte 96 100 96
+ambiance poussiere
+au_chargement ft_semaine_ev
+entree mois_vide 14 16 haut
+sortie 13 17 fet_mois_vide semaine_vide
+sortie 14 17 fet_mois_vide semaine_vide
+entree piste_3 14 1 bas
+sortie 13 0 fet_piste_3 semaine_vide
+sortie 14 0 fet_piste_3 semaine_vide
+panneau 16 8 ft_serviette
+rencontre 9 11 ft_mix
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,,,,,.,,~~==~~~~~~~~~~~~~
+~,,,mm~~~,,~~==~~~~~~~~~~~~~
+~~~~mm,},,,~~,::,},~~~~~~~~~
+~,mmmm,,.,,,,,::,,.,,~~~~~~~
+~,mmmnmmmm,,,,::,,}.,,v~~~~~
+~,mmmmmmm,,,,,:::v,,,,,,,v~~
+~~~~~~mm,,,,,,,::,,,,,,,,,,~
+~,,,mmm,,,v,~~~:},,,,}},f.,~
+~,,,,,,,,,,,~~~::,,,,,}},},~
+~~~~~~,,,,,,,,~::.,,,,,f.,,~
+~,~~~~~,,,,,v,:::,,S,,,.r,,~
+~,,~~~,,,,,,,,:}v,,,,Aa,,,,~
+~,,,,,,,,,~~~,::,.,,,,,,,,,~
+~~~~A,v,,,,,,,::,,},}~,,,,,~
+~A,ra~,,,v,},,::,,v~~~,,,,,~
+~arA,,,.~~~~,,::,~~~,r.a,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

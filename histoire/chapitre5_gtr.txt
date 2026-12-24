@@ -966,7 +966,6 @@ Le Grand Tribunal
 [Chaos] J'ai dormi sept heures. D'affilée. Je ne savais pas qu'il se passait si peu de choses, la nuit.
 == gt_m_angel
 [Angel] J'en ai mangé six. Je n'avais pas faim.
-[] (La suite de l'histoire arrivera au chapitre 6.)
 == gt_coffre
 [] Un sandwich de la Buvette. Il a été acquitté.
 

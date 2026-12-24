@@ -1,0 +1,40 @@
+# Chapitre 6 — La Fête des Chaussettes : 5. La Fête des Chaussettes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête des Chaussettes ; 15 ; 19
+# sculptée (outils/sculpter.py) : trefle ; spirale, damier
+lieu: Pays des Mille Fêtes — La Fête des Chaussettes
+theme fete
+teinte 93 100 96
+ambiance poussiere
+au_chargement ft_chaussettes_ev
+entree pain 15 18 haut
+sortie 14 19 fet_pain chaussettes
+sortie 15 19 fet_pain chaussettes
+entree piste_1 15 1 bas
+sortie 14 0 fet_piste_1 chaussettes
+sortie 15 0 fet_piste_1 chaussettes
+pnj dentelle P_ANCIEN 17 8 gauche parler ft_dentelle
+panneau 10 7 ft_fil
+rencontre 21 12 ft_ballons
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,:~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,,::,,,~~~~~~~~~~
+~~~~~~~~~,,,,,,::,,,~~~~~~~~~~
+~~~~~~~~,,,,,.,::,,,~~~~~~~~~~
+~~~~~~~~a,,,,,:::,,,~~~~~~~~~~
+~~~~~~~~~,G,,,::,,,,~~~~~~~~~~
+~~~~~~~~~,,,,,::,,,,,,a,,,~~~~
+~~~~~,,m,m,m,m::,,,,,,,,,,l~~~
+~~~~,,m,m,m,m,::,,,,la,a,,,,~~
+~~~~.,,,,,,m,m::,a,,,,,,,,,,~~
+~~~f,,m,S,m,m,::,,,a,,,,a,,,~~
+~~~~.,,,,,,m,m::,,,,,,,,,,,a~~
+~~~~.,m,m,m,m,::a,a,,,,a,,,~~~
+~~~~~,,m,m,m,m::,~~,l,,,,~~~~~
+~~~~~~~~,,,,,,::,~~~~~~~~~~~~~
+~~~~~~~~~~,,f,::,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,:=~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,41 @@
+# Chapitre 6 — La Gare des Manèges : 15. La Gare des Manèges
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Gare des Manèges ; 15 ; 17
+# sculptée (outils/sculpter.py) : croissant ; double cercle, cercle de pierres
+lieu: Pays des Mille Fêtes — La Gare des Manèges
+theme fete
+teinte 100 100 92
+ambiance poussiere
+au_chargement ft_manege_ev
+entree pluie 15 16 haut
+sortie 14 17 fet_pluie manege
+sortie 15 17 fet_pluie manege
+entree roue 15 1 bas
+sortie 14 0 fet_roue manege
+sortie 15 0 fet_roue manege
+si roc_ftro tuile 14 1 =
+si roc_ftro tuile 14 2 =
+si roc_ftro tuile 15 1 =
+si roc_ftro tuile 15 2 =
+roc ftro 14 6 ft_ftro_ev ft_ftro_fini
+rencontre 21 11 ft_confettis
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~,,.~~~~~~,~~~~~~~~~~~
+~~~~~~~,,r,,~~~~~~,,*,,a~~~~~~
+~~~~~,,,,~f,,,::,,,,,,,,.,~~~~
+~~~~~~~~,,*.,,::,.,,,,,,,,,~~~
+~~~~~~*,,*,.,,,,,,,,A,*,,*f,~~
+~~~~~,,,*,,,,,*,,,AA,,,,,,,,,~
+~~~,.,,,..,,,,,,,,A,aaaaa,,ff~
+~~,*,.*,rr,,,,,f,A,,a,,,a,,,,~
+~~f,,*,,,rr,,*,,,,:a,,l,,a,,,~
+~,,,,,,,,,,,,,,,*::,,,,,,,,,,~
+~,*,,,,G,*,,,.,,::A,,,,,,,,,~~
+~~,,r,,,,,,*.*,::,AA,,,,,A,*~~
+~~~~~r,,,r,,,,,:r,,,AAAAA,,,~~
+~~~~~rrrrr,,,,,:,,,,,~~~~~~~~~
+~~~~~,,,,,,,,,,:,,,,,~~~~~~~~~
+~~~~~~~,,,,,~,,:,,**~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

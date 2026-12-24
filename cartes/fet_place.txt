@@ -1,0 +1,53 @@
+# Chapitre 6 — La Grand-Place : 3. La Grand-Place
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Grand-Place ; 16 ; 23
+# sculptée (outils/sculpter.py) : lac ; éboulis, haies
+lieu: Pays des Mille Fêtes — La Grand-Place
+theme fete
+teinte 100 98 97
+ambiance poussiere
+au_chargement ft_place_ev
+entree porte 16 22 haut
+sortie 15 23 fet_porte place
+sortie 16 23 fet_porte place
+entree pluie 16 1 bas
+sortie 15 0 fet_pluie place
+sortie 16 0 fet_pluie place
+entree pain 1 12 droite
+sortie 0 11 fet_pain place
+sortie 0 12 fet_pain place
+entree lampions 30 12 gauche
+sortie 31 11 fet_lampions place
+sortie 31 12 fet_lampions place
+si ft_nord tuile 15 1 =
+si ft_nord tuile 15 2 =
+si ft_nord tuile 16 1 =
+si ft_nord tuile 16 2 =
+pnj guirlande P_HABITANTE 16 9 bas evenement ft_guirlande_ev
+panneau 13 5 ft_calendrier
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~a,~~~~~,f~~~~~~~~~~~~~
+~~~~~~,,,,.,a~~~~,,,,~~~~~~~~~~~
+~~~~~,:::::::,,::,,,.,,~~~~~~~~~
+~~~~,::,a,,~,,,::,,,,,,,~~~~~~~~
+~~~~::~~~,,,ZZZ,,:ZZ,,,,,,~~~~~~
+~~~::,~I,,,,,,,,.:,.,,,,a,I~~~~~
+~~~:,,,,,,.,,,,,a:,.,,,,,,,,~~~~
+~~,:f...,.f~~~~,,::,,,,,,,,,,~~~
+~~,:,.f,,,,~~~~,,,:a,,aaaaaaa~~~
+~,,:,,,,,..~~~~,,,:,,,,,,,,,,,~~
+,,,:r,,,,.,~~~~~~~::aaaaaaa,,,=,
+,=::,,rr,..~~~~~~~~::,,,,,,:::=,
+~~,,,,,r,,,~~~~~~~~~:,S,aaa:,~~~
+~~,,,,,,,.,~~~~~~~~~::::::::~~~~
+~,,,,,,,,,.~~~~~~~~a:aaaaaa,~~~~
+~~,,,,,,,,,,~~~~~,,,:,,,,,,,~~~~
+~~,,,,,I,,..,rr,aar,:r.,,,I,~~~~
+~~,,,,,,,,.,,,r,,,,r:,,,,,,,~~~~
+~~.,..,,,,r,,,,,,,,,:,,,~~~~~~~~
+~~,,..,,,,,,,,,,,,,,:,,~~~~~~~~~
+~~,,,,,,,,ra,~~==::::,~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~,a~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

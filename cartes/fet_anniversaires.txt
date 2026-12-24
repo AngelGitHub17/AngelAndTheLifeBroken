@@ -1,0 +1,41 @@
+# Chapitre 6 — La Fête des Anniversaires oubliés : 17. La Fête des Anniversaires oubliés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête des Anniversaires oubliés ; 14 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; ruines, amphithéâtre
+lieu: Pays des Mille Fêtes — La Fête des Anniversaires oubliés
+theme fete
+teinte 100 90 97
+ambiance poussiere
+au_chargement ft_anniv_ev
+entree roue 14 16 haut
+sortie 13 17 fet_roue anniversaires
+sortie 14 17 fet_roue anniversaires
+entree piste_2 14 1 bas
+sortie 13 0 fet_piste_2 anniversaires
+sortie 14 0 fet_piste_2 anniversaires
+si ft_anniv tuile 13 1 m
+si ft_anniv tuile 13 2 m
+si ft_anniv tuile 14 1 m
+si ft_anniv tuile 14 2 m
+pnj bougie P_HABITANTE 13 6 bas parler ft_bougie
+panneau 17 8 ft_gateau
+
+== grille
+#############mm#############
+#mmmmmmmmll######mmmmmmmmmm#
+#mmmmmmmmmmmm####mmmmmmmmmm#
+#mmmmmmmmmmmmmm##mmmmmmmmmm#
+######mmmmmmmmmmmmmmmm######
+######mmmmmmmmmmmmmmmm######
+######mmmmmmmmmmmmmmmm######
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmAmmmmm}mmmmmmmmm#
+#mrrrmrrrrmmmmmmmmmmmmmmmmm#
+#mrmmmmmmmrmmmrmrmrmrmmmmmm#
+#mrmmmGmSmrmmrmmmmmmmrmmmmA#
+#mrmmmmmmmrmrmaaamaaamrrmmm#
+#mmrrrmmrrrmmamaamaamammmll#
+#lmmmmmmmmmmmmmmmmmammmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#AlmmmmAmmrmmmmm#mmmmmmmmmm#
+#############mm#############

@@ -1,0 +1,35 @@
+# Chapitre 6 — Le Bord du lac : 1. Le Bord du lac
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Bord du lac ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; lampions, ruines
+lieu: Pays des Mille Fêtes — Le Bord du lac
+theme fete
+teinte 100 96 93
+ambiance poussiere
+au_chargement ft_arrivee_ev
+entree porte 14 1 bas
+sortie 13 0 fet_porte quai
+sortie 14 0 fet_porte quai
+entree maison 13 14 haut
+panneau 17 9 ft_plaque
+examiner 9 13 ft_retour_ev
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~:::,~~~~~~~~~~~~
+~~~~~~~~~~~,:,,,,~~~~~~~~~~~
+~.,,~~~~~~~,:,,,~~~~~~~~,,,~
+~,,aA~~~~~~,:,,,~~~~~~~,A,,~
+~,,,,,,~~~~l:,l,~~~~~~,,,,,~
+~.,,,,,,~~~,:,,,~~~~~,rrrr,~
+~~~,,,,,,~~,:,,,~~~~,,,,,r,~
+~~~~~~a,l,,l:,l,,,,r,,G,,~~~
+~~~~~~~,,,,,:,,,,<,r,,,~~~~~
+~~~~~~~~,,,,:,,,,,,rr~~~~~~~
+~~~~~~~~l,,l:,l,,,,.~~~~~~~~
+~~~~~~~~,,,,:,,,,,S,~~~~~~~~
+~~~~~~~~,<,,:,,,.,,,~~~~~~~~
+~~~~~~~~,,,,::,,,~~~~~~~~~~~
+~~~~~~~~~~~~,,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

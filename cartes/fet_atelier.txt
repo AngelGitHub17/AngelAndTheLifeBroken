@@ -1,0 +1,33 @@
+# Chapitre 6 — L'Atelier des Costumes : 7. L'Atelier des Costumes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: L'Atelier des Costumes ; 13 ; 15
+# sculptée (outils/sculpter.py) : ailes ; couronne, trois bassins
+lieu: Pays des Mille Fêtes — L'Atelier des Costumes
+theme fete
+teinte 97 100 100
+ambiance poussiere
+au_chargement ft_atelier_ev
+entree piste_1 13 14 haut
+sortie 12 15 fet_piste_1 atelier
+sortie 13 15 fet_piste_1 atelier
+pnj popeline P_HABITANTE 13 6 bas evenement ft_popeline_ev
+panneau 18 7 ft_cintres
+coffre ft_c_atelier 8 10 ft_coffre Dragées de fête
+
+== grille
+##########################
+#mmmmmm############mmmmmm#
+#mmmmmm############mmmmmA#
+#mmmmmm############mmmAml#
+#mmmmmm############mmmmmm#
+#mmmmAm#####mmm####mmm##m#
+#mmAAmmmmmmmmmmmmmmmm###m#
+#mAmmmmmmmmmmmm#mmGmmm##m#
+#mAmmmmmmmmm#####mmmmmmmm#
+#mAmmmGmmmmmm###mmmmmmmmm#
+#mAmmmmmcmmm#######m###mm#
+#mAmmmmmmmmm############m#
+#mmAAmmmAAmm#######m###mm#
+#mmmmAA##mmmmmmm###mmmmmm#
+#mmmmmm#####mmmm###mmmmmm#
+############mm############

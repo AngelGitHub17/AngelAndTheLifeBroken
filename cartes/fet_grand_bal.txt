@@ -1,0 +1,45 @@
+# Chapitre 6 — Le Grand Bal : 27. Le Grand Bal
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Grand Bal ; 16 ; 23
+# sculptée (outils/sculpter.py) : octogone ; cercle de pierres, lampions
+lieu: Pays des Mille Fêtes — Le Grand Bal
+theme fete
+teinte 100 96 100
+ambiance poussiere
+au_chargement ft_bal_ev
+entree balcon 16 1 bas
+sortie 15 0 fet_balcon grand_bal
+sortie 16 0 fet_balcon grand_bal
+entree calendrier 16 17 haut
+pnj soren_b P_SOREN 12 9 droite parler ft_g_soren
+pnj noam_b P_NOAM 20 9 gauche parler ft_g_noam
+pnj karia_b P_KARIA 11 14 droite parler ft_g_karia
+pnj chaos_b P_CHAOS 13 14 gauche parler ft_g_chaos
+pnj elina_b P_ELINA 21 14 gauche evenement ft_lapin_ev
+panneau 17 8 ft_buffet
+
+== grille
+###############mm###############
+###########mm##mm##mm###########
+##########mml##mm##mmm##########
+########mmmmmlmmmmmmmmmm########
+#####mmmmmmmmmmmmmmmmmmmmm######
+#####m}mmmmmmmmmmmmmmmmm}mm#####
+####mmmmmmmmmmmmmmmmmmmmmmmmm###
+###mmmmlmmmmAmmmmmmmmmlmmlm}m###
+#mmmmmmmAAmmmmmmm}mmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmlmmlmmlmm#
+#mmmmmmmrrrmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmrrmmmmmmm}mmmmmmmmmm}#
+#mmmmmmmmmmmmmmmmmmmmmmmmlmmlmm#
+#mmmrmmmGmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmrmmmmmmmmmmmmmlmmmm}mmmmmm#
+###mmrrmmmrrmmmmmmmmmrmm}mmmm###
+####mmrrrrrmmmmmmmm}mAmmSmmm####
+#####mmmmmmmmmmmmmmmmmmmm#m#####
+#######mmmmmmmmmmmmmmmmmm#######
+########Ammm}mmmmmmmmmmm########
+##########mmmmmmmmmmmm##########
+###########mmmmmmmmmm###########
+################################

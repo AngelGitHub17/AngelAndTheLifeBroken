@@ -1,0 +1,39 @@
+# Chapitre 6 — La Fête des Choses perdues : 11. La Fête des Choses perdues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête des Choses perdues ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; spirale
+lieu: Pays des Mille Fêtes — La Fête des Choses perdues
+theme fete
+teinte 93 93 100
+ambiance poussiere
+au_chargement ft_perdues_ev
+entree excuses 14 16 haut
+sortie 13 17 fet_excuses perdues
+sortie 14 17 fet_excuses perdues
+entree silence 14 1 bas
+sortie 13 0 fet_silence perdues
+sortie 14 0 fet_silence perdues
+pnj trouvetout P_HABITANTE 14 6 bas parler ft_trouvetout
+panneau 10 9 ft_couverture
+coffre ft_c_perdues 20 10 ft_coffre Dragées de fête
+rencontre 8 12 ft_lampions
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,::,,~~~~~~~~~~~
+~~~~~~~~~~~~~::,,,,~~~,r,~~~
+~~~~~~~~~~~~~::,a,,~~,,,,,~~
+~~~~~~~~~~~~~::,,,,~~,,,l,~~
+~~~~~~~~~~~~~::,,,l~~a,,,~~~
+~~~~~~~~~~~~,::,,~,,,,,,~~~~
+~~~~~~~~~,,,:::,,a,,,,a,~~~~
+~~~~~~~~~,r,:::,,,a,,,,,~~~~
+~~~~~~~~~,,,,::,a,,,c,,,~~~~
+~~~~~~~,,,,,,::,~,l,,,,~~~~~
+~~~~~~~,,,,,,::,~,,,,,,~~~~~
+~~~~~~~,,,,,.::,~a,,a,a~~~~~
+~~~~~~~~,,,,,::,,,,,r,,~~~~~
+~~~~~~~~~A,,,::,,,,,a,~~~~~~
+~~~~~~~~~~a~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

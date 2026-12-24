@@ -13,8 +13,9 @@ sortie 14 17 gtr_chemin maison
 pnj m_leo P_LEO 8 7 droite parler gt_m_leo
 pnj m_karia P_KARIA 19 7 gauche parler gt_m_karia
 pnj m_chaos P_CHAOS 10 6 bas parler gt_m_chaos
-pnj m_angel P_ANGEL_DEMON 16 6 bas parler gt_m_angel
-
+si chapitre_6 pnj m_angel P_ANGEL_DEMON 16 6 bas parler gt_m_angel
+entree fete 13 14 haut # c6
+si c5_fini si_pas chapitre_6 pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_debut_ev # c6
 == grille
 ############################
 ############################

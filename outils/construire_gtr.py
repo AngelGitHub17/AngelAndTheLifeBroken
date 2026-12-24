@@ -663,7 +663,7 @@ aller gtr_silence matin""")
 ev("== gt_piece_ev\ndialogue_selon gt_piece gt_vide_deja gt_vide\ndrapeau gt_piece\nsauvegarder")
 ev("== gt_partir_ev\ndialogue gt_partir\nchoix gtpar 1 En route|Pas encore\narreter_si_pas choix_gtpar\nsauvegarder\nflash\naller gtr_banc tribunal")
 ev("== gt_banc_ev\nsi_pas vu_gt_banc\nattendre 20\ncinematique gtr_banc\ndialogue gt_banc\nfin_cinematique\ndrapeau vu_gt_banc\nsauvegarder")
-ev("== gt_maison_ev\nsi_pas c5_fini\nattendre 20\ndialogue gt_maison\ndrapeau c5_fini\ncinematique fin_chapitre_5\ndialogue gt_fin_chapitre\nfin_cinematique\nsauvegarder")
+ev("== gt_maison_ev\nsi_pas c5_fini\nattendre 20\ndialogue gt_maison\ndrapeau c5_fini\ncinematique fin_chapitre_5\ndialogue gt_fin_chapitre\nfin_cinematique\nsauvegarder\nflash\naller gtr_maison fete")
 
 
 if __name__ == "__main__":

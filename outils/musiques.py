@@ -405,6 +405,22 @@ def morceaux():
           """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
            | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
     x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
+    # Le Pays des Mille Fêtes (v0.62) : une fanfare de village, un accordéon, et tout le monde un peu en avance
+    x = m("fete", 126, 60, "majeur", "I I V V V V I I IV IV I vi ii V I I",
+          """1:2 3 5 3 6:4 5 | 3:2 5 1' 5 3:8 | 2:2 4 5 4 7:4 6 | 5:2 4 3 2 5:8 | 2:2 4 5 7 2':4 7 | 6:2 5 4 3 2:8 | 1:2 3 5 1' 3':4 1' | 5:4 3 1:8
+           | 4:2 6 1' 6 4':4 3' | 1':2 6 4 6 1':8 | 5:2 1' 3' 1' 5:4 6 | 1':2 7 6 5 6:8 | 4:2 6 2' 6 4:4 2 | 5:2 7 2' 7 5:8 | 3':4 2' 1' 5 | 1':12 r:4""", souple=.02, salle=(1.4, .25), niveau=.17)
+    x.chant("accordeon", 56, 0, tours=[0]).chant("clarinette", 52, 0, tours=[1], tierce="flute", vol2=40).basse("tuba", "0:4 2:4 0:4 2:4", 54).arpege("pizz", ". 0 . 2 . 0 . 2", 2, 40, 0).nappe("accordeon", 20, 0, tours=[1])
+    x.rythme(grossecaisse="x.......x.......", triangle="....x.......x...").rythme(tours=[1], tambourin="..x...x...x...x.")
+    # Le Grand Bal (v0.62) : une valse lente ; on garde la prochaine pour quelqu'un
+    x = m("bal", 92, 62, "majeur", "I iii vi IV I V IV V vi iii IV I ii V I I",
+          """5:8 3:4 5 | 7:8 5:4 r | 1':8 6:4 1' | 6:12 r:4 | 5:6 6:2 5:4 3 | 2:12 r:4 | 4:6 5:2 6:4 1' | 7:12 r:4
+           | 3':8 1':4 6 | 7:8 5:4 3 | 6:6 7:2 1':4 6 | 5:12 r:4 | 4:4 6 2':4 1' | 7:8 2':4 4' | 3':12 2':4 | 1':12 r:4""", souple=.12, salle=(2.6, .4), niveau=.16)
+    x.chant("violonseul", 52, 0, tours=[0]).chant("violoncelle", 52, 0, tours=[1], tierce="violonseul", vol2=40).nappe("cordes", 28, 0).basse("contrebasse", "0:8 2:8", 44).arpege("harpe", ". . 1 2 . . 1 2", 2, 32, 0).rythme(tours=[1], triangle="x...............")
+    # Le Vide (v0.62) : une boîte à musique à qui il manque des notes
+    x = m("vide", 66, 64, "mineur", "i i VI VI iv iv i i III III VI VI iv iv V V",
+          """5:4 r 3 r | 1:4 r r:8 | 6:4 r 3 r | r:8 1:4 r | 4:4 r 6 r | r:16 | 5:4 r 3 r | 1:8 r:8
+           | 3:4 r 5 r | r:8 7:4 r | 6:4 r 1' r | r:16 | 4:4 r 6 r | 1':4 r r:8 | 7#:4 r 5 r | r:16""", souple=.1, salle=(5.0, .6), niveau=.14)
+    x.chant("celesta", 46, 1).nappe("choeur", 16, 0, tours=[1]).nappe("violoncelle", 20, -1).basse("contrebasse", "0:16", 30)
     # Le Grand Tribunal (v0.61) : un choral, dans un bâtiment beaucoup plus vieux que tout le monde
     x = m("tribunal", 72, 60, "majeur", "I V vi IV I IV V V vi iii IV I ii V I I",
           """1:6 2:2 3:8 | 2:4 5, 7,:8 | 1:6 3:2 5:8 | 4:12 r:4 | 5:4 1':4 7 5 | 6:6 5:2 4:8 | 3:4 2 1 2 | 2:12 r:4

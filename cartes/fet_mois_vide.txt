@@ -1,0 +1,41 @@
+# Chapitre 6 — Le Mois Vide : 23. Le Mois Vide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Mois Vide ; 15 ; 19
+# sculptée (outils/sculpter.py) : plaine ; jardin, haies
+lieu: Pays des Mille Fêtes — Le Mois Vide
+theme fete
+teinte 97 99 100
+ambiance poussiere
+au_chargement ft_mois_ev
+entree calendrier 15 18 haut
+sortie 14 19 fet_calendrier mois_vide
+sortie 15 19 fet_calendrier mois_vide
+entree semaine_vide 15 1 bas
+sortie 14 0 fet_semaine_vide mois_vide
+sortie 15 0 fet_semaine_vide mois_vide
+panneau 17 8 ft_mois_porte
+rencontre 9 9 ft_mix
+rencontre 21 13 ft_ballons
+coffre ft_c_mois 22 6 ft_coffre Dragées de fête
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~r,.,.,.f,.r~~==~~~~~~~~~~~~~~
+~,,,,,..,,f,,,,::.,,,~~~~~~~~~
+~~,,,,,f,,..,,,::,,.vv~~,,~~~~
+~~,,.~~,.,,,.,,::,.,,.v~r,~~~~
+~~,,,~Z,,,..,,,:v,a,a,,~a,~~~~
+~~,,,,,,Z,f,Z,,::,,,,,c,a,,~~~
+~~,,.,Z,v,.,Z,,::,,,,,,,,,,~~~
+~~~,a,,,,,,,,,,::Z,aaaaaaaa~~~
+~~~a,,,,,,,,v,,:::,,,,,,,,,,v~
+~~~,,,,v,,,,.,,,::aaaaaa,,a,,~
+~~~afa,fvvfa,,,,::,,,,,,,,,,~~
+~~~faf,,,,,f,,,:::,a,,,aaaa,~~
+~~~,,,,,,,,,,,,::,,,,,,,,.f,~~
+~~,,,A,n,,,,,,,::aaa,,,a,,v,~~
+~~vZ,,,,,,,,,,,::,,,,,,.,,~~~~
+~~~~,f,,,faf,,,::,,,,,Z,,,rA~~
+~~,afa,,,afa~~,::.,,,~~~rAa,~~
+~~~~~~~~,,,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

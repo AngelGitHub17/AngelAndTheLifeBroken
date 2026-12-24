@@ -1,0 +1,37 @@
+# Chapitre 6 — La Fête des Excuses : 10. La Fête des Excuses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête des Excuses ; 14 ; 17
+# sculptée (outils/sculpter.py) : anneau ; étang, alignements
+lieu: Pays des Mille Fêtes — La Fête des Excuses
+theme fete
+teinte 93 97 100
+ambiance poussiere
+au_chargement ft_excuses_ev
+entree pont_rubans 14 16 haut
+sortie 13 17 fet_pont_rubans excuses
+sortie 14 17 fet_pont_rubans excuses
+entree perdues 14 1 bas
+sortie 13 0 fet_perdues excuses
+sortie 14 0 fet_perdues excuses
+pnj pomme P_ANCIEN 11 8 droite parler ft_pomme
+panneau 17 7 ft_tarte
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~,,a,~~==~,,,,},~~~~~~
+~~~~~~~~,,a,,,:,,,}.,},~~~~~
+~~~~~~~~~,aa,,:,,,,W,,,,~~~~
+~~~~~~~~~~,a,a:.,,,,,,,,,~~~
+~~~,,,~~~,aa,,:,,,,G,G,G,G~~
+~~a,},~~~~,,,,:,,},,,,,,,,,~
+~~,,,,,,~~,,,.:,,,,,,,,,,,,~
+~~,f,aaa~~,,,.:,}.~G,,W,,G,~
+~~W,,,,,,~~,,,:,f,,,,,,,,,,~
+~~~,.,,},~~,,,:,,,,S,W,},,~~
+~~~,,.,,.,,,W,:.,,,,,,,.~,~~
+~~~,,.,,.,,.,,:.,,,,...,,~~~
+~~~~,,,a~},a,,:,,,},,,,~~~~~
+~~~~~~~~~~~~,,:,,,,}.~~~~~~~
+~~~~~~~~~~~~~=:,,,,,f~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

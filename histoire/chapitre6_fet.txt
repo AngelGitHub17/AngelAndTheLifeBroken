@@ -1,0 +1,409 @@
+# Chapitre 6, monde 1 : le Pays des Mille Fêtes (30 cartes)
+# De DidiKaria (24/12/2026) : un sixième chapitre en cinq mondes, puis un épilogue ; le Vide et ce monde (validés).
+# De ses fiches : Elior est costumier ; Karia cache sa fatigue ; Soren cache sa sensibilité ; Noam parle peu ; Angel voulait voyager.
+# PROPOSITION : la liste d'Angel, le pays, ses habitants, l'anniversaire de Soren, les fêtes, les combats et toutes les paroles.
+
+== titre_chapitre_6
+Le Grand Voyage
+== titre_fet
+Le Pays des Mille Fêtes
+
+# =====================================================================================================================
+# L'ouverture : la maison d'Angel
+# =====================================================================================================================
+== c6_avant
+[] Trois semaines ont passé. On a beaucoup dormi, et on a mangé beaucoup de crêpes.
+[Angel] Ah, vous tombez bien. J'ai rangé mon bureau.
+[Chaos] Tu as rangé ton bureau ?
+[Angel] J'ai OUVERT un tiroir de mon bureau. Et j'ai retrouvé ça.
+[] C'est une feuille d'école, toute jaune, pliée en huit. Il y a une tache de confiture dans le coin.
+== c6_table
+[] « Endroits à voir absolument, par ordre d'importance. » L'écriture est la sienne, en plus ronde.
+[Noam] « Un. Le Pays des Mille Fêtes. Deux. Le Paquebot des Nuages. Trois. Le Théâtre du Ciel. Quatre. La Forêt Blanche. Cinq. Le Rivage. »
+[Élina] Vous ne les avez jamais vus ?
+[Angel] J'ai quitté l'école pour voyager. Et j'ai surtout couru. Ce n'est pas du tout pareil.
+[Léo] Alors on y VA ! Pour de vrai ! En vacances !
+[Karia] Je suis en convalescence.
+[Soren] Il y a des chaises longues, sur le paquebot.
+[Karia] …Je prépare mon sac.
+[Léo (frère)] Je garde la maison. Envoyez des cartes. Des vraies, avec des timbres. Pas des portails.
+[] Le lendemain, il y a neuf sacs dans l'entrée. Celui de Léo bouge.
+[Kaël] Léo. Qu'est-ce qu'il y a dans ton sac ?
+[Léo] Des chaussettes.
+[] Le sac ronronne.
+== c6_depart
+[Kaël] Page de gauche : « Départ en vacances. Neuf personnes. Un chat, rendu à son propriétaire. »
+[Angel] En route !
+
+# =====================================================================================================================
+# I. L'ARRIVÉE
+# =====================================================================================================================
+== ft_arrivee
+[] On l'entend avant de le voir. Des tambours, des cloches, et quelqu'un qui joue très mal de la trompette.
+[] Puis le chemin tourne, et il est là : une île de toits de toile, de guirlandes et de lampions, posée sur un lac tout noir.
+== ft_arrivee_2
+[Angel] Il est exactement comme dans le livre. Il y a même la grande roue. Regardez, il y a la GRANDE ROUE !
+[Chaos] Il a quel âge, déjà ?
+[Karia] Aujourd'hui ? Neuf ans.
+[Élina] « Mille jours, mille fêtes. Ici, on ne se couche jamais sans avoir fêté quelque chose. »
+[Soren] Ça a l'air épuisant.
+[Léo] Ça a l'air PARFAIT.
+== ft_plaque
+[] « BIENVENUE. Aujourd'hui, nous fêtons : » et un grand cadre, pour y glisser le nom du jour. Le cadre est vide.
+== ft_retour
+[] Le chemin de la maison. On y voit encore les traces de neuf paires de chaussures, dont une qui sautille.
+== ft_porte
+[] La Porte des Mille Fêtes. Une petite fille y distribue des chapeaux en papier. Elle s'applique. Elle en a déjà mis trois à Karia.
+== ft_petard
+[Petite Pétard] Bienvenue ! Un chapeau, monsieur ! Vous fêtez quoi ?
+[Kaël] Je… Je ne sais pas. Vous fêtez quoi, vous ?
+[Petite Pétard] Aujourd'hui, c'est la fête de… la fête de…
+[] Elle cherche. Son sourire reste accroché une seconde de trop, comme un tableau dont on a retiré le clou.
+[Petite Pétard] C'est drôle. Je le savais ce matin.
+== ft_chapeaux
+[] Une caisse de chapeaux en papier. Mille chapeaux, tous différents. Au fond, il y en a quelques-uns tout blancs.
+== ft_place
+[] La Grand-Place. Au milieu se dresse le Calendrier : mille petites portes de bois, une par jour, du sol jusqu'aux toits.
+[] Chaque porte a sa couleur et son dessin. Mais il y a des trous. Des carrés parfaitement vides, où l'on ne voit même pas le mur.
+[Noam|inquiet] Ce n'est pas du noir.
+[Élina] Quoi ?
+[Noam] Le noir, je connais. Là, il n'y a rien. Il n'y a même pas de noir.
+== ft_calendrier
+[] Le Calendrier. « Fête du Pain. » « Fête des Chaussettes dépareillées. » « Fête des Excuses. » Et puis un trou, bien carré, froid quand on approche la main.
+== ft_guirlande
+[Mairesse Guirlande] Des visiteurs ! Pardonnez-nous, tout est un peu… Je suis la mairesse. Je m'appelle… Guirlande. Oui. C'est écrit sur mon écharpe.
+[Mairesse Guirlande] Ça a commencé il y a trois semaines. Un matin, une porte du Calendrier manquait. Personne ne savait plus ce qu'on fêtait, ce jour-là. Alors on n'a rien fêté. Et le lendemain, il en manquait deux.
+[Karia] Trois semaines.
+[] Il échange un regard avec Angel. Il y a trois semaines, il faisait nuit au-dessus d'un tribunal.
+[Angel] Nox avait avalé des couloirs, des étoiles, des bouts de mer. Quand il est mort, tout est revenu. Mais on ne creuse pas un trou pareil sans que le fond reste.
+[Kaël] Donc ce n'est pas lui.
+[Angel] Non. Lui, il est mort. Ça, ce n'est personne. Ça ne pense pas, ça ne veut rien. C'est juste un trou, et tout glisse dedans. Le Vide.
+[Soren] On est en vacances depuis QUATRE HEURES.
+[Mairesse Guirlande] Je ne vous demande rien. Seulement… Le Calendrier s'ouvre avec deux lanternes. Celle de l'ouest et celle de l'est. Je ne sais plus qui les garde.
+[Angel] On s'en occupe. Et après, on danse.
+== ft_guirlande_rappel
+[Mairesse Guirlande] La lanterne de l'ouest, chez les couturiers. La lanterne de l'est, après le Silence. Je l'ai écrit sur ma main. Je crois que c'est ma main.
+== ft_guirlande_ok
+[Mairesse Guirlande] Les deux lanternes ! Elles sont encore chaudes !
+[] Elle les accroche de chaque côté du Calendrier. Quelque part, un très gros mécanisme bâille, s'étire, et se met en marche.
+[Mairesse Guirlande] Le nord est ouvert. C'est par là que l'on va vers les jours suivants. Faites attention. Il en manque beaucoup.
+
+# =====================================================================================================================
+# II. L'OUEST
+# =====================================================================================================================
+== ft_pain
+[] La Fête du Pain. Des tables à perte de vue. On y lance de la farine en l'air en criant « MERCI ! ». Personne ne sait plus à qui, mais on crie de bon cœur.
+== ft_brioche
+[Boulanger Brioche] Goûtez, goûtez ! J'en ai fait neuf cents ! C'est pour… Enfin, c'est du pain. On n'a pas besoin de raison pour du pain.
+[Léo] JE SUIS D'ACCORD AVEC CET HOMME.
+== ft_table_pain
+[] Un pain en forme de dragon. Un pain en forme de maison. Un pain en forme de pain, très fier de lui.
+== ft_chaussettes
+[] La Fête des Chaussettes dépareillées. Des milliers de chaussettes sèchent sur des fils. On doit en prendre une, et chercher dans la foule celui qui porte l'autre.
+[] Noam en décroche une, violette avec des étoiles. Il regarde autour de lui. Léo a la même.
+[Léo|surpris] C'EST TOI ! Ça fait une heure que je cherche !
+[Noam] …Il y avait trois mille personnes.
+[Léo] Je SAVAIS que ce serait toi !
+[] Noam met la chaussette. Il ne dit pas qu'il l'avait vue aux pieds de Léo en arrivant.
+== ft_dentelle
+[Grand-mère Dentelle] À la fin de la journée, on garde sa chaussette, et l'autre garde la sienne. Comme ça, on est obligés de se revoir.
+== ft_fil
+[] Un fil à linge. Entre deux chaussettes, il y a un espace vide. Les gens le contournent sans savoir pourquoi.
+== ft_piste_1
+[] Une piste de danse. Quatre dalles de couleur, et un orchestre qui a l'air perdu.
+[Chef Tralala] On connaît l'air ! On le connaît ! C'est la danse qui manque ! Sans les pas, la musique tourne en rond, et elle va finir par tomber !
+[Angel] Montrez-nous le début, on trouvera la fin.
+[] (Va sur la rosace, au milieu. Les dalles s'allument l'une après l'autre. Refais la même suite en t'arrêtant sur chaque dalle.)
+== ft_tralala
+[Chef Tralala] Un, deux, trois, et… Et quoi, déjà ? C'est toujours après le trois que ça se gâte.
+== ft_danse_ok_1
+[] Le dernier pas tombe juste. L'orchestre sursaute, et la musique retrouve son chemin d'un seul coup.
+[Élina] Soren. Tu sais DANSER ?
+[Soren] Non.
+[Élina] Tu avais les pointes de pied ouvertes.
+[Soren] Ma mère m'a inscrit à des cours. Pendant six ans. Si l'un de vous le répète, je le détruis. C'est ma spécialité.
+== ft_atelier
+[] L'Atelier des Costumes. Des bobines jusqu'au plafond. Elior s'arrête à l'entrée. Il respire un grand coup. C'est la première fois depuis des mois qu'il a l'air chez lui.
+== ft_popeline
+[Couturière Popeline] Le Grand Bal est ce soir, et il me reste neuf costumes à finir, et je ne sais plus pour QUI !
+[Elior] Montrez.
+[] Il touche un tissu, puis un autre. Il plisse les yeux. Il regarde le groupe, l'un après l'autre, comme on lit une étiquette.
+[Elior] Kaël, tiens-toi droit. Léo, tiens-toi tranquille. Noam… Toi, tu ne bouges jamais, c'est parfait. Donnez-moi une aiguille et deux heures.
+[Couturière Popeline] Deux heures ?!
+[Elior] Une heure et demie, si personne ne me parle.
+[] Une heure et demie plus tard, il y a neuf costumes sur neuf cintres. Popeline en pleure dans une doublure.
+[Couturière Popeline] Tenez. La lanterne de l'ouest. Je m'en servais pour enfiler mes aiguilles. Prenez-la, maître.
+[] (Vous obtenez la Lanterne de l'ouest.)
+== ft_popeline_rappel
+[Couturière Popeline] Il a fait un ourlet invisible. Je ne le trouve pas. Je le cherche depuis tout à l'heure, et je suis si heureuse.
+== ft_cintres
+[] Neuf cintres. Le costume de Karia a une poche secrète. Il y a déjà un dossier dedans. Elior le retire, et il met un biscuit à la place.
+
+# =====================================================================================================================
+# III. L'EST
+# =====================================================================================================================
+== ft_lampions
+[] La Rue des Lampions. Ils sont tous reliés par le même fil. Quand on en allume un, les voisins changent d'avis.
+[Soren] Encore elles.
+[Léo] Coucou les cousines !
+== ft_lampions_ok
+[] Toute la rue s'allume. Il y a des gens assis sur les marches. Ils étaient là, dans le noir, à attendre qu'on leur rappelle pourquoi ils étaient sortis.
+== ft_pont
+[] Le Pont des Rubans. Chaque ruban est un vœu. Le vent tire dessus. Certains rubans n'ont plus de vœu, et ils pendent tout droit, même quand il y a du vent.
+== ft_fteg_fini
+[] Le pont tient bon. Quelqu'un a noué un ruban gris-vert à la rambarde.
+== ft_fteg_ok
+[] Le pont se détache par le milieu. En dessous, il n'y a pas d'eau. Il n'y a rien.
+[Elior] Derrière moi.
+[] Sa barrière prend la forme du pont. Exactement la même, avec les clous. On passe dessus comme sur une fenêtre.
+[Elior] Ne regardez pas en bas. Il n'y a pas de bas.
+== ft_excuses
+[] La Fête des Excuses. On s'assoit en face de quelqu'un, on dit pardon, et on reçoit une tarte aux pommes. Il y a la queue.
+[] Chaos s'assoit en face de Kaël. Il croise les bras. Il les décroise.
+[Chaos] Pour ton bras. Celui que je t'ai cassé en dormant.
+[Kaël] Tu t'es déjà excusé.
+[Chaos] Quarante fois. Mais là, il y a une tarte.
+== ft_pomme
+[Vieux Pomme] Moi, je viens tous les ans, pour la même chose. Elle me pardonne tous les ans. On partage la tarte. Ça fait cinquante-deux tartes.
+== ft_tarte
+[] Une tarte aux pommes. Il manque deux parts, toujours deux.
+== ft_perdues
+[] La Fête des Choses perdues. Sur des couvertures, il y a tout ce qu'on a cherché un jour sous un lit. On peut reprendre ce qui est à soi.
+[Karia] …Mon stylo plume.
+[Angel] Tu l'as perdu quand ?
+[Karia] Il y a tellement longtemps que je l'avais remplacé par une carrière.
+== ft_trouvetout
+[Marchande Trouvetout] Servez-vous ! C'est gratuit, c'était déjà à vous ! Une dame m'a rapporté une dent de lait, et un monsieur a retrouvé son courage. Il était dans une boîte à biscuits.
+== ft_couverture
+[] Des clés sans porte. Un gant gauche. Une petite étoile en papier, un peu écrasée. Personne ne la prend. On la repose doucement.
+== ft_silence
+[] La Fête du Silence.
+[] …
+[] (Chut.)
+[] Ils sont des centaines, assis dans l'herbe. Personne ne parle. On n'entend que le lac, et les lampions qui se balancent.
+[] Noam s'est assis au milieu. Il a fermé les yeux. Il sourit. Pas à moitié. Vraiment.
+[] Léo a tenu onze minutes. C'est son record, et c'était très beau de sa part.
+== ft_chut
+[] Un monsieur pose un doigt sur ses lèvres. Puis il montre une pancarte : « Demain : Fête du Vacarme. »
+== ft_noam_chut
+[] Noam vous tend un petit papier plié. « C'est ma fête préférée. Ne le dites pas aux autres. Merci de m'avoir emmené. »
+== ft_trou_avant
+[] Ici, il y avait une fête. On voit encore les tables. Elles sont toutes tournées vers un manège qui n'a plus de chevaux, plus de toit, et qui tourne quand même.
+[Élina] Il n'y a plus personne.
+[] Le manège s'arrête. Lentement, il se penche vers eux.
+== ft_manege_vaincu
+[] Le Manège s'affaisse avec un long soupir. Entre deux planches, quelque chose brille encore : la lanterne de l'est.
+[Angel] Attendez. Regardez derrière.
+[] À la place du mur, il y a un trou. Pas plus grand qu'une assiette. Un bout de guirlande glisse dedans, et disparaît sans faire de bruit.
+[Angel] On ne peut pas le casser. On ne peut pas l'éteindre. Un trou, ça se remplit, et ensuite ça se recoud.
+[] Il pose la main dessus. Un fil rouge, un fil orange. Quand il la retire, il y a un mur, et une affiche : « Fête des Manèges ».
+[Angel] Voilà. Un de moins.
+[] Il secoue ses doigts, comme quand on a porté un sac trop lourd.
+[] (Vous obtenez la Lanterne de l'est.)
+
+# =====================================================================================================================
+# IV. LE NORD
+# =====================================================================================================================
+== ft_pluie
+[] La Fête de la Pluie. Il ne pleut pas. Des gens très sérieux versent de l'eau du haut des toits, avec des arrosoirs. Tout le monde a sorti son parapluie, et tout le monde danse dessous.
+== ft_goutte
+[Monsieur Goutte] La pluie, la vraie, elle est au 612. Il n'y a plus de 612. Alors on la fait nous-mêmes. C'est moins mouillé, mais c'est plus gentil.
+== ft_arrosoir
+[] Un arrosoir. On y a peint des petits nuages, avec des visages. L'un d'eux ressemble à Soren.
+== ft_manege
+[] La Gare des Manèges. Des wagons en forme de cygnes attendent leur tour, sur un seul rail.
+== ft_ftro_fini
+[] Le cygne est remonté sur son rail. Il a l'air vexé.
+== ft_ftro_ok
+[] Un wagon-cygne est tombé en travers de la voie. Il pèse le poids d'un vrai lac.
+[Soren] Poussez-vous. Je le pulvérise.
+[Petite Pétard] C'est Gédéon ! C'est mon préféré !
+[] Soren baisse la main. Il soupire. Il se glisse dessous, et il le remet sur son rail, à bout de bras, plume par plume.
+[Soren] Personne n'a rien vu.
+== ft_roue
+[] La Grande Roue. Tout en haut, on voit l'île entière, et les taches vides au milieu des lumières, comme des dents qui manquent.
+[] Angel et Léo sont montés dans la même nacelle. On les entend crier d'ici.
+== ft_forain
+[Forain Tourniquet] Un tour ? C'est offert. J'ai un client qui en a fait quatorze. Le grand, avec les cheveux rouges. Il m'a dit : « Encore un, pour être sûr. »
+== ft_angel_roue
+[Angel] Quatorze tours. J'ai la tête qui tourne un peu, et c'est la meilleure journée depuis très longtemps.
+== ft_anniv
+[] La Fête des Anniversaires oubliés. Une seule table, très longue, et une seule règle : si personne n'a pensé au tien, viens t'asseoir.
+[Dame Bougie] Il y a un gâteau de trop, ce soir. D'habitude, je ne me trompe jamais. C'est pour l'un de vous.
+[] Ils se regardent. Un silence. Soren étudie le plafond avec beaucoup d'attention.
+[Kaël] …Soren. On est le combien ?
+[Soren] Aucune idée.
+[Kaël] Soren.
+[Soren] C'était pendant le procès. Il y avait des choses plus importantes.
+[Élina] C'était ton ANNIVERSAIRE ?!
+[Soren] Chez moi, on ne le fête que s'il y a quelque chose à fêter. Une note, un prix. J'ai l'habitude. Ce n'est pas grave.
+== ft_anniv_cine
+[] Personne n'a répondu. Léo a allumé les bougies, une par une. Pour une fois, il n'en a brûlé aucune autre chose.
+[] Et ils ont chanté. Faux. Tous les huit. Karia faisait la voix grave.
+[] Soren regardait le gâteau. Il ne disait rien. Il avait les yeux très rouges, mais ils sont rouges de naissance, alors on n'a pas pu savoir.
+[Soren] …Vous êtes vraiment nuls.
+[Soren] Merci.
+== ft_anniv_apres
+[Dame Bougie] On ne souffle pas, ici. On a trop de trous comme ça. On laisse brûler jusqu'au bout, et on reste à côté.
+[] (La porte du nord s'ouvre.)
+== ft_bougie
+[Dame Bougie] Un anniversaire oublié, ce n'est pas un jour perdu. C'est un jour qui attend.
+== ft_gateau
+[] Il reste une part. Elle a une étiquette : « Pour plus tard. S. » Personne n'ose y toucher, pas même Léo.
+== ft_piste_2
+[] La Piste des Reflets. La suite est plus longue. Les dalles s'allument aussi dans l'eau du lac, mais à l'envers.
+[Chaos] Je danse très bien. Je précise que mes pieds ne sont pas au courant.
+== ft_danse_ok_2
+[] Le dernier reflet se pose sur la dernière dalle. Karia n'a pas raté un seul pas.
+[Angel] Où tu as appris ça ?
+[Karia] Les galas de cabinet. C'est le seul endroit où j'ai eu vraiment peur, dans ma vie.
+== ft_ombres
+[] La Fête des Ombres. Un drap géant, une grosse lampe. Les ombres font la fête d'un côté, et les gens de l'autre.
+== ft_ftom_fini
+[] L'ombre danse avec celle de Noam. Elles ont l'air de se raconter des choses.
+== ft_ftom_ok
+[] Une ombre barre la porte. Elle tient un ticket. Il n'y a plus rien d'écrit dessus.
+[Noam] Elle ne sait plus à quelle fête elle allait.
+[] Il réfléchit. Il prend le crayon de Kaël, et il écrit quelque chose sur le ticket. L'ombre le lit. Elle saute de joie.
+[Léo] Tu as mis quoi ?
+[Noam] « Celle-ci. »
+== ft_stands
+[] Les Stands. On y gagne des choses inutiles, et on en est très fier.
+[] Élina a gagné un lapin en peluche. Elle en a gagné un deuxième. Elle en est à onze. Le forain commence à transpirer.
+== ft_lapins
+[] Onze lapins en peluche, bien alignés. Élina leur a donné des noms. Le septième s'appelle « Septième ».
+== ft_stand
+[Forain Tourniquet] Elle vise comme elle soigne : elle ne rate personne.
+== ft_feux
+[] Le Champ des Feux. Mille fusées, plantées dans la terre, attendent la nuit du Grand Bal. L'artificier est assis au milieu. Il pleure.
+== ft_meche
+[Artificier Mèche] La grande torche s'est éteinte. J'ai essayé avec des allumettes. Le Vide mange les flammes à mesure.
+== ft_ftbr_fini
+[] La grande torche brûle. Elle a l'air de rire.
+== ft_ftbr_ok
+[] La grande torche est froide. Chaque étincelle disparaît avant d'avoir touché la mèche.
+[Léo] Une seule flamme. Toute petite. Bien tenue.
+[] Il ferme les yeux. Il ne la lance pas. Il la porte dans ses deux mains, jusqu'en haut de l'échelle, et il la pose. Elle reste.
+[Artificier Mèche] Où as-tu appris ça, petit ?
+[Léo] À la montagne. Avec mon professeur.
+
+# =====================================================================================================================
+# V. LE CALENDRIER
+# =====================================================================================================================
+== ft_calendrier_in
+[] L'intérieur du Calendrier. Derrière chaque petite porte, il y a un jour entier. Ça sent la cire, la pluie, le sucre et la poudre.
+== ft_almanach
+[Veilleur Almanach] Neuf cent quatre-vingt-dix-neuf fêtes. J'ai toujours dit « mille », parce que c'est plus joli. La millième porte n'a jamais eu de nom. On la gardait pour plus tard.
+[Veilleur Almanach] C'est par là qu'il est entré. Un jour sans nom, c'est une porte sans serrure.
+[Kaël] Donc, si on lui trouve un nom…
+[Veilleur Almanach] Elle se ferme. Mais il faut une vraie fête. Pas une fête pour faire semblant. Le Vide sent très bien la différence.
+== ft_portes
+[] « Fête du Premier Jour de neige. » « Fête du Dernier Biscuit. » « Fête de Ceux qui arrivent en retard. » Celle-là est un peu en retard.
+== ft_mois
+[] Le Mois Vide. Trente portes ouvertes sur rien. Il n'y a pas d'écho. On parle, et les mots tombent juste devant la bouche.
+[Élina] Restez à portée de main. Tous.
+== ft_mois_porte
+[] Une porte blanche. On a l'impression qu'on allait y lire quelque chose.
+== ft_semaine
+[] La Semaine Vide. Il ne reste que des tables mises, pour des gens dont personne ne se souvient. Une serviette est encore chaude.
+[Chaos] Je préférais Nox. Lui, au moins, on pouvait lui dire qu'il était coiffé comme une mariée.
+== ft_serviette
+[] Une serviette, pliée en forme de cygne. Il manque la tête.
+== ft_piste_3
+[] La Dernière Piste. Il n'y a pas d'orchestre. Il n'y a que les dalles, et le bruit de leurs pas.
+[Angel] Alors on fera la musique nous-mêmes. Karia, tu fais la voix grave.
+[Karia] Je suis avocat.
+[Angel] La voix GRAVE, Karia.
+== ft_danse_ok_3
+[] Ils ont dansé sans musique, au bord de rien. Et le rien a reculé d'un pas.
+== ft_jour_avant
+[] La millième porte. Elle est grande ouverte. Il n'y a rien derrière, et pourtant ça approche.
+[] Ça n'a pas de visage. Ça prend ceux des fêtes qu'il a mangées : un masque, un ballon, un chapeau en papier. Aucun n'est à sa taille.
+[Kaël] On ne lui en veut pas. Mais on ne le laisse pas passer.
+== ft_jour_vaincu
+[] Les masques tombent, un par un. Le Vide n'est plus qu'une porte ouverte, avec un courant d'air.
+[Veilleur Almanach] Vite ! Un nom ! Une vraie fête !
+[] Ils se regardent. C'est Kaël qui parle, tout doucement.
+[Kaël] Il y a trois personnes à qui je voudrais dire merci. Et elles ne sont pas là.
+[Léo] Une fête pour ceux qui ne sont pas là.
+[Noam] Pas une fête triste.
+[Soren] Avec des tartines.
+[Élina] Et on dit leurs noms. À voix haute.
+[] Angel a pris le crayon. Sa main s'arrête un instant, juste au-dessus du bois. Puis il écrit, bien rond, comme sur la vieille liste :
+[] « Millième jour. Fête de Ceux qui nous manquent. »
+== ft_couture
+[] Il pose les deux mains sur la porte. Du rouge. De l'orange. Le trou est grand, cette fois. Les fils tirent, et il tire plus fort.
+[] La porte se referme. Clic. Un tout petit bruit, très satisfait.
+[Angel] …Et voilà. Un sur cinq.
+[Kaël] Cinq ?
+[Angel] Je les ai sentis, en recousant. Il y en a un dans chaque endroit de ma liste. J'ai vraiment l'art de choisir mes vacances.
+
+# =====================================================================================================================
+# VI. LE GRAND BAL
+# =====================================================================================================================
+== ft_bal
+[] Le Grand Bal. Mille lampions. Mille personnes. Sur le Calendrier, toutes les portes sont fermées, et chacune a son nom.
+[Mairesse Guirlande] Mes amis ! Ce soir, pour la première fois, nous fêtons le MILLIÈME JOUR !
+[] Un par un, des gens montent sur l'estrade, et ils disent un prénom. C'est tout. Un prénom, et on applaudit comme pour un roi.
+[Léo] Xavier !
+[Angel] SETH !
+[Kaël] Côme.
+[] On a applaudi très fort. Là-haut, une étoile clignotait beaucoup trop. Puis l'orchestre a repris, et tout le monde a dansé.
+== ft_bal_cine
+[] Léo danse avec Noam, et il lui marche sur les pieds. Élina danse avec onze lapins. Chaos fait tourner Karia, qui n'a rien demandé.
+[] Soren danse. Devant tout le monde. Les pointes de pied ouvertes. Il est magnifique, et il le sait.
+[] Et Angel danse avec chacun, l'un après l'autre. Il rit si fort qu'on l'entend jusqu'au lac.
+== ft_g_soren
+[Soren] Une danse. Après, j'arrête. …Bon, deux.
+== ft_g_noam
+[Noam] Il m'a marché dessus sept fois. Je ne lui dirai pas. Il est tellement content.
+== ft_g_karia
+[Karia] Je me repose. Je me repose en dansant. C'est une technique.
+== ft_g_chaos
+[Chaos] J'ai promis de ne rien casser. Regarde. Rien. C'est EXTRAORDINAIRE.
+== ft_g_lapins
+[Élina] J'en garde un, et j'en donne un à chacun. Celui-là est pour toi. Il s'appelle « Page de gauche ».
+[] (Vous obtenez le Lapin de Kaël.)
+== ft_g_lapins_deja
+[Élina] Tu l'as mis dans ta poche, la tête dehors. Il va bien voir.
+== ft_buffet
+[] Le buffet. Il y a une assiette de tartines, au milieu, avec un petit papier : « Pour ceux qui ne sont pas là. Vous pouvez en prendre quand même. »
+== ft_balcon
+[] Un balcon, au-dessus du bal. Il y a deux chaises. Angel est assis sur la première. Il a posé son chapeau en papier sur ses genoux.
+== ft_assis
+[Elior] Tu es parti avant la dernière.
+[Angel] Je regarde. On voit mieux, d'ici.
+[] En bas, l'orchestre annonce la dernière ronde, celle où tout le monde se tient la main.
+[Elior] Ils t'attendent pour la ronde.
+[Angel] La prochaine. Promis.
+[] Elior hausse un sourcil. Il ne dit rien. Il s'assoit sur la deuxième chaise.
+[] Ils regardent les autres danser. C'était une très belle fête.
+== ft_balcon_apres
+[] Deux chaises vides. Un chapeau en papier, oublié. Le vent le fait tourner, doucement, comme s'il dansait.
+== ft_parade
+[] La Parade du matin. Tout le monde raccompagne tout le monde. Ça n'avance pas du tout, et c'est fait exprès.
+== ft_p_guirlande
+[Mairesse Guirlande] Je me souviens de TOUT ! Mon écharpe est à l'envers depuis trois semaines, et PERSONNE ne me l'a dit !
+== ft_p_petard
+[Petite Pétard] Aujourd'hui, c'est la Fête des Au Revoir ! On n'a pas le droit de dire adieu. On doit dire « à la prochaine ».
+== ft_p_popeline
+[Couturière Popeline] J'ai trouvé l'ourlet ! …Non. C'était un pli.
+== ft_p_brioche
+[Boulanger Brioche] Je sais à qui on disait merci ! C'était à celui qui avait oublié la pâte sur le poêle ! Le premier pain ! C'était une ERREUR !
+== ft_quai_nuit
+[] L'embarcadère. Il est vide. Il n'y a pas d'eau devant. Il n'y a que le ciel.
+[Kaël] « Paquebot des Nuages. Départ : quand tout le monde est là. »
+[] Une corne sonne, très loin au-dessus d'eux. Une ombre immense glisse sur les toits de toile.
+[Léo] IL VOLE ! LE BATEAU VOLE !
+[Angel] Numéro deux.
+[] Il a sorti la vieille feuille. Il raye la première ligne, bien proprement.
+== ft_liste
+[] « Endroits à voir absolument. » La première ligne est rayée. À côté, il y a un nouveau dessin : neuf bonshommes, avec des chapeaux.
+== ft_porte_suivante
+[] La passerelle est descendue. Quelqu'un, là-haut, agite un mouchoir.
+[] (La suite du chapitre 6 arrivera dans une prochaine version.)
+== ft_coffre
+[] Une boîte de dragées. Elle est emballée comme un cadeau pour quelqu'un d'autre.
+
+== combat_debut_fet
+[] Le Vide s'est déguisé. En garde !

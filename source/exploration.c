@@ -80,6 +80,8 @@ static bool regle_permet(int x, int y, Direction der, Direction d);
 static void regle_recommencer(void);
 static bool regle_chemin(int cx, int cy, bool adjacent);
 static bool pesee_ici(void);                // v0.61
+static struct { int tour, pos, montre, t, allume, x, y, fixe; u8 suite[10]; } danse;      // v0.62 : montre = pas en train d'être montré (-1 : à toi)
+static bool danse_ici(void);
 static void pesee_afficher(void);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
@@ -379,7 +381,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT), T3(FETE, FE)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -423,6 +425,35 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_FETE) {          // v0.62 : le Pays des Mille Fêtes (chapitre 6, monde 1)
+        bool dalle = sur_dalle(x, y);
+        if (carte.danse_id[0] && c >= '1' && c <= '4') return (danse.allume == c - '0' ? T_FE_PAS_A1 : T_FE_PAS_E1) + c - '1';
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_FE_BORD;
+            return !variante(x, y, 5) ? T_FE_VIDE_1 : T_FE_VIDE_2;
+        }
+        case ',': return variante(x, y, 4) ? T_FE_SOL_1 : T_FE_SOL_2;
+        case '.': case 'f': return dalle ? T_FE_FLEURS_M : T_FE_FLEURS;
+        case ':': return T_FE_CHEMIN;
+        case '=': return pont_tuile(x, y, T_FE_PONT, T_FE_PONT_V, T_FE_PONT_LH, T_FE_PONT_LV);
+        case 'm': return T_FE_DALLE;
+        case '+': return T_FE_ROSACE;
+        case 'I': return T_FE_MAISON;
+        case 'u': return T_FE_ETEINTE;
+        case 'o': return T_FE_ALLUMEE;
+#define DEUX(c, n) case c: return dalle ? T_FE_##n##_M : T_FE_##n
+        DEUX('A', ARBRE); DEUX('a', BALLONS); DEUX('r', CADEAUX); DEUX('l', LAMPION); DEUX('n', ETAL); DEUX('G', FANION); DEUX('{', TORCHE);
+        DEUX('}', TABLE); DEUX('W', BANC); DEUX('Z', PORTES); DEUX('v', BLANC); DEUX('<', PANNEAU); DEUX('*', MANEGE);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_FE_MUR_DESSUS;
+            return x % 6 == 2 ? T_FE_MUR_2 : x % 6 == 5 ? T_FE_MUR_3 : T_FE_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_PESEE) {         // v0.61 : les salles de pesée
         switch (c) {
         case '#': {
@@ -1950,7 +1981,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (TRIBUNAL(carte.theme) && strchr("~#Z+*_$%uo", ch) && ch)     // v0.61
+    if (carte.theme == THEME_FETE && ((strchr("~#Z+*uo", ch) && ch) || (carte.danse_id[0] && ch >= '1' && ch <= '4')))      // v0.62
+        c = ch == '~' ? COUL(24, 34, 70) : ch == '#' ? COUL(150, 60, 70) : ch == 'Z' ? COUL(255, 206, 90) : ch == '+' ? COUL(250, 246, 236) : ch == 'o' ? COUL(255, 226, 120) : ch == 'u' ? COUL(110, 70, 60)
+          : ch == '1' ? COUL(236, 74, 84) : ch == '2' ? COUL(70, 150, 240) : ch == '3' ? COUL(246, 196, 60) : ch == '4' ? COUL(90, 200, 120) : COUL(190, 130, 150);
+    else if (TRIBUNAL(carte.theme) && strchr("~#Z+*_$%uo", ch) && ch)     // v0.61
         c = ch == '~' ? COUL(40, 44, 84) : ch == '#' ? COUL(92, 74, 96) : ch == 'Z' ? COUL(255, 206, 90) : ch == '+' ? COUL(150, 40, 60) : ch == '_' ? COUL(70, 130, 240) : ch == '$' ? COUL(250, 180, 50)
           : ch == '%' ? COUL(20, 10, 34) : ch == 'o' ? COUL(255, 226, 120) : ch == 'u' ? COUL(110, 70, 60) : COUL(130, 120, 140);
     else if (carte.theme == THEME_SANSLOI && strchr("~#Z+*", ch) && ch)     // v0.60
@@ -2711,6 +2745,12 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_FETE) {   // v0.62 : un soir qui n'en finit pas, puis le bal, puis le matin
+        if (strstr("|fet_mois_vide|fet_semaine_vide|fet_piste_3|fet_jour_sans_nom|fet_trou|", carte.nom) && !drapeau("ft_fini")) lumiere_carte(206, 210, 226);
+        else if (!strcmp(carte.nom, "fet_silence") || !strcmp(carte.nom, "fet_ombres") || !strcmp(carte.nom, "fet_balcon")) lumiere_carte(166, 172, 226);
+        else if (!strcmp(carte.nom, "fet_grand_bal")) lumiere_carte(256, 226, 190);
+        else if (!strcmp(carte.nom, "fet_parade") || !strcmp(carte.nom, "fet_quai_nuit")) lumiere_carte(256, 240, 222);
+        else lumiere_carte(240, 214, 214);
     } else if (TRIBUNAL(carte.theme) || !strncmp(carte.nom, "gtr_", 4)) { // v0.61 : la veille est dorée, le procès est clair, puis le noir, puis le matin
         static const char *const NUIT[] = { "gtr_nuit", "gtr_toit", "gtr_loge_angel", "gtr_depot", "gtr_allees", "gtr_procedure", "gtr_casier", "gtr_chapelle", NULL };
         static const char *const SOIR[] = { "gtr_terrasse", "gtr_maison", NULL };
@@ -2975,7 +3015,7 @@ static void dessiner_sprites(void)
             emp++;
             continue;
         }
-        if (suiveurs_caches || wagon.roule) { sprite_cacher(10 + emp); emp++; continue; }
+        if (suiveurs_caches || wagon.roule || danse_ici()) { sprite_cacher(10 + emp); emp++; continue; }
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
         perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
@@ -3623,6 +3663,7 @@ static bool egare_bord(void)
 
 static void charger_carte(const char *nom, const char *entree)
 {
+    memset(&danse, 0, sizeof(danse)); danse.montre = -1;      // v0.62
     egare = 0;
     if (!carte_charger(&carte, nom)) {
         // carte introuvable : on reste sur place (erreur de fichier)
@@ -3937,6 +3978,63 @@ static bool lampe_toucher(int x, int y)
     chemin.actif = false;
     SON(PARFAIT);
     script_lancer(carte.lampes_ev);
+    return true;
+}
+
+// v0.62 : la piste de danse
+static bool danse_ici(void)
+{
+    if (!carte.danse_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "danse_%s", carte.danse_id);
+    return !drapeau(f);
+}
+
+static void danse_dalle(int n, bool son)                    // allume une dalle (0 : tout éteint)
+{
+    static const int H[5] = { 1024, 1024, 1290, 1534, 2048 };       // do, mi, sol, do
+    danse.allume = n;
+    for (int y = 0; y < carte.h; y++) for (int x = 0; x < carte.w; x++) { char c = case_de(x, y); if (c >= '1' && c <= '4') changer_case(x, y, c); }
+    if (n && son) son_jouer_ex(SFX_SFX_CRISTAL, H[n], 220);
+}
+
+static void danse_montrer(bool nouvelle)
+{
+    if (nouvelle) {
+        danse.tour = carte.danse_min;
+        for (int k = 0; k < 10; k++) {
+            int n; do n = 1 + rand() % 4; while (k && n == danse.suite[k - 1]);
+            danse.suite[k] = n;
+        }
+    }
+    danse.pos = 0; danse.montre = 0; danse.t = 34; danse_dalle(0, false);
+}
+
+static bool danse_maj(void)                                 // vrai pendant que la piste montre la suite : on regarde
+{
+    if (!danse_ici()) return false;
+    if (danse.montre >= 0) {
+        chemin.actif = false;
+        if (--danse.t > 0) { if (danse.t == 8) danse_dalle(0, false); return true; }
+        if (danse.montre >= danse.tour) { danse.montre = -1; danse.x = joueur.gx; danse.y = joueur.gy; danse_dalle(0, false); toast("À toi ! Refais la suite"); return true; }
+        danse_dalle(danse.suite[danse.montre++], true); danse.t = 32;
+        return true;
+    }
+    if (danse.allume && --danse.t <= 0) danse_dalle(0, false);
+    if (joueur.pas > 0 || chemin.actif) { danse.fixe = 0; return false; }
+    if ((joueur.gx == danse.x && joueur.gy == danse.y) || ++danse.fixe < 6) return false;
+    danse.x = joueur.gx; danse.y = joueur.gy; danse.fixe = 0;      // on vient de s'arrêter sur une autre case
+    char c = case_de(joueur.gx, joueur.gy);
+    if (c == '+') { danse_montrer(danse.tour == 0); return true; }
+    if (c < '1' || c > '4' || !danse.tour) return false;
+    danse_dalle(c - '0', true); danse.t = 20;
+    if (c - '0' != danse.suite[danse.pos]) { SON(RATE); toast("Raté ! Regarde encore"); danse_montrer(false); danse.t = 60; return true; }
+    if (++danse.pos < danse.tour) return false;
+    if (danse.tour >= carte.danse_max) {
+        char f[NOM_MAX]; snprintf(f, sizeof(f), "danse_%s", carte.danse_id);
+        drapeau_lever(f); SON(PARFAIT); script_lancer(carte.danse_ev);
+        return true;
+    }
+    danse.tour++; SON(REUSSI); toast("Bien ! Un pas de plus"); danse_montrer(false); danse.t = 60;
     return true;
 }
 
@@ -5484,6 +5582,7 @@ ResultatExplo exploration_maj(void)
     } else if (!dialogue_actif() && !panneau_infos) {
         u32 k = entrees.maintenues;
         if (vent_porte()) ;                    // v0.41 : le vent décide
+        else if (danse_maj()) ;                // v0.62 : la piste montre la suite
         else if (entrees.appuis & KEY_A) agir();
         else if ((entrees.appuis & KEY_B) && epoques_ici()) epoque_changer();      // v0.55
         else if ((entrees.appuis & KEY_B) && regle_ici()) regle_recommencer();     // v0.60
@@ -5600,5 +5699,6 @@ const char *exploration_debut_combat(void)
 {
     if (!strcmp(carte.nom, "gtr_pretoire")) return "combat_debut_nox";
     if (!strcmp(carte.nom, "gtr_coupole")) return "combat_debut_devoreur";
+    if (carte.theme == THEME_FETE) return "combat_debut_fet";      // v0.62
     return drapeau("jadis") ? "combat_debut_jadis" : TRIBUNAL(carte.theme) && !drapeau("gt_souffle") ? "combat_debut_gtr" : "combat_debut";
 }

@@ -311,6 +311,12 @@ static const TypeEnnemi ENNEMIS[] = {
     { "grande_nuit", "La Grande Nuit", 2500, 89, 23, 20, 2600, 112, COUL(24, 12, 44), COUL(190, 120, 255), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox_proces", "Nox", 2700, 89, 23, 26, 4000, 113, COUL(22, 18, 30), COUL(228, 228, 242), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "devoreur", "Le Dévoreur des Ombres", 4600, 98, 22, 26, 9000, 114, COUL(22, 14, 36), COUL(228, 228, 242), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    // v0.62 : le Vide. Ce n'est personne : un trou, déguisé avec ce qu'il a mangé
+    { "confettis", "Confettis affamés", 239, 78, 13, 26, 320, 115, COUL(240, 90, 100), COUL(250, 200, 70), M_RUEE | M_ONDE, true },
+    { "lampion_vide", "Lampion vide", 242, 78, 13, 20, 320, 116, COUL(212, 84, 78), COUL(240, 196, 96), M_PIQUE | M_ORBE, true },
+    { "ballon", "Ballon sans enfant", 236, 78, 13, 24, 320, 117, COUL(92, 150, 230), COUL(240, 236, 226), M_ONDE | M_ORBE, true },
+    { "manege_fou", "Le Manège sans chevaux", 2201, 90, 24, 18, 2400, 118, COUL(214, 70, 78), COUL(236, 184, 84), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
+    { "jour_vide", "Le Jour sans nom", 3827, 100, 22, 22, 4200, 119, COUL(224, 178, 96), COUL(255, 226, 130), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
     { "nox", "Nox", 1206, 31, 7, 12, 0, 9, COUL(16, 12, 20), COUL(230, 230, 240), M_RUEE | M_ONDE | M_ORBE | M_PIQUE, true },
 };
 #define NB_TYPES (int)(sizeof(ENNEMIS) / sizeof(ENNEMIS[0]))
@@ -636,6 +642,12 @@ static const Groupe GROUPES[] = {
     { "gt_nuit", { "regard_noir", "grande_nuit", "regard_noir" }, true },
     { "gt_nox", { "nox_proces", NULL, NULL }, true },
     { "gt_devoreur", { "devoreur", NULL, NULL }, true },
+    { "ft_confettis", { "confettis", "confettis", NULL }, false },      // v0.62
+    { "ft_lampions", { "lampion_vide", "confettis", NULL }, false },
+    { "ft_ballons", { "ballon", "ballon", NULL }, false },
+    { "ft_mix", { "ballon", "lampion_vide", "confettis" }, false },
+    { "ft_manege", { "confettis", "manege_fou", "confettis" }, true },
+    { "ft_jour", { "ballon", "jour_vide", "lampion_vide" }, true },
     { "fg_nuit", { "eteignoir_ombre", "nuit_vivante", "eteignoir_ombre" }, true },
 };
 #define NB_GROUPES (int)(sizeof(GROUPES) / sizeof(GROUPES[0]))
@@ -676,6 +688,7 @@ static const ObjetCombat OBJETS[] = {
     { "Casse-croûte du mineur", 230, 48, false, false },  // v0.47 : Profonde-Veine
     { "Choucroute de voyage", 490, 88, false, false },      // v0.60 : les Terres sans Loi
     { "Sandwich de la Buvette", 500, 92, false, false },    // v0.61 : le Grand Tribunal
+    { "Dragées de fête", 520, 96, false, false },    // v0.62 : le Pays des Mille Fêtes
     { "Chocolat des veilleurs", 470, 84, false, false },    // v0.59 : la Montagne des Lampes
     { "Soupe de la cantine", 450, 80, false, false },       // v0.58 : l'École de Magie
     { "Lait chaud au miel", 430, 76, false, false },        // v0.57 : la Maison des Songes
@@ -1084,9 +1097,9 @@ static u16 eclaircir_c(u16 c)
 static int hauteur_vol(const Ennemi *e)
 {
     int f = e->t->forme;
-    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 || f == 44 || f == 46 || f == 50 || f == 54 || f == 59 || f == 60 || f == 65 || f == 72 || f == 75 || f == 80 || f == 87 || f == 96 || f == 110 ? 18 : 0;
+    return f == 1 || f == 4 || f == 8 || f == 19 || f == 27 || f == 30 || f == 33 || f == 36 || f == 39 || f == 40 || f == 44 || f == 46 || f == 50 || f == 54 || f == 59 || f == 60 || f == 65 || f == 72 || f == 75 || f == 80 || f == 87 || f == 96 || f == 110 || f == 117 ? 18 : 0;
 }
-static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43 || f == 47 || f == 48 || f == 52 || f == 53 || f == 57 || f == 58 || f == 62 || f == 63 || f == 67 || f == 68 || f == 69 || f == 73 || f == 74 || f == 78 || f == 79 || f == 83 || f == 84 || f == 88 || f == 89 || f == 94 || f == 95 || f == 99 || f == 100 || f == 104 || f == 105 || (f >= 111 && f <= 114); }
+static bool grand(int f) { return f == 2 || f == 3 || f == 6 || f == 9 || f == 10 || f == 12 || f == 13 || f == 14 || f == 15 || f == 16 || f == 26 || f == 27 || f == 29 || f == 32 || f == 35 || f == 38 || f == 42 || f == 43 || f == 47 || f == 48 || f == 52 || f == 53 || f == 57 || f == 58 || f == 62 || f == 63 || f == 67 || f == 68 || f == 69 || f == 73 || f == 74 || f == 78 || f == 79 || f == 83 || f == 84 || f == 88 || f == 89 || f == 94 || f == 95 || f == 99 || f == 100 || f == 104 || f == 105 || (f >= 111 && f <= 114) || f == 118 || f == 119; }
 static bool est_nox(const Ennemi *e) { return e->t->forme == 113 || e->t->forme == 114; }      // v0.61
 static bool cuirasse(int f) { return f == 2 || f == 6 || f == 14 || f == 17 || f == 23 || f == 24 || f == 29; }
 
@@ -1551,6 +1564,42 @@ static void dessiner_un_ennemi(Surface *s, int i)
             bool ferme = (horloge / 9 + k * 5) % 13 == 0; for (int q = -1; q <= 1; q += 2) if (!ferme) e_disque(s, X + q * (r / 3) - 1, Y - 1, k == 4 ? 3 : 2, k == 4 ? 3 : 2, k == 4 ? COUL(255, 200, 255) : c2); }
         for (int q = -1; q <= 1; q += 2) for (int k = 0; k < 3; k++) { int L = 20 + ((sinLerp((horloge * 400 + k * 9000 + q * 3000) & 32767) * 6) >> 12); for (int j = 0; j < L; j++) e_rect(s, x + q * (34 + j / 2), y - 22 + k * 13 - j / (k + 2) + o, 1, 5 - j / 6, j > L - 4 ? li : c1); }
         if (e->rage) for (int k = 0; k < 7; k++) { int a = horloge * 280 + k * 4681; e_disque(s, x + ((sinLerp((a + 8192) & 32767) * 46) >> 12), y - 18 + ((sinLerp(a & 32767) * 32) >> 12), 3, 3, c2); }
+        break;
+    }
+    case 115: { // v0.62 : une poignée de confettis, avec beaucoup trop d'appétit
+        static const u16 C_[6] = { COUL(240, 90, 100), COUL(250, 200, 70), COUL(90, 180, 240), COUL(120, 210, 130), COUL(240, 150, 210), COUL(250, 246, 236) };
+        for (int k = 0; k < 46; k++) { int a = k * 5461 + horloge * (120 + k % 5 * 30), r = 6 + (k * 7) % 21; e_rect(s, x + ((sinLerp((a + 8192) & 32767) * r) >> 12) - 2, y + 2 + ((sinLerp(a & 32767) * r * 3 / 4) >> 12) - 2, 5, 4, C_[k % 6]); }
+        e_disque(s, x, y + 2, 12, 10, COUL(30, 30, 40)); for (int q = -1; q <= 1; q += 2) e_disque(s, x + q * 5, y - 1, 3, 3, COUL(255, 255, 255)); for (int k = 0; k < 5; k++) e_rect(s, x - 7 + k * 3, y + 6 + (k & 1), 2, 3, COUL(255, 255, 255));
+        break;
+    }
+    case 116: { // un lampion : la lumière est partie, il cherche la tienne
+        int b = (sinLerp((horloge * 260 + i * 9000) & 32767) * 5) >> 12; u16 so = COUL(70, 40, 40), pl = COUL(170, 56, 56);
+        e_rect(s, x + b / 2 - 1, y - 48, 2, 14, so); e_rect(s, x + b - 9, y - 35, 18, 4, c2); e_disque(s, x + b, y - 14, 22, 20, c1); for (int k = -2; k <= 2; k++) for (int j = -17; j <= 17; j++) e_rect(s, x + b + k * (20 - j * j / 26) / 2, y - 14 + j, 1, 1, pl);
+        e_rect(s, x + b - 9, y + 4, 18, 4, c2); for (int k = 0; k < 5; k++) e_rect(s, x + b - 7 + k * 3 + (b * k) / 9, y + 8, 2, 12 + k % 2 * 4, c2);
+        e_disque(s, x + b, y - 13, 13, 11, COUL(24, 22, 34)); for (int q = -1; q <= 1; q += 2) e_disque(s, x + b + q * 5, y - 15, 3, 4, COUL(235, 240, 250)); e_rect(s, x + b - 4, y - 7, 8, 2, COUL(235, 240, 250));
+        break;
+    }
+    case 117: { // un ballon qui n'a plus d'enfant au bout de la ficelle
+        int o = (sinLerp((horloge * 200 + i * 8000) & 32767) * 5) >> 12; u16 cl = COUL(200, 226, 255), fo = COUL(56, 98, 170);
+        for (int j = 0; j < 34; j++) e_rect(s, x + ((sinLerp((j * 1400 + horloge * 300) & 32767) * 3) >> 12), y + 2 + o + j, 1, 1, COUL(240, 236, 226));
+        e_disque(s, x, y - 24 + o, 19, 23, c1); e_disque(s, x + 5, y - 18 + o, 13, 15, fo); e_disque(s, x, y - 24 + o, 15, 19, c1); e_disque(s, x - 7, y - 33 + o, 4, 5, cl); e_rect(s, x - 3, y - 1 + o, 6, 4, fo);
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + q * 6, y - 25 + o, 4, 5, COUL(255, 255, 255)); e_disque(s, x + q * 6, y - 23 + o, 2, 2, COUL(20, 30, 60)); } for (int k = -4; k <= 4; k++) e_rect(s, x + k, y - 12 - (k * k) / 6 + o + 3, 1, 2, COUL(20, 30, 60));
+        break;
+    }
+    case 118: { // le manège sans chevaux : il tourne, il penche, il mord
+        x -= 18; int p = (sinLerp((horloge * 150) & 32767) * 4) >> 12; u16 or_ = COUL(240, 190, 80), bl = COUL(250, 240, 226), no = COUL(26, 24, 36), pa = COUL(212, 216, 226);
+        e_disque(s, x, y + 22, 50, 9, COUL(120, 60, 60)); e_rect(s, x - 50, y + 12, 100, 10, c1); e_disque(s, x, y + 12, 50, 9, c2); e_disque(s, x, y + 11, 44, 7, no);
+        for (int k = 0; k < 9; k++) { int a = k * 3640 + horloge * 260, X = x + ((sinLerp((a + 8192) & 32767) * 42) >> 12), Y = y + 11 + ((sinLerp(a & 32767) * 6) >> 12); for (int j = 0; j < 52; j++) e_rect(s, X + p * j / 26, Y - j, 3, 1, (j + k * 3) % 10 < 5 ? or_ : bl); if (k % 3 == 0) { e_disque(s, X + p, Y - 22, 7, 5, pa); e_rect(s, X + p - 6, Y - 20, 3, 8, pa); e_rect(s, X + p + 4, Y - 20, 3, 8, pa); } }
+        for (int j = 0; j < 34; j++) { int w = 6 + j * 47 / 34; for (int k = 0; k < 8; k++) e_rect(s, x + p * 2 - w + k * w / 4, y - 76 + j, w / 4 + 1, 1, k % 2 ? c1 : bl); } for (int k = 0; k < 11; k++) e_disque(s, x + p * 2 - 50 + k * 10, y - 42, 5, 5, k % 2 ? c1 : or_);
+        for (int q = -1; q <= 1; q += 2) { e_disque(s, x + p * 2 + q * 15, y - 56, 7, 6, no); e_disque(s, x + p * 2 + q * 15, y - 56, 3, 3, pa); } for (int k = 0; k < 9; k++) e_rect(s, x - 26 + k * 6, y + 5 + (k & 1) * 3, 4, 8, bl);
+        break;
+    }
+    case 119: { // le jour sans nom : une porte ouverte sur rien, et les masques des fêtes qu'elle a mangées
+        x -= 18; int o = (sinLerp((horloge * 140) & 32767) * 4) >> 12; u16 v0 = COUL(236, 238, 246), v1 = COUL(200, 206, 222), v2 = COUL(166, 172, 196), no = COUL(34, 34, 48);
+        for (int k = 0; k < 40; k++) { int a = k * 819 + horloge * 60, r = 42 + ((sinLerp((k * 5000 + horloge * 220) & 32767) * 7) >> 12); e_disque(s, x + ((sinLerp((a + 8192) & 32767) * r) >> 12), y - 26 + ((sinLerp(a & 32767) * r) >> 12) + o / 2, 9, 9, k % 3 ? v1 : v2); }
+        e_disque(s, x, y - 26 + o / 2, 44, 44, v0); e_rect(s, x - 26, y - 66 + o / 2, 52, 82, c1); e_rect(s, x - 21, y - 61 + o / 2, 42, 77, no); for (int k = 0; k < 9; k++) e_rect(s, x - 21 + k * 2, y - 61 + k * 4 + o / 2, 42 - k * 4, 1, COUL(56, 56, 76)); e_disque(s, x - 23, y - 22 + o / 2, 2, 3, c2);
+        static const s8 M_[5][2] = { { -34, -52 }, { 34, -46 }, { -40, -6 }, { 39, 2 }, { 0, -30 } }; static const u16 MC[5] = { COUL(240, 90, 100), COUL(90, 180, 240), COUL(250, 200, 70), COUL(120, 210, 130), COUL(250, 246, 240) };
+        for (int k = 0; k < 5; k++) { int w = k == 4 ? 15 : 10, d = (sinLerp((horloge * 230 + k * 6500) & 32767) * 4) >> 12, X = x + M_[k][0], Y = y + M_[k][1] + d; e_disque(s, X, Y, w, w + 2, MC[k]); for (int q = -1; q <= 1; q += 2) e_disque(s, X + q * w / 2, Y - 2, w / 4 + 1, w / 3, no); for (int j = -w / 2; j <= w / 2; j++) e_rect(s, X + j, Y + w / 2 + (k % 2 ? 1 : -1) * (j * j) / w, 1, 2, no); if (k % 2 == 0) for (int j = 0; j < 12; j++) e_rect(s, X - j / 2, Y - w - 12 + j, j + 1, 1, MC[(k + 1) % 5]); }
         break;
     }
     case 106: { // v0.61 : un dossier qui n'a pas mangé depuis l'affaire de la Limace

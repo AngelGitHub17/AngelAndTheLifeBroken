@@ -1,0 +1,39 @@
+# Chapitre 6 — La Parade du matin : 29. La Parade du matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Parade du matin ; 16 ; 19
+# sculptée (outils/sculpter.py) : grotte ; verger, amphithéâtre
+lieu: Pays des Mille Fêtes — La Parade du matin
+theme fete
+teinte 100 100 99
+ambiance poussiere
+au_chargement ft_parade_ev
+entree quai_nuit 16 1 bas
+sortie 15 0 fet_quai_nuit parade
+sortie 16 0 fet_quai_nuit parade
+entree bal 15 15 haut
+pnj p_guirlande P_HABITANTE 11 8 droite parler ft_p_guirlande
+pnj p_petard P_ENFANT 20 8 gauche parler ft_p_petard
+pnj p_popeline P_HABITANTE 10 13 droite parler ft_p_popeline
+pnj p_brioche P_HOMME 21 13 gauche parler ft_p_brioche
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~,,,,~~~~~~~~~
+~~~~~~~~~~~~~~~==~~r,r,~~~~~~~~~
+~~~~~~~~~~~~~~~~:::,,,r~~~~~~~~~
+~~~~~~~~~,,,r~~~aa:aaa,r~~~~~~~~
+~~~~~~~~~a,,,~~~aa:aa,a,,~~~~~~~
+~~~~~~~~~,,,,~~~a,:,a,,,,,~~~~~~
+~~~~~~~~~,,,,,,,,,:,,,,,~~~~~~~~
+~~~~~,a,A,,,,,A,,A:,,,,,~~~~~~~~
+~.,..,,,,,,,,,,,,,::,,.~~~~~~~~~
+~,,,,,A,A,,A,,A,,A,:,,,~~~~~~~~~
+~,,aa,,,,,,,,,,,,,::.,,,~~~~~~~~
+~~~~~a,,A,,,,,A,,A:,,,,.,~~~~~~~
+~~~~~~~~~,,,~~~,,,:,,,S,,,A~~~~~
+~~~~~~~~~,,,~~,,:::.,,,,,,,,~~~~
+~~~~~~~~~~~~~~,::~~~~~,,,..~~~~~
+~~~~~~~~~~~~~~,,,~~~~~~,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

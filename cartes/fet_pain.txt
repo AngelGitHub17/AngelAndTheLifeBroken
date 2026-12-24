@@ -1,0 +1,41 @@
+# Chapitre 6 — La Fête du Pain : 4. La Fête du Pain
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Fête du Pain ; 15 ; 19
+# sculptée (outils/sculpter.py) : fer ; place ronde, quinconce
+lieu: Pays des Mille Fêtes — La Fête du Pain
+theme fete
+teinte 100 95 100
+ambiance poussiere
+au_chargement ft_pain_ev
+entree place 28 10 gauche
+sortie 29 9 fet_place pain
+sortie 29 10 fet_place pain
+entree chaussettes 15 1 bas
+sortie 14 0 fet_chaussettes pain
+sortie 15 0 fet_chaussettes pain
+pnj brioche P_HOMME 13 7 bas parler ft_brioche
+panneau 18 8 ft_table_pain
+rencontre 8 13 ft_confettis
+coffre ft_c_pain 21 13 ft_coffre Dragées de fête
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~,,,,,,~~~~~~==~~~~~~,,r,,,~~
+~,,,mmm,~~~~~~==~~~~~~,,,,,,~~
+~,,mmmmm~~~~~~,:,~~~~~~~~,,r~~
+~,mmmmmm~~~~~~r:,~~~~~,}~~,,,~
+~,mmmrmm~~~~~~r:,~~~~~,,},.,,~
+~,mmmmmm~~~~,,,:,~~~~~,,,,,,r~
+~,,mmmmm~~~~,,,:,,,,~~.},,,,,~
+~~,,mmm,~~~~,,,:,,},~~,,,,,,,~
+~~,,,,,,,~~~:::::::::::::::::,
+~~,,,,,,,~~~,},,f.,,,,ff,.,,:,
+~~,~},,,,~~~,,,,.f,},f.f,,,,~~
+~~,~~,,,,,~~~~~~~~.},,,,,}~~~~
+~~,,,,,,,,~~~~~~~~.},c,,,~~,a~
+~~,,,,},,,,,,,,,,,,,,,,,~,,,~~
+~~r,a~.,a,r,,,,},,,},},}~,,,~~
+~~,,,,,,,,,,f,.,.,,,,,,~~a,,~~
+~~a,r,a,r,a,,},r,,,,,,,,,,,..~
+~~,,,,,,,,,,~.,.,,,,,,,,,,,,,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

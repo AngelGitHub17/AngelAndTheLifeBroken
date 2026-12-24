@@ -1,0 +1,33 @@
+# Chapitre 6 — Le Balcon : 28. Le Balcon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Balcon ; 12 ; 15
+# sculptée (outils/sculpter.py) : spirale ; champ, quinconce
+lieu: Pays des Mille Fêtes — Le Balcon
+theme fete
+teinte 94 92 100
+ambiance poussiere
+au_chargement ft_balcon_ev
+entree grand_bal 12 14 haut
+sortie 11 15 fet_grand_bal balcon
+sortie 12 15 fet_grand_bal balcon
+panneau 11 7 ft_balcon_apres
+panneau 13 7 ft_balcon_apres
+examiner 16 9 ft_descendre_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~,,,,~~~~~~~~~~
+~~~~~~~.f..ff.f..f~~~~~~
+~~~~~,,.f.~~~~~...,.~~~~
+~~~~..,f~~~...~~~~,..~~~
+~~~,..~~~.....ff.~~~,,~~
+~~~,,,~~.f,,,,,.f.~~,,~~
+~~,,,r~,,,,W,W,,,,,~~,,~
+~~~,,,~~,,,,,,,,,,,~~,,~
+~~~,,a~~~a,r::,,I,,~~,~~
+~~~~,,,,~~,,:,,,,,~~,a~~
+~~~~~r,a,r,a:r,,,~~~,~~~
+~~~~~~~,,,,,:,,~~~~~~~~~
+~~~~~~~~~,,,:~~~~~~~~~~~
+~~~~~~~~~,~==~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

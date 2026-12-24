@@ -5471,6 +5471,126 @@ CINEMATIQUES += [
 ]
 
 
+FT_C = ((226, 70, 80), (246, 196, 70), (84, 156, 230), (110, 196, 120), (190, 120, 220), (250, 240, 226))
+
+
+def ft_lampion(sc, x, y, r, c=(255, 150, 70)):
+    t = sc.t; F = ellipse_pts(x, y, r, r * .86, 20); t.lueur(F, tuple(int(v * .62) for v in c), r * 1.6, 1.2); sc.marquer_lueur(t.forme(F, c, contour=(130, 60, 40), ep=max(.6, r * .11))); t.forme(ellipse_pts(x, y, r * .5, r * .5, 14), (255, 232, 170), contour=None); t.trait([(x - r * .5, y - r * .9), (x + r * .5, y - r * .9)], (120, 70, 40), max(1, r * .24))
+
+
+def ft_guirlande(sc, a, b, creux, n, rnd, r=0):
+    """Une guirlande de fanions ; ou de lampions, si r > 0."""
+    t = sc.t; P = [(a[0] + (b[0] - a[0]) * q / 24, a[1] + (b[1] - a[1]) * q / 24 + creux * 4 * (q / 24) * (1 - q / 24)) for q in range(25)]; t.trait(P, (110, 80, 80), 1)
+    for k in range(1, n):
+        x, y = P[k * 24 // n]
+        if r: ft_lampion(sc, x, y + r * 1.2, r, rnd.choice(((255, 150, 70), (255, 110, 90), (255, 196, 90))))
+        else: t.forme([(x - 3.4, y), (x + 3.4, y), (x, y + 7.4)], FT_C[k % 6], contour=(90, 60, 70), ep=.6)
+
+
+def ft_tente(t, x, y, k, c, rnd):
+    O = (84, 44, 60)
+    for q in range(6): t.forme([(x + (-18 + q * 6) * k, y), (x + (-16 + q * 5.4) * k, y - 17 * k), (x + (-16 + (q + 1) * 5.4) * k, y - 17 * k), (x + (-18 + (q + 1) * 6) * k, y)], c if q % 2 else (250, 238, 222), contour=O, ep=.6)
+    for q in range(6): t.forme([(x + (-20 + q * 6.7) * k, y - 16 * k), (x, y - 33 * k), (x + (-20 + (q + 1) * 6.7) * k, y - 16 * k)], (250, 238, 222) if q % 2 else c, contour=O, ep=.6)
+    t.trait([(x, y - 33 * k), (x, y - 40 * k)], O, 1); t.forme([(x, y - 40 * k), (x + 7 * k, y - 38 * k), (x, y - 35.6 * k)], FT_C[1], contour=O, ep=.6); t.forme([(x - 4 * k, y), (x, y - 13 * k), (x + 4 * k, y)], (110, 50, 50), contour=O, ep=.6)
+
+
+def fet_vue():
+    """Le Pays des Mille Fêtes, au bout du chemin (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1001)
+    degrade(sc, (38, 36, 92), (240, 146, 122)); etoiles(t, 60, 70, 41)
+    X, Y, R_ = 176, 74, 44; t.trait(ellipse_pts(X, Y, R_, R_, 60) + ellipse_pts(X, Y, R_, R_, 60)[:1], (250, 214, 140), 2.6); t.trait(ellipse_pts(X, Y, R_ - 7, R_ - 7, 60) + ellipse_pts(X, Y, R_ - 7, R_ - 7, 60)[:1], (214, 150, 110), 1.2)
+    for k in range(12): a = k * math.pi / 6 + .1; t.trait([(X, Y), (X + math.cos(a) * R_, Y + math.sin(a) * R_)], (230, 170, 120), 1); ft_lampion(sc, X + math.cos(a) * R_, Y + math.sin(a) * R_ + 3, 4.2, [(255, 150, 70), (120, 200, 255), (255, 120, 150)][k % 3])
+    for s in (-1, 1): t.trait([(X, Y), (X + s * 26, 134)], (120, 70, 90), 3)
+    t.forme(lisse_ouvert([(24, 138), (70, 126), (150, 128), (232, 124), (262, 134)], 9) + [(262, 150), (24, 150)], (92, 60, 86), contour=(54, 32, 60), ep=1.2)
+    for x, y, k, c in ((66, 132, .8, FT_C[2]), (104, 130, 1, FT_C[0]), (142, 131, .8, FT_C[3]), (214, 130, .95, FT_C[4]), (240, 133, .8, FT_C[0]), (84, 141, 1.05, FT_C[1]), (128, 143, 1.15, FT_C[0]), (170, 143, 1, FT_C[2]), (204, 143, 1.1, FT_C[1])): ft_tente(t, x, y, k, c, rnd)
+    for a, b in (((40, 112), (112, 92)), ((112, 92), (186, 104)), ((186, 104), (256, 88))): ft_guirlande(sc, a, b, 9, 6, rnd, 3)
+    t.forme([(-4, 146), (260, 146), (260, 206), (-4, 206)], (22, 26, 62), contour=None)
+    for k in range(46): x, y = rnd.uniform(40, 252), rnd.uniform(149, 184); t.trait([(x, y), (x + rnd.uniform(3, 11), y)], rnd.choice(((236, 140, 80), (250, 200, 110), (120, 110, 190), (220, 100, 110))), 1.1)
+    t.forme(lisse_ouvert([(-4, 172), (60, 166), (120, 180), (170, 206)], 9) + [(-4, 206)], (70, 48, 78), contour=(38, 24, 50), ep=1.4); t.forme(lisse_ouvert([(20, 206), (52, 184), (96, 164), (112, 148)], 8) + lisse_ouvert([(118, 148), (110, 170), (82, 190), (66, 206)], 8), (196, 138, 110), contour=(90, 56, 70), ep=1)
+    gt_groupe(t, 14, 196, 36, 9.6)
+    for k in range(3): x, y, c = ((58, 40, FT_C[1]), (100, 24, FT_C[0]), (28, 66, FT_C[2]))[k]; [t.trait([(x + math.cos(a * .524) * 4, y + math.sin(a * .524) * 4), (x + math.cos(a * .524) * 13, y + math.sin(a * .524) * 13)], c, 1.3) for a in range(12)]
+    vignette(t, .22); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def fet_anniv():
+    """Un gâteau de trop (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1002); O = (92, 52, 56)
+    degrade(sc, (66, 36, 56), (150, 78, 70)); ft_guirlande(sc, (-6, 14), (130, 12), 14, 12, rnd); ft_guirlande(sc, (126, 12), (262, 14), 14, 12, rnd)
+    for x, y, c in ((24, 58, FT_C[0]), (44, 46, FT_C[2]), (222, 50, FT_C[1]), (240, 64, FT_C[3])): t.trait(lisse_ouvert([(x, y + 16), (x + 3, y + 40), (x - 2, y + 66)], 5), (210, 180, 170), .9); t.forme(ellipse_pts(x, y, 12, 15, 26), c, contour=O, ep=1.1); t.forme(ellipse_pts(x - 4, y - 5, 3, 4, 12), (255, 250, 240), contour=None, opacite=.7)
+    t.lueur(ellipse_pts(128, 140, 60, 30, 40), (200, 120, 60), 50, 1.3)
+    buste_p(t, PERSO["Soren"], "surpris", 128, 104)
+    for x, n in ((34, "Léo"), (222, "Élina")): buste_p(t, PERSO[n], "sourire", x, 74)
+    t.forme([(-4, 164), (260, 164), (260, 206), (-4, 206)], (248, 240, 232), contour=O, ep=1.4); [t.forme([(k * 32 - 4, 176), (k * 32 + 12, 190), (k * 32 + 28, 176)], (232, 90, 96), contour=None) for k in range(9)]
+    t.forme(lisse([(84, 178), (84, 150), (172, 150), (172, 178)], 3), (244, 206, 170), contour=O, ep=1.5); t.forme([(84, 160), (84, 146), (172, 146), (172, 160)] + [(172 - q * 11, 160 + (q % 2) * 7) for q in range(1, 8)], (252, 246, 240), contour=O, ep=1.2)
+    for k in range(6): t.forme(ellipse_pts(94 + k * 14, 172, 3.4, 3.4, 14), (214, 50, 70), contour=O, ep=.7)
+    for k in range(9): x = 92 + k * 9; t.trait([(x, 147), (x, 134)], FT_C[k % 5], 2.8); f = lisse([(x, 123), (x + 2.8, 129), (x, 133), (x - 2.8, 129)], 6); t.lueur(f, (240, 150, 60), 9, 1.5); sc.marquer_lueur(t.forme(f, (255, 232, 150), contour=None))
+    vignette(t, .32); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def fet_vide():
+    """La millième porte, ouverte sur rien (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1003); O = (96, 76, 84)
+    degrade(sc, (120, 112, 138), (196, 190, 206)); X, Y = 134, 88
+    for j in range(8):
+        for i in range(11):
+            x, y = -6 + i * 25, -4 + j * 25; d = math.hypot((x + 11 - X) / 1.1, y + 11 - Y)
+            if d < 44: continue
+            v = min(1, max(0, (d - 44) / 66)); c = tuple(int(232 + (a - 232) * v) for a in rnd.choice(FT_C)); t.forme([(x, y), (x + 22, y), (x + 22, y + 22), (x, y + 22)], c, contour=tuple(int(222 + (a - 222) * v) for a in O), ep=1.1)
+            if v > .4: t.forme(ellipse_pts(x + 18, y + 12, 1.5, 1.5, 8), (250, 220, 140), contour=None)
+    for r, o in ((66, .35), (54, .55), (44, 1)): t.forme(lisse([(X + math.cos(a * .449) * (r + (a % 3) * 4), Y + math.sin(a * .449) * (r + ((a + 1) % 3) * 4)) for a in range(14)], 6), (246, 247, 252), contour=None, opacite=o)
+    for k in range(16): a = rnd.uniform(0, 6.28); r = rnd.uniform(38, 80); x, y = X + math.cos(a) * r, Y + math.sin(a) * r; t.forme([(x, y), (x + 5, y + 1), (x + 4, y + 5), (x - 1, y + 4)], rnd.choice(FT_C), contour=None, opacite=.85)
+    for (dx, dy, c, r) in ((-20, -8, FT_C[0], 12), (22, -14, FT_C[2], 11), (2, 18, FT_C[1], 13)):
+        x, y = X + dx, Y + dy; t.forme(ellipse_pts(x, y, r, r * 1.14, 24), c, contour=(110, 90, 100), ep=1.1, opacite=.9); [t.forme(ellipse_pts(x + s * r * .4, y - r * .15, r * .2, r * .28, 12), (246, 247, 252), contour=None) for s in (-1, 1)]; t.trait(lisse_ouvert([(x - r * .4, y + r * .4), (x, y + r * .6), (x + r * .4, y + r * .4)], 5), (246, 247, 252), 1.6)
+    t.forme([(-4, 180), (260, 176), (260, 206), (-4, 206)], (150, 142, 160), contour=(110, 100, 120), ep=1.3); gt_groupe(t, 88, 198, 34, 11)
+    vignette(t, .14); return sc, dict(pan=0, particules=PART_POUSSIERE, pulse=0)
+
+
+def fet_bal():
+    """Le Grand Bal (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1004)
+    degrade(sc, (44, 34, 88), (170, 84, 104)); etoiles(t, 40, 40, 43)
+    for a, b, c in (((-6, 20), (90, 12), 16), ((90, 12), (178, 14), 18), ((178, 14), (262, 24), 14)): ft_guirlande(sc, a, b, c, 5, rnd, 7)
+    for x, k, c in ((28, 1.5, FT_C[0]), (76, 1.3, FT_C[2]), (184, 1.3, FT_C[3]), (232, 1.5, FT_C[1])): ft_tente(t, x, 114, k, c, rnd)
+    for j in range(5):
+        for i in range(6): t.forme([(107 + i * 7.4, 58 + j * 11), (113 + i * 7.4, 58 + j * 11), (113 + i * 7.4, 67 + j * 11), (107 + i * 7.4, 67 + j * 11)], FT_C[(i * 2 + j * 3) % 6], contour=(84, 44, 60), ep=.7)
+    t.forme(ellipse_pts(128, 172, 150, 60, 60), (196, 130, 90), contour=(110, 60, 60), ep=1.4); [t.trait([(128 + a * .35, 114), (128 + a, 206)], (168, 104, 76), 1) for a in range(-160, 161, 32)]
+    D = (((40, 146), 40, (JA_V, (238, 126, 48), 0), (JA_V, (36, 34, 46), .5)), ((206, 146), 42, ((22, 24, 40), (28, 32, 58), .4), ((36, 26, 44), (40, 28, 56), .7)), ((88, 134), 30, ((226, 190, 90), (90, 60, 40), 0), ((110, 160, 210), (60, 40, 40), .9)), ((168, 134), 30, ((150, 80, 110), (200, 190, 200), .5), ((90, 140, 90), (120, 70, 40), 0)))
+    for (x, y), h, a, b in D:
+        t.forme(ellipse_pts(x, y + 1, h * .42, h * .1, 20), (150, 92, 70), contour=None); pt(t, x - h * .2, y, h, a[0], a[1], long=a[2]); pt(t, x + h * .2, y, h, b[0], b[1], long=b[2]); t.trait([(x - h * .12, y - h * .56), (x, y - h * .62), (x + h * .12, y - h * .56)], (244, 220, 204), 2)
+    x = 124; t.forme(ellipse_pts(x, 192, 30, 7, 26), (150, 92, 70), contour=None); pt(t, x - 11, 191, 60, (240, 234, 244), (204, 40, 56), long=1); pt(t, x + 12, 191, 62, JA_V, (222, 226, 236)); t.trait([(x - 4, 156), (x + 1, 150), (x + 6, 155)], (244, 220, 204), 2.6)       # Angel rit, Soren danse
+    x = 178; pt(t, x, 196, 52, JA_V, (240, 152, 192), long=.9); [(t.forme(ellipse_pts(x + dx, 170 + dy, 4, 4.6, 14), (250, 246, 240), contour=(160, 130, 140), ep=.8), [t.forme(ellipse_pts(x + dx + s * 1.8, 162.6 + dy, 1.1, 3.6, 10), (250, 214, 220), contour=(160, 130, 140), ep=.6) for s in (-1, 1)]) for dx, dy in ((-13, 2), (13, 0), (0, 10), (-9, 16), (10, 17))]
+    x = 72; pt(t, x, 194, 54, JA_V, (40, 60, 130)); t.forme([(x - 6, 141), (x + 6, 141), (x, 128)], FT_C[1], contour=(110, 70, 60), ep=.8)
+    for k in range(70): a, b = rnd.uniform(0, 256), rnd.uniform(10, 200); t.forme([(a, b), (a + 2.6, b + .8), (a + 2, b + 2.8), (a - .6, b + 2)], rnd.choice(FT_C), contour=None)
+    vignette(t, .24); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+def fet_assis():
+    """Deux chaises, au-dessus du bal (PROPOSITION)."""
+    sc = Scene(256, 4); t = sc.t; rnd = random.Random(1005); O = (36, 26, 54)
+    degrade(sc, (32, 32, 84), (196, 110, 116)); etoiles(t, 90, 96, 47); [t.lueur(ellipse_pts(x, 134, 26, 10, 24), (190, 110, 60), 26, 1.1) for x in (40, 96, 160, 220)]
+    for k in range(60): x, y = rnd.uniform(0, 256), rnd.uniform(122, 150); v = ellipse_pts(x, y, 1.5, 1.5, 8); sc.marquer_lueur(t.forme(v, rnd.choice(((255, 200, 110), (255, 150, 100), (255, 232, 170))), contour=None))
+    for k in range(15): x = 6 + k * 17.6; pt(t, x, 156 + (k % 3) * 2, 15, rnd.choice(FT_C[:5]), rnd.choice([(60, 40, 40), (200, 160, 110), (40, 40, 60)]))
+    t.forme([(-4, 160), (260, 160), (260, 206), (-4, 206)], (74, 50, 84), contour=O, ep=1.4)
+    for x in range(-2, 262, 15): t.forme(lisse([(x, 166), (x - 2.6, 158), (x, 148), (x + 2.6, 158)], 6), (120, 92, 130), contour=O, ep=1)
+    t.forme([(-4, 142), (260, 142), (260, 149), (-4, 149)], (150, 118, 154), contour=O, ep=1.4)
+    for x in (100, 156):                                                                                                # deux chaises, de dos
+        for s in (-1, 1): t.trait([(x + s * 15, 200), (x + s * 14, 128)], (92, 56, 60), 3.6)
+        [t.trait([(x - 14, y), (x + 14, y)], (112, 70, 70), 3) for y in (134, 146, 158)]
+    for x, m, c, l in ((100, (240, 234, 244), (204, 40, 56), 1), (156, (90, 90, 110), (152, 164, 152), .5)):
+        t.forme(lisse_ouvert([(x - 14, 182), (x - 15, 138), (x - 8, 126), (x + 8, 126), (x + 15, 138), (x + 14, 182)], 8), m, contour=O, ep=1.4); t.forme(ellipse_pts(x, 110, 11, 13, 28), c, contour=O, ep=1.3)
+        t.forme(lisse([(x - 12, 108), (x - 14, 124 + l * 36), (x - 5, 128 + l * 40), (x + 5, 128 + l * 40), (x + 14, 124 + l * 36), (x + 12, 108), (x, 98)], 8), c, contour=O, ep=1.2); [t.trait(lisse_ouvert([(x + d, 104), (x + d * 1.3, 116 + l * 18), (x + d, 126 + l * 36)], 5), tuple(int(v * .78) for v in c), 1) for d in (-6, 0, 6)]
+    for x in (100, 156): [t.trait([(x - 14, y), (x + 14, y)], (112, 70, 70), 2.6) for y in (164, 176)]
+    y = 188; [t.forme([(120 - q * .9 + q * .1, y - 16 + q * 2), (121 + q * .9, y - 16 + q * 2), (121.9 + q * .9, y - 14 + q * 2), (119 - q * .9, y - 14 + q * 2)], FT_C[q % 2 * 2], contour=None) for q in range(8)]; t.forme([(112.6, y), (128.4, y), (120.5, y - 17)], FT_C[5], contour=O, ep=1, opacite=.15); t.forme(ellipse_pts(120.5, y - 17.6, 2.4, 2.4, 12), FT_C[1], contour=O, ep=.7)
+    vignette(t, .3); return sc, dict(pan=0, particules=PART_ETINCELLES, pulse=1)
+
+
+CINEMATIQUES += [
+    ("fet_vue", fet_vue, "Chapitre 6, monde 1 : le Pays des Mille Fêtes (PROPOSITION)"), ("fet_anniv", fet_anniv, "Chapitre 6, monde 1 : l'anniversaire (PROPOSITION)"),
+    ("fet_vide", fet_vide, "Chapitre 6, monde 1 : la millième porte (PROPOSITION)"), ("fet_bal", fet_bal, "Chapitre 6, monde 1 : le Grand Bal (PROPOSITION)"),
+    ("fet_assis", fet_assis, "Chapitre 6, monde 1 : deux chaises (PROPOSITION)"),
+]
+
+
 def generer(seulement=None):
     resultats = []
     for nom, f, legende in CINEMATIQUES:

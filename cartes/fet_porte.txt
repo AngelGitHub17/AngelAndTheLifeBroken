@@ -1,0 +1,38 @@
+# Chapitre 6 — La Porte des Mille Fêtes : 2. La Porte des Mille Fêtes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: La Porte des Mille Fêtes ; 14 ; 17
+# sculptée (outils/sculpter.py) : etoile ; double cercle, bassin
+lieu: Pays des Mille Fêtes — La Porte des Mille Fêtes
+theme fete
+teinte 96 100 96
+ambiance poussiere
+au_chargement ft_porte_ev
+entree quai 14 16 haut
+sortie 13 17 fet_quai porte
+sortie 14 17 fet_quai porte
+entree place 14 1 bas
+sortie 13 0 fet_place porte
+sortie 14 0 fet_place porte
+pnj petard P_ENFANT 16 7 gauche parler ft_petard
+panneau 11 8 ft_chapeaux
+rencontre 8 12 ft_confettis
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~,~~~~~~~~~~~
+~~~~~~~~~~~~~=:,,~~~~~~~~~~~
+~~~~~~~~~,,,,,:,~~~~~~~~~~~~
+~~~~~~~~~,,AAA:A~~~~~~~~~~~~
+~~~~~~~~~AA,,,:,~~~~~~~~~~~~
+~~~~~~~~~A,aaa:,,,,,~~~~,~~~
+~~~~~~~~~,,,,,:,,,A,~~~~~~~~
+~~~~~~~~A,,r:l:,,,,,~~~~~~~~
+~~~~~,,,,,,,:::a,,,,~~~~~~~~
+~~~,,,,,,A,,,a:a,,,~~~~~~~~~
+~~~~,,r,,,A,,,:,,,,~~~~~~~~~
+~~~~~~~,,,,AAA:,,,,~~~~~~~~~
+~~~~~~~,,,~~~,:,,,,,~~~~~~~~
+~~~~~~~~~~~~~,:,,,,,~~~~~~~~
+~~~~~~~~~~~~~,:,,,,~~~~~~~~~
+~~~~~~~~~~~~~==~,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

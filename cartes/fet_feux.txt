@@ -1,0 +1,44 @@
+# Chapitre 6 — Le Champ des Feux : 21. Le Champ des Feux
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Champ des Feux ; 15 ; 19
+# sculptée (outils/sculpter.py) : delta ; éboulis, étoile
+lieu: Pays des Mille Fêtes — Le Champ des Feux
+theme fete
+teinte 94 100 100
+ambiance poussiere
+au_chargement ft_feux_ev
+entree stands 15 18 haut
+sortie 14 19 fet_stands feux
+sortie 15 19 fet_stands feux
+entree calendrier 15 1 bas
+sortie 14 0 fet_calendrier feux
+sortie 15 0 fet_calendrier feux
+si brasero_ftbr tuile 14 1 =
+si brasero_ftbr tuile 14 2 =
+si brasero_ftbr tuile 15 1 =
+si brasero_ftbr tuile 15 2 =
+brasero ftbr 14 6 ft_ftbr_ev ft_ftbr_fini
+pnj meche P_HOMME 18 9 gauche parler ft_meche
+rencontre 8 13 ft_lampions
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~,,~~~~~~~~~~~~
+~,,~~~~~~~~~~,~~,,~~~~~~~~~~~~
+~,,,,~~~~~~{.,::,,~~~~~~~~~~~~
+~,A,r,,~~~,.,,::,,~~~~~~~~~~~~
+~~~,,r,,,r,,,,,,:,,,,~~~~~~~~~
+~~~~,,,,,r,,.,{,:,,,,,,~~~~~~~
+~~~~~~~,,,,,,,,,:f,l,{,.~~~~~~
+~,,~~~~~~~,r.,,.:,,,,,,.,,~~~~
+~,.,a,~~,,,,r::::,,,.,.,,,,,,~
+~~,,,,,,,,A,,:r.r,,,,n,...l,A~
+~~~~~,,,,,,,,:,,f,,,.,.,,,,,,~
+~~~~~~,,,,,,,:,,{,,.,,.,{,,,,~
+~~~~~,,,,,,,,:,,,,~~~~~,,,~~~~
+~,A,,,{,,,,,,:,.,~~~~~~~~~~~~~
+~a,,,,,,,,,.f:f.,~~~~~~~~~~~~~
+~~~~,a,,,,{,.::,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==,,,,.,~~~~~~~~
+~~~~~~~~~~~~~~==~~,~{,~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

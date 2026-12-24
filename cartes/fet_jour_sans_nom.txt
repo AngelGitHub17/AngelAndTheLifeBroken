@@ -1,0 +1,35 @@
+# Chapitre 6 — Le Jour sans nom : 26. Le Jour sans nom
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_fet.py.
+# piece: Le Jour sans nom ; 15 ; 19
+# sculptée (outils/sculpter.py) : peigne ; bassin, alignements
+lieu: Pays des Mille Fêtes — Le Jour sans nom
+theme fete
+teinte 100 92 91
+ambiance poussiere
+au_chargement ft_jour_ev
+entree piste_3 15 18 haut
+sortie 14 19 fet_piste_3 jour_sans_nom
+sortie 15 19 fet_piste_3 jour_sans_nom
+si_pas ft_fini rencontre 15 8 ft_jour ft_apres_jour
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,.,.,,,~~~a,vv,,,,,,,,,~
+~,,~~~,,..,,,~v,,,,,,,,,,,,,,~
+~,~~~~~,,~~~,,.,,v,,n,n,n,n,a~
+~,~~~~~~~,v,,,,,,,v,,,.,~,,,,~
+~,~~~~~,v,,,a,,,,,,,,.,v~,,,,~
+~,,~~~,,,,,.,f,v,,,,n,v.,,n,,~
+~,,,,~~~,.,vv,,,,,v.,,,,,,,,,~
+~,,,,~~~.v,,.,,,,,,,,~~~~,a,,~
+~,~,,~.,.,,,,,,,::.f,~~~~,,,,~
+~~fvf~,v.v,,v..,::,,,~~~~,r,,~
+~~v,.,,,,,,,,,,,:::,,,,~~,,,,~
+~,,,,,v.,.,v,,,.,:vvvv,~~,,,,~
+~,,v,,,v,,,,,,,,,:v.v,,f,,,v~~
+~,,,,,,,,S,,,,,,,::v,v,,v,,~~~
+~,~v,~~a,,,,,,,::::,,,.,,,,,,~
+~,~~~~~~r,,,,,,::v,f,.,,,,,,,~
+~,,,,~~~r.,,~~=::,,,..,v~,,,,~
+~,,,,~~~~,,,~~==~v,..~~~~,,,,~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
