@@ -1,0 +1,34 @@
+# Chapitre 5 — Le Toit : 39. Le Toit
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Toit ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; portique, ruines
+lieu: Grand Tribunal — Le Toit
+theme tribunal
+teinte 100 94 100
+ambiance poussiere
+au_chargement gt_toit_ev
+entree casier 14 16 haut
+sortie 13 17 gtr_casier toit
+sortie 14 17 gtr_casier toit
+panneau 14 6 gt_etoile
+examiner 18 9 gt_dormir2_ev
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~rr,r~~~~~~~~~~~~~~~~~~~~~~
+~,,,,,,~~~~~~~~~~~~~~~~~~r,~
+~,r,,n,,~~~~~,,,~~~~~~~~,,,~
+~,r,,,,,,~~~~,l,~~~~~~,,.,,~
+~~~rr,,rr~~~~,,,~~~~~,,,,,~~
+~~~~~,,,,,~~~~::~,,,,,,,~~~~
+~~~~~~~,,,,,~~::,,I,,,,~~~~~
+~~~~~~~~,S,,n,::n,,,,,~~~~~~
+~~~~~~~~,,,,,,::,,,,,~~~~~~~
+~~~~~~~~~a,,,,::,,,,~~~~~~~~
+~~~~~~~~~~~,l,::l,,~~~~~~~~~
+~~~~~~~~~~~,,,::,,~~~~~~~~~~
+~~~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~,,::,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

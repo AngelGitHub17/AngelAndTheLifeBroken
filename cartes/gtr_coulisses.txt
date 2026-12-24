@@ -1,0 +1,42 @@
+# Chapitre 5 — Les Coulisses : 26. Les Coulisses
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Coulisses ; 14 ; 17
+# sculptée (outils/sculpter.py) : nef ; couronne, portique
+lieu: Grand Tribunal — Les Coulisses
+theme tribunal
+teinte 92 100 90
+ambiance poussiere
+au_chargement gt_coulisse_ev
+entree chambre_2 14 16 haut
+sortie 13 17 gtr_chambre_2 coulisses
+sortie 14 17 gtr_chambre_2 coulisses
+entree antichambre 14 1 bas
+sortie 13 0 gtr_antichambre coulisses
+sortie 14 0 gtr_antichambre coulisses
+si ombre_gtom tuile 13 1 m
+si ombre_gtom tuile 13 2 m
+si ombre_gtom tuile 14 1 m
+si ombre_gtom tuile 14 2 m
+ombre gtom 14 6 gt_gtom_ev gt_gtom_fini
+panneau 18 9 gt_chaise
+rencontre 8 11 gt_mix
+
+== grille
+#############mm#############
+########mmm######rmm########
+########mmmmm##mmmmm########
+########mmlmmmmmmmmm########
+########Ammmmmmmmmml########
+########mmmmmmmmAAmm########
+########mmnmmmvmmmAA########
+########mmmmmmmmmmmm########
+#mmmmmmmmmmmmmmmmmmmAmmmmmm#
+#mmmmmlmmmlmmmmmnmWmAmmmmmm#
+#######mmmmmmmmmmmmm########
+#######mmmmmmmmmmmmm########
+#######mmmmmmAAmmmAA########
+########mmmmmmmAAAmm########
+########mmmlmmmmmmmm########
+########mmmmmmmmmmmm########
+########mAm##mm##mmm########
+#############mm#############

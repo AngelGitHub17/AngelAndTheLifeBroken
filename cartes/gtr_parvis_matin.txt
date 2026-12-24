@@ -1,0 +1,44 @@
+# Chapitre 5 — Le Parvis, au matin : 67. Le Parvis, au matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Parvis, au matin ; 16 ; 21
+# sculptée (outils/sculpter.py) : delta ; place ronde, couronne
+lieu: Grand Tribunal — Le Parvis, au matin
+theme tribunal
+teinte 100 95 100
+ambiance poussiere
+au_chargement gt_parvis_matin_ev
+entree descente 16 20 haut
+sortie 15 21 gtr_descente parvis_matin
+sortie 16 21 gtr_descente parvis_matin
+examiner 16 5 gt_partir_ev
+pnj p_balancine P_ANCIENNE 11 8 droite parler gt_p_balancine
+pnj p_theodule P_HOMME 21 8 gauche parler gt_p_theodule
+pnj p_solange P_HABITANTE 9 12 droite parler gt_p_solange
+pnj p_lazare P_ENFANT 23 12 gauche parler gt_p_lazare
+pnj p_barnabe P_ANCIEN 12 15 haut parler gt_p_barnabe
+pnj p_tobin P_HOMME 20 16 haut parler gt_p_tobin
+pnj p_jures P_HABITANTE 17 10 gauche parler gt_p_jures
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~,f~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~,,,~
+~~~~~~~~~~~~~~~,,,~~~~~~~~,,.f.~
+~~~~~~~~~~~~..,,I,,~~~~~,,,,,,~~
+~~~~~~~~~,,,,,,,,,..f,.,,,,,~~~~
+~~~~~~~,,.,,,mm,,,,,,,,.,,~~~~~~
+~~~~~~,,,,,,,mmm::,,,,,~~~~~~~~~
+~~~~,,,,,,,,,mmm::,.,,,~~~~~,,,~
+~a,,,,,,,mmmmamm::,,,,,~~,,,,,,~
+~,.,,,,,,,,mmmmm::,a,,,,,AA,,,~~
+~,,,,,,,,,,mmmmm::,,,,,,,,,A~~~~
+~,,,,~~~,,,,mmm,::r~~,,,,~~~~~~~
+~~~~~~~~~,,,,,,,::,~~,,,~~~~~~~~
+~~~~~~~~~~~,,,,,::,,,,S,,G,,,A,~
+~~~~~~~~~~~,,,,,::a,,,,,,,,,,A,~
+~~~~~~~~~~~~,.,,::r,,,,,,,,,,A,~
+~~~~~~~~~~~~~~~~::,~~~AA,,,AA~~~
+~~~~~~~~~~~~~~~==:,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

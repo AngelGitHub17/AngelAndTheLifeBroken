@@ -269,7 +269,7 @@ for (x, y) in [(8, 6), (24, 7), (7, 15), (25, 14)]:
 cercle.debut.append("au_chargement ts_cercle_ev"); panneau(cercle, 13, 8, "l", "ts_feu")
 for (i, x, y, d, sc) in (("c_zoe", 10, 7, "droite", "ts_zoe_rappel"), ("c_tail", 16, 7, "gauche", "ts_taillefer_rappel"), ("c_peut", 9, 9, "droite", "ts_peutetre_rappel"), ("c_crieur", 17, 9, "gauche", "ts_crieur_rappel"), ("c_san", 11, 11, "haut", "ts_sanprix_rappel"), ("c_barn", 15, 11, "haut", "ts_barnabe")): pnj(cercle, i, x, y, d, sc)
 une_fois(carrefour, "carrefour"); examiner(carrefour, 14, 8, "}", "ts_carte_ev"); panneau(carrefour, 17, 8, "r", "ts_the")
-tribunal.debut.append("au_chargement ts_porte_tribunal_ev"); examiner(tribunal, 14, 5, "Z", "ts_porte_suivante_ev"); cristal(tribunal, 18, 10)
+tribunal.entree("tribunal", 14, 8, "bas"); tribunal.debut.append("au_chargement ts_porte_tribunal_ev"); examiner(tribunal, 14, 5, "Z", "ts_porte_suivante_ev"); cristal(tribunal, 18, 10)
 
 # =============================================================================
 # Événements
@@ -343,7 +343,7 @@ aller tsl_matin palais""")
 ev("== ts_cercle_ev\nsi_pas vu_ts_cercle\nattendre 10\ndialogue ts_m_partir\ndialogue ts_cercle\ndialogue ts_cercle_scene\ndrapeau vu_ts_cercle\nsauvegarder")
 ev("== ts_carte_ev\ndialogue_selon ts_carte ts_carte_deja ts_carte_nox\narreter_si ts_carte\ndrapeau ts_carte\n@@CARTE@@sauvegarder")
 ev("== ts_porte_tribunal_ev\nsi_pas vu_ts_porte_tribunal\nattendre 20\ncinematique tsl_porte\ndialogue ts_porte_tribunal\nfin_cinematique\ndrapeau vu_ts_porte_tribunal\nsauvegarder")
-ev("== ts_porte_suivante_ev\ndialogue ts_porte_suivante")
+ev("== ts_porte_suivante_ev\ndialogue ts_porte_suivante\nchoix tsgt 1 Entrer|Pas encore\narreter_si_pas choix_tsgt\nsauvegarder\nflash\naller gtr_parvis terres")
 
 
 if __name__ == "__main__":

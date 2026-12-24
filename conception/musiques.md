@@ -1,8 +1,12 @@
-# Musiques et bruitages (v0.60)
+# Musiques et bruitages (v0.61)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 51 musiques
+## 55 musiques
+- **Le Grand Tribunal** (v0.61) : un choral, dans un bâtiment beaucoup plus vieux que tout le monde.
+- **L'audience** (v0.61) : une pendule, des pas sur du bois, et quelqu'un qui pose une question.
+- **Le Dévoreur** (v0.61) : le dernier combat ; le thème monte, et ne redescend plus.
+- **L'aube** (v0.61) : un piano. On a gagné, et personne n'a envie de crier.
 - **Les Terres sans Loi** (v0.60) : une guitare qui traîne les pieds, et un sifflet qui n'est d'accord avec personne.
 - **Le caprice** (v0.60) : une marche de cour, un peu trop sûre d'elle.
 - **La Montagne des Lampes** (v0.59) : quelqu'un monte, une lampe à la main, et il n'est pas pressé.

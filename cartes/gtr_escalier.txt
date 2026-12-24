@@ -1,0 +1,40 @@
+# Chapitre 5 — Le Grand Escalier : 2. Le Grand Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Grand Escalier ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; couronne, double cercle
+lieu: Grand Tribunal — Le Grand Escalier
+theme tribunal
+teinte 100 97 90
+ambiance poussiere
+au_chargement gt_escalier_ev
+entree vestiaire 26 9 gauche
+sortie 27 8 gtr_vestiaire escalier
+sortie 27 9 gtr_vestiaire escalier
+entree parvis 14 16 haut
+sortie 13 17 gtr_parvis escalier
+sortie 14 17 gtr_parvis escalier
+entree pas_perdus 14 1 bas
+sortie 13 0 gtr_pas_perdus escalier
+sortie 14 0 gtr_pas_perdus escalier
+panneau 17 8 gt_marche
+rencontre 8 11 gt_maillets
+
+== grille
+#############mm#############
+#mmmmmm######mm######mmmmmm#
+#mmAAmm####mmmmmmm###mmmmmm#
+#mAmmmm######mmmmm###mmrmmm#
+#mAmmmm#######mmmm###AmmArm#
+#mAmmmG#######mmmm###lmmrlm#
+#mAmmmmmrmmmmmmmmmmmmmmmm###
+#mAmmmmmmmmmmmmmmmmAAAAAm###
+#mmAAmmmAAmmmmmmmZmmmmmmmmmm
+#mmmmAAAmmmmmmmmmmmaaaaammmm
+#mmmmmmmmmmmmmmmAmmammmammm#
+#mmmmmmmmmmmmmmmAmammlmmmmm#
+#mmmmmmmmm###mmm#####mmammm#
+#mmmmmm######mmm#####aaamAm#
+#mmmmmm######mmm#####mmmAAm#
+#mmmmmm####mmmmmm####mAAmmm#
+#mmmmmm######mm######mmmmmm#
+#############mm#############

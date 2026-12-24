@@ -1,0 +1,44 @@
+# Chapitre 5 — Le Grand Contradictoire : 17. Le Grand Contradictoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Grand Contradictoire ; 13 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — Le Grand Contradictoire
+theme pesee
+teinte 100 100 99
+ambiance poussiere
+au_chargement gt_pesee_2_ev
+entree portraits 13 14 haut
+sortie 12 15 gtr_portraits pesee_2
+sortie 13 15 gtr_portraits pesee_2
+entree terrasse 13 1 bas
+sortie 12 0 gtr_terrasse pesee_2
+sortie 13 0 gtr_terrasse pesee_2
+si pesee_gt2 tuile 12 1 m
+si pesee_gt2 tuile 12 2 m
+si pesee_gt2 tuile 13 1 m
+si pesee_gt2 tuile 13 2 m
+pesee gt2 gt_pesee2_ev
+poids 8 6 8
+poids 12 6 5
+poids 16 6 9
+poids 8 10 6
+poids 12 10 3 scelle
+poids 16 10 7
+
+== grille
+############mm############
+############mm############
+##mlmmmmmmmmmmmmmmmmmmlm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##ammmmmmmmmmmmmmmmmmmma##
+##mmmmmm_mmm_mmm_mmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmm$mmm$mmm$mmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mlmmmmmmmmmmmmmmmmmmlm##
+############mm############
+############mm############

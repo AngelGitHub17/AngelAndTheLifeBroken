@@ -13470,6 +13470,11 @@ sauvegarder
 
 == ts_porte_suivante_ev
 dialogue ts_porte_suivante
+choix tsgt 1 Entrer|Pas encore
+arreter_si_pas choix_tsgt
+sauvegarder
+flash
+aller gtr_parvis terres
 
 == ts_tsro_ev
 flash
@@ -13503,3 +13508,827 @@ tuile 14 1 m
 tuile 14 2 m
 dialogue ts_tsom_ok
 # === fin du monde 56 (généré) ===
+
+# === Monde 57 : Chapitre 5, le Grand Tribunal (généré par outils/construire_gtr.py) ===
+== gt_pesee_1_ev
+si_pas vu_gt_pesee_1
+attendre 10
+dialogue gt_pesee_1
+drapeau vu_gt_pesee_1
+
+== gt_pesee1_ev
+flash
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+dialogue gt_pesee_ok_1
+sauvegarder
+
+== gt_pesee_2_ev
+si_pas vu_gt_pesee_2
+attendre 10
+dialogue gt_pesee_2
+drapeau vu_gt_pesee_2
+
+== gt_pesee2_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue gt_pesee_ok_2
+sauvegarder
+
+== gt_pesee_3_ev
+si_pas vu_gt_pesee_3
+attendre 10
+dialogue gt_pesee_3
+drapeau vu_gt_pesee_3
+
+== gt_pesee3_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue gt_pesee_ok_3
+sauvegarder
+
+== gt_pesee_4_ev
+si_pas vu_gt_pesee_4
+attendre 10
+dialogue gt_pesee_4
+drapeau vu_gt_pesee_4
+
+== gt_pesee4_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue gt_pesee_ok_4
+sauvegarder
+
+== gt_regle1_ev
+arreter_si regle_gt1
+drapeau regle_gt1
+dialogue gt_etiquette_ok
+sauvegarder
+
+== gt_regle2_ev
+arreter_si regle_gt2
+drapeau regle_gt2
+dialogue gt_souv_village_ok
+sauvegarder
+
+== gt_feux_1_ev
+attendre 30
+flash
+drapeau gt_flamme_1
+tuile 14 1 :
+tuile 14 2 :
+tuile 15 1 :
+tuile 15 2 :
+dialogue gt_flamme_ok_1
+sauvegarder
+
+== gt_feux_2_ev
+attendre 30
+flash
+drapeau gt_flamme_2
+tuile 15 1 :
+tuile 15 2 :
+tuile 16 1 :
+tuile 16 2 :
+dialogue gt_flamme_ok_2
+sauvegarder
+
+== gt_escalier_ev
+si_pas vu_gt_escalier
+attendre 10
+dialogue gt_escalier
+drapeau vu_gt_escalier
+
+== gt_vestiaire_ev
+si_pas vu_gt_vestiaire
+attendre 10
+dialogue gt_vestiaire
+drapeau vu_gt_vestiaire
+
+== gt_pas_perdus_ev
+si_pas vu_gt_pas_perdus
+attendre 10
+dialogue gt_pas_perdus
+drapeau vu_gt_pas_perdus
+
+== gt_aile_ev
+si_pas vu_gt_aile
+attendre 10
+dialogue gt_aile
+drapeau vu_gt_aile
+
+== gt_loge_solange_ev
+si_pas vu_gt_loge_solange
+attendre 10
+dialogue gt_loge_solange
+drapeau vu_gt_loge_solange
+
+== gt_loge_prison_ev
+si_pas vu_gt_loge_prison
+attendre 10
+dialogue gt_loge_prison
+drapeau vu_gt_loge_prison
+
+== gt_loge_ombres_ev
+si_pas vu_gt_loge_ombres
+attendre 10
+dialogue gt_loge_ombres
+drapeau vu_gt_loge_ombres
+
+== gt_greffe_ev
+si_pas vu_gt_greffe
+attendre 10
+dialogue gt_greffe
+drapeau vu_gt_greffe
+
+== gt_buvette_ev
+si_pas vu_gt_buvette
+attendre 10
+dialogue gt_buvette
+drapeau vu_gt_buvette
+
+== gt_loge_montagne_ev
+si_pas vu_gt_loge_montagne
+attendre 10
+dialogue gt_loge_montagne
+drapeau vu_gt_loge_montagne
+
+== gt_loge_jures_ev
+si_pas vu_gt_loge_jures
+attendre 10
+dialogue gt_loge_jures
+drapeau vu_gt_loge_jures
+
+== gt_archives_ev
+si_pas vu_gt_archives
+attendre 10
+dialogue gt_archives
+drapeau vu_gt_archives
+
+== gt_archives_soeurs_ev
+si_pas vu_gt_archives_soeurs
+attendre 10
+dialogue gt_archives_soeurs
+drapeau vu_gt_archives_soeurs
+
+== gt_portraits_ev
+si_pas vu_gt_portraits
+attendre 10
+dialogue gt_portraits
+drapeau vu_gt_portraits
+
+== gt_terrasse_ev
+si_pas vu_gt_terrasse
+attendre 10
+dialogue gt_terrasse
+drapeau vu_gt_terrasse
+
+== gt_nuit_ev
+si_pas vu_gt_nuit
+attendre 10
+dialogue gt_nuit
+drapeau vu_gt_nuit
+
+== gt_matin_ev
+si_pas vu_gt_matin
+attendre 10
+dialogue gt_matin
+drapeau vu_gt_matin
+
+== gt_chambre_2_ev
+si_pas vu_gt_chambre_2
+attendre 10
+dialogue gt_chambre_2
+drapeau vu_gt_chambre_2
+
+== gt_chambre_4_ev
+si_pas vu_gt_chambre_4
+attendre 10
+dialogue gt_chambre_4
+drapeau vu_gt_chambre_4
+
+== gt_chambre_5_ev
+si_pas vu_gt_chambre_5
+attendre 10
+dialogue gt_chambre_5
+drapeau vu_gt_chambre_5
+
+== gt_couloir_robes_ev
+si_pas vu_gt_couloir_robes
+attendre 10
+dialogue gt_couloir_robes
+drapeau vu_gt_couloir_robes
+
+== gt_cour_ev
+si_pas vu_gt_cour
+attendre 10
+dialogue gt_cour
+drapeau vu_gt_cour
+
+== gt_coulisse_ev
+si_pas vu_gt_coulisse
+attendre 10
+dialogue gt_coulisse
+drapeau vu_gt_coulisse
+
+== gt_antichambre_ev
+si_pas vu_gt_antichambre
+attendre 10
+dialogue gt_antichambre
+tuile 10 1 m
+tuile 10 2 m
+tuile 11 1 m
+tuile 11 2 m
+drapeau vu_gt_antichambre
+
+== gt_passerelle_ev
+si_pas vu_gt_passerelle
+attendre 10
+dialogue gt_passerelle
+drapeau vu_gt_passerelle
+
+== gt_etiquette_ev
+si_pas vu_gt_etiquette
+attendre 10
+dialogue gt_etiquette
+drapeau vu_gt_etiquette
+
+== gt_biblio_ev
+si_pas vu_gt_biblio
+attendre 10
+dialogue gt_biblio
+drapeau vu_gt_biblio
+
+== gt_chapelle_ev
+si_pas vu_gt_chapelle
+attendre 10
+dialogue gt_chapelle
+drapeau vu_gt_chapelle
+
+== gt_loge_angel_ev
+si_pas vu_gt_loge_angel
+attendre 10
+dialogue gt_loge_angel
+drapeau gt_raison
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+drapeau vu_gt_loge_angel
+
+== gt_depot_ev
+si_pas vu_gt_depot
+attendre 10
+dialogue gt_depot
+drapeau vu_gt_depot
+
+== gt_allees_ev
+si_pas vu_gt_allees
+attendre 10
+dialogue gt_allees
+drapeau vu_gt_allees
+
+== gt_procedure_avant_ev
+si_pas vu_gt_procedure_avant
+attendre 10
+dialogue gt_procedure_avant
+drapeau vu_gt_procedure_avant
+
+== gt_toit_ev
+si_pas vu_gt_toit
+attendre 10
+dialogue gt_toit
+drapeau vu_gt_toit
+
+== gt_delib_ev
+si_pas vu_gt_delib
+attendre 10
+dialogue gt_delib
+drapeau vu_gt_delib
+
+== gt_noir_ev
+si_pas vu_gt_noir
+attendre 10
+dialogue gt_noir
+drapeau vu_gt_noir
+
+== gt_pas_noirs_ev
+si_pas vu_gt_pas_noirs
+attendre 10
+dialogue gt_pas_noirs
+drapeau vu_gt_pas_noirs
+
+== gt_aile_noire_ev
+si_pas vu_gt_aile_noire
+attendre 10
+dialogue gt_aile_noire
+drapeau vu_gt_aile_noire
+
+== gt_flamme_1_ev
+si_pas vu_gt_flamme_1
+attendre 10
+dialogue gt_flamme_1
+drapeau vu_gt_flamme_1
+
+== gt_flamme_2_ev
+si_pas vu_gt_flamme_2
+attendre 10
+dialogue gt_flamme_2
+drapeau vu_gt_flamme_2
+
+== gt_escalier_noir_ev
+si_pas vu_gt_escalier_noir
+attendre 10
+dialogue gt_escalier_noir
+drapeau vu_gt_escalier_noir
+
+== gt_greffe_noir_ev
+si_pas vu_gt_greffe_noir
+attendre 10
+dialogue gt_greffe_noir
+drapeau vu_gt_greffe_noir
+
+== gt_souv_prison_ev
+si_pas vu_gt_souv_prison
+attendre 10
+dialogue gt_souv_prison
+drapeau vu_gt_souv_prison
+
+== gt_souv_soir_ev
+si_pas vu_gt_souv_soir
+attendre 10
+dialogue gt_souv_soir
+drapeau vu_gt_souv_soir
+
+== gt_souv_songe_ev
+si_pas vu_gt_souv_songe
+attendre 10
+dialogue gt_souv_songe
+drapeau vu_gt_souv_songe
+
+== gt_souv_ecole_ev
+si_pas vu_gt_souv_ecole
+attendre 10
+dialogue gt_souv_ecole
+drapeau vu_gt_souv_ecole
+
+== gt_souv_montagne_ev
+si_pas vu_gt_souv_montagne
+attendre 10
+dialogue gt_souv_montagne
+drapeau vu_gt_souv_montagne
+
+== gt_souv_village_ev
+si_pas vu_gt_souv_village
+attendre 10
+dialogue gt_souv_village
+drapeau vu_gt_souv_village
+
+== gt_jures_noir_ev
+si_pas vu_gt_jures_noir
+attendre 10
+dialogue gt_jures_noir
+drapeau vu_gt_jures_noir
+
+== gt_tous_ev
+si_pas vu_gt_tous
+attendre 10
+dialogue gt_tous
+drapeau vu_gt_tous
+
+== gt_seuil_ev
+si_pas vu_gt_seuil
+attendre 10
+dialogue gt_seuil
+drapeau vu_gt_seuil
+
+== gt_pretoire_avant_ev
+si_pas vu_gt_pretoire_avant
+attendre 10
+dialogue gt_pretoire_avant
+drapeau vu_gt_pretoire_avant
+
+== gt_montee_ev
+si_pas vu_gt_montee
+attendre 10
+dialogue gt_fosse
+dialogue gt_montee
+drapeau vu_gt_montee
+
+== gt_sous_coupole_ev
+si_pas vu_gt_sous_coupole
+attendre 10
+dialogue gt_sous_coupole
+drapeau vu_gt_sous_coupole
+
+== gt_silence_ev
+si_pas vu_gt_silence
+attendre 10
+dialogue gt_silence
+drapeau vu_gt_silence
+
+== gt_descente_ev
+si_pas vu_gt_descente
+attendre 10
+dialogue gt_descente
+drapeau vu_gt_descente
+
+== gt_vide__ev
+si_pas vu_gt_vide_
+attendre 10
+dialogue gt_vide_
+drapeau vu_gt_vide_
+
+== gt_parvis_matin_ev
+si_pas vu_gt_parvis_matin
+attendre 10
+dialogue gt_parvis_matin
+drapeau vu_gt_parvis_matin
+
+== gt_chemin_ev
+si_pas vu_gt_chemin
+attendre 10
+dialogue gt_chemin
+drapeau vu_gt_chemin
+
+== gt_arrivee_ev
+si_pas gt_arrivee_vue
+attendre 20
+cinematique gtr_vue
+dialogue gt_arrivee
+fin_cinematique
+dialogue gt_arrivee_2
+drapeau gt_arrivee_vue
+sauvegarder
+
+== gt_retour_ev
+dialogue gt_retour
+choix gtret 1 Retourner aux Terres sans Loi|Rester
+arreter_si_pas choix_gtret
+flash
+aller tsl_porte_tribunal tribunal
+
+== gt_robe_ev
+dialogue_selon gt_robe gt_robe_deja gt_robe
+arreter_si gt_robe
+drapeau gt_robe
+objet Robe de stagiaire
+sauvegarder
+
+== gt_paraphe_ev
+dialogue_selon gt_depose gt_paraphe_deja gt_paraphe
+arreter_si gt_depose
+drapeau gt_depose
+sauvegarder
+
+== gt_soeurs1_ev
+flash
+dialogue gt_soeurs_ok
+sauvegarder
+
+== gt_soeurs2_ev
+flash
+tuile 12 1 m
+tuile 12 2 m
+tuile 13 1 m
+tuile 13 2 m
+dialogue gt_soeurs_ok_2
+sauvegarder
+
+== gt_soeurs3_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue gt_soeurs_ok_3
+sauvegarder
+
+== gt_article_ev
+dialogue_selon lampes_gt1 gt_article gt_article_ferme
+arreter_si_pas lampes_gt1
+drapeau gt_article
+sauvegarder
+
+== gt_freres_ev
+arreter_si gt_freres
+dialogue gt_freres
+drapeau gt_freres
+sauvegarder
+
+== gt_dormir_ev
+dialogue gt_dormir
+choix gtdor 1 Dormir|Pas encore
+arreter_si_pas choix_gtdor
+sauvegarder
+flash
+attendre 40
+aller gtr_matin_proces nuit
+
+== gt_entree_ev
+si_pas vu_gt_chambre_1
+attendre 20
+cinematique gtr_entree
+dialogue gt_entree
+fin_cinematique
+dialogue gt_chambre
+drapeau vu_gt_chambre_1
+sauvegarder
+
+== gt_chaos_ev
+si_pas vu_gt_chambre_3
+attendre 20
+dialogue gt_chambre_3
+cinematique gtr_chaos
+dialogue gt_chaos_cine
+fin_cinematique
+drapeau vu_gt_chambre_3
+sauvegarder
+
+== gt_aud1_ev
+arreter_si gt_a1
+dialogue_selon vu_gt_aud1 gt_reprise gt_aud_1
+drapeau vu_gt_aud1
+temoignage evasion 3 1
+arreter_si_pas temoin_evasion
+flash
+dialogue gt_aud_1_fin
+drapeau gt_a1
+tuile 24 1 m
+tuile 25 1 m
+sauvegarder
+
+== gt_aud2_ev
+arreter_si gt_a2
+dialogue_selon vu_gt_aud2 gt_reprise gt_aud_2
+drapeau vu_gt_aud2
+temoignage ombres 3 2
+arreter_si_pas temoin_ombres
+flash
+dialogue gt_aud_2_fin
+drapeau gt_a2
+tuile 24 1 m
+tuile 25 1 m
+sauvegarder
+
+== gt_aud3_ev
+arreter_si gt_a3
+dialogue_selon vu_gt_aud3 gt_reprise gt_aud_3
+drapeau vu_gt_aud3
+temoignage volonte 3 1
+arreter_si_pas temoin_volonte
+flash
+dialogue gt_aud_3_fin
+drapeau gt_a3
+tuile 24 1 m
+tuile 25 1 m
+sauvegarder
+
+== gt_aud4_ev
+arreter_si gt_a4
+dialogue_selon vu_gt_aud4 gt_reprise gt_aud_4
+drapeau vu_gt_aud4
+temoignage montagne 2 1
+arreter_si_pas temoin_montagne
+flash
+dialogue gt_aud_4_fin
+drapeau gt_a4
+tuile 24 1 m
+tuile 25 1 m
+sauvegarder
+
+== gt_aud5_ev
+arreter_si gt_a5
+dialogue_selon vu_gt_aud5 gt_reprise gt_aud_5
+drapeau vu_gt_aud5
+temoignage lampe 2 2
+arreter_si_pas temoin_lampe
+flash
+dialogue gt_aud_5_fin
+secousse 10
+dialogue gt_aud_5_nox
+dialogue gt_plaidoirie
+dialogue gt_pl_1
+choix gtpl1 1 Parler de lui|Parler d'eux
+dialogue_selon choix_gtpl1 gt_pl_1a gt_pl_1b
+choix gtpl2 1 Parler de Xavier|Parler de Côme
+dialogue_selon choix_gtpl2 gt_pl_2a gt_pl_2b
+dialogue gt_pl_3
+dialogue gt_pl_nox
+drapeau gt_a5
+tuile 24 1 m
+tuile 25 1 m
+sauvegarder
+
+== gt_nox_cour_ev
+dialogue gt_nox_cour
+drapeau gt_nox_cour
+tuile 14 1 :
+tuile 14 2 :
+tuile 15 1 :
+tuile 15 2 :
+
+== gt_apres_procedure
+drapeau gt_procedure
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue gt_procedure_vaincue
+sauvegarder
+
+== gt_casier_ev
+dialogue_selon gt_lampe gt_casier_deja gt_casier
+arreter_si gt_lampe
+cinematique gtr_lampe
+dialogue gt_lampe_cine
+dialogue gt_lampe_lettre
+fin_cinematique
+dialogue gt_lampe_apres
+objet Déclaration de Seth
+objet Lampe de Côme
+drapeau gt_lampe
+tuile 10 1 m
+tuile 10 2 m
+tuile 11 1 m
+tuile 11 2 m
+sauvegarder
+
+== gt_dormir2_ev
+dialogue gt_dormir_2
+choix gtdo2 1 Descendre|Rester encore un peu
+arreter_si_pas choix_gtdo2
+sauvegarder
+flash
+attendre 40
+aller gtr_chambre_5 nuit
+
+== gt_delib_porte_ev
+arreter_si gt_delib
+dialogue gt_delib_2
+drapeau gt_delib
+tuile 11 1 m
+tuile 11 2 m
+tuile 12 1 m
+tuile 12 2 m
+sauvegarder
+
+== gt_verdict_ev
+si_pas gt_souffle
+attendre 20
+dialogue gt_verdict_avant
+cinematique gtr_verdict
+dialogue gt_verdict
+dialogue gt_verdict_barnabe
+fin_cinematique
+dialogue gt_verdict_juge
+musique rien
+attendre 30
+cinematique gtr_noir
+dialogue gt_noir_cine
+fin_cinematique
+secousse 40
+drapeau gt_souffle
+sauvegarder
+flash
+aller gtr_noir souffle
+
+== gt_placard_ev
+dialogue gt_theodule_noir
+drapeau gt_placard
+sauvegarder
+
+== gt_apres_nuit
+drapeau gt_nuit
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue gt_nuit_vaincue
+sauvegarder
+
+== gt_apres_nox
+drapeau gt_nox
+secousse 30
+tuile 14 1 =
+tuile 14 2 =
+tuile 15 1 =
+tuile 15 2 =
+dialogue gt_pretoire_apres
+sauvegarder
+
+== gt_coupole_ev
+si_pas vu_gt_coupole
+attendre 20
+dialogue gt_coupole
+cinematique gtr_coupole
+dialogue gt_coupole_cine
+fin_cinematique
+drapeau vu_gt_coupole
+sauvegarder
+
+== gt_apres_devoreur
+musique rien
+dialogue gt_devoreur_vaincu
+flash
+secousse 30
+dialogue gt_annule
+cinematique gtr_fin
+dialogue gt_fin_1
+dialogue gt_fin_2
+flash
+cinematique gtr_cendre
+dialogue gt_fin_3
+attendre 40
+cinematique gtr_main
+dialogue gt_main_cine
+attendre 30
+fin_cinematique
+drapeau gt_fini
+sauvegarder
+flash
+aller gtr_silence matin
+
+== gt_piece_ev
+dialogue_selon gt_piece gt_vide_deja gt_vide
+drapeau gt_piece
+sauvegarder
+
+== gt_partir_ev
+dialogue gt_partir
+choix gtpar 1 En route|Pas encore
+arreter_si_pas choix_gtpar
+sauvegarder
+flash
+aller gtr_banc tribunal
+
+== gt_banc_ev
+si_pas vu_gt_banc
+attendre 20
+cinematique gtr_banc
+dialogue gt_banc
+fin_cinematique
+drapeau vu_gt_banc
+sauvegarder
+
+== gt_maison_ev
+si_pas c5_fini
+attendre 20
+dialogue gt_maison
+drapeau c5_fini
+cinematique fin_chapitre_5
+dialogue gt_fin_chapitre
+fin_cinematique
+sauvegarder
+
+== gt_gtro_ev
+flash
+tuile 15 1 m
+tuile 15 2 m
+tuile 16 1 m
+tuile 16 2 m
+dialogue gt_gtro_ok
+
+== gt_gtom_ev
+flash
+tuile 13 1 m
+tuile 13 2 m
+tuile 14 1 m
+tuile 14 2 m
+dialogue gt_gtom_ok
+
+== gt_gteg_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue gt_gteg_ok
+
+== gt_gtpv_ev
+flash
+tuile 14 1 m
+tuile 14 2 m
+tuile 15 1 m
+tuile 15 2 m
+dialogue gt_gtpv_ok
+
+== gt_gtoa_ev
+flash
+tuile 13 1 =
+tuile 13 2 =
+tuile 14 1 =
+tuile 14 2 =
+dialogue gt_gtoa_ok
+# === fin du monde 57 (généré) ===

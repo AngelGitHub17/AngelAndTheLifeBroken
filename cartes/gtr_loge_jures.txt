@@ -1,0 +1,36 @@
+# Chapitre 5 — La Chambre des jurés : 12. La Chambre des jurés
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Chambre des jurés ; 13 ; 15
+# sculptée (outils/sculpter.py) : rotonde ; éboulis
+lieu: Grand Tribunal — La Chambre des jurés
+theme tribunal
+teinte 100 100 98
+ambiance poussiere
+au_chargement gt_loge_jures_ev
+entree buvette 24 8 gauche
+sortie 25 7 gtr_buvette loge_jures
+sortie 25 8 gtr_buvette loge_jures
+pnj j_zoe P_HABITANTE 7 6 bas parler gt_j_zoe
+pnj j_taillefer P_HABITANTE 10 5 bas parler gt_j_taillefer
+pnj j_peutetre P_HOMME 13 5 bas parler gt_j_peutetre
+pnj j_crieur P_HOMME 16 6 bas parler gt_j_crieur
+pnj j_sanprix P_HOMME 18 9 gauche parler gt_j_sanprix
+pnj j_barnabe P_ANCIEN 8 10 droite parler gt_j_barnabe
+
+== grille
+##########################
+###########mmmm###########
+###########mmmm###########
+####mmmmmmmmmmmmmm########
+####mWWmmmmmmmmmmmmmm#####
+####mmmmmmmmmmmmmmmmmWm###
+###mmmmmmmmmmmmmmmmmmmmmm#
+####}mmmmmmmmrrmmmmmmmmmmm
+####mmmmmmmmmmmmmmmmmmmmmm
+####mmmmmm}mm}mmrmmmmmmmm#
+####mmmmmmmmmmmmmmmmm}mm##
+####}mmmmmmmmmmmWmrm######
+#####m##lmmmmmmmmmm#######
+###########AmmmmWm########
+###########mmWmmm#########
+##########################

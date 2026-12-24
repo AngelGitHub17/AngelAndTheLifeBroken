@@ -1,0 +1,44 @@
+# Chapitre 5 — La Cour intérieure : 23. La Cour intérieure
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Cour intérieure ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; champ, place ronde
+lieu: Grand Tribunal — La Cour intérieure
+theme tribunal
+teinte 93 100 100
+ambiance poussiere
+au_chargement gt_cour_ev
+entree couloir_robes 15 18 haut
+sortie 14 19 gtr_couloir_robes cour_interieure
+sortie 15 19 gtr_couloir_robes cour_interieure
+entree pesee_3 15 1 bas
+sortie 14 0 gtr_pesee_3 cour_interieure
+sortie 15 0 gtr_pesee_3 cour_interieure
+si gt_nox_cour tuile 14 1 :
+si gt_nox_cour tuile 14 2 :
+si gt_nox_cour tuile 15 1 :
+si gt_nox_cour tuile 15 2 :
+pnj nox_f P_NOX 15 7 bas evenement gt_nox_cour_ev
+panneau 20 10 gt_arbre
+coffre gt_c_cour 9 13 gt_coffre Sandwich de la Buvette
+
+== grille
+##############,,##############
+##############################
+############,,##,#############
+######r.,,,,.,::,,,,,aA#######
+#####a,a,W,.,,::,,,,,aa#######
+#,,,,,,,,,W,,,.,.,,,.,,,######
+#,f......,,,,,,,,,,,,,,,######
+#,.ff.f..f..,.,,,,,a.fW,,#####
+##ff..f...f.,.,,,.,,,,,.,,####
+###f....f...,::::W,,,,,,W,####
+###..ff.....,W,::,,,A,,,,,####
+###,#,,,,,,,,,,::,,,,,,,######
+#####W,,,,,.,,,::mmm,,Wf######
+#####,,,,c,,..,::mmmm,,,######
+####,,,,,,,,f,,::mmmmm,#######
+#####.,,,,.f,,m::mammmm#######
+#####,,,,W,.,,,::,mmmm########
+########,,,,,,,::,mmm#########
+#########,r,,,,:##############
+##############,,##############

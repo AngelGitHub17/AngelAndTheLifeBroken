@@ -1,0 +1,52 @@
+# Chapitre 5 — La Grande Chambre, troisième jour : 28. La Grande Chambre, troisième jour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Grande Chambre, troisième jour ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Grande Chambre, troisième jour
+theme tribunal
+teinte 100 90 99
+ambiance poussiere
+au_chargement gt_chaos_ev
+entree antichambre 15 18 haut
+sortie 14 19 gtr_antichambre chambre_3
+sortie 15 19 gtr_antichambre chambre_3
+entree passerelle 25 1 bas
+sortie 24 0 gtr_passerelle chambre_3
+sortie 25 0 gtr_passerelle chambre_3
+si gt_a3 tuile 24 1 m
+si gt_a3 tuile 25 1 m
+pnj balancine P_ANCIENNE 15 4 bas parler gt_reprise
+pnj nox P_NOX 5 9 droite parler gt_silence_nox
+pnj jj_zoe P_HABITANT 24 6 gauche parler gt_jure_muet
+pnj jj_taillefer P_HABITANT 24 7 gauche parler gt_jure_muet
+pnj jj_peutetre P_HABITANT 24 8 gauche parler gt_jure_muet
+pnj jj_crieur P_HABITANT 24 9 gauche parler gt_jure_muet
+pnj jj_sanprix P_HABITANT 24 10 gauche parler gt_jure_muet
+pnj jj_barnabe P_HABITANT 24 11 gauche parler gt_jure_muet
+pnj public0 P_HABITANTE 9 14 haut parler gt_public
+pnj public1 P_HABITANTE 19 14 haut parler gt_public
+examiner 14 8 gt_aud3_ev
+examiner 15 8 gt_aud3_ev
+si_pas gt_a3 pnj chaos_c P_CHAOS 14 7 haut parler gt_chaos_barre
+
+== grille
+########################,,####
+##############################
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mGmmmGmmmmmmmmmmmmmmGmmmGm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##lmmmmmmmmm}}}}}}mmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mm}mWmmmmmmmZZmmmmmmmWmWmm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmS##
+##mmmmmmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##lmWmWmWmWmmm::mmWmWmWmWmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmWmWmWmWmmm::mmWmWmWmWmmm##
+##lmmmmmmmmmmm::mmmmmmmmmmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##############mm##############
+##############,,##############

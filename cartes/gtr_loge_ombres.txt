@@ -1,0 +1,31 @@
+# Chapitre 5 — La Loge des ombres : 8. La Loge des ombres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Loge des ombres ; 11 ; 13
+# sculptée (outils/sculpter.py) : escalier ; -
+lieu: Grand Tribunal — La Loge des ombres
+theme tribunal
+teinte 100 98 94
+ambiance poussiere
+au_chargement gt_loge_ombres_ev
+entree aile_temoins 11 1 bas
+sortie 10 0 gtr_aile_temoins loge_ombres
+sortie 11 0 gtr_aile_temoins loge_ombres
+pnj nuitee P_ANCIENNE 8 6 droite parler gt_nuitee
+pnj helio P_HOMME 14 6 gauche parler gt_helio
+pnj lazare P_ENFANT 11 8 bas parler gt_lazare
+
+== grille
+##########mm##########
+#mmmmm####mm##########
+#mmmmmm##mmmmWmm######
+#mmmmmmmWmmmmmmWmm####
+###m##mmmmmmmmWmmmW###
+###m#W}mmmmmmmmmmmW###
+###mmmmmmmmlmmmmmm####
+#mmmWm}mmmmmmmmmmmm###
+#m}mmmmmmmmmmmmmm}m###
+#mmm###lmmmmmm}mmmm###
+#######mm}mmmmmmmmmmr#
+########}mWmmm}mmmmmm#
+################mmmmm#
+######################

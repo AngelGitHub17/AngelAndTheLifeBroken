@@ -1,0 +1,35 @@
+# Chapitre 5 — L'Aile engloutie : 45. L'Aile engloutie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Aile engloutie ; 13 ; 17
+# sculptée (outils/sculpter.py) : trefle ; spirale, place ronde
+lieu: Grand Tribunal — L'Aile engloutie
+theme tribunal
+teinte 94 98 100
+ambiance poussiere
+au_chargement gt_aile_noire_ev
+entree pas_noirs 24 9 gauche
+sortie 25 8 gtr_pas_noirs aile_noire
+sortie 25 9 gtr_pas_noirs aile_noire
+pnj theodule_n P_HOMME 11 7 bas evenement gt_placard_ev
+panneau 15 7 gt_balais
+rencontre 8 12 gt_regards
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,aa,~~~~~~~~
+~~~~~~~~~~~~A,,A,r,,~~~~~~
+~~~~~~~~~~~,,,,,,,,,~~~~~~
+~~~~~~~~~~~,,,aA,,,,,~~~~~
+~~~~mmm,,,,,,::,,,,,~~~~~~
+~~,mmmmm,a,,,a:*,,,,~~~,~~
+~,mmmmmm,,,,,,::,l,~~~~,,,
+~,mmmAm,,,,la,a::::~~~~,:,
+~~mmmmm,a,,,,,,,,,:::::::~
+~~~mmmm,,,a,,,,a,,,,.,,,.~
+~~~~~mm,,,,a,,,,,,a,..~~~~
+~~~~~~~,,,~~,,a,,,,,,,~~~~
+~~~~~~~~~~~~~,,,,,,,,~~~~~
+~~~~~~~~~~~~~~,,,,,,~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~

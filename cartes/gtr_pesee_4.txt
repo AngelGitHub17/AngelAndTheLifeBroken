@@ -1,0 +1,48 @@
+# Chapitre 5 — La Grande Balance renversée : 58. La Grande Balance renversée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Grande Balance renversée ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Grande Balance renversée
+theme pesee
+teinte 100 100 100
+ambiance poussiere
+au_chargement gt_pesee_4_ev
+entree refuge 14 16 haut
+sortie 13 17 gtr_refuge pesee_4
+sortie 14 17 gtr_refuge pesee_4
+entree seuil 14 1 bas
+sortie 13 0 gtr_seuil pesee_4
+sortie 14 0 gtr_seuil pesee_4
+si pesee_gt4 tuile 13 1 m
+si pesee_gt4 tuile 13 2 m
+si pesee_gt4 tuile 14 1 m
+si pesee_gt4 tuile 14 2 m
+pesee gt4 gt_pesee4_ev
+poids 7 7 4 scelle
+poids 11 7 4 scelle
+poids 15 7 6
+poids 19 7 5
+poids 7 11 6
+poids 11 11 1
+poids 15 11 9
+poids 19 11 3
+
+== grille
+#############mm#############
+#############mm#############
+##mlmmmmmmmmmmmmmmmmmmmmlm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##ammmmmmmmmmmmmmmmmmmmmma##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmm$mmm$mmm_mmm_mmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmm$mmm$mmm$mmm_mmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mlmmmmmmmmmmmmmmmmmmmmlm##
+#############mm#############
+#############mm#############

@@ -1,0 +1,50 @@
+# Chapitre 5 — La Grande Chambre, dernier jour : 40. La Grande Chambre, dernier jour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Grande Chambre, dernier jour ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Grande Chambre, dernier jour
+theme tribunal
+teinte 98 100 100
+ambiance poussiere
+au_chargement gt_chambre_5_ev
+entree deliberation 25 1 bas
+sortie 24 0 gtr_deliberation chambre_5
+sortie 25 0 gtr_deliberation chambre_5
+si gt_a5 tuile 24 1 m
+si gt_a5 tuile 25 1 m
+pnj balancine P_ANCIENNE 15 4 bas parler gt_reprise
+pnj nox P_NOX 5 9 droite parler gt_silence_nox
+pnj jj_zoe P_HABITANT 24 6 gauche parler gt_jure_muet
+pnj jj_taillefer P_HABITANT 24 7 gauche parler gt_jure_muet
+pnj jj_peutetre P_HABITANT 24 8 gauche parler gt_jure_muet
+pnj jj_crieur P_HABITANT 24 9 gauche parler gt_jure_muet
+pnj jj_sanprix P_HABITANT 24 10 gauche parler gt_jure_muet
+pnj jj_barnabe P_HABITANT 24 11 gauche parler gt_jure_muet
+pnj public0 P_HABITANTE 9 14 haut parler gt_public
+pnj public1 P_HABITANTE 19 14 haut parler gt_public
+examiner 14 8 gt_aud5_ev
+examiner 15 8 gt_aud5_ev
+panneau 17 8 gt_dossier_come
+entree nuit 14 16 haut
+
+== grille
+########################,,####
+##############################
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mGmmmGmmmmmmmmmmmmmmGmmmGm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##lmmmmmmmmm}}}}}}mmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mm}mWmmmmmmmZZmlmmmmmWmWmm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmS##
+##mmmmmmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##lmWmWmWmWmmm::mmWmWmWmWmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmWmWmWmWmmm::mmWmWmWmWmmm##
+##lmmmmmmmmmmm::mmmmmmmmmmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##############################
+##############################

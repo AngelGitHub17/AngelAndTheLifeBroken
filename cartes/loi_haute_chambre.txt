@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Haute Chambre : 27. La Haute Chambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Haute Chambre ; 15 ; 21
-# sculptée (outils/sculpter.py) : chapelles ; couronne, ruines
+# sculptée (outils/sculpter.py)
 lieu: Cité des Balances — La Haute Chambre
 theme balance
 teinte 100 95 96
@@ -16,24 +16,24 @@ examiner 15 9 cb_barre_haute_ev
 
 == grille
 ##############################
-#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmlmAmmmmmmmmmmmmmmmmmmmmmm#
-#lmmmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmrmmmmmmmmmmm#
-#######mmmmmmmmmmmmmmmm#######
-#######mmmmmmmmmmmmlrmm#######
-#######mmmmmmmmmmmmmmmm#######
-#AmmmmmmmmmmmmmmmmmmAmmmmmmmm#
-#mmrrrrmrrrmmmmZmmmmmmmmmmmmm#
-#mrmmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mrmmmmmmmrmmmmmmmmmAAAmmmmmm#
-#mrmmmWmmmrmmmmmmmAAmmmAAmmmm#
-#mrmmmmmmmrmmmmmmAmmmmmmmmmmm#
-#mmmmmmmmmrmmmmmmAmmmmmmmmmmm#
-#mrrrmmrrrmmmmmmmAmmmWmmmmmml#
-#mmmmmmmmmmmmmmmmAmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmAmmmmmmmmmmm#
-#mmmmmmmmmmAmmmmmmAAmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmAAmmmmmmm#
-#mmmmmAmmmAAmmmm##mmmmmmmmmmm#
+##############################
+#######mmWmmmmm###############
+######mmmmmmmmmmmmm###########
+######mmmmmWmmWmmmmmmWm#######
+#####mmmmmGmmmmmmmmmmmmm######
+#####mmmmmmmmmmmmmmmWmmmm#####
+######mmmmmmmmmmmmmmmmmmmm####
+######GmmmmmmmmmmmmmWmmmmmm###
+#####mmmmmmmmmmZmmmmmWmmmmmm##
+#####mmmmmmmmmmmmmWmmmmmmmmmm#
+####mWmmmmmmmmmmmmmmWmmWmmmmm#
+###GmmmmmmmmmmmmmmmmmmGmmmWmm#
+###mmWmmmmmmmmGmWmmmmmmmmmmmm#
+##mmWmmmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmmmmmmmmmGmmmmmmmGmmmmG#
+###mmGmmmWmmmmmmmmmGmmmmmWmm##
+#####mmWmmWmmmmmmmmmWm########
+######mmWmmmmmmmmmm###########
+########mmmmmmmmmm############
+###########mmmmm##############
 ##############mm##############

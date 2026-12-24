@@ -1,0 +1,42 @@
+# Chapitre 5 — L'Allée quarante et un : 37. L'Allée quarante et un
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Allée quarante et un ; 15 ; 19
+# sculptée (outils/sculpter.py) : peigne ; haies, amphithéâtre
+lieu: Grand Tribunal — L'Allée quarante et un
+theme tribunal
+teinte 90 93 100
+ambiance poussiere
+au_chargement gt_procedure_avant_ev
+entree allees 15 18 haut
+sortie 14 19 gtr_allees procedure
+sortie 15 19 gtr_allees procedure
+entree casier 15 1 bas
+sortie 14 0 gtr_casier procedure
+sortie 15 0 gtr_casier procedure
+si gt_procedure tuile 14 1 m
+si gt_procedure tuile 14 2 m
+si gt_procedure tuile 15 1 m
+si gt_procedure tuile 15 2 m
+si_pas gt_procedure rencontre 15 8 gt_procedure gt_apres_procedure
+
+== grille
+##############mm##############
+#mmmmmmmmmmm######mmmmmmmmmmm#
+#mammaaaaaaamm##mmmmmmrmrmrmm#
+#mmmmmmmmmmmmmmmmmmmmrmmmmmmm#
+#maaaaaaaammmmmmmmmrrmaaamaam#
+#mmmmmmmmmmmmmmmmmmmmamaamaam#
+#mammaaaaaaaammmmmmmmmmammmam#
+#mmmm####mmmmmmmmmmmm####mmmm#
+#maaa####ammammmmmmmm####Gmmm#
+#mmmm####mmmmmmmmmmmm####mmmm#
+#mmmA####Ammm##mmmmmA####mmmA#
+#mmmm####mmmm####mmmm####rAmr#
+#mmmm##mmmmmm####mAmm####mmmA#
+#mmmm##mSmmmm####mmmm####mmmr#
+#mmml##mmmmmm####mmmm####Amlm#
+#mmmr###lmmmm####mmmm####mmmm#
+#mmmA####rmmmmmmmmmmm####mmmm#
+#mmmm####mmA##mmmmmmm####mmmm#
+#mmmm####lAm##mm##mmm####mmmm#
+##############mm##############

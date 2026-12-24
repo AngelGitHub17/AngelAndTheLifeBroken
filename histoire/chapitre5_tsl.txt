@@ -426,6 +426,5 @@
 [Karia] Non.
 [Angel] Alors on s'assoit. Une heure. Il a attendu toute sa vie qu'on lui dise non. Il attendra bien ça.
 [] Neuf personnes, et six autres, assises devant une porte immense. Quelqu'un fait passer un chou.
-[] (Le lieu final du chapitre 5 arrivera dans une prochaine version.)
 == ts_coffre
 [] Une choucroute de voyage. On ne l'a pas volée. On vérifie deux fois.

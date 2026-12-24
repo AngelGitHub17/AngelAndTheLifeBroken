@@ -79,6 +79,8 @@ static bool regle_ici(void);
 static bool regle_permet(int x, int y, Direction der, Direction d);
 static void regle_recommencer(void);
 static bool regle_chemin(int cx, int cy, bool adjacent);
+static bool pesee_ici(void);                // v0.61
+static void pesee_afficher(void);
 static void voisin(int x, int y, Direction d, int *nx, int *ny);
 static int anim;
 
@@ -377,7 +379,7 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
@@ -421,6 +423,55 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_PESEE) {         // v0.61 : les salles de pesée
+        switch (c) {
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_GP_MUR_DESSUS;
+            return x % 6 == 2 ? T_GP_MUR_2 : x % 6 == 5 ? T_GP_MUR_3 : T_GP_MUR_1;
+        }
+        case ',': return T_GP_SOL_1;
+        case ':': return T_GP_CHEMIN;
+        case 'l': return T_GP_LAMPE_M;
+        case '<': return T_GP_PANNEAU_M;
+        case 'W': return T_GP_BANC_M;
+        case 'A': return T_GP_COLONNE_M;
+        case 'a': return T_GP_PLANTE_M;
+        case '_': case '$':
+            for (int k = 0; k < carte.nb_poids; k++) if (carte.poids[k].x == x && carte.poids[k].y == y)
+                return (c == '_' ? carte.poids[k].scelle ? T_GP_POIDS_S1 : T_GP_POIDS_P1 : carte.poids[k].scelle ? T_GP_POIDS_T1 : T_GP_POIDS_C1) + carte.poids[k].n - 1;
+        }
+        return T_GP_DALLE;
+    }
+    if (carte.theme == THEME_TRIBUNAL) {      // v0.61 : le Grand Tribunal (chapitre 5, lieu final)
+        bool dalle = sur_dalle(x, y);
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return T_GT_BORD;
+            return !variante(x, y, 6) ? T_GT_VIDE_1 : T_GT_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_GT_SOL_1 : T_GT_SOL_2;
+        case '.': case 'f': return dalle ? T_GT_FLEURS_M : T_GT_FLEURS;
+        case ':': return T_GT_CHEMIN;
+        case '=': return pont_tuile(x, y, T_GT_PONT, T_GT_PONT_V, T_GT_PONT_LH, T_GT_PONT_LV);
+        case 'm': return T_GT_DALLE;
+        case '+': return T_GT_ROSACE;
+        case '%': return T_GT_NOIR_1;
+        case 'u': return T_GT_ETEINTE;
+        case 'o': return T_GT_ALLUMEE;
+        case 'I': return T_GT_MAISON;
+#define DEUX(c, n) case c: return dalle ? T_GT_##n##_M : T_GT_##n
+        DEUX('A', COLONNE); DEUX('a', PLANTE); DEUX('r', DOSSIERS); DEUX('l', LAMPE); DEUX('n', ETAGERE); DEUX('G', BANNIERE); DEUX('{', BRASERO);
+        DEUX('}', TABLE); DEUX('W', BANC); DEUX('Z', BARRE); DEUX('v', VIOLET); DEUX('<', PANNEAU); DEUX('*', GRILLE);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_GT_MUR_DESSUS;
+            return x % 6 == 2 ? T_GT_MUR_2 : x % 6 == 5 ? T_GT_MUR_3 : T_GT_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_SANSLOI) {       // v0.60 : les Terres sans Loi (chapitre 5, monde 7)
         bool dalle = sur_dalle(x, y);
         switch (c) {
@@ -1899,7 +1950,10 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_SANSLOI && strchr("~#Z+*", ch) && ch)          // v0.60
+    if (TRIBUNAL(carte.theme) && strchr("~#Z+*_$%uo", ch) && ch)     // v0.61
+        c = ch == '~' ? COUL(40, 44, 84) : ch == '#' ? COUL(92, 74, 96) : ch == 'Z' ? COUL(255, 206, 90) : ch == '+' ? COUL(150, 40, 60) : ch == '_' ? COUL(70, 130, 240) : ch == '$' ? COUL(250, 180, 50)
+          : ch == '%' ? COUL(20, 10, 34) : ch == 'o' ? COUL(255, 226, 120) : ch == 'u' ? COUL(110, 70, 60) : COUL(130, 120, 140);
+    else if (carte.theme == THEME_SANSLOI && strchr("~#Z+*", ch) && ch)     // v0.60
         c = ch == '~' ? COUL(120, 104, 130) : ch == '#' ? COUL(96, 60, 48) : ch == 'Z' ? COUL(230, 196, 90) : ch == '+' ? COUL(220, 90, 60) : COUL(120, 70, 50);
     else if (carte.theme == THEME_LAMPES && strchr("~#Zuo", ch) && ch)           // v0.59
         c = ch == '~' ? COUL(22, 28, 62) : ch == '#' ? COUL(70, 80, 112) : ch == 'o' ? COUL(255, 214, 90) : ch == 'u' ? COUL(96, 70, 60) : COUL(150, 190, 230);
@@ -2481,6 +2535,7 @@ static void dessiner_panneau(void)
     }
     dessiner_groupe();
     if (flamme.pas > 0) flamme_afficher();
+    pesee_afficher();
 }
 
 static void dessiner_banniere(void)
@@ -2656,6 +2711,22 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (TRIBUNAL(carte.theme) || !strncmp(carte.nom, "gtr_", 4)) { // v0.61 : la veille est dorée, le procès est clair, puis le noir, puis le matin
+        static const char *const NUIT[] = { "gtr_nuit", "gtr_toit", "gtr_loge_angel", "gtr_depot", "gtr_allees", "gtr_procedure", "gtr_casier", "gtr_chapelle", NULL };
+        static const char *const SOIR[] = { "gtr_terrasse", "gtr_maison", NULL };
+        bool n = false, s = false;
+        for (int k = 0; NUIT[k]; k++) n |= !strcmp(carte.nom, NUIT[k]);
+        for (int k = 0; SOIR[k]; k++) s |= !strcmp(carte.nom, SOIR[k]);
+        if (s) lumiere_carte(256, 214, 176);
+        else if (drapeau("gt_fini")) lumiere_carte(256, 240, 214);
+        else if (!strncmp(carte.nom, "gtr_souv_", 9)) lumiere_carte(166, 146, 214);
+        else if (!strcmp(carte.nom, "gtr_coupole")) lumiere_carte(170, 140, 206);
+        else if (drapeau("gt_souffle") && carte.theme == THEME_PESEE) lumiere_carte(196, 180, 232);
+        else if (drapeau("gt_souffle")) lumiere_carte(134, 118, 190);
+        else if (n) lumiere_carte(150, 158, 216);
+        else if (!strcmp(carte.nom, "gtr_chambre_2")) lumiere_carte(164, 156, 200);
+        else if (!strcmp(carte.nom, "gtr_chambre_4")) lumiere_carte(256, 220, 170);
+        else lumiere_carte(250, 240, 232);
     } else if (carte.theme == THEME_SANSLOI) { // v0.60 : un ciel bas ; puis il se lève
         if (drapeau("ts_fini")) lumiere_carte(256, 244, 224);
         else if (!strcmp(carte.nom, "tsl_tempete")) lumiere_carte(170, 172, 214);
@@ -3869,6 +3940,49 @@ static bool lampe_toucher(int x, int y)
     return true;
 }
 
+// v0.61 : la pesée : le pour et le contre doivent peser pareil
+static bool pesee_ici(void)
+{
+    if (!carte.pesee_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "pesee_%s", carte.pesee_id);
+    return !drapeau(f);
+}
+
+static void pesee_comptes(int *pour, int *contre)
+{
+    *pour = *contre = 0;
+    for (int k = 0; k < carte.nb_poids; k++) *(case_de(carte.poids[k].x, carte.poids[k].y) == '_' ? pour : contre) += carte.poids[k].n;
+}
+
+static void pesee_afficher(void)
+{
+    if (!pesee_ici() || panneau_infos || dialogue_actif()) return;
+    int p, q; pesee_comptes(&p, &q);
+    char m[24]; Surface *s = &ecran_bas;
+    ui_rect_arrondi(s, 12, 167, 232, 17, 5, COUL(28, 34, 78), COUL(24, 28, 66));
+    snprintf(m, sizeof(m), "Pour : %d", p); ui_texte_contour(s, 24, 168, m, COUL(150, 200, 255), COUL(10, 10, 20), 1);
+    ui_texte_contour(s, 122, 168, p == q ? "=" : p < q ? "<" : ">", COUL(230, 230, 240), COUL(10, 10, 20), 1);
+    snprintf(m, sizeof(m), "Contre : %d", q); ui_texte_contour(s, 166, 168, m, COUL(255, 214, 110), COUL(10, 10, 20), 1);
+}
+
+static bool poids_toucher(int x, int y)
+{
+    char c = case_de(x, y);
+    if (!carte.pesee_id[0] || (c != '_' && c != '$')) return false;
+    if (!pesee_ici()) return true;
+    for (int k = 0; k < carte.nb_poids; k++) if (carte.poids[k].x == x && carte.poids[k].y == y && carte.poids[k].scelle) { SON(RATE); toast("Ce poids est scellé : il ne changera pas d'avis"); return true; }
+    changer_case(x, y, c == '_' ? '$' : '_'); mini_case(x, y);
+    SON(CLIC);
+    int p, q; pesee_comptes(&p, &q); pesee_afficher();
+    if (p != q) return true;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "pesee_%s", carte.pesee_id);
+    drapeau_lever(f);
+    chemin.actif = false;
+    SON(PARFAIT);
+    script_lancer(carte.pesee_ev);
+    return true;
+}
+
 static bool utiliser_objet(int x, int y)
 {
     if (carte.theme == THEME_MINE && (wagon_monter(x, y) || levier_tirer(x, y))) return true;
@@ -3876,6 +3990,7 @@ static bool utiliser_objet(int x, int y)
     if (carte.egare_id[0] && case_de(x, y) == '*') { egare_annoncer(); return true; }
     if (pierre_sonner(x, y)) return true;
     if (lampe_toucher(x, y)) return true;      // v0.59
+    if (poids_toucher(x, y)) return true;      // v0.61
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -4511,6 +4626,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
                       || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
+                      || (carte.pesee_id[0] && (cc == '_' || cc == '$'))                                                                       // v0.61
                       || (carte.lampes_id[0] && (cc == 'u' || cc == 'o'))                                                                      // v0.59
                       || (carte.egare_id[0] && cc == '*')                                                                                      // v0.51
                       || (carte.flamme_id[0] && (cc == 'u' || cc == 'o' || cc == '{'));                                                         // v0.48
@@ -5478,4 +5594,11 @@ bool exploration_charger_sauvegarde(void)
         exploration_reprendre();
     }
     return true;
+}
+
+const char *exploration_debut_combat(void)
+{
+    if (!strcmp(carte.nom, "gtr_pretoire")) return "combat_debut_nox";
+    if (!strcmp(carte.nom, "gtr_coupole")) return "combat_debut_devoreur";
+    return drapeau("jadis") ? "combat_debut_jadis" : TRIBUNAL(carte.theme) && !drapeau("gt_souffle") ? "combat_debut_gtr" : "combat_debut";
 }

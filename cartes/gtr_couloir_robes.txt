@@ -1,0 +1,37 @@
+# Chapitre 5 — Le Couloir des Robes : 22. Le Couloir des Robes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Couloir des Robes ; 14 ; 17
+# sculptée (outils/sculpter.py) : chapelles ; haies, amphithéâtre
+lieu: Grand Tribunal — Le Couloir des Robes
+theme tribunal
+teinte 100 96 96
+ambiance poussiere
+au_chargement gt_couloir_robes_ev
+entree chambre_1 14 16 haut
+sortie 13 17 gtr_chambre_1 couloir_robes
+sortie 14 17 gtr_chambre_1 couloir_robes
+entree cour_interieure 14 1 bas
+sortie 13 0 gtr_cour_interieure couloir_robes
+sortie 14 0 gtr_cour_interieure couloir_robes
+panneau 17 8 gt_robe_mur
+rencontre 14 9 gt_robes
+
+== grille
+#############mm#############
+#mmmmmAllml##mm##mmmmmmmmmm#
+#mmmmmmmmmmmmmm##rmrmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmrmmmmmm#
+######mmmmrrmaaamaaamr######
+######mmmmmmamaamaamam######
+######mmmmmmmmmmmmammm######
+#mmAmmammaaaaaaammmmlmmmmmm#
+#mmmmmmmmmmmmmmmmGmmmmmmmmm#
+#mmlmmaaaaaaammmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmamSmaaaaaaammmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmlmmmmmm#
+#mmmmmaaaaaaaammammmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmm#
+#llmmmmmmmmmmmm##mmmmmmmmmm#
+#############mm#############

@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — Le Jardin des serments : 14. Le Jardin des serments
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: Le Jardin des serments ; 14 ; 19
-# sculptée (outils/sculpter.py) : clairieres ; amphithéâtre, lampions
+# sculptée (outils/sculpter.py) : clairieres ; amphithéâtre, bosquet
 lieu: Cité des Balances — Le Jardin des serments
 theme balance
 teinte 93 94 100
@@ -23,15 +23,15 @@ panneau 9 8 cb_serment
 ~~rr,aaa,aaa~~~~~~~~~~~~~~~~
 ~~,,a,aa,aa,a,,,~~~~~~~~~~~~
 ~~~,,,a,,,,,,,v,~~~~~~~~~~~~
-~~~,,,,,,a,,l,,,,~~~~~~~~~~~
-,==::::::::::::::,~~~~~~~~~~
-,==:~~,,,,,,,,,,:,~~~~~~~~~~
-~~~~~~~~~~~,l,,l:,l,..~~~~~~
-~~~~~~~~~~~~,,,,:,,,,,,~~~~~
-~~~~~~~~~~~~~~~,,,,,,c,,~~~~
-~~~~~~~~~~~~~~~l,,l,,,,,~~~~
-~~~~~~~~~~~~~~~~,,,,,,,~~~~~
-~~~~~~~~~~~~~~~~~,.,.~~~~~~~
+~~~,,,,,,a,,,,,,A~~~~~~~~~~~
+,==::::::::::::::A~~~~~~~~~~
+,==:~~a,,,r,A,A,:,~~~~~~~~~~
+~~~~~~~~~~~,,a,,:A,a,a~~~~~~
+~~~~~~~~~~~~A,A,:,,,,,,~~~~~
+~~~~~~~~~~~~~~~A,A,,,c,,~~~~
+~~~~~~~~~~~~~~~,A,,,,,,,~~~~
+~~~~~~~~~~~~~~~~,,,,r,r~~~~~
+~~~~~~~~~~~~~~~~~,,r.~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 5 — La Grande Chambre, vide : 66. La Grande Chambre, vide
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Grande Chambre, vide ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Grande Chambre, vide
+theme tribunal
+teinte 100 100 92
+ambiance poussiere
+au_chargement gt_vide__ev
+entree descente 1 10 droite
+sortie 0 9 gtr_descente chambre_vide
+sortie 0 10 gtr_descente chambre_vide
+pnj paraphe_v P_ANCIEN 12 10 droite evenement gt_piece_ev
+panneau 14 8 gt_barre_fin
+panneau 15 8 gt_barre_fin
+
+== grille
+##############################
+##############################
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mGmmmGmmmmmmmmmmmmmmGmmmGm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##lmmmmmmmmm}}}}}}mmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mm}mWmmmmmmmZZmmmmmmmWmWmm##
+,mmmmmmmmmmmmmmmmmmmmmmmmmmm##
+,mmmmmmmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##lmWmWmWmWmmm::mmWmWmWmWmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmWmWmWmWmmm::mmWmWmWmWmmm##
+##lmmmmmmmmmmm::mmmmmmmmmmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##############################
+##############################

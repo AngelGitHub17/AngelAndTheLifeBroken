@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — Le Quai des Poids : 16. Le Quai des Poids
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: Le Quai des Poids ; 14 ; 17
-# sculptée (outils/sculpter.py) : terrasses ; place ronde, alignements
+# sculptée (outils/sculpter.py) : terrasses ; champ, place ronde
 lieu: Cité des Balances — Le Quai des Poids
 theme balance
 teinte 100 100 99
@@ -24,19 +24,19 @@ panneau 20 7 cb_poids_plume
 == grille
 ~~~~~~~~~~~~~,,~~~~~~~~~~~~~
 ~,,,,,,,,,,~~~~~~,,,,,,,,a,~
-~,,,mmmmm,,~~~~~~,,.,,,,,,,~
-~~~~mmmmmm,f,==~~~..,,,,,,a~
-~,mmmmWmmmm,,::,,,,{,,,,,,,~
-~,,mmmmmmm,,,,,,,.,,.,,,,,,~
-~r~.,mm,,.,{,,,,,,,,,,f,.,~~
-~~~{,mm,{,,,,,v,,,,,{,,.,,,~
-~,~f,,,,,f,,,,,,,.,,,,f,,,,,
-~a,,,{,,,,,,,,,,:::::::::::,
+~,,,mmm,,,,~~~~~~,,.,,,,,.,~
+~~~~mmmm,,,f,==~~~..,,,,,,,~
+~,mmmmmmm,,,,::,,,,{,,,,,,,~
+~,mmmWmmmm,,,,,,,,,,.,,,,,,~
+~,~.,mm,,.,{,,,,,,,,,,.,,,~~
+~~~{,mm,{,,,,,v,.,f,{,,f,,,~
+~A~f,,,,,f,,,,,,,,f,,,,,,,,,
+~,,,,{,,,,,,,,,,:::::::::::,
 ~~~,,,,,,,,,,,,{:,,,,,,,,,,~
-~,a,,,,,,,,,,,,,:,,{,,,,,,~~
-~,,,,{,,,,A,,{,,,n,,,n,n,n,~
-~,.,~~,,,.,,.,,,,,,,,,,,,,,~
-~~~~~~~~~~~~~~~~~~,,,,,,,,,~
-~,,,,,a,,,,,,a,,,n,n,n,n,n,~
-~.,,,,,r..AAa,,,,,,,,,,,,,,~
+~,a,,,,,,,,,,,,,:.,{,...,,~~
+~,,,,{,,,,,,,{,..f,,,..ff.,~
+~,.,~~,,,.,,.,,f........f.,~
+~~~~~~~~~~~~~~~~~~..f..ff.,~
+~,A,,,,aa,,,,,,..f..ff.ff.,~
+~,,,,,r,r,,,,a,,,,,,,,,,,,,~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

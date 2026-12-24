@@ -1,0 +1,41 @@
+# Chapitre 5 — Un morceau de prison : 49. Un morceau de prison
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Un morceau de prison ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; verger, place ronde
+lieu: Grand Tribunal — Un morceau de prison
+theme ames
+teinte 99 100 98
+ambiance poussiere
+au_chargement gt_souv_prison_ev
+entree escalier_noir 14 16 haut
+sortie 13 17 gtr_escalier_noir souv_prison
+sortie 14 17 gtr_escalier_noir souv_prison
+entree souv_soir 14 1 bas
+sortie 13 0 gtr_souv_soir souv_prison
+sortie 14 0 gtr_souv_soir souv_prison
+si ombre_gtoa tuile 13 1 =
+si ombre_gtoa tuile 13 2 =
+si ombre_gtoa tuile 14 1 =
+si ombre_gtoa tuile 14 2 =
+ombre gtoa 14 7 gt_gtoa_ev gt_gtoa_fini
+rencontre 8 11 gt_regards
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~,,,,~~,,~~~~~~~~~~~
+~~~~~~,rA,,,,::,,mmm~~~~~~~~
+~~~~r,,,AA,,,::,.mmmmm~~~~~~
+~~~,,,,,~~~~~~~:mmmlmmm~~~~~
+~~,,,,~~~r,,f,,:mmmmmmm~~~~~
+~~,ar~~~,,,,f,v:,mmmmm,,~~~~
+~,,a,~~r,,,,,:::,,~~,,,,~~~~
+~,,,r~~,,.,A::A,,A~~A,..~~~~
+~,,,,~~,,,,,:,,,~~~,,,,~~~~~
+~~ar,~~,,,,A:,A,,A,,A,~~~~~~
+~~~aaar,,,,,:,,,,,,,,~~~~~~~
+~~~~,,,,,,,A:,A,,A,~~~~~~~~~
+~~~~~,,,,,,,::,,,,,,,,,~~~~~
+~~~~~~~,,,,~~==,,,A,A~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

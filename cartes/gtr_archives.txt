@@ -1,0 +1,40 @@
+# Chapitre 5 — Les Archives : 13. Les Archives
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Archives ; 15 ; 19
+# sculptée (outils/sculpter.py) : octogone ; trois bassins, ruines
+lieu: Grand Tribunal — Les Archives
+theme tribunal
+teinte 100 93 92
+ambiance poussiere
+au_chargement gt_archives_ev
+entree greffe 1 10 droite
+sortie 0 9 gtr_greffe archives
+sortie 0 10 gtr_greffe archives
+entree lecture 15 1 bas
+sortie 14 0 gtr_lecture archives
+sortie 15 0 gtr_lecture archives
+rencontre 21 13 gt_dossiers
+rencontre 9 6 gt_mix
+coffre gt_c_archives 22 6 gt_coffre Sandwich de la Buvette
+
+== grille
+##############mm##############
+##########mm##mm##mm##########
+#########mmmmmmm##mmm#########
+#######mmmmmmmmmmmmmmmm#######
+######mmmmmmmmmmmmmmmmmm######
+####mmmmmmmmmmmmmmmmmmmmmm####
+##mmmmmmmmmmmm###mmmmmcmmmmm##
+###mmmmmmmmmm#####mmmmmmmmmmm#
+###mm###mmmmmm###mmmmmmmmmmmm#
+mmmm#####mmmmmmmmmrrmrrrrmmmm#
+mmmmm###mmmmmmmmmrmmmmmmmrmmm#
+###mmmmmmmmm###mmrmmmnmmmrmmm#
+###mmmmmmmm#####mrmmmmmmmrmmm#
+##mmmmmmmmmm###mmmrrmmmrrrmm##
+###mmmmmSmmmmmmmrmmmmmmmmm####
+####mmmmmmmmmmmmmmmmmmmm######
+#######mmmmmmmmmmlmmmmm#######
+#########mmmmmmmmmmmm#########
+##########mmmmmmmmmm##########
+##############################

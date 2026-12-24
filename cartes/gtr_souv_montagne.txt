@@ -1,0 +1,42 @@
+# Chapitre 5 — Un morceau de montagne : 53. Un morceau de montagne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Un morceau de montagne ; 14 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — Un morceau de montagne
+theme lampes
+teinte 91 100 97
+ambiance poussiere
+au_chargement gt_souv_montagne_ev
+entree souv_ecole 14 18 haut
+sortie 13 19 gtr_souv_ecole souv_montagne
+sortie 14 19 gtr_souv_ecole souv_montagne
+entree souv_village 14 1 bas
+sortie 13 0 gtr_souv_village souv_montagne
+sortie 14 0 gtr_souv_village souv_montagne
+si lampes_gt3 tuile 13 1 m
+si lampes_gt3 tuile 13 2 m
+si lampes_gt3 tuile 14 1 m
+si lampes_gt3 tuile 14 2 m
+lampes gt3 gt_soeurs3_ev
+
+== grille
+#############mm#############
+#############mm#############
+#####mmmmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmommommommummummmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmommummommommummmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummummummummommmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummommummommommmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmmmm#####
+#############mm#############
+#############mm#############

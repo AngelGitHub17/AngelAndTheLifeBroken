@@ -1,0 +1,40 @@
+# Chapitre 5 — Les Pas perdus, neuf heures : 20. Les Pas perdus, neuf heures
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Pas perdus, neuf heures ; 16 ; 21
+# sculptée (outils/sculpter.py) : zigzag ; trois bassins, amphithéâtre
+lieu: Grand Tribunal — Les Pas perdus, neuf heures
+theme tribunal
+teinte 100 100 100
+ambiance poussiere
+au_chargement gt_matin_ev
+entree chambre_1 16 1 bas
+sortie 15 0 gtr_chambre_1 matin_proces
+sortie 16 0 gtr_chambre_1 matin_proces
+entree nuit 16 14 haut
+pnj foule1 P_HOMME 10 9 droite parler gt_foule_1
+pnj foule2 P_ANCIEN 21 9 gauche parler gt_foule_2
+pnj foule3 P_ENFANT 12 15 droite parler gt_foule_3
+
+== grille
+###############mm###############
+#mmmmmmmmmmmm##mm##m###mmmAmmmm#
+#mmmmm###mmmm##mmmmmmW#mmmmmmmm#
+#mlmm#####mmmrmmmmmmmmmmmmmAmmm#
+#mmmmm###mmlmmmmmmmmmmmmmm##mmm#
+#rmmmmm###mmm###mmmmmmmmmmWm####
+#ml##mm#mWmm#####mWm#####mmm####
+#mmmWmmmmmmmm###mmmm############
+#mmmmmmmrmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmrmmmmmrmmmmmmmmmWmmmmmmm#
+#mmmmmmmmmmmlmmmmmmmmmmmmmmmmmm#
+##########mmmmmmmmmmWmmmmmmmmmm#
+##########mWmmWmmmmmmmWmmmmmmmm#
+##########mmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmSmmWmrmmm#
+#mmmmmmmmmmmmmmmmmmmrmmmmmmmrmm#
+#mmmAmAmmmrmmmmmWmmrmaaamaaamrm#
+###############mmmmmamammmamamm#
+#################mmmmmamWmmmmmA#
+#######################mmmW#mmm#
+#######################mmm##mmA#
+################################

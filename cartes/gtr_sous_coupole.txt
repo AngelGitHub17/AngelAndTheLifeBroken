@@ -1,0 +1,36 @@
+# Chapitre 5 — Sous la Coupole : 62. Sous la Coupole
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Sous la Coupole ; 13 ; 17
+# sculptée (outils/sculpter.py) : plaine ; ruines, trois bassins
+lieu: Grand Tribunal — Sous la Coupole
+theme tribunal
+teinte 90 90 100
+ambiance poussiere
+au_chargement gt_sous_coupole_ev
+entree montee 13 16 haut
+sortie 12 17 gtr_montee sous_coupole
+sortie 13 17 gtr_montee sous_coupole
+entree coupole 13 1 bas
+sortie 12 0 gtr_coupole sous_coupole
+sortie 13 0 gtr_coupole sous_coupole
+panneau 16 7 gt_crepes
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~,ff.,,,,~~,::,,,,a,a.,~~
+~~,,f,,,,,,,,::,.,,.,,,,~~
+~~,,,,~~~,,,,::,..,,,,,,~~
+~~,,,~~~~~,,,::,,,,,,,,r~~
+~~,,,,~~~,,,,::,,,rrr,,,~~
+~~,,.,,,,,,,r::,Z,,,,,,~~~
+~~~,,,,,,,,,r::,,,,,r,,~~~
+~~~,~~~,,S,,r::,n,,,r,,~~~
+~~~~~~~~,,,,r:::,,,,r,,~~~
+~~~,~~~,,,,,,::,,,,,r,,~~~
+~~~,,,,,,,,,r::,,rrr,,f,~~
+~~~,,,,,,,,,,::,,,,,,...,~
+~~~,,,a,,,,,,::,,,,,,,,,,~
+~~~,,,,~~.,,,::,,,A~~~,f.~
+~~~~~~~~~~~~==~~~~~~~~~.f~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

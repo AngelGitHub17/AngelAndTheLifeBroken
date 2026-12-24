@@ -1,0 +1,43 @@
+# Chapitre 5 — L'Escalier : 65. L'Escalier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Escalier ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; étoile, trois bassins
+lieu: Grand Tribunal — L'Escalier
+theme tribunal
+teinte 99 100 100
+ambiance poussiere
+au_chargement gt_descente_ev
+entree chambre_vide 26 9 gauche
+sortie 27 8 gtr_chambre_vide descente
+sortie 27 9 gtr_chambre_vide descente
+entree silence 14 16 haut
+sortie 13 17 gtr_silence descente
+sortie 14 17 gtr_silence descente
+entree parvis_matin 14 1 bas
+sortie 13 0 gtr_parvis_matin descente
+sortie 14 0 gtr_parvis_matin descente
+si gt_piece tuile 13 1 m
+si gt_piece tuile 13 2 m
+si gt_piece tuile 14 1 m
+si gt_piece tuile 14 2 m
+panneau 11 9 gt_marche_posee
+
+== grille
+#############mm#############
+#mmmmmmmmmm######mmmmmmmmmm#
+#mmmmmmmmmmmm#########mmmmm#
+#mAmmrmmm##mmmmmmm###mmmmmm#
+#mmmAmmm###mmmmmmmmmmmmmmmm#
+#mmmmmmmm###mmmmmmmlmmmmlmm#
+#mmmm####mmmmmmm##mmmmmmmmm#
+#mmmm####Ammm###mm##mmmmmmm#
+#mmmm####rmmm###lm#mmnmmmmmm
+#mmmm####AmZm###mmmmmmmmmmmm
+#mmmm####mmmm###mmm####mmm##
+#mmmm####lmm####lml####lm###
+#mmmm####mmm####rmm####mmmm#
+#mmmm####mmm####lmm####mmmm#
+#mmmm####mmm####mmm####mmmm#
+#Ammm####mmmmmmmmmm####mlmm#
+#mmmm####mmmmmm##mm####lmmm#
+#############mm#############

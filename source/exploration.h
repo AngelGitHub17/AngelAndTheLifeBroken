@@ -29,3 +29,4 @@ void exploration_compter_temps(void);
 long exploration_temps_sauvegarde(int *chapitre);   // secondes, -1 si inconnu
 const char *exploration_nom_chapitre(int n);        // « Prologue », « Chapitre 1 »...
 void exploration_preparer(void);         // v0.50 : prépare l'index des événements
+const char *exploration_debut_combat(void);   // v0.61 : la phrase qui ouvre le combat

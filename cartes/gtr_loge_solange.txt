@@ -1,0 +1,30 @@
+# Chapitre 5 — La Loge de Dame Solange : 6. La Loge de Dame Solange
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Loge de Dame Solange ; 11 ; 13
+# sculptée (outils/sculpter.py) : nef ; bosquet
+lieu: Grand Tribunal — La Loge de Dame Solange
+theme tribunal
+teinte 100 100 100
+ambiance poussiere
+au_chargement gt_loge_solange_ev
+entree aile_temoins 20 7 gauche
+sortie 21 6 gtr_aile_temoins loge_solange
+sortie 21 7 gtr_aile_temoins loge_solange
+pnj solange P_HABITANTE 10 6 droite parler gt_solange
+pnj solange_fille P_HABITANTE 12 6 gauche parler gt_solange
+
+== grille
+######################
+######mmmmmmmmmm######
+######mmmmmmmmmm######
+######AmAmmmmmmm######
+######mAmmmmAmmAm}####
+#mmmAmAmmmmmmmmmmmmmm#
+#mmmmAmammmmmmmmmmmmmm
+#mmmAmAmmmmmmmmmmmmmmm
+######mmmAmmmmmmmmmmm#
+######Amamm}mmmmmmmm##
+######mmmmmmmmmm######
+######mmmAmmmmmm######
+######rmmmrmmmmm######
+######################

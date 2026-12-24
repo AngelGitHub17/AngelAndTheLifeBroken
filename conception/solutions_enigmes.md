@@ -553,3 +553,18 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
 - **Le crieur** : d'abord la Salle des urnes (à l'est de la place). Puis phrase 2 (« de sa propre main ») + « Bulletins de vote ».
 - **La dernière règle** (« Il est interdit de sortir ») : répondre « Non. »
 - **La Baronne** : phrase 3 + « Bulletins de vote ».
+
+## Chapitre 5 — Le Grand Tribunal (v0.61)
+- Pesée : le Petit Contradictoire : toucher le 6 (rangée 1, n° 3), le 4 (rangée 2, n° 1)
+- Pesée : le Grand Contradictoire : toucher le 9 (rangée 1, n° 3), le 6 (rangée 2, n° 1)
+- Pesée : l'Escalier contradictoire : toucher le 5 (rangée 1, n° 2), le 7 (rangée 1, n° 3), le 6 (rangée 2, n° 2)
+- Pesée : la Grande Balance renversée : toucher le 5 (rangée 1, n° 4), le 1 (rangée 2, n° 2), le 9 (rangée 2, n° 3)
+- Lampes sœurs : la Salle de lecture : 2-2, 2-3, 3-1, 3-3
+- Lampes sœurs : la Petite Chapelle : 1-2, 2-2, 3-1, 3-2, 3-4
+- Lampes sœurs : un morceau de montagne : 1-1, 1-2, 1-4, 3-1, 3-4, 3-5, 4-4
+- Règle : la Salle de l'Étiquette (pas à droite) : 27 carrefours (sans la règle : 7) : 1 haut, 4 gauche, 1 bas, 1 droite, 2 haut, 1 gauche, 1 bas, 5 droite, 3 haut, 2 gauche, 1 bas, 3 droite, 2 haut
+- Règle : un morceau de Fin-des-Lois (pas tout droit) : 18 carrefours (sans la règle : 6) : 1 gauche, 1 haut, 1 droite, 1 haut, 1 droite, 1 bas, 1 droite, 1 haut, 1 droite, 1 haut, 1 gauche, 1 haut, 1 gauche, 1 bas, 1 gauche, 1 haut, 1 gauche, 1 haut
+- Flamme : le Vestiaire : foyer (11, 15) ; (14, 6) depuis (11, 15) ; (20, 10) depuis (14, 6) ; (24, 5) depuis (14, 6) ; (23, 16) depuis (20, 10)
+- Flamme : la Galerie sans murs : foyer (15, 13) ; (6, 6) depuis (15, 13) ; (4, 12) depuis (6, 6) ; (14, 4) depuis (6, 6) ; (23, 3) depuis (14, 4) ; (21, 11) depuis (23, 3) ; (27, 12) depuis (21, 11)
+- **Audiences** : 1re, phrase 3 + « Compte du soir » ; 2e, phrase 3 + « Parole de l'ombre » ; 3e, phrase 3 + « Cerf-volant » ; 4e, phrase 2 + « Fil du pacte » ; 5e, phrase 2 + « Déclaration de Seth ».
+- **La lampe froide** : après la 4e audience, passer par la loge des avocats, puis le Dépôt, jusqu'au casier sept.

@@ -1,0 +1,37 @@
+# Chapitre 5 — Le Parvis : 1. Le Parvis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Parvis ; 15 ; 19
+# sculptée (outils/sculpter.py) : anneau ; étoile, double cercle
+lieu: Grand Tribunal — Le Parvis
+theme tribunal
+teinte 100 96 100
+ambiance poussiere
+au_chargement gt_arrivee_ev
+entree escalier 15 1 bas
+sortie 14 0 gtr_escalier parvis
+sortie 15 0 gtr_escalier parvis
+entree terres 14 14 haut
+panneau 18 11 gt_plaque
+examiner 10 13 gt_retour_ev
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~...,::::~~,.~~~~~~~~~~
+~~~~~~,,,,,.::,,,,,,,.,~~~~~~~
+~~~~l,,,.l,f::..,,,...,,,~~~~~
+~~~,,.,,.,::::,,.,..f,,,,,~~~~
+~~,,,.,.,,:~~~~,,,,.,,,,,,,~~~
+~~...,n,..:~~~~.f~~~,,,AAAAA~~
+~~,,,.,.,,:~~~,,,~~~~~A,,,,,~~
+~~,,.,,.,,:~,,,,,,~~~~,aaaaa,~
+~~,l.,,,l,:~r.,f.,,,~~,a,,,,,~
+~~,,,,,,,,:~~~,,.,<,~~a,,l,A~~
+~~,,,,,r,,::~~,,,,,,A,,a,,,,~~
+~~~,,,,,,,I:::,,,,,,,A,aaaa~~~
+~~~~r,,,,,,,::::,,,S,AA,,,,~~~
+~~~~~~,,..,,,,,,,.,,,,,AAA~~~~
+~~~~~~~,,f,,,,,,,f.f.,,,~~~~~~
+~~~~~~~~,,,,,,.,,..f~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

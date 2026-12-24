@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Tour des Délais : 22. La Tour des Délais
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Tour des Délais ; 13 ; 17
-# sculptée (outils/sculpter.py) : chapelles ; amphithéâtre, bosquet
+# sculptée (outils/sculpter.py) : ailes ; couronne, bosquet
 lieu: Cité des Balances — La Tour des Délais
 theme balance
 teinte 92 97 100
@@ -23,20 +23,20 @@ rencontre 8 12 cb_papiers
 
 == grille
 ############mm############
-#mmmmmmmmm####mmmmmmmmmmm#
-#mmmmmmmmmmm##mmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmmmm#
-######mmmmmmmmmmmmml######
-######mmmmmmmmmmmmlm######
-####mmm{mmmmmmmmmmmm######
-#mmmm{mmmmmmmvmmmmGmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmmmm#
-#mammmmm{mmmmrmmmmmrmmmmm#
-#mmamAmmmmmmrmmm{mmmrmmmm#
-#mmmamammmrrmaammmaamrrmm#
-#mmmmAmmmmmmamaamaamammmm#
-#mmmAmAmmmmmmmammmammmmmm#
-#mmammmmrmAmmmmmmmmmmmmmm#
-#mAmAm{mmm##mm#mGmmmmmmmm#
-#mmmm###mA##mm##mmmAArmrm#
+#mmmmmm#######mm###mmmmmm#
+#mmmmmm###mm##mm###mmmmmm#
+#mmmmmm###mmmmmm###mmmmmm#
+#mmmmmm###mmmmmm###mmmmmm#
+#mmmmmmmm####mmm###lAmmmm#
+#mmmmmm{mmmmmmmmmmmmmAmmm#
+#mmmm{mmmmmAmvmmmmGmmmmml#
+#mmmmmmmmmmAmmmGmmmmmmmmA#
+#Ammrmmm{mmAmmmmmmmAmmmmm#
+#mmmmrmmmmmAmmmm{mmAmamAm#
+#mmrmmmmmmmmAAmmmmAmmmamm#
+#mmmmmmmmmmmmmA####mmmmAm#
+#mmrmmmmmmmmmmm####mmmAmm#
+#mmmmmmmmmmmmmm####Amammm#
+#mmmmm{mmm##mm#####mAmAmm#
+#mmmm#######mm#####mmmmmm#
 ############mm############

@@ -1,0 +1,35 @@
+# Chapitre 5 — La Coupole : 63. La Coupole
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Coupole ; 15 ; 19
+# sculptée (outils/sculpter.py) : croissant ; jardin, damier
+lieu: Grand Tribunal — La Coupole
+theme tribunal
+teinte 99 100 91
+ambiance poussiere
+au_chargement gt_coupole_ev
+entree sous_coupole 15 18 haut
+sortie 14 19 gtr_sous_coupole coupole
+sortie 15 19 gtr_sous_coupole coupole
+si_pas gt_fini rencontre 15 8 gt_devoreur gt_apres_devoreur
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~,,,,,,,,,,,,,,,~~~~~~~~
+~~~~~~,,,,,,,.,,,,,,,,,~~~~~~~
+~~~~~A,,,,f.,,,,,,,,,,,a,,~~~~
+~~~~~~~~~,,,..,,,,,,,,,,,,,~~~
+~~~~~~~~~~~~,,,,,,afa,,,afa,~~
+~~~~~~~~~~~~~~,,,,faf,,,faf,~~
+~~~~~~~~~~~~~~,,,,,,,,,,,,,,~~
+~~~~~~~~~~~~~~,,,,,,,,n,,,,,~~
+~~~~~~~~~~~~~~,,,,,,,,,,,,,,~~
+~~~~~~~~~~~~~~~,,,faf,,,faf,~~
+~~~~~~~~~~~~~~~,::afa,,,afa,~~
+~~~~~~~~~~~~~~~m,:,,,,,,,,,,~~
+~~~,,.~~~~~,,,m,m:m,m,m,,,a~~~
+~~~~~,,,,,,,,,,m,:,m,m,,,~~~~~
+~~~~~~~,.,,,,,m,m:m,m,m,~~~~~~
+~~~~~~~~..,,,,,,,:,m,m,,~~~~~~
+~~~~~~~~~~~,,,,,,:m,m,m~~~~~~~
+~~~~~~~~~~~~~,,:::~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

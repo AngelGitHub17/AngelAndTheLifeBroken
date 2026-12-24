@@ -1,0 +1,53 @@
+# Chapitre 5 — La Grande Chambre : 21. La Grande Chambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Grande Chambre ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Grande Chambre
+theme tribunal
+teinte 98 97 100
+ambiance poussiere
+au_chargement gt_entree_ev
+entree matin_proces 15 18 haut
+sortie 14 19 gtr_matin_proces chambre_1
+sortie 15 19 gtr_matin_proces chambre_1
+entree couloir_robes 25 1 bas
+sortie 24 0 gtr_couloir_robes chambre_1
+sortie 25 0 gtr_couloir_robes chambre_1
+si gt_a1 tuile 24 1 m
+si gt_a1 tuile 25 1 m
+pnj balancine P_ANCIENNE 15 4 bas parler gt_reprise
+pnj nox P_NOX 5 9 droite parler gt_silence_nox
+pnj jj_zoe P_HABITANT 24 6 gauche parler gt_jure_muet
+pnj jj_taillefer P_HABITANT 24 7 gauche parler gt_jure_muet
+pnj jj_peutetre P_HABITANT 24 8 gauche parler gt_jure_muet
+pnj jj_crieur P_HABITANT 24 9 gauche parler gt_jure_muet
+pnj jj_sanprix P_HABITANT 24 10 gauche parler gt_jure_muet
+pnj jj_barnabe P_HABITANT 24 11 gauche parler gt_jure_muet
+pnj public0 P_HABITANTE 9 14 haut parler gt_public
+pnj public1 P_HABITANTE 19 14 haut parler gt_public
+pnj theodule_c P_HABITANTE 12 11 haut parler gt_public
+pnj solange_c P_HABITANTE 18 11 haut parler gt_public
+examiner 14 8 gt_aud1_ev
+examiner 15 8 gt_aud1_ev
+
+== grille
+########################,,####
+##############################
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mGmmmGmmmmmmmmmmmmmmGmmmGm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##lmmmmmmmmm}}}}}}mmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mm}mWmmmmmmmZZmmmmmmmWmWmm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmS##
+##mmmmmmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##lmWmWmWmWmmm::mmWmWmWmWmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmWmWmWmWmmm::mmWmWmWmWmmm##
+##lmmmmmmmmmmm::mmmmmmmmmmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##############mm##############
+##############,,##############

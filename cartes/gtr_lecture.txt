@@ -1,0 +1,34 @@
+# Chapitre 5 — La Salle de lecture : 14. La Salle de lecture
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Salle de lecture ; 13 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Salle de lecture
+theme tribunal
+teinte 96 100 95
+ambiance poussiere
+au_chargement gt_archives_soeurs_ev
+entree archives 13 16 haut
+sortie 12 17 gtr_archives lecture
+sortie 13 17 gtr_archives lecture
+lampes gt1 gt_soeurs1_ev
+examiner 13 3 gt_article_ev
+
+== grille
+##########################
+##########################
+#####mmmmmmmmmmmmmmmm#####
+#####rmmmmmmmnmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmommummummmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmommommummmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmummummommmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmm#####
+############mm############
+############mm############

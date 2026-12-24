@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Moyenne Chambre : 18. La Moyenne Chambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Moyenne Chambre ; 14 ; 17
-# sculptée (outils/sculpter.py) : rotonde ; bosquet, alignements
+# sculptée (outils/sculpter.py) : chapelles ; ruines, spirale
 lieu: Cité des Balances — La Moyenne Chambre
 theme balance
 teinte 100 100 94
@@ -14,20 +14,20 @@ examiner 14 7 cb_barre_poids_ev
 
 == grille
 ############################
-############mmmm############
-############mmmm############
-##########mmmmmmmm##########
-#######mmmmmmmGmGmGmG#######
-######mmmmmmmmmmmmmmmm######
-#####mmmmmmmmmmmmmmmmmm#####
-####mmmmmmmmmmZmGmGmGmGm####
-mmmmmmmmmmmmAmmmmmmmmmmmmmm#
-mmmmmmmmmAmmmammmmmmmmmmmmm#
-####mmmmamAmAmAmmmmmmmmm####
-#####mmammmamamammmmmmm#####
-######mmamAmamAmmmmmmm######
-#######mmmmAmmmmmmmmm#######
-##########amammmmm##########
-############mmmm############
-############mmmm############
+#rmmlmmmmmmmmmmmmrmmmmmmmAm#
+#mmmmmmmmmmmmmmlmrmmmmmmmmr#
+#mrmmmmmmlamammmmlmmmmmmmmm#
+######ammmmmmmmmAmmmmm######
+######mmammmmammmmmmmm######
+######mmmammmmmmammmmm######
+###mmmmammmmamZmmmmmmmmmrmm#
+mmmmmmmmmlmmmmmmmmmmmmmmmmm#
+mmmmmmmmmmmmmmrrrrmrrrmmmmm#
+###mmmmmammmmrmmmmmmmmmmmmm#
+##mmmmmmmmmmmrmmmmmmmrmmmmm#
+#rmmmmmmmmmmmrmmmGmmmrmmmmm#
+#mmmmmmAmmmmmrmmmmmmmrmmmmm#
+#mmmmmmmmmmmmmmmmmmmmrmmmmm#
+#AAmmmmmmmmmmrrrmmrrrmmmmmm#
+#ArmmmmmmmmmmmmmmmmmmmAmmmm#
 ############################

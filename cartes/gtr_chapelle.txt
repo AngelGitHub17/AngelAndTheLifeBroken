@@ -1,0 +1,42 @@
+# Chapitre 5 — La Petite Chapelle des lampes : 33. La Petite Chapelle des lampes
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Petite Chapelle des lampes ; 13 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Petite Chapelle des lampes
+theme tribunal
+teinte 100 100 96
+ambiance poussiere
+au_chargement gt_chapelle_ev
+entree chambre_4 13 18 haut
+sortie 12 19 gtr_chambre_4 chapelle
+sortie 13 19 gtr_chambre_4 chapelle
+entree loge_angel 13 1 bas
+sortie 12 0 gtr_loge_angel chapelle
+sortie 13 0 gtr_loge_angel chapelle
+si lampes_gt2 tuile 12 1 m
+si lampes_gt2 tuile 12 2 m
+si lampes_gt2 tuile 13 1 m
+si lampes_gt2 tuile 13 2 m
+lampes gt2 gt_soeurs2_ev
+
+== grille
+############mm############
+############mm############
+#####mmmmmmmmmmmmmmmm#####
+#####rmmmmmmmmmmmmmmr#####
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummommummommmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmommummummummmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmommummommummmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmummummommummmmmm##
+##mmmmmmmmmmmmmmmmmmmmmm##
+#####rmmmmmmmmmmmmmmr#####
+#####mmmmmmmmmmmmmmmm#####
+############mm############
+############mm############

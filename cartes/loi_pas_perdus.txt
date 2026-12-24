@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Salle des Pas perdus : 25. La Salle des Pas perdus
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Salle des Pas perdus ; 15 ; 19
-# sculptée (outils/sculpter.py) : galerie ; quinconce, étoile
+# sculptée (outils/sculpter.py) : rotonde ; cercle de pierres, quinconce
 lieu: Cité des Balances — La Salle des Pas perdus
 theme balance
 teinte 98 95 100
@@ -24,22 +24,22 @@ panneau 11 8 cb_banc
 
 == grille
 ##############mm##############
-#mmmmlmmmmrm######mmmmmmmrmmm#
-#mmmmmmmmmmmmm##m#mmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmmmmmmmmmmmmmmmrmamrmamrmm#
-#mmmmmmm##############mmmmmmm#
-#mmmmmmm##############amrmamm#
-###mmmmm##mmm#########mmmmmmm#
-###mmmmm##mWmmmmmmr###rmamrmm#
-mmmmmmmm##mmmAmmmmmmmmmmmmmmm#
-mmmmmmmm###lmmmmmmmmSmlmmmmlm#
-##mmmmmm###mlmmmmmmmmmmmmmmmm#
-##mmrAmm###Ammmmm#####mmmmmmm#
-#mmmmmmm#######mm#####mmGmmmm#
-#mmmrmrm#######mm#####mmmmmmm#
-#mmmmmmAmmmmmmmmmmmmmmmmmmmmm#
-#mrmmmmmmmmmmmmmmmmmmlmmmmlmm#
-#mmmmmAmrmmmmmmmmmmmmmmmmmmmm#
-#mAlmmmmlrmm##mm##mmmmmmmmmmm#
+##############################
+############mm##m#############
+############mmmmmm############
+#########mmmmmmmmmmmm#########
+#######mmmmmmmmmmmmmmml#######
+######mmmmmmmmmmmmmmmmml######
+#####mmmmmmmmmmmmmmmmmmmm#####
+###mmmmmmmmWmmmmmmmmmmmmmmmmm#
+mmmmmmmmmmmmmrrrrrmmmmmmmmmlm#
+mmmmmmmmmmmmrrmmmrrmSmmmmmmrr#
+##mmmmmmmmmmrmmmmmrmmmAmmmmmm#
+##mmamrmammrmmmGmmmrmmmmm#####
+##mmmmmmmmmmrmmmmmrmmmmm######
+##amrmamrmamrmmmmmrmmmm#######
+#####mmmmmmmmmmmrmmmm#########
+######rmamrmmmmmmm############
+#######mmmmmmmmmmm############
+#########mmm##mm##############
 ##############mm##############

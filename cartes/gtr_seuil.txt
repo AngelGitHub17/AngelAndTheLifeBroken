@@ -1,0 +1,34 @@
+# Chapitre 5 — La Porte sans mur : 59. La Porte sans mur
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Porte sans mur ; 12 ; 15
+# sculptée (outils/sculpter.py) : sablier ; couronne, quinconce
+lieu: Grand Tribunal — La Porte sans mur
+theme tribunal
+teinte 95 100 100
+ambiance poussiere
+au_chargement gt_seuil_ev
+entree pesee_4 12 14 haut
+sortie 11 15 gtr_pesee_4 seuil
+sortie 12 15 gtr_pesee_4 seuil
+entree pretoire 12 1 bas
+sortie 11 0 gtr_pretoire seuil
+sortie 12 0 gtr_pretoire seuil
+panneau 15 8 gt_the_seuil
+
+== grille
+~~~~~~~~~~~,,~~~~~~~~~~~
+~~~~~~~~~~~==,,~~~~~~~~~
+~~,,~~~~~~~,:,.~~~~~~,~~
+~~,,,,~~~~~,:,,~~~a,AA~~
+~~,.~~~,,,~~:,,,,,,~,,~~
+~~,f,W,,Wf~~:,,.WWW~~,~~
+~~~,,,,.,,,,:,,,,,fW,A~~
+~~~W,r,a,r,a:r,,,,f,,A~~
+~~,W,,,,,,,,:,,W,G,,,A~~
+~~,,,a,S,a,r:A,,,,,,,A~~
+~~W,,,,,,,.,:A,,,,,W,A~~
+~~,,,,,a,W,a:,AA,,,,,,~~
+~~,,,W,,,,,,:,,,AAA,,,~~
+~~,,~~~,,~~=:,,,,,~~~,~~
+~~~~~~~~~~~==~~,W,~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

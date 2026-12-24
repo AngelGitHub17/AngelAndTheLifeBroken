@@ -1,0 +1,42 @@
+# Chapitre 5 — Le Prétoire englouti : 60. Le Prétoire englouti
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Prétoire englouti ; 15 ; 19
+# sculptée (outils/sculpter.py) : spirale ; damier, éboulis
+lieu: Grand Tribunal — Le Prétoire englouti
+theme tribunal
+teinte 100 98 100
+ambiance poussiere
+au_chargement gt_pretoire_avant_ev
+entree seuil 15 18 haut
+sortie 14 19 gtr_seuil pretoire
+sortie 15 19 gtr_seuil pretoire
+entree montee 15 1 bas
+sortie 14 0 gtr_montee pretoire
+sortie 15 0 gtr_montee pretoire
+si gt_nox tuile 14 1 =
+si gt_nox tuile 14 2 =
+si gt_nox tuile 15 1 =
+si gt_nox tuile 15 2 =
+si_pas gt_nox rencontre 15 8 gt_nox gt_apres_nox
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~v,~~~~~~~~~
+~~~~~~~~~~~~~~~~,v,,.,v.~~~~~~
+~~~~~~~~,,,,~,::,,,a,,f,~~~~~~
+~~~~~~,,,,,,,,::,,,.,,~f,~~~~~
+~~~~,~,,ffv,~~~~~,,,,,,,v~~~~~
+~~~,a,v,,,,,~~~~~,,.,,,,f~~~~~
+~~~~,,,,v.r,,,,,::v,,,,,v~~~~~
+~~~v,,,v,,,,,v,,::,..,,,v,~~,~
+~~~,,,,,,,,,.,,,::,,v,v.,,~~,~
+~~f,m,m.,,m,v,.,::,v,,,.,~~~,~
+~v,m,m,,v.,,,,,.::vf,,,,,~~a,~
+~,,,,,m,,,v,,,,:::,,,,,ff~~,~~
+~~,v,m,m,,,,,,,::,.rr,,,,,.,~~
+~~f,,,m,m,m,,v,::,,,,,v,vv,~~~
+~~~m,m,m,m,mf,,::v,,,,,,,.~~~~
+~~~~m,m,m,m,,,,::,,,,r.,.,~~~~
+~~~~~~,,,,,,~~,::.,,,,,v~~~~~~
+~~~~~~~~~~~~~~==:vv,aA~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

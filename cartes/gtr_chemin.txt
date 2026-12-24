@@ -1,0 +1,37 @@
+# Chapitre 5 — Le Chemin du retour : 69. Le Chemin du retour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Chemin du retour ; 15 ; 17
+# sculptée (outils/sculpter.py) : gorge ; étang, bassin
+lieu: Grand Tribunal — Le Chemin du retour
+theme tribunal
+teinte 95 91 100
+ambiance poussiere
+au_chargement gt_chemin_ev
+entree banc 15 16 haut
+sortie 14 17 gtr_banc chemin
+sortie 15 17 gtr_banc chemin
+entree maison 15 1 bas
+sortie 14 0 gtr_maison chemin
+sortie 15 0 gtr_maison chemin
+pnj angel_c P_ANGEL_DEMON 18 7 gauche parler gt_chemin_angel
+panneau 11 11 gt_fleurs
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,::~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,::,~~~~~~,,a~~
+~.~~~~~~~~~~~~~,::a~~~~~~~,a,~
+~..~~~~~~~~~~~~,::a,~~~~~~~,,~
+~,,.~~~~~~~~~~~~::,,,~~~~~,,,~
+~,,,,~~~~~~~~~~~::,,,,~~~,,,,~
+~~,,,,~~~~~~~~~~::,,a~~~~~~~~~
+~~~,,~~~~~~~~~,,::,,,f,~~~~~~~
+~~~~~~~~~~,,,,,:::::,S,~~~~~~~
+~~~~~~~~~~,a,..::,~~,,,~~~~~~~
+~~~~~~~~~,,,,,,::~~~~~~~~~~~~~
+~~~~~~~~,,,,,,,::~~~~~~~~~~~~~
+~~~~~~~~~,,,.,,::~~~~~~~~~~~~~
+~~~~~~~~~~~,,,,::~~~~~~~~~~~~~
+~~~~~~~~~~~~,,==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

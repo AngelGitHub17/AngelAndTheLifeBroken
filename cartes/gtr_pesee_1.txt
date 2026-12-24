@@ -1,0 +1,43 @@
+# Chapitre 5 — Le Petit Contradictoire : 15. Le Petit Contradictoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Petit Contradictoire ; 12 ; 15
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — Le Petit Contradictoire
+theme pesee
+teinte 100 100 100
+ambiance poussiere
+au_chargement gt_pesee_1_ev
+entree pas_perdus 12 14 haut
+sortie 11 15 gtr_pas_perdus pesee_1
+sortie 12 15 gtr_pas_perdus pesee_1
+entree portraits 12 1 bas
+sortie 11 0 gtr_portraits pesee_1
+sortie 12 0 gtr_portraits pesee_1
+si pesee_gt1 tuile 11 1 m
+si pesee_gt1 tuile 11 2 m
+si pesee_gt1 tuile 12 1 m
+si pesee_gt1 tuile 12 2 m
+pesee gt1 gt_pesee1_ev
+poids 7 6 2
+poids 11 6 5
+poids 15 6 6
+poids 9 10 4
+poids 13 10 9
+
+== grille
+###########mm###########
+###########mm###########
+##mlmmmmmmmmmmmmmmmmlm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##ammmmmmmmmmmmmmmmmma##
+##mmmmm_mmm_mmm$mmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmmmmmm_mmm$mmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmm##
+##mlmmmmmmmmmmmmmmmmlm##
+###########mm###########
+###########mm###########

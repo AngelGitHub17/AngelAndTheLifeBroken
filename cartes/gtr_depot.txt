@@ -1,0 +1,39 @@
+# Chapitre 5 — Le Dépôt : 35. Le Dépôt
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Dépôt ; 15 ; 19
+# sculptée (outils/sculpter.py) : escalier ; ruines, cercle de pierres
+lieu: Grand Tribunal — Le Dépôt
+theme tribunal
+teinte 91 100 100
+ambiance poussiere
+au_chargement gt_depot_ev
+entree loge_angel 15 18 haut
+sortie 14 19 gtr_loge_angel depot
+sortie 15 19 gtr_loge_angel depot
+entree allees 15 1 bas
+sortie 14 0 gtr_allees depot
+sortie 15 0 gtr_allees depot
+panneau 9 9 gt_parapluies
+rencontre 20 12 gt_dossiers
+
+== grille
+##############mm##############
+##############mm#m####mmmmmmm#
+##############mmmmm###rrrrmmm#
+##############mmmmmmrrmmmrrmm#
+###############mmmmmrmmmmmrmm#
+###############Ammmrmmmnmmmrm#
+#############mmmmmmmmmmmmm####
+#############mmmmmmmSmmmmm####
+########mmm##mmmmmmmmmmmmm####
+########mrmmmmmmmmmmAr########
+########mmmmmmmmmmmmmm########
+####mmmmmrrmrrrrmmmmmm########
+####mmmmmmmmmmmrm##mmm########
+####mmmmmrmmnmmrm##mmm########
+#mmmmmmmmrmmmmmmm#############
+#mmmmmmmmrrrmmrrm#############
+#mmmmmmmmmmmmmmmm#############
+#mmmmmmmmmmm##mmmm############
+#mmmmmmm######mm#m############
+##############mm##############

@@ -1,0 +1,51 @@
+# Chapitre 5 — La Salle des Pas perdus : 4. La Salle des Pas perdus
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Salle des Pas perdus ; 16 ; 21
+# sculptée (outils/sculpter.py) : octogone ; cercle de pierres, spirale
+lieu: Grand Tribunal — La Salle des Pas perdus
+theme tribunal
+teinte 100 93 98
+ambiance poussiere
+au_chargement gt_pas_perdus_ev
+entree aile_temoins 1 11 droite
+sortie 0 10 gtr_aile_temoins pas_perdus
+sortie 0 11 gtr_aile_temoins pas_perdus
+entree greffe 30 11 gauche
+sortie 31 10 gtr_greffe pas_perdus
+sortie 31 11 gtr_greffe pas_perdus
+entree escalier 16 20 haut
+sortie 15 21 gtr_escalier pas_perdus
+sortie 16 21 gtr_escalier pas_perdus
+entree pesee_1 16 1 bas
+sortie 15 0 gtr_pesee_1 pas_perdus
+sortie 16 0 gtr_pesee_1 pas_perdus
+si gt_depose tuile 15 1 m
+si gt_depose tuile 15 2 m
+si gt_depose tuile 16 1 m
+si gt_depose tuile 16 2 m
+pnj talon P_HOMME 18 9 gauche parler gt_talon
+panneau 11 12 gt_pas
+
+== grille
+###############mm###############
+###########mmmm#####m###########
+#########mmmmmm##mW#mmm#########
+########mmmamWmmmmmmmrmA########
+######mmmmmmmmmmmmmlmmmmmm######
+#####mmmmmmmmlamammmmmmAAmm#####
+###mmmmmmmammmmmmmmmmmmrmlm#####
+##mm#mmmmmmmammWmammWmmmmmmWmm##
+###mmWmmWmmmmammmmmmWmmmmmmmWmm#
+###mmmmmmmmammmmammmmmmmrmmmmmm#
+mmmmmmmmmmmmmWmmmmmmmmmmmmmmmmmm
+mmmmmmmrmmmmmmmmmmmmmmmmmmAmmmmm
+###mmmmrmWmmmmmmmammmmmmWmmmmmm#
+###mmWmmmmmmmmmmmmmmmmmmmmmmmmm#
+##mm#mWmmGmmmrmmmmmmSmWmmmmmmm##
+###lmmmmmmmmrmmmmWmmmmmmmmmmm###
+###mrmrrmmmrrmmmmmmmmmmmmmmm####
+###mmmmrrrrrmmmmmmmmmmmmmmWm####
+###mmrmmmmmmmmmmmmmmmWmWm#######
+###mmAmmmmmmmmmmm##m############
+###mmm#WmWmmmm#mm##mm###########
+###############mm###############

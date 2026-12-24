@@ -1,0 +1,39 @@
+# Chapitre 5 — Devant la porte : 41. Devant la porte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Devant la porte ; 12 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; alignements, portique
+lieu: Grand Tribunal — Devant la porte
+theme tribunal
+teinte 91 100 100
+ambiance poussiere
+au_chargement gt_delib_ev
+entree chambre_5 12 14 haut
+sortie 11 15 gtr_chambre_5 deliberation
+sortie 12 15 gtr_chambre_5 deliberation
+entree verdict 12 1 bas
+sortie 11 0 gtr_verdict deliberation
+sortie 12 0 gtr_verdict deliberation
+si gt_delib tuile 11 1 m
+si gt_delib tuile 11 2 m
+si gt_delib tuile 12 1 m
+si gt_delib tuile 12 2 m
+examiner 12 5 gt_delib_porte_ev
+panneau 16 7 gt_delib_horloge
+
+== grille
+###########mm###########
+#mmmmmmmm######mmmmmmmm#
+#mmmmmmmm######mmmm#mmm#
+#mmmmmlmm##mmmmmmmWmmmm#
+####mm###mmmmmmmmmmmmmm#
+###mWm####mmImlmmmlmm###
+#mmmmmmmmmmmmmmmmmmmmW##
+#mmGmGmGmGmrmmmmGmmmmm##
+#mmmmm######mmWmmmGmmm##
+#mmmmm######mmmmmmmmWm##
+#mmGmGmGmGmmmmmmmmmmm#m#
+#mmmmmmmmmmmmmmWmmlmmmm#
+#mmmmmmmmmmmmmmmm#######
+#mmmmm###mmmmmmm########
+#mmmmm#####mmmm#########
+###########mm###########

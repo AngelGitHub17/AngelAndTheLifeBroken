@@ -1,0 +1,35 @@
+# Chapitre 5 — Un banc, dans une cour : 68. Un banc, dans une cour
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Un banc, dans une cour ; 14 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; éboulis, portique
+lieu: Grand Tribunal — Un banc, dans une cour
+theme jadis
+teinte 91 96 100
+ambiance poussiere
+au_chargement gt_banc_ev
+entree chemin 14 1 bas
+sortie 13 0 gtr_chemin banc
+sortie 14 0 gtr_chemin banc
+entree tribunal 13 12 haut
+panneau 14 8 gt_banc_deja
+panneau 18 8 gt_plaque_come
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,..,,,,~~~~==~~~~~~~~~,,,~
+~,f,,,,,r,~~~,::,~~~~~,,,,,~
+~,,,,,r,,,,,~~::~~~~,,,,,,~~
+~,,,,,,,,.r,,,::~~~r,,,,~~~~
+~~,,,,,,,,,r,,::,,,,,,,~~~~~
+~~~~,,,,,,,,,.::l,,,l~~~~~~~
+~~~~~~,,,,,,,:::,,,,~~~~~~~~
+~~~~~~~,,a.,r:},,,<,~~~~~~~~
+~~~~~~~~r,r,,::,r,,,n~~~~~~~
+~~~~~~~~,,a,,::,r.,,,,~~~~~~
+~~~~~~~,,,,,,::,,,,,,,,~~~~~
+~~~~~,A,aa,,,::,l,r,l,A.A~~~
+~~~~..,,a~~~,,,,,,,,,,,,,,a~
+~~,,,.,,~~~~~~~~a,,,,,,,,,a~
+~,,.,.~~~~~~~~~~~~,,,,,,,,,~
+~,,,~~~~~~~~~~~~~~~,,,,,,a,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

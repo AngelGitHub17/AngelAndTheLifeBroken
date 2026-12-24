@@ -1,0 +1,37 @@
+# Chapitre 5 — Un morceau de bord de mer : 50. Un morceau de bord de mer
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Un morceau de bord de mer ; 14 ; 17
+# sculptée (outils/sculpter.py) : etoile ; cercle de pierres, lampions
+lieu: Grand Tribunal — Un morceau de bord de mer
+theme midi
+teinte 93 94 100
+ambiance poussiere
+au_chargement gt_souv_soir_ev
+entree souv_prison 14 16 haut
+sortie 13 17 gtr_souv_prison souv_soir
+sortie 14 17 gtr_souv_prison souv_soir
+entree souv_songe 14 1 bas
+sortie 13 0 gtr_souv_songe souv_soir
+sortie 14 0 gtr_souv_songe souv_soir
+pnj helio_n P_HOMME 11 8 droite parler gt_helio_noir
+rencontre 20 6 gt_remous
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,,:~~~~~~~~~~~~~
+~~~~~~,,,aa,,,:~~~~~~~~~~~~~
+~~~~~~r,a,,,,,:~~~~,,,,~~~~~
+~~~~~~,,,,,l,,:~~l,,,,,.~~~~
+~~~~~~~,A,,,,,:::,,,,,,,~~~~
+~~~~~~~~,a,,,,,,:,,,,,a~~~~~
+~~~~~~~~~,,,,,l,:l,,,~~~~~~~
+~~~~~~~rrr,,,,,,:,,,,~~~~~~~
+~~~~~rr,,,rr,,,,::,S,~~~~~~~
+~~~~,r,,,,,r,,l,:l,,,~~~~~~~
+~~~~r,,,G,,,r,,,:,,,,,~~~~~~
+~~~~,r,,,~~r,,,,:,,,,,~~~~~~
+~~~~~~~~~~~r,,,::,,,,~~~~~~~
+~~~~~~~~~~~,,,::,~~~~~~~~~~~
+~~~~~~~~~~~~,==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,33 @@
+# Chapitre 5 — Le Vestiaire : 3. Le Vestiaire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Vestiaire ; 12 ; 15
+# sculptée (outils/sculpter.py) : octogone ; spirale
+lieu: Grand Tribunal — Le Vestiaire
+theme tribunal
+teinte 100 100 92
+ambiance poussiere
+au_chargement gt_vestiaire_ev
+entree escalier 1 8 droite
+sortie 0 7 gtr_escalier vestiaire
+sortie 0 8 gtr_escalier vestiaire
+examiner 13 5 gt_robe_ev
+coffre gt_c_vestiaire 17 10 gt_coffre Sandwich de la Buvette
+rencontre 7 10 gt_robes
+
+== grille
+########################
+########mmmmmmmm########
+#######mmmmmmmmmm#######
+#####mmmmammmammmmm#####
+###mmmmmmmmmmmmmm##mm###
+###mmmmmmmmmmGmWmWmmm###
+###mmmWmamWmmmmmmmmmmWm#
+mmmmmmmmmmmmmmmammmmmmm#
+mmmmmmmlmmmammmmmmammmm#
+####mmmmmammmmammmmmmmm#
+####Wmmmmmmlmmmmmcmmmm##
+####mmmmmmmmmmmmmmmmm###
+#####mmmmmammmmammm#####
+#######mmmmmmmmmm#######
+########mmmmmmmA########
+########################

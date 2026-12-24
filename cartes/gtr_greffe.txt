@@ -1,0 +1,41 @@
+# Chapitre 5 — Le Greffe : 9. Le Greffe
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Greffe ; 13 ; 17
+# sculptée (outils/sculpter.py) : losange ; bosquet, spirale
+lieu: Grand Tribunal — Le Greffe
+theme tribunal
+teinte 93 91 100
+ambiance poussiere
+au_chargement gt_greffe_ev
+entree pas_perdus 1 9 droite
+sortie 0 8 gtr_pas_perdus greffe
+sortie 0 9 gtr_pas_perdus greffe
+entree buvette 13 1 bas
+sortie 12 0 gtr_buvette greffe
+sortie 13 0 gtr_buvette greffe
+entree archives 24 9 gauche
+sortie 25 8 gtr_archives greffe
+sortie 25 9 gtr_archives greffe
+pnj paraphe P_ANCIEN 13 7 bas evenement gt_paraphe_ev
+panneau 17 9 gt_livre
+rencontre 8 12 gt_dossiers
+
+== grille
+############mm############
+#mmmmmmmmm##mm##mmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#Ammammmammmmmmmmm####mmm#
+#rmmm##mmmmmlmmmmm####mmm#
+#mmmm##amammmmmmmmm###mmm#
+###ammmmmmmmmmmmmmmmrmm###
+###mmammmmammmmmmmmmmmm###
+mmmmmmammmmmmmmmmmmmmlmmmm
+mmmmammmmammmmmam}mAmmmmmm
+##mmmmlmmmmmAmammmmmmmmmm#
+##mmmmmmmmmAmAmmmammmmmmm#
+#mmmmammmmammmmmAmm###mmm#
+#mmm###mmmmAmammma####mmm#
+#mmm#####mmmAmmmAm####mmm#
+#mmmmmmmmmmmmamammmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+##########################

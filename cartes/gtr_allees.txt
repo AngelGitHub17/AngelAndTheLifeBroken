@@ -1,0 +1,44 @@
+# Chapitre 5 — Les Allées : 36. Les Allées
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Allées ; 15 ; 19
+# sculptée (outils/sculpter.py) : galerie ; bosquet, quinconce
+lieu: Grand Tribunal — Les Allées
+theme tribunal
+teinte 91 100 93
+ambiance poussiere
+au_chargement gt_allees_ev
+entree depot 15 18 haut
+sortie 14 19 gtr_depot allees
+sortie 15 19 gtr_depot allees
+entree procedure 15 1 bas
+sortie 14 0 gtr_procedure allees
+sortie 15 0 gtr_procedure allees
+si provoc_gtpv tuile 14 1 m
+si provoc_gtpv tuile 14 2 m
+si provoc_gtpv tuile 15 1 m
+si provoc_gtpv tuile 15 2 m
+provoc gtpv 15 7 gt_gtpv_ev gt_gtpv_fini
+rencontre 8 12 gt_mix
+coffre gt_c_allees 23 13 gt_coffre Sandwich de la Buvette
+
+== grille
+##############mm##############
+#mlmmmmlmmmm######mmmmmmmmmmm#
+#mmmmmmlrmmm######mmmmmmmmmmm#
+#Ammmmmmmmmmmmmmmmmmmmmmmmmmm#
+#AmmmmAmmmmmmmmmmmmmmmmmmmmmm#
+#mmamAmA##############mmmmmmA#
+#mAmAmmm######mmm#####mmmmmml#
+#mmamamm######mrm#####mmmmmmm#
+#mAmmmmm###Ammmmmmm###mmmmmmm#
+#mmmmAmm###mmmmmmmm###mmmmmmm#
+#mmmamam###mmmmmmmm###mmmmmmm#
+#mmmmmmmmm#mmmmmmmm###mmmmmmm#
+#mmmmmmmmm#####mm#####mmmmmmm#
+#mmmmmmmmm#####mm#####mcmamrm#
+#mmmmmmmmm#####mm#####mmmmmmm#
+#mmmmmmmmmmmmmmmmlmamrmamrmam#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmrmamrmamrm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+##############mm##############

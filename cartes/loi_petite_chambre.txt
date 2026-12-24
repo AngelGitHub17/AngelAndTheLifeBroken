@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Petite Chambre : 10. La Petite Chambre
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Petite Chambre ; 13 ; 17
-# sculptée (outils/sculpter.py) : losange ; trois bassins, couronne
+# sculptée (outils/sculpter.py) : ailes ; étoile, trois bassins
 lieu: Cité des Balances — La Petite Chambre
 theme balance
 teinte 100 100 95
@@ -15,20 +15,20 @@ examiner 13 7 cb_barre_tarte_ev
 
 == grille
 ##########################
-#mmmmmmmmmmmmmAmmrmmmmmmm#
-#mmmAAmmmAAmmmmmmrmmmmmmm#
-#mmA#####mmmmmmmmm####mmm#
-#mmA####mmmmmmmmmm####mmm#
-#mmA###GmmmmmAmmmmm###mmm#
-##mAmmmmmmmmmmmmmm###mmmm#
-##mmmmmmmmmmmZmmmm####mmm#
-mmmmAAmmm###mmmmmm###mmmm#
-mmmmmmAm#####mmmmmmmmmmmm#
-###mmmmmm###mmmmmmmmmmmmm#
-###mmmmmmmmmmmmm###mmmmmm#
-#mmm###mmmmmmmm#######mmm#
-#mmm####mmmmmmmm######mmm#
-#mmm#####mmlmAmmmm####mmm#
-#mmmmmmmmmmmmmmmmmmmmmmmm#
-#mmmrmmmmmmmmmmmmmmmmmmmm#
+#mmmmmm############mmAmAm#
+#mmmmmm############mmmmmm#
+#mmmmmm############mmmmmm#
+#mmmmmm############mmmmmm#
+#mmmmmm############mmmmmm#
+##mmmm###mmmmmmmmmmmmmmmm#
+##mmm#####mmmZmmmmmmmmmmm#
+mmmmmm###mmmmmmmmmmmlmmmm#
+mmmmmmmmmmmmmlmmmmmmmmmmm#
+###mmmmmmmmmmmmmmmmmmmmmm#
+###m###mmmmmlmmmmGmmmmlmm#
+#mm################mmmmmm#
+#mmm###############mmmmmm#
+#rmmmmm############lmmmmm#
+#mmmmmm############mmmmmm#
+#mrmmmm############mmAmmm#
 ##########################

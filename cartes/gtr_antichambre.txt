@@ -1,0 +1,37 @@
+# Chapitre 5 — L'Antichambre : 27. L'Antichambre
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Antichambre ; 11 ; 13
+# sculptée (outils/sculpter.py) : losange ; double cercle
+lieu: Grand Tribunal — L'Antichambre
+theme tribunal
+teinte 100 100 95
+ambiance poussiere
+au_chargement gt_antichambre_ev
+entree coulisses 11 12 haut
+sortie 10 13 gtr_coulisses antichambre
+sortie 11 13 gtr_coulisses antichambre
+entree chambre_3 11 1 bas
+sortie 10 0 gtr_chambre_3 antichambre
+sortie 11 0 gtr_chambre_3 antichambre
+si vu_gt_antichambre tuile 10 1 m
+si vu_gt_antichambre tuile 10 2 m
+si vu_gt_antichambre tuile 11 1 m
+si vu_gt_antichambre tuile 11 2 m
+si_pas gt_a3 pnj chaos_a P_CHAOS 10 6 bas parler gt_banquette
+panneau 12 5 gt_banquette
+
+== grille
+##########mm##########
+#mmmmlmm######mmmmmAm#
+#mmmmmmm#########lmrm#
+#mm###mmmmmm##mWm##mm#
+#mm###mmmmmmmmmmm##mm#
+#mmmmAAAAmmmWmmmmmmmm#
+#mmAAmmmmmmmmmmmmmmml#
+#mmAmaaaammmmmmrmWmmm#
+#mAmmammmmmmAmmmmmmmm#
+#mA###mlmmmmAmmm###ml#
+#mA###mmmmmmmmWm###mm#
+#mmAmaaammmmmmm#mmmml#
+#mmmmmmmmmmmmmlArAmmm#
+##########mm##########

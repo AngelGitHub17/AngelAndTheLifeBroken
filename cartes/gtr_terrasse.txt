@@ -1,0 +1,37 @@
+# Chapitre 5 — La Terrasse : 18. La Terrasse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Terrasse ; 14 ; 17
+# sculptée (outils/sculpter.py) : anneau ; étang, jardin
+lieu: Grand Tribunal — La Terrasse
+theme tribunal
+teinte 100 95 100
+ambiance poussiere
+au_chargement gt_terrasse_ev
+entree pesee_2 14 16 haut
+sortie 13 17 gtr_pesee_2 terrasse
+sortie 14 17 gtr_pesee_2 terrasse
+entree nuit 14 1 bas
+sortie 13 0 gtr_nuit terrasse
+sortie 14 0 gtr_nuit terrasse
+si_pas gt_freres pnj karia_t P_KARIA 14 7 haut evenement gt_freres_ev
+pnj elior_t P_ELIOR 18 10 gauche parler gt_elior
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~=:,,~~~~~~~~~~~
+~~~~~~~~A,,~,::,,,,,~~~~~~~~
+~~~~~,r,,,r,,:,,,,,.,~~~~~~~
+~~~,,,~~~~,,,:a,a,,,,W~,~~~~
+~~~,a,~W.,W,,:ar,a,,,,,,f~~~
+~~,.,,,.,,f,,:,,~~~a,,,,.,~~
+~~.,f,,,aaa,,:,,~~~,,W,,,,~~
+~~,f,,aa,,,aa:,,~~~a,,,afa~~
+~~,,,a,,~~~,,:::~,,,,,,faf~~
+~~,,aa,~~~~~,:~~~,,,,,,,,,~~
+~~~,a,~~~~~~~:~~~,,,,n,,,,~~
+~~~~aa,~~~~~,:~~~,,,,,,,,~~~
+~~~~~a,,~~~,,:,,,faf,,,f~~~~
+~~~~~~a,,,,,,::,,afa,,,~~~~~
+~~~~~~~,.,,~~==,,,,,,,,~~~~~
+~~~~~~~~~~~~~==~~,A,WW~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

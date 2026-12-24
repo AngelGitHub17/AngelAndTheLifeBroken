@@ -1,0 +1,33 @@
+# Chapitre 5 — La Loge des gardiens : 7. La Loge des gardiens
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Loge des gardiens ; 12 ; 15
+# sculptée (outils/sculpter.py) : peigne ; alignements, bassin
+lieu: Grand Tribunal — La Loge des gardiens
+theme tribunal
+teinte 100 97 100
+ambiance poussiere
+au_chargement gt_loge_prison_ev
+entree aile_temoins 12 14 haut
+sortie 11 15 gtr_aile_temoins loge_prison
+sortie 12 15 gtr_aile_temoins loge_prison
+pnj theodule P_HOMME 9 7 droite parler gt_theodule
+pnj ferrane P_HABITANTE 14 6 bas parler gt_ferrane
+pnj clavette P_HOMME 8 10 haut parler gt_theodule
+
+== grille
+########################
+#mmmm###mmm###mmm###mlm#
+#m######mmm###mmm###Amm#
+#m######mmm###mmm###mmm#
+#m#####mmmm###mmm###mmm#
+#m#####m}mm##mmmm###mmm#
+#m###mmmmmm##mmmm###mmm#
+#mmmmm}mmmm##mmmm###mmm#
+#mmmmmmmmmm###GmG###mmm#
+#mmmmm}mmmm###mmm###mmm#
+#mmmmm}mmmm###mmm###mmm#
+#mmmmmmmmmGmGmGmGmGmmAm#
+#mmm#}mmmmmmmmmmmmmmrrm#
+#mmm###mlmmmmmmmmmmmmAr#
+#mmmmmmmmmmmmmmmmmmmmmm#
+###########mm###########

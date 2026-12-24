@@ -1,0 +1,43 @@
+# Chapitre 5 — L'Aile des témoins : 5. L'Aile des témoins
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Aile des témoins ; 14 ; 17
+# sculptée (outils/sculpter.py) : ailes ; bassin, lampions
+lieu: Grand Tribunal — L'Aile des témoins
+theme tribunal
+teinte 98 97 100
+ambiance poussiere
+au_chargement gt_aile_ev
+entree pas_perdus 26 9 gauche
+sortie 27 8 gtr_pas_perdus aile_temoins
+sortie 27 9 gtr_pas_perdus aile_temoins
+entree loge_solange 1 9 droite
+sortie 0 8 gtr_loge_solange aile_temoins
+sortie 0 9 gtr_loge_solange aile_temoins
+entree loge_prison 14 1 bas
+sortie 13 0 gtr_loge_prison aile_temoins
+sortie 14 0 gtr_loge_prison aile_temoins
+entree loge_ombres 14 16 haut
+sortie 13 17 gtr_loge_ombres aile_temoins
+sortie 14 17 gtr_loge_ombres aile_temoins
+panneau 16 7 gt_registre_temoins
+rencontre 8 12 gt_maillets
+
+== grille
+#############mm#############
+#mmmmmm######mm######mmmmmm#
+#mmmmmm######mm######mmmmmm#
+#mmmmmm######mmm#####mmmmmm#
+#mmmmmm######mrl#####mmmmmm#
+#mmmmmm######mmm#####mmmmmm#
+#mmmmmmmmm###mmmmmmmmmmmmmm#
+#mmmmmmmm#####mm<mmmlmmlmmm#
+mmmmmmmm#######mmmmmmmmmmmmm
+mmmmmmmmm#####mmmmmmmmmmmmmm
+###mmmmmmm###mmmmlmmlmmlm###
+###mmmmmmmmmmmrmmmmmmmmmm###
+#mmmlmmmmm######mm###mmmmmm#
+#mmmmmmmmm######ml###mmlmmm#
+#mmmmmm#########mm###mmmmml#
+#mmmmmm####mmmmmmm###mmmmml#
+#mmmmmm####mmmmmm####mAAmmm#
+#############mm#############

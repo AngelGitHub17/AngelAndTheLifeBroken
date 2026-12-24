@@ -1,0 +1,41 @@
+# Chapitre 5 — La Bibliothèque des lois : 31. La Bibliothèque des lois
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Bibliothèque des lois ; 15 ; 19
+# sculptée (outils/sculpter.py) : colonnade ; alignements, amphithéâtre
+lieu: Grand Tribunal — La Bibliothèque des lois
+theme tribunal
+teinte 100 90 91
+ambiance poussiere
+au_chargement gt_biblio_ev
+entree etiquette 15 18 haut
+sortie 14 19 gtr_etiquette biblio
+sortie 15 19 gtr_etiquette biblio
+entree chambre_4 15 1 bas
+sortie 14 0 gtr_chambre_4 biblio
+sortie 15 0 gtr_chambre_4 biblio
+panneau 14 7 gt_livre_loi
+rencontre 21 13 gt_dossiers
+rencontre 9 13 gt_mix
+coffre gt_c_biblio 22 7 gt_coffre Sandwich de la Buvette
+
+== grille
+##############mm##############
+#mmmmmmmmmmm##mm##mAmmmmmmlrA#
+#mmmmmmmmmmm##mmmmmrmAAmmmmmr#
+#mmm##mmmmm###mmmmm##lrlmA####
+#mmm##mmmmm###mmmmA##lmmmm####
+#rmmmmmmmmmmmmmmmmrmmmmmmmlAr#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#rmmmmmmmmmmmmnmmmmmmmcmmmmmm#
+#AmGmGmGmGmGmmmmmmmmmmmmmmrmm#
+#mmm##mmmmm###mmmmr##mrmrm####
+#mmm##mmmmm###mmmrm##mmmmr####
+#mmGmGmGmGmGmmmrrmaaamaaamrrm#
+#mmmmmmmmmmmmmmmmamammmamammm#
+#mmmmmmmmmmmmmmmmmmammmammmmm#
+#mmmmmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmm##mmmmmmlmmmmmm##Gmmmm####
+#mmm##mmmmmm##mmmmm##mmmmm####
+#mmmmrmmmmmm##mmmmmmmmmmmmmmm#
+#mmmmmmmmmmm##mmmmmmmmmmmmmmm#
+##############mm##############

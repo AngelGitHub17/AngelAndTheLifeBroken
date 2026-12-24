@@ -44,7 +44,10 @@ enum { THEME_PRISON, THEME_ECOLE, THEME_MANOIR, THEME_BRUMEVENT, THEME_CENDRELUN
        THEME_SONGE,                      // v0.57 : chapitre 5, monde 4, la Maison des Songes
        THEME_JADIS,                      // v0.58 : chapitre 5, monde 5, l'École de Magie, autrefois
        THEME_LAMPES,                     // v0.59 : chapitre 5, monde 6, la Montagne des Lampes
-       THEME_SANSLOI };                  // v0.60 : chapitre 5, monde 7, les Terres sans Loi
+       THEME_SANSLOI,                    // v0.60 : chapitre 5, monde 7, les Terres sans Loi
+       THEME_TRIBUNAL,                   // v0.61 : chapitre 5, lieu final, le Grand Tribunal
+       THEME_PESEE };                    // v0.61 : ses salles de pesée (une banque de tuiles pour les nombres)
+#define TRIBUNAL(t) ((t) == THEME_TRIBUNAL || (t) == THEME_PESEE)
 enum { AMB_AUTO, AMB_AUCUNE, AMB_POUSSIERE, AMB_LUCIOLES, AMB_PETALES, AMB_AMES, AMB_NEIGE, AMB_VENT, AMB_PLUIE };   // v0.37 : neige
 
 typedef enum { PNJ_RIEN, PNJ_PARLER, PNJ_EVENEMENT } ActionPnj;
@@ -179,6 +182,9 @@ typedef struct {
     char lampes_id[16], lampes_ev[NOM_MAX];
     // v0.60 : les Terres sans Loi — regle ID TYPE X Y HAUT BAS : entre ces deux rangées, aux carrefours, on ne tourne pas à gauche (g),
     //   pas à droite (d), ou on ne va pas tout droit aux dalles « + » (t) ; jamais de demi-tour. « Recommencer » ramène en X Y. Drapeau regle_ID.
+    // v0.61 : le Grand Tribunal — pesee ID EVENEMENT, et poids X Y NOMBRE [scelle] : « _ » pour, « $ » contre ; toucher un poids le change de
+    //   côté (sauf s'il est scellé). Les deux côtés égaux : drapeau pesee_ID, puis l'événement.
+    char pesee_id[16], pesee_ev[NOM_MAX]; int nb_poids; struct { unsigned char x, y, n, scelle; } poids[10];
     char regle_id[16], regle_type; int regle_x, regle_y, regle_h, regle_b;
     char reves_id[16]; int reves_max, reves_x, reves_y;
     // v0.58 : l'École de Magie, autrefois — trio ID X Y X0 Y0 X1 Y1 EVENEMENT : les amis se séparent (départ X Y) et doivent se

@@ -1,0 +1,47 @@
+# Chapitre 5 — L'Escalier contradictoire : 24. L'Escalier contradictoire
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Escalier contradictoire ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — L'Escalier contradictoire
+theme pesee
+teinte 94 92 100
+ambiance poussiere
+au_chargement gt_pesee_3_ev
+entree cour_interieure 14 16 haut
+sortie 13 17 gtr_cour_interieure pesee_3
+sortie 14 17 gtr_cour_interieure pesee_3
+entree chambre_2 14 1 bas
+sortie 13 0 gtr_chambre_2 pesee_3
+sortie 14 0 gtr_chambre_2 pesee_3
+si pesee_gt3 tuile 13 1 m
+si pesee_gt3 tuile 13 2 m
+si pesee_gt3 tuile 14 1 m
+si pesee_gt3 tuile 14 2 m
+pesee gt3 gt_pesee3_ev
+poids 7 7 5 scelle
+poids 11 7 5
+poids 15 7 7
+poids 19 7 5
+poids 9 11 1
+poids 13 11 6
+poids 17 11 3 scelle
+
+== grille
+#############mm#############
+#############mm#############
+##mlmmmmmmmmmmmmmmmmmmmmlm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##ammmmmmmmmmmmmmmmmmmmmma##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmm_mmm_mmm$mmm$mmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmm_mmm_mmm_mmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmmmm##
+##mlmmmmmmmmmmmmmmmmmmmmlm##
+#############mm#############
+#############mm#############

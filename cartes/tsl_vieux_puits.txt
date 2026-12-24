@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 7 — Le Vieux Puits : 18. Le Vieux Puits
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
 # piece: Le Vieux Puits ; 12 ; 15
-# sculptée (outils/sculpter.py) : spirale ; alignements, place ronde
+# sculptée (outils/sculpter.py) : spirale ; damier
 lieu: Terres sans Loi — Le Vieux Puits
 theme sansloi
 teinte 100 100 95
@@ -15,18 +15,18 @@ coffre ts_c_puits 7 9 ts_coffre Choucroute de voyage
 
 == grille
 ~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~,,,~~~~~~~~~~~
-~~~~~~G,G,G,G,,,.~~~~~~~
-~~~~,,,,,~~~~,,,,,,~~~~~
-~~~,,,~~~~~,~~~~.,,A~~~~
-~~r,G~~,G,G,,,.~~,,,,,~~
-~~r,~~,,,,,:<,,,~~r,,,,~
-~,,~~,,,,~,:,,mm~~,,,,,,
-~.r~~r,,,~,::::::::::::,
-~~,~~,,c,~~,mmmmmmm,,,~~
-~~,,~~,,,,~~~~~rmmmm~~~~
-~~~,,~~,,,,,mmmmmmm~~~~~
-~~~~,,,,,,,,,mmmm~~~~~~~
+~~~~~~~~~~,,.~~~~~~~~~~~
+~~~~~~AA,,,,.,,,,~~~~~~~
+~~~~,r.,,~~~~,,,,,r~~~~~
+~~~,,A~~~~~,~~~~,,,,~~~~
+~~,,,~~,,,,,,,,~~,,,,,~~
+~~,,~~,,,m,:<,,m~~,,,,,~
+~,r~~r,,m~m:,,m,~~,,,,,,
+~,,~~,,,,~,::::::::::::,
+~~,~~A,c,~~,m,m,m,f.,,~~
+~~,,~~,,,m~~~~~m,,,,~~~~
+~~~.,~~,m,m,m,m,m,,~~~~~
+~~~~,,,,,m,m,m,m,~~~~~~~
 ~~~~~~,,~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~

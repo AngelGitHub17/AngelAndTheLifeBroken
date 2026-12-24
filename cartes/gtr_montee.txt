@@ -1,0 +1,40 @@
+# Chapitre 5 — La Montée : 61. La Montée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Montée ; 14 ; 19
+# sculptée (outils/sculpter.py) : etoile ; jardin, bassin
+lieu: Grand Tribunal — La Montée
+theme tribunal
+teinte 100 100 92
+ambiance poussiere
+au_chargement gt_montee_ev
+entree pretoire 14 18 haut
+sortie 13 19 gtr_pretoire montee
+sortie 14 19 gtr_pretoire montee
+entree sous_coupole 14 1 bas
+sortie 13 0 gtr_sous_coupole montee
+sortie 14 0 gtr_sous_coupole montee
+panneau 10 11 gt_balustrade
+panneau 16 6 gt_marche_neuve
+rencontre 20 9 gt_regards
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~,~~~~,:,,~~~~~~~~~~~
+~~~~~~~,.,,~~~:,~~~~~~~~~~~~
+~~~~~~~,,.,,~~:,,,~~~~~~~~~~
+~~~~~~~,,,,,,,:,Z,,~~~~~~~~~
+~~~~~~~~,afa,,:,,,,,,~~~~~~~
+~~~~~~~~~faf,f:faf,,,,~~~~~~
+~~~~~~~~~,,,,,:,,,,,,,~~~~~~
+~~~~~,...,,:,G:r,.,,,,a,,~~~
+~~~~,.,f,,G::::,,,,,,,,a,,~~
+~~~,,.ff,,,,:,,fa,,,,,,a,A~~
+~~~~~,~~~~fa:,,af,S,~~~~~~~~
+~~~~~~~~~~~~:a,,,,,,~~~~~~~~
+~~~~~~~~~~~~:,A,,~~~~~~~~~~~
+~~~~~~~~~~~~:,,,,~~~~~~~~~~~
+~~~~~~~~~~~,:,,,,~~~~~~~~~~~
+~~~~~~~~~~~.:::,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

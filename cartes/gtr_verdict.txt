@@ -1,0 +1,44 @@
+# Chapitre 5 — Le Verdict : 42. Le Verdict
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Verdict ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — Le Verdict
+theme tribunal
+teinte 100 98 98
+ambiance poussiere
+au_chargement gt_verdict_ev
+entree deliberation 15 18 haut
+sortie 14 19 gtr_deliberation verdict
+sortie 15 19 gtr_deliberation verdict
+pnj balancine P_ANCIENNE 15 4 bas parler gt_reprise
+pnj nox P_NOX 5 9 droite parler gt_silence_nox
+pnj jj_zoe P_HABITANT 24 6 gauche parler gt_jure_muet
+pnj jj_taillefer P_HABITANT 24 7 gauche parler gt_jure_muet
+pnj jj_peutetre P_HABITANT 24 8 gauche parler gt_jure_muet
+pnj jj_crieur P_HABITANT 24 9 gauche parler gt_jure_muet
+pnj jj_sanprix P_HABITANT 24 10 gauche parler gt_jure_muet
+pnj jj_barnabe P_HABITANT 24 11 gauche parler gt_jure_muet
+pnj public0 P_HABITANTE 9 14 haut parler gt_public
+pnj public1 P_HABITANTE 19 14 haut parler gt_public
+
+== grille
+##############################
+##############################
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mGmmmGmmmmmmmmmmmmmmGmmmGm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##lmmmmmmmmm}}}}}}mmmmmmmmmm##
+##mmmmmmmmmmmmmmmmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mm}mWmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmmmmmmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmWmWmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##lmWmWmWmWmmm::mmWmWmWmWmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##mmWmWmWmWmmm::mmWmWmWmWmmm##
+##lmmmmmmmmmmm::mmmmmmmmmmml##
+##mmmmmmmmmmmm::mmmmmmmmmmmm##
+##############mm##############
+##############,,##############

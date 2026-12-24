@@ -1,0 +1,36 @@
+# Chapitre 5 — La Maison d'Angel : 70. La Maison d'Angel
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Maison d'Angel ; 14 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Maison d'Angel
+theme tribunal
+teinte 100 97 98
+ambiance poussiere
+au_chargement gt_maison_ev
+entree chemin 14 16 haut
+sortie 13 17 gtr_chemin maison
+sortie 14 17 gtr_chemin maison
+pnj m_leo P_LEO 8 7 droite parler gt_m_leo
+pnj m_karia P_KARIA 19 7 gauche parler gt_m_karia
+pnj m_chaos P_CHAOS 10 6 bas parler gt_m_chaos
+pnj m_angel P_ANGEL_DEMON 16 6 bas parler gt_m_angel
+
+== grille
+############################
+############################
+############################
+#####mmWmmmmm#####ammm######
+####mmmmmWmmmmmmammWmmmmm###
+###Wmmmmmmmmmmmmmmmmmmmmma##
+###mmmmmmmmmmmmmmmmmmmmmmm##
+###mmmmmmmmmlmmmmmmmmmmmmmm#
+###mmmmmm}}}}}}}}}}mmmmmmmm#
+###mmmmmmmmmmmmmmmmmmmmmmmm#
+###mmmmlmmmmmmmmmmmmammmmmm#
+####mmmmmmmmmmmmmmmmmmmmam##
+#####mmmmmmmmmmammmmSmWmm###
+######mmmmmammmmmmmmmm######
+########mmlmmmmmmWmm########
+#########mmmmmmmmmm#########
+##########mmmmmmWm##########
+#############mm#############

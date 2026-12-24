@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_", "THEME_TRIBUNAL": "GT_", "THEME_PESEE": "GP_"}
 
 
 # ---------------------------------------------------------------------------
@@ -10119,7 +10119,217 @@ NOMS += ["TS_" + n for n in TS_DALLE] + ["TS_%s_M" % n for n in TS_DALLE]
 NOMS += ["TS_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'MT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TS': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE')}
+# ---------------------------------------------------------------------------
+# v0.61 : le Grand Tribunal (chapitre 5, lieu final) : du marbre clair, un tapis bordeaux, et du bois que des milliers de mains ont poli
+# ---------------------------------------------------------------------------
+def gt_marbre(k, a=4, b=3):
+    """Des dalles de marbre ; une veine, de temps en temps."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "marbre", 1 if y == 15 or x == 15 else a if (x // 8 + y // 8) % 2 == 0 else b)
+    t.rect(0, 0, 14, 0, "marbre", 5); t.rect(0, 0, 0, 14, "marbre", 5)
+    if k: [t.met(x, y, "marbre", 2) for (x, y) in ((3, 13), (4, 12), (5, 11), (6, 11), (7, 10), (8, 9), (8, 8), (9, 7), (10, 6), (11, 6), (12, 5), (13, 4), (7, 11), (8, 12))]
+    return t
+
+
+def gt_tapis():
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "rouge", 2 if (x + y) % 4 else 1)
+    for (x, y) in ((3, 3), (11, 3), (7, 7), (3, 11), (11, 11)): t.met(x, y, "or", 2); [t.met(x + a, y + b, "rouge", 3) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    return t
+
+
+def gt_parquet():
+    """Un parquet à chevrons, ciré."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16):
+            u = (x + y) % 8 if (x // 8) % 2 == 0 else (x - y) % 8; t.met(x, y, "bois", 3 if u == 0 else 5 if u in (1, 2) else 4)
+    return t
+
+
+def gt_vide(k):
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "bleu", 0 if (x * 5 + y * 3 + k) % 13 else 1)
+    if k: t.met(4, 5, "neige", 3); t.met(11, 11, "or", 3)
+    else: t.rect(2, 9, 9, 10, "bleu", 1); t.rect(4, 8, 7, 8, "bleu", 1)
+    return t
+
+
+def gt_bord():
+    t = gt_vide(0); t.rect(0, 0, 15, 5, "marbre", 2); t.rect(0, 0, 15, 0, "marbre", 5); t.rect(0, 5, 15, 7, "marbre", 0); [t.rect(x, 1, x, 5, "marbre", 1) for x in (3, 9, 14)]; t.rect(0, 3, 15, 3, "or", 2); return t
+
+
+def gt_pont():
+    t = gt_vide(0); t.rect(0, 3, 15, 12, "marbre", 3); [t.rect(x, 3, x, 12, "marbre", 1) for x in (3, 7, 11, 15)]; t.rect(0, 6, 15, 9, "rouge", 2)
+    for y in (2, 13): t.rect(0, y, 15, y, "or", 3)
+    return t
+
+
+def gt_rosace():
+    t = gt_parquet()
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+            if d < 52: t.met(x, y, "or", 2 if d > 38 else 3 if d > 30 else 1)
+            if d < 28: t.met(x, y, "rouge", 2 if d > 8 else 3)
+    t.rect(7, 4, 8, 11, "or", 4); t.rect(4, 7, 11, 8, "or", 4); return t
+
+
+def gt_mur(k):
+    """Un lambris ; une fenêtre haute ; une balance gravée."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "bois", 3); t.rect(0, 0, 15, 1, "or", 3); t.rect(0, 2, 15, 2, "bois", 1); t.rect(0, 13, 15, 15, "bois", 2); t.rect(0, 13, 15, 13, "bois", 5)
+    if k == 0:
+        for x in (1, 9): t.rect(x, 4, x + 5, 11, "bois", 4); t.rect(x, 4, x + 5, 4, "bois", 5); t.rect(x, 11, x + 5, 11, "bois", 1); t.rect(x + 5, 4, x + 5, 11, "bois", 1)
+    if k == 1:
+        t.rect(3, 3, 12, 12, "bois", 1); t.rect(4, 4, 11, 12, "flamme", 3); t.rect(4, 4, 11, 5, "flamme", 4); t.rect(7, 3, 8, 12, "bois", 1); t.rect(4, 8, 11, 8, "bois", 1)
+    if k == 2:
+        t.rect(2, 4, 13, 12, "bois", 1); t.rect(7, 4, 8, 11, "or", 3); t.rect(3, 6, 12, 6, "or", 3); [t.rect(x, 7, x + 3, 9, "or", 2) for x in (2, 10)]; [t.rect(x, 9, x + 3, 9, "or", 4) for x in (2, 10)]; t.rect(5, 11, 10, 11, "or", 3)
+    return t
+
+
+def gt_mur_dessus():
+    t = Tuile(); t.rect(0, 0, 15, 15, "bois", 0)
+    for (x, y, w) in ((1, 3, 5), (8, 7, 6), (3, 12, 7)): t.rect(x, y, x + w, y, "bois", 1)
+    return t
+
+
+def gt_noir(k):
+    """Du noir, épais comme de la laine."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "violet", 0 if (x * 3 + y * 5 + k * 7) % 9 else 1)
+    for (x, y, w) in (((2, 4, 6), (8, 11, 5)) if k else ((1, 9, 7), (9, 3, 5))): t.rect(x, y, x + w, y + 1, "violet", 1); t.met(x + 1, y - 1, "violet", 2)
+    return t
+
+
+def gt_ombre(t, a, b, y=15): t.rect(a, y, b, y, "bois", 0)
+
+
+def gt_fleurs(f):
+    """Une feuille de papier tombée, un trombone."""
+    t = f.copie(); t.rect(3, 4, 8, 10, "creme", 5); t.rect(4, 6, 7, 6, "marbre", 0); t.rect(4, 8, 6, 8, "marbre", 0); t.rect(8, 5, 8, 10, "creme", 3); t.rect(11, 11, 13, 11, "fer", 3); t.met(11, 12, "fer", 3); return t
+
+
+def gt_colonne(f):
+    t = f.copie(); gt_ombre(t, 1, 14); t.rect(4, 2, 11, 13, "marbre", 4); t.rect(4, 2, 5, 13, "marbre", 5); t.rect(10, 2, 11, 13, "marbre", 1); [t.rect(x, 3, x, 12, "marbre", 2) for x in (7, 9)]; t.rect(2, 0, 13, 2, "marbre", 5); t.rect(2, 2, 13, 2, "or", 3); t.rect(2, 12, 13, 14, "marbre", 3); t.rect(2, 12, 13, 12, "or", 3); return t
+
+
+def gt_plante(f):
+    t = f.copie(); gt_ombre(t, 4, 11); t.rect(5, 10, 10, 14, "rouge", 3); t.rect(4, 9, 11, 10, "or", 2)
+    for (x, y, w) in ((3, 5, 3), (9, 4, 4), (6, 1, 3), (2, 2, 2), (11, 7, 2), (6, 6, 4)): t.rect(x, y, x + w, y + 2, "herbe", 3); t.rect(x, y, x + w - 1, y, "herbe", 5)
+    return t
+
+
+def gt_dossiers(f):
+    """Une pile de dossiers. Elle penche depuis des années."""
+    t = f.copie(); gt_ombre(t, 2, 13)
+    for k, (x, c, n) in enumerate(((2, "rouge", 2), (3, "creme", 3), (1, "bleu", 2), (4, "creme", 4), (3, "herbe", 3), (5, "rouge", 3))): y = 13 - k * 2; t.rect(x, y, x + 9, y + 1, c, n); t.rect(x, y + 1, x + 9, y + 1, "creme", 5); t.rect(x + 9, y, x + 9, y + 1, c, max(0, n - 1))
+    return t
+
+
+def gt_lampe(f):
+    t = f.copie(); gt_ombre(t, 4, 11); t.rect(7, 7, 8, 13, "or", 2); t.rect(5, 13, 10, 14, "or", 3); t.rect(3, 3, 12, 6, "herbe", 2); t.rect(4, 2, 11, 3, "herbe", 4); t.rect(4, 7, 11, 7, "flamme", 4); t.rect(3, 8, 12, 8, "flamme", 3); return t
+
+
+def gt_etagere(f):
+    t = f.copie(); t.rect(0, 0, 15, 15, "bois", 2); t.rect(0, 0, 15, 0, "bois", 5)
+    for j, y in enumerate((1, 6, 11)):
+        t.rect(1, y, 14, y + 3, "bois", 0); t.rect(0, y + 4, 15, y + 4, "bois", 4)
+        for q in range(7): c, n = (("rouge", 3), ("creme", 4), ("bleu", 3), ("or", 2), ("herbe", 3), ("creme", 3))[(q * 5 + j * 2) % 6]; t.rect(1 + q * 2, y + (q * 3 + j) % 2, 1 + q * 2, y + 3, c, n)
+    return t
+
+
+def gt_banniere(f):
+    t = f.copie(); gt_ombre(t, 6, 9); t.rect(7, 0, 8, 15, "or", 2); t.rect(2, 1, 13, 1, "or", 3); t.rect(3, 2, 12, 10, "bleu", 1); [t.rect(3 + q, 11 + (q if q < 5 else 9 - q) // 2, 3 + q, 12, "bleu", 0) for q in range(10)]; t.rect(7, 3, 8, 8, "or", 4); t.rect(5, 4, 10, 4, "or", 4); t.rect(4, 6, 6, 6, "or", 3); t.rect(9, 6, 11, 6, "or", 3); return t
+
+
+def gt_brasero(f):
+    t = f.copie(); gt_ombre(t, 3, 12); t.rect(4, 9, 11, 11, "or", 2); t.rect(3, 8, 12, 9, "or", 3); t.rect(7, 12, 8, 14, "or", 2); t.rect(5, 14, 10, 14, "or", 2); t.rect(5, 4, 10, 8, "flamme", 2); t.rect(6, 2, 9, 7, "flamme", 3); t.rect(7, 5, 8, 7, "flamme", 4); t.met(5, 2, "flamme", 1); t.met(8, 0, "flamme", 1); return t
+
+
+def gt_table(f):
+    t = f.copie(); gt_ombre(t, 1, 14); t.rect(1, 5, 14, 10, "bois", 4); t.rect(1, 5, 14, 5, "bois", 5); t.rect(1, 10, 14, 11, "bois", 1); t.rect(2, 12, 3, 14, "bois", 2); t.rect(12, 12, 13, 14, "bois", 2); t.rect(3, 6, 7, 9, "creme", 5); t.rect(4, 7, 6, 7, "marbre", 0); t.rect(10, 6, 11, 8, "bleu", 2); t.rect(11, 2, 11, 6, "neige", 4); return t
+
+
+def gt_banc(f):
+    t = f.copie(); gt_ombre(t, 0, 15); t.rect(0, 2, 15, 6, "bois", 3); t.rect(0, 2, 15, 2, "bois", 5); t.rect(0, 7, 15, 10, "rouge", 2); t.rect(0, 7, 15, 7, "rouge", 3); t.rect(0, 11, 15, 12, "bois", 2); [t.rect(x, 12, x + 1, 14, "bois", 1) for x in (1, 13)]; return t
+
+
+def gt_barre(f):
+    """La barre. Elle est très douce, à l'endroit des mains."""
+    t = f.copie(); gt_ombre(t, 0, 15); t.rect(0, 5, 15, 8, "bois", 5); t.rect(0, 5, 15, 5, "or", 4); t.rect(4, 5, 11, 6, "creme", 3); t.rect(0, 8, 15, 8, "bois", 1); [t.rect(x, 9, x + 1, 14, "bois", 3) for x in (1, 5, 9, 13)]; t.rect(0, 13, 15, 14, "bois", 2); return t
+
+
+def gt_violet(f):
+    t = f.copie(); gt_ombre(t, 3, 12)
+    for y in range(3, 15):
+        for x in range(2, 14):
+            d = ((x - 7.5) / 6) ** 2 + ((y - 9) / 6) ** 2
+            if d < 1: t.met(x, y, "violet", 0 if d < .5 else 1 if (x + y) % 3 else 2)
+    for x in (5, 9): t.rect(x, 7, x + 1, 9, "violet", 5)
+    return t
+
+
+def gt_panneau(f):
+    t = f.copie(); gt_ombre(t, 4, 11); t.rect(7, 9, 8, 15, "or", 2); t.rect(1, 1, 14, 9, "or", 2); t.rect(2, 2, 13, 8, "creme", 5); t.rect(4, 4, 11, 4, "rouge", 2); t.rect(4, 6, 9, 6, "marbre", 0); return t
+
+
+def gt_grille(f):
+    t = f.copie(); gt_ombre(t, 0, 15); t.rect(0, 2, 15, 3, "or", 2); t.rect(0, 12, 15, 13, "or", 2); [t.rect(x, 0, x, 14, "or", 3) for x in (1, 5, 9, 13)]; [t.met(x, 0, "or", 4) for x in (1, 5, 9, 13)]; [t.rect(x, 7, x + 2, 7, "or", 1) for x in (2, 6, 10)]; return t
+
+
+def gt_lanterne(f, a):
+    t = f.copie(); gt_ombre(t, 4, 11); t.rect(5, 2, 10, 2, "or", 2); t.rect(7, 0, 8, 1, "or", 2); t.rect(4, 12, 11, 13, "or", 2); t.rect(5, 14, 10, 14, "or", 1)
+    t.rect(5, 3, 10, 11, "flamme" if a else "noir", 3 if a else 1); t.rect(4, 3, 4, 11, "or", 3); t.rect(11, 3, 11, 11, "or", 1)
+    if a: t.rect(6, 5, 9, 10, "flamme", 4); t.rect(7, 6, 8, 9, "neige", 4)
+    else: t.rect(6, 4, 6, 6, "fer", 2); t.rect(7, 9, 8, 11, "fer", 1)
+    return t
+
+
+def gt_porte(f):
+    """Une petite porte de loge, avec son écriteau."""
+    t = f.copie(); t.rect(1, 0, 14, 15, "bois", 1); t.rect(3, 2, 12, 15, "bois", 4); t.rect(3, 2, 12, 2, "bois", 5); t.rect(5, 4, 10, 6, "creme", 5); t.rect(6, 5, 9, 5, "rouge", 2); t.rect(10, 9, 11, 10, "or", 4); t.rect(4, 8, 6, 13, "bois", 3); return t
+
+
+CHIFFRES_GT = {1: "010110010010111", 2: "110001010100111", 3: "110001010001110", 4: "101101111001001", 5: "111100110001110", 6: "011100111101111", 7: "111001010010010", 8: "111101111101111", 9: "111101111001110"}
+
+
+def gt_poids(n, cote, scelle):
+    """Un poids de pierre et son nombre : bleu, il est pour ; doré, il est contre ; un sceau de plomb, et il ne bouge plus."""
+    t = gt_parquet(); R = "bleu" if cote == "pour" else "or"; gt_ombre(t, 1, 14)
+    t.rect(1, 4, 14, 14, R, 1); t.rect(2, 3, 13, 13, R, 2 if cote == "pour" else 3); t.rect(2, 3, 13, 3, R, 4); t.rect(6, 0, 9, 3, R, 1); t.rect(7, 1, 8, 2, R, 3)
+    if scelle: [t.rect(a, b, a + 1, b + 1, "fer", 3) for a, b in ((1, 3), (13, 3), (1, 13), (13, 13))]; t.rect(2, 13, 13, 14, "fer", 2)
+    for k, c in enumerate(CHIFFRES_GT[n]):
+        if c == "1": x, y = 5 + (k % 3) * 2, 4 + (k // 3) * 2; t.rect(x, y, x + 1, y + 1, "neige" if cote == "pour" else "bois", 4 if cote == "pour" else 0)
+    return t
+
+
+GT_DALLE = ("FLEURS", "COLONNE", "PLANTE", "DOSSIERS", "LAMPE", "ETAGERE", "BANNIERE", "BRASERO", "TABLE", "BANC", "BARRE", "VIOLET", "PANNEAU", "GRILLE")
+
+
+def tuiles_tribunal(tuiles):
+    S, P = gt_marbre(0), gt_parquet()
+    tuiles.update({"GT_SOL_1": S, "GT_SOL_2": gt_marbre(1), "GT_CHEMIN": gt_tapis(), "GT_DALLE": P, "GT_VIDE_1": gt_vide(1), "GT_VIDE_2": gt_vide(0), "GT_BORD": gt_bord(), "GT_PONT": gt_pont(), "GT_MAISON": gt_porte(S), "GT_ROSACE": gt_rosace(),
+                   "GT_MUR_1": gt_mur(0), "GT_MUR_2": gt_mur(1), "GT_MUR_3": gt_mur(2), "GT_MUR_DESSUS": gt_mur_dessus(), "GT_NOIR_1": gt_noir(0), "GT_ETEINTE": gt_lanterne(P, 0), "GT_ALLUMEE": gt_lanterne(P, 1)})
+    F = dict(FLEURS=gt_fleurs, COLONNE=gt_colonne, PLANTE=gt_plante, DOSSIERS=gt_dossiers, LAMPE=gt_lampe, ETAGERE=gt_etagere, BANNIERE=gt_banniere, BRASERO=gt_brasero, TABLE=gt_table, BANC=gt_banc, BARRE=gt_barre, VIOLET=gt_violet, PANNEAU=gt_panneau, GRILLE=gt_grille)
+    for n in GT_DALLE: tuiles["GT_" + n] = F[n](S); tuiles["GT_%s_M" % n] = F[n](P)
+    ponts_derives(tuiles, "GT_PONT")
+    # les salles de pesée ont leur propre banque : trente-six poids, et l'essentiel autour
+    for n in ("SOL_1", "CHEMIN", "DALLE", "MUR_1", "MUR_2", "MUR_3", "MUR_DESSUS", "LAMPE_M", "PANNEAU_M", "BANC_M", "COLONNE_M", "PLANTE_M"): tuiles["GP_" + n] = tuiles["GT_" + n].copie()
+    for (l, c, s) in (("P", "pour", 0), ("C", "contre", 0), ("S", "pour", 1), ("T", "contre", 1)):
+        for n in range(1, 10): tuiles["GP_POIDS_%s%d" % (l, n)] = gt_poids(n, c, s)
+
+
+NOMS += ["GT_" + n for n in "SOL_1 SOL_2 CHEMIN DALLE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 BORD MAISON ROSACE NOIR_1 ETEINTE ALLUMEE MUR_1 MUR_2 MUR_3 MUR_DESSUS".split()]
+NOMS += ["GT_" + n for n in GT_DALLE] + ["GT_%s_M" % n for n in GT_DALLE]
+NOMS += ["GT_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+NOMS += ["GP_" + n for n in "SOL_1 CHEMIN DALLE MUR_1 MUR_2 MUR_3 MUR_DESSUS LAMPE_M PANNEAU_M BANC_M COLONNE_M PLANTE_M".split()] + ["GP_POIDS_%s%d" % (l, n) for l in "PCST" for n in range(1, 10)]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'MT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TS': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'GT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
 def main():
@@ -10575,6 +10785,7 @@ def main():
     tuiles_ames(tuiles)                          # v0.55 : la Prison des âmes
     tuiles_midi(tuiles)                          # v0.56 : le Quartier des Ombres volées
     tuiles_songe(tuiles)                         # v0.57 : la Maison des Songes
+    tuiles_tribunal(tuiles)                      # v0.61 : le Grand Tribunal
     tuiles_sansloi(tuiles)                       # v0.60 : les Terres sans Loi
     tuiles_lampes(tuiles)                        # v0.59 : la Montagne des Lampes
     tuiles_jadis(tuiles)                         # v0.58 : l'École de Magie, autrefois

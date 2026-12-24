@@ -1,0 +1,31 @@
+# Chapitre 5 — La Loge de la montagne : 11. La Loge de la montagne
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Loge de la montagne ; 11 ; 13
+# sculptée (outils/sculpter.py) : colonnade ; quinconce
+lieu: Grand Tribunal — La Loge de la montagne
+theme tribunal
+teinte 100 99 97
+ambiance poussiere
+au_chargement gt_loge_montagne_ev
+entree buvette 1 7 droite
+sortie 0 6 gtr_buvette loge_montagne
+sortie 0 7 gtr_buvette loge_montagne
+pnj tobin P_HOMME 8 6 droite parler gt_tobin
+pnj galine P_ANCIENNE 11 5 bas parler gt_galine
+pnj tampon P_HOMME 14 7 gauche parler gt_tampon
+
+== grille
+######################
+#mmmmmlmmmmmAmrlmlmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmmmmm#mmmmmmmmmmmm#
+##mmmmm}mmmmmmmmmmmmm#
+##mmmmmmmmmmmmmmmmmmm#
+mmmmmmmmmmmmmmmmmmm###
+mmmmrmammmm}mmmmmmm###
+###mmmmmmmmmmmmmmmmmm#
+###mamrmamrmammmmmmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmrmamrmammmmmmmmmm#
+#mmmmmmmmmmmm}mmmmmmm#
+######################

@@ -1,0 +1,55 @@
+# Chapitre 5 — La Galerie sans murs : 55. La Galerie sans murs
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Galerie sans murs ; 16 ; 21
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — La Galerie sans murs
+theme tribunal
+teinte 94 100 100
+ambiance poussiere
+au_chargement gt_flamme_2_ev
+entree souv_village 16 20 haut
+sortie 15 21 gtr_souv_village sans_murs
+sortie 16 21 gtr_souv_village sans_murs
+entree jures_noir 16 1 bas
+sortie 15 0 gtr_jures_noir sans_murs
+sortie 16 0 gtr_jures_noir sans_murs
+si gt_flamme_2 tuile 15 1 :
+si gt_flamme_2 tuile 15 2 :
+si gt_flamme_2 tuile 16 1 :
+si gt_flamme_2 tuile 16 2 :
+flamme gtf2 13 gt_feux_2_ev
+foyer 15 13
+lanterne 23 3 3
+lanterne 27 12 4
+lanterne 14 4 3
+lanterne 6 6 4
+lanterne 21 11 3
+lanterne 4 12 4
+si gt_flamme_2 tuile 15 1 :
+si gt_flamme_2 tuile 15 2 :
+si gt_flamme_2 tuile 16 1 :
+si gt_flamme_2 tuile 16 2 :
+
+== grille
+###############,,###############
+################################
+##l,,r,aa..,a.,##,,,a,,,,,,a,,##
+##,,,,,,,,,,,,,,,,,.,,,u,A....##
+##r,,.,,,.,%%,u,%%,.,,AAAAAAAA##
+##,,,,,,..,,%,,,%,,.,.a,..,,r.##
+##.,,,u,,.,,%%%%%,.,.,,,,,,,..##
+##,,,,,,AAAAAAAAA,,.,,,...,,A,##
+##,,%,,,,A,r,,,...,,,%,.,,,%A,##
+##%%%%%,,ar,..,,rrr%%%mmm%%%A%##
+##%,,,%%,,mmmmmArrr%,,mmm%,,A%##
+##,,,,,%,,mmmmml,,%%,ummm,,,A,##
+##a,u,,%%,,.l.,,,,,%,,,%%,,uAl##
+##,,,,,%,,..,.,{,,,%%%%%%,,,,A##
+##%,,,%%,,.aa,rr,.,,,%,,%AAAAA##
+##%%%%%,,,.,,Arr,.,,,,,,,%%%%%##
+##,,%,,,l,mmmA..,..A,.,l,,,%,,##
+##.,,A,,,.mmmAa,lAAAA,,,,,,,,a##
+##.,.AA,,,mm,,.,,,a.,.rA,,,,l,##
+##a.aAr.,,.,,.,,,,.aAaa.r.,A.,##
+###############,,###############
+###############,,###############

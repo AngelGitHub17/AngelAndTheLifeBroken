@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — Le Greffe : 12. Le Greffe
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: Le Greffe ; 14 ; 17
-# sculptée (outils/sculpter.py) : peigne ; spirale, cercle de pierres
+# sculptée (outils/sculpter.py) : peigne ; spirale, alignements
 lieu: Cité des Balances — Le Greffe
 theme balance
 teinte 100 100 96
@@ -28,20 +28,20 @@ panneau 9 7 cb_formulaire
 
 == grille
 #############mm#############
-#mmmm####mm######mm####mmmm#
-#mmmr####mmmm##mmmm####mmmm#
-#lmmm####mmmmmmmmmm####mmmm#
-#mmlm####mmmmmmmmmm####mmmr#
-#lAmm####mmm###mmmmmm}##mmr#
-###mm###mmmm#mmmlmmmmm}mmm##
-###mm###mnmm#mmmmrmmmmmmmmm#
-mmmmm###mmma#mmmmrm####mmmmm
-mmmmm####mmm##mlmmm####mmmmm
+#AAmm####lm######mm####mmmm#
+#mmmm####mmmm##mmrm####mmmm#
+#mmmm####mmmmmmmmmr####mmmm#
+#mmmm####rmmmmmmmmm####mmmm#
+#mmmm####mmm###mmAmmm}##mmm#
+###mm###mmmm#mmmmmmmmm}mmm##
+###mm###mnmm#mmmmmmrmmmmmmm#
+mmmmm###mmma#mmmmmm####mmmmm
+mmmml####mmm##mlmmm####mmmmm
 ###m#mm##lam####mmmmm##mmmm#
-###mm}m##mmm####AmmSm##mmmm#
-#mmmmmmmammmmammmmmmmrrrmmm#
-#mmmm}mmmammmmmmamrrmmmrrmm#
-#mmmmmmammmmmmmmmmrmmmmmrmm#
-#mmmmmmmmlmmmmmmmrmmmWmmmrm#
+###mm}m##mmm####mmmSm##mmmm#
+#mmmmmmmammmmammmmmmmWmWmWm#
+#mmmm}mmmammmmmmammmmmmmmmm#
+#mmmmmmammmmmmmmmmmmmmmmmmm#
+#mmmmmmmmlmmmmmmmWmWmWmWmWm#
 #mmmmmmmmmm##mm##mmmmmmmmmm#
 #############mm#############

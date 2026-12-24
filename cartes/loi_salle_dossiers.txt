@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Salle des dossiers : 5. La Salle des dossiers
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Salle des dossiers ; 13 ; 17
-# sculptée (outils/sculpter.py) : ailes ; verger, bassin
+# sculptée (outils/sculpter.py) : losange ; haies, bassin
 lieu: Cité des Balances — La Salle des dossiers
 theme balance
 teinte 96 100 97
@@ -16,20 +16,20 @@ rencontre 13 12 cb_papiers
 
 == grille
 ##########################
-#mmmmmm############mmmmmm#
-#mmmmmm############mmmmmm#
-#mmmlmr############mmmmmm#
-#mmmmrm############mmmmmm#
-#mm#mml############mmmmmm#
-#ml#{mmmmmmAmmAmmmmmAmmm##
-#mm#mm#mmnmmmmmmmnmmmmmmm#
-#mm#####mmmAmmAmmmmmAmmmmm
-#m#######mmmmmmmmmmmmmmmmm
-#mm###mmmmmm{mAmmAmmmmmmm#
-#mmm#mm{mmmmmmmmmmm{m{mmm#
-#mmmmm{mmmmmmmm###mmmmmmr#
-#mmmm#mmmmmmmmm####mmmmmm#
-#mmmmrm##m{mm######mmmmmm#
-#mmmmmm##mmm#######mmmmmm#
-#mmrmmm############mmmmmm#
+#llmrlmmmmmmmmmmmmmmmmmmm#
+#mAmmmmmmmmmmmmmmmmmmmmmm#
+#mmr#####mmaaaaaaa####mmm#
+#mmm####mmmmmmmmmm####mmm#
+#mr#mmmmaaaaaaaamma###mmm#
+#mm#{mmmmmmmmmmmmmmmmmmm##
+#mm#mmmmmnmaaaaamnmmmmmmm#
+#m###mmmmmmmmmmmmmmmmmmmmm
+#m####mmaaammmaammammmmmmm
+#m####mmmmmm{mmmmmmmmmmmm#
+#m###mm{mmmmmmmmmmm{m{mmm#
+#m###m{mmmmmmmmmmmmmmmmmm#
+#mmm##mmmmmmmmmmmm####mmm#
+#mmm####mm{mmmmmmm####mmm#
+#mmmmmmmmmmmmmmmlmmmmmmml#
+#lmmmmmrrmmmmmmmrmAAmmmmm#
 ##########################

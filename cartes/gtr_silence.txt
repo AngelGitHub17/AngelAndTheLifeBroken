@@ -1,0 +1,39 @@
+# Chapitre 5 — La Coupole, au matin : 64. La Coupole, au matin
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Coupole, au matin ; 15 ; 19
+# sculptée (outils/sculpter.py) : terrasses ; champ, double cercle
+lieu: Grand Tribunal — La Coupole, au matin
+theme tribunal
+teinte 93 100 99
+ambiance poussiere
+au_chargement gt_silence_ev
+entree descente 15 1 bas
+sortie 14 0 gtr_descente silence
+sortie 15 0 gtr_descente silence
+entree matin 14 12 haut
+pnj karia_s P_KARIA 22 12 gauche parler gt_silence_karia
+pnj chaos_s P_CHAOS 22 10 bas parler gt_silence_karia
+pnj angel_s P_ANGEL_DEMON 9 7 bas parler gt_silence_angel
+panneau 15 8 gt_cendre
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~.,,,,,a.,,f~~==~~,,,,,,,,,,,~
+~,,,,,,,,,,.~~==~f.f.....ff.,~
+~,,,A,r,,,,f.,,:,,f...f.ff..,~
+~~~~~~~~,,,f,.,:,,.f...f....,~
+~.,aA,,a,,,.,.,:,,.f...f....,~
+~,,,,,,,,,,,,:::,,ff..ff..f.,~
+~,,a,,,,,,,,::,,,,,,,,,,,,,,,~
+~~~~,AA,,,,,:,,,,,f,...,,,,,,~
+~,,AA,,,,,,,:,,,,,,.f,,,,,..,~
+~,,A,aaa,,,a:,,,,,,,f,,,,.,,,~
+~~~~~~~~~~~~:,,,,a,,,,,,..,,,~
+~,A,a,,l,,a,:::,,,,,,,,,f,,,,~
+~,A,,a,,,a,,,,,,,,,,,,,,,,.,,~
+~,,A,aaaaa,A,,,,,,,,,,,,,,,,r~
+~~~~A,,,,,AA,..,,.,,,,,rr,,,,~
+~,,,,AAAAA,,,,,,,,,,,a,,r,a,,~
+~f,.,,,,,,,..,f,f.,,a,,,,,,,a~
+~,,,,,,,,,,,a,,,,,,,,,aA,,,r,~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

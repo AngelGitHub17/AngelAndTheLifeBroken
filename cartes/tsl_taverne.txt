@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 7 — Au Bon Plaisir : 3. Au Bon Plaisir
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_tsl.py.
 # piece: Au Bon Plaisir ; 13 ; 15
-# sculptée (outils/sculpter.py) : octogone ; amphithéâtre, double cercle
+# sculptée (outils/sculpter.py) : octogone ; trois bassins, verger
 lieu: Terres sans Loi — Au Bon Plaisir
 theme sansloi
 teinte 97 100 100
@@ -17,17 +17,17 @@ coffre ts_c_taverne 19 10 ts_coffre Choucroute de voyage
 == grille
 ##########################
 #########mmmmmmmm#########
-#######rmmrmrmrmr#########
-#####mmmmrmmmmmmmm}#m#####
-##m}mmmrrmrrrmrrrmmmm#####
-##mmmmmmmrmmmmrrmrmmmm}m##
-#rm}mmmmmmmm}mmmmmmmmmmmm#
-#m#mmAAAAAmmmmmm}mmmmmmmmm
-#mmAAmmmmmmmmnmmmmmmmmmmmm
-#mmAmrrmmm}mmmmmm}mmmmmmm#
-##AmmmmmmmmmAmmmmmmcmmm###
-####mmmlmmrmAmmmmmmm#m####
-#####mmmmrmmAmmmmmmmm#####
-#######rrrmAmmmmm}m#######
+#######AmmAmmAmmA#########
+#####mmmmmmmmmmmmm}#m#####
+##m}mmmAmmAmmAmmAmmmm#####
+##mmmmmmmmmmmmmmmmmmmm}m##
+#mm}mmmAmmAm}mmmmmmmmmmmm#
+#m#mmmmmmmmmmm#m}mAAmmmmmm
+#mmmmmmmmmmm###mmmmmmmmmmm
+#mm###mmmm}m###mm}mmmmmmm#
+#######mmmmmmmmmmmmcmmm###
+######mmmmmmmmmmmmmm#m####
+#####mmmmm###mmmmmmmm#####
+#######mm#####mmm}m#######
 #########mmmmmmmmm########
 ##########################

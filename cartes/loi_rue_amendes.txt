@@ -1,7 +1,7 @@
 # Chapitre 5 — Monde 1 — La Rue des amendes : 20. La Rue des amendes
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_loi.py.
 # piece: La Rue des amendes ; 13 ; 17
-# sculptée (outils/sculpter.py) : croissant ; damier, étang
+# sculptée (outils/sculpter.py) : croissant ; damier, haies
 lieu: Cité des Balances — La Rue des amendes
 theme balance
 teinte 100 92 100
@@ -17,19 +17,19 @@ panneau 19 8 cb_amende_3
 == grille
 ##########################
 ##########,,##############
-#####,,,,,,,###,,#########
-####a,,,,,,#####,aa,######
-##A,A,A,,,#######,a,r#####
-################,aa,,Aaaa#
-###############,,a,,a,r###
-########,,:##,,,a,,,,,,###
+#####,,,,aaaaaaaa#########
+####,,,,,,,,,,,,,,,,######
+##,,A,A,,a,,aaaaaaaa,#####
+############,,,,,,,,,,,aa#
+#############aaaa,,a,ar###
+########,,:##,,,,,,,,a,###
 ########,<::::<,,,,<,,,,,,
 ########,,,,::::::::::::::
 #,,,#########m,m,m,m,m,,##
 ##<,#########,m,m,m,m,,,,#
-##,,,####,,,,m,m,m,m,m,,##
-##a,,####,<,,,m,m,m,m,,###
-###,,####,,,,m,m,m,m,m####
-###,,,,,r,a,,,m###m,######
-###,.,,,,,################
+##,,a####,,,,m,m,m,m,m,,##
+##,,,####,<,,,m,m,m,m,,###
+###.,####,,,,m,m,m,m,m####
+###,,,rr,,,,,,m###m,######
+###,,.,,,,################
 ##########################

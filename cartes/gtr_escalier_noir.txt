@@ -1,0 +1,40 @@
+# Chapitre 5 — L'Escalier qui descend : 47. L'Escalier qui descend
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: L'Escalier qui descend ; 14 ; 17
+# sculptée (outils/sculpter.py) : lac ; étang, champ
+lieu: Grand Tribunal — L'Escalier qui descend
+theme tribunal
+teinte 97 100 100
+ambiance poussiere
+au_chargement gt_escalier_noir_ev
+entree greffe_noir 26 9 gauche
+sortie 27 8 gtr_greffe_noir escalier_noir
+sortie 27 9 gtr_greffe_noir escalier_noir
+entree vestiaire_noir 14 16 haut
+sortie 13 17 gtr_vestiaire_noir escalier_noir
+sortie 14 17 gtr_vestiaire_noir escalier_noir
+entree souv_prison 14 1 bas
+sortie 13 0 gtr_souv_prison escalier_noir
+sortie 14 0 gtr_souv_prison escalier_noir
+pnj nuitee_n P_ANCIENNE 17 8 gauche parler gt_nuitee_noir
+rencontre 8 11 gt_remous
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~,~~==~~,a,~~~~~~~~
+~~~~~~aaa,,~~==~~,,,,~~~~~~~
+~~~~aa,,,aa,,:,,,,,,r~~~~~~~
+~~~a,,~~~,,a,:,...,,,a~~~~~~
+~~~a,~~~~~,aa:,.ff,,,,,~~~~~
+~~a,~~~~,,,,,:,...,,,,,,,,,~
+~~aa,~~~,S,~~::,,,,.,.f,,,,~
+~,,a,,~~,,,~~~::,,,.,,ff,,,,
+~,,,a,,,,,~~~~:::::::::::::,
+~A,,,,,,,,~~~~:.f.f.ff..,,~~
+~a,a,,,,,,,rA,:.fff.....,~~~
+~~~~r,,,,,A,,,:..f.f.....~~~
+~~~~~~,,A,,,,,:.........f~~~
+~~~~~~~,r,,A,,:,,f.....f~~~~
+~~~~~~~~a,,,,,:,,,,,~~~~~~~~
+~~~~~~~~~,,~,,:,.,~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

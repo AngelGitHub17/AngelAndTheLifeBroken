@@ -1,0 +1,48 @@
+# Chapitre 5 — Le Cercle des six : 56. Le Cercle des six
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Cercle des six ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; damier, lampions
+lieu: Grand Tribunal — Le Cercle des six
+theme tribunal
+teinte 96 100 92
+ambiance poussiere
+au_chargement gt_jures_noir_ev
+entree sans_murs 15 18 haut
+sortie 14 19 gtr_sans_murs jures_noir
+sortie 15 19 gtr_sans_murs jures_noir
+entree refuge 15 1 bas
+sortie 14 0 gtr_refuge jures_noir
+sortie 15 0 gtr_refuge jures_noir
+si gt_nuit tuile 14 1 =
+si gt_nuit tuile 14 2 =
+si gt_nuit tuile 15 1 =
+si gt_nuit tuile 15 2 =
+si_pas gt_nuit rencontre 15 8 gt_nuit gt_apres_nuit
+pnj n_zoe P_HABITANTE 11 6 bas parler gt_jure_non
+pnj n_taillefer P_HABITANTE 13 5 bas parler gt_jure_non
+pnj n_peutetre P_HABITANTE 18 5 bas parler gt_jure_non
+pnj n_crieur P_HABITANTE 20 6 bas parler gt_jure_non
+pnj n_sanprix P_HABITANTE 10 9 droite parler gt_jure_non
+pnj n_barnabe P_HABITANTE 21 9 gauche parler gt_jure_non
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~,,,,,~~~~
+~~~~~~,,.~~~.,::,,,l,,l,,l,~~~
+~~~~,vvv,,~~,,::,,,,,,,,,,,~~~
+~~~~,,,,,,,,,,,~~,,,,,,,,,,~~~
+~~~~,,,,,,,,,,,~~,,,,,l,,l,~~~
+~~~~~,,,,,,,,,,,,,,,,,,,,,~~~~
+~~~~~r,,,,,,,,,,,,,,,,,vv,~~~~
+~~~~~~f,,,,,,v,,,A,l,,,.,,~~~~
+~~~~~~,vf,,,,,,,,,,,,,,v,~~~~~
+~~~~~~,,,v,,,:,,v,v.,,,f,~~~~~
+~~~~,,,,,,,,v:,,,v,,m,m,,,m,~~
+~~~v,,,,,S,,,:A,,,,m,m,,v,,m,~
+~~~,,,,,,,,.,:,,,,,,m,m,,,m,,~
+~~~r,,,,,,,,,:,,,,,m,m,m,m,m,~
+~~~~,v,,,,v.,:,,,,,,m,m,m,m,~~
+~~~~~~~vv,,,,:,,,,,m,m,m,m,~~~
+~~~~~~~~~~,,~:::,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,39 @@
+# Chapitre 5 — La Buvette : 10. La Buvette
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Buvette ; 13 ; 15
+# sculptée (outils/sculpter.py) : croix ; cercle de pierres, étoile
+lieu: Grand Tribunal — La Buvette
+theme tribunal
+teinte 96 100 95
+ambiance poussiere
+au_chargement gt_buvette_ev
+entree greffe 13 14 haut
+sortie 12 15 gtr_greffe buvette
+sortie 13 15 gtr_greffe buvette
+entree loge_montagne 24 8 gauche
+sortie 25 7 gtr_loge_montagne buvette
+sortie 25 8 gtr_loge_montagne buvette
+entree loge_jures 1 8 droite
+sortie 0 7 gtr_loge_jures buvette
+sortie 0 8 gtr_loge_jures buvette
+pnj ciboulette P_HABITANTE 13 6 bas parler gt_ciboulette
+panneau 17 7 gt_menu_buv
+coffre gt_c_buvette 9 10 gt_coffre Sandwich de la Buvette
+
+== grille
+##########################
+#########mmmmmmmm#########
+#########mmmmm############
+#####mm##mmmmlm}}m########
+###}}}m##mmmmmmmmm########
+###mmmm##mmmmmmmmm########
+###mmrrmmmlmmmmGmmmmlmmmm#
+mmmmrrmmmmmmmmmmm<mmmmmmmm
+mmmmrmmmmmmmmmmmmmmmmmmmmm
+###mmmmGmmm}}mmmmlmmmmmmm#
+###mrmmmmcmmmmm}m######m##
+###mrrmmmmmmrmmmm#########
+#mmmmrrrmm}mmmmml#########
+#mmmm###m}mmmmmmm#########
+#mmmm#####mmmmm#m#########
+############mm############

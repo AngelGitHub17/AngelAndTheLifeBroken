@@ -19,20 +19,20 @@ rencontre 20 12 ts_tampons
 
 == grille
 #############mm#############
-#mmmmm#######mm######mlmmmm#
+#mmmmr#######mm######mmmmmm#
 #mmmm##}mm###mm######mmmmmm#
 #mm##m}Wmm###mm######lmmmmm#
 #mm#}mmmmmmmmmmmWm#mmmmmmmm#
 #mm#mmmmmmm}mmmmmmmmWmmmmmm#
 #mmmmmmmmmmmmlmmmmGmmmmmmmm#
-#mmmmm}mmmmmmmmmmmmmWmmWmmm#
-#mmmmmmmmmmmmmmmmm*mmmmmmmm#
-#m##mmmmmmmmWWmlmmmmlmmmmmW#
-#l#WmmWmmmmmmmmmm}mmmmmmmmm#
-#m##WmmmmWmmmmmmmmmmmmmW}mm#
+#mmlmm}mmmmmmmmmmmmmWmmWmml#
+#rmrmmmmmmmmmmmmmm*mmmmmmmm#
+#m##mmmmmmmmWWmlmmmmlmmAmmW#
+#r#WmmWmmmmmmmmmm}mmmmmmmmm#
+#l##WmmmmWmmmmmmmmmmmmmW}mm#
 #mm#mm#mSmmmmmmmmmmmmmmmm#m#
-#mm####mmmmmmmmmmWmmmmmmmml#
+#mm####mmmmmmmmmmWmmmmmmmmm#
 #m#######mmmmmmmWmWmmmmmmmm#
-#mm#####mmmmmmmmmmm##mmmrmm#
-#mmmmmmm#Wmmmmmmmm###mmmmmm#
+#mm#####mmmmmmmmmmm##rmmmmm#
+#mmmmmmm#Wmmmmmmmm###mmmmAm#
 #############mm#############

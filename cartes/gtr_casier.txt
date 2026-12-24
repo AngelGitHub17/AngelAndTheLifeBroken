@@ -1,0 +1,35 @@
+# Chapitre 5 — Le Casier sept : 38. Le Casier sept
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Casier sept ; 11 ; 13
+# sculptée (outils/sculpter.py) : rotonde ; verger
+lieu: Grand Tribunal — Le Casier sept
+theme tribunal
+teinte 99 100 97
+ambiance poussiere
+entree procedure 11 12 haut
+sortie 10 13 gtr_procedure casier
+sortie 11 13 gtr_procedure casier
+entree toit 11 1 bas
+sortie 10 0 gtr_toit casier
+sortie 11 0 gtr_toit casier
+si gt_lampe tuile 10 1 m
+si gt_lampe tuile 10 2 m
+si gt_lampe tuile 11 1 m
+si gt_lampe tuile 11 2 m
+examiner 11 5 gt_casier_ev
+
+== grille
+##########mm##########
+######################
+########mm##mm########
+######mmmmmmmmmm######
+#####mmmmmmmmmmmm#####
+####mAmmAmmrmmAmmm####
+#mmmmmmmmmmmmmmmmmAmm#
+#mmmmAmmAmmAmmAmmmlmm#
+####mmmmmmmmmmmmmm####
+#####AmmAmmAmmAmm#####
+######mmmmmmmmmm######
+########mmmm##########
+##########mm##########
+##########mm##########

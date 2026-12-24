@@ -14,7 +14,7 @@
 #define MAX_L 6
 #define ETQ_PNJ 100                       // la même étiquette que les dialogues de l'exploration (exploration.c)
 enum { PHRASES, DOSSIER, OBJECTION };
-static bool jadis(void) { return drapeau("jadis"); }
+static bool jadis(void);
 static struct {
     bool actif;
     int ecran, i, nb, choisie, nb_d, bonne_l, bonne_d, erreurs, t;
@@ -22,6 +22,7 @@ static struct {
     char id[24], qui[28];
     char l[MAX_L][220], nom[MAX_L][40], desc[MAX_L][200];
 } T;
+static bool jadis(void) { return drapeau("jadis") || !strcmp(T.id, "lampe"); }      // v0.61 : à la dernière audience, on dit le mot de Seth
 
 static const Bouton b_avant = { 4, 126, 44, 28, "<", ICONE_AUCUNE }, b_apres = { 208, 126, 44, 28, ">", ICONE_AUCUNE };
 static const Bouton b_detail = { 54, 126, 148, 28, "Demander un détail", ICONE_AUCUNE };
@@ -158,7 +159,7 @@ int temoin_maj(void)
     if (entrees.appuis & KEY_B || (entrees.touche && bouton_touche(&b_retour, x, y))) { T.ecran = PHRASES; SON(CLIC); temoin_dessiner(); return 0; }
     if (T.choisie >= 0 && (entrees.appuis & KEY_A || (entrees.touche && bouton_touche(&b_montrer, x, y)))) {
         if (T.i == T.bonne_l && T.choisie == T.bonne_d) { T.ecran = OBJECTION; T.t = 0; if (strcmp(T.id, "silence")) { SON(ECLAIR); SON(PARFAIT); } else son_doucement(true); dessiner_objection(); return 0; }
-        char n[24]; snprintf(n, sizeof(n), jadis() ? "tm_jnon_%d" : "tm_non_%d", T.erreurs % 4 + 1);
+        char n[24]; snprintf(n, sizeof(n), drapeau("jadis") ? "tm_jnon_%d" : "tm_non_%d", T.erreurs % 4 + 1);
         T.erreurs++; T.ecran = PHRASES; SON(ERREUR);
         temoin_dessiner(); dialogue_lancer(n, ETQ_PNJ);
     }

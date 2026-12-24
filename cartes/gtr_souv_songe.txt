@@ -1,0 +1,38 @@
+# Chapitre 5 — Un morceau de rêve : 51. Un morceau de rêve
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Un morceau de rêve ; 14 ; 17
+# sculptée (outils/sculpter.py) : delta ; jardin, verger
+lieu: Grand Tribunal — Un morceau de rêve
+theme songe
+teinte 95 100 91
+ambiance poussiere
+au_chargement gt_souv_songe_ev
+entree souv_soir 14 16 haut
+sortie 13 17 gtr_souv_soir souv_songe
+sortie 14 17 gtr_souv_soir souv_songe
+entree souv_ecole 14 1 bas
+sortie 13 0 gtr_souv_ecole souv_songe
+sortie 14 0 gtr_souv_ecole souv_songe
+panneau 17 8 gt_oreiller
+rencontre 9 11 gt_regards
+coffre gt_c_songe 20 12 gt_coffre Sandwich de la Buvette
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~,,,:,,~~~~~~~~,A~
+~~~~~~~~~~~~~,:,~~~~~~~a,,,~
+~~~~~~~~~~~~~,:,~~~~~,,,,,~~
+~~~~~~~~,,,,,,:,,,r,,,,a~~~~
+~~~~~~A,,A,,A,:A,,,,,,~~~~~~
+~~~~,,,,,,,,,,:,,,,a,,~~~a,~
+~.,,,,A,,A,,A,:A,W,f,.,faf,~
+~,.,.,,,,,,,,,:,,,,,,,,,,,~~
+~,,,,,~~,,,,A,:A,,.,,n,,~~~~
+~~~~~~~~,,,,,,:,,,,,,,~~~~~~
+~~~~~~~~,,,.f.:,,fa,c,,faf,~
+~~~~~~~~~~~~~,:,,af,,,,afa,~
+~~~~~~~~~~~~~,:,,,,,,r,,,,~~
+~~~~~~~~~~~~~,:,,~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,51 @@
+# Chapitre 5 — Le Vestiaire, dans le noir : 46. Le Vestiaire, dans le noir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Le Vestiaire, dans le noir ; 15 ; 19
+# sculptée (outils/sculpter.py)
+lieu: Grand Tribunal — Le Vestiaire, dans le noir
+theme tribunal
+teinte 96 100 96
+ambiance poussiere
+au_chargement gt_flamme_1_ev
+entree pas_noirs 15 18 haut
+sortie 14 19 gtr_pas_noirs vestiaire_noir
+sortie 15 19 gtr_pas_noirs vestiaire_noir
+entree escalier_noir 15 1 bas
+sortie 14 0 gtr_escalier_noir vestiaire_noir
+sortie 15 0 gtr_escalier_noir vestiaire_noir
+si gt_flamme_1 tuile 14 1 :
+si gt_flamme_1 tuile 14 2 :
+si gt_flamme_1 tuile 15 1 :
+si gt_flamme_1 tuile 15 2 :
+flamme gtf1 12 gt_feux_1_ev
+foyer 11 15
+lanterne 23 16 3
+lanterne 20 10 4
+lanterne 24 5 4
+lanterne 14 6 3
+si gt_flamme_1 tuile 14 1 :
+si gt_flamme_1 tuile 14 2 :
+si gt_flamme_1 tuile 15 1 :
+si gt_flamme_1 tuile 15 2 :
+
+== grille
+##############,,##############
+##############################
+##,.,,,lal..r,##,,.,aaa,a,a,##
+##,.,,.rAlaa,,,,A...,..a,..r##
+##l.,,.,,,.AAAAAA,,,rrr,,,,a##
+##.l,aAmmm,,%,,,%,,,rrr,u,,,##
+##A.,r,mmm,%%,u,%%,,%,,,,,l,##
+##,,A.,mmm,,%,,mmm%%%%%,..,,##
+##lAAl.r,.,,%%%mmmAAAAAAAa,r##
+##a,Aa.,a.,,,,%mmm,,,,,%,,,l##
+##,aAAmmmmm.rr,,%%,,uA,%%A,,##
+##,aAlmmmmm,rrr,,%,,,A,%AAAA##
+##,AA.AAmmmmrrr,,%%,,A%%,Aa,##
+##.AAAa,mmmmrrr,,,%%AA%,,Aaa##
+##,A,.,..,A,,.,,r,,,AA,,aA.,##
+##,Aa,,,.,A{,A.,..A,AA,,,...##
+##.A,.,..,A,,a,,,,..AA,u,,,.##
+##aA,aa...A,,,,,,.,..A,,,,r,##
+##############,,##############
+##############,,##############

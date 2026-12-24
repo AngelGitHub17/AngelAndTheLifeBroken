@@ -1,0 +1,42 @@
+# Chapitre 5 — La Table du greffier : 57. La Table du greffier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Table du greffier ; 15 ; 19
+# sculptée (outils/sculpter.py) : nef ; bosquet, alignements
+lieu: Grand Tribunal — La Table du greffier
+theme tribunal
+teinte 100 100 94
+ambiance poussiere
+au_chargement gt_tous_ev
+entree jures_noir 15 18 haut
+sortie 14 19 gtr_jures_noir refuge
+sortie 15 19 gtr_jures_noir refuge
+entree pesee_4 15 1 bas
+sortie 14 0 gtr_pesee_4 refuge
+sortie 15 0 gtr_pesee_4 refuge
+panneau 19 8 gt_t_dessin
+pnj t_solange P_HABITANTE 8 8 droite parler gt_t_solange
+pnj t_clavette P_ENFANT 18 9 gauche parler gt_t_clavette
+pnj t_plaideur P_ANCIEN 10 13 haut parler gt_t_plaideur
+pnj t_barnabe P_ANCIEN 14 7 bas parler gt_t_barnabe
+
+== grille
+##############mm##############
+########mmmm##mmmmmmmr########
+########mm##mmmmmmmmmm########
+########mm#Wmmmmmmm}mm########
+########nmmmmmnmnmmm}mm#######
+########mmmmmmmmmmmmmmmWmmmlm#
+########mmmmmmmmmmmmmmm}mmmmm#
+#######mmmnmnmmmnmmmmmmmmmmmm#
+##mmmmmmmmmmmmmmmmm}m}mm}mmmm#
+#m}}mmmmmmmmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmm}mmmmmmmmmmmmmm#m#
+#mmmmm}mmmm}mmmmAmAmmmmmmmW#m#
+#mmmm}mmmmmmmmmAmAmmmm}mmmm#m#
+#mmmWmWmmmmm}mAmAmAmmmmmmmm#m#
+####mmmmmmmmmmmamAmmSmmmmm}mA#
+####}mmmWmmmmmamAmmmmmmW}mmmm#
+#######mm}mmmmmmmmmmmm}mmmmmm#
+###########m##mm#m}mmmWmmW####
+########mlmm##mm####m#########
+##############mm##############

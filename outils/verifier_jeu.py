@@ -265,6 +265,11 @@ def jouer(depart, but, drapeaux=()):
                 vus, f = reste | {q for q in p0}, []
                 for q in reste:
                     if q in sorties and q not in p0: places.add(sorties[q])
+        ps = next((m for m in L if m[0] == "pesee"), None)
+        if ps and nom31("pesee_" + ps[1]) not in F:               # v0.61 : on peut équilibrer les poids, sans toucher à ceux qui sont scellés
+            P_ = [(int(m[3]), g[int(m[2])][int(m[1])], len(m) > 4) for m in L if m[0] == "poids"]; atteints = {0}
+            for v, c_, sc in P_: atteints = {a + s * v for a in atteints for s in (((1,) if c_ == "_" else (-1,)) if sc else (1, -1))}
+            if P_ and all(c_ in "_$" for _, c_, _ in P_) and 0 in atteints and sum(v if c_ == "_" else -v for v, c_, _ in P_): F.add(nom31("pesee_" + ps[1])); lancer(ps[2])
         rg = next((m for m in L if m[0] == "regle"), None)
         if rg and p0 and nom31("regle_" + rg[1]) not in F:        # v0.60 : la sortie s'atteint en respectant la règle ; sans elle, on ne passe pas
             GD = {(0, -1): (-1, 0), (-1, 0): (0, 1), (0, 1): (1, 0), (1, 0): (0, -1)}; h_, b_ = int(rg[5]), int(rg[6])
@@ -521,5 +526,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, lampes %s%s%s" % ("mtl", len(tot) - len(manque), len(tot), "allumées" if fin else "NON ALLUMÉES", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     tot = {x for x in CARTES if x.startswith("tsl_")}; manque = sorted(tot - c); fin = "ts_fini" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, jury %s%s%s" % ("tsl", len(tot) - len(manque), len(tot), "au complet" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("gtr_")}; manque = sorted(tot - c); fin = "c5_fini" in F; ok = ok and fin and len(tot) == 70 and not manque and not COINCES
+    print("  %-11s %d/%d cartes, chapitre 5 %s%s%s" % ("gtr", len(tot) - len(manque), len(tot), "terminé" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

@@ -1,0 +1,978 @@
+# Chapitre 5, lieu final : le Grand Tribunal (70 cartes)
+# De DidiKaria (24/12/2026) : le procès de Nox ; Nox est déclaré coupable ; un combat, puis la fin de Nox ; Nox reste le même jusqu'au bout.
+# De ses fiches : Karia (avocat, magie du Sang, il cache sa fatigue) ; Nox (poli, froid, il annule ce qu'il touche tant qu'il reste concentré,
+#   il se soigne mais cela lui coûte, il se croit au-dessus de tout, il n'a ni allié ni serviteur) ; l'épée n'est pas un sort.
+# Déjà dans le jeu : tous les témoins et toutes les preuves des mondes 1 à 7 ; la lampe de Côme, que Seth avait gardée.
+# PROPOSITION : le bâtiment, ses habitants, le déroulé des audiences, la déclaration de Seth, les combats et toutes les paroles.
+# Jamais dit ici : ce que les fiches gardent secret entre Angel et Nox, et la raison de l'âge de Nox.
+
+== titre_gtr
+Le Grand Tribunal
+
+# =====================================================================================================================
+# I. LA VEILLE
+# =====================================================================================================================
+== gt_arrivee
+[] La porte s'ouvre. Elle ne grince pas. Elle s'éclaircit la voix.
+[] Derrière, il y a une salle, et derrière la salle, un escalier, et derrière l'escalier, d'autres salles, jusqu'au ciel.
+== gt_arrivee_2
+[Léo] Il y a quelqu'un ? …quelqu'un ? …quelqu'un ?
+[] Un petit homme sort de derrière une colonne. Il porte une canne deux fois plus grande que lui. Il en frappe le sol.
+[Huissier Talon] SILENCE !
+[Soren] On n'avait rien dit.
+[Huissier Talon] C'est pour que ce soit clair. Affaire ?
+[Karia] « Tout le monde contre Nox. » Audience demain, neuf heures.
+[] La canne reste en l'air. Le petit homme ne frappe pas.
+[Huissier Talon] …Il vient ?
+[Karia] Il vient.
+== gt_retour
+[] Derrière la porte, les Terres sans Loi. On entend quelqu'un crier « non », très loin, et quelqu'un lui répondre « d'accord ».
+== gt_plaque
+[] « GRAND TRIBUNAL. Ici, tout le monde peut parler. » Dessous, en plus petit : « Chacun son tour. »
+== gt_escalier
+[] Le Grand Escalier. Il y a une marche par affaire jugée. La dernière n'est pas encore posée. La pierre attend, contre le mur.
+== gt_marche
+[] Une pierre toute neuve, sans nom. Quelqu'un l'a déjà balayée.
+== gt_pas_perdus
+[] La Salle des Pas perdus. On y garde tous les pas de ceux qui ont attendu ici. Ils tournent encore, sans personne dedans.
+[Élina] Ils ont l'air inquiets.
+[Karia] On est toujours inquiet, quand on attend. C'est la salle la plus honnête du bâtiment.
+[Huissier Talon] Les témoins sont à l'ouest. Le greffe est à l'est. Le nord est fermé : le Contradictoire n'est pas équilibré.
+[Kaël] Le quoi ?
+[Karia] Le pour et le contre. Ici, on ne monte pas à l'étage tant que les deux ne pèsent pas pareil.
+== gt_talon
+[Huissier Talon] Il faudra dire « Votre Honneur », pas « Votre Grandeur », pas « Madame », et surtout pas « Mamie ». C'est arrivé une fois.
+== gt_pas
+[] Des traces de pas font les cent pas. Elles en sont à quatre-vingt-dix-neuf.
+[Chaos] …Pas de commentaire.
+== gt_vestiaire
+[] Le Vestiaire. Des centaines de robes noires, sur des cintres. Elles bavardent. Elles se taisent dès qu'on entre.
+== gt_robe
+[] Un petit crochet, tout au bout. Une robe toute neuve. Une étiquette : « Stagiaire : Kaël. »
+[Kaël|surpris] …C'est vous qui…
+[Karia] Il fallait une taille. J'ai demandé à Élina de te mesurer pendant que tu dormais.
+[Élina] Tu parles, en dormant. Tu as dit « page de gauche ».
+[] (Vous obtenez la Robe de stagiaire.)
+== gt_robe_deja
+[] Le crochet est vide. L'étiquette est restée. Kaël a demandé à la garder.
+== gt_greffe
+[] Le Greffe. Des étagères jusqu'au plafond, et une échelle qui a le vertige.
+== gt_paraphe
+[Greffier Paraphe] Pièces à conviction ? Posez là. Un carnet. Un fil doré. Une petite ombre qui dort dans une boîte… Bonjour, toi. Un cerf-volant. Trois cent douze bulletins ? Non, ceux-là, c'est pour une autre fois.
+[Greffier Paraphe] Tout est en ordre. Il y a des dossiers plus gros. Je n'en ai jamais vu d'aussi lourd.
+[] Il ouvre le grand livre des audiences. Il trempe sa plume. Il écrit « Nox ». L'encre recule un peu sur le papier.
+[] (Le dossier est déposé.)
+== gt_paraphe_deja
+[Greffier Paraphe] J'ai recopié le nom trois fois. À chaque fois, l'encre recule. Alors j'ai appuyé.
+== gt_livre
+[] Le grand livre des audiences. « Le Roi contre son ombre. » « Le Jardin contre la Limace : accord trouvé. » « Un mardi. »
+== gt_pesee_1
+[] Le Petit Contradictoire. Des poids de pierre, sur le sol. Chacun porte un nombre.
+[Huissier Talon] Les bleus sont pour. Les dorés sont contre. Touchez un poids, il change d'avis. Quand les deux côtés pèsent pareil, l'escalier descend.
+[Soren] Donc on doit se mettre d'accord avec nous-mêmes.
+[Karia] C'est l'exercice le plus difficile du métier.
+[] (Touche un poids pour le changer de côté. Le compte s'affiche en bas.)
+== gt_pesee_ok_1
+[] Tout est à l'équilibre. Quelque part, un escalier soupire, et descend.
+== gt_aile
+[] L'Aile des témoins. Quatre portes, et derrière chacune, des gens qui ont fait un très long voyage pour dire trois phrases.
+== gt_registre_temoins
+[] « Témoins : 14. Jurés : 6. Chats : 1. »
+== gt_loge_solange
+[] La première loge. Dame Solange relit une feuille. Sa fille lui tient l'autre main. Elles n'ont pas l'air de savoir qu'elles se tiennent la main.
+== gt_solange
+[Dame Solange] J'ai tout écrit. Pour ne pas oublier. Et puis j'ai vu que je n'oubliais pas.
+[Fille de Solange] Elle me l'a récité au petit déjeuner. Au déjeuner aussi. Je le connais par cœur. Je suis contente de le connaître par cœur.
+== gt_loge_prison
+[] La deuxième loge. Le gardien Théodule a repassé sa casquette. La petite Clavette dessine. La directrice Ferrane a apporté une règle, et une boîte.
+== gt_theodule
+[Gardien Théodule] Je dirai ce que j'ai fait, et ce que je n'ai pas fait. J'ai répété devant le chat.
+[Petite Clavette] On a un chat, maintenant ! Il s'appelle Placard !
+== gt_ferrane
+[Directrice Ferrane] La boîte ? C'est un carton du dépôt. Les effets d'un ancien détenu. Je ne savais pas à qui les rendre. Il riait tout le temps, celui-là.
+[] Personne ne demande lequel.
+[Directrice Ferrane] Elle est scellée. Je l'ai confiée au greffe. Le règlement dit qu'il faut une raison pour l'ouvrir. Je suis désolée. Je crois encore un peu au règlement.
+[Angel] …On ne l'ouvrira pas sans raison.
+== gt_loge_ombres
+[] La troisième loge. Les volets sont fermés, et une seule lampe est allumée. Sur le mur, il y a une personne de trop.
+== gt_nuitee
+[Raccommodeuse Nuitée] J'ai apporté mon aiguille. Dans un tribunal, il y a toujours quelque chose de déchiré.
+== gt_helio
+[Allumeur Hélio] Une lampe, pas plus. J'ai promis. J'en ai une deuxième dans ma poche, éteinte. Pour me rassurer.
+== gt_lazare
+[Petit Lazare] Elle a le trac. Regardez, elle fait un lapin, et il tremble.
+[Noam] C'est normal. Je parlerai à sa place. Je n'ajouterai rien.
+== gt_loge_montagne
+[] La quatrième loge sent la soupe. Personne n'a été surpris.
+== gt_tobin
+[Tobin] J'ai mis mon beau casque. Celui qui n'a jamais rien reçu.
+== gt_galine
+[Galine] Quatorze témoins, six jurés, neuf vous autres. Vingt-neuf bols. J'en ai fait trente.
+== gt_tampon
+[Inspecteur Tampon] Le rapport est dans ma sacoche. Je l'ai relu. J'ai trouvé une faute. Je l'ai corrigée. Je me sens très bien.
+== gt_buvette
+[] La Buvette. On y mange debout, à toute vitesse, avec l'air d'être en retard.
+== gt_ciboulette
+[Buvetière Ciboulette] Un sandwich ? On a « l'Acquittement » et « le Sursis ». Le Sursis est au fromage, mais on ne sait pas quand.
+== gt_menu_buv
+[] « Plat du jour : l'Affaire classée. (C'est froid.) »
+== gt_loge_jures
+[] La Chambre des jurés. Six lits, six bougies. Ils se disputent pour savoir qui prendra le lit près de la fenêtre. Ils ont l'air ravis de se disputer.
+== gt_j_zoe
+[Fermière Zoé] J'ai apporté des choux. On ne juge pas le ventre vide.
+== gt_j_taillefer
+[Doctoresse Taillefer] J'ai regardé votre avocat marcher. Il dort trois heures. Dites-lui que je le sais.
+== gt_j_peutetre
+[Brigand Peut-être] J'ai cousu six écussons. Il y a écrit « Juré ». J'ai fait le J à l'envers sur le premier. Je l'ai gardé pour moi.
+== gt_j_crieur
+[Crieur Ouï-dire] (tout bas) J'ai dit bonsoir à quelqu'un. Il m'a répondu. Ça marche dans les deux sens.
+== gt_j_sanprix
+[Marchand Sanprix] Combien vaut une voix ? J'ai demandé. On m'a dit : « Pareil que les autres. » Je n'en reviens pas.
+== gt_j_barnabe
+[Barnabé] …J'avais huit ans. J'ai pensé à lui toute ma vie. Lui, il ne me reconnaîtra pas.
+[Karia] Vous pouvez encore refuser, monsieur. Personne ne vous en voudra.
+[Barnabé] Je sais. C'est bien pour ça que je reste.
+== gt_archives
+[] Les Archives. Un million de dossiers. Ils dorment, et ils n'aiment pas du tout qu'on allume.
+== gt_archives_soeurs
+[] La Salle de lecture. Neuf lampes vertes. Elles sont sœurs, elles aussi. On commence à connaître la famille.
+[Léo] Je LES CONNAIS ! C'est les mêmes qu'à la montagne ! Tu touches, ça change les voisines !
+== gt_soeurs_ok
+[] Neuf lampes vertes. Tout au fond, une étagère avoue qu'elle est une porte.
+== gt_article
+[] Le premier dossier jamais ouvert ici. Il n'y a qu'une feuille dedans, et une phrase.
+[] « Article 1. Tout le monde peut parler. Même celui qui a eu tort. Même celui qui n'est plus là. »
+[Noam] « Même celui qui n'est plus là. »
+[] Il recopie la phrase dans un coin de sa main. Son écriture est toujours aussi petite.
+== gt_article_ferme
+[] Une étagère. Elle fait semblant de n'être qu'une étagère. Il faudrait plus de lumière.
+== gt_article_deja
+[] Article 1. Noam l'a sur la main. Il vérifie de temps en temps qu'il ne s'est pas effacé.
+== gt_portraits
+[] La Galerie des juges. Cent portraits, tous très sérieux. L'un d'eux tire la langue. On ne le voit que d'un certain côté.
+== gt_portrait
+[] « Juge Balancine, à ses débuts. » Elle est toute jeune. Elle a déjà l'air de peser quelque chose.
+== gt_gtro_fini
+[] La statue tombée a été rangée contre le mur. On lui a mis un coussin.
+== gt_gtro_ok
+[] Une statue de la Justice est tombée en travers du passage. Elle pèse le poids d'une ville.
+[Soren] Personne ne touche. Je m'en occupe.
+[] Il la soulève. Il la redresse. Il lui remet son bandeau droit, sans faire exprès d'être doux.
+== gt_pesee_2
+[] Le Grand Contradictoire. Il y a davantage de poids. L'un d'eux porte un sceau de plomb : il ne changera pas d'avis.
+[Kaël] Un poids têtu.
+[Soren] On en connaît.
+== gt_pesee_ok_2
+[] Le poids têtu n'a pas bougé. C'est tout le reste qui s'est arrangé autour. L'escalier descend.
+== gt_terrasse
+[] La Terrasse. On est au-dessus des nuages. Le soleil se couche. Quelqu'un a sorti des chaises.
+[] Karia est accoudé à la rambarde. Il a un dossier sous le bras. Il ne le lit pas.
+== gt_freres
+[Angel] Tu répètes ?
+[Karia] Je regarde. On n'a pas une vue pareille, au cabinet.
+[Chaos] Il répète.
+[Karia] …Je répète.
+[] Ils s'assoient tous les trois par terre, le dos contre la rambarde.
+[Angel] Et si le jury dit qu'il est innocent ?
+[Karia] Alors il sortira par la grande porte, et je lui tiendrai le battant. C'est ça, un procès. Sinon, c'est nous qui décidons tout seuls dans notre coin. Et ça, c'est ce que lui, il fait.
+[Chaos] Tu es sérieux.
+[Karia] Très. J'ai horriblement peur.
+[] C'est la première fois qu'il le dit. Angel lui donne un coup d'épaule. Chaos aussi, de l'autre côté. Il est coincé. Il a l'air d'aimer ça.
+== gt_elior
+[Elior] Il a posé l'épée contre le mur de la loge. Il l'a posée comme on pose un parapluie. Je crois que c'est bon signe.
+== gt_nuit
+[] La nuit. Tout le monde dort, ou fait semblant.
+[] Dans la chambre des élèves, une bougie brûle encore.
+[Kaël] « Mesdames et messieurs les jurés… » Non. « Bonjour. » Non plus.
+[Soren] Il est deux heures.
+[Kaël] Karia veut que je dise quelques mots, à la fin. Moi. Devant tout le monde.
+[Soren] Page de gauche : ce qu'on sait. Page de droite : ce qu'on ne sait pas. Tu lis la page de gauche, et tu t'arrêtes. C'est tout.
+[Kaël] …C'est bien, ça.
+[Soren] C'est de toi, idiot. Dors.
+== gt_nuit_leo
+[Léo] (il dort) …Votre Grandeur… c'est la chèvre qui a commencé…
+== gt_nuit_noam
+[Noam] Il ne manque qu'une chose, dans le dossier de Côme. On sait que la lampe était froide. Mais ça, c'est nous qui le savons. Personne ne l'a jamais dit à voix haute.
+[Élina] Seth le savait.
+[Noam] Oui.
+[] Ils regardent tous les deux la bougie.
+== gt_dormir_deja
+[] Un lit vide. On n'a pas beaucoup dormi dedans.
+== gt_dormir
+[] Un lit. Demain, neuf heures.
+
+# =====================================================================================================================
+# II. LE PROCÈS
+# =====================================================================================================================
+== gt_matin
+[] Huit heures. La Salle des Pas perdus est pleine. Il y a des robes noires, des casques de mineurs, des manteaux de la Cité, des drapeaux que personne ne reconnaît.
+[Léo] Il y a des gens de PARTOUT !
+[Élina] Ils sont venus à pied, pour la plupart.
+[] À neuf heures moins une, le bruit s'arrête. D'un seul coup. Comme quand on ferme une porte.
+== gt_foule_1
+[Passant] Je n'ai rien à dire, moi. Je suis venu pour que ça fasse du monde.
+== gt_foule_2
+[Vieux Plaideur] J'ai planté ma haie ! Trois arbustes ! Je vous garde une place au premier rang !
+== gt_foule_3
+[Petit Alinéa] C'est le plus grand procès du MONDE ! J'ai demandé si je pouvais être témoin ! On m'a dit : « De quoi ? » J'ai dit : « DE TOUT ! »
+== gt_entree
+[] La grande porte est ouverte. Il est là. Il est venu seul, à pied, par le milieu.
+[] Il porte des gants. Il s'essuie les pieds. Il salue l'huissier d'un signe de tête.
+[Nox] Bonjour. Je suis attendu.
+[] Trois cents personnes s'écartent. Personne n'a crié. C'est exactement ce silence-là. Celui du réfectoire.
+== gt_chambre
+[] La Grande Chambre. En haut, la juge. À droite, six chaises. À gauche, une table, et un verre d'eau. Au milieu, une barre.
+[Juge Balancine] Affaire « Tout le monde contre Nox ». Qui parle pour tout le monde ?
+[Karia] Moi, Votre Honneur. Au début. Ensuite, chacun parlera pour soi.
+[Juge Balancine] Et qui parle pour l'accusé ?
+[Nox] Personne. Je fais les choses moi-même.
+[] Il regarde le jury. Il passe d'un visage à l'autre, comme on lit un menu. Il s'arrête au sixième.
+[Nox] Un juré très âgé. Nous nous connaissons ?
+[Barnabé] …Vous, non.
+[Juge Balancine] Vous pouvez demander qu'il soit remplacé. C'est votre droit.
+[Nox] Pourquoi faire ? Je suis curieux.
+== gt_barre
+[] La barre des témoins. Des milliers de mains l'ont usée. Elle est très douce, à cet endroit-là.
+== gt_silence_nox
+[] Nox a croisé les mains. Il regarde la salle comme on regarde la pluie.
+== gt_jure_muet
+[] Un juré ne parle pas pendant l'audience. Il fait un tout petit signe de la main, sous le banc.
+== gt_chaos_barre
+[Chaos] Je suis à la barre. Je n'ai pas bougé. C'est déjà énorme.
+== gt_barre_deja
+[] La barre est vide, pour le moment.
+== gt_reprise
+[Juge Balancine] L'accusé reprend depuis le début. Prenez votre temps. Lui, il prend le sien.
+== gt_aud_1
+[Gardien Théodule] Je m'appelle Théodule. Je suis gardien. Je lui ai dit le jour où la classe viendrait. Ça, je l'ai fait. Le reste, je ne l'ai pas fait. J'ai mis des mois à trier.
+[Dame Solange] Je m'appelle Solange. Il a mangé une soupe avec moi. Il n'y avait pas de soupe. J'ai une fille. Il me l'avait prise.
+[] Elle se rassoit. Sa fille n'a pas lâché sa main.
+[Nox] C'est très touchant. Puis-je répondre ?
+== tm_evasion
+[Nox] Une prison doit garder. La mienne n'avait qu'un rideau. Je suis sorti, comme on sort d'une pièce.
+[Nox] Je n'ai menacé personne. J'ai même dit bonjour.
+[Nox] Je n'avais rien à cacher : j'ai laissé derrière moi une cellule propre, et vide.
+[Nox] Personne ne s'est plaint de mon absence. J'en conclus qu'elle ne gênait pas.
+== tm_evasion_1
+[Kaël] Alors pourquoi avoir attendu si longtemps ?
+[Nox] Je lisais.
+== tm_evasion_2
+[Léo] Vous avez dit bonjour AVANT de nous attaquer !
+[Nox] C'est ce que je viens de dire.
+== tm_evasion_3
+[Karia] Vide. Vous en êtes sûr ?
+[Nox] J'ai fait le lit.
+== tm_evasion_4
+[Directrice Ferrane] On ne s'est pas plaint. On ne le savait pas.
+[Nox] Voilà.
+== tm_evasion_d
+[Compte du soir] « Une barrière allumée, une forme assise : un détenu. » Signé chaque soir, pendant des mois.
+[Parole de Théodule] « Je lui ai dit le jour. » C'est tout ce qu'il a fait.
+[Plan de la cellule] « Ni porte, ni serrure, ni clé. »
+== gt_aud_1_fin
+[Kaël] Elle n'était pas vide. Vous y avez laissé une ombre, avec vos cheveux et votre manteau. Elle devait dire que vous étiez toujours là.
+[Kaël] On ne cache pas une absence dont on n'a pas honte.
+[Nox] La honte. Quel mot étrange. J'ai évité une dispute.
+[] Un des jurés écrit quelque chose. C'est Zoé. Elle écrit lentement, et elle appuie.
+[Juge Balancine] L'audience est suspendue une heure. Il y a une cour, à l'est. Marchez un peu. Moi, je vais m'asseoir ailleurs, ça me changera.
+[] (La porte de l'est est ouverte.)
+== gt_couloir_robes
+[] Le Couloir des Robes. Elles se sont décrochées toutes seules. Elles plaident les unes contre les autres, et elles veulent un arbitre.
+== gt_robe_mur
+[] Une robe est restée au crochet. « Je préfère écouter », dit l'étiquette.
+== gt_cour
+[] La Cour intérieure. Une fontaine, un vieil arbre, des bancs. Nox est assis au bord de l'eau. Personne ne s'est assis à moins de dix pas.
+[] Kaël s'arrête. Puis il y va.
+[Kaël] Pourquoi vous êtes venu ?
+[Nox] On allait parler de moi. Et j'aime bien savoir comment les gens s'y prennent.
+[Nox] Vous êtes doué. Vous rangez. Vous comptez. Nous nous ressemblons un peu.
+[Kaël] Non.
+[] Il l'a dit tout simplement. Sans crier.
+[Kaël] Moi, quand je compte, c'est pour être sûr que tout le monde est là.
+[] L'eau de la fontaine n'a pas de reflet, à l'endroit où Nox la regarde.
+== gt_nox_cour
+[Nox] Vous reviendrez. On revient toujours finir une phrase.
+== gt_arbre
+[] Un vieil arbre. On y a accroché des papiers : « Merci. » « J'ai perdu, mais on m'a écouté. »
+== gt_pesee_3
+[] L'Escalier contradictoire. Sept poids, dont deux scellés.
+[Léo] Pour. Contre. Pour. Contre. Contre. J'ai oublié ce qu'on jugeait.
+== gt_pesee_ok_3
+[] Pour et contre, au gramme près. L'escalier descend. Il commence à les reconnaître.
+== gt_public
+[Passante] Il a l'air si gentil. C'est ça qui m'a fait venir. Moi aussi, j'ai connu quelqu'un qui avait l'air si gentil.
+== gt_chambre_2
+[] La deuxième audience. On a fermé les rideaux. Au milieu de la salle, un drap blanc, une bougie. Une petite ombre s'avance, toute seule, jusqu'à la barre.
+[] Noam se met à côté d'elle. Il ne la touche pas. Il attend qu'elle commence.
+== gt_aud_2
+[Ombre de Lazare] …
+[Noam] « Je m'appelle l'ombre de Lazare. Je suis petite. On était trois cent douze. Dedans, il faisait noir, et on ne pouvait pas faire de lapin. »
+[Raccommodeuse Nuitée] Je les ai toutes recousues. Trois cent douze. Il y en a qui sursautent encore, quand on souffle une bougie.
+[Nox] J'écoute une ombre raconter une histoire avec la bouche d'un autre. Et c'est à moi que l'on reproche ce genre de choses.
+[Noam] Elle, je lui ai demandé.
+== tm_ombres
+[Nox] J'avais faim. On ne reproche pas à la mer d'avaler des barques.
+[Nox] J'en ai pris trois cent douze. Je les ai comptées. Je compte toujours.
+[Nox] Le soir même, je les ai rendues. Toutes. De mon plein gré.
+[Nox] Depuis, ces gens vivent en pleine lumière. On devrait me remercier.
+== tm_ombres_1
+[Soren] Et vous n'aviez pas de sandwich ?
+[Nox] Ce n'était pas ce genre de faim.
+== tm_ombres_2
+[Kaël] Vous vous souvenez de leurs noms ?
+[Nox] On ne demande pas son nom à une barque.
+== tm_ombres_3
+[Élina] Rendues. Vous les avez ramenées chez elles ?
+[Nox] Je les ai laissées partir. C'est pareil.
+== tm_ombres_4
+[Allumeur Hélio] On ne dormait plus !
+[Nox] Vous voyez ? Que de temps gagné.
+== tm_ombres_d
+[Cahier de Lazare] Un lapin par jour, pendant tout un été sans nuit.
+[Parole de l'ombre] « On était trop serrées. Il a eu mal au ventre, et il nous a rejetées. Il en voulait encore. »
+[Aiguille de lune] Elle recoud les ombres, quand les deux sont d'accord.
+== gt_aud_2_fin
+[Élina] Vous ne les avez pas rendues. Vous n'avez pas pu les garder. Ce n'est pas la même chose, d'ouvrir la main, et d'avoir la main trop petite.
+[] Un murmure court dans la salle. Nox tourne la tête vers elle. Il a l'air de la voir pour la première fois.
+[Nox] Je ne savais pas que l'on pouvait remarquer cela.
+[] La petite ombre fait un lapin sur le drap. Il ne tremble plus. Trois cents personnes l'ont vu.
+[Juge Balancine] L'audience reprendra demain. Et qu'on rallume, s'il vous plaît. Doucement.
+[] (Le nord de la salle est ouvert.)
+== gt_coulisse
+[] Les Coulisses de la Chambre. Des accessoires de procès célèbres. Une chaise de témoin mord les gens qui mentent. Elle est attachée.
+== gt_chaise
+[] La chaise renifle Léo. Elle hésite. Elle le laisse tranquille.
+[Léo] Ha !
+== gt_gtom_fini
+[] L'ombre est partie s'asseoir dans le public. Elle a pris un programme.
+== gt_gtom_ok
+[] Une ombre perdue barre la porte. Elle n'est à personne. Elle a trop peur de se tromper de mur.
+[Noam] Tu peux rester avec nous jusqu'à la fin de la journée. Après, on cherchera.
+[] Elle se range derrière lui. Il a deux ombres, maintenant. Il fait comme si de rien n'était.
+== gt_antichambre
+[] L'Antichambre. Chaos est assis sur une banquette beaucoup trop petite. Il a replié ses jambes. Il regarde la porte.
+[Chaos] Dans deux minutes, il va m'appeler par mon nom.
+[Léo] Tu veux qu'on y aille à ta place ?
+[Chaos] Non.
+[Léo] Tu veux qu'on fasse des grimaces au fond de la salle ?
+[] Chaos réfléchit très sérieusement.
+[Chaos] …Une. Au bon moment.
+== gt_banquette
+[] La banquette. Quelqu'un y a gravé : « Ça va aller. » Et dessous, d'une autre écriture : « Ça a été. »
+== gt_chambre_3
+[] La troisième audience. Chaos marche jusqu'à la barre. On entend chacun de ses pas.
+[] Il pose les mains sur le bois. Il ouvre la bouche. Rien ne sort.
+[Nox] Prends ton temps, Chaos. Je suis là.
+== gt_chaos_cine
+[] Il n'a pas haussé le ton. Il a dit ça doucement, comme avant.
+[] Et tout au fond de la salle, Léo a fait une grimace. La plus laide de sa carrière.
+[] Chaos a éclaté de rire. Un vrai rire. Il n'y a jamais eu ce bruit-là dans la Grande Chambre.
+== gt_aud_3
+[Chaos] Je m'appelle Chaos. Pendant des semaines, mes mains ont fait des choses. Je les regardais faire. Je criais, et ma bouche disait autre chose.
+[Chaos] J'ai blessé des gens que j'aime bien. Je me souviens de chacun. Ce n'était pas moi. J'ai mis longtemps à le croire, et il y a des matins où je dois recommencer.
+[Chaos] Voilà. C'est moi qui parle. C'est tout ce que je voulais dire.
+[] Il ne se rassoit pas. Il reste debout, et il le regarde.
+== tm_volonte
+[Nox] Je n'élève jamais la voix. Demandez-leur.
+[Nox] Chaos m'a écouté. Je parle bien, on me le dit souvent.
+[Nox] Il n'y avait rien, là-dedans. Ni souvenir, ni pensée. Une maison vide. J'ai tout visité.
+[Nox] J'ai emprunté ce dont personne ne se servait. Je l'ai rendu en bon état.
+== tm_volonte_1
+[Chaos] C'est vrai. Il chuchote. C'est pire.
+== tm_volonte_2
+[Karia] « Écouté. » C'est le mot que vous choisissez ?
+[Nox] J'en ai d'autres. Ils ne vous plairont pas.
+== tm_volonte_3
+[Noam] Tout ? Toutes les pièces ?
+[Nox] Du grenier à la cave.
+== tm_volonte_4
+[Élina] « En bon état ». Il ne dormait plus.
+[Nox] Il est debout. Il parle. Il rit, même.
+== tm_volonte_d
+[Cerf-volant] Le douzième. Rouge, sans une déchirure. Caché dans un souvenir. Personne ne l'avait jamais trouvé.
+[Carnet de Kaël] « Page de gauche : ce qu'on sait. »
+[Relevé de la Maison des Songes] « Quatre heures onze. Réveillé. » Quarante nuits de suite.
+== gt_aud_3_fin
+[Soren] Vous avez tout visité ? Alors c'était quoi, le jouet rouge ?
+[Nox] …
+[Soren] Vous ne savez pas. Il y avait un cerf-volant, un frère, un jardin. Il a tout caché, et il a tenu tout seul pendant des semaines.
+[Soren] Et vous, vous êtes passé devant avec votre bougie, et vous avez dit : « Tiens, c'est vide. »
+[Chaos] « Je pense à mon frère. » Je l'ai dit combien de fois, à ton avis ? Sous ton nez ?
+[] Quelque chose passe sur le visage de Nox. Ça ne dure pas. C'est comme une page qu'on tourne trop vite.
+[Nox] Je ne regarde pas dans les tiroirs des enfants.
+[] Chaos descend de la barre. Karia ne dit rien. Il lui tend un mouchoir, en regardant ailleurs.
+[Chaos] Je ne pleure pas.
+[Karia] C'est pour moi. Garde-le-moi une minute.
+== gt_passerelle
+[] La Passerelle des Avis. À droite, on entend ceux qui pensent qu'il est coupable. À gauche, ceux qui pensent qu'il fait un peu froid.
+== gt_gteg_fini
+[] La verrière est réparée. Il manque un morceau. On voit une étoile, dedans.
+== gt_gteg_ok
+[] La verrière se fend au-dessus du passage. Une pluie de verre va tomber.
+[] Elior lève la main. Le verre s'arrête à une paume de leurs têtes, et il se pose, morceau par morceau, comme de la neige bien élevée.
+[Elior] Marchez tranquillement. Je tiens.
+== gt_etiquette
+[] La Salle de l'Étiquette. Un panneau : « Dans ce tribunal, on ne tourne pas à droite. C'est mal vu. »
+[Soren] Ah non. NON. On a déjà donné.
+== gt_etiquette_panneau
+[] « Interdit de tourner à droite. Interdit de faire demi-tour. Le bouton RECOMMENCER est toléré. »
+== gt_etiquette_ok
+[Kaël] C'est la même règle qu'aux Terres sans Loi.
+[Karia] Où crois-tu qu'ils l'aient volée ?
+== gt_biblio
+[] La Bibliothèque des lois. Un livre par loi. Il y en a un tout petit, sur « Ne pas manger la craie ».
+[Kaël] C'est à cause de Léo ?
+[Léo] C'était il y a LONGTEMPS.
+== gt_livre_loi
+[] « Traité des excuses. » La moitié des pages demandent pardon.
+== gt_chambre_4
+[] La quatrième audience. La salle est pleine de lampes. Les veilleurs de la montagne les ont apportées. Quatre mille deux cent sept. On en a posé jusque sur les fenêtres.
+[] Personne n'a demandé la permission. L'huissier Talon en tient une.
+== gt_aud_4
+[Tobin] Je m'appelle Tobin. Je remplis les lampes. Elles étaient pleines.
+[Inspecteur Tampon] Étais : quatre-vingts. Cassés : aucun. Disparus : quatre-vingts. J'avais signé sans lire. J'ai honte. Voilà, c'est dit.
+[] Personne d'autre ne se lève. Alors les cinq élèves se lèvent, tous en même temps.
+[Élina] On n'a pas préparé de phrase.
+[Léo] Il nous comptait à chaque porte.
+[] C'est tout. Ils se rassoient. Dans le jury, le crieur a ouvert la bouche, et il l'a refermée sans bruit.
+== tm_montagne
+[Nox] C'était une nuit froide. On m'avait dit que la montagne était belle.
+[Nox] J'étais venu parler. Je n'ai touché à rien.
+[Nox] Votre professeur aurait pu reculer. Il a choisi.
+[Nox] Je regrette, bien entendu. On me dit que c'est l'usage.
+== tm_montagne_1
+[Léo] Elle EST belle.
+[Nox] Il faisait noir. Je n'ai rien vu.
+== tm_montagne_2
+[Karia] « Rien », c'est très précis.
+[Nox] Je suis quelqu'un de précis.
+== tm_montagne_3
+[Kaël] Oui. Il a choisi.
+[] C'est la seule phrase vraie de la journée, et tout le monde le sait.
+== tm_montagne_4
+[Soren] L'usage.
+[Élina] Soren. Assieds-toi.
+== tm_montagne_d
+[Fil du pacte] Doré, cassé net. « Ce que je touche s'arrête. » Il l'a dit devant neuf témoins.
+[Déposition de Tobin] « Elles étaient pleines. J'ai vérifié deux fois. »
+[Feuille d'appel] Cinq noms, cinq croix. « Bien. Tout le monde est là. »
+== gt_aud_4_fin
+[Kaël] Ce fil gardait quelqu'un en vie. Il ne pouvait pas s'user. Il ne pouvait casser que d'une façon : si vous le touchiez.
+[] Il a posé le fil sur la barre. Il est tout petit. On l'entend se poser.
+[Nox] Un professeur contre une montagne entière. Je l'avais prévenu.
+[Kaël] Il vous avait prévenu aussi. Il avait dit qu'il serait devant.
+[] La juge enlève ses lunettes. Elle les essuie longtemps. Elles n'étaient pas sales.
+[Juge Balancine] …Demain, la dernière. L'élève Côme. La cour vous prévient, Maître : je n'ai vu, dans le dossier, qu'un carnet qui s'arrête avant la fin.
+[Karia] Je sais, Votre Honneur.
+[] (Le nord de la salle est ouvert.)
+== gt_chapelle
+[] La Petite Chapelle des lampes. On y a mis celles qui ne tenaient plus dans la salle. Certaines sont éteintes.
+== gt_soeurs_ok_2
+[] Toutes. Il y en a une au milieu, un peu plus haute. On ne sait pas qui l'a mise là.
+[Léo] Bonsoir, professeur. On a bien parlé, aujourd'hui.
+== gt_loge_angel
+[] La loge des avocats. Karia a étalé tout le dossier de Côme par terre. Ça fait un tout petit rectangle.
+[Karia] Le carnet dit que Nox l'a fait venir. Il ne dit pas ce qui s'est passé ensuite. Nox dira « accident ». Il l'a déjà dit une fois. Ça a marché.
+[Kaël] Mais la lampe était froide !
+[Karia] Qui l'a vue ? Qui l'a touchée ? Qui peut le dire ?
+[] Silence. Il n'y a qu'une personne qui l'ait tenue dans ses mains, ce soir-là.
+[Angel] …Il gardait tout, Seth. Les tickets, les bouts de ficelle. Il disait qu'un jour, ça servirait de blague.
+[Élina] La boîte. La boîte de la directrice.
+[Angel] Il nous fallait une raison.
+[] Il est déjà debout.
+== gt_angel_loge
+[Angel] Je lui ai envoyé des cartes, en prison. Des cartes idiotes. Je lui demandais s'il mangeait bien. Je n'ai jamais osé lui demander autre chose.
+== gt_dossier_come
+[] Un carnet. Une paire de lunettes dessinée dans la marge. C'est tout ce qu'il reste d'un garçon qui notait tout.
+== gt_depot
+[] Le Dépôt. Tout ce qu'on a confié au Tribunal, et que personne n'est revenu chercher. Des parapluies. Une couronne. Une jambe de bois, avec une chaussette.
+[Greffier Paraphe] Allée quarante et un, casier sept. Prenez à gauche. Méfiez-vous des dossiers : ils n'ont pas mangé.
+== gt_parapluies
+[] Quatre cents parapluies. L'un d'eux attend toujours, près de la porte, grand ouvert.
+== gt_allees
+[] Les Allées. Les dossiers se retournent sur leur passage, comme des chiens qui dorment d'un œil.
+== gt_gtpv_fini
+[] Le gros classeur est toujours furieux. Il fait le tour du dépôt en claquant des anneaux.
+== gt_gtpv_ok
+[] Un énorme classeur dort en travers de l'allée. Il ronfle avec ses anneaux.
+[Chaos] Eh ! Toi ! Il te manque une page !
+[] Le classeur se réveille d'un bond. Il se feuillette. Il se compte. Il recommence. Il part en courant la chercher.
+[Angel] Huit et demi.
+[Chaos] Il ne lui manque rien du tout.
+[Angel] …Neuf.
+== gt_procedure_avant
+[] L'allée quarante et un. Au bout, quelque chose se déroule. Du papier, des kilomètres de papier, avec des sceaux rouges à la place des yeux.
+[Greffier Paraphe] Oh. C'est la Grande Procédure. Elle est là depuis le début. Elle demande un formulaire. Personne n'a jamais su lequel.
+== gt_procedure_vaincue
+[] La Grande Procédure s'enroule sur elle-même. Elle devient un rouleau tout simple, qui tiendrait dans une poche.
+[Karia] Voilà. C'est toujours plus court, à la fin.
+== gt_casier
+[] Casier sept. Une boîte en carton. Une étiquette : « Seth. Effets personnels. » À côté, quelqu'un a dessiné un petit soleil avec des lunettes.
+[] Angel la prend sur ses genoux. Il ne l'ouvre pas tout de suite.
+[Noam] Il y a quelque chose d'écrit sur le ruban.
+[Angel] « À n'ouvrir que si quelqu'un pose la question. »
+[Kaël] …On pose la question.
+== gt_lampe_cine
+[] Onze cartes postales, un jeu de cartes, un bout de ficelle. Une paire de lunettes rondes, avec un verre fendu.
+[] Et tout au fond, dans un mouchoir, une petite lampe de cuivre.
+[] Il y a une feuille, pliée en quatre. L'écriture penche. Elle a l'air de rire. Elle ne rit pas.
+== gt_lampe_lettre
+[] « Si vous lisez ça, c'est que quelqu'un a demandé. Merci. J'ai attendu longtemps qu'on me le demande. »
+[] « La lampe était froide. Je l'ai ramassée moi-même, quatre minutes après. Elle était éteinte depuis longtemps. Il l'attendait dans le noir. Je l'ai compris devant le Conseil, et j'ai dit : "Rien, professeur." »
+[] « J'ai cherché une bonne raison pendant des années. Il n'y en a pas. C'était mon ami, et j'avais peur d'être tout seul. »
+[] « Côme, pardon. Tu avais demandé si le banc avait trois places. Il en avait plus que ça. »
+[] « Seth. »
+[] « P.-S. La lampe marche encore. J'ai vérifié. Je la remplis tous les ans, à son anniversaire. »
+== gt_lampe_apres
+[] Personne ne parle. Angel replie la feuille, exactement dans les mêmes plis.
+[Angel] Il aurait pu me le dire. J'écrivais toutes les semaines. J'aurais…
+[] Il s'arrête. Elior s'assoit à côté de lui, contre le casier.
+[Noam] « Même celui qui n'est plus là. »
+[Kaël] Quoi ?
+[] Noam montre sa main. L'encre a un peu bavé. On peut encore lire.
+[Noam] Article 1. Il peut parler. Demain, c'est lui qui parle.
+[] (Vous obtenez la Déclaration de Seth et la Lampe de Côme.)
+== gt_casier_deja
+[] Le casier sept est vide. On a laissé le petit soleil.
+== gt_toit
+[] Le Toit. Il fait nuit. Quelqu'un y est déjà. Il regarde la plus grosse étoile. Une petite, blanche, brille juste à côté.
+[Angel] Il n'est jamais resté assis plus de dix minutes de sa vie. Demain, il va falloir qu'il tienne une audience entière.
+[Léo] Il va adorer.
+[Angel] Il va être INSUPPORTABLE.
+[] Ils rient. Puis ils ne rient plus. Puis ils restent là quand même.
+== gt_etoile
+[] Une étoile qui clignote un peu trop. On dirait qu'elle prépare quelque chose.
+== gt_dormir_2
+[] Un escalier descend vers les chambres. Demain, la dernière audience.
+== gt_chambre_5
+[] La cinquième audience. Il n'y a pas de témoin à la barre. Il y a une petite lampe de cuivre, posée au milieu, et une feuille pliée en quatre.
+[Juge Balancine] Accusé. L'élève Côme. Qu'avez-vous à dire ?
+[Nox] La même chose qu'à l'époque. Je ne vois pas pourquoi elle aurait changé.
+[] Il se lève. Il croise les mains. Il est pâle, il est poli, il est parfait.
+== gt_aud_5
+[Karia] …Kaël.
+[Kaël|surpris] Moi ?
+[Karia] C'est un délégué de classe qu'on défend. Il n'y a que toi qui parles cette langue.
+== tm_lampe
+[Nox] Côme m'a retrouvé dans la galerie vers vingt-deux heures. Nous avons parlé calmement, à la lumière de sa lampe.
+[Nox] Elle brûlait depuis le début. Elle s'est éteinte d'un seul coup, juste avant l'accident.
+[Nox] Il a eu peur du noir. Il m'a saisi le bras, et ma magie est partie toute seule.
+[Nox] Seth est arrivé dans la minute. Il a tout vu : j'étais effondré.
+== tm_lampe_1
+[Barnabé] …Calmement.
+[] C'est sorti tout seul. La juge ne l'a pas repris.
+== tm_lampe_2
+[Noam] D'un seul coup.
+[Nox] Un courant d'air, peut-être.
+[] Il l'a dit exactement sur le même ton. Il l'avait gardée, sa phrase. Il l'avait rangée.
+== tm_lampe_3
+[Élina] Vous aviez vingt en contrôle.
+[Nox] Vous avez lu mon bulletin. C'est flatteur.
+== tm_lampe_4
+[Angel] Il est arrivé quatre minutes plus tard.
+[Nox] Il ne t'en a jamais parlé, n'est-ce pas ? C'était un bon ami.
+== tm_lampe_d
+[Lampe de Côme] En cuivre. Elle marche encore. On l'a remplie tous les ans, à la même date.
+[Déclaration de Seth] « La lampe était froide. Elle était éteinte depuis longtemps. Il l'attendait dans le noir. »
+[Carnet de Côme] « Page 113. N. m'a demandé de le retrouver ce soir. »
+== gt_aud_5_fin
+[] Kaël a pris la feuille. Il ne la lit pas. Il la tend à Angel.
+[Angel] « La lampe était froide. Je l'ai ramassée moi-même. Il l'attendait dans le noir. Je l'ai compris devant le Conseil, et j'ai dit : "Rien, professeur." »
+[] Sa voix ne tremble pas. Il a l'air d'entendre quelqu'un la lui souffler.
+[Angel] « Je ne dis plus rien, maintenant. Je dis tout. »
+[] Il y a trois cents personnes, et on entendrait brûler une mèche.
+[Nox] …Il m'avait dit qu'il me croyait.
+[Angel] Il avait dit ça à voix haute.
+[Nox] Un mort ne témoigne pas.
+[Noam] Article 1. « Même celui qui n'est plus là. »
+[Juge Balancine] La cour l'a entendu. Très distinctement.
+== gt_aud_5_nox
+[] Nox s'assoit. Il lisse sa manche. Quand il relève la tête, il n'est ni triste, ni en colère. Il n'est plus poli, voilà tout.
+[Nox] Bien. Il m'a dit non devant trois cents personnes. Je lui ai proposé de le retirer. Il a refusé. Alors j'ai soufflé la lampe.
+[Nox] Vous cherchez un monstre depuis cinq jours. Il n'y en a pas. Il y a quelqu'un qui ne veut pas qu'on décide à sa place. C'est tout.
+[Barnabé] Et lui ? Qui a décidé à sa place ?
+[] Nox réfléchit. Il cherche vraiment. Et c'est le plus terrible : il ne voit pas la question.
+== gt_plaidoirie
+[Karia] Votre Honneur, j'avais préparé quarante pages. Je les garde pour moi. Mon stagiaire va conclure.
+[] Kaël se lève. Il a une robe un peu trop grande, et un carnet ouvert à la page de gauche.
+== gt_pl_1
+[Kaël] Bonjour. Je m'appelle Kaël. Je suis élève à l'École de Magie. Je range, et je compte. Alors je vais faire ça.
+== gt_pl_1a
+[Kaël] Voilà ce qu'on sait. Il n'a jamais menti sur ce qu'il voulait. Il voulait qu'on ne lui dise jamais non. Il a pris des ombres, des voix, des souvenirs, pour ne plus l'entendre.
+== gt_pl_1b
+[Kaël] Je ne vous parlerai pas de lui. Je vais vous parler d'eux. Une gamine qui avait peur du noir. Une dame à qui il manquait une semaine. Un gardien qui avait commencé sa peine tout seul.
+== gt_pl_2a
+[Kaël] Notre professeur nous comptait à chaque porte. On croyait que c'était le règlement. C'était juste qu'on comptait, pour lui.
+== gt_pl_2b
+[Kaël] Une seule personne lui a dit non, un soir, avec les jambes qui tremblaient. On a tous appris de lui, et on ne connaissait même pas son nom.
+== gt_pl_3
+[Kaël] Je ne vous demande pas de le détester. Je vous demande de répondre à une question. Est-ce qu'il avait le droit ?
+[] Il referme le carnet. Il se rassoit. Ses jambes tremblent. Soren pose la main sur sa chaise, l'air de rien, pour qu'elle ne fasse pas de bruit.
+== gt_pl_nox
+[Juge Balancine] Accusé, vous avez la parole en dernier.
+[Nox] Je ne reconnais pas la question. Personne n'a à me donner le droit. Personne n'a à me le prendre.
+[Nox] Voilà. J'ai fini. Vous pouvez aller faire semblant de réfléchir.
+== gt_delib
+[] Le couloir, devant la Chambre des jurés. La porte est fermée. Il y a neuf personnes qui font semblant de ne pas écouter.
+[Léo] (l'oreille contre la porte) Ils parlent de choux.
+[Soren] Pousse-toi. …Ils parlent de choux.
+== gt_delib_2
+[Voix derrière la porte] Et s'il recommence ? — Ce n'est pas la question. La question, c'est : est-ce qu'il l'a fait ?
+[Voix derrière la porte] Moi, j'ai peur de lui. — Moi aussi. — Moi aussi. — Bon. On est six à avoir peur. Est-ce que ça change ce qu'on pense ?
+[] Un long silence. Puis une petite voix, très vieille.
+[Voix derrière la porte] Je voudrais parler en dernier, s'il vous plaît.
+== gt_delib_horloge
+[] L'horloge du couloir. L'aiguille avance sur la pointe des pieds.
+== gt_verdict_avant
+[] Ils sont revenus. Ils se tiennent debout, tous les six, dans le désordre. Peut-être a mis son écusson à l'envers.
+[Juge Balancine] Jurés. Chacun votre tour. Dites ce que vous pensez. Seulement ce que vous pensez.
+== gt_verdict
+[Fermière Zoé] Coupable.
+[Doctoresse Taillefer] Coupable.
+[Brigand Peut-être] Coupable. Pas peut-être.
+[Crieur Ouï-dire] (tout bas) Coupable.
+[Marchand Sanprix] Coupable. Et ça n'a pas de prix.
+[] Il en reste un.
+== gt_verdict_barnabe
+[] Barnabé fait trois pas. Il se met en face de lui. Il est tout petit. Il lève la tête.
+[Barnabé] Un soir, j'ai renversé votre verre. J'ai salué pendant une heure. Vous aviez dit que ça s'arrêterait quand vous m'auriez cru.
+[] Nox le regarde. Et cette fois, il le reconnaît.
+[Barnabé] Je m'excuse encore pour le verre. C'était un accident. Un vrai.
+[Barnabé] Pour le reste… coupable.
+== gt_verdict_juge
+[] La plume et la pierre, au-dessus de la juge, ne sont plus en équilibre. Elles sont tombées toutes les deux du même côté.
+[Juge Balancine] Nox. Ce tribunal vous a écouté. Il a écouté tout le monde. Il vous déclare coupable.
+[] Coupable, dit l'écho. Coupable, disent les couloirs. Le mot monte jusqu'au toit, et il y reste.
+== gt_noir_cine
+[Nox] Non.
+[] Il s'est levé. Il est très calme.
+[Nox] J'ai été patient. Je me suis essuyé les pieds. J'ai laissé parler des gardiens, des soupes, et des ombres. Vous avez confondu avec une permission.
+[Karia] Tout le monde derrière moi. MAINTENANT.
+[] Nox regarde les quatre mille lampes, l'une après l'autre. Il hoche la tête, comme quand on vérifie une addition.
+[] Et il souffle.
+
+# =====================================================================================================================
+# III. LE NOIR
+# =====================================================================================================================
+== gt_noir
+[] …
+[] Une étincelle. Une petite lampe de cuivre s'allume dans la main de Kaël.
+[Élina] Elle marche encore.
+[Kaël] « Un, deux, trois… » On est neuf. Le compte est bon.
+[] Autour d'eux, la Grande Chambre n'a plus de murs. Le Tribunal entier est tombé dans l'ombre de Nox, comme une pierre dans un puits.
+[Karia] Il y avait trois cents personnes dans cette salle. On les ramène. Toutes. Ensuite, on ira lui parler.
+== gt_banc_noir
+[] Un banc du public. Il est encore tiède.
+== gt_pas_noirs
+[] La Salle des Pas perdus. Les pas courent dans tous les sens. Ils ont enfin trouvé quelque chose de pire que d'attendre.
+== gt_talon_noir
+[Huissier Talon] SILENCE ! Euh… Non. Parlez ! Parlez, s'il vous plaît, que je sache où vous êtes !
+[Léo] ON EST LÀ !
+[Huissier Talon] Merci. Ça fait beaucoup de bien.
+== gt_flamme_1
+[] Le Vestiaire. Le noir est si épais qu'il mange les lampes en marchant.
+[Élina] La flamme de Côme ne tient que quelques pas. Il faut aller de lanterne en lanterne.
+[] (Prenez la flamme au foyer, et allumez toutes les lanternes. Elle ne faiblit pas sur le plancher.)
+== gt_flamme_ok_1
+[] Toutes les lanternes brûlent. Derrière les robes, une dizaine de personnes se tenaient la main. Elles ne les ont pas lâchées tout de suite.
+== gt_aile_noire
+[] L'Aile des témoins. Quelqu'un tape contre une porte, trois petits coups, bien réguliers.
+== gt_theodule_noir
+[Gardien Théodule] Par ici ! J'en ai mis soixante-trois dans le placard à balais ! J'avais la clé !
+[Karia] Soixante-trois ?
+[Gardien Théodule] C'est un TRÈS grand placard. Cette fois-ci, c'est moi qui ai ouvert. Je m'en souviens parfaitement.
+== gt_balais
+[] Un balai. Il a l'air fier.
+== gt_escalier_noir
+[] Le Grand Escalier descend, maintenant. Il descend depuis plus longtemps qu'il ne montait.
+== gt_nuitee_noir
+[Raccommodeuse Nuitée] C'est déchiré partout ! Ne restez pas là, je couds derrière vous !
+== gt_greffe_noir
+[] Le Greffe. Les dossiers flottent. Paraphe est perché sur son échelle, avec le grand livre serré contre lui.
+[Greffier Paraphe] Il a voulu effacer le mot. Je me suis assis dessus.
+== gt_livre_noir
+[] « Nox : coupable. » L'encre ne recule plus.
+== gt_souv_prison
+[] Ici, le noir a avalé un morceau de la Prison des âmes. Une barrière bleue flotte dans le vide. Une fenêtre. Il n'y a jamais eu de fenêtre.
+== gt_gtoa_fini
+[] L'ombre en uniforme a rejoint les autres. Elles se sont rangées par deux.
+== gt_gtoa_ok
+[] Une petite ombre en uniforme garde la porte. On lui a dit de la garder. On a oublié de lui dire quand s'arrêter.
+[Noam] C'est fini, maintenant. Tu as très bien gardé.
+[] Elle salue. Elle s'en va en sautillant.
+== gt_souv_soir
+[] Un mur blanc, un bout de mer, une terrasse. Le Quartier du Soir, tombé là comme une carte postale. Hélio y est assis, sa deuxième lampe allumée.
+== gt_helio_noir
+[Allumeur Hélio] J'ai bien fait d'en garder une dans ma poche, hein ? Ne le dites à personne. Enfin si. Dites-le à tout le monde.
+== gt_souv_songe
+[] Des lits, partout, qui dérivent. Dans l'un d'eux, quelqu'un ronfle.
+[Chaos] Gustave ?
+[] Il ronfle « carré d'as ». On pousse le lit jusqu'à l'escalier, tout doucement. Il ne saura jamais rien.
+== gt_oreiller
+[] Un oreiller. Il murmure : « Encore cinq minutes. »
+== gt_souv_ecole
+[] Une cour d'école, sans école autour. Un marronnier. Un banc.
+[] Quelqu'un a laissé une bougie dessus. Elle ne s'est pas éteinte. Il a soufflé quatre mille lampes, et il n'a pas vu celle-là.
+[Angel] …Il ne regarde pas dans les tiroirs des enfants.
+== gt_banc_ecole
+[] S, A, N, C. On s'arrête une seconde. On repart.
+== gt_souv_montagne
+[] Des sentiers de neige, qui ne mènent plus à rien. Et des lampes éteintes, à perte de vue.
+[Léo] Ah non. Celles-là, on les rallume.
+== gt_soeurs_ok_3
+[] Elles se sont rallumées, l'une après l'autre. En bas, dans le noir, quelqu'un a relevé la tête.
+[Soren] Il nous a vus.
+[Karia] Parfait. J'ai horreur d'arriver sans m'annoncer.
+== gt_souv_village
+[] Un morceau de Fin-des-Lois, avec son panneau. « ICI, IL EST INTERDIT DE CONTINUER TOUT DROIT. »
+[Soren] SÉRIEUSEMENT ? Même ici ?!
+== gt_souv_village_panneau
+[] « Il est interdit de continuer tout droit. » En dessous, à la craie : « Sauf si c'est pour aider quelqu'un. » Mais c'est effacé.
+== gt_souv_village_ok
+[Léo] À gauche, à droite, à gauche, à droite… Je suis un crabe. Je suis un crabe extraordinaire.
+== gt_flamme_2
+[] La Galerie sans murs. Les lanternes sont plus loin les unes des autres. En bas, il y a un bruit de respiration.
+== gt_flamme_ok_2
+[] La dernière lanterne s'allume. On voit enfin d'où venait la respiration.
+== gt_jures_noir
+[] Les six jurés sont là, dos à dos, en cercle. Autour d'eux, quelque chose rampe, avec des yeux partout.
+[] Et chaque fois que ça s'approche, l'un d'eux dit : « Non. » Et ça recule.
+[Barnabé] Non.
+[Fermière Zoé] Non !
+[Crieur Ouï-dire] NON !
+[Karia] …Je n'ai jamais été aussi fier d'un jury.
+== gt_jure_non
+[Fermière Zoé] Non !
+[Marchand Sanprix] NON MAIS DITES DONC !
+== gt_nuit_vaincue
+[] La Grande Nuit se déchire du haut en bas. Les six jurés respirent. Peut-être sort son aiguille, par réflexe.
+[Doctoresse Taillefer] Personne n'est blessé. Lui, là, l'avocat, il est épuisé, mais ça, ce n'est pas nouveau.
+[Karia] Je vais…
+[Tous] …PARFAITEMENT BIEN.
+[] (Les jurés sont en sécurité. Le nord est ouvert.)
+== gt_tous
+[] Une grande table de greffier. Autour, il y a tout le monde. Théodule compte à voix haute. Il recommence, pour être sûr.
+[Gardien Théodule] Trois cents. Et le chat.
+[Galine] J'avais fait trente bols. On va partager.
+[Karia] Gardez les lampes allumées. Restez ensemble. On revient.
+[Juge Balancine] Maître. Ce n'est plus une audience, en bas. Je ne peux plus rien vous garantir.
+[Karia] Je sais. Il a eu son procès, Votre Honneur. Personne ne pourra lui enlever ça. Même pas lui.
+== gt_t_solange
+[Dame Solange] Dites-lui que la soupe était très mauvaise. Enfin, qu'elle l'aurait été.
+== gt_t_clavette
+[Petite Clavette] J'ai dessiné vous neuf. J'ai mis un soleil. Il fait noir, mais je l'ai mis quand même.
+== gt_t_plaideur
+[Vieux Plaideur] Trente et un ans que j'attends mon tour. Et j'aurais raté ÇA !
+== gt_t_barnabe
+[Barnabé] …Côme serait content. Il aurait tout noté.
+== gt_t_dessin
+[] Neuf personnes qui se tiennent la main, sous un soleil énorme. Le plus petit est en feu. Il sourit.
+== gt_pesee_4
+[] La Grande Balance du Tribunal, renversée. Huit poids. En dessous, il n'y a plus de sol.
+[Kaël] Pour passer, il faut que ça soit juste.
+[Soren] Alors on va être justes. Et après, je lui casse la figure.
+== gt_pesee_ok_4
+[] Équilibre. Au milieu du vide, un chemin se pose, dalle après dalle.
+== gt_seuil
+[] Une porte. Il n'y a pas de mur autour. Derrière, on entend quelqu'un boire son thé.
+[Angel] Il est là.
+[] Il a pris l'épée. Il la tient comme un outil. Pas comme une réponse.
+[Elior] Tu as les mains froides.
+[Angel] Toi aussi.
+[] Ils y vont.
+== gt_the_seuil
+[] Neuf chaises, contre rien. Il avait prévu qu'ils viendraient. Il avait compté juste.
+== gt_pretoire_avant
+[] Le Prétoire englouti. Une table, une tasse, une seule chaise. Nox pose sa tasse.
+[Nox] Vous avez pris votre temps.
+[Karia] Il y avait trois cents personnes à raccompagner.
+[Nox] Vous voyez, c'est ce que je ne comprendrai jamais.
+[] Il enlève ses gants, un doigt après l'autre.
+[Nox] Je vous préviens : ce que je touche s'arrête. Il suffit que je ne pense à rien d'autre.
+[Chaos] On sait. On est très bons pour te faire penser à autre chose.
+[] (Quand Nox se concentre, les sorts et l'Élan ne lui font presque rien. Un coup EXCELLENT, au bond ou à la frappe, casse sa concentration.)
+== gt_pretoire_apres
+[] Nox recule d'un pas. Un seul. Il regarde sa main. Elle saigne, et elle se referme. Moins vite que d'habitude.
+[Kaël] Ça lui coûte. Chaque fois qu'il se répare, ça lui coûte.
+[Nox] …Vous comptez encore.
+[] Il lève les yeux vers la voûte. Vers tout ce noir qu'il a avalé : les couloirs, l'escalier, les étagères, un bout de mer, une cour d'école.
+[Nox] Alors je vais cesser d'être raisonnable.
+[] Et le noir remonte. Tout le noir. D'un seul coup, il rentre en lui.
+[Noam|inquiet] Il en prend trop. Il ne pourra pas le garder.
+[Karia] Il n'a jamais su s'arrêter. En haut ! Il monte !
+== gt_fosse
+[] La Fosse. Plus il monte, plus le Tribunal s'écroule vers le haut. On grimpe de morceau en morceau.
+== gt_balustrade
+[] Un bout de balustrade. Il y a encore une chaise de la Terrasse dessus.
+== gt_montee
+[] La Montée. Des marches, sans escalier. Sur chacune, le nom d'une affaire. Les pierres se rangent toutes seules sous leurs pieds.
+[Élina] C'est le Tribunal. Il nous aide.
+== gt_marche_neuve
+[] La pierre neuve. Celle qui attendait. Elle s'est mise tout en haut.
+== gt_sous_coupole
+[] Sous la Coupole. On voit le ciel, par les trous. Il est moins noir. Il doit être cinq heures.
+[] Ils s'arrêtent pour reprendre leur souffle. Personne n'a de grande phrase.
+[Léo] Si on gagne, on mange quoi ?
+[Karia] Ce que tu veux.
+[Léo] …Des crêpes.
+[Soren] Il demande des crêpes. Au moment le plus important de l'Histoire.
+[Léo] C'est pour avoir une raison de redescendre.
+[] Soren ouvre la bouche. Il la referme.
+[Soren] …Au sucre, les miennes.
+== gt_crepes
+[] Quelqu'un a gravé dans la pierre, à l'instant, avec la pointe d'un crayon : « 9 crêpes. Non, 18. »
+== gt_coupole
+[] La Coupole. Tout en haut. Le vent. Et lui.
+== gt_coupole_cine
+[] Il a déplié ses ailes. Il a deux cornes, une queue, le même visage. Le noir tourne autour de lui comme de l'eau autour d'une bonde.
+[Nox] Plus de murs. Plus de juge. Personne au-dessus.
+[] Il ouvre les bras. Pour la première fois, il a l'air heureux.
+[Nox] Voilà. C'est tout ce que je voulais. Il suffisait que vous n'y soyez pas.
+[Angel] On est là.
+== gt_devoreur_vaincu
+[] Le noir lui échappe. Un couloir s'en va, puis une cour, puis un bout de mer. Il essaie de les retenir. Il en a trop pris.
+[] Il tombe à genoux. Il se relève. Bien sûr qu'il se relève.
+[Kaël] Attention ! Il se referme encore !
+== gt_annule
+[] Il a frappé dans ses mains. Une fois. Le bouclier d'Elior s'éteint. La flamme de Léo aussi. La lumière d'Élina aussi. Toute la magie, partout, d'un seul coup.
+[Nox] Je ne pense à rien d'autre. Il n'y a plus rien d'autre.
+[] Il marche vers Angel. Angel lève l'épée. Nox lui attrape la main, sur la garde. Ses bagues sont froides.
+[Nox] Tu frappes toujours en premier. Mais tu hésites toujours après.
+== gt_fin_1
+[] Et une main gantée de noir s'est refermée sur le poignet de Nox.
+[Karia] Ce n'est toujours pas de la magie. Je vous tiens le poignet.
+[Nox] Je vous annule aussi, avocat.
+[Karia] Oui. Mais pas les deux.
+[] Nox a tourné la tête. Rien que la tête.
+[] Cette phrase-là, quelqu'un la lui avait déjà dite.
+== gt_fin_2
+[] Une seconde. Il a pensé à autre chose pendant une seconde.
+[] Le long du cou de Karia, des lignes bleues se rallument. La main de Nox saigne. Cette fois, elle ne se referme pas. C'est Karia qui tient le sang. Il ne le lâchera pas.
+[Karia] Angel.
+[] L'épée n'est pas un sort. On ne peut pas l'éteindre. Quelqu'un a donné sa vie pour qu'elle soit finie.
+[Angel] Seth te dit « non ».
+[] Et ils ont frappé ensemble.
+== gt_fin_3
+[] Il n'y a pas eu de cri. Le noir s'est arrêté de tourner.
+[] Nox a regardé l'épée. Puis Karia. Puis Angel. Il avait l'air de quelqu'un que l'on dérange.
+[Karia] Vous pouvez encore dire quelque chose. C'est la règle.
+[Nox] Quoi ? Que je regrette ?
+[] Il réfléchit. Poliment. Jusqu'au bout.
+[Nox] …Non.
+[Nox] Si c'était à refaire, je soufflerais la lampe plus tôt.
+[] Il a souri. Le même sourire. Exactement le même.
+[] Et il s'est défait, comme de l'encre dans l'eau. Il n'est resté qu'un peu de cendre, et le vent l'a prise.
+== gt_main_cine
+[] L'épée est retombée sur la pierre. Elle a sonné longtemps.
+[] Angel regarde ses mains. Elles tremblent un peu. Sur le dos de la droite, il y a une toute petite coupure. Elle ne saigne même pas.
+[] Il ne l'a pas vue. Il a déjà remis son gant.
+
+# =====================================================================================================================
+# IV. LE MATIN
+# =====================================================================================================================
+== gt_silence
+[] Le jour se lève. Il n'y a plus un bruit. Le Tribunal est revenu à sa place, un peu de travers.
+[] Karia est assis par terre, à l'autre bout de la coupole, le dos contre une colonne. Il n'arrive plus à se lever. Il n'essaie même pas de le cacher.
+[Karia] …Je ne vais pas très bien.
+[] Chaos s'est assis à côté de lui. Il lui a mis son manteau sur les épaules.
+[Chaos] C'est noté au dossier.
+[] Personne ne crie victoire. Léo, le premier, a commencé à pleurer. Il ne sait pas pourquoi. Les autres non plus. Ils ont fait pareil.
+== gt_silence_angel
+[Angel] Je croyais que je serais content.
+[Elior] Et tu es quoi ?
+[Angel] Fatigué. Et un peu triste. C'est idiot.
+[Elior] Non.
+== gt_silence_karia
+[Karia] J'aurais préféré que ça se termine dans une salle, avec un marteau et une pendule. J'aurais vraiment préféré.
+[Chaos] Tu lui as donné la parole jusqu'à la fin.
+[Karia] C'est la règle. Surtout pour lui.
+== gt_cendre
+[] Un peu de cendre, entre deux dalles. Le vent hésite, et l'emporte.
+== gt_descente
+[] L'Escalier. Il descend normalement, comme un escalier. Quelqu'un a posé la dernière marche. On y a gravé deux mots : « Tout le monde. »
+== gt_marche_posee
+[] « Tout le monde contre Nox. » La pierre est encore toute claire. Ils font attention en marchant dessus.
+== gt_parvis_matin
+[] Le Parvis. Trois cents personnes les attendent dehors, au soleil. Quand ils sortent, personne n'applaudit.
+[] Les gens se lèvent. C'est tout. Ils se lèvent, l'un après l'autre.
+== gt_p_balancine
+[Juge Balancine] J'ai fermé le dossier. J'ai rangé mon marteau. J'ai jugé des rois, des volcans, et une fois, un mardi. Je crois que je vais prendre un mercredi.
+== gt_p_theodule
+[Gardien Théodule] J'ai rendu la clé du placard. On me l'a redonnée. Avec un ruban.
+== gt_p_solange
+[Dame Solange] Je rentre. Ma fille a une chambre d'amis. Elle dit que ce n'est plus la chambre d'amis.
+== gt_p_lazare
+[Petit Lazare] Elle a dit TROIS phrases ! Devant tout le monde ! C'est la plus courageuse des ombres !
+== gt_p_barnabe
+[Barnabé] Le petit avec les flammes m'a demandé ce que j'allais faire, maintenant.
+[Barnabé] Je vais parler. J'ai toute une vie de retard. Vous avez cinq minutes ?
+== gt_p_tobin
+[Tobin] On remonte les lampes là-haut. Toutes. Il faut les raccrocher avant ce soir.
+== gt_p_jures
+[Fermière Zoé] On a voté, pour le voyage du retour. Trois voix pour la montagne, trois pour la mer. On se dispute depuis une heure. C'est FORMIDABLE.
+== gt_vide_
+[] La Grande Chambre, vide. Le soleil entre par les fenêtres. On voit la poussière, et des traces de lampes, partout, en petits ronds.
+== gt_vide
+[Greffier Paraphe] Je dois rendre les pièces à conviction. C'est la loi. À qui, la petite lampe ?
+[] Kaël la regarde. Il sait déjà.
+[Kaël] À un banc. Il a quatre places.
+== gt_vide_deja
+[Greffier Paraphe] Quatre places. J'ai noté.
+== gt_barre_fin
+[] La barre des témoins. Elle est un peu plus usée qu'avant.
+== gt_partir
+[] La route descend vers la plaine. La maison est à l'ouest. L'École de Magie est à l'est.
+[Kaël] On fait un détour.
+[] Personne ne demande où.
+== gt_banc
+[] L'École de Magie. La cour. Le marronnier. On est passés par là. Ce n'était pas du tout sur le chemin.
+[] Élina pose les lunettes sur le banc. Kaël pose la lampe. Léo l'allume. Une seule flamme, toute petite, bien tenue.
+[Kaël] Délégué Côme. Le compte rendu de l'année est terminé. Tout a été noté.
+[Barnabé] …Merci d'être monté sur la table.
+[] Une feuille tombe du marronnier. Elle se pose à la quatrième place.
+== gt_banc_deja
+[] S, A, N, C. La lampe brûle. Quelqu'un viendra la remplir. Il y a une liste, sur la grille. Elle est très longue.
+== gt_plaque_come
+[] La plaque des délégués de classe. Il n'y a plus de trou.
+== gt_chemin
+[] Le Chemin du retour. Personne n'est pressé. Karia marche en s'appuyant sur Chaos, et il commente le paysage comme si c'était lui qui l'aidait.
+[Karia] Je dors douze heures. Ensuite, je cuisine.
+[Angel] Tu dors VINGT heures.
+[Karia] Objection.
+[Tous] Rejetée !
+== gt_chemin_angel
+[Angel] Passez devant. J'admire la vue.
+[] Il est resté un moment tout seul, tourné vers la route de l'ouest. Puis il les a rattrapés en courant.
+== gt_fleurs
+[] Des fleurs, au bord du chemin. Elles poussent n'importe où. Personne ne leur a demandé.
+== gt_maison
+[] La maison d'Angel, le soir. Ça sent les crêpes. Il y a de la farine jusqu'au plafond.
+[Léo (frère)] J'ai compté les chaises. Douze. J'ai mis les assiettes. Je n'ai rien demandé.
+[] Douze chaises autour de la table. Deux sont vides. Sur l'une, il y a une crêpe toute simple. Sur l'autre, une crêpe tellement garnie qu'elle ne ferme plus.
+[Soren] Il en aurait mangé quatre.
+[Angel] SIX. Et il aurait dit qu'il n'avait pas faim.
+[] Dehors, il fait nuit. Une nuit tout à fait ordinaire, avec des étoiles dedans.
+[Noam] C'est calme.
+[Kaël] …Oui. Page de droite : plus rien.
+[] Il a fermé le carnet. C'est la première fois qu'on l'entend se fermer.
+== gt_fin_chapitre
+[] Fin du chapitre 5.
+[] (La partie a été sauvegardée.)
+== gt_m_leo
+[Léo] J'en ai fait sauter une ! Elle est… Elle est quelque part !
+== gt_m_karia
+[Karia] On m'a confisqué la poêle. Il paraît que je suis en convalescence. Je conteste la procédure.
+== gt_m_chaos
+[Chaos] J'ai dormi sept heures. D'affilée. Je ne savais pas qu'il se passait si peu de choses, la nuit.
+== gt_m_angel
+[Angel] J'en ai mangé six. Je n'avais pas faim.
+[] (La suite de l'histoire arrivera au chapitre 6.)
+== gt_coffre
+[] Un sandwich de la Buvette. Il a été acquitté.
+
+== combat_debut_gtr
+[] Le Tribunal s'agite. En garde !
+== combat_debut_nox
+[Nox] Je vous en prie. Commencez.
+== combat_debut_devoreur
+[] Le noir ouvre ses ailes. En garde !

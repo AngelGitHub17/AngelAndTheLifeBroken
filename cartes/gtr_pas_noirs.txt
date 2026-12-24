@@ -1,0 +1,48 @@
+# Chapitre 5 — Les Pas perdus, dans le noir : 44. Les Pas perdus, dans le noir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Pas perdus, dans le noir ; 16 ; 21
+# sculptée (outils/sculpter.py) : place ; étang, champ
+lieu: Grand Tribunal — Les Pas perdus, dans le noir
+theme tribunal
+teinte 97 100 96
+ambiance poussiere
+au_chargement gt_pas_noirs_ev
+entree aile_noire 1 11 droite
+sortie 0 10 gtr_aile_noire pas_noirs
+sortie 0 11 gtr_aile_noire pas_noirs
+entree noir 16 20 haut
+sortie 15 21 gtr_noir pas_noirs
+sortie 16 21 gtr_noir pas_noirs
+entree vestiaire_noir 16 1 bas
+sortie 15 0 gtr_vestiaire_noir pas_noirs
+sortie 16 0 gtr_vestiaire_noir pas_noirs
+si gt_placard tuile 15 1 =
+si gt_placard tuile 15 2 =
+si gt_placard tuile 16 1 =
+si gt_placard tuile 16 2 =
+pnj talon_n P_HOMME 19 9 gauche parler gt_talon_noir
+rencontre 11 14 gt_remous
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~~~~~~~~,,~~~~~~~~
+~~~~~,,,,.,,a~~==~,,W,,aaa,~~~~~
+~~~~,~,,f.,,,,,::,,,,fa,,,aa~~~~
+~~~~..Wf,f,,,,,,,W,,a,,~~~,,~~~~
+~~~a,,,,,,,,,a,,,,,aa,~~~~~,aa~~
+~~~,,,,,,,,,,,,,,,,a,~~~~~~~,a~~
+~~~,,........fff,,,,,,~~~~~,aa~~
+~~,,,........f..,W,,,,,~~~,,~~~~
+,=,~,........fff,,,,,,,,,,,,~~~~
+,::~,f......f.f.,.,,,,.,,,a,~~~~
+~,::::f..f..f...,f,A,A,,,ra,,,~~
+~~,,,::,,,,,,,,,,,f,,,,W,,a,W~~~
+~~,f..::::::::::,,.Wf,,,.,,,,~~~
+~~,,f,,,,,,,,,,::,..f,,.,,,a~~~~
+~~,,,,,,,,,,,.,,:ra,,,,,...,~~~~
+~~,,,,,,,,,,,r,,:,,,,W,f..,,~~~~
+~~,,.,,,,,,,,,,,:,,a,,,,,,.~~~~~
+~~~~aa,,r,r,,,,,:,,~~,A,~~~~~~~~
+~~~~r,,aaa,,,,,,:,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

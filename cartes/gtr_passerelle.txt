@@ -1,0 +1,41 @@
+# Chapitre 5 — La Passerelle des Avis : 29. La Passerelle des Avis
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Passerelle des Avis ; 14 ; 17
+# sculptée (outils/sculpter.py) : archipel ; verger, étoile
+lieu: Grand Tribunal — La Passerelle des Avis
+theme tribunal
+teinte 100 95 100
+ambiance poussiere
+au_chargement gt_passerelle_ev
+entree chambre_3 14 16 haut
+sortie 13 17 gtr_chambre_3 passerelle
+sortie 14 17 gtr_chambre_3 passerelle
+entree etiquette 14 1 bas
+sortie 13 0 gtr_etiquette passerelle
+sortie 14 0 gtr_etiquette passerelle
+si egide_gteg tuile 13 1 =
+si egide_gteg tuile 13 2 =
+si egide_gteg tuile 14 1 =
+si egide_gteg tuile 14 2 =
+egide gteg 14 7 gt_gteg_ev gt_gteg_fini
+rencontre 20 11 gt_maillets
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~,,,~~~~~~
+~~~~~,l,,~~,,::~~,,,,,,,~~~~
+~~~~,,,.,,.,,::,,A,,A,,A~~~~
+~~~,,,,.,.,,,~~~~,,,,,,,~~~~
+~~~~...,G,...,,,~~,,A,,A~~~~
+~~~~~,,.,.,:::G,~~,,,,,,~~~~
+~~~~~~~~,.,:~::,,A,,A,,A~~~~
+~~~~~~~~~~~~~~:,,,,,,,,~~~~~
+~~~~~~~,,,~~~~:,,,,,,,~~~~~~
+~~~~~~~,S,~~~~:,,,,,,,~~~~~~
+~~~~~~~,,,.~~~::.,,,,,~~~~~~
+~~~~~~~~,a,~~~~:,a,.~~~~~~~~
+~~~~~~~~~A,r~~~:,~~~~~~~~~~~
+~~~~~~~~~,,,,,,:,~~~~~~~~~~~
+~~~~~~~~~~,,,,::~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

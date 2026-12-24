@@ -1,0 +1,39 @@
+# Chapitre 5 — La Loge des avocats : 34. La Loge des avocats
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: La Loge des avocats ; 12 ; 15
+# sculptée (outils/sculpter.py) : galerie ; verger, lampions
+lieu: Grand Tribunal — La Loge des avocats
+theme tribunal
+teinte 100 94 100
+ambiance poussiere
+au_chargement gt_loge_angel_ev
+entree chapelle 12 14 haut
+sortie 11 15 gtr_chapelle loge_angel
+sortie 12 15 gtr_chapelle loge_angel
+entree depot 12 1 bas
+sortie 11 0 gtr_depot loge_angel
+sortie 12 0 gtr_depot loge_angel
+si gt_raison tuile 11 1 m
+si gt_raison tuile 11 2 m
+si gt_raison tuile 12 1 m
+si gt_raison tuile 12 2 m
+pnj angel_l P_ANGEL_DEMON 9 7 droite parler gt_angel_loge
+panneau 14 7 gt_dossier_come
+
+== grille
+###########mm###########
+#mmmmmmml######rmmmmmmm#
+#mmmmmmmAmm##m#mmmmmmmm#
+#mmmmmmlmmmmmmmmmmmmmmm#
+#mmm#mm##mmmmmm###Ammmm#
+#mmmm}m###########mmmmm#
+#mmmmmm#mmmmmmmm##lmmlm#
+#mmmmmm#mmm}}mrm##mmmmm#
+#mmAmmA#mmmmmmmm##mmmmm#
+#mmmmmm##mmmmmm###lmmm}#
+#mmAmmA##Ammmm####mmmm##
+#mmmmmm###mmmm####mmmmm#
+#mmAmmAmmAmmmmmlmmlmmlm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#Ammmmmmmmmmm##mmmAAmmm#
+###########mm###########

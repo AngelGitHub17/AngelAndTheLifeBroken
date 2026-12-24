@@ -1,0 +1,33 @@
+# Chapitre 5 — Les Chambres : 19. Les Chambres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_gtr.py.
+# piece: Les Chambres ; 13 ; 15
+# sculptée (outils/sculpter.py) : croix ; quinconce, portique
+lieu: Grand Tribunal — Les Chambres
+theme tribunal
+teinte 97 96 100
+ambiance poussiere
+au_chargement gt_nuit_ev
+entree terrasse 13 14 haut
+sortie 12 15 gtr_terrasse nuit
+sortie 13 15 gtr_terrasse nuit
+pnj leo_n P_LEO 8 7 bas parler gt_nuit_leo
+pnj noam_n P_NOAM 17 7 gauche parler gt_nuit_noam
+examiner 13 5 gt_dormir_ev
+
+== grille
+##########################
+#########mmmmmmmm#########
+#########mmmmm############
+#########amrmam}m#########
+#########mmmmmmmm#########
+#########rmamWmam#########
+#mmmmmmmmmmmmmmmmmmrmmmmm#
+#mmlmmmmmmmrmamrmmmmm}mmm#
+#mmmmWmmmmmmmmmmmmmmmm#mm#
+#}mmmmWmmmmmmm}mmmmmm}#mm#
+###Gmmmmmmmmmmmm}mmmmmm###
+####mmmmSmmmmmmmmmmmmmm###
+#mmmmmmmmmWmmmmmmmmmmmmmm#
+#rmlmmmlmmmmmmmmm}mmmW#mm#
+#mmmm##mmm##mmmW###m###mm#
+############mm############

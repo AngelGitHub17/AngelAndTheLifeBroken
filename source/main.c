@@ -314,7 +314,7 @@ int main(int argc, char **argv)
                 exploration_regler_combat();
                 combat_demarrer();
                 exploration_fond_combat();   // v0.41 : l'arène ressemble au lieu où l'on se trouve
-                dialogue_lancer(drapeau("jadis") ? "combat_debut_jadis" : "combat_debut", ETQ_COMBAT_DEBUT);
+                dialogue_lancer(exploration_debut_combat(), ETQ_COMBAT_DEBUT);
                 break;
             case EXPLO_RETOUR_TITRE:
                 ecran_titre();
