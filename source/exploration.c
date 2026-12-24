@@ -91,6 +91,8 @@ static void suivre_marque(void);
 static void ombres_calculer(void);
 static struct { int sens; unsigned char o[CARTE_MAX][CARTE_MAX]; } soleil;      // v0.65 : le côté où vont les ombres
 static bool ombres_ici(void);
+static int maree;                             // v0.66 : 1 basse mer, 2 mi-marée, 3 pleine mer
+static bool marees_ici(void);
 static bool ombre_la(int x, int y) { return x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && soleil.o[y][x]; }
 static bool suivre_eclaire(int x, int y) { return abs(x - suivre.x) <= 1 && abs(y - suivre.y) <= 1; }
 static void pesee_afficher(void);
@@ -392,12 +394,12 @@ static int bloc_a(int x, int y)
 #define T3(t, p) { THEME_##t, T_##p##_RV_HG, T_##p##_RC_HG, T_##p##_RM_HG }
         { THEME_ARCHIPEL, T_K_RV_HG, T_K_RC_HG, -1 }, { THEME_VERRE, T_J_RV_HG, T_J_RC_HG, -1 },
         T3(ETOILES, X), T3(GEANT, G), T3(SEUIL, U), T3(ABYSSES, Q), T3(GLACE, W), T3(ROUAGES, H),
-        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT), T3(FETE, FE), T3(PAQUEBOT, PB), T3(THEATRE, TH), T3(BLANCHE, BL)
+        T3(LUCIOLES, L), T3(JUNGLE, I), T3(CANYON, D), T3(GEOLE, P), T3(MOISSON, Z), T3(MASQUES, MQ), T3(LIVRES, BI), T3(MINE, MI), T3(BAMBOU, BB), T3(ECHO, EC), T3(RONCE, RO), T3(LAME, LM), T3(CIEL, CI), T3(FORGE, FG), T3(BALANCE, BA), T3(AMES, AM), T3(MIDI, QO), T3(SONGE, SG), T3(JADIS, JA), T3(LAMPES, MT), T3(SANSLOI, TS), T3(TRIBUNAL, GT), T3(FETE, FE), T3(PAQUEBOT, PB), T3(THEATRE, TH), T3(BLANCHE, BL), T3(RIVAGE, RI)
 #undef T3
     };
     if (carte.theme >= THEME_ARCHIPEL) {
         char c = case_de(x, y);
-        if ((c == ',' || c == ':' || c == 'm') && !faisceau[y][x] && strcmp(carte.nom, "jad_toits") && strncmp(carte.nom, "bla_dedans", 10) && x > 0 && y > 0 && x < carte.w - 1 && y < carte.h - 1) {
+        if ((c == ',' || c == ':' || c == 'm') && !faisceau[y][x] && strcmp(carte.nom, "jad_toits") && strncmp(carte.nom, "bla_dedans", 10) && !(carte.theme == THEME_RIVAGE && (carte.marees_id[0] || (drapeau("ri_mer") && strncmp(carte.nom, "riv_f_", 6)))) && x > 0 && y > 0 && x < carte.w - 1 && y < carte.h - 1) {
             char h = case_de(x, y - 1), b = case_de(x, y + 1), g = case_de(x - 1, y), d = case_de(x + 1, y);
             for (unsigned k = 0; k < sizeof(R) / sizeof(R[0]); k++) {
                 if (R[k].theme != carte.theme) continue;
@@ -436,6 +438,49 @@ static int bloc_a_brut(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
+    if (carte.theme == THEME_RIVAGE) {        // v0.66 : le Rivage (chapitre 6, monde 5)
+        bool dalle = sur_dalle(x, y), fond = !strncmp(carte.nom, "riv_f_", 6), mer = drapeau("ri_mer") && !fond;
+        if (carte.marees_id[0]) {
+            bool tout = !marees_ici(); int L = maree;
+            if (c == '1') return tout || L == 1 ? T_RI_PASSE : T_RI_EAU;
+            if (c == '2') return tout || L == 2 ? T_RI_BARQUE_OK : L == 1 ? T_RI_BARQUE_SEC : T_RI_EAU;
+            if (c == '3') return tout || L == 3 ? T_RI_PONTON : T_RI_PONTON_BAS;
+            if (c == '+') return T_RI_MARQUE;
+            if (c == '~' && L > 1) return T_RI_EAU;
+        }
+        switch (c) {
+        case '~': {
+            char h = case_de(x, y - 1);
+            if (y > 0 && h != '~' && h != '=') return mer ? T_RI_BORD_MER : T_RI_BORD;
+            return mer ? (variante(x, y, 4) ? T_RI_MER_1 : T_RI_MER_2) : !variante(x, y, 5) ? T_RI_VIDE_1 : T_RI_VIDE_2;
+        }
+        case ',': return variante(x, y, 5) ? T_RI_SOL_1 : T_RI_SOL_2;
+        case '.': case 'f': return dalle ? T_RI_FLEURS_M : T_RI_FLEURS;
+        case ':': return T_RI_CHEMIN;
+        case '=': return pont_tuile(x, y, T_RI_PONT, T_RI_PONT_V, T_RI_PONT_LH, T_RI_PONT_LV);
+        case 'm': return T_RI_DALLE;
+        case 'I': return T_RI_MAISON;
+        case 'V': return T_RI_COQUE;
+        case 'G': return T_RI_FILET;
+        case '*': return T_RI_CLOCHE;
+        case '{': return T_RI_FOUR_M;
+        case 'n': return T_RI_ETAGERE_M;
+        case 'Z': return T_RI_LIT_M;
+        case 'h': return T_RI_PORTE_M;
+        case 'q': return T_RI_ESCALIER_M;
+        case 'A': if (fond) return T_RI_ALGUE; return dalle ? T_RI_OYATS_M : T_RI_OYATS;
+        case 'a': if (fond) return T_RI_CORAIL; return dalle ? T_RI_BOUEE_M : T_RI_BOUEE;
+        case 'r': if (fond) return T_RI_ANCRE; return dalle ? T_RI_CASIERS_M : T_RI_CASIERS;
+#define DEUX(c, n) case c: return dalle ? T_RI_##n##_M : T_RI_##n
+        DEUX('l', FANAL); DEUX('}', TABLE); DEUX('W', TRANSAT); DEUX('v', BLANC); DEUX('<', PANNEAU);
+#undef DEUX
+        case '#': {
+            char b = case_de(x, y + 1);
+            if (b == '#' || y + 1 >= carte.h) return T_RI_MUR_DESSUS;
+            return x % 5 == 2 ? T_RI_MUR_2 : x % 10 == 5 ? T_RI_MUR_3 : T_RI_MUR_1;
+        }
+        }
+    }
     if (carte.theme == THEME_BLANCHE) {       // v0.65 : la Forêt Blanche (chapitre 6, monde 4)
         bool dalle = sur_dalle(x, y);
         if (!strncmp(carte.nom, "bla_dedans", 10)) return c == 'm' || c == ':' ? T_BL_SOMBRE : c == 'a' ? T_BL_ASSISE : c == 'W' ? T_BL_TIGE : c == 'Z' ? T_BL_PERDUE : c == '~' || c == '#' ? T_BL_PLEIN : c == '}' ? T_BL_BALLON : -1;
@@ -2065,6 +2110,7 @@ static bool bloquant(int x, int y)
         if (c >= '1' && c <= '3' && !carte.enigme_ordre[0]) return true;
     }
     if (c == 'v' && carte.ombres_id[0]) return !ombre_la(x, y);      // v0.65
+    if (carte.marees_id[0] && c >= '1' && c <= '3') return marees_ici() && maree != c - '0';      // v0.66
     if (c == 'w') return false;   // faux mur : on passe à travers (secret)
     if (c == 'k' && champ_actif()) return true;   // v0.44 : on ne repasse pas sur le blé coupé
     if (est_mur(c) || c == 'b' || c == 'B' || c == 'p' || c == '~' || c == 'D')
@@ -2104,7 +2150,12 @@ static void mini_case(int x, int y)
     bool ora = carte.theme == THEME_ORAGES;
     bool rem = carte.theme == THEME_REMPARTS, sab = carte.theme == THEME_SABLIER;
     bool cha = carte.theme == THEME_CHATEAU, lab = carte.theme == THEME_LABO;
-    if (carte.theme == THEME_BLANCHE && !strncmp(carte.nom, "bla_dedans", 10))      // v0.65
+    if (carte.theme == THEME_RIVAGE && ((strchr("~#ZnV*IG{+", ch) && ch) || (carte.marees_id[0] && ch >= '1' && ch <= '3'))) {      // v0.66
+        bool tout = !marees_ici();
+        c = ch >= '1' && ch <= '3' ? (tout || maree == ch - '0' ? (ch == '1' ? COUL(240, 214, 150) : ch == '2' ? COUL(214, 120, 80) : COUL(176, 124, 84)) : ch == '1' ? COUL(70, 130, 190) : ch == '2' ? COUL(120, 80, 70) : COUL(96, 84, 90))
+          : ch == '~' ? ((drapeau("ri_mer") && strncmp(carte.nom, "riv_f_", 6)) || (carte.marees_id[0] && maree > 1) ? COUL(50, 110, 180) : COUL(196, 182, 150)) : ch == '#' ? COUL(210, 214, 220) : ch == '*' ? COUL(255, 206, 90) : ch == '+' ? COUL(120, 220, 140)
+          : ch == 'I' ? COUL(250, 250, 250) : COUL(150, 120, 100);
+    } else if (carte.theme == THEME_BLANCHE && !strncmp(carte.nom, "bla_dedans", 10))      // v0.65
         c = ch == '~' || ch == '#' ? COUL(248, 250, 255) : ch == 'm' || ch == ':' ? COUL(58, 52, 92) : COUL(120, 110, 170);
     else if (carte.theme == THEME_BLANCHE && ((strchr("~#ZnV*IG+", ch) && ch) || (carte.ombres_id[0] && ch == 'v')))
         c = ch == 'v' ? (ombre_la(x, y) ? COUL(92, 100, 160) : COUL(250, 252, 255)) : ch == '~' ? COUL(176, 196, 220) : ch == '#' ? COUL(120, 132, 150) : ch == '*' ? COUL(255, 206, 90) : ch == '+' ? COUL(120, 220, 140)
@@ -2881,6 +2932,16 @@ static void ambiance_choisir(void)
         lumiere_carte(150, 150, 210);                                // la nuit qui ne finit pas
     } else if (!strcmp(carte.nom, "manoir_hall") && drapeau("fg_retour") && !drapeau("c4_fini")) {
         lumiere_carte(116, 112, 158);                                // v0.53 : une seule lampe est restée allumée
+    } else if (carte.theme == THEME_RIVAGE) {     // v0.66 : le soleil, le fond de la mer, la nuit, et le matin
+        const char *q = carte.nom + 4;
+        if (!strcmp(q, "f_seuil") || !strcmp(q, "f_horizon") || !strcmp(q, "f_maree_4") || !strcmp(q, "f_plaine")) lumiere_carte(226, 232, 250);
+        else if (!strncmp(q, "f_", 2)) lumiere_carte(232, 234, 246);
+        else if (!strcmp(q, "gare") || !strcmp(q, "chemin_gare") || !strcmp(q, "soir_mer")) lumiere_carte(256, 196, 160);
+        else if (!strcmp(q, "soiree") || !strcmp(q, "salon_soir")) lumiere_carte(250, 212, 172);
+        else if (!strcmp(q, "nuit") || !strcmp(q, "etage")) lumiere_carte(190, 170, 196);
+        else if (!strcmp(q, "aube") || !strcmp(q, "chambre_aube") || !strcmp(q, "marches") || !strcmp(q, "depart")) lumiere_carte(206, 208, 236);
+        else if (!strcmp(q, "greve_aube") || !strcmp(q, "barque")) lumiere_carte(246, 220, 216);
+        else lumiere_carte(256, 252, 240);
     } else if (carte.theme == THEME_BLANCHE) {    // v0.65 : un plein jour sans ombres ; une nuit ; puis un soir, avec
         if (!strncmp(carte.nom, "bla_dedans", 10)) lumiere_lieu(256, 256, 256);
         else if (!strcmp(carte.nom, "bla_cabane")) lumiere_carte(226, 186, 160);
@@ -3174,7 +3235,7 @@ static void dessiner_sprites(void)
             emp++;
             continue;
         }
-        if (suiveurs_caches || wagon.roule || danse_ici() || roulis_ici() || suivre_ici() || ombres_ici()) { sprite_cacher(10 + emp); emp++; continue; }
+        if (suiveurs_caches || wagon.roule || danse_ici() || roulis_ici() || suivre_ici() || ombres_ici() || marees_ici()) { sprite_cacher(10 + emp); emp++; continue; }
         int i = (histo_tete - (k + 1) * ECART_SUIVEURS + HISTO * 2) % HISTO;
         img = image_de(histo[i].dir, bouge, k + 1, &miroir);
         perso_ajouter(emp, groupe[k], img, histo[i].x + 8 - cam_x, histo[i].y + 15 - cam_y,
@@ -3867,12 +3928,14 @@ static void charger_carte(const char *nom, const char *entree)
         pnj[i].a_parcourir = 0;
         pnj[i].visible = carte.pnj[i].visible;
         if (carte.pnj[i].perso == P_ANGEL_DEMON && drapeau("angel_bloque") && !drapeau("jadis")) carte.pnj[i].perso = P_ANGEL_ANGE;      // v0.64
+        if ((carte.pnj[i].perso == P_ANGEL_ANGE || carte.pnj[i].perso == P_ANGEL_DEMON) && drapeau("angel_mort") && !drapeau("jadis")) pnj[i].visible = false;      // v0.66
         if (carte.pnj[i].perso == P_NOAM && drapeau("noam_mort") && !drapeau("jadis")) pnj[i].visible = false;        // v0.65
         if (carte.pnj[i].perso == P_SOREN && drapeau("soren_mort") && !drapeau("jadis")) pnj[i].visible = false;      // v0.63
     }
     memset(&roulis, 0, sizeof(roulis));                      // v0.63
     memset(&suivre, 0, sizeof(suivre)); suivre_marque();     // v0.64
     soleil.sens = carte.ombres_sens; ombres_calculer();      // v0.65
+    maree = carte.marees_niveau;                             // v0.66
     for (int b = 0; b < carte.h; b++) for (int a = 0; a < carte.w; a++) roulis.init[b][a] = carte.grille[b][a];
     wagon_placer();
     flamme_charger();
@@ -4150,6 +4213,41 @@ static bool lampe_toucher(int x, int y)
     SON(PARFAIT);
     script_lancer(carte.lampes_ev);
     return true;
+}
+
+// v0.66 : les marées : on sonne la cloche, et l'eau se souvient de l'heure
+static bool marees_ici(void)
+{
+    if (!carte.marees_id[0]) return false;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "marees_%s", carte.marees_id);
+    return !drapeau(f);
+}
+
+static void marees_redessiner(void)
+{
+    for (int y = 0; y < carte.h; y++) for (int x = 0; x < carte.w; x++) { char c = case_de(x, y); if (c == '~' || (c >= '1' && c <= '3')) { changer_case(x, y, c); mini_case(x, y); } }
+}
+
+static bool cloche_toucher(int x, int y)
+{
+    if (!carte.marees_id[0] || case_de(x, y) != '*') return false;
+    if (!marees_ici()) return true;
+    char ici = case_de(joueur.gx, joueur.gy);
+    if (ici >= '1' && ici <= '3') { SON(RATE); toast("Pas d'ici : l'eau va bouger !"); return true; }
+    chemin.actif = false;
+    maree = maree % 3 + 1; marees_redessiner();
+    son_jouer_ex(SFX_SFX_CRISTAL, 700 + maree * 160, 220);
+    toast(maree == 1 ? "Basse mer" : maree == 2 ? "Mi-marée" : "Pleine mer");
+    return true;
+}
+
+static void marees_maj(void)
+{
+    if (!marees_ici() || joueur.pas > 0 || case_de(joueur.gx, joueur.gy) != '+') return;
+    char f[NOM_MAX]; snprintf(f, sizeof(f), "marees_%s", carte.marees_id);
+    chemin.actif = false;
+    drapeau_lever(f); marees_redessiner();
+    SON(PARFAIT); script_lancer(carte.marees_ev);
 }
 
 // v0.65 : les ombres : on tourne la lumière, et on marche sur l'ombre des arbres
@@ -4435,6 +4533,7 @@ static bool utiliser_objet(int x, int y)
     if (poids_toucher(x, y)) return true;      // v0.61
     if (roulis_toucher(x, y)) return true;     // v0.63
     if (cadran_toucher(x, y)) return true;     // v0.65
+    if (cloche_toucher(x, y)) return true;     // v0.66
     ObjetCarte *o = objet_en(x, y);
     if (rochers_actifs() && case_de(x, y) == '0' && !o) {
         pousser_rocher(x, y, joueur.dir);
@@ -4556,7 +4655,7 @@ static void agir(void)
             if (p && p->action != PNJ_RIEN) { joueur.dir = (Direction)d; break; }
             p = NULL;
             if (objet_en(x, y)) { joueur.dir = (Direction)d; if (utiliser_objet(x, y)) return; }
-            if (lampe_toucher(x, y) || poids_toucher(x, y) || roulis_toucher(x, y) || cadran_toucher(x, y)) { joueur.dir = (Direction)d; dessiner_sprites(); return; }      // v0.63
+            if (lampe_toucher(x, y) || poids_toucher(x, y) || roulis_toucher(x, y) || cadran_toucher(x, y) || cloche_toucher(x, y)) { joueur.dir = (Direction)d; dessiner_sprites(); return; }      // v0.63
         }
         if (!p) return;
     }
@@ -5071,6 +5170,7 @@ static void toucher_mini_carte(int tx, int ty)
                       || (rochers_actifs() && cc == '0')
                       || (carte.theme == THEME_MINE && (cc == 'u' || cc == 'o' || (carte.nb_quais && cx == wagon.x && cy == wagon.y)))    // v0.47
                       || (carte.colonnes_id[0] && cc && strchr(carte.theme == THEME_RONCE ? "_$*&@^" : "_$*", cc))                                                                     // v0.49
+                      || (carte.marees_id[0] && cc == '*')                                                                                     // v0.66
                       || (carte.ombres_id[0] && cc == '*')                                                                                     // v0.65
                       || (carte.roulis_id[0] && cc && strchr("^_()!", cc))                                                                      // v0.63
                       || (carte.pesee_id[0] && (cc == '_' || cc == '$'))                                                                       // v0.61
@@ -5943,7 +6043,7 @@ ResultatExplo exploration_maj(void)
     if (jumelle_ici()) avancer(&jumeau, false);      // v0.56
     if (reves_ici()) for (int k = 0; k < reve.nb; k++) avancer(&reve.a[k], false);      // v0.57
 
-    if (!script.actif && !dialogue_actif() && !panneau_infos) { suivre_maj(); ombres_maj(); }      // v0.64 : la lumière avance, même pendant qu'on marche
+    if (!script.actif && !dialogue_actif() && !panneau_infos) { suivre_maj(); ombres_maj(); marees_maj(); }      // v0.64 : la lumière avance, même pendant qu'on marche
     bool combat = false;
     if (wagon_maj()) {                         // v0.47 : on roule
     } else if (joueur.pas > 0 || joueur.a_parcourir > 0) {
@@ -6072,6 +6172,7 @@ const char *exploration_debut_combat(void)
 {
     if (!strcmp(carte.nom, "gtr_pretoire")) return "combat_debut_nox";
     if (!strcmp(carte.nom, "gtr_coupole")) return "combat_debut_devoreur";
+    if (carte.theme == THEME_RIVAGE) return "combat_debut_riv";    // v0.66
     if (carte.theme == THEME_BLANCHE) return "combat_debut_bla";   // v0.65
     if (carte.theme == THEME_THEATRE) return "combat_debut_thc";   // v0.64
     if (carte.theme == THEME_PAQUEBOT) return "combat_debut_pqt";  // v0.63

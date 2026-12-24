@@ -1,0 +1,34 @@
+# Chapitre 6 — La Voilerie : 21. La Voilerie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Voilerie ; 13 ; 15
+# sculptée (outils/sculpter.py) : chapelles ; spirale, étoile
+lieu: Le Rivage — La Voilerie
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_voilerie_ev
+entree chantier 13 14 haut
+sortie 12 15 riv_chantier voilerie
+sortie 13 15 riv_chantier voilerie
+pnj drisse P_HABITANTE 16 7 gauche parler ri_drisse
+panneau 11 6 ri_voile
+coffre ri_c_voilerie 17 11 ri_coffre Sardines à l'huile
+teinte 100 99 94
+
+== grille
+##########################
+#########mmm###mmmmmmmmmm#
+#######nmmmam}m##mmmmmmmm#
+#######mmmmmmmn}mmlmmmmlm#
+######mmmlamammmmmmm######
+######ammmmmmmmmmmmm######
+#mmm#mmmammGmmnmmmmmGmm#m#
+#mmmmnmmmammmmmmmmmmmm}mm#
+#mmmmmmmmmmm}mmmmmmmmmmmm#
+#mmmmmnmmlmmmmmnmlmm}mlmm#
+#mmmmmmmmmmmmmmmmmmmmmmmm#
+#Almmnmmammmmammmcmmmmmrm#
+#rml#mmmmmmmmmmmmmmmmnmmm#
+#mmrAmmmmmmmmmm#mmAm###rl#
+#mAmlllmmmmmmm##mmmmmmAmm#
+############mm############

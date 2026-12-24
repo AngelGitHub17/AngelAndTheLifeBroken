@@ -1,0 +1,33 @@
+# Chapitre 6 — Le Glacier : 14. Le Glacier
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Glacier ; 13 ; 15
+# sculptée (outils/sculpter.py) : croix ; portique
+lieu: Le Rivage — Le Glacier
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_glacier_ev
+entree marche 24 8 gauche
+sortie 25 7 riv_marche glacier
+sortie 25 8 riv_marche glacier
+si_pas brasero_ribr pnj sorbet_a P_HOMME 12 6 bas parler ri_sorbet_avant
+si brasero_ribr pnj sorbet_b P_HOMME 12 6 bas evenement ri_sorbet_ev
+teinte 100 98 91
+
+== grille
+##########################
+###########lArmmm#########
+########m}mmmmm#m#########
+########m}mnmm}mm#########
+######mmmmmmmmmmm#m#######
+#####m}mmmmmmmmmrmm}mmm}##
+#mlmlmmmlmnmmmmmmmmmmmmmm#
+#m#mmmmmmmmmmmmmmmmmmmmmmm
+#m#}mnnmmm}mm}mmmmmnmmmmmm
+#m#mmmmmAmmmm}mnmSmmmmmmm#
+####m}mmmmmmmmmmmmmmm}}mm#
+####mmmmm}mmmmmmAmmmmmmmm#
+#mmml###mmm}mmmmmm}mm}mmm#
+#mmmm###mm}mmnmml######mm#
+#mmmm###m}mm###ml####rmmm#
+##########################

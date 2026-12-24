@@ -2272,7 +2272,7 @@ BANQUES_PREFIXES = {"THEME_REFLETS": "R_", "THEME_SOURCES": "S_", "THEME_BASALTE
                     "THEME_ORAGES": "O_", "THEME_REMPARTS": "V_", "THEME_SABLIER": "A_", "THEME_CHATEAU": "N_",
                     "THEME_LABO": "Y_", "THEME_ARCHIPEL": "K_", "THEME_VERRE": "J_",
                     "THEME_ETOILES": "X_", "THEME_GEANT": "G_", "THEME_SEUIL": "U_",
-                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_", "THEME_TRIBUNAL": "GT_", "THEME_PESEE": "GP_", "THEME_FETE": "FE_", "THEME_PAQUEBOT": "PB_", "THEME_THEATRE": "TH_", "THEME_BLANCHE": "BL_"}
+                    "THEME_ABYSSES": "Q_", "THEME_GLACE": "W_", "THEME_ROUAGES": "H_", "THEME_LUCIOLES": "L_", "THEME_JUNGLE": "I_", "THEME_CANYON": "D_", "THEME_GEOLE": "P_", "THEME_MOISSON": "Z_", "THEME_MASQUES": "MQ_", "THEME_LIVRES": "BI_", "THEME_MINE": "MI_", "THEME_BAMBOU": "BB_", "THEME_ECHO": "EC_", "THEME_RONCE": "RO_", "THEME_LAME": "LM_", "THEME_CIEL": "CI_", "THEME_FORGE": "FG_", "THEME_BALANCE": "BA_", "THEME_AMES": "AM_", "THEME_MIDI": "QO_", "THEME_SONGE": "SG_", "THEME_JADIS": "JA_", "THEME_LAMPES": "MT_", "THEME_SANSLOI": "TS_", "THEME_TRIBUNAL": "GT_", "THEME_PESEE": "GP_", "THEME_FETE": "FE_", "THEME_PAQUEBOT": "PB_", "THEME_THEATRE": "TH_", "THEME_BLANCHE": "BL_", "THEME_RIVAGE": "RI_"}
 
 
 # ---------------------------------------------------------------------------
@@ -11187,7 +11187,305 @@ NOMS += ["BL_" + n for n in BL_DEUX] + ["BL_%s_M" % n for n in BL_DEUX]
 NOMS += ["BL_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
 
 
-ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'MT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TS': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'GT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'FE': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'PB': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TH': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'BL': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE')}
+# ---------------------------------------------------------------------------
+# v0.66 : le Rivage (chapitre 6, monde 5) : du sable, des planches blanchies, des volets bleus ; et la mer, quand elle revient
+# ---------------------------------------------------------------------------
+def ri_sol(k):
+    """Du sable sec."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "toile", 2)
+    for y in range(16):
+        for x in range(16):
+            v = math.sin(y * .785 + math.sin(x * .393 + k * 2) * 1.3)
+            if v > .8: t.met(x, y, "toile", 3)
+            elif (x * 7 + y * 11 + k * 5) % 29 == 0: t.met(x, y, "toile", 1)
+    if k: t.rect(4, 6, 5, 6, "creme", 5); t.met(11, 12, "corail", 4); t.met(12, 12, "creme", 5)
+    return t
+
+
+def ri_chemin():
+    """Un caillebotis de planches."""
+    t = ri_sol(0)
+    for y in (1, 5, 9, 13): t.rect(0, y, 15, y + 2, "cendre", 5); t.rect(0, y, 15, y, "marbre", 2); t.rect(0, y + 2, 15, y + 2, "cendre", 3); t.met(3, y + 1, "cendre", 2); t.met(12, y + 1, "cendre", 2)
+    return t
+
+
+def ri_dalle():
+    """Un plancher clair, lavé au sel."""
+    t = Tuile()
+    for y in range(16):
+        for x in range(16): t.met(x, y, "creme", 1 if x % 5 == 4 else 4 if x % 5 == 0 else 3)
+    for r in range(3): t.rect(r * 5, (r * 6 + 3) % 16, r * 5 + 3, (r * 6 + 3) % 16, "creme", 1); t.met(r * 5 + 2, (r * 7 + 9) % 16, "creme", 2)
+    return t
+
+
+def ri_vide(k):
+    """Le fond de la mer, sans la mer : de la vase qui brille."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "vase", 3)
+    for y in range(16):
+        for x in range(16):
+            v = math.sin(y * .785 + math.sin(x * .393) * 1.4)
+            if v > .75: t.met(x, y, "vase", 4)
+            elif v < -.85: t.met(x, y, "vase", 2)
+    if k: t.rect(4, 6, 11, 9, "bleu", 3); t.rect(5, 5, 10, 10, "bleu", 3); t.rect(6, 6, 9, 7, "bleu", 4); t.met(6, 6, "neige", 4)
+    return t
+
+
+def ri_bord(mer):
+    """Le bord de la dune."""
+    t = ri_mer(0) if mer else ri_vide(0); t.rect(0, 0, 15, 2, "toile", 2); t.rect(0, 3, 15, 5, "toile", 1); t.rect(0, 6, 15, 7, "toile", 0)
+    for x, h in ((1, 2), (5, 3), (9, 1), (13, 2)): t.rect(x, 7, x + 2, 7 + h, "toile", 0)
+    if mer:
+        for x in range(16): y = 9 + int(1.5 * math.sin(x * .785)); t.rect(x, y, x, y + 1, "neige", 4)
+    return t
+
+
+def ri_mer(k):
+    """La mer."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "eau", 1)
+    for y in range(16):
+        for x in range(16):
+            v = math.sin(x * .785 + k * 2) + math.sin(y * 1.18 + x * .393)
+            if v > 1.2: t.met(x, y, "eau", 2)
+    for x, y in (((2, 4), (9, 11)) if k == 0 else ((6, 7), (12, 2))): t.rect(x, y, x + 3, y, "eau", 3); t.rect(x + 1, y - 1, x + 2, y - 1, "eau", 4)
+    return t
+
+
+def ri_pont():
+    """Un ponton."""
+    t = ri_vide(0); t.rect(0, 3, 15, 12, "cendre", 4); [t.rect(x, 3, x, 12, "cendre", 1) for x in (3, 7, 11, 15)]; [t.rect(x, 3, x, 12, "cendre", 5) for x in (0, 4, 8, 12)]
+    for y in (2, 13): t.rect(0, y, 15, y, "toile", 2)
+    [t.rect(x, 0, x + 1, 3, "bois", 3) or t.rect(x, 12, x + 1, 15, "bois", 3) for x in (1, 9)]; return t
+
+
+def ri_mur(k):
+    """Un mur de planches blanches ; un volet bleu ; une bouée."""
+    t = Tuile()
+    for y in range(16): t.rect(0, y, 15, y, "neige" if y % 4 else "marbre", 3 if y % 4 else 1)
+    t.rect(0, 0, 15, 1, "bleu", 3); t.rect(0, 15, 15, 15, "bleu", 1); [t.met(x, y, "marbre", 0) for x, y in ((2, 6), (13, 10), (5, 13))]
+    if k == 1: t.rect(1, 3, 14, 12, "bleu", 2); t.rect(4, 3, 11, 12, "neige", 4); t.rect(5, 4, 10, 11, "ciel", 2); t.rect(5, 8, 10, 11, "toile", 3); t.rect(7, 4, 8, 11, "neige", 4); [t.rect(a, y, a + 1, y, "bleu", 1) for a in (1, 13) for y in (5, 7, 9)]
+    if k == 2:
+        for y in range(16):
+            for x in range(16):
+                d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+                if 8 < d < 30: t.met(x, y, "rouge" if (x < 6 or x > 9) and (y < 6 or y > 9) else "neige", 3 if (x < 6 or x > 9) and (y < 6 or y > 9) else 4)
+    return t
+
+
+def ri_mur_dessus():
+    t = Tuile(); t.rect(0, 0, 15, 15, "bleu", 0); [t.rect(x, y, x + w, y, "bleu", 1) for x, y, w in ((1, 3, 5), (8, 7, 6), (3, 12, 7))]; return t
+
+
+def ri_ombre(t, a, b, y=15): t.rect(a, y, b, y, "toile", 0)
+
+
+def ri_fleurs(f):
+    """Des coquillages."""
+    t = f.copie()
+    for x, y, c, n in ((3, 11, "corail", 4), (10, 6, "neige", 4), (12, 13, "fleur_rose", 2)): t.rect(x, y, x + 2, y + 1, c, n); t.met(x + 1, y - 1, c, n); t.met(x + 1, y + 1, "toile", 0)
+    return t
+
+
+def ri_oyats(f):
+    """Des herbes de dune."""
+    t = f.copie(); ri_ombre(t, 3, 12)
+    for k, (x, d, h) in enumerate(((7, -5, 11), (8, 5, 12), (7, -2, 14), (8, 2, 14), (6, -6, 7), (9, 6, 8), (8, 0, 12))):
+        for q in range(h): t.met(int(x + d * (q / h) ** 2), 14 - q, "mousse", 4 if k % 2 else 3 if q > h // 2 else 2)
+    return t
+
+
+def ri_bouee(f):
+    """Une bouée, posée là."""
+    t = f.copie(); ri_ombre(t, 2, 13)
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 8.5) ** 2
+            if 8 < d < 46: t.met(x, y, "rouge" if (x < 7) == (y < 8) else "neige", 3 if (x < 7) == (y < 8) else 4)
+            elif 46 <= d < 52: t.met(x, y, "cendre", 2)
+    return t
+
+
+def ri_casiers(f):
+    """Des casiers de pêche, et une corde."""
+    t = f.copie(); ri_ombre(t, 0, 15)
+    for x, y in ((1, 8), (8, 8), (4, 2)):
+        t.rect(x, y, x + 6, y + 6, "bois", 5); t.rect(x + 1, y + 1, x + 5, y + 5, "bois", 1); [t.met(x + 1 + a, y + 1 + b, "bois", 5) for a in range(5) for b in range(5) if (a + b) % 2]
+    t.rect(1, 15, 6, 15, "or", 2); return t
+
+
+def ri_fanal(f):
+    """Un fanal de quai."""
+    t = f.copie(); ri_ombre(t, 4, 11); t.rect(7, 6, 8, 15, "fer", 1); t.rect(5, 14, 10, 15, "fer", 2); t.rect(4, 1, 11, 7, "fer", 1); t.rect(5, 2, 10, 6, "flamme", 3); t.rect(7, 3, 8, 5, "flamme", 4); t.rect(5, 0, 10, 0, "rouge", 3); return t
+
+
+def ri_table(f):
+    """Une nappe à carreaux, un pichet, une assiette."""
+    t = f.copie(); ri_ombre(t, 1, 14); t.rect(0, 6, 15, 12, "neige", 4); [t.met(x, y, "bleu", 3) for x in range(16) for y in range(6, 13) if (x // 2 + y // 2) % 2]; t.rect(0, 12, 15, 12, "bleu", 2); [t.rect(x, 13, x + 1, 15, "bois", 3) for x in (1, 13)]
+    t.rect(3, 2, 6, 8, "ciel", 2); t.rect(3, 2, 6, 3, "ciel", 4); t.rect(7, 4, 7, 6, "ciel", 2); t.rect(9, 7, 13, 9, "neige", 3); t.rect(10, 7, 12, 8, "or", 3); return t
+
+
+def ri_transat(f):
+    """Une chaise longue."""
+    t = f.copie(); ri_ombre(t, 1, 14)
+    for y in range(2, 14): t.rect(3, y, 12, y, "rouge" if (y // 2) % 2 else "neige", 3 if (y // 2) % 2 else 4)
+    t.rect(2, 1, 13, 1, "bois", 5); t.rect(2, 1, 2, 15, "bois", 4); t.rect(13, 1, 13, 15, "bois", 4); t.rect(2, 13, 13, 13, "bois", 5); return t
+
+
+def ri_panneau(f):
+    t = f.copie(); ri_ombre(t, 5, 10); t.rect(7, 9, 8, 15, "cendre", 3); t.rect(1, 2, 14, 9, "bleu", 2); t.rect(2, 3, 13, 8, "neige", 4); t.rect(4, 5, 11, 5, "bleu", 1); t.rect(4, 7, 9, 7, "bleu", 1); return t
+
+
+def ri_maison(f):
+    """Une petite maison blanche, un toit bleu."""
+    t = f.copie(); ri_ombre(t, 0, 15); t.rect(1, 6, 14, 15, "neige", 4); t.rect(12, 6, 14, 15, "neige", 2); t.rect(6, 10, 9, 15, "bleu", 2); t.met(8, 12, "or", 4); t.rect(3, 8, 4, 10, "ciel", 1); t.rect(11, 8, 12, 10, "ciel", 1)
+    for q in range(6): t.rect(max(0, 5 - q), q, min(15, 10 + q), q, "bleu", 3 if q % 2 else 2)
+    t.rect(11, 0, 12, 2, "brique", 4); return t
+
+
+def ri_coque(f):
+    """Une barque couchée."""
+    t = f.copie(); ri_ombre(t, 1, 14)
+    for y in range(4, 14): a = abs(y - 9) // 2 + (0 if y < 9 else (y - 9) // 2); t.rect(a, y, 15 - a, y, "bois", 5 if y < 6 else 3 if y % 3 else 2)
+    t.rect(1, 4, 14, 5, "rouge", 3); t.rect(3, 6, 12, 7, "bois", 1); t.rect(5, 2, 5, 7, "bois", 4); t.rect(10, 2, 10, 7, "bois", 4); return t
+
+
+def ri_filet(f):
+    """Un filet qui sèche."""
+    t = f.copie(); ri_ombre(t, 0, 15); [t.rect(x, 1, x + 1, 15, "cendre", 3) for x in (1, 13)]; t.rect(1, 2, 14, 2, "cendre", 4)
+    for y in range(3, 13):
+        for x in range(3, 13):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0: t.met(x, y, "toit", 3)
+    for x in (3, 7, 11): t.rect(x, 12, x + 1, 13, "flamme", 1)
+    return t
+
+
+def ri_algue(f):
+    """Des algues, tombées."""
+    t = f.copie()
+    for k in range(5):
+        for q in range(15): x = 2 + k * 3 + int(1.6 * math.sin(q * .7 + k * 1.3)); t.rect(x, q + 1, x + 1, q + 1, "mousse", 2 if (q + k) % 3 else 3); t.met(x, q + 1, "mousse", 1)
+    return t
+
+
+def ri_corail(f):
+    """Du corail."""
+    t = f.copie(); ri_ombre(t, 4, 11); t.rect(7, 5, 8, 14, "corail", 2)
+    for x, y, h in ((3, 3, 6), (12, 4, 5), (5, 1, 7), (10, 1, 7)): t.rect(x, y, x + 1, y + h, "corail", 3); t.met(x, y, "corail", 4); t.rect(min(x, 7), y + h, max(x, 8), y + h, "corail", 2)
+    t.met(7, 3, "corail", 4); t.met(8, 4, "corail", 4); return t
+
+
+def ri_ancre(f):
+    """Une ancre."""
+    t = f.copie(); ri_ombre(t, 2, 13); t.rect(7, 2, 8, 13, "fer", 3); t.rect(4, 4, 11, 5, "fer", 3); t.rect(6, 0, 9, 0, "fer", 3); t.rect(5, 1, 6, 2, "fer", 3); t.rect(9, 1, 10, 2, "fer", 3)
+    for q in range(6): y = 13 - q * q // 5; t.rect(7 - q, y, 7 - q, y + 1, "fer", 2); t.rect(8 + q, y, 8 + q, y + 1, "fer", 2)
+    t.rect(1, 7, 3, 8, "fer", 3); t.rect(12, 7, 14, 8, "fer", 3); return t
+
+
+def ri_etagere(f):
+    """Des boîtes, des bocaux, une petite boussole."""
+    t = f.copie(); t.rect(0, 0, 15, 15, "bois", 3); t.rect(1, 1, 14, 14, "bois", 1)
+    for r in range(3):
+        for q in range(3): c, n = (("rouge", 3), ("ciel", 2), ("or", 3), ("neige", 4))[(q * 3 + r * 2) % 4]; x, y = 2 + q * 4, 1 + r * 5; t.rect(x, y + 1, x + 2, y + 2, c, n); t.rect(x, y + 1, x + 2, y + 1, "neige", 4)
+        t.rect(1, 4 + r * 5, 14, 4 + r * 5, "bois", 5)
+    return t
+
+
+def ri_four(f):
+    """Un four de brique."""
+    t = f.copie(); t.rect(1, 1, 14, 15, "brique", 4); [t.rect(1, y, 14, y, "brique", 2) for y in (4, 8, 12)]; t.rect(4, 6, 11, 14, "fer", 1); t.rect(5, 8, 10, 13, "flamme", 1); t.rect(6, 9, 9, 13, "flamme", 2); t.rect(7, 11, 8, 13, "flamme", 3); t.rect(0, 0, 15, 1, "brique", 5); return t
+
+
+def ri_lit(f):
+    """Un lit, et une couverture bleue avec des vagues."""
+    t = f.copie(); t.rect(1, 0, 14, 15, "cendre", 5); t.rect(2, 1, 13, 14, "neige", 4); t.rect(3, 1, 12, 4, "neige", 2); t.rect(4, 2, 11, 3, "neige", 4); t.rect(2, 6, 13, 14, "bleu", 3)
+    for y in (8, 11, 14):
+        for x in range(2, 14): t.met(x, y - (x % 4 in (1, 2)), "neige", 4)
+    t.rect(2, 6, 13, 6, "neige", 3); return t
+
+
+def ri_cloche(f):
+    """Une cloche de marée, sur son poteau."""
+    t = f.copie(); ri_ombre(t, 2, 13); t.rect(2, 1, 13, 2, "bois", 4); t.rect(2, 1, 3, 15, "bois", 3); t.rect(12, 1, 13, 15, "bois", 3)
+    for y in range(3, 11): a = 1 if y < 4 else 2 if y < 8 else 3 if y < 10 else 4; t.rect(8 - a, y, 7 + a, y, "or", 3 if y < 9 else 2); t.met(8 - a, y, "or", 4)
+    t.rect(7, 11, 8, 12, "or", 1); t.met(5, 14, "ciel", 2); t.met(10, 14, "ciel", 2); return t
+
+
+def ri_passe():
+    """Une passe de sable : à basse mer, elle est là."""
+    t = Tuile(); t.rect(0, 0, 15, 15, "or", 3)
+    for y in range(16):
+        for x in range(16):
+            if math.sin(y * .785 + math.sin(x * .785)) > .6: t.met(x, y, "or", 4)
+    [t.met(x, y, "or", 2) for x, y in ((3, 3), (12, 6), (6, 11), (10, 14))]; return t
+
+
+def ri_eau(): return ri_mer(1)
+
+
+def ri_barque(ok):
+    """Une barque : à mi-marée, elle flotte juste à la bonne hauteur. À sec, elle est couchée."""
+    t = ri_mer(0) if ok else ri_vide(0)
+    if ok: t.rect(1, 0, 14, 15, "rouge", 3); t.rect(2, 0, 13, 15, "bois", 5); [t.rect(2, y, 13, y, "bois", 3) for y in (3, 8, 13)]; t.rect(1, 0, 1, 15, "neige", 4); t.rect(14, 0, 14, 15, "neige", 4)
+    else:
+        for q in range(12): t.rect(2 + q // 2, 2 + q, 7 + q // 2, 2 + q, "rouge" if q % 11 == 0 else "bois", 2)
+        t.rect(9, 3, 10, 13, "bois", 1)
+    return t
+
+
+def ri_ponton(ok):
+    """Un ponton flottant : à pleine mer, il est au niveau. Sinon, il est tout en bas de ses poteaux."""
+    t = ri_mer(0) if ok else ri_vide(0)
+    if ok: t.rect(0, 0, 15, 15, "marbre", 3); [t.rect(0, y, 15, y, "marbre", 1) for y in (3, 7, 11, 15)]; [t.rect(x, y, x + 1, y + 1, "fer", 2) for x in (1, 13) for y in (1, 9)]
+    for x, y in ((0, 0), (13, 0), (0, 11), (13, 11)): t.rect(x, y, x + 2, y + 4, "bois", 2 if not ok else 3); t.rect(x, y, x + 2, y, "bois", 5)
+    if not ok: t.rect(3, 6, 12, 9, "cendre", 1); t.rect(3, 7, 12, 7, "cendre", 2)
+    return t
+
+
+def ri_porte(f):
+    """Une porte de bois clair, entrouverte ; il y a de la lumière derrière."""
+    t = f.copie(); t.rect(0, 0, 15, 15, "neige", 3); t.rect(2, 1, 13, 15, "creme", 0); t.rect(3, 2, 12, 15, "flamme", 3); t.rect(3, 2, 4, 15, "flamme", 4); t.rect(6, 2, 12, 15, "creme", 3); t.rect(6, 2, 6, 15, "creme", 1)
+    t.rect(8, 4, 11, 7, "creme", 2); t.rect(8, 10, 11, 13, "creme", 2); t.met(7, 9, "or", 3); t.met(7, 8, "or", 4); return t
+
+
+def ri_plante(f):
+    """Une plante, dans un pot bleu."""
+    t = f.copie(); t.rect(4, 15, 11, 15, "creme", 1); t.rect(5, 10, 10, 14, "bleu", 3); t.rect(4, 9, 11, 10, "bleu", 4); t.rect(5, 12, 10, 12, "neige", 4)
+    for k, (d, h) in enumerate(((-6, 6), (6, 6), (-3, 8), (3, 8), (0, 9), (-7, 3), (7, 3))):
+        for q in range(h): x = int(7.5 + d * (q / h)); t.rect(x, 8 - q, x + 1, 8 - q, "mousse", 3 if k % 2 else 2); t.met(x, 8 - q, "mousse", 4)
+    return t
+
+
+def ri_siege(f):
+    """Une chaise dépareillée."""
+    t = f.copie(); t.rect(3, 15, 12, 15, "creme", 1); t.rect(4, 1, 5, 14, "bois", 4); t.rect(10, 1, 11, 14, "bois", 4); [t.rect(5, y, 10, y + 1, "bois", 5) for y in (2, 5)]; t.rect(3, 8, 12, 11, "bois", 5); t.rect(3, 11, 12, 11, "bois", 2); t.rect(4, 8, 11, 9, "ciel", 2); return t
+
+
+def ri_escalier(f):
+    """Un escalier de bois ; la troisième marche craque."""
+    t = f.copie()
+    for k in range(5): t.rect(1 + k // 2, 13 - k * 3, 14 - k // 2, 15 - k * 3, "bois", 5 - k // 2); t.rect(1 + k // 2, 15 - k * 3, 14 - k // 2, 15 - k * 3, "bois", 1)
+    t.rect(0, 0, 0, 15, "neige", 4); t.rect(15, 0, 15, 15, "neige", 4); return t
+
+
+RI_DEUX = ("FLEURS", "OYATS", "BOUEE", "CASIERS", "FANAL", "TABLE", "TRANSAT", "BLANC", "PANNEAU")
+
+
+def tuiles_rivage(tuiles):
+    S, P = ri_sol(0), ri_dalle()
+    tuiles.update({"RI_SOL_1": S, "RI_SOL_2": ri_sol(1), "RI_CHEMIN": ri_chemin(), "RI_DALLE": P, "RI_VIDE_1": ri_vide(1), "RI_VIDE_2": ri_vide(0), "RI_MER_1": ri_mer(0), "RI_MER_2": ri_mer(1), "RI_BORD": ri_bord(0), "RI_BORD_MER": ri_bord(1), "RI_PONT": ri_pont(),
+                   "RI_MAISON": ri_maison(S), "RI_COQUE": ri_coque(S), "RI_FILET": ri_filet(S), "RI_ALGUE": ri_algue(S), "RI_CORAIL": ri_corail(S), "RI_ANCRE": ri_ancre(S), "RI_MUR_1": ri_mur(0), "RI_MUR_2": ri_mur(1), "RI_MUR_3": ri_mur(2), "RI_MUR_DESSUS": ri_mur_dessus(),
+                   "RI_ETAGERE_M": ri_etagere(P), "RI_FOUR_M": ri_four(P), "RI_LIT_M": ri_lit(P), "RI_PORTE_M": ri_porte(P), "RI_ESCALIER_M": ri_escalier(P), "RI_CLOCHE": ri_cloche(S), "RI_PASSE": ri_passe(), "RI_EAU": ri_eau(), "RI_BARQUE_OK": ri_barque(1), "RI_BARQUE_SEC": ri_barque(0), "RI_PONTON": ri_ponton(1), "RI_PONTON_BAS": ri_ponton(0)})
+    m = S.copie(); [m.met(x, y, "bleu", 3) for x in range(16) for y in range(16) if 26 < (x - 7.5) ** 2 + (y - 7.5) ** 2 < 46 or (x - 7.5) ** 2 + (y - 7.5) ** 2 < 6]; tuiles["RI_MARQUE"] = m
+    F = dict(FLEURS=ri_fleurs, OYATS=ri_oyats, BOUEE=ri_bouee, CASIERS=ri_casiers, FANAL=ri_fanal, TABLE=ri_table, TRANSAT=ri_transat, BLANC=fe_blanc, PANNEAU=ri_panneau)
+    for n in RI_DEUX: tuiles["RI_" + n] = F[n](S); tuiles["RI_%s_M" % n] = {"OYATS": ri_plante, "CASIERS": ri_siege}.get(n, F[n])(P)
+    ponts_derives(tuiles, "RI_PONT")
+
+
+NOMS += ["RI_" + n for n in "SOL_1 SOL_2 CHEMIN DALLE PONT PONT_V PONT_LH PONT_LV VIDE_1 VIDE_2 MER_1 MER_2 BORD BORD_MER MAISON COQUE FILET ALGUE CORAIL ANCRE MUR_1 MUR_2 MUR_3 MUR_DESSUS ETAGERE_M FOUR_M LIT_M PORTE_M ESCALIER_M CLOCHE PASSE EAU BARQUE_OK BARQUE_SEC PONTON PONTON_BAS MARQUE".split()]
+NOMS += ["RI_" + n for n in RI_DEUX] + ["RI_%s_M" % n for n in RI_DEUX]
+NOMS += ["RI_%s_%s" % (a, b) for a in ("RV", "RC", "RM") for b in ("HG", "HD", "BG", "BD")]
+
+
+ARRONDIS = {'K': ('CIEL_1', 'HERBE_1', 'CHEMIN', None), 'J': ('FOURRE_1', 'SOL_1', 'CHEMIN', None), 'X': ('ABIME_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'G': ('VIDE_1', 'BOIS_1', 'CHEMIN', 'CARRELAGE'), 'U': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'Q': ('EAU_1', 'SABLE_1', 'CHEMIN', 'DALLE'), 'W': ('EAU_1', 'NEIGE_1', 'CHEMIN', 'GLACE'), 'H': ('FOSSE_1', 'TOLE_1', 'RAIL', 'PARQUET'), 'L': ('EAU_1', 'MOUSSE_1', 'PLANCHES', 'PLANCHER'), 'I': ('EAU_1', 'HERBE_1', 'DALLES', 'TEMPLE'), 'D': ('RAVIN_1', 'SOL_1', 'PISTE', 'DALLE'), 'P': ('VIDE_1', 'SOL_1', 'ALLEE', 'DAMIER'), 'Z': ('MER_1', 'PRE_1', 'CHEMIN', 'PLANCHER'), 'MQ': ('CANAL_1', 'PAVE_1', 'TAPIS', 'PARQUET'), 'BI': ('VIDE_1', 'SOL_1', 'TAPIS', 'PARQUET'), 'MI': ('VIDE_1', 'SOL_1', 'PLANCHES', 'TERRE'), 'BB': ('VIDE_1', 'SOL_1', 'CHEMIN', 'PLANCHER'), 'EC': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'RO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'LM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'CI': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'FG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'BA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'AM': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'QO': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'SG': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'JA': ('VIDE_1', 'SOL_1', 'CHEMIN', 'DALLE'), 'MT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TS': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'GT': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'FE': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'PB': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'TH': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'BL': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE'), 'RI': ('VIDE_2', 'SOL_1', 'CHEMIN', 'DALLE')}
 
 
 def main():
@@ -11643,6 +11941,7 @@ def main():
     tuiles_ames(tuiles)                          # v0.55 : la Prison des âmes
     tuiles_midi(tuiles)                          # v0.56 : le Quartier des Ombres volées
     tuiles_songe(tuiles)                         # v0.57 : la Maison des Songes
+    tuiles_rivage(tuiles)                        # v0.66 : le Rivage
     tuiles_blanche(tuiles)                       # v0.65 : la Forêt Blanche
     tuiles_theatre(tuiles)                       # v0.64 : le Théâtre du Ciel
     tuiles_paquebot(tuiles)                      # v0.63 : le Paquebot des Nuages

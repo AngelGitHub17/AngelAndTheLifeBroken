@@ -1,0 +1,53 @@
+# Chapitre 6 — La Ville basse : 35. La Ville basse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Ville basse ; 16 ; 23
+# sculptée (outils/sculpter.py) : sablier ; étang, champ
+lieu: Le Rivage — La Ville basse
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_ville_ev
+entree f_bivouac 16 22 haut
+sortie 15 23 riv_f_bivouac f_ville
+sortie 16 23 riv_f_bivouac f_ville
+entree f_bouteilles 16 1 bas
+sortie 15 0 riv_f_bouteilles f_ville
+sortie 16 0 riv_f_bouteilles f_ville
+entree f_clocher 30 12 gauche
+sortie 31 11 riv_f_clocher f_ville
+sortie 31 12 riv_f_clocher f_ville
+si ri_cloche tuile 15 1 :
+si ri_cloche tuile 15 2 :
+si ri_cloche tuile 16 1 :
+si ri_cloche tuile 16 2 :
+panneau 14 9 ri_fontaine
+rencontre 9 9 ri_filets
+rencontre 20 16 ri_crabes
+coffre ri_c_ville 10 16 ri_coffre Sardines à l'huile
+teinte 98 97 100
+
+== grille
+###############,,###############
+#################,,#############
+#############,,##,f#########,,##
+##,,,########,,::,,########,,,##
+##,,,,,,#####,,::,,,#####r,f.,##
+##...f...########,:,####,,,f,,##
+##f....f...#######:,##,,,,,,f,##
+##..f.fff..f.#####:,,.,.,f,,,,##
+##.....f,,,..,,,#,:S,I,,f,,,,###
+##..f...,,,ff,V,,,:::::::::fI###
+##,,,,,,,,,,,,,,,,:,,,,,a,::,###
+##.,,,,I,,,,.,,,,,:,,,aa,,,:,,,,
+##..,I,,,,,..,,,,a:,,a,,###::::,
+##,,,,,,A,,,,,,,,::I,a,####,,###
+##,,,,.,,,,,II,,::,,,,#####,I###
+##,,,,,,a,,,,..::,,,,,,####,.###
+##,a,,A,,,c,I,I:,,,,,,,,###,,,##
+##,,,,r,I,,,,,,:.,f,,,aa,,,aa,##
+##,,,,,,,,,,,,,:,,I,###,aaa,,,##
+##,,.,,,,,,,.,.:,,,,####,,,,,,##
+##,,.###I,I,,,,:,,########,,,,##
+##,#########,##:,###########,,##
+###############::###############
+###############,,###############

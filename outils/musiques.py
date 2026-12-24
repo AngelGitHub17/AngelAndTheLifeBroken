@@ -405,6 +405,26 @@ def morceaux():
           """1':4 5 3 | 1':2 7 1':4 5 | 7:4 5 2 | 7:2 6 5:8 | 6:4 1' 6 | 4:2 5 6:4 1' | 7:4 5 7 | 1':8 r:4
            | 6:2 5 4:4 6 | 5:2 4 3:4 5 | 4:2 3 2:4 4 | 5:8 r:4 | 1':4 5 3 | 6:2 7 1':4 6 | 5:4 7 2' | 1':8 r:4""", mesure=12, souple=.03, salle=(1.8, .3), niveau=.155)
     x.chant("clavecin", 58, 0, tours=[0]).chant("violonsvifs", 48, 0, tours=[1], tierce="hautbois", vol2=38).arpege("clavecin", "0 . 1 2 1 2", 2, 34, 0).basse("basson", "0:4 1:4 2:4", 46).rythme(tours=[1], triangle="x...........", tambourin="....x...x...")
+    # Le Rivage (v0.66) : un accordéon, des bancs, et tout le monde regarde du même côté
+    x = m("rivage", 88, 65, "majeur", "I vi IV V I iii IV V vi iii IV I ii V I I",
+          """5:6 6:2 5:4 3 | 1':8 6:8 | 4:6 5:2 6:4 1' | 5:12 r:4 | 5:6 6:2 5:4 3 | 7:8 5:8 | 6:4 5 4 6 | 5:12 r:4
+           | 1':6 7:2 6:4 5 | 3:8 5:8 | 4:6 5:2 6:4 4 | 5:12 3:4 | 2:4 4 6 5 | 4:4 2 7,:4 2 | 1:12 r:4 | r:16""", souple=.1, salle=(2.4, .35), niveau=.16)
+    x.chant("accordeon", 50, 0, tours=[0]).chant("clarinette", 50, 0, tours=[1], tierce="flute", vol2=34).basse("contrebasse", "0:4 2:4 0:4 1:4", 44).arpege("harpe", ". 1 . 2 . 1 . 2", 2, 30, 0).nappe("cordes", 16, 0, tours=[1])
+    # Les marées (v0.66) : le fond de la mer, sans la mer ; une cloche répond à une autre
+    x = m("maree", 70, 57, "mineur", "i VII VI VII i iv VI V i VII III VI iv V i i",
+          """1:8 5:8 | 7:8 2:8 | 1':8 6:8 | 7:12 r:4 | 5:8 3:8 | 4:8 6:8 | 1':8 6:4 3 | 5:12 r:4
+           | 1':6 2':2 3':8 | 2':8 7:8 | 5:6 7:2 3':8 | 1':12 r:4 | 6:8 4:8 | 5:8 7#:8 | 1':16 | r:16""", souple=.12, salle=(5.0, .55), niveau=.15)
+    x.chant("violoncelle", 48, 0, tours=[0]).chant("flute", 44, 0, tours=[1], tierce="violoncelle", vol2=32).nappe("choeur", 14, 0).arpege("harpe", "0 1 2 1 0 1 2 1", 2, 28, 0).basse("contrebasse", "0:16", 34).rythme(triangle="x...............")
+    # La pleine mer (v0.66) : elle est revenue
+    x = m("pleinemer", 84, 62, "majeur", "I V vi IV I V IV V vi IV I V IV V I I",
+          """1:4 3 5:8 | 7:6 1':2 2':8 | 3':8 1':8 | 6:12 r:4 | 5:4 1' 3':8 | 2':6 1':2 7:8 | 1':8 6:4 4 | 5:16
+           | 3':6 4':2 3':8 | 1':6 2':2 1':8 | 5:4 1' 3' 5' | 4':8 2':8 | 1':6 2':2 3':4 1' | 2':8 7:8 | 1':16 | r:16""", souple=.1, salle=(3.6, .45), niveau=.17)
+    x.chant("violonseul", 54, 0, tours=[0]).chant("violonseul", 58, 0, tours=[1], tierce="violoncelle", vol2=44).nappe("cordes", 30, 0).nappe("choeur", 16, 0, tours=[1]).arpege("harpe", "0 1 2 3 2 1 2 1", 2, 34, 0).basse("contrebasse", "0:8 2:8", 46).rythme(tours=[1], triangle="x.......x.......", grossecaisse="x...............")
+    # La berceuse (v0.66) : un piano, la fenêtre ouverte
+    x = m("berceuse", 52, 60, "majeur", "I IV I V vi IV ii V I iii IV I ii V I I",
+          """3:8 5:4 3 | 4:8 6:8 | 3:8 1:8 | 2:16 | 1':8 7:4 5 | 6:8 4:8 | 4:4 3 2:8 | 5:16
+           | 3:8 5:4 3 | 7:8 5:8 | 6:8 4:4 6 | 5:16 | 4:8 2:8 | 3:4 2 7,:8 | 1:16 | r:16""", souple=.22, salle=(4.6, .55), niveau=.14)
+    x.chant("piano", 46, 0).chant("violoncelle", 28, -1, tours=[1]).nappe("cordes", 16, 0, tours=[1]).arpege("piano", "0 . 2 . 1 . 2 .", 2, 22, -1).basse("contrebasse", "0:16", 24, tours=[1])
     # La Forêt Blanche (v0.65) : de la neige, et rien qui bouge
     x = m("blanche", 72, 64, "majeur", "I iii IV I vi IV ii V I iii vi IV ii V I I",
           """5:4 r r 3 | 7:8 5:4 r | 6:4 r 4 r | 5:12 r:4 | 1':4 r r 6 | 4:8 6:4 r | 2:4 r 4 6 | 5:12 r:4

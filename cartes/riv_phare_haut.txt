@@ -1,0 +1,32 @@
+# Chapitre 6 — Tout en haut : 11. Tout en haut
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Tout en haut ; 12 ; 15
+# sculptée (outils/sculpter.py) : trefle ; étang, place ronde
+lieu: Le Rivage — Tout en haut
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_phare_ev
+entree phare_escalier 12 14 haut
+sortie 11 15 riv_phare_escalier phare_haut
+sortie 12 15 riv_phare_escalier phare_haut
+panneau 11 6 ri_lampe
+teinte 100 98 92
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~,,,,a,~~~~~~~~~~
+~~~~~~,,~~~,,a,~~~~~~~~~
+~~~~~~,~~~~~,aa~~~~~~~~~
+~~~~~~~~~~,,,,a~~~~~~~~~
+~~~~~~,~~~,l,aa,,mm~~~~~
+~~~~~a,,~~,,,:,,mmmmm~~~
+~~~~,,aa,,,aa:f,,mmmmm~~
+~~~,,,,,aaa,,:,S,mGmmm~~
+~~~,,,.,,,,,A:,,,mmmm~~~
+~~~,,,.,,,,,,:,,mmmm~~~~
+~~~~~,,,,,,,::,~~~~~~~~~
+~~~~~~~~~,,,:,,~~~~~~~~~
+~~~~~~~~~,,,:,,~~~~~~~~~
+~~~~~~~~~~~,,~~~~~~~~~~~

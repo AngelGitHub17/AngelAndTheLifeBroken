@@ -1,0 +1,41 @@
+# Chapitre 6 — La Plaine : 41. La Plaine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Plaine ; 16 ; 19
+# sculptée (outils/sculpter.py) : plaine ; quinconce, couronne
+lieu: Le Rivage — La Plaine
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_plaine_ev
+entree f_baleine 16 18 haut
+sortie 15 19 riv_f_baleine f_plaine
+sortie 16 19 riv_f_baleine f_plaine
+entree f_fosse 16 1 bas
+sortie 15 0 riv_f_fosse f_plaine
+sortie 16 0 riv_f_fosse f_plaine
+panneau 19 9 ri_poteau
+rencontre 10 13 ri_bouteilles
+rencontre 22 13 ri_mix
+teinte 98 97 100
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,aaaa,,,,,,~~==~~~~~~~,,r~~~~~
+~,,A,,A,,~~~,,,,::,,~~,r,,,,,~~~
+~~,,~~~,,.vv,,,,::v,,,~~~r,.,,~~
+~~~a~v,a,v.,f,,,::,,,,,v~,,,,,~~
+~~~,,,,,,,,,,,,,::v,,v,,,,,,.,,~
+~~~r,a.v,a,f,,,,::,,,,,,,,~~~,,~
+~~~,,,,,,,,S,,,,::,,,,v,,,vv,.,~
+~~,a,r,a,r,,,...::,,,,,,,v,,,,a~
+~~,,,,,,,,,,,,,:::,<,vv,,,,,,,,~
+~~,r,.v,fv,.,,,::f,,,f,,,,.,,,,~
+~~,,,,,..,,,,,,::f,,,v,,,v,,,,,~
+~~,,,,a,,,,,v,,::,,,,,,,,,,,,,~~
+~~~,,,,,,,,,,,:::f,,v,,,A,,,A~~~
+~~~,,,v,,,,,,,,::,,,,,,,,,,,A~~~
+~~~,,,,,,,,a,,,::,,,,,,,v~,,A~~~
+~~~,,,,,f,,,,,,::,vvv,A~~~AA,~~~
+~~~Aa,a,,v,,a,,::,,.,~~AAA,,,~~~
+~~~~~~~~~~~,,~~==~~,,~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

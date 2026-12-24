@@ -1,0 +1,41 @@
+# Chapitre 6 — La Forêt d'algues : 31. La Forêt d'algues
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Forêt d'algues ; 15 ; 19
+# sculptée (outils/sculpter.py) : archipel ; jardin, cercle de pierres
+lieu: Le Rivage — La Forêt d'algues
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_algues_ev
+entree f_epaves 15 18 haut
+sortie 14 19 riv_f_epaves f_algues
+sortie 15 19 riv_f_epaves f_algues
+entree f_maree_2 15 1 bas
+sortie 14 0 riv_f_maree_2 f_algues
+sortie 15 0 riv_f_maree_2 f_algues
+panneau 17 8 ri_hippo
+rencontre 9 12 ri_bouteilles
+coffre ri_c_algues 21 12 ri_coffre Sardines à l'huile
+teinte 97 96 100
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~::r~~~~~~~~~~~~
+~~~~~~~~~~~~~~~:::~~~~~~~~~~~~
+~~~~~~~~~~,,,~~,,:~~~~~~~~~~~~
+~~~~~~~~~~,S,~~~,::~~~~~~~~~~~
+~~~~~~~~~~,,,a~~,A:~~~~~~~~~~~
+~~~~~~~~~~~f,f,,,,:~~~~~~~~~~~
+~~~~~~~~~~~~,,,,,::~~~~~~~~~~~
+~~~~aA,,,,,~,.,A:::,,,,~~~~~~~
+~~,,,,,,,,,~,,,:::,,,c,~~~~~~~
+~~,rrrrr,,,faf,::faf,,,,~~~~~~
+~,rr,,,rr,,,fa,::afa,,,,.~~~~~
+~~r,,,,,~~~~,,,::,,,,,,,,~~~~~
+~~~,,A,~~~~~,,,::,,,,,,,~~~~~~
+~~~~~~~~~~~~,,,::,,,,r,,~~~~~~
+~~~~~~~~~~~~~,,::,,a.,~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

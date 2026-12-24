@@ -1,0 +1,36 @@
+# Chapitre 6 — L'Aube : 26. L'Aube
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: L'Aube ; 14 ; 17
+# sculptée (outils/sculpter.py) : fer ; étang, place ronde
+lieu: Le Rivage — L'Aube
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_depart_ev
+entree nuit 14 16 haut
+sortie 13 17 riv_nuit depart
+sortie 14 17 riv_nuit depart
+entree f_estran 14 1 bas
+sortie 13 0 riv_f_estran depart
+sortie 14 0 riv_f_estran depart
+teinte 100 98 95
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,A,,,,,,,~~==:,,,,,,,,,,~~
+~,,.,aa,,,,~,,::,,,.,,,,,,~~
+~,,,,,,aa,,,,,::,,,,,,,,,,~~
+~,,,~~~,,a,,.,::,a,,.,,,,,~~
+~,,~~~~~,aa,,,:::::::,mmm,~~
+~,~~~~~~~~~~~~,,,,.::mmmmm~~
+~~,~~~~~,~~~~~,,,.,::mmmmm~~
+~~,,~~~,,~~~~~~~~~~::mmamm~~
+~~aa,,,aa~~~~~~~~~~::mmmmm~~
+~~,,aaa,~~~~~~~~~,,::mmmmm~~
+~~.,,,,,~~~~~~~~~,S::,mmm,~~
+~~.,,,,,~~~~~~~~:::::,,,,,,~
+~~,,,.,,~~~~~~~~::~~,.,,,,,~
+~~,,,,,,~~~~~~~~::~~,,,,,,,~
+~~,..,,,~~~~~=::::~~f,,,,,,~
+~~,,.,,,~~~~~==~~~~~,,,,,r,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

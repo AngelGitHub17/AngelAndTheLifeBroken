@@ -1,0 +1,42 @@
+# Chapitre 6 — Les Cabines de bain : 15. Les Cabines de bain
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Les Cabines de bain ; 15 ; 17
+# sculptée (outils/sculpter.py) : diagonale ; amphithéâtre, quinconce
+lieu: Le Rivage — Les Cabines de bain
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_cabines_ev
+entree village 1 9 droite
+sortie 0 8 riv_village cabines
+sortie 0 9 riv_village cabines
+entree sable 15 1 bas
+sortie 14 0 riv_sable cabines
+sortie 15 0 riv_sable cabines
+entree rochers 28 9 gauche
+sortie 29 8 riv_rochers cabines
+sortie 29 9 riv_rochers cabines
+pnj rayure P_HOMME 12 7 bas parler ri_rayure
+panneau 18 11 ri_bouee_v
+rencontre 21 12 ri_crabes
+teinte 100 99 96
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~,,,,,,,~~~~~~==~~~~~~~~~~.,,~
+~,,r,r,r,~~~~~==~~~~~~~~,a.,,~
+~,r,,,,,,,r~~,,:~~~~~,W~,,r,~~
+~,,aa,,,aa,rr,,:~~~~a.,,,,,~~~
+~,a,a,W,,,a,,,,:~~..a,,,I,,~~~
+~,,,a,,,W,,,,,,::::::,,,,I,,,~
+~,,,,,,,I,,,,,,::,W:::,,,,,,,~
+,,,,,,A,,,,,,,,::,,,:::a,,,,,,
+,=:::::::::::::::,,,,:::::::=:
+~~~,,a,r,a,r,,W::,,,,,,,,,,~~~
+~~~,,,,,,,,,,,,.I,a,,,,,W~~~~~
+~~~a,r,a,S,a,I,,,,,,,,,,,~.,~~
+~~~,,,,,,,,,,,.,.,f,,,,.~.,,a~
+~~,r,a,r,a,r,,,,f,f..,,W~,,,,~
+~,,,,,~~~~~~~~~~~~~,,,,.~,,,f~
+~a,r~~~~~~~~~~~~~~~~~~,,,,,..~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

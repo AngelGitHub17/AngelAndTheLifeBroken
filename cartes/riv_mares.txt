@@ -1,0 +1,43 @@
+# Chapitre 6 — Les Mares : 18. Les Mares
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Les Mares ; 14 ; 17
+# sculptée (outils/sculpter.py) : lac ; damier, trois bassins
+lieu: Le Rivage — Les Mares
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_mares_ev
+entree rochers 14 16 haut
+sortie 13 17 riv_rochers mares
+sortie 14 17 riv_rochers mares
+entree grotte 14 1 bas
+sortie 13 0 riv_grotte mares
+sortie 14 0 riv_grotte mares
+si source_risrc tuile 13 1 =
+si source_risrc tuile 13 2 =
+si source_risrc tuile 14 1 =
+si source_risrc tuile 14 2 =
+source risrc 12 6 ri_risrc_ev ri_risrc_fini
+panneau 17 10 ri_oursin
+rencontre 9 11 ri_bouteilles
+teinte 100 99 95
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~,~~~~~.~~~~~~~~~~~
+~~~~~~~~,,,~~~~,,.a,,~~~~~~~
+~~~~~~~,,f,~,::,,,,,r,,~~~~~
+~~~~~~,,,,,,,::,,,,,,a,~~~~~
+~~~~m,m,m,,,,,,~~~,,,,,,~~,~
+~~~m,m,m,m,,V,~~~~~,,,,,,,,~
+~~m,m,m,m,,,,,~~~~~~f,,,,,,~
+~,,m,m,m,m,~~~~~~~~~~~~~~,,~
+~,m,m,m,m,,~~~~~,,,~~~~~~~,~
+~,,m,m,m,,,~~~~~,r,~~~~~~,,~
+~,m,m,m,,,,.,,.::,,,a,,,,,,~
+~~~~,,,,,,,,.,::.f,,,,,,,a~~
+~~~~~~,,....f.:,,,,,,,,,~~~~
+~~~~~~~....,,,:,,,,,,,,~~~~~
+~~~~~~~~~,,~~,:,,,,,,~~~~~~~
+~~~~~~~~~~~~~==~,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

@@ -1,0 +1,38 @@
+# Chapitre 6 — La Baleine : 40. La Baleine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Baleine ; 15 ; 17
+# sculptée (outils/sculpter.py) : trefle ; double cercle, champ
+lieu: Le Rivage — La Baleine
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_baleine_ev
+entree f_corail 15 16 haut
+sortie 14 17 riv_f_corail f_baleine
+sortie 15 17 riv_f_corail f_baleine
+entree f_plaine 15 1 bas
+sortie 14 0 riv_f_plaine f_baleine
+sortie 15 0 riv_f_plaine f_baleine
+panneau 11 7 ri_cotes
+rencontre 21 11 ri_filets
+teinte 97 96 100
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,,,,~~~~~~~~~~
+~~~~~~~~~~~~,,,:,,,,,,~~~~~~~~
+~~~~~~~~~~~,,,,:,,,,,,,~~~~~~~
+~~~~~~~~~~~,,,,:,,AAAAA~~~~~~~
+~~~~~~~~~~,,,,,:::,,,,,~~~~~~~
+~~~~.ff.f.,G,,,,A:aaa,~~~~~~~~
+~~~......f,,,,,A,:a,,,~~~~~~~~
+~~...f.......,,A,:,,l,,a~~~~~~
+~~..f.ffff...,,A,:a,,,,,,~~~~~
+~~~...ff,,,f.,,,A:aa,,,,,,~~~~
+~~~~,,,,,S,,,,,,::,,,,,AA,~~~~
+~~~~~~~,,,,..,,::,AAAAA,,~~~~~
+~~~~~~~~~~~~~,,:,,,,,,,,~~~~~~
+~~~~~~~~~~~~,,==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

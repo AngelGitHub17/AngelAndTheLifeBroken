@@ -1,0 +1,41 @@
+# Chapitre 6 — La Vasière : 28. La Vasière
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Vasière ; 14 ; 19
+# sculptée (outils/sculpter.py) : croissant ; damier, double cercle
+lieu: Le Rivage — La Vasière
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_vasiere_ev
+entree f_estran 14 18 haut
+sortie 13 19 riv_f_estran f_vasiere
+sortie 14 19 riv_f_estran f_vasiere
+entree f_maree_1 14 1 bas
+sortie 13 0 riv_f_maree_1 f_vasiere
+sortie 14 0 riv_f_maree_1 f_vasiere
+panneau 16 8 ri_ancre_1
+rencontre 9 13 ri_crabes
+coffre ri_c_vasiere 18 13 ri_coffre Sardines à l'huile
+teinte 97 96 100
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~,,A~~~~~~~~
+~~~~~~~,,,,~~==,~,.,ar~~~~~~
+~~~~~~,.f,,,,,:,,,,,,,,~~~~~
+~~~~~~~~~~~~~,:,m,m,m,m~~~~~
+~~~~~~~~~~~~~,:m,m,m,m,m~~~~
+~~~~~~~~~~~~~~:,m,m,m,m,~~~~
+~~~~~~~~~~~~~~:,,,,m,m,m,~~~
+~~~~~~~~~~~~~~:,r,m,m,m,,,~~
+~~~~~~~~~~~~~~:,,,,m,m,m,,~~
+~~~~~~~~~~~~~~:,m,m,m,m,,A~~
+~~~~~~~~~~~~~,:,,,,,,,,,,A~~
+~~~~~~~~,,,,aa:,A,,,,,,a,,~~
+~~~~~~~~,,,,,,:,A,c,,l,,a~~~
+~~~~,,,,,,,,,,:,A,,,,,,a,~~~
+~~~~~~,,,.r,,,:,,A,aaaaa~~~~
+~~~~~~~~,,,,,,:,,AA,,,,~~~~~
+~~~~~~~~~a,,,,:,,,,AAA~~~~~~
+~~~~~~~~~~r~~=:,,,,,,~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

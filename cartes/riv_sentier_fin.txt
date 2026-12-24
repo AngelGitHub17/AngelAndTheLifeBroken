@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Sentier de planches : 59. Le Sentier de planches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Sentier de planches ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; spirale, alignements
+lieu: Le Rivage — Le Sentier de planches
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_sentier_fin_ev
+entree greve_aube 14 1 bas
+sortie 13 0 riv_greve_aube sentier_fin
+sortie 14 0 riv_greve_aube sentier_fin
+entree dune_fin 14 16 haut
+sortie 13 17 riv_dune_fin sentier_fin
+sortie 14 17 riv_dune_fin sentier_fin
+panneau 10 8 ri_sf_barriere
+teinte 100 98 92
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~la,a,,~~,::~~~~~~~~~~~~
+~~~~,,,,,,,,,:::~~~~~~~~~~~~
+~~~,a,,,,a,,,::,~~~~~~~~~~~~
+~~,,,a,,,,,,a::,~~~~~~~~~~~~
+~,,a,,,,a,,,,::,~~~~~~~~~~~~
+~,,,,l~~~,<,,::,~~~~~~~~~~,~
+~a,,~~~~~,,,:::,,~~~~~~~~,,~
+~,,~~~~~~~~~~:::,,,,~~~,,,A~
+~,~~~~~~~~~~~~::A,S,A,A,,,,~
+~~~~~~~~~~~~~~::,,,,,,,,,~~~
+~~~~~~~~~~~~~~:::,,,,,,,~~~~
+~~~~~~~~~~~~~~~::,A,A,A~~~~~
+~~~~~~~~~~~,,,,::,~~~~~~~~~~
+~~~~~~~~~~~,,,:::~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

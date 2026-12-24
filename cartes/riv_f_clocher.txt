@@ -1,0 +1,32 @@
+# Chapitre 6 — Le Clocher : 36. Le Clocher
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Clocher ; 11 ; 15
+# sculptée (outils/sculpter.py) : losange ; haies
+lieu: Le Rivage — Le Clocher
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_clocher_ev
+entree f_ville 1 8 droite
+sortie 0 7 riv_f_ville f_clocher
+sortie 0 8 riv_f_ville f_clocher
+examiner 11 6 ri_corde_ev
+teinte 99 98 100
+
+== grille
+######################
+#mmmmmmmmmmmmmmmmmmmm#
+#rmmmmammaaaaaaaammmm#
+#mm####mmmmmmmmm###mm#
+#Am###aaaaaaaamm###mm#
+#####mmmmmmmmmmmm##mm#
+####mmammamGmaaaammmr#
+mmmmmmmmmmmmmmmmmmmmm#
+mmmmmmaaaaaaaammamAmA#
+##mmmmmmmmmmmmmmmmrrm#
+##mmmmmmmmmmmmSmr##ml#
+#mm##mmmmmmmmmmm###mm#
+#mm####mmmmmmmmr###mA#
+#mmmmmmmmmmmmmmmmmlmm#
+#mmmmmmmmAmmmmlmmmmmm#
+######################

@@ -1,0 +1,36 @@
+# Chapitre 6 — LA CHAUSSETTE : 46. LA CHAUSSETTE
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: LA CHAUSSETTE ; 11 ; 17
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — LA CHAUSSETTE
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_barque_m_ev
+entree plage 11 1 bas
+sortie 10 0 riv_plage barque
+sortie 11 0 riv_plage barque
+# ri_fige
+entree fond 10 12 haut
+panneau 10 8 ri_mat
+teinte 100 97 91
+
+== grille
+~~~~~~~~~~,,~~~~~~~~~~
+~~~~~~~~~~==~~~~~~~~~~
+~~~~~~~~~~==~~~~~~~~~~
+~~~~~~~~~~==~~~~~~~~~~
+~~~~~~~~~mmmm~~~~~~~~~
+~~~~~~~rmmmmmmr~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~mmmGmmmm~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~mmmmmmmm~~~~~~~
+~~~~~~~lmmmmmma~~~~~~~
+~~~~~~~~mmmmmm~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~

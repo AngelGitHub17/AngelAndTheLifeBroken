@@ -1,0 +1,44 @@
+# Chapitre 6 — Les Rochers : 17. Les Rochers
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Les Rochers ; 15 ; 19
+# sculptée (outils/sculpter.py) : sablier ; bosquet, haies
+lieu: Le Rivage — Les Rochers
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_rochers_ev
+entree cabines 1 10 droite
+sortie 0 9 riv_cabines rochers
+sortie 0 10 riv_cabines rochers
+entree mares 15 1 bas
+sortie 14 0 riv_mares rochers
+sortie 15 0 riv_mares rochers
+si provoc_ripv tuile 14 1 =
+si provoc_ripv tuile 14 2 =
+si provoc_ripv tuile 15 1 =
+si provoc_ripv tuile 15 2 =
+provoc ripv 14 6 ri_ripv_ev ri_ripv_fini
+rencontre 9 14 ri_mix
+teinte 100 98 90
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,~~~~~~~~~~~~~~~~~~~~~~~.~~
+~~,,,~~~~~~~,,::,,~~~~~~,,,,~~
+~~,,f,,~~~~~,,::,.~~~~,r,,,,~~
+~~,,,,,,,~~~~,,,~~~~,,,,,,,,~~
+~~,a,,aaaaaaa,V,~~,,,,,,A,,,~~
+~,,,,,,,,,,,,,,,f,,,,,,a,a,,~~
+~,,,aaaaaaa,,a,,.,,,,,A,a,A,~~
+,=,,,,,,,,,,,,,,.,,A,A,,,a,A~~
+,==::::aaaaaaa,:,f,,A,,,A,A,~~
+~~~,,,::::::::::,,,,,A,A,,,,~~
+~~~,aaaaaaa,,a,,f,,,,,A,A,.A~~
+~~,,,,,,,,,,,,,,f,,,S,,,,,,,~~
+~~,.f..,,,,~~~~~,,,,,,,,,,,A~~
+~~,,.,,,,,,~~~~~~~~~~~~,,,,,~~
+~~,,.,~~~~~~~~~~~~~~~~~~~,,.~~
+~~,~~~~~~~~~~~~~~~~~~~~~~~~,~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

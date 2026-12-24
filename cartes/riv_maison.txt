@@ -1,0 +1,39 @@
+# Chapitre 6 — La Maison du bout : 5. La Maison du bout
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Maison du bout ; 14 ; 17
+# sculptée (outils/sculpter.py) : lac ; haies, quinconce
+lieu: Le Rivage — La Maison du bout
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_maison_ev
+entree village 14 16 haut
+sortie 13 17 riv_village maison
+sortie 14 17 riv_village maison
+entree salon 14 1 bas
+sortie 13 0 riv_salon maison
+sortie 14 0 riv_salon maison
+pnj galet P_HABITANTE 17 7 gauche parler ri_galet
+si ri_garde si_pas ri_tout pnj angel_t P_ANGEL_ANGE 10 7 bas evenement ri_angel_ev
+si ri_tout si_pas ri_liste pnj angel_o P_ANGEL_ANGE 10 7 bas evenement ri_angel_ok_ev
+teinte 100 98 94
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~,~~~~~~~~~~
+~~~~~~~~~~~~~==~~.,.~~~~~~~~
+~~~~~~,~~~~W,,:,,,...~~~~~~~
+~~~~~.,,W,,f,f:,,,,f.f,,,~~~
+~~~~,.,,,,..ff:.W,,,,.,,,,~~
+~~~a,,,,,,:::::,,,,,,,,,,,~~
+~,,,,,,,,,:,,a,,,,,aaaaa,,~~
+~,,r,a,r,,:,,,,,,,,,,,,,,,,~
+~A,,,,,,,,:,,aaa~aaaa,,f,W~~
+~a,a,r,a,r:a,,,,,,,,,,,.W~~~
+~,,,,,,,,,::,a,,aaaaaaa~~~~~
+~~~r,a,r,S:r,,,,,,,,,,,,,~~~
+~~~~,,,,,,:,,aaaaa,W,,,a~~~~
+~~~~,,,,,,:,,,,,,,,f,~~~~~~~
+~~~~~~,a,,:,,,,,,,~~~~~~~~~~
+~~~~~~~,a,:::::,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

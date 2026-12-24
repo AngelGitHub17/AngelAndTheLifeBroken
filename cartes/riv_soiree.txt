@@ -1,0 +1,36 @@
+# Chapitre 6 — Douze chaises : 24. Douze chaises
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Douze chaises ; 13 ; 15
+# sculptée (outils/sculpter.py) : ailes ; trois bassins, portique
+lieu: Le Rivage — Douze chaises
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_soiree_ev
+entree chemin_gare 13 14 haut
+sortie 12 15 riv_chemin_gare soiree
+sortie 13 15 riv_chemin_gare soiree
+entree nuit 13 1 bas
+sortie 12 0 riv_nuit soiree
+sortie 13 0 riv_nuit soiree
+panneau 12 8 ri_s_bols
+si vu_ri_soiree pnj leo_s P_LEO 9 7 droite parler ri_s_leo
+teinte 100 99 93
+
+== grille
+############mm############
+#mmmmmm#####mm#####mmmmmm#
+#mmmmmm#####mm#####mm###m#
+#mlmmml#####mmmm}mm#####m#
+#mmmrmm########mnmnmmm##m#
+#mmmmmm########mmnmmnmmmm#
+#mGmmmGmmmmm###mmmmmmmm}m#
+#mmmmmmmmmmmmmmmmmm#m}mmm#
+#mmmmmmmmmmm}mmmmm##mmmmm#
+#mlmmmlmnmmmmmmmmmm###mmm#
+#mmmmmmmSmmmmmmmmmmmmmmmm#
+#mmmmmmmmm}mmmm###mmmlmmm#
+#mmmmmmmmmmmmmm###m}mmmmm#
+#mmmmmm##mnmmmmm##mmmmmmm#
+#mmmmmm###mmmmmm###mrmmmm#
+############mm############

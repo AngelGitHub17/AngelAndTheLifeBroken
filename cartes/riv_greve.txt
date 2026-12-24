@@ -1,0 +1,56 @@
+# Chapitre 6 — La Grève : 3. La Grève
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Grève ; 16 ; 21
+# sculptée (outils/sculpter.py) : diagonale ; amphithéâtre, éboulis
+lieu: Le Rivage — La Grève
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_greve_ev
+entree sentier 16 20 haut
+sortie 15 21 riv_sentier greve
+sortie 16 21 riv_sentier greve
+entree village 16 1 bas
+sortie 15 0 riv_village greve
+sortie 16 0 riv_village greve
+entree jetee 30 11 gauche
+sortie 31 10 riv_jetee greve
+sortie 31 11 riv_jetee greve
+entree chantier 1 11 droite
+sortie 0 10 riv_chantier greve
+sortie 0 11 riv_chantier greve
+si ri_garde tuile 1 10 =
+si ri_garde tuile 2 10 =
+si ri_garde tuile 1 11 =
+si ri_garde tuile 2 11 =
+si ri_garde tuile 30 10 =
+si ri_garde tuile 29 10 =
+si ri_garde tuile 30 11 =
+si ri_garde tuile 29 11 =
+pnj palourde P_HABITANTE 13 9 bas parler ri_palourde
+panneau 19 12 ri_laisse
+teinte 100 99 92
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,,,,,,~~~~~~~==~~~~~~~~~~,,,,~
+~.,,,,,,,~~~~,,==~~~~~~~~~,,,,a~
+~,.,,,,f.,,~~~,,::~~~~~~,,,,,,a~
+~f.,~~,,,,,,,,,,::~~~~~,,.A,,~~~
+~,f,~V,r,r,r,r,,::~~~.,r,r,,~~~~
+~,,,,,,,,,,,,,r,::~~f,.,,,~~~~~~
+~~,,rr,aaa,aaa,r::,.,.f,,~~~~~~~
+~~.,,,a,aa,a,,,,::,.,,,~~~~,,,,~
+~~,,,,,,a,,,,,,,::,,,~~~~~~,,,,~
+,~~::,,,,,,,,,,,::r,,~~~~~~::~~,
+,~~::~A,,,G,,,,,::,,,,r~~~~::~~,
+~~~~,~~~~~,,::::::,r,r,r,~~,,,~~
+~~~~~~~~~,,,,,,.::,,,,,,,,,,,~~~
+~~~~~~~,,,,,,,,,::,,,,,,,,,r,~~~
+~~~~~~,,,,,S,,,.::,V,,.,,,..,~~~
+~~~~,,,,.,,,,r,,::,,,,,V,,,,.r~~
+~~~,f,,,,~~~~~~,::f,,.,,,.,,,,,~
+~,,f,,,,~~~~~~~,::,,,,.,ff,,,,,~
+~,,.,,~~~~~~~,,,::,,.,,,,,,,,,,~
+~,,f,~~~~~~~~,,,::~~~~~~~,,,,,,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

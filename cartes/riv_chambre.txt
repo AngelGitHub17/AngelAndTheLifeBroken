@@ -1,0 +1,33 @@
+# Chapitre 6 — La Chambre blanche : 7. La Chambre blanche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Chambre blanche ; 11 ; 14
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — La Chambre blanche
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_chambre_ev
+entree salon 11 13 haut
+sortie 10 14 riv_salon chambre
+sortie 11 14 riv_salon chambre
+# ri_fige
+panneau 12 3 ri_fenetre
+panneau 8 4 ri_lit
+teinte 100 97 96
+
+== grille
+######################
+######################
+######################
+######################
+####mnlmZmmmmmmmAm####
+####mmmmmmmmmmmmmm####
+####mmmmmmmmmmWmmm####
+####mmmmmmmmmmmmmm####
+####mmmmmmmmmmmmmm####
+####}mmmmmmmmmmmmr####
+####mmmmmmmmmmmmmm####
+####mmmmmmmmmmmmmm####
+##########mm##########
+##########mm##########
+##########mm##########

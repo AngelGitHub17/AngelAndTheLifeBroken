@@ -17,10 +17,10 @@ si chapitre_6 si_pas pq_arrivee_vue pnj m_angel P_ANGEL_DEMON 16 6 bas evenement
 si pq_arrivee_vue si_pas pq_fini pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_2_ev # c6
 si pq_fini si_pas th_arrivee_vue pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_3_ev # c6
 si th_arrivee_vue si_pas th_fini pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_4_ev # c6
-si th_fini si_pas bl_arrivee_vue pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_5_ev # c6
-si bl_arrivee_vue si_pas bl_fini pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_6_ev # c6
-si bl_fini pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_repartir_7_ev # c6
-si soren_mort pnj m_leo P_LEO 8 7 droite parler c6_leo_soren # c6
+si th_fini si_pas bl_fini pnj m_angel P_ANGEL_ANGE 16 6 bas evenement c6_repartir_5_ev # c6
+si bl_fini si_pas ri_arrivee_vue pnj m_angel P_ANGEL_ANGE 16 6 bas evenement c6_repartir_7_ev # c6
+si ri_arrivee_vue si_pas ri_garde pnj m_angel P_ANGEL_ANGE 16 6 bas evenement c6_repartir_8_ev # c6
+si soren_mort pnj m_leo P_LEO_FRERE 8 7 droite parler c6_leo_soren # c6
 entree fete 13 14 haut # c6
 si c5_fini si_pas chapitre_6 pnj m_angel P_ANGEL_DEMON 16 6 bas evenement c6_debut_ev # c6
 == grille

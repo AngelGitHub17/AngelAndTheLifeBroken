@@ -1,0 +1,41 @@
+# Chapitre 6 — Le Jardin de corail : 39. Le Jardin de corail
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Jardin de corail ; 15 ; 19
+# sculptée (outils/sculpter.py) : grotte ; portique, amphithéâtre
+lieu: Le Rivage — Le Jardin de corail
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_corail_ev
+entree f_maree_3 15 18 haut
+sortie 14 19 riv_f_maree_3 f_corail
+sortie 15 19 riv_f_maree_3 f_corail
+entree f_baleine 15 1 bas
+sortie 14 0 riv_f_baleine f_corail
+sortie 15 0 riv_f_baleine f_corail
+panneau 18 8 ri_polype
+rencontre 9 12 ri_mix
+coffre ri_c_corail 21 13 ri_coffre Sardines à l'huile
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,,:~~~~~~~~a,~~~~
+~~~~~~~~~~~~,,A:~~~~~~~,,,,~~~
+~~~~~~~~~~~~,,,:~~~~~~,,,,,~~~
+~~~~~~~~~~,,,,.:~~~~~~,,,,,,~~
+~~~~~~~~~~,S,,.:,,,,a,,l,,,l~~
+~~~~~~~~~,,,,,,:,,a,,,,,,,,,~~
+~~~~~~~~,,r,r,r:r,,,,,,,,,,,~~
+~~~~~~~~,r,,,,,::r,,,,,G,,,G~~
+~~~~~~~r,,,aa,aa::rr,,,,,,,,~~
+~~~~~,,,,,,aa,aa,:,,,,,,,,~~~~
+~~~~,,,,,,,a,,,a,:,,,c,l~~~~~~
+~~~~,,,,,,,,,,,,::,,,,,~~~~~~~
+~~~~~,,,,,,,,G,,:~~~~~~~~~~~~~
+~~~~~~,,,,,,,,,::~~~~~~~~~~~~~
+~~~~~~~~~,,,,,,:,,~~~~~~~~~~~~
+~~~~~~~~~~,,~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Chemin de la dune : 23. Le Chemin de la dune
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Chemin de la dune ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; trois bassins, bassin
+lieu: Le Rivage — Le Chemin de la dune
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_chemin_gare_ev
+entree gare 14 16 haut
+sortie 13 17 riv_gare chemin_gare
+sortie 14 17 riv_gare chemin_gare
+entree soiree 14 1 bas
+sortie 13 0 riv_soiree chemin_gare
+sortie 14 0 riv_soiree chemin_gare
+panneau 17 9 ri_murette
+teinte 100 98 96
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~,,,::~~~~~~~~~~~~
+~~~~~~~~~~~,,,,::r~~~~~~~~~~
+~~~~~~~~~~~~~,,::,~~~~~~~~~~
+~~~~~~~~~~~~~~,::,~~~~~,,~~~
+~.~~~~~~~~~~~~,::~~~~~~~,,,~
+~,.~~~~~~~~~~~~::,~~~~~,,,A~
+~..,~~~~~~~~~~~::,,~~~~~~,a~
+~.,,,~~~~~~~~~~::,,~~~~~~~,~
+~~,,~~~~~~~~~~~::r,~~~~~~~~~
+~~~~~~~~,,,a,,,::,,~~~~~~~~~
+~~~~~~~,,S,,,,,:~~~~~~~~~~~~
+~~~~~,,,,,,~~~::~~~~~~~~~~~~
+~~~~~~r,a,~~~~::~~~~~~~~~~~~
+~~~~~~~~r,,~,,::~~~~~~~~~~~~
+~~~~~~~~~~~,,==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

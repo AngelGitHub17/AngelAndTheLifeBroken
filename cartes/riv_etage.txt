@@ -1,0 +1,35 @@
+# Chapitre 6 — La Porte : 54. La Porte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Porte ; 12 ; 14
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — La Porte
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_etage_ev
+entree salon_soir 12 13 haut
+sortie 11 14 riv_salon_soir etage
+sortie 12 14 riv_salon_soir etage
+# ri_fige
+pnj leo_f_e P_LEO_FRERE 13 5 bas parler ri_e_leo_f
+pnj elina_e P_ELINA 9 5 bas parler ri_e_elina
+pnj leo_e P_LEO 14 7 gauche parler ri_e_leo
+examiner 11 4 ri_porte_ev
+teinte 100 99 91
+
+== grille
+########################
+########################
+########################
+########################
+###########h############
+###Ammmlmmmmmmmmlm}mA###
+###mmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmm###
+###mrmSmmmmmmmmmmmmrm###
+###mmmmmmmmmmmmmmmmmm###
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########

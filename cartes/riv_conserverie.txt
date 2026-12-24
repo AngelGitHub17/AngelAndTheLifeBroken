@@ -1,0 +1,35 @@
+# Chapitre 6 — La Conserverie : 13. La Conserverie
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Conserverie ; 14 ; 15
+# sculptée (outils/sculpter.py) : zigzag ; alignements, couronne
+lieu: Le Rivage — La Conserverie
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_conserverie_ev
+entree marche 14 14 haut
+sortie 13 15 riv_marche conserverie
+sortie 14 15 riv_marche conserverie
+brasero ribr 13 5 ri_ribr_ev ri_ribr_fini
+pnj sardine P_HABITANTE 17 8 gauche parler ri_sardine
+panneau 9 7 ri_boites
+coffre ri_c_conserverie 19 11 ri_coffre Sardines à l'huile
+teinte 100 97 94
+
+== grille
+############################
+#mmmmmmrrl#mmmrmmmmmmmmmmmm#
+#mmmmmmmmmmnmmmm#Ammmmmmmmm#
+#mmmmmmmmmmmmmmnmmmmmAmmmAm#
+######m###mmmmmmnm######mAm#
+#####nm###mmm{mmmm###mnmmAm#
+#m##mmmmmmmnmmmmmmAAmmmmmmm#
+#m#nmnmmmnmnmmmmmmmmAAAmnmm#
+#m#mmmmmmmmmmmmmmmmmmmmmmm##
+#mmmmmmmmmmmmAmAmmmAmAmmmm##
+#mmmmnmmnmmmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmnmmmmmmmcmmmmmmm#
+#mmm#mmnmmmmmmmmmAmmmAmnm###
+#mmm#nmmmmmnmmm##mmmm#######
+#mml###mmnmm#mm#############
+#############mm#############

@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Seuil : 44. Le Seuil
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Seuil ; 13 ; 17
+# sculptée (outils/sculpter.py) : anneau ; cercle de pierres, bosquet
+lieu: Le Rivage — Le Seuil
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_seuil_ev
+entree f_maree_4 13 16 haut
+sortie 12 17 riv_f_maree_4 f_seuil
+sortie 13 17 riv_f_maree_4 f_seuil
+entree f_horizon 13 1 bas
+sortie 12 0 riv_f_horizon f_seuil
+sortie 13 0 riv_f_horizon f_seuil
+panneau 16 6 ri_mur
+teinte 98 97 100
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~,,,~~==~~~~~~~~~~~~
+~~~~~.,,a,A,,:,,~~~,,~~~~~
+~~~~.,,a,A,,f:.,,v,,,,,,~~
+~~~.,,a,,,,,f:.,,,,,,,,v,~
+~~,,,A,,v,,,,::,v,.,,,,,,~
+~~,,,,,vv.a,A:,,,,,,,v,,~~
+~a,,fv,v,,,A,:v,.f,v,,,.~~
+~,,v,,,,.v,,,:v.,,,,,,.,~~
+~,~,,,rr,.,,,:,,fv,,.,,,~~
+~~,.,rr,,S,r,:f,,,,,,,,,~~
+~~~,,r,,,,,r,:.,ff,,,,A~~~
+~~~,r,,,G,,,r:,,,,,,v,,~~~
+~~~~,r,,,,v,,:,,,vv,~~~~~~
+~~~~~r,,,,,,,:,,,~~~~~~~~~
+~~~~~~,A,,,,,:,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

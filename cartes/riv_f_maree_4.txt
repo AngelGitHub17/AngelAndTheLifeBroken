@@ -1,0 +1,47 @@
+# Chapitre 6 — La Dernière Cloche : 43. La Dernière Cloche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Dernière Cloche ; 16 ; 23
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — La Dernière Cloche
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_maree_4_ev
+entree f_fosse 16 22 haut
+sortie 15 23 riv_f_fosse f_maree_4
+sortie 16 23 riv_f_fosse f_maree_4
+entree f_seuil 16 1 bas
+sortie 15 0 riv_f_seuil f_maree_4
+sortie 16 0 riv_f_seuil f_maree_4
+si marees_ri4 tuile 15 1 =
+si marees_ri4 tuile 15 2 =
+si marees_ri4 tuile 16 1 =
+si marees_ri4 tuile 16 2 =
+marees ri4 ri_marees4_ev 1
+teinte 97 96 100
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,,,~~,,,~~,+,~~*,,~~,,,~~~~
+~~~~~,,,~~,,,~~,,,22,,,~~,,,~~~~
+~~~~~,,~~~,,,~~,,,~~,,~~~,,,~~~~
+~~~~~~1~~~~2~~~~2~~~~1~~~~3~~~~~
+~~~~~~1~~~~2~~~~2~~~~1~~~~3~~~~~
+~~~~~,,,~~~,,~~,,,~~,,*~~*,,~~~~
+~~~~~,,,33,,,22,,,~~,,,33,,,~~~~
+~~~~~~,,~~,,,~~~,~~~~,,~~,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~2~~~~1~~~~~
+~~~~~~~~~~~~~~~~~~~~~2~~~~1~~~~~
+~~~~~,,,~~,,~~~,,,~~,,,~~,,,~~~~
+~~~~~,,,33,,,11,,,33,,,11,,,~~~~
+~~~~~~,,~~,,~~~,,,~~~,,~~~,,~~~~
+~~~~~~2~~~~1~~~~1~~~~1~~~~~~~~~~
+~~~~~~2~~~~1~~~~1~~~~1~~~~~~~~~~
+~~~~~,,,~~~,,~~,,*~~,,~~~~~~~~~~
+~~~~~,,,33,,,33,,,33,,,~~~~~~~~~
+~~~~~~,,~~,,,~~,,,~~~,*~~~~~~~~~
+~~~~~~~~~~~~~~~::~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~::~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -1,0 +1,45 @@
+# Chapitre 6 — Le Cimetière des ancres : 33. Le Cimetière des ancres
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Cimetière des ancres ; 15 ; 19
+# sculptée (outils/sculpter.py) : clairieres ; lampions, ruines
+lieu: Le Rivage — Le Cimetière des ancres
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_ancres_ev
+au_chargement ri_epave_ev
+entree f_maree_2 15 18 haut
+sortie 14 19 riv_f_maree_2 f_ancres
+sortie 15 19 riv_f_maree_2 f_ancres
+entree f_bivouac 15 1 bas
+sortie 14 0 riv_f_bivouac f_ancres
+sortie 15 0 riv_f_bivouac f_ancres
+si ri_epave tuile 14 1 =
+si ri_epave tuile 14 2 =
+si ri_epave tuile 15 1 =
+si ri_epave tuile 15 2 =
+panneau 19 12 ri_chaine
+si_pas ri_epave rencontre 14 8 ri_epave ri_apres_epave
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~,,::,.~~~~~~~~~~~~
+~~~~~~~~~~~~,,::,,~~~~~~~~~~~~
+~~~~~~~~~~~~~,:~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,:~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,:,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~,:,a~~~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,a~~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,,~~~~~~~~~~~~
+~~~~rrrr,~~~.,:.:,,,,l,,~~~~~~
+~~~~r,,,,,,,,f:::,,r,,,,,,,~~~
+~~~~,,,,,S,,.ff:~~,,,,,,,,,,~~
+~~~~r,,A,,,,,,,:~~l,,l,,l,,,,~
+~~~~r,,,,,,,.,,:~~,,,,,,,,,,,~
+~~~~~,,,,,r,,,,:~~~,,,,,,,,~~~
+~~~~~~~,rrr,,~==~~~,,l,,l~~~~~
+~~~~~~~~~,,~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

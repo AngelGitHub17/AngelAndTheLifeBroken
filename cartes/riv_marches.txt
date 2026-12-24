@@ -1,0 +1,36 @@
+# Chapitre 6 — La Septième Marche : 57. La Septième Marche
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Septième Marche ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; lampions, ruines
+lieu: Le Rivage — La Septième Marche
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_marches_ev
+entree aube 14 1 bas
+sortie 13 0 riv_aube marches
+sortie 14 0 riv_aube marches
+entree greve_aube 14 16 haut
+sortie 13 17 riv_greve_aube marches
+sortie 14 17 riv_greve_aube marches
+teinte 100 99 90
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,,,,,,,,,~~==~~,,,,,aAr,r~
+~,l,,l,,l,,~~=:::r,rr,a,,,,~
+~,,,,,,,,,,,,,,::,,,r,,,,,,~
+~,,,,,,,,,,,,,,::,,,r,,,,,,~
+~,l,,l,,l,,,,,r::A,,r,,,,,,~
+~,,,,~~~~,.,~~r:::,~~~~a,,,~
+~,,,,~~~~,,,~~r,::,~~~~,,,,~
+~,l,,~~~~,.,~~rr::r~~~~,,,,~
+~,,,,~~~~,,,~~,,::,,~~~,,,,~
+~,,,,~~~~,f,~~~~::S,~~~,,,,~
+~,,,a~~~~,,,~~~~::,,~~~,,f,~
+~a,,,~~~~.,,~~~~::,~~~~,,,,~
+~,r,,~~~~,,,~~~~::,~~~~,,.,~
+~,,,,~~~~.,,~~~~::,~~~~,,,,~
+~,,,,~~~~.f~~,,:::,~~~~,,,,~
+~,a,,~~~~f,~~==::aa~~~~,,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

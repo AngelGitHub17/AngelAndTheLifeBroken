@@ -1,0 +1,38 @@
+# Chapitre 6 — La Fosse : 42. La Fosse
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Fosse ; 14 ; 17
+# sculptée (outils/sculpter.py) : peigne ; place ronde, trois bassins
+lieu: Le Rivage — La Fosse
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_fosse_m_ev
+entree f_plaine 14 16 haut
+sortie 13 17 riv_f_plaine f_fosse
+sortie 14 17 riv_f_plaine f_fosse
+entree f_maree_4 14 1 bas
+sortie 13 0 riv_f_maree_4 f_fosse
+sortie 14 0 riv_f_maree_4 f_fosse
+panneau 17 8 ri_echo
+coffre ri_c_fosse 19 12 ri_coffre Sardines à l'huile
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~,,A,~~~~A,~~==~~a,~~~~,r,,~
+~,,aA~~~~,~~~==~~r,~~~~,,,a~
+~a,,,~~,,,,v~,:::,,~~~~,,,,~
+~,,a,~~,v,,,,,,a:,,~~~~,,.,~
+~,,,A~~,,,,,~~A,:,,~~~~,,~~~
+~,,,,~~~,,,,~~aa:,,~~~~,fv~~
+~,,,,~~~~,,,~~~~:,,~~~~,,,f~
+~,,,f~~~~,,,,~~~:r,~~~~~~~,~
+~,,,,~~~~a,vf~~~:,,.,~~~~~,~
+~,,mm~~~,,,,,~~~:,,v.~~~~~,~
+~,mmm~~~,S,,,~~~:::,,~~,,,,~
+~,mmmmmm,,,,,,:::,,c,,,,,,,~
+~,mmlmmmm,,,,,:,,,,,,~~~,,,~
+~,mmmmmm,,a,,,:,,,,,~~~~~,a~
+~,mmmmm,,,,,,,:,,,,,,~~~,,a~
+~,,,,,,,,A,,,,:,v,v~,,,,,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

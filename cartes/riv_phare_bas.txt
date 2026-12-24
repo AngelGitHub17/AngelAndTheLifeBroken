@@ -1,0 +1,40 @@
+# Chapitre 6 — Le Pied du phare : 9. Le Pied du phare
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Pied du phare ; 12 ; 15
+# sculptée (outils/sculpter.py) : colonnade ; verger, alignements
+lieu: Le Rivage — Le Pied du phare
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_phare_bas_ev
+entree jetee 12 14 haut
+sortie 11 15 riv_jetee phare_bas
+sortie 12 15 riv_jetee phare_bas
+entree phare_escalier 12 1 bas
+sortie 11 0 riv_phare_escalier phare_bas
+sortie 12 0 riv_phare_escalier phare_bas
+si egide_rieg tuile 11 1 m
+si egide_rieg tuile 11 2 m
+si egide_rieg tuile 12 1 m
+si egide_rieg tuile 12 2 m
+egide rieg 9 6 ri_rieg_ev ri_rieg_fini
+pnj fanal P_HOMME 15 8 gauche parler ri_fanal
+teinte 100 99 90
+
+== grille
+###########mm###########
+#AAmmmmmm#####mmmmmmmmm#
+#mmmmmmmm####mmmAmAmAmm#
+##mmmmmAmmmmmmmmmmmmmmm#
+#mmmmArmmmmmmmmmmmmmmmm#
+#mmmmmmmmmmmAmAmAmAmAmm#
+#Ammmmmmmqmmmmmmmmmmmmm#
+###mmmmmmmmmmmmmmmm##mm#
+###mmmmmmmmmmmmmmmm##mm#
+#mAmmAmmAmmAmmmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmmmm#
+#mAmmAmmAmmAmmmSmmmmmmm#
+##mmmmmmmmmmmmmmmmmmmmm#
+#mAmmAmmA##mmmmmmmmmmmm#
+#mmmmmmmm##mm##mmmmmmmm#
+###########mm###########

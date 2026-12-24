@@ -25,7 +25,7 @@ from monde import BLOQUANT  # noqa: E402
 
 D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 MARQUE = "# sculptée (outils/sculpter.py)"
-PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl", "tsl", "gtr", "fet", "pqt", "thc", "bla"]
+PREFIXES = ["dim1", "dim2", "dim3", "dim4", "dim5", "abysses", "glacebrume", "rouages", "lucioles", "jungle", "canyons", "chateau", "geole", "moisson", "masques", "livres", "mine", "bambou", "echo", "ronce", "lame", "astre", "forge", "loi", "ame", "omb", "sng", "jad", "mtl", "tsl", "gtr", "fet", "pqt", "thc", "bla", "riv"]
 # décor de chaque thème : grand, petit, rocher, lumière, objets marquants, objets qui ont une version sur sol dallé, sol dallé ?
 VOC = {
     "archipel": ("A", "a", "r", "l", "W", "", False), "verre": ("A", "a", "r", "l", "n", "", False),
@@ -54,6 +54,7 @@ VOC = {
     "sansloi": ("A", "r", "r", "l", "nG", "AarlnG", True),
     "tribunal": ("A", "a", "r", "l", "nG", "AarlnG", True),
     "pesee": ("A", "a", "W", "l", "W", "AalW", True),
+    "rivage": ("A", "a", "r", "l", "AG", "AarlAG", True),
     "blanche": ("A", "a", "r", "l", "AV", "AarlAV", True),
     "theatre": ("A", "a", "r", "l", "GW", "AarlGW", True),
     "paquebot": ("A", "a", "r", "l", "GW", "AarlGW", True),
@@ -171,7 +172,7 @@ class C:
         self.dedans = self.sol == "m" or self.theme in ("chateau", "geole")
         self.enigme = bool(SPECIAUX & set(plat)) and self.theme not in ("chateau",) or "remplacer" in self.tete or "prisme" in self.tete or "\noeil " in self.tete or "\nportail " in self.tete and self.theme == "geole"
         if self.theme == "chateau": self.enigme = bool(set("09") & set(plat))
-        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete or "\ncolonnes " in self.tete or "\negarement " in self.tete or "\nepoques ronde" in self.tete or "\njumelle " in self.tete or "\nreves " in self.tete or "\ntrio " in self.tete or "\nlampes " in self.tete or "\nregle " in self.tete or "\npesee " in self.tete or "\ndanse " in self.tete or "\nroulis " in self.tete or "\npoursuite " in self.tete or "\nombres " in self.tete or "bl_dedans" in self.tete or "bl_bord_ev" in self.tete or "th_loge_ev" in self.tete or "pq_seuil_ev" in self.tete or "pq_cabine_ev" in self.tete or "pq_matin_ev" in self.tete or "pnj balancine " in self.tete or "gt_piece_ev" in self.tete or "gt_maison_ev" in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
+        if "\nwagon " in self.tete or "mi_nox_ev" in self.tete or "mi_grimoire_ev" in self.tete or "\nflamme " in self.tete or "\ncolonnes " in self.tete or "\negarement " in self.tete or "\nepoques ronde" in self.tete or "\njumelle " in self.tete or "\nreves " in self.tete or "\ntrio " in self.tete or "\nlampes " in self.tete or "\nregle " in self.tete or "\npesee " in self.tete or "\ndanse " in self.tete or "\nroulis " in self.tete or "\npoursuite " in self.tete or "\nombres " in self.tete or "\nmarees " in self.tete or "ri_fige" in self.tete or "bl_dedans" in self.tete or "bl_bord_ev" in self.tete or "th_loge_ev" in self.tete or "pq_seuil_ev" in self.tete or "pq_cabine_ev" in self.tete or "pq_matin_ev" in self.tete or "pnj balancine " in self.tete or "gt_piece_ev" in self.tete or "gt_maison_ev" in self.tete: self.enigme = True    # v0.47 : les gares et l'éboulement
         if self.theme == "masques" and set("uoT") & set(plat): self.enigme = True       # les vestiaires à tentures
         self.decor = set("".join(VOC[self.theme][:5]))
         for y in range(self.h):                            # leviers, coffres, portails… : tout ce qui se touche

@@ -223,7 +223,7 @@ une_fois(dedans3, "dedans_3"); dedans3[11, 5] = "W"; examiner(dedans3, 11, 5, "W
 une_fois(neige, "neige"); neige.l("rencontre 21 11 bl_souches"); cristal(neige, 9, 11)
 une_fois(hameau_soir, "hameau_soir"); pnj(hameau_soir, "achillee_s", 16, 9, "bas", "bl_tisane_ev", genre="evenement"); pnj(hameau_soir, "atchoum_s", 11, 11, "droite", "bl_h_atchoum"); pnj(hameau_soir, "hoquet_s", 20, 12, "gauche", "bl_h_hoquet"); pnj(hameau_soir, "perce_s", 20, 6, "bas", "bl_h_perce"); cristal(hameau_soir, 10, 15)
 soir.debut.append("au_chargement bl_soir_ev"); panneau(soir, 12, 8, "{", "bl_s_feu"); cristal(soir, 8, 12)
-une_fois(sortie, "sortie", apres="drapeau bl_fini\nsauvegarder\n"); sortie.entree("maison", 15, 12, "bas"); panneau(sortie, 18, 8, "<", "bl_liste"); examiner(sortie, 9, 12, "<", "bl_ruelle_ev"); examiner(sortie, 15, 5, "G", "bl_porte_suivante_ev"); cristal(sortie, 21, 12)
+une_fois(sortie, "sortie", apres="drapeau bl_fini\nsauvegarder\n"); sortie.entree("maison", 15, 12, "bas"); sortie.entree("rivage", 15, 7, "bas"); panneau(sortie, 18, 8, "<", "bl_liste"); examiner(sortie, 9, 12, "<", "bl_ruelle_ev"); examiner(sortie, 15, 5, "G", "bl_porte_suivante_ev"); cristal(sortie, 21, 12)
 
 # =============================================================================
 # Événements
@@ -249,8 +249,8 @@ ev("== bl_apres_ev\nattendre 30\ndialogue bl_apres\ncinematique bla_papier\ndial
 ev("== bl_tisane_ev\ndialogue bl_h_achillee\narreter_si bl_tisane\ndrapeau bl_tisane\nobjet Tisane d'Achillée\nsauvegarder")
 ev("== bl_soir_ev\nsi_pas vu_bl_soir\nattendre 20\ndialogue bl_soir\ncinematique bla_soir\ndialogue bl_soir_cine\nattendre 60\nfin_cinematique\ndrapeau vu_bl_soir\nsauvegarder")
 ev("== bl_ruelle_ev\ndialogue bl_ruelle\nchoix blrue 1 Rentrer à la maison|Rester ici\narreter_si_pas choix_blrue\nflash\naller gtr_maison fete")
-ev("== bl_porte_suivante_ev\ndialogue bl_porte_suivante")
-for k, ou in ((6, "bla_oree perron"), (7, "bla_sortie maison")): ev("== c6_repartir_%d_ev\ndialogue c6_repartir\nchoix c6rep 1 On repart|On reste un peu\narreter_si_pas choix_c6rep\nflash\naller %s" % (k, ou))
+ev("== bl_porte_suivante_ev\ndialogue bl_porte_suivante\nchoix bliriv 1 Vers la mer|Pas encore\narreter_si_pas choix_bliriv\nflash\naller riv_dune perron")
+for k, ou in ((7, "bla_sortie maison"),): ev("== c6_repartir_%d_ev\ndialogue c6_repartir\nchoix c6rep 1 On repart|On reste un peu\narreter_si_pas choix_c6rep\nflash\naller %s" % (k, ou))
 
 
 if __name__ == "__main__":

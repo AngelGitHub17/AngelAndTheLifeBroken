@@ -1,0 +1,34 @@
+# Chapitre 6 — La Dune : 60. La Dune
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Dune ; 14 ; 17
+# sculptée (outils/sculpter.py) : plaine ; damier, haies
+lieu: Le Rivage — La Dune
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_dune_fin_ev
+entree sentier_fin 14 1 bas
+sortie 13 0 riv_sentier_fin dune_fin
+sortie 14 0 riv_sentier_fin dune_fin
+examiner 15 9 ri_porte_suivante_ev
+teinte 100 99 97
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~a,~~==~~,A,,A,,,,a~
+~~,,,,,,,,,,,==~~A,,,,,,,,,~
+~,,,,,,,,,,f,,:,,,,,,,,,,,,~
+~.,,,,.f,,f.f,:,,.,,.,,,,,,~
+~,,,,,,,,,,,,,:,,,,,,,,,,,,~
+~,a,,aaaaaaaa,:,,,,,,,,,,,,~
+~,,,,,,,,,,,,,:,,,m,m,m,m,,~
+~~aaaaaa,S,,a,:,,m,m,m,m,m,~
+~~,,,,,,,,,,,,:<,,m,m,m,m,,~
+~~~,,aaaaaaaa,:,,m,m,m,m,m,~
+~~~,,,,,,,,,,::,,,m,m,m,m,,~
+~~~aaaaaaa,,a,,,,m,m,m,m,m~~
+~~~,,,,,,,,,,,,,,,m,m,m,m,~~
+~~~,.A,,,.f,,f,,.,,,,,,,,~~~
+~~~Aaa,,,,,.,,,,,,,.,,,,,~~~
+~~~~,,A,,,,.f,,,,,.,,,,~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~

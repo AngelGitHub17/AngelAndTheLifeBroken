@@ -1,0 +1,36 @@
+# Chapitre 6 — La Cuisine : 52. La Cuisine
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Cuisine ; 12 ; 15
+# sculptée (outils/sculpter.py) : nef ; portique, étoile
+lieu: Le Rivage — La Cuisine
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_cuisine_ev
+entree jardin 12 14 haut
+sortie 11 15 riv_jardin cuisine
+sortie 12 15 riv_jardin cuisine
+entree salon_soir 12 1 bas
+sortie 11 0 riv_salon_soir cuisine
+sortie 12 0 riv_salon_soir cuisine
+panneau 13 7 ri_c_tartine
+pnj leo_f_c P_LEO_FRERE 8 7 droite parler ri_c_leo_f
+teinte 100 97 97
+
+== grille
+###########mm###########
+#######mm##mm##mm#######
+#######mm##mm##rm#######
+#rmmm##mmmmmmmmmm#######
+###mmmmmmmmmmmmmm#######
+#mmlmnmlmmmmmmm}m##lmmm#
+#mmmmmmmmmn}mmmmm##mmmm#
+#mmmmmmmmmmmm}mmmmmmmmm#
+#rmAmmmmmmmlmmmmAmnmmlm#
+####m}m}mmmmmmmmmmmm####
+####mmmmmmmnmmmSm#######
+#mmlmm}mmmmmmlmmm#######
+######mmmmmmmmmmmm######
+######mmmmmmmmmmnm######
+#######mm#mmmmmmm#######
+###########mm###########

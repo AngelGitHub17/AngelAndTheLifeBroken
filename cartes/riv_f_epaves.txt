@@ -1,0 +1,45 @@
+# Chapitre 6 — Les Épaves : 30. Les Épaves
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Les Épaves ; 16 ; 21
+# sculptée (outils/sculpter.py) : delta ; spirale, alignements
+lieu: Le Rivage — Les Épaves
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_epaves_ev
+entree f_maree_1 16 20 haut
+sortie 15 21 riv_f_maree_1 f_epaves
+sortie 16 21 riv_f_maree_1 f_epaves
+entree f_algues 16 1 bas
+sortie 15 0 riv_f_algues f_epaves
+sortie 16 0 riv_f_algues f_epaves
+panneau 12 8 ri_figure
+panneau 20 9 ri_filets
+panneau 18 15 ri_flotteur
+rencontre 9 14 ri_filets
+rencontre 23 13 ri_mix
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,:,,~~~~~~~~~~~,~
+~~~~~~~~~~~~~.,,:,,~~,~~~~~~~,,~
+~~~~~~~~~~~~~~~,:,,,,,V,~~~~f.,~
+~~~~~~~~~~~~~~~A:a,,Vf,,~~,,,,,~
+~~~~~~~~~~~~,,,,::,,,,,.,,.f,,~~
+~~~~~~~~~~,,,,a,,:a,,,,,,,,,~~~~
+~~~~.V,,,,.,,,,,,:,,,,l,.,~~~~~~
+~~~~,,,,,,,,V,,,l:,,,,,~~~~~~~.~
+~,,A,A,,,A,,,,,,,:,,G,~~~~~~,,,~
+~V,,,,,V,,,,,,,a,:,,,,~~~~,,,,.~
+~,,,,,,,,,,.,,,,a:,,,,,a,,,,.,~~
+~,,A,A,A,A,V.,a,,:,a,,,,,,,,,~~~
+~,,,,,,,,,,,,,,,l:,,,,,,,~~,,~~~
+~~~,,.,,,,,,,,,,::,,,,,,,~~,V~~~
+~~~V,.,,,,,,,S,a:,r,a,,~~~~,V~,~
+~~~~,,,V.,,a,,,,:,,,,,,.,,,,,~,~
+~~~~~~,,,,.,,,,A:,,,,,.,V,,,A,,~
+~~~~~~~V,,,V,,,,:,,,,,,,,,,~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

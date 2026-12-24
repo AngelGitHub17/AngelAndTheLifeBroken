@@ -1,0 +1,37 @@
+# Chapitre 6 — Le Jardin aux draps : 51. Le Jardin aux draps
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Jardin aux draps ; 13 ; 17
+# sculptée (outils/sculpter.py) : clairieres ; étang, jardin
+lieu: Le Rivage — Le Jardin aux draps
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_jardin_ev
+entree terrasse 13 16 haut
+sortie 12 17 riv_terrasse jardin
+sortie 13 17 riv_terrasse jardin
+entree cuisine 13 1 bas
+sortie 12 0 riv_cuisine jardin
+sortie 13 0 riv_cuisine jardin
+panneau 16 7 ri_j_draps
+teinte 100 99 92
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~,,aaa,~==~~~,A,,,,~~~
+~~~~~aa,,,a,:,~~~a,,,,,,~~
+~~~~~,,~~~,,:A~~~a,,a,,,,~
+~~~~~,~~~~~,:,~~~,,,a,,,,~
+~~~~~~~~~~~~:,,,,,,,,,,,,~
+~~~~~~~~~~~,:,a,G,,,afa~~~
+~~~~~~,~~~,,:,f,,,~~~~~~~~
+~~~~~aa,,,,,:,,,,,~~~~~~~~
+~~~~,,,a,,.,:,,,,,A~~~~~~~
+~~~,,,,,,S,,:,,,,,,,,~~~~~
+~~~,.,,.,,,f:,faf,,,faf~~~
+~~~,..,,,,,f:,afa,,,afa~~~
+~~~,,,,,,,,,:,,,,,,,,,~~~~
+~~~~,,a,,,f,:,,,,,,a,~~~~~
+~~~~~~~~~~,,::,~~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

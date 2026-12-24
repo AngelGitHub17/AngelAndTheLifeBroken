@@ -1,0 +1,36 @@
+# Chapitre 6 — Le Soir : 48. Le Soir
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Soir ; 13 ; 17
+# sculptée (outils/sculpter.py) : spirale ; étoile, jardin
+lieu: Le Rivage — Le Soir
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_soir_mer_ev
+entree plage 13 16 haut
+sortie 12 17 riv_plage soir_mer
+sortie 13 17 riv_plage soir_mer
+entree promenade 13 1 bas
+sortie 12 0 riv_promenade soir_mer
+sortie 13 0 riv_promenade soir_mer
+teinte 100 99 93
+
+== grille
+~~~~~~~~~~~~,,~~~~~~~~~~~~
+~~~~~~~~~~~~==~~~~~~~~~~~~
+~~~~~~~~~~~~==~~,,.~~~~~~~
+~~~~~~~~~~~~::,,,,,,,~~~~~
+~~~f,~~~,,,:::,W,,~~,,~~~~
+~~W,,,,,f,,::,,,,,~~~,f,~~
+~,f,,,W,,~~::,,l,,,~~,,W,~
+~,,W,.,f~~~::,,,.,,.~~,,,~
+~,,,,a,,~af::,,,.,.,~~,,,~
+~~,faf,,,f:::...,A,.~~l,,~
+~~~,,,,,,,,::,,,.,.~~,,,,~
+~~~,,.,A,S,:::,.,,,,,,,,~~
+~~~~,,,,,,,,::l.,W,l,,,~~~
+~~~~af,,,faf::,,,,,,,,~~~~
+~~~~~a,.,af,::,,.,,,f~~~~~
+~~~~~~,.,,.,::,,,,~~~~~~~~
+~~~~~~.,,.~,:::,~~~~~~~~~~
+~~~~~~~~~~~~,,~~~~~~~~~~~~

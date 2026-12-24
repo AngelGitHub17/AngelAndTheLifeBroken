@@ -1,0 +1,38 @@
+# Chapitre 6 — La Jetée : 8. La Jetée
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Jetée ; 15 ; 17
+# sculptée (outils/sculpter.py) : archipel ; double cercle
+lieu: Le Rivage — La Jetée
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_jetee_ev
+entree greve 1 9 droite
+sortie 0 8 riv_greve jetee
+sortie 0 9 riv_greve jetee
+entree phare_bas 15 1 bas
+sortie 14 0 riv_phare_bas jetee
+sortie 15 0 riv_phare_bas jetee
+pnj coquille P_ANCIEN 18 7 bas parler ri_coquille
+panneau 11 11 ri_anneau
+teinte 100 98 93
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~::~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~:,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~:,,,,.,~~,,,,~~~
+~~~~~~~~~~~::::,,,,,,,,,A,,a~~
+~~~~~~~~~~~:,,,,A,,,aaa,A,,a,~
+,==~~~~~~~~:,a,A,,,,,,a,,A,,,~
+,=::::::::::,,,A,a,,l,,a,A,A~~
+~~~,,,,,,,,,,,,A,,a,.,a,,A,,~~
+~~~,a,,,.,,r,~~,A,a,S,,,A,~~~~
+~~~~~~~~~~,,,~~~~~,,,,,AA,~~~~
+~~~~~~~~~~~~~~~~~~AAAAA,,~~~~~
+~~~~~~~~~~~~~~~~~~~,,,,~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

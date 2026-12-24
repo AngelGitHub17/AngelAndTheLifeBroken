@@ -1,0 +1,59 @@
+# Chapitre 6 — Port-du-Bout : 4. Port-du-Bout
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Port-du-Bout ; 16 ; 23
+# sculptée (outils/sculpter.py) : etoile ; couronne, ruines
+lieu: Le Rivage — Port-du-Bout
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_village_ev
+entree greve 16 22 haut
+sortie 15 23 riv_greve village
+sortie 16 23 riv_greve village
+entree maison 16 1 bas
+sortie 15 0 riv_maison village
+sortie 16 0 riv_maison village
+entree marche 1 12 droite
+sortie 0 11 riv_marche village
+sortie 0 12 riv_marche village
+entree cabines 30 12 gauche
+sortie 31 11 riv_cabines village
+sortie 31 12 riv_cabines village
+si ri_garde tuile 1 11 =
+si ri_garde tuile 2 11 =
+si ri_garde tuile 1 12 =
+si ri_garde tuile 2 12 =
+si ri_garde tuile 30 11 =
+si ri_garde tuile 29 11 =
+si ri_garde tuile 30 12 =
+si ri_garde tuile 29 12 =
+pnj bernique P_ENFANT 12 9 bas parler ri_bernique
+panneau 19 8 ri_marees
+coffre ri_c_village 11 16 ri_coffre Sardines à l'huile
+teinte 100 97 97
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,:,~~~~~~~~~~~~~~
+~~~~~~~~~~I,~~~~:,~~,,,,~~~~~~~~
+~~~~~~~,I,,,~~~~:,,,,,I,A,~~~~~~
+~~~~~,,I,I,,,~~~:,.,f,,,,A,~~,,~
+~~~~,,III,I,r~~~:A,,,,,,,,,~~,I~
+~~~,,,,I,,,,,,r,:.,<,G,,,A,~,,,~
+~,,,I,,,,,G,,,r,:I,,,,,.,A,f,I,~
+~,,,,.r,,,,,,,r,:,,,,I.,,A,,,,,~
+,~~::,,rrr,,rrr,:,AA,,,A~~~::~~,
+,~~::,,,,,,,,,,,:,,,AA~~~~~::~~,
+~~,,,,.,,,,I,I,.:,,,,,~~~~~,~~~~
+~~~~I,,,,.,,,,,,::,,,,~~~~~,~~~~
+~~~~~~.,,,,,,,f,:.,,S,~~~~~~~~~~
+~~~~~~~I,,,c,,.,:.,,,,,,,,.~~~~~
+~~~~~~~,I,,,,,.,:.,,,,I,,I,~~~~~
+~~~~~~~~,,I,,,,.:,I,,,,,,,,~~~~~
+~~~~~~~~r,,,,,r,:,.,,,ra~~~~~~~~
+~~~~~~~~,,,,a,,,:,,,,~~~~~~~~~~~
+~~~~~~~~~I,,,,,,:,,,~~~~~~~~~~~~
+~~~~~~~~~~~,I,,,:,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

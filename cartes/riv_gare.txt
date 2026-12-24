@@ -1,0 +1,34 @@
+# Chapitre 6 — La Gare de Port-du-Bout : 22. La Gare de Port-du-Bout
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Gare de Port-du-Bout ; 15 ; 15
+# sculptée (outils/sculpter.py) : delta ; portique
+lieu: Le Rivage — La Gare de Port-du-Bout
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_gare_ev
+entree chemin_gare 15 1 bas
+sortie 14 0 riv_chemin_gare gare
+sortie 15 0 riv_chemin_gare gare
+entree village 14 12 haut
+pnj quai P_HOMME 18 7 gauche parler ri_quai_c
+panneau 11 6 ri_horloge
+teinte 100 97 91
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~,,rr,,r,,,,,,,::~~~~~~~~~~~~~
+~,,r,,,.,W,W,f.::~~~~~~~,W.~~~
+~~~~~~~A,,,,,,,::~~~~~~~,,,,~~
+~~~~~l,,,l,l,.,::,,,~~~~,,,,a~
+~~,,,,,,,,,,,a:::,,,,,,.,,,,,~
+~,.,,,,,,,,,,,,::,,,,,,,.,A,,~
+~,,~~~~,,A,,,Ar::,..,.,,W,~~~~
+~~~~~,,,,,,,,,,::,,S,,,.,,~~~~
+~~,,,,,,,,,,,,,::,,,,~~~~~~~~~
+~,,,,l,,W,~~~,::~~~~~~~~~~~~~~
+~,,,~~~~,,~~~,,,~~~~~~~~~~~~~~
+~,~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

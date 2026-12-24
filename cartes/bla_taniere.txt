@@ -1,7 +1,7 @@
 # Chapitre 6 — L'Écorce d'argent : 11. L'Écorce d'argent
 # PROPOSITION de Claude (détails à valider). Généré par outils/construire_bla.py.
 # piece: L'Écorce d'argent ; 15 ; 19
-# sculptée (outils/sculpter.py) : peigne ; cercle de pierres, couronne
+# sculptée (outils/sculpter.py) : peigne ; cercle de pierres, amphithéâtre
 lieu: Forêt Blanche — L'Écorce d'argent
 theme blanche
 teinte 91 100 100
@@ -24,13 +24,13 @@ panneau 19 12 bl_echarpe
 ~,,,,~~~~a,,,,,,~:.,,~~~~.,,,~
 ~,,,,~~~~,r,,,,,~:.,,~~~~,,,,~
 ~aa,,~~~~a,,,,,,~:,,,~~~~,,,,~
-~,,,,~~~~,,,,,~~~:,,,~~~~,,,,~
+~,,,,~~~~,,,,r~~~:,,,~~~~,,,,~
 ~,,,,~~~~,,,,,~~~:,,,~~~~rr,,~
-~,,,A~~~,,.,,,~~~:,W,~~~~,rr,~
-~,,A,,,.,S,A,,,a,:,,,,a,,,,r,~
-~,,A,,,,,,,A,a,,,:,,r,,,V,,,,~
-~,,A,a,V,,,A,a,,a:A,,r,,,,,r,~
-~,,,,,,,,,,A,,,,,:,,,rr,,,rr,~
-~,,.,,,,.,,A~~,:::,,,,rrrrr,,~
-~,,a,,,,,,,,~~==~~,a,,,,,,,,,~
+~,r,r~~~,,..f,~~~:,W,~~~~,rr,~
+~,,,,,,,,S,,,,,,,:,,,,,,,,,r,~
+~,aaa,aa,,,r,a,,,:,,r,,,V,,,,~
+~,,aa,aa,a,,,,,,,:,,,r,,,,,r,~
+~,,a,,,a,,,.,,,,,:,a,rr,,,rr,~
+~,,,,,,,,.,,~~,:::,,,,rrrrr,,~
+~,,,,,,,,,,r~~==~~,,,,,,,,,,,~
 ~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

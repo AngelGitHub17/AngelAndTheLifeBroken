@@ -1,0 +1,35 @@
+# Chapitre 6 — Les Châteaux de sable : 16. Les Châteaux de sable
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Les Châteaux de sable ; 14 ; 17
+# sculptée (outils/sculpter.py) : fer ; lampions, quinconce
+lieu: Le Rivage — Les Châteaux de sable
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_sable_ev
+entree cabines 14 16 haut
+sortie 13 17 riv_cabines sable
+sortie 14 17 riv_cabines sable
+panneau 14 7 ri_chateau
+coffre ri_c_sable 19 11 ri_coffre Sardines à l'huile
+teinte 100 97 93
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~,,,,,,,,,,,,,,,,,,,,,,,,,~
+~~,l,,l,,l,,,,,.,r,a,r,a,r,~
+~~,,,,,,,,,aa.,.,,,,,,,~~,,~
+~,,,,,,,,,,r,,,.,a,r,a,W~a~~
+~,,l,,l,,l,,,,,,,,,,,,,,~,~~
+~,,,,,,,,,,Wf,,,~~,a,r,a,r~~
+~,,,,,,,,,,,,,I,~~,,,,,,,,~~
+~~,l,,l,,::::::,~~,W,,,.,~~~
+~~,.,,,,,:~~~~~~~~,,,r,,W,~~
+~~,W,,,,.:~~~~~~~~,,,,,,f,~~
+~~,,,,,,,:::~~~~~~,c,,,,,,~~
+~,,,.,,,,.W:~~~~~~,,,,,,,,~~
+~,,r.,,,,,,::~~~~~~,,,a,,,,~
+~r,,,,,,,a,,::~~~~~~,,a,,,,~
+~r,,,,,,,,,~,::,,~~~,,,,a,,~
+~r,,,,,,~~~~~=:,.,,,A,,a,,,~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

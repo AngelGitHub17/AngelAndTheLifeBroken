@@ -1,0 +1,44 @@
+# Chapitre 6 — La Mer : 47. La Mer
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Mer ; 16 ; 21
+# sculptée (outils/sculpter.py) : anneau ; champ, damier
+lieu: Le Rivage — La Mer
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_plage_ev
+entree barque 16 20 haut
+sortie 15 21 riv_barque plage
+sortie 16 21 riv_barque plage
+entree soir_mer 16 1 bas
+sortie 15 0 riv_soir_mer plage
+sortie 16 0 riv_soir_mer plage
+panneau 16 8 ri_p_angel
+pnj palourde_p P_HABITANTE 11 10 bas parler ri_p_palourde
+pnj rayure_p P_HOMME 21 9 gauche parler ri_p_rayure
+pnj bernique_p P_ENFANT 20 14 gauche parler ri_p_bernique
+teinte 100 98 96
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,:::~~~~~~~~~~~~~
+~~~~~~~~~~~,.,,,,::,,~~~~~~~~~~~
+~~~~~~~~,,,,,,,,,::,,,A,~~~~~~~~
+~~~~~~...ff..f.,,::,r,,,.,~~~~~~
+~~~~ff..ff..f..,f::,,,W,,,r~~~~~
+~~~~.f..ff.f...,.::,r,,,,,a,~~~~
+~~~,.f..ff.~~~~,,::,,,.,,,,,a~~~
+~~,,.f.f.f.~~~~,W::,,,,,,,,,,~~~
+~~,,,,,,,,,,,,,,,::,,,,,,,,,a~~~
+~~,,,,,,,,,,,..,.::,,,,,A,,,,,~~
+~~,m,m,m,m,,,,.,.::.,,,,aa,.,a~~
+~~m,m,m,m,m,,,..:::,W,.,,A,a,a~~
+~~,m,m,m,m,~~~~~f::,,,W,,,r,,,~~
+~~m,m,m,m,,f~~~~~::,,,,,,,,,a,~~
+~~,m,m,m,,S,,,~~~::,,,..ff,,,~~~
+~~~,,,m,m,,,.,,r,::,...,,,,,~~~~
+~~~,W,,,,m,,Wf,,,::.,.f,f,,~~~~~
+~~~~.,,W,..,f,,,:::,,,,,,~~~~~~~
+~~~~~~~,,W~,,~~==~~a,,,,~~~~~~~~
+~~~~~~~~~~~~.~~==~~r~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

@@ -247,7 +247,7 @@ static void ligne_objet(Carte *c, char *ligne)
                  : !strcmp(m[1], "songe") ? THEME_SONGE
                  : !strcmp(m[1], "jadis") ? THEME_JADIS
                  : !strcmp(m[1], "lampes") ? THEME_LAMPES
-                 : !strcmp(m[1], "sansloi") ? THEME_SANSLOI : !strcmp(m[1], "fete") ? THEME_FETE : !strcmp(m[1], "paquebot") ? THEME_PAQUEBOT : !strcmp(m[1], "theatre") ? THEME_THEATRE : !strcmp(m[1], "blanche") ? THEME_BLANCHE : !strcmp(m[1], "tribunal") ? THEME_TRIBUNAL : !strcmp(m[1], "pesee") ? THEME_PESEE : THEME_PRISON;
+                 : !strcmp(m[1], "sansloi") ? THEME_SANSLOI : !strcmp(m[1], "fete") ? THEME_FETE : !strcmp(m[1], "paquebot") ? THEME_PAQUEBOT : !strcmp(m[1], "theatre") ? THEME_THEATRE : !strcmp(m[1], "blanche") ? THEME_BLANCHE : !strcmp(m[1], "rivage") ? THEME_RIVAGE : !strcmp(m[1], "tribunal") ? THEME_TRIBUNAL : !strcmp(m[1], "pesee") ? THEME_PESEE : THEME_PRISON;
     } else if (!strcmp(m[0], "teinte") && n >= 4) {
         for (int i = 0; i < 3; i++) c->teinte[i] = atoi(m[i + 1]);
     } else if (!strcmp(m[0], "souvenir") && n >= 4 && c->nb_souvenirs < 2) {
@@ -275,6 +275,8 @@ static void ligne_objet(Carte *c, char *ligne)
         copier(c->colonnes_id, m[1], sizeof(c->colonnes_id));
     } else if (!strcmp(m[0], "epoques") && n >= 2) {                                  // v0.55
         copier(c->epoques_id, m[1], sizeof(c->epoques_id));
+    } else if (!strcmp(m[0], "marees") && n >= 4) {                                   // v0.66
+        copier(c->marees_id, m[1], sizeof(c->marees_id)); copier(c->marees_ev, m[2], sizeof(c->marees_ev)); c->marees_niveau = atoi(m[3]);
     } else if (!strcmp(m[0], "ombres") && n >= 5) {                                   // v0.65
         copier(c->ombres_id, m[1], sizeof(c->ombres_id)); copier(c->ombres_ev, m[2], sizeof(c->ombres_ev)); c->ombres_sens = atoi(m[3]) & 3; c->ombres_long = atoi(m[4]);
     } else if (!strcmp(m[0], "poursuite") && n >= 5) {                                // v0.64

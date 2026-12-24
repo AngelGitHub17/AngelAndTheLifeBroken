@@ -598,3 +598,13 @@ Les blocs de glace glissent jusqu'à un obstacle et s'arrêtent sur leur marque.
   - La Dernière Tache : le cadran du bas 3 fois (à gauche) ; celui de droite 2 fois (à droite) ; celui de gauche 3 fois (en haut).
 - **Le nord du hameau** : rapporter l'Eau tiède (ouest) et l'Écorce d'argent (est), puis revenir au hameau.
 - **Le Fond** : toucher la tige.
+
+## Chapitre 6 — Le Rivage (v0.66)
+- **Les marées** : toucher une cloche, depuis une île, fait passer l'eau au niveau suivant (basse mer, mi-marée, pleine mer, puis basse mer). Sable à basse mer, barques à mi-marée, pontons à pleine mer. Il faut arriver sur le cercle bleu.
+  - La Première Cloche : la cloche du bas 2 fois (basse mer), passer par la gauche ; celle de droite 1 fois (mi-marée).
+  - Trois Cloches : celle du bas 1 fois (basse mer) ; la deuxième, à droite, 2 fois (pleine mer) ; la troisième, au milieu, 2 fois (mi-marée).
+  - La Marée qui court : la première 2 fois (pleine mer) ; la suivante, à droite, 1 fois (basse mer) ; la troisième 2 fois (pleine mer) ; celle du coin, en haut à droite, 2 fois (mi-marée).
+  - La Dernière Cloche : celle du bas 2 fois (pleine mer) ; celle à sa droite 1 fois (basse mer) ; la troisième, plus haut à droite, 2 fois (pleine mer) ; celle à sa gauche 1 fois (basse mer) ; la dernière, près du cercle, 1 fois (mi-marée).
+- **La petite liste** : la glace (du sel à la conserverie, puis le glacier, à l'ouest) ; les coquillages (la grotte, à l'est) ; le phare (par la jetée) ; le bateau (le chantier, à l'ouest de la grève). Puis parler à Angel, sur la terrasse.
+- **La Ville basse** : sonner la cloche du clocher, à l'est, pour ouvrir le nord.
+- **La Porte** : toucher la porte, quand on est prêt.

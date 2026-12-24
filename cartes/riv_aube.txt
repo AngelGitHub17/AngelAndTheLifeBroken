@@ -1,0 +1,38 @@
+# Chapitre 6 — La Porte, ouverte : 55. La Porte, ouverte
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Porte, ouverte ; 12 ; 14
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — La Porte, ouverte
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_aube_ev
+entree chambre_aube 12 1 bas
+sortie 11 0 riv_chambre_aube aube
+sortie 12 0 riv_chambre_aube aube
+entree marches 12 13 haut
+sortie 11 14 riv_marches aube
+sortie 12 14 riv_marches aube
+# ri_fige
+entree nuit 11 8 bas
+pnj karia_a P_KARIA 15 8 gauche parler ri_a_karia
+pnj elior_a P_ELIOR 9 5 droite parler ri_a_elior
+panneau 13 4 ri_a_porte
+teinte 100 97 96
+
+== grille
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########
+###########mmh##########
+###Ammmlmmmmmmmmlm}mA###
+###mmmmmmmmmmmmmmmmmm###
+###mmmmmmmmmmmmmmmmmm###
+###mrmmmmmmmmmmmmmmrm###
+###mmmmmmmmmmmmmmmmmm###
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########
+###########mm###########

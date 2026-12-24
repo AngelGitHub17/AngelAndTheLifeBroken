@@ -1,0 +1,37 @@
+# Chapitre 6 — La Grotte aux coquillages : 19. La Grotte aux coquillages
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Grotte aux coquillages ; 14 ; 19
+# sculptée (outils/sculpter.py) : grotte ; couronne, étoile
+lieu: Le Rivage — La Grotte aux coquillages
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_grotte_ev
+entree mares 14 18 haut
+sortie 13 19 riv_mares grotte
+sortie 14 19 riv_mares grotte
+si_pas ri_bernard rencontre 13 8 ri_bernard ri_apres_bernard
+panneau 18 12 ri_nacre
+teinte 100 97 92
+
+== grille
+############################
+######a,,.,aa,,,,,.f,#######
+#####,,,,r,,.a,,.,...#######
+####,,,,,,,,,,,,,..,########
+###A,,,G,,,A,,####,,########
+##,A,,,,,,,A,,##############
+#,,A,,,,,,,A,,##############
+#,,,AA,,,AA,,,,#############
+#,a,,,AAA,,,,,,,############
+#,,,,,,,####,,,,:###########
+#,,,,,,,#####,,,:,##########
+#,,,,,,a#####,,,:,,,########
+#,.,,,,,#####,,l:,r,l,r#####
+#,######,,,,,,,,:,,,,,A#####
+########,S,,,,,,:,.,,,,#####
+########,,,,l...:G,...l#####
+###########,,,,,:,.,,,######
+###########,,,:::,.#########
+###########,,,:#############
+#############,,#############

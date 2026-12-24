@@ -1,0 +1,39 @@
+# Chapitre 6 — Le Sentier de planches : 2. Le Sentier de planches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Sentier de planches ; 14 ; 17
+# sculptée (outils/sculpter.py) : gorge ; jardin, bosquet
+lieu: Le Rivage — Le Sentier de planches
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_sentier_ev
+entree dune 14 16 haut
+sortie 13 17 riv_dune sentier
+sortie 14 17 riv_dune sentier
+entree greve 14 1 bas
+sortie 13 0 riv_greve sentier
+sortie 14 0 riv_greve sentier
+panneau 10 8 ri_barriere
+rencontre 20 11 ri_crabes
+coffre ri_c_sentier 19 6 ri_coffre Sardines à l'huile
+teinte 100 98 95
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~,,:,,~~~~~~~~~~~
+~~~~~~~~~~~,,.:,,,~~~~~~~~~~
+~~~~~~~~~~fa,,:.,,,,,~~~~~~~
+~~~~~~~~~faf,A:,,,,c,~~~~~~~
+~~~~~~~~,,,,,,:,A,,,,~~~~~~~
+~~~~~~,A,,<,,,:A,a,,,,,~~~~~
+~~~~,,,,,,,,,,:,~~a,,,,AA~~~
+~~,faf,,,faf,A:a~~~,,,,a,,,~
+~.,afa,,~~~a,::,~~~,,,,,,,,~
+~f,,,,,~~~~,,:,a~~~,,,A,,,,~
+~f,f.,~~~~~,a:,,~~~~~~~~,,,~
+~~f,f~~~~~~,,:,,~~~~~~~~~~~~
+~~~~~~~~~~~,,:,,,~~~~~~~~~~~
+~~~~~~~~~~~~~::,,~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

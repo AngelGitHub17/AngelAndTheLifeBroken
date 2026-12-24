@@ -1,0 +1,38 @@
+# Chapitre 6 — Le Chantier naval : 20. Le Chantier naval
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Chantier naval ; 15 ; 17
+# sculptée (outils/sculpter.py) : lac ; bosquet, éboulis
+lieu: Le Rivage — Le Chantier naval
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_chantier_ev
+entree greve 28 9 gauche
+sortie 29 8 riv_greve chantier
+sortie 29 9 riv_greve chantier
+entree voilerie 15 1 bas
+sortie 14 0 riv_voilerie chantier
+sortie 15 0 riv_voilerie chantier
+pnj bordage P_HABITANT 12 7 droite evenement ri_bordage_ev
+panneau 15 6 ri_barque
+teinte 100 98 97
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~r,,,,,,:,~aA,~~~~~~~~~
+~~~~~,,,,,r,,,,:,,.,,,~~~~~~~~
+~~~~,,,,,.,,,,,:,,V.,V,,,~~~~~
+~~~,A,,.,,r,,r::,,V,,,..,,~~~~
+~~~A,A,,,,,,,,:V,,,,,,,,,a,~~~
+~~,,,,,,V,,,,::::::::::::::~~~
+~~,A,a,.,,,,,:,.rrr,,,,,,,:==,
+~~A,A,A,A,,,,,,,,,,,,,,,,,,:=,
+~~,a,A,,,,,,,V,,,,,,,,.,,,,,,~
+~~,,,,A.V,.,,,V,..,,V,V,,.,V,~
+~~~,V,,.,S,,,V,,,,fV,,,,,,,,,~
+~~~,V,,,,,,,,,,,V,,,,,,,f,V,~~
+~~~~~~,ar,A,,VVf,,,,,,~~~,~~~~
+~~~~~~~~~,,a,,,,,.,~~~~~~~~~~~
+~~~~~~~~~~~~A,,,,,~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

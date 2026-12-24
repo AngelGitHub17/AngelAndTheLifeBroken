@@ -416,7 +416,6 @@ La Forêt Blanche
 [] Un sentier rentre vers la maison, à travers champs.
 == bl_porte_suivante
 [] Un chemin de sable descend entre les herbes. On entend quelque chose, au bout. Ça respire.
-[] (La suite du chapitre 6 arrivera dans une prochaine version.)
 == bl_coffre
 [] Un pot de miel de sapin. « À prendre le soir. Ou le matin. Ou quand personne ne regarde. »
 

@@ -1,0 +1,38 @@
+# Chapitre 6 — La Fosse aux bouteilles : 37. La Fosse aux bouteilles
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Fosse aux bouteilles ; 14 ; 17
+# sculptée (outils/sculpter.py) : spirale ; ruines, bassin
+lieu: Le Rivage — La Fosse aux bouteilles
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_bouteilles_ev
+entree f_ville 14 16 haut
+sortie 13 17 riv_f_ville f_bouteilles
+sortie 14 17 riv_f_ville f_bouteilles
+entree f_maree_3 14 1 bas
+sortie 13 0 riv_f_maree_3 f_bouteilles
+sortie 14 0 riv_f_maree_3 f_bouteilles
+panneau 17 8 ri_message
+rencontre 9 11 ri_bouteilles
+teinte 97 96 100
+
+== grille
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~
+~~~~~~~~~~~~~==~~~~~~~~~~~~~
+~~~~~~~,,,,.,::,,a,,,~~~~~~~
+~~~~~,,r,A,~~::,,~~,,.,~~~~~
+~~~~A,,a~~~~~::,,~~~~~,,~~~~
+~~~.,,a~~~,,,::,,,a,~~~,,~~~
+~~,,,,~~~,,,,::,,,,,,,~~,,~~
+~~,.,r~~rrrr,::,,,,,,,,~~,,~
+~~..,,~~,,,r,::,,r,,~~~~~.,~
+~~.,,r~~A,,r,::,,,,~~~~~~,,~
+~~,.,r~~,,,,,::AA~~~~~~~~,,~
+~~~r,rrr,,,r,::~~~,,,~~~~,~~
+~~~~,,,,,,,,,::~~r,S,~~~~~~~
+~~~~~a,,,,,,,,::r,,,,~~~~~~~
+~~~~~~~,,..,,,::,,,~~~~~~~~~
+~~~~~~~~~.,f,,::,~~~~~~~~~~~
+~~~~~~~~~~.~~==~~~~~~~~~~~~~
+~~~~~~~~~~~~~,,~~~~~~~~~~~~~

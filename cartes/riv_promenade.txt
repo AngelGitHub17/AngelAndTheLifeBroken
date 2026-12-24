@@ -1,0 +1,39 @@
+# Chapitre 6 — La Promenade : 49. La Promenade
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Promenade ; 16 ; 17
+# sculptée (outils/sculpter.py) : terrasses ; cercle de pierres, couronne
+lieu: Le Rivage — La Promenade
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_promenade_ev
+entree soir_mer 16 16 haut
+sortie 15 17 riv_soir_mer promenade
+sortie 16 17 riv_soir_mer promenade
+entree terrasse 16 1 bas
+sortie 15 0 riv_terrasse promenade
+sortie 16 0 riv_terrasse promenade
+panneau 19 7 ri_pr_banc
+pnj sorbet_p P_HOMME 11 7 bas parler ri_pr_sorbet
+pnj coquille_p P_ANCIEN 21 10 gauche parler ri_pr_coquille
+teinte 100 97 90
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~,,,.,,,,,,,,~~==~~,~~~~~~~~~~~~
+~,r,,,,,r,,,,,,::,,,,W~~~~~~~~~~
+~~~~,G,,,r,,,,,::,,,W,,~~~~~~~~~
+~,r,,,,,r,,,,,,::,fW,f,,,,,,,,,~
+~,rr,,,rr,fW,,,::,,,,W,,.,,,,,a~
+~,,rrrrr,,,,,W,::,,,,,.,,,,,,,a~
+~~.,,,,,,A,,,,,::,,W,,W,r,,,~~~~
+~,W.,WW,,,,,,,,::,,,,,W,,,,,~~~~
+~,,,,,,,.,,W.A,::,,W,,,,,,,W~~~~
+~,,f.,G,.,,,,,,::,fW,,,,,,.,~~~~
+~,A,W,,,,,,.,,,::WW,,,,W,a,,,,,~
+~,A~,,,,,,S,,,,:::,W,,,.,,.,,,.~
+~,,AA,,,A,,,,,,,::.,,,,,,r,,.f~~
+~~~,,AAA,,,,,,,,::,,,,,,.,.,,W~~
+~aA,,,,,,~W,,,,,::,,,W,,,W.a~~~~
+~,,a,,rAa~~~.~~==~~,~~~,~~~,,a,~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

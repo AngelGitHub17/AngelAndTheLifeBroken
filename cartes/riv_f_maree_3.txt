@@ -1,0 +1,42 @@
+# Chapitre 6 — La Marée qui court : 38. La Marée qui court
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: La Marée qui court ; 16 ; 18
+# sculptée (outils/sculpter.py)
+lieu: Le Rivage — La Marée qui court
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_maree_3_ev
+entree f_bouteilles 16 17 haut
+sortie 15 18 riv_f_bouteilles f_maree_3
+sortie 16 18 riv_f_bouteilles f_maree_3
+entree f_corail 16 1 bas
+sortie 15 0 riv_f_corail f_maree_3
+sortie 16 0 riv_f_corail f_maree_3
+si marees_ri3 tuile 15 1 =
+si marees_ri3 tuile 15 2 =
+si marees_ri3 tuile 16 1 =
+si marees_ri3 tuile 16 2 =
+marees ri3 ri_marees3_ev 1
+teinte 98 97 100
+
+== grille
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~,,,~~~,,~~,+,~~~,,~~~,*~~~~
+~~~~~,,,11,,,~~,,,22,,,22,,,~~~~
+~~~~~,,~~~,,,~~,,,~~,,~~~,,~~~~~
+~~~~~~~~~~~1~~~~~~~~~1~~~~3~~~~~
+~~~~~~~~~~~1~~~~~~~~~1~~~~3~~~~~
+~~~~~~~~~~,,,~~~~~~~,,,~~,,~~~~~
+~~~~~~~~~~,,,~~~~~~~,,,33,,,~~~~
+~~~~~~~~~~,,,~~~~~~~,,~~~*,,~~~~
+~~~~~~~~~~~1~~~~~~~~~2~~~~1~~~~~
+~~~~~~~~~~~1~~~~~~~~~2~~~~1~~~~~
+~~~~~~,,~~~,,~~,,*~~,,*~~,,,~~~~
+~~~~~,,,11,,,22,,,33,,,11,,,~~~~
+~~~~~,,~~~,,~~~,,,~~~,~~~,,~~~~~
+~~~~~~~~~~~~~~~::~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~::~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~~

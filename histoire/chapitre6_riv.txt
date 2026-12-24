@@ -1,0 +1,643 @@
+# Chapitre 6, monde 5 : le Rivage (60 cartes)
+# De DidiKaria (24/12/2026) : le dernier monde ; Angel y meurt, dans une chambre ; Elior, Karia et Chaos sont près de lui, les autres attendent à côté de la porte ;
+#   pas de second sort interdit : il refuse ; Karia écrit à Léo (le frère), qui arrive au milieu du monde ; le groupe referme le cinquième trou sans Angel (validés).
+# De ses fiches : Léo (frère) sent les émotions et cache les siennes derrière un sourire ; Karia cache sa fatigue ; Elior est costumier.
+# PROPOSITION : la mer partie, le village, la petite liste, les marées, les derniers mots d'Angel, les combats et toutes les paroles.
+
+== titre_riv
+Le Rivage
+
+# =====================================================================================================================
+# I. IL N'Y A PAS DE MER
+# =====================================================================================================================
+== ri_arrivee
+[] Le chemin monte. Derrière la dernière dune, il y a la mer. Tout le monde le sait. Tout le monde ralentit un peu, pour que ça dure.
+[Léo] À trois ! On regarde TOUS à trois ! Un…
+[Angel] Deux.
+[Léo] TROIS !
+== ri_arrivee_2
+[] Du sable. Du sable à perte de vue. Des bateaux couchés sur le côté. Et puis rien.
+[Léo] …Elle est où ?
+== ri_ecriteau
+[] « LE RIVAGE. Baignade surveillée. » Le drapeau est vert. Personne ne l'a changé.
+== ri_retour
+[] Le chemin de la forêt. Au loin, les bouleaux ont chacun leur ombre.
+== ri_sentier
+[] Un sentier de planches, entre les herbes. Chaos porte Angel. Angel tient les chaussures de Chaos, parce qu'il voulait sentir le sable.
+[Chaos] C'est chaud. C'est bizarre. Ça me court entre les orteils. J'ADORE.
+== ri_retour_non
+[] On l'a laissé sur la terrasse, avec un crayon. On ne s'éloigne pas.
+== ri_barriere
+[] Une barrière de bois, à moitié ensablée. Quelqu'un y a marqué la hauteur des grandes marées. La dernière marque a deux mois.
+== ri_greve
+[] La grève. Il y a des algues sèches, des coquillages, et le trait blanc du sel, là où la mer s'arrêtait. Ça sent encore elle.
+== ri_greve_cine
+[Pêcheuse Palourde] Elle est descendue un matin, comme d'habitude. Et elle n'est pas remontée. On l'a attendue avec nos seaux. On l'attend toujours.
+[Élina] Le cinquième trou.
+[Pêcheuse Palourde] Je ne sais pas de quoi vous parlez, ma petite. Moi, je sais seulement qu'une marée qui descend, ça remonte. C'est tout ce que je savais, dans la vie. C'était bien suffisant.
+[] Léo n'a rien dit. Il a regardé son pied gauche. Il avait promis.
+[Angel] Eh bien. On va devoir être patients.
+== ri_palourde
+[Pêcheuse Palourde] Le soir, je descends quand même. Avec mon seau. On ne sait jamais.
+== ri_laisse
+[] La laisse de mer. Une bouteille, un bouchon, une plume, un demi-soulier. Tout est rangé en ligne, comme si quelqu'un allait revenir le chercher.
+== ri_village
+[] Port-du-Bout. Des maisons blanches, des volets bleus. Tous les bancs sont tournés du même côté. Les gens y sont assis. Ils regardent le sable.
+== ri_bernique
+[Petite Bernique] Moi, je sais nager ! Mais là, je m'entraîne à plat ventre sur le banc. Regarde ! BRASSE !
+== ri_marees
+[] Le tableau des marées. « Basse mer. Basse mer. Basse mer. » L'employé continue de l'écrire tous les matins, à la craie. Il s'applique.
+== ri_maison
+[] La Maison du bout. C'est la dernière, au bord de la dune. Une grande terrasse, des volets qui grincent, et une seule chaise longue, tournée vers l'horizon.
+[Madame Galet] Je la loue l'été. Pour vous, c'est l'été. Ne discutez pas. J'ai vu comment vous le portez.
+== ri_galet
+[Madame Galet] Les marches de la terrasse, là, mon grand-père les a comptées. Il disait : « Une vraie marée monte jusqu'à la quatrième. Jamais plus haut. » Il y en a sept.
+== ri_salon
+[] Un salon tout en bois. Un poêle, une grande table, douze chaises dépareillées. Un escalier qui craque à la troisième marche.
+[] Karia a posé son sac. Il a sorti une feuille, une seule. Il a écrit trois lignes. D'habitude, il en écrit trois cents.
+[Karia] C'est pour Léo. Notre Léo. Il faut qu'il vienne.
+[Chaos] Tu lui dis quoi ?
+[Karia] « Viens. » J'ai barré le reste.
+== ri_table
+[] Douze chaises. On en a rapproché sept. Personne n'a parlé des autres.
+== ri_escalier
+[] La troisième marche craque. Au bout d'une heure, tout le monde sait déjà l'enjamber. Sauf Léo.
+== ri_chambre
+[] Une chambre blanche, tout en haut. Un lit, une armoire, une porte de bois clair. Et une fenêtre immense, qui donne sur le sable.
+[Angel] C'est la plus belle vue du monde. Il manque juste le monde.
+[] On l'a installé près de la fenêtre. Il a demandé un crayon. Il a pris une page au carnet de Kaël, sans la déchirer de travers, et il a écrit, bien rond :
+[Kaël] « Petite liste. Une glace, deux boules. Un coquillage pour chacun. Monter tout en haut d'un phare (quelqu'un d'autre peut monter à ma place). Donner un nom à un bateau. Et ne RIEN faire, une fois, toute une journée. »
+[Angel] La grande liste est presque finie. J'en ai fait une plus petite. Celles-là, on les finit plus vite.
+[Élina] Vous restez ici. Vous vous reposez. Nous, on s'occupe de la liste.
+[Angel] À vos ordres, docteur. Vanille et fraise.
+[] (Angel reste à la maison. Tu peux revenir le voir sur la terrasse.)
+== ri_fenetre
+[] La fenêtre. Quand on ferme les yeux, le vent dans les herbes fait presque le bruit des vagues. Presque.
+== ri_lit
+[] Le lit. L'oreiller est retourné du côté frais.
+== ri_jetee
+[] La jetée. Elle s'avance de trois cents pas, au-dessus de rien. Au bout, il y a un vieux monsieur, une longue-vue, et une chaise pliante.
+== ri_coquille
+[Capitaine Coquille] Vous voyez, là-bas ? Tout au bord. On dirait que l'horizon a une dent en moins. C'est là qu'elle est tombée, la mer. J'ai navigué soixante ans. Je n'ai jamais vu l'horizon avoir mal.
+== ri_anneau
+[] Un anneau d'amarrage. Il est usé d'un seul côté, du côté où tiraient les bateaux.
+
+# =====================================================================================================================
+# II. LA PETITE LISTE
+# =====================================================================================================================
+== ri_angel_1
+[Angel] Alors ? Ma glace ?
+[Kaël] On y travaille.
+[Angel] J'ai compté les planches de la terrasse. Il y en a cent douze. C'est passionnant. Prenez votre temps.
+== ri_angel_ok
+[] Il a tout posé sur ses genoux. Il a goûté la glace, et il a fermé les yeux. Il a rangé les coquillages par taille. Il a demandé trois fois à quoi ressemblait la vue, tout en haut du phare.
+[Kaël] On voit le trou. Et on voit jusqu'où allait la mer. C'était… très grand.
+[Angel] Merci d'être monté pour moi.
+[] Il a donné sa deuxième boule à Léo. La fraise. Il n'a pas dit qu'il n'avait pas faim. Il a dit : « Tiens. Je sais que tu la regardes. »
+[] Au loin, on a entendu un train siffler. Karia s'est levé si vite que sa chaise est tombée.
+== ri_angel_mots
+[Angel] Il ne manque plus grand-chose. Je ne suis pas pressé. Enfin, si. Mais poliment.
+== ri_marche
+[] Le marché. Du pain, des tomates, des cartes postales. Sur toutes les cartes, la mer est bleue. Les gens les achètent par dix.
+== ri_filet
+[Marchand Filet] Du poisson ? J'en ai de la semaine dernière d'il y a deux mois. En boîte. Il est très bon, en boîte. Il ne sait pas qu'elle est partie.
+== ri_cartes
+[] Une carte postale. Léo l'a retournée. Il a écrit : « Elle est comme ça. Mais en VRAI. » Il l'a gardée dans sa poche.
+== ri_conserverie
+[] La conserverie. Ça sent le citron et la ficelle. Dehors, sur de grands plateaux, le sel n'arrive pas à sécher.
+== ri_sardine
+[Conserveuse Sardine] C'est le dernier sel que la mer nous a laissé. Il est humide. Il pleure, on dirait. Sans feu, je ne peux rien en faire, et sans sel, le glacier ne peut plus rien glacer.
+== ri_ribr_fini
+[] Le four ronfle. Le sel est sec, blanc, et il brille.
+== ri_ribr_ok
+[] Le four est éteint depuis deux mois. Il y a une sardine dessinée sur la porte. Elle a l'air inquiète.
+[Léo] T'inquiète pas. C'est pour sécher. C'est pas pour toi.
+[] Il a tenu la flamme une demi-heure, sans bouger, à la bonne hauteur. C'est très long, une demi-heure, pour Léo. À la fin, il avait du sel plein les cils.
+[] (Vous obtenez le Sel de la dernière marée.)
+== ri_boites
+[] Des boîtes de sardines, empilées en pyramide. Kaël en a compté deux cent dix. Il compte à voix haute, maintenant. Karia lui répond : « J'ai entendu. »
+== ri_glacier
+[] Le glacier. Vingt-quatre bacs, vides, et vingt-quatre étiquettes. « Vanille. » « Fraise. » « Orage. » « Premier jour d'école. »
+== ri_sorbet_avant
+[Glacier Sorbet] Je peux tout glacer. TOUT ! Mais il me faut du sel. Sans sel, le froid ne descend pas. Il reste là, il flotte, il ne sert à rien. Allez voir à la conserverie.
+== ri_sorbet
+[Glacier Sorbet] Du sel ! Avec de la glace pilée, ça fait DESCENDRE le froid ! Donnez, donnez ! Quel parfum ?
+[Élina] Vanille et fraise.
+[Glacier Sorbet] C'est pour un anniversaire ?
+[] Personne n'a su quoi dire. Élina a répondu : « C'est pour un jour. »
+[] (Vous obtenez la Glace à deux boules.)
+== ri_sorbet_apres
+[Glacier Sorbet] J'ai remis « Premier jour d'école ». Ça a un goût de cartable. Les gens pleurent, mais ils en reprennent.
+== ri_cabines
+[] Les cabines de bain. Rouge et blanc, bleu et blanc. Un monsieur en maillot rayé attend, une serviette sur l'épaule. Il attend depuis deux mois, et il n'a jamais remis son pantalon.
+== ri_rayure
+[Baigneur Rayure] Je suis prêt. Je veux juste que ce soit clair. Dès qu'elle revient, j'y suis. Je suis le PREMIER.
+== ri_bouee_v
+[] Une bouée en forme de canard. Chaos l'a mise autour de sa taille. Il a gardé son air digne. Ça n'a pas aidé.
+== ri_sable
+[] Le concours de châteaux de sable. Il y a un jury. Le jury est assis sur un seau.
+[Chaos] Je vais faire le PLUS GRAND.
+[] Il a fait le plus grand. Il a mis deux heures. Il y avait des tours, des ponts, et neuf petites fenêtres avec neuf petites lumières. Et il ne l'a pas cassé. Il a dit : « Celui-là, je le laisse. »
+== ri_chateau
+[] Le château de Chaos. Quelqu'un y a planté un pion blanc, tout en haut de la plus haute tour. Et une étoile en papier.
+== ri_rochers
+[] Les Rochers. D'habitude, on n'y va qu'à marée basse. Ça tombe bien.
+== ri_ripv_fini
+[] Le gros crabe est assis sur son rocher. Il porte une couronne d'algues. Il a gagné.
+== ri_ripv_ok
+[] Un crabe énorme barre le passage. Il lève une pince. Puis l'autre. Il voudrait bien que quelqu'un ait peur de lui.
+[Chaos] Oh non. Au secours. Quelle horreur. Aaah.
+[] Il s'est laissé tomber dans le sable, les bras en croix. Le crabe lui est monté dessus. Il a fait trois tours, il a salué, et il est parti se coucher.
+[Karia] Très convaincant.
+[Chaos] Je suis un ACTEUR, maintenant.
+== ri_mares
+[] Les mares. Il reste un peu d'eau dans les creux. Un peu de mer, oubliée là. Tout le monde s'est mis à chuchoter, comme dans une chambre d'enfant.
+== ri_risrc_fini
+[] La mare est claire. Une étoile de mer y fait la sieste.
+== ri_risrc_ok
+[] La plus grande des mares devient blanche, par le bord. Une petite étoile de mer s'est réfugiée au milieu.
+[Élina] Toi, je te tiens.
+[] Le vert et le blanc se sont regardés. Le blanc a reculé. Il ne reste qu'une mare, mais elle est sauvée tout entière. Élina a laissé l'étoile de mer s'accrocher à son doigt.
+[Élina] Je peux encore. Il y a des choses que je peux encore.
+== ri_oursin
+[] Un oursin. « Regarder. Ne pas caresser. » Léo a une épine dans le doigt. Il jure que c'était pour vérifier.
+== ri_grotte
+[] La Grotte aux coquillages. Il y en a jusqu'au plafond. Au fond, quelque chose de gros se retourne. On entend des centaines de petites portes claquer.
+== ri_bernard_vaincu
+[] Le grand Bernard n'avait plus de coquille. Le Vide la lui avait prise. Il en essayait d'autres, toutes les autres, et aucune n'allait.
+[] Elior a retiré son manteau. Il l'a plié, il l'a cousu en trois points, et il l'a posé à côté de lui. Le crabe est entré dedans à reculons. Il a soupiré.
+[Elior] Il me fallait une raison d'en faire un autre.
+[] On a choisi les coquillages. On en a pris un pour chacun. Un pour Soren, très pointu. Un pour Noam, tout noir, avec du violet dedans quand on le penche.
+[] (Vous obtenez les Neuf coquillages.)
+== ri_nacre
+[] Un coquillage grand comme une assiette. On y colle son oreille. On entend la mer. Elle a l'air loin, et un peu perdue.
+== ri_chantier
+[] Le chantier naval. Des bateaux sur des cales, le ventre à l'air. Ils ont l'air gênés.
+== ri_bordage
+[Charpentier Bordage] Celui-là, je l'ai fini le jour où elle est partie. Il n'a jamais touché l'eau. Il n'a même pas de nom. On ne nomme pas un bateau à sec, ça porte malheur.
+[Léo] Moi, je lui en donne un. J'ai pas peur du malheur. Il nous connaît déjà.
+[] Il a pris le pinceau. Il a écrit, de travers, à la peinture violette : « LA CHAUSSETTE ».
+[Charpentier Bordage] …C'est un très beau nom de bateau.
+== ri_barque
+[] « LA CHAUSSETTE ». La peinture est encore fraîche. Quelqu'un a ajouté une étoile.
+== ri_voilerie
+[] La voilerie. Des mètres et des mètres de toile, et une grande femme qui coud avec des aiguilles longues comme la main.
+== ri_drisse
+[Voilière Drisse] Votre ami m'a demandé s'il pouvait m'aider. Il a cousu toute la nuit. Il ne parle pas beaucoup. Il coud comme on parle.
+== ri_voile
+[] Une voile. Elior y a cousu des morceaux de tous les costumes : le roi, le conseiller, le garde. Et un carré d'uniforme, avec un bouton de l'école.
+== ri_rieg_fini
+[] La barrière d'Elior est restée dans l'escalier, comme une rampe de plus.
+== ri_phare_bas
+[] Le phare. Rouge et blanc, comme il faut. Une pancarte dit : « 312 marches. Bon courage. »
+== ri_fanal
+[Gardien Fanal] J'allume tous les soirs. On m'a dit : « Pour qui ? Il n'y a plus de bateaux. » J'ai répondu : « Justement. »
+== ri_rieg_ok
+[] L'escalier s'est effondré entre le premier et le deuxième palier. On voit le ciel à travers.
+[Elior] Je vous fais des marches. Montez. Ne vous arrêtez pas.
+[Kaël] Combien de temps ça tient ?
+[Elior] Tant que quelqu'un monte.
+== ri_phare_escalier
+[] Deux cents marches. Deux cent une. Kaël compte pour deux. Il s'arrête à vingt marches du haut. Il attend un peu. Puis il monte les vingt dernières, une par une, très lentement, comme on déplie une lettre.
+== ri_graffiti
+[] Sur le mur, des noms et des dates. « Reviens-moi. » « Je suis revenu. » Les deux écritures sont l'une sous l'autre.
+== ri_phare_haut
+[] Tout en haut. Le vent, la lampe, et le monde entier. Là-bas, à l'horizon, il y a un trou dans le ciel, un trou dans le sable, et le même blanc des deux côtés.
+[Kaël] C'est là qu'elle est. Toute la mer.
+[Karia] Il reste combien de jours de marche ?
+[Kaël] Deux.
+[Élina] Et lui, il en a combien ?
+[] Personne n'a répondu. C'est Chaos qui a tourné le dos au paysage.
+[Chaos] Alors on y va. Et on la lui RAMÈNE.
+== ri_lampe
+[] La grande lampe. Léo a soufflé dessus et l'a frottée avec sa manche. Elle éclaire un peu plus loin, maintenant. Peut-être.
+
+# =====================================================================================================================
+# III. NOTRE LÉO
+# =====================================================================================================================
+== ri_gare
+[] La gare de Port-du-Bout. Un seul quai. Un seul banc. Le train du soir est au bout de la voie, tout petit, avec sa fumée.
+[Chef de gare Quai] Terminus ! Tout le monde descend ! …Il n'y a qu'un voyageur. Mais je le dis quand même.
+== ri_gare_2
+[] Il est descendu avec un sac, un grand livre sous le bras, et son sourire. Il a regardé Karia. Il a regardé Chaos. Il sent les choses avant qu'on les dise. Il l'a toujours fait.
+[] Le sourire est resté en place. Pas les mains.
+[Léo (frère)] Vous avez une mine affreuse. Tous.
+[Karia] Léo.
+[Léo (frère)] Je sais. J'ai su dans le train. J'ai senti la dune de très loin. Ne me le dis pas ici, sur un quai. Je tiens encore à peu près debout.
+[] Karia l'a pris contre lui. Chaos a pris les deux. Le chef de gare a trouvé quelque chose de très intéressant à regarder de l'autre côté.
+== ri_horloge
+[] L'horloge de la gare. Elle avance de deux minutes. « Pour que les gens aient le temps de se dire au revoir », dit la plaque.
+== ri_quai_c
+[Chef de gare Quai] Je garde toujours le dernier train un peu plus longtemps. Ce n'est pas dans le règlement. Je n'ai pas demandé.
+== ri_chemin_gare
+[] Le chemin de la dune, au crépuscule. Personne ne parle. De temps en temps, Léo, le frère, s'arrête, et il regarde la fenêtre éclairée, tout en haut.
+[Léo (frère)] Il est content. C'est ça, le pire. Je le sens d'ici. Il est vraiment content.
+== ri_murette
+[] Un petit mur de pierres sèches. Quelqu'un y a gravé une vague. C'est sûrement un enfant. Elle sourit.
+== ri_soiree
+[] Le salon. On a mis les douze chaises. On a fait des crêpes. Beaucoup trop.
+[Léo (frère)] J'ai apporté les bols. Les neuf. Je n'arrivais pas à choisir.
+== ri_quatre_cine
+[] Ils étaient quatre, au bout de la table. Karia, Angel, Chaos, Léo. On les entendait rire depuis la plage.
+[Chaos] Et là, il m'a dit : « Un grand frère ne monte pas sur les toits. » Et il est TOMBÉ du toit !
+[Angel] J'étais monté te CHERCHER !
+[Karia] J'ai payé les tuiles.
+[Léo (frère)] C'est moi qui les avais retirées.
+[] Un silence.
+[Karia] …Pardon ?
+[] Angel a tellement ri qu'il a dû poser sa tête sur l'épaule de Léo. Il ne l'a pas relevée tout de suite. Léo n'a plus bougé du tout, pour que ça dure.
+== ri_s_bols
+[] Neuf bols. Deux sont restés vides, au milieu de la table. On leur a quand même mis une crêpe.
+== ri_s_leo
+[Léo] Il rit comme Angel. C'est bizarre. On a le même prénom, et il a le même rire que lui. On dirait un puzzle.
+== ri_nuit_f
+[] La nuit. Tout le monde dort, ou fait semblant. Dans la chambre, il y a encore de la lumière.
+== ri_refus
+[Léo (frère)] Je l'ai apporté.
+[] Le grand livre est posé sur le lit. Il est très vieux, et il est fermé avec une ficelle. Elior est debout près de la porte. Il ne l'a pas quitté des yeux depuis la gare.
+[Léo (frère)] Trois phrases. Ça a marché une fois.
+[Elior] Dis-les-moi.
+[Angel] Non.
+[Elior] Angel.
+[Angel] Non. Ces sorts prennent toujours quelque chose, et ils ne disent pas quoi avant. La dernière fois, c'était ton œil. Tu m'as rendu la vie, et je te vois avec, tous les jours. Je sais exactement ce qu'elle a coûté.
+[Elior] Je le referais.
+[Angel] Je sais. C'est pour ça que c'est non.
+[] Il a posé la main à plat sur le livre. Sans forcer.
+[Angel] J'ai eu une vie de plus. Une entière. J'ai fait quatorze tours de grande roue. J'ai joué un roi. Je ne veux pas qu'on paie pour la suivante. Ni toi. Ni eux. Personne.
+[] Personne n'a parlé pendant longtemps.
+[Léo (frère)] …Je déteste quand tu as raison. C'est rare, et c'est toujours au mauvais moment.
+[] Il a repris le livre. Il l'a mis dans le poêle, en bas. On l'a regardé brûler jusqu'à la dernière page.
+== ri_n_poele
+[] Le poêle. Dans les cendres, il reste un bout de ficelle.
+== ri_depart
+[] À l'aube, ils sont partis. Six, avec des sacs, des cordes, et des tartines. Léo, le frère, reste à la maison.
+[Léo (frère)] Je veille sur lui. Je lui lirai le journal. J'inventerai les bonnes nouvelles.
+[Angel] Vous n'êtes pas obligés, vous savez.
+[Kaël] On sait.
+[Angel] Et vous n'avez pas mon fil. J'en ai tout juste assez pour un bouton.
+[Karia] Nous ferons sans.
+[] Il les a regardés, l'un après l'autre. Il avait l'air fier. Il avait l'air de quelqu'un qui lâche une bicyclette, et qui la voit continuer toute seule.
+[Angel] Alors allez me chercher la mer.
+
+# =====================================================================================================================
+# IV. LE FOND DE LA MER
+# =====================================================================================================================
+== ri_estran
+[] L'estran. On marche là où personne n'a jamais marché. Le sable est dur, avec des vagues dessinées dessus. Des vagues qui ne bougent plus.
+[] Derrière, on tire LA CHAUSSETTE sur des rondins. Tout le monde a dit que ça ne servait à rien, un bateau, là où il n'y a pas d'eau. Léo a répondu : « Pas ENCORE. »
+== ri_couteau
+[] Des petits trous, dans le sable. Quelqu'un respire, en dessous. Il attend, lui aussi.
+== ri_vasiere
+[] La Vasière. On s'enfonce jusqu'aux chevilles. Chaos a perdu une chaussure. Il a dit au revoir à la chaussure.
+== ri_ancre_1
+[] Une ancre, plantée toute droite. « Je tiens bon », dit une plaque de cuivre. C'était le nom du bateau.
+== ri_maree_1
+[] La première cloche. Elle est accrochée à un poteau, au milieu du sable. Quand on la sonne, l'eau qui reste au fond des creux se souvient de l'heure.
+[Kaël] Basse mer, mi-marée, pleine mer. Elle ne remonte pas. Mais elle répond.
+[] (Touche une cloche, depuis une île : la marée change. À basse mer, on marche sur les passes de sable. À mi-marée, sur les barques. À pleine mer, sur les pontons.)
+== ri_maree_ok_1
+[] De l'autre côté, la cloche sonne encore, toute seule. Très loin, quelque chose lui a répondu.
+== ri_epaves
+[] Les Épaves. Vingt bateaux, couchés les uns contre les autres. On dirait un dortoir.
+== ri_figure
+[] Une figure de proue. Une dame de bois, très droite. Elle regarde toujours devant elle. Il lui manque le nez. Ça ne la gêne pas.
+== ri_filets
+[] Des filets de pêche pendent entre deux coques. Ils se balancent. Il n'y a pas de vent.
+== ri_flotteur
+[] Un flotteur de verre. Dedans, il y a une minuscule bulle d'air. Elle a l'âge du flotteur.
+== ri_algues
+[] La Forêt d'algues. Sans l'eau, elles sont toutes tombées. On marche sur des kilomètres de cheveux verts.
+[Élina] Elles ne sont pas mortes. Elles sont couchées. Ce n'est pas pareil.
+[] Elle a répété ça plusieurs fois, dans la journée.
+== ri_hippo
+[] Un hippocampe, dans un tout petit trou d'eau. Il se tient à un brin d'herbe. Il se tient très bien.
+== ri_maree_2
+[] Trois cloches. Elles ne sont pas d'accord entre elles. Karia a proposé une médiation.
+== ri_maree_ok_2
+[Karia] La partie adverse a cédé.
+[Léo] C'était une CLOCHE.
+[Karia] Elle s'est montrée très raisonnable.
+== ri_ancres
+[] Le Cimetière des ancres. Il y en a des centaines. Chacune a été jetée un jour par quelqu'un qui voulait rester un peu.
+== ri_chaine
+[] Une chaîne. Chaque maillon est gros comme un tonneau. Chaos a essayé d'en soulever un. Il a dit qu'il n'en avait pas vraiment envie.
+== ri_epave_vaincue
+[] L'épave se recouche sur le flanc. Dans la cale, il y avait un piano. Il est plein de sable. Kaël a appuyé sur une touche. C'était un la.
+[Elior] Un bout de l'ancien trou. Pas le vrai.
+[] Il l'a recousu avec du fil à voile. Ça a tenu. Il a regardé sa main, un peu surpris.
+[Elior] On n'a pas eu besoin du sien.
+== ri_epave_avant
+[] Une épave se redresse. Elle marche sur ses rames. Elle a deux hublots allumés, et une figure de proue qui claque des dents.
+== ri_bivouac
+[] La nuit, au fond de la mer. On a couché LA CHAUSSETTE sur le côté, et on s'est mis dessous. Le feu est tout petit. Il y a tellement d'étoiles qu'on dirait que l'eau est restée là-haut.
+[Chaos] Et si on y arrive pas ?
+[] D'habitude, c'est Angel qui répond à cette question. Tout le monde a attendu un peu, par réflexe.
+[Léo] Alors on recommence.
+[Karia] …C'est exactement ce qu'il aurait dit.
+[Léo] Ben oui. C'est lui qui me l'a appris.
+[] Élina a compté les couvertures. Il y en avait une de trop. Elle l'a mise sur les épaules d'Elior, qui montait la garde, et qui regardait dans l'autre direction. Vers la fenêtre.
+== ri_biv_feu
+[] Un feu de bois flotté. Les flammes sont vertes et bleues, à cause du sel.
+== ri_ville
+[] La Ville basse. Des rues, des toits, une fontaine. Il paraît que la mer l'a recouverte, il y a mille ans. Il y a encore des pots de fleurs aux fenêtres. En corail.
+== ri_fontaine
+[] Une fontaine, au fond de la mer. Il faut vraiment avoir confiance en l'eau pour construire ça.
+== ri_clocher
+[] Le clocher. Les pêcheurs disent qu'on l'entend sonner, certains soirs. Léo a tiré sur la corde. Rien. Il a tiré plus fort.
+== ri_ricl_fini
+[] La cloche se balance encore un peu. On sent l'air trembler jusque dans ses dents.
+== ri_corde
+[] DONG. Une seule fois. C'était si grave que tout le sable a frissonné. Là-bas, à l'horizon, le blanc a eu comme un hoquet.
+[Kaël] Elle a entendu. La mer. Elle sait qu'on arrive.
+== ri_bouteilles
+[] La Fosse aux bouteilles. C'est là que coulent les messages. Tous ceux que personne n'a trouvés.
+== ri_message
+[] « À celui qui lira : il fait beau, aujourd'hui, et j'ai pensé à toi. » Il n'y a pas de nom. Élina l'a remis dans la bouteille. Puis elle l'a ressorti, et elle l'a gardé.
+== ri_maree_3
+[] La marée monte plus vite, ici. On la voit courir dans les creux. Le blanc n'est plus très loin, et elle en a peur.
+== ri_maree_ok_3
+[] Léo s'est arrêté pour regarder derrière lui. Il y avait sept traces de pas, dans le sable mouillé. Il a compté encore. Il n'a rien dit. Il souriait un peu.
+== ri_corail
+[] Le Jardin de corail. Il est rouge, il est rose, il est violet. Et par endroits, il est blanc, comme un dessin qu'on n'a pas fini de colorier.
+== ri_polype
+[] Un minuscule poisson orange garde l'entrée de sa maison. Il leur a fait les gros yeux. Tout le monde a contourné sa maison.
+== ri_baleine
+[] La Baleine. Il n'en reste que les côtes, hautes comme une cathédrale. On marche dedans. Personne n'a envie de parler fort.
+[Chaos] Elle est morte où, tu crois ? Toute seule ?
+[Karia] Non. Regarde. Il y en a une petite, là, juste à côté. Elle est restée.
+[] Chaos a hoché la tête. Il a remonté sa ceinture. Il a marché plus vite.
+== ri_cotes
+[] Une côte de baleine. Quelqu'un y a accroché une lampe. Elle est éteinte. Léo l'a rallumée en passant.
+== ri_plaine
+[] La grande Plaine. Il n'y a plus rien. Pas un coquillage, pas une pierre. Le sable devient pâle. On ne voit plus la maison, derrière.
+[Kaël] Page de gauche. « Deuxième jour. Tout le monde est là. »
+[] Il a refermé le carnet. Il l'a rouvert. Il a ajouté : « Tout le monde. »
+== ri_poteau
+[] Un poteau. « Vous êtes ici. » La flèche montre le sol.
+== ri_fosse_m
+[] La Fosse. Une falaise, sous la mer. En bas, il y a un bruit. Un bruit énorme, très doux, qu'on sent dans la poitrine.
+[Élina] C'est elle.
+== ri_echo
+[] On a lancé un caillou. On a attendu. On attend encore.
+== ri_maree_4
+[] La dernière cloche. Elle est toute blanche, d'un côté. Quand on la touche, elle ne sonne plus que la moitié d'une note.
+== ri_maree_ok_4
+[Léo] On y est presque. On y est PRESQUE, tu m'entends ?
+[] Il ne parlait à personne d'entre eux.
+== ri_seuil
+[] Le Seuil. Le sable s'arrête, et le blanc commence. Derrière le blanc, il y a toute la mer du monde, debout, comme un mur. Elle pousse. Elle voudrait sortir. Elle ne trouve pas la porte.
+== ri_mur
+[] Un mur d'eau, derrière une vitre de rien. Un poisson passe. Il les regarde. Il a l'air de demander l'heure.
+== ri_horizon
+[] Le bord de l'horizon. Le trou est là. C'est le dernier. Il est plus vieux que les autres, et il a tout gardé.
+[] Une vague en sort. Elle est blanche. Elle a un masque de fête, un phare, un rideau rouge, des plumes. Elle monte, elle monte encore, et elle ne retombe pas.
+[Kaël] Tous ensemble.
+[Élina] On est six.
+[Kaël] J'ai dit : tous ensemble.
+== ri_vague_vaincue
+[] La vague s'arrête. Elle tremble. Les masques, les plumes, les rideaux coulent le long d'elle, comme de la peinture. Il ne reste que le trou.
+[] Personne n'a bougé. D'habitude, c'est là qu'Angel s'avance, qu'il retrousse ses manches, et qu'il dit : « Attendez, attendez, je m'en occupe. »
+[] Le silence a duré une seconde de trop.
+[Chaos] Et maintenant ?
+[] Elior a sorti une aiguille. Une aiguille à voile, longue comme la main.
+[Elior] Maintenant, on fait comme il nous a montré.
+[Kaël] On n'a pas son fil.
+[Élina] On a les nôtres.
+== ri_fermer_cine
+[] Kaël a donné un fil bleu. Léo, un fil de feu, tout petit, bien tenu. Élina, un fil vert. Karia a ouvert la main, et le sien était rouge comme une goutte. Celui de Chaos changeait de couleur tout le temps. Il s'est excusé.
+[] Elior les a tressés. Il a cousu. Personne n'avait jamais fait ça sans Angel. Ils tiraient tous, les pieds dans le sable, et ils avaient tous la même grimace.
+[] Il manquait un bout. À peine un ongle. Le trou se défendait.
+[] Léo a retiré sa chaussette. L'une des deux. Il a tiré sur un fil violet.
+[Léo] Tiens. Il est solide. C'est du bon.
+[] Un dernier point.
+[] Clic.
+[Kaël] …Cinq sur cinq.
+== ri_fermer_2
+[] Il n'y avait plus de trou. Ni là, ni nulle part. Et derrière, toute la mer du monde a trouvé la porte.
+[Karia] Je suggère de courir.
+[Léo] LA CHAUSSETTE ! LE BATEAU ! ON L'A TRAÎNÉ POUR QUOI, SINON ?!
+
+# =====================================================================================================================
+# V. LA MER
+# =====================================================================================================================
+== ri_barque_m
+[] Ils ont navigué deux jours en une nuit, sur le dos de la plus grande marée du monde. Les cloches sonnaient en dessous d'eux. Le clocher aussi. DONG. Les algues se relevaient.
+[] Au matin, il y a eu un phare. Rouge et blanc, comme il faut. Il était allumé.
+[Élina] Il est plus de six heures. Il devrait être éteint.
+[Karia] Il nous attendait.
+== ri_mat
+[] Le mât de LA CHAUSSETTE. La voile est gonflée. Le roi, le garde et le conseiller ont l'air de danser.
+== ri_plage
+[] La plage. Tout le village est dans l'eau. Tout habillé. Le monsieur en maillot rayé était le premier. Il pleure, et il nage, et il ne s'arrête pas.
+[] Chaos n'a pas attendu que la barque touche le sable. Il a sauté. Il a couru jusqu'à la maison. Il est redescendu avec Angel dans les bras, et Léo, le frère, qui portait la chaise.
+[] Ils l'ont posé là, sur le sable sec. Il avait les yeux fermés. Il l'avait demandé.
+[Angel] Je l'entends.
+[Léo] À trois. D'accord ? On regarde TOUS à trois.
+[] Ils ont pris la chaise. Et ils l'ont tournée.
+[Léo] Un…
+[Angel] Deux.
+== ri_mer_cine
+[] Elle était là.
+[] Elle était bleue, et verte, et blanche au bord. Elle allait jusqu'au bout. Elle respirait.
+[] Il n'a rien dit. Lui qui dit toujours quelque chose. Il a ouvert la bouche, et il l'a refermée. Il a regardé. Il a regardé longtemps.
+[] Une vague est venue jusqu'à ses pieds. Elle les a touchés, et elle est repartie, un peu intimidée.
+[Angel] …Elle est froide !
+[] Et il a éclaté de rire.
+== ri_p_angel
+[] Il s'est endormi face à la mer, le menton sur la poitrine. Il ronfle, un tout petit peu. Personne ne le lui dira.
+== ri_p_palourde
+[Pêcheuse Palourde] Une marée qui descend, ça remonte. Je l'avais DIT ! Je l'avais dit à tout le monde !
+== ri_p_rayure
+[Baigneur Rayure] LE PREMIER ! J'ÉTAIS LE PREMIER ! ELLE EST GLACÉE ! ELLE EST MERVEILLEUSE !
+== ri_p_bernique
+[Petite Bernique] Je sais nager POUR DE VRAI ! C'est comme sur le banc, mais ça bouge !
+== ri_soir_mer
+[] Le même soir. Le soleil est très bas. Les ombres sont si longues qu'elles arrivent dans l'eau avant les gens.
+[] Léo a attendu que les autres soient rentrés. Il s'est assis au bord. Il a remis ses deux chaussettes, une à chaque pied, et il les a posées dans la mer.
+== ri_ombres_cine
+[Léo] Voilà. Tu vois ? C'est comme le ciel. Mais ça mouille.
+[] À côté de son ombre, il y en avait une autre. Elle était un peu plus longue. Elle a tendu la main. Elle a touché l'eau.
+[] Elle l'a retirée très vite. Puis elle l'a remise.
+[Léo] Ça fait bizarre, hein ? Au début, c'est froid. Après, on s'habitue. Après, on veut plus sortir.
+[] Ils sont restés jusqu'à ce que le soleil soit tout à fait parti. À la fin, il n'y avait plus d'ombre du tout. Il y avait seulement la mer, et elle était un petit peu plus foncée à cet endroit-là.
+[Léo] …À demain ?
+[] Une toute petite vague est venue lui mouiller les genoux.
+== ri_promenade
+[] Il y a eu cinq jours. Cinq vrais jours, l'un après l'autre, avec un matin et un soir. Personne n'a fait de liste.
+[] On poussait la chaise le long de la promenade. Angel disait bonjour à tout le monde. Au troisième jour, il connaissait les prénoms de tous les chiens.
+== ri_pr_banc
+[] Les bancs. Ils sont toujours tournés du même côté. Maintenant, on comprend pourquoi.
+== ri_pr_sorbet
+[Glacier Sorbet] Il a goûté les vingt-quatre parfums. En cinq jours. Il a dit que le meilleur, c'était « Orage ». J'ai rebaptisé la boutique.
+== ri_pr_coquille
+[Capitaine Coquille] J'ai replié ma longue-vue. On voit bien mieux sans. L'horizon n'a plus mal nulle part.
+== ri_terrasse
+[] Le quatrième jour. La terrasse, l'après-midi. Angel et Kaël. Entre eux, il y a un échiquier.
+[Angel] J'ai lu ton carnet. Tu l'avais laissé ouvert.
+[Kaël] Il était dans mon sac.
+[Angel] Ton sac était ouvert. Dans ta chambre. Bref. La page de droite, celle des choses que tu ne comprends pas. Elle est vide, depuis la forêt.
+[Kaël] …Je ne comprends plus RIEN. Ça ne tenait pas sur une page.
+[] Angel a ri tout bas. Puis il a sorti de sa poche la vieille feuille, pliée en huit, avec la tache de confiture.
+[Angel] Tiens. Il reste de la place, derrière. C'est à toi d'écrire la suite. Mets-y des endroits. N'importe lesquels. Mais vas-y. Ne fais pas comme moi, n'attends pas d'être pressé.
+[Kaël] Et si je me trompe ?
+[Angel] Alors tu auras vu un endroit de plus.
+[] Kaël a pris la feuille. Il a voulu dire quelque chose d'intelligent. Il a dit : « Merci, monsieur. » Et c'était la bonne réponse.
+== ri_t_echecs
+[] L'échiquier. Angel joue très mal. Il a donné des prénoms à ses pions, et il refuse de les perdre.
+== ri_jardin
+[] Le jardin, derrière la maison. Du thym, du vent, des draps qui sèchent. Élina arrache des mauvaises herbes. Elle arrache aussi les bonnes.
+[Angel] Elles t'ont fait quelque chose ?
+[Élina] J'ai tout essayé.
+[Angel] Je sais.
+[Élina] J'ai tout essayé, et ça n'a servi à RIEN !
+[] Il l'a laissée finir. Il a tapoté la pierre, à côté de lui. Elle s'est assise.
+[Angel] Au théâtre, quand je me suis réveillé, j'ai eu peur. Vraiment très peur. Et la première chose que j'ai vue, c'est toi. Tu tenais ma main, et tu étais furieuse.
+[Élina] J'étais furieuse contre MOI.
+[Angel] Je n'ai plus eu peur, après. Pas une seule fois sans quelqu'un à côté. Tu n'as pas soigné le poison, Élina. Tu as soigné ça. Personne d'autre n'aurait su.
+[] Elle a pleuré longtemps, la tête sur ses genoux. Il lui a fait une tresse. Elle était de travers. Elle ne l'a pas défaite.
+== ri_j_draps
+[] Des draps blancs, au soleil. Le vent les gonfle. On dirait qu'il y a quelqu'un derrière, qui joue.
+== ri_cuisine
+[] La cuisine. Le cinquième jour, au goûter. Léo mange. Il fait très attention à ne pas faire de bruit. Ça lui demande un effort terrible.
+[Angel] Qu'est-ce que tu fais ?
+[Léo] …Je mâche doucement. Élina a dit que vous aviez besoin de calme.
+[Angel] Léo. Viens là. C'est un secret.
+[] Léo s'est approché, avec sa tartine.
+[Angel] Le calme, ça me fait peur. Quand c'est calme, on s'entend penser. Toi, tu fais un bruit formidable. On sait toujours où tu es. On sait que tout va bien. Alors, quand je serai là-haut, et que tu seras derrière la porte… Fais du bruit.
+[Léo] Beaucoup ?
+[Angel] Énormément.
+[] Léo a mordu dans sa tartine. On l'a entendu jusqu'au village. Il avait les yeux pleins de larmes, et il a mâché comme un champion.
+== ri_c_tartine
+[] Une assiette de tartines. Il en reste une. Il y a un petit mot : « Pas touche. C'est pour ce soir. Pour le BRUIT. L. »
+== ri_c_leo_f
+[Léo (frère)] Je fais du thé. Je n'arrête pas de faire du thé. Il y a quatorze théières. C'est ma façon de ne pas monter l'escalier toutes les cinq minutes.
+== ri_salon_soir
+[] Le soir du cinquième jour. On n'avait rien décidé. Mais personne n'est sorti, et tout le monde a gardé ses chaussures.
+[] Angel a demandé à monter. Il a dit bonne nuit à chacun. Il a dit chaque prénom. Il en a dit neuf.
+[Chaos] Je te porte.
+[Angel] Je peux marcher.
+[Chaos] Je sais. Monte.
+[] La troisième marche a craqué. Léo ne l'avait même pas touchée.
+== ri_so_poele
+[] Le poêle. Quelqu'un a mis une très grosse bûche. Une bûche pour toute la nuit.
+== ri_etage
+[] L'étage. Une lampe, un tapis, quatre portes. Celle du fond est entrouverte. Il y a un peu de lumière dessous, et on entend la mer.
+[Élina] Karia a dit : trois à la fois. Pour ne pas le fatiguer.
+[Kaël] Alors on attend là.
+[Léo (frère)] J'ai cédé ma place. Il me l'a demandé, dans ma tête. Il a dit : « Reste avec les petits. » …Je ne l'ai jamais trouvé aussi pénible.
+== ri_porte_choix
+[] Derrière la porte, on entend des voix, tout bas. On entend la mer.
+== ri_e_leo_f
+[Léo (frère)] Je le sens. Il n'a pas mal. Il n'a pas peur. Je vous le dirais, si… Je vous le dirais.
+== ri_e_elina
+[] Élina est assise contre le mur, juste à côté de la porte. Elle tient le flacon vide. Elle a gardé sa tresse.
+[Élina] Je suis là. S'il appelle. Je suis là.
+== ri_e_leo
+[] Léo a une assiette sur les genoux. Six tartines, bien grillées. Il en prend une. Il inspire un grand coup.
+[Léo] Bon. J'y vais. Énormément.
+== ri_porte
+[] La porte est ouverte de la largeur d'une main. Kaël s'est arrêté devant. Il n'est pas entré. Il a posé son front contre le bois, et il a écouté.
+
+# =====================================================================================================================
+# VI. LA CHAMBRE
+# =====================================================================================================================
+== ri_chambre_1
+[] La fenêtre est grande ouverte. La lune est sur la mer. Angel est assis dans le lit, contre une montagne d'oreillers.
+[] Chaos est derrière lui, le dos contre son dos, pour faire dossier. Karia est assis sur le bord. Il tient sa main. L'autre. Elior est sur la chaise, tout près. Il coud quelque chose.
+[Angel] Tu fais quoi ?
+[Elior] L'ourlet de ta manche. Il s'était défait.
+[Angel] Maintenant ?
+[Elior] Il était défait maintenant.
+[] On entend la mer. Une vague, puis une autre. Et derrière la porte, un bruit de tartine absolument formidable.
+[Karia] Je peux le faire taire.
+[Angel] Surtout pas.
+== ri_chambre_2
+[Karia] J'ai préparé quelque chose. Trois pages. Je les ai perdues. Je crois que je les ai perdues exprès.
+[Angel] Fais-moi la dernière phrase.
+[] Karia a ouvert la bouche. C'est le meilleur avocat du monde. Il n'a jamais perdu ses mots de sa vie.
+[Karia] …J'ai été très heureux d'être ton frère.
+[Angel] Objection.
+[Karia] Quoi ?
+[Angel] « J'ai été ». On ne parle pas au passé. Je suis là.
+[Karia] …Retenue. Je suis très heureux d'être ton frère.
+== ri_chambre_3
+[Elior] Tu m'avais promis la prochaine danse.
+[Angel] Je regarde. On voit mieux, d'ici.
+[] Elior a coupé le fil avec ses dents. Il a lissé la manche. Dessous, il y avait une petite vague bleue. Il a gardé la main posée dessus.
+[Chaos] Angel.
+[Angel] Mmh.
+[Chaos] Tu admires la vue ?
+[] Un temps. La mer. La tartine. La mer.
+[Angel] …Non. Je suis fatigué.
+[] Chaos a fermé les yeux. Très fort. C'était leur règle. Il l'avait inventée lui-même.
+[Chaos] Alors je te pose.
+[] Il l'a allongé, tout doucement, comme on pose quelque chose qu'on a porté très loin et qui n'a jamais été lourd. Il a remonté la couverture. Il est resté penché, le front contre le sien.
+== ri_chambre_4
+[Elior] Je ferme la porte ? Il y a du courant d'air.
+[Angel] Non.
+[] Il avait les yeux presque fermés. Il souriait. Pas à moitié.
+[Angel] Laissez la porte ouverte. J'aime bien les entendre.
+== ri_chambre_5
+[] Alors on l'a laissée ouverte.
+[] On a entendu Léo mâcher, de l'autre côté, de toutes ses forces. On a entendu Élina renifler. On a entendu Kaël tourner une page.
+[] On entendait la mer respirer. Et lui aussi.
+[] La mer. Lui. La mer. Lui.
+[] La mer.
+== ri_chambre_6
+[] La mer.
+
+# =====================================================================================================================
+# VII. LE MATIN
+# =====================================================================================================================
+== ri_aube
+[] Personne n'a dit l'heure. On l'a su sans qu'on nous le dise. Léo a arrêté de mâcher. Et ça a fait un silence comme il n'y en avait jamais eu.
+[] Chaos est sorti le premier. Il avait les bras un peu écartés. Il ne savait plus quoi en faire.
+[] Élina s'est levée, et elle s'est mise dedans.
+== ri_a_karia
+[] Karia a rangé les trois pages dans sa veste. Il les avait sur lui depuis le début. Il est descendu ouvrir les volets, un par un, bien à fond.
+== ri_a_elior
+[] Elior est resté dans la chambre jusqu'au matin. Quand il est sorti, il avait son aiguille piquée au revers de sa veste, et un bout de fil bleu dessus. Il a dit : « Il a fait froid, vers cinq heures. J'ai remonté la couverture. »
+== ri_a_porte
+[] La porte de la chambre. Elle est ouverte. Personne ne la fermera.
+== ri_ch_aube
+[] La chambre. La fenêtre est ouverte. Le rideau se gonfle, il retombe, il se gonfle. On dirait que la pièce respire encore un peu.
+[] Le lit est fait. Au pied, il y a un coquillage. Il y en avait neuf. Il a gardé le sien contre lui.
+== ri_ca_fenetre
+[] La fenêtre. La mer va jusqu'au bout. C'est la plus belle vue du monde. Il ne manque plus le monde.
+== ri_marches
+[] Dehors, le sable est mouillé. Cette nuit, la mer est montée. Elle a passé la quatrième marche. Elle a passé la cinquième, et la sixième.
+[Madame Galet] Jusqu'à la septième. Mon grand-père ne l'avait jamais vue faire ça. Mon arrière-grand-père non plus. Elle est montée jusqu'à la terrasse, elle a touché la porte. Et puis elle est repartie.
+== ri_greve_aube
+[] La grève. La chaise est toujours là, tournée vers l'horizon. Sur le siège, il y a une paire de lunettes, bien pliées.
+[] Kaël a sorti la feuille d'école de sa poche. Il ne l'avait pas dépliée depuis la terrasse. Il n'avait pas osé. Ils se sont tous penchés.
+== ri_aube_cine
+[] « Endroits à voir absolument, par ordre d'importance. »
+[] La cinquième ligne est rayée. Le trait est parfaitement droit. C'est un trait de couturier.
+[] À côté, il y a neuf bonshommes, au bord de l'eau. L'un a les pieds en dehors. L'un n'est qu'une ombre. Et celui du milieu est assis. Il a les deux bras en l'air.
+[] En dessous, d'une écriture bien ronde, il y a une dernière ligne. Il l'avait ajoutée le jour de la plage.
+[] « Vu. »
+== ri_chaise
+[] La chaise. Une vague vient jusqu'à ses pieds. Elle les touche, et elle repart.
+== ri_leo_aube
+[Léo] J'ai fait beaucoup de bruit. J'ai fait TRÈS beaucoup de bruit. Vous croyez qu'il a entendu ?
+[Léo (frère)] Chaque miette.
+== ri_sentier_fin
+[] Le sentier de planches. On remonte. On porte neuf sacs. Ils ne sont pas plus légers, au contraire.
+[] Chaos marche devant. Il fait très attention où il met les pieds. Il n'a personne sur le dos. Il fait attention quand même.
+== ri_sf_barriere
+[] La barrière. À côté des marques des grandes marées, il y a un nouveau trait, bien au-dessus des autres. Et une date.
+== ri_dune_fin
+[] En haut de la dune, ils se sont arrêtés. Ils ne se sont pas consultés. Ils se sont retournés tous ensemble.
+[Léo] À trois ?
+[] Personne n'a compté. Ils ont regardé.
+[] C'est Kaël qui a parlé, au bout d'un moment. Il avait la vieille feuille dans la main. Derrière, il y avait toute la place.
+[Kaël] On rentre à la maison ?
+[Karia] On rentre à la maison.
+== ri_porte_suivante
+[] Le chemin de la maison. Il est long. On est plusieurs.
+[] (L'épilogue arrivera dans une prochaine version.)
+== ri_coffre
+[] Une boîte de sardines à l'huile. Dessus, on a écrit : « Pleine mer. »
+
+== combat_debut_riv
+[] Le Vide a gardé la forme des vagues. En garde !

@@ -1,8 +1,12 @@
-# Musiques et bruitages (v0.65)
+# Musiques et bruitages (v0.66)
 
 DidiKaria a trouvé les musiques de la v0.45 « beaucoup trop 8 bits ». Elles ont toutes été réorchestrées. Les mélodies n'ont pas changé, et aucune ne vient d'ailleurs. **PROPOSITION**.
 
-## 67 musiques
+## 71 musiques
+- **Le Rivage** (v0.66) : un accordéon, des bancs, et tout le monde regarde du même côté.
+- **Les marées** (v0.66) : une cloche, au fond de la mer, et une autre qui répond.
+- **La pleine mer** (v0.66) : elle est revenue.
+- **La berceuse** (v0.66) : un piano, la fenêtre ouverte.
 - **La Forêt Blanche** (v0.65) : de la neige, et rien qui bouge.
 - **Dedans** (v0.65) : il n'y a pas de haut, il n'y a pas de bruit.
 - **Noam** (v0.65) : une clarinette, très bas, qui dit bonjour à tout le monde.

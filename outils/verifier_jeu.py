@@ -13,6 +13,7 @@ Usage : verifier_jeu.py [carte entree but [drapeau...]]
 """
 import collections
 import flamme
+import marees
 import ombres
 import roulis
 import glob
@@ -278,6 +279,11 @@ def jouer(depart, but, drapeaux=()):
         dn = next((m for m in L if m[0] == "danse"), None)
         if dn and p0 and nom31("danse_" + dn[1]) not in F:        # v0.62 : la rosace et les quatre dalles sont à portée
             if {"+", "1", "2", "3", "4"} <= {g[y][x] for x, y in ici} and 1 < int(dn[3]) <= int(dn[4]) <= 9: F.add(nom31("danse_" + dn[1])); lancer(dn[2])
+        ma = next((m for m in L if m[0] == "marees"), None)
+        if ma and p0 and nom31("marees_" + ma[1]) not in F:       # v0.66 : en sonnant les cloches, on arrive à la marque ; et jamais coincé
+            G_ = {(x, y): g[y][x] for y in range(len(g)) for x in range(len(g[y]))}
+            sol_ = marees.resoudre(G_, p0[0], int(ma[3]))
+            if sol_ and sol_[0] > 0 and not marees.coincable(G_, p0[0], int(ma[3])): F.add(nom31("marees_" + ma[1])); lancer(ma[2])
         ob = next((m for m in L if m[0] == "ombres"), None)
         if ob and p0 and nom31("ombres_" + ob[1]) not in F:       # v0.65 : en tournant les cadrans, on arrive à la marque ; et sans les tourner, non
             G_ = {(x, y): g[y][x] for y in range(len(g)) for x in range(len(g[y]))}
@@ -564,5 +570,7 @@ if __name__ == "__main__":
     print("  %-11s %d/%d cartes, %s%s%s ; %d drapeaux" % ("thc", len(tot) - len(manque), len(tot), "la pièce est finie" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else "", len(F)))
     tot = {x for x in CARTES if x.startswith("bla_")}; manque = sorted(tot - c); fin = "bl_fini" in F and "noam_mort" in F; ok = ok and fin and not manque and not COINCES
     print("  %-11s %d/%d cartes, %s%s%s" % ("bla", len(tot) - len(manque), len(tot), "l'autre lisière" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
+    tot = {x for x in CARTES if x.startswith("riv_")}; manque = sorted(tot - c); fin = "ri_fini" in F and "angel_mort" in F; ok = ok and fin and not manque and not COINCES
+    print("  %-11s %d/%d cartes, %s%s%s" % ("riv", len(tot) - len(manque), len(tot), "la mer est revenue" if fin else "INCOMPLET", " ; jamais atteintes : " + ", ".join(manque) if manque else "", " ; COINCÉ : %s" % sorted(COINCES) if COINCES else ""))
     print("TOUT EST BON" if ok else "À CORRIGER")
     sys.exit(not ok)

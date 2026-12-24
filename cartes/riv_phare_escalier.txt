@@ -1,0 +1,41 @@
+# Chapitre 6 — Trois cent douze marches : 10. Trois cent douze marches
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Trois cent douze marches ; 11 ; 19
+# sculptée (outils/sculpter.py) : octogone ; amphithéâtre, éboulis
+lieu: Le Rivage — Trois cent douze marches
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_phare_escalier_ev
+entree phare_bas 11 18 haut
+sortie 10 19 riv_phare_bas phare_escalier
+sortie 11 19 riv_phare_bas phare_escalier
+entree phare_haut 11 1 bas
+sortie 10 0 riv_phare_haut phare_escalier
+sortie 11 0 riv_phare_haut phare_escalier
+panneau 7 9 ri_graffiti
+rencontre 14 8 ri_filets
+coffre ri_c_phare 14 13 ri_coffre Sardines à l'huile
+teinte 100 97 95
+
+== grille
+##########mm##########
+##########mmmm########
+#######m#mmmmmm#######
+#####Ammrmmmmmrmm#####
+####mmmrmmmmmmmrmm####
+###mmrrmaaamaaamrrm###
+##lrmmmamaamaamammmm##
+#Ammmrmmmammmmmmmmmmm#
+#rmmmrmmmmmmmmmmmmmmm#
+#mmmmmmnmmmGmmmmmmmmm#
+#mmmmmmmmmmmmmmmmmmmm#
+#mmmmrmmmmmmmmmmmmmmm#
+#mmmrmmmmmAmmmmmmmmmm#
+##mmmrmrmmmmmmcmmmmm##
+###mmmmmmrmrmmmmmmm###
+####mmmmmmmmrrmmmm####
+#####mmmAmmmmmrmm#####
+#######m##mmmmm#######
+##########mm##########
+##########mm##########

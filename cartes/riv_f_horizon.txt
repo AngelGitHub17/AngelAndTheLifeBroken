@@ -1,0 +1,36 @@
+# Chapitre 6 — Le Bord de l'horizon : 45. Le Bord de l'horizon
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: Le Bord de l'horizon ; 15 ; 19
+# sculptée (outils/sculpter.py) : place ; lampions, jardin
+lieu: Le Rivage — Le Bord de l'horizon
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_horizon_ev
+entree f_seuil 15 18 haut
+sortie 14 19 riv_f_seuil f_horizon
+sortie 15 19 riv_f_seuil f_horizon
+si_pas ri_vague rencontre 14 8 ri_vague ri_apres_vague
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~,,,~~~,,l~~~~~l~~~~~~
+~~~~,r,,,,,,,A,,,,,,,v~,,.~~~~
+~~~~,,,,,,,,,,,,,,,,,,,,,,.~~~
+~~~~r,,.,,,,,v,,,l,,l,,l,f,~~~
+~~~~~~,,,f,,v,.,,,,,,,,,,,,,~~
+~~~~,vv,,,f,,,,,,,,,,,,,,,,,~~
+~~,v,,,v,v,,,,,,,l,,l,,l,,,,~~
+~~,.f,,f,,vf,,,,,,,.,,,,,,,,~~
+~~v,,,,,,,,vv,,,,,v,,,v,,,,v~~
+~~f,fa,,,a,,,v,,,,,:,,,,,,,f~~
+~~,faf,,,fa,,,,,,,,:..,,,,,,~~
+~~~,,,,,,,,,v,,,,,,:,,,v,,v,~~
+~~~,,v,A,S,,,,,,,,,:,,,,,,.v~~
+~~~,,,,,,,,,,,.f::::,,,,v,,,~~
+~~~faf,.,faf,,,::v,ff.,v,.~~~~
+~~~~fa,.,afa~~==~~.,,,,,,~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~

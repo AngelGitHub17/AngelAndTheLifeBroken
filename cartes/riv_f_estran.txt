@@ -1,0 +1,37 @@
+# Chapitre 6 — L'Estran : 27. L'Estran
+# PROPOSITION de Claude (détails à valider). Généré par outils/construire_riv.py.
+# piece: L'Estran ; 15 ; 17
+# sculptée (outils/sculpter.py) : etoile ; étoile, éboulis
+lieu: Le Rivage — L'Estran
+theme rivage
+# (teinte du constructeur)
+ambiance poussiere
+au_chargement ri_estran_ev
+entree depart 15 16 haut
+sortie 14 17 riv_depart f_estran
+sortie 15 17 riv_depart f_estran
+entree f_vasiere 15 1 bas
+sortie 14 0 riv_f_vasiere f_estran
+sortie 15 0 riv_f_vasiere f_estran
+panneau 18 9 ri_couteau
+teinte 99 98 100
+
+== grille
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~.,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~..:::.~~~~~~~~~~~~
+~~~~~~~~~~~~,,::,.~~~~~~~~~~~~
+~~~.,,,a,r~~,l::.,G,...l,,,,~~
+~~~,,,f.,,,r,,::,.,.,,,,,,,~~~
+~~~~~f,,,,rr,:::.,,,,,,,,~~~~~
+~~~~~~~~,,,,:::l.,r,l,~~~~~~~~
+~~~~~~~~,,,,::,,,,,,,,~~~~~~~~
+~~~~~~~~,S,,::r,,,r,,,~~~~~~~~
+~~~~~~~,,,,,:::::,,,,,,~~~~~~~
+~~~~~~~,,,,,a,A::r,rr,,~~~~~~~
+~~~~~~~,,,~~~,,::,r,,r,~~~~~~~
+~~~~~~~~~~~~~,,::,~~~~~~~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~,,~~~~~~~~~~~~~~
