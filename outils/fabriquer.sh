@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fabrique tout ce que l'on publie, depuis une copie neuve du dépôt, et le range dans sortie/ :
 #   AngelAndTheLifeBroken.nds, AngelAndTheLifeBroken.3dsx, et le .cia de NounoursStore.
-# Le .cia est le jeu complet si base-<version>.json est dans le dépôt, sinon une mise à jour (seulement ce qui a changé).
+# Le .cia est le jeu complet si « maj_natives » est à false dans paquet.json ou si base-<version>.json est dans le dépôt, sinon une mise à jour (seulement ce qui a changé).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DEVKITARM=devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
@@ -29,7 +29,11 @@ import glob, json, os, sys
 b = max((json.load(open(f)) for f in glob.glob("base-*.json")), key=lambda x: x["numero"]); m = [f for f in b["fichiers"] if not os.path.exists("3ds/romfs/" + f)]
 if m: sys.exit("Il manque %d fichier(s) du jeu : %s" % (len(m), ", ".join(m[:20])))
 P
+    # « maj_natives » à false dans paquet.json : toujours le jeu complet. Sur la vraie 3DS, une petite mise à jour s'installe mais la console lance encore l'ancien jeu.
+    if ! python3 -c 'import json,sys; sys.exit(not json.load(open("paquet.json")).get("maj_natives", True))'; then python3 outils/cia3ds.py base
+    else
     python3 outils/cia3ds.py maj; t=$(stat -c %s 3ds/$N-$V-maj.cia)
     [ $((t * 2)) -lt "$(du -sb 3ds/romfs | cut -f1)" ] || { echo "Cette mise à jour dépasse la moitié du jeu ($((t >> 20)) Mo) : il faut un nouveau jeu complet (python3 outils/cia3ds.py base, puis ajouter base-$V.json au dépôt)."; exit 1; }
+    fi
 fi
 mv 3ds/$N-$V*.cia sortie/; cp "$N.nds" "3ds/$N.3dsx" sortie/; ls -l sortie
