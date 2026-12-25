@@ -7,7 +7,7 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 ## Installer
 
-1. Copier `AngelAndTheLifeBroken-0.74.cia` n'importe où sur la carte SD.
+1. Copier `AngelAndTheLifeBroken-0.75.cia` n'importe où sur la carte SD.
 2. L'installer avec FBI : « SD », choisir le fichier, puis « Install and delete CIA ». Le jeu apparaît dans le menu HOME.
    Autre possibilité, sans rien installer : copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD et le
    lancer depuis le Homebrew Launcher. Les deux versions partagent la même sauvegarde.
@@ -53,12 +53,15 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
   coffres au couvercle bombé, barreaux, jarres. Des colonnes qui se touchent deviennent une balustrade. Murs plus arrondis, avec corniche.
 - **Bannière** : animation **retirée en v0.74**, elle faisait planter le menu HOME d'une vraie Old 3DS (l'émulateur ne montre pas ce menu).
   Ne pas publier de changement de bannière sans l'avoir essayé sur console.
-  La cause est corrigée dans `outils/banniere_animee.py` (méthode de Freezing Memory), pas encore utilisée dans le jeu : `bash outils/essai_banniere.sh`
+  La cause est corrigée dans `outils/banniere_animee.py` (méthode de Freezing Memory), essayée sur console le 25/12/2026 et utilisée depuis la v0.75. Avant tout changement : `bash outils/essai_banniere.sh`
   fabrique une mini-application pour l'essayer dans le vrai menu HOME. `outils/verifie_banniere.py` refuse le défaut de la v0.73.
   `outils/jingle3ds.py` en compose la musique :
   le début du thème d'Angel, en 3 secondes (la limite d'une bannière).
 
-## v0.73 : mises à jour natives, par NounoursStore
+## v0.73 : mises à jour par NounoursStore
+
+**Depuis la v0.75, on publie toujours le jeu complet** (`maj_natives` à `false`) : sur la vraie 3DS, une mise à jour native s'installe mais l'ancien jeu se lance encore.
+Ce qui suit décrit la méthode native, gardée pour plus tard.
 
 Le jeu ne cherche plus lui-même ses mises à jour (essai de la v0.72, retiré). C'est la boutique NounoursStore qui les trouve et les installe,
 avec le fonctionnement prévu par la 3DS : la mise à jour est un second titre (`0004000E0A7E1B00`), installé à côté du jeu, que la console lance à sa place.
