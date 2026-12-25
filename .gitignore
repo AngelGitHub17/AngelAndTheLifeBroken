@@ -19,3 +19,8 @@ nitrofs/cartes/
 nitrofs/cine/
 nitrofs/portraits.bin
 nitrofs/musique/
+
+# Fabriqué par outils/fabriquer.sh
+sortie/
+nitrofs/index.bin
+nitrofs/version.txt

@@ -1,0 +1,74 @@
+# Publie une nouvelle version toute seule : quand le numéro change dans source/jeu.h (branche main), le jeu est vérifié, fabriqué,
+# puis mis dans une release GitHub. NounoursStore la trouve ensuite d'elle-même. Mode d'emploi : conception/version_3ds.md
+name: Publier le jeu
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publier
+jobs:
+  regarder:
+    name: Y a-t-il une nouvelle version ?
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      neuve: ${{ steps.v.outputs.neuve }}
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          V=$(sed -n 's/.*"Version \([0-9.]*\)".*/\1/p' source/jeu.h)
+          [[ "$V" =~ ^[0-9]+\.[0-9]+(\.[0-9])?$ ]] || { echo "::error::Numéro de version illisible dans source/jeu.h"; exit 1; }
+          # la liste échoue si GitHub ne répond pas : on ne confond pas « panne » et « pas encore publiée »
+          gh release list --limit 200 --json tagName --jq '.[].tagName' > /tmp/publiees
+          if grep -qxF "v$V" /tmp/publiees; then N=non; echo "La version $V est déjà publiée." >> "$GITHUB_STEP_SUMMARY"
+          else N=oui; awk -v t="## $V" 'index($0,"## ")==1{d=($0==t||index($0,t" ")==1)} d' NOUVEAUTES.md | grep -q . || { echo "::error::Il manque « ## $V » dans NOUVEAUTES.md"; exit 1; }; fi
+          echo "neuve=$N" >> "$GITHUB_OUTPUT"; echo "version=$V" >> "$GITHUB_OUTPUT"
+  publier:
+    name: Fabriquer et publier
+    needs: regarder
+    if: needs.regarder.outputs.neuve == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    env:
+      V: ${{ needs.regarder.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Vérifier que le jeu se finit
+        run: python3 outils/verifier_jeu.py | tail -30 | tee /tmp/verif; tail -1 /tmp/verif | grep -qx "TOUT EST BON"
+      - name: Installer les outils
+        run: bash outils/atelier.sh
+      - name: Reprendre les musiques déjà jouées
+        uses: actions/cache@v4
+        with:
+          path: |
+            nitrofs/musique
+            source/gen/musiques.empreinte
+          key: musiques-${{ hashFiles('outils/musiques.py', 'outils/orchestre.py') }}
+          restore-keys: musiques-
+      - name: Fabriquer
+        run: bash outils/fabriquer.sh
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v t="## $V" 'index($0,"## ")==1{d=($0==t||index($0,t" ")==1); next} d' NOUVEAUTES.md > /tmp/notes.md
+          gh release create "v$V" sortie/* --target "$GITHUB_SHA" --title "Angel and The Life Broken $V" --notes-file /tmp/notes.md
+          { echo "Version $V publiée. NounoursStore la proposera dans les 15 minutes qui suivent une visite."; ls -lh sortie; } >> "$GITHUB_STEP_SUMMARY"

@@ -64,15 +64,24 @@ avec le fonctionnement prévu par la 3DS : la mise à jour est un second titre (
   le fichier de la mise à jour d'abord, sinon celui du jeu de base. Le code commun avec la DS n'a pas changé.
 - `UniqueId` reste `0xA7E1B` pour toute la vie du jeu.
 
-### Publier
+### Publier : c'est automatique
 
-| | Commande | Fichier à joindre à la release GitHub |
-|---|---|---|
-| Jeu complet | `python3 outils/cia3ds.py base` | `AngelAndTheLifeBroken-0.73.cia` (étiquette `v0.73`) |
-| Mise à jour | `python3 outils/cia3ds.py maj` | `AngelAndTheLifeBroken-0.74-maj.cia` (étiquette `v0.74`) |
+Le robot GitHub `.github/workflows/publier.yml` regarde la branche `main`. Quand la version de `source/jeu.h` n'a pas encore de release :
 
-Changer d'abord la version dans `source/jeu.h`. `base-0.73.json` doit rester dans le dépôt : c'est lui qui dit ce qui a changé.
-Une mise à jour repart toujours du dernier jeu complet, donc elle contient aussi les précédentes. Au-delà de la moitié du jeu, refaire un jeu complet.
+1. il vérifie que le jeu se finit (`outils/verifier_jeu.py`) ;
+2. il installe les outils (`outils/atelier.sh`, versions figées) et fabrique le jeu (`outils/fabriquer.sh`) ;
+3. il crée la release `vX.YY` avec le `.cia`, le `.3dsx` et le `.nds`. NounoursStore la trouve ensuite toute seule.
+
+Pour sortir une version, il suffit donc de changer dans `main` :
+- le numéro dans `source/jeu.h` ;
+- `NOUVEAUTES.md`, avec un titre `## X.YY` : ce texte devient celui de la release.
+
+Le `.cia` est une **mise à jour** (`-maj.cia`, seulement ce qui a changé). C'est un **jeu complet** si `base-X.YY.json` est dans le dépôt :
+`python3 outils/cia3ds.py base` crée ce fichier. À faire quand une mise à jour dépasse la moitié du jeu ; le robot s'arrête et le dit.
+Les fichiers `base-*.json` restent toujours dans le dépôt.
+
+Rien n'est publié si une étape échoue : GitHub envoie alors un e-mail. Pour relancer : *Actions > Publier le jeu > Run workflow*.
+Pour tout arrêter : *Actions > Publier le jeu > … > Disable workflow*.
 
 **PROPOSITION de Claude** : toute cette présentation est à valider.
 
