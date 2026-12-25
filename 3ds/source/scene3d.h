@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #define GRILLE 32
-#define HAUT_MUR 2.0f
+#define HAUT_MUR 1.55f
 typedef struct {
     float x, z, h;            // les pieds, en cases ; h : hauteur au-dessus du sol
     float l, t;               // largeur et taille, en cases

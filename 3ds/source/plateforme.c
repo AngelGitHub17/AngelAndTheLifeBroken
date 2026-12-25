@@ -15,8 +15,12 @@ u16 pixels_haut[256 * 192], pixels_bas[256 * 192];
 int fondu_haut, fondu_bas;
 static s16 sinus[1024];
 extern int vue_choisie;
+void soundMicOff(void);
+void son_fin(void);
 
-static void quitter(void) { rendu_fin(); romfsUnmount("nitro"); cfguExit(); gfxExit(); }
+// v0.71 : à la fermeture (menu HOME), on arrête d'abord ce qui tourne tout seul (son, micro), puis l'affichage.
+// Les fichiers du jeu restent branchés : exit() ferme ceux qui sont encore ouverts, et a besoin d'eux pour ça.
+static void quitter(void) { soundMicOff(); son_fin(); rendu_fin(); cfguExit(); gfxExit(); }
 
 void plateforme_init(void)
 {
@@ -37,6 +41,9 @@ short sinLerp(short a)
 
 void swiWaitForVBlank(void)
 {
+#ifdef ESSAI_QUITTER
+    static int essai; if (++essai > ESSAI_QUITTER) { quitter(); exit(0); }
+#endif
     if (!aptMainLoop()) { quitter(); exit(0); }
     rendu_image();
 }

@@ -59,6 +59,7 @@ void rendu_texture(int page, int x, int y, int l, int h, const u16 *px)
 }
 
 // --- les tuiles ---
+static float blanc_u, blanc_v;                     // un point blanc de la planche de tuiles, pour les faces unies
 static FILE *f_tuiles;
 static void tuile_charger(int place, const u16 *t)
 {
@@ -78,12 +79,17 @@ void rendu_banque(void)
         fseek(f_tuiles, scene_banque * 2048, SEEK_SET);
         for (int i = 0; i < n; i++) if (fread(t, 2048, 1, f_tuiles) == 1) tuile_charger(TUILES3D_COMMUNES + i, t);
     }
+    // une case de la planche ne sert jamais (le vide) : on y met du blanc, pour les faces unies
+    for (int i = 0; i < TUILES3D_COMMUNES; i++) if (tuiles3d[i].classe == V_RIEN) { memset(t, 0xFF, 2048); tuile_charger(i, t); blanc_u = (i % 16 * 32 + 16) / 512.0f; blanc_v = 1 - (i / 16 * 32 + 16) / 512.0f; break; }
     C3D_TexFlush(&t_tuiles);
 }
 
 // --- fabriquer le décor ---
 static Sommet *ou; static int reste;
-static void som(float x, float y, float z, float m, float u, float v, int c, int a) { *ou++ = (Sommet){ x, y, z, m, u, v, { c, c, c, a } }; }
+static int enc[3] = { 256, 256, 256 };              // la couleur en cours (256 : telle quelle)
+static void encre(const unsigned char *c, float f) { for (int i = 0; i < 3; i++) enc[i] = c ? (int)(c[i] * f * 256 / 255) : 256; }
+static inline u8 octet(int v) { return v > 255 ? 255 : v; }
+static void som(float x, float y, float z, float m, float u, float v, int c, int a) { *ou++ = (Sommet){ x, y, z, m, u, v, { octet(c * enc[0] >> 8), octet(c * enc[1] >> 8), octet(c * enc[2] >> 8), a } }; }
 static void quad(const float p[4][3], float m, float u0, float v0, float u1, float v1, const int c[4], int a)
 {   // les coins : haut gauche, haut droite, bas gauche, bas droite
     if (reste < 6) return;
@@ -102,25 +108,85 @@ static int lire_case(int x, int y)
 static int classe(int x, int y) { int g = lire_case(x, y); return g < 0 || g >= TUILES3D_NB ? V_RIEN : tuiles3d[g].classe; }
 static bool plein(int c) { return c == V_MUR || c == V_DESSUS; }
 static bool creux(int c) { return c == V_BAS || c == V_BORD || c == V_RIEN; }
-#define BAS_Y -0.42f
+#define BAS_Y -0.5f
 
+// v0.71 : toutes les faces du décor passent par ici : une image (g >= 0) ou une couleur unie (g < 0, voir encre())
+static void face(const float p[4][3], float m, int g, const int c[4])
+{
+    if (g < 0) { quad(p, m, blanc_u, blanc_v, blanc_u, blanc_v, c, 255); return; }
+    Uv t = uv(g); quad(p, m, t.u0, t.v0, t.u1, t.v1, c, 255);
+}
 static void sol(float x, float y, float z, int g, const int c[4])
 {
-    Uv t = uv(g); const float p[4][3] = { { x, y, z }, { x + 1, y, z }, { x, y, z + 1 }, { x + 1, y, z + 1 } };
-    quad(p, 0, t.u0, t.v0, t.u1, t.v1, c, 255);
+    const float p[4][3] = { { x, y, z }, { x + 1, y, z }, { x, y, z + 1 }, { x + 1, y, z + 1 } }; face(p, 0, g, c);
 }
 static void debout(float cx, float z, float l, float h, float y0, int g, int c, float m)
 {
-    Uv t = uv(g); const float p[4][3] = { { cx - l / 2, y0 + h, z }, { cx + l / 2, y0 + h, z }, { cx - l / 2, y0, z }, { cx + l / 2, y0, z } };
-    const int k[4] = { c, c, c, c }; quad(p, m, t.u0, t.v0, t.u1, t.v1, k, 255);
+    const float p[4][3] = { { cx - l / 2, y0 + h, z }, { cx + l / 2, y0 + h, z }, { cx - l / 2, y0, z }, { cx + l / 2, y0, z } };
+    const int k[4] = { c, c, c, c }; face(p, m, g, k);
 }
-static void cote(float x, float z0, float z1, float y0, float y1, int g, int c, float m)       // une face tournée vers la gauche ou la droite
+
+// Le contour d'une case, dans le sens des aiguilles d'une montre depuis le coin haut gauche. Un coin peut être arrondi.
+typedef struct { float x, z, nx, nz; bool cote; signed char bord; } Point;          // cote : le segment qui part de ce point donne sur le vide
+static const float NB[4][2] = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } };         // haut, droite, bas, gauche
+#define ARC 4
+static int contour(float x, float z, const bool ext[4], const float r[4], Point *P)
 {
-    Uv t = uv(g); const float p[4][3] = { { x, y1, z0 }, { x, y1, z1 }, { x, y0, z0 }, { x, y0, z1 } };
-    const int k[4] = { c, c, c * 3 / 4, c * 3 / 4 }; quad(p, m, t.u0, t.v0, t.u1, t.v1, k, 255);
+    int n = 0;
+    for (int k = 0; k < 4; k++) {                   // le coin k est entre le bord k-1 et le bord k
+        int av = (k + 3) % 4; float cx = x + (k == 1 || k == 2), cz = z + (k >= 2);
+        if (r[k] > 0) {
+            float ox = cx + (k == 1 || k == 2 ? -r[k] : r[k]), oz = cz + (k >= 2 ? -r[k] : r[k]);
+            for (int i = 0; i <= ARC; i++) { float a = 3.14159265f + (k + (float)i / ARC) * 1.57079633f, c = cosf(a), t = sinf(a); P[n++] = (Point){ ox + c * r[k], oz + t * r[k], c, t, i < ARC ? true : ext[k], i < ARC ? 4 : k }; }
+        } else { float nx = 0, nz = 0; if (ext[av]) { nx += NB[av][0]; nz += NB[av][1]; } if (ext[k]) { nx += NB[k][0]; nz += NB[k][1]; } P[n++] = (Point){ cx, cz, nx, nz, ext[k], k }; }
+    }
+    return n;
+}
+static float melange(const int c[4], float u, float v) { return (c[0] * (1 - u) + c[1] * u) * (1 - v) + (c[2] * (1 - u) + c[3] * u) * v; }
+static void couvercle(const Point *P, int n, float x, float z, float y, float b, float m, int g, const int c[4])     // la face du dessus, rentrée de b
+{
+    Uv t = g >= 0 ? uv(g) : (Uv){ blanc_u, blanc_v, blanc_u, blanc_v }; bool carre = n == 4;
+    if (carre) {
+        float p[4][3]; static const int O[4] = { 0, 1, 3, 2 };
+        for (int i = 0; i < 4; i++) { const Point *q = &P[O[i]]; p[i][0] = q->x - q->nx * b; p[i][1] = y; p[i][2] = q->z - q->nz * b; }
+        quad(p, m, t.u0, t.v0, t.u1, t.v1, c, 255); return;
+    }
+    for (int i = 0; i < n && reste >= 3; i++) {
+        const Point *q[2] = { &P[i], &P[(i + 1) % n] }; som(x + .5f, y, z + .5f, m, (t.u0 + t.u1) / 2, (t.v0 + t.v1) / 2, melange(c, .5f, .5f), 255);
+        for (int k = 0; k < 2; k++) { float px = q[k]->x - q[k]->nx * b, pz = q[k]->z - q[k]->nz * b, u = px - x, v = pz - z; som(px, y, pz, m, t.u0 + (t.u1 - t.u0) * u, t.v0 + (t.v1 - t.v0) * v, melange(c, u, v), 255); }
+        reste -= 3;
+    }
+}
+static int lumiere_cote(float nx, float nz) { return (int)(205 + nz * 45 + nx * 14); }        // la lumière vient de devant
+static void bande(const Point *a, const Point *b, float y0, float y1, float r0, float r1, float m, int g, int c0, int c1)   // une bande le long d'un segment : de y0 (rentré de r0) à y1 (rentré de r1)
+{
+    const float p[4][3] = { { a->x - a->nx * r1, y1, a->z - a->nz * r1 }, { b->x - b->nx * r1, y1, b->z - b->nz * r1 }, { a->x - a->nx * r0, y0, a->z - a->nz * r0 }, { b->x - b->nx * r0, y0, b->z - b->nz * r0 } };
+    int la = a->bord < 4 ? lumiere_cote(NB[a->bord][0], NB[a->bord][1]) : lumiere_cote(a->nx, a->nz), lb = a->bord < 4 ? la : lumiere_cote(b->nx, b->nz);
+    const int c[4] = { la * c1 >> 8, lb * c1 >> 8, la * c0 >> 8, lb * c0 >> 8 };
+    if (a->bord == 2 && g >= 0) { const float q[4][3] = { { p[1][0], p[1][1], p[1][2] }, { p[0][0], p[0][1], p[0][2] }, { p[3][0], p[3][1], p[3][2] }, { p[2][0], p[2][1], p[2][2] } }; face(q, m, g, c); return; }
+    face(p, m, g, c);
+}
+// Une boîte propre : l'image devant, des couleurs unies prises dans l'image pour le dessus et les côtés
+static void boite(float x0, float x1, float z0, float z1, float y0, float h, int g, bool cube, bool og, bool od)
+{
+    const Tuile3D *t = &tuiles3d[g]; const unsigned char *k = t->cadre; Uv u = uv(g); float px = (u.u1 - u.u0) / 31, py = (u.v1 - u.v0) / 31, a = .05f, y1 = y0 + h;
+    float u0 = u.u0 + px * k[0], u1 = u.u0 + px * (k[2] - 1), v0 = u.v0 + py * k[1], v1 = u.v0 + py * (k[3] - 1); static const int U[4] = { 255, 255, 255, 255 };
+    encre(NULL, 1); { const float p[4][3] = { { x0, y1 - a, z1 }, { x1, y1 - a, z1 }, { x0, y0, z1 }, { x1, y0, z1 } }; static const int F[4] = { 250, 250, 215, 215 }; quad(p, 0, u0, v0, u1, v1, F, 255); }
+    float gx = og ? x0 : x0 + a, dx = od ? x1 : x1 - a;
+    if (!cube) encre(t->dessus, 1.45f); { const float p[4][3] = { { gx, y1, z1 - a }, { dx, y1, z1 - a }, { x0, y1 - a, z1 }, { x1, y1 - a, z1 } }; if (cube) encre(t->dessus, 1.5f); face(p, 0, -1, U); }
+    if (cube) encre(NULL, 1); else encre(t->dessus, 1.12f);
+    { const float p[4][3] = { { gx, y1, z0 }, { dx, y1, z0 }, { gx, y1, z1 - a }, { dx, y1, z1 - a } }; if (cube) quad(p, 0, u0, v0, u1, v1, U, 255); else face(p, 0, -1, U); }
+    for (int d = 0; d < 2; d++) {
+        if (d ? od : og) continue;
+        float x = d ? x1 : x0, xi = d ? dx : gx; const float p[4][3] = { { x, y1 - a, z0 }, { x, y1 - a, z1 }, { x, y0, z0 }, { x, y0, z1 } }, q[4][3] = { { xi, y1, z0 }, { xi, y1, z1 - a }, { x, y1 - a, z0 }, { x, y1 - a, z1 } };
+        static const int C[4] = { 165, 185, 105, 125 };
+        if (cube) { encre(NULL, 1); quad(p, 0, u0, v0, u1, v1, C, 255); } else { encre(t->cote, 1); face(p, 0, -1, C); }
+        encre(t->dessus, 1.25f); face(q, 0, -1, U);
+    }
+    encre(NULL, 1);
 }
 // un mur qui aurait un passage derrière lui reste bas : sinon il le cacherait
-#define MUR_BAS 1.05f
+#define MUR_BAS 1.0f
 static float hauteur(int x, int y)
 {
     if (scene_theatre) return HAUT_MUR;
@@ -164,83 +230,134 @@ static int sol_voisin(int x, int y, int f)
     return mieux;
 }
 
+static float grain(float x, float z) { return 1 + .045f * sinf(x * 1.3f + z * .7f) + .04f * sinf(x * .45f - z * 1.15f); }      // le sol n'a pas partout la même lumière
+static void eau(float x, float z, int g) { static const int B[4] = { 255, 255, 255, 255 }; if (nb_eaux < 1100 && ou - carte_v < 65000) eaux[nb_eaux++] = ou - carte_v; sol(x, BAS_Y, z, g, B); }
+static int eau_voisine(int x, int y)
+{
+    static const int D[8][2] = { { 0, 1 }, { 1, 0 }, { -1, 0 }, { 0, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } };
+    for (int k = 0; k < 8; k++) { int c = classe(x + D[k][0], y + D[k][1]), g = lire_case(x + D[k][0], y + D[k][1]); if (c == V_BAS) return g; if (c == V_BORD && tuiles3d[g].sous >= 0) return tuiles3d[g].sous; }
+    return -1;
+}
+static int sol_de(int x, int y)                   // le sol visible d'une case (celui sous l'objet, s'il y en a un)
+{
+    int g = lire_case(x, y); if (g < 0 || g >= TUILES3D_NB) return -1;
+    int c = tuiles3d[g].classe, f = c == V_SOL ? g : tuiles3d[g].sous;
+    if (plein(c) || creux(c)) return -1;
+    if (f < 0) for (int d = 1; d < 4 && f < 0; d++) f = classe(x - d, y) == V_SOL ? lire_case(x - d, y) : classe(x + d, y) == V_SOL ? lire_case(x + d, y) : classe(x, y + d) == V_SOL ? lire_case(x, y + d) : -1;
+    if (f < 0) f = 8;
+    if (c != V_SOL && tuiles3d[f].classe == V_SOL) f = sol_voisin(x, y, f);
+    return f;
+}
+static void falaise(const Point *a, const Point *b, int f, bool planche, bool vide)       // le bord d'un terrain : une lèvre claire, puis la terre
+{
+    const Tuile3D *t = &tuiles3d[f];
+    if (planche) { encre(t->moy, .8f); bande(a, b, -.13f, 0, 0, 0, 0, -1, 150, 255); encre(NULL, 1); return; }
+    encre(t->moy, 1.15f); bande(a, b, -.09f, 0, -.025f, 0, 0, -1, 230, 256);
+    encre(t->moy, .72f); bande(a, b, vide ? -.75f : BAS_Y - .09f, -.05f, 0, 0, 0, -1, vide ? 20 : 120, 235); encre(NULL, 1);
+}
+
 static void decor_construire(void)
 {
-    ou = carte_v; reste = MAX_CARTE - 7000; nb_lampes = nb_omb = nb_eaux = 0;
+    ou = carte_v; reste = MAX_CARTE - 7000; nb_lampes = nb_omb = nb_eaux = 0; encre(NULL, 1);
     int x0 = 0, x1 = GRILLE - 1, y0 = 0, y1 = GRILLE - 1;
     if (scene_theatre) { x0 = -6; x1 = 21; y1 = 13; }
-    static const int B[4] = { 255, 255, 255, 255 };
+    static const int B[4] = { 255, 255, 255, 255 }; Point P[4 * (ARC + 1)]; static const float R0[4] = { 0, 0, 0, 0 };
+    static const int DX[4] = { 0, 1, 0, -1 }, DY[4] = { -1, 0, 1, 0 };
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++) {
             int g = lire_case(x, y); if (g < 0 || g >= TUILES3D_NB) continue;
             const Tuile3D *t = &tuiles3d[g]; int c = t->classe; if (c == V_RIEN) continue;
-            int n = classe(x, y - 1), s = classe(x, y + 1), o = classe(x - 1, y), e = classe(x + 1, y);
-            float fx = x, fz = y, m = y + 1.5f;
+            int V[4]; for (int k = 0; k < 4; k++) V[k] = classe(x + DX[k], y + DY[k]);
+            int s = V[2]; float fx = x, fz = y, cx = fx + .5f; bool ext[4]; float r[4] = { 0, 0, 0, 0 };
             if (plein(c)) {
-                int haut = t->sous >= 0 && c == V_MUR ? t->sous : g; const int h_[4] = { 235, 235, 235, 235 }; float H = hauteur(x, y), hs = plein(s) ? hauteur(x, y + 1) : 0, ho = plein(o) ? hauteur(x - 1, y) : 0, he = plein(e) ? hauteur(x + 1, y) : 0;
-                { Uv k = uv(haut); const float p[4][3] = { { fx, H, fz }, { fx + 1, H, fz }, { fx, H, fz + 1 }, { fx + 1, H, fz + 1 } }; quad(p, m, k.u0, k.v0, k.u1, k.v1, h_, 255); }
-                if (hs < H) { debout(fx + .5f, fz + 1, 1, H - hs, hs, c == V_MUR ? g : haut, 255, m); if (t->lueur) lampe(fx + .5f, H * .62f, fz + 1.15f, t->lueur); }
-                if (ho < H && x > x0) cote(fx, fz, fz + 1, ho, H, c == V_MUR ? g : haut, 190, m);
-                if (he < H && x < x1) cote(fx + 1, fz + 1, fz, he, H, c == V_MUR ? g : haut, 170, m);
+                float m = y + 1.5f, H = hauteur(x, y), b = t->forme & F_ORGANIQUE ? .2f : .07f, hv[4]; int haut = t->sous >= 0 && c == V_MUR ? t->sous : g; bool org = t->forme & F_ORGANIQUE; const Tuile3D *th = &tuiles3d[haut];
+                if (scene_theatre) m = 0;
+                for (int k = 0; k < 4; k++) { hv[k] = plein(V[k]) ? hauteur(x + DX[k], y + DY[k]) : 0; ext[k] = hv[k] < H - .01f && !((k == 3 && x == x0) || (k == 1 && x == x1)); }
+                if (org) for (int k = 0; k < 4; k++) { int a = (k + 3) % 4; if (ext[a] && ext[k] && !plein(V[a]) && !plein(V[k]) && !(c == V_MUR && k >= 2)) r[k] = .42f; }
+                // sous un coin arrondi, on voit le sol d'à côté
+                if (r[0] + r[1] + r[2] + r[3] > 0) for (int k = 0; k < 4; k++) if (r[k] > 0) { int f = sol_de(x + DX[k], y + DY[k]); if (f < 0) f = sol_de(x + DX[(k + 3) % 4], y + DY[(k + 3) % 4]); if (f >= 0) { static const int K[4] = { 175, 175, 175, 175 }; sol(fx, 0, fz, f, K); break; } }
+                int n = contour(fx, fz, ext, r, P); static const int T[4] = { 235, 235, 250, 250 };
+                bool toit = !org && c == V_DESSUS && tuiles3d[g].famille != th->famille; (void)toit;
+                unsigned char claire[3]; for (int k = 0; k < 3; k++) claire[k] = octet(th->moy[k] + 12);         // un mur noir garde un dessus visible
+                if (org) encre(NULL, 1); else encre(claire, 1.12f);
+                couvercle(P, n, fx, fz, H, b, m, org ? haut : -1, T);
+                for (int k = 0; k < n; k++) {
+                    const Point *a = &P[k], *q = &P[(k + 1) % n]; if (!a->cote) continue;
+                    float bas = a->bord < 4 ? hv[(int)a->bord] : 0;
+                    if (org) encre(NULL, 1); else encre(claire, 1.5f);
+                    bande(a, q, H - b, H, 0, b, m, org ? haut : -1, 270, 300);
+                    if (c == V_MUR && a->bord == 2) { encre(NULL, 1); bande(a, q, bas, H - b, 0, 0, m, g, 235, 262); if (t->lueur) lampe(cx, H * .62f, fz + 1.15f, t->lueur); }
+                    else if (org) { encre(NULL, 1); bande(a, q, bas, H - b, 0, 0, m, haut, 90, 215); }
+                    else { encre(c == V_MUR ? t->cote : th->moy, c == V_MUR ? .8f : .95f); bande(a, q, bas, H - b, 0, 0, m, -1, 130, 225); }
+                }
+                encre(claire, .8f);
+                if (!ext[2] && plein(s) && m > 0) debout(cx, fz + .995f, 1, H - .02f, 0, -1, 200, m);            // la coupe : jamais de trou entre deux rangées
+                for (int k = 0; k < 4; k++) { int a = (k + 3) % 4; if (ext[a] || ext[k] || plein(classe(x + DX[a] + DX[k], y + DY[a] + DY[k]))) continue;      // un coin rentrant : on bouche le biseau des voisins
+                    float qx = fx + (k == 1 || k == 2), qz = fz + (k >= 2); const float p[4][3] = { { qx, H, qz }, { qx - DX[k] * 0 - (k == 1 || k == 2 ? b : -b), H, qz }, { qx, H - b, qz }, { qx, H, qz - (k >= 2 ? b : -b) } }; encre(th->moy, 1.3f); face(p, m, -1, T); }
+                encre(NULL, 1); continue;
+            }
+            if (creux(c)) {
+                int f = c == V_BORD && t->sous >= 0 ? t->sous : g; eau(fx, fz, f);
+                if (c == V_BAS && t->lueur && (x + y) % 2 == 0) lampe(cx, BAS_Y + .1f, fz + .5f, t->lueur);
+                for (int k = 0; k < 4; k++) {       // un angle rentrant du rivage : on l'adoucit
+                    int a = (k + 3) % 4, q = sol_de(x + DX[k], y + DY[k]), w = sol_de(x + DX[a], y + DY[a]); if (q < 0 || w < 0 || !(tuiles3d[q].forme & F_ROND) || !(tuiles3d[w].forme & F_ROND) || sol_de(x + DX[a] + DX[k], y + DY[a] + DY[k]) < 0 || tuiles3d[q].classe != V_SOL) continue;
+                    const float z = .34f; float X = fx + (k == 1 || k == 2), Z = fz + (k >= 2), ox = X + (k == 1 || k == 2 ? -z : z), oz = Z + (k >= 2 ? -z : z); Point A[ARC + 1]; Uv u = uv(q);
+                    for (int i = 0; i <= ARC; i++) { float an = 3.14159265f + (k + (float)i / ARC) * 1.57079633f, co = cosf(an), si = sinf(an); A[i] = (Point){ ox + co * z, oz + si * z, -co, -si, true, 4 }; }
+                    for (int i = 0; i < ARC && reste >= 3; i++) { const Point *W[2] = { &A[i], &A[i + 1] }; int l = 250 * grain(X, Z); som(X, 0, Z, 0, u.u0 + (u.u1 - u.u0) * (X - fx), u.v0 + (u.v1 - u.v0) * (Z - fz), l, 255); for (int e = 0; e < 2; e++) som(W[e]->x, 0, W[e]->z, 0, u.u0 + (u.u1 - u.u0) * (W[e]->x - fx), u.v0 + (u.v1 - u.v0) * (W[e]->z - fz), l, 255); reste -= 3; falaise(W[0], W[1], q, false, false); }
+                }
                 continue;
             }
-            // le sol : assombri au pied des murs
-            int nn = plein(n) ? 150 : 255, oo = plein(o) ? 190 : 255, ee = plein(e) ? 190 : 255;
-            int k[4] = { nn < oo ? nn : oo, nn < ee ? nn : ee, oo, ee };
-            if (c == V_BAS || c == V_BORD) {
-                int f = c == V_BORD && t->sous >= 0 ? t->sous : g;
-                if (nb_eaux < 1100 && ou - carte_v < 65000) eaux[nb_eaux++] = ou - carte_v;
-                sol(fx, BAS_Y, fz, f, B);
-                if (c == V_BAS && t->lueur && (x + y) % 2 == 0) lampe(fx + .5f, BAS_Y + .1f, fz + .5f, t->lueur);
-                if (!creux(n) && !plein(n)) { int b = c == V_BORD ? g : lire_case(x, y - 1); const float p[4][3] = { { fx, 0, fz + .01f }, { fx + 1, 0, fz + .01f }, { fx, BAS_Y, fz + .01f }, { fx + 1, BAS_Y, fz + .01f } }; Uv q = uv(b); const int d[4] = { 225, 225, 120, 120 }; quad(p, 0, q.u0, q.v0, q.u1, c == V_BORD ? q.v0 + (q.v1 - q.v0) * .6f : q.v1, d, 255); }
-                if (!creux(o) && !plein(o)) cote(fx + .01f, fz, fz + 1, BAS_Y, 0, tuiles3d[lire_case(x - 1, y)].sous >= 0 && classe(x - 1, y) != V_SOL ? tuiles3d[lire_case(x - 1, y)].sous : lire_case(x - 1, y), 170, 0);
-                if (!creux(e) && !plein(e)) cote(fx + .99f, fz + 1, fz, BAS_Y, 0, tuiles3d[lire_case(x + 1, y)].sous >= 0 && classe(x + 1, y) != V_SOL ? tuiles3d[lire_case(x + 1, y)].sous : lire_case(x + 1, y), 150, 0);
-                continue;
+            // --- un terrain ---
+            int f = sol_de(x, y); const Tuile3D *tf = &tuiles3d[f]; bool dans_eau = tf->classe == V_BAS, planche = tf->forme & F_PLANCHE; float base = dans_eau ? BAS_Y : 0;
+            int k4[4]; for (int k = 0; k < 4; k++) { static const int CX[4] = { 0, 1, 0, 1 }, CY[4] = { 0, 0, 1, 1 }; int px = x + CX[k], py = y + CY[k], nb = plein(classe(px - 1, py - 1)) + plein(classe(px, py - 1)) + plein(classe(px - 1, py)) + plein(classe(px, py)); k4[k] = 250 * grain(px, py) * (nb == 0 ? 1 : nb == 1 ? .8f : .66f); }
+            if (dans_eau) eau(fx, fz, f);
+            else {
+                bool bord = false; for (int k = 0; k < 4; k++) { ext[k] = creux(V[k]) || (!plein(V[k]) && sol_de(x + DX[k], y + DY[k]) >= 0 && tuiles3d[sol_de(x + DX[k], y + DY[k])].classe == V_BAS); if ((k == 3 && x == x0) || (k == 1 && x == x1)) ext[k] = false; bord |= ext[k]; }
+                bool pose = false; int dessous = -1;
+                bool seul = true; for (int k = 0; k < 4; k++) { int q = sol_de(x + DX[k], y + DY[k]); if (q >= 0 && tuiles3d[q].famille == tf->famille) seul = false; }      // un damier reste un damier
+                if (tf->forme & F_ROND) for (int k = 0; k < 4; k++) {
+                    int a = (k + 3) % 4; if (ext[a] && ext[k]) { r[k] = .42f; continue; }
+                    if (seul || ext[a] || ext[k] || plein(V[a]) || plein(V[k])) continue;
+                    int q = sol_de(x + DX[k], y + DY[k]), w = sol_de(x + DX[a], y + DY[a]);                       // deux terrains différents : le coin du chemin s'arrondit
+                    if (q >= 0 && w >= 0 && tuiles3d[q].famille == tuiles3d[w].famille && tuiles3d[q].famille != tf->famille && (tuiles3d[q].forme & F_ROND) && (dessous < 0 || tuiles3d[dessous].famille == tuiles3d[q].famille)) { r[k] = .42f; pose = true; dessous = q; }
+                }
+                if (bord && (planche || r[0] + r[1] + r[2] + r[3] > 0)) { int e = eau_voisine(x, y); if (e >= 0) eau(fx, fz, e); }
+                if (pose && !bord) { const float w[4][3] = { { fx - .03f, -.012f, fz - .03f }, { fx + 1.03f, -.012f, fz - .03f }, { fx - .03f, -.012f, fz + 1.03f }, { fx + 1.03f, -.012f, fz + 1.03f } }; face(w, 0, dessous, k4); }
+                if (pose && bord) for (int k = 0; k < 4; k++) { int a = (k + 3) % 4; if (!ext[a] && !ext[k]) r[k] = 0; }
+                int n = contour(fx, fz, ext, r, P); couvercle(P, n, fx, fz, 0, 0, 0, f, k4);
+                for (int k = 0; k < n; k++) if (P[k].cote && (P[k].bord == 4 ? bord : ext[(int)P[k].bord])) falaise(&P[k], &P[(k + 1) % n], f, planche, P[k].bord < 4 ? V[(int)P[k].bord] == V_RIEN : eau_voisine(x, y) < 0);
             }
-            int f = c == V_SOL ? g : t->sous;
-            if (f < 0) { f = -1; for (int d = 1; d < 4 && f < 0; d++) { int q = classe(x - d, y) == V_SOL ? lire_case(x - d, y) : classe(x + d, y) == V_SOL ? lire_case(x + d, y) : classe(x, y + d) == V_SOL ? lire_case(x, y + d) : -1; f = q; } if (f < 0) f = c == V_SOL ? g : 8; }
-            if (c != V_SOL && tuiles3d[f].classe == V_SOL) f = sol_voisin(x, y, f);
-            bool dans_eau = tuiles3d[f].classe == V_BAS; float base = dans_eau ? BAS_Y : 0;
-            sol(fx, base, fz, f, k);
-            if (s == V_RIEN) { const float p[4][3] = { { fx, base, fz + 1 }, { fx + 1, base, fz + 1 }, { fx, base - .6f, fz + 1 }, { fx + 1, base - .6f, fz + 1 } }; Uv q = uv(f); const int d[4] = { 130, 130, 20, 20 }; quad(p, 0, q.u0, q.v0, q.u1, q.v1, d, 255); }
-            if (c == V_SOL) { if (t->lueur) lampe(fx + .5f, .1f, fz + .5f, t->lueur); continue; }
-            float cx = fx + .5f;
+            if (c == V_SOL) { if (t->lueur) lampe(cx, .1f, fz + .5f, t->lueur); continue; }
             if (c == V_HAUT && s != V_OBJET && s != V_HAUT && s != V_MEUBLE && s != V_BLOC && s != V_PORTE) c = V_OBJET;       // rien en dessous : posé par terre
+            const unsigned char *q = t->cadre; float bx0 = fx + q[0] / 32.0f, bx1 = fx + q[2] / 32.0f;
             switch (c) {
             case V_OBJET: {
                 float l = 1.3f, h = 1.45f, y_ = base - (32 - t->pied) / 32.0f * h;
-                debout(cx, fz + .62f, l, h, y_, g, 255, 0); ombre(cx, fz + .66f, 1.1f);
+                debout(cx, fz + .62f, l, h, y_, g, 255, 0); ombre(cx, fz + .66f, .35f + (q[2] - q[0]) / 32.0f * .95f);
                 if (t->lueur) lampe(cx, base + h * .72f, fz + .7f, t->lueur);
                 break;
             }
             case V_HAUT: debout(cx, fz + 1.62f, 1.3f, 1.45f, 1.42f, g, 255, 0); break;
-            case V_PORTE: { float a = plein(o) ? hauteur(x - 1, y) : 0, b = plein(e) ? hauteur(x + 1, y) : 0; if (b > a) a = b; debout(cx, fz + .06f, 1, a > 0 && a < 1.5f ? 1.3f : 1.75f, 0, g, 255, 0); break; }
-            case V_MEUBLE: {
-                float h = 1.35f, z = fz + .78f; Uv q = uv(g); int M = 215;
-                debout(cx, z, 1, h, 0, g, 255, 0);
-                const float p[4][3] = { { fx, h, fz + .1f }, { fx + 1, h, fz + .1f }, { fx, h, z }, { fx + 1, h, z } }; const int d[4] = { M, M, 240, 240 };
-                quad(p, 0, q.u0, q.v0, q.u1, q.v0 + (q.v1 - q.v0) * .12f, d, 255);
-                if (o != V_MEUBLE) cote(fx, fz + .1f, z, 0, h, g, 150, 0);
-                if (e != V_MEUBLE) cote(fx + 1, z, fz + .1f, 0, h, g, 140, 0);
-                ombre(cx, fz + .8f, 1.3f); if (t->lueur) lampe(cx, h * .5f, z + .1f, t->lueur);
+            case V_PORTE: { float a = plein(V[3]) ? hauteur(x - 1, y) : 0, b = plein(V[1]) ? hauteur(x + 1, y) : 0; if (b > a) a = b; debout(cx, fz + .06f, 1, a > 0 && a < 1.3f ? 1.15f : 1.5f, 0, g, 255, 0); break; }
+            case V_MEUBLE: {                        // une rangée de meubles pareils n'en fait qu'un
+                bool og = V[3] == V_MEUBLE, od = V[1] == V_MEUBLE; float h = 1.3f * (q[3] - q[1]) / 32.0f;
+                boite(og ? fx : bx0, od ? fx + 1 : bx1, fz + .3f, fz + .82f, base, h, g, false, og, od);
+                ombre(cx, fz + .85f, 1.25f); if (t->lueur) lampe(cx, h * .5f, fz + .92f, t->lueur);
                 break;
             }
-            case V_BLOC: {
-                float h = .92f, b = .04f, z0 = fz + .1f, z1 = fz + .92f; Uv q = uv(g); static const int H4[4] = { 255, 255, 255, 255 };
-                debout(cx, z1, 1 - 2 * b, h, 0, g, 235, 0);
-                const float p[4][3] = { { fx + b, h, z0 }, { fx + 1 - b, h, z0 }, { fx + b, h, z1 }, { fx + 1 - b, h, z1 } }; quad(p, 0, q.u0, q.v0, q.u1, q.v1, H4, 255);
-                cote(fx + b, z0, z1, 0, h, g, 165, 0); cote(fx + 1 - b, z1, z0, 0, h, g, 150, 0); ombre(cx, fz + .8f, 1.3f);
-                break;
-            }
+            case V_BLOC: { float L = bx1 - bx0, h = L * (t->forme & F_CUBE ? .95f : .9f * (q[3] - q[1]) / (q[2] - q[0])), z1 = fz + .92f; if (h > 1) h = 1; boite(bx0, bx1, z1 - L * (t->forme & F_CUBE ? .92f : .62f), z1, base, h, g, t->forme & F_CUBE, false, false); ombre(cx, fz + .85f, 1.2f); break; }
             case V_PLAT: {
-                float h = .38f; Uv q = uv(g); const float p[4][3] = { { fx, h, fz }, { fx + 1, h, fz }, { fx, h, fz + 1 }, { fx + 1, h, fz + 1 } }; quad(p, 0, q.u0, q.v0, q.u1, q.v1, B, 255);
-                if (s != V_PLAT) { const float r[4][3] = { { fx, h, fz + 1 }, { fx + 1, h, fz + 1 }, { fx, 0, fz + 1 }, { fx + 1, 0, fz + 1 } }; const int d[4] = { 190, 190, 110, 110 }; quad(r, 0, q.u0, q.v0 + (q.v1 - q.v0) * .8f, q.u1, q.v1, d, 255); }
-                if (o != V_PLAT) cote(fx, fz, fz + 1, 0, h, g, 130, 0);
-                if (e != V_PLAT) cote(fx + 1, fz + 1, fz, 0, h, g, 120, 0);
-                break;
+                float h = t->forme & F_FONTAINE ? .42f : .36f; bool e2[4]; float r2[4] = { 0, 0, 0, 0 };
+                for (int k = 0; k < 4; k++) e2[k] = V[k] != V_PLAT || tuiles3d[lire_case(x + DX[k], y + DY[k])].famille != t->famille;
+                if (t->forme & F_FONTAINE) { for (int k = 0; k < 4; k++) if (e2[k] && e2[(k + 3) % 4]) r2[k] = .96f; }
+                else for (int k = 0; k < 4; k++) if (e2[k] && e2[(k + 3) % 4]) r2[k] = .12f;
+                int n = contour(fx, fz, e2, r2, P); couvercle(P, n, fx, fz, h, 0, 0, g, B); ombre(cx, fz + .75f, 1.35f);
+                for (int k = 0; k < n; k++) if (P[k].cote) { encre(t->cote, 1.1f); bande(&P[k], &P[(k + 1) % n], 0, h, 0, 0, 0, -1, 130, 235); }
+                encre(NULL, 1); break;
             }
             }
         }
+    (void)R0;
     nb_carte = ou - carte_v; reste = 7000;
     for (int i = 0; i < nb_omb; i++) {
         float x = omb[i].x, z = omb[i].z, l = omb[i].l / 2; const float p[4][3] = { { x - l, .015f, z - l * .55f }, { x + l, .015f, z - l * .55f }, { x - l, .015f, z + l * .55f }, { x + l, .015f, z + l * .55f } };
@@ -426,7 +543,7 @@ static void lampes_preparer(void)
     v_lampes = nb_vif;
     for (int i = 0; i < nb_lampes; i++) {
         if (!scene_theatre && fabsf(lampes[i].x - cam_x) + fabsf(lampes[i].z - cam_z) > 22) continue;
-        float f = .82f + .12f * sinf((scene_temps + lampes[i].k) * .11f) + .06f * sinf((scene_temps + lampes[i].k) * .37f), l = 3.4f * f; int a = 105 * f;
+        float f = .82f + .12f * sinf((scene_temps + lampes[i].k) * .11f) + .06f * sinf((scene_temps + lampes[i].k) * .37f), l = 3.4f * f; int a = 84 * f;
         panneau(lampes[i].x, lampes[i].y - l / 2, lampes[i].z + .05f, l, l, 0, 0, 1, 1, 0, lampes[i].c[0] | lampes[i].c[1] << 8 | lampes[i].c[2] << 16 | (u32)a << 24);
     }
     n_lampes = nb_vif - v_lampes;

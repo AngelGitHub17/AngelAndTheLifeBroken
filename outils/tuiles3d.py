@@ -21,7 +21,12 @@ MUR = r"MUR(?!_DESSUS)|FACE|BOIS$|BOIS_FENETRE|FENETRE|CRENEAU|HUBLOT|PORTILLON|
 PORTE = r"PORTE(?!_)|PORTE_|PORTES|PORTAIL"
 BLOC = r"CAISSE|CAISSES|BLOC|CASIERS|MALLE|COFFRE|ENCLUME|BAC$|CARTON|GLACON|BALLOT|DE_JEU|SUCRE"
 MEUBLE = r"ETAGERE|ARMOIRE|LIVRES|VITRINE|BUFFET|REGISTRES|DOSSIERS|RATELIER|FOYER|FOUR$|FOURNEAU|COIFFEUSE|PORTANT|ORGUE|MACHINE|CONSOLE|FIOLES|PILE$|ETABLI|COMPTOIR|CHAUDIERE|PAILLASSE|DECOR$|HORLOGE|PENDULE"
-PLAT = r"LIT|COUCHETTE|BAIGNOIRE|FONTAINE|COUSSIN|NAPPE|LIT_SOIN|PUITS_|DIVAN_|BASSIN|HAMAC|TISSU|POIDS"
+PLAT = r"LIT|COUCHETTE|BAIGNOIRE|FONTAINE|COUSSIN|NAPPE|LIT_SOIN|PUITS_|DIVAN_|BASSIN|HAMAC|TISSU"
+# v0.71 : les formes. Rond : un terrain aux coins arrondis. Planche : un pont, plat et mince. Cube : la même image sur toutes les faces.
+ROND = r"SOL|DALLE|CHEMIN|HERBE|PAVE|SABLE|GRAVIER|NEIGE|GLACE|MOUSSE|TERRE|FLEUR|CAILLOUX|DUNE|FEUILLES|PRE$|PETALES|FISSURE|MARAIS|MOUVANT|BLANC|PAGES|CONFETTIS|OS$|TRACES"
+PLANCHE = r"PONT|PLANCH|PASSERELLE|PASSAGE|RAIL|PONTON|LEV_"
+CUBE = r"CAISSE(?!S)|BLOC$|DE_JEU|SUCRE|BALLOT"
+ORGANIQUE = {"S", "L", "I", "BB", "RO", "LM", "MI", "O", "X", "A", "J", "W", "K", "F"}      # haies, roches, glace : des masses arrondies
 
 
 # les noms trompeurs (vérifiés sur toutes les cartes : on marche dessus, ou au contraire c'est de l'eau)
@@ -48,6 +53,46 @@ def classe(nom):
 
 
 LUEUR = r"TORCHE|LANTERNE|LAMPE|FANAL|LAMPION|BRASERO|FEU$|FOYER|FOUR|CRISTAL|BOUGIE|VEILLEUSE|LAMPADAIRE|REVERBERE|CHANDELIER|TORCHERE|FOURNEAU|FORGE|CHEMINEE|LAVE|LUCIOLES|CREUSET|MUR_TORCHE|MUR_LANTERNE|MUR_APPLIQUE|PORTAIL_ACTIF|ORBE|TESLA|ON$|ALLUME|GRANDE_LAMPE|COULEE|ETOILE_TOMBEE|MEDUSE"
+
+
+def nettoyer(a, sol):
+    """Retire ce qui reste du sol : depuis le bord ou un trou, on enlève les pixels aux couleurs du sol, puis les miettes isolées."""
+    h, w = a.shape[:2]; pal = {tuple(c) for c in sol.reshape(-1, 3).tolist()}; op = a[..., 3] > 0; vu = np.zeros((h, w), bool); g = []
+    for y in range(h):
+        for x in range(w):
+            if op[y, x] and not vu[y, x]:
+                p = [(y, x)]; vu[y, x] = True; c = []
+                while p:
+                    j, i = p.pop(); c.append((j, i))
+                    for q, r in ((j - 1, i), (j + 1, i), (j, i - 1), (j, i + 1)):
+                        if 0 <= q < h and 0 <= r < w and op[q, r] and not vu[q, r]: vu[q, r] = True; p.append((q, r))
+                g.append(c)
+    m = max((len(c) for c in g), default=0)
+    for c in g:
+        if len(c) < m and len(c) <= 40 and all(tuple(a[j, i, :3].tolist()) in pal for j, i in c):
+            for j, i in c: a[j, i] = 0
+
+
+def du_bord(e):
+    """Garde seulement les zones de e qui touchent le bord de la tuile."""
+    h, w = e.shape; b = np.zeros_like(e); p = [(j, i) for j in range(h) for i in range(w) if e[j, i] and (j in (0, h - 1) or i in (0, w - 1))]
+    for j, i in p: b[j, i] = True
+    while p:
+        j, i = p.pop()
+        for q, r in ((j - 1, i), (j + 1, i), (j, i - 1), (j, i + 1)):
+            if 0 <= q < h and 0 <= r < w and e[q, r] and not b[q, r]: b[q, r] = True; p.append((q, r))
+    return b
+
+
+def inonder(a, sol):
+    """Quand le sol de la tuile n'existe pas tel quel : tout ce qui touche le bord avec les couleurs du sol s'en va."""
+    h, w = a.shape[:2]; pal = {tuple(c) for c in sol.reshape(-1, 3).tolist()}; b = a.copy(); ok = lambda j, i: tuple(a[j, i, :3].tolist()) in pal      # noqa: E731
+    p = [(j, i) for j in range(h) for i in range(w) if (j in (0, h - 1) or i in (0, w - 1)) and ok(j, i)]; vu = set(p)
+    while p:
+        j, i = p.pop(); b[j, i] = 0
+        for q, r in ((j - 1, i), (j + 1, i), (j, i - 1), (j, i + 1)):
+            if 0 <= q < h and 0 <= r < w and (q, r) not in vu and ok(q, r): vu.add((q, r)); p.append((q, r))
+    return b
 
 
 def scale2x(a):
@@ -90,16 +135,29 @@ def main():
             if c in ("OBJET", "HAUT", "PLAT", "BLOC", "MEUBLE", "PORTE") and best[0] >= 26:
                 comp = best[1]; e = (T[comp] == t).all(-1)
                 # le sol : ce qui touche le bord de la tuile par le sol, plus les trous à l'intérieur
+                if c in ("MEUBLE", "BLOC", "PLAT"): e = du_bord(e)          # une étagère n'a pas de trous
                 a[e] = (0, 0, 0, 0)
                 for q in range(4):                     # les restes du bord de la dalle : un trait d'un pixel qui ne touche rien
                     v = np.rot90(a, q); v[(v[:, 0, 3] > 0) & (v[:, 1, 3] == 0), 0] = 0
+                if c in ("OBJET", "HAUT", "PORTE"): nettoyer(a, T[comp])
             elif best[1] >= 0: comp = best[1]
+            if c in ("OBJET", "HAUT") and (a[..., 3] == 0).sum() < 26 and comp >= 0:
+                b = max((inonder(a, T[k]) for k in sorted(cand, key=lambda k: -int((T[k] == t).all(-1).sum()))[:6]), key=lambda b: int((b[..., 3] == 0).sum()))
+                if 26 <= (b[..., 3] == 0).sum() < 190: a = b
             if c == "OBJET" and (a[..., 3] == 0).sum() < 26: c = "MEUBLE"
+            if c == "OBJET" and (a[..., 3] > 0).any():                             # trois fois rien, ou tout plat : un dessin sur le sol
+                yy = np.nonzero((a[..., 3] > 0).any(1))[0]
+                if yy.max() - yy.min() < 4 or (a[..., 3] > 0).sum() < 14: c = "SOL"; a[..., :3] = t; a[..., 3] = 255
+            if c in ("MEUBLE", "BLOC", "PLAT"):                                     # une vraie boîte, ou un objet découpé ?
+                o = a[..., 3] > 0; yy, xx = np.nonzero(o); plein = o.sum() / max(1, (yy.max() - yy.min() + 1) * (xx.max() - xx.min() + 1))
+                if plein < (.86 if c != "PLAT" else .7) and "FONTAINE" not in r: c = "OBJET"
+        if c == "SOL": a[..., :3] = np.clip(t.reshape(-1, 3).mean(0) + (t - t.reshape(-1, 3).mean(0)) * (.62 if not re.match(r"RUNE|INTER|PLAQUE|MARQUE|CIBLE|ZONE|LEV|R[VCM]_|RAIL|FISSURE|CROIX|PAS|LASER|RAYON|FLEUR", r) else .9), 0, 255).astype(np.uint8)
         if c in ("MUR", "DESSUS"): comp = tops.get(pre[i], tops.get("", -1)) if c == "MUR" else i
         if c == "BORD": comp = next((k for k in bas if pre[k] == pre[i]), next((k for k in bas if pre[k] == ""), -1))
+        if noms[i] == "BUREAU": a[:3] = 0; a[:, 0] = 0; a[:, 15] = 0          # le parquet du haut a les couleurs du bureau
         big = scale2x(a); info.append((c, comp, r)); out.append(big)
     # sommet des objets : première ligne pleine (pour ne pas flotter) et couleur de lueur
-    ordre = morton(32); data = bytearray(); lignes = []
+    familles = {}; nc = 0; ordre = morton(32); data = bytearray(); lignes = []
     for i, b in enumerate(out):
         v = ((b[..., 0].astype(np.uint16) >> 3) << 11) | ((b[..., 1].astype(np.uint16) >> 3) << 6) | ((b[..., 2].astype(np.uint16) >> 3) << 1) | (b[..., 3] > 127)
         for by in range(4):
@@ -108,10 +166,15 @@ def main():
         px = b[al][:, :3].astype(int) if al.any() else np.zeros((1, 3), int); moy = px.mean(0).astype(int); lum = 0
         if re.search(LUEUR, r) and not re.search(r"ETEINTE|OFF", r):
             q = px[px.sum(1).argsort()[-max(8, len(px) // 12):]].mean(0); lum = (int(q[0]) >> 3) | (int(q[1]) >> 3) << 5 | (int(q[2]) >> 3) << 10 | 0x8000
-        lignes.append("{%d,%d,%d,0x%04X,{%d,%d,%d}}" % (CL.index(c), comp, pied, lum, *moy))
+        yy, xx = np.nonzero(al) if al.any() else (np.array([0, 31]), np.array([0, 31])); x0, x1, y0, y1 = xx.min(), xx.max() + 1, yy.min(), yy.max() + 1
+        cad = b[y0:y1, x0:x1]; f3 = lambda z: z[z[..., 3] > 0][:, :3].astype(int).mean(0).astype(int) if (z[..., 3] > 0).any() else moy      # noqa: E731
+        dessus, cote = f3(cad[:4]), f3(np.concatenate([cad[:, :4], cad[:, -4:]], 1))
+        forme = (1 if c == "SOL" and re.match(r"(%s)" % ROND, r) and not re.match(r"(%s)" % PLANCHE, r) else 0) | (2 if c in ("MUR", "DESSUS") and pre[i] in ORGANIQUE and not r.startswith("TOIT") else 0) | (4 if re.match(r"(%s)" % CUBE, r) else 0) | (8 if "FONTAINE" in r else 0) | (16 if re.match(r"(%s)" % PLANCHE, r) else 0)
+        fam = familles.setdefault((pre[i], re.sub(r"_.*", "", r)), len(familles)); nc += c != C[i][0]
+        lignes.append("{%d,%d,%d,0x%04X,{%d,%d,%d},{%d,%d,%d},{%d,%d,%d},{%d,%d,%d,%d},%d,%d}" % (CL.index(c), comp, pied, lum, *moy, *dessus, *cote, x0, y0, x1, y1, forme, fam))
     os.makedirs(R + "/3ds/romfs", exist_ok=True); os.makedirs(R + "/3ds/source/gen", exist_ok=True)
     open(R + "/3ds/romfs/tuiles.bin", "wb").write(data)
-    open(R + "/3ds/source/gen/tuiles3d.h", "w").write("// Généré par outils/tuiles3d.py — ne pas modifier\n#pragma once\nenum { " + ", ".join("V_" + c for c in CL) + " };\ntypedef struct { unsigned char classe; short sous; unsigned char pied; unsigned short lueur; unsigned char moy[3]; } Tuile3D;\n#define TUILES3D_NB %d\nextern const Tuile3D tuiles3d[TUILES3D_NB];\n#define TUILES3D_COMMUNES %d\nextern const unsigned short banque_debut[%d];   // première tuile de chaque banque\n" % (n, communes, len(debuts)))
+    open(R + "/3ds/source/gen/tuiles3d.h", "w").write("// Généré par outils/tuiles3d.py — ne pas modifier\n#pragma once\nenum { " + ", ".join("V_" + c for c in CL) + " };\ntypedef struct { unsigned char classe; short sous; unsigned char pied; unsigned short lueur; unsigned char moy[3], dessus[3], cote[3], cadre[4], forme; unsigned short famille; } Tuile3D;\nenum { F_ROND = 1, F_ORGANIQUE = 2, F_CUBE = 4, F_FONTAINE = 8, F_PLANCHE = 16 };\n#define TUILES3D_NB %d\nextern const Tuile3D tuiles3d[TUILES3D_NB];\n#define TUILES3D_COMMUNES %d\nextern const unsigned short banque_debut[%d];   // première tuile de chaque banque\n" % (n, communes, len(debuts)))
     open(R + "/3ds/source/gen/tuiles3d.c", "w").write('#include "tuiles3d.h"\nconst Tuile3D tuiles3d[TUILES3D_NB] = {\n' + ",\n".join(lignes) + "\n};\nconst unsigned short banque_debut[] = { %s };\n" % ", ".join(map(str, debuts)))
     import collections
     print("tuiles 3D :", n, dict(collections.Counter(c for c, _, _ in info)))

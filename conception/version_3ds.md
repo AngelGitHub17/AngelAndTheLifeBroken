@@ -1,4 +1,4 @@
-# La version 3DS (v0.70)
+# La version 3DS (depuis la v0.70)
 
 Le même jeu, avec la même histoire, les mêmes cartes, les mêmes énigmes et la même sauvegarde que sur DS.
 Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, avec le relief de la console.
@@ -35,6 +35,19 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 - Dehors, le ciel suit la lumière du lieu, donc l'heure réelle.
 - `outils/cine3ds.py` recalcule les cinématiques en 400x240. Les plus anciennes, plus étroites, ont des bords flous.
 - Les combats utilisent une caméra basse. Les barres de vie et les cercles de parade restent alignés avec les personnages.
+
+## v0.71 : décors propres, bannière en volume, fermeture
+
+- **Fermeture** : quitter par le menu HOME faisait planter la console (les fichiers du jeu étaient débranchés alors que
+  la musique et les tuiles étaient encore ouvertes). On arrête maintenant le son, le micro, puis l'affichage ; le reste se ferme tout seul.
+- **Terrains** : coins arrondis, vraie lèvre et falaise unie, ponts minces au-dessus de l'eau, sols moins contrastés.
+- **Murs** : dessus uni et biseauté ; les haies, roches et glaces sont arrondies.
+- **Meubles, caisses, coffres** : l'image devant, des couleurs unies prises dans l'image pour le dessus et les côtés ;
+  une rangée d'étagères n'en fait qu'une. Les objets sont mieux découpés.
+- **Bannière** : `outils/banniere3ds.py` fabrique une scène en volume (format CGFX) : l'île, les sept héros, le cœur et le titre.
+  `python3 outils/banniere3ds.py apercu` en dessine un aperçu. Elle n'est pas animée pour l'instant.
+
+**PROPOSITION de Claude** : toute cette présentation est à valider.
 
 ## Compiler
 

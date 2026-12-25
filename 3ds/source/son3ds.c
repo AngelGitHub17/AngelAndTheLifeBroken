@@ -27,10 +27,14 @@ static void remplir(void *a)                     // appelé par le processeur so
         }
 }
 
+static bool lance;
+void son_fin(void) { if (!lance) return; lance = false; ndspSetCallback(NULL, NULL); flux = NULL; for (int i = 0; i <= VOIX; i++) ndspChnWaveBufClear(i); ndspExit(); }
+
 bool mmInitDefault(const char *b)
 {
     (void)b;
     if (R_FAILED(ndspInit())) { son_dsp_absent = true; return false; }
+    lance = true;
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     FILE *f = fopen("nitro:/effets.bin", "rb");
     if (f) {
