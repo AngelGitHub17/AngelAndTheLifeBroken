@@ -112,7 +112,7 @@ titre("ligne1", -4.35, 3.4, 11, .8, 7); titre("ligne2", -8.2, 4.4, 22, 1.5, 11)
 
 
 def cgfx():
-    subprocess.check_call(["bannertool", "makebanner", "-i", B + "vide.png", "-a", B + "banniere.wav", "-o", B + "plat.bnr"], stdout=subprocess.DEVNULL)
+    subprocess.check_call(["bannertool", "makebanner", "-i", B + "vide.png", "-a", B + "../banniere.wav", "-o", B + "plat.bnr"], stdout=subprocess.DEVNULL)
     d = open(B + "plat.bnr", "rb").read(); p = struct.unpack("<I", d[8:12])[0]; assert d[p] == 0x11; n = d[p + 1] | d[p + 2] << 8 | d[p + 3] << 16; p += 4; o = bytearray()     # LZ11
     while len(o) < n:
         f = d[p]; p += 1
