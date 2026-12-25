@@ -1,20 +1,21 @@
+// maj.h : lit les fichiers du jeu en donnant la priorité à ceux de la mise à jour installée.
+//   majInit() une fois au démarrage, à la place de romfsInit()
+//   majOuvrir("musiques/theme.ogg") à la place de fopen("romfs:/musiques/theme.ogg", "rb")
+//   majChemin("logo.t3x", tampon, taille) quand une bibliothèque veut un chemin
 #pragma once
-#include <stdbool.h>
-void maj_chercher(void);                 // en arrière-plan, sans gêner le jeu
-const char *maj_disponible(void);        // le numéro de la nouvelle version, ou NULL
-bool maj_proposer(void);                 // l'écran de mise à jour ; revient si le joueur dit « plus tard »
-void maj_arreter(void);
-void plateforme_fermer(void);
-
-// entre maj.c et maj_ecran.c
-enum { M_RIEN, M_CHERCHE, M_DISPO, M_COPIE, M_TELECHARGE, M_INSTALLE, M_FINI, M_ERREUR };
-extern const char *maj_version_jeu;
-int maj_etat(void);
-void maj_avancement(unsigned *fait, unsigned *total);
-const char *maj_raison(void);
-void maj_annuler(void);
-bool maj_annulee(void);
-bool maj_reste(void);
-bool maj_preparer(unsigned *octets, unsigned long long *besoin, unsigned long long *libre);
-void maj_installer(void);
-void maj_terminer(void);
+#include <3ds.h>
+#include <stdio.h>
+#include <unistd.h>
+static bool majPresente;
+static inline Result majInit(void) {
+  Result r = romfsInit(); if (R_FAILED(r) || envIsHomebrew()) return r;                 // en .3dsx, pas de mise à jour native
+  u32 type[3] = {5, 0, 0};                                                             // 0 : données du jeu de base, 5 : données de la mise à jour
+  FS_Path arc = {PATH_EMPTY, 1, ""}, fic = {PATH_BINARY, sizeof type, type}; Handle h;
+  if (R_SUCCEEDED(FSUSER_OpenFileDirectly(&h, ARCHIVE_ROMFS, arc, fic, FS_OPEN_READ, 0))) majPresente = R_SUCCEEDED(romfsMountFromFile(h, 0, "maj"));
+  return r;
+}
+static inline const char *majChemin(const char *nom, char *d, size_t n) {
+  if (majPresente) { snprintf(d, n, "maj:/%s", nom); if (access(d, F_OK) == 0) return d; }
+  snprintf(d, n, "romfs:/%s", nom); return d;
+}
+static inline FILE *majOuvrir(const char *nom) { char p[256]; return fopen(majChemin(nom, p, sizeof p), "rb"); }

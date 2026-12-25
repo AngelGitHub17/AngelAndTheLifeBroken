@@ -7,7 +7,7 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 ## Installer
 
-1. Copier `AngelAndTheLifeBroken.cia` n'importe où sur la carte SD.
+1. Copier `AngelAndTheLifeBroken-0.73.cia` n'importe où sur la carte SD.
 2. L'installer avec FBI : « SD », choisir le fichier, puis « Install and delete CIA ». Le jeu apparaît dans le menu HOME.
    Autre possibilité, sans rien installer : copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD et le
    lancer depuis le Homebrew Launcher. Les deux versions partagent la même sauvegarde.
@@ -47,25 +47,32 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 - **Bannière** : `outils/banniere3ds.py` fabrique une scène en volume (format CGFX) : l'île, les sept héros, le cœur et le titre.
   `python3 outils/banniere3ds.py apercu` en dessine un aperçu.
 
-## v0.72 : de vrais modèles, bannière animée, mises à jour
+## v0.72 : de vrais modèles, bannière animée
 
 - **Modèles** : gemme de sauvegarde sur son socle (elle flotte et tourne), colonnes et tonneaux ronds, caisses de planches,
   coffres au couvercle bombé, barreaux, jarres. Des colonnes qui se touchent deviennent une balustrade. Murs plus arrondis, avec corniche.
 - **Bannière** : l'île, le titre et le cœur bougent (boucle de 4 secondes). `outils/jingle3ds.py` en compose la musique :
   le début du thème d'Angel, en 3 secondes (la limite d'une bannière).
-- **Mises à jour** (`3ds/source/maj.c`) : au démarrage, le jeu demande à GitHub la dernière release. S'il y a plus récent,
-  l'écran titre propose un bouton. Rien ne se télécharge sans accord, et sans Wi-Fi il ne se passe rien.
-  Le fichier est d'abord écrit à part sur la carte SD, puis contrôlé (taille et empreinte SHA-256) ; ensuite seulement il est installé.
-  Le jeu se ferme alors, et on le rouvre depuis le menu HOME. Le `.3dsx` ne se met pas à jour tout seul.
 
-### Publier une mise à jour
+## v0.73 : mises à jour natives, par NounoursStore
 
-1. Créer une release GitHub avec l'étiquette de la version, par exemple `v0.73`. Ni brouillon, ni « pre-release ».
-2. Y joindre `AngelAndTheLifeBroken.cia` **et** `AngelAndTheLifeBroken-maj.cia`, sans changer leurs noms.
-   Le second est le même jeu sans les musiques déjà connues : elles sont gardées sur la carte SD, et il pèse 4 fois moins.
-   Il ne sert qu'aux mises à jour. Pour une première installation, il faut le `.cia` complet.
+Le jeu ne cherche plus lui-même ses mises à jour (essai de la v0.72, retiré). C'est la boutique NounoursStore qui les trouve et les installe,
+avec le fonctionnement prévu par la 3DS : la mise à jour est un second titre (`0004000E0A7E1B00`), installé à côté du jeu, que la console lance à sa place.
 
-La date de la console doit être juste, sinon la connexion sécurisée est refusée et aucune mise à jour n'est proposée.
+- `3ds/source/maj.h` et `outils/paquet3ds.py` viennent de `outils-maj-3ds.zip` (NounoursStore), sans changement.
+- Toutes les ouvertures de fichiers (`fopen`, `open`, `access`) passent par `3ds/source/plateforme.c`, grâce à `--wrap` dans le Makefile :
+  le fichier de la mise à jour d'abord, sinon celui du jeu de base. Le code commun avec la DS n'a pas changé.
+- `UniqueId` reste `0xA7E1B` pour toute la vie du jeu.
+
+### Publier
+
+| | Commande | Fichier à joindre à la release GitHub |
+|---|---|---|
+| Jeu complet | `python3 outils/cia3ds.py base` | `AngelAndTheLifeBroken-0.73.cia` (étiquette `v0.73`) |
+| Mise à jour | `python3 outils/cia3ds.py maj` | `AngelAndTheLifeBroken-0.74-maj.cia` (étiquette `v0.74`) |
+
+Changer d'abord la version dans `source/jeu.h`. `base-0.73.json` doit rester dans le dépôt : c'est lui qui dit ce qui a changé.
+Une mise à jour repart toujours du dernier jeu complet, donc elle contient aussi les précédentes. Au-delà de la moitié du jeu, refaire un jeu complet.
 
 **PROPOSITION de Claude** : toute cette présentation est à valider.
 
@@ -73,11 +80,11 @@ La date de la console doit être juste, sinon la connexion sécurisée est refus
 
     python3 outils/romfs3ds.py      # après avoir compilé la version DS, qui prépare nitrofs/
     make -C 3ds                     # avec devkitARM (image Docker devkitpro/devkitarm)
-    python3 outils/cia3ds.py        # le .cia ; il faut bannertool et makerom
+    python3 outils/cia3ds.py base   # ou « maj » ; il faut bannertool et makerom
 
 ## Vérifié et pas vérifié
 
 Vérifié dans l'émulateur Azahar : exploration (les 1550 cartes), combats, dialogues, cinématiques, sauvegarde, son, relief, installation du `.cia`,
-et les mises à jour avec un serveur d'essai (réussite, fichier abîmé, coupure, annulation, aucune release).
+et une mise à jour native d'essai : programme, texte et musique changés, le reste inchangé, sauvegarde gardée.
 Vérifié sur Old 3DS par DidiKaria (v0.71) : fluidité, bannière, fermeture par le menu HOME.
-Pas vérifié : la bannière animée dans le vrai menu HOME, et une mise à jour depuis GitHub sur une vraie console.
+Pas vérifié : la bannière animée dans le vrai menu HOME, et une mise à jour native sur une vraie console.

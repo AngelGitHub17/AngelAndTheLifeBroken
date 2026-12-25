@@ -18,10 +18,20 @@ extern int vue_choisie;
 void soundMicOff(void);
 void son_fin(void);
 #include "maj.h"
+#include <fcntl.h>
+#include <stdarg.h>
+
+// v0.73 : le code commun ouvre « nitro:/fichier », comme sur DS. Le Makefile fait passer toutes ces ouvertures par ici (--wrap) :
+// on lit le fichier de la mise à jour native s'il existe, sinon celui du jeu de base. Aucune ouverture ne peut être oubliée.
+FILE *__real_fopen(const char *, const char *); int __real_open(const char *, int, ...); int __real_access(const char *, int);
+static const char *fichier_du_jeu(const char *c, char *p, size_t n) { return strncmp(c, "nitro:/", 7) ? c : majChemin(c + 7, p, n); }
+FILE *__wrap_fopen(const char *c, const char *m) { char p[256]; return __real_fopen(fichier_du_jeu(c, p, sizeof(p)), m); }
+int __wrap_open(const char *c, int o, ...) { char p[256]; va_list v; va_start(v, o); int droits = o & O_CREAT ? va_arg(v, int) : 0; va_end(v); return __real_open(fichier_du_jeu(c, p, sizeof(p)), o, droits); }
+int __wrap_access(const char *c, int m) { char p[256]; return __real_access(fichier_du_jeu(c, p, sizeof(p)), m); }
 
 // v0.71 : à la fermeture (menu HOME), on arrête d'abord ce qui tourne tout seul (son, micro), puis l'affichage.
 // Les fichiers du jeu restent branchés : exit() ferme ceux qui sont encore ouverts, et a besoin d'eux pour ça.
-static void quitter(void) { maj_arreter(); soundMicOff(); son_fin(); rendu_fin(); cfguExit(); gfxExit(); }
+static void quitter(void) { soundMicOff(); son_fin(); rendu_fin(); cfguExit(); gfxExit(); }
 
 void plateforme_init(void)
 {
@@ -29,7 +39,7 @@ void plateforme_init(void)
     gfxInitDefault();
     gfxSet3D(true);
     cfguInit();
-    romfsMountSelf("nitro");                  // les fichiers du jeu gardent leurs noms : « nitro:/... »
+    majInit();                                // les fichiers du jeu, et ceux d'une mise à jour native s'il y en a une (outils de NounoursStore)
     for (int i = 0; i < 1024; i++) sinus[i] = (s16)lrintf(sinf(i * 6.2831853f / 1024) * 4096);
     rendu_init();
 }
@@ -40,7 +50,6 @@ short sinLerp(short a)
     return sinus[i] + (((sinus[(i + 1) & 1023] - sinus[i]) * f) >> 5);
 }
 
-void plateforme_fermer(void) { quitter(); exit(0); }
 void swiWaitForVBlank(void)
 {
 #ifdef ESSAI_QUITTER
