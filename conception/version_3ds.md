@@ -80,7 +80,8 @@ Pour sortir une version, il suffit donc de changer dans `main` :
 - le numéro dans `source/jeu.h` ;
 - `NOUVEAUTES.md`, avec un titre `## X.YY` : ce texte devient celui de la release.
 
-Le `.cia` est une **mise à jour** (`-maj.cia`, seulement ce qui a changé). C'est un **jeu complet** si `base-X.YY.json` est dans le dépôt :
+Le `.cia` est toujours le **jeu complet** : `maj_natives` est à `false` dans `paquet.json`, car sur la vraie 3DS une petite mise à jour s'installe mais l'ancien jeu se lance encore.
+Avec `maj_natives` à `true`, c'est une **mise à jour** (`-maj.cia`, seulement ce qui a changé), et un **jeu complet** si `base-X.YY.json` est dans le dépôt :
 `python3 outils/cia3ds.py base` crée ce fichier. À faire quand une mise à jour dépasse la moitié du jeu ; le robot s'arrête et le dit.
 Les fichiers `base-*.json` restent toujours dans le dépôt.
 

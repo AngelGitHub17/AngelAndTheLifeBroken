@@ -1,2 +1,2 @@
 {"nom": "AngelAndTheLifeBroken", "elf": "3ds/build/AngelAndTheLifeBroken.elf", "rsf": "3ds/jeu.rsf", "romfs": "3ds/romfs",
- "icone": "3ds/AngelAndTheLifeBroken.smdh", "banniere": "3ds/build/banniere.bnr", "sortie": "3ds"}
+ "icone": "3ds/AngelAndTheLifeBroken.smdh", "banniere": "3ds/build/banniere.bnr", "sortie": "3ds", "maj_natives": false}
