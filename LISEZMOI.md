@@ -8,7 +8,7 @@ Les fonctions propres à la DSi seront des bonus.
 Une seule ROM, de type **hybride DS/DSi** (« unit code » 0x02), sert pour
 tous les modèles. Au démarrage, le jeu détecte la console sur laquelle il tourne.
 
-Depuis la v0.70, il existe aussi une **version 3DS** (`.3dsx`), avec une nouvelle vue en 3D et en relief :
+Depuis la v0.70, il existe aussi une **version 3DS** (`.cia` ou `.3dsx`), avec une nouvelle vue en 3D et en relief :
 voir [conception/version_3ds.md](conception/version_3ds.md).
 
 ## Règle n°1 : l'histoire n'est jamais modifiée

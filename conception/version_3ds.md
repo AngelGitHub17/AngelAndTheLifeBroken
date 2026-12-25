@@ -7,8 +7,10 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 ## Installer
 
-1. Copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD.
-2. Le lancer depuis le Homebrew Launcher.
+1. Copier `AngelAndTheLifeBroken.cia` n'importe où sur la carte SD.
+2. L'installer avec FBI : « SD », choisir le fichier, puis « Install and delete CIA ». Le jeu apparaît dans le menu HOME.
+   Autre possibilité, sans rien installer : copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD et le
+   lancer depuis le Homebrew Launcher. Les deux versions partagent la même sauvegarde.
 3. Pour avoir le son, il faut une fois pour toutes extraire le micrologiciel sonore de la console : menu Rosalina
    (L + bas + SELECT), « Miscellaneous options », « Dump DSP firmware ». Sans lui, le jeu marche mais reste muet,
    et l'écran titre l'indique.
@@ -38,8 +40,9 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
     python3 outils/romfs3ds.py      # après avoir compilé la version DS, qui prépare nitrofs/
     make -C 3ds                     # avec devkitARM (image Docker devkitpro/devkitarm)
+    python3 outils/cia3ds.py        # le .cia ; il faut bannertool et makerom
 
 ## Vérifié et pas vérifié
 
-Vérifié dans l'émulateur Azahar : exploration, combats, dialogues, cinématiques, sauvegarde, son, relief.
-Pas vérifié : la fluidité, le relief et le micro sur une vraie console.
+Vérifié dans l'émulateur Azahar : exploration, combats, dialogues, cinématiques, sauvegarde, son, relief, installation du `.cia`.
+Pas vérifié : la fluidité, le relief et le micro sur une vraie console, ainsi que la bannière dans le menu HOME.
