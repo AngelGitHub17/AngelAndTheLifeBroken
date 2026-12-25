@@ -113,23 +113,23 @@ endif
 # ------------
 
 ifneq ($(BINDIRS),)
-    SOURCES_BIN	:= $(shell find -L $(BINDIRS) -name "*.bin")
+    SOURCES_BIN	:= $(sort $(shell find -L $(BINDIRS) -name "*.bin"))
     INCLUDEDIRS	+= $(addprefix $(BUILDDIR)/,$(BINDIRS))
 endif
 ifneq ($(GFXDIRS),)
-    SOURCES_PNG	:= $(shell find -L $(GFXDIRS) -name "*.png")
+    SOURCES_PNG	:= $(sort $(shell find -L $(GFXDIRS) -name "*.png"))
     INCLUDEDIRS	+= $(addprefix $(BUILDDIR)/,$(GFXDIRS))
 endif
 ifneq ($(AUDIODIRS),)
-    SOURCES_AUDIO	:= $(shell find -L $(AUDIODIRS) -regex '.*\.\(it\|mod\|s3m\|wav\|xm\)')
+    SOURCES_AUDIO	:= $(sort $(shell find -L $(AUDIODIRS) -regex '.*\.\(it\|mod\|s3m\|wav\|xm\)'))
     ifneq ($(SOURCES_AUDIO),)
         INCLUDEDIRS	+= $(SOUNDBANKINFODIR)
     endif
 endif
 
-SOURCES_S	+= $(shell find -L $(SOURCEDIRS) -name "*.s")
-SOURCES_C	+= $(shell find -L $(SOURCEDIRS) -name "*.c")
-SOURCES_CPP	+= $(shell find -L $(SOURCEDIRS) -name "*.cpp")
+SOURCES_S	+= $(sort $(shell find -L $(SOURCEDIRS) -name "*.s"))
+SOURCES_C	+= $(sort $(shell find -L $(SOURCEDIRS) -name "*.c"))
+SOURCES_CPP	+= $(sort $(shell find -L $(SOURCEDIRS) -name "*.cpp"))
 
 # Compiler and linker flags
 # -------------------------
