@@ -52,7 +52,10 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 - **Modèles** : gemme de sauvegarde sur son socle (elle flotte et tourne), colonnes et tonneaux ronds, caisses de planches,
   coffres au couvercle bombé, barreaux, jarres. Des colonnes qui se touchent deviennent une balustrade. Murs plus arrondis, avec corniche.
 - **Bannière** : animation **retirée en v0.74**, elle faisait planter le menu HOME d'une vraie Old 3DS (l'émulateur ne montre pas ce menu).
-  Ne pas publier de changement de bannière sans l'avoir essayé sur console. `outils/jingle3ds.py` en compose la musique :
+  Ne pas publier de changement de bannière sans l'avoir essayé sur console.
+  La cause est corrigée dans `outils/banniere_animee.py` (méthode de Freezing Memory), pas encore utilisée dans le jeu : `bash outils/essai_banniere.sh`
+  fabrique une mini-application pour l'essayer dans le vrai menu HOME. `outils/verifie_banniere.py` refuse le défaut de la v0.73.
+  `outils/jingle3ds.py` en compose la musique :
   le début du thème d'Angel, en 3 secondes (la limite d'une bannière).
 
 ## v0.73 : mises à jour natives, par NounoursStore
