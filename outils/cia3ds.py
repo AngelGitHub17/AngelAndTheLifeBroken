@@ -1,41 +1,33 @@
 #!/usr/bin/env python3
-"""Version 3DS : la bannière du menu HOME (scène en volume et son, tirés du jeu) puis le .cia. Il faut bannertool et makerom dans le PATH, et le jeu déjà compilé (make -C 3ds)."""
+"""Version 3DS : la bannière du menu HOME, puis les .cia. Il faut bannertool et makerom dans le PATH, et le jeu déjà compilé (make -C 3ds).
+
+  AngelAndTheLifeBroken.cia      le jeu complet
+  AngelAndTheLifeBroken-maj.cia  la mise à jour légère : sans les musiques de référence (outils/musiques_base.txt), que le jeu garde
+                                 sur la carte SD. À publier dans la même release ; le jeu choisit tout seul le bon fichier.
+« base » réécrit la liste de référence : à ne faire que si toutes les musiques changent.
+"""
+import hashlib
 import os
 import re
-import struct
+import shutil
 import subprocess
-import wave
+import sys
 
 from PIL import Image
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = R + "/3ds/"; B = D + "build/"
-MUSIQUE = "titre"
+import banniere3ds
 
-
-def decoder(nom, secondes):
-    """Le début d'une musique du jeu (ADPCM par blocs de 1024 octets, 24000 Hz)."""
-    pas = [int(x) for x in re.search(r"PAS\[89\] = \{([^}]*)", open(R + "/source/flux.arm.c").read())[1].split(",") if x.strip()]
-    d = open(R + "/nitrofs/musique/%s.son" % nom, "rb").read(); o = []
-    for p in range(0, len(d) - 1023, 1024):
-        b = d[p:p + 1024]; x = struct.unpack("<h", b[:2])[0]; i = min(88, b[2]); o.append(x)
-        for k in range(127):
-            for y in b[8 + k * 8:12 + k * 8]:
-                for q in (y & 15, y >> 4):
-                    s = pas[i]; e = (s >> 3) + (s if q & 4 else 0) + (s >> 1 if q & 2 else 0) + (s >> 2 if q & 1 else 0)
-                    x = max(-32768, min(32767, x - e if q & 8 else x + e)); i = max(0, min(88, i + (-1 if q & 7 < 4 else ((q & 7) - 3) * 2))); o.append(x)
-        if len(o) > secondes * 24000: break
-    return o[:int(secondes * 24000)]
-
-
-son = decoder(MUSIQUE, 2.9); n = len(son); f = 12000
-son = [int(v * min(1, k / 600, (n - k) / f)) for k, v in enumerate(son)]
-w = wave.open(B + "banniere.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(struct.pack("<%dh" % n, *son)); w.close()
-
-import banniere3ds                                    # noqa: E402 (la scène en volume)
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = R + "/3ds/"; B = D + "build/"; LISTE = R + "/outils/musiques_base.txt"
+musiques = {f: hashlib.sha256(open(D + "romfs/musique/" + f, "rb").read()).hexdigest() for f in sorted(os.listdir(D + "romfs/musique"))}
+if "base" in sys.argv or not os.path.exists(LISTE): open(LISTE, "w").write("".join("%s %s\n" % x for x in musiques.items()))
+base = dict(x.split() for x in open(LISTE))
 
 Image.new("RGBA", (256, 128)).save(B + "vide.png"); banniere3ds.cgfx()
-V = re.search(r'"Version (\d+)\.(\d+)"', open(R + "/source/jeu.h", encoding="utf-8").read())
-subprocess.check_call(["bannertool", "makebanner", "-ci", B + "banniere.cgfx", "-a", B + "banniere.wav", "-o", B + "banniere.bnr"])
-subprocess.check_call(["makerom", "-f", "cia", "-target", "t", "-exefslogo", "-o", "AngelAndTheLifeBroken.cia", "-elf", "build/AngelAndTheLifeBroken.elf", "-rsf", "jeu.rsf",
-                       "-icon", "AngelAndTheLifeBroken.smdh", "-banner", "build/banniere.bnr", "-major", V[1], "-minor", str(int(V[2]) // 10), "-micro", str(int(V[2]) % 10)], cwd=D)
-print("cia :", os.path.getsize(D + "AngelAndTheLifeBroken.cia") >> 20, "Mo")
+subprocess.check_call(["bannertool", "makebanner", "-ci", B + "banniere.cgfx", "-a", D + "banniere.wav", "-o", B + "banniere.bnr"])
+shutil.rmtree(D + "romfs_maj", ignore_errors=True)                       # les mêmes fichiers (liens), sans les musiques inchangées
+shutil.copytree(D + "romfs", D + "romfs_maj", copy_function=os.link, ignore=lambda d, n: [f for f in n if d.endswith("musique") and base.get(f) == musiques.get(f)])
+V = re.search(r'"Version (\d+)\.(\d+)"', open(R + "/source/jeu.h", encoding="utf-8").read()); version = (int(V[1]) * 100 + int(V[2])) * 16      # toujours croissant : la console compare ce nombre
+for nom, romfs in (("AngelAndTheLifeBroken.cia", "romfs"), ("AngelAndTheLifeBroken-maj.cia", "romfs_maj")):
+    subprocess.check_call(["makerom", "-f", "cia", "-target", "t", "-exefslogo", "-o", nom, "-elf", "build/AngelAndTheLifeBroken.elf", "-rsf", "jeu.rsf", "-DROMFS=" + romfs,
+                           "-icon", "AngelAndTheLifeBroken.smdh", "-banner", "build/banniere.bnr", "-ver", str(version)], cwd=D)
+    print("%s : %d Mo, version %d" % (nom, os.path.getsize(D + nom) >> 20, version))

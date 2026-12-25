@@ -30,7 +30,7 @@ ORGANIQUE = {"S", "L", "I", "BB", "RO", "LM", "MI", "O", "X", "A", "J", "W", "K"
 
 
 # les noms trompeurs (vérifiés sur toutes les cartes : on marche dessus, ou au contraire c'est de l'eau)
-FORCE = {**{x: "SOL" for x in "G_BOIS_1 G_BOIS_2 I_TEMPLE Y_GRILLE G_TISSU H_GRILLE L_VASE F_LAVE_FIGEE S_EAU_GRISE C_NENUPHAR BB_BRUME_1 BB_BRUME_2 C_BRUME".split()}, "C_MARAIS": "BAS", "RO_TAPISSERIE_M": "OBJET"}
+FORCE = {**{x: "SOL" for x in "G_BOIS_1 G_BOIS_2 I_TEMPLE Y_GRILLE G_TISSU H_GRILLE L_VASE F_LAVE_FIGEE S_EAU_GRISE C_NENUPHAR BB_BRUME_1 BB_BRUME_2 C_BRUME".split()}, "C_MARAIS": "BAS", "BARRIERE_BRISEE": "SOL", "RO_TAPISSERIE_M": "OBJET"}
 
 
 def classe(nom):
@@ -53,6 +53,21 @@ def classe(nom):
 
 
 LUEUR = r"TORCHE|LANTERNE|LAMPE|FANAL|LAMPION|BRASERO|FEU$|FOYER|FOUR|CRISTAL|BOUGIE|VEILLEUSE|LAMPADAIRE|REVERBERE|CHANDELIER|TORCHERE|FOURNEAU|FORGE|CHEMINEE|LAVE|LUCIOLES|CREUSET|MUR_TORCHE|MUR_LANTERNE|MUR_APPLIQUE|PORTAIL_ACTIF|ORBE|TESLA|ON$|ALLUME|GRANDE_LAMPE|COULEE|ETOILE_TOMBEE|MEDUSE"
+
+
+# v0.72 : ces objets-là ont un vrai modèle en 3D (3ds/source/rendu.c) ; leur tuile ne donne plus que les couleurs
+MODELES = ["AUCUN", "GEMME", "COLONNE", "TONNEAU", "COFFRE", "OUVERT", "CAISSE", "GRILLE", "JARRE"]
+
+
+def modele(nom, r):
+    if nom in ("CRISTAL", "Y_CRISTAL"): return 1
+    if re.match(r"COLONNE|PILIER", r): return 2
+    if r == "TONNEAU": return 3
+    if r == "COFFRE_OUVERT": return 5
+    if re.match(r"COFFRE|MALLE", r): return 4
+    if re.match(r"CAISSE", r): return 6
+    if nom in ("GRILLE", "AM_GRILLE", "AM_GRILLE_B", "GT_GRILLE", "GT_GRILLE_M", "BARRIERE", "AM_BARRIERE"): return 7
+    return 8 if re.match(r"JARRE|URNE", r) else 0
 
 
 def nettoyer(a, sol):
@@ -136,11 +151,18 @@ def main():
                 comp = best[1]; e = (T[comp] == t).all(-1)
                 # le sol : ce qui touche le bord de la tuile par le sol, plus les trous à l'intérieur
                 if c in ("MEUBLE", "BLOC", "PLAT"): e = du_bord(e)          # une étagère n'a pas de trous
+                if re.match(r"ETAGERE|LIVRES|REGISTRES|ARMOIRE", r): e[:] = False
                 a[e] = (0, 0, 0, 0)
                 for q in range(4):                     # les restes du bord de la dalle : un trait d'un pixel qui ne touche rien
                     v = np.rot90(a, q); v[(v[:, 0, 3] > 0) & (v[:, 1, 3] == 0), 0] = 0
                 if c in ("OBJET", "HAUT", "PORTE"): nettoyer(a, T[comp])
             elif best[1] >= 0: comp = best[1]
+            if noms[i] == "STATUE":                                                  # posée sur des pavés de la même couleur qu'elle : on garde ce qui est clair, au milieu
+                l = t.astype(int).sum(-1) > 390; l[:, :4] = l[:, 12:] = False; a = np.dstack([t, np.zeros((16, 16), np.uint8)]); k = [np.nonzero(q)[0] for q in l]
+                for y, q in enumerate(k):
+                    if len(q): a[y, q.min():q.max() + 1, 3] = 255
+            elif r == "STATUE" and comp >= 0:
+                b = inonder(np.where(a[..., 3:] > 0, a, np.dstack([T[comp], np.zeros((16, 16), np.uint8)])), T[comp]); nettoyer(b, T[comp]); a = b if (b[..., 3] > 0).sum() > 40 else a
             if c in ("OBJET", "HAUT") and (a[..., 3] == 0).sum() < 26 and comp >= 0:
                 b = max((inonder(a, T[k]) for k in sorted(cand, key=lambda k: -int((T[k] == t).all(-1).sum()))[:6]), key=lambda b: int((b[..., 3] == 0).sum()))
                 if 26 <= (b[..., 3] == 0).sum() < 190: a = b
@@ -151,6 +173,8 @@ def main():
             if c in ("MEUBLE", "BLOC", "PLAT"):                                     # une vraie boîte, ou un objet découpé ?
                 o = a[..., 3] > 0; yy, xx = np.nonzero(o); plein = o.sum() / max(1, (yy.max() - yy.min() + 1) * (xx.max() - xx.min() + 1))
                 if plein < (.86 if c != "PLAT" else .7) and "FONTAINE" not in r: c = "OBJET"
+        if c == "DESSUS":                                                         # le dessus d'un mur : presque uni, et jamais tout noir
+            q = t.reshape(-1, 3).mean(0); raye = t.astype(float).mean((1, 2)).std() > 9; a[..., :3] = np.clip(q + (t - q) * (0 if raye and pre[i] not in ORGANIQUE else .55) + 10, 0, 255).astype(np.uint8)
         if c == "SOL": a[..., :3] = np.clip(t.reshape(-1, 3).mean(0) + (t - t.reshape(-1, 3).mean(0)) * (.62 if not re.match(r"RUNE|INTER|PLAQUE|MARQUE|CIBLE|ZONE|LEV|R[VCM]_|RAIL|FISSURE|CROIX|PAS|LASER|RAYON|FLEUR", r) else .9), 0, 255).astype(np.uint8)
         if c in ("MUR", "DESSUS"): comp = tops.get(pre[i], tops.get("", -1)) if c == "MUR" else i
         if c == "BORD": comp = next((k for k in bas if pre[k] == pre[i]), next((k for k in bas if pre[k] == ""), -1))
@@ -169,12 +193,18 @@ def main():
         yy, xx = np.nonzero(al) if al.any() else (np.array([0, 31]), np.array([0, 31])); x0, x1, y0, y1 = xx.min(), xx.max() + 1, yy.min(), yy.max() + 1
         cad = b[y0:y1, x0:x1]; f3 = lambda z: z[z[..., 3] > 0][:, :3].astype(int).mean(0).astype(int) if (z[..., 3] > 0).any() else moy      # noqa: E731
         dessus, cote = f3(cad[:4]), f3(np.concatenate([cad[:, :4], cad[:, -4:]], 1))
+        mo = modele(noms[i], r)
+        if mo:                                                                  # les couleurs du modèle : la matière, et le détail (chapiteau, cerclage, ferrure)
+            z = T[i].astype(int); m = z[3:13, 5:11].reshape(-1, 3); m = m[m.sum(1).argsort()[len(m) // 3:]]; moy = m.mean(0).astype(int); h = z[:2, 4:12].reshape(-1, 3) if mo == 2 else z[3:13, 3:13].reshape(-1, 3); coul = lambda p: z.reshape(-1, 3)[p(z.reshape(-1, 3))].mean(0).astype(int) if p(z.reshape(-1, 3)).any() else moy      # noqa: E731
+            if mo in (4, 5): moy = coul(lambda q: (q[:, 0] > q[:, 2] + 25) & (q.sum(1) > 150) & (q.sum(1) < 400))
+            if mo == 1: moy = coul(lambda q: (q[:, 2] > q[:, 0] + 50) & (q[:, 2] > 150)); lum = (int(moy[0]) >> 3) | (int(moy[1]) >> 3) << 5 | (int(moy[2]) >> 3) << 10 | 0x8000
+            dessus = (h[h.sum(1).argsort()[-24:]] if mo != 3 else h[h.sum(1).argsort()[:20]]).mean(0).astype(int); cote = z.reshape(-1, 3)[z.reshape(-1, 3).sum(1).argsort()[:40]].mean(0).astype(int)
         forme = (1 if c == "SOL" and re.match(r"(%s)" % ROND, r) and not re.match(r"(%s)" % PLANCHE, r) else 0) | (2 if c in ("MUR", "DESSUS") and pre[i] in ORGANIQUE and not r.startswith("TOIT") else 0) | (4 if re.match(r"(%s)" % CUBE, r) else 0) | (8 if "FONTAINE" in r else 0) | (16 if re.match(r"(%s)" % PLANCHE, r) else 0)
         fam = familles.setdefault((pre[i], re.sub(r"_.*", "", r)), len(familles)); nc += c != C[i][0]
-        lignes.append("{%d,%d,%d,0x%04X,{%d,%d,%d},{%d,%d,%d},{%d,%d,%d},{%d,%d,%d,%d},%d,%d}" % (CL.index(c), comp, pied, lum, *moy, *dessus, *cote, x0, y0, x1, y1, forme, fam))
+        lignes.append("{%d,%d,%d,0x%04X,{%d,%d,%d},{%d,%d,%d},{%d,%d,%d},{%d,%d,%d,%d},%d,%d,%d}" % (CL.index(c), comp, pied, lum, *moy, *dessus, *cote, x0, y0, x1, y1, forme, fam, mo))
     os.makedirs(R + "/3ds/romfs", exist_ok=True); os.makedirs(R + "/3ds/source/gen", exist_ok=True)
     open(R + "/3ds/romfs/tuiles.bin", "wb").write(data)
-    open(R + "/3ds/source/gen/tuiles3d.h", "w").write("// Généré par outils/tuiles3d.py — ne pas modifier\n#pragma once\nenum { " + ", ".join("V_" + c for c in CL) + " };\ntypedef struct { unsigned char classe; short sous; unsigned char pied; unsigned short lueur; unsigned char moy[3], dessus[3], cote[3], cadre[4], forme; unsigned short famille; } Tuile3D;\nenum { F_ROND = 1, F_ORGANIQUE = 2, F_CUBE = 4, F_FONTAINE = 8, F_PLANCHE = 16 };\n#define TUILES3D_NB %d\nextern const Tuile3D tuiles3d[TUILES3D_NB];\n#define TUILES3D_COMMUNES %d\nextern const unsigned short banque_debut[%d];   // première tuile de chaque banque\n" % (n, communes, len(debuts)))
+    open(R + "/3ds/source/gen/tuiles3d.h", "w").write("// Généré par outils/tuiles3d.py — ne pas modifier\n#pragma once\nenum { " + ", ".join("V_" + c for c in CL) + " };\ntypedef struct { unsigned char classe; short sous; unsigned char pied; unsigned short lueur; unsigned char moy[3], dessus[3], cote[3], cadre[4], forme; unsigned short famille; unsigned char modele; } Tuile3D;\nenum { F_ROND = 1, F_ORGANIQUE = 2, F_CUBE = 4, F_FONTAINE = 8, F_PLANCHE = 16 };\nenum { " + ", ".join("M3_" + x for x in MODELES) + " };\n#define TUILES3D_NB %d\nextern const Tuile3D tuiles3d[TUILES3D_NB];\n#define TUILES3D_COMMUNES %d\nextern const unsigned short banque_debut[%d];   // première tuile de chaque banque\n" % (n, communes, len(debuts)))
     open(R + "/3ds/source/gen/tuiles3d.c", "w").write('#include "tuiles3d.h"\nconst Tuile3D tuiles3d[TUILES3D_NB] = {\n' + ",\n".join(lignes) + "\n};\nconst unsigned short banque_debut[] = { %s };\n" % ", ".join(map(str, debuts)))
     import collections
     print("tuiles 3D :", n, dict(collections.Counter(c for c, _, _ in info)))

@@ -256,9 +256,116 @@ static void falaise(const Point *a, const Point *b, int f, bool planche, bool vi
     encre(t->moy, .72f); bande(a, b, vide ? -.75f : BAS_Y - .09f, -.05f, 0, 0, 0, -1, vide ? 20 : 120, 235); encre(NULL, 1);
 }
 
+// --- v0.72 : de vrais modèles ---
+typedef struct { float r, y; u8 k; } Anneau;                       // un profil qu'on fait tourner ; k : la couleur de la bande qui commence ici
+static void tourner(float cx, float cz, float y0, const Anneau *p, int n, int cotes, const unsigned char (*col)[3], bool rond)
+{
+    for (int i = 0; i + 1 < n; i++) {
+        float dr = p[i + 1].r - p[i].r, dy = p[i + 1].y - p[i].y, L = sqrtf(dr * dr + dy * dy), nh = L > 0 ? dy / L : 0, nv = L > 0 ? -dr / L : 1; encre(col[p[i].k], 1);
+        for (int j = 0; j < cotes; j++) {
+            float a0 = (j + .5f) * 6.2831853f / cotes, a1 = (j + 1.5f) * 6.2831853f / cotes, c0 = cosf(a0), s0 = sinf(a0), c1 = cosf(a1), s1 = sinf(a1), am = (a0 + a1) / 2;
+            int l0 = 178 + nh * (62 * (rond ? s0 : sinf(am)) - 26 * (rond ? c0 : cosf(am))) + 72 * nv, l1 = 178 + nh * (62 * (rond ? s1 : sinf(am)) - 26 * (rond ? c1 : cosf(am))) + 72 * nv; if (l0 < 60) l0 = 60; if (l1 < 60) l1 = 60;
+            const float q[4][3] = { { cx + c0 * p[i + 1].r, y0 + p[i + 1].y, cz + s0 * p[i + 1].r }, { cx + c1 * p[i + 1].r, y0 + p[i + 1].y, cz + s1 * p[i + 1].r }, { cx + c0 * p[i].r, y0 + p[i].y, cz + s0 * p[i].r }, { cx + c1 * p[i].r, y0 + p[i].y, cz + s1 * p[i].r } };
+            if (s0 + s1 < -.9f && nh > .8f) continue;                // le dos ne se voit jamais
+            const int c[4] = { l0, l1, l0, l1 }; face(q, 0, -1, c);
+        }
+    }
+    encre(NULL, 1);
+}
+// Un pavé tourné de « a » autour de (cx, cz) ; (x, z) : sa place par rapport à ce point ; g : une image sur les faces, ou -1
+static void pave(float cx, float cz, float a, float x, float z, float y0, float l, float p, float h, const unsigned char *col, float f, int g)
+{
+    float ca = cosf(a), sa = sinf(a), X[4], Z[4]; static const float SX[4] = { -.5f, .5f, .5f, -.5f }, SZ[4] = { -.5f, -.5f, .5f, .5f };
+    for (int i = 0; i < 4; i++) { float u = x + SX[i] * l, v = z + SZ[i] * p; X[i] = cx + u * ca - v * sa; Z[i] = cz + u * sa + v * ca; }
+    if (g < 0) encre(col, f); else encre(NULL, 1);
+    { const float q[4][3] = { { X[0], y0 + h, Z[0] }, { X[1], y0 + h, Z[1] }, { X[3], y0 + h, Z[3] }, { X[2], y0 + h, Z[2] } }; static const int c[4] = { 250, 250, 255, 255 }; face(q, 0, g, c); }
+    for (int i = 1; i < 4; i++) {
+        int b = i, d = (i + 1) % 4; float nx = Z[d] - Z[b], nz = X[b] - X[d], L = sqrtf(nx * nx + nz * nz); int k = 172 + 58 * nz / L - 24 * nx / L;
+        const float q[4][3] = { { X[d], y0 + h, Z[d] }, { X[b], y0 + h, Z[b] }, { X[d], y0, Z[d] }, { X[b], y0, Z[b] } }; const int c[4] = { k, k, k * 4 / 5, k * 4 / 5 }; face(q, 0, g, c);
+    }
+    encre(NULL, 1);
+}
+// Des colonnes qui se touchent (3 ou plus) : c'est un garde-corps
+static bool colonne(int x, int y) { int g = lire_case(x, y); return g >= 0 && g < TUILES3D_NB && tuiles3d[g].modele == M3_COLONNE; }
+static int voisines(int x, int y) { return colonne(x - 1, y) + colonne(x + 1, y) + colonne(x, y - 1) + colonne(x, y + 1); }
+static bool rangee(int x, int y)
+{
+    if (!colonne(x, y)) return false;
+    int n = voisines(x, y); if (n != 1) return n > 1;
+    return (colonne(x - 1, y) && voisines(x - 1, y) > 1) || (colonne(x + 1, y) && voisines(x + 1, y) > 1) || (colonne(x, y - 1) && voisines(x, y - 1) > 1) || (colonne(x, y + 1) && voisines(x, y + 1) > 1);
+}
+static struct { float x, y, z; u8 c[3], k; } gemmes[24]; static int nb_gemmes;       // celles-là tournent : voir preparer()
+static void modeler(const Tuile3D *t, int g, int x, int y, float base, const int *V)
+{
+    float cx = x + .5f, cz = y + .6f; const unsigned char (*c)[3] = (const unsigned char (*)[3])&(const unsigned char[4][3]){ { t->moy[0], t->moy[1], t->moy[2] }, { t->dessus[0], t->dessus[1], t->dessus[2] }, { t->cote[0], t->cote[1], t->cote[2] }, { 232, 190, 84 } };
+    float hasard = ((x * 37 + y * 61) % 23 - 11) / 11.0f;
+    switch (t->modele) {
+    case M3_GEMME: {
+        static const unsigned char pierre[2][3] = { { 150, 148, 164 }, { 196, 194, 210 } };
+        static const Anneau p[] = { { .40f, 0, 0 }, { .40f, .09f, 1 }, { .30f, .14f, 0 }, { .17f, .24f, 0 }, { .15f, .42f, 1 }, { .29f, .54f, 1 }, { .29f, .62f, 1 }, { .22f, .64f, 0 }, { 0, .60f, 0 } };
+        tourner(cx, cz, base, p, 9, 8, pierre, false); ombre(cx, cz + .04f, 1.15f);
+        if (nb_gemmes < 24) { int k = nb_gemmes++; gemmes[k].x = cx; gemmes[k].y = base + 1.02f; gemmes[k].z = cz; gemmes[k].k = x * 13 + y * 7; u16 l = t->lueur; gemmes[k].c[0] = (l & 31) << 3; gemmes[k].c[1] = (l >> 5 & 31) << 3; gemmes[k].c[2] = (l >> 10 & 31) << 3; }
+        lampe(cx, base + 1.02f, cz + .1f, t->lueur ? t->lueur : 0xFE8C); break;
+    }
+    case M3_COLONNE: {
+        if (rangee(x, y)) {                                         // une balustrade : un poteau au milieu, et une travée vers chaque voisine
+            static const Anneau q[] = { { .06f, 0, 0 }, { .095f, .12f, 0 }, { .05f, .3f, 0 }, { .06f, .36f, 0 } }; float z = y + .5f; const float P = .3f;
+            static const int EX[4] = { 0, 1, 0, -1 }, EY[4] = { -1, 0, 1, 0 };
+            pave(cx, z, 0, 0, 0, base, P, P, .56f, c[0], 1, -1); pave(cx, z, 0, 0, 0, base + .56f, P + .08f, P + .08f, .07f, c[1], 1.05f, -1);
+            for (int k = 0; k < 4; k++) {
+                if (!colonne(x + EX[k], y + EY[k])) continue;
+                float m = (.5f + P / 2) / 2, l = .5f - P / 2, u = EX[k] * m, v = EY[k] * m; bool h = EX[k] != 0;
+                pave(cx, z, 0, u, v, base, h ? l : .2f, h ? .2f : l, .08f, c[1], .9f, -1); tourner(cx + u, z + v, base + .08f, q, 4, 6, c, true);
+                pave(cx, z, 0, u, v, base + .44f, h ? l : .2f, h ? .2f : l, .08f, c[1], 1, -1);
+            }
+            ombre(cx, z + .04f, 1); break;
+        }
+        static const Anneau p[] = { { .38f, 0, 1 }, { .38f, .12f, 1 }, { .30f, .17f, 0 }, { .24f, .24f, 0 }, { .255f, .7f, 0 }, { .22f, 1.16f, 1 }, { .30f, 1.25f, 1 }, { .38f, 1.31f, 1 }, { .38f, 1.42f, 1 }, { 0, 1.43f, 1 } };
+        tourner(cx, cz, base, p, 10, 10, c, true); ombre(cx, cz + .04f, 1.2f); break;
+    }
+    case M3_TONNEAU: {
+        static const Anneau p[] = { { .25f, 0, 0 }, { .305f, .16f, 2 }, { .325f, .26f, 0 }, { .345f, .44f, 0 }, { .325f, .62f, 2 }, { .305f, .72f, 0 }, { .25f, .88f, 2 }, { .21f, .885f, 0 }, { .20f, .85f, 0 }, { 0, .85f, 0 } };
+        tourner(cx, cz, base, p, 10, 10, c, true); ombre(cx, cz + .04f, 1.1f); break;
+    }
+    case M3_JARRE: {
+        static const Anneau p[] = { { .15f, 0, 0 }, { .28f, .18f, 0 }, { .32f, .36f, 1 }, { .30f, .46f, 0 }, { .15f, .66f, 0 }, { .13f, .74f, 1 }, { .19f, .82f, 1 }, { .14f, .82f, 2 }, { 0, .76f, 2 } };
+        tourner(cx, cz, base, p, 9, 10, c, true); ombre(cx, cz + .04f, 1); break;
+    }
+    case M3_CAISSE: {                                               // une caisse de planches, avec son cadre, jamais posée tout à fait droite
+        float a = hasard * .16f, l = .74f, h = .72f, e = .075f; const unsigned char *b = c[2], *w = t->moy;
+        pave(cx, cz, a, 0, 0, base + .02f, l, l * .86f, h - .04f, w, .82f, -1);
+        for (int i = 0; i < 3; i++) pave(cx, cz, a, -l / 2 + l * (i + .5f) / 3, 0, base + h - .03f, l / 3 - .02f, l * .84f, .025f, w, 1.12f + .05f * (i & 1), -1);
+        for (int i = 0; i < 4; i++) pave(cx, cz, a, (i & 1 ? .5f : -.5f) * l, (i & 2 ? .5f : -.5f) * l * .86f, base, e, e, h, w, 1.42f, -1);
+        for (int k = 0; k < 2; k++) { pave(cx, cz, a, 0, l * .43f, base + k * (h - e), l, e, e, w, 1.38f, -1); pave(cx, cz, a, 0, -l * .43f, base + k * (h - e), l, e, e, w, 1.38f, -1); pave(cx, cz, a, l / 2, 0, base + k * (h - e), e, l * .86f, e, w, 1.34f, -1); pave(cx, cz, a, -l / 2, 0, base + k * (h - e), e, l * .86f, e, w, 1.34f, -1); }
+        (void)b; ombre(cx, cz + .04f, 1.2f); break;
+    }
+    case M3_COFFRE: case M3_OUVERT: {                               // un coffre au couvercle bombé
+        float l = .78f, p = .5f, h = .34f; const unsigned char *bois = t->moy, *or_ = c[3]; static const unsigned char noir[3] = { 34, 24, 22 };
+        pave(cx, cz, 0, 0, 0, base, l, p, h, bois, .95f, -1); for (int k = 0; k < 3; k++) pave(cx, cz, 0, (k - 1) * l * .44f, 0, base, .07f, p + .03f, h + .005f, or_, .82f, -1);
+        if (t->modele == M3_OUVERT) { pave(cx, cz, 0, 0, 0, base + h, l - .1f, p - .1f, .006f, noir, 1, -1); pave(cx, cz, 0, 0, -p / 2, base + h, l, .08f, .34f, bois, .8f, -1); pave(cx, cz, 0, 0, -p / 2 - .01f, base + h + .28f, l + .02f, .1f, .07f, or_, .85f, -1); }
+        else {
+            for (int i = 0; i < 6; i++) {
+                float a0 = i * .5235988f, a1 = a0 + .5235988f, z0 = cosf(a0) * (p / 2 + .02f), z1 = cosf(a1) * (p / 2 + .02f), h0 = sinf(a0) * .24f, h1 = sinf(a1) * .24f; int k0 = 165 + 40 * cosf(a0) + 60 * sinf(a0), k1 = 165 + 40 * cosf(a1) + 60 * sinf(a1); static const float XB[8] = { -.51f, -.40f, -.40f, -.06f, -.06f, .06f, .40f, .51f };
+                for (int b = 0; b < 7; b++) { bool m = b == 0 || b == 4 || b == 6; float r = m ? .02f : 0; encre(m ? or_ : bois, m ? .9f : 1.08f); const float q[4][3] = { { cx + XB[b] * l, base + h + h1 + r * sinf(a1), cz + z1 }, { cx + XB[b + 1] * l, base + h + h1 + r * sinf(a1), cz + z1 }, { cx + XB[b] * l, base + h + h0 + r * sinf(a0), cz + z0 }, { cx + XB[b + 1] * l, base + h + h0 + r * sinf(a0), cz + z0 } }; const int kk[4] = { k1, k1, k0, k0 }; face(q, 0, -1, kk); }
+                for (int e = -1; e < 2; e += 2) { encre(bois, .8f); float X = cx + e * .5f * l; const float q[4][3] = { { X, base + h + h1, cz + z1 }, { X, base + h + h0, cz + z0 }, { X, base + h, cz + z1 }, { X, base + h, cz + z0 } }; static const int kk[4] = { 190, 190, 150, 150 }; face(q, 0, -1, kk); }
+            }
+            pave(cx, cz, 0, 0, p / 2 + .03f, base + h - .09f, .12f, .05f, .15f, or_, 1.15f, -1);
+        }
+        encre(NULL, 1); ombre(cx, cz + .06f, 1.25f); break;
+    }
+    case M3_GRILLE: {                                               // des barreaux
+        const unsigned char *m = t->dessus; static const Anneau p[] = { { .045f, 0, 1 }, { .045f, 1.1f, 1 } }; bool og = V[3] == V_OBJET || plein(V[3]), od = V[1] == V_OBJET || plein(V[1]); float z = y + .5f;
+        for (int i = 0; i < 4; i++) tourner(x + .125f + i * .25f, z, base, p, 2, 6, c, true);
+        for (int k = 0; k < 3; k++) pave(cx, z, 0, (od ? .5f : .42f) / 2 - (og ? .5f : .42f) / 2, 0, base + (k == 0 ? .04f : k == 1 ? .5f : 1.02f), (og ? .5f : .42f) + (od ? .5f : .42f), k == 2 ? .13f : .09f, k == 2 ? .1f : .06f, m, .85f, -1);
+        ombre(cx, z + .04f, 1); break;
+    }
+    }
+    (void)g;
+}
+
 static void decor_construire(void)
 {
-    ou = carte_v; reste = MAX_CARTE - 7000; nb_lampes = nb_omb = nb_eaux = 0; encre(NULL, 1);
+    ou = carte_v; reste = MAX_CARTE - 7000; nb_lampes = nb_omb = nb_eaux = nb_gemmes = 0; encre(NULL, 1);
     int x0 = 0, x1 = GRILLE - 1, y0 = 0, y1 = GRILLE - 1;
     if (scene_theatre) { x0 = -6; x1 = 21; y1 = 13; }
     static const int B[4] = { 255, 255, 255, 255 }; Point P[4 * (ARC + 1)]; static const float R0[4] = { 0, 0, 0, 0 };
@@ -273,19 +380,22 @@ static void decor_construire(void)
                 float m = y + 1.5f, H = hauteur(x, y), b = t->forme & F_ORGANIQUE ? .2f : .07f, hv[4]; int haut = t->sous >= 0 && c == V_MUR ? t->sous : g; bool org = t->forme & F_ORGANIQUE; const Tuile3D *th = &tuiles3d[haut];
                 if (scene_theatre) m = 0;
                 for (int k = 0; k < 4; k++) { hv[k] = plein(V[k]) ? hauteur(x + DX[k], y + DY[k]) : 0; ext[k] = hv[k] < H - .01f && !((k == 3 && x == x0) || (k == 1 && x == x1)); }
-                if (org) for (int k = 0; k < 4; k++) { int a = (k + 3) % 4; if (ext[a] && ext[k] && !plein(V[a]) && !plein(V[k]) && !(c == V_MUR && k >= 2)) r[k] = .42f; }
+                for (int k = 0; k < 4; k++) { int a = (k + 3) % 4; if (ext[a] && ext[k] && !plein(V[a]) && !plein(V[k]) && !(org && c == V_MUR && k >= 2)) r[k] = org ? .42f : .16f; }
                 // sous un coin arrondi, on voit le sol d'à côté
                 if (r[0] + r[1] + r[2] + r[3] > 0) for (int k = 0; k < 4; k++) if (r[k] > 0) { int f = sol_de(x + DX[k], y + DY[k]); if (f < 0) f = sol_de(x + DX[(k + 3) % 4], y + DY[(k + 3) % 4]); if (f >= 0) { static const int K[4] = { 175, 175, 175, 175 }; sol(fx, 0, fz, f, K); break; } }
                 int n = contour(fx, fz, ext, r, P); static const int T[4] = { 235, 235, 250, 250 };
                 bool toit = !org && c == V_DESSUS && tuiles3d[g].famille != th->famille; (void)toit;
                 unsigned char claire[3]; for (int k = 0; k < 3; k++) claire[k] = octet(th->moy[k] + 12);         // un mur noir garde un dessus visible
-                if (org) encre(NULL, 1); else encre(claire, 1.12f);
-                couvercle(P, n, fx, fz, H, b, m, org ? haut : -1, T);
+                couvercle(P, n, fx, fz, H, b, m, haut, T);
                 for (int k = 0; k < n; k++) {
                     const Point *a = &P[k], *q = &P[(k + 1) % n]; if (!a->cote) continue;
                     float bas = a->bord < 4 ? hv[(int)a->bord] : 0;
                     if (org) encre(NULL, 1); else encre(claire, 1.5f);
-                    bande(a, q, H - b, H, 0, b, m, org ? haut : -1, 270, 300);
+                    bande(a, q, H - b, H, org ? 0 : -.055f, b, m, org ? haut : -1, 270, 300);
+                    if (!org) {                      // une corniche en haut, un soubassement en bas
+                        encre(claire, 1.3f); bande(a, q, H - b - .10f, H - b, -.055f, -.055f, m, -1, 215, 250); encre(claire, .55f); bande(a, q, H - b - .16f, H - b - .10f, -.004f, -.055f, m, -1, 150, 190);
+                        if (bas < .1f) { encre(claire, .95f); bande(a, q, 0, .15f, -.05f, -.05f, m, -1, 130, 200); encre(claire, 1.35f); bande(a, q, .15f, .19f, -.05f, -.004f, m, -1, 230, 250); }
+                    }
                     if (c == V_MUR && a->bord == 2) { encre(NULL, 1); bande(a, q, bas, H - b, 0, 0, m, g, 235, 262); if (t->lueur) lampe(cx, H * .62f, fz + 1.15f, t->lueur); }
                     else if (org) { encre(NULL, 1); bande(a, q, bas, H - b, 0, 0, m, haut, 90, 215); }
                     else { encre(c == V_MUR ? t->cote : th->moy, c == V_MUR ? .8f : .95f); bande(a, q, bas, H - b, 0, 0, m, -1, 130, 225); }
@@ -328,6 +438,7 @@ static void decor_construire(void)
                 for (int k = 0; k < n; k++) if (P[k].cote && (P[k].bord == 4 ? bord : ext[(int)P[k].bord])) falaise(&P[k], &P[(k + 1) % n], f, planche, P[k].bord < 4 ? V[(int)P[k].bord] == V_RIEN : eau_voisine(x, y) < 0);
             }
             if (c == V_SOL) { if (t->lueur) lampe(cx, .1f, fz + .5f, t->lueur); continue; }
+            if (t->modele) { modeler(t, g, x, y, base, V); continue; }
             if (c == V_HAUT && s != V_OBJET && s != V_HAUT && s != V_MEUBLE && s != V_BLOC && s != V_PORTE) c = V_OBJET;       // rien en dessous : posé par terre
             const unsigned char *q = t->cadre; float bx0 = fx + q[0] / 32.0f, bx1 = fx + q[2] / 32.0f;
             switch (c) {
@@ -342,6 +453,7 @@ static void decor_construire(void)
             case V_MEUBLE: {                        // une rangée de meubles pareils n'en fait qu'un
                 bool og = V[3] == V_MEUBLE, od = V[1] == V_MEUBLE; float h = 1.3f * (q[3] - q[1]) / 32.0f;
                 boite(og ? fx : bx0, od ? fx + 1 : bx1, fz + .3f, fz + .82f, base, h, g, false, og, od);
+                { float a = og ? fx : bx0 - .035f, b = od ? fx + 1 : bx1 + .035f, w = b - a, mx = (a + b) / 2; pave(mx, fz + .56f, 0, 0, 0, base + h - .02f, w, .6f, .07f, t->dessus, 1.15f, -1); pave(mx, fz + .56f, 0, 0, 0, base, w, .6f, .08f, t->cote, .75f, -1); }
                 ombre(cx, fz + .85f, 1.25f); if (t->lueur) lampe(cx, h * .5f, fz + .92f, t->lueur);
                 break;
             }
@@ -454,7 +566,7 @@ static void vue_calculer(void)
     cam_p += (VUES[vue_choisie].pente - cam_p) * k; cam_d += (VUES[vue_choisie].dist - cam_d) * k; cam_y += (VUES[vue_choisie].y - cam_y) * k;
 }
 
-static int v_fond, n_fond, v_omb, n_omb, v_perso, n_perso, v_petit, n_petit, v_brille, n_brille, v_haut, n_haut, v_fondu, n_fondu, v_cine, n_cine, v_bas, n_bas, v_fbas, n_fbas, v_etinc, n_etinc;
+static int v_gemme, n_gemme, v_fond, n_fond, v_omb, n_omb, v_perso, n_perso, v_petit, n_petit, v_brille, n_brille, v_haut, n_haut, v_fondu, n_fondu, v_cine, n_cine, v_bas, n_bas, v_fbas, n_fbas, v_etinc, n_etinc;
 #define DEBUT(n) v_##n = nb_vif
 #define FIN(n) n_##n = nb_vif - v_##n
 
@@ -491,6 +603,18 @@ static void preparer(void)
         for (int k = 0; k < 6; k++) { int c = O[k]; vif[nb_vif++] = (Sommet){ s->x + (c & 1 ? l : -l), y, z + (c & 2 ? l * .55f : -l * .55f), 0, c & 1, !(c & 2), { 0, 0, 0, 150 } }; }
     }
     FIN(omb);
+    DEBUT(gemme);
+    for (int i = 0; i < nb_gemmes; i++) {
+        if (nb_vif > MAX_VIF - 40 || (!scene_theatre && fabsf(gemmes[i].x - cam_x) + fabsf(gemmes[i].z - cam_z) > 20)) continue;
+        float a = scene_temps * .035f + gemmes[i].k, y = gemmes[i].y + sinf(scene_temps * .05f + gemmes[i].k) * .045f, R = .19f, H = .33f;
+        for (int j = 0; j < 6; j++) for (int e = -1; e < 2; e += 2) {
+            float a0 = a + j * 1.0471976f, a1 = a0 + 1.0471976f, am = a0 + .5235988f, l = .74f + .30f * sinf(am) - .16f * cosf(am) + e * .16f; if (sinf(am) > .55f && sinf(am * 1) < .85f && e > 0) l += .25f;          // une facette accroche la lumière
+            u8 c[3]; for (int k = 0; k < 3; k++) c[k] = octet((int)((gemmes[i].c[k] * .72f + 70) * l));
+            const float p[3][3] = { { gemmes[i].x, y + e * H, gemmes[i].z }, { gemmes[i].x + cosf(a0) * R, y, gemmes[i].z + sinf(a0) * R }, { gemmes[i].x + cosf(a1) * R, y, gemmes[i].z + sinf(a1) * R } };
+            for (int k = 0; k < 3; k++) vif[nb_vif++] = (Sommet){ p[k][0], p[k][1], p[k][2], 0, blanc_u, blanc_v, { octet(c[0] + (k ? 0 : 26)), octet(c[1] + (k ? 0 : 26)), octet(c[2] + (k ? 0 : 26)), 255 } };
+        }
+    }
+    FIN(gemme);
     DEBUT(perso);
     float haut = 1 / cosf(rad(cam_p));                       // un panneau vertical vu de haut paraît plus court : on le rallonge
     if (haut > 1.5f) haut = 1.5f;
@@ -569,6 +693,7 @@ static void dessiner_haut(int oeil, float iod)
         C3D_DepthTest(true, GPU_GREATER, GPU_WRITE_ALL); C3D_AlphaTest(true, GPU_GREATER, 110);
         C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_ONE, GPU_ZERO, GPU_ONE, GPU_ZERO);
         mode(&t_tuiles, M_TEXTURE, scene_teinte); envoyer(carte_v, 0, nb_carte);
+        mode(&t_tuiles, M_TEXTURE, NULL); envoyer(vif, v_gemme, n_gemme);
         C3D_AlphaTest(false, GPU_ALWAYS, 0); C3D_DepthTest(true, GPU_GREATER, GPU_WRITE_COLOR);
         C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_SRC_ALPHA, GPU_ONE_MINUS_SRC_ALPHA, GPU_ONE, GPU_ONE);
         mode(&t_lueur, M_OMBRE, NULL); envoyer(carte_v, nb_carte, nb_ombres_fixes); envoyer(vif, v_omb, n_omb);

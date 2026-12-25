@@ -26,5 +26,8 @@ for _n, nom in ids:
     a = ((np.frombuffer(b, np.uint8).astype(np.int16) - 128) * 256).astype("<i2") if w.getsampwidth() == 1 else np.frombuffer(b, "<i2")
     T.append(struct.pack("<3I", deb, len(a), w.getframerate())); E.append(a.tobytes()); deb += len(a)
 open(D + "/effets.bin", "wb").write(struct.pack("<I", len(T)) + b"".join(T) + b"".join(E))
+# les mises à jour : la liste des musiques (nom, taille) et les autorités qui signent les sites de GitHub
+open(D + "/musiques.txt", "w").write("".join("%s %d\n" % (f, os.path.getsize(D + "/musique/" + f)) for f in sorted(os.listdir(D + "/musique"))))
+shutil.copy2(R + "/3ds/certificats.pem", D + "/certificats.pem")
 im = Image.open(R + "/graphismes/logo_icone.png").convert("RGBA"); f = Image.new("RGBA", im.size, (24, 18, 46, 255)); f.alpha_composite(im); f.convert("RGB").resize((48, 48), Image.LANCZOS).save(R + "/3ds/icone.png")
 print("romfs 3DS :", sum(os.path.getsize(os.path.join(a, x)) for a, _b, c in os.walk(D) for x in c) >> 20, "Mo,", len(T), "bruitages")

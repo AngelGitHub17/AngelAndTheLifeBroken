@@ -17,10 +17,11 @@ static s16 sinus[1024];
 extern int vue_choisie;
 void soundMicOff(void);
 void son_fin(void);
+#include "maj.h"
 
 // v0.71 : à la fermeture (menu HOME), on arrête d'abord ce qui tourne tout seul (son, micro), puis l'affichage.
 // Les fichiers du jeu restent branchés : exit() ferme ceux qui sont encore ouverts, et a besoin d'eux pour ça.
-static void quitter(void) { soundMicOff(); son_fin(); rendu_fin(); cfguExit(); gfxExit(); }
+static void quitter(void) { maj_arreter(); soundMicOff(); son_fin(); rendu_fin(); cfguExit(); gfxExit(); }
 
 void plateforme_init(void)
 {
@@ -39,6 +40,7 @@ short sinLerp(short a)
     return sinus[i] + (((sinus[(i + 1) & 1023] - sinus[i]) * f) >> 5);
 }
 
+void plateforme_fermer(void) { quitter(); exit(0); }
 void swiWaitForVBlank(void)
 {
 #ifdef ESSAI_QUITTER

@@ -45,7 +45,27 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 - **Meubles, caisses, coffres** : l'image devant, des couleurs unies prises dans l'image pour le dessus et les côtés ;
   une rangée d'étagères n'en fait qu'une. Les objets sont mieux découpés.
 - **Bannière** : `outils/banniere3ds.py` fabrique une scène en volume (format CGFX) : l'île, les sept héros, le cœur et le titre.
-  `python3 outils/banniere3ds.py apercu` en dessine un aperçu. Elle n'est pas animée pour l'instant.
+  `python3 outils/banniere3ds.py apercu` en dessine un aperçu.
+
+## v0.72 : de vrais modèles, bannière animée, mises à jour
+
+- **Modèles** : gemme de sauvegarde sur son socle (elle flotte et tourne), colonnes et tonneaux ronds, caisses de planches,
+  coffres au couvercle bombé, barreaux, jarres. Des colonnes qui se touchent deviennent une balustrade. Murs plus arrondis, avec corniche.
+- **Bannière** : l'île, le titre et le cœur bougent (boucle de 4 secondes). `outils/jingle3ds.py` en compose la musique :
+  le début du thème d'Angel, en 3 secondes (la limite d'une bannière).
+- **Mises à jour** (`3ds/source/maj.c`) : au démarrage, le jeu demande à GitHub la dernière release. S'il y a plus récent,
+  l'écran titre propose un bouton. Rien ne se télécharge sans accord, et sans Wi-Fi il ne se passe rien.
+  Le fichier est d'abord écrit à part sur la carte SD, puis contrôlé (taille et empreinte SHA-256) ; ensuite seulement il est installé.
+  Le jeu se ferme alors, et on le rouvre depuis le menu HOME. Le `.3dsx` ne se met pas à jour tout seul.
+
+### Publier une mise à jour
+
+1. Créer une release GitHub avec l'étiquette de la version, par exemple `v0.73`. Ni brouillon, ni « pre-release ».
+2. Y joindre `AngelAndTheLifeBroken.cia` **et** `AngelAndTheLifeBroken-maj.cia`, sans changer leurs noms.
+   Le second est le même jeu sans les musiques déjà connues : elles sont gardées sur la carte SD, et il pèse 4 fois moins.
+   Il ne sert qu'aux mises à jour. Pour une première installation, il faut le `.cia` complet.
+
+La date de la console doit être juste, sinon la connexion sécurisée est refusée et aucune mise à jour n'est proposée.
 
 **PROPOSITION de Claude** : toute cette présentation est à valider.
 
@@ -57,5 +77,7 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 ## Vérifié et pas vérifié
 
-Vérifié dans l'émulateur Azahar : exploration, combats, dialogues, cinématiques, sauvegarde, son, relief, installation du `.cia`.
-Pas vérifié : la fluidité, le relief et le micro sur une vraie console, ainsi que la bannière dans le menu HOME.
+Vérifié dans l'émulateur Azahar : exploration (les 1550 cartes), combats, dialogues, cinématiques, sauvegarde, son, relief, installation du `.cia`,
+et les mises à jour avec un serveur d'essai (réussite, fichier abîmé, coupure, annulation, aucune release).
+Vérifié sur Old 3DS par DidiKaria (v0.71) : fluidité, bannière, fermeture par le menu HOME.
+Pas vérifié : la bannière animée dans le vrai menu HOME, et une mise à jour depuis GitHub sur une vraie console.

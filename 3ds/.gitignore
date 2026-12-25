@@ -1,5 +1,6 @@
 build/
 romfs/
+romfs_maj/
 *.3dsx
 *.smdh
 *.elf

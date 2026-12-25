@@ -79,8 +79,11 @@ static void arreter(void)
 
 static void ouvrir(int m, unsigned debut)
 {
-    char c[48];
+    char c[96];
     snprintf(c, sizeof(c), "nitro:/musique/%s.son", NOMS[m]);
+#ifdef __3DS__
+    if (access(c, F_OK)) snprintf(c, sizeof(c), "sdmc:/3ds/AngelAndTheLifeBroken/musique/%s.son", NOMS[m]);   // (version légère : les musiques sont sur la carte SD)
+#endif
     fichier = open(c, O_RDONLY);
     if (fichier < 0) return;               // sans musique, le jeu continue
     blocs = lseek(fichier, 0, SEEK_END) / FLUX_BLOC;

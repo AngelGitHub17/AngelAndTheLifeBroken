@@ -25,6 +25,9 @@ static int temps_global;
 #include "cloches.h"
 #include "son.h"
 #include "sauvegarde.h"
+#ifdef __3DS__
+#include "maj.h"
+#endif
 
 typedef enum { E_INTRO, E_INTRO_FIN, E_TITRE, E_EXPLORATION, E_COMBAT, E_FIN } Etat;
 
@@ -36,6 +39,10 @@ static const Bouton b_continuer = { 28, 32, 200, 42, "Continuer", ICONE_ETOILE }
 static const Bouton b_nouvelle = { 28, 80, 200, 38, "Nouvelle partie", ICONE_BULLE };
 static const Bouton b_test = { 48, 124, 160, 26, "Zone de test", ICONE_EPEE };
 static bool sauvegarde_presente;
+#ifdef __3DS__
+static const Bouton b_maj = { 8, 154, 240, 32, "Nouvelle version !", ICONE_ETOILE };
+static bool maj_vue;
+#endif
 
 static void dessiner_menu_titre(void)
 {
@@ -62,6 +69,17 @@ static void dessiner_menu_titre(void)
     }
     bouton_dessiner(s, &b_nouvelle, !sauvegarde_presente);
     bouton_dessiner(s, &b_test, false);
+#ifdef __3DS__
+    maj_vue = maj_disponible() != NULL;
+    if (maj_vue) {
+        static char t[48];
+        Bouton b = b_maj;
+        snprintf(t, sizeof(t), "Version %s disponible (X)", maj_disponible());
+        b.libelle = t;
+        bouton_dessiner(s, &b, true);
+        return;
+    }
+#endif
     ui_panneau(s, 8, 154, 240, 32, PANNEAU_SOMBRE);
     char buf[64];
 #ifdef __3DS__
@@ -238,10 +256,16 @@ int main(int argc, char **argv)
         // v0.20 : l'histoire, les cartes et les images sont dans NitroFS
         ui_fond(&ecran_bas);
         texte_centre(&ecran_bas, 128, 50, "Fichiers du jeu introuvables", COUL(255, 200, 120), UI_FOND_HAUT, 1);
+#ifdef __3DS__
+        texte_centre(&ecran_bas, 128, 80, "Le jeu est mal installé.", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 122, "Réinstalle le .cia avec FBI :", UI_TEXTE, UI_FOND_HAUT, 1);
+        texte_centre(&ecran_bas, 128, 136, "ta sauvegarde reste sur la carte SD.", UI_TEXTE, UI_FOND_HAUT, 1);
+#else
         texte_centre(&ecran_bas, 128, 80, "Le lanceur n'a pas indiqué où", UI_TEXTE, UI_FOND_HAUT, 1);
         texte_centre(&ecran_bas, 128, 94, "se trouve le fichier du jeu (argv).", UI_TEXTE, UI_FOND_HAUT, 1);
         texte_centre(&ecran_bas, 128, 122, "Essaie TWiLight Menu++, ou le", UI_TEXTE, UI_FOND_HAUT, 1);
         texte_centre(&ecran_bas, 128, 136, "dernier noyau de ton linker R4.", UI_TEXTE, UI_FOND_HAUT, 1);
+#endif
         texte_centre(&ecran_bas, 128, 166, fichiers_diagnostic(), COUL(170, 170, 190), UI_FOND_HAUT, 1);   // v0.38
         while (1)
             swiWaitForVBlank();
@@ -254,6 +278,9 @@ int main(int argc, char **argv)
     console_tester_fichiers();
     srand(time(NULL));
 
+#ifdef __3DS__
+    maj_chercher();            // v0.72 : une nouvelle version ?
+#endif
     logos_afficher();          // v0.39 : NounoursCorp, et où trouver le jeu
     prologue_demarrer();
 
@@ -293,6 +320,14 @@ int main(int argc, char **argv)
             break;   // ecran_titre() est appelé pendant le fondu au noir
         case E_TITRE: {
             titre_animer();
+#ifdef __3DS__
+            if (!maj_vue && maj_disponible()) dessiner_menu_titre();      // la réponse vient d'arriver
+            if (maj_vue && ((entrees.appuis & KEY_X) || (entrees.touche && bouton_touche(&b_maj, entrees.tx, entrees.ty)))) {
+                maj_proposer();
+                dessiner_menu_titre();
+                break;
+            }
+#endif
             bool continuer = sauvegarde_presente
                 && ((entrees.appuis & (KEY_A | KEY_START))
                     || (entrees.touche && bouton_touche(&b_continuer, entrees.tx, entrees.ty)));

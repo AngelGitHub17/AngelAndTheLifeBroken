@@ -3,7 +3,7 @@ BasicInfo:
   ProductCode             : CTR-P-ANGL
   Logo                    : Homebrew
 RomFs:
-  RootPath                : romfs
+  RootPath                : $(ROMFS)
 TitleInfo:
   Category                : Application
   UniqueId                : 0xA7E1B
@@ -111,6 +111,9 @@ AccessControlInfo:
   ServiceAccessControl:
    - APT:U
    - ac:u
+   - am:net
+   - soc:U
+   - ps:ps
    - cfg:u
    - dsp::DSP
    - fs:USER
