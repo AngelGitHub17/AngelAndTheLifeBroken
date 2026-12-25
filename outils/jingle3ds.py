@@ -15,4 +15,5 @@ x.basse("contrebasse", "0:16", 48)
 for p in x.parties: p["notes"] = [n for n in p["notes"] if n[0] < 32 and not (16 < n[0] and p["ins"] == "harpe" and n[0] > 24)]
 y = orchestre.rendre(x, np.random.default_rng(5)); f = orchestre.TAUX; n = int(2.95 * f); y = y[:n].copy(); q = int(.55 * f)
 y[-q:] *= (np.cos(np.linspace(0, np.pi, q)) * .5 + .5)[:, None]; y[:int(.004 * f)] *= np.linspace(0, 1, int(.004 * f))[:, None]; y *= .82 / np.abs(y).max()
+y = y[:int(2.9 * f)].mean(1, keepdims=True); y[-6000:] *= np.linspace(1, 0, 6000)[:, None]      # v0.74 : mono, 2,9 s, le format déjà essayé sur console
 orchestre.ecrire_wav(R + "/3ds/banniere.wav", y); print("banniere.wav : %.2f s, crête %.2f" % (len(y) / f, np.abs(y).max()))

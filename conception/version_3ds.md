@@ -7,7 +7,7 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 ## Installer
 
-1. Copier `AngelAndTheLifeBroken-0.73.cia` n'importe où sur la carte SD.
+1. Copier `AngelAndTheLifeBroken-0.74.cia` n'importe où sur la carte SD.
 2. L'installer avec FBI : « SD », choisir le fichier, puis « Install and delete CIA ». Le jeu apparaît dans le menu HOME.
    Autre possibilité, sans rien installer : copier `AngelAndTheLifeBroken.3dsx` dans le dossier `3ds` de la carte SD et le
    lancer depuis le Homebrew Launcher. Les deux versions partagent la même sauvegarde.
@@ -51,7 +51,8 @@ Ce qui change, c'est la vue : l'écran du haut devient un vrai décor en 3D, ave
 
 - **Modèles** : gemme de sauvegarde sur son socle (elle flotte et tourne), colonnes et tonneaux ronds, caisses de planches,
   coffres au couvercle bombé, barreaux, jarres. Des colonnes qui se touchent deviennent une balustrade. Murs plus arrondis, avec corniche.
-- **Bannière** : l'île, le titre et le cœur bougent (boucle de 4 secondes). `outils/jingle3ds.py` en compose la musique :
+- **Bannière** : animation **retirée en v0.74**, elle faisait planter le menu HOME d'une vraie Old 3DS (l'émulateur ne montre pas ce menu).
+  Ne pas publier de changement de bannière sans l'avoir essayé sur console. `outils/jingle3ds.py` en compose la musique :
   le début du thème d'Angel, en 3 secondes (la limite d'une bannière).
 
 ## v0.73 : mises à jour natives, par NounoursStore
@@ -96,4 +97,4 @@ Pour tout arrêter : *Actions > Publier le jeu > … > Disable workflow*.
 Vérifié dans l'émulateur Azahar : exploration (les 1550 cartes), combats, dialogues, cinématiques, sauvegarde, son, relief, installation du `.cia`,
 et une mise à jour native d'essai : programme, texte et musique changés, le reste inchangé, sauvegarde gardée.
 Vérifié sur Old 3DS par DidiKaria (v0.71) : fluidité, bannière, fermeture par le menu HOME.
-Pas vérifié : la bannière animée dans le vrai menu HOME, et une mise à jour native sur une vraie console.
+Pas vérifié : une mise à jour native sur une vraie console.
